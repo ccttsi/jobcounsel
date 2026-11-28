@@ -7,8 +7,9 @@
 
 - **재료(질문+근거 참조) 765건** — 시험용 분리(2-gram) 0건, 개인정보 모양 0건.
 - **답 초안 495건** — 그중 AUP-5 검사기 통과 490건 · 고침 필요 5건.
-- **train 확정 0건.** 초안은 `status: draft` 이며, 태화님 10% 눈검수(`review-sample.jsonl`) 전에는 train 이 아니다.
+- **train 확정 438건 · valid 확정 52건** — 태화님 10% 눈검수 표본 승인 뒤 `split.py --promote` 로 확정(`mlc/qa/train.jsonl`·`mlc/qa/valid.jsonl`).
 - 눈검수 표본: 통과 초안의 10분의 1 (`mlc/qa/preview/review-sample.jsonl`).
+- 확정분은 검사 통과 초안 490건 전체다.
 
 ## 출처와 라이선스
 
@@ -41,5 +42,5 @@ law 109 · pay-calc 80 · theory 52 · policy-match 46 · talk 45 · hud 33 · t
 
 1. 남은 초안 만들기 — `python3 ops/ftn/draft.py --provider groq` (무료 한도만큼 이어서, 이미 있는 번호는 건너뜀).
 2. 클로드 근거·수치 대조 → `python3 ops/ftn/check.py` 재검사.
-3. 태화님 10% 눈검수 → 승인 번호를 `mlc/qa/review-approved.json` 에 적고 `python3 ops/ftn/split.py --promote --approved …`.
-4. 눈검수 지적을 반영한 뒤 `FTN-3` LoRA 학습 입력으로 넘긴다.
+3. 확정분 490건으로 학습 입력 만들기 — `python3 ops/ftn/train/prepare_sft.py --from mlc/qa --out <폴더>` → FTN-3 LoRA 학습.
+4. 남은 초안을 채우면 다시 눈검수 → `split.py --promote` → 학습 입력 재생성(새 지문으로 다시 학습).

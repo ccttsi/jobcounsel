@@ -108,7 +108,17 @@ def row_for(d, cand, guide, chunks, docs, status):
     }
 
 
-def datacard(cands, drafts, ok, reject):
+def promoted_counts():
+    """지금 디스크에 확정된 train/valid 건수 — 데이터 카드와 `--check` 가 같은 값을 보게 한 곳에서 센다."""
+    counts = {"train": 0, "valid": 0}
+    for split in ("train", "valid"):
+        path = os.path.join(OUTDIR, f"{split}.jsonl")
+        if os.path.exists(path):
+            counts[split] = sum(1 for r in load_jsonl(path) if r.get("status") in ("train", "valid"))
+    return counts
+
+
+def datacard(cands, drafts, ok, reject, promoted=None):
     by_source, by_style, by_sector = {}, {}, {}
     for c in cands:
         by_source[c["source"]] = by_source.get(c["source"], 0) + 1
@@ -117,6 +127,8 @@ def datacard(cands, drafts, ok, reject):
             by_sector[s] = by_sector.get(s, 0) + 1
     drafted = len(drafts)
     passed = len(ok)
+    promoted = promoted or {"train": 0, "valid": 0}
+    fixed = promoted["train"] + promoted["valid"]
     lines = [
         "# FTN-1 문답집 데이터 카드",
         "",
@@ -127,8 +139,15 @@ def datacard(cands, drafts, ok, reject):
         "",
         f"- **재료(질문+근거 참조) {len(cands)}건** — 시험용 분리(2-gram) 0건, 개인정보 모양 0건.",
         f"- **답 초안 {drafted}건** — 그중 AUP-5 검사기 통과 {passed}건 · 고침 필요 {len(reject)}건.",
-        "- **train 확정 0건.** 초안은 `status: draft` 이며, 태화님 10% 눈검수(`review-sample.jsonl`) 전에는 train 이 아니다.",
+        (f"- **train 확정 {promoted['train']}건 · valid 확정 {promoted['valid']}건** — 태화님 10% 눈검수 표본 승인 뒤 "
+         "`split.py --promote` 로 확정(`mlc/qa/train.jsonl`·`mlc/qa/valid.jsonl`)."
+         if fixed else
+         "- **train 확정 0건.** 초안은 `status: draft` 이며, 태화님 10% 눈검수(`review-sample.jsonl`) 전에는 train 이 아니다."),
         f"- 눈검수 표본: 통과 초안의 {REVIEW_EVERY}분의 1 (`mlc/qa/preview/review-sample.jsonl`).",
+        ((f"- 확정분은 검사 통과 초안 {passed}건 가운데 {fixed}건이고, 나머지 {passed - fixed}건은 아직 `status: draft` 이다."
+          if passed > fixed else
+          f"- 확정분은 검사 통과 초안 {passed}건 전체다.") if fixed else
+         "- 확정분 0건 — `mlc/qa/train.jsonl`·`valid.jsonl` 은 아직 없다."),
         "",
         "## 출처와 라이선스",
         "",
@@ -162,9 +181,17 @@ def datacard(cands, drafts, ok, reject):
         "",
         "1. 남은 초안 만들기 — `python3 ops/ftn/draft.py --provider groq` (무료 한도만큼 이어서, 이미 있는 번호는 건너뜀).",
         "2. 클로드 근거·수치 대조 → `python3 ops/ftn/check.py` 재검사.",
-        "3. 태화님 10% 눈검수 → 승인 번호를 `mlc/qa/review-approved.json` 에 적고 `python3 ops/ftn/split.py --promote --approved …`.",
-        "4. 눈검수 지적을 반영한 뒤 `FTN-3` LoRA 학습 입력으로 넘긴다.",
     ]
+    if fixed:
+        lines += [
+            f"3. 확정분 {fixed}건으로 학습 입력 만들기 — `python3 ops/ftn/train/prepare_sft.py --from mlc/qa --out <폴더>` → FTN-3 LoRA 학습.",
+            "4. 남은 초안을 채우면 다시 눈검수 → `split.py --promote` → 학습 입력 재생성(새 지문으로 다시 학습).",
+        ]
+    else:
+        lines += [
+            "3. 태화님 10% 눈검수 → 승인 번호를 `mlc/qa/review-approved.json` 에 적고 `python3 ops/ftn/split.py --promote --approved …`.",
+            "4. 눈검수 지적을 반영한 뒤 `FTN-3` LoRA 학습 입력으로 넘긴다.",
+        ]
     return "\n".join(lines) + "\n"
 
 
@@ -190,7 +217,27 @@ def main():
     chunks, docs = draft_mod.evidence_index()
     preview = [row_for(d, cands[d["id"]], guide, chunks, docs, "draft") for d, _ in ok]
     review = [row for row in preview if bucket(row["id"], "review", REVIEW_EVERY) == 0]
-    card = datacard(cands.values() and list(cands.values()), drafts, ok, reject)
+
+    # 승격 목록은 카드보다 먼저 정한다 — 카드가 «확정 건수»를 사실대로 적어야 하기 때문이다.
+    promo, approved = None, set()
+    if args.promote:
+        if not os.path.exists(args.approved):
+            print(f"✗ 승인 파일이 없다 — {os.path.relpath(args.approved, ROOT)}. 눈검수를 건너뛴 train 은 만들지 않는다.")
+            return 1
+        approved = set(json.load(open(args.approved, encoding="utf-8")).get("approved", []))
+        if not approved:
+            print("✗ 승인 목록이 비어 있다 — train 을 만들지 않는다.")
+            return 1
+        promo = []
+        for row in preview:
+            if row["id"] not in approved:
+                continue
+            promo.append(dict(row, status="train" if row["split"] == "train" else "valid", reviewed=True))
+        counts = {"train": sum(1 for r in promo if r["split"] == "train"),
+                  "valid": sum(1 for r in promo if r["split"] == "valid")}
+    else:
+        counts = promoted_counts()
+    card = datacard(list(cands.values()), drafts, ok, reject, promoted=counts)
 
     if args.check:
         drift = []
@@ -218,24 +265,10 @@ def main():
     print(f"미리보기: train {len([r for r in preview if r['split']=='train'])} · "
           f"valid {len([r for r in preview if r['split']=='valid'])} · 눈검수 표본 {len(review)} (모두 status=draft)")
 
-    if args.promote:
-        if not os.path.exists(args.approved):
-            print(f"✗ 승인 파일이 없다 — {os.path.relpath(args.approved, ROOT)}. 눈검수를 건너뛴 train 은 만들지 않는다.")
-            return 1
-        approved = set(json.load(open(args.approved, encoding="utf-8")).get("approved", []))
-        if not approved:
-            print("✗ 승인 목록이 비어 있다 — train 을 만들지 않는다.")
-            return 1
-        promo = []
-        for row in preview:
-            if row["id"] not in approved:
-                continue
-            row = dict(row, status="train" if row["split"] == "train" else "valid", reviewed=True)
-            promo.append(row)
+    if promo is not None:
         write_jsonl(os.path.join(OUTDIR, "train.jsonl"), [r for r in promo if r["split"] == "train"])
         write_jsonl(os.path.join(OUTDIR, "valid.jsonl"), [r for r in promo if r["split"] == "valid"])
-        print(f"확정: train {len([r for r in promo if r['split']=='train'])} · "
-              f"valid {len([r for r in promo if r['split']=='valid'])} (승인 {len(approved)}건 중)")
+        print(f"확정: train {counts['train']} · valid {counts['valid']} (승인 {len(approved)}건 중)")
     return 0
 
 
