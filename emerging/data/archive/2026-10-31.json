@@ -1,0 +1,331 @@
+{
+ "schema_version": "1.1.0",
+ "updated_at": "2026-10-31T23:40:00+09:00",
+ "edition": {
+  "no": 113,
+  "date": "2026-10-31",
+  "weekday": "토",
+  "title": "군사분야 AI 유엔 결의, 171개국 지지",
+  "reading_minutes": 3,
+  "data_status": "ok"
+ },
+ "sectors": [
+  {
+   "id": "s1",
+   "no": "1",
+   "name": "1차 산업",
+   "sub": "스마트농업 · 자원 · 식량",
+   "short": "1차"
+  },
+  {
+   "id": "s2",
+   "no": "2",
+   "name": "2차 산업",
+   "sub": "첨단제조 · 로보틱스 · 이차전지 · 반도체",
+   "short": "2차"
+  },
+  {
+   "id": "s3",
+   "no": "3",
+   "name": "3차 산업",
+   "sub": "핀테크 · 디지털헬스 · 물류 · 콘텐츠",
+   "short": "3차"
+  },
+  {
+   "id": "s4",
+   "no": "4",
+   "name": "4차 산업",
+   "sub": "AI · 양자 · 우주 · 클린테크",
+   "short": "4차"
+  }
+ ],
+ "categories": [
+  {
+   "id": "smartfarm",
+   "sector": "s1",
+   "name": "스마트팜"
+  },
+  {
+   "id": "agri-robot",
+   "sector": "s1",
+   "name": "농업 로봇"
+  },
+  {
+   "id": "resource",
+   "sector": "s1",
+   "name": "자원·식량"
+  },
+  {
+   "id": "robotics",
+   "sector": "s2",
+   "name": "로보틱스"
+  },
+  {
+   "id": "battery",
+   "sector": "s2",
+   "name": "이차전지"
+  },
+  {
+   "id": "semicon",
+   "sector": "s2",
+   "name": "반도체·패키징"
+  },
+  {
+   "id": "material",
+   "sector": "s2",
+   "name": "첨단소재"
+  },
+  {
+   "id": "bio-mfg",
+   "sector": "s2",
+   "name": "바이오 제조"
+  },
+  {
+   "id": "fintech",
+   "sector": "s3",
+   "name": "핀테크"
+  },
+  {
+   "id": "health",
+   "sector": "s3",
+   "name": "디지털헬스"
+  },
+  {
+   "id": "logistics",
+   "sector": "s3",
+   "name": "물류·모빌리티"
+  },
+  {
+   "id": "content",
+   "sector": "s3",
+   "name": "콘텐츠"
+  },
+  {
+   "id": "edu",
+   "sector": "s3",
+   "name": "교육·재교육"
+  },
+  {
+   "id": "ai",
+   "sector": "s4",
+   "name": "AI"
+  },
+  {
+   "id": "quantum",
+   "sector": "s4",
+   "name": "양자"
+  },
+  {
+   "id": "space",
+   "sector": "s4",
+   "name": "우주"
+  },
+  {
+   "id": "climate",
+   "sector": "s4",
+   "name": "클린테크"
+  },
+  {
+   "id": "energy",
+   "sector": "s4",
+   "name": "에너지"
+  },
+  {
+   "id": "security",
+   "sector": "s4",
+   "name": "보안"
+  },
+  {
+   "id": "telecom",
+   "sector": "s4",
+   "name": "통신·네트워크"
+  }
+ ],
+ "items": [
+  {
+   "id": "ei-20261031-1",
+   "date": "2026-10-31",
+   "order": 1,
+   "lead": true,
+   "sector": "s4",
+   "cat": "ai",
+   "title": "군사분야 AI 유엔 결의, 171개국 지지로 3년 연속",
+   "subtitle": "2027·2028 제네바 구조적 대화, 용어집·시나리오 훈련 권장",
+   "kicker": "외교부 · 2026.10.31",
+   "summary": "우리나라와 네덜란드가 공동 상정한 군사분야 AI 결의가 유엔총회 1위원회에서 171개국 지지로 채택됐다. 2024년 이후 3년 연속 채택이고, 2027·2028년 제네바에서 구조적 대화를 연다.",
+   "key_numbers": [
+    {
+     "label": "지지국",
+     "value": "171개국",
+     "note": "제81차 유엔총회 1위원회"
+    },
+    {
+     "label": "채택",
+     "value": "3년 연속",
+     "note": "2024년 이후"
+    },
+    {
+     "label": "구조적 대화",
+     "value": "2회",
+     "note": "2027·2028 제네바"
+    }
+   ],
+   "market": null,
+   "players": {
+    "domestic": [],
+    "global": []
+   },
+   "jobs": {
+    "legacy": [
+     "j-ai-gov"
+    ],
+    "new": [
+     "j-ai-assurance"
+    ]
+   },
+   "source_id": "src_mofa_unai2026",
+   "question": "군사·공공 분야 AI를 검증하는 직무는 무엇을 배워야 할까."
+  }
+ ],
+ "jobs": [
+  {
+   "id": "j-ai-gov",
+   "name": "AI 거버넌스·안전 평가자",
+   "en": "AI Governance & Safety Evaluator",
+   "sector": "s4",
+   "role": "AI 모델의 위험(편향, 오정보, 개인정보 침해, 자율행동)을 시험하는 평가 절차를 설계하고 실행한다. 배포 전 위험 등급을 매기고, 사고가 났을 때 원인과 재발 방지책을 정리한다.",
+   "ksa": {
+    "k": [
+     "AI 위험 분류·평가 기준",
+     "개인정보·저작권 규범",
+     "모델 평가 방법론"
+    ],
+    "s": [
+     "레드팀 시나리오 설계",
+     "평가 결과 문서화",
+     "정책·법무·개발 부서 조율"
+    ],
+    "a": [
+     "편향을 발견했을 때 불편을 감수하는 용기",
+     "기술과 규범을 함께 읽는 균형"
+    ]
+   },
+   "study": [
+    "컴퓨터공학",
+    "법학",
+    "정책학",
+    "인지과학"
+   ],
+   "certs": [
+    "국가자격 없음",
+    "개인정보관리사(CPPG) 등 민간",
+    "ISO/IEC 42001 관련 교육"
+   ],
+   "insight": "AI를 잘 만드는 사람보다 ‘어디서 다치는지’를 먼저 말하는 사람의 수요가 빠르게 늘고 있다. 규제가 아니라 신뢰가 제품의 일부가 된 결과다.",
+   "companies": {
+    "domestic": [
+     "네이버",
+     "카카오",
+     "LG AI연구원",
+     "한국지능정보사회진흥원(NIA)",
+     "개인정보보호위원회 지원기관"
+    ],
+    "global": [
+     "OpenAI",
+     "Anthropic",
+     "Google DeepMind",
+     "Microsoft",
+     "OECD AI Policy Observatory"
+    ]
+   },
+   "kind": "new",
+   "next_roles": [
+    {
+     "n": "AI 사고 대응 조사관",
+     "w": "모델 사고의 원인과 재발 방지를 문서화"
+    }
+   ]
+  },
+  {
+   "id": "j-ai-assurance",
+   "kind": "new",
+   "sector": "s4",
+   "name": "AI 안전·책임 검증 담당",
+   "en": "AI Assurance Specialist",
+   "role": "AI가 스스로 판단해 실행하는 제품·서비스에서 사고 위험을 미리 정의하고, 시험·기록·보고 체계를 만든다. 사고가 났을 때 누구의 책임인지 설명할 수 있게 로그와 절차를 남긴다.",
+   "ksa": {
+    "k": [
+     "AI 위험 분류와 평가 방법",
+     "책임·보험 관련 법제",
+     "기록·감사 요건"
+    ],
+    "s": [
+     "위험 시나리오 작성과 시험 설계",
+     "사고 대응 절차 마련",
+     "이해관계자 보고"
+    ],
+    "a": [
+     "편익보다 위험을 먼저 확인하는 태도",
+     "기술자와 법률가 사이를 잇는 문장력"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "네이버",
+     "LG AI연구원",
+     "한국정보통신기술협회(TTA)"
+    ],
+    "global": [
+     "IBM",
+     "Deloitte"
+    ]
+   },
+   "study": [
+    "법학",
+    "컴퓨터공학",
+    "산업공학"
+   ],
+   "certs": [
+    "정보처리기사",
+    "국가자격 없음(AI 거버넌스 경력이 대체)"
+   ],
+   "insight": "AI가 알아서 움직이면 사후 심사만으로는 못 막는다. 사고 전에 기준을 세우는 사람이 제도 안에서 필요해졌다.",
+   "next_roles": [
+    {
+     "n": "AI 책임보험 언더라이터",
+     "w": "AI 사고 위험을 등급화해 보험 인수 조건을 정하는 일"
+    },
+    {
+     "n": "AI 개발자 면허 심사 담당",
+     "w": "연구개발자 등급별 면허를 심사하고 범위 위반을 점검하는 일"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "src_mofa_unai2026",
+   "name": "외교부",
+   "title": "우리나라 주도 '군사분야 AI' 유엔 결의 3년 연속 채택",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156787393",
+   "license": {
+    "type": "KOGL-1",
+    "name": "공공누리 제1유형(출처표시)",
+    "verified": true,
+    "verified_at": "2026-11-29",
+    "evidence": "정책브리핑 상세 페이지의 「공공누리 제1유형(출처표시)의 조건」 표기와 보도자료 전재 고지를 직접 확인(2026-11-29)"
+   },
+   "published": "2026-10-31",
+   "track": "A",
+   "usage": "지지국 수·채택 횟수·회의 일정만 사실로 서술."
+  }
+ ],
+ "copyright_policy": {
+  "summary": "공공누리·퍼블릭 도메인·CC BY 등 재가공이 허락된 공식 자료만 인용하고, 그 밖은 사실·수치만 새로 써서 원문 링크를 답니다.",
+  "track_a_note": "재가공 허용(A): 공공누리·퍼블릭 도메인·CC BY 4.0 자료(IEA·BLS·KISTEP·부처 보도자료)의 수치를 표·도표로 다시 그렸습니다.",
+  "track_b_note": "사실·수치만 인용(B): OECD·WEF·IAEA는 원문 문장을 옮기지 않고 수치와 사실만 새로 써서 원문 링크를 답니다. 확인되지 않은 추정 시장규모는 싣지 않았습니다.",
+  "quote_limit_words": 15,
+  "contact": "자료 오류는 저장소 이슈로 알려 주세요."
+ },
+ "disclaimer": "투자·법률 조언이 아닙니다. 상담 준비를 돕는 산업 요약이며, 정확한 내용은 원문이 기준입니다."
+}
