@@ -1,5 +1,11 @@
 /* assistant/search.js — 자료실 통합 검색 엔진 (키 없이도 도는 쪽)
  *
+ * AUP-9 이어지는 질문·2단계 재정렬 (2026-11-29)
+ *   ① 앞 턴 맥락 — search(q, { ctx: [앞 질문…] }). 이어지는 질문(«그럼 하루 8시간이면요?»)이면
+ *      앞 턴의 주제어와 섹터를 조금 실어 «같은 자리»를 이어 본다(followCtx). 규칙만 쓴다.
+ *   ② 2단계 재정렬 — 1단계 상위 30건을 «질문의 성격»으로 다시 줄 세운다(roleFactor).
+ *      번역기·기업 명함첩·면접 질문 덱은 그 성격의 질문일 때만 앞에 선다(지우지 않고 순서만 바꾼다).
+ *
  * 자료실 색인(assistant/data/index.json + index-dirs.json)을 읽어, 불완전한 입력에서도
  * 상관성 높은 순으로 자료를 늘어놓는다. AI(키 등록) 없이도 이 엔진만으로 쓸 수 있다.
  *
@@ -78,6 +84,9 @@
 
   /* 조사·어미 — 낱말 끝에서 떼어 낸다. 남는 말이 2글자 이상일 때만 뗀다. */
   var TAIL = ['에서는', '에게서', '이라고', '이라고는', '으로서', '으로써', '이랑은', '한테서',
+    /* 이어지는 질문의 꼬리 — «하한액은요?» «건강보험은요?» 에서 낱말만 남긴다 */
+    '에서는요', '에선요', '에게는요', '한테는요', '이라면요', '라면요', '면요', '으론요', '엔요',
+    '은요', '는요', '이요', '도요', '만요', '네요', '군요', '다면요',
     '에서', '에게', '한테', '으로', '라고', '라는', '이라', '이며', '이고', '이랑', '부터', '까지',
     '보다', '처럼', '만큼', '조차', '마저', '밖에', '하고', '이나', '라도', '라서',
     '은', '는', '이', '가', '을', '를', '의', '에', '와', '과', '도', '만', '로', '랑', '나', '든',
@@ -562,15 +571,16 @@
       if (!got && c.ni && c.ni.indexOf(t) >= 0) { got = 4; wy = WHY.industry; m = t; }
       if (got) { s += got * (w ? w[i] : 1); hit++; if (!why) { why = wy; mw = m; } }
     }
+    var exact = false;
     if (phrase && phrase.length >= 3) {
-      if (c.nt === phrase) s += 14;
+      if (c.nt === phrase) { s += 14; exact = true; }
       else if (c.nt.indexOf(phrase) >= 0) s += 6;
     }
     if (!hit) return { s: 0, why: '', mw: '' };
     var cov = hit / Math.max(1, toks.length);
     s *= 0.55 + 0.45 * cov;
     if (c.emp) s += Math.log10(1 + c.emp) * 0.35;   // 이름값이 비기면 큰 기관이 위로(아주 살짝)
-    return { s: s, why: why, mw: mw };
+    return { s: s, why: why, mw: mw, exact: exact };
   }
 
   var SITU = /(내담자|내담|고객|학생|분이|분은|사람이|친구가|동생이|엄마|아빠|와이프|남편|저는|제가|저희|상담|사례|상황|고민|힘들|막막|모르겠|어떡|어떻게 해|뭐부터)/;
@@ -702,6 +712,77 @@
     });
     out.sort(function (x, y) { return y.score - x.score; });
     return out.slice(0, opt.limit || 3);
+  }
+
+  /* ---------- 이어지는 질문의 맥락 (AUP-8, 2026-11-29) ----------
+     «최저임금 시급이 얼마예요?» 다음의 «그럼 하루 8시간이면요?»는 그 문장만으로는
+     무엇을 묻는지 모른다. 앞 턴의 ① 섹터(그 주제가 있던 자리)와 ② 주제어를 조금만 실어
+     검색이 «같은 자리»를 이어 보게 한다. 규칙만 쓴다(모델·네트워크 없음).
+
+     지키는 선
+       · 이어지는 질문일 때만 — 문장이 짧고(26자 이내) 앞을 가리키는 말(그럼·이거·그 중에)이나
+         꼬리(«~은요?»)가 있을 때. 제 주제가 뚜렷한 긴 문장은 건드리지 않는다(주제 전환 보호).
+       · 앞 턴 말은 «보탬»일 뿐이다 — 사용자가 이번에 쓴 말보다 낮은 무게(×0.62)로 더한다.
+       · 앞 턴 섹터는 순위만 살짝 민다(최대 ×1.2) — 다른 섹터를 밀어내지 않는다. */
+  var CTX_LEAD = /^(그럼|그러면|그렇다면|그럼요|그러니까|그런데|근데|그리고|그래서|그건|그거|그게|그걸|그거는|그건요|이건|이거|이게|이걸|저건|저거|거기|거기서|그때|그\s*경우|그\s*다음|그\s*중에?|그\s*중에서|또|아\s*그럼|아니면)(\s|,|$)/;
+  var CTX_POINT = /(그거|그건|그게|이거|이건|이게|거기|그\s*경우|그\s*제도|그\s*검사|위에서|아까|그\s*중에)/;
+  var CTX_TAIL = /(은요|는요|이면요|면요|라면요|엔요|에선요|에서는요|도요|달라져요|달라지나요|달라지죠|바뀌나요|바뀌어요|어떻게\s*돼요|어떻게\s*되나요|되나요|돼요|가능해요|가능한가요)\s*[?？.!]*$/;
+
+  function followCtx(q, ctx) {
+    if (!ctx || !ctx.length) return null;
+    var list = [];
+    for (var i = 0; i < ctx.length; i++) { var p = String(ctx[i] == null ? '' : ctx[i]).trim(); if (p) list.push(p); }
+    list = list.slice(-2);
+    if (!list.length) return null;
+    var raw = String(q == null ? '' : q).trim();
+    var nq = norm(raw), flat = nq.replace(/ /g, '');
+    var follow = CTX_LEAD.test(raw) || (flat.length <= 26 && (CTX_POINT.test(raw) || CTX_TAIL.test(raw)));
+    if (!follow) return null;
+    var last = list[list.length - 1], words = [], seen = {};
+    tokens(last).forEach(function (t) {
+      if (t.length < 2 || t.length > 12 || seen[t] || nq.indexOf(t) >= 0 || STOP[t]) return;
+      seen[t] = 1; words.push(t);
+    });
+    var secs = {};
+    route(last, { limit: 3 }).forEach(function (r, k) {
+      secs[r.id] = Math.max(secs[r.id] || 1, 1.2 - k * 0.04);
+    });
+    if (!words.length && !Object.keys(secs).length) return null;
+    return { words: words.slice(-3), sectors: secs, from: last };
+  }
+
+  /* ---------- AUP-9 2단계 재정렬 — «자료의 성격»을 보고 순위를 고친다 (2026-11-29)
+     1단계는 낱말이 겹친 만큼 점수를 준다. 그 점수만으로는 성격이 다른 자료가 1순위에 서는 일이 있다.
+       · 번역기(5,020개 낱말) — 문장형 질문에도 그 낱말 하나가 제목과 같아 1위가 된다
+       · 기업 명함첩(9,137곳) — «서울»·«하루» 같은 흔한 말이 이름 앞머리에 걸려 1위가 된다
+       · 면접 질문 덱 — «질문»이라는 말만으로 면접 질문 한 줄이 1위가 된다
+     그래서 1단계 상위 후보(30건)만 다시 줄 세운다. 2단계는 «무엇을 묻는 질문인가»를 보고
+     그 성격의 자료가 아니면 내린다(지우지 않는다 — 자리는 남기고 순서만 바꾼다).
+     새 낱말·자료를 더하지 않으므로 없는 근거를 만들지 않는다. */
+  var ROLE = { tr: 0.8, co: 0.7, iv: 0.85 };
+  function intentOf(q) {
+    var f = compact(q), len = f.length;
+    return {
+      len: len,
+      term: /(무슨 ?뜻|뜻이|뜻은|뜻인가|라는 ?말|이라고|용어|약자|줄임말|뭐라고 ?부|어떤 ?산업|무슨 ?산업|업종)/.test(f),
+      dir: /(기업|회사|공기업|대기업|중견|본사|사업장|매출|직원 ?수|연봉|채용|구인|공고|명함)/.test(f),
+      iv: /(면접|자소서|자기 ?소개|지원 ?동기|질문|답변|꼬리 ?질문)/.test(f)
+    };
+  }
+  function headerRole(list, intent) {
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i].d, f = roleFactor(it, intent);
+      if (f !== 1) list[i].s *= f;
+    }
+  }
+  /* 후보 하나의 «성격 보정» — 1이면 그대로, 1보다 작으면 내린다. */
+  function roleFactor(it, intent) {
+    var sid = it.sector || '', id = String(it.id || '');
+    if (id.indexOf('sector:') === 0) return 1;                  // 섹터의 «문»은 늘 그대로
+    if (sid === 'translator' && !intent.term && intent.len > 14) return ROLE.tr;
+    if (sid === 'company' && it.exact !== true && !intent.dir) return ROLE.co;
+    if (sid === 'interview' && !intent.iv) return ROLE.iv;
+    return 1;
   }
 
   var CURQ = '';      // 지금 검색어 — 결과 주소에 실어 보낼 때 쓴다(toResult)
@@ -910,6 +991,13 @@
     var a = analyze(q);
     var all = a.all;
     var phrase = compact(q);
+    /* 이어지는 질문이면 앞 턴의 주제어를 조금 보탠다 — 빈 검색(«하한액은요?»)도 여기서 살아난다. */
+    var fc = followCtx(q, opt.ctx);
+    if (fc && fc.words.length) {
+      var has = {};
+      for (var ai = 0; ai < all.length; ai++) has[all[ai]] = 1;
+      fc.words.forEach(function (w0) { if (!has[w0]) { all.push(w0); has[w0] = 1; } });
+    }
     if (!all.length) { gapWatch(q, []); return []; }
     var boost = {}, nq = norm(q);
     SYN.forEach(function (g) {
@@ -936,11 +1024,17 @@
         boost[k] = Math.max(boost[k] || 1, 1.22);
       });
     }
+    /* 앞 턴이 있던 자리(섹터)를 살짝 민다 — «같은 주제의 다음 질문»이 다른 곳으로 새지 않게. */
+    if (fc) {
+      Object.keys(fc.sectors).forEach(function (k) {
+        boost[k] = Math.max(boost[k] || 1, fc.sectors[k]);
+      });
+    }
     var w = weightsOf(all);
     /* 뜻으로 미는 힘 — 질문 벡터가 지금 질문의 것이고 정적 벡터가 준비됐을 때만 산다. */
     var semLive = !!(SEM.v && SEM.secs && SEM.q === phrase);
     /* 펼쳐서 더한 말은 살짝 낮춘다 — 사용자가 적은 말과 같은 무게는 아니다. */
-    var addedFrom = all.length - a.added.length;
+    var addedFrom = all.length - a.added.length - (fc ? fc.words.length : 0);
     for (var wi = addedFrom; wi < all.length; wi++) w[wi] *= 0.62;
     var out = [], i;
 
@@ -983,6 +1077,14 @@
       out.push({ d: c, s: r2.s, why: r2.why, mw: r2.mw });
     }
     out.sort(function (x, y) { return y.s - x.s || x.d.title.length - y.d.title.length; });
+    /* 2단계 — 상위 30건만 «질문의 성격»에 맞춰 다시 줄 세운다. */
+    var intent = intentOf(q);
+    if (out.length > 1) {
+      var head = out.slice(0, 30);
+      headerRole(head, intent);
+      head.sort(function (x, y) { return y.s - x.s || x.d.title.length - y.d.title.length; });
+      out = head.concat(out.slice(30));
+    }
 
     var limit = opt.limit || 14, seen = {}, res = [], rest = [];
     /* 한 섹터가 목록을 다 차지하지 않게 — 「국취」에 실무 가이드 장만 일곱 줄 깔리면 다른 곳을 못 본다. */
@@ -1073,6 +1175,7 @@
     count: function () { return D.length + DIRROWS.length + COMP.rows.length; },
     sectors: function () { return (S.index && S.index.sectors) || []; },
     tokenize: tokens,
+    _role: function (o) { if (o) for (var k in o) if (k in ROLE) ROLE[k] = o[k]; return { tr: ROLE.tr, co: ROLE.co, iv: ROLE.iv }; },
     analyze: analyze,
     route: route,
     /* 선참조 지도 — 비서가 AI 지침에 넘기거나, 화면에 후보 섹터를 바로 보일 때 쓴다. */

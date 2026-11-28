@@ -1991,10 +1991,14 @@
 
   /* 비서에게 건네는 근거 — 근거 조각(법정 수치·법령 풀이·조문, 최대 2)을 앞에, 검색 결과를 뒤에 붙여 5개.
      조각 고르는 규칙은 assistant/chunks.js 하나 — AUP-2 성적표 러너도 같은 파일을 쓴다. */
-  function evidence(q) {
+  function evidence(q, prev) {
     var hits = [];
     if (window.JCAssistSearch && window.JCAssistSearch.ready()) {
-      hits = window.JCAssistSearch.search(q, { limit: 5 }).map(function (x) {
+      /* AUP-8 — 이어지는 질문이면 앞 턴(prev)을 함께 넘긴다. search.js 가 앞 턴의 주제어·섹터를 조금 실어
+         «같은 자리»를 이어 본다(규칙만 씀). 앞 턴이 없으면 지금까지와 똑같이 돈다. */
+      var opt = { limit: 5 };
+      if (prev && prev.length) opt.ctx = prev;
+      hits = window.JCAssistSearch.search(q, opt).map(function (x) {
         return { title: x.title, sector: x.sectorTitle || x.sector, url: x.url, snippet: x.snippet || '' };
       });
     }
@@ -2061,7 +2065,7 @@
   function runAsk(turn, q) {
     var prev = prevOf(turn), sq = searchQ(q, prev);
     turn.followup = prev.length > 0;
-    var body = { question: q, evidence: evidence(sq), provider: st.provider, stream: true };
+    var body = { question: q, evidence: evidence(sq, prev), provider: st.provider, stream: true };
     if (prev.length) body.prev = prev;
     if (st.mode) body.mode = st.mode;
     if (st.webOn) body.websearch = true;
