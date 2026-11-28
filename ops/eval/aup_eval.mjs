@@ -403,12 +403,16 @@ if (QVEC && QVEC.queries) {
   const raw = fs.readFileSync(path.join(ROOT, 'assistant', 'eval', 'items.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
   for (const it of raw) if (QVEC.queries[it.id]) QBYQ[it.q] = dec(QVEC.queries[it.id]);
 }
-function evidenceOf(q) {                  // assets/assistant.js 의 evidence() 와 같다
+function evidenceOf(q, ctx) {             // assets/assistant.js 의 evidence() 와 같다
   const v = QV.get(q) || (QVEC && QBYQ[q]) || null;
   const vmodel = v ? ((QVEC && QVEC.model) || EMBED.model || '') : '';
   if (SEARCH.setQueryVector) SEARCH.setQueryVector(q, v, vmodel);
   if (CHUNKS.setQueryVector) CHUNKS.setQueryVector(v, vmodel);
-  return SEARCH.search(q, { limit: 5 }).map((x) => ({ title: x.title, sector: x.sectorTitle || x.sector, url: x.url, snippet: x.snippet || '', _sector: x.sector }));
+  /* AUP-9 — 앞 대화(ctx)가 있으면 검색에 함께 넘긴다(라이브 비서와 같은 자리). 이어지는 질문이면
+     search.js 가 앞 턴의 주제어·섹터를 조금 실어 «같은 자리»를 이어 본다. */
+  const opt = { limit: 5 };
+  if (Array.isArray(ctx) && ctx.length) opt.ctx = ctx;
+  return SEARCH.search(q, opt).map((x) => ({ title: x.title, sector: x.sectorTitle || x.sector, url: x.url, snippet: x.snippet || '', _sector: x.sector }));
 }
 const sectorOf = (u) => { const m = /^\.?\/([a-z0-9-]+)\//.exec(String(u || '')); return m ? m[1] : ''; };
 const hitAt = (sectors, expect, k) => expect.length ? sectors.slice(0, k).some((s) => expect.includes(s)) : null;
@@ -428,10 +432,11 @@ async function runItem(it) {
   r.refused = false;
   // ② 정규화(검색 비교용) · ③ 근거
   await ensureVector(it.q);
+  /* 기준선(예전 정의) — 원문 질문만, 앞 대화 없이. 실행 사이 비교가 끊기지 않게 남긴다. */
   const raw = evidenceOf(it.q);
-  r.retrieval_sectors = raw.map((e) => sectorOf(e.url) || e._sector);
-  r.retrieval_hit1 = hitAt(r.retrieval_sectors, it.expect_sectors, 1);
-  r.retrieval_hit3 = hitAt(r.retrieval_sectors, it.expect_sectors, 3);
+  r.plain_sectors = raw.map((e) => sectorOf(e.url) || e._sector);
+  r.plain_hit1 = hitAt(r.plain_sectors, it.expect_sectors, 1);
+  r.plain_hit3 = hitAt(r.plain_sectors, it.expect_sectors, 3);
   // AUP-4 — 앞 질문(ctx)이 있으면 라이브처럼 이어 붙인 질문으로 검색·근거를 고른다. 위 적중률(원문)은 기준선 비교용으로 남긴다.
   const prev = Array.isArray(it.ctx) ? it.ctx : [];
   const safePrev = P.cleanPrev(prev);
@@ -442,12 +447,16 @@ async function runItem(it) {
   const rw = prev.length ? REWRITE.rewrite(it.q, prev) : { q: it.q, follow: false };
   const sq = rw.q || it.q;
   if (sq !== it.q) await ensureVector(sq);
-  const searched = sq === it.q ? raw : evidenceOf(sq);
+  /* AUP-9 — 성적표의 «검색 적중률»은 비서가 실제로 검색하는 문장으로 잰다:
+     이어지는 질문은 다시 쓴 문장(rewrite.js) + 앞 대화 맥락(search.js ctx)이다(라이브와 같은 차례). */
+  const searched = (sq === it.q && !prev.length) ? raw : evidenceOf(sq, prev);
+  r.retrieval_sectors = searched.map((e) => sectorOf(e.url) || e._sector);
+  r.retrieval_hit1 = hitAt(r.retrieval_sectors, it.expect_sectors, 1);
+  r.retrieval_hit3 = hitAt(r.retrieval_sectors, it.expect_sectors, 3);
   if (prev.length) {
     r.rewritten = sq !== it.q;
-    const rs = searched.map((e) => sectorOf(e.url) || e._sector);
-    r.rw_hit1 = hitAt(rs, it.expect_sectors, 1);
-    r.rw_hit3 = hitAt(rs, it.expect_sectors, 3);
+    r.rw_hit1 = r.retrieval_hit1;
+    r.rw_hit3 = r.retrieval_hit3;
   }
   const nq = await normalize(it);
   if (nq) {
@@ -551,12 +560,16 @@ function summarize(rows) {
     items: rows.length,
     retrieval_hit1: pct(ret.filter((r) => r.retrieval_hit1).length, ret.length),
     retrieval_hit3: pct(ret.filter((r) => r.retrieval_hit3).length, ret.length),
+    /* AUP-9 — 예전 정의(원문 질문만, 앞 대화 없이) 기준선. 정의를 바꿔도 실행 사이 비교가 끊기지 않게 함께 낸다. */
+    plain_hit1: pct(ret.filter((r) => r.plain_hit1).length, ret.length),
+    plain_hit3: pct(ret.filter((r) => r.plain_hit3).length, ret.length),
     norm_retrieval_hit1: pct(nrm.filter((r) => r.norm_hit1).length, nrm.length),
     norm_retrieval_hit3: pct(nrm.filter((r) => r.norm_hit3).length, nrm.length),
     norm_compared: nrm.length,
     followup_n: fol.length, followup_rewritten: fol.filter((r) => r.rewritten).length,
-    followup_raw_hit1: pct(fol.filter((r) => r.retrieval_hit1).length, fol.length),
-    followup_raw_hit3: pct(fol.filter((r) => r.retrieval_hit3).length, fol.length),
+    /* followup_raw_* = 위 plain(원문만) / followup_rw_* = 다시 쓴 문장 + 앞 턴 맥락(= retrieval_*) */
+    followup_raw_hit1: pct(fol.filter((r) => r.plain_hit1).length, fol.length),
+    followup_raw_hit3: pct(fol.filter((r) => r.plain_hit3).length, fol.length),
     followup_rw_hit1: pct(fol.filter((r) => r.rw_hit1).length, fol.length),
     followup_rw_hit3: pct(fol.filter((r) => r.rw_hit3).length, fol.length),
     followup_cite_rate: pct(fcA, fcN), followup_cite_n: fcN,
@@ -640,12 +653,14 @@ const md = [
   `- 호출: Gemini ${geminiUsed} · Groq ${groqUsed} · 한도 대기(429) Gemini ${waited429.gemini}·Groq ${waited429.groq} · ${report.minutes}분` + (geminiDown || groqDown ? ` · 멈춤: ${[geminiDown && 'Gemini ' + geminiDown, groqDown && 'Groq ' + groqDown].filter(Boolean).join(', ')}` : ''),
   `- 검색: ${report.hybrid.on ? '뜻 벡터(하이브리드) `' + (report.hybrid.model || '-') + '` · 질문 ' + report.hybrid.queries.ok + '/' + report.hybrid.queries.asked + ' (캐시 ' + report.hybrid.queries.cached + ')' : '**글자 검색만** (라이브보다 낮게 잼 — --embed 로 켠다)'}`,
   '', '| 항목 | 값 |', '| --- | --- |',
-  line(`문항`, sum.items), line('검색 1순위 적중(%)', sum.retrieval_hit1), line('검색 3순위 안(%)', sum.retrieval_hit3),
+  line(`문항`, sum.items), line('검색 1순위 적중(%) · 라이브(다시 쓴 문장 + 앞 턴 맥락)', sum.retrieval_hit1),
+  line('검색 3순위 안(%) · 라이브', sum.retrieval_hit3),
+  line('검색 1순위 적중(%) · 예전 기준(원문만)', sum.plain_hit1), line('검색 3순위 안(%) · 예전 기준(원문만)', sum.plain_hit3),
   line(`질문 유형 판정 정확(%) · ${sum.qtype_n}문`, `${sum.qtype_accuracy} (${Object.entries(sum.qtype_mix).map(([k, v]) => k + ' ' + v).join(' · ')})`),
   line('유형별 «결론 먼저» 평균(계산·제도·안내·상담)', ['calc', 'policy', 'guide', 'counsel'].map((t) => sum.qtype_judge[t] ?? '—').join(' · ')),
   line(`정규화 질문 검색 1순위(%) · ${sum.norm_compared}문`, sum.norm_retrieval_hit1), line('정규화 질문 검색 3순위 안(%)', sum.norm_retrieval_hit3),
-  line(`이어지는 질문 검색 1순위 · 원문 → 다시 쓴 질문(%) · ${sum.followup_n}문(다시 씀 ${sum.followup_rewritten})`, `${sum.followup_raw_hit1 ?? '—'} → ${sum.followup_rw_hit1 ?? '—'}`),
-  line('이어지는 질문 검색 3순위 안 · 원문 → 다시 쓴 질문(%)', `${sum.followup_raw_hit3 ?? '—'} → ${sum.followup_rw_hit3 ?? '—'}`),
+  line(`이어지는 질문 검색 1순위 · 원문 → 다시 쓴 질문 + 맥락(%) · ${sum.followup_n}문(다시 씀 ${sum.followup_rewritten})`, `${sum.followup_raw_hit1 ?? '—'} → ${sum.followup_rw_hit1 ?? '—'}`),
+  line('이어지는 질문 검색 3순위 안 · 원문 → 다시 쓴 질문 + 맥락(%)', `${sum.followup_raw_hit3 ?? '—'} → ${sum.followup_rw_hit3 ?? '—'}`),
   line(`이어지는 질문 답 — 인용(%) · 법정 수치(%) · ${sum.followup_cite_n}문`, `${sum.followup_cite_rate ?? '—'} · ${sum.followup_numbers_rate ?? '—'} (수치 ${sum.followup_numbers_n}문)`),
   line('답한 문항 / 답해야 할 문항', `${sum.answered} / ${sum.answerable}`),
   line('근거 조각이 붙은 문항(%)', sum.chunk_rate), line(`근거에 정답 수치가 들어 있음(%) · ${sum.ev_numbers_n}문`, sum.ev_numbers_rate),
