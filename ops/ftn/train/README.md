@@ -16,20 +16,23 @@
 | `build_notebook.py` | 노트북 생성기 — ipynb JSON 을 손으로 고치지 않는다(고칠 때 여기를 고치고 다시 돌린다) |
 | `test_train_scripts.py` | 자기시험 18건 — GPU·네트워크 없이 0.2초 |
 
-## 1. 지금 상태 (2026-11-29)
+## 1. 지금 상태 (2026-11-29 02:35)
 
-- 학습 입력 **확정 0건** — 정상입니다. FTN-1 초안 469건은 전부 `status: draft` 이고,
-  태화님 10% 눈검수 → `split.py --promote` 를 거쳐야 `train`/`valid` 가 됩니다.
-  `prepare_sft.py` 는 그 전에는 **한 건도 내보내지 않습니다**(`--allow-draft` 로 연습만).
-- 미리보기(`mlc/qa/preview/`)로 조립을 확인한 결과: **462건 전부 조립 성공** · 빠진 0건
-  (train 412 · valid 50, 거절 120건 포함).
-- 토큰 길이(실측, Qwen3 토크나이저): 중앙 **1,372** · p90 1,793 · p99 2,261 · 최대 **2,342**.
-  → `max_seq_len = 2,560` 이면 462건이 전부 들어갑니다(2,048 이면 25건, 1,536 이면 125건이 빠짐).
+- 학습 입력 **확정 train 438 · valid 52 (490건)** — 태화님 10% 눈검수 표본(50건) 승인(02:25 KST 「승인할게 학습 시작해」)
+  뒤 `split.py --promote --approved mlc/qa/review-approved.json` 로 확정했습니다. 승인 근거·표본 ID·건수는 그 파일에 남아 있습니다.
+- 초안 495건 가운데 AUP-5 검사기 통과 490건이 전부 확정됐고, 고침 필요 5건(`FTN1-CS-0055·0057·0122·0386·0387`)은 빠져 있습니다.
+  `mlc/qa/train.jsonl`·`valid.jsonl` 이 확정 산출물이고, `mlc/qa/preview/` 는 초안 미리보기(모두 `status: draft`)로 그대로 남습니다.
+- SFT 조립 **490건 전부 성공 · 빠진 0건**(지문 `cc03b93e908ebbd3`) — 산출물 `train.jsonl`·`valid.jsonl`·`manifest.json`.
+  지침·근거·질문 글자 상한(4,200자)에 걸린 건 0, 시험 문항 겹침 0, 개인정보 모양 0, 거절 비중 24.5%.
+- 토큰 길이(실측, Qwen3 토크나이저, 앞선 462건 기준): 중앙 **1,372** · p90 1,793 · p99 2,261 · 최대 **2,342**.
+  → `max_seq_len = 2,560` 이면 전부 들어갑니다(2,048 이면 25건, 1,536 이면 125건이 빠짐).
+- SFT 산출물은 **저장소에 커밋하지 않습니다**(공개 저장소). `prepare_sft.py` 로 언제든 같은 지문으로 다시 만들 수 있고,
+  Kaggle 비공개 Dataset 에만 올립니다.
 
 ## 2. 쓰는 법
 
 ```
-# ① 학습 입력 만들기 (눈검수·승격이 끝난 뒤)
+# ① 학습 입력 만들기 (눈검수·승격이 끝난 뒤 — 지금은 끝난 상태)
 python3 ops/ftn/train/prepare_sft.py --dry-run                 # 지금 몇 건인지·왜 빠지는지
 python3 ops/ftn/train/prepare_sft.py --from mlc/qa --out ops/ftn/train/data
 
@@ -81,7 +84,7 @@ user   = ("근거:\n" + evidence + "\n\n" if evidence else "") + "질문: " + qu
 | 4비트 NF4 + double quant | 켬 | 4B≈2.5GB · 8B≈5GB — T4 16GB 에 학습 여유가 남는다 |
 | `max_seq_len` | 2,560 | 위 실측(최대 2,342) |
 | LoRA | r=16 · α=32 · dropout 0.05 | 4B QLoRA 표준값. 8B 는 r=8~16 |
-| 배치 | 1 × 누적 16 (=16) | T4 메모리. 실효 배치 16 이면 462건 × 3에폭 ≈ 87스텝 |
+| 배치 | 1 × 누적 16 (=16) | T4 메모리. 실효 배치 16 이면 490건 × 3에폭 ≈ 92스텝 |
 | lr·스케줄 | 2e-4 · cosine · warmup 3% | QLoRA 관례값. 발산하면 절반으로 |
 | 답 토큰에만 손실 | 기본 켬 | 지침·근거를 외우지 않고 답하는 법을 배우게(trl 판이 없으면 전체 손실 + 기록) |
 | 시간 상한 | 150분 | Kaggle 주 30시간 중 6시간 비축 규칙 — 넘으면 스스로 멈춘다 |
@@ -90,7 +93,8 @@ T4 는 bf16 이 없어 fp16 으로 돕니다(노트북이 자동 판별). 8B(Kan
 
 ## 6. 알아 둘 한계
 
-- **학습은 아직 안 돌렸습니다.** 데이터가 `draft` 라서입니다(위 §1). 노트북·스크립트·검사는 준비 완료.
+- **1차 학습은 Kaggle 커널 `ccttsi/ftn-3-qlora-v1`(비공개·GPU T4)에 올려 시작했습니다** — 상태·결과는 커널 Output.
+  재료(초안)가 늘면 `split.py --promote` → `prepare_sft.py` → Dataset 새 판 → 커널 다시 실행으로 같은 흐름을 반복합니다.
 - trl·transformers 판이 오르면 이름이 바뀌는 인자(`max_seq_length`/`max_length`, `tokenizer`/`processing_class`)가 있어,
   노트북이 **있는 이름만 골라 넘기고** 없는 것은 화면에 알린 뒤 진행합니다.
 - `prepare_sft.py` 는 정확한 토큰 길이를 `--tokenizer` 를 줬을 때만 잽니다(없으면 글자 수로 대신).
