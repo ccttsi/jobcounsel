@@ -114,8 +114,6 @@ object Render {
         val has = cards.isNotEmpty()
         v.setViewVisibility(R.id.empty, if (has) View.GONE else View.VISIBLE)
         v.setViewVisibility(R.id.nav, if (has) View.VISIBLE else View.GONE)
-        // 주변광은 홈 위젯에서만(앱 미리보기에서는 멈춘 그림). 꺼 두면 GONE이라 그리기 자체가 멈춘다.
-        v.setViewVisibility(R.id.orb, if (c.motionOn && !preview) View.VISIBLE else View.GONE)
         v.setOnClickPendingIntent(R.id.empty, action(c, ActionReceiver.REFRESH, f, base + 3))
         val open = Intent(c, OpenActivity::class.java).putExtra("feed", f.key).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         v.setOnClickPendingIntent(R.id.tap, PendingIntent.getActivity(c, base + 4, open,
@@ -232,6 +230,12 @@ object Render {
         v.setInt(R.id.item, "setBackgroundResource", GLOW[hue])
         v.tint(c, R.id.dot, "setTextColor", HUE[hue])
         v.tint(c, R.id.unit, "setTextColor", HUE[hue])
+        // 멍때리는 장면: 브리핑은 어항, 이머징은 궤도 관측. 카드 색으로 물든다. 움직임을 끄면 GONE이라 그리기도 멈춘다.
+        val scene = if (f == Feed.BRIEFING) R.id.aura else R.id.orbit
+        val other = if (f == Feed.BRIEFING) R.id.orbit else R.id.aura
+        if (Build.VERSION.SDK_INT >= 31) v.setColorStateList(scene, "setIndeterminateTintList", HUE[hue])
+        v.setViewVisibility(scene, if (c.motionOn) View.VISIBLE else View.GONE)
+        v.setViewVisibility(other, View.GONE)
         v.setTextViewText(R.id.label, if (f == Feed.BRIEFING) "BRIEFING" else "EMERGING")
         v.setTextViewText(R.id.cat, card.cat)
         v.setTextViewText(R.id.folio, "%02d / %02d".format(i + 1, n))

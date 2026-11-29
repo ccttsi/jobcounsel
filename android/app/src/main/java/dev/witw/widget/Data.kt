@@ -102,7 +102,7 @@ object Store {
     var Context.notifyFeed: Feed
         get() = Feed.of(sp(this).getString("notify_feed", "briefing"))
         set(v) = sp(this).edit().putString("notify_feed", v.key).apply()
-    /** 위젯 바탕의 주변광이 천천히 도는지(기본 켬). 끄면 완전히 멈춘 화면. */
+    /** 카드 바탕의 어항(물고기·공기방울·물빛)이 움직이는지(기본 켬). 끄면 완전히 멈춘 화면. */
     var Context.motionOn: Boolean
         get() = sp(this).getBoolean("motion", true)
         set(v) = sp(this).edit().putBoolean("motion", v).apply()
