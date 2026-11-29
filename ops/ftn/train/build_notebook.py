@@ -93,6 +93,18 @@ ensure(
     ("bitsandbytes", "bitsandbytes>=0.44"),
 )
 
+# peft 0.21 은 어댑터를 심을 때 torchao 를 확인하는데, Kaggle 이미지의 torchao 0.10.0 을 «0.16.0 미만»이라며
+# ImportError 로 멈춥니다(2026-11-29 v10, 병합 셀). 우리는 torchao 를 쓰지 않으니 지웁니다.
+import importlib.util
+if importlib.util.find_spec("torchao"):
+    from importlib.metadata import version as _pkg_version
+    try:
+        if tuple(int(x) for x in _pkg_version("torchao").split(".")[:2]) < (0, 16):
+            subprocess.run([sys.executable, "-m", "pip", "uninstall", "-y", "-q", "torchao"], check=False)
+            print("torchao 제거 — peft 가 0.16.0 이상만 받는다")
+    except Exception as exc:
+        print("torchao 확인 건너뜀:", type(exc).__name__, exc)
+
 import torch
 print("\ntorch", torch.__version__, "| cuda", torch.cuda.is_available())
 if torch.cuda.is_available():
@@ -295,16 +307,12 @@ def load_model_dtype(model_id, dtype, **kwargs):
     """이 판이 받는 이름으로 dtype 을 넘겨 모델을 올린다."""
     return AutoModelForCausalLM.from_pretrained(model_id, **{DTYPE_KEY: dtype}, **kwargs)
 
-# T4(compute capability 7.5)에서 학습이 도는 조합은 **bf16 + compute_loss_func(전체 logits 손실)** 입니다.
-# 2026-11-29 실행으로 확인한 두 함정:
-#  ① fp16 AMP(v5~v9): trl 1.19 의 fused 손실 커널이 bf16 grad 를 내, grad scaler 가
-#     `_amp_foreach_non_finite_check_and_unscale_cuda not implemented for 'BFloat16'` 로 첫 스텝에서 멈춘다.
-#  ② bf16 + fused 손실(v4): `_addmm_fp32` 의 bf16 gemm 이 compute capability 8.0 이상만 지원해 역전파가 멈춘다.
-#  → bf16 으로 올리고 손실을 직접 계산하면 fused 경로는 no_grad 지표용으로만 쓰여 두 함정을 모두 피한다.
-#     (T4 는 bf16 텐서코어가 없어 fp16 보다 느리지만, 84스텝이라 시간 상한 150분 안에 넉넉하다.)
-use_bf16 = True
-compute_dtype = torch.bfloat16
-print("연산 dtype:", compute_dtype, "| compute capability", torch.cuda.get_device_capability(0), "| bf16 AMP(스케일러 없음)")
+# T4(compute capability 7.5)는 **fp16** 이 빠르고(텐서코어), bf16 은 emulation 이라 3~4배 느립니다.
+# 2026-11-29 실행으로 확인: trl 1.19 의 fused 손실 커널을 쓰면 ① bf16 에서는 gemm(CC 8.0+)에서, ② fp16 에서는
+# bf16 grad 로 AMP scaler 가 멈춥니다. 그래서 7절에서 **fused 경로를 아예 쓰지 않는 학습기(PlainSFTTrainer)** 를 씁니다.
+use_bf16 = False
+compute_dtype = torch.float16
+print("연산 dtype:", compute_dtype, "| compute capability", torch.cuda.get_device_capability(0), "| AMP fp16")
 bnb = BitsAndBytesConfig(
     load_in_4bit=CONFIG["load_bits"] == 4,
     bnb_4bit_quant_type="nf4",
@@ -427,20 +435,19 @@ class TimeGuard(TrainerCallback):
             print(f"!! 시간 한도 {self.limit/60:.0f}분 — 여기서 멈춘다(step {state.global_step})")
             control.should_training_stop = True
 
-def completion_loss(outputs, labels, num_items_in_batch=None, **kwargs):
-    """표준 다음-토큰 교차엔트로피 — 전체 logits 로 계산한다.
+class PlainSFTTrainer(SFTTrainer):
+    """trl 1.19 의 fused LM head(청크 커널)를 쓰지 않는 학습기.
 
-    trl 1.19 는 손실을 `fused LM head`(청크 커널)로 계산하는데, T4(compute capability 7.5)에서는 그 역전파가
-    **bf16 gradient** 를 내 fp16 AMP 의 grad scaler 가
-    `_amp_foreach_non_finite_check_and_unscale_cuda not implemented for 'BFloat16'` 로 멈춘다(2026-11-29 v5·v6 실행).
-    `compute_loss_func` 를 주면 손실은 이 함수로 계산하고, fused 출력은 `no_grad` 로 지표에만 쓰인다.
-    (배치 1·2,560토큰이면 logits 이 약 0.8GB — T4 16GB 에 들어간다.)"""
-    logits = outputs.logits
-    return torch.nn.functional.cross_entropy(
-        logits[..., :-1, :].reshape(-1, logits.size(-1)),
-        labels[..., 1:].reshape(-1),
-        ignore_index=-100,
-    )
+    trl 1.19 는 손실을 청크 커널로 계산하고 지표용으로 forward 를 한 번 더 돕니다. T4 에서는 그 커널이
+    bf16 에서는 gemm(CC 8.0+)에서 멈추고, fp16 에서는 bf16 grad 를 내 AMP scaler 가 멈춥니다(2026-11-29 v4~v9).
+    스텝 시간도 2배로 듭니다. `compute_loss` 만 바꿔 **모델의 기본 손실**(labels 를 넘긴 평범한 forward)을 씁니다.
+    """
+
+    def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
+        inputs["use_cache"] = False
+        outputs = model(**inputs)
+        loss = outputs.loss
+        return (loss, outputs) if return_outputs else loss
 
 WARMUP_STEPS, TOTAL_STEPS = plan_warmup(
     train_ds, CONFIG["batch_size"], CONFIG["grad_accum"], CONFIG["epochs"], CONFIG["warmup_ratio"])
@@ -498,14 +505,13 @@ except Exception as exc:
 trainer_kwargs = dict(
     model=model, train_dataset=train_ds, eval_dataset=valid_ds,
     args=sft_cfg, callbacks=[TimeGuard(CONFIG["time_budget_min"])],
-    compute_loss_func=completion_loss,       # fused head 의 bf16 grad 문제를 피한다(위 설명)
 )
 if collator is not None:
     trainer_kwargs["data_collator"] = collator
 try:
-    trainer = SFTTrainer(tokenizer=tokenizer, **trainer_kwargs)
+    trainer = PlainSFTTrainer(tokenizer=tokenizer, **trainer_kwargs)
 except TypeError:                     # trl 0.13+ 는 processing_class 로 부른다
-    trainer = SFTTrainer(processing_class=tokenizer, **trainer_kwargs)
+    trainer = PlainSFTTrainer(processing_class=tokenizer, **trainer_kwargs)
 print("학습 스텝:", trainer.args.max_steps or "에폭 기준")
 ''')
 
