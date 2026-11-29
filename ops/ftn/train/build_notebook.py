@@ -407,6 +407,21 @@ class TimeGuard(TrainerCallback):
             print(f"!! 시간 한도 {self.limit/60:.0f}분 — 여기서 멈춘다(step {state.global_step})")
             control.should_training_stop = True
 
+def completion_loss(outputs, labels, num_items_in_batch=None, **kwargs):
+    """표준 다음-토큰 교차엔트로피 — 전체 logits 로 계산한다.
+
+    trl 1.19 는 손실을 `fused LM head`(청크 커널)로 계산하는데, T4(compute capability 7.5)에서는 그 역전파가
+    **bf16 gradient** 를 내 fp16 AMP 의 grad scaler 가
+    `_amp_foreach_non_finite_check_and_unscale_cuda not implemented for 'BFloat16'` 로 멈춘다(2026-11-29 v5·v6 실행).
+    `compute_loss_func` 를 주면 손실은 이 함수로 계산하고, fused 출력은 `no_grad` 로 지표에만 쓰인다.
+    (배치 1·2,560토큰이면 logits 이 약 0.8GB — T4 16GB 에 들어간다.)"""
+    logits = outputs.logits
+    return torch.nn.functional.cross_entropy(
+        logits[..., :-1, :].reshape(-1, logits.size(-1)),
+        labels[..., 1:].reshape(-1),
+        ignore_index=-100,
+    )
+
 WARMUP_STEPS, TOTAL_STEPS = plan_warmup(
     train_ds, CONFIG["batch_size"], CONFIG["grad_accum"], CONFIG["epochs"], CONFIG["warmup_ratio"])
 LEN = CONFIG["max_seq_len"]
@@ -463,6 +478,7 @@ except Exception as exc:
 trainer_kwargs = dict(
     model=model, train_dataset=train_ds, eval_dataset=valid_ds,
     args=sft_cfg, callbacks=[TimeGuard(CONFIG["time_budget_min"])],
+    compute_loss_func=completion_loss,       # fused head 의 bf16 grad 문제를 피한다(위 설명)
 )
 if collator is not None:
     trainer_kwargs["data_collator"] = collator
