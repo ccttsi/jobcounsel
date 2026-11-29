@@ -198,7 +198,11 @@ body.a-root{background:var(--bg);color:var(--ink);font-family:var(--sans);font-s
    W는 처음부터 끝까지 같은 글자라, 방치 모션은 글자가 사라지고 나타나는 대신 **자리만 옮겨 간다**. */
 /* 방치 모션의 조연 — 커서(①) · 빛줄기(②) · 취소선(⑩). 자리는 em으로 못박아 둔다(글자 크기를 따라간다). */
 .cctt-care,.cctt-beam,.cctt-str{position:absolute;left:0;top:0;opacity:0;pointer-events:none}
-.cctt-care{width:max(1.5px,.05em);height:.76em;top:.13em;background:currentColor;border-radius:1px}
+/* 커서(2026-11-30) — 높이·자리를 **글자의 잉크**에 맞춘다. Josefin Sans 500 실측(fontBoundingBox 750/250):
+   기준선 .75em · 대문자 꼭대기 .015em · 소문자 어센더(k·l·t) −.032em. 커서는 그 사이(.008em)에서 시작해
+   기준선 아래 1px(.763em)까지만 내려간다 — 예전 값(.13em에서 시작해 .89em에서 끝남)은 글자보다
+   5.6px 낮게 매달려 «붙어 있지 않은 막대기»로 보였다. */
+.cctt-care{width:max(1.4px,.048em);height:.755em;top:.008em;background:currentColor;border-radius:.5px;transform-origin:50% 100%}
 .cctt-beam{width:.42em;height:1.06em;top:-.03em;background:linear-gradient(90deg,transparent,var(--logo-hi) 50%,transparent)}
 .cctt-str{height:max(1px,.035em);top:.56em;background:currentColor;transform-origin:0 50%}
 .cctt-s1{left:1.51em;width:.768em}    /* l · k */
@@ -2923,33 +2927,63 @@ window.JC_FS_SKIP = ((window.JC_FS_SKIP ? window.JC_FS_SKIP + ',' : '') + '.cctt
   }
   function wOrg(){var o={},i;for(i=0;i<arguments.length;i++)o[arguments[i]]='0 50%';return o;}
   var WPAT=[
-  /* ① 반대 회전 ↔ 커서 백스페이스 — 커서가 오른쪽부터 톡톡 지우고 Want Work를 다시 쳐 넣는다 */
+  /* ① 반대 회전 ↔ 커서 백스페이스 — 2026-11-30 재구성(태화님 「입력커서 나와서 지우고 다시 타이핑 하는
+        애니메이션 퀄리티가 떨어져 보인다 · 자연스럽고 느낌을 살려」).
+        사람이 손으로 고쳐 쓰는 결을 그대로 옮긴다:
+        · 커서는 글자 끝에 **살며시 떠오르며** 앉는다(하드 팝 없음). 등장 90ms 뒤 한 박자 머뭇거린다.
+        · 지우기는 **한 결로 톡톡 치지 않는다** — 「Work」 네 자를 손이 막 눌러 끊어 지우고(165·138·118ms),
+          한숨(180ms) 뒤 붙어서 빨라진다(76·68·62·58·54ms). 지워진 글자는 커서 쪽으로 40ms 빨려 들어간다.
+        · 커서는 칸을 건너뛸 때도 42ms 미끄러진다 — steps(1)의 딱딱 끊김 대신 손이 따라간 결.
+        · 타이핑은 「Want」를 치고 **한 박자 쉬었다가** 익은 손으로 「Work」(96·68·62ms). 글자는 3px 아래에서 앉는다.
+        · 깜빡임은 사람의 것처럼 **쉬는 동안에만** 1Hz로, 60ms 스트로브가 아니라 90ms 호흡으로. 편집 중에는 켜 둔다. */
   function(fs){
-    var g={},fade={},del=[11,10,9,8,7,6,5,4,3,2],dt={},i,kd,f,tg,
-        typ=[5,6,8,9,10,11],tt={},u=1080,t=70;
-    for(i=0;i<del.length;i++){dt[del[i]]=t;t+=102;}
-    for(i=0;i<typ.length;i++){tt[typ[i]]=u;u+=96;}
+    var g={},fade={},i,j,q,f,tg,dt,tt,dT2,
+        del=[11,10,9,8,7,6,5,4,3,2],typ=[5,6,8,9,10,11],
+        dT=[300,465,603,721,901,977,1045,1107,1165,1219],   /* 지우는 순간 — 165·138·118 뒤에 한숨(180) */
+        tT=[1285,1373,1431,1527,1595,1655],                  /* 치는 순간 — 「Want」와 「Work」 사이 한 박자(58) */
+        MOVE=42,ERASE=40,TYPE=72,
+        EASE='cubic-bezier(.25,.7,.3,1)',
+        rt={},pts=[],prev=W_W,cf=[],co,px;
+    for(i=0;i<typ.length;i++)rt[typ[i]]=tT[i];
     for(i=0;i<12;i++){
-      kd=dt[i];tg=wTx(W_DX[i],fs);
-      if(kd==null){g[i]=[wK(0,'none',1)];continue;}
-      f=[wK(0,'none',1),wK(kd,'none',1,'cubic-bezier(.4,0,.6,1)'),wK(kd+100,'none',0)];
-      if(tt[i]!=null)f.push(wK(kd+104,tg,0),wK(tt[i],tg+' scale(.86)',0,'cubic-bezier(.2,.9,.3,1)'),wK(tt[i]+104,tg,1));
+      dt=null;
+      for(q=0;q<del.length;q++)if(del[q]===i)dt=dT[q];
+      if(dt==null){g[i]=[wK(0,'none',1)];continue;}
+      tt=rt[i];tg=wTx(W_DX[i],fs);
+      /* 지워질 때: 커서가 그 글자 왼쪽에 닿는 순간, 글자는 커서 쪽으로 40ms 빨려 들어간다 */
+      f=[wK(0,'none',1),wK(dt,'none',1,'ease-in'),wK(dt+ERASE,'translateX(-.04em) scaleX(.84)',0)];
+      /* 다시 쳐 넣을 때: 3px 아래에서 떠오르며 앉고, 자리는 이미 최종 자리(W_DX)다 */
+      if(tt!=null){
+        f.push(wK(tt,wTx(W_DX[i],fs)+' translateY(.07em)',0,'cubic-bezier(.2,.8,.3,1)'),
+               wK(tt+TYPE,tg,1));
+      }
       g[i]=f;
     }
-    /* 커서 — 지울 때는 오른쪽→왼쪽, 쓸 때는 왼쪽→오른쪽 (칸을 뛰어 넘는다) */
-    var cj=[[0,W_W]],px,cf=[],co;
-    for(i=0;i<del.length;i++)cj.push([dt[del[i]],W_RX[W_IDX[del[i]]]]);
-    cj.push([tt[5],W_TX[3]],[tt[6],W_TX[4]],[tt[8],W_TX[5]],[tt[9],W_TX[6]],[tt[10],W_TX[7]],[tt[11],W_TX[8]],[tt[11]+100,W_TW]);
-    for(i=0;i<cj.length;i++){
-      px=wPx(cj[i][1],fs);
-      cf.push({offset:+(cj[i][0]/W_T).toFixed(5),transform:'translateX('+px+'px)',easing:i<cj.length-1?'steps(1,end)':'linear'});
+    /* 커서 자리 — 지울 때는 그 글자의 왼쪽으로, 쳐 넣을 때는 새 글자의 오른쪽으로 42ms 미끄러진다 */
+    pts.push([0,W_W],[104,W_W]);
+    for(i=0;i<del.length;i++){
+      px=W_RX[W_IDX[del[i]]];
+      pts.push([dT[i]-MOVE,prev,EASE],[dT[i],px]);prev=px;
     }
-    cf.push({offset:1,transform:'translateX('+wPx(W_TW,fs)+'px)'});
-    co=[{offset:0,opacity:0},{offset:+(80/W_T).toFixed(5),opacity:1},
-      {offset:+(1080/W_T).toFixed(5),opacity:1},{offset:+(1140/W_T).toFixed(5),opacity:0},
-      {offset:+(1200/W_T).toFixed(5),opacity:1},{offset:+(1260/W_T).toFixed(5),opacity:0},
-      {offset:+(1320/W_T).toFixed(5),opacity:1},{offset:+(1690/W_T).toFixed(5),opacity:1},
-      {offset:+(1740/W_T).toFixed(5),opacity:0},{offset:1,opacity:0}];
+    for(i=0;i<typ.length;i++){
+      j=W_TO[typ[i]];px=W_TX[j+1]!=null?W_TX[j+1]:W_TW;
+      pts.push([tT[i]-MOVE,prev,EASE],[tT[i],px]);prev=px;
+    }
+    function ck(t,x,e){
+      var k={offset:+(t/W_T).toFixed(5),transform:'translateX('+wPx(x,fs)+'px)'};
+      if(e)k.easing=e;
+      return k;
+    }
+    for(i=0;i<pts.length;i++)cf.push(ck(pts[i][0],pts[i][1],pts[i][2]));
+    /* 되돌아오는 구간 — 등장 구간을 시간만 뒤집는다(글자와 같은 규칙) */
+    for(i=pts.length-1;i>=0;i--)cf.push(ck(wBack(pts[i][0]),pts[i][1],pts[i][2]?wRev(pts[i][2]):null));
+    cf.push({offset:1,transform:'translateX('+wPx(W_W,fs)+'px)'});
+    /* 커서 밝기 — 뜰 때 90ms, 편집 중에는 켜 둔 채, 쉬는 박자(보여 주는 1.2초)에만 1Hz 호흡 */
+    co=[{offset:0,opacity:0},{offset:+(18/W_T).toFixed(5),opacity:0,easing:'ease-out'},
+      {offset:+(104/W_T).toFixed(5),opacity:1},
+      {offset:+(2160/W_T).toFixed(5),opacity:1},{offset:+(2225/W_T).toFixed(5),opacity:.08},{offset:+(2295/W_T).toFixed(5),opacity:1},
+      {offset:+(2620/W_T).toFixed(5),opacity:1},{offset:+(2685/W_T).toFixed(5),opacity:.08},{offset:+(2755/W_T).toFixed(5),opacity:1},
+      {offset:+(4290/W_T).toFixed(5),opacity:1},{offset:+(4390/W_T).toFixed(5),opacity:0},{offset:1,opacity:0}];
     return {g:g,fade:fade,ov:{care:cf,careO:co}};
   },
   /* ② 비행 소멸 ↔ 스포트라이트 — 날아가는 마름모와 같은 속도로 빛줄기가 좌→우로 훑고,
