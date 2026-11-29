@@ -160,6 +160,26 @@ def parse_year(value):
     return None
 
 
+def tidy_title(text, parts):
+    """기관명이 제목 안에 두 번 들어오는 원천이 있다 — 첫 번째만 남긴다(출처를 지어내지 않고 줄이기만)."""
+    variants = set()
+    for part in parts:
+        part = (part or "").strip()
+        if not part:
+            continue
+        variants.add(part)
+        core = re.sub(r"^\([^)]*\)\s*", "", part).strip()   # 「(재)우체국물류지원단」 → 「우체국물류지원단」
+        if core and len(core) >= 2:
+            variants.add(core)
+    for part in sorted(variants, key=len, reverse=True):
+        while text.count(part) > 1:
+            first = text.find(part)
+            head, tail = text[:first + len(part)], text[first + len(part):]
+            tail = tail.replace(part, "", 1)
+            text = head + tail
+    return re.sub(r"\s{2,}", " ", text).strip()
+
+
 def dotted_get(obj, path):
     cur = obj
     for part in path.split("."):
@@ -510,7 +530,21 @@ def scan_configured_deadlines(config, today):
                 if parsed and (start is None or parsed < start):
                     start = parsed
             ident = "-".join(str(item.get(field)) for field in source.get("id_fields", []) if item.get(field))
-            title = " ".join(str(item.get(field)) for field in source.get("title_fields", []) if item.get(field)).strip()
+            # 기관명이 공고 제목 안에 또 들어 있는 경우가 많다 — 같은 말을 두 번 적지 않는다
+            title = ""
+            for field in source.get("title_fields", []):
+                part = str(item.get(field) or "").strip()
+                if not part:
+                    continue
+                if not title:
+                    title = part
+                elif part in title:
+                    continue
+                elif title in part:
+                    title = part
+                else:
+                    title = f"{title} {part}"
+            title = tidy_title(title, [str(item.get(field) or "") for field in source.get("title_fields", [])])
             state = deadline_state(end, today, expiring_days)
             rows.append({
                 "kind": "deadline",

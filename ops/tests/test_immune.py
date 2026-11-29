@@ -140,6 +140,18 @@ class RepositoryScanTest(unittest.TestCase):
         self.assertEqual(by_id["2"]["state"], "expiring")
         self.assertEqual(by_id["3"]["state"], "open")
         self.assertEqual(by_id["2"]["start"], "2026-11-20")
+        self.assertEqual(by_id["1"]["title"], "지난 공고")      # 기관명이 제목에 또 있으면 한 번만
+
+    def test_title_does_not_repeat_institute_name(self):
+        self.write("data/a.json", {"items": [
+            {"id": "1", "instNm": "(재)우체국물류지원단", "ttl": "2027년도 우체국물류지원단 1분기 정기채용 공고"},
+        ]})
+        config = {"thresholds": {"expiring_days": 7}, "deadline_sources": [{
+            "id": "a", "path": "data/a.json", "list": "items", "end_fields": ["end"],
+            "id_fields": ["id"], "title_fields": ["instNm", "ttl"], "closable": True,
+        }]}
+        rows = I.scan_configured_deadlines(config, TODAY)
+        self.assertEqual(rows[0]["title"], "(재)우체국물류지원단 2027년도 1분기 정기채용 공고")
 
     def test_missing_deadline_file_becomes_a_finding_not_a_crash(self):
         config = {"thresholds": {"expiring_days": 7}, "deadline_sources": [{
