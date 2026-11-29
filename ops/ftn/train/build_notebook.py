@@ -284,8 +284,16 @@ T4 16GB 에 학습 여유(그래디언트·활성값)까지 남습니다.
 """)
 
 code(r'''
+import transformers
 from transformers import AutoModelForCausalLM, BitsAndBytesConfig
 from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
+
+# transformers 5.x 는 `torch_dtype` → `dtype` 으로 이름이 바뀌었다(4비트 적재·병합·추론 셀이 같이 쓴다).
+DTYPE_KEY = "dtype" if int(transformers.__version__.split(".")[0]) >= 5 else "torch_dtype"
+
+def load_model_dtype(model_id, dtype, **kwargs):
+    """이 판이 받는 이름으로 dtype 을 넘겨 모델을 올린다."""
+    return AutoModelForCausalLM.from_pretrained(model_id, **{DTYPE_KEY: dtype}, **kwargs)
 
 # T4(compute capability 7.5)는 bf16 을 네이티브로 못 한다. torch 2.11 은 `is_bf16_supported()` 를 True 로 답하지만,
 # trl 1.19 의 손실 커널이 bf16 gemm(fp32 누적)을 compute capability 8.0 이상에서만 허용해 **첫 backward** 에서 멈춘다
@@ -301,8 +309,11 @@ bnb = BitsAndBytesConfig(
     bnb_4bit_use_double_quant=True,
     bnb_4bit_compute_dtype=compute_dtype,
 )
-model = AutoModelForCausalLM.from_pretrained(
-    CONFIG["base_model"], quantization_config=bnb, device_map={"": 0}, token=token or None,
+# dtype 을 **반드시 함께** 넘긴다 — transformers 5.x 는 dtype 을 주지 않으면 모델 카드의 bf16 으로 올려,
+# 4비트가 아닌 층(임베딩·lm_head·LoRA 덧붙임 층)이 bf16 이 되고 fp16 AMP 의 grad scaler 가
+# `_amp_foreach_non_finite_check_and_unscale_cuda not implemented for 'BFloat16'` 로 멈춘다(2026-11-29 v5 실행).
+model = load_model_dtype(
+    CONFIG["base_model"], compute_dtype, quantization_config=bnb, device_map={"": 0}, token=token or None,
 )
 model.config.use_cache = False
 model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
@@ -340,15 +351,6 @@ except ImportError:                  # 자기시험(로컬·GPU 없음)에서도
     SFTConfig = None
 
 import dataclasses, inspect
-import transformers
-from transformers import AutoModelForCausalLM
-
-# transformers 5.x 는 `torch_dtype` → `dtype` 으로 이름이 바뀌었다.
-DTYPE_KEY = "dtype" if int(transformers.__version__.split(".")[0]) >= 5 else "torch_dtype"
-
-def load_model_dtype(model_id, dtype, **kwargs):
-    """이 판이 받는 이름으로 dtype 을 넘겨 모델을 올린다(병합·추론 셀이 같이 쓴다)."""
-    return AutoModelForCausalLM.from_pretrained(model_id, **{DTYPE_KEY: dtype}, **kwargs)
 
 def config_fields(cls):
     """`SFTConfig` 가 실제로 받는 칸 이름 — trl 은 **kwargs 로 넘기므로 dataclass 칸 목록이 진짜다."""

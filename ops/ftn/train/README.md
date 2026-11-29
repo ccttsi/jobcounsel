@@ -103,6 +103,9 @@ T4 는 bf16 이 없어 fp16 으로 돕니다 — 노트북이 `torch.cuda.get_de
   Kaggle 이미지의 transformers 가 5.20.2 로 오르면서 `warmup_ratio` 가 `TrainingArguments` 에서 빠졌기 때문입니다(로컬 5.24.1 에서도 같은 칸 목록 확인).
   노트북은 이제 비율을 스텝 수로 계산해 `warmup_steps` 로 넘기고, SFTConfig 가 실제로 받는 칸(dataclass fields)만 골라 넘깁니다.
   자기시험 `SftConfigTest` 가 5.x 모양(칸 없음)·4.x 모양(이름 다름) 두 판을 흨내 내어 이 자리를 계속 지킵니다.
+- **4비트로 올릴 때 dtype 을 함께 넘겨야 합니다** — transformers 5.x 는 dtype 을 주지 않으면 모델 카드의 bf16 으로 올려
+  4비트가 아닌 층(임베딩·lm_head·LoRA)이 bf16 이 되고, fp16 AMP 의 grad scaler 가
+  `_amp_foreach_non_finite_check_and_unscale_cuda not implemented for 'BFloat16'` 로 멈춥니다(2026-11-29 v5 실행). 노트북이 `dtype`(4.x 는 `torch_dtype`)을 항상 함께 넘깁니다.
 - **T4 에서 bf16 으로 돌리면 첫 backward 에서 멈춥니다** — `RuntimeError: gemm input type at::BFloat16 and output type float is only supported for CUDA devices with compute capability 8.0 or higher`(trl 1.19 손실 커널).
   노트북이 compute capability 로 fp16/bf16 을 정합니다. `torch_dtype` → `dtype` 이름 변경도 판(version)에 맞춰 넘깁니다.
 - **Kaggle 은 T4 두 장을 함께 보여줄 때가 있습니다** — trl 1.19 의 `SFTTrainer` 는 `nn.DataParallel` 을 거부해
