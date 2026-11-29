@@ -64,9 +64,9 @@ md("## 1. 환경 확인·설치\n\nKaggle 이미지에 없는 것만 설치합�
 code(r'''
 import subprocess, sys, os, json, math, time, random
 
-# Kaggle 은 T4 두 장을 함께 보여줄 때가 있다 — trl 1.19 의 SFTTrainer 는 DataParallel 을 거부한다
-# (`SFTTrainer does not support nn.DataParallel`, 2026-11-29 In[9]). 학습은 한 장으로 충분하므로
-# torch 를 부르기 **전에** 한 장만 보이게 한다. 두 장을 다 쓰려면 `WITW_CUDA_VISIBLE_DEVICES=0,1` 로 실행.
+# Kaggle 은 T4 두 장을 함께 보여줄 때가 있다. 학습은 한 장으로 충분하고, 두 장이면 «DataParallel» 로 감싸
+# dtype·grad 가 한 겹 더 섞이므로, torch 를 부르기 **전에** 한 장만 보이게 한다.
+# 두 장을 다 쓰려면 `WITW_CUDA_VISIBLE_DEVICES=0,1` 로 실행(그때는 학습기 쪽도 손봐야 한다).
 os.environ["CUDA_VISIBLE_DEVICES"] = os.environ.get("WITW_CUDA_VISIBLE_DEVICES", "0")
 
 def ensure(*pkgs):
@@ -89,7 +89,7 @@ ensure(
     ("datasets", "datasets>=2.20"),
     ("accelerate", "accelerate>=0.34"),
     ("peft", "peft>=0.13"),
-    ("trl", "trl>=0.12"),
+    # trl 은 쓰지 않는다 — 7절이 Trainer 대신 순수 PyTorch 루프로 돌기 때문에 trl 의 fused 손실 커널이 필요 없다.
     ("bitsandbytes", "bitsandbytes>=0.44"),
 )
 
@@ -307,15 +307,11 @@ def load_model_dtype(model_id, dtype, **kwargs):
     """이 판이 받는 이름으로 dtype 을 넘겨 모델을 올린다."""
     return AutoModelForCausalLM.from_pretrained(model_id, **{DTYPE_KEY: dtype}, **kwargs)
 
-# T4(compute capability 7.5)는 **fp16** 이 빠르고(텐서코어), bf16 은 emulation 이라 3~4배 느립니다.
-# 2026-11-29 실행으로 확인: trl 1.19 의 fused 손실 커널을 쓰면 ① bf16 에서는 gemm(CC 8.0+)에서, ② fp16 에서는
-# bf16 grad 로 AMP scaler 가 멈춥니다. 그래서 7절에서 **fused 경로를 아예 쓰지 않는 학습기(PlainSFTTrainer)** 를 씁니다.
 # T4(compute capability 7.5)는 fp16 텐서코어만 있어 bf16 은 3~6배 느리다(v12: bf16 5스텝/27.7분 → 84스텝에 8시간).
-# fp16 AMP 를 쓰려면 **모델 안에 bf16 텐서가 하나도 없어야** 한다(grad scaler 가 bf16 grad 에서 멈춘다, v5~v11).
-# 모델 카드가 bf16 이라 dtype 을 줘도 일부 층이 bf16 으로 남으므로, 아래에서 fp16 으로 못박고 dtype 을 찍어 확인한다.
+# 모델 카드가 bf16 이라 dtype 을 줘도 일부 층이 bf16 으로 남을 수 있으므로, 아래에서 fp16 으로 못박고 개수를 찍어 확인한다.
 use_bf16 = False
 compute_dtype = torch.float16
-print("연산 dtype:", compute_dtype, "| compute capability", torch.cuda.get_device_capability(0), "| AMP fp16")
+print("연산 dtype:", compute_dtype, "| compute capability", torch.cuda.get_device_capability(0), "| autocast fp16")
 bnb = BitsAndBytesConfig(
     load_in_4bit=CONFIG["load_bits"] == 4,
     bnb_4bit_quant_type="nf4",
@@ -323,8 +319,7 @@ bnb = BitsAndBytesConfig(
     bnb_4bit_compute_dtype=compute_dtype,
 )
 # dtype 을 **반드시 함께** 넘긴다 — transformers 5.x 는 dtype 을 주지 않으면 모델 카드의 bf16 으로 올려,
-# 4비트가 아닌 층(임베딩·lm_head·LoRA 덧붙임 층)이 bf16 이 되고 fp16 AMP 의 grad scaler 가
-# `_amp_foreach_non_finite_check_and_unscale_cuda not implemented for 'BFloat16'` 로 멈춘다(2026-11-29 v5 실행).
+# 4비트가 아닌 층(임베딩·lm_head)만 bf16 이 되고 grad 에 bf16 이 섞인다(2026-11-29 v5 실행).
 model = load_model_dtype(
     CONFIG["base_model"], compute_dtype, quantization_config=bnb, device_map={"": 0}, token=token or None,
 )
@@ -351,10 +346,9 @@ lora = LoraConfig(
 )
 model = get_peft_model(model, lora)
 
-# AMP grad scaler(fp16)는 **fp32/fp16** grad 만 다룬다. bnb 4비트로 올린 모델에서는 LoRA 덧붙임 층이 모델 카드의
-# bf16 으로 만들어질 수 있고, 그러면 첫 스텝의 grad clip 에서
-# `_amp_foreach_non_finite_check_and_unscale_cuda not implemented for 'BFloat16'` 로 멈춘다(2026-11-29 v5·v6·v7 실행).
-# 학습하는 파라미터만 fp32 로 올린다 — 계산은 autocast 가 fp16 으로 하고 grad 만 fp32 로 쌓는 QLoRA 관례와 같다.
+# LoRA 덧붙임 층은 fp32 로 만든다 — autocast 가 계산을 fp16 으로 하고, 그 grad 는 fp32 로 쌓이는 QLoRA 관례.
+# (2026-11-29 v5~v13 은 이 자리가 bf16 으로 만들어져 GradScaler 가 첫 스텝에서 멈췄다. 7절은 scaler 를 쓰지 않고,
+#  나오는 grad 의 dtype 을 원장으로 찍어 같은 자리가 다시 생기면 바로 보이게 했다.)
 def trainable_dtypes(tag):
     counts = {}
     for _name, param in model.named_parameters():
@@ -367,181 +361,216 @@ for _name, param in model.named_parameters():
     if param.requires_grad and param.dtype != torch.float32:
         param.data = param.data.float()
 trainable_dtypes("fp32 로 올린 뒤")
-
 trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
 total = sum(p.numel() for p in model.parameters())
 print(f"학습하는 파라미터 {trainable:,} / 전체 {total:,} = {trainable/total:.2%}")
 ''')
 
 md(r"""
-## 7. 학습
+## 7. 학습 — Trainer 없이 순수 PyTorch 루프
 
-- **`warmup_ratio` 는 transformers 5.x 에서 사라졌습니다** — 2026-11-29 첫 실행이 `In[8]` 에서
-  `TypeError: SFTConfig.__init__() got an unexpected keyword argument 'warmup_ratio'` 로 멈춘 원인입니다.
-  비율(`CONFIG["warmup_ratio"]`)은 **스텝 수**로 바꿔 `warmup_steps` 로 넘깁니다(뜻은 같습니다).
-- 판마다 이름이 다른 인자(`max_length`↔`max_seq_length`, `eval_strategy`↔`evaluation_strategy`)는
-  **SFTConfig 가 실제로 받는 칸만** 골라 넘깁니다. 못 넘긴 인자는 화면에 찍어 조용히 사라지지 않게 합니다.
-- 답(assistant) 토큰에만 손실을 겁니다 — 지침·근거를 외우지 않고 **답하는 법**을 배우게.
-  (trl 판이 달라 `DataCollatorForCompletionOnlyLM` 이 없으면 전체에 손실을 걸고 그 사실을 기록합니다.)
-- `time_budget_min` 을 넘으면 스스로 멈춥니다. 멈춰도 저장된 체크포인트에서 이어 쓸 수 있습니다.
+**2026-11-29 v13 은 첫 스텝의 grad clip 에서 같은 오류로 멈췄습니다** —
+`trainer._clip_grad_norm` → `accelerate.unscale_gradients` → `GradScaler.unscale_` →
+`NotImplementedError: "_amp_foreach_non_finite_check_and_unscale_cuda" not implemented for 'BFloat16'`.
+파라미터는 bf16 이 0개(학습하는 504개 전부 fp32)였는데도 grad 묶음에 bf16 이 섞였습니다. 이 자리는
+`Trainer` → `accelerate` → torch `GradScaler` 세 겹을 지나야 해서, 거기를 두 번(PR #597·#598) 고쳐도 v13 에서 또 멈췄습니다.
+그래서 **그 세 겹을 드러내고** 학습 루프를 직접 씁니다(지시: «안된다면 그냥 드러내던가 처음부터 다시 논리를 만들던가»).
+
+- 옮긴 것: `model.train()` → `outputs = model(**batch)` → `loss.backward()` → `clip_grad_norm_` → `optimizer.step()`
+- 없앤 것: `Trainer` · `accelerate` 의 `GradScaler` · `SFTConfig` · trl (그 fused 손실 커널과 `DataParallel` 거부도 함께 사라집니다)
+- 직접 쓴 것: warmup 3% → 스텝 수(`plan_warmup`) · cosine 스케줄 · 누적 16 · 시간 상한 · 50스텝마다 검증 · 어댑터 저장
+- grad 는 **고정 배율**(`LOSS_SCALE`)로 키웠다가 되돌립니다 — 동적 `GradScaler` 를 쓰지 않으니
+  bf16 검사 커널(`_amp_foreach_non_finite_check_and_unscale_`)을 아예 부르지 않습니다. 그래도 fp32 가 아닌 grad 가
+  나오면 fp32 로 바꾸고 **개수를 기록**합니다(run.json 의 `grad_dtypes`).
 """)
 
 code(r'''
-try:
-    from trl import SFTConfig
-except ImportError:                  # 자기시험(로컬·GPU 없음)에서도 이 셀을 읽을 수 있게 — 실행할 때는 trl 이 있다
-    SFTConfig = None
-
-import dataclasses, inspect
-
-def config_fields(cls):
-    """`SFTConfig` 가 실제로 받는 칸 이름 — trl 은 **kwargs 로 넘기므로 dataclass 칸 목록이 진짜다."""
-    try:
-        return {f.name for f in dataclasses.fields(cls)}
-    except TypeError:                      # dataclass 가 아니면 함수 서명에서 읽는다
-        return set(inspect.signature(cls.__init__).parameters) - {"self", "kwargs"}
-
-# 판마다 이름이 다른 인자 — 이 이름이 없으면 반대쪽으로 바꿔 넘긴다.
-ALIASES = {
-    "max_length": "max_seq_length",
-    "max_seq_length": "max_length",
-    "eval_strategy": "evaluation_strategy",
-    "evaluation_strategy": "eval_strategy",
-}
+import math
 
 def plan_warmup(train_rows, batch_size, grad_accum, epochs, ratio):
-    """비율(`warmup_ratio`) → 스텝 수. transformers 5.x 에서 비율 인자가 사라져 여기서 계산한다(뜻은 같다)."""
-    per_epoch = math.ceil(len(train_rows) / max(1, batch_size * grad_accum))
+    """비율(`warmup_ratio`) → 스텝 수. 3에폭·84스텝이면 비율 0.03 은 3스텝."""
+    per_epoch = math.ceil(train_rows / max(1, batch_size * grad_accum))
     total = max(1, per_epoch * epochs)
     return max(1, min(total, int(round(total * ratio)))), total
 
-def build_sft_config(common):
-    """SFTConfig 가 받는 인자만 남겨 만든다.
+def plan_chunks(n_rows, batch_size, grad_accum):
+    """스텝마다 «몇 마이크로배치를 누적하는지» — 에폭 끝의 모자란 묶음도 나누는 수를 맞춘다."""
+    chunks, left = [], n_rows
+    while left > 0:
+        take = min(grad_accum * batch_size, left)
+        chunks.append(min(grad_accum, math.ceil(take / batch_size)))
+        left -= take
+    return chunks
 
-    `warmup_ratio` 처럼 판에서 사라진 인자는 넘기지 않고, 같은 뜻의 다른 이름(`max_length`↔`max_seq_length`,
-    `eval_strategy`↔`evaluation_strategy`)은 이 판이 받는 쪽으로 바꿔 넘긴다.
-    못 넘긴 인자는 화면에 찍는다 — 조용히 사라지면 학습이 조용히 달라진다."""
-    fields = config_fields(SFTConfig)
-    kwargs, dropped = {}, []
-    for key, value in common.items():
-        if key in fields:
-            kwargs[key] = value
-        elif ALIASES.get(key) in fields:   # 같은 뜻의 다른 이름
-            kwargs[ALIASES[key]] = value
-        else:
-            dropped.append(key)
-    if dropped:
-        print("이 판이 안 받는 인자(넘기지 않음):", sorted(dropped))
-    return SFTConfig(**kwargs)
+def lr_at(step):
+    """warmup(선형) → cosine(끝 0). step 은 1부터 센다."""
+    if step <= WARMUP_STEPS:
+        return CONFIG["lr"] * step / max(1, WARMUP_STEPS)
+    done = (step - WARMUP_STEPS) / max(1, TOTAL_STEPS - WARMUP_STEPS)
+    return CONFIG["lr"] * 0.5 * (1.0 + math.cos(math.pi * min(1.0, done)))
+
+assert plan_chunks(22, 1, 16) == [16, 6], plan_chunks(22, 1, 16)   # 모자란 묶음도 나누는 수가 맞다
 ''')
 
 code(r'''
-from transformers import TrainerCallback
-from trl import SFTTrainer
+# 문장(text) → 토큰. 4절에서 max_seq_len 을 넘는 줄은 이미 뺐으므로 여기서는 자르지 않는다.
+LEN = CONFIG["max_seq_len"]
 
-class TimeGuard(TrainerCallback):
-    """정해진 시간을 넘으면 학습을 멈춘다 — Kaggle 주간 한도(6시간 비축)를 지키는 장치.
+def encode_text(text):
+    ids = tokenizer(text)["input_ids"]
+    assert len(ids) <= LEN, f"max_seq_len({LEN}) 을 넘는 줄이 남아 있다 — {len(ids)}"
+    return ids
 
-    멈췄다는 사실을 `stopped` 에 남긴다 — 학습 기록(run.json)의 «끝난 까닭»이 «완주»로 잘못 적히지 않게.
-    (2026-11-29 v10: 84스텝 중 22스텝에서 시간 한도로 멈췄는데 run.json 이 «완주»로 적혔다.)
-    """
+train_enc = [encode_text(t) for t in train_ds["text"]]
+valid_enc = [encode_text(t) for t in valid_ds["text"]]
+
+WARMUP_STEPS, TOTAL_STEPS = plan_warmup(
+    len(train_enc), CONFIG["batch_size"], CONFIG["grad_accum"], CONFIG["epochs"], CONFIG["warmup_ratio"])
+CHUNKS = plan_chunks(len(train_enc), CONFIG["batch_size"], CONFIG["grad_accum"])
+assert len(CHUNKS) * CONFIG["epochs"] == TOTAL_STEPS, (len(CHUNKS), CONFIG["epochs"], TOTAL_STEPS)
+print(f"토큰화: train {len(train_enc)}건 · valid {len(valid_enc)}건 · 최대 {max(len(x) for x in train_enc)} 토큰")
+print(f"max seq {LEN} · 총 스텝 {TOTAL_STEPS} · warmup {WARMUP_STEPS}스텝(비율 {CONFIG['warmup_ratio']}) "
+      f"· 에폭당 {len(CHUNKS)}스텝")
+''')
+
+code(r'''
+def make_batch(rows):
+    """배치 하나 — 오른쪽 패딩, 패딩 자리는 손실에서 뺀다(-100)."""
+    width = max(len(ids) for ids in rows)
+    pad = tokenizer.pad_token_id
+    input_ids, attn, labels = [], [], []
+    for ids in rows:
+        n = width - len(ids)
+        input_ids.append(list(ids) + [pad] * n)
+        attn.append([1] * len(ids) + [0] * n)
+        labels.append(list(ids) + [-100] * n)
+    def as_tensor(x):
+        return torch.tensor(x, dtype=torch.long, device="cuda")
+    return {"input_ids": as_tensor(input_ids), "attention_mask": as_tensor(attn), "labels": as_tensor(labels)}
+
+def batches(enc, batch_size):
+    for i in range(0, len(enc), batch_size):
+        yield make_batch(enc[i:i + batch_size])
+
+def step_groups(enc, batch_size, grad_accum):
+    """스텝 하나 = 마이크로배치 묶음. 나누는 수는 plan_chunks 와 같은 순서로 센다."""
+    idx = 0
+    for divisor in plan_chunks(len(enc), batch_size, grad_accum):
+        group = [make_batch(enc[idx + j * batch_size: idx + (j + 1) * batch_size]) for j in range(divisor)]
+        idx += divisor * batch_size
+        yield group
+''')
+
+code(r'''
+# 학습하는 파라미터만 AdamW 로 — 33M × 12B ≈ 0.4GB(fused·8bit 페이지 옵티마이저를 쓰지 않는다).
+trainable_params = [p for p in model.parameters() if p.requires_grad]
+optimizer = torch.optim.AdamW(trainable_params, lr=CONFIG["lr"], betas=(0.9, 0.95), eps=1e-8,
+                        weight_decay=CONFIG["weight_decay"])
+
+class TimeGuard:
+    """정해진 시간을 넘으면 학습을 멈춘다 — Kaggle 주간 한도(6시간 비축)를 지키는 장치. 멈춘 까닭을 run.json 에 남긴다."""
     def __init__(self, minutes):
         self.limit = minutes * 60
         self.t0 = time.time()
         self.stopped = False
-    def on_step_end(self, args, state, control, **kwargs):
+    def expired(self):
         if time.time() - self.t0 > self.limit:
-            print(f"!! 시간 한도 {self.limit/60:.0f}분 — 여기서 멈춘다(step {state.global_step})")
             self.stopped = True
-            control.should_training_stop = True
-
-class PlainSFTTrainer(SFTTrainer):
-    """trl 1.19 의 fused LM head(청크 커널)를 쓰지 않는 학습기.
-
-    trl 1.19 는 손실을 청크 커널로 계산하고 지표용으로 forward 를 한 번 더 돕니다. T4 에서는 그 커널이
-    bf16 에서는 gemm(CC 8.0+)에서 멈추고, fp16 에서는 bf16 grad 를 내 AMP scaler 가 멈춥니다(2026-11-29 v4~v9).
-    스텝 시간도 2배로 듭니다. `compute_loss` 만 바꿔 **모델의 기본 손실**(labels 를 넘긴 평범한 forward)을 씁니다.
-    """
-
-    def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
-        inputs["use_cache"] = False
-        outputs = model(**inputs)
-        loss = outputs.loss
-        return (loss, outputs) if return_outputs else loss
-
-WARMUP_STEPS, TOTAL_STEPS = plan_warmup(
-    train_ds, CONFIG["batch_size"], CONFIG["grad_accum"], CONFIG["epochs"], CONFIG["warmup_ratio"])
-LEN = CONFIG["max_seq_len"]
-sft_cfg = build_sft_config(
-    dict(
-        output_dir=os.path.join(CONFIG["out_dir"], "checkpoints"),
-        dataset_text_field="text",
-        max_length=LEN,                     # 이 판이 max_seq_length 만 받으면 이름을 바꿔 넘긴다
-        eval_strategy="steps",
-        per_device_train_batch_size=CONFIG["batch_size"],
-        gradient_accumulation_steps=CONFIG["grad_accum"],
-        num_train_epochs=CONFIG["epochs"],
-        learning_rate=CONFIG["lr"],
-        warmup_steps=WARMUP_STEPS,          # 비율 0.03 → 스텝 수 (transformers 5.x 에 warmup_ratio 없음)
-        weight_decay=CONFIG["weight_decay"],
-        lr_scheduler_type="cosine",
-        optim="paged_adamw_8bit",
-        fp16=not use_bf16,
-        bf16=use_bf16,
-        gradient_checkpointing=True,
-        logging_steps=10,
-        logging_first_step=True,
-        eval_steps=CONFIG["eval_every"],
-        save_steps=CONFIG["save_every"],
-        save_total_limit=2,
-        report_to="none",
-        seed=CONFIG["seed"],
-        packing=False,
-    ),
-)
-seq = getattr(sft_cfg, "max_length", None) or getattr(sft_cfg, "max_seq_length", None)
-assert seq, "max_length·max_seq_length 를 못 넘겼다 — trl 판이 바뀌었다(학습 전에 멈춘다)"
-assert getattr(sft_cfg, "warmup_steps", None) == WARMUP_STEPS, f"warmup_steps {WARMUP_STEPS} 가 안 들어갔다"
-eval_strategy = str(getattr(sft_cfg, "eval_strategy", getattr(sft_cfg, "evaluation_strategy", "no")))
-print(f"max seq: {seq} · 총 스텝 {TOTAL_STEPS} · warmup {WARMUP_STEPS}스텝(비율 {CONFIG['warmup_ratio']}) · 평가 {eval_strategy}")
-if eval_strategy in ("no", ""):
-    print("!! eval_strategy 를 못 넘겼다 — 검증 손실은 안 나온다")
-
-# 답 토큰에만 손실 — 템플릿에서 assistant 차례 앞 표지를 찾아 쓴다.
-collator = None
-try:
-    from trl import DataCollatorForCompletionOnlyLM
-    marker = tokenizer.apply_chat_template(
-        [{"role": "user", "content": "x"}, {"role": "assistant", "content": "y"}], tokenize=False
-    ).split("y")[0].split("x")[-1]
-    if marker.strip():
-        collator = DataCollatorForCompletionOnlyLM(response_template=marker, tokenizer=tokenizer)
-        print("답 토큰에만 손실을 건다. 표지:", repr(marker))
-    else:
-        print("assistant 표지를 못 찾았다 — 전체에 손실을 건다")
-except Exception as exc:
-    print("DataCollatorForCompletionOnlyLM 없음:", type(exc).__name__, "— 전체에 손실을 건다")
+        return self.stopped
 
 time_guard = TimeGuard(CONFIG["time_budget_min"])
-trainer_kwargs = dict(
-    model=model, train_dataset=train_ds, eval_dataset=valid_ds,
-    args=sft_cfg, callbacks=[time_guard],
-)
-if collator is not None:
-    trainer_kwargs["data_collator"] = collator
-try:
-    trainer = PlainSFTTrainer(tokenizer=tokenizer, **trainer_kwargs)
-except TypeError:                     # trl 0.13+ 는 processing_class 로 부른다
-    trainer = PlainSFTTrainer(processing_class=tokenizer, **trainer_kwargs)
-print("학습 스텝:", trainer.args.max_steps or "에폭 기준")
+
+@torch.no_grad()
+def evaluate():
+    """검증 손실 — 한 줄씩(배치 1)돈다. no_grad 라 활성값이 쌓이지 않는다."""
+    model.eval()
+    total, n = 0.0, 0
+    for batch in batches(valid_enc, 1):
+        with torch.autocast("cuda", dtype=torch.float16):
+            out = model(**batch)
+        total += float(out.loss)
+        n += 1
+    model.train()
+    return total / max(1, n), n
+
+LOSS_SCALE = 32.0          # fp16 언더플로 방지용 «고정» 배율 — 동적 GradScaler 가 아니다
+MAX_GRAD_NORM = 1.0
+GRAD_ACCUM = CONFIG["grad_accum"]
+print("준비: 학습 파라미터", f"{sum(p.numel() for p in trainable_params):,}",
+      f"| AdamW | autocast fp16 | GradScaler 없음(고정 배율 {LOSS_SCALE})")
 ''')
 
 code(r'''
+model.train()
+optimizer.zero_grad(set_to_none=True)
+loss_log, eval_log = [], []
+grad_dtypes, fixed_grads, skipped_steps = {}, 0, 0
+GLOBAL_STEP, micro_done = 0, 0
+stop_early = False
 t0 = time.time()
-result = trainer.train()
+
+for epoch in range(CONFIG["epochs"]):
+    if stop_early:
+        break
+    for group in step_groups(train_enc, CONFIG["batch_size"], GRAD_ACCUM):
+        divisor = max(1, len(group))          # 모자란 묶음은 그 수로 나눠 «평균» 을 지킨다
+        scale = LOSS_SCALE
+        for j, batch in enumerate(group):
+            with torch.autocast("cuda", dtype=torch.float16):
+                out = model(**batch)
+            loss = out.loss
+            if j == 0 and float(loss) * LOSS_SCALE >= 60000:   # fp16 최대(65504)에 닿지 않게
+                scale = 1.0
+            (loss * scale / divisor).backward()
+            loss_log.append(float(loss))
+            micro_done += 1
+
+        GLOBAL_STEP += 1
+        # grad 원장 — 첫 스텝에서만 찍는다. bf16 이 섞였는지 보는 자리(2026-11-29 v5~v13 오류).
+        for p in trainable_params:
+            if p.grad is None:
+                continue
+            if p.grad.dtype != torch.float32:
+                p.grad = p.grad.float()
+                fixed_grads += 1
+            p.grad.div_(scale)                # 고정 배율 되돌리기
+            if GLOBAL_STEP == 1:
+                key = str(p.grad.dtype).replace("torch.", "")
+                grad_dtypes[key] = grad_dtypes.get(key, 0) + 1
+
+        norm_val = float(torch.nn.utils.clip_grad_norm_(trainable_params, MAX_GRAD_NORM))
+        if not math.isfinite(norm_val):
+            skipped_steps += 1                 # inf/nan 스텝은 밟지 않는다(GradScaler 없이 하는 안전장치)
+            optimizer.zero_grad(set_to_none=True)
+        else:
+            for g in optimizer.param_groups:
+                g["lr"] = lr_at(GLOBAL_STEP)
+            optimizer.step()
+            optimizer.zero_grad(set_to_none=True)
+
+        if GLOBAL_STEP == 1 or GLOBAL_STEP % 10 == 0:
+            spent = (time.time() - t0) / 60
+            recent = sum(loss_log[-10:]) / len(loss_log[-10:])
+            eta = spent / GLOBAL_STEP * (TOTAL_STEPS - GLOBAL_STEP)
+            print(f"스텝 {GLOBAL_STEP}/{TOTAL_STEPS} · 손실 {recent:.3f} · lr {lr_at(GLOBAL_STEP):.2e} "
+                  f"· |grad| {norm_val:.3f} · {spent:.1f}분 경과 · 남은 어림 {eta:.0f}분")
+            if GLOBAL_STEP == 1:
+                autocast_dtype = torch.get_autocast_dtype("cuda") if hasattr(torch, "get_autocast_dtype") else "-"
+                print(f"  grad dtype 원장: {grad_dtypes} · fp32 로 바꾼 grad: {fixed_grads} · autocast: {autocast_dtype}")
+
+        if CONFIG["eval_every"] and GLOBAL_STEP % CONFIG["eval_every"] == 0 and GLOBAL_STEP < TOTAL_STEPS:
+            ev, n_eval = evaluate()
+            eval_log.append(round(ev, 4))
+            print(f"  평가(검증 {n_eval}건): {ev:.4f} · {(time.time() - t0) / 60:.1f}분")
+
+        if time_guard.expired():
+            print(f"!! 시간 한도 {CONFIG['time_budget_min']}분 — 스텝 {GLOBAL_STEP} 에서 멈춘다")
+            stop_early = True
+            break
+
 minutes = round((time.time() - t0) / 60, 1)
-print(f"학습 끝 — {minutes}분 · 스텝 {trainer.state.global_step}")
-print("학습 손실 기록(마지막 5개):", [round(h["loss"], 4) for h in trainer.state.log_history if "loss" in h][-5:])
+print(f"학습 끝 — {minutes}분 · 스텝 {GLOBAL_STEP}/{TOTAL_STEPS} · 마이크로배치 {micro_done} · 건너뛴 스텝 {skipped_steps}")
+print("학습 손실(마지막 5개):", [round(v, 4) for v in loss_log[-5:]])
 ''')
 
 md("## 8. 덧붙임 층(saved adapter) 저장 + 학습 기록")
@@ -552,8 +581,8 @@ os.makedirs(adapter_dir, exist_ok=True)
 model.save_pretrained(adapter_dir)
 tokenizer.save_pretrained(adapter_dir)
 
-losses = [h["loss"] for h in trainer.state.log_history if "loss" in h]
-evals = [h["eval_loss"] for h in trainer.state.log_history if "eval_loss" in h]
+losses = loss_log            # 순수 루프가 스텝마다 쌓은 손실
+evals = eval_log             # 50스텝마다 돈 검증 손실
 run = {
     "schema": "witw-ftn3-run/1.0.0",
     "trained_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
@@ -562,15 +591,22 @@ run = {
     "data": {"train": len(train_ds), "valid": len(valid_ds), "manifest_style": manifest.get("style")},
     "lora": {k: CONFIG[k] for k in ("lora_r", "lora_alpha", "lora_dropout", "target_modules")},
     "train": {k: CONFIG[k] for k in ("epochs", "lr", "batch_size", "grad_accum", "max_seq_len")},
-    "steps": trainer.state.global_step,
+    "steps": GLOBAL_STEP,
+    "total_steps": TOTAL_STEPS,
     "train_loss_first": round(losses[0], 4) if losses else None,
     "train_loss_last": round(losses[-1], 4) if losses else None,
     "eval_loss": [round(v, 4) for v in evals],
     "minutes": minutes,
     "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu",
-    "finish_reason": "시간 한도(부분 학습)" if time_guard.stopped else "완주",
+    "finish_reason": "시간 한도(부분 학습)" if time_guard.stopped else ("완주" if GLOBAL_STEP >= TOTAL_STEPS else "중간 종료"),
     "time_budget_min": CONFIG["time_budget_min"],
-    "notes": "답 토큰에만 손실" if collator is not None else "전체 토큰에 손실",
+    "notes": "전체 토큰에 손실(답 토큰만은 FTN-3b 과제)",
+    "trainer": "pure-loop/1 — Trainer·accelerate·GradScaler 없음",
+    "compute": {"autocast": "float16", "loss_scale": LOSS_SCALE, "grad_scaler": False,
+                "lr_schedule": "warmup+cosine", "warmup_steps": WARMUP_STEPS},
+    "grad_dtypes": grad_dtypes,
+    "grad_dtype_fixed": fixed_grads,
+    "skipped_steps": skipped_steps,
 }
 with open(os.path.join(CONFIG["out_dir"], "run.json"), "w", encoding="utf-8") as fh:
     json.dump(run, fh, ensure_ascii=False, indent=2)
@@ -587,7 +623,7 @@ ZeroGPU 스페이스(`space/app.py`)는 `WITW_LORA_ADAPTER` 에 **어댑터 리�
 code(r'''
 if CONFIG["merge_after_train"]:
     from peft import PeftModel
-    del model, trainer
+    del model, optimizer
     torch.cuda.empty_cache()
 
     base = load_model_dtype(
