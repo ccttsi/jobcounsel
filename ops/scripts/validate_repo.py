@@ -22,11 +22,12 @@
              생성 사본(assets/legal-constants.js)·섹터의 참조·화면에 박힌 금액이 모두 같은지
   answercheck — 비서 답 검사기(AUP-5) — 규칙 생성물이 원천과 같은지·서버 사본 동기·시험 문항·지면 글 오탐 0
   qtype    — 비서 질문 유형 판정기(AUP-6) — 서버 사본 동기·시험 문장·성적표 정답표 정확도·prompt.ts 배선
+  router   — 앞단 라우터·결정론적 계산 툴(2026-11-30) — 서버 사본 동기·값 사본 원천 동기·시험 30문·계산 값이 법정 수치와 같은지·index.ts 배선
   gaup     — G-AUP 판정기(관문) — 자기시험·성적표 러너와의 칸 계약
   role     — PR 제목/라벨 기반 역할 분리 가드레일 ([data-only] PR이 화면 코드를 건드리면 실패)
   expose   — 내부 운영·설계 문서가 배포본에서 열리지 않는지(functions/_middleware.js·_routes.json). js와 함께 돈다
 
-  text·count·dates·legal·answercheck·qtype은 --only 에 넣지 않아도 json과 함께 돈다(CI 워크플로를 고치지 않아도 되게).
+  text·count·dates·legal·answercheck·qtype·router 는 --only 에 넣지 않아도 json과 함께 돈다(CI 워크플로를 고치지 않아도 되게).
   shell·motion·anchor·expose는 js와 함께 돈다(같은 이유). 예외는 ops/css-allow.tsv에 한 줄씩 남긴다.
 
 종료 코드 0 = 통과, 1 = 실패. 실패 항목은 전부 모아서 한 번에 보여 준다(첫 오류에서 멈추지 않는다).
@@ -2036,6 +2037,102 @@ def run_qtype_checks():
          f" (서버 사본 동기·prompt.ts 배선 글자 확인 포함)")
 
 
+# ---------------------------------------------------------------- 3-8g) 앞단 라우터 · 결정론적 계산 툴 (2026-11-30)
+#   assistant/router.js — LLM 을 부르기 전에 질문을 거절·계산·상담 세 갈래로 나눈다.
+#   assistant/calc-tools.js — 확정 계산은 법정 산식으로 바로 답한다(LLM 호출 0).
+#     ① 서버 사본(router.js·calc-tools.js)이 원본과 바이트까지 같은가
+#     ② 값 사본(supabase/functions/assistant-proxy/calc-data.js)이 원천(legal-constants.json·calc-tables.json)과 같은가
+#     ③ 시험 문항(assistant/test/router-cases.json) — 30문 이상·id 중복 0·세 갈래가 다 있는가
+#     ④ 시험 실행 — 갈래·툴·완결 여부·수치·답 문구·답 검사기 통과, 계산 값이 법정 수치와 같은가
+#     ⑤ index.ts 배선 — 라우터가 키를 꺼내기 전에 돌고, 거절은 즉시·계산은 provider 'calc' 로 답하는가
+ROUTER_JS = "assistant/router.js"
+ROUTER_CALC_JS = "assistant/calc-tools.js"
+ROUTER_PROXY_DIR = os.path.join("supabase", "functions", "assistant-proxy")
+ROUTER_CASES = "assistant/test/router-cases.json"
+ROUTER_PROBE = "ops/scripts/router_probe.mjs"
+ROUTER_DATA_BUILDER = "ops/scripts/build_calc_data.py"
+
+
+def run_router_checks():
+    import shutil
+    pairs = [
+        (ROUTER_JS, os.path.join(ROUTER_PROXY_DIR, "router.js")),
+        (ROUTER_CALC_JS, os.path.join(ROUTER_PROXY_DIR, "calc-tools.js")),
+    ]
+    for src_rel, dst_rel in pairs:
+        src, dst = os.path.join(ROOT, src_rel), os.path.join(ROOT, dst_rel)
+        if not os.path.exists(src) or not os.path.exists(dst):
+            fail("router", f"{src_rel} 또는 서버 사본 {dst_rel} 이 없다")
+            return
+        with open(src, "rb") as a, open(dst, "rb") as b:
+            if a.read() != b.read():
+                fail("router", f"{dst_rel} 이 {src_rel} 과 다르다 — cp {src_rel} {dst_rel}")
+
+    result = subprocess.run([sys.executable, os.path.join(ROOT, ROUTER_DATA_BUILDER), "--check"],
+                            capture_output=True, text=True)
+    if result.returncode != 0:
+        fail("router", result.stdout.strip() or result.stderr.strip()[:300])
+
+    document, error = load_json(os.path.join(ROOT, ROUTER_CASES))
+    if error:
+        fail("router", f"{ROUTER_CASES}: {error}")
+        return
+    cases = (document or {}).get("cases", [])
+    if len(cases) < 30:
+        fail("router", f"시험 문항이 {len(cases)}개뿐이다 — 30개 이상이어야 라우터를 지킬 수 있다")
+    seen, dup = set(), []
+    for case in cases:
+        cid = str(case.get("id") or "")
+        if not cid or cid in seen:
+            dup.append(cid or "(빈 값)")
+        seen.add(cid)
+        if case.get("expect") not in ("refusal", "calc", "consult"):
+            fail("router", f"문항 {cid}: expect 는 refusal·calc·consult 중 하나여야 한다")
+        if not isinstance(case.get("q"), str) or len(case.get("q", "")) < 2:
+            fail("router", f"문항 {cid}: 질문이 비어 있다")
+    if dup:
+        fail("router", f"문항 id 가 없거나 겹친다: {', '.join(dup[:3])}")
+    for kind in ("refusal", "calc", "consult"):
+        if not any(c.get("expect") == kind for c in cases):
+            fail("router", f"시험 문항에 «{kind}» 갈래가 하나도 없다")
+
+    try:
+        result = subprocess.run([shutil.which("node") or "node", os.path.join(ROOT, ROUTER_PROBE), ROOT],
+                                capture_output=True, text=True, timeout=240)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        fail("router", f"시험을 돌리지 못했다 ({exc})")
+        return
+    if result.returncode != 0:
+        fail("router", f"시험 실행 오류 — {result.stderr.strip()[:200]}")
+        return
+    try:
+        got = json.loads(result.stdout or "{}")
+    except json.JSONDecodeError:
+        fail("router", f"시험 출력을 읽지 못했다 — {result.stdout[:120]}")
+        return
+    for case_id, q, why in got.get("cases", []):
+        fail("router", f"문항 {case_id} «{q[:32]}» — {why}")
+    for one in got.get("constants", []):
+        fail("router", f"법정 수치 대조 — {one}")
+    for one in got.get("answerCheck", []):
+        fail("router", f"거절 판정 — {one}")
+
+    index_txt = open(os.path.join(ROOT, os.path.join(ROUTER_PROXY_DIR, "index.ts")), encoding="utf-8").read()
+    for need in ("import './router.js';", "import './calc-tools.js';", "import './calc-data.js';"):
+        if need not in index_txt:
+            fail("router", f"index.ts 가 {need} 를 싣지 않는다")
+    if "ROUTER.check(question" not in index_txt:
+        fail("router", "index.ts 가 라우터를 부르지 않는다")
+    elif index_txt.find("ROUTER.check(question") > index_txt.find("const row = await getKeyRow(userId)"):
+        fail("router", "index.ts 가 키를 꺼낸 뒤에 라우터를 부른다 — 거절·계산은 모델·키 없이 먼저 끝나야 한다")
+    for need in ("provider: 'calc'", "qtype: 'calc'", "streamFixed(", "lane.context"):
+        if need not in index_txt:
+            fail("router", f"index.ts 에 «{need}» 배선이 없다")
+    counts = got.get("counts") or {}
+    note(f"앞단 라우터 — 시험 {len(cases)}문(거절 {counts.get('refusals', 0)}·계산 {counts.get('calcs', 0)}·상담 {counts.get('consults', 0)}) · "
+         f"계산 값이 법정 수치와 같음 · 서버 사본 동기·index.ts 배선 확인")
+
+
 # ---------------------------------------------------------------- 3-8d) AUP-2 성적표 문항 (2026-11-25)
 #   assistant/eval/items.jsonl — 비서 주간 시험 문항. 모델 호출 없이 모양만 본다(CI 무료).
 #     ① 원천(사연셋·seed·범위/보안 시험)에서 다시 만든 것과 같은가(ops/eval/build_items.py --check)
@@ -2895,6 +2992,8 @@ def main():
         run_eval_items_checks()  # AUP-2 성적표 문항 — 원천 동기·중복·섹터·수치 경로·개인정보
     if "json" in selected or "answercheck" in selected:
         run_answer_check_checks()  # AUP-5 답 검사기 — 규칙 원천 동기·서버 사본·시험 문항·지면 글 오탐 0
+    if "json" in selected or "router" in selected:
+        run_router_checks()        # 앞단 라우터·계산 툴 — 서버 사본·값 원천·시험 문항·index.ts 배선
     if "json" in selected or "gaup" in selected:
         run_gaup_checks()          # G-AUP 판정기 — 자기시험·성적표 러너와의 칸 계약
     if "json" in selected or "ftn" in selected:
@@ -2933,8 +3032,8 @@ def main():
         print(f"· {line}")
     print("-" * 72)
     if problems:
-        labels = {"json": "데이터·스키마", "license": "저작권 가드레일", "js": "JS·CSS 문법", "css": "CSS 문법", "numflow": "숫자 칸 줄바꿈", "ecg": "심전도 60분 표", "shell": "공통 셸(전 지면)", "motion": "금지 모션 속성", "anchor": "보조 액션 정렬 기준점", "presets": "상담 프리셋 장부", "gate": "수집 게이트 단위 검사", "sectors": "섹터 장부·색", "flow": "27번 플로우·마이덱", "text": "화면 문구(맞춤법·중복)", "count": "자료 개수 수치", "dates": "법령 시행일", "legal": "공용 법정 수치", "scope": "비서 질문 범위", "guard": "비서 주입·탈옥 분류기", "eval": "AUP-2 성적표 문항", "answercheck": "AUP-5 답 검사기", "qtype": "AUP-6 질문 유형 판정기", "gaup": "G-AUP 판정기", "ftn": "FTN-1 문답집 후보", "role": "역할 가드레일", "expose": "내부 문서 노출 차단"}
-        for check in ("json", "license", "js", "css", "numflow", "ecg", "shell", "motion", "anchor", "presets", "gate", "sectors", "flow", "text", "count", "dates", "legal", "scope", "guard", "eval", "answercheck", "qtype", "gaup", "ftn", "role", "expose"):
+        labels = {"json": "데이터·스키마", "license": "저작권 가드레일", "js": "JS·CSS 문법", "css": "CSS 문법", "numflow": "숫자 칸 줄바꿈", "ecg": "심전도 60분 표", "shell": "공통 셸(전 지면)", "motion": "금지 모션 속성", "anchor": "보조 액션 정렬 기준점", "presets": "상담 프리셋 장부", "gate": "수집 게이트 단위 검사", "sectors": "섹터 장부·색", "flow": "27번 플로우·마이덱", "text": "화면 문구(맞춤법·중복)", "count": "자료 개수 수치", "dates": "법령 시행일", "legal": "공용 법정 수치", "scope": "비서 질문 범위", "guard": "비서 주입·탈옥 분류기", "eval": "AUP-2 성적표 문항", "answercheck": "AUP-5 답 검사기", "qtype": "AUP-6 질문 유형 판정기", "router": "앞단 라우터·계산 툴", "gaup": "G-AUP 판정기", "ftn": "FTN-1 문답집 후보", "role": "역할 가드레일", "expose": "내부 문서 노출 차단"}
+        for check in ("json", "license", "js", "css", "numflow", "ecg", "shell", "motion", "anchor", "presets", "gate", "sectors", "flow", "text", "count", "dates", "legal", "scope", "guard", "eval", "answercheck", "qtype", "router", "gaup", "ftn", "role", "expose"):
             if check not in by_check:
                 continue
             print(f"✗ {labels[check]} — {len(by_check[check])}건")
