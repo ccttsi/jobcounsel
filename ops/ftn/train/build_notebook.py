@@ -311,14 +311,68 @@ print(f"학습하는 파라미터 {trainable:,} / 전체 {total:,} = {trainable/
 md(r"""
 ## 7. 학습
 
+- **`warmup_ratio` 는 transformers 5.x 에서 사라졌습니다** — 2026-11-29 첫 실행이 `In[8]` 에서
+  `TypeError: SFTConfig.__init__() got an unexpected keyword argument 'warmup_ratio'` 로 멈춘 원인입니다.
+  비율(`CONFIG["warmup_ratio"]`)은 **스텝 수**로 바꿔 `warmup_steps` 로 넘깁니다(뜻은 같습니다).
+- 판마다 이름이 다른 인자(`max_length`↔`max_seq_length`, `eval_strategy`↔`evaluation_strategy`)는
+  **SFTConfig 가 실제로 받는 칸만** 골라 넘깁니다. 못 넘긴 인자는 화면에 찍어 조용히 사라지지 않게 합니다.
 - 답(assistant) 토큰에만 손실을 겁니다 — 지침·근거를 외우지 않고 **답하는 법**을 배우게.
   (trl 판이 달라 `DataCollatorForCompletionOnlyLM` 이 없으면 전체에 손실을 걸고 그 사실을 기록합니다.)
 - `time_budget_min` 을 넘으면 스스로 멈춥니다. 멈춰도 저장된 체크포인트에서 이어 쓸 수 있습니다.
 """)
 
 code(r'''
+try:
+    from trl import SFTConfig
+except ImportError:                  # 자기시험(로컬·GPU 없음)에서도 이 셀을 읽을 수 있게 — 실행할 때는 trl 이 있다
+    SFTConfig = None
+
+import dataclasses, inspect
+
+def config_fields(cls):
+    """`SFTConfig` 가 실제로 받는 칸 이름 — trl 은 **kwargs 로 넘기므로 dataclass 칸 목록이 진짜다."""
+    try:
+        return {f.name for f in dataclasses.fields(cls)}
+    except TypeError:                      # dataclass 가 아니면 함수 서명에서 읽는다
+        return set(inspect.signature(cls.__init__).parameters) - {"self", "kwargs"}
+
+# 판마다 이름이 다른 인자 — 이 이름이 없으면 반대쪽으로 바꿔 넘긴다.
+ALIASES = {
+    "max_length": "max_seq_length",
+    "max_seq_length": "max_length",
+    "eval_strategy": "evaluation_strategy",
+    "evaluation_strategy": "eval_strategy",
+}
+
+def plan_warmup(train_rows, batch_size, grad_accum, epochs, ratio):
+    """비율(`warmup_ratio`) → 스텝 수. transformers 5.x 에서 비율 인자가 사라져 여기서 계산한다(뜻은 같다)."""
+    per_epoch = math.ceil(len(train_rows) / max(1, batch_size * grad_accum))
+    total = max(1, per_epoch * epochs)
+    return max(1, min(total, int(round(total * ratio)))), total
+
+def build_sft_config(common):
+    """SFTConfig 가 받는 인자만 남겨 만든다.
+
+    `warmup_ratio` 처럼 판에서 사라진 인자는 넘기지 않고, 같은 뜻의 다른 이름(`max_length`↔`max_seq_length`,
+    `eval_strategy`↔`evaluation_strategy`)은 이 판이 받는 쪽으로 바꿔 넘긴다.
+    못 넘긴 인자는 화면에 찍는다 — 조용히 사라지면 학습이 조용히 달라진다."""
+    fields = config_fields(SFTConfig)
+    kwargs, dropped = {}, []
+    for key, value in common.items():
+        if key in fields:
+            kwargs[key] = value
+        elif ALIASES.get(key) in fields:   # 같은 뜻의 다른 이름
+            kwargs[ALIASES[key]] = value
+        else:
+            dropped.append(key)
+    if dropped:
+        print("이 판이 안 받는 인자(넘기지 않음):", sorted(dropped))
+    return SFTConfig(**kwargs)
+''')
+
+code(r'''
 from transformers import TrainerCallback
-from trl import SFTConfig, SFTTrainer
+from trl import SFTTrainer
 
 class TimeGuard(TrainerCallback):
     """정해진 시간을 넘으면 학습을 멈춘다 — Kaggle 주간 한도(6시간 비축)를 지키는 장치."""
@@ -330,28 +384,20 @@ class TimeGuard(TrainerCallback):
             print(f"!! 시간 한도 {self.limit/60:.0f}분 — 여기서 멈춘다(step {state.global_step})")
             control.should_training_stop = True
 
-import inspect
-def build_sft_config(common, variants):
-    """trl·transformers 판마다 이름이 다르다(`max_length`↔`max_seq_length`, `eval_strategy`↔`evaluation_strategy`).
-    되는 조합을 차례로 시도하고, 다 안 되면 마지막 오류를 띄운다."""
-    last = None
-    for extra in variants:
-        try:
-            return SFTConfig(**{**common, **extra})
-        except TypeError as exc:
-            last = exc
-    raise last
-
+WARMUP_STEPS, TOTAL_STEPS = plan_warmup(
+    train_ds, CONFIG["batch_size"], CONFIG["grad_accum"], CONFIG["epochs"], CONFIG["warmup_ratio"])
 LEN = CONFIG["max_seq_len"]
 sft_cfg = build_sft_config(
     dict(
         output_dir=os.path.join(CONFIG["out_dir"], "checkpoints"),
         dataset_text_field="text",
+        max_length=LEN,                     # 이 판이 max_seq_length 만 받으면 이름을 바꿔 넘긴다
+        eval_strategy="steps",
         per_device_train_batch_size=CONFIG["batch_size"],
         gradient_accumulation_steps=CONFIG["grad_accum"],
         num_train_epochs=CONFIG["epochs"],
         learning_rate=CONFIG["lr"],
-        warmup_ratio=CONFIG["warmup_ratio"],
+        warmup_steps=WARMUP_STEPS,          # 비율 0.03 → 스텝 수 (transformers 5.x 에 warmup_ratio 없음)
         weight_decay=CONFIG["weight_decay"],
         lr_scheduler_type="cosine",
         optim="paged_adamw_8bit",
@@ -367,14 +413,14 @@ sft_cfg = build_sft_config(
         seed=CONFIG["seed"],
         packing=False,
     ),
-    [
-        {"max_length": LEN, "eval_strategy": "steps"},
-        {"max_seq_length": LEN, "eval_strategy": "steps"},
-        {"max_length": LEN, "evaluation_strategy": "steps"},
-        {"max_seq_length": LEN, "evaluation_strategy": "steps"},
-    ],
 )
-print("max seq:", getattr(sft_cfg, "max_length", None) or getattr(sft_cfg, "max_seq_length", None))
+seq = getattr(sft_cfg, "max_length", None) or getattr(sft_cfg, "max_seq_length", None)
+assert seq, "max_length·max_seq_length 를 못 넘겼다 — trl 판이 바뀌었다(학습 전에 멈춘다)"
+assert getattr(sft_cfg, "warmup_steps", None) == WARMUP_STEPS, f"warmup_steps {WARMUP_STEPS} 가 안 들어갔다"
+eval_strategy = str(getattr(sft_cfg, "eval_strategy", getattr(sft_cfg, "evaluation_strategy", "no")))
+print(f"max seq: {seq} · 총 스텝 {TOTAL_STEPS} · warmup {WARMUP_STEPS}스텝(비율 {CONFIG['warmup_ratio']}) · 평가 {eval_strategy}")
+if eval_strategy in ("no", ""):
+    print("!! eval_strategy 를 못 넘겼다 — 검증 손실은 안 나온다")
 
 # 답 토큰에만 손실 — 템플릿에서 assistant 차례 앞 표지를 찾아 쓴다.
 collator = None
