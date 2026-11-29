@@ -1,0 +1,71 @@
+# 자가 면역 주간 점검 — 죽은 링크 · 마감 경과 · 기준연도 노후
+#   매주 월요일 05:40 KST(일 20:40 UTC)에 자료실 전체의 외부 링크를 실제로 열어 보고,
+#   마감·기준연도·신선도를 다시 재어 ops/immune/{report.json,queue.md,state.json} 과
+#   ops/TODO.md 요약 칸을 갱신한다. 바뀐 것이 있으면 커밋한다.
+#   수동 실행: Actions → immune-weekly → Run workflow (limit 를 주면 조각만 점검)
+name: immune-weekly
+
+on:
+  schedule:
+    - cron: '40 20 * * 0'   # 20:40 UTC 일요일 = 05:40 KST 월요일
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'URL 점검을 앞에서 N곳만 (빈 칸이면 전부)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: immune-weekly
+  cancel-in-progress: false
+
+jobs:
+  immune:
+    name: immune
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 판정 규칙 자기시험
+        run: python3 ops/scripts/immune_check.py --self-test
+
+      - name: 실제 점검 (URL 생존 · 마감 · 기준연도 · 신선도)
+        run: |
+          EXTRA=""
+          if [ -n "${{ inputs.limit }}" ]; then EXTRA="--limit ${{ inputs.limit }}"; fi
+          python3 ops/scripts/immune_check.py --live --apply $EXTRA \
+            --summary-file "$GITHUB_STEP_SUMMARY"
+
+      - name: 저장본 정합성
+        run: python3 ops/scripts/validate_repo.py --only immune
+
+      - name: 바뀐 점검 결과 커밋
+        run: |
+          git config user.name "immune-weekly"
+          git config user.email "actions@users.noreply.github.com"
+          git add ops/immune ops/TODO.md
+          if git diff --cached --quiet; then
+            echo "바뀐 점검 결과가 없다"
+          else
+            QUEUE=$(python3 -c "import json;print(json.load(open('ops/immune/report.json'))['summary']['queue_items'])")
+            git commit -m "🛡️ 자가 면역 주간 점검 — 수리 큐 ${QUEUE}건"
+            git push
+          fi
+
+      - name: 점검 결과 보관
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: immune-report
+          path: |
+            ops/immune/report.json
+            ops/immune/queue.md
+          retention-days: 30

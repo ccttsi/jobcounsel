@@ -1,0 +1,252 @@
+{
+  "schema": "jobcounsel.immune.config.v1",
+  "version": "1.0.0",
+  "purpose": "자료실 전체의 죽은 링크·마감 경과·기준연도 노후를 주기적으로 점검하는 자가 면역 점검기의 범위와 판정 기준. 값을 바꾸면 ops/tests/test_immune.py 와 validate_repo.py --only immune 가 함께 본다.",
+  "url_scan": {
+    "roots": [
+      "portals/data",
+      "posting/data",
+      "law/data",
+      "first-year/data",
+      "policy-match/data",
+      "cert/data",
+      "kdt-calc/data",
+      "transit/data",
+      "work-filter/data",
+      "grad/data",
+      "interview/data",
+      "reality/data",
+      "thermometer/data",
+      "triage/data",
+      "data/openapi/MANIFEST.json"
+    ],
+    "exclude_dirs": [
+      "briefing/data",
+      "emerging/data",
+      "decalcomania/data",
+      "company/data",
+      "assistant/data",
+      "taxonomy/data"
+    ],
+    "key_pattern": "^(url|homepage|link|source_url|official_url|law_url|qnet_url|site|href|endpoint|portal_url|reference_url|apply_url|detail_url|website)$",
+    "max_urls": 600,
+    "per_host_limit": 30
+  },
+  "http": {
+    "timeout_s": 8,
+    "max_redirects": 5,
+    "workers": 4,
+    "per_host_workers": 2,
+    "retries": 0,
+    "user_agent": "Mozilla/5.0 (compatible; jobcounsel-immune/1.0; +https://github.com/ccttsi/jobcounsel)",
+    "transport": "curl",
+    "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+  },
+  "url_verdicts": {
+    "dead_codes": [
+      404,
+      410,
+      451
+    ],
+    "blocked_codes": [
+      401,
+      403,
+      405,
+      406,
+      429,
+      503
+    ],
+    "server_codes": [
+      500,
+      501,
+      502,
+      504
+    ]
+  },
+  "allowlist_hosts": [
+    {
+      "host": "www.superookie.com",
+      "reason": "봇 차단(403) — 일반 브라우저로는 열린다. 죽은 링크가 아니다.",
+      "since": "2026-11-30"
+    }
+  ],
+  "deadline_sources": [
+    {
+      "id": "alio-recruitment",
+      "path": "data/openapi/alio/recruitment.json",
+      "list": "items",
+      "end_fields": [
+        "pbancEndYmd"
+      ],
+      "start_fields": [
+        "pbancBgngYmd"
+      ],
+      "id_fields": [
+        "recrutPblntSn",
+        "pblntInstCd"
+      ],
+      "title_fields": [
+        "instNm",
+        "recrutPbancTtl"
+      ],
+      "kind": "recruitment",
+      "closable": true,
+      "note": "공공기관 채용 공고 — 마감일이 지나면 「마감」으로 분류한다. 원본은 매일 자동 갱신되므로 파일을 고치지 않고 상태 장부에만 적는다.",
+      "auto_refresh": true
+    },
+    {
+      "id": "qnet-exam-schedule",
+      "path": "data/openapi/qnet/exam-schedule.json",
+      "list": "items",
+      "end_fields": [
+        "pracExamEndDt",
+        "docExamEndDt"
+      ],
+      "start_fields": [
+        "pracExamStartDt",
+        "docExamStartDt"
+      ],
+      "id_fields": [
+        "implYy",
+        "implSeq",
+        "qualgbCd"
+      ],
+      "title_fields": [
+        "description"
+      ],
+      "kind": "schedule",
+      "closable": false,
+      "note": "국가자격 시험일정 — 지난 회차는 기록으로 남기는 것이 맞으므로 「마감」으로 표시하지 않는다(참고용).",
+      "auto_refresh": true
+    }
+  ],
+  "deadline_keys": [
+    "deadline",
+    "apply_end",
+    "applyEnd",
+    "end_date",
+    "closing_date",
+    "receipt_end",
+    "접수마감",
+    "모집마감"
+  ],
+  "deadline_root": [
+    "portals/data",
+    "policy-match/data",
+    "kdt-calc/data",
+    "first-year/data",
+    "cert/data",
+    "transit/data",
+    "work-filter/data",
+    "grad/data",
+    "interview/data",
+    "triage/data",
+    "thermometer/data"
+  ],
+  "year_sources": [
+    {
+      "id": "kdt-rules",
+      "path": "kdt-calc/data/rules-2026.json",
+      "fields": [
+        "meta.appliesFrom"
+      ],
+      "label": "국민내일배움카드 운영규정"
+    },
+    {
+      "id": "first-year",
+      "path": "first-year/data/first-year.json",
+      "fields": [
+        "wage.year"
+      ],
+      "label": "재직 첫해 근로조건"
+    },
+    {
+      "id": "posting-minwage",
+      "path": "posting/data/meta.json",
+      "fields": [
+        "minimum_wage.year"
+      ],
+      "label": "최저임금 고시"
+    },
+    {
+      "id": "policy-median",
+      "path": "policy-match/data/policy.json",
+      "fields": [
+        "median.year"
+      ],
+      "label": "기준 중위소득"
+    },
+    {
+      "id": "triage",
+      "path": "triage/data/triage.json",
+      "fields": [
+        "median.year"
+      ],
+      "label": "트리아지 기준 중위소득"
+    },
+    {
+      "id": "legal-constants",
+      "path": "data/legal-constants.json",
+      "fields": [
+        "groups.baseYear.values.year.value"
+      ],
+      "label": "공용 법정 수치"
+    }
+  ],
+  "year_filename_roots": [
+    "kdt-calc/data",
+    "cert/data",
+    "first-year/data",
+    "policy-match/data",
+    "triage/data"
+  ],
+  "year_filename_patterns": [
+    "rules-(\\d{4})",
+    "schedule-(\\d{4})"
+  ],
+  "freshness": {
+    "roots": [
+      "portals/data",
+      "posting/data",
+      "law/data",
+      "first-year/data",
+      "policy-match/data",
+      "cert/data",
+      "kdt-calc/data",
+      "transit/data",
+      "work-filter/data",
+      "grad/data",
+      "interview/data",
+      "reality/data",
+      "thermometer/data",
+      "triage/data",
+      "casecon/data",
+      "trait-flip/data",
+      "translator/data",
+      "valuechain/data",
+      "data"
+    ],
+    "exclude_dirs": [
+      "data/openapi",
+      "archive"
+    ],
+    "keys": [
+      "updated_at",
+      "checked_at",
+      "verified_at",
+      "updated",
+      "built",
+      "generated_at",
+      "generated",
+      "collected_at",
+      "as_of",
+      "trained_at"
+    ],
+    "warn_days": 120,
+    "stale_days": 365
+  },
+  "thresholds": {
+    "expiring_days": 7,
+    "year_end_warn_days": 45
+  }
+}
