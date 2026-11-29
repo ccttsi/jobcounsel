@@ -204,10 +204,15 @@ def groq_answer(prompt, model, key, temperature=0.2, max_tokens=700):
 
 
 def ask_with_retry(prompt, model, key, pace=0.0, retry=2, n=0, total=0, ident="", max_tokens=700):
-    """한 건 부르기 — 429(분당·일일 한도)는 쉬었다 다시, 일일 한도면 fatal 로 알린다.
+    """한 건 부르기 — 429 를 둘로 나눈다.
+    · 분당 한도(TPM·RPM)는 조금 쉬면 풀리므로 fatal 로 보지 않고 계속 다시 부른다(최대 THROTTLE_TRIES 번).
+    · 하루 한도(TPD)만 fatal 로 알려 다음 모델로 넘긴다 — 2026-11-29 이전에는 분당 429 도 하루 한도로
+      보고 그날 작업을 통째로 멈췄다.
     돌려주는 넷째 값 cut 은 «max_tokens 에서 잘렸다»는 표시다(추론 모델은 생각 토큰까지 세진다)."""
     last = ""
-    for attempt in range(retry + 1):
+    attempt = 0
+    tries = max(retry + 1, THROTTLE_TRIES)
+    while attempt < tries:
         started = time.time()
         cut = False
         try:
@@ -216,23 +221,30 @@ def ask_with_retry(prompt, model, key, pace=0.0, retry=2, n=0, total=0, ident=""
         except urllib.error.HTTPError as exc:
             last = f"HTTP {exc.code}"
             if exc.code == 429:
-                # Groq 는 «Please try again in 20.7s» 처럼 기다릴 시간을 알려 준다 — 그만큼 쉬고 다시 부른다.
+                # Groq 는 «Please try again in 20.7s» 처럼 기다릴 시간을 알려 주고,
+                # 하루 한도면 본문에 «tokens per day (TPD)» 를 적어 준다.
                 hint = 0.0
+                body = ""
                 try:
-                    found = re.search(r"try again in ([0-9.]+)s", exc.read().decode("utf-8", "replace"))
+                    body = exc.read().decode("utf-8", "replace")
+                    found = re.search(r"try again in ([0-9.]+)s", body)
                     hint = float(found.group(1)) if found else 0.0
                 except Exception:
                     hint = 0.0
-                if attempt < retry:
-                    wait = max(20.0, pace, hint + 2.0) + 20.0 * attempt
-                    print(f"· {ident} 한도(429) — {wait:.0f}초 쉬고 다시 부른다 ({n}/{total})", flush=True)
+                if re.search(r"per day|\bTPD\b", body):
+                    return "", "HTTP 429 (TPD)", True, False
+                attempt += 1
+                if attempt < tries:
+                    wait = min(90.0, max(15.0, pace, hint + 2.0) + 5.0 * attempt)
+                    print(f"· {ident} 분당 한도(429) — {wait:.0f}초 쉬고 다시 부른다 ({n}/{total})", flush=True)
                     time.sleep(wait)
                     continue
-                return "", last, True, False
+                return "", last, False, False
             return "", last, False, False
         except Exception as exc:  # 네트워크·시간 초과
             last = type(exc).__name__
-            if attempt < retry:
+            attempt += 1
+            if attempt < tries:
                 time.sleep(5)
                 continue
             return "", last, False, False
@@ -241,6 +253,9 @@ def ask_with_retry(prompt, model, key, pace=0.0, retry=2, n=0, total=0, ident=""
             time.sleep(pace - spent)
         return answer, "", False, cut
     return "", last, False, False
+
+
+THROTTLE_TRIES = 6  # 분당 한도(429)에 걸렸을 때 다시 불러 보는 최대 횟수
 
 
 def load_key(name="GROQ_API_KEY"):
