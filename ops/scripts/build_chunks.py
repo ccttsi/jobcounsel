@@ -504,7 +504,8 @@ def main():
     by = {}
     for c in d["chunks"]:
         by[c["s"]] = by.get(c["s"], 0) + 1
-    print(f"{OUT} — 조각 {len(d['chunks'])}개 · {len(text):,}바이트 · 섹터 {len(by)}곳")
+    size = len(text.encode("utf-8"))
+    print(f"{OUT} — 조각 {len(d['chunks'])}개 · {len(text):,}자/{size:,}바이트 · 섹터 {len(by)}곳")
     print("  " + " · ".join(f"{k} {v}" for k, v in sorted(by.items(), key=lambda x: -x[1])))
     return 0
 
