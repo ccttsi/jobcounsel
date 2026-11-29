@@ -1,10 +1,10 @@
 {
 "v":1,
-"built":"2026-11-30T01:05:49+09:00",
+"built":"2026-11-30T01:08:02+09:00",
 "generator":"assistant/scripts/build_graph.py",
 "schema":{"nodes": "id · type(sector|system|condition|exception|law|theory|cert) · label · short? · sector? · url? · articles? · aliases? · note? · src", "edges": "from · rel(REQUIRES|EXCLUDES|EXCEPTION|CONNECTS_TO|GOVERNED_BY) · to · why · src · state?(policy matrix의 no|adjust|check|na) · art?"},
 "notice":"법령·고시 조문과 사실 수치는 저작권법 제7조에 따라 옮겨 적었고, 설명 문장은 자료실이 새로 썼습니다. 제도의 최종 판단은 고용센터·새일센터·중장년내일센터·노동위원회 등 기관의 몫입니다.",
-"stats":{"nodes": 169, "edges": 365, "by_type": {"cert": 2, "condition": 59, "exception": 17, "law": 12, "sector": 43, "system": 22, "theory": 14}, "by_rel": {"CONNECTS_TO": 221, "REQUIRES": 56, "GOVERNED_BY": 51, "EXCLUDES": 27, "EXCEPTION": 10}, "sheets": 43, "sectors": 41, "sectors_linked": 43, "unlinked_sectors": [], "sources": ["assistant/data/index.json", "cert/data/certifications.json", "first-year/data/first-year.json", "first-year/data/laws.json", "flow/data/graph.json", "kdt-calc/data/rules-2026.json", "law/data/laws.json", "manual/index.html", "pay-calc/app.js", "policy-match/data/policy.json", "theory/index.html"], "flow_pairs": 120},
+"stats":{"nodes": 169, "edges": 365, "by_type": {"cert": 2, "condition": 59, "exception": 17, "law": 12, "sector": 43, "system": 22, "theory": 14}, "by_rel": {"CONNECTS_TO": 223, "GOVERNED_BY": 51, "EXCLUDES": 27, "EXCEPTION": 10, "REQUIRES": 54}, "sheets": 43, "sectors": 41, "sectors_linked": 43, "unlinked_sectors": [], "sources": ["assistant/data/index.json", "cert/data/certifications.json", "first-year/data/first-year.json", "first-year/data/laws.json", "flow/data/graph.json", "kdt-calc/data/rules-2026.json", "law/data/laws.json", "manual/index.html", "pay-calc/app.js", "policy-match/data/policy.json", "theory/index.html"], "flow_pairs": 120},
 "nodes":[
 {"id": "cert:jc1", "type": "cert", "label": "직업상담사 1급", "sector": "cert", "note": "국가기술자격 · 한국산업인력공단 시행", "aliases": ["직업상담사1급", "직업상담사 1급"], "src": "cert/data/certifications.json#items"},
 {"id": "cert:jc2", "type": "cert", "label": "직업상담사 2급", "sector": "cert", "note": "국가기술자격 · 한국산업인력공단 시행", "aliases": ["직업상담사", "직업상담사2급", "직업상담사 2급"], "src": "cert/data/certifications.json#items"},
@@ -176,10 +176,10 @@
 {"id": "theory:super", "type": "theory", "label": "수퍼 생애발달 이론", "sector": "theory", "aliases": ["수퍼", "슈퍼", "생애발달", "생애 주기"], "src": "theory/index.html#KO"},
 {"id": "theory:tiedeman", "type": "theory", "label": "타이드만·오하라 진로결정 이론", "sector": "theory", "aliases": ["타이드만", "오하라"], "src": "theory/index.html#KO"}
 ],"edges":[
+{"from": "cert:jc1", "rel": "CONNECTS_TO", "to": "cert:jc2", "why": "1급은 2급과 같은 직무의 상위 등급이다 — 응시자격(실무 경력 등)은 Q-net 공고에서 확인한다.", "src": "cert/data/certifications.json#items"},
 {"from": "cert:jc1", "rel": "CONNECTS_TO", "to": "sector:cert", "why": "직업상담사 1급은 2급 취득 뒤 경력 요건을 채워 응시한다.", "src": "cert/data/certifications.json#items"},
-{"from": "cert:jc1", "rel": "REQUIRES", "to": "cert:jc2", "why": "1급은 2급 자격과 실무 경력을 요건으로 한다.", "src": "cert/data/certifications.json#items"},
 {"from": "cert:jc2", "rel": "CONNECTS_TO", "to": "sector:cert", "why": "직업상담사 2급의 시험과목·일정을 자격증 도감에서 확인한다.", "src": "cert/data/certifications.json#items"},
-{"from": "cert:jc2", "rel": "REQUIRES", "to": "theory:holland", "why": "직업상담사 시험은 직업상담·심리검사 이론을 함께 다룬다.", "src": "cert/data/certifications.json#items"},
+{"from": "cert:jc2", "rel": "CONNECTS_TO", "to": "theory:holland", "why": "직업상담사 시험과목에 직업심리학이 들어 있어, 홀랜드 흥미 유형은 검사 해석의 기본 틀이다.", "src": "cert/data/certifications.json#items"},
 {"from": "cond:card-allowance", "rel": "CONNECTS_TO", "to": "sector:kdt-calc", "why": "140시간·출석 80% 조건으로 장려금을 계산한다.", "src": "assistant/data/index.json#sectors"},
 {"from": "cond:fy-01-0", "rel": "GOVERNED_BY", "to": "law:labor-standards", "why": "임금·소정근로시간·휴일·연차는 반드시 명시 — 근거 조문 제17조", "src": "first-year/data/first-year.json#refs", "art": "제17조"},
 {"from": "cond:fy-01-2", "rel": "GOVERNED_BY", "to": "law:fixed-term", "why": "계약직을 2년 넘게 쓰면 기간 없는 계약으로 봅니다 — 근거 조문 제4조", "src": "first-year/data/first-year.json#refs", "art": "제4조"},

@@ -692,8 +692,12 @@ def add_theory_edges(g):
     g.edge("theory:schlossberg", "CONNECTS_TO", "sector:reality", "전환기의 자기 인식은 객관적 위치와 맞대어 본다.", "theory/index.html#KO")
     g.edge("cert:jc2", "CONNECTS_TO", "sector:cert", "직업상담사 2급의 시험과목·일정을 자격증 도감에서 확인한다.", "cert/data/certifications.json#items")
     g.edge("cert:jc1", "CONNECTS_TO", "sector:cert", "직업상담사 1급은 2급 취득 뒤 경력 요건을 채워 응시한다.", "cert/data/certifications.json#items")
-    g.edge("cert:jc2", "REQUIRES", "theory:holland", "직업상담사 시험은 직업상담·심리검사 이론을 함께 다룬다.", "cert/data/certifications.json#items")
-    g.edge("cert:jc1", "REQUIRES", "cert:jc2", "1급은 2급 자격과 실무 경력을 요건으로 한다.", "cert/data/certifications.json#items")
+    g.edge("cert:jc2", "CONNECTS_TO", "theory:holland",
+           "직업상담사 시험과목에 직업심리학이 들어 있어, 홀랜드 흥미 유형은 검사 해석의 기본 틀이다.",
+           "cert/data/certifications.json#items")
+    g.edge("cert:jc1", "CONNECTS_TO", "cert:jc2",
+           "1급은 2급과 같은 직무의 상위 등급이다 — 응시자격(실무 경력 등)은 Q-net 공고에서 확인한다.",
+           "cert/data/certifications.json#items")
 
 
 def add_workflow_edges(g):
