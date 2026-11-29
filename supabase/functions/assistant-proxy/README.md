@@ -180,6 +180,17 @@ curl -s -X POST 'https://vzxwdfswlolhcluljkgi.supabase.co/functions/v1/assistant
   **배포할 때 `index.ts`·`prompt.ts`·`qtype.js`가 함께 올라가야 합니다**(같은 폴더라 같이 묶입니다).
 - **질문·대화·검색어를 찍는 로그가 이 함수에 없습니다.** 오류도 내용 없이 코드로만 돌려줍니다.
 
+- **앞단 라우터·결정론적 계산(독자 트랙 1, 2026-11-30)**: `guard.js`(① 주입·탈옥)과 `scope.js`(② 자료실 범위)를 지난 질문은
+  `router.js`(원본 `assistant/router.js`와 바이트 동일 사본)가 세 갈래로 나눕니다.
+  - `refusal` — 투자 판단·의료 판단·정치 판단처럼 자료실 낱말이 하나도 없는 질문은 Gemini 를 부르지 않고 규격화된 안내문을 `scope: 'off'` 로 돌려줍니다(키 한도 0, 1ms 안쪽).
+  - `calc` — 최저임금·주휴수당·구직급여·퇴직금·연차수당·구직촉진수당·4대보험처럼 금액이 법정 산식으로 정해지는 질문은
+    `calc-tools.js`(원본 `assistant/calc-tools.js`)가 `calc-data.js`(생성물 — 원천 `data/legal-constants.json`·`data/calc-tables.json`)의 값만 읽어 바로 답합니다.
+    응답은 `provider: 'calc'`·`qtype: 'calc'`, 스트리밍이면 `stage`(계산 중) → `delta` → `done` 순서로 같은 모양을 지킵니다.
+    입력이 모자라거나 예외 조건이 얽히면 계산 결과를 `■ 결정론적 계산 결과` 블록으로 지침에 붙여 Gemini 가 금액만 정확히 말하게 합니다.
+  - `consult` — 나머지는 지금처럼 검색 근거와 함께 Gemini 가 답합니다(유형은 `qtype.js`).
+  값을 다시 만들 때는 `python3 ops/scripts/build_calc_data.py`(대조는 `--check`)이고, 사본은 `cp assistant/router.js assistant/calc-tools.js supabase/functions/assistant-proxy/` 입니다.
+  **배포할 때 `index.ts`·`router.js`·`calc-tools.js`·`calc-data.js` 가 함께 올라가야 합니다**(같은 폴더라 같이 묶입니다).
+
 ---
 
 ## 6. 색인 다시 만들기

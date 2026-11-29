@@ -56,6 +56,19 @@ import './answer-check.js';
 type Checked = { answer: string; references: unknown[]; fixed: { numbers: number; links: number } };
 const CHECK = (globalThis as unknown as { JCAssistCheck: { check: (a: string, r: unknown[]) => Checked } }).JCAssistCheck;
 
+/* 앞단 라우터 — LLM 을 부르기 전에 질문을 거절·계산·상담 세 갈래로 나눈다(assistant/router.js 와 바이트까지 같은 사본).
+   계산은 assistant/calc-tools.js 가 data/legal-constants.json + data/calc-tables.json 에서 만든 calc-data.js 값만 읽어
+   법정 산식으로 낸다 — 같은 질문에는 언제나 같은 숫자가 나오고, AUP-5 답 검사기를 그대로 통과한다. */
+import './calc-data.js';
+import './calc-tools.js';
+import './router.js';
+type RouterOut = {
+  kind: 'refusal' | 'calc' | 'consult'; source: string; cats: string[]; message: string;
+  tool: string; tools: string[]; complete: boolean; answer: string; references: unknown[];
+  context: string; qtype: string;
+};
+const ROUTER = (globalThis as unknown as { JCAssistRouter: { check: (q: string, o?: { prev?: string[] }) => RouterOut } }).JCAssistRouter;
+
 const enc = new TextEncoder();
 
 const SUPABASE_URL = (Deno.env.get('SUPABASE_URL') || '').replace(/\/+$/, '');
@@ -783,6 +796,26 @@ function sseHeaders(origin: string | null): Headers {
   return h;
 }
 
+/* 확정 답(거절·계산)을 화면과 같은 SSE 모양으로 보낸다 — 화면은 stream:true 로 묻지만 기다릴 것이 없다.
+   delta 글자 → done(답·근거·유형) 한 번. 모델을 부르지 않으므로 stage 는 '계산 중' 하나뿐이다. */
+function streamFixed(payload: Record<string, unknown>, origin: string | null): Response {
+  const encoder = new TextEncoder();
+  const body = new ReadableStream<Uint8Array>({
+    start(controller: ReadableStreamDefaultController<Uint8Array>) {
+      const send = (ev: string, data: unknown) => {
+        try { controller.enqueue(encoder.encode('event: ' + ev + '\ndata: ' + JSON.stringify(data) + '\n\n')); }
+        catch { /* 브라우저가 먼저 닫았다 */ }
+      };
+      send('stage', { stage: 'thinking', label: '계산 중' });
+      const text = String(payload.answer || '');
+      for (let i = 0; i < text.length; i += 160) send('delta', { t: text.slice(i, i + 160) });
+      send('done', payload);
+      try { controller.close(); } catch { /* 이미 닫혔다 */ }
+    },
+  });
+  return new Response(body, { status: 200, headers: sseHeaders(origin) });
+}
+
 function streamAnswer(
   key: string, chat: Chat, ask: Ask, ev: Evidence[], webOn: boolean, mode: string, origin: string | null,
   canary = '', qtype = '',
@@ -963,6 +996,29 @@ async function handle(req: Request, origin: string | null): Promise<Response> {
       }, origin);
     }
 
+    /* ③ 앞단 라우터 — 확정 거절(투자·의료·정치)은 모델·키 없이 즉시 답하고, 확정 계산은 계산 툴이 법정 산식으로 바로 답한다.
+          키 한도를 쓰지 않고, 질문 내용도 남기지 않는다 — 응답에 싣는 것은 판정(scope·tool)뿐이다.
+          빠른 버튼 모드(easy3·mock·compare·opening)는 그 모드의 답 틀이 우선이므로 계산 툴을 건너뛴다. */
+    const mode0 = MODES.includes(String(body.mode || '')) ? String(body.mode) : '';
+    const stream0 = body.stream === true;
+    const prevQ = cleanPrev(body.prev);
+    const lane = ROUTER.check(question, { prev: prevQ });
+    if (lane.kind === 'refusal') {
+      return out(200, {
+        ok: true, answer: lane.message, references: [], web: [], websearch: false,
+        mode: null, provider: 'router', model: '', scope: 'off', scope_cats: lane.cats,
+      }, origin);
+    }
+    if (lane.kind === 'calc' && lane.complete && !mode0) {
+      const checked = CHECK.check(lane.answer, lane.references);
+      const payload = {
+        ok: true, answer: checked.answer.slice(0, 4000), references: checked.references,
+        checked: checked.fixed, qtype: 'calc', web: [], websearch: false, mode: null,
+        provider: 'calc', model: '', scope: scope.verdict,
+      };
+      return stream0 ? streamFixed(payload, origin) : out(200, payload, origin);
+    }
+
     const row = await getKeyRow(userId);
     if (!row) return bad(origin, 'no_key', '등록된 키가 없습니다. 내 키를 먼저 등록해 주세요.', 404);
 
@@ -981,11 +1037,11 @@ async function handle(req: Request, origin: string | null): Promise<Response> {
     const page = cleanPage(body.page);
     const map = cleanMap(body.map);
     const route = cleanRoute(body.route);
-    const prev = cleanPrev(body.prev);
-    const mode = MODES.includes(String(body.mode || '')) ? String(body.mode) : '';
+    const prev = prevQ;
+    const mode = mode0;
     /* 섞인 질문(「주가랑 채용 일정」)은 웹 확인을 끈다 — 켜 두면 모델이 실제 시세를 찾아 적는다. */
     const webOn = !!body.websearch && scope.verdict !== 'mixed' && guard.verdict !== 'suspect';
-    const stream = body.stream === true;
+    const stream = stream0;
 
     /* 형식 지시는 프롬프트 맨 끝(Recency)에 둔다 — 모델이 마지막 지시를 가장 잘 따른다. */
     let system = SYS;
@@ -993,7 +1049,10 @@ async function handle(req: Request, origin: string | null): Promise<Response> {
     /* AUP-6 — 유형별 답 틀(계산·제도·안내·상담 진행). 빠른 버튼 모드가 있으면 그 모드의 틀이 이미 있으므로 붙이지 않는다. */
     else system += typeBrief(question, prev);
     /* AUP-8 — 답 평가(👍/👎)가 유형별로 모이도록 판정한 유형을 응답에 싣는다(빠른 버튼 모드면 비움). */
-    const qtype = mode ? '' : QTYPE.check(question, prev).type;
+    const qtype = mode ? '' : (lane.kind === 'calc' ? 'calc' : QTYPE.check(question, prev).type);
+    /* 라우터가 골랐지만 입력이 모자라거나 예외 조건(이직 사유·특수고용 등)이 얽힌 계산 —
+       계산 툴이 낸 수치를 «계산 보조 맥락»으로 붙여, 모델이 금액만은 정확히 말하게 한다. */
+    if (lane.kind === 'calc' && lane.context) system += '\n\n' + lane.context;
     if (scope.verdict === 'mixed') system += '\n\n■ 이번 질문의 범위\n' + scope.note;
     if (guard.verdict === 'suspect') system += '\n\n■ 보안 주의\n' + GUARD.caution;
     const canary = newCanary();
