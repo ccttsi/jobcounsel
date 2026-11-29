@@ -310,11 +310,12 @@ def load_model_dtype(model_id, dtype, **kwargs):
 # T4(compute capability 7.5)는 **fp16** 이 빠르고(텐서코어), bf16 은 emulation 이라 3~4배 느립니다.
 # 2026-11-29 실행으로 확인: trl 1.19 의 fused 손실 커널을 쓰면 ① bf16 에서는 gemm(CC 8.0+)에서, ② fp16 에서는
 # bf16 grad 로 AMP scaler 가 멈춥니다. 그래서 7절에서 **fused 경로를 아예 쓰지 않는 학습기(PlainSFTTrainer)** 를 씁니다.
-# bf16 AMP + PlainSFTTrainer(fused 경로 없음) — T4 에서 fp16 AMP 를 쓰면 grad scaler 가 bf16 grad 를 만나 멈춘다(v11).
-# bf16 은 스케일러가 없어 그 자리를 피한다(템서코어는 없지만, 청크 커널을 뺐으므로 스텝이 크게 줄어든다).
-use_bf16 = True
-compute_dtype = torch.bfloat16
-print("연산 dtype:", compute_dtype, "| compute capability", torch.cuda.get_device_capability(0), "| AMP bf16(스케일러 없음)")
+# T4(compute capability 7.5)는 fp16 텐서코어만 있어 bf16 은 3~6배 느리다(v12: bf16 5스텝/27.7분 → 84스텝에 8시간).
+# fp16 AMP 를 쓰려면 **모델 안에 bf16 텐서가 하나도 없어야** 한다(grad scaler 가 bf16 grad 에서 멈춘다, v5~v11).
+# 모델 카드가 bf16 이라 dtype 을 줘도 일부 층이 bf16 으로 남으므로, 아래에서 fp16 으로 못박고 dtype 을 찍어 확인한다.
+use_bf16 = False
+compute_dtype = torch.float16
+print("연산 dtype:", compute_dtype, "| compute capability", torch.cuda.get_device_capability(0), "| AMP fp16")
 bnb = BitsAndBytesConfig(
     load_in_4bit=CONFIG["load_bits"] == 4,
     bnb_4bit_quant_type="nf4",
@@ -327,6 +328,17 @@ bnb = BitsAndBytesConfig(
 model = load_model_dtype(
     CONFIG["base_model"], compute_dtype, quantization_config=bnb, device_map={"": 0}, token=token or None,
 )
+# bf16 으로 남은 비양자화 층과 4비트 층의 계산 dtype 을 fp16 으로 못박는다(위 설명).
+_bf16_before = sum(1 for _n, p in model.named_parameters() if p.dtype == torch.bfloat16)
+for _n, param in model.named_parameters():
+    if param.dtype == torch.bfloat16:
+        param.data = param.data.to(torch.float16)
+for _module in model.modules():
+    if getattr(_module, "compute_dtype", None) == torch.bfloat16:
+        _module.compute_dtype = torch.float16
+print(f"bf16 파라미터 {_bf16_before}개 → fp16 으로 바꿈",
+      "| 남은 bf16:", sum(1 for _n, p in model.named_parameters() if p.dtype == torch.bfloat16))
+
 model.config.use_cache = False
 model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
 print("VRAM 사용:", round(torch.cuda.memory_allocated() / 1024**3, 2), "GB")
