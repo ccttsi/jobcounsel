@@ -27,15 +27,42 @@ data class Card(
     val num: String,
     val numLabel: String,
     val link: String,
+    /** 미니 그래프 막대 값(사이트 도표의 값 그대로). 강조 계열은 bars 쪽, 나머지는 dim 쪽에 같은 자리로 둔다. */
+    val bars: List<Double> = emptyList(),
+    val dim: List<Boolean> = emptyList(),
 ) {
-    fun toJson() = JSONObject().put("c", cat).put("t", title).put("s", sub).put("x", text)
-        .put("n", num).put("nl", numLabel).put("l", link)
+    fun toJson(): JSONObject {
+        val o = JSONObject().put("c", cat).put("t", title).put("s", sub).put("x", text)
+            .put("n", num).put("nl", numLabel).put("l", link)
+        if (bars.isNotEmpty()) o.put("b", JSONArray(bars)).put("bd", JSONArray(dim))
+        return o
+    }
 
     companion object {
-        fun from(o: JSONObject) = Card(
-            o.optString("c"), o.optString("t"), o.optString("s"), o.optString("x"),
-            o.optString("n"), o.optString("nl"), o.optString("l"),
-        )
+        fun from(o: JSONObject): Card {
+            val b = o.optJSONArray("b"); val d = o.optJSONArray("bd")
+            return Card(
+                o.optString("c"), o.optString("t"), o.optString("s"), o.optString("x"),
+                o.optString("n"), o.optString("nl"), o.optString("l"),
+                b?.let { a -> (0 until a.length()).map { a.optDouble(it, 0.0) } } ?: emptyList(),
+                d?.let { a -> (0 until a.length()).map { a.optBoolean(it, false) } } ?: emptyList(),
+            )
+        }
+
+        /** 사이트 도표({labels, series:[{values, emphasis}]})를 막대 줄로 편다. 이름표마다 계열 순서대로. */
+        fun barsOf(chart: JSONObject?): Pair<List<Double>, List<Boolean>> {
+            val series = chart?.optJSONArray("series") ?: return emptyList<Double>() to emptyList()
+            val n = chart.optJSONArray("labels")?.length() ?: 0
+            if (n == 0 || series.length() == 0 || series.length() > 3) return emptyList<Double>() to emptyList()
+            val v = mutableListOf<Double>(); val dm = mutableListOf<Boolean>()
+            for (i in 0 until n) for (k in 0 until series.length()) {
+                val s = series.getJSONObject(k)
+                val x = s.optJSONArray("values")?.optDouble(i, Double.NaN) ?: Double.NaN
+                if (x.isNaN()) continue
+                v += x; dm += (series.length() > 1 && !s.optBoolean("emphasis", false))
+            }
+            return if (v.size in 2..12 && v.all { it >= 0 }) v to dm else emptyList<Double>() to emptyList()
+        }
     }
 }
 
@@ -75,6 +102,10 @@ object Store {
     var Context.notifyFeed: Feed
         get() = Feed.of(sp(this).getString("notify_feed", "briefing"))
         set(v) = sp(this).edit().putString("notify_feed", v.key).apply()
+    /** 위젯 바탕의 주변광이 천천히 도는지(기본 켬). 끄면 완전히 멈춘 화면. */
+    var Context.motionOn: Boolean
+        get() = sp(this).getBoolean("motion", true)
+        set(v) = sp(this).edit().putBoolean("motion", v).apply()
     var Context.notifyHidden: String
         get() = sp(this).getString("notify_hidden", "") ?: ""
         set(v) = sp(this).edit().putString("notify_hidden", v).apply()
@@ -126,7 +157,7 @@ object Fetcher {
                 c.optString("category"), c.optString("title"), c.optString("kicker"),
                 c.optJSONObject("three_step")?.optString("what") ?: "",
                 n, nl, Feed.BRIEFING.page + "#" + c.optString("id"),
-            )
+            ).let { k -> Card.barsOf(c.optJSONObject("chart_data")).let { (b, d) -> k.copy(bars = b, dim = d) } }
         }
         return Edition(Feed.BRIEFING, date, head, list)
     }
@@ -149,7 +180,7 @@ object Fetcher {
             list += Card(
                 cats[it.optString("cat")] ?: "", it.optString("title"), it.optString("subtitle"),
                 it.optString("summary"), n, nl, Feed.EMERGING.page + "#i" + (i + 1),
-            )
+            ).let { k -> Card.barsOf(it.optJSONObject("market")).let { (b, d) -> k.copy(bars = b, dim = d) } }
         }
         return Edition(Feed.EMERGING, date, head, list)
     }

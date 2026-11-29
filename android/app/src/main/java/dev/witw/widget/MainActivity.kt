@@ -28,8 +28,10 @@ import android.widget.ScrollView
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
+import android.widget.ViewFlipper
 import dev.witw.widget.Store.notifyFeed
 import dev.witw.widget.Store.notifyHidden
+import dev.witw.widget.Store.motionOn
 import dev.witw.widget.Store.notifyOn
 
 /** 설정 한 장: 살아 있는 미리보기(위젯과 같은 넘김) · 홈 화면에 놓기 · 알림창/잠금화면 · 새로 받기 */
@@ -62,7 +64,7 @@ class MainActivity : Activity() {
 
         for (f in Feed.entries) {
             col.addView(text(if (f == Feed.BRIEFING) "오늘 브리핑" else "이머징 인더스트리", 13f, R.color.muted, bold = true).apply { setPadding(dp(4f), dp(18f), 0, dp(8f)) })
-            col.addView(preview(f), LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(184f)))
+            col.addView(preview(f), LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(196f)))
             col.addView(button("홈 화면에 놓기") { pin(f) }, lp(top = 10f))
         }
 
@@ -84,6 +86,16 @@ class MainActivity : Activity() {
         }, lp(top = 10f))
         col.addView(box, lp(top = 26f))
 
+        val motion = Switch(this).apply {
+            text = "위젯 바탕 빛 천천히 움직이기"
+            textSize = 16f
+            setTextColor(color(R.color.ink))
+            minHeight = dp(48f)
+            isChecked = motionOn
+            setOnCheckedChangeListener { _, on -> motionOn = on; Render.all(this@MainActivity); shown.clear(); sync() }
+        }
+        col.addView(panel().apply { addView(motion) }, lp(top = 14f))
+
         col.addView(button("지금 새로 받기") { refresh() }, lp(top = 14f))
         status = text("", 12.5f, R.color.muted).apply { setPadding(dp(4f), dp(10f), 0, 0) }
         col.addView(status)
@@ -91,66 +103,40 @@ class MainActivity : Activity() {
         if (Store.edition(this, Feed.BRIEFING) == null) refresh()
     }
 
-    /** 위젯과 같은 바탕·카드·단추. 넘길 때 위젯과 같은 움직임(아래에서 떠오름)으로 바뀐다. */
+    /** 미리보기 = 홈 위젯과 똑같은 그림(같은 RemoteViews를 앱 안에 펼친다). ◀ ▶·누르기도 위젯과 같이 동작한다. */
     private fun preview(f: Feed): View {
         val frame = FrameLayout(this).apply {
-            setBackgroundResource(if (f == Feed.BRIEFING) R.drawable.bg_br else R.drawable.bg_em)
             outlineProvider = object : ViewOutlineProvider() {
                 override fun getOutline(v: View, o: Outline) = o.setRoundRect(0, 0, v.width, v.height, resources.getDimension(R.dimen.widget_radius))
             }
             clipToOutline = true
         }
-        val holder = FrameLayout(this)
-        frame.addView(holder, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
-        holders[f] = holder
-        val nav = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        for ((icon, d) in listOf(R.drawable.ic_prev to -1, R.drawable.ic_next to 1)) {
-            nav.addView(ImageButton(this).apply {
-                setImageResource(icon); setBackgroundResource(R.drawable.btn_round)
-                contentDescription = if (d < 0) "이전" else "다음"
-                setOnClickListener { step(f, d) }
-            }, LinearLayout.LayoutParams(dp(44f), dp(44f)).apply { marginStart = dp(2f) })
-        }
-        frame.addView(nav, FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM or Gravity.END).apply { setMargins(0, 0, dp(8f), dp(8f)) })
+        holders[f] = frame
         return frame
     }
 
-    private fun step(f: Feed, d: Int) {
-        val n = Store.edition(this, f)?.cards?.size ?: return
-        Store.setIndex(this, f, ((Store.index(this, f) + d) % n + n) % n)
-        Render.move(this, f)   // 홈 화면 위젯·알림도 같은 장으로
+    private fun drawCard(f: Feed) {
+        val frame = holders[f] ?: return
+        frame.removeAllViews()
+        val wDp = ((resources.displayMetrics.widthPixels / resources.displayMetrics.density) - 40).toInt()
+        val v = Render.root(this, f, Geom(wDp, 196), preview = true).apply(this, frame)
+        frame.addView(v, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        shown[f] = Store.index(this, f)
     }
 
-    private fun drawCard(f: Feed, animate: Boolean) {
-        val holder = holders[f] ?: return
-        val e = Store.edition(this, f)
-        val old = holder.getChildAt(holder.childCount - 1)
-        if (e == null || e.cards.isEmpty()) {
-            holder.removeAllViews()
-            holder.addView(text("오늘 판을 받는 중입니다", 14f, R.color.ink).apply { gravity = Gravity.CENTER },
-                FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
-            shown.remove(f); return
-        }
-        val i = Store.index(this, f).coerceIn(0, e.cards.size - 1)
-        if (shown[f] == i && old != null && !animate) return
-        val card = e.cards[i]
-        val v = Render.item(this, f, i, e.cards.size, card).apply(this, holder)
-        v.setOnClickListener { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(card.link))) }
-        holder.addView(v)
+    /** 위젯·알림·미리보기 어디서 넘겨도 미리보기는 같은 움직임(겹쳐 흐름)으로 따라간다. */
+    private fun turn(f: Feed) {
+        val flip = holders[f]?.findViewById<ViewFlipper>(R.id.flipper) ?: return drawCard(f)
+        val i = Store.index(this, f)
+        if (i < flip.childCount && flip.displayedChild != i) flip.displayedChild = i
         shown[f] = i
-        if (animate && old != null) {
-            old.animate().translationY(-24f).alpha(0f).setDuration(180).setInterpolator(AccelerateInterpolator())
-                .withEndAction { holder.removeView(old) }.start()
-            v.alpha = 0f; v.translationY = 36f
-            v.animate().translationY(0f).alpha(1f).setStartDelay(90).setDuration(360).setInterpolator(DecelerateInterpolator(1.6f)).start()
-        } else if (old != null) holder.removeView(old)
     }
 
     /* 미리보기 ◀ ▶, 위젯·알림 단추, 새 판 도착 — 저장값이 바뀌면 화면도 따라간다. */
     private val onPref = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         runOnUiThread {
             when {
-                key?.startsWith("ix_") == true -> Feed.entries.firstOrNull { "ix_" + it.key == key }?.let { drawCard(it, true) }
+                key?.startsWith("ix_") == true -> Feed.entries.firstOrNull { "ix_" + it.key == key }?.let { turn(it) }
                 key?.startsWith("ed_") == true -> { shown.clear(); sync() }
                 else -> sync()
             }
@@ -161,7 +147,7 @@ class MainActivity : Activity() {
     override fun onPause() { Store.sp(this).unregisterOnSharedPreferenceChangeListener(onPref); super.onPause() }
 
     private fun sync() {
-        Feed.entries.forEach { drawCard(it, false) }
+        Feed.entries.forEach { if (shown[it] == null) drawCard(it) }
         notifySwitch.isChecked = notifyOn && Notifier.allowed(this)
         feedBtn.text = "알림에 먼저 띄울 지면 · " + (if (notifyFeed == Feed.BRIEFING) "브리핑" else "이머징")
         feedBtn.visibility = if (notifySwitch.isChecked) View.VISIBLE else View.GONE
