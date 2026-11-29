@@ -92,7 +92,8 @@ user   = ("근거:\n" + evidence + "\n\n" if evidence else "") + "질문: " + qu
 | 답 토큰에만 손실 | `trl<=0.2x` 에서만 켜짐 | 지침·근거를 외우지 않고 답하는 법을 배우게. **trl 1.19 에는 `DataCollatorForCompletionOnlyLM` 이 없어** 2026-11-29 재실행은 전체 토큰 손실로 돈다 — 답 토큰만으로 바꾸려면 학습 입력을 `input_ids`+`labels`(앞부분 -100)로 미리 토큰화해 넘기거나 `messages`+`assistant_only_loss` 로 옮겨야 한다(FTN-3b 후보) |
 | 시간 상한 | 150분 | Kaggle 주 30시간 중 6시간 비축 규칙 — 넘으면 스스로 멈춘다 |
 
-T4 는 bf16 이 없어 fp16 으로 돕니다(노트북이 자동 판별). 8B(Kanana)로 바꾸면 `max_seq_len` 을 2,048 로 낮추세요.
+T4 는 bf16 이 없어 fp16 으로 돕니다 — 노트북이 `torch.cuda.get_device_capability()` 로 판단합니다(8.0 이상만 bf16).
+`is_bf16_supported()` 는 torch 2.11 에서 T4 에도 True 를 답하지만, trl 1.19 의 손실 커널이 bf16 gemm(fp32 누적)을 8.0 이상에서만 허용해 첫 backward 에서 멈춥니다(2026-11-29 v4). 8B(Kanana)로 바꾸면 `max_seq_len` 을 2,048 로 낮추세요.
 
 ## 6. 알아 둘 한계
 
@@ -102,6 +103,8 @@ T4 는 bf16 이 없어 fp16 으로 돕니다(노트북이 자동 판별). 8B(Kan
   Kaggle 이미지의 transformers 가 5.20.2 로 오르면서 `warmup_ratio` 가 `TrainingArguments` 에서 빠졌기 때문입니다(로컬 5.24.1 에서도 같은 칸 목록 확인).
   노트북은 이제 비율을 스텝 수로 계산해 `warmup_steps` 로 넘기고, SFTConfig 가 실제로 받는 칸(dataclass fields)만 골라 넘깁니다.
   자기시험 `SftConfigTest` 가 5.x 모양(칸 없음)·4.x 모양(이름 다름) 두 판을 흨내 내어 이 자리를 계속 지킵니다.
+- **T4 에서 bf16 으로 돌리면 첫 backward 에서 멈춥니다** — `RuntimeError: gemm input type at::BFloat16 and output type float is only supported for CUDA devices with compute capability 8.0 or higher`(trl 1.19 손실 커널).
+  노트북이 compute capability 로 fp16/bf16 을 정합니다. `torch_dtype` → `dtype` 이름 변경도 판(version)에 맞춰 넘깁니다.
 - **Kaggle 은 T4 두 장을 함께 보여줄 때가 있습니다** — trl 1.19 의 `SFTTrainer` 는 `nn.DataParallel` 을 거부해
   `ValueError: SFTTrainer does not support nn.DataParallel` 로 멈춥니다(2026-11-29 v3 실행 In[9]). 노트북이 torch 를 부르기 전에
   `CUDA_VISIBLE_DEVICES=0` 으로 한 장만 보이게 합니다(두 장을 쓰려면 `WITW_CUDA_VISIBLE_DEVICES=0,1`).

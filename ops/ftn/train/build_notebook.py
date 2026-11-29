@@ -287,7 +287,14 @@ code(r'''
 from transformers import AutoModelForCausalLM, BitsAndBytesConfig
 from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
 
-compute_dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+# T4(compute capability 7.5)는 bf16 을 네이티브로 못 한다. torch 2.11 은 `is_bf16_supported()` 를 True 로 답하지만,
+# trl 1.19 의 손실 커널이 bf16 gemm(fp32 누적)을 compute capability 8.0 이상에서만 허용해 **첫 backward** 에서 멈춘다
+# (`gemm input type at::BFloat16 and output type float is only supported for ... 8.0 or higher`, 2026-11-29 v4 실행).
+# 그래서 «이름이 아니라 장치 세대»로 정한다.
+CAPABILITY = torch.cuda.get_device_capability(0)
+use_bf16 = CAPABILITY[0] >= 8
+compute_dtype = torch.bfloat16 if use_bf16 else torch.float16
+print("연산 dtype:", compute_dtype, "| compute capability", CAPABILITY, "| bf16 네이티브", use_bf16)
 bnb = BitsAndBytesConfig(
     load_in_4bit=CONFIG["load_bits"] == 4,
     bnb_4bit_quant_type="nf4",
@@ -333,6 +340,15 @@ except ImportError:                  # 자기시험(로컬·GPU 없음)에서도
     SFTConfig = None
 
 import dataclasses, inspect
+import transformers
+from transformers import AutoModelForCausalLM
+
+# transformers 5.x 는 `torch_dtype` → `dtype` 으로 이름이 바뀌었다.
+DTYPE_KEY = "dtype" if int(transformers.__version__.split(".")[0]) >= 5 else "torch_dtype"
+
+def load_model_dtype(model_id, dtype, **kwargs):
+    """이 판이 받는 이름으로 dtype 을 넘겨 모델을 올린다(병합·추론 셀이 같이 쓴다)."""
+    return AutoModelForCausalLM.from_pretrained(model_id, **{DTYPE_KEY: dtype}, **kwargs)
 
 def config_fields(cls):
     """`SFTConfig` 가 실제로 받는 칸 이름 — trl 은 **kwargs 로 넘기므로 dataclass 칸 목록이 진짜다."""
@@ -406,8 +422,8 @@ sft_cfg = build_sft_config(
         weight_decay=CONFIG["weight_decay"],
         lr_scheduler_type="cosine",
         optim="paged_adamw_8bit",
-        fp16=not torch.cuda.is_bf16_supported(),
-        bf16=torch.cuda.is_bf16_supported(),
+        fp16=not use_bf16,
+        bf16=use_bf16,
         gradient_checkpointing=True,
         logging_steps=10,
         logging_first_step=True,
@@ -508,8 +524,8 @@ if CONFIG["merge_after_train"]:
     del model, trainer
     torch.cuda.empty_cache()
 
-    base = AutoModelForCausalLM.from_pretrained(
-        CONFIG["base_model"], torch_dtype=compute_dtype, device_map={"": 0}, token=token or None,
+    base = load_model_dtype(
+        CONFIG["base_model"], compute_dtype, device_map={"": 0}, token=token or None,
     )
     merged = PeftModel.from_pretrained(base, adapter_dir).merge_and_unload()
     merged_dir = os.path.join(CONFIG["out_dir"], "merged")
@@ -556,8 +572,8 @@ for row in sample_rows:
 code(r'''
 # 병합본으로 같은 세 건을 다시 돌려 «학습 뒤» 답을 본다
 from transformers import AutoModelForCausalLM
-ft_model = AutoModelForCausalLM.from_pretrained(
-    os.path.join(CONFIG["out_dir"], "merged"), torch_dtype=compute_dtype, device_map={"": 0},
+ft_model = load_model_dtype(
+    os.path.join(CONFIG["out_dir"], "merged"), compute_dtype, device_map={"": 0},
 )
 ft_tok = AutoTokenizer.from_pretrained(os.path.join(CONFIG["out_dir"], "merged"))
 ft_model.eval()
