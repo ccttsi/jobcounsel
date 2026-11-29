@@ -2315,7 +2315,11 @@ def run_graph_checks():
     elif not os.path.exists(cases):
         fail("graph", f"{GRAPH_CASES} 가 없다 — 회귀 케이스 러너")
     else:
-        runner = subprocess.run([answer_check_node(), cases], capture_output=True, text=True)
+        try:
+            runner = subprocess.run([answer_check_node(), cases], capture_output=True, text=True)
+        except FileNotFoundError:
+            note("이 환경에는 node가 없어 그래프 회귀 케이스를 건너뛰었다 — CI(ubuntu)에서는 그대로 돈다")
+            return
         if runner.returncode != 0 and "Cannot find module" in (runner.stderr or "") and not shutil.which("node"):
             note("이 환경에는 node가 없어 그래프 회귀 케이스를 건너뛰었다 — CI(ubuntu)에서는 그대로 돈다")
         elif runner.returncode != 0:
