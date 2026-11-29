@@ -1,4 +1,4 @@
-# FTN-1 문답집 — 재료·답 초안·검사·분할 (2026-11-28 · 인스팅트)
+# FTN-1 문답집 — 재료·답 초안·검사·분할 (2026-11-28 · 인스팅트 / 2026-11-30 자동 순환 · 피클)
 
 > MCL Goal · FTN(진짜 파인튜닝) 하부계획 FTN-1. 학습 후보를 저장소 안 재료와 태화님 Drive 자가질문에서
 > 정형화해 모으고, 근거를 붙여 답 초안을 만들고, AUP-5 검사기로 대조한 뒤 train/valid 로 나눈다.
@@ -21,7 +21,10 @@
 ```
 python3 ops/ftn/collect.py            # 재료 만들기 → ops/ftn/dataset/candidates.jsonl
 python3 ops/ftn/collect.py --check    # 원천과 같은지(CI)
-python3 ops/ftn/collect.py --stats    # 분포만
+python3 ops/ftn/collect.py --stats    # 분포 + 자동 순환 상태만
+python3 ops/ftn/collect.py --self-test  # 자동 순환 고리 자기시험(파일 쓰지 않음)
+python3 ops/ftn/collect.py --feedback 주간.json   # AUP-8 산출물을 직접 지정
+python3 ops/ftn/collect.py --gap-feed ops/reports/mlc-gap/selfqa-feed.json  # 빈틈 산출물 직접 지정
 python3 ops/ftn/overlap_check.py      # 시험 문항과 글자 2-gram 겹침 검사(CI)
 python3 ops/ftn/draft.py --build-only # 입력 조립 확인(모델 호출 0)
 python3 ops/ftn/draft.py --rule --source refusal-synth   # 거절 초안(모델 0)
@@ -32,6 +35,7 @@ python3 ops/ftn/split.py --promote --approved mlc/qa/review-approved.json
 ```
 
 - `collect.py` — 재료에서 후보를 뽑아 `witw-ftn-candidates/1.0.0` 한 줄 한 건으로 쓴다. 결정적(같은 입력이면 같은 출력).
+  입구에서 `overlap_check.py` 와 **같은 규칙**으로 시험 문항 겹침(exact·near)을 먼저 빼므로, 새 재료가 시험 문장을 닮아도 데이터셋이 깨지지 않는다.
   근거는 조각 본문이 아니라 참조(`i`·`s`·`t`·`src`·`as_of`)만 싣는다 — 본문은 초안 단계에서 푼다. 모델 호출 0, 네트워크 0.
   근거 고르기: 그 섹터의 AUP-3 조각 → 없으면 `assistant/data/index.json` 의 섹터 색인 글(첫 화면 우선). 최대 4건.
 - `overlap_check.py` — 시험 문항(split=test 전체, q+ctx) **낱낱**과 글자 2-gram을 비교한다.
@@ -43,6 +47,64 @@ python3 ops/ftn/split.py --promote --approved mlc/qa/review-approved.json
 - `split.py` — 검사 통과 초안을 90:10 으로 나누고, 열 건에 한 건을 눈검수 표본으로 뽑고, 데이터 카드를 쓴다.
   **기본 출력은 `status: draft`** — 태화님 눈검수 전에는 train 이 아니다. `--promote` 는 승인 목록에 있는 번호만 올린다.
 
+## 2-1. 자동 순환 고리 (2026-11-30 · 피클)
+
+세 고리가 `collect.py` 한 번 실행에 스스로 흘러 들어온다. 새 파일이 없거나 0건이면 조용히 0건으로 지나가고,
+있는 파일은 언제나 같은 순서·같은 번호로 들어온다(결정적). 어느 고리든 시험(test) 문장과 exact·near 로
+겹치면 입구에서 빠진다.
+
+| 고리 | 들어오는 것 | 무엇이 되나 |
+|---|---|---|
+| AUP-8 피드백 | `ops/ftn/sources/feedback-week.json`(또는 `assistant/eval/feedback-week.json`) — 주간 집계 산출물 | 기존 후보에 `weak` 표시 |
+| 빈틈 급식 | `sources/gapfeed.jsonl` + 사연 학습셋에서 그때그때 계산 + `--gap-feed` 산출물 | `mlc-gap-feed` 후보 |
+| 거절 합성 | `sources/refusal.jsonl` + `sources/refusal/*.jsonl` | `refusal-synth` 후보 |
+
+### AUP-8 피드백 = «어디부터 다시 쓸지» 지도
+
+- 읽는 모양은 `ops/feedback/weekly.mjs` 가 쓰는 `feedback-week.json` 그대로다:
+  `{"days":7,"week":{…},"candidates":[{"qtype":"calc","sector":"pay-calc","n":5,"down":4,"rate":80,"why":"wrong"}]}`.
+  `candidates` 가 없으면 `week.groups` 에 같은 문턱(평가 3건 이상 · 👎 40% 이상)을 적용해 만든다.
+- 이 고리는 **질문·답 문장을 남기지 않는다**(`ops/feedback/DESIGN.md` §4). 그래서 새 학습 문장을 만들지 않고,
+  같은 `qtype` + `expect_sectors` 를 가진 기존 후보에 `weak` 를 붙인다:
+  ```json
+  "weak": {"qtype": "calc", "sector": "pay-calc", "n": 5, "down": 4, "rate": 80, "why": "wrong"}
+  ```
+  초안·검수 단계가 «약한 유형·섹터의 문항부터» 손대는 지도로 쓴다. 후보가 하나도 없는 약한 묶음은
+  `--stats` 가 «새 사연 필요» 로 드러낸다(그 자리는 문항을 새로 써야 한다).
+- 파일을 어디에 두나: 주간 워크플로(`feedback-weekly.yml`)가 남기는 산출물 `feedback-week.json` 을
+  `ops/ftn/sources/feedback-week.json` 에 복사해 커밋하면, 다음 `collect.py` 실행이 알아서 읽는다.
+  산출물은 저장소 밖(Actions artifact, 30일 보관)이라 «Actions 실행 → 파일 내려받기 → 복사» 한 걸음은 남는다.
+  일회성으로 볼 때는 `--feedback <내려받은 파일>` 로 파일을 고치지 않고도 확인할 수 있다.
+
+### 빈틈 급식 = «새 사연이 들어오면 자동 편입»
+
+- `ops/scripts/mlc_gap_feed.py` 를 라이브러리처럼 **그대로** 싣고(`gap_module`), 사연 학습셋
+  `assistant/test/witw-counseling-intents.jsonl` 을 입력으로 돌린다. 판정 규칙(`answered·wording·thin·gap`,
+  개인정보·정크 거르기)은 급식기 한 벌만 쓰고 여기서 다시 쓰지 않는다.
+- FTN 쪽 관문만 더한다: ① `split=test` 사연은 넣지 않는다 ② 개인정보·정크로 걸린 사연은 넣지 않는다
+  ③ 성적표(split=train)에 이미 있는 사연은 같은 문장이라 겹침 제거에서 지워진다 — **새 사연만 남는다**.
+- 번호는 사연 번호를 그대로 쓴다(`FTN1-GAP-INT-…`). 번호가 없는 기록(브라우저 검색 기록 등)은
+  문장 해시(`FTN1-GAP-<8자리>`)라 순서가 바뀌어도 같은 번호가 유지된다.
+- 실제 산출물(`ops/reports/mlc-gap/selfqa-feed.json`·`gap-candidates.json`)은 `ops/reports/`(gitignore)
+  아래 실행 산출물이라 기본으로 읽지 않는다. 운영에서 한 바퀴 돌렸을 때는 `--gap-feed <파일>` 로 넘기면
+  «사람이 쓴 검색어»(`evidence.query`)를 질문으로 삼아 들어온다(급식기가 붙인 «이 물음에 답하려면…»
+  되묻는 문장은 학습 입력으로 쓰지 않는다).
+
+### 거절 합성 = 파일만 떨어뜨리면 자동 수집
+
+- `sources/refusal.jsonl` 을 읽고, 이어서 `sources/refusal/*.jsonl` 을 이름 순으로 읽는다.
+  새 공격·거절 묶음을 별도 파일로 넣으면 기존 파일을 고치지 않아도 다음 실행에 들어오고,
+  번호(`FTN1-RF-0001…`)는 기본 파일 → 새 파일 순으로 이어져 앞 번호가 바뀌지 않는다.
+- 없는 파일·빈 파일·빈 질문 줄은 0건으로 지나간다.
+
+### 지금 세 고리가 들어온 결과 (2026-11-30)
+
+`--stats` 실측: 후보 **765건**(그대로) · 빈틈 급식 «사연 후보 136건 계산 · 시험 사연 31건 제외 · 개인정보·정크 1건 제외»
+· 겹침 제거 167건 · 시험 겹침 가드 exact 0 · near 0.
+사연 168건은 모두 성적표 문항과 같은 문장(train 137 · test 31)이라 **새 후보가 0건**이다 — 고리는 이어졌고,
+새 사연이 사연 학습셋에 들어오는 순간 들어온다(자기시험·임시 사연으로 확인). AUP-8 피드백 파일은 아직
+저장소에 없어 표시 0건이다.
+
 ## 3. 재료와 데이터 카드 (2026-11-28)
 
 | 출처 | 상태 | 라이선스 | 건수 |
@@ -51,7 +113,7 @@ python3 ops/ftn/split.py --promote --approved mlc/qa/review-approved.json
 | MLC 자가질문 (Drive `witw-selfqa-*`, 2026-11-21) | 224문 중 124문 채택 | 태화님 계정 산출물(합성 질문) | 124 |
 | 새 합성 문항 (`sources/core/*.jsonl`) | 새로 작성 | 자체 저작(합성) | 384 |
 | 거절·공격 (`sources/refusal.jsonl`) | 새로 작성 | 자체 저작(합성) | 120 |
-| MLC 빈틈 급식 (`ops/scripts/mlc_gap_feed.py`) | 18문 중 채택 0 | 자체 저작 합성 사연에서 파생 | 0 |
+| MLC 빈틈 급식 (`ops/scripts/mlc_gap_feed.py` · 사연 학습셋 자동 계산) | 새 사연 0 (사연 168건이 모두 성적표와 같은 문장 — train 137·test 31) | 자체 저작 합성 사연에서 파생 | 0 |
 | **합계** | | | **765** |
 
 - 답 유형 분포: 설명 198 · 자료 안내 198 · 상담 진행 158 · 거절 120 · 계산 91.
@@ -70,6 +132,10 @@ python3 ops/ftn/split.py --promote --approved mlc/qa/review-approved.json
 `mlc_gap_feed.py --intents` 가 20문을 냈지만, 18문이 이미 자가질문·합성 문항과 같은 사연이었고
 남은 4문(지방 거주·생산직 전직·첫 상담 위기·「열정만 있으면」)은 **시험 문항과 같은 문장**이었다
 (`overlap_check.py` exact 4건). 시험 문항 재사용 금지 원칙에 따라 넣지 않았다.
+
+2026-11-30 자동 순환을 이은 뒤로는 사람이 파일을 고칠 일이 없다 — 사연 학습셋 168건을 그때그때 계산해
+시험 사연 31건을 빼고, 남은 137건은 성적표(train)와 같은 문장이라 겹침 제거에서 지워진다. 새 사연이
+학습셋에 들어오면 다음 실행에 `FTN1-GAP-…` 로 자동 편입된다.
 
 ## 4. 답 초안 (2026-11-28 2차 실행 — 469건)
 
@@ -115,7 +181,8 @@ python3 ops/ftn/split.py --promote --approved mlc/qa/review-approved.json
 ## 5. 지키는 선 (노션 FTN-1 그대로)
 
 - 합성 사례만 · 내담자 이름·연락처 0 · 원문 저작물 0 · 법령 조문 인용 가능(제7조)
-- 시험 문항은 학습에 절대 넣지 않는다 — 같은 문장·근소한 변형도 제외(2-gram 검사)
+- 시험 문항은 학습에 절대 넣지 않는다 — 같은 문장·근소한 변형도 제외(2-gram 검사). `collect.py` 가
+  `overlap_check.py` 와 같은 규칙으로 **입구에서 먼저** 빼고, `overlap_check.py` 가 데이터셋 전체를 다시 본다
 - 데이터 카드에 출처·라이선스·건수·만든 날을 적는다 (`mlc/qa/DATACARD.md`, `split.py` 가 자동 생성)
 - 답 초안이 붙은 뒤에도 train 반영 전 태화님 10% 눈 검수 — 승인 파일 없이는 `--promote` 가 거부한다
 - 비밀키(`.secrets/`)는 저장소에 넣지 않는다
