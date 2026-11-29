@@ -16,7 +16,7 @@
 //   4) 내 대화 기록함(history_*) — 스레드 목록·메시지의 저장·조회·이름변경·삭제·전체비우기.
 //      user_id 는 언제나 session_token 에서만 정하고, 모든 쿼리에 user_id 조건을 붙인다.
 //   6) 답 평가(feedback, AUP-8) — 👍/👎·유형·인용 섹터·고정 이유만. 질문·답 문장과 사용자 번호는 평가 줄에 없다.
-//   5) 연결 테스트(ping) — 9초 안에 끝난다. 건너뛴 모델은 모델명·사유·HTTP 코드만 `skipped` 로 돌려주고,
+//   5) 연결 테스트(ping) — 12초 안에 끝난다(남은 시간을 남은 모델 수로 나눠 Lite까지 반드시 물어본다). 건너뛴 모델은 모델명·사유·HTTP 코드만 `skipped` 로 돌려주고,
 //      타임아웃·5xx로 밀렸을 때만 구글 공식 상태 피드를 2초 안에 확인해 `google_status` 로 붙인다.
 //
 // 지키는 선
@@ -102,7 +102,7 @@ function modelOrder(): string[] {
 const MODEL_TIMEOUT_MS = 12000;   // 모델 한 번 호출 상한(일반 대화 첫 응답) — 25초는 너무 느렸다
 const CHAIN_DEADLINE_MS = 55000;  // 체인 전체 상한(Edge Function 실행 한도 안쪽)
 const PING_TIMEOUT_MS = 8000;     // 연결 테스트 — 모델 한 번 호출 상한(타사이트처럼 10초 안쪽)
-const PING_DEADLINE_MS = 9000;    // 연결 테스트 — 체인 전체 상한(구글 상태 확인 2초는 겹쳐 돌린다)
+const PING_DEADLINE_MS = 12000;   // 연결 테스트 — 체인 전체 상한(4모델이 남은 시간을 나눠 써 한 모델 최소 3초 · 구글 상태 확인 2초는 겹쳐 돌린다)
 const STATUS_TIMEOUT_MS = 2000;   // 구글 공식 상태 피드 확인 상한
 const STATUS_URL = 'https://status.cloud.google.com/incidents.json';
 const STATUS_PAGE = 'https://status.cloud.google.com/';
@@ -627,14 +627,21 @@ async function callGemini(key: string, chat: Chat, ask: Ask, chain: ChainOpts = 
   let tried = 0;
   let allQuota = true;
 
-  for (const model of modelOrder()) {
+  const order = modelOrder();
+  for (let mi = 0; mi < order.length; mi++) {
+    const model = order[mi];
     if (deadline - Date.now() <= 0) break;
     let opts = ask;
     let quotaOnly = true;
 
     for (;;) {
       /* 남은 시간을 넘기지 않게 모델 한 번의 상한을 깎는다 — 연결 테스트가 10초를 넘지 않는 이유. */
-      const budget = Math.min(perModel, deadline - Date.now());
+      /* 남은 시간을 남은 모델 수로 나눠 쓴다 — 한 모델이 응답 없이 버티면(시간 초과) 뒤 모델은 물어볼 시간조차 없었다
+         (2026-11-29 태화님 실기기: 연결 테스트 3.8 503 → 3.6 8초 타임아웃 → 9초 상한에 끝나 Lite 두 모델은 시도 0).
+         한 번은 최소 2초를 준다. 일반 답(55초·모델 12초)은 몫이 12초보다 커서 그대로다. */
+      const left = deadline - Date.now();
+      const share = Math.max(2000, Math.floor(left / (order.length - mi)));
+      const budget = Math.min(perModel, share, left);
       const attempt = await geminiOnce(key, chat, model, opts, budget);
       if (attempt.ok) return { text: attempt.text, web: attempt.web, model };
       if (attempt.kind === 'key') throw new ChainFail('key');       // 키가 틀렸다 — 다른 모델도 마찬가지다
