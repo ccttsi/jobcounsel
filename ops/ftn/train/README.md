@@ -106,7 +106,9 @@ T4 는 bf16 이 없어 fp16 으로 돕니다 — 노트북이 `torch.cuda.get_de
 - **학습기는 trl 의 fused LM head 를 쓰지 않습니다**(`PlainSFTTrainer`) — trl 1.19 는 손실을 청크 커널로 계산하고 지표용
   forward 를 한 번 더 도는데, T4 에서는 ① bf16 이면 `_addmm_fp32` 의 gemm(CC 8.0 이상)에서 ② fp16 이면 bf16 grad 로 AMP scaler 가
   `_amp_foreach_non_finite_check_and_unscale_cuda not implemented for 'BFloat16'` 에서 멈춥니다(v4~v9). 스텝 시간도 2배였습니다(v10: 84스텝 중 22스텝·150분).
-  `compute_loss` 만 모델의 기본 손실로 바꾸면 두 함정과 느려짐을 함께 피합니다(bf16 v10 이 1스텝 410초 → fp16 목표).
+  `compute_loss` 만 모델의 기본 손실로 바꾸면 두 함정과 느려짐을 함께 피합니다.
+- **연산은 bf16 AMP** 입니다 — fp16 AMP 는 fused 경로를 빼도 같은 bf16 grad 에서 멈춥니다(v11). bf16 은 스케일러가 없어 안전하고,
+  청크 커널을 뺐으므로 스텝 시간은 v10 보다 크게 줄어듭니다(T4 는 bf16 텐서코어가 없어 fp16 만큼 빠르지는 않습니다).
 - **Kaggle 이미지의 torchao 0.10.0 은 peft 0.21 과 맞지 않습니다** — 어댑터를 심을 때(병합 셀) `ImportError: only versions above 0.16.0 are supported`.
   노트북이 torchao 를 지웁니다(우리는 쓰지 않는다).
 - **4비트로 올릴 때 dtype 을 함께 넘겨야 합니다** — transformers 5.x 는 dtype 을 주지 않으면 모델 카드의 bf16 으로 올려
