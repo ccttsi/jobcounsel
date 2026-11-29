@@ -8,7 +8,8 @@
     다르면 LoRA 가 배운 «근거 읽는 자리»를 서빙에서 못 찾는다.
   · 눈검수 전(draft)·검사 실패·개인정보·시험 문항 겹침은 학습 입력에서 빠진다.
   · 후보 표·프롬프트 사본이 원천(`ops/serve/zerogpu/prompts/measure_prompts.json`)·법정 수치와 어긋나지 않는다.
-  · 노트북이 유효한 ipynb 이고, 비밀값을 박지 않았고, 4비트·LoRA·SFTTrainer·병합 셀을 갖췄다.
+  · 노트북이 유효한 ipynb 이고, 비밀값을 박지 않았고, 4비트·LoRA·순수 PyTorch 학습 루프·병합 셀을 갖췄다.
+  · 그 루프에 `Trainer`·`accelerate`·`GradScaler` 가 다시 들지 않는다(2026-11-29 v13 이 멈춘 세 겹).
 """
 import json
 import os
@@ -232,74 +233,57 @@ class MeasureTest(unittest.TestCase):
         self.assertIn("qwen3-4b-instruct", out.stdout)
 
 
-class SftConfigTest(unittest.TestCase):
-    """`warmup_ratio` 가 사라진 transformers 5.x(2026-11-29 Kaggle 5.20.2)에서 학습 설정이 서는지 본다.
+class TrainLoopTest(unittest.TestCase):
+    """7절 순수 루프의 «스텝 셈»과 «스케줄» — GPU 없이 함수만 싣어 확인한다.
 
-    노트북 «7. 학습» 첫 셀의 함수를 **그대로** 싣고, 판(version) 모양이 다른 가짜 SFTConfig 로 확인한다
-    (2026-11-29 `In[8]` 이 `unexpected keyword argument 'warmup_ratio'` 로 멈춘 자리).
+    2026-11-29 v13 이 `Trainer` → `accelerate` → `GradScaler` 를 지나다 첫 스텝에서 멈춘 뒤,
+    그 세 겹을 드러내고 직접 쓴 루프의 셈이 문서의 숫자(84스텝·warmup 3스텝·에폭 끝 6)와 어긋나지 않는지 지킨다.
     """
 
-    def _cell(self, needle):
-        with open(os.path.join(HERE, "ftn3_qlora.ipynb"), encoding="utf-8") as fh:
-            nb = json.load(fh)
-        for cell in nb["cells"]:
-            if cell["cell_type"] == "code" and needle in "".join(cell["source"]):
-                return "".join(cell["source"])
-        self.fail(f"노트북에서 «{needle}» 가 있는 셀을 못 찾았다")
+    LR = 2e-4
 
-    def _load(self, stub):
-        ns = {"dataclasses": dataclasses, "inspect": inspect, "math": math}
-        exec(self._cell("def build_sft_config"), ns)
-        ns["SFTConfig"] = stub
-        return ns
+    def setUp(self):
+        with open(os.path.join(HERE, "ftn3_qlora.ipynb"), encoding="utf-8") as fh:
+            self.nb = json.load(fh)
+
+    def _ns(self, warmup=3, total=84):
+        """노트북의 «7. 학습» 함수 셀을 그대로 싣는다(판·GPU 없이 도는 부분만)."""
+        for cell in self.nb["cells"]:
+            if cell["cell_type"] != "code":
+                continue
+            src = "".join(cell["source"])
+            if "def plan_chunks" in src:
+                ns = {"math": math, "CONFIG": {"lr": self.LR}, "WARMUP_STEPS": warmup, "TOTAL_STEPS": total}
+                exec(src, ns)
+                return ns
+        self.fail("노트북에서 «def plan_chunks» 가 있는 셀을 못 찾았다")
 
     def test_warmup_ratio_becomes_steps(self):
-        @dataclasses.dataclass
-        class SFTConfig5:                 # transformers 5.x 모양 — warmup_ratio 칸이 없다
-            output_dir: str = ""
-            warmup_steps: int = 0
-            max_length: int = 1024
-            eval_strategy: str = "no"
-            dataset_text_field: str = "text"
-
-        ns = self._load(SFTConfig5)
-        steps, total = ns["plan_warmup"](list(range(438)), 1, 16, 3, 0.03)
+        ns = self._ns()
+        steps, total = ns["plan_warmup"](438, 1, 16, 3, 0.03)
         self.assertEqual(total, 84)        # ceil(438/16)=28 스텝/에폭 × 3에폭
         self.assertEqual(steps, 3)         # 84 × 0.03 = 2.52 → 3스텝
-        cfg = ns["build_sft_config"](
-            {"output_dir": "out", "warmup_steps": steps, "dataset_text_field": "text",
-             "max_length": 2560, "eval_strategy": "steps"},
-        )
-        self.assertEqual(cfg.warmup_steps, 3)
-        self.assertEqual(cfg.max_length, 2560)
-        self.assertEqual(cfg.eval_strategy, "steps")
 
-    def test_old_names_are_matched(self):
-        @dataclasses.dataclass
-        class SFTConfig4:                 # transformers 4.x 모양 — 이름이 다르다
-            output_dir: str = ""
-            warmup_steps: int = 0
-            max_seq_length: int = 1024
-            evaluation_strategy: str = "no"
+    def test_steps_match_chunks(self):
+        ns = self._ns()
+        chunks = ns["plan_chunks"](438, 1, 16)
+        self.assertEqual(len(chunks), 28)          # 에폭당 스텝 — plan_warmup 과 같은 셈
+        self.assertEqual(sum(chunks), 438)         # 마이크로배치를 하나도 빠뜨리지 않는다
+        self.assertEqual(max(chunks), 16)          # 누적 16 을 넘지 않는다
 
-        ns = self._load(SFTConfig4)
-        cfg = ns["build_sft_config"](
-            {"output_dir": "out", "warmup_steps": 2, "max_length": 2560, "eval_strategy": "steps"},
-        )
-        self.assertEqual(cfg.max_seq_length, 2560)
-        self.assertEqual(cfg.evaluation_strategy, "steps")
+    def test_short_tail_chunk(self):
+        """에폭 끝의 모자란 묶음은 그 수로 나눠 «평균» 을 지킨다(438 = 27×16 + 6)."""
+        ns = self._ns()
+        self.assertEqual(ns["plan_chunks"](22, 1, 16), [16, 6])
+        self.assertEqual(ns["plan_chunks"](438, 1, 16)[-1], 6)
 
-    def test_removed_argument_is_dropped(self):
-        """판에 없는 인자는 넘기지 않고 넘기지 않은 이름을 찍는다 — 5.x 에서 `warmup_ratio` 가 그렇다."""
-        @dataclasses.dataclass
-        class SFTConfig5:
-            output_dir: str = ""
-            warmup_steps: int = 0
-
-        ns = self._load(SFTConfig5)
-        cfg = ns["build_sft_config"]({"output_dir": "out", "warmup_steps": 3, "warmup_ratio": 0.03})
-        self.assertEqual(cfg.warmup_steps, 3)
-        self.assertFalse(hasattr(cfg, "warmup_ratio"))
+    def test_lr_warmup_then_cosine(self):
+        ns = self._ns()
+        lr_at = ns["lr_at"]
+        self.assertAlmostEqual(lr_at(1), self.LR / 3, places=12)     # 선형 warmup 첫 스텝
+        self.assertAlmostEqual(lr_at(3), self.LR, places=12)         # warmup 끝 = lr
+        self.assertLess(lr_at(84), lr_at(42))                        # 그 뒤로는 줄기만 한다
+        self.assertAlmostEqual(lr_at(84), 0.0, places=12)            # cosine 은 0 으로 끝난다
 
 
 class NotebookTest(unittest.TestCase):
@@ -318,15 +302,32 @@ class NotebookTest(unittest.TestCase):
 
     def test_has_the_steps(self):
         code = "\n".join("".join(c["source"]) for c in self.nb["cells"] if c["cell_type"] == "code")
-        for needle in ("BitsAndBytesConfig", "load_in_4bit", "LoraConfig", "SFTTrainer",
-                       "merge_and_unload", "prepare_sft", "apply_chat_template"):
+        for needle in ("BitsAndBytesConfig", "load_in_4bit", "LoraConfig", "model.train()",
+                       ".backward()", "clip_grad_norm_", "optimizer.step()", "merge_and_unload",
+                       "prepare_sft", "apply_chat_template"):
             self.assertIn(needle, code, needle)
+    def test_no_trainer_wrapper(self):
+        """2026-11-29 v13 이 첫 스텝에서 멈춘 세 겹(`Trainer`·`accelerate`·`GradScaler`)을 다시 들이지 않는다.
+
+        파라미터가 bf16 0개여도 grad 에 bf16 이 섞여 `_amp_foreach_non_finite_check_and_unscale_cuda` 가
+        멈췄다. 루프를 직접 쓰면 그 커널을 부를 자리가 없다 — 이 시험이 그 자리를 다시 만들지 막는다.
+        """
+        code = "\n".join("".join(c["source"]) for c in self.nb["cells"] if c["cell_type"] == "code")
+        for needle in ("from trl", "SFTTrainer", "import accelerate", "from accelerate",
+                       "GradScaler(", "TrainingArguments"):
+            self.assertNotIn(needle, code, needle)
+        self.assertIn("LOSS_SCALE", code)            # 고정 배율로 fp16 언더플로만 막는다
+        self.assertIn("grad_dtypes", code)           # 나오는 grad 의 dtype 을 원장으로 남긴다
+        self.assertIn("optimizer.step()", code)      # 우리가 직접 밟는다
 
     def test_no_warmup_ratio_argument(self):
-        """transformers 5.x 에서 사라진 `warmup_ratio` 를 SFTConfig 에 직접 넘기지 않는다(2026-11-29 In[8] 오류)."""
+        """transformers 5.x 에서 사라진 `warmup_ratio` 를 설정 클래스에 직접 넘기지 않는다(2026-11-29 In[8] 오류).
+
+        이제 `warmup_ratio` 는 CONFIG 칸으로만 남고 `plan_warmup` 이 스텝 수로 바꾼다.
+        """
         code = "\n".join("".join(c["source"]) for c in self.nb["cells"] if c["cell_type"] == "code")
         self.assertNotIn("warmup_ratio=", code)
-        self.assertIn("warmup_steps=", code)
+        self.assertIn("warmup_steps", code)
 
     def test_no_secret_literals(self):
         code = "".join("".join(c["source"]) for c in self.nb["cells"] if c["cell_type"] == "code")

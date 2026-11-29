@@ -89,11 +89,11 @@ user   = ("근거:\n" + evidence + "\n\n" if evidence else "") + "질문: " + qu
 | LoRA | r=16 · α=32 · dropout 0.05 | 4B QLoRA 표준값. 8B 는 r=8~16 |
 | 배치 | 1 × 누적 16 (=16) | T4 메모리. 실효 배치 16 이면 490건 × 3에폭 ≈ 92스텝 |
 | lr·스케줄 | 2e-4 · cosine · warmup 3% | QLoRA 관례값. 발산하면 절반으로. **비율은 스텝 수로 바꿔 넘긴다** — transformers 5.x 에서 `warmup_ratio` 가 사라졌다(2026-11-29 Kaggle 5.20.2). 490건×3에폭=84스텝이면 3스텝 |
-| 답 토큰에만 손실 | `trl<=0.2x` 에서만 켜짐 | 지침·근거를 외우지 않고 답하는 법을 배우게. **trl 1.19 에는 `DataCollatorForCompletionOnlyLM` 이 없어** 2026-11-29 재실행은 전체 토큰 손실로 돈다 — 답 토큰만으로 바꾸려면 학습 입력을 `input_ids`+`labels`(앞부분 -100)로 미리 토큰화해 넘기거나 `messages`+`assistant_only_loss` 로 옮겨야 한다(FTN-3b 후보) |
+| 답 토큰에만 손실 | 아직 전체 토큰 | 지침·근거를 외우지 않고 답하는 법을 배우게 하려면 답 토큰만 손실을 걸어야 한다. 지금은 학습 입력을 `input_ids`+`labels` 로 미리 토큰화하며 **앞부분 -100 마스킹이 아직 없다**(FTN-3b 과제) — `run.json` 의 `notes` 에 «전체 토큰에 손실» 로 남는다 |
 | 시간 상한 | 150분 | Kaggle 주 30시간 중 6시간 비축 규칙 — 넘으면 스스로 멈춘다 |
 
-T4 는 bf16 이 없어 fp16 으로 돕니다 — 노트북이 `torch.cuda.get_device_capability()` 로 판단합니다(8.0 이상만 bf16).
-`is_bf16_supported()` 는 torch 2.11 에서 T4 에도 True 를 답하지만, trl 1.19 의 손실 커널이 bf16 gemm(fp32 누적)을 8.0 이상에서만 허용해 첫 backward 에서 멈춥니다(2026-11-29 v4). 8B(Kanana)로 바꾸면 `max_seq_len` 을 2,048 로 낮추세요.
+T4 는 bf16 텐서코어가 없어 fp16 으로 돕니다 — 노트북이 `compute_dtype = torch.float16` 으로 못박고 autocast 도 fp16 입니다.
+`is_bf16_supported()` 는 torch 2.11 에서 T4 에도 True 를 답하지만, bf16 은 T4 에서 emulation 이라 느립니다(v12: bf16 5스텝/27.7분). 게다가 v4 는 bf16 으로 돌다 첫 backward 에서 gemm(CC 8.0 이상) 조건에 걸렸습니다. 8B(Kanana)로 바꾸면 `max_seq_len` 을 2,048 로 낮추세요.
 
 ## 6. 알아 둘 한계
 
@@ -101,26 +101,29 @@ T4 는 bf16 이 없어 fp16 으로 돕니다 — 노트북이 `torch.cuda.get_de
   재료(초안)가 늘면 `split.py --promote` → `prepare_sft.py` → Dataset 새 판 → 커널 다시 실행으로 같은 흐름을 반복합니다.
 - **2026-11-29 06:03 첫 자동 실행은 `In[8]` 에서 멈췄습니다** — `TypeError: SFTConfig.__init__() got an unexpected keyword argument 'warmup_ratio'`.
   Kaggle 이미지의 transformers 가 5.20.2 로 오르면서 `warmup_ratio` 가 `TrainingArguments` 에서 빠졌기 때문입니다(로컬 5.24.1 에서도 같은 칸 목록 확인).
-  노트북은 이제 비율을 스텝 수로 계산해 `warmup_steps` 로 넘기고, SFTConfig 가 실제로 받는 칸(dataclass fields)만 골라 넘깁니다.
-  자기시험 `SftConfigTest` 가 5.x 모양(칸 없음)·4.x 모양(이름 다름) 두 판을 흨내 내어 이 자리를 계속 지킵니다.
-- **학습기는 trl 의 fused LM head 를 쓰지 않습니다**(`PlainSFTTrainer`) — trl 1.19 는 손실을 청크 커널로 계산하고 지표용
-  forward 를 한 번 더 도는데, T4 에서는 ① bf16 이면 `_addmm_fp32` 의 gemm(CC 8.0 이상)에서 ② fp16 이면 bf16 grad 로 AMP scaler 가
-  `_amp_foreach_non_finite_check_and_unscale_cuda not implemented for 'BFloat16'` 에서 멈춥니다(v4~v9). 스텝 시간도 2배였습니다(v10: 84스텝 중 22스텝·150분).
-  `compute_loss` 만 모델의 기본 손실로 바꾸면 두 함정과 느려짐을 함께 피합니다.
+  노트북은 이제 비율을 스텝 수로 계산해 쓰고(`plan_warmup`), 학습기 자체가 없으므로 판마다 이름이 바뀌는 설정 인자도 넘기지 않습니다.
+  자기시험 `TrainLoopTest` 가 438건×3에폭 → 28스텝/에폭 → 84스텝, warmup 3스텝, 마지막 묶음 6건을 지킵니다.
+- **학습기는 «순수 PyTorch 루프»** 입니다(`Trainer`·`accelerate`·`GradScaler` 없음). 2026-11-29 v13 은 첫 스텝의 grad clip 에서
+  `_amp_foreach_non_finite_check_and_unscale_cuda not implemented for 'BFloat16'` 로 멈췄습니다 — 학습 파라미터 504개는 전부 fp32 였는데도
+  grad 묶음에 bf16 이 섞였고, 그 자리는 `Trainer` → `accelerate.unscale_gradients` → `GradScaler.unscale_` 세 겹을 지납니다(v5~v13).
+  세 겹을 두 번(PR #597·#598) 고쳐도 같은 자리에서 또 멈춰, **그 세 겹을 드러내고** `model.train()` → `loss.backward()` →
+  `clip_grad_norm_` → `optimizer.step()` 루프를 직접 씁니다. trl 도 쓰지 않습니다(fused 손실 커널·`DataParallel` 거부가 함께 사라집니다).
+  grad 는 고정 배율(`LOSS_SCALE=32`)로 키웠다가 되돌리므로 bf16 검사 커널을 아예 부르지 않고, 그래도 fp32 가 아닌 grad 가 나오면
+  fp32 로 바꿔 개수를 `run.json` 의 `grad_dtypes` 에 남깁니다.
 - **연산은 fp16** 입니다 — T4 텐서코어가 fp16 만 있어 bf16 은 3~6배 느립니다(v12: bf16 5스텝/27.7분 → 84스텝에 약 8시간).
-  fp16 AMP 는 모델 안에 bf16 텐서가 하나라도 있으면 grad scaler 가 멈추므로(v5~v11), 노트북이 4비트 적재 뒤 **bf16 파라미터를 fp16 으로 못박고 개수를 찍어 확인**합니다.
+  그래서 4비트 적재 뒤 **bf16 파라미터를 fp16 으로 못박고 개수를 찍어 확인**합니다. 계산은 `torch.autocast(dtype=float16)`,
+  LoRA 가중치는 fp32 로 두어(autocast 가 계산만 fp16 으로) grad 가 fp32 로 쌓입니다.
 - **Kaggle 이미지의 torchao 0.10.0 은 peft 0.21 과 맞지 않습니다** — 어댑터를 심을 때(병합 셀) `ImportError: only versions above 0.16.0 are supported`.
   노트북이 torchao 를 지웁니다(우리는 쓰지 않는다).
 - **4비트로 올릴 때 dtype 을 함께 넘겨야 합니다** — transformers 5.x 는 dtype 을 주지 않으면 모델 카드의 bf16 으로 올려
-  4비트가 아닌 층(임베딩·lm_head·LoRA)이 bf16 이 되고, fp16 AMP 의 grad scaler 가
-  `_amp_foreach_non_finite_check_and_unscale_cuda not implemented for 'BFloat16'` 로 멈춥니다(2026-11-29 v5 실행). 노트북이 `dtype`(4.x 는 `torch_dtype`)을 항상 함께 넘깁니다.
-- **T4 에서 bf16 으로 돌리면 첫 backward 에서 멈춥니다** — `RuntimeError: gemm input type at::BFloat16 and output type float is only supported for CUDA devices with compute capability 8.0 or higher`(trl 1.19 손실 커널).
-  노트북이 compute capability 로 fp16/bf16 을 정합니다. `torch_dtype` → `dtype` 이름 변경도 판(version)에 맞춰 넘깁니다.
-- **Kaggle 은 T4 두 장을 함께 보여줄 때가 있습니다** — trl 1.19 의 `SFTTrainer` 는 `nn.DataParallel` 을 거부해
-  `ValueError: SFTTrainer does not support nn.DataParallel` 로 멈춥니다(2026-11-29 v3 실행 In[9]). 노트북이 torch 를 부르기 전에
-  `CUDA_VISIBLE_DEVICES=0` 으로 한 장만 보이게 합니다(두 장을 쓰려면 `WITW_CUDA_VISIBLE_DEVICES=0,1`).
-- trl·transformers 판이 오르면 이름이 바뀌는 인자(`max_seq_length`/`max_length`, `tokenizer`/`processing_class`)가 있어,
-  노트북이 **있는 이름만 골라 넘기고** 없는 것은 화면에 알린 뒤 진행합니다.
+  4비트가 아닌 층(임베딩·lm_head)에 bf16 이 남습니다. 노트북이 `dtype`(4.x 는 `torch_dtype`)을 항상 함께 넘깁니다.
+- **T4 에서 bf16 으로 돌리면 첫 backward 에서 멈췄습니다** — `RuntimeError: gemm input type at::BFloat16 and output type float is only supported for CUDA devices with compute capability 8.0 or higher`(v4).
+  지금은 fp16 으로 고정합니다. `torch_dtype` → `dtype` 이름 변경도 판(version)에 맞춰 넘깁니다.
+- **Kaggle 은 T4 두 장을 함께 보여줄 때가 있습니다** — v3 실행은 trl `SFTTrainer` 가 `nn.DataParallel` 을 거부해
+  `ValueError: SFTTrainer does not support nn.DataParallel` 로 멈췄습니다. 이제 학습기는 Trainer 를 쓰지 않지만,
+  dtype·grad 가 한 겹 더 섞이지 않게 노트북이 torch 를 부르기 전에 `CUDA_VISIBLE_DEVICES=0` 으로 한 장만 보이게 합니다.
+- 순수 루프의 시간 상한은 `TimeGuard` 가 스텝 사이에서 보고, 멈추면 `run.json` 의 `finish_reason` 에 «시간 한도(부분 학습)» 을 적습니다.
+  저장은 끝날 때 어댑터·run.json 을 남기고, 시간 한도로 멈춰도 그때까지의 어댑터를 남깁니다.
 - `prepare_sft.py` 는 정확한 토큰 길이를 `--tokenizer` 를 줬을 때만 잽니다(없으면 글자 수로 대신).
 - Kaggle 노트북은 **공개하지 않습니다** — 학습 입력이 들어 있습니다.
 - 자기시험은 아직 CI(`validate_repo.py`)에 묶지 않았습니다. 병렬 작업이 `validate_repo.py` 를 만지는 중이라
