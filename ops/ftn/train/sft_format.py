@@ -15,6 +15,11 @@
 지키는 선:
   · 근거는 FTN-1 초안이 이미 푼 `<evidence id="eN">` 본문을 그대로 쓴다(조각을 다시 풀지 않는다).
   · 근거 번호(e1…)는 답 끝 `[[REFS:e1,e3]]` 와 이어진다. 순서를 바꾸면 인용이 어긋난다.
+
+손실 자리(FTN-3b):
+  · `encode_supervised()` 가 학습용 (input_ids, labels) 를 만든다. 프롬프트(지침+근거+질문) 토큰은
+    `-100` 으로 가리고, 어시스턴트 답 토큰과 끝 토큰(`<|im_end|>`)에만 손실을 건다. v14 는 프롬프트까지
+    손실을 걸어 «지침·근거를 외우는» 쪽으로 배웠고, 표본에서 사실이 뒤집히고 같은 문장을 반복했다.
 """
 import os
 import re
@@ -126,6 +131,59 @@ def build_messages(record, guide=None, with_refs=True):
         {"role": "user", "content": body},
         {"role": "assistant", "content": answer},
     ]
+
+
+IGNORE_INDEX = -100          # torch CrossEntropyLoss 의 «손실 안 검» 자리
+
+
+def split_prompt(messages):
+    """마지막 assistant 차례를 «답», 그 앞 전부를 «프롬프트» 로 가른다."""
+    for i in range(len(messages) - 1, -1, -1):
+        if messages[i].get("role") == "assistant":
+            return list(messages[:i]), messages[i]
+    return list(messages), None
+
+
+def mask_prompt(prompt_ids, full_ids, ignore_index=IGNORE_INDEX):
+    """프롬프트와 같은 «앞자리» 를 -100 으로 가린 labels 와, 가린 개수를 돌려준다.
+
+    두 토큰열의 공통 앞자리 수로 센다 — 채팅 템플릿이 특수 토큰(예: BOS)을 붙여도 두 열에 똑같이
+    붙으므로 어긋나지 않고, 토크나이저가 글자 경계를 다르게 잡아도 «같은 자리까지만» 가린다.
+    """
+    k = 0
+    for a, b in zip(prompt_ids, full_ids):
+        if a != b:
+            break
+        k += 1
+    labels = [ignore_index] * k + list(full_ids[k:])
+    return labels, k
+
+
+def encode_supervised(tokenizer, messages, ignore_index=IGNORE_INDEX):
+    """한 레코드 → (input_ids, labels). 프롬프트는 -100, 답 토큰(끝 토큰 포함)만 라벨.
+
+    잘라내지 않는다 — `max_seq_len` 을 넘는 줄은 부르는 쪽이 뺀다(질문·답이 잘리면 배우는 내용이 뒤집힌다).
+    """
+    prompt_msgs, answer_msg = split_prompt(messages)
+    if answer_msg is None:
+        raise ValueError("assistant 차례가 없다 — 학습할 답이 없다")
+    prompt_text = tokenizer.apply_chat_template(prompt_msgs, tokenize=False, add_generation_prompt=True)
+    full_text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=False)
+    ids = list(tokenizer(full_text)["input_ids"])
+    prompt_ids = list(tokenizer(prompt_text)["input_ids"])
+    labels, n_prompt = mask_prompt(prompt_ids, ids, ignore_index)
+    if n_prompt < len(prompt_ids) - 2:
+        raise ValueError(
+            f"프롬프트가 토큰열의 앞자리와 어긋난다({n_prompt}/{len(prompt_ids)}) — 템플릿·토크나이저를 확인한다")
+    if all(label == ignore_index for label in labels):
+        raise ValueError("라벨이 전부 -100 이다 — 답 토큰이 없다(템플릿 모양 확인)")
+    return ids, labels
+
+
+def label_counts(ids, labels, ignore_index=IGNORE_INDEX):
+    """(전체 토큰, 프롬프트 토큰, 답 토큰) — 기록·시험용."""
+    answer = sum(1 for label in labels if label != ignore_index)
+    return {"tokens": len(ids), "prompt": len(ids) - answer, "answer": answer}
 
 
 def render_plain(messages):

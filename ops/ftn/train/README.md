@@ -9,14 +9,14 @@
 
 | 파일 | 역할 |
 |---|---|
-| `sft_format.py` | **학습·서빙 공용 프롬프트 조립.** system=지침, user=근거+질문, assistant=모범 답. 이 파일 하나가 모양의 원본 |
+| `sft_format.py` | **학습·서빙 공용 프롬프트 조립 + 손실 마스킹.** system=지침, user=근거+질문, assistant=모범 답. `encode_supervised()` 가 프롬프트를 `-100` 으로 가린 labels 를 만든다 — 이 파일 하나가 모양과 손실 자리의 원본 |
 | `prepare_sft.py` | FTN-1 문답(`train.jsonl`·`valid.jsonl`) → ChatML `messages` + `manifest.json`(통계·지문) |
 | `measure_base.py` | FTN-2 기본 모델 한국어 실측 러너(4비트·같은 프롬프트·같은 조건) |
 | `summarize_measure.py` | 실측 결과 JSON → `MODEL_COMPARISON.md` §3 의 표 숫자(묶음별 평균·한글·정답 적중) |
 | `ftn2_measure.json` | FTN-2 실측 원자료 — Kaggle 커널 `ccttsi/ftn-2-base-ko-measure` 출력(2026-11-29 04:58 KST, 두 모델×9문항) |
 | `ftn3_qlora.ipynb` | Kaggle QLoRA 학습 노트북(데이터 확인 → 4비트 → LoRA → 학습 → 병합 → 추론 검증) |
 | `build_notebook.py` | 노트북 생성기 — ipynb JSON 을 손으로 고치지 않는다(고칠 때 여기를 고치고 다시 돌린다) |
-| `test_train_scripts.py` | 자기시험 23건 — GPU·네트워크 없이 0.2초 |
+| `test_train_scripts.py` | 자기시험 33건 — GPU 없이 돈다(토크나이저가 없는 환경은 그 한 건만 건너뜀) |
 
 ## 1. 지금 상태 (2026-11-29 02:35)
 
@@ -26,8 +26,10 @@
   `mlc/qa/train.jsonl`·`valid.jsonl` 이 확정 산출물이고, `mlc/qa/preview/` 는 초안 미리보기(모두 `status: draft`)로 그대로 남습니다.
 - SFT 조립 **490건 전부 성공 · 빠진 0건**(지문 `cc03b93e908ebbd3`) — 산출물 `train.jsonl`·`valid.jsonl`·`manifest.json`.
   지침·근거·질문 글자 상한(4,200자)에 걸린 건 0, 시험 문항 겹침 0, 개인정보 모양 0, 거절 비중 24.5%.
-- 토큰 길이(실측, Qwen3 토크나이저, 앞선 462건 기준): 중앙 **1,372** · p90 1,793 · p99 2,261 · 최대 **2,342**.
-  → `max_seq_len = 2,560` 이면 전부 들어갑니다(2,048 이면 25건, 1,536 이면 125건이 빠짐).
+- 토큰 길이(실측, Qwen3 토크나이저, **답 토큰만 라벨**): 490건 전부 **프롬프트 중앙 1,200 · 최대 2,081** ·
+  **답 중앙 161 · 최대 413** · 전체 중앙 1,386 · **최대 2,416**. 답 토큰은 전체의 약 **10.7%** 만 차지합니다.
+  → `max_seq_len = 2,560` 이면 **정답 토큰이 하나도 잘리지 않습니다**(전체 490건 중 길이 초과 0 · 답 초과 0).
+  다시 재는 법: `python3 ops/ftn/train/prepare_sft.py --from mlc/qa --tokenizer Qwen/Qwen3-4B-Instruct-2507 --max-seq-len 2560 --dry-run`
 - SFT 산출물은 **저장소에 커밋하지 않습니다**(공개 저장소). `prepare_sft.py` 로 언제든 같은 지문으로 다시 만들 수 있고,
   Kaggle 비공개 Dataset 에만 올립니다.
 
@@ -89,7 +91,9 @@ user   = ("근거:\n" + evidence + "\n\n" if evidence else "") + "질문: " + qu
 | LoRA | r=16 · α=32 · dropout 0.05 | 4B QLoRA 표준값. 8B 는 r=8~16 |
 | 배치 | 1 × 누적 16 (=16) | T4 메모리. 실효 배치 16 이면 490건 × 3에폭 ≈ 92스텝 |
 | lr·스케줄 | 2e-4 · cosine · warmup 3% | QLoRA 관례값. 발산하면 절반으로. **비율은 스텝 수로 바꿔 넘긴다** — transformers 5.x 에서 `warmup_ratio` 가 사라졌다(2026-11-29 Kaggle 5.20.2). 490건×3에폭=84스텝이면 3스텝 |
-| 답 토큰에만 손실 | 아직 전체 토큰 | 지침·근거를 외우지 않고 답하는 법을 배우게 하려면 답 토큰만 손실을 걸어야 한다. 지금은 학습 입력을 `input_ids`+`labels` 로 미리 토큰화하며 **앞부분 -100 마스킹이 아직 없다**(FTN-3b 과제) — `run.json` 의 `notes` 에 «전체 토큰에 손실» 로 남는다 |
+| 답 토큰에만 손실 | 프롬프트 `-100` · 답 `>=0` | FTN-3b 에서 바꿨다. 지침·근거를 통째로 외우는 대신 «근거를 읽고 답하는 법» 을 배우게 하려면 답 토큰만 손실을 걸어야 한다. 4절이 `sft_format.encode_supervised()` 로 labels 를 만들고(끝 토큰 `<|im_end|>` 포함), 7절 루프는 그 labels 를 그대로 쓴다. v14 는 전체 토큰에 손실을 걸었다(``run.json`` 의 ``notes``). |
+| 생성 파라미터 | `repetition_penalty` 1.12 · greedy | v14 표본 3번(수습 1·3개월)이 같은 문장을 반복하는 퇴화를 보여 반복 벌점을 걸었다. `CONFIG["gen"]` 한 곳에 있고 표본·추론이 같은 값을 쓴다. `no_repeat_ngram_size` 는 0(4 로 두면 정상적인 짧은 반복까지 틀어진다). |
+| 병합본 저장 | `max_shard_size="400MB"` | v14 는 단일 7.6GB 파일이라 Kaggle Output 에서 «File too large» 로 내려받지 못했다. 400MB 조각으로 나눠 저장하고 조각 수·크기를 `run.json` 의 `merged` 에 남긴다. |
 | 시간 상한 | 150분 | Kaggle 주 30시간 중 6시간 비축 규칙 — 넘으면 스스로 멈춘다 |
 
 T4 는 bf16 텐서코어가 없어 fp16 으로 돕니다 — 노트북이 `compute_dtype = torch.float16` 으로 못박고 autocast 도 fp16 입니다.
@@ -97,6 +101,13 @@ T4 는 bf16 텐서코어가 없어 fp16 으로 돕니다 — 노트북이 `compu
 
 ## 6. 알아 둘 한계
 
+- **v14 결과 (2026-11-29, 커널 `ccttsi/ftn-3-qlora-v1`, PR #601 `dcbb9d17`)** — 84/84스텝 완주 · **136.9분** ·
+  학습 손실 **2.462 → 0.437** · 검증 손실 **0.3914**(50스텝) · `grad_dtypes {float32: 504}` · 건너뜀 0.
+  표본 3건 중 ①②(범위 밖 거절·채용절차법 제4조의3)는 정상이었고, **③ 수습 1개월/3개월에서 사실이 뒤집히고
+  같은 문장을 되풀이하는 퇴화**가 나왔다 — 학습은 완주했지만 답 품질은 아직 G-FTN 전이다.
+  원인은 ① 프롬프트까지 손실을 걸어 «지침·근거를 옮겨 적는» 쪽으로 배운 것 ② 반복 억제가 없던 것 ③ 병합본이
+  단일 7.6GB 라 내려받지 못한 것. 그래서 **FTN-3b** 에서 ① completion-only 마스킹 ② `repetition_penalty` 1.12
+  ③ 400MB 분할 저장을 넣었다(위 §5 표). 다시 잰 실측: 프롬프트 중앙 1,200 · 답 중앙 161 토큰 · 최대 2,416(490건, 잘림 0).
 - **1차 학습은 Kaggle 커널 `ccttsi/ftn-3-qlora-v1`(비공개·GPU T4)에 올려 시작했습니다** — 상태·결과는 커널 Output.
   재료(초안)가 늘면 `split.py --promote` → `prepare_sft.py` → Dataset 새 판 → 커널 다시 실행으로 같은 흐름을 반복합니다.
 - **2026-11-29 06:03 첫 자동 실행은 `In[8]` 에서 멈췄습니다** — `TypeError: SFTConfig.__init__() got an unexpected keyword argument 'warmup_ratio'`.

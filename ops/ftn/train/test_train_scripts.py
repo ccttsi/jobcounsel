@@ -233,6 +233,96 @@ class MeasureTest(unittest.TestCase):
         self.assertIn("qwen3-4b-instruct", out.stdout)
 
 
+class CompletionOnlyTest(unittest.TestCase):
+    """FTN-3b: 프롬프트 토큰은 -100, 답 토큰에만 라벨 — v14 는 프롬프트까지 손실을 걸었다.
+
+    표본 3번(수습 1·3개월)이 사실을 뒤집고 같은 문장을 되풀이한 뒤, ① 프롬프트 마스킹 ② 반복 억제를 넣었다.
+    이 시험이 «프롬프트는 -100 · 답은 >=0 · 끝 토큰 포함» 을 글자 단위로 지킨다(토크나이저·GPU 없이).
+    """
+
+    class CharTokenizer:
+        """글자 하나 = 토큰 하나. 템플릿은 Qwen 모양(`<|im_start|>…<|im_end|>`)을 흉내 낸다."""
+
+        def __init__(self):
+            self.vocab, self.inverse = {}, {}
+
+        def _id(self, char):
+            if char not in self.vocab:
+                self.vocab[char] = 100 + len(self.vocab)
+                self.inverse[self.vocab[char]] = char
+            return self.vocab[char]
+
+        def apply_chat_template(self, messages, tokenize=False, add_generation_prompt=False):
+            parts = [f"<|im_start|>{m['role']}\n{m['content']}<|im_end|>\n" for m in messages]
+            if add_generation_prompt:
+                parts.append("<|im_start|>assistant\n")
+            return "".join(parts)
+
+        def __call__(self, text, **kwargs):
+            return {"input_ids": [self._id(char) for char in text]}
+
+        def decode(self, ids):
+            return "".join(self.inverse[i] for i in ids)
+
+    def setUp(self):
+        self.tok = self.CharTokenizer()
+        self.messages = sft_format.build_messages(record())
+
+    def test_prompt_is_masked(self):
+        ids, labels = sft_format.encode_supervised(self.tok, self.messages)
+        prompt_text = self.tok.apply_chat_template(self.messages[:2], add_generation_prompt=True)
+        n_prompt = len(prompt_text)
+        self.assertGreater(n_prompt, 0)
+        self.assertEqual(labels[:n_prompt], [sft_format.IGNORE_INDEX] * n_prompt)
+        self.assertTrue(all(label != sft_format.IGNORE_INDEX for label in labels[n_prompt:]))
+        self.assertEqual(len(ids), len(labels))
+
+    def test_answer_and_end_token_are_labeled(self):
+        _ids, labels = sft_format.encode_supervised(self.tok, self.messages)
+        answer = self.tok.decode([label for label in labels if label != sft_format.IGNORE_INDEX])
+        # `assistant` 머리말까지는 프롬프트(가려진 자리)이고, 라벨은 답 본문 + 끝 토큰이다.
+        self.assertTrue(answer.startswith(self.messages[2]["content"]), answer[:40])
+        self.assertTrue(answer.endswith("<|im_end|>\n"), answer[-40:])   # 끝 토큰까지 배운다
+        self.assertIn("10,320원", answer)                              # 답 본문이 라벨에 있다
+        self.assertNotIn(GUIDE[:30], answer)                          # 지침은 라벨에 없다
+
+    def test_counts(self):
+        ids, labels = sft_format.encode_supervised(self.tok, self.messages)
+        counts = sft_format.label_counts(ids, labels)
+        self.assertEqual(counts["tokens"], len(ids))
+        self.assertGreater(counts["prompt"], counts["answer"])          # 근거·질문이 답보다 길다
+        self.assertGreater(counts["answer"], 0)
+
+    def test_missing_answer_is_refused(self):
+        with self.assertRaises(ValueError):
+            sft_format.encode_supervised(self.tok, self.messages[:2])
+
+    def test_real_tokenizer_fits_committed_records(self):
+        """실제 Qwen3 토크나이저로 커밋된 문답 30건을 재어 본다 — 정답 토큰이 2,560 안에 다 들어가는가.
+
+        토크나이저를 못 얻으면(오프라인·캐시 없음) 건너뛴다. 전체 490건 실측은 README §1 에 있다.
+        """
+        try:
+            from transformers import AutoTokenizer
+            tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-4B-Instruct-2507")
+        except Exception as exc:                      # noqa: BLE001 — 없는 환경은 건너뛴다
+            self.skipTest(f"토크나이저를 못 얻었다 — {type(exc).__name__}")
+        rows = []
+        with open(os.path.join(ROOT, "mlc", "qa", "train.jsonl"), encoding="utf-8") as fh:
+            for line in fh:
+                if line.strip():
+                    rows.append(json.loads(line))
+                if len(rows) >= 30:
+                    break
+        self.assertEqual(len(rows), 30)
+        for row in rows:
+            ids, labels = sft_format.encode_supervised(tok, sft_format.build_messages(row))
+            counts = sft_format.label_counts(ids, labels)
+            self.assertLessEqual(counts["tokens"], 2560, row.get("id"))
+            self.assertGreater(counts["answer"], 0, row.get("id"))
+            self.assertEqual(labels.count(sft_format.IGNORE_INDEX), counts["prompt"])
+
+
 class TrainLoopTest(unittest.TestCase):
     """7절 순수 루프의 «스텝 셈»과 «스케줄» — GPU 없이 함수만 싣어 확인한다.
 
@@ -337,6 +427,34 @@ class NotebookTest(unittest.TestCase):
             self.assertIsNone(re.search(pattern, code), pattern)
         self.assertIn("kaggle_secrets", code)
         self.assertIn("get_secret", code)
+
+    def test_completion_only_masking(self):
+        """FTN-3b: 노트북이 «답 토큰에만 손실» 로 돌아야 한다 — 프롬프트는 -100.
+
+        v14 는 프롬프트까지 손실을 걸어(run.json «전체 토큰에 손실») 표본에서 사실을 뒤집고 문장을 되풀이했다.
+        """
+        code = "\n".join("".join(c["source"]) for c in self.nb["cells"] if c["cell_type"] == "code")
+        self.assertIn("sft_format.encode_supervised", code)     # 마스킹은 공용 함수 한 곳
+        self.assertIn("sft_format.IGNORE_INDEX", code)          # 패딩도 -100
+        self.assertIn("label_counts", code)                    # 프롬프트·답 토큰을 나눠 센다
+        self.assertIn("float(loss.detach())", code)             # v14 의 float(loss) 경고 정리
+        self.assertNotIn("float(loss)", code.replace("float(loss.detach())", ""))
+        self.assertNotIn('labels.append(list(ids)', code)        # 전체 토큰에 라벨을 달던 자리
+
+    def test_repetition_guards(self):
+        """같은 문장 반복 퇴화를 누르는 생성 파라미터와, 되풀이를 세는 자리."""
+        code = "\n".join("".join(c["source"]) for c in self.nb["cells"] if c["cell_type"] == "code")
+        self.assertIn("repetition_penalty", code)
+        self.assertIn('"gen"', code)
+        self.assertIn("repetition_stats", code)
+        self.assertIn('"rep"', code)
+
+    def test_merged_is_sharded(self):
+        """병합본은 400MB 조각으로 나눠 저장 — v14 의 단일 7.6GB 파일은 내려받기가 «File too large» 로 막혔다."""
+        code = "\n".join("".join(c["source"]) for c in self.nb["cells"] if c["cell_type"] == "code")
+        self.assertIn('max_shard_size=CONFIG["merge_shard_size"]', code)
+        self.assertIn('"merge_shard_size": "400MB"', code)
+        self.assertIn("shard_gb", code)                          # 조각별 크기를 run.json 에 남긴다
 
 
 if __name__ == "__main__":
