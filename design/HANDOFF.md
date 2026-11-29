@@ -1733,3 +1733,16 @@
 - **실측**(`--dry` 302문 · 321질문 벡터 · `@cf/baai/bge-m3`): 1순위 **76.2 → 83.5%** · 3순위 **88.3 → 94.0%** (훈련 70.8 → 72.3 · 시험 82.9 → 97.3) · 예전 정의로도 **76.2 → 79.8%** · 이어지는 질문 원문 40 → **95%**. 근거 조각 31%·거절 100 그대로. 검색 회귀 37케이스 전부 통과.
 - **남은 것**: 아이폰 사파리 실기기에서 «이어지는 질문» 손맛(앞 턴 맥락이 붙은 검색이 체감상 맞는지) 확인 · 다음 주간 성적표에서 답(인용·수치) 포함 재측정.
 - **다음 시작 파일**: `assistant/search.js`(`followCtx`·`intentOf`·`roleFactor`) → `ops/eval/aup_eval.mjs`(`evidenceOf`·`plain_hit*`).
+
+## 2026-11-30 — 독자 트랙 1: 앞단 라우터 · 결정론적 계산 툴 (PR #611)
+- **지시**(태화님): 「1,2 추가」 중 첫 트랙 — 비서(Gemini)·추후 파인튜닝 모델 **앞단**에서 질문을 분류하고, 거절은 LLM 없이 즉시, 법정 수치·수당 계산은 결정론적 툴로 정확도 100%.
+- **바뀐 파일**: `assistant/router.js`·`assistant/calc-tools.js`(서버 사본 `supabase/functions/assistant-proxy/` 에 바이트 동일) · `supabase/functions/assistant-proxy/calc-data.js`(생성물) · `data/calc-tables.json`(새 원천) · `ops/scripts/build_calc_data.py`·`ops/scripts/router_probe.mjs` · `assistant/test/router-cases.json`(44문) · `index.ts` · `validate_repo.py`(`run_router_checks`) · `ops/scripts/build_answer_check.py`(+`check-data.js` 재생성) · `assistant/test/answer-check-cases.json`(+1문) · README·이 파일·`ops/TODO.md`·`ops/CI.md`·함수 README. `assets/` 화면 코드는 손대지 않았다.
+- **핵심 판단**
+  - **판정은 규칙만**(모델 호출 0). 거절은 guard → scope → 라우터(투자·의료·정치) 차례. 라우터의 거절 갈래는 `scope.anchor`(자료실 낱말)가 **없을 때만** 문다 — 「우울증 진단받았는데 실업급여 받을 수 있나」는 거절하지 않고 상담으로 보낸다.
+  - **계산 값은 한 곳에서만**: 금액·요율은 `legal-constants.json`, 표·산식 상수는 새 `calc-tables.json`(소정급여일수 별표 1·주휴 15/40/8·연차 11/15/25·퇴직금 30일·국취 60만/10만/최대 100만·3개월 91일/91.25일 어림 상수). 둘에서 만든 `calc-data.js`만 읽으므로 AUP-5 검사기와 값이 자동으로 같다(시험이 «계산 값 = 법정 수치»를 대조).
+  - **모르면 «모른다»**: 입력이 모자라면 툴이 `missing`을 남기고, 라우터는 그 결과를 «계산 보조 맥락»으로 붙여 LLM에 넘긴다. «얼마»를 묻는 질문이면 필요한 입력을 청하고, 제도·요건 질문이면 근거대로 답한 뒤 계산기만 가리키라고 지시한다.
+  - **SSE 호환**: 화면은 늘 `stream:true`로 묻는다 — 확정 답도 `stage`(계산 중)→`delta`→`done` 같은 모양으로 보내 [[REFS:]] 없는 평문·`references`·`qtype:'calc'`를 그대로 유지했다.
+  - **덤(오탐 수정)**: AUP-5 규칙의 「기초일액」 이름표가 상한 없이도 113,500원으로 고치던 자리 — 계산 결과 98,901원이 바뀌던 진짜 오답원. 규칙 원천에 상한 이름표를 필수로 넣고 시험을 더했다.
+- **실측**: 시험 44문 전부 통과 · 계산 답 24문이 답 검사기를 고치지 않고 통과 · `deno check` 통과 · Deno 런타임 거절 1.1ms·계산 24ms · 910문(성적표 302·시험 문항·FTN 후보) 오탐 확인에서 투자·의료·정치 거절은 `refusal.jsonl`의 실제 범위 밖 4건뿐.
+- **남은 것**: 머지 뒤 `deploy-edge`로 올라간 라이브에서 로그인 상태 실질문 확인 · 계산 커버리지(소득세·훈련장려금) · 파인튜닝 모델 앞단에 같은 라우터 재사용.
+- **다음 시작 파일**: `assistant/router.js`(`check`·`parse`) → `assistant/calc-tools.js`(`run`·`answer`) → `supabase/functions/assistant-proxy/index.ts`(`lane`).
