@@ -13,10 +13,11 @@
   - 덮은 두 섹터도 반쪽이었다 — pay-calc 33/36(92%)이지만 **law 13/18(72%)**. 빠진 8문은 모두 근로기준법 바깥의 주제였다: 주휴수당·퇴직금·가산수당·임금 체불·산재·포괄임금제. 조각의 찾기 낱말이 **법 단위 목록**이라 «제36조(금품 청산)»에 «월급이 안 들어와요»가 닿지 않았다.
   - 곁들여 확인: translator 5,020 용어·cert·triage 같은 섹터는 **검색 색인 문서**로 이미 정의·요건이 근거에 들어간다(조각 0이어도 답의 근거는 있다). 그래서 «조각이 붙는 비율»은 답의 질과 1:1이 아니다 — 그래도 숫자·조문·요건을 400자로 실어 주는 층은 조각뿐이라 넓히는 값이 있다.
 - **보강**
-  - 원천 확대(`ops/scripts/build_chunks.py`): 저장소 안의 **자체 작성·법령·고시** 자료 9곳에서 조각을 만든다 — `law/data/laws.json` · `first-year/data/laws.json`(조문 원문, 저작권법 제7조) · `first-year/data/first-year.json` · `labor/data/concepts.json`(자체 작성) · `policy-match/data/policy.json`(요건·금액만 다시 씀) · `triage/data/triage.json`(고시 값) · `kdt-calc/data/rules-2026.json`(고용노동부고시) · `surgery/data/anatomy.json`(자체 프레임워크) · `interview/data/deck.json`. **조각 81 → 242개 · 9개 섹터**(`chunks.json` 84.9 → 114.1KB, 조각당 400자 이하).
+  - 원천 확대(`ops/scripts/build_chunks.py`): 저장소 안의 **자체 작성·법령·고시** 자료 9곳에서 조각을 만든다 — `law/data/laws.json` · `first-year/data/laws.json`(조문 원문, 저작권법 제7조) · `first-year/data/first-year.json` · `labor/data/concepts.json`(자체 작성) · `policy-match/data/policy.json`(요건·금액만 다시 씀) · `triage/data/triage.json`(고시 값) · `kdt-calc/data/rules-2026.json`(고용노동부고시) · `surgery/data/anatomy.json`(자체 프레임워크) · `interview/data/deck.json`. **조각 81 → 242개 · 9개 섹터**(`chunks.json` 원본 83.0 → 213.5KB·전송 14.9 → 47.8KB, 조각당 400자 이하).
   - 조문마다 **현장의 말**(`TOPIC_KW`): «주휴수당·퇴직금·체불임금·산재·해고예고·부당해고·수습 감액»처럼 내담자가 실제로 쓰는 낱말을 조문에 붙였다. 1자 낱말(«키»)은 아무 질문에나 걸려 빼고 «떼»만 남겼다.
   - **검색과 같은 자리**(`assistant/chunks.js` v1.2.0): 검색이 찾은 섹터의 조각만 앞에 붙이고, 섹터 밖 조각은 `OFF_MIN=6`(섹터 안은 4)을 넘어야 한다. 검색과 근거가 다른 곳을 가리키면 비서가 엉뚱한 숫자를 말하게 된다.
   - **조각 벡터 제거**(`build_semantic_vectors.py`): 조각 층 뜻 점수는 AUP-7 실측에서 이득이 없었고(31% → 31%), 242개를 실으면 휴대폰 상한 200KB를 넘었다 → 섹터 벡터만 싣는다(**167.6 → 59.0KB**). `--with-chunks`로 다시 켤 수 있고, 켜면 `validate_repo.py`가 조각 번호 일치를 본다.
+  - **휴대폰이 실제로 받는 양**(gzip 전송, 실측): 대화 탭이 여는 두 파일 **103.4 → 80.1KB**로 줄었습니다(조각 47.8 + 벡터 32.3). 메모리에 올라가는 원본은 250.6 → 272.5KB로 늘었지만 전송은 줄었습니다 — 파일 크기(KB)를 문서에 적을 때는 «원본인지 전송인지»를 같이 적습니다.
   - 조각 원천(`src`)이 겹치면 `find()`가 뒤 조각을 «중복»으로 버리던 것(법전 쉬운 풀이 8곳)을 고쳤고, `validate_repo.py`에 **원천 중복·찾기 낱말 2자** 검사를 더했다.
 - **잰 값**(같은 러너 `--dry` 302문 · 글자 검색 · 커밋 `d7a4b78` 기준 전후):
   - 근거 조각이 붙은 문항 **31.0% → 44.8%**(77 → 111문).

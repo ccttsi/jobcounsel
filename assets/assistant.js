@@ -90,7 +90,7 @@
     loadGate('rewrite.js', 'JCAssistRewrite');
     loadChunks();
   }
-  /* AUP-3 근거 조각(assistant/chunks.js + assistant/data/chunks.json, 약 114KB·242개) — 대화 탭이 열릴 때 한 번 받는다.
+  /* AUP-3 근거 조각(assistant/chunks.js + assistant/data/chunks.json, 원본 214KB·전송 48KB(gzip)·242개) — 대화 탭이 열릴 때 한 번 받는다.
      못 받으면 예전처럼 검색 결과만 근거로 보낸다. */
 
   var chunksLoading = false;
