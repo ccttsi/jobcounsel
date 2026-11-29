@@ -1,6 +1,6 @@
 {
  "schema_version": "1.2.0",
- "updated_at": "2026-11-29T07:08:55+09:00",
+ "updated_at": "2026-11-29T23:09:47+09:00",
  "date": "2026-11-29",
  "data_status": "ok",
  "data_status_note": null,
@@ -13,9 +13,9 @@
   },
   "global-2300": {
    "status": "ok",
-   "updated_at": "2026-11-28T23:09:21+09:00",
-   "last_ok": "2026-11-28",
-   "run_id": "br-20261128-2309"
+   "updated_at": "2026-11-29T23:09:47+09:00",
+   "last_ok": "2026-11-29",
+   "run_id": "br-20261129-2309"
   }
  },
  "main_themes": [
@@ -23,8 +23,25 @@
    "theme_id": "th-ai-job-restructuring",
    "title": "AI 직무 재편",
    "summary": "AI가 일을 없애는가보다 일을 다시 묶는 쪽으로 움직인다. 직무 단위가 흔들리면 상담에서 묻는 것도 직업명이 아니라 \"어떤 일 묶음을 할 수 있는가\"로 바뀐다.",
-   "updated_at": "2026-11-29T07:08:55+09:00",
+   "updated_at": "2026-11-29T23:09:47+09:00",
    "items": [
+    {
+     "issue_id": "iss-tech-layoffs-ai-2026",
+     "title": "기술업계 감원 22만6,482명 — 49.8%가 AI 연계(트레이딩플랫폼스 집계)",
+     "source": {
+      "source_name": "Digital Journal",
+      "source_url": "https://www.digitaljournal.com/article/ai-revolution-comes-at-a-human-cost-as-technology-sector-sheds-more-than-226000-jobs/"
+     },
+     "license": {
+      "type": "PRESS",
+      "name": "언론사 기사(사실·수치 요약·원문 링크만)",
+      "verified": true,
+      "verified_at": "2026-11-29"
+     },
+     "first_seen": "2026-11-29",
+     "last_updated": "2026-11-29",
+     "track": "B"
+    },
     {
      "issue_id": "iss-aidc-donghae-2026",
      "title": "동해 1.2GW AI 데이터센터 착공 — 2029년 준공, 운영 인력 수백~1천여명 전망",
@@ -162,23 +179,6 @@
      "first_seen": "2026-11-17",
      "last_updated": "2026-11-25",
      "track": "A"
-    },
-    {
-     "issue_id": "iss-ai-two-margins",
-     "title": "AI 시대 고용의 두 문턱 — 감소가 창출보다 먼저 잡힌다(arXiv:2611.17530)",
-     "source": {
-      "source_name": "arXiv (micro1·노스이스턴대)",
-      "source_url": "https://arxiv.org/abs/2611.17530"
-     },
-     "license": {
-      "type": "CC-BY-4.0",
-      "name": "CC BY 4.0 (Attribution 4.0 International)",
-      "verified": true,
-      "verified_at": "2026-11-16"
-     },
-     "first_seen": "2026-11-16",
-     "last_updated": "2026-11-16",
-     "track": "A"
     }
    ]
   },
@@ -186,8 +186,25 @@
    "theme_id": "th-youth-employment-gap",
    "title": "청년 고용 사각지대",
    "summary": "취업자 총수는 늘어도 청년층만 빠지는 구조가 이어진다. 청년 고용률·구직단념·첫 일자리 정책을 한 묶음으로 보고, 상담에서는 \"몇 살이라서\"가 아니라 \"어느 업종·직무에서 빠졌는지\"를 먼저 확인한다.",
-   "updated_at": "2026-11-28T23:09:21+09:00",
+   "updated_at": "2026-11-29T23:09:47+09:00",
    "items": [
+    {
+     "issue_id": "iss-cl-youth-unemployment-2026",
+     "title": "칠레 청년 실업 25.4% — 1년 새 5.0%p 상승, 장기실업 19만4,000명(OCEC UDP 분석)",
+     "source": {
+      "source_name": "Periodismo2 (INE·OCEC UDP 분석 인용)",
+      "source_url": "https://periodismo2.cl/en/article/8fffcbb9-a10d-4728-91c5-1427c3982777"
+     },
+     "license": {
+      "type": "PRESS",
+      "name": "언론사 기사(사실·수치 요약·원문 링크만)",
+      "verified": true,
+      "verified_at": "2026-11-29"
+     },
+     "first_seen": "2026-11-29",
+     "last_updated": "2026-11-29",
+     "track": "B"
+    },
     {
      "issue_id": "iss-eu-youth-unemployment-ratio-2026",
      "title": "유럽 청년 실업률은 장년의 3배 — 3배를 넘으면 청년에게 '특별한 장벽'(유로스타트 2026년 2분기)",
@@ -307,30 +324,6 @@
      "first_seen": "2026-11-21",
      "last_updated": "2026-11-21",
      "track": "B"
-    },
-    {
-     "issue_id": "iss-kdi-outlook-2026h2",
-     "title": "KDI 2026년 하반기 경제전망 — 2027년 취업자 +20만, 20대 고용률은 여전히 낮다",
-     "source": {
-      "source_name": "재정경제부·한국개발연구원(KDI)",
-      "source_url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156789757"
-     },
-     "license": {
-      "name": "공공누리 제1유형(출처표시)",
-      "type": "KOGL-1",
-      "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
-      "scope": "텍스트 한정(사진·이미지 제외)",
-      "attribution_required": true,
-      "commercial_use": "allowed",
-      "modification": "allowed",
-      "verified": true,
-      "verified_at": "2026-11-19",
-      "evidence": "정책브리핑 해당 페이지 하단 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지 확인(2026-11-19).",
-      "attribution_text": "출처: 재정경제부·KDI 「KDI 경제전망(2026. 하반기)」(2026.11.18, 정책브리핑), 공공누리 제1유형. 속기 텍스트만 이용했습니다."
-     },
-     "first_seen": "2026-11-19",
-     "last_updated": "2026-11-19",
-     "track": "A"
     },
     {
      "issue_id": "iss-youth-nonregular-2026",
@@ -523,19 +516,73 @@
    "count": 2
   },
   {
-   "word": "청년 취업",
+   "word": "교육과정",
    "count": 1
   },
   {
-   "word": "창업",
+   "word": "말하기",
    "count": 1
   },
   {
-   "word": "멘토링",
+   "word": "AI 리터러시",
    "count": 1
   }
  ],
  "items": [
+  {
+   "id": "n20261129-02",
+   "issue_id": "iss-uk-curriculum-2026",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-11-29T23:09:47+09:00",
+   "run_id": "br-20261129-2309",
+   "headline": false,
+   "published_at": "2026-11-29T08:52:00+00:00",
+   "source": {
+    "source_name": "Department for Education (GOV.UK)",
+    "source_url": "https://www.gov.uk/government/news/major-national-curriculum-overhaul-to-equip-young-people-for-their-fast-changing-future-not-some-bygone-past-with-the-knowledge-skills-know-how-and-ap",
+    "country": "GB",
+    "license": {
+     "name": "Open Government Licence v3.0 (출처표시·변경·상업이용 허용, CC BY 4.0 호환)",
+     "type": "CC-BY-4.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+     "scope": "GOV.UK 페이지 본문 텍스트(사진·로고 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-11-29",
+     "evidence": "GOV.UK 모든 페이지 하단 'Open Government Licence v3.0' 고지와 라이선스 원문(2026-11-29 직접 확인): 복제·배포·변경·상업적 이용 허용, 출처 표시 의무. OGL v3.0은 CC BY 4.0과 호환되는 개방 라이선스로 보아 이 지면의 CC-BY-4.0 트랙 A로 처리했다.",
+     "attribution_text": "Department for Education, \"Major National Curriculum overhaul to equip young people for their fast-changing future\", GOV.UK, 29 November 2026, Open Government Licence v3.0. AI 한국어 번역, 내용 변경 없음."
+    }
+   },
+   "title_original": "Major National Curriculum overhaul to \"equip young people for their fast-changing future, not some bygone past\" with the knowledge, skills, know-how and application they need to succeed in the modern world",
+   "title_ko": "영국, 국가교육과정 대개편 — \"지나간 과거가 아니라 빠르게 변하는 미래\"에 필요한 지식·기술·활용 능력을",
+   "body_original": "Children across the country will benefit from a once-in-a-generation overhaul of the curriculum, giving every young person the knowledge, skills and know-how they need to navigate the future, with more pathways to success.\n\nAhead of full publication to parliament on Monday, the Education Secretary is today setting out a first raft of changes - including a new teacher assessment of oracy at the end of primary to help secure the strong foundations children need for a successful transition to secondary and stretch the very brightest students. A new, stronger statutory citizenship curriculum will also be introduced from primary school and through secondary.\n\nPupils will also learn how to understand the opportunities and risks associated with new technologies, from spotting misinformation and understanding bias to recognising how algorithms and AI-generated content shape the information they encounter. New content will run from Key Stages 1 to 4, developing from recognising misleading content in primary to understanding bias in secondary. Digital and media literacy will be embedded across the curriculum from English to computing and citizenship.\n\nComputer science will also be brought firmly into the modern age, with a new, broader Computing GCSE combining rigorous foundations in programming and computer science with practical skills in data, AI and creating digital products, so young people can apply their knowledge to the technologies shaping their future.\n\nTechnical, vocational and creative subjects will also be at the forefront of the new curriculum, with new GCSEs and more pathways, giving young people more opportunities to bring their learning and passions to life through practical application and creativity, to be at the cutting edge of new technologies used in work, and a clearer sense of purpose for the future.\n\nGiving young people time to explore the breadth of the curriculum before starting GCSE subjects, usually at 14, will create more space to develop mastery in a much more coherent, sequenced and deep curriculum as well as the technical, creative, practical skills and human judgement needed to navigate the modern world.\n\nThe reforms go hand in hand with plans to restore Key Stage 3 as a distinct three-year phase, giving pupils the time and space for richer experiences and deeper understanding across the full breadth of the curriculum rather than narrowing their options too early for GCSEs.\n\nThe strengthened citizenship curriculum will build children's understanding of democracy, rights and the law, with pupils learning to weigh evidence, discuss different viewpoints respectfully and put their learning into practice through opportunities to make a positive difference in their communities. Alongside stronger financial and media literacy, this will help prepare young people to participate confidently and responsibly in society.\n\nKate Shoesmith, Director of Policy & Insight, British Chambers of Commerce said: \"With nearly a million young people not in education, employment or training, it's vital that schools equip young people with the skills they need to succeed in the workplace. Businesses will welcome a greater focus on oracy and practical skills. Our research has found that 73% of employers want young people to focus on oral communication, more than any other skill.\"\n\nCollectively, the reforms will represent the biggest overhaul of the curriculum in a decade, combining stronger foundations in reading, writing and oracy with core knowledge, and a deeper understanding of how to apply knowledge and skills in real-world contexts.",
+   "body_ko_ai": "전국의 아이들이 한 세대에 한 번 있을 교육과정 개편의 혜택을 받게 된다. 모든 젊은이가 미래를 헤쳐 나가는 데 필요한 지식과 기술, 실천 능력을 갖추고 성공으로 가는 더 많은 경로를 얻게 하려는 것이다.\n\n교육장관은 월요일 의회에 전체안을 제출하기에 앞서 오늘 1차 개편안을 발표한다. 여기에는 초등 과정 마지막에 새로 도입되는 교사 평가 방식의 말하기(oracy) 평가가 포함된다. 이는 중등으로 성공적으로 넘어가는 데 필요한 기초를 확실히 하고, 가장 뛰어난 학생의 역량을 더 끌어올리기 위한 것이다. 초등부터 중등까지 이어지는 더 강화된 법정 시민교육 과정도 새로 도입된다.\n\n학생들은 새 기술이 주는 기회와 위험을 이해하는 법도 배운다. 잘못된 정보를 알아채고 편향을 이해하는 것에서 나아가, 알고리즘과 AI가 만든 콘텐츠가 접하는 정보를 어떻게 형성하는지 인식하는 수준까지 다룬다. 새 내용은 초등 1단계부터 중등 4단계까지 이어지며, 초등에서는 오해를 부르는 콘텐츠를 알아채는 데서 시작해 중등에서는 편향을 이해하는 단계로 심화된다. 디지털·미디어 리터러시는 영어, 컴퓨팅, 시민교육 등 교육과정 전반에 녹아든다.\n\n컴퓨터 과학도 현대적인 내용으로 확실히 개편된다. 새롭고 폭넓은 컴퓨팅 GCSE는 프로그래밍과 컴퓨터 과학의 탄탄한 기초 위에 데이터, AI, 디지털 제품 제작의 실무 역량을 결합해, 학생들이 배운 것을 자신의 미래를 만드는 기술에 적용할 수 있게 한다.\n\n기술·직업·창의 과목도 새 교육과정의 전면에 선다. 새 GCSE와 더 많은 경로를 통해 학생들은 실습과 창의성으로 배움과 관심을 살려 나가고, 일터에서 쓰이는 새 기술의 최전선에 서며, 미래에 대한 목적의식을 더 분명히 갖게 된다.\n\n보통 14세에 GCSE 과목을 시작하기 전에 교육과정의 폭을 살펴볼 시간을 줌으로써, 더 일관되고 순차적이며 깊이 있는 교육과정에서 숙달할 공간을 만들고, 현대 사회를 헤쳐 나가는 데 필요한 기술·창의·실무 역량과 인간의 판단력을 기른다.\n\n이 개혁은 중등 3단계(Key Stage 3)를 별도의 3년 과정으로 되살리는 계획과 함께 간다. GCSE를 위해 진로를 너무 일찍 좁히지 않고, 교육과정 전반에서 더 풍부한 경험과 깊은 이해를 쌓을 시간과 여유를 주려는 것이다.\n\n강화된 시민교육 과정은 민주주의, 권리, 법에 대한 이해를 쌓는다. 학생들은 근거를 저울질하고, 서로 다른 관점을 존중하며 논의하고, 지역사회에 긍정적 변화를 만드는 기회를 통해 배운 것을 실천한다. 금융·미디어 리터러시가 강화되는 것과 함께, 이는 젊은이들이 사회의 일원으로 자신 있게, 책임 있게 참여하도록 준비시키는 데 도움이 된다.\n\n영국상공회의소(BCC) 정책·인사이트 담당 이사 케이트 슈스미스는 \"교육도 고용도 훈련도 하지 않는 청년이 거의 100만 명인 만큼, 학교가 청년에게 일터에서 성공하는 데 필요한 기술을 갖추게 하는 것이 중요하다\"고 말했다. \"기업들은 말하기와 실무 역량에 더 무게를 두는 것을 반길 것이다. 우리 조사에서 고용주의 73%가 청년이 다른 어떤 기술보다 '구두 의사소통'에 집중하기를 원했다.\"\n\n이 개혁들은 함께 지난 10년간 가장 큰 교육과정 개편이 된다. 읽기·쓰기·말하기의 탄탄한 기초와 핵심 지식을 결합하고, 지식과 기술을 실제 상황에 적용하는 법을 더 깊이 이해하게 한다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "pickle-ai-translation",
+    "translated_at": "2026-11-29T23:09:47+09:00"
+   },
+   "topics": [
+    "AI·직무"
+   ],
+   "keywords": [
+    "교육과정",
+    "말하기",
+    "AI 리터러시"
+   ],
+   "related_jobs": [
+    "직업상담사",
+    "진로상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
   {
    "id": "n20261129-01",
    "issue_id": "iss-youth-future-concert-2026",
