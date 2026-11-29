@@ -1461,6 +1461,7 @@ TEXT_QUOTED_PREFIXES = (
     "valuechain/data/",
     "decalcomania/data/",  # 채용공고 원문
     "cert/data/",          # 한국산업인력공단 종목 설명 원문
+    "ops/ftn/train/ftn2_measure.json",   # FTN-2 기본 모델 실측 원자료 — 모델이 쓴 답 본문(고치면 잰 답이 아니게 된다)
 )
 # 값 자체가 인용문인 칸 — 어느 파일에 있든 표기를 고치지 않는다.
 TEXT_QUOTED_KEYS = {"text", "title_original", "source_name", "quote", "excerpt",
