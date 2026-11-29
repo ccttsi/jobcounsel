@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 바탕(은은한 세로 그라데이션) 위로 주변광이 천천히 돈다. 카드는 ViewFlipper 안에 미리 다 깔아 두고
+<!-- 바탕은 은은한 세로 그라데이션. 움직이는 빛은 카드마다(widget_item의 aura) 카드 색으로 흐른다. 카드는 ViewFlipper 안에 미리 다 깔아 두고
      ◀ ▶를 누르면 지금 장과 다음 장이 동시에 겹쳐 흐른다(그때그때 만들지 않아 끊기지 않는다). -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
@@ -7,17 +7,6 @@
     android:layout_height="match_parent"
     android:background="@drawable/base_bg"
     android:clipToOutline="true">
-
-    <ProgressBar
-        android:id="@+id/orb"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:indeterminate="true"
-        android:indeterminateDrawable="@drawable/orb"
-        android:indeterminateDuration="26000"
-        android:indeterminateOnly="true"
-        android:minHeight="0dp"
-        android:minWidth="0dp" />
 
     <ViewFlipper
         android:id="@+id/flipper"

@@ -87,7 +87,7 @@ class MainActivity : Activity() {
         col.addView(box, lp(top = 26f))
 
         val motion = Switch(this).apply {
-            text = "위젯 바탕 빛 천천히 움직이기"
+            text = "카드 속 움직임(브리핑 어항 · 이머징 궤도)"
             textSize = 16f
             setTextColor(color(R.color.ink))
             minHeight = dp(48f)
