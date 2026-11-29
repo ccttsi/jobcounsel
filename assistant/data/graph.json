@@ -1,10 +1,10 @@
 {
 "v":1,
-"built":"2026-11-30T01:08:02+09:00",
+"built":"2026-11-30T01:54:50+09:00",
 "generator":"assistant/scripts/build_graph.py",
 "schema":{"nodes": "id · type(sector|system|condition|exception|law|theory|cert) · label · short? · sector? · url? · articles? · aliases? · note? · src", "edges": "from · rel(REQUIRES|EXCLUDES|EXCEPTION|CONNECTS_TO|GOVERNED_BY) · to · why · src · state?(policy matrix의 no|adjust|check|na) · art?"},
 "notice":"법령·고시 조문과 사실 수치는 저작권법 제7조에 따라 옮겨 적었고, 설명 문장은 자료실이 새로 썼습니다. 제도의 최종 판단은 고용센터·새일센터·중장년내일센터·노동위원회 등 기관의 몫입니다.",
-"stats":{"nodes": 169, "edges": 365, "by_type": {"cert": 2, "condition": 59, "exception": 17, "law": 12, "sector": 43, "system": 22, "theory": 14}, "by_rel": {"CONNECTS_TO": 223, "GOVERNED_BY": 51, "EXCLUDES": 27, "EXCEPTION": 10, "REQUIRES": 54}, "sheets": 43, "sectors": 41, "sectors_linked": 43, "unlinked_sectors": [], "sources": ["assistant/data/index.json", "cert/data/certifications.json", "first-year/data/first-year.json", "first-year/data/laws.json", "flow/data/graph.json", "kdt-calc/data/rules-2026.json", "law/data/laws.json", "manual/index.html", "pay-calc/app.js", "policy-match/data/policy.json", "theory/index.html"], "flow_pairs": 120},
+"stats":{"nodes": 169, "edges": 367, "by_type": {"cert": 2, "condition": 59, "exception": 17, "law": 12, "sector": 43, "system": 22, "theory": 14}, "by_rel": {"CONNECTS_TO": 224, "GOVERNED_BY": 52, "EXCLUDES": 27, "EXCEPTION": 10, "REQUIRES": 54}, "sheets": 43, "sectors": 41, "sectors_linked": 43, "unlinked_sectors": [], "sources": ["assistant/data/index.json", "cert/data/certifications.json", "first-year/data/first-year.json", "first-year/data/laws.json", "flow/data/graph.json", "kdt-calc/data/rules-2026.json", "law/data/laws.json", "manual/index.html", "pay-calc/app.js", "policy-match/data/policy.json", "theory/index.html"], "flow_pairs": 120},
 "nodes":[
 {"id": "cert:jc1", "type": "cert", "label": "직업상담사 1급", "sector": "cert", "note": "국가기술자격 · 한국산업인력공단 시행", "aliases": ["직업상담사1급", "직업상담사 1급"], "src": "cert/data/certifications.json#items"},
 {"id": "cert:jc2", "type": "cert", "label": "직업상담사 2급", "sector": "cert", "note": "국가기술자격 · 한국산업인력공단 시행", "aliases": ["직업상담사", "직업상담사2급", "직업상담사 2급"], "src": "cert/data/certifications.json#items"},
@@ -192,6 +192,7 @@
 {"from": "cond:kc-income-cap", "rel": "CONNECTS_TO", "to": "sector:hud", "why": "소득 신고액에 따른 감액·정지를 HUD에서 계산한다.", "src": "assistant/data/index.json#sectors"},
 {"from": "cond:kc-unemployed", "rel": "CONNECTS_TO", "to": "sector:intake", "why": "초기상담에서 불완전 취업 여부를 먼저 확인한다.", "src": "assistant/data/index.json#sectors"},
 {"from": "cond:minwage-probation", "rel": "EXCLUDES", "to": "exc:minwage-simple", "why": "단순노무 고시 직종은 수습 3개월 감액에서 빠진다.", "src": "policy-match/data/policy.json#systems"},
+{"from": "cond:minwage-probation", "rel": "GOVERNED_BY", "to": "law:minimum-wage-decree", "why": "수습 3개월의 감액률(10%)은 최저임금법 시행령이 정한다.", "src": "policy-match/data/policy.json#systems.law", "art": "제3조"},
 {"from": "exc:card-excl", "rel": "EXCEPTION", "to": "exc:card-conditional", "why": "국민내일배움카드 운영규정 제4조제2항은 생계급여 수급자를 지원제외로 두면서 조건부수급자와 조건부과 유예자는 빼 둔다.", "src": "kdt-calc/data/rules-2026.json#meta.sources"},
 {"from": "exc:kc-direct-linked", "rel": "CONNECTS_TO", "to": "sys:kuk2", "why": "연계 직접일자리 사업을 마친 사람은 Ⅰ유형이 막혀도 Ⅱ유형으로 바로 참여할 수 있다.", "src": "manual/index.html#S(2,7)"},
 {"from": "exc:kc-just-cause", "rel": "EXCEPTION", "to": "cond:kc-stop", "why": "입원·재해·가족 사망·부적합한 일자리 소개 같은 정당한 사유가 있으면 지급 중단 대신 유예로 처리한다.", "src": "manual/index.html#S(4,6)"},
@@ -390,6 +391,7 @@
 {"from": "sys:binjari", "rel": "CONNECTS_TO", "to": "sys:card", "why": "빈일자리 수당은 취업활동계획에 넣은 1개월 이상 직업훈련을 수료해야 하고, 동영상 원격훈련은 대상이 아니다.", "src": "manual/index.html#S(6,6)"},
 {"from": "sys:binjari", "rel": "CONNECTS_TO", "to": "sys:kuk2", "why": "빈일자리 취업지원수당은 Ⅱ유형 청년이 대상이고 Ⅰ유형 청년도 원하면 Ⅱ유형으로 참여한다.", "src": "manual/index.html#S(6,6)"},
 {"from": "sys:binjari", "rel": "REQUIRES", "to": "cond:binjari", "why": "Ⅱ유형 청년이 1개월 이상 훈련을 수료하고 빈일자리 업종에 주 30시간 이상 6개월 근속 — 이 요건을 채워야 한다.", "src": "policy-match/data/policy.json#systems"},
+{"from": "sys:birth", "rel": "CONNECTS_TO", "to": "sector:first-year", "why": "배우자 출산전후휴가 시점을 재직 첫해 시간축에서 확인한다.", "src": "assistant/data/index.json#sectors"},
 {"from": "sys:birth", "rel": "GOVERNED_BY", "to": "law:gender-equality", "why": "배우자 출산전후휴가는 같은 법이 정한다.", "src": "policy-match/data/policy.json#systems.law", "art": "제18조의2"},
 {"from": "sys:card", "rel": "CONNECTS_TO", "to": "sector:kdt-calc", "why": "과정 유형별 자부담금과 훈련장려금을 계산한다.", "src": "assistant/data/index.json#sectors"},
 {"from": "sys:card", "rel": "CONNECTS_TO", "to": "sys:gentrain", "why": "일반계좌제·과정평가형 일반과정은 직종 취업률에 따라 자부담률이 갈린다.", "src": "kdt-calc/data/rules-2026.json#general"},
