@@ -1,104 +1,207 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 이머징 = 궤도 관측: 행성 셋이 서로 다른 주기(8·14·22초)로 타원 궤도를 돌고(가운데 별은 숨 쉼, 한 행성엔 위성), 별이 반짝이고 유성이 지나간다.
-     흰색으로 그려 두고 카드 색으로 물들인다(진행바의 무한 애니메이션).
-     모든 움직임을 단순 이동·회전·확대·투명도로 쪼갰다 → 렌더 스레드에서 돌아 런처 화면을 붙잡지 않는다(경로 따라가기 금지). -->
+     원근: 장면은 «뒤»에 있다 — 모양마다 흐린 겹(1.7배·1.3배·본체)을 겹쳐 초점이 나간 듯 번지게 하고, 투명도를 낮췄다(블러 필터는 위젯에서 못 쓴다).
+     흰색으로 그려 두고 카드 색으로 물들인다. 움직임은 이동·회전·확대·투명도만(렌더 스레드에서 돈다, 경로 따라가기 금지). -->
 <animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt">
     <aapt:attr name="android:drawable">
         <vector android:width="360dp" android:height="200dp" android:viewportWidth="360" android:viewportHeight="200">
-            <path android:name="s0" android:fillColor="#FFFFFFFF" android:fillAlpha="0.24" android:pathData="M38.7,22 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0" />
-            <path android:name="s1" android:fillColor="#FFFFFFFF" android:fillAlpha="0.24" android:pathData="M117.0,14 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0" />
-            <path android:name="s2" android:fillColor="#FFFFFFFF" android:fillAlpha="0.24" android:pathData="M194.4,34 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0" />
-            <path android:name="s3" android:fillColor="#FFFFFFFF" android:fillAlpha="0.24" android:pathData="M336.8,170 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0" />
-            <path android:name="s4" android:fillColor="#FFFFFFFF" android:fillAlpha="0.24" android:pathData="M149.0,180 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0" />
-            <path android:name="s5" android:fillColor="#FFFFFFFF" android:fillAlpha="0.24" android:pathData="M22.6,120 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
-            <path android:name="s6" android:fillColor="#FFFFFFFF" android:fillAlpha="0.24" android:pathData="M228.9,150 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
-            <path android:name="s7" android:fillColor="#FFFFFFFF" android:fillAlpha="0.24" android:pathData="M348.7,22 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0" />
-            <path android:strokeColor="#51FFFFFF" android:strokeWidth="0.8" android:pathData="M328,78 A46,17 0 1,1 236,78 A46,17 0 1,1 328,78" />
-            <path android:strokeColor="#51FFFFFF" android:strokeWidth="0.8" android:pathData="M358,78 A76,29 0 1,1 206,78 A76,29 0 1,1 358,78" />
-            <path android:strokeColor="#51FFFFFF" android:strokeWidth="0.8" android:pathData="M390,78 A108,41 0 1,1 174,78 A108,41 0 1,1 390,78" />
+            <path android:name="s0" android:pathData="M36.62,22 a3.3800000000000003,3.3800000000000003 0 1,0 6.760000000000001,0 a3.3800000000000003,3.3800000000000003 0 1,0 -6.760000000000001,0">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:type="radial" android:centerX="40" android:centerY="22" android:gradientRadius="3.3800000000000003">
+                        <item android:offset="0" android:color="#BFFFFFFF" />
+                        <item android:offset="0.45" android:color="#85FFFFFF" />
+                        <item android:offset="1" android:color="#00FFFFFF" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+            <path android:name="s1" android:pathData="M115.4,14 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:type="radial" android:centerX="118" android:centerY="14" android:gradientRadius="2.6">
+                        <item android:offset="0" android:color="#BFFFFFFF" />
+                        <item android:offset="0.45" android:color="#85FFFFFF" />
+                        <item android:offset="1" android:color="#00FFFFFF" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+            <path android:name="s2" android:pathData="M191.84,34 a4.16,4.16 0 1,0 8.32,0 a4.16,4.16 0 1,0 -8.32,0">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:type="radial" android:centerX="196" android:centerY="34" android:gradientRadius="4.16">
+                        <item android:offset="0" android:color="#BFFFFFFF" />
+                        <item android:offset="0.45" android:color="#85FFFFFF" />
+                        <item android:offset="1" android:color="#00FFFFFF" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+            <path android:name="s3" android:pathData="M334.88,170 a3.12,3.12 0 1,0 6.24,0 a3.12,3.12 0 1,0 -6.24,0">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:type="radial" android:centerX="338" android:centerY="170" android:gradientRadius="3.12">
+                        <item android:offset="0" android:color="#BFFFFFFF" />
+                        <item android:offset="0.45" android:color="#85FFFFFF" />
+                        <item android:offset="1" android:color="#00FFFFFF" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+            <path android:name="s4" android:pathData="M147.4,180 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:type="radial" android:centerX="150" android:centerY="180" android:gradientRadius="2.6">
+                        <item android:offset="0" android:color="#BFFFFFFF" />
+                        <item android:offset="0.45" android:color="#85FFFFFF" />
+                        <item android:offset="1" android:color="#00FFFFFF" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+            <path android:name="s5" android:pathData="M20.36,120 a3.6399999999999997,3.6399999999999997 0 1,0 7.279999999999999,0 a3.6399999999999997,3.6399999999999997 0 1,0 -7.279999999999999,0">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:type="radial" android:centerX="24" android:centerY="120" android:gradientRadius="3.6399999999999997">
+                        <item android:offset="0" android:color="#BFFFFFFF" />
+                        <item android:offset="0.45" android:color="#85FFFFFF" />
+                        <item android:offset="1" android:color="#00FFFFFF" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+            <path android:name="s6" android:pathData="M227.14,150 a2.8600000000000003,2.8600000000000003 0 1,0 5.720000000000001,0 a2.8600000000000003,2.8600000000000003 0 1,0 -5.720000000000001,0">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:type="radial" android:centerX="230" android:centerY="150" android:gradientRadius="2.8600000000000003">
+                        <item android:offset="0" android:color="#BFFFFFFF" />
+                        <item android:offset="0.45" android:color="#85FFFFFF" />
+                        <item android:offset="1" android:color="#00FFFFFF" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+            <path android:name="s7" android:pathData="M346.62,22 a3.3800000000000003,3.3800000000000003 0 1,0 6.760000000000001,0 a3.3800000000000003,3.3800000000000003 0 1,0 -6.760000000000001,0">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:type="radial" android:centerX="350" android:centerY="22" android:gradientRadius="3.3800000000000003">
+                        <item android:offset="0" android:color="#BFFFFFFF" />
+                        <item android:offset="0.45" android:color="#85FFFFFF" />
+                        <item android:offset="1" android:color="#00FFFFFF" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+            <path android:strokeColor="#1DFFFFFF" android:strokeWidth="3" android:pathData="M328,78 A46,17 0 1,1 236,78 A46,17 0 1,1 328,78" />
+            <path android:strokeColor="#42FFFFFF" android:strokeWidth="0.8" android:pathData="M328,78 A46,17 0 1,1 236,78 A46,17 0 1,1 328,78" />
+            <path android:strokeColor="#1DFFFFFF" android:strokeWidth="3" android:pathData="M358,78 A76,29 0 1,1 206,78 A76,29 0 1,1 358,78" />
+            <path android:strokeColor="#42FFFFFF" android:strokeWidth="0.8" android:pathData="M358,78 A76,29 0 1,1 206,78 A76,29 0 1,1 358,78" />
+            <path android:strokeColor="#1DFFFFFF" android:strokeWidth="3" android:pathData="M390,78 A108,41 0 1,1 174,78 A108,41 0 1,1 390,78" />
+            <path android:strokeColor="#42FFFFFF" android:strokeWidth="0.8" android:pathData="M390,78 A108,41 0 1,1 174,78 A108,41 0 1,1 390,78" />
             <group android:name="sun" android:pivotX="282" android:pivotY="78">
-                <path android:fillColor="#52FFFFFF" android:pathData="M267,78 a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0" />
-                <path android:fillColor="#EAFFFFFF" android:pathData="M274,78 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0" />
+                <path android:pathData="M258,78 a24,24 0 1,0 48,0 a24,24 0 1,0 -48,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="282" android:centerY="78" android:gradientRadius="24">
+                            <item android:offset="0" android:color="#99FFFFFF" />
+                            <item android:offset="0.45" android:color="#6BFFFFFF" />
+                            <item android:offset="1" android:color="#00FFFFFF" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
             </group>
             <group android:name="p1x" android:translateX="328">
                 <group android:name="p1y" android:translateY="78">
-                    <path android:fillColor="#46FFFFFF" android:pathData="M-14.25,0 a14.25,14.25 0 1,0 28.5,0 a14.25,14.25 0 1,0 -28.5,0" />
-                    <path android:fillColor="#EAFFFFFF" android:pathData="M-7.5,0 a7.5,7.5 0 1,0 15.0,0 a7.5,7.5 0 1,0 -15.0,0" />
+                    <path android:pathData="M-18.0,0 a18.0,18.0 0 1,0 36.0,0 a18.0,18.0 0 1,0 -36.0,0">
+                        <aapt:attr name="android:fillColor">
+                            <gradient android:type="radial" android:centerX="0" android:centerY="0" android:gradientRadius="18.0">
+                                <item android:offset="0" android:color="#99FFFFFF" />
+                                <item android:offset="0.45" android:color="#6BFFFFFF" />
+                                <item android:offset="1" android:color="#00FFFFFF" />
+                            </gradient>
+                        </aapt:attr>
+                    </path>
                 </group>
             </group>
             <group android:name="p2x" android:translateX="358">
                 <group android:name="p2y" android:translateY="78">
-                    <path android:fillColor="#46FFFFFF" android:pathData="M-11.399999999999999,0 a11.399999999999999,11.399999999999999 0 1,0 22.799999999999997,0 a11.399999999999999,11.399999999999999 0 1,0 -22.799999999999997,0" />
-                    <path android:fillColor="#EAFFFFFF" android:pathData="M-6.0,0 a6.0,6.0 0 1,0 12.0,0 a6.0,6.0 0 1,0 -12.0,0" />
+                    <path android:pathData="M-14.399999999999999,0 a14.399999999999999,14.399999999999999 0 1,0 28.799999999999997,0 a14.399999999999999,14.399999999999999 0 1,0 -28.799999999999997,0">
+                        <aapt:attr name="android:fillColor">
+                            <gradient android:type="radial" android:centerX="0" android:centerY="0" android:gradientRadius="14.399999999999999">
+                                <item android:offset="0" android:color="#99FFFFFF" />
+                                <item android:offset="0.45" android:color="#6BFFFFFF" />
+                                <item android:offset="1" android:color="#00FFFFFF" />
+                            </gradient>
+                        </aapt:attr>
+                    </path>
                     <group android:name="m1">
-                        <path android:fillColor="#D3FFFFFF" android:pathData="M10.6,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0" />
+                        <path android:pathData="M8,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0">
+                            <aapt:attr name="android:fillColor">
+                                <gradient android:type="radial" android:centerX="13" android:centerY="0" android:gradientRadius="5">
+                                    <item android:offset="0" android:color="#82FFFFFF" />
+                                    <item android:offset="0.45" android:color="#5BFFFFFF" />
+                                    <item android:offset="1" android:color="#00FFFFFF" />
+                                </gradient>
+                            </aapt:attr>
+                        </path>
                     </group>
                 </group>
             </group>
             <group android:name="p3x" android:translateX="390">
                 <group android:name="p3y" android:translateY="78">
-                    <path android:fillColor="#46FFFFFF" android:pathData="M-16.15,0 a16.15,16.15 0 1,0 32.3,0 a16.15,16.15 0 1,0 -32.3,0" />
-                    <path android:fillColor="#EAFFFFFF" android:pathData="M-8.5,0 a8.5,8.5 0 1,0 17.0,0 a8.5,8.5 0 1,0 -17.0,0" />
+                    <path android:pathData="M-20.4,0 a20.4,20.4 0 1,0 40.8,0 a20.4,20.4 0 1,0 -40.8,0">
+                        <aapt:attr name="android:fillColor">
+                            <gradient android:type="radial" android:centerX="0" android:centerY="0" android:gradientRadius="20.4">
+                                <item android:offset="0" android:color="#99FFFFFF" />
+                                <item android:offset="0.45" android:color="#6BFFFFFF" />
+                                <item android:offset="1" android:color="#00FFFFFF" />
+                            </gradient>
+                        </aapt:attr>
+                    </path>
                 </group>
             </group>
             <group android:name="c1" android:translateX="-40" android:translateY="-10">
-                <path android:name="c1p" android:fillColor="#EAFFFFFF" android:pathData="M0,0 L-34,-12 L-34,-10 Z M-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
+                <path android:name="c1p" android:fillColor="#7AFFFFFF" android:pathData="M0,0 L-40,-14 L-40,-10 Z M-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
             </group>
         </vector>
     </aapt:attr>
     <target android:name="s0">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.24" android:valueTo="0.95" android:valueType="floatType"
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.25" android:valueTo="1" android:valueType="floatType"
                     android:duration="2600" android:repeatCount="infinite" android:repeatMode="reverse"
                     android:interpolator="@android:interpolator/accelerate_decelerate" />
         </aapt:attr>
     </target>
     <target android:name="s1">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.24" android:valueTo="0.95" android:valueType="floatType"
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.25" android:valueTo="1" android:valueType="floatType"
                     android:duration="3400" android:repeatCount="infinite" android:repeatMode="reverse"
                     android:interpolator="@android:interpolator/accelerate_decelerate" />
         </aapt:attr>
     </target>
     <target android:name="s2">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.24" android:valueTo="0.95" android:valueType="floatType"
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.25" android:valueTo="1" android:valueType="floatType"
                     android:duration="2200" android:repeatCount="infinite" android:repeatMode="reverse"
                     android:interpolator="@android:interpolator/accelerate_decelerate" />
         </aapt:attr>
     </target>
     <target android:name="s3">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.24" android:valueTo="0.95" android:valueType="floatType"
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.25" android:valueTo="1" android:valueType="floatType"
                     android:duration="3000" android:repeatCount="infinite" android:repeatMode="reverse"
                     android:interpolator="@android:interpolator/accelerate_decelerate" />
         </aapt:attr>
     </target>
     <target android:name="s4">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.24" android:valueTo="0.95" android:valueType="floatType"
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.25" android:valueTo="1" android:valueType="floatType"
                     android:duration="3800" android:repeatCount="infinite" android:repeatMode="reverse"
                     android:interpolator="@android:interpolator/accelerate_decelerate" />
         </aapt:attr>
     </target>
     <target android:name="s5">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.24" android:valueTo="0.95" android:valueType="floatType"
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.25" android:valueTo="1" android:valueType="floatType"
                     android:duration="2900" android:repeatCount="infinite" android:repeatMode="reverse"
                     android:interpolator="@android:interpolator/accelerate_decelerate" />
         </aapt:attr>
     </target>
     <target android:name="s6">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.24" android:valueTo="0.95" android:valueType="floatType"
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.25" android:valueTo="1" android:valueType="floatType"
                     android:duration="2500" android:repeatCount="infinite" android:repeatMode="reverse"
                     android:interpolator="@android:interpolator/accelerate_decelerate" />
         </aapt:attr>
     </target>
     <target android:name="s7">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.24" android:valueTo="0.95" android:valueType="floatType"
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.25" android:valueTo="1" android:valueType="floatType"
                     android:duration="3600" android:repeatCount="infinite" android:repeatMode="reverse"
                     android:interpolator="@android:interpolator/accelerate_decelerate" />
         </aapt:attr>
