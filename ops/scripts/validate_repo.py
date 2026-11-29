@@ -2754,6 +2754,119 @@ def run_legal_checks():
          f"섹터가 읽는 자리 {read_files}곳 · 스캔 {scanned_files}개 파일에서 원천 밖 금액 {orphan}건")
 
 
+# ---------------------------------------------------------------- 3-12) 자가 면역 점검 (2026-11-30)
+#   죽은 링크·마감 경과·기준연도 노후를 찾는 ops/scripts/immune_check.py 의 저장본이 자기 안에서 맞는지.
+#    ① 판정 규칙 자기시험(네트워크 0) — 죽은 것·봇 차단·일시 오류를 섞지 않는가
+#    ② 설정(config.json)의 원천 파일이 실제로 있는가, 허용표에는 이유와 날짜가 있는가
+#    ③ 리포트(report.json)의 요약 숫자가 목록 길이와 같은가, 큐의 종류가 정해진 것뿐인가
+#    ④ queue.md·state.json·ops/TODO.md 요약 줄이 리포트와 같은 수를 말하는가
+#   실제 URL 생존 점검은 여기서 하지 않는다 — 외부 사이트 응답에 머지가 흔들리지 않게,
+#   live 점검은 .github/workflows/immune-weekly.yml(주 1회)과 손 실행이 맡는다.
+IMMUNE_CONFIG = "ops/immune/config.json"
+IMMUNE_REPORT = "ops/immune/report.json"
+IMMUNE_QUEUE = "ops/immune/queue.md"
+IMMUNE_STATE = "ops/immune/state.json"
+IMMUNE_SCRIPT = "ops/scripts/immune_check.py"
+IMMUNE_TODO_BEGIN = "<!-- immune:begin (자동 생성 — ops/scripts/immune_check.py --apply) -->"
+IMMUNE_TODO_END = "<!-- immune:end -->"
+IMMUNE_KINDS = {"dead_link", "link_error", "link_timeout", "link_blocked", "year_stale", "year_expiring",
+                "deadline_closed", "deadline_expiring", "deadline_feed", "freshness_stale", "freshness_warn", "link_moved"}
+
+
+def run_immune_checks():
+    script = os.path.join(ROOT, IMMUNE_SCRIPT)
+    if not os.path.exists(script):
+        fail("immune", f"{IMMUNE_SCRIPT} 가 없다")
+        return
+    result = subprocess.run([sys.executable, script, "--self-test"], capture_output=True, text=True)
+    if result.returncode != 0:
+        lines = (result.stdout + result.stderr).strip().splitlines()
+        fail("immune", "판정 규칙 자기시험 실패 — " + (lines[-1] if lines else "이유 없음")[:200])
+
+    config, error = load_json(os.path.join(ROOT, IMMUNE_CONFIG))
+    if error or not isinstance(config, dict):
+        fail("immune", f"{IMMUNE_CONFIG} 를 읽지 못했다: {error}")
+        return
+    if config.get("schema") != "jobcounsel.immune.config.v1":
+        fail("immune", f"설정 schema 가 다르다: {config.get('schema')!r}")
+    for source in (config.get("deadline_sources") or []) + (config.get("year_sources") or []):
+        if not os.path.exists(os.path.join(ROOT, str(source.get("path", "")))):
+            fail("immune", f"점검 원천이 없다: {source.get('path')}")
+    for host in config.get("allowlist_hosts") or []:
+        if not (host.get("host") and host.get("reason") and host.get("since")):
+            fail("immune", f"허용표에 이유·날짜 없는 줄: {host}")
+
+    report, error = load_json(os.path.join(ROOT, IMMUNE_REPORT))
+    if error or not isinstance(report, dict):
+        fail("immune", f"{IMMUNE_REPORT} 를 읽지 못했다: {error} — python3 ops/scripts/immune_check.py --live --apply 로 만든다")
+        return
+    summary = report.get("summary") or {}
+    urls = report.get("urls") or []
+    queue = report.get("queue") or []
+    deadlines = report.get("deadlines") or []
+    if report.get("schema") != "jobcounsel.immune.report.v1":
+        fail("immune", f"리포트 schema 가 다르다: {report.get('schema')!r}")
+    checks = [
+        (summary.get("urls_total"), len(urls), "URL"),
+        (summary.get("queue_items"), len(queue), "수리 큐"),
+        (summary.get("years_scanned"), len(report.get("years") or []), "기준연도"),
+        (summary.get("freshness_scanned"), len(report.get("freshness") or []), "신선도"),
+        (summary.get("deadlines_scanned"),
+         sum(int(feed.get("scanned", 0)) for feed in report.get("deadline_feeds") or []) + len([row for row in deadlines if not row.get("auto_refresh") and not row.get("schedule")]),
+         "마감"),
+    ]
+    for got, want, label in checks:
+        if got != want:
+            fail("immune", f"리포트 요약과 목록이 어긋난다 — {label} {got} ≠ {want}")
+    for item in queue:
+        if item.get("kind") not in IMMUNE_KINDS:
+            fail("immune", f"모르는 수리 큐 종류: {item.get('kind')}")
+        if not (item.get("target") and item.get("action")):
+            fail("immune", f"수리 큐 줄에 대상·할 일이 빠졌다: {item}")
+    generated = str(report.get("generated_at") or "")[:10]
+    try:
+        stamp = datetime.strptime(generated, "%Y-%m-%d").date()
+        age = (datetime.now(KST).date() - stamp).days
+        if age > 45:
+            note(f"자가 면역 리포트가 {age}일 지났다 — immune-weekly 가 도는지 확인하고 다시 돌린다")
+        elif age < -1:
+            fail("immune", f"리포트 날짜가 미래다: {generated}")
+    except ValueError:
+        fail("immune", f"리포트 날짜 모양이 이상하다: {generated!r}")
+
+    queue_path = os.path.join(ROOT, IMMUNE_QUEUE)
+    if not os.path.exists(queue_path):
+        fail("immune", f"{IMMUNE_QUEUE} 가 없다")
+    else:
+        with open(queue_path, encoding="utf-8") as fh:
+            text = fh.read()
+        if f"수리 큐 {summary.get('queue_items')}건" not in text:
+            fail("immune", "queue.md 머리줄의 「수리 큐 N건」이 리포트와 다르다")
+        if text.count("- [ ] ") < len([item for item in queue if item["kind"] != "deadline_feed"]):
+            fail("immune", "queue.md 에 리포트의 수리 항목이 덜 적혔다")
+
+    state, error = load_json(os.path.join(ROOT, IMMUNE_STATE))
+    if error or not isinstance(state, dict):
+        fail("immune", f"{IMMUNE_STATE} 를 읽지 못했다: {error}")
+    elif state.get("schema") != "jobcounsel.immune.state.v1":
+        fail("immune", f"상태 장부 schema 가 다르다: {state.get('schema')!r}")
+
+    todo_path = os.path.join(ROOT, "ops/TODO.md")
+    if os.path.exists(todo_path):
+        with open(todo_path, encoding="utf-8") as fh:
+            todo = fh.read()
+        if IMMUNE_TODO_BEGIN in todo and IMMUNE_TODO_END in todo:
+            block = todo[todo.index(IMMUNE_TODO_BEGIN):todo.index(IMMUNE_TODO_END)]
+            if f"수리 큐 **{summary.get('queue_items')}건**" not in block:
+                fail("immune", "ops/TODO.md 요약 줄의 큐 건수가 리포트와 다르다")
+        else:
+            note("ops/TODO.md 에 자가 면역 요약 칸이 아직 없다 — --apply 로 만든다")
+
+    note(f"자가 면역 — URL {summary.get('urls_total')}곳(죽음 {summary.get('urls_dead')} · 실패 {summary.get('urls_error')} · "
+         f"느림 {summary.get('urls_timeout')} · 차단 {summary.get('urls_blocked')}) · 수리 큐 {summary.get('queue_items')}건 · "
+         f"점검 {generated} ({summary.get('mode')})")
+
+
 # ---------------------------------------------------------------- 4) 역할 분리 가드레일
 def classify(path):
     if path.startswith(".github/") or path.startswith("ops/"):
@@ -3035,6 +3148,8 @@ def main():
         run_ftn_checks()           # FTN-1 문답집 후보 — 원천 동기·시험 문항 겹침 0·개인정보 0
     if "json" in selected or "graph" in selected:
         run_graph_checks()         # 제도·법령 지식 그래프 — 원천 동기·회귀 케이스
+    if "json" in selected or "immune" in selected:
+        run_immune_checks()        # 죽은 링크·마감·기준연도 자가 면역 — 자기시험·저장본 정합성(네트워크 0)
     if "license" in selected:
         run_license_checks()
     if "js" in selected:
@@ -3069,8 +3184,8 @@ def main():
         print(f"· {line}")
     print("-" * 72)
     if problems:
-        labels = {"json": "데이터·스키마", "license": "저작권 가드레일", "js": "JS·CSS 문법", "css": "CSS 문법", "numflow": "숫자 칸 줄바꿈", "ecg": "심전도 60분 표", "shell": "공통 셸(전 지면)", "motion": "금지 모션 속성", "anchor": "보조 액션 정렬 기준점", "presets": "상담 프리셋 장부", "gate": "수집 게이트 단위 검사", "sectors": "섹터 장부·색", "flow": "27번 플로우·마이덱", "text": "화면 문구(맞춤법·중복)", "count": "자료 개수 수치", "dates": "법령 시행일", "legal": "공용 법정 수치", "scope": "비서 질문 범위", "guard": "비서 주입·탈옥 분류기", "eval": "AUP-2 성적표 문항", "answercheck": "AUP-5 답 검사기", "qtype": "AUP-6 질문 유형 판정기", "router": "앞단 라우터·계산 툴", "gaup": "G-AUP 판정기", "ftn": "FTN-1 문답집 후보", "graph": "제도·법령 지식 그래프", "role": "역할 가드레일", "expose": "내부 문서 노출 차단"}
-        for check in ("json", "license", "js", "css", "numflow", "ecg", "shell", "motion", "anchor", "presets", "gate", "sectors", "flow", "text", "count", "dates", "legal", "scope", "guard", "eval", "answercheck", "qtype", "router", "gaup", "ftn", "graph", "role", "expose"):
+        labels = {"json": "데이터·스키마", "license": "저작권 가드레일", "js": "JS·CSS 문법", "css": "CSS 문법", "numflow": "숫자 칸 줄바꿈", "ecg": "심전도 60분 표", "shell": "공통 셸(전 지면)", "motion": "금지 모션 속성", "anchor": "보조 액션 정렬 기준점", "presets": "상담 프리셋 장부", "gate": "수집 게이트 단위 검사", "sectors": "섹터 장부·색", "flow": "27번 플로우·마이덱", "text": "화면 문구(맞춤법·중복)", "count": "자료 개수 수치", "dates": "법령 시행일", "legal": "공용 법정 수치", "scope": "비서 질문 범위", "guard": "비서 주입·탈옥 분류기", "eval": "AUP-2 성적표 문항", "answercheck": "AUP-5 답 검사기", "qtype": "AUP-6 질문 유형 판정기", "router": "앞단 라우터·계산 툴", "gaup": "G-AUP 판정기", "ftn": "FTN-1 문답집 후보", "graph": "제도·법령 지식 그래프", "immune": "죽은 링크·마감 자가 면역", "role": "역할 가드레일", "expose": "내부 문서 노출 차단"}
+        for check in ("json", "license", "js", "css", "numflow", "ecg", "shell", "motion", "anchor", "presets", "gate", "sectors", "flow", "text", "count", "dates", "legal", "scope", "guard", "eval", "answercheck", "qtype", "router", "gaup", "ftn", "graph", "immune", "role", "expose"):
             if check not in by_check:
                 continue
             print(f"✗ {labels[check]} — {len(by_check[check])}건")

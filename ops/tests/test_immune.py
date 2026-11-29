@@ -1,0 +1,350 @@
+#!/usr/bin/env python3
+"""자가 면역 점검기 단위 검사 — `ops/scripts/immune_check.py`
+
+    python3 -m unittest ops/tests/test_immune.py -v
+    python3 ops/scripts/immune_check.py --self-test
+
+죽은 링크와 봇 차단과 일시 오류를 섞지 않는지, 마감이 지난 것과 곧 닫히는 것을 가르는지,
+자동 갱신 수집(feed)이 큐를 293줄로 채우지 않는지, 저장소에 든 점검 결과가 자기 안에서
+맞는지(요약 숫자 = 목록 길이)를 본다. 네트워크는 쓰지 않는다.
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+from datetime import date, datetime, timedelta, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+SCRIPTS = os.path.join(REPO, "ops", "scripts")
+if SCRIPTS not in sys.path:
+    sys.path.insert(0, SCRIPTS)
+
+import immune_check as I  # noqa: E402
+
+KST = timezone(timedelta(hours=9))
+TODAY = date(2026, 11, 30)
+
+
+class DateParsingTest(unittest.TestCase):
+    def test_accepts_repository_date_shapes(self):
+        cases = {
+            "2026-11-30": date(2026, 11, 30),
+            "20261130": date(2026, 11, 30),
+            "2026.11.30": date(2026, 11, 30),
+            "2026/11/30": date(2026, 11, 30),
+            "2026년 11월 30일": date(2026, 11, 30),
+            "2026-11-30T06:33:46+09:00": date(2026, 11, 30),
+        }
+        for text, want in cases.items():
+            with self.subTest(text=text):
+                self.assertEqual(I.parse_date(text), want)
+
+    def test_rejects_impossible_dates(self):
+        for text in ("2026-13-01", "2025-02-30", "", "마감 없음", None, 20261130):
+            with self.subTest(text=text):
+                self.assertIsNone(I.parse_date(text))
+
+    def test_period_takes_the_last_date(self):
+        self.assertEqual(I.period_end("2026.11.19 ~ 2026.12.04"), date(2026, 12, 4))
+        self.assertEqual(I.period_end("2026-01-01~2026-12-31"), date(2026, 12, 31))
+        self.assertIsNone(I.period_end("상시"))
+
+    def test_year_reads_wrapped_values_and_effective_dates(self):
+        self.assertEqual(I.parse_year({"value": 2026, "unit": "년"}), 2026)
+        self.assertEqual(I.parse_year("2026-01-01"), 2026)
+        self.assertEqual(I.parse_year("고시 제2025-47호"), 2025)
+        self.assertIsNone(I.parse_year(None))
+
+
+class ClassificationTest(unittest.TestCase):
+    def setUp(self):
+        self.config = {
+            "url_verdicts": {"dead_codes": [404, 410, 451], "blocked_codes": [401, 403, 429, 503], "server_codes": [500, 502]},
+            "allowlist_hosts": [{"host": "blocked.example", "reason": "봇 차단"}],
+        }
+
+    def verdict(self, url, code=None, final=None, error=None):
+        return I.classify_http(url, code, final, error, self.config)
+
+    def test_ok_and_moved(self):
+        self.assertEqual(self.verdict("https://a.example/x", 200), ("ok", ""))
+        self.assertEqual(self.verdict("https://a.example/x", 206), ("ok", ""))
+        self.assertEqual(self.verdict("https://a.example/x", 200, "https://a.example/y")[0], "moved")
+
+    def test_dead_is_only_404_410_and_dns(self):
+        self.assertEqual(self.verdict("https://a.example/x", 404), ("dead", "HTTP 404"))
+        self.assertEqual(self.verdict("https://a.example/x", 410)[0], "dead")
+        self.assertEqual(self.verdict("https://a.example/x", None, None, "Name or service not known"), ("dead", "도메인 없음(DNS)"))
+
+    def test_blocked_is_not_dead_and_allowlist_is_separate(self):
+        self.assertEqual(self.verdict("https://a.example/x", 403)[0], "blocked")
+        self.assertEqual(self.verdict("https://blocked.example/x", 403)[0], "blocked_allowlisted")
+        self.assertEqual(self.verdict("https://www.linkedin.com/jobs/", 429)[0], "blocked")
+
+    def test_timeout_and_server_error_are_different_kinds(self):
+        self.assertEqual(self.verdict("https://a.example/x", None, None, "timed out")[0], "timeout")
+        self.assertEqual(self.verdict("https://a.example/x", 500)[0], "error")
+        self.assertEqual(self.verdict("https://a.example/x", None, None, "connection reset")[0], "error")
+
+    def test_ipv6_limitation_is_not_a_failure(self):
+        self.assertEqual(self.verdict("https://a.example/x", None, None, "Address family not supported by protocol")[0], "unverified")
+
+
+class DeadlineStateTest(unittest.TestCase):
+    def test_boundaries(self):
+        self.assertEqual(I.deadline_state(date(2026, 11, 29), TODAY, 7), "closed")
+        self.assertEqual(I.deadline_state(TODAY, TODAY, 7), "expiring")
+        self.assertEqual(I.deadline_state(date(2026, 12, 7), TODAY, 7), "expiring")
+        self.assertEqual(I.deadline_state(date(2026, 12, 8), TODAY, 7), "open")
+        self.assertEqual(I.deadline_state(None, TODAY, 7), "unknown")
+
+
+class RepositoryScanTest(unittest.TestCase):
+    """임시 저장소를 만들어 마감·연도·신선도 스캔을 실제 파일로 확인한다."""
+
+    def setUp(self):
+        self.root = tempfile.mkdtemp(prefix="immune-test-")
+        self.saved_root = I.ROOT
+        I.ROOT = self.root
+
+    def tearDown(self):
+        I.ROOT = self.saved_root
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def write(self, path, data):
+        full = os.path.join(self.root, path)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        with open(full, "w", encoding="utf-8") as fh:
+            json.dump(data, fh, ensure_ascii=False)
+
+    def test_deadline_source_reads_start_end_and_marks_closed(self):
+        self.write("data/openapi/alio/recruitment.json", {"items": [
+            {"recrutPblntSn": 1, "instNm": "지난 공고", "pbancBgngYmd": "20261101", "pbancEndYmd": "20261129"},
+            {"recrutPblntSn": 2, "instNm": "곧 마감", "pbancBgngYmd": "20261120", "pbancEndYmd": "20261203"},
+            {"recrutPblntSn": 3, "instNm": "여유", "pbancBgngYmd": "20261125", "pbancEndYmd": "20270110"},
+        ]})
+        config = {"thresholds": {"expiring_days": 7}, "deadline_sources": [{
+            "id": "alio", "path": "data/openapi/alio/recruitment.json", "list": "items",
+            "end_fields": ["pbancEndYmd"], "start_fields": ["pbancBgngYmd"],
+            "id_fields": ["recrutPblntSn"], "title_fields": ["instNm"], "closable": True, "auto_refresh": True,
+        }]}
+        rows = I.scan_configured_deadlines(config, TODAY)
+        by_id = {row["item_id"]: row for row in rows}
+        self.assertEqual(by_id["1"]["state"], "closed")
+        self.assertEqual(by_id["1"]["days_left"], -1)
+        self.assertEqual(by_id["2"]["state"], "expiring")
+        self.assertEqual(by_id["3"]["state"], "open")
+        self.assertEqual(by_id["2"]["start"], "2026-11-20")
+        self.assertEqual(by_id["1"]["title"], "지난 공고")      # 기관명이 제목에 또 있으면 한 번만
+
+    def test_title_does_not_repeat_institute_name(self):
+        self.write("data/a.json", {"items": [
+            {"id": "1", "instNm": "(재)우체국물류지원단", "ttl": "2027년도 우체국물류지원단 1분기 정기채용 공고"},
+        ]})
+        config = {"thresholds": {"expiring_days": 7}, "deadline_sources": [{
+            "id": "a", "path": "data/a.json", "list": "items", "end_fields": ["end"],
+            "id_fields": ["id"], "title_fields": ["instNm", "ttl"], "closable": True,
+        }]}
+        rows = I.scan_configured_deadlines(config, TODAY)
+        self.assertEqual(rows[0]["title"], "(재)우체국물류지원단 2027년도 1분기 정기채용 공고")
+
+    def test_missing_deadline_file_becomes_a_finding_not_a_crash(self):
+        config = {"thresholds": {"expiring_days": 7}, "deadline_sources": [{
+            "id": "gone", "path": "data/gone.json", "list": "items", "end_fields": ["end"],
+            "closable": True,
+        }]}
+        rows = I.scan_configured_deadlines(config, TODAY)
+        self.assertEqual(rows[0]["state"], "unknown")
+
+    def test_keyed_deadlines_read_curated_cells(self):
+        self.write("policy-match/data/policy.json", {"programs": [
+            {"id": "youth", "name": "청년 구직활동", "apply_end": "2026-11-01"},
+            {"id": "always", "name": "상시", "apply_end": ""},
+        ]})
+        config = {"thresholds": {"expiring_days": 7}, "deadline_keys": ["apply_end"], "deadline_root": ["policy-match/data"]}
+        rows = I.scan_keyed_deadlines(config, TODAY)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["item_id"], "youth")
+        self.assertEqual(rows[0]["state"], "closed")
+
+    def test_year_scan_flags_last_year_and_missing(self):
+        self.write("kdt-calc/data/rules-2025.json", {"meta": {"appliesFrom": "2025-01-01"}})
+        self.write("triage/data/triage.json", {"median": {"year": 2026}})
+        config = {
+            "thresholds": {"year_end_warn_days": 45},
+            "year_sources": [
+                {"id": "triage", "path": "triage/data/triage.json", "fields": ["median.year"], "label": "중위소득"},
+                {"id": "absent", "path": "no/such/file.json", "fields": ["year"], "label": "없는 파일"},
+            ],
+            "year_filename_roots": ["kdt-calc/data"],
+            "year_filename_patterns": [r"rules-(\d{4})"],
+        }
+        rows = I.scan_years(config, TODAY)
+        states = {(row["source"], row["field"]): row["state"] for row in rows}
+        self.assertEqual(states[("triage/data/triage.json", "median.year")], "expiring")   # 12-31 까지 31일
+        self.assertEqual(states[("kdt-calc/data/rules-2025.json", "filename")], "stale")
+        self.assertEqual(states[("no/such/file.json", "year")], "missing")
+
+    def test_freshness_uses_thresholds(self):
+        self.write("law/data/laws.json", {"updated_at": "2025-01-01"})
+        self.write("law/data/new.json", {"updated_at": "2026-11-01"})
+        config = {"freshness": {
+            "roots": ["law/data"], "exclude_dirs": [], "keys": ["updated_at"],
+            "warn_days": 120, "stale_days": 365,
+        }}
+        rows = I.scan_freshness(config, TODAY)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["state"], "stale")
+        self.assertGreater(rows[0]["days"], 365)
+
+
+class QueueTest(unittest.TestCase):
+    def config(self):
+        return {
+            "version": "test",
+            "thresholds": {"expiring_days": 7, "year_end_warn_days": 45},
+            "url_verdicts": {"dead_codes": [404], "blocked_codes": [403], "server_codes": [500]},
+            "allowlist_hosts": [],
+        }
+
+    def row(self, url, verdict, error=None, http=None, final=None):
+        return {"url": url, "host": I.host_of(url), "source": "x.json", "verdict": verdict,
+                "http": http, "final": final, "error": error, "ms": 5}
+
+    def deadline(self, item_id, state, closable=True, auto=False, schedule=False, end="2026-11-01"):
+        return {"source": "a.json", "item_id": item_id, "title": item_id, "state": state,
+                "end": end, "days_left": -1, "closable": closable, "auto_refresh": auto, "schedule": schedule}
+
+    def test_dead_link_first(self):
+        queue = I.build_queue(self.config(), [self.row("https://dead.example/", "dead", "HTTP 404", 404)],
+                              [self.deadline("1", "expiring", end="2026-12-02")], [], [], TODAY)
+        self.assertEqual(queue[0]["kind"], "dead_link")
+        self.assertIn("deadline_expiring", [item["kind"] for item in queue])
+
+    def test_feed_does_not_flood_the_queue(self):
+        rows = [self.deadline(str(i), "closed", auto=True) for i in range(50)]
+        rows += [self.deadline("soon", "expiring", auto=True)]
+        queue = I.build_queue(self.config(), [], rows, [], [], TODAY)
+        self.assertEqual([item["kind"] for item in queue], ["deadline_feed"])
+        self.assertIn("마감 50건", queue[0]["evidence"])
+
+    def test_schedule_records_are_not_repair_items(self):
+        queue = I.build_queue(self.config(), [], [self.deadline("1", "closed", closable=False, schedule=True)], [], [], TODAY)
+        self.assertEqual(queue, [])
+
+    def test_moved_links_are_one_line(self):
+        rows = [self.row(f"https://m{i}.example/", "moved", final=f"https://m{i}.example/new") for i in range(9)]
+        queue = I.build_queue(self.config(), rows, [], [], [], TODAY)
+        self.assertEqual(len(queue), 1)
+        self.assertEqual(queue[0]["kind"], "link_moved")
+        self.assertIn("9곳", queue[0]["target"])
+
+    def test_blocked_and_timeout_are_not_dead(self):
+        queue = I.build_queue(self.config(), [
+            self.row("https://b.example/", "blocked", "HTTP 403", 403),
+            self.row("https://t.example/", "timeout", "시간 초과"),
+        ], [], [], [], TODAY)
+        kinds = {item["kind"] for item in queue}
+        self.assertEqual(kinds, {"link_blocked", "link_timeout"})
+        self.assertNotIn("dead_link", kinds)
+
+    def test_years_are_grouped_when_expiring_and_individual_when_stale(self):
+        years = [
+            {"source": "a.json", "label": "A", "field": "year", "year": 2026, "state": "expiring", "note": ""},
+            {"source": "b.json", "label": "B", "field": "year", "year": 2026, "state": "expiring", "note": ""},
+            {"source": "c.json", "label": "C", "field": "year", "year": 2025, "state": "stale", "note": "2025년 기준"},
+        ]
+        queue = I.build_queue(self.config(), [], [], years, [], TODAY)
+        self.assertEqual(sorted(item["kind"] for item in queue), ["year_expiring", "year_stale"])
+        grouped = [item for item in queue if item["kind"] == "year_expiring"][0]
+        self.assertIn("2곳", grouped["target"])
+
+    def test_report_summary_matches_lists(self):
+        report = I.build_report(self.config(), TODAY, "live",
+                                [self.row("https://d.example/", "dead", "HTTP 404", 404)],
+                                [self.deadline("1", "closed")], [], [], 2,
+                                datetime(2026, 11, 30, 7, 0, tzinfo=KST))
+        summary = report["summary"]
+        self.assertEqual(summary["urls_total"], len(report["urls"]))
+        self.assertEqual(summary["queue_items"], len(report["queue"]))
+        self.assertEqual(summary["queue_p0"], 1)
+        self.assertEqual(summary["deadlines_closed"], 1)
+        markdown = I.queue_markdown(report, self.config())
+        self.assertIn("P0 — 죽은 링크", markdown)
+
+
+class CommittedReportTest(unittest.TestCase):
+    """저장소에 든 점검 결과가 자기 안에서 맞는지 — 숫자가 목록과 어긋나면 CI에서 잡는다."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.config = I.load_json(I.CONFIG_PATH)
+        cls.report = I.load_json(I.REPORT_PATH)
+
+    def test_config_is_valid(self):
+        self.assertEqual(self.config.get("schema"), I.SCHEMA_CONFIG)
+        for source in self.config["deadline_sources"] + self.config["year_sources"]:
+            self.assertTrue(os.path.exists(os.path.join(REPO, source["path"])), source["path"])
+        for host in self.config.get("allowlist_hosts", []):
+            self.assertTrue(host.get("reason") and host.get("since"), host)
+
+    def test_report_schema_and_counts(self):
+        report = self.report
+        self.assertEqual(report.get("schema"), I.SCHEMA_REPORT)
+        summary = report["summary"]
+        self.assertEqual(summary["urls_total"], len(report["urls"]))
+        self.assertEqual(summary["queue_items"], len(report["queue"]))
+        feed_scanned = sum(int(feed.get("scanned", 0)) for feed in report.get("deadline_feeds") or [])
+        kept = len([row for row in report["deadlines"] if not row.get("auto_refresh") and not row.get("schedule")])
+        self.assertEqual(summary["deadlines_scanned"], feed_scanned + kept)
+        self.assertEqual(summary["years_scanned"], len(report["years"]))
+        self.assertEqual(summary["freshness_scanned"], len(report["freshness"]))
+        levels = I.PRIORITY
+        self.assertEqual(summary["queue_p0"], sum(1 for item in report["queue"] if levels.get(item["kind"]) == 0))
+        self.assertEqual(summary["queue_p1"], sum(1 for item in report["queue"] if levels.get(item["kind"]) == 1))
+
+    def test_every_queue_item_is_traceable(self):
+        for item in self.report["queue"]:
+            self.assertIn(item["kind"], I.PRIORITY, item)
+            self.assertTrue(item["target"] and item["action"], item)
+
+    def test_report_date_shape(self):
+        stamp = I.parse_date(self.report["generated_at"])
+        self.assertIsNotNone(stamp)
+        self.assertGreaterEqual(stamp, date(2026, 1, 1))
+
+    def test_state_and_queue_files_exist_and_agree(self):
+        queue_path = os.path.join(REPO, I.QUEUE_PATH)
+        self.assertTrue(os.path.exists(queue_path))
+        with open(queue_path, encoding="utf-8") as fh:
+            markdown = fh.read()
+        self.assertIn("자가 면역 수리 큐", markdown)
+        self.assertIn(str(self.report["summary"]["queue_items"]), markdown.splitlines()[2])
+
+        state = I.load_json(I.STATE_PATH)
+        self.assertEqual(state.get("schema"), I.SCHEMA_STATE)
+        bad = {row["url"] for row in self.report["urls"] if row["verdict"] in ("dead", "error", "timeout", "blocked")}
+        recorded = set(state.get("links", {}))
+        self.assertTrue(recorded <= bad | recorded)          # 기록된 주소는 실제 점검한 주소
+        if all(row["verdict"] != "unchecked" for row in self.report["urls"]):
+            self.assertEqual(recorded, bad, "상태 장부와 리포트의 실패 주소가 어긋난다")
+        closed = [row for row in self.report["deadlines"] if row["state"] == "closed" and row.get("closable")]
+        self.assertEqual(len(state.get("closed", {})), len(closed))
+
+    def test_todo_block_matches_report(self):
+        with open(os.path.join(REPO, I.TODO_PATH), encoding="utf-8") as fh:
+            text = fh.read()
+        if I.TODO_BEGIN not in text:
+            self.skipTest("TODO 요약 칸이 아직 없다(첫 --apply 전)")
+        block = text[text.index(I.TODO_BEGIN):text.index(I.TODO_END)]
+        self.assertIn(f"수리 큐 **{self.report['summary']['queue_items']}건**", block)
+        self.assertIn(self.report["summary"]["mode"], block)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

@@ -27,6 +27,7 @@
 | | **비서 답 검사기** (`json`에 함께 돈다 — `--only answercheck`로 따로) — 서버가 답을 내보내기 전에 쓰는 규칙(`supabase/functions/assistant-proxy/check-data.js`)이 원천(`data/legal-constants.json`·`assets/tools.js`)과 같은지, `assistant/answer-check.js`와 서버 사본이 바이트까지 같은지, 시험 문항 21개(고쳐야 할 것·건드리면 안 되는 것)가 기대대로인지, 자료실 지면 글 8천여 문장이 하나도 바뀌지 않는지(오탐 0) | 규칙을 고쳤으면 `python3 ops/scripts/build_answer_check.py`로 다시 만들고, 사본은 `cp assistant/answer-check.js supabase/functions/assistant-proxy/answer-check.js` |
 | | **비서 질문 유형 판정기** (`json`에 함께 돈다 — `--only qtype`로 따로) — 질문을 계산·제도·안내·상담 진행으로 나누는 `assistant/qtype.js`와 서버 사본이 바이트까지 같은지, 시험 문장 42개(구어·줄임말)가 기대대로인지, 성적표 문항 248개의 사람이 적은 정답표(`ops/eval/qtype-labels.json`)와 견준 정확도가 문턱(훈련 98%·시험 85%·전체 90%·유형마다 80%)을 넘는지, `prompt.ts`에 네 유형의 답 틀·공통 원칙이 있고 `typeBrief`가 질문·앞 질문을 따라 골라 주는지 | 판정 낱말을 고쳤으면 `cp assistant/qtype.js supabase/functions/assistant-proxy/qtype.js`로 사본을 맞춘다. 정확도가 떨어지면 어느 문항이 틀렸는지(최대 3개) 실패 줄에 함께 나온다 |
 | | **앞단 라우터·결정론적 계산 툴** (`json`에 함께 돈다 — `--only router`로 따로) — 비서가 모델을 부르기 전에 질문을 거절·계산·상담으로 나누는 `assistant/router.js`와 계산 툴 `assistant/calc-tools.js`·값 사본 `supabase/functions/assistant-proxy/calc-data.js` 가 서버 사본(`supabase/functions/assistant-proxy/`)과 바이트까지 같은지, 값 사본이 원천(`data/legal-constants.json`·`data/calc-tables.json`)과 같은지(`build_calc_data.py --check`), 시험 44문(거절 12·계산 24·상담 8)이 기대 갈래·툴·완결 여부와 같은지, 계산 값이 법정 수치와 같은지, 계산 답이 AUP-5 답 검사기를 고치지 않고 지나가는지, `index.ts` 가 **키를 꺼내기 전에** 라우터를 부르고 거절은 즉시·계산은 `provider: 'calc'` 로 답하는지. 부수 검사로 `assistant/test/answer-check-cases.json` 의 «계산 결과 기초일액은 건드리지 않는다» 문항이 상한 오탐을 막는다 | 판정 낱말·산식을 고쳤으면 `cp assistant/router.js assistant/calc-tools.js supabase/functions/assistant-proxy/` 로 사본을 맞추고, 값은 원천만 고친 뒤 `python3 ops/scripts/build_calc_data.py`. 기대값을 고칠 때는 원천 수치로 다시 손계산해 `router-cases.json` 에 적는다 |
+| | **자가 면역 점검** (`json`에 함께 돈다 — `--only immune`로 따로) — 죽은 링크·마감 경과·기준연도 노후를 찾는 `ops/scripts/immune_check.py` 의 판정 규칙 자기시험(네트워크 0), `ops/immune/config.json` 의 원천 파일이 실제로 있는지·허용표에 이유와 날짜가 있는지, `ops/immune/report.json` 의 요약 숫자가 목록 길이와 같은지, `queue.md`·`state.json`·`ops/TODO.md` 요약 줄이 리포트와 같은 수를 말하는지. **실제 URL 생존 점검은 CI에서 하지 않는다**(외부 응답에 머지가 흔들리지 않게) — 주 1회 `immune-weekly` 워크플로가 `--live --apply` 로 돌린다 | `python3 ops/scripts/immune_check.py --live --apply` 로 리포트·큐를 다시 만든다. 숫자가 계속 어긋나면 `ops/tests/test_immune.py` 가 어느 칸인지 알려 준다. §1-4 |
 | | **내부 문서 노출 차단** (`js`에 함께 돈다 — `--only expose`로 따로) — 배포 루트에 있는 것이 «공개 화면»인지 «내부 문서»인지 정해져 있는지, `functions/_middleware.js`의 규칙(`INTERNAL_DIRS`·`INTERNAL_EXTS`)이 내부 파일 **80곳**을 빠짐없이 막고 화면이 받는 공개 파일 **187곳**은 막지 않는지, `_routes.json`이 모든 요청을 함수로 보내는지. 판정은 middleware를 **node로 실제로 불러** 받고, 검사 쪽 사본과 어긋나면 실패한다 | 규칙을 고치거나 새 폴더를 `INTERNAL_DIRS`에 넣는다(화면이면 `assets/tools.js` 장부에). §1-3 |
 | `smoke-tests` | 대문·`/briefing/`·`/emerging/` 을 Chromium으로 390·1280에서 열어 콘솔 오류 0 · 같은 사이트 404 0 · 가로 넘침 0 · 44px 미달 0 · 화면이 실제로 그려졌는지 | 실패한 화면 그림(Actions artifact `smoke-failure-shots`)을 보고 고친다 |
 | | **공통 UI·모션 실증**(`ops/qa/shared_ui_probe.py`가 같은 게이트에서 돈다) — 대문 **기본·시드·매치** 세 보기에서 방치 유도 트리거(`JC_HINT.run`)가 걸리고 로고가 **실제로 움직이는지**, 시드·매치 대표 섹터(`/theory/`·`/talk/`)에서 테마 단추를 눌러 `data-theme`이 바뀌고 카드덱 단추·도구함이 붙는지, 카드 보조 액션의 좌표가 항목 전환에서 흔들리지 않는지 | 게이트가 선 사례(`gate`)가 어긋나면 실패한다. 숫자·이유·재는 법은 아래 §1-2 |
@@ -120,6 +121,21 @@ python3 ops/qa/shared_ui_probe.py --base https://witw.pages.dev/   # 배포본�
   어느 쪽도 아니면 `validate_repo.py --only expose`가 «어느 쪽인지 정해지지 않았다»로 실패한다.
 - **한계** — Functions 무료 한도(하루 10만 요청)가 다하면 프로젝트 설정(§ Runtime > Fail open/closed)에 따라
   정적 파일이 그대로 나갈 수 있다. 설정이 «fail open»이면 그날만 차단이 풀린다.
+
+## 1-4. 자가 면역 점검 — 죽은 링크·마감·기준연도 (`immune_check.py`)
+
+자료실의 외부 링크·공고 마감일·기준연도는 바깥 세상이 바뀌면 낡는다. 이를 주기적으로 찾아 **수리 큐**에 적는 점검기다.
+검사표를 세 개로 나눈 이유: ① 실제 URL 생존 점검은 외부 사이트 응답에 따라 달라지므로 **CI에서 돌리지 않는다** ② CI는 판정 규칙과 저장본 정합성만 본다(네트워크 0) ③ 주 1회 워크플로가 실제 점검을 돌려 리포트를 커밋한다.
+
+| 도는 자리 | 무엇 | 언제 |
+|---|---|---|
+| `.github/workflows/ci-gate.yml` → `static-checks` (`validate_repo.py --only immune`, `json`에 함께) | 판정 자기시험 + `report.json`·`queue.md`·`state.json`·`ops/TODO.md` 정합성 | PR·main push |
+| `.github/workflows/immune-weekly.yml` (**아직 미등록** — `docs/immune-workflows/` 에 두었다. GitHub App 에 `workflows` 권한이 없어 푸시가 막힌다) | `immune_check.py --live --apply` — URL 483곳 생존·마감 578건·기준연도 8곳·신선도 83파일 점검 → 바뀐 결과 커밋 | 매주 월 05:40 KST · 수동 (등록 전까지 손 실행) |
+
+- 판정·범위·허용표는 `ops/immune/config.json` 한 곳이고, 설명은 [`IMMUNE.md`](IMMUNE.md).
+- **오탐 방지** — 끊김은 한 번 더, 403·429는 브라우저 UA로 다시(열리면 «봇 차단»으로 기록), 실패·시간 초과는 `--recheck`로 천천히 다시. 그래도 실패한 것만 P0·P1로 올린다.
+- **원본 수집 파일은 고치지 않는다** — 「마감」은 `state.json`에만 적는다(브리핑·알리오 수집과 같은 파일을 두 곳에서 쓰지 않게).
+- 리포트가 45일을 넘기면 실패가 아니라 **참고**로 알린다 — 주 1회 워크플로가 멈춘 것을 알아채기 위해서다.
 
 ## 2. 로컬에서 먼저 돌리기
 
