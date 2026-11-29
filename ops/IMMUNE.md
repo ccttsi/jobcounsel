@@ -98,11 +98,11 @@ python3 ops/scripts/validate_repo.py --only immune     # 저장본이 자기 안
 | 점검 파일 | 83개 (URL·마감·연도·신선도 원천) |
 | URL | **483곳** — 정상 264 · 넘김 129 · 죽음 **17** · 실패 **24** · 느림 29 · 차단 17(+허용 1·브라우저로 열림 2) |
 | 마감 | **578건**(알리오 공고) — 열림 285 · 7일 안 마감 293 · **마감 0** (시험일정 158건은 기록 보존이라 세지 않는다) |
-| 기준연도 | 8곳 — 노후 0 · 연말 갱신 예고 6곳(2026년 판) |
-| 신선도 | 40곳 — 120일 초과 0 |
+| 기준연도 | 8칸 — 노후 0 · 연말 갱신 예고 7칸(2026년 판 6곳, `rules-2026` 은 파일 이름·시행일 두 칸) |
+| 신선도 | 83파일 점검 — 기준일 120일 초과 0 · 365일 초과 0 |
 | 수리 큐 | **90건** — P0 17 · P1 24 · P2 46 · P3 1 · P4 2 |
 
-대표 죽은 링크: `hrd.korcham.net`·`www.kcpi.or.kr`·`recruit.posco.co.kr`·`www.unico.co.kr`·`www.bctp.or.kr`(DNS 없음), `www.kla.kr`·`www.ikpe.or.kr/index.asp`·`youth.incheon.go.kr/...`(404).
+대표 죽은 링크: `hrd.korcham.net`·`www.kcpi.or.kr`·`recruit.posco.co.kr`·`www.unico.co.kr`·`www.bctp.or.kr`(DNS 없음), `www.kcla.kr`·`www.ikpe.or.kr/index.asp`·`youth.incheon.go.kr/...`(404).
 
 ## 한계
 
