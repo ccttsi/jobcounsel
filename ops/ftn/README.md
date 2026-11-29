@@ -69,8 +69,9 @@ python3 ops/ftn/split.py --promote --approved mlc/qa/review-approved.json
   ```json
   "weak": {"qtype": "calc", "sector": "pay-calc", "n": 5, "down": 4, "rate": 80, "why": "wrong"}
   ```
-  초안·검수 단계가 «약한 유형·섹터의 문항부터» 손대는 지도로 쓴다. 후보가 하나도 없는 약한 묶음은
-  `--stats` 가 «새 사연 필요» 로 드러낸다(그 자리는 문항을 새로 써야 한다).
+  «약한 유형·섹터의 문항부터» 손대는 지도다. `--stats` 가 표시 후보 수·**아직 초안이 없는 표시 후보 수**를
+  함께 내므로 다음 초안 실행의 순서를 정하는 데 바로 쓴다(지금은 `draft.py` 가 이 칸을 아직 읽지 않는다 —
+  `--weak` 필터는 다음 변경). 후보가 하나도 없는 약한 묶음은 «새 사연 필요» 로 드러난다(그 자리는 문항을 새로 써야 한다).
 - 파일을 어디에 두나: 주간 워크플로(`feedback-weekly.yml`)가 남기는 산출물 `feedback-week.json` 을
   `ops/ftn/sources/feedback-week.json` 에 복사해 커밋하면, 다음 `collect.py` 실행이 알아서 읽는다.
   산출물은 저장소 밖(Actions artifact, 30일 보관)이라 «Actions 실행 → 파일 내려받기 → 복사» 한 걸음은 남는다.
