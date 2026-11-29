@@ -507,6 +507,29 @@ except TypeError:                     # trl 0.13+ 는 processing_class 로 부�
 print("학습 스텝:", trainer.args.max_steps or "에폭 기준")
 ''')
 
+md(r"""
+첫 스텝 전에 **grad dtype 을 먼저 본다** — fp16 AMP 의 grad scaler 는 bf16 grad 를 다루지 못한다(2026-11-29 v5~v8 실행).
+긴 학습 뒤에 터지는 대신, 한 배치만 돌려 보고 어긋나면 여기서 분명히 알린다.
+""")
+
+code(r'''
+probe_batch = next(iter(trainer.get_train_dataloader()))
+probe_loss = trainer.compute_loss(model, probe_batch)
+probe_loss.backward()
+grad_dtypes, odd = {}, []
+for name, param in model.named_parameters():
+    if param.grad is not None:
+        key = str(param.grad.dtype).replace("torch.", "")
+        grad_dtypes[key] = grad_dtypes.get(key, 0) + 1
+        if key not in ("float32", "float16"):
+            odd.append(f"{name}={key}")
+print("grad dtype:", grad_dtypes, "| loss:", round(float(probe_loss), 4))
+if odd:
+    print("!! fp16 AMP 가 다루지 못하는 grad:", odd[:6], "…" if len(odd) > 6 else "")
+model.zero_grad(set_to_none=True)
+torch.cuda.empty_cache()
+''')
+
 code(r'''
 t0 = time.time()
 result = trainer.train()
