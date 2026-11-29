@@ -102,6 +102,9 @@ T4 는 bf16 이 없어 fp16 으로 돕니다(노트북이 자동 판별). 8B(Kan
   Kaggle 이미지의 transformers 가 5.20.2 로 오르면서 `warmup_ratio` 가 `TrainingArguments` 에서 빠졌기 때문입니다(로컬 5.24.1 에서도 같은 칸 목록 확인).
   노트북은 이제 비율을 스텝 수로 계산해 `warmup_steps` 로 넘기고, SFTConfig 가 실제로 받는 칸(dataclass fields)만 골라 넘깁니다.
   자기시험 `SftConfigTest` 가 5.x 모양(칸 없음)·4.x 모양(이름 다름) 두 판을 흨내 내어 이 자리를 계속 지킵니다.
+- **Kaggle 은 T4 두 장을 함께 보여줄 때가 있습니다** — trl 1.19 의 `SFTTrainer` 는 `nn.DataParallel` 을 거부해
+  `ValueError: SFTTrainer does not support nn.DataParallel` 로 멈춥니다(2026-11-29 v3 실행 In[9]). 노트북이 torch 를 부르기 전에
+  `CUDA_VISIBLE_DEVICES=0` 으로 한 장만 보이게 합니다(두 장을 쓰려면 `WITW_CUDA_VISIBLE_DEVICES=0,1`).
 - trl·transformers 판이 오르면 이름이 바뀌는 인자(`max_seq_length`/`max_length`, `tokenizer`/`processing_class`)가 있어,
   노트북이 **있는 이름만 골라 넘기고** 없는 것은 화면에 알린 뒤 진행합니다.
 - `prepare_sft.py` 는 정확한 토큰 길이를 `--tokenizer` 를 줬을 때만 잽니다(없으면 글자 수로 대신).

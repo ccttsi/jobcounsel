@@ -64,6 +64,11 @@ md("## 1. 환경 확인·설치\n\nKaggle 이미지에 없는 것만 설치합�
 code(r'''
 import subprocess, sys, os, json, math, time, random
 
+# Kaggle 은 T4 두 장을 함께 보여줄 때가 있다 — trl 1.19 의 SFTTrainer 는 DataParallel 을 거부한다
+# (`SFTTrainer does not support nn.DataParallel`, 2026-11-29 In[9]). 학습은 한 장으로 충분하므로
+# torch 를 부르기 **전에** 한 장만 보이게 한다. 두 장을 다 쓰려면 `WITW_CUDA_VISIBLE_DEVICES=0,1` 로 실행.
+os.environ["CUDA_VISIBLE_DEVICES"] = os.environ.get("WITW_CUDA_VISIBLE_DEVICES", "0")
+
 def ensure(*pkgs):
     """없거나 낡은 것만 설치한다 — 이미 있으면 그대로 쓴다(재시작 시간 아끼기)."""
     import importlib
