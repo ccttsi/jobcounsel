@@ -326,6 +326,24 @@ lora = LoraConfig(
     target_modules=CONFIG["target_modules"], bias="none", task_type="CAUSAL_LM",
 )
 model = get_peft_model(model, lora)
+
+# AMP grad scaler(fp16)는 **fp32/fp16** grad 만 다룬다. bnb 4비트로 올린 모델에서는 LoRA 덧붙임 층이 모델 카드의
+# bf16 으로 만들어질 수 있고, 그러면 첫 스텝의 grad clip 에서
+# `_amp_foreach_non_finite_check_and_unscale_cuda not implemented for 'BFloat16'` 로 멈춘다(2026-11-29 v5·v6·v7 실행).
+# 학습하는 파라미터만 fp32 로 올린다 — 계산은 autocast 가 fp16 으로 하고 grad 만 fp32 로 쌓는 QLoRA 관례와 같다.
+def trainable_dtypes(tag):
+    counts = {}
+    for _name, param in model.named_parameters():
+        if param.requires_grad:
+            counts[str(param.dtype).replace("torch.", "")] = counts.get(str(param.dtype).replace("torch.", ""), 0) + 1
+    print(f"학습 파라미터 dtype({tag}):", counts)
+
+trainable_dtypes("손대기 전")
+for _name, param in model.named_parameters():
+    if param.requires_grad and param.dtype != torch.float32:
+        param.data = param.data.float()
+trainable_dtypes("fp32 로 올린 뒤")
+
 trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
 total = sum(p.numel() for p in model.parameters())
 print(f"학습하는 파라미터 {trainable:,} / 전체 {total:,} = {trainable/total:.2%}")
