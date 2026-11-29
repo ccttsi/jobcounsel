@@ -89,7 +89,7 @@ Service Role 키는 **함수 안에서만** 쓰이고 브라우저로 나가지 
 
 **무료 한도 자동 폴백** — `gemini-3.8-flash` → `gemini-3.6-flash` → `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite` 순으로, `429`(한도 초과)·`404`(내려간 모델)·`5xx`면 다음 무료 모델로 자동 전환합니다(무료 한도는 모델마다 따로 잡혀 있어 [모델별로 소진 시점이 다릅니다](https://aistudio.google.com/docs/rate-limits)). 실제 답한 모델은 응답 JSON 의 `model` 칸에 담기고, 키가 잘못된 `400·401·403`은 재시도하지 않고 바로 알려 줍니다. `3.7-flash` 는 `3.8-flash` 로 자동 라우팅되어 체인에서 뺐습니다.
 
-**속도 상한** — 모델 한 번을 기다리는 시간은 일반 대화 12초(`MODEL_TIMEOUT_MS`), 연결 테스트 8초(`PING_TIMEOUT_MS`)입니다. 남은 시간이 줄면 다음 모델의 상한도 그만큼 깎이므로, 연결 테스트(`ping`)는 **9초 안**(`PING_DEADLINE_MS`)에 끝납니다. 연결 테스트는 `thinking` 을 끄고 `maxOutputTokens` 16으로 짧게 묻습니다.
+**속도 상한** — 모델 한 번을 기다리는 시간은 일반 대화 12초(`MODEL_TIMEOUT_MS`), 연결 테스트 8초(`PING_TIMEOUT_MS`)입니다. 모델마다 «남은 시간 ÷ 남은 모델 수»(최소 2초)까지만 기다리므로, 한 모델이 응답 없이 버텨도 뒤 모델(Lite)까지 반드시 물어보고, 연결 테스트(`ping`)는 **12초 안**(`PING_DEADLINE_MS`)에 끝납니다(2026-11-29: 9초 상한에서 3.6 타임아웃이 시간을 다 써 Lite를 못 물어보던 것). 연결 테스트는 `thinking` 을 끄고 `maxOutputTokens` 16으로 짧게 묻습니다.
 
 부를 주소:
 
