@@ -93,7 +93,7 @@ user   = ("근거:\n" + evidence + "\n\n" if evidence else "") + "질문: " + qu
 | lr·스케줄 | 2e-4 · cosine · warmup 3% | QLoRA 관례값. 발산하면 절반으로. **비율은 스텝 수로 바꿔 넘긴다** — transformers 5.x 에서 `warmup_ratio` 가 사라졌다(2026-11-29 Kaggle 5.20.2). 490건×3에폭=84스텝이면 3스텝 |
 | 답 토큰에만 손실 | 프롬프트 `-100` · 답 `>=0` | FTN-3b 에서 바꿨다. 지침·근거를 통째로 외우는 대신 «근거를 읽고 답하는 법» 을 배우게 하려면 답 토큰만 손실을 걸어야 한다. 4절이 `sft_format.encode_supervised()` 로 labels 를 만들고(끝 토큰 `<|im_end|>` 포함), 7절 루프는 그 labels 를 그대로 쓴다. v14 는 전체 토큰에 손실을 걸었다(``run.json`` 의 ``notes``). |
 | 생성 파라미터 | `repetition_penalty` 1.12 · greedy | v14 표본 3번(수습 1·3개월)이 같은 문장을 반복하는 퇴화를 보여 반복 벌점을 걸었다. `CONFIG["gen"]` 한 곳에 있고 표본·추론이 같은 값을 쓴다. `no_repeat_ngram_size` 는 0(4 로 두면 정상적인 짧은 반복까지 틀어진다). |
-| 병합본 저장 | `max_shard_size="400MB"` | v14 는 단일 7.6GB 파일이라 Kaggle Output 에서 «File too large» 로 내려받지 못했다. 400MB 조각으로 나눠 저장하고 조각 수·크기를 `run.json` 의 `merged` 에 남긴다. |
+| 병합본 저장 | `max_shard_size="400MB"` | v14 는 단일 7.6GB 파일이라 Kaggle Output 에서 «File too large» 로 내려받지 못했다. 400MB 조각으로 나눠 저장하고 조각 수·크기를 `run.json` 의 `merged` 에 남긴다. **예외 하나**: safetensors 는 «텐서 하나» 를 쪼개지 못해 임베딩(151,936×2,560 fp16 ≈ 742MB) 조각은 0.72GB 다 — v15 실측 21조각 중 20개 ≤ 0.4GB · 임베딩 1개 0.72GB. 그래서 조각 크기를 `assert` 로 막지 않고 `merged.shards_over_limit` 에 기록만 한다(v15 는 그 assert 때문에 학습을 84스텝 다 끝낸 뒤 ERROR 가 됐다). |
 | 시간 상한 | 150분 | Kaggle 주 30시간 중 6시간 비축 규칙 — 넘으면 스스로 멈춘다 |
 
 T4 는 bf16 텐서코어가 없어 fp16 으로 돕니다 — 노트북이 `compute_dtype = torch.float16` 으로 못박고 autocast 도 fp16 입니다.
@@ -108,6 +108,11 @@ T4 는 bf16 텐서코어가 없어 fp16 으로 돕니다 — 노트북이 `compu
   원인은 ① 프롬프트까지 손실을 걸어 «지침·근거를 옮겨 적는» 쪽으로 배운 것 ② 반복 억제가 없던 것 ③ 병합본이
   단일 7.6GB 라 내려받지 못한 것. 그래서 **FTN-3b** 에서 ① completion-only 마스킹 ② `repetition_penalty` 1.12
   ③ 400MB 분할 저장을 넣었다(위 §5 표). 다시 잰 실측: 프롬프트 중앙 1,200 · 답 중앙 161 토큰 · 최대 2,416(490건, 잘림 0).
+- **v15 (FTN-3b 첫 판, 2026-11-29 20:11 → 22:35 KST)** — 학습은 끝까지 돌았다: **84/84스텝 · 132.9분 · 완주** ·
+  손실 **1.3635 → 0.8089** · 검증 손실 **0.6944**(50스텝) · 답 토큰 비중 **10.6%**(프롬프트 560,731 · 답 66,604) ·
+  `grad_dtypes {float32: 504}` · 건너뛴 스텝 0. 그러나 **병합 셀에서 내가 넣은 `assert biggest <= 0.45` 가 걸려 ERROR** —
+  임베딩 한 텐서(0.72GB)는 400MB 조각으로 나뉘지 않는다. 그 자리를 «기록만» 으로 고쳐 v16 으로 다시 돌린다
+  (학습률·데이터·설정은 그대로 — 모델은 같은 것이 나와야 한다).
 - **1차 학습은 Kaggle 커널 `ccttsi/ftn-3-qlora-v1`(비공개·GPU T4)에 올려 시작했습니다** — 상태·결과는 커널 Output.
   재료(초안)가 늘면 `split.py --promote` → `prepare_sft.py` → Dataset 새 판 → 커널 다시 실행으로 같은 흐름을 반복합니다.
 - **2026-11-29 06:03 첫 자동 실행은 `In[8]` 에서 멈췄습니다** — `TypeError: SFTConfig.__init__() got an unexpected keyword argument 'warmup_ratio'`.

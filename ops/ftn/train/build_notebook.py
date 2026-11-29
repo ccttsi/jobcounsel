@@ -673,15 +673,22 @@ if CONFIG["merge_after_train"]:
     shards = sorted(name for name in os.listdir(merged_dir) if name.endswith(".safetensors"))
     shard_gb = {name: round(os.path.getsize(os.path.join(merged_dir, name)) / 1024**3, 3) for name in shards}
     biggest = max(shard_gb.values()) if shard_gb else 0.0
+    over = {name: gb for name, gb in shard_gb.items() if gb > 0.45}
     print("병합본:", merged_dir, f"| 조각 {len(shards)}개 · 가장 큰 조각 {biggest:.2f}GB"
           " | VRAM", round(torch.cuda.memory_allocated() / 1024**3, 2), "GB")
-    assert biggest <= 0.45, f"조각이 너무 크다({biggest:.2f}GB) — Kaggle Output 내려받기 한도에 걸린다"
+    # safetensors 는 «텐서 하나» 를 쪼개지 못한다 — Qwen3-4B 는 임베딩(151,936×2,560 fp16 ≈ 742MB)이 한 덩이라
+    # 그 조각만 0.72GB 를 넘는다(2026-11-29 v15 실측: 21조각 중 20개 ≤ 0.4GB · 임베딩 1개 0.72GB).
+    # 이것을 실패로 보면 학습을 다 끝낸 뒤에 멈춘다(v15 는 그렇게 ERROR 가 됐다) — 크기를 찍고 기록만 한다.
+    if over:
+        print(f"  참고: 400MB 를 넘는 조각 {len(over)}개 · 텐서 하나가 커서 나눌 수 없다: "
+              + ", ".join(f"{name} {gb:.2f}GB" for name, gb in over.items()))
     run_path = os.path.join(CONFIG["out_dir"], "run.json")
     if os.path.exists(run_path):
         with open(run_path, encoding="utf-8") as fh:
             run_rec = json.load(fh)
         run_rec["merged"] = {"dir": "merged", "shards": len(shards), "shard_gb": shard_gb,
                              "max_shard_size": CONFIG["merge_shard_size"],
+                             "shards_over_limit": over,
                              "total_gb": round(sum(shard_gb.values()), 2)}
         with open(run_path, "w", encoding="utf-8") as fh:
             json.dump(run_rec, fh, ensure_ascii=False, indent=2)

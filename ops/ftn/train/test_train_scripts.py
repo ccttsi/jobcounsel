@@ -450,11 +450,17 @@ class NotebookTest(unittest.TestCase):
         self.assertIn('"rep"', code)
 
     def test_merged_is_sharded(self):
-        """병합본은 400MB 조각으로 나눠 저장 — v14 의 단일 7.6GB 파일은 내려받기가 «File too large» 로 막혔다."""
+        """병합본은 400MB 조각으로 나눠 저장 — v14 의 단일 7.6GB 파일은 내려받기가 «File too large» 로 막혔다.
+
+        다만 safetensors 는 «텐서 하나» 를 쪼개지 못해 임베딩 조각(0.72GB)만은 400MB 를 넘는다.
+        그것을 실패로 보면 학습을 다 끝낸 뒤 멈춘다(2026-11-29 v15 가 그렇게 ERROR) — 크기를 기록만 한다.
+        """
         code = "\n".join("".join(c["source"]) for c in self.nb["cells"] if c["cell_type"] == "code")
         self.assertIn('max_shard_size=CONFIG["merge_shard_size"]', code)
         self.assertIn('"merge_shard_size": "400MB"', code)
         self.assertIn("shard_gb", code)                          # 조각별 크기를 run.json 에 남긴다
+        self.assertIn("shards_over_limit", code)                 # 400MB 를 넘는 조각(임베딩)을 기록
+        self.assertNotIn("assert biggest", code)                 # 조각 크기로 런을 죽이지 않는다
 
 
 if __name__ == "__main__":
