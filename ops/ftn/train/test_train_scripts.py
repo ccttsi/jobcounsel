@@ -18,6 +18,10 @@ import sys
 import tempfile
 import unittest
 
+import dataclasses
+import inspect
+import math
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
@@ -25,6 +29,7 @@ sys.path.insert(0, HERE)
 import measure_base  # noqa: E402
 import prepare_sft  # noqa: E402
 import sft_format  # noqa: E402
+import summarize_measure  # noqa: E402
 
 GUIDE = sft_format.guide_text()
 
@@ -208,6 +213,94 @@ class MeasureTest(unittest.TestCase):
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertIn("p1-cf-1", out.stdout)
 
+    def test_measured_result_is_committed_and_readable(self):
+        """FTN-2 실측 원자료가 저장소에 있고 요약기가 읽는다 — 문서 §3 의 숫자 근거가 사라지지 않게."""
+        path = os.path.join(HERE, "ftn2_measure.json")
+        self.assertTrue(os.path.exists(path), "ftn2_measure.json 이 없다(Kaggle 커널 출력)")
+        data = summarize_measure.load(path)
+        self.assertEqual(data.get("schema"), measure_base.SCHEMA)
+        keys = [m.get("key") for m in data["models"]]
+        for key in ("qwen3-4b-instruct", "kanana-1.5-8b"):
+            self.assertIn(key, keys)
+        for model in data["models"]:
+            folded = summarize_measure.fold(model)
+            self.assertGreater(folded["rows"], 0)
+            self.assertIsNotNone(folded["groups"]["전체"])
+        out = subprocess.run([sys.executable, os.path.join(HERE, "summarize_measure.py"), path],
+                             capture_output=True, text=True, timeout=120)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn("qwen3-4b-instruct", out.stdout)
+
+
+class SftConfigTest(unittest.TestCase):
+    """`warmup_ratio` 가 사라진 transformers 5.x(2026-11-29 Kaggle 5.20.2)에서 학습 설정이 서는지 본다.
+
+    노트북 «7. 학습» 첫 셀의 함수를 **그대로** 싣고, 판(version) 모양이 다른 가짜 SFTConfig 로 확인한다
+    (2026-11-29 `In[8]` 이 `unexpected keyword argument 'warmup_ratio'` 로 멈춘 자리).
+    """
+
+    def _cell(self, needle):
+        with open(os.path.join(HERE, "ftn3_qlora.ipynb"), encoding="utf-8") as fh:
+            nb = json.load(fh)
+        for cell in nb["cells"]:
+            if cell["cell_type"] == "code" and needle in "".join(cell["source"]):
+                return "".join(cell["source"])
+        self.fail(f"노트북에서 «{needle}» 가 있는 셀을 못 찾았다")
+
+    def _load(self, stub):
+        ns = {"dataclasses": dataclasses, "inspect": inspect, "math": math}
+        exec(self._cell("def build_sft_config"), ns)
+        ns["SFTConfig"] = stub
+        return ns
+
+    def test_warmup_ratio_becomes_steps(self):
+        @dataclasses.dataclass
+        class SFTConfig5:                 # transformers 5.x 모양 — warmup_ratio 칸이 없다
+            output_dir: str = ""
+            warmup_steps: int = 0
+            max_length: int = 1024
+            eval_strategy: str = "no"
+            dataset_text_field: str = "text"
+
+        ns = self._load(SFTConfig5)
+        steps, total = ns["plan_warmup"](list(range(438)), 1, 16, 3, 0.03)
+        self.assertEqual(total, 84)        # ceil(438/16)=28 스텝/에폭 × 3에폭
+        self.assertEqual(steps, 3)         # 84 × 0.03 = 2.52 → 3스텝
+        cfg = ns["build_sft_config"](
+            {"output_dir": "out", "warmup_steps": steps, "dataset_text_field": "text",
+             "max_length": 2560, "eval_strategy": "steps"},
+        )
+        self.assertEqual(cfg.warmup_steps, 3)
+        self.assertEqual(cfg.max_length, 2560)
+        self.assertEqual(cfg.eval_strategy, "steps")
+
+    def test_old_names_are_matched(self):
+        @dataclasses.dataclass
+        class SFTConfig4:                 # transformers 4.x 모양 — 이름이 다르다
+            output_dir: str = ""
+            warmup_steps: int = 0
+            max_seq_length: int = 1024
+            evaluation_strategy: str = "no"
+
+        ns = self._load(SFTConfig4)
+        cfg = ns["build_sft_config"](
+            {"output_dir": "out", "warmup_steps": 2, "max_length": 2560, "eval_strategy": "steps"},
+        )
+        self.assertEqual(cfg.max_seq_length, 2560)
+        self.assertEqual(cfg.evaluation_strategy, "steps")
+
+    def test_removed_argument_is_dropped(self):
+        """판에 없는 인자는 넘기지 않고 넘기지 않은 이름을 찍는다 — 5.x 에서 `warmup_ratio` 가 그렇다."""
+        @dataclasses.dataclass
+        class SFTConfig5:
+            output_dir: str = ""
+            warmup_steps: int = 0
+
+        ns = self._load(SFTConfig5)
+        cfg = ns["build_sft_config"]({"output_dir": "out", "warmup_steps": 3, "warmup_ratio": 0.03})
+        self.assertEqual(cfg.warmup_steps, 3)
+        self.assertFalse(hasattr(cfg, "warmup_ratio"))
+
 
 class NotebookTest(unittest.TestCase):
     def setUp(self):
@@ -228,6 +321,12 @@ class NotebookTest(unittest.TestCase):
         for needle in ("BitsAndBytesConfig", "load_in_4bit", "LoraConfig", "SFTTrainer",
                        "merge_and_unload", "prepare_sft", "apply_chat_template"):
             self.assertIn(needle, code, needle)
+
+    def test_no_warmup_ratio_argument(self):
+        """transformers 5.x 에서 사라진 `warmup_ratio` 를 SFTConfig 에 직접 넘기지 않는다(2026-11-29 In[8] 오류)."""
+        code = "\n".join("".join(c["source"]) for c in self.nb["cells"] if c["cell_type"] == "code")
+        self.assertNotIn("warmup_ratio=", code)
+        self.assertIn("warmup_steps=", code)
 
     def test_no_secret_literals(self):
         code = "".join("".join(c["source"]) for c in self.nb["cells"] if c["cell_type"] == "code")

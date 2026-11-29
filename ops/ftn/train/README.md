@@ -12,9 +12,11 @@
 | `sft_format.py` | **학습·서빙 공용 프롬프트 조립.** system=지침, user=근거+질문, assistant=모범 답. 이 파일 하나가 모양의 원본 |
 | `prepare_sft.py` | FTN-1 문답(`train.jsonl`·`valid.jsonl`) → ChatML `messages` + `manifest.json`(통계·지문) |
 | `measure_base.py` | FTN-2 기본 모델 한국어 실측 러너(4비트·같은 프롬프트·같은 조건) |
+| `summarize_measure.py` | 실측 결과 JSON → `MODEL_COMPARISON.md` §3 의 표 숫자(묶음별 평균·한글·정답 적중) |
+| `ftn2_measure.json` | FTN-2 실측 원자료 — Kaggle 커널 `ccttsi/ftn-2-base-ko-measure` 출력(2026-11-29 04:58 KST, 두 모델×9문항) |
 | `ftn3_qlora.ipynb` | Kaggle QLoRA 학습 노트북(데이터 확인 → 4비트 → LoRA → 학습 → 병합 → 추론 검증) |
 | `build_notebook.py` | 노트북 생성기 — ipynb JSON 을 손으로 고치지 않는다(고칠 때 여기를 고치고 다시 돌린다) |
-| `test_train_scripts.py` | 자기시험 18건 — GPU·네트워크 없이 0.2초 |
+| `test_train_scripts.py` | 자기시험 23건 — GPU·네트워크 없이 0.2초 |
 
 ## 1. 지금 상태 (2026-11-29 02:35)
 
@@ -45,6 +47,7 @@ python3 ops/ftn/train/test_train_scripts.py
 # 기본 모델 실측(FTN-2, GPU 있는 곳에서)
 python3 ops/ftn/train/measure_base.py --list
 python3 ops/ftn/train/measure_base.py --models qwen3-4b-instruct,kanana-1.5-8b --out measure.json
+python3 ops/ftn/train/summarize_measure.py      # 결과 → 표(커밋된 ftn2_measure.json 으로도 돈다)
 ```
 
 `--check` 는 커밋된 산출물이 지금 입력과 같은지 봅니다(지문 비교). 입력이 바뀌면 실패하니
@@ -85,16 +88,34 @@ user   = ("근거:\n" + evidence + "\n\n" if evidence else "") + "질문: " + qu
 | `max_seq_len` | 2,560 | 위 실측(최대 2,342) |
 | LoRA | r=16 · α=32 · dropout 0.05 | 4B QLoRA 표준값. 8B 는 r=8~16 |
 | 배치 | 1 × 누적 16 (=16) | T4 메모리. 실효 배치 16 이면 490건 × 3에폭 ≈ 92스텝 |
-| lr·스케줄 | 2e-4 · cosine · warmup 3% | QLoRA 관례값. 발산하면 절반으로 |
-| 답 토큰에만 손실 | 기본 켬 | 지침·근거를 외우지 않고 답하는 법을 배우게(trl 판이 없으면 전체 손실 + 기록) |
+| lr·스케줄 | 2e-4 · cosine · warmup 3% | QLoRA 관례값. 발산하면 절반으로. **비율은 스텝 수로 바꿔 넘긴다** — transformers 5.x 에서 `warmup_ratio` 가 사라졌다(2026-11-29 Kaggle 5.20.2). 490건×3에폭=84스텝이면 3스텝 |
+| 답 토큰에만 손실 | `trl<=0.2x` 에서만 켜짐 | 지침·근거를 외우지 않고 답하는 법을 배우게. **trl 1.19 에는 `DataCollatorForCompletionOnlyLM` 이 없어** 2026-11-29 재실행은 전체 토큰 손실로 돈다 — 답 토큰만으로 바꾸려면 학습 입력을 `input_ids`+`labels`(앞부분 -100)로 미리 토큰화해 넘기거나 `messages`+`assistant_only_loss` 로 옮겨야 한다(FTN-3b 후보) |
 | 시간 상한 | 150분 | Kaggle 주 30시간 중 6시간 비축 규칙 — 넘으면 스스로 멈춘다 |
 
-T4 는 bf16 이 없어 fp16 으로 돕니다(노트북이 자동 판별). 8B(Kanana)로 바꾸면 `max_seq_len` 을 2,048 로 낮추세요.
+T4 는 bf16 이 없어 fp16 으로 돕니다 — 노트북이 `torch.cuda.get_device_capability()` 로 판단합니다(8.0 이상만 bf16).
+`is_bf16_supported()` 는 torch 2.11 에서 T4 에도 True 를 답하지만, trl 1.19 의 손실 커널이 bf16 gemm(fp32 누적)을 8.0 이상에서만 허용해 첫 backward 에서 멈춥니다(2026-11-29 v4). 8B(Kanana)로 바꾸면 `max_seq_len` 을 2,048 로 낮추세요.
 
 ## 6. 알아 둘 한계
 
 - **1차 학습은 Kaggle 커널 `ccttsi/ftn-3-qlora-v1`(비공개·GPU T4)에 올려 시작했습니다** — 상태·결과는 커널 Output.
   재료(초안)가 늘면 `split.py --promote` → `prepare_sft.py` → Dataset 새 판 → 커널 다시 실행으로 같은 흐름을 반복합니다.
+- **2026-11-29 06:03 첫 자동 실행은 `In[8]` 에서 멈췄습니다** — `TypeError: SFTConfig.__init__() got an unexpected keyword argument 'warmup_ratio'`.
+  Kaggle 이미지의 transformers 가 5.20.2 로 오르면서 `warmup_ratio` 가 `TrainingArguments` 에서 빠졌기 때문입니다(로컬 5.24.1 에서도 같은 칸 목록 확인).
+  노트북은 이제 비율을 스텝 수로 계산해 `warmup_steps` 로 넘기고, SFTConfig 가 실제로 받는 칸(dataclass fields)만 골라 넘깁니다.
+  자기시험 `SftConfigTest` 가 5.x 모양(칸 없음)·4.x 모양(이름 다름) 두 판을 흨내 내어 이 자리를 계속 지킵니다.
+- **T4 에서 학습이 도는 조합은 bf16 + 직접 계산한 손실입니다** — fp16 AMP 는 bf16 grad 로 scaler 가 멈추고(v5~v9),
+  bf16 + trl fused 손실은 `_addmm_fp32` 의 bf16 gemm(CC 8.0 이상)에서 멈춥니다(v4). 노트북이 그 조합을 기본으로 잡습니다.
+- **손실은 `compute_loss_func` 로 계산합니다** — trl 1.19 의 fused LM head(청크 커널)는 T4 에서 역전파가 bf16 gradient 를 내
+  fp16 AMP scaler 가 `_amp_foreach_non_finite_check_and_unscale_cuda not implemented for 'BFloat16'` 로 멈춥니다(2026-11-29 v5·v6 실행).
+  표준 교차엔트로피로 계산하면 fused 출력은 `no_grad` 지표용으로만 쓰여 그 자리를 피합니다(스텝당 forward 1회 추가).
+- **4비트로 올릴 때 dtype 을 함께 넘겨야 합니다** — transformers 5.x 는 dtype 을 주지 않으면 모델 카드의 bf16 으로 올려
+  4비트가 아닌 층(임베딩·lm_head·LoRA)이 bf16 이 되고, fp16 AMP 의 grad scaler 가
+  `_amp_foreach_non_finite_check_and_unscale_cuda not implemented for 'BFloat16'` 로 멈춥니다(2026-11-29 v5 실행). 노트북이 `dtype`(4.x 는 `torch_dtype`)을 항상 함께 넘깁니다.
+- **T4 에서 bf16 으로 돌리면 첫 backward 에서 멈춥니다** — `RuntimeError: gemm input type at::BFloat16 and output type float is only supported for CUDA devices with compute capability 8.0 or higher`(trl 1.19 손실 커널).
+  노트북이 compute capability 로 fp16/bf16 을 정합니다. `torch_dtype` → `dtype` 이름 변경도 판(version)에 맞춰 넘깁니다.
+- **Kaggle 은 T4 두 장을 함께 보여줄 때가 있습니다** — trl 1.19 의 `SFTTrainer` 는 `nn.DataParallel` 을 거부해
+  `ValueError: SFTTrainer does not support nn.DataParallel` 로 멈춥니다(2026-11-29 v3 실행 In[9]). 노트북이 torch 를 부르기 전에
+  `CUDA_VISIBLE_DEVICES=0` 으로 한 장만 보이게 합니다(두 장을 쓰려면 `WITW_CUDA_VISIBLE_DEVICES=0,1`).
 - trl·transformers 판이 오르면 이름이 바뀌는 인자(`max_seq_length`/`max_length`, `tokenizer`/`processing_class`)가 있어,
   노트북이 **있는 이름만 골라 넘기고** 없는 것은 화면에 알린 뒤 진행합니다.
 - `prepare_sft.py` 는 정확한 토큰 길이를 `--tokenizer` 를 줬을 때만 잽니다(없으면 글자 수로 대신).
