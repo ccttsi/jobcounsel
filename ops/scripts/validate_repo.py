@@ -2405,6 +2405,41 @@ def run_ftn_checks():
     note(f"FTN-1 문답집 후보 — {n}건 (원천 동기·시험 문항 겹침 0·칸·개인정보 모양·유형 균형)")
 
 
+# ---------------------------------------------------------------- 제도·법령 지식 그래프 (독자 트랙 2)
+#   assistant/data/graph.json 은 build_graph.py 가 py 의 원천(index·policy·law·first-year·kdt·flow·cert)에서
+#   결정적으로 만든다. 원천을 고치고 그래프를 다시 만들지 않으면 저장본이 낡아, 비서가 옛 관계를 말한다.
+#   그래서 ① 저장본 = 지금 원천인지(--check) ② 회귀 케이스 36건이 모두 통과하는지를 배포 전에 본다.
+GRAPH_BUILDER = "assistant/scripts/build_graph.py"
+GRAPH_CASES = "assistant/scripts/graph_cases.cjs"
+
+
+def run_graph_checks():
+    import shutil
+    builder = os.path.join(ROOT, GRAPH_BUILDER)
+    cases = os.path.join(ROOT, GRAPH_CASES)
+    if not os.path.exists(builder) or not os.path.exists(os.path.join(ROOT, "assistant/data/graph.json")):
+        fail("graph", f"{GRAPH_BUILDER} 또는 assistant/data/graph.json 이 없다")
+        return
+    result = subprocess.run([sys.executable, builder, "--check"], capture_output=True, text=True)
+    if result.returncode != 0:
+        fail("graph", (result.stdout.strip().splitlines() or ["(그래프 대조 실패)"])[-1][:220])
+    elif not os.path.exists(cases):
+        fail("graph", f"{GRAPH_CASES} 가 없다 — 회귀 케이스 러너")
+    else:
+        try:
+            runner = subprocess.run([answer_check_node(), cases], capture_output=True, text=True)
+        except FileNotFoundError:
+            note("이 환경에는 node가 없어 그래프 회귀 케이스를 건너뛰었다 — CI(ubuntu)에서는 그대로 돈다")
+            return
+        if runner.returncode != 0 and "Cannot find module" in (runner.stderr or "") and not shutil.which("node"):
+            note("이 환경에는 node가 없어 그래프 회귀 케이스를 건너뛰었다 — CI(ubuntu)에서는 그대로 돈다")
+        elif runner.returncode != 0:
+            head = (runner.stderr or runner.stdout or "").strip().splitlines()
+            fail("graph", "그래프 회귀 케이스 실패 — " + (" / ".join(head[:3])[:220]))
+        else:
+            note((runner.stdout.strip().splitlines() or ["그래프 회귀 검사 통과"])[-1][:160])
+
+
 
 # ---------------------------------------------------------------- 3-9) 공용 법정 수치 단일 원천 (2026-11-22)
 #   최저임금·구직급여 상한·4대보험 요율처럼 여러 섹터가 함께 쓰는 수치가 섹터마다 따로 박혀 있으면,
@@ -2998,6 +3033,8 @@ def main():
         run_gaup_checks()          # G-AUP 판정기 — 자기시험·성적표 러너와의 칸 계약
     if "json" in selected or "ftn" in selected:
         run_ftn_checks()           # FTN-1 문답집 후보 — 원천 동기·시험 문항 겹침 0·개인정보 0
+    if "json" in selected or "graph" in selected:
+        run_graph_checks()         # 제도·법령 지식 그래프 — 원천 동기·회귀 케이스
     if "license" in selected:
         run_license_checks()
     if "js" in selected:
@@ -3032,8 +3069,8 @@ def main():
         print(f"· {line}")
     print("-" * 72)
     if problems:
-        labels = {"json": "데이터·스키마", "license": "저작권 가드레일", "js": "JS·CSS 문법", "css": "CSS 문법", "numflow": "숫자 칸 줄바꿈", "ecg": "심전도 60분 표", "shell": "공통 셸(전 지면)", "motion": "금지 모션 속성", "anchor": "보조 액션 정렬 기준점", "presets": "상담 프리셋 장부", "gate": "수집 게이트 단위 검사", "sectors": "섹터 장부·색", "flow": "27번 플로우·마이덱", "text": "화면 문구(맞춤법·중복)", "count": "자료 개수 수치", "dates": "법령 시행일", "legal": "공용 법정 수치", "scope": "비서 질문 범위", "guard": "비서 주입·탈옥 분류기", "eval": "AUP-2 성적표 문항", "answercheck": "AUP-5 답 검사기", "qtype": "AUP-6 질문 유형 판정기", "router": "앞단 라우터·계산 툴", "gaup": "G-AUP 판정기", "ftn": "FTN-1 문답집 후보", "role": "역할 가드레일", "expose": "내부 문서 노출 차단"}
-        for check in ("json", "license", "js", "css", "numflow", "ecg", "shell", "motion", "anchor", "presets", "gate", "sectors", "flow", "text", "count", "dates", "legal", "scope", "guard", "eval", "answercheck", "qtype", "router", "gaup", "ftn", "role", "expose"):
+        labels = {"json": "데이터·스키마", "license": "저작권 가드레일", "js": "JS·CSS 문법", "css": "CSS 문법", "numflow": "숫자 칸 줄바꿈", "ecg": "심전도 60분 표", "shell": "공통 셸(전 지면)", "motion": "금지 모션 속성", "anchor": "보조 액션 정렬 기준점", "presets": "상담 프리셋 장부", "gate": "수집 게이트 단위 검사", "sectors": "섹터 장부·색", "flow": "27번 플로우·마이덱", "text": "화면 문구(맞춤법·중복)", "count": "자료 개수 수치", "dates": "법령 시행일", "legal": "공용 법정 수치", "scope": "비서 질문 범위", "guard": "비서 주입·탈옥 분류기", "eval": "AUP-2 성적표 문항", "answercheck": "AUP-5 답 검사기", "qtype": "AUP-6 질문 유형 판정기", "router": "앞단 라우터·계산 툴", "gaup": "G-AUP 판정기", "ftn": "FTN-1 문답집 후보", "graph": "제도·법령 지식 그래프", "role": "역할 가드레일", "expose": "내부 문서 노출 차단"}
+        for check in ("json", "license", "js", "css", "numflow", "ecg", "shell", "motion", "anchor", "presets", "gate", "sectors", "flow", "text", "count", "dates", "legal", "scope", "guard", "eval", "answercheck", "qtype", "router", "gaup", "ftn", "graph", "role", "expose"):
             if check not in by_check:
                 continue
             print(f"✗ {labels[check]} — {len(by_check[check])}건")

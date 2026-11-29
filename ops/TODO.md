@@ -317,3 +317,4 @@
 - 기기 보관·오프라인 열기(서비스 워커 등) — §1의 금지 지시. 시험판은 올리지 않고 버렸다.
 
 - [x] 17번 브리핑 CP3: 라이브 19일 전수 검수(390·1280 × 밝게·어둡게) + 스크린샷 `downloads/briefing-r2/` + 노션 개발일지·패치노트 (2026-11-19, PR #162·#163)
+- [x] **독자 트랙 2 — 제도·법령 지식 그래프(2026-11-30 지시)** — `assistant/data/graph.json`(노드 169 · 엣지 365 · 지면 43개 전부 연결) · `assistant/graph.js`(질문 → 1~2칸 조회·검색 결과 병합) · `build_graph.py`(결정적 빌드·`--check`) · 회귀 36케이스 · `validate_repo.py` `graph` 검사. 원천 8곳(policy·law·first-year·kdt·manual·flow·index·cert)만으로 관계를 세우고 엣지마다 `src` 를 달았다. AUP-3 조각·라우터·프록시는 안 건드림. PR·머지 해시는 대화실 0 마감에 적는다.
