@@ -130,7 +130,7 @@ python3 ops/qa/shared_ui_probe.py --base https://witw.pages.dev/   # 배포본�
 | 도는 자리 | 무엇 | 언제 |
 |---|---|---|
 | `.github/workflows/ci-gate.yml` → `static-checks` (`validate_repo.py --only immune`, `json`에 함께) | 판정 자기시험 + `report.json`·`queue.md`·`state.json`·`ops/TODO.md` 정합성 | PR·main push |
-| `.github/workflows/immune-weekly.yml` | `immune_check.py --live --apply` — URL 483곳 생존·마감 578건·기준연도 8곳·신선도 83파일 점검 → 바뀐 결과 커밋 | 매주 월 05:40 KST · 수동 |
+| `.github/workflows/immune-weekly.yml` (**아직 미등록** — `docs/immune-workflows/` 에 두었다. GitHub App 에 `workflows` 권한이 없어 푸시가 막힌다) | `immune_check.py --live --apply` — URL 483곳 생존·마감 578건·기준연도 8곳·신선도 83파일 점검 → 바뀐 결과 커밋 | 매주 월 05:40 KST · 수동 (등록 전까지 손 실행) |
 
 - 판정·범위·허용표는 `ops/immune/config.json` 한 곳이고, 설명은 [`IMMUNE.md`](IMMUNE.md).
 - **오탐 방지** — 끊김은 한 번 더, 403·429는 브라우저 UA로 다시(열리면 «봇 차단»으로 기록), 실패·시간 초과는 `--recheck`로 천천히 다시. 그래도 실패한 것만 P0·P1로 올린다.

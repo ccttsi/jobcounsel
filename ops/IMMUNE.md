@@ -15,7 +15,7 @@
 | 상태 장부 | `ops/immune/state.json` | 죽은·막힌 링크의 처음 본 날, 마감 표시된 항목 |
 | 마지막 실제 점검 결과 | `ops/immune/cache/http.json` | URL별 HTTP 결과(정적 모드가 이걸 읽는다) |
 | CI | `validate_repo.py --only immune` (`json`에 함께 돈다) | 판정 자기시험 + 저장본 정합성 (네트워크 0) |
-| 주 1회 실제 점검 | `.github/workflows/immune-weekly.yml` | 월 05:40 KST · `--live --apply` 로 리포트·큐·상태·TODO 갱신 |
+| 주 1회 실제 점검 | `.github/workflows/immune-weekly.yml` — **아직 미등록**: GitHub App 에 `workflows` 권한이 없어 `docs/immune-workflows/` 에 두었다(등록법은 그 README) | 월 05:40 KST · `--live --apply` 로 리포트·큐·상태·TODO 갱신 |
 
 ```bash
 python3 ops/scripts/immune_check.py --self-test        # 판정 규칙 자기시험 (네트워크 0)
@@ -108,5 +108,5 @@ python3 ops/scripts/validate_repo.py --only immune     # 저장본이 자기 안
 
 - **봇 차단은 죽음이 아니다** — 403·429는 「사람이 브라우저로 확인」으로 남긴다. 자동으로 「죽었다」고 단정하지 않는다.
 - **지역·기관 차단**은 이 점검 환경에서 시간 초과로 보인다(예: 일부 `*.work.go.kr`·`local.gosi.go.kr`). P2로 두고 사람이 확인한다.
-- 실제 응답은 그날 네트워크에 따라 달라진다 — 그래서 CI는 리포트 **정합성**만 보고, 생존 점검은 주 1회 workflow가 맡는다.
+- 실제 응답은 그날 네트워크에 따라 달라진다 — 그래서 CI는 리포트 **정합성**만 보고, 생존 점검은 주 1회 workflow가 맡는다. 그 workflow 는 `workflows` 권한이 없어 아직 등록 전이다(`docs/immune-workflows/`). 등록 전까지는 **손으로 `--live --apply` 를 돌린다**.
 - 레코드마다 붙은 대량 주소(기업 홈페이지 등)는 범위 밖이다 — 수집기가 다시 받을 때 갱신된다.
