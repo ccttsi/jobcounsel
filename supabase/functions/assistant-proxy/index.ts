@@ -85,6 +85,20 @@ const MODEL_TRIES = MODEL_PREF
   ? [MODEL_PREF].concat(FALLBACK_CHAIN.filter((m) => m !== MODEL_PREF))
   : FALLBACK_CHAIN.slice();
 
+/* 구글 쪽 혼잡(503·5xx·시간 초과)이 난 모델은 잠시 줄 맨 뒤로 보낸다 — 2026-11 3.8·3.6 Flash 503이 길게 이어질 때
+   질문마다 막힌 모델을 먼저 두드리느라 몇 초씩 잃었다. 한도(429)·키 문제는 키마다 다르므로 여기에 넣지 않는다.
+   함수 인스턴스 메모리에만 두고(사용자·질문 정보 없음), 다 막히면 줄 맨 뒤에서 그래도 한 번씩 물어본다. */
+const COOL_MS = 3 * 60 * 1000;
+const coolUntil = new Map<string, number>();
+function coolDown(model: string, kind: FailKind): void {
+  if (kind === 'transient' || kind === 'timeout') coolUntil.set(model, Date.now() + COOL_MS);
+}
+function modelOrder(): string[] {
+  const now = Date.now();
+  const hot = (m: string) => (coolUntil.get(m) || 0) > now;
+  return MODEL_TRIES.filter((m) => !hot(m)).concat(MODEL_TRIES.filter(hot));
+}
+
 const MODEL_TIMEOUT_MS = 12000;   // 모델 한 번 호출 상한(일반 대화 첫 응답) — 25초는 너무 느렸다
 const CHAIN_DEADLINE_MS = 55000;  // 체인 전체 상한(Edge Function 실행 한도 안쪽)
 const PING_TIMEOUT_MS = 8000;     // 연결 테스트 — 모델 한 번 호출 상한(타사이트처럼 10초 안쪽)
@@ -388,7 +402,7 @@ const SKIP_REASON: Record<FailKind, string> = {
   key: '권한',
   missing: '모델없음',
   timeout: '타임아웃',
-  transient: '일시오류',
+  transient: '구글 서버 혼잡',
   request: '요청거부',
 };
 
@@ -613,7 +627,7 @@ async function callGemini(key: string, chat: Chat, ask: Ask, chain: ChainOpts = 
   let tried = 0;
   let allQuota = true;
 
-  for (const model of MODEL_TRIES) {
+  for (const model of modelOrder()) {
     if (deadline - Date.now() <= 0) break;
     let opts = ask;
     let quotaOnly = true;
@@ -628,6 +642,7 @@ async function callGemini(key: string, chat: Chat, ask: Ask, chain: ChainOpts = 
       if (next && deadline - Date.now() > 1500) { opts = next; continue; }
       if (attempt.kind === 'request') throw new ChainFail('upstream');
       if (attempt.kind !== 'quota') quotaOnly = false;
+      coolDown(model, attempt.kind);
       const skip: Skip = { model, reason: SKIP_REASON[attempt.kind], code: attempt.code };
       if (chain.skipped) chain.skipped.push(skip);
       if (chain.onSkip) { try { chain.onSkip(skip); } catch { /* 알림 실패는 무시 */ } }
@@ -691,7 +706,7 @@ async function streamChain(
   let tried = 0;
   let allQuota = true;
 
-  for (const model of MODEL_TRIES) {
+  for (const model of modelOrder()) {
     if (Date.now() - started >= CHAIN_DEADLINE_MS) break;
     let opts = ask;
     let quotaOnly = true;
@@ -705,6 +720,7 @@ async function streamChain(
       if (next) { opts = next; continue; }
       if (res.kind === 'request') return { fail: 'upstream' };
       if (res.kind !== 'quota') quotaOnly = false;
+      coolDown(model, res.kind);
       break;
     }
 

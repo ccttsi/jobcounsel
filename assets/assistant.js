@@ -2542,7 +2542,7 @@
   function appendTestNotes(res) {
     if (res.skipped && res.skipped.length) {
       var line = t('p', 'jca-ktest-note');
-      line.appendChild(t('b', null, res.skipped.length + '개 모델 건너뜀'));
+      line.appendChild(t('b', null, res.skipped.length + '개 모델 건너뜀' + (res.state === 'ok' ? ' — 다음 모델로 자동 전환됐어요' : '')));
       res.skipped.forEach(function (s, i) {
         var tail = i < res.skipped.length - 1 ? ',' : '';
         line.appendChild(t('span', 'jca-ktest-sk', skipText(s) + tail));
