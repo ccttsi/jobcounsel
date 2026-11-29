@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rotate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fromDegrees="0" android:toDegrees="360"
+    android:pivotX="50%" android:pivotY="50%">
+    <shape>
+        <gradient android:type="radial" android:centerX="0.28" android:centerY="0.3"
+            android:gradientRadius="46%p" android:startColor="@color/w_orb" android:endColor="#00000000" />
+    </shape>
+</rotate>

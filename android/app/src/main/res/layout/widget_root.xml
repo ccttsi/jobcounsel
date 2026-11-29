@@ -1,21 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 바탕(그라데이션)은 고정, 카드 내용만 넘길 때 움직인다(AdapterViewFlipper). ◀ ▶는 오른쪽 아래 고정. -->
+<!-- 바탕(은은한 세로 그라데이션) 위로 주변광이 천천히 돈다. 카드는 ViewFlipper 안에 미리 다 깔아 두고
+     ◀ ▶를 누르면 지금 장과 다음 장이 동시에 겹쳐 흐른다(그때그때 만들지 않아 끊기지 않는다). -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/root"
+    android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_br">
+    android:background="@drawable/base_bg"
+    android:clipToOutline="true">
 
-    <AdapterViewFlipper
+    <ProgressBar
+        android:id="@+id/orb"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:indeterminate="true"
+        android:indeterminateDrawable="@drawable/orb"
+        android:indeterminateDuration="26000"
+        android:indeterminateOnly="true"
+        android:minHeight="0dp"
+        android:minWidth="0dp" />
+
+    <ViewFlipper
         android:id="@+id/flipper"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:animateFirstView="false"
-        android:inAnimation="@animator/card_in"
-        android:loopViews="true"
-        android:outAnimation="@animator/card_out" />
+        android:inAnimation="@anim/card_in"
+        android:outAnimation="@anim/card_out" />
 
-    <!-- 카드 위를 누르면(◀ ▶ 띠 위쪽) 지금 보이는 카드를 자료실에서 연다 -->
     <FrameLayout
         android:id="@+id/tap"
         android:layout_width="match_parent"
@@ -29,7 +40,7 @@
         android:gravity="center"
         android:padding="20dp"
         android:text="@string/loading"
-        android:textColor="@color/ink"
+        android:textColor="@color/w_ink"
         android:textSize="14sp" />
 
     <LinearLayout

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 카드 장면: 오른쪽 위와 왼쪽 아래에서 번지는 두 빛. 가운데(글자 자리)는 비워 둔다 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <gradient android:type="radial" android:centerX="1.0" android:centerY="-0.05"
+                android:gradientRadius="78%p" android:startColor="#8CB66BFF" android:endColor="#00000000" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <gradient android:type="radial" android:centerX="0.0" android:centerY="1.1"
+                android:gradientRadius="70%p" android:startColor="#73FF6FB5" android:endColor="#00000000" />
+        </shape>
+    </item>
+</layer-list>
