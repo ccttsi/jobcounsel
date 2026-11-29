@@ -62,7 +62,7 @@ md(r"""
 md("## 1. 환경 확인·설치\n\nKaggle 이미지에 없는 것만 설치합니다. 버전은 2026-11-29 기준 최소선입니다.")
 
 code(r'''
-import subprocess, sys, os, json, math, time, random
+import subprocess, sys, os, json, math, time, random, re
 
 # Kaggle 은 T4 두 장을 함께 보여줄 때가 있다. 학습은 한 장으로 충분하고, 두 장이면 «DataParallel» 로 감싸
 # dtype·grad 가 한 겹 더 섞이므로, torch 를 부르기 **전에** 한 장만 보이게 한다.
@@ -125,6 +125,8 @@ md(r"""
 | `lora_r`/`lora_alpha` | 덧붙임 층 크기. 4B 는 r=16/α=32, 8B 는 r=8~16 권장 |
 | `epochs`·`lr` | 3회·2e-4 가 무난. 손실이 안 내려가면 lr 을 절반으로 |
 | `time_budget_min` | 이 시간을 넘으면 스스로 멈춘다(비축 규칙) |
+| `gen` | 표본·추론 생성 파라미터. `repetition_penalty` 1.12 로 문장 반복 퇴화를 누릅니다(FTN-3b) |
+| `merge_shard_size` | 병합본 조각 크기. `400MB` 로 나눠 저장해야 Kaggle Output 에서 내려받힙니다(FTN-3b) |
 """)
 
 code(r'''
@@ -152,6 +154,18 @@ CONFIG = {
     "seed": 42,
     "time_budget_min": 150,         # 2시간 30분 — 넘으면 멈춘다
     "allow_draft": False,           # 연습용: draft(눈검수 전)로도 돌려 보려면 True (기록에 남는다)
+
+    # ── 생성(표본·추론) ─────────────────────────────────
+    # v14 표본 3번(수습 1·3개월)이 같은 문장을 되풀이하는 퇴화를 보였다. 반복 벌점을 걸어 누른다.
+    "gen": {
+        "max_new_tokens": 320,
+        "do_sample": False,             # 같은 질문에 같은 답(판끼리 비교가 되게)
+        "repetition_penalty": 1.12,     # 이미 쓴 토큰에 벌점 — 같은 문장 반복 억제(FTN-3b)
+        "no_repeat_ngram_size": 0,      # 4 로 두면 같은 4-gram 재등장을 막지만 정상 표현까지 틀어짐
+    },
+
+    # ── 병합본 ─────────────────────────────────────────
+    "merge_shard_size": "400MB",     # 단일 7.6GB 파일은 Kaggle Output 내려받기에서 «File too large»(v14)
 
     # ── 자리 ─────────────────────────────────────────────
     "input_root": "/kaggle/input",  # Dataset 을 붙이면 여기 아래에 풀린다
@@ -229,43 +243,58 @@ print("거절 비중:", manifest.get("refusal_share"))
 ''')
 
 md(r"""
-## 4. ChatML 로 펴고 토큰 길이 확인
+## 4. ChatML 로 펴고 «답 토큰에만» 라벨 달기 (FTN-3b)
 
-`messages` → 채팅 템플릿 한 덩이(`text`). Qwen 의 템플릿은 `<|im_start|>…<|im_end|>` 이고, 끝에 EOS 가 붙습니다.
-길이를 넘는 줄은 **자르지 않고 뺍니다** — 질문이 잘리면 배우는 내용이 뒤집힙니다.
+`messages` → (input_ids, labels). Qwen 템플릿은 `<|im_start|>…<|im_end|>` 입니다.
+
+- **프롬프트(지침+근거+질문) 토큰은 `-100`** — 손실을 걸지 않습니다. 지침·근거를 통째로 외우는 대신
+  «근거를 읽고 답하는 법» 을 배우게 합니다(v14 는 전체 토큰에 손실을 걸어 표본에서 사실이 뒤집혔다).
+- **어시스턴트 답 토큰과 끝 토큰(`<|im_end|>`)에만 손실** — 답을 끝내는 법까지 배웁니다.
+- 길이를 넘는 줄은 **자르지 않고 뺍니다** — 질문·답이 잘리면 배우는 내용이 뒤집힙니다.
+- 마스킹은 `sft_format.encode_supervised()` 한 곳에서만 만듭니다(학습·길이 계측·자기시험이 같은 함수).
 """)
 
 code(r'''
 from transformers import AutoTokenizer
-from datasets import Dataset
 
 token = os.environ.get("HF_TOKEN") or None
 tokenizer = AutoTokenizer.from_pretrained(CONFIG["base_model"], token=token)
 if tokenizer.pad_token is None:
     tokenizer.pad_token = tokenizer.eos_token
 
-def to_text(row):
-    return {"text": tokenizer.apply_chat_template(row["messages"], tokenize=False, add_generation_prompt=False)}
-
-def token_len(text):
-    return len(tokenizer(text)["input_ids"])
-
 def pack(rows, name):
-    texts = [to_text(r)["text"] for r in rows]
-    lengths = [token_len(t) for t in texts]
-    keep = [i for i, n in enumerate(lengths) if n <= CONFIG["max_seq_len"]]
-    dropped = len(lengths) - len(keep)
-    if dropped:
-        print(f"  {name}: {dropped}건이 {CONFIG['max_seq_len']}토큰을 넘어 뺐다")
-    ordered = sorted(lengths[i] for i in keep)
-    if ordered:
-        print(f"  {name}: {len(ordered)}건 · 중앙 {ordered[len(ordered)//2]} · 최대 {ordered[-1]} 토큰")
-    return Dataset.from_dict({"text": [texts[i] for i in keep]})
+    """레코드 → (input_ids, labels). 프롬프트는 -100, 답 토큰만 라벨. 길이 넘는 줄은 뺀다."""
+    enc, dropped_long, dropped_empty, prompt_lens, answer_lens = [], 0, 0, [], []
+    for row in rows:
+        ids, labels = sft_format.encode_supervised(tokenizer, row["messages"])
+        counts = sft_format.label_counts(ids, labels)
+        if counts["tokens"] > CONFIG["max_seq_len"]:
+            dropped_long += 1
+            continue
+        if counts["answer"] == 0:
+            dropped_empty += 1
+            continue
+        enc.append({"input_ids": ids, "labels": labels})
+        prompt_lens.append(counts["prompt"])
+        answer_lens.append(counts["answer"])
 
-train_ds = pack(train_rows, "train")
-valid_ds = pack(valid_rows, "valid")
-assert len(train_ds) > 0, "학습할 문장이 0건이다"
-print("\n예시 한 건(앞 400자):\n", train_ds[0]["text"][:400])
+    def mid(values):
+        order = sorted(values)
+        return order[len(order) // 2] if order else 0
+
+    print(f"  {name}: {len(enc)}건 · 프롬프트 중앙 {mid(prompt_lens)} · 답 중앙 {mid(answer_lens)} 토큰"
+          f" · 최대 {max((len(e['input_ids']) for e in enc), default=0)} 토큰"
+          f" · 길이 초과 {dropped_long}건 · 답 없음 {dropped_empty}건")
+    return enc
+
+train_enc = pack(train_rows, "train")
+valid_enc = pack(valid_rows, "valid")
+assert len(train_enc) > 0, "학습할 문장이 0건이다"
+
+first = train_enc[0]
+masked = sum(1 for label in first["labels"] if label == sft_format.IGNORE_INDEX)
+print(f"예시 1건: 전체 {len(first['input_ids'])} 토큰 · -100 {masked}개 · 라벨 {len(first['input_ids']) - masked}개")
+print("라벨이 붙은 구간:", tokenizer.decode([l for l in first['labels'] if l != sft_format.IGNORE_INDEX])[:220])
 ''')
 
 md(r"""
@@ -382,6 +411,9 @@ md(r"""
 - grad 는 **고정 배율**(`LOSS_SCALE`)로 키웠다가 되돌립니다 — 동적 `GradScaler` 를 쓰지 않으니
   bf16 검사 커널(`_amp_foreach_non_finite_check_and_unscale_`)을 아예 부르지 않습니다. 그래도 fp32 가 아닌 grad 가
   나오면 fp32 로 바꾸고 **개수를 기록**합니다(run.json 의 `grad_dtypes`).
+- 손실은 **답 토큰에만** 걷힙니다 — 4절이 만든 labels 가 프롬프트를 `-100` 으로 가렸습니다(FTN-3b).
+  루프는 `model(**batch)` 가 돌려준 손실을 그대로 쓰고, 패딩도 `-100` 이라 손실에서 빠집니다.
+  재는 자리가 달라졌으므로(v14 는 전체 토큰) **손실 값을 v14 와 직접 비교하지 않습니다** — 답 품질은 10절 표본으로 봅니다.
 """)
 
 code(r'''
@@ -413,37 +445,36 @@ assert plan_chunks(22, 1, 16) == [16, 6], plan_chunks(22, 1, 16)   # 모자란 �
 ''')
 
 code(r'''
-# 문장(text) → 토큰. 4절에서 max_seq_len 을 넘는 줄은 이미 뺐으므로 여기서는 자르지 않는다.
+# 4절이 이미 (input_ids, labels) 로 만들어 두었다 — 프롬프트는 -100, 답 토큰만 라벨(FTN-3b).
 LEN = CONFIG["max_seq_len"]
-
-def encode_text(text):
-    ids = tokenizer(text)["input_ids"]
-    assert len(ids) <= LEN, f"max_seq_len({LEN}) 을 넘는 줄이 남아 있다 — {len(ids)}"
-    return ids
-
-train_enc = [encode_text(t) for t in train_ds["text"]]
-valid_enc = [encode_text(t) for t in valid_ds["text"]]
+assert all(len(row["input_ids"]) <= LEN for row in train_enc + valid_enc), \
+    "max_seq_len 을 넘는 줄이 남아 있다 — 4절에서 빠져야 한다"
+_counts = [sft_format.label_counts(row["input_ids"], row["labels"]) for row in train_enc]
+prompt_tokens = sum(c["prompt"] for c in _counts)
+answer_tokens = sum(c["answer"] for c in _counts)
 
 WARMUP_STEPS, TOTAL_STEPS = plan_warmup(
     len(train_enc), CONFIG["batch_size"], CONFIG["grad_accum"], CONFIG["epochs"], CONFIG["warmup_ratio"])
 CHUNKS = plan_chunks(len(train_enc), CONFIG["batch_size"], CONFIG["grad_accum"])
 assert len(CHUNKS) * CONFIG["epochs"] == TOTAL_STEPS, (len(CHUNKS), CONFIG["epochs"], TOTAL_STEPS)
-print(f"토큰화: train {len(train_enc)}건 · valid {len(valid_enc)}건 · 최대 {max(len(x) for x in train_enc)} 토큰")
+print(f"토큰화: train {len(train_enc)}건 · valid {len(valid_enc)}건 · 최대 {max(len(x['input_ids']) for x in train_enc)} 토큰")
+print(f"손실 자리: 프롬프트 {prompt_tokens:,} 토큰은 -100 · 답 {answer_tokens:,} 토큰에만 손실"
+      f"(답 비중 {answer_tokens / max(1, prompt_tokens + answer_tokens):.1%})")
 print(f"max seq {LEN} · 총 스텝 {TOTAL_STEPS} · warmup {WARMUP_STEPS}스텝(비율 {CONFIG['warmup_ratio']}) "
       f"· 에폭당 {len(CHUNKS)}스텝")
 ''')
 
 code(r'''
 def make_batch(rows):
-    """배치 하나 — 오른쪽 패딩, 패딩 자리는 손실에서 뺀다(-100)."""
-    width = max(len(ids) for ids in rows)
+    """배치 하나 — 오른쪽 패딩. 손실은 패딩과 프롬프트(-100)에서 빠진다."""
+    width = max(len(row["input_ids"]) for row in rows)
     pad = tokenizer.pad_token_id
     input_ids, attn, labels = [], [], []
-    for ids in rows:
-        n = width - len(ids)
-        input_ids.append(list(ids) + [pad] * n)
-        attn.append([1] * len(ids) + [0] * n)
-        labels.append(list(ids) + [-100] * n)
+    for row in rows:
+        n = width - len(row["input_ids"])
+        input_ids.append(list(row["input_ids"]) + [pad] * n)
+        attn.append([1] * len(row["input_ids"]) + [0] * n)
+        labels.append(list(row["labels"]) + [sft_format.IGNORE_INDEX] * n)
     def as_tensor(x):
         return torch.tensor(x, dtype=torch.long, device="cuda")
     return {"input_ids": as_tensor(input_ids), "attention_mask": as_tensor(attn), "labels": as_tensor(labels)}
@@ -488,7 +519,7 @@ def evaluate():
     for batch in batches(valid_enc, 1):
         with torch.autocast("cuda", dtype=torch.float16):
             out = model(**batch)
-        total += float(out.loss)
+        total += float(out.loss.detach())
         n += 1
     model.train()
     return total / max(1, n), n
@@ -519,10 +550,10 @@ for epoch in range(CONFIG["epochs"]):
             with torch.autocast("cuda", dtype=torch.float16):
                 out = model(**batch)
             loss = out.loss
-            if j == 0 and float(loss) * LOSS_SCALE >= 60000:   # fp16 최대(65504)에 닿지 않게
+            if j == 0 and float(loss.detach()) * LOSS_SCALE >= 60000:   # fp16 최대(65504)에 닿지 않게
                 scale = 1.0
             (loss * scale / divisor).backward()
-            loss_log.append(float(loss))
+            loss_log.append(float(loss.detach()))
             micro_done += 1
 
         GLOBAL_STEP += 1
@@ -588,7 +619,7 @@ run = {
     "trained_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
     "base_model": CONFIG["base_model"],
     "data_fingerprint": data_fingerprint,
-    "data": {"train": len(train_ds), "valid": len(valid_ds), "manifest_style": manifest.get("style")},
+    "data": {"train": len(train_enc), "valid": len(valid_enc), "manifest_style": manifest.get("style")},
     "lora": {k: CONFIG[k] for k in ("lora_r", "lora_alpha", "lora_dropout", "target_modules")},
     "train": {k: CONFIG[k] for k in ("epochs", "lr", "batch_size", "grad_accum", "max_seq_len")},
     "steps": GLOBAL_STEP,
@@ -600,7 +631,11 @@ run = {
     "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu",
     "finish_reason": "시간 한도(부분 학습)" if time_guard.stopped else ("완주" if GLOBAL_STEP >= TOTAL_STEPS else "중간 종료"),
     "time_budget_min": CONFIG["time_budget_min"],
-    "notes": "전체 토큰에 손실(답 토큰만은 FTN-3b 과제)",
+    "notes": "답 토큰에만 손실(completion-only) — 프롬프트(지침+근거+질문)는 -100. v14 는 전체 토큰 손실",
+    "loss_mask": {"prompt": sft_format.IGNORE_INDEX, "answer": ">=0",
+                  "prompt_tokens": prompt_tokens, "answer_tokens": answer_tokens,
+                  "answer_share": round(answer_tokens / max(1, prompt_tokens + answer_tokens), 4)},
+    "gen": CONFIG["gen"],
     "trainer": "pure-loop/1 — Trainer·accelerate·GradScaler 없음",
     "compute": {"autocast": "float16", "loss_scale": LOSS_SCALE, "grad_scaler": False,
                 "lr_schedule": "warmup+cosine", "warmup_steps": WARMUP_STEPS},
@@ -631,9 +666,26 @@ if CONFIG["merge_after_train"]:
     )
     merged = PeftModel.from_pretrained(base, adapter_dir).merge_and_unload()
     merged_dir = os.path.join(CONFIG["out_dir"], "merged")
-    merged.save_pretrained(merged_dir, safe_serialization=True)
+    # FTN-3b: 400MB 조각으로 나눠 저장한다 — v14 는 단일 7.6GB 파일이라 Kaggle Output 에서
+    # 내려받을 때 «File too large» 로 막혔다(파일 하나당 크기 한도).
+    merged.save_pretrained(merged_dir, safe_serialization=True, max_shard_size=CONFIG["merge_shard_size"])
     tokenizer.save_pretrained(merged_dir)
-    print("병합본:", merged_dir, "| VRAM", round(torch.cuda.memory_allocated() / 1024**3, 2), "GB")
+    shards = sorted(name for name in os.listdir(merged_dir) if name.endswith(".safetensors"))
+    shard_gb = {name: round(os.path.getsize(os.path.join(merged_dir, name)) / 1024**3, 3) for name in shards}
+    biggest = max(shard_gb.values()) if shard_gb else 0.0
+    print("병합본:", merged_dir, f"| 조각 {len(shards)}개 · 가장 큰 조각 {biggest:.2f}GB"
+          " | VRAM", round(torch.cuda.memory_allocated() / 1024**3, 2), "GB")
+    assert biggest <= 0.45, f"조각이 너무 크다({biggest:.2f}GB) — Kaggle Output 내려받기 한도에 걸린다"
+    run_path = os.path.join(CONFIG["out_dir"], "run.json")
+    if os.path.exists(run_path):
+        with open(run_path, encoding="utf-8") as fh:
+            run_rec = json.load(fh)
+        run_rec["merged"] = {"dir": "merged", "shards": len(shards), "shard_gb": shard_gb,
+                             "max_shard_size": CONFIG["merge_shard_size"],
+                             "total_gb": round(sum(shard_gb.values()), 2)}
+        with open(run_path, "w", encoding="utf-8") as fh:
+            json.dump(run_rec, fh, ensure_ascii=False, indent=2)
+        print("run.json 에 병합본 조각 기록:", run_rec["merged"]["shards"], "개")
     del base, merged
     torch.cuda.empty_cache()
 else:
@@ -643,12 +695,16 @@ else:
 md(r"""
 ## 10. 추론 검증 — 학습본이 «근거를 보고」 답하는가
 
-valid 에서 몇 건을 골라 ① 원래 모범 답 ② 학습본 답 ③ 학습 전 기본 모델 답을 나란히 놓습니다.
-숫자(법정 수치)가 답에 살아 있는지도 기계로 확인합니다.
+valid 에서 몇 건을 골라 ① 원래 모범 답 ② 학습본 답을 나란히 놓습니다.
+
+- **생성 파라미터는 `CONFIG["gen"]`** 한 곳에 있습니다. `repetition_penalty` 1.12 로 이미 쓴 토큰에 벌점을 줘
+  «같은 문장을 다시 쓰는» 퇴화를 누룹니다(v14 표본 3번). greedy(`do_sample=False`)라 판끼리 같은 질문에 같은 답을 냅니다.
+- `rep` 칸은 답을 문장으로 나눠 **되풀이된 문장 수**를 센 것입니다 — 0 이면 퇴화 없음.
+- 숫자(법정 수치)가 답에 살아 있는지도 기계로 확인합니다.
 """)
 
 code(r'''
-def generate(chat_model, tok, instruction, evidence, question, max_new_tokens=256):
+def generate(chat_model, tok, instruction, evidence, question):
     """서빙(`space/app.py`)과 같은 조립 — sft_format 이 만든 세 칸을 그대로 쓴다."""
     messages = [
         {"role": "system", "content": instruction},
@@ -657,9 +713,19 @@ def generate(chat_model, tok, instruction, evidence, question, max_new_tokens=25
     prompt = tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     ids = tok(prompt, return_tensors="pt").to(chat_model.device)
     with torch.no_grad():
-        out = chat_model.generate(**ids, max_new_tokens=max_new_tokens, do_sample=False,
-                                  pad_token_id=tok.pad_token_id or tok.eos_token_id)
+        out = chat_model.generate(**ids, **CONFIG["gen"], pad_token_id=tok.pad_token_id or tok.eos_token_id)
     return tok.decode(out[0][ids["input_ids"].shape[1]:], skip_special_tokens=True).strip()
+
+def repetition_stats(text, min_chars=25):
+    """같은 문장이 되풀이되는지 — v14 표본 3번의 퇴화를 기계로 잡는다(0 이면 정상)."""
+    parts = [p.strip() for p in re.split(r"(?<=[.!?。])\s+|\n+", text) if len(p.strip()) >= min_chars]
+    seen, repeated = set(), 0
+    for part in parts:
+        key = re.sub(r"\s+", " ", part)
+        if key in seen:
+            repeated += 1
+        seen.add(key)
+    return {"sentences": len(parts), "repeated": repeated}
 
 import random
 random.seed(CONFIG["seed"])
@@ -686,10 +752,12 @@ for row in sample_rows:
     evidence = body.split("근거:\n", 1)[1].rsplit("\n\n질문: ", 1)[0] if body.startswith("근거:\n") else ""
     question = body.rsplit("질문: ", 1)[-1]
     answer = generate(ft_model, ft_tok, row["messages"][0]["content"], evidence, question)
-    answer_log.append({"id": row["id"], "question": question, "answer": answer})
+    rep = repetition_stats(answer)
+    answer_log.append({"id": row["id"], "question": question, "answer": answer, "rep": rep})
     print("=" * 78)
     print("질문:", question)
     print("학습본:", answer[:400])
+    print("되풀이 문장:", rep["repeated"], "/", rep["sentences"])
 
 with open(os.path.join(CONFIG["out_dir"], "samples.json"), "w", encoding="utf-8") as fh:
     json.dump(answer_log, fh, ensure_ascii=False, indent=2)
@@ -704,8 +772,8 @@ md(r"""
 | 파일 | 쓰임 |
 |---|---|
 | `out/adapter/` | LoRA 덧붙임 층 — 재학습·이어학습에 씀 |
-| `out/merged/` | 병합본 — ZeroGPU 스페이스에 올릴 것 |
-| `out/run.json` | FTN-3 기록(데이터 지문·하이퍼파라미터·손실·시간) |
+| `out/merged/` | 병합본 — 400MB 조각 여러 개(`model-0000x-of-0000y.safetensors`)로 나뉘어 저장됨(FTN-3b). ZeroGPU 스페이스에 올릴 것 |
+| `out/run.json` | FTN-3 기록(데이터 지문·하이퍼파라미터·손실·시간·손실 자리·생성 파라미터·병합본 조각) |
 | `out/samples.json` | 눈으로 본 표본 답 3건 |
 
 보관: 비공개 저장소 또는 Drive `WITW-ML-Center/ftn/v1/`. **Kaggle 노트북은 공개하지 않는다**(학습 입력이 들어 있음).

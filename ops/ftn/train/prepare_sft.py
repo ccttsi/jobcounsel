@@ -196,16 +196,25 @@ def stats(numbers):
 
 
 def token_lengths(rows, tokenizer_id, max_seq_len):
-    """정확한 토큰 길이 — 토크나이저를 부를 수 있을 때만(없으면 글자 수로 대신 본다)."""
+    """정확한 토큰 길이 — 토크나이저를 부를 수 있을 때만(없으면 글자 수로 대신 본다).
+
+    FTN-3b: 전체 길이뿐 아니라 «프롬프트» 와 «답» 을 나눠 센다. 답 토큰이 max_seq_len 안에 들어가는지가
+    관건이다(프롬프트는 -100 으로 가리므로 길이만 차지하고, 답이 잘리면 배우는 내용이 뒤집힌다).
+    """
     from transformers import AutoTokenizer
     tok = AutoTokenizer.from_pretrained(tokenizer_id)
-    lengths = []
+    lengths, prompts, answers = [], [], []
     for row in rows:
-        text = tok.apply_chat_template(row["messages"], tokenize=False, add_generation_prompt=False)
-        lengths.append(len(tok(text)["input_ids"]))
-    over = sum(1 for n in lengths if n > max_seq_len)
+        ids, labels = sft_format.encode_supervised(tok, row["messages"])
+        counts = sft_format.label_counts(ids, labels)
+        lengths.append(counts["tokens"])
+        prompts.append(counts["prompt"])
+        answers.append(counts["answer"])
     return {"tokenizer": tokenizer_id, "max_seq_len": max_seq_len,
-            "tokens": stats(lengths), "over_limit": over}
+            "tokens": stats(lengths), "prompt": stats(prompts), "answer": stats(answers),
+            "over_limit": sum(1 for n in lengths if n > max_seq_len),
+            "answer_over_limit": sum(1 for n in answers if n > max_seq_len),
+            "loss_mask": "prompt=-100, answer>=0 (completion-only)"}
 
 
 def digest(rows):
