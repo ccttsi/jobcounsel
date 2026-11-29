@@ -295,14 +295,16 @@ def load_model_dtype(model_id, dtype, **kwargs):
     """이 판이 받는 이름으로 dtype 을 넘겨 모델을 올린다."""
     return AutoModelForCausalLM.from_pretrained(model_id, **{DTYPE_KEY: dtype}, **kwargs)
 
-# T4(compute capability 7.5)는 bf16 을 네이티브로 못 한다. torch 2.11 은 `is_bf16_supported()` 를 True 로 답하지만,
-# trl 1.19 의 손실 커널이 bf16 gemm(fp32 누적)을 compute capability 8.0 이상에서만 허용해 **첫 backward** 에서 멈춘다
-# (`gemm input type at::BFloat16 and output type float is only supported for ... 8.0 or higher`, 2026-11-29 v4 실행).
-# 그래서 «이름이 아니라 장치 세대»로 정한다.
-CAPABILITY = torch.cuda.get_device_capability(0)
-use_bf16 = CAPABILITY[0] >= 8
-compute_dtype = torch.bfloat16 if use_bf16 else torch.float16
-print("연산 dtype:", compute_dtype, "| compute capability", CAPABILITY, "| bf16 네이티브", use_bf16)
+# T4(compute capability 7.5)에서 학습이 도는 조합은 **bf16 + compute_loss_func(전체 logits 손실)** 입니다.
+# 2026-11-29 실행으로 확인한 두 함정:
+#  ① fp16 AMP(v5~v9): trl 1.19 의 fused 손실 커널이 bf16 grad 를 내, grad scaler 가
+#     `_amp_foreach_non_finite_check_and_unscale_cuda not implemented for 'BFloat16'` 로 첫 스텝에서 멈춘다.
+#  ② bf16 + fused 손실(v4): `_addmm_fp32` 의 bf16 gemm 이 compute capability 8.0 이상만 지원해 역전파가 멈춘다.
+#  → bf16 으로 올리고 손실을 직접 계산하면 fused 경로는 no_grad 지표용으로만 쓰여 두 함정을 모두 피한다.
+#     (T4 는 bf16 텐서코어가 없어 fp16 보다 느리지만, 84스텝이라 시간 상한 150분 안에 넉넉하다.)
+use_bf16 = True
+compute_dtype = torch.bfloat16
+print("연산 dtype:", compute_dtype, "| compute capability", torch.cuda.get_device_capability(0), "| bf16 AMP(스케일러 없음)")
 bnb = BitsAndBytesConfig(
     load_in_4bit=CONFIG["load_bits"] == 4,
     bnb_4bit_quant_type="nf4",
@@ -505,29 +507,6 @@ try:
 except TypeError:                     # trl 0.13+ 는 processing_class 로 부른다
     trainer = SFTTrainer(processing_class=tokenizer, **trainer_kwargs)
 print("학습 스텝:", trainer.args.max_steps or "에폭 기준")
-''')
-
-md(r"""
-첫 스텝 전에 **grad dtype 을 먼저 본다** — fp16 AMP 의 grad scaler 는 bf16 grad 를 다루지 못한다(2026-11-29 v5~v8 실행).
-긴 학습 뒤에 터지는 대신, 한 배치만 돌려 보고 어긋나면 여기서 분명히 알린다.
-""")
-
-code(r'''
-probe_batch = next(iter(trainer.get_train_dataloader()))
-probe_loss = trainer.compute_loss(model, probe_batch)
-probe_loss.backward()
-grad_dtypes, odd = {}, []
-for name, param in model.named_parameters():
-    if param.grad is not None:
-        key = str(param.grad.dtype).replace("torch.", "")
-        grad_dtypes[key] = grad_dtypes.get(key, 0) + 1
-        if key not in ("float32", "float16"):
-            odd.append(f"{name}={key}")
-print("grad dtype:", grad_dtypes, "| loss:", round(float(probe_loss), 4))
-if odd:
-    print("!! fp16 AMP 가 다루지 못하는 grad:", odd[:6], "…" if len(odd) > 6 else "")
-model.zero_grad(set_to_none=True)
-torch.cuda.empty_cache()
 ''')
 
 code(r'''

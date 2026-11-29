@@ -103,6 +103,8 @@ T4 는 bf16 이 없어 fp16 으로 돕니다 — 노트북이 `torch.cuda.get_de
   Kaggle 이미지의 transformers 가 5.20.2 로 오르면서 `warmup_ratio` 가 `TrainingArguments` 에서 빠졌기 때문입니다(로컬 5.24.1 에서도 같은 칸 목록 확인).
   노트북은 이제 비율을 스텝 수로 계산해 `warmup_steps` 로 넘기고, SFTConfig 가 실제로 받는 칸(dataclass fields)만 골라 넘깁니다.
   자기시험 `SftConfigTest` 가 5.x 모양(칸 없음)·4.x 모양(이름 다름) 두 판을 흨내 내어 이 자리를 계속 지킵니다.
+- **T4 에서 학습이 도는 조합은 bf16 + 직접 계산한 손실입니다** — fp16 AMP 는 bf16 grad 로 scaler 가 멈추고(v5~v9),
+  bf16 + trl fused 손실은 `_addmm_fp32` 의 bf16 gemm(CC 8.0 이상)에서 멈춥니다(v4). 노트북이 그 조합을 기본으로 잡습니다.
 - **손실은 `compute_loss_func` 로 계산합니다** — trl 1.19 의 fused LM head(청크 커널)는 T4 에서 역전파가 bf16 gradient 를 내
   fp16 AMP scaler 가 `_amp_foreach_non_finite_check_and_unscale_cuda not implemented for 'BFloat16'` 로 멈춥니다(2026-11-29 v5·v6 실행).
   표준 교차엔트로피로 계산하면 fused 출력은 `no_grad` 지표용으로만 쓰여 그 자리를 피합니다(스텝당 forward 1회 추가).
