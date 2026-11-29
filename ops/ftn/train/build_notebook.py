@@ -428,13 +428,19 @@ from transformers import TrainerCallback
 from trl import SFTTrainer
 
 class TimeGuard(TrainerCallback):
-    """정해진 시간을 넘으면 학습을 멈춘다 — Kaggle 주간 한도(6시간 비축)를 지키는 장치."""
+    """정해진 시간을 넘으면 학습을 멈춘다 — Kaggle 주간 한도(6시간 비축)를 지키는 장치.
+
+    멈췄다는 사실을 `stopped` 에 남긴다 — 학습 기록(run.json)의 «끝난 까닭»이 «완주»로 잘못 적히지 않게.
+    (2026-11-29 v10: 84스텝 중 22스텝에서 시간 한도로 멈췄는데 run.json 이 «완주»로 적혔다.)
+    """
     def __init__(self, minutes):
         self.limit = minutes * 60
         self.t0 = time.time()
+        self.stopped = False
     def on_step_end(self, args, state, control, **kwargs):
         if time.time() - self.t0 > self.limit:
             print(f"!! 시간 한도 {self.limit/60:.0f}분 — 여기서 멈춘다(step {state.global_step})")
+            self.stopped = True
             control.should_training_stop = True
 
 class PlainSFTTrainer(SFTTrainer):
@@ -504,9 +510,10 @@ try:
 except Exception as exc:
     print("DataCollatorForCompletionOnlyLM 없음:", type(exc).__name__, "— 전체에 손실을 건다")
 
+time_guard = TimeGuard(CONFIG["time_budget_min"])
 trainer_kwargs = dict(
     model=model, train_dataset=train_ds, eval_dataset=valid_ds,
-    args=sft_cfg, callbacks=[TimeGuard(CONFIG["time_budget_min"])],
+    args=sft_cfg, callbacks=[time_guard],
 )
 if collator is not None:
     trainer_kwargs["data_collator"] = collator
@@ -549,7 +556,8 @@ run = {
     "eval_loss": [round(v, 4) for v in evals],
     "minutes": minutes,
     "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu",
-    "finish_reason": trainer.state.log_history[-1].get("train_runtime") and "완주" or "미상",
+    "finish_reason": "시간 한도(부분 학습)" if time_guard.stopped else "완주",
+    "time_budget_min": CONFIG["time_budget_min"],
     "notes": "답 토큰에만 손실" if collator is not None else "전체 토큰에 손실",
 }
 with open(os.path.join(CONFIG["out_dir"], "run.json"), "w", encoding="utf-8") as fh:
