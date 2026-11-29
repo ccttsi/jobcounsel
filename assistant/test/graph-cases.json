@@ -1,0 +1,257 @@
+{
+  "v": 1,
+  "note": "제도·법령 지식 그래프(assistant/graph.js) 회귀 검사. 각 케이스는 «상담에서 실제로 받는 복합 질문» 하나와, 그래프가 반드시 끌어올려야 하는 관계를 적는다. anchors=질문에서 잡혀야 하는 노드(전부 포함), facts=[출발, 관계, 도착, (state)] 중 하나 이상이 결과 relations 에 있어야 한다(방향이 뒤집힌 중복은 같은 것으로 본다), sectors=근거 섹터(전부 포함), why_any=관계 설명에 이 말 중 하나가 들어 있어야 한다, not_anchors=앵커가 되면 안 되는 노드. 실행: node assistant/scripts/graph_cases.cjs",
+  "cases": [
+    {
+      "q": "실업급여 받다가 알바하면?",
+      "anchors": ["sys:ui", "situation:s-alba"],
+      "facts": [["sys:ui", "EXCLUDES", "sys:kuk1"], ["situation:s-alba", "REQUIRES", "cond:alba-report"]],
+      "sectors": ["pay-calc", "law"],
+      "why_any": ["알바", "취업"]
+    },
+    {
+      "q": "실업급여 받으면서 국민취업지원제도 신청할 수 있어?",
+      "anchors": ["sys:ui", "sys:kuk1"],
+      "facts": [["sys:ui", "EXCLUDES", "sys:kuk1", "no"]],
+      "sectors": ["manual", "pay-calc"],
+      "why_any": ["6개월"]
+    },
+    {
+      "q": "자발적 퇴사인데 국민취업지원제도 되나요?",
+      "anchors": ["sys:kuk1", "exc:ui-voluntary"],
+      "facts": [["exc:ui-voluntary", "CONNECTS_TO", "sys:kuk1"], ["sys:ui", "EXCEPTION", "exc:ui-voluntary"]],
+      "sectors": ["manual"],
+      "why_any": ["구직급여를 받지 못하는"]
+    },
+    {
+      "q": "임금체불 때문에 그만뒀는데 실업급여 받을 수 있나요?",
+      "anchors": ["exc:ui-voluntary"],
+      "facts": [["sys:ui", "EXCEPTION", "exc:ui-voluntary"]],
+      "sectors": ["law"],
+      "why_any": ["임금체불"]
+    },
+    {
+      "q": "내일배움카드랑 구직촉진수당 같이 받을 수 있나요?",
+      "anchors": ["sys:card", "sys:kuk1"],
+      "facts": [["sys:kuk1", "EXCLUDES", "sys:card", "adjust"]],
+      "sectors": ["kdt-calc", "hud"],
+      "why_any": ["훈련장려금"]
+    },
+    {
+      "q": "실업급여 수급 중에 내일배움카드로 훈련 들으면 훈련장려금도 나오나요?",
+      "anchors": ["sys:ui", "sys:card"],
+      "facts": [["sys:ui", "EXCLUDES", "sys:card", "adjust"], ["sys:card", "REQUIRES", "cond:card-allowance"]],
+      "sectors": ["kdt-calc"],
+      "why_any": ["훈련장려금이 지급되지 않는다"]
+    },
+    {
+      "q": "실업급여 받고 청년도전 참여할 수 있나요?",
+      "anchors": ["sys:ui", "sys:youth"],
+      "facts": [["sys:ui", "EXCLUDES", "sys:youth", "no"]],
+      "sectors": ["transit"],
+      "why_any": ["6개월"]
+    },
+    {
+      "q": "국민취업지원제도 하면서 청년도전 단기과정 연계되나요?",
+      "anchors": ["sys:kuk1", "sys:youth"],
+      "facts": [["sys:kuk1", "EXCLUDES", "sys:youth", "no"]],
+      "sectors": ["transit"],
+      "why_any": ["단기"]
+    },
+    {
+      "q": "육아휴직 중인데 국민취업지원제도 신청되나요?",
+      "anchors": ["sys:kuk1", "sys:parental"],
+      "facts": [["sys:kuk1", "EXCLUDES", "exc:kc-parental"]],
+      "sectors": ["manual"],
+      "why_any": ["육아휴직자"]
+    },
+    {
+      "q": "수습 3개월 동안 최저임금 90%만 줘도 되나요?",
+      "anchors": ["sys:minwage", "cond:minwage-probation"],
+      "facts": [["sys:minwage", "REQUIRES", "cond:minwage-probation"]],
+      "sectors": ["first-year", "posting"],
+      "why_any": ["수습"]
+    },
+    {
+      "q": "단순노무 직종인데 수습 감액 적용되나요?",
+      "anchors": ["cond:minwage-probation", "exc:minwage-simple"],
+      "facts": [["cond:minwage-probation", "EXCLUDES", "exc:minwage-simple"]],
+      "sectors": ["first-year"],
+      "why_any": ["단순노무"]
+    },
+    {
+      "q": "계약직으로 2년 넘게 일하면 정규직 되나요?",
+      "anchors": ["cond:fy-01-2"],
+      "facts": [["cond:fy-01-2", "GOVERNED_BY", "law:fixed-term"]],
+      "sectors": ["first-year"],
+      "why_any": ["2년"]
+    },
+    {
+      "q": "퇴직금은 1년 넘게 일해야 나오나요?",
+      "anchors": ["sys:severance", "cond:severance-1y"],
+      "facts": [["sys:severance", "REQUIRES", "cond:severance-1y"]],
+      "sectors": ["pay-calc", "first-year"],
+      "why_any": ["30일분"]
+    },
+    {
+      "q": "주휴수당은 주 15시간 넘으면 받나요?",
+      "anchors": ["sys:weekly"],
+      "facts": [["sys:weekly", "REQUIRES", "cond:weekly-15"]],
+      "sectors": ["pay-calc"],
+      "why_any": ["15시간"]
+    },
+    {
+      "q": "3개월 다니고 해고당했는데 해고예고수당 받을 수 있나요?",
+      "anchors": ["sys:notice"],
+      "facts": [["sys:notice", "EXCEPTION", "exc:notice-3m"], ["sys:notice", "REQUIRES", "cond:notice-30d"]],
+      "sectors": ["first-year"],
+      "why_any": ["3개월 미만"]
+    },
+    {
+      "q": "퇴직하고 14일 지났는데 월급을 안 줍니다",
+      "anchors": ["cond:pay-clear-14d"],
+      "facts": [["sys:notice", "REQUIRES", "cond:pay-clear-14d"]],
+      "sectors": ["first-year", "law"],
+      "why_any": ["14일"]
+    },
+    {
+      "q": "새일여성인턴 시작하면 실업급여는 어떻게 되나요?",
+      "anchors": ["sys:saeil", "sys:ui"],
+      "facts": [["sys:ui", "EXCLUDES", "sys:saeil", "no"], ["sys:saeil", "CONNECTS_TO", "sys:early"]],
+      "sectors": ["transit"],
+      "why_any": ["조기재취업수당"]
+    },
+    {
+      "q": "35세인데 미래내일 일경험 지원할 수 있나요?",
+      "anchors": ["sys:exp"],
+      "facts": [["sys:exp", "EXCLUDES", "sys:mid", "na"], ["sys:exp", "REQUIRES", "cond:exp-age"]],
+      "sectors": ["transit"],
+      "why_any": ["35~49세"]
+    },
+    {
+      "q": "50세인데 중장년 경력지원제 준비는 어떻게 하나요?",
+      "anchors": ["sys:mid"],
+      "facts": [["sys:mid", "REQUIRES", "cond:mid-who"], ["sys:mid", "CONNECTS_TO", "sys:card"]],
+      "sectors": ["transit", "kdt-calc"],
+      "why_any": ["경력지원제"]
+    },
+    {
+      "q": "국민취업지원제도 2유형 소득 기준이 어떻게 되나요?",
+      "anchors": ["sys:kuk2"],
+      "facts": [["sys:kuk2", "REQUIRES", "cond:kuk2-income"], ["sys:kuk2", "EXCEPTION", "exc:kuk2-youth"]],
+      "sectors": ["manual", "hud"],
+      "why_any": ["중위"]
+    },
+    {
+      "q": "부정수급 걸렸는데 자진신고하면 봐주나요?",
+      "anchors": ["exc:kc-voluntary", "cond:kc-clawback"],
+      "facts": [["exc:kc-voluntary", "EXCEPTION", "cond:kc-clawback"]],
+      "sectors": ["manual"],
+      "why_any": ["추가징수"]
+    },
+    {
+      "q": "구직촉진수당 받으면서 알바해서 소득이 생기면 어떻게 되나요?",
+      "anchors": ["sys:kuk1", "cond:kc-income-cap"],
+      "facts": [["sys:kuk1", "REQUIRES", "cond:kc-income-cap"], ["exc:kc-stop3", "EXCEPTION", "cond:kc-income-cap"]],
+      "sectors": ["hud", "manual"],
+      "why_any": ["기준금액"]
+    },
+    {
+      "q": "실업급여 180일 요건이 뭐예요?",
+      "anchors": ["sys:ui", "cond:ui-180"],
+      "facts": [["sys:ui", "REQUIRES", "cond:ui-180"]],
+      "sectors": ["pay-calc", "law"],
+      "why_any": ["180일"]
+    },
+    {
+      "q": "국취 취업성공수당은 6개월만 다녀도 나오나요?",
+      "anchors": ["cond:kc-success"],
+      "facts": [["sys:kuk1", "REQUIRES", "cond:kc-success"]],
+      "sectors": ["manual"],
+      "why_any": ["6개월"]
+    },
+    {
+      "q": "훈련장려금은 140시간 넘어야 나오나요?",
+      "anchors": ["cond:card-allowance"],
+      "facts": [["sys:card", "REQUIRES", "cond:card-allowance"]],
+      "sectors": ["kdt-calc"],
+      "why_any": ["140시간"]
+    },
+    {
+      "q": "지방에서 KDT 들으면 특별훈련수당 받을 수 있나요?",
+      "anchors": ["sys:kdt"],
+      "facts": [["sys:kdt", "REQUIRES", "cond:kdt-special"], ["sys:card", "CONNECTS_TO", "sys:kdt"]],
+      "sectors": ["kdt-calc"],
+      "why_any": ["350시간"]
+    },
+    {
+      "q": "국취 끝나고 3년 지나야 다시 신청할 수 있나요?",
+      "anchors": ["sys:kuk1", "cond:kc-rejoin-3y"],
+      "facts": [["sys:kuk1", "REQUIRES", "cond:kc-rejoin-3y"]],
+      "sectors": ["manual"],
+      "why_any": ["3년"]
+    },
+    {
+      "q": "실업급여 신청 기간이 12개월이라는데 맞나요?",
+      "anchors": ["sys:ui", "cond:ui-window"],
+      "facts": [["sys:ui", "REQUIRES", "cond:ui-window"]],
+      "sectors": ["pay-calc"],
+      "why_any": ["12개월"]
+    },
+    {
+      "q": "직장 내 성희롱 신고하면 불이익 있을까요?",
+      "anchors": ["situation:s-harass"],
+      "facts": [["situation:s-harass", "GOVERNED_BY", "law:gender-equality"]],
+      "sectors": ["law"],
+      "why_any": ["성희롱"]
+    },
+    {
+      "q": "면접에서 부모 직업이나 결혼 계획 물어봐도 되나요?",
+      "anchors": ["situation:s-family"],
+      "facts": [["situation:s-family", "GOVERNED_BY", "law:fair-hiring"]],
+      "sectors": ["law", "posting"],
+      "why_any": ["제4조의3"]
+    },
+    {
+      "q": "직업소개소 소개비는 얼마까지 받을 수 있나요?",
+      "anchors": ["situation:s-fee"],
+      "facts": [["situation:s-fee", "GOVERNED_BY", "law:job-security"]],
+      "sectors": ["law"],
+      "why_any": ["제19조"]
+    },
+    {
+      "q": "배우자 출산휴가는 며칠인가요?",
+      "anchors": ["sys:birth"],
+      "facts": [["sys:birth", "GOVERNED_BY", "law:gender-equality"]],
+      "sectors": ["first-year"],
+      "why_any": ["출산"]
+    },
+    {
+      "q": "청년도전이랑 일경험을 같이 할 수 있나요?",
+      "anchors": ["sys:youth", "sys:exp"],
+      "facts": [["sys:exp", "EXCLUDES", "sys:youth", "no"]],
+      "sectors": ["transit"],
+      "why_any": ["연계"]
+    },
+    {
+      "q": "국취 1유형 재산 4억 기준이 맞나요?",
+      "anchors": ["sys:kuk1", "cond:kuk1-asset"],
+      "facts": [["sys:kuk1", "REQUIRES", "cond:kuk1-asset"]],
+      "sectors": ["manual"],
+      "why_any": ["재산"]
+    },
+    {
+      "q": "최저임금 적용 안 받는 사람도 있나요?",
+      "anchors": ["sys:minwage"],
+      "facts": [["sys:minwage", "EXCLUDES", "exc:minwage-excluded"]],
+      "sectors": ["law"],
+      "why_any": ["적용"]
+    },
+    {
+      "q": "오늘 날씨 어때?",
+      "anchors": [],
+      "facts": [],
+      "not_anchors": ["sys:ui", "sys:kuk1"]
+    }
+  ]
+}

@@ -1713,3 +1713,15 @@
 - **실측**(`--dry` 302문 · 321질문 벡터 · `@cf/baai/bge-m3`): 1순위 **76.2 → 83.5%** · 3순위 **88.3 → 94.0%** (훈련 70.8 → 72.3 · 시험 82.9 → 97.3) · 예전 정의로도 **76.2 → 79.8%** · 이어지는 질문 원문 40 → **95%**. 근거 조각 31%·거절 100 그대로. 검색 회귀 37케이스 전부 통과.
 - **남은 것**: 아이폰 사파리 실기기에서 «이어지는 질문» 손맛(앞 턴 맥락이 붙은 검색이 체감상 맞는지) 확인 · 다음 주간 성적표에서 답(인용·수치) 포함 재측정.
 - **다음 시작 파일**: `assistant/search.js`(`followCtx`·`intentOf`·`roleFactor`) → `ops/eval/aup_eval.mjs`(`evidenceOf`·`plain_hit*`).
+
+## 2026-11-30 — 독자 트랙 2: 제도·법령 지식 그래프 (`assistant/scripts/build_graph.py` · `assistant/graph.js`)
+- **지시**(태화님): 「1,2 두 개 진행」 중 2번 — 글자·벡터 검색(`bge-m3`)과 **병렬로 도는 정적 두뇌**. 자료실 43개 지면의 「제도 ↔ 자격조건 ↔ 예외 ↔ 연관 섹터」 관계망을 그래프 데이터로 만들어, 복합 질문에서 놓치기 쉬운 예외 조항과 연계 제도를 함께 끌어오게 한다. AUP-3 조각·`assistant/router.js`(독자 트랙 1)·`assistant-proxy`는 건드리지 않고 **새 모듈 5개**로만 만든다.
+- **바뀐 파일**: `assistant/scripts/build_graph.py`(새 — 결정적 빌드·`--check`) · `assistant/data/graph.json`(새 — 노드 169 · 엣지 365 · 150KB) · `assistant/graph.js`(새 — 질문 → 1~2칸 조회·검색 결과 병합) · `assistant/scripts/graph_cases.cjs`(새 — 회귀 36케이스 러너) · `assistant/test/graph-cases.json`(새) · `ops/scripts/validate_repo.py`(`graph` 검사 한 절 — 저장본이 원천과 같은지 + 회귀 36건) · `ops/TODO.md` · 이 파일.
+- **핵심 판단**
+  - **관계의 출처를 지어내지 않는다.** 엣지는 ① `policy-match/data/policy.json` 의 21쌍 중복/병행 판정(`state` 를 `no·adjust·check·na` 그대로 옮김) ② `law/data/laws.json` 상담 상황 9개의 조문 ③ `first-year/data/first-year.json` 의 규칙·`refs` ④ `kdt-calc/data/rules-2026.json` 의 자부담·장려금·특별훈련수당 ⑤ `manual/index.html` 의 구취법 실무 25단계 ⑥ `flow/data/graph.json` 의 섹터 짝 120쌍(JC_LINKS 근거만) ⑦ `assistant/data/index.json` 섹터 43개 ⑧ `cert/data/certifications.json` 직업상담사 2·1급 — 여덟 원천에서만 나온다. 각 엣지는 `src`(파일#위치)를 달고, 빌드가 **파일 존재·양끝 노드·법령 조문 실재**를 검사한다.
+  - **제한을 세 갈래로 갈랐다.** 「채워야 하는 요건」은 `REQUIRES`, 「이 제도에서 빠지는 집단·조건」은 `EXCLUDES`, 「제한이 풀리는 자리」는 `EXCEPTION` — 섞으면 «생계급여 수급자는 카드 발급 불가» 같은 제한이 «예외»로 읽혀 답이 뒤집힌다. 확인한 예: 국민내일배움카드 운영규정 제4조제2항은 생계급여 수급자를 지원제외로 두되 **조건부수급자·조건부과 유예자는 빼 둔다** — 이 예외를 노드로 세워 두었다.
+  - **결정적 빌드.** 시각·난수·네트워크를 쓰지 않고, 원천을 고치고 `--write` 를 잊으면 `--check` 가 실패한다(CI `static-checks` 의 `graph` 검사가 같은 것을 본다). 저장본은 한 줄에 노드·엣지 하나라 diff 가 읽힌다.
+  - **조회는 «두 앵커를 함께 잇는 관계»를 먼저.** 질문에서 제도·요건·예외 이름을 잡아(긴 별칭 우선, 흔한 말 STOP, 섹터는 약하게) 1칸을 펼치고, 제약·예외·연계만 2칸 더 간다. 노드 169개 전체를 매번 훑지 않아 200회 조회 53ms.
+- **실측**: 회귀 36케이스 전부 통과(`node assistant/scripts/graph_cases.cjs`) — 실업급여+알바, 자발적 퇴사+국취, 카드+구직촉진수당, 수습 감액, 35세 일경험, 부정수급 자진신고, 새일인턴, 면접 가족 질문, 소개비 등. `python3 ops/scripts/validate_repo.py` 전 항목 통과(그래프 검사 포함). 지면 43개 중 43개가 제도·법령·이론·절차 노드와 이어짐.
+- **남은 것**: `assets/assistant.js` 가 이 모듈을 실제로 부르는 배선은 독자 트랙 1(`assistant/router.js`)이 들어온 뒤에 한다 — 지금은 `window.JCGraph`/`module.exports` 로 바로 쓸 수 있는 상태다. `policy-match` 제도 8개 밖(고용촉진장려금·K-Move·청년일자리도약장려금 등)은 원천 데이터가 생기면 같은 방식으로 덧붙인다.
+- **다음 시작 파일**: `assistant/scripts/build_graph.py`(CURATED 표) → `assistant/graph.js`(`query`·`merge`).
