@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """AUP-7 뜻 벡터 — assistant/data/semantic-vectors.json
 
-섹터 소개문(과 섹터별 문서 최대 300개)과 근거 조각 81개를 **사이트가 질문 벡터를 받아 오는 것과 같은 모델**로
+섹터 소개문(과 섹터별 문서 최대 300개)을 **사이트가 질문 벡터를 받아 오는 것과 같은 모델**로
 미리 임베딩해 두는 정적 파일이다. 브라우저는 이 파일만 받아 «질문 벡터»가 왔을 때 뜻이 가까운 섹터를 조금 민다
 (assistant/search.js 의 semBoost). 질문 벡터를 만드는 경로가 없으면 이 파일은 아무 일도 하지 않고,
 검색은 지금과 100% 똑같이 돈다.
@@ -227,10 +227,15 @@ def build(api, cache):
             v = v + c
         vectors[sid] = quant(v)
 
-    cv = embed([("p", t) for _, t in chunk_texts(chunks)], api, cache, label="근거 조각")
+    # AUP-3(2026-11-30) — 근거 조각 벡터는 «기본으로 만들지 않는다».
+    #   조각 층의 뜻 점수는 AUP-7 실측에서 이득이 없었고(붙는 문항 31% → 31%), 조각마다 1.4KB 를 실으면
+    #   조각을 242개로 늘리는 순간 이 파일이 상한(200KB)을 넘는다. 섹터 벡터만 남기면 파일이 172 → 59KB 로 줄어
+    #   같은 휴대폰 예산에서 근거 조각을 더 넣을 수 있다. 다시 켜야 하면 --with-chunks 로 만든다.
     chunk_vectors = {}
-    for j, (num, _) in enumerate(chunk_texts(chunks)):
-        chunk_vectors[num] = quant(cv[j])
+    if "--with-chunks" in sys.argv:
+        cv = embed([("p", t) for _, t in chunk_texts(chunks)], api, cache, label="근거 조각")
+        for j, (num, _) in enumerate(chunk_texts(chunks)):
+            chunk_vectors[num] = quant(cv[j])
 
     return {
         "v": "witw-semantic-vectors/1.0.0",
@@ -240,12 +245,14 @@ def build(api, cache):
         "scale": SCALE,
         "provider": "/api/embed",
         "provider_model": MODEL,
-        "note": "AUP-7 뜻 벡터 — 섹터·근거 조각을 BAAI bge-m3(MIT, Cloudflare Workers AI @cf/baai/bge-m3)로 "
+        "note": "AUP-7 뜻 벡터 — 섹터를 BAAI bge-m3(MIT, Cloudflare Workers AI @cf/baai/bge-m3)로 "
                 "미리 임베딩한 정적 파일(int8·길이 1·base64). "
                 "브라우저는 질문 벡터가 있을 때만 뜻이 가까운 섹터를 조금 민다(assistant/search.js). "
                 "질문 벡터를 만드는 경로가 없으면 아무 일도 하지 않는다. "
                 "ops/scripts/build_semantic_vectors.py 가 라이브 /api/embed 에 물어서 만든다(손으로 고치지 않는다). "
                 "provider 는 질의 임베딩 주소, provider_model 은 이 파일의 model 과 같아야 한다 — 다르면 화면이 받지 않는다.",
+        "chunks_note": "AUP-3(2026-11-30) — 근거 조각 벡터는 싣지 않는다. AUP-7 실측에서 조각 뜻 점수의 이득이 없었고, "
+                       "조각 수를 242개로 늘리면 이 파일이 휴대폰 상한(200KB)을 넘어서다. 필요하면 --with-chunks 로 만든다.",
         "sectors": vectors,
         "chunks": chunk_vectors,
     }
@@ -288,7 +295,9 @@ def check():
     chunks = load(CHUNKS)["chunks"]
     cw = {str(c["i"]) for c in chunks}
     cg = set((d.get("chunks") or {}).keys())
-    if cw - cg:
+    # 조각 벡터는 선택이다(AUP-3, 2026-11-30) — 싣지 않으면 조각 층의 뜻 점수만 꺼지고 검색은 그대로 돈다.
+    #   싣는다면 지금 조각 번호와 정확히 맞아야 한다(어긋난 벡터는 엉뚱한 조각을 민다).
+    if cg and (cw - cg):
         bad.append("벡터가 없는 조각: " + ", ".join(sorted(cw - cg)[:6]))
     if cg - cw:
         bad.append("없는 조각 번호의 벡터: " + ", ".join(sorted(cg - cw)[:6]))
@@ -333,8 +342,8 @@ def main():
                 print("✗ " + b)
             return 1
         d = load(OUT)
-        print("semantic-vectors.json 최신 — 섹터 %d · 조각 %d · %.1fKB (%s, %s, 질의 경로 %s)" % (
-            len(d["sectors"]), len(d["chunks"]), os.path.getsize(OUT) / 1024, d["model"], d["license"],
+        print("semantic-vectors.json 최신 — 섹터 %d · 조각 벡터 %d · %.1fKB (%s, %s, 질의 경로 %s)" % (
+            len(d["sectors"]), len(d.get("chunks") or {}), os.path.getsize(OUT) / 1024, d["model"], d["license"],
             d.get("provider") or "꺼짐"))
         return 0
 
