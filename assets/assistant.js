@@ -90,8 +90,9 @@
     loadGate('rewrite.js', 'JCAssistRewrite');
     loadChunks();
   }
-  /* AUP-3 근거 조각(assistant/chunks.js + assistant/data/chunks.json, 약 44KB) — 대화 탭이 열릴 때 한 번 받는다.
+  /* AUP-3 근거 조각(assistant/chunks.js + assistant/data/chunks.json, 약 114KB·242개) — 대화 탭이 열릴 때 한 번 받는다.
      못 받으면 예전처럼 검색 결과만 근거로 보낸다. */
+
   var chunksLoading = false;
   function loadChunks() {
     if (chunksLoading || (window.JCAssistChunks && window.JCAssistChunks.ready())) return;
@@ -103,7 +104,7 @@
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) { if (j && window.JCAssistChunks) window.JCAssistChunks.use(j); })
         .catch(function () { chunksLoading = false; });
-      /* AUP-7 뜻 벡터(63KB) — 조각과 같은 때 받아 둔다. 못 받아도 검색은 그대로 돈다. */
+      /* AUP-7 뜻 벡터(섹터 43장 · 약 59KB) — 조각과 같은 때 받아 둔다. 못 받아도 검색은 그대로 돈다. */
       if (window.JCAssistSearch && window.JCAssistSearch.loadVectors) {
         try { window.JCAssistSearch.loadVectors(); } catch (e) {}
       }

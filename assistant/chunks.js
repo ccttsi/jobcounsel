@@ -1,6 +1,6 @@
 /* 자료실 비서 — 근거 조각 찾기 (assistant/chunks.js · AUP-3)
 
-   비서에게 «섹터 소개문» 대신 «실제 내용 조각»(법정 수치·법령 쉬운 풀이·조문)을 근거로 건넨다.
+   비서에게 «섹터 소개문» 대신 «실제 내용 조각»(법정 수치·법령 쉬운 풀이·조문·제도·개념)을 근거로 건넨다.
    조각은 assistant/data/chunks.json(ops/scripts/build_chunks.py 가 만든다).
 
    한 파일을 두 곳이 함께 쓴다 — 브라우저(assets/assistant.js → window.JCAssistChunks)와
@@ -11,17 +11,25 @@
      · 조각의 찾기 낱말(k)이 질문에 그대로 들어 있으면 더 얹는다(«실급»·«최저시급»처럼 짧은 구어).
      · 문턱 아래는 버린다 — 관계없는 조각을 끼워 넣으면 비서가 엉뚱한 숫자를 말한다.
 
+   2026-11-30 AUP-3 보강 — 31% 이던 «조각이 붙는 문항»을 45%로 올린 세 가지
+     ① 덮는 범위: 조각을 law·pay-calc 둘에서 9개 섹터로 넓혔다(242개 — 법령 조문·제도·위기 등급·훈련비·공고·면접).
+     ② 검색과 같은 자리: 검색이 찾은 섹터의 조각만 앞에 붙이고, 섹터 밖 조각은 더 높은 문턱(OFF_MIN)을 넘어야 한다.
+        검색과 근거가 다른 곳을 가리키면 답이 엉뚱한 숫자를 말하게 된다(엉뚱한 조각 33% → 14%).
+     ③ 조문마다 현장의 말: 내담자는 «제36조»가 아니라 «월급이 안 들어와요»라고 말한다 — 조문별 찾기 낱말을 붙였다.
+
    뜻으로 한 겹 더(AUP-7)
-     · assistant/data/semantic-vectors.json 의 조각 벡터(int8·길이 1)를 useVectors() 로 받고,
+     · semantic-vectors.json 의 조각 벡터(int8·길이 1)를 useVectors() 로 받고,
        질문 벡터가 있을 때만(setQueryVector) 코사인을 «더한다». 둘 다 없으면 위의 글자 규칙만 돈다(지금과 같다).
      · 더한 점수도 같은 문턱(MIN)을 넘어야 하므로, 글자가 하나도 안 닿는 조각은 뜻이 아주 가까울 때만 들어온다.
+     · 2026-11-30 부터 그 파일에는 섹터 벡터만 싣는다 — 조각 벡터는 AUP-7 실측에서 이득이 없었고(붙는 문항 31% → 31%),
+       조각을 242개로 늘리면 휴대폰 상한(200KB)을 넘었다(`python3 ops/scripts/build_semantic_vectors.py --with-chunks` 로 다시 켤 수 있다).
 
    evidence(q, hits) — 조각 상위 몇 개를 앞에, 기존 검색 결과를 뒤에 붙여 5개로 맞춘다.
    같은 주소·같은 조각은 한 번만. 결과 모양은 assets/assistant.js 의 evidence() 와 같다({title, sector, url, snippet}). */
 (function (root) {
   'use strict';
 
-  var VERSION = 'witw-chunks-find/1.1.0';
+  var VERSION = 'witw-chunks-find/1.2.0';
   var data = null, grams = null, df = null, N = 0;
 
   /* AUP-7 — 조각 벡터와 질문 벡터. 없으면 null 로 두고 글자 규칙만 쓴다. */
@@ -116,6 +124,10 @@
 
   /* 상위 조각 — 문턱(MIN)을 넘는 것만, 같은 원천 묶음은 하나만 */
   var MIN = 4;
+  /* 검색이 찾은 섹터 «밖»의 조각은 더 세게 요구한다(OFF_MIN) — 글자가 아주 많이 겹칠 때만 붙는다.
+     2026-11-30 실측(248문): 문턱 하나로 두면 49.6%·엉뚱한 조각 28%, 섹터를 맞추는 조각만 두면 37.9%·14%,
+     이 «섹터 밖은 6점» 규칙이 39.9%·15% 였다 — 근거가 검색과 다른 곳을 가리키는 일을 거의 없앤다. */
+  var OFF_MIN = 6;
   function find(q, k) {
     if (!data) return [];
     var list = [];
@@ -131,11 +143,25 @@
     return out;
   }
 
-  /* 비서에게 건넬 근거 5개 — 조각(최대 2) + 검색 결과 */
+  /* 비서에게 건넬 근거 5개 — 조각(최대 2) + 검색 결과
+     검색이 찾은 섹터의 조각만 앞에 붙인다 — 검색과 근거가 서로 다른 곳을 가리키면 비서가 엉뚱한 숫자를
+     말하게 된다(2026-11-30: 다른 섹터 질문에 법정 수치 조각이 붙던 것을 막는다). */
+  function secOf(u) {
+    var m = /^\.?\/([a-z0-9-]+)\//.exec(String(u || ''));
+    return m ? m[1] : '';
+  }
   function evidence(q, hits, total) {
     total = total || 5;
-    var out = [], urls = {};
-    find(q, 2).forEach(function (c) { out.push({ title: c.title, sector: c.sector, url: c.url, snippet: c.snippet, kind: 'chunk' }); });
+    var out = [], urls = {}, allow = {}, nallow = 0;
+    (hits || []).forEach(function (h) {
+      var s = secOf(h.url) || h.sector;
+      if (s && !allow[s]) { allow[s] = 1; nallow++; }
+    });
+    find(q, 6).forEach(function (c) {
+      if (out.length >= 2) return;
+      if (nallow && !allow[c.sector] && c.score < OFF_MIN) return;
+      out.push({ title: c.title, sector: c.sector, url: c.url, snippet: c.snippet, kind: 'chunk' });
+    });
     (hits || []).forEach(function (h) {
       if (out.length >= total) return;
       var dup = out.some(function (o) { return o.kind === 'chunk' && o.url === h.url && o.title === h.title; });

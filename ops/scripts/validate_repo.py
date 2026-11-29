@@ -2107,11 +2107,14 @@ def run_eval_items_checks():
     note(f"AUP-2 성적표 문항 — {n}문 (원천 동기·번호/질문 중복·섹터·수치 경로·개인정보 모양)")
 
     # AUP-3 근거 조각 — 원천 동기 · 길이(서버 근거 상한 400자) · 자료실 안 주소 · 섹터 장부
+    #   · 같은 원천(src)이 두 번 나오면 chunks.js 의 find() 가 뒤의 것을 «중복»으로 버려 조각이 조용히 사라진다.
+    #   · 찾기 낱말(k)이 2자 미만이면 아무 질문에나 걸려 엉뚱한 조각이 붙는다(2026-11-30).
     result = subprocess.run([sys.executable, os.path.join(ROOT, "ops", "scripts", "build_chunks.py"), "--check"],
                             capture_output=True, text=True)
     if result.returncode != 0:
         fail("eval", result.stdout.strip() or result.stderr.strip()[:200])
     chunks = (load_json(os.path.join(ROOT, "assistant", "data", "chunks.json"))[0] or {}).get("chunks", [])
+    seen_src = {}
     for c in chunks:
         if len(c.get("x", "")) > 400:
             fail("eval", f"근거 조각 {c.get('i')} 이 400자를 넘는다(서버가 잘라 숫자가 빠질 수 있다)")
@@ -2119,7 +2122,18 @@ def run_eval_items_checks():
             fail("eval", f"근거 조각 {c.get('i')} 주소가 자료실 안 주소가 아니다 «{c.get('u')}»")
         if c.get("s") not in sector_ids:
             fail("eval", f"근거 조각 {c.get('i')} 섹터 «{c.get('s')}» 가 장부에 없다")
-    note(f"AUP-3 근거 조각 — {len(chunks)}개 (원천 동기·400자·주소·섹터)")
+        src = str(c.get("src") or "")
+        if not src:
+            fail("eval", f"근거 조각 {c.get('i')} 에 원천(src)이 없다")
+        elif src in seen_src:
+            fail("eval", f"근거 조각 {c.get('i')} 와 {seen_src[src]} 의 원천이 같다 «{src}» — 뒤 조각이 검색에서 숨어 버린다")
+        else:
+            seen_src[src] = c.get("i")
+        for word in c.get("k") or []:
+            if len(str(word)) < 2 and str(word) not in ("떼",):     # «얼마 떼요?»의 «떼» 만 1자 허용
+                fail("eval", f"근거 조각 {c.get('i')} 의 찾기 낱말 «{word}» 이 너무 짧다(2자 이상)")
+    sectors_covered = len({c.get("s") for c in chunks})
+    note(f"AUP-3 근거 조각 — {len(chunks)}개 · 섹터 {sectors_covered}곳 (원천 동기·400자·주소·섹터·원천 중복·찾기 낱말)")
 
     # AUP-7 뜻 벡터 — 섹터·조각을 공개 임베딩 모델로 미리 임베딩한 정적 파일.
     #   모델이 없어도 볼 수 있는 것만 본다: 지금 색인·조각과 번호가 맞는가, 차원·라이선스·크기,
