@@ -1,0 +1,33 @@
+{
+ "schema": "witw-ftn4-infer/1.0.0",
+ "at": "2026-11-30T07:32:02",
+ "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+ "adapter": "witw-ftn4-eval",
+ "inputs": {
+  "file": "ftn4_inputs.jsonl",
+  "sha256_16": "d73ccab85217da40",
+  "rows": 248
+ },
+ "answers": 248,
+ "empty": 0,
+ "truncated": 2,
+ "tokens": {
+  "sum": 42414,
+  "median": 164,
+  "max": 900
+ },
+ "gen": {
+  "max_new_tokens": 900,
+  "do_sample": false,
+  "repetition_penalty": 1.12
+ },
+ "finish_reason": "완주",
+ "minutes": 111.3,
+ "env": {
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "peft": "0.21.2",
+  "gpu": "Tesla T4"
+ },
+ "missing": []
+}

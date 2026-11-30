@@ -26,10 +26,11 @@
   gaup     — G-AUP 판정기(관문) — 자기시험·성적표 러너와의 칸 계약
   graph    — 제도·법령 지식 그래프 — 저장본=원천(--check)·복합 질문 회귀 케이스
   preload  — 섹터 연관 지도(data/sector-affinity.json) — 저장본=원천·점수/이동 기록/선로딩 가드레일 시험·core.js 배선
+  ftn4     — FTN-4 맞대기 — Kaggle 노트북=생성기 · 비교기 자기시험 · 결과 보고서가 성적표 러너의 칸을 지녔는지
   role     — PR 제목/라벨 기반 역할 분리 가드레일 ([data-only] PR이 화면 코드를 건드리면 실패)
   expose   — 내부 운영·설계 문서가 배포본에서 열리지 않는지(functions/_middleware.js·_routes.json). js와 함께 돈다
 
-  text·count·dates·legal·answercheck·qtype·router·graph·preload 는 --only 에 넣지 않아도 json과 함께 돈다(CI 워크플로를 고치지 않아도 되게).
+  text·count·dates·legal·answercheck·qtype·router·graph·preload·ftn4 는 --only 에 넣지 않아도 json과 함께 돈다(CI 워크플로를 고치지 않아도 되게).
   shell·motion·anchor·expose는 js와 함께 돈다(같은 이유). 예외는 ops/css-allow.tsv에 한 줄씩 남긴다.
 
 종료 코드 0 = 통과, 1 = 실패. 실패 항목은 전부 모아서 한 번에 보여 준다(첫 오류에서 멈추지 않는다).
@@ -1468,7 +1469,10 @@ TEXT_QUOTED_PREFIXES = (
 )
 # 값 자체가 인용문인 칸 — 어느 파일에 있든 표기를 고치지 않는다.
 TEXT_QUOTED_KEYS = {"text", "title_original", "source_name", "quote", "excerpt",
-                    "raw", "kw_source", "trainGoal", "name_original"}
+                    "raw", "kw_source", "trainGoal", "name_original",
+                    # 모델이 쓴 답의 기록(성적표·FTN-4 보고서) — 화면 문구가 아니라 «원문 그대로» 남기는 값이다.
+                    # 고치면 무엇을 채점했는지가 달라지므로 린터가 손대지 않는다.
+                    "answer_head"}
 
 TEXT_RULES = (
     # (규칙 이름, 찾을 모양, 고칠 말, 왜 그런가)
@@ -3237,6 +3241,55 @@ def run_exposure_checks():
     note(f"내부 문서 차단 — 막는 자리 {counts}곳(폴더 {len(dirs)}·확장자 {len(exts)}) · 공개 {len(public_paths)}곳을 대조했다")
 
 
+# ---------------------------------------------------------------- FTN-4 맞대기 (AUP 비서 vs FTN 모델)
+#   FTN-4 의 숫자는 «같은 러너(aup_eval.mjs)» 가 내야 비교가 성립한다. 그리고 노트북은 생성기가 만든
+#   그대로여야 Kaggle 에 올린 판과 저장소가 같다(손으로 고친 노트북이 섞이면 무엇을 돌렸는지 잃는다).
+FTN4_NOTEBOOK = "ops/ftn/eval/build_ftn4_notebook.py"
+FTN4_COMPARE = "ops/ftn/eval/compare_ftn4.py"
+FTN4_REPORT = "ops/ftn/eval/ftn4_report.json"
+FTN4_DOC = "ops/ftn/FTN4_COMPARISON.md"
+
+
+def run_ftn4_checks():
+    nb = os.path.join(ROOT, FTN4_NOTEBOOK)
+    cmp_ = os.path.join(ROOT, FTN4_COMPARE)
+    for path in (nb, cmp_):
+        if not os.path.exists(path):
+            fail("ftn4", f"{os.path.relpath(path, ROOT)} 이 없다 — FTN-4 맞대기 한 벌이 빠졌다")
+            return
+    result = subprocess.run([sys.executable, nb, "--check"], capture_output=True, text=True)
+    if result.returncode != 0:
+        fail("ftn4", (result.stdout.strip().splitlines() or ["(노트북 대조 실패)"])[-1][:220])
+    result = subprocess.run([sys.executable, cmp_, "--self-test"], capture_output=True, text=True)
+    if result.returncode != 0:
+        fail("ftn4", (result.stdout.strip().splitlines() or ["(비교기 자기시험 실패)"])[-1][:220])
+    # 결과 보고서가 아직 없으면(측정 전) 여기까지 — 있는데 모양이 어긋나면 막는다
+    if not os.path.exists(os.path.join(ROOT, FTN4_REPORT)):
+        note("ftn4: 결과 보고서가 아직 없다(측정 전) — 노트북·비교기만 확인했다")
+        return
+    try:
+        rep = json.load(open(os.path.join(ROOT, FTN4_REPORT), encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        fail("ftn4", f"{FTN4_REPORT} 를 읽지 못했다 — {exc}")
+        return
+    if rep.get("schema") != "witw-aup-eval-report/1.0.0":
+        fail("ftn4", f"{FTN4_REPORT} schema 가 성적표 보고서가 아니다 — {rep.get('schema')}")
+    if not (rep.get("answers_source") or {}).get("rows"):
+        fail("ftn4", f"{FTN4_REPORT} 에 answers_source 가 없다 — --answers 로 잰 보고서가 아니다")
+    s = rep.get("summary") or {}
+    for key in ("answered", "cite_rate", "numbers_rate", "links_ok_rate", "refuse_rate", "false_refuse"):
+        if key not in s:
+            fail("ftn4", f"{FTN4_REPORT} summary 에 «{key}» 가 없다 — 러너와의 칸 계약이 깨졌다")
+            break
+    if not os.path.exists(os.path.join(ROOT, FTN4_DOC)):
+        fail("ftn4", f"{FTN4_DOC} 이 없다 — 결과를 사람이 읽을 문서로 남긴다")
+        return
+    doc = open(os.path.join(ROOT, FTN4_DOC), encoding="utf-8").read()
+    if "G-FTN" not in doc:
+        fail("ftn4", f"{FTN4_DOC} 에 G-FTN 판정이 없다")
+    note("ftn4: 노트북=생성기 · 비교기 자기시험 · 결과 보고서 모양 통과")
+
+
 # ---------------------------------------------------------------- 실행
 def main():
     parser = argparse.ArgumentParser(description="자료실 통합 검증(CI 게이트)")
@@ -3279,6 +3332,8 @@ def main():
         run_gaup_checks()          # G-AUP 판정기 — 자기시험·성적표 러너와의 칸 계약
     if "json" in selected or "ftn" in selected:
         run_ftn_checks()           # FTN-1 문답집 후보 — 원천 동기·시험 문항 겹침 0·개인정보 0
+    if "json" in selected or "ftn4" in selected:
+        run_ftn4_checks()          # FTN-4 맞대기 — 노트북=생성기·비교기 자기시험·결과 보고서 모양
     if "json" in selected or "graph" in selected:
         run_graph_checks()         # 제도·법령 지식 그래프 — 원천 동기·회귀 케이스
     if "json" in selected or "preload" in selected:
