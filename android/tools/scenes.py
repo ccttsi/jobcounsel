@@ -127,7 +127,12 @@ def orbit(pa, ra, sa):
     return wrap(g, t, "이머징 = 궤도 관측: 행성 셋이 서로 다른 주기(8·14·22초)로 타원 궤도를 돌고(가운데 별은 숨 쉼, 한 행성엔 위성), 별이 반짝이고 유성이 지나간다.")
 
 # 흔들기 장면 공통: 끝나기 0.6초 전부터 장면 전체가 부드럽게 옅어진다(뚝 끊기지 않게). 위젯은 2.6초 뒤에 치운다.
-FADE = lambda: tgt("root", once("alpha", 1, 0, 600, "accelerate_decelerate", 1800))
+# 위젯은 효과를 «돌아가는 표시 막대»(ProgressBar)에 담는다 — 장면이 끝나면 그 부품이 처음부터 다시 틀 수 있다.
+# 그래서 장면 끝 뒤에 «아무것도 안 보이는 쉼»을 숨김 시각보다 넉넉히 길게 붙여, 다시 시작된 장면이 잘리는 일(뚝 끊김)을 막는다.
+HOLD_MS = 6000
+FADE = lambda: tgt("root", "<set>" + once("alpha", 1, 0, 600, "accelerate_decelerate", 1800)
+                   + once("alpha", 0, 0, HOLD_MS, "linear", 2400) + "</set>")
+HOLD = lambda: tgt("root", once("alpha", 1, 1, HOLD_MS, "linear"))
 
 # ── 흔들기: 브리핑 = 물이 좌우로 철썩 출렁였다 잦아들고, 물고기 떼가 흩어지고, 공기방울이 솟는다 ──
 def scatter(fa, ba):
@@ -234,7 +239,8 @@ def turn_water(pa, dir):
         t += tgt(f"b{k}s", once("scaleX", 0.3, 1.25, life, "decelerate_quad", pass_t), once("scaleY", 0.3, 1.25, life, "decelerate_quad", pass_t))
         t += tgt(f"b{k}p", "<set>" + once("fillAlpha", 0, 1, 120, "linear", pass_t) + once("fillAlpha", 1, 0, life - 120, "linear_out_slow_in", pass_t + 120) + "</set>")
     side = "오른쪽→왼쪽(다음 카드)" if dir < 0 else "왼쪽→오른쪽(이전 카드)"
-    return wrap(g, t, f"카드 넘김(브리핑·어항): 물결 마루가 {side}으로 쓸고 지나가고, 지나간 자리에서 공기방울이 구르며 떠올랐다 사라진다. 나타날 때·사라질 때 옅어지며.")
+    t += HOLD()
+    return wrap(g, t, f"카드 넘김(브리핑·어항): 물결 마루가 {side}으로 쓸고 지나가고, 지나간 자리에서 공기방울이 구르며 떠올랐다 사라진다. 나타날 때·사라질 때 옅어지며. 끝난 뒤엔 보이지 않는 쉼이 이어진다(다시 재생 방지).", "root")
 
 # ── 카드 넘김: 이머징 = 궤도 위로 빛의 꼬리가 휙 감겨 돌고, 불꽃 알갱이가 궤도를 따라 회전한다(빙글 도는 결) ──
 #    dir = -1: 다음 카드(시계 반대 방향), +1: 이전 카드(시계 방향).
@@ -262,7 +268,8 @@ def turn_orbit(pa, dir):
         t += tgt(f"s{k}", once("rotation", a0, a0 + sweep, ms - 100, "decelerate_quad", off))
         t += tgt(f"s{k}p", "<set>" + once("fillAlpha", 0, 1, 120, "linear", off) + once("fillAlpha", 1, 0, ms - 220, "linear_out_slow_in", off + 120) + "</set>")
     way = "시계 반대 방향(다음 카드)" if dir < 0 else "시계 방향(이전 카드)"
-    return wrap(g, t, f"카드 넘김(이머징·우주): 궤도 위로 빛의 꼬리가 {way}으로 감겨 돌고, 불꽃 알갱이가 궤도를 따라 회전한다. 나타날 때·사라질 때 옅어지며.")
+    t += HOLD()
+    return wrap(g, t, f"카드 넘김(이머징·우주): 궤도 위로 빛의 꼬리가 {way}으로 감겨 돌고, 불꽃 알갱이가 궤도를 따라 회전한다. 나타날 때·사라질 때 옅어지며. 끝난 뒤엔 보이지 않는 쉼이 이어진다(다시 재생 방지).", "root")
 
 def write_all():
     # 밤은 밝은 카드 색이라 조금 진하게, 낮은 짙은 카드 색이라 더 옅게. 둘 다 글자 뒤에서 비치는 정도.

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 카드 넘김(브리핑·어항): 물결 마루가 왼쪽→오른쪽(이전 카드)으로 쓸고 지나가고, 지나간 자리에서 공기방울이 구르며 떠올랐다 사라진다. 나타날 때·사라질 때 옅어지며.
+<!-- 카드 넘김(브리핑·어항): 물결 마루가 왼쪽→오른쪽(이전 카드)으로 쓸고 지나가고, 지나간 자리에서 공기방울이 구르며 떠올랐다 사라진다. 나타날 때·사라질 때 옅어지며. 끝난 뒤엔 보이지 않는 쉼이 이어진다(다시 재생 방지).
      흰색으로 그리고 카드 색으로 물들인다. 글자보다 «뒤»에 있도록 모양은 또렷하게 두되 많이 투명하게 했다.
      움직임은 이동·회전·확대·투명도만(렌더 스레드에서 돈다, 경로 따라가기 금지). 생성기: android/tools/scenes.py -->
 <animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt">
     <aapt:attr name="android:drawable">
-        <vector android:width="360dp" android:height="200dp" android:viewportWidth="360" android:viewportHeight="200">
+        <vector android:name="root" android:width="360dp" android:height="200dp" android:viewportWidth="360" android:viewportHeight="200">
             <group android:name="c0" android:translateX="-40">
                 <path android:name="c0p" android:fillColor="#46FFFFFF" android:fillAlpha="0" android:pathData="M0,-30 C26,40 26,160 0,230 C11,160 11,40 0,-30 Z" />
             </group>
@@ -135,4 +135,5 @@
     <target android:name="b13"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="translateX" android:valueFrom="20" android:valueTo="48" android:valueType="floatType" android:duration="770" android:startOffset="100" android:interpolator="@android:interpolator/decelerate_quad" /><objectAnimator android:propertyName="translateY" android:valueFrom="53" android:valueTo="19" android:valueType="floatType" android:duration="770" android:startOffset="100" android:interpolator="@android:interpolator/decelerate_quad" /></set></aapt:attr></target>
     <target android:name="b13s"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="scaleX" android:valueFrom="0.3" android:valueTo="1.25" android:valueType="floatType" android:duration="770" android:startOffset="100" android:interpolator="@android:interpolator/decelerate_quad" /><objectAnimator android:propertyName="scaleY" android:valueFrom="0.3" android:valueTo="1.25" android:valueType="floatType" android:duration="770" android:startOffset="100" android:interpolator="@android:interpolator/decelerate_quad" /></set></aapt:attr></target>
     <target android:name="b13p"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:duration="120" android:startOffset="100" android:interpolator="@android:interpolator/linear" /><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="650" android:startOffset="220" android:interpolator="@android:interpolator/linear_out_slow_in" /></set></aapt:attr></target>
+    <target android:name="root"><aapt:attr name="android:animation"><objectAnimator android:propertyName="alpha" android:valueFrom="1" android:valueTo="1" android:valueType="floatType" android:duration="6000" android:interpolator="@android:interpolator/linear" /></aapt:attr></target>
 </animated-vector>
