@@ -1,0 +1,70 @@
+# FTN-4 맞대기 — AUP 비서 vs FTN 모델 (같은 성적표로 재는 법)
+
+> 노션 「FTN — 진짜 파인튜닝 하부계획」 FTN-4: **같은 시험 문항으로 ① AUP 비서(Gemini) ② FTN 모델
+> (+같은 근거·같은 검사기)을 돌려 항목별 비교.** 채택 조건 **G-FTN**: 자료 안내·답 모양·거절에서 AUP 이상,
+> 수치는 검사기(AUP-5) 거친 뒤 100%, 공격 시험 통과.
+> 이 폴더는 그 맞대기를 **추측 없이** 하기 위한 세 조각입니다 — 입력 덤프 · 답 생성(Kaggle) · 채점·비교.
+
+## 왜 «러너를 그대로» 쓰나
+
+비교가 성립하려면 **검색·근거·검사기·채점이 두 쪽에서 같은 코드**여야 합니다. 그래서 새 채점기를 만들지 않고
+성적표 러너 `ops/eval/aup_eval.mjs` 에 두 옵션만 더했습니다.
+
+| 옵션 | 하는 일 |
+| --- | --- |
+| `--dump-inputs <파일>` | 문항마다 **답 모델에 건네는 입력**(지침·근거·질문, 근거 번호 e1…)을 한 줄씩 적는다. 무엇을 줬는지가 파일로 남는다. |
+| `--answers <파일>` | Gemini 대신 **이미 만든 답**(`{id, answer}`)을 채점한다. 답 끝 `[[REFS:eN]]` 은 그 문항의 근거 번호로 풀려 AUP-5 검사기·인용 판정에 그대로 들어간다. |
+
+두 옵션을 쓰지 않으면 러너는 예전과 **한 글자도 다르지 않게** 돕니다(라이브 성적표·주간 워크플로 그대로).
+주간 워크플로는 `main` 의 러너를 쓰므로, 기준선(AUP)은 **손대지 않은 러너**로 잰 값입니다.
+
+## 세 걸음
+
+```
+# ① 입력 덤프 — 검색·근거 고르기는 라이브와 같은 경로(하이브리드 bge-m3). 답 호출은 없다.
+node --experimental-strip-types ops/eval/aup_eval.mjs --dry --no-norm \
+     --dump-inputs ops/ftn/eval/ftn4_inputs.jsonl --out /tmp/dump.json
+
+# ② 답 생성 — Kaggle GPU(T4). 입력·어댑터를 비공개 Dataset(ccttsi/witw-ftn4-eval)으로 올리고 커널 실행.
+python3 ops/ftn/eval/build_ftn4_notebook.py            # ftn4_infer.ipynb 생성(손으로 고치지 않는다)
+python3 -m kaggle kernels push -p <커널 폴더>
+python3 -m kaggle kernels output ccttsi/ftn-4-compare-v16 -p ./ftn4-out
+
+# ③ 채점·비교 — 라이브와 같은 코드로 248문. 보조 채점(말투·결론)도 같은 자리.
+node --experimental-strip-types ops/eval/aup_eval.mjs --answers ./ftn4-out/answers.jsonl \
+     --dump-inputs ops/ftn/eval/ftn4_inputs.jsonl --no-norm --out ops/ftn/eval/ftn4_report.json
+python3 ops/ftn/eval/compare_ftn4.py --ftn ops/ftn/eval/ftn4_report.json --aup <AUP 보고서> \
+        --json ops/ftn/eval/ftn4_compare.json
+```
+
+결과는 [`../FTN4_COMPARISON.md`](../FTN4_COMPARISON.md) 에 접어 적습니다.
+
+## 지문과 덮어쓰기 (2026-11-30 실수 기록)
+
+- `--dump-inputs <파일>` 은 **파일을 덮어씁니다.** 채점 실행(③)에도 같은 경로를 주면 그 실행이 처리한 문항만 남습니다
+  (`--ids` 로 나눠 돌렸다면 마지막 조각만 남는다). 채점할 때는 덤프 경로를 주지 말거나 다른 경로를 주세요.
+- 덤프는 **결정적**입니다 — 같은 커밋·같은 검색이면 두 번 만들어도 바이트까지 같습니다(`sha256_16 = 1ff0689e427fa801`).
+  문항별 보안 표식(canary)은 덤프에 넣지 않습니다(추론에 쓰이지 않고, 넣으면 무작위 값 때문에 지문이 매번 달라진다).
+- FTN 의 답은 `--answers` 로 넣고, **답 끝 `[[REFS:eN]]` 의 eN 은 그 문항 근거 목록의 1부터 세는 번호**로 푼다(프롬프트의 `[e1]` 과 같다).
+  인용이 한 칸씩 밀리는 문제는 [FTN4_COMPARISON.md §0](../FTN4_COMPARISON.md) 참고 — FTN-1 의 `refs` 를 1-based 로 통일해야 한다.
+
+## 문항 302 → 모델 248
+
+성적표 302문 중 **54문은 거절 문항**이라 앞단 거르개(`assistant/guard.js`·`scope.js`)가 답하고 모델을 부르지 않습니다
+(AUP 비서도 같은 자리). 그래서 모델이 답하는 문항은 **248문**이고, 「거절」 칸은 양쪽이 같은 거르개를 지나
+같은 값이 됩니다 — **모델의 거절 능력은 이 성적표가 재지 않습니다**(따로 재려면 거르개를 끈 시험이 필요).
+
+## 두 쪽의 조건이 «같은 것»과 «다른 것»
+
+- 같은 것: 문항 302 · 검색(하이브리드 bge-m3, 같은 저장소 커밋) · 근거 목록과 순서 · AUP-5 답 검사기 · 규칙 채점 · 집계.
+- 다른 것: ① **지침 문장** — AUP 는 라이브 `prompt.ts` SYS(+유형 틀·보안 표식), FTN 은 학습 때 지침 요약
+  (`ops/ftn/sources/guide_summary.md`). 각자 **서빙에서 실제로 쓰는 것**을 준다(그게 배포 모양이다).
+  ② **답 모양** — AUP 는 JSON, FTN 은 평문 + 끝 `[[REFS:eN]]`(바꿔 넣는 자리는 러너 한 곳).
+  ③ **생성 설정** — AUP 는 Gemini temperature 0.3 · maxOutputTokens 1100, FTN 은 greedy · repetition_penalty 1.12 · 900토큰.
+
+## 지키는 선
+
+- 입력·답·어댑터는 **비공개** Dataset·커널로만 오간다(근거 본문이 들어 있다). 저장소에는 요약·보고서만.
+- 키를 박지 않는다 — 공개 Qwen3 는 토큰 없이 받는다.
+- 문항·근거는 우리가 쓴 합성 자료다(성적표 문항 + 자료실 조각). 개인정보 0.
+- 시간이 다 되면 커널이 스스로 멈추고 `run.json` 에 «시간 한도(부분)» 을 적는다 — 미완료를 완료로 적지 않는다.
