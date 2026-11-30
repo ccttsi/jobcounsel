@@ -227,6 +227,18 @@ def collect_urls(config):
     exclude = scan.get("exclude_dirs", [])
     per_host = int(scan.get("per_host_limit", 30))
     max_urls = int(scan.get("max_urls", 600))
+    # 「일부러 넣지 않은 곳」 기록(예: meta.verification.excluded)은 살아 있는 링크가 아니므로
+    # 점검 대상에서 뺀다 — 키 경로가 이어서 같으면 그 아래는 통째로 건너뛴다.
+    skip_paths = tuple(tuple(part) for part in scan.get("skip_paths", []))
+
+    def skipped(path):
+        for skip in skip_paths:
+            if not skip:
+                continue
+            for start in range(len(path) - len(skip) + 1):
+                if path[start:start + len(skip)] == skip:
+                    return True
+        return False
 
     found = []   # (root_order, url, source)
     for order, root in enumerate(roots):
@@ -234,18 +246,21 @@ def collect_urls(config):
             data = load_json(path)
             if data is None:
                 continue
-            stack = [data]
+            stack = [(data, ())]
             while stack:
-                node = stack.pop()
+                node, where = stack.pop()
                 if isinstance(node, dict):
                     for key, value in node.items():
+                        child = where + (key,)
+                        if skipped(child):
+                            continue
                         if isinstance(value, str):
                             if key_re.match(key) and value.startswith(("http://", "https://")):
                                 found.append((order, value.strip(), rel_root(path)))
                         elif isinstance(value, (dict, list)):
-                            stack.append(value)
+                            stack.append((value, child))
                 elif isinstance(node, list):
-                    stack.extend(node)
+                    stack.extend((item, where) for item in node)
 
     found.sort(key=lambda row: (row[0], row[1], row[2]))
     urls, hosts, per = [], {}, {}
@@ -303,6 +318,9 @@ def classify_http(url, code, final, error, config):
         return "error", "응답 없음"
     if 200 <= code < 300:
         return ("moved" if final and final != url else "ok"), ""
+    if host in allow:
+        # 허용표는 사람이 직접 확인해 「고칠 것이 아님」으로 둔 곳 — 어떤 응답이든 수리 큐로 올리지 않는다.
+        return "blocked_allowlisted", f"HTTP {code} (허용표 — 조치 없음)"
     if code in verdicts["dead_codes"]:
         return "dead", f"HTTP {code}"
     if code in verdicts["blocked_codes"]:
@@ -931,7 +949,12 @@ def queue_markdown(report, config):
 
 
 # ---------------------------------------------------------------- ⑥ 상태 장부 · TODO
-def apply_state(report, today, now):
+def apply_state(report, today, now, scanned=None):
+    """상태 장부 — 지금 열리지 않는 주소의 첫 발견일·마지막 발견일을 남긴다.
+
+    `scanned`(이번에 자료에서 걷은 주소)를 주면, 자료에서 빠진 주소의 옛 기록은 지운다
+    (부분 점검에는 넘기지 않는다 — 점검하지 않은 주소를 지우면 안 되기 때문).
+    """
     previous = load_json(STATE_PATH, {}) or {}
     links = previous.get("links", {}) if isinstance(previous.get("links"), dict) else {}
     closed = previous.get("closed", {}) if isinstance(previous.get("closed"), dict) else {}
@@ -950,10 +973,13 @@ def apply_state(report, today, now):
             "first_seen": old.get("first_seen", today.isoformat()),
             "last_seen": today.isoformat(),
         }
-    # 점검하지 않은(캐시에 없는) 주소는 이전 기록을 그대로 둔다
+    # 점검하지 않은(캐시에 없는) 주소는 이전 기록을 그대로 둔다 — 단 자료에서 빠진 주소는 지운다.
     for url, row in links.items():
-        if url not in new_links and url not in {item["url"] for item in report["urls"]}:
-            new_links[url] = row
+        if url in new_links or url in {item["url"] for item in report["urls"]}:
+            continue
+        if scanned is not None and url not in scanned:
+            continue
+        new_links[url] = row
 
     new_closed = {}
     for row in report["deadlines"]:
@@ -1127,6 +1153,7 @@ def run(args):
         return 0
 
     entries = collect_urls(config)
+    scanned_urls = {entry["url"] for entry in entries}
     if args.offset:
         entries = entries[args.offset:]
     if args.limit:
@@ -1204,7 +1231,7 @@ def run(args):
         write_summary(args.summary_file, report)
 
     if args.apply:
-        state = apply_state(report, today, now)
+        state = apply_state(report, today, now, scanned_urls)
         update_todo(report)
         print(f"· 상태 장부 {STATE_PATH} — 죽은·막힌 링크 {len(state['links'])} · 마감 표시 {len(state['closed'])} · TODO 요약 줄 갱신")
     return 0

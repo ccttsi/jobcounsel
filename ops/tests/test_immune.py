@@ -86,6 +86,13 @@ class ClassificationTest(unittest.TestCase):
         self.assertEqual(self.verdict("https://blocked.example/x", 403)[0], "blocked_allowlisted")
         self.assertEqual(self.verdict("https://www.linkedin.com/jobs/", 429)[0], "blocked")
 
+    def test_allowlisted_host_is_never_a_repair_item(self):
+        # 허용표는 사람이 확인해 「고칠 것이 아님」으로 둔 곳 — 404·403 이라도 죽은 링크로 올리지 않는다.
+        self.assertEqual(self.verdict("https://blocked.example/x", 404)[0], "blocked_allowlisted")
+        self.assertEqual(self.verdict("https://blocked.example/x", 200)[0], "ok")
+        self.assertEqual(self.verdict("https://blocked.example/x", None, None, "Name or service not known"),
+                         ("dead", "도메인 없음(DNS)"))          # 도메인이 사라진 것은 허용표도 덮지 않는다
+
     def test_timeout_and_server_error_are_different_kinds(self):
         self.assertEqual(self.verdict("https://a.example/x", None, None, "timed out")[0], "timeout")
         self.assertEqual(self.verdict("https://a.example/x", 500)[0], "error")
@@ -160,6 +167,29 @@ class RepositoryScanTest(unittest.TestCase):
         }]}
         rows = I.scan_configured_deadlines(config, TODAY)
         self.assertEqual(rows[0]["state"], "unknown")
+
+    def test_url_scan_skips_recorded_excluded_places(self):
+        # 안내판의 「제외한 곳」 기록은 살아 있는 링크가 아니다 — 그 안의 옛 주소는 점검하지 않는다.
+        self.write("portals/data/portals.json", {
+            "portals": [{"url": "https://live.example/"}],
+            "meta": {"verification": {"excluded": [{"name": "죽은 곳", "url": "https://dead.example/"}]}},
+        })
+        config = {"url_scan": {
+            "roots": ["portals/data"],
+            "key_pattern": "^url$",
+            "skip_paths": [["meta", "verification", "excluded"]],
+        }}
+        rows = I.collect_urls(config)
+        self.assertEqual([row["url"] for row in rows], ["https://live.example/"])
+
+    def test_url_scan_without_skip_paths_still_reads_every_link_cell(self):
+        self.write("portals/data/portals.json", {
+            "portals": [{"url": "https://live.example/"}],
+            "meta": {"verification": {"excluded": [{"name": "죽은 곳", "url": "https://dead.example/"}]}},
+        })
+        config = {"url_scan": {"roots": ["portals/data"], "key_pattern": "^url$"}}
+        rows = I.collect_urls(config)
+        self.assertEqual([row["url"] for row in rows], ["https://dead.example/", "https://live.example/"])
 
     def test_keyed_deadlines_read_curated_cells(self):
         self.write("policy-match/data/policy.json", {"programs": [
@@ -276,6 +306,45 @@ class QueueTest(unittest.TestCase):
         self.assertEqual(summary["deadlines_closed"], 1)
         markdown = I.queue_markdown(report, self.config())
         self.assertIn("P0 — 죽은 링크", markdown)
+
+
+class StateLedgerTest(unittest.TestCase):
+    """상태 장부 — 자료에서 빠진 주소의 옛 기록은 지우고, 아직 점검 안 한 주소는 남긴다."""
+
+    def setUp(self):
+        self.root = tempfile.mkdtemp(prefix="immune-state-")
+        self.saved_path = I.STATE_PATH
+        I.STATE_PATH = os.path.join(self.root, "state.json")
+        self.write_state({
+            "schema": I.SCHEMA_STATE,
+            "links": {
+                "https://old.example/": {"verdict": "timeout", "first_seen": "2026-11-01"},
+                "https://slow.example/": {"verdict": "error", "first_seen": "2026-11-01"},
+            },
+            "closed": {},
+        })
+
+    def tearDown(self):
+        I.STATE_PATH = self.saved_path
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def write_state(self, state):
+        with open(I.STATE_PATH, "w", encoding="utf-8") as fh:
+            json.dump(state, fh, ensure_ascii=False)
+
+    def report(self):
+        return {"urls": [{"url": "https://slow.example/", "verdict": "error", "http": 500,
+                          "error": "HTTP 500", "source": "data/a.json"}], "deadlines": [], "summary": {}}
+
+    def test_links_gone_from_data_are_dropped(self):
+        state = I.apply_state(self.report(), TODAY, datetime(2026, 11, 30, 9, 0, tzinfo=I.KST),
+                              {"https://slow.example/"})
+        self.assertEqual(list(state["links"]), ["https://slow.example/"])
+        self.assertEqual(state["links"]["https://slow.example/"]["first_seen"], "2026-11-01")
+
+    def test_partial_run_keeps_unchecked_links(self):
+        state = I.apply_state(self.report(), TODAY, datetime(2026, 11, 30, 9, 0, tzinfo=I.KST))
+        self.assertEqual(sorted(state["links"]), ["https://old.example/", "https://slow.example/"])
 
 
 class CommittedReportTest(unittest.TestCase):
