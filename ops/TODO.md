@@ -26,7 +26,8 @@
   - [x] **회귀 방지** — 자기시험 33 → **37건**(1-based 그대로 · 옛 0-based 만 +1 · 근거 밖 번호 버림 · 본문 인용 정리 · 확정 490건에 `e1` 존재) · `validate_repo.py --only ftn` 에 «확정 문답 인용 줄에 `e1` 이 있고 `e0`·근거 밖 번호가 없는지» 검사 추가.
   - [x] **다시 조립** — 확정 490건(초안 275건 `--promote` 안 함) → 지문 `cc03b93e908ebbd3` → **`0baded4bcd4c2a5f`**, 인용 `e1` **0 → 283** · `e2` 77 · `e3` 48 · `e4` 32 · 인용 없음 140(거절 120 + 근거 있는데 인용 없는 20) · 두 개 이상 49. 토큰 p50 1,386 · 최대 2,416 그대로(`max_seq_len 2560` 초과 0). 본문 인용이 `refs` 와 어긋나던 17건 정리.
   - [x] **문서** `ops/ftn/FTN4_COMPARISON.md` §6(고친 자리·전후 표·확인) · `ops/ftn/train/README.md`(지문·인용 분포·자기시험 37건).
-  - [ ] **PR·머지·v17** — PR → CI 3종 초록 → 스쿼시 머지 → `main ci-gate` 초록 → Kaggle Dataset `ccttsi/witw-ftn-sft-v1` 판 올림 → 커널 `ccttsi/ftn-3-qlora-v1` v17 푸시(2시간 이상 걸리므로 `QUEUED`/`RUNNING` 확인까지). PR 번호·머지 해시는 마감 때 적는다.
+  - [x] **PR·머지·v17** — PR **#643** → CI 3종 초록(static-checks 33초 · smoke-tests 10분1초 · Cloudflare Pages) → 스쿼시 머지 **`14e9880`** → `main ci-gate` 초록 → Kaggle Dataset `ccttsi/witw-ftn-sft-v1` **v2** ready(지문 `0baded4bcd4c2a5f`) → 커널 `ccttsi/ftn-3-qlora-v1` **버전 17** 푸시(`QUEUED` 확인 · T4 · 약 2시간 20분 예상).
+  - [ ] **다음** — v17 학습이 끝나면 `FTN4_COMPARISON.md` §1~§3 와 **같은 스크립트**로 재맞대기(진단 상한 65.7 → 80.2%) · «근거 있는데 인용 없는 20건»·«쓴 근거 1~2개 고르게»는 다음 초안 판.
 
 - **2026-11-30 안드로이드 크롬 «앱으로 설치» 다듬기 (누가: 클로드)** — 「로딩 때 witw 로고 회전을 충분히, 들어가면 주소창 없이 색띠부터 넓게」.
   - [x] `manifest.webmanifest`(standalone·시작 `/`·범위 `/`) + 앱 아이콘 3장(`assets/app-icon-*.png`, 마스커블 포함). 링크는 `assets/core.js`가 모든 지면에 단다. 서비스 워커·캐시 없음.
