@@ -31,6 +31,8 @@
         android:minWidth="0dp"
         android:visibility="gone" />
 
+    <!-- 카드 묶음 두 벌: flipper는 «다음(▶)» 방향(오른쪽에서 들어옴), flipper_back은 «이전(◀)» 방향(왼쪽에서 들어옴).
+         위젯은 넘김 애니메이션 방향을 그때그때 바꿀 수 없어서, 둘 다 같은 장을 가리키게 두고 누른 방향의 묶음만 보이게(alpha 1) 한다. -->
     <ViewFlipper
         android:id="@+id/flipper"
         android:layout_width="match_parent"
@@ -39,24 +41,55 @@
         android:inAnimation="@anim/card_in"
         android:outAnimation="@anim/card_out" />
 
-    <!-- 카드 넘김 효과: 넘길 때 1.3초 한 번 재생(브리핑 물살 · 이머징 별 흐름). -->
+    <ViewFlipper
+        android:id="@+id/flipper_back"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:animateFirstView="false"
+        android:inAnimation="@anim/card_in_back"
+        android:outAnimation="@anim/card_out_back" />
+
+    <!-- 카드 넘김 효과: 넘길 때 한 번 재생(브리핑 물결 마루 · 이머징 궤도 빛 꼬리). _n = 다음(▶), _p = 이전(◀) — 방향이 거울로 바뀐다. -->
     <ProgressBar
-        android:id="@+id/turn_br"
+        android:id="@+id/turn_br_n"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:indeterminate="true"
-        android:indeterminateDrawable="@drawable/turn_br"
+        android:indeterminateDrawable="@drawable/turn_br_n"
         android:indeterminateOnly="true"
         android:minHeight="0dp"
         android:minWidth="0dp"
         android:visibility="gone" />
 
     <ProgressBar
-        android:id="@+id/turn_em"
+        android:id="@+id/turn_br_p"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:indeterminate="true"
-        android:indeterminateDrawable="@drawable/turn_em"
+        android:indeterminateDrawable="@drawable/turn_br_p"
+        android:indeterminateOnly="true"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:visibility="gone" />
+
+    <ProgressBar
+        android:id="@+id/turn_em_n"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:indeterminate="true"
+        android:indeterminateDrawable="@drawable/turn_em_n"
+        android:indeterminateOnly="true"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:visibility="gone" />
+
+    <ProgressBar
+        android:id="@+id/turn_em_p"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:indeterminate="true"
+        android:indeterminateDrawable="@drawable/turn_em_p"
         android:indeterminateOnly="true"
         android:minHeight="0dp"
         android:minWidth="0dp"

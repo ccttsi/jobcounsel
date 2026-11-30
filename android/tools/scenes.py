@@ -198,46 +198,70 @@ def shower(pa, sa):
     t += FADE()
     return wrap(g, t, "흔들기(이머징·우주): 워프 — 궤도 중심이 번쩍하고 빛줄기 열여덟 가닥이 사방으로 길어지며 뻗어 나가고, 별이 반짝인다 — 한 번만, 끝 0.6초는 전체가 옅어진다.", "root")
 
-# ── 카드 넘김: 브리핑 = 물살 — 공기방울과 물결 줄기가 오른쪽에서 왼쪽으로 한 번 쓸려 지나간다(약 1.3초, 끝은 옅어짐) ──
-def turn_water(pa):
+# ── 카드 넘김: 브리핑 = 물결 마루가 카드를 가로질러 쓸고 지나가고, 그 뒤로 공기방울이 구르며 떠오른다(직선으로 쓸리는 결) ──
+#    dir = -1: 다음 카드(오른쪽→왼쪽으로 쓸림), +1: 이전 카드(왼쪽→오른쪽).
+def turn_water(pa, dir):
     g = ""; t = ""
-    for k in range(3):
-        y = 52 + k * 46; off = k * 90
-        g += f'''            <group android:name="w{k}" android:translateX="380" android:translateY="{y}">
-                <path android:name="w{k}p" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.6" android:strokeAlpha="0" android:pathData="M0,0 C30,-8 60,8 90,0 S150,-8 180,0" />
+    x0, x1 = (400, -60) if dir < 0 else (-40, 420)
+    ms = 950
+    # 물결 마루: 휘어진 초승달 몇 겹(앞이 진하고 뒤로 갈수록 옅게) — 쓸리는 방향으로 볼록
+    crest = "M0,-30 C{b},40 {b},160 0,230 C{c},160 {c},40 0,-30 Z"
+    for k, (bulge, al, lag) in enumerate([(26, 1.0, 0), (18, 0.55, 60), (12, 0.3, 120)]):
+        bb = -bulge if dir < 0 else bulge; cc = int(bb * 0.45)
+        d = crest.format(b=bb, c=cc)
+        g += f'''            <group android:name="c{k}" android:translateX="{x0}">
+                <path android:name="c{k}p" android:fillColor="#{A(pa*0.55)}FFFFFF" android:fillAlpha="0" android:pathData="{d}" />
             </group>
 '''
-        t += tgt(f"w{k}", once("translateX", 380, -220, 1000, "decelerate_quad", off))
-        t += tgt(f"w{k}p", "<set>" + once("strokeAlpha", 0, pa*0.7, 160, "linear", off) + once("strokeAlpha", pa*0.7, 0, 840, "accelerate_quad", off + 160) + "</set>")
-    for k in range(16):
-        y = 30 + (k * 37) % 150; r = 1.6 + (k % 3) * 0.9; off = (k % 8) * 55; ms = 820 + (k % 4) * 110
-        g += f'''            <group android:name="p{k}" android:translateX="{370 + (k%3)*12}" android:translateY="{y}">
-                <group android:name="p{k}y">
-                    <path android:name="p{k}c" android:fillColor="#{A(pa)}FFFFFF" android:fillAlpha="0" android:pathData="{circle(0,0,r)}" />
+        t += tgt(f"c{k}", once("translateX", x0, x1, ms, "decelerate_quad", lag))
+        t += tgt(f"c{k}p", "<set>" + once("fillAlpha", 0, al, 150, "linear", lag) + once("fillAlpha", al, 0, ms - 150, "accelerate_quad", lag + 150) + "</set>")
+    # 공기방울: 마루가 지나간 자리에서 생겨 마루를 따라 조금 끌려가며 위로 구르고 커졌다 사라진다
+    for k in range(14):
+        bx = 30 + k * 23 if dir < 0 else 330 - k * 23
+        by = 40 + (k * 41) % 130
+        pass_t = int(abs(bx - x0) / abs(x1 - x0) * ms)          # 마루가 이 자리를 지나는 때
+        life = 650 + (k % 3) * 120
+        drift = 28 * (-1 if dir < 0 else 1)
+        r = 1.8 + (k % 3) * 1.0
+        g += f'''            <group android:name="b{k}" android:translateX="{bx}" android:translateY="{by}">
+                <group android:name="b{k}s" android:scaleX="0.3" android:scaleY="0.3">
+                    <path android:name="b{k}p" android:fillColor="#{A(pa)}FFFFFF" android:fillAlpha="0" android:pathData="{circle(0,0,r)}" />
                 </group>
             </group>
 '''
-        t += tgt(f"p{k}", once("translateX", 370 + (k%3)*12, -20, ms, "decelerate_quad", off))
-        t += tgt(f"p{k}y", once("translateY", 0, -10 - (k % 3) * 5, ms, "decelerate_quad", off))
-        t += tgt(f"p{k}c", "<set>" + once("fillAlpha", 0, 1, 140, "linear", off) + once("fillAlpha", 1, 0, ms - 140, "accelerate_quad", off + 140) + "</set>")
-    return wrap(g, t, "카드 넘김(브리핑·어항): 물살 — 공기방울과 물결 줄기가 오른쪽에서 왼쪽으로 한 번 쓸려 지나간다. 나타날 때·사라질 때 모두 옅어지며.")
+        t += tgt(f"b{k}", once("translateX", bx, bx + drift, life, "decelerate_quad", pass_t), once("translateY", by, by - 34, life, "decelerate_quad", pass_t))
+        t += tgt(f"b{k}s", once("scaleX", 0.3, 1.25, life, "decelerate_quad", pass_t), once("scaleY", 0.3, 1.25, life, "decelerate_quad", pass_t))
+        t += tgt(f"b{k}p", "<set>" + once("fillAlpha", 0, 1, 120, "linear", pass_t) + once("fillAlpha", 1, 0, life - 120, "accelerate_quad", pass_t + 120) + "</set>")
+    side = "오른쪽→왼쪽(다음 카드)" if dir < 0 else "왼쪽→오른쪽(이전 카드)"
+    return wrap(g, t, f"카드 넘김(브리핑·어항): 물결 마루가 {side}으로 쓸고 지나가고, 지나간 자리에서 공기방울이 구르며 떠올랐다 사라진다. 나타날 때·사라질 때 옅어지며.")
 
-# ── 카드 넘김: 이머징 = 별이 흐른다 — 카메라가 옆으로 도는 듯 별들이 깊이별 다른 빠르기로 길게 흘러간다 ──
-def turn_space(pa):
+# ── 카드 넘김: 이머징 = 궤도 위로 빛의 꼬리가 휙 감겨 돌고, 불꽃 알갱이가 궤도를 따라 회전한다(빙글 도는 결) ──
+#    dir = -1: 다음 카드(시계 반대 방향), +1: 이전 카드(시계 방향).
+def turn_orbit(pa, dir):
     g = ""; t = ""
-    for k in range(18):
-        y = 18 + (k * 53) % 170; depth = 1 + (k % 3); off = (k % 6) * 40; ms = 700 + (3 - depth) * 160
-        x0 = 340 - (k * 71) % 300; dist = 70 * depth
-        g += f'''            <group android:name="s{k}" android:translateX="{x0}" android:translateY="{y}">
-                <group android:name="s{k}l" android:scaleX="0.1">
-                    <path android:name="s{k}p" android:fillColor="#{A(pa)}FFFFFF" android:fillAlpha="0" android:pathData="M0,-{0.5*depth} L{10*depth},-0.3 L{10*depth},0.3 L0,{0.5*depth} Z" />
+    cx, cy = 282, 78
+    ms = 1000
+    # 빛의 꼬리: 궤도 타원 위의 짧은 호(전체의 22%)가 궤도를 따라 감겨 돈다(trimPathOffset)
+    for k, (rx, ry, off) in enumerate([(46, 17, 0), (76, 29, 70), (108, 41, 140)]):
+        d = ell(cx, cy, rx, ry)
+        a0, a1 = (0.0, -0.75) if dir < 0 else (0.0, 0.75)
+        g += f'            <path android:name="t{k}" android:strokeColor="#{A(pa)}FFFFFF" android:strokeWidth="{2.6 - k*0.5:.1f}" android:strokeAlpha="0" android:strokeLineCap="round" android:trimPathStart="0" android:trimPathEnd="0.22" android:trimPathOffset="{(k*0.33)%1:.2f}" android:pathData="{d}" />\n'
+        t += tgt(f"t{k}", "<set>" + once("trimPathOffset", round((k*0.33)%1, 2), round((k*0.33)%1 + a1, 2), ms, "decelerate_quad", off)
+                 + once("strokeAlpha", 0, 1, 140, "linear", off) + once("strokeAlpha", 1, 0, ms - 140, "accelerate_quad", off + 140)
+                 + once("trimPathEnd", 0.22, 0.04, ms, "accelerate_quad", off) + "</set>")
+    # 불꽃 알갱이: 궤도 중심을 돌며 빠르게 감겨 나간다(납작한 궤도: 바깥 그룹이 세로 0.38배)
+    for k in range(12):
+        rad = 40 + (k % 4) * 22; a0 = k * 30; sweep = 150 * (-1 if dir < 0 else 1); off = (k % 4) * 50
+        g += f'''            <group android:translateX="{cx}" android:translateY="{cy}" android:scaleY="0.38">
+                <group android:name="s{k}" android:rotation="{a0}">
+                    <path android:name="s{k}p" android:fillColor="#{A(pa)}FFFFFF" android:fillAlpha="0" android:pathData="{circle(rad,0,2.4 - (k%3)*0.5)}" />
                 </group>
             </group>
 '''
-        t += tgt(f"s{k}", once("translateX", x0, x0 - dist, ms, "accelerate_decelerate", off))
-        t += tgt(f"s{k}l", "<set>" + once("scaleX", 0.1, 1.6, ms // 2, "decelerate_quad", off) + once("scaleX", 1.6, 0.2, ms // 2, "accelerate_quad", off + ms // 2) + "</set>")
-        t += tgt(f"s{k}p", "<set>" + once("fillAlpha", 0, 1, 120, "linear", off) + once("fillAlpha", 1, 0, ms - 120, "accelerate_quad", off + 120) + "</set>")
-    return wrap(g, t, "카드 넘김(이머징·우주): 별이 흐른다 — 깊이별로 빠르기가 다른 별빛이 옆으로 길게 늘어났다 줄며 흘러간다. 나타날 때·사라질 때 모두 옅어지며.")
+        t += tgt(f"s{k}", once("rotation", a0, a0 + sweep, ms - 100, "decelerate_quad", off))
+        t += tgt(f"s{k}p", "<set>" + once("fillAlpha", 0, 1, 120, "linear", off) + once("fillAlpha", 1, 0, ms - 220, "accelerate_quad", off + 120) + "</set>")
+    way = "시계 반대 방향(다음 카드)" if dir < 0 else "시계 방향(이전 카드)"
+    return wrap(g, t, f"카드 넘김(이머징·우주): 궤도 위로 빛의 꼬리가 {way}으로 감겨 돌고, 불꽃 알갱이가 궤도를 따라 회전한다. 나타날 때·사라질 때 옅어지며.")
 
 def write_all():
     # 밤은 밝은 카드 색이라 조금 진하게, 낮은 짙은 카드 색이라 더 옅게. 둘 다 글자 뒤에서 비치는 정도.
@@ -249,10 +273,11 @@ def write_all():
     open("drawable-night/scatter.xml", "w").write(scatter(0.6, 0.65))
     open("drawable/shower.xml", "w").write(shower(0.55, 0.6))
     open("drawable-night/shower.xml", "w").write(shower(0.75, 0.8))
-    open("drawable/turn_br.xml", "w").write(turn_water(0.5))
-    open("drawable-night/turn_br.xml", "w").write(turn_water(0.7))
-    open("drawable/turn_em.xml", "w").write(turn_space(0.55))
-    open("drawable-night/turn_em.xml", "w").write(turn_space(0.8))
+    for d, suf in [(-1, "n"), (1, "p")]:      # n = 다음 카드(▶), p = 이전 카드(◀)
+        open(f"drawable/turn_br_{suf}.xml", "w").write(turn_water(0.5, d))
+        open(f"drawable-night/turn_br_{suf}.xml", "w").write(turn_water(0.7, d))
+        open(f"drawable/turn_em_{suf}.xml", "w").write(turn_orbit(0.6, d))
+        open(f"drawable-night/turn_em_{suf}.xml", "w").write(turn_orbit(0.85, d))
 
 if __name__ == "__main__":
     write_all()

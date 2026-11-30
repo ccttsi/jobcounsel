@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 들어오는 장: 아래에서 살짝 떠오르며 커지고 나타난다(transform·opacity만). 나가는 장과 동시에 겹쳐 흐른다 -->
+<!-- 다음 카드(▶): 오른쪽에서 밀려 들어오며 나타난다. 나가는 장과 동시에 겹쳐 흐른다(transform·opacity만). -->
 <set xmlns:android="http://schemas.android.com/apk/res/android"
     android:duration="460"
     android:interpolator="@android:interpolator/fast_out_slow_in"
     android:shareInterpolator="true">
     <alpha android:fromAlpha="0" android:toAlpha="1" />
-    <translate android:fromYDelta="7%" android:toYDelta="0" />
-    <scale android:fromXScale="0.96" android:toXScale="1" android:fromYScale="0.96" android:toYScale="1"
-        android:pivotX="50%" android:pivotY="60%" />
+    <translate android:fromXDelta="26%" android:toXDelta="0" />
+    <scale android:fromXScale="0.97" android:toXScale="1" android:fromYScale="0.97" android:toYScale="1"
+        android:pivotX="50%" android:pivotY="50%" />
 </set>
