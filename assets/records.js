@@ -5,8 +5,10 @@
  *   저장한 Gemini 키, 마이덱. 지우려면 화면마다 들어가야 했고, 「계정과 기록 완전히 삭제」는 전부 지우는 길뿐이었다.
  *   여기서는 남아 있는 기록을 **하나하나 목록으로 보여 주고, 골라서(체크박스) 그 항목만** 지운다.
  *
- * 무엇을 모으나 (다섯 갈래)
- *   포스트잇 메모 · 형광펜 · 비서 대화 · 저장한 키 · 마이덱
+ * 무엇을 모으나 (여섯 갈래)
+ *   포스트잇 메모 · 형광펜 · 비서 대화 · 저장한 키 · 마이덱 · 섹터 이동 기록
+ *   (섹터 이동 기록 = assets/linkload.js 가 다음 자료를 미리 받으려고 이 기기에 남기는 섹터 id·방문 수·마지막 시각.
+ *    주소·검색어·질문은 남기지 않는다. 지우면 미리 받기가 «처음 보는 사람»처럼 내용 상관관계만으로 고른다.)
  *
  * 지키는 선
  *   · 지우는 것은 «고른 항목»뿐이다. 나머지는 그대로 둔다(전체 선택은 사용자가 직접 누를 때만).
@@ -26,6 +28,7 @@
   var MARKS = 'jc-marks:';
   var DECK_LOCAL = 'jc-mydeck-local';
   var HIST_KEY = 'jc-assist-threads-v1';
+  var PATH_KEY = 'jc:path:v1';   /* 섹터 이동 기록 — assets/linkload.js 가 남긴다(섹터 id·시각·제목뿐) */
   var CHAT_KEY = 'jc-assist-chat-v1';
   var CFG = window.JC_SYNC_CONFIG || {
     url: 'https://vzxwdfswlolhcluljkgi.supabase.co',
@@ -171,13 +174,44 @@
     return before - o.decks.length;
   }
 
+  /* ---------- 섹터 이동 기록 (assets/linkload.js 가 다음 자료를 미리 받는 데 쓰는 이 기기의 기록) ---------- */
+  function pathStore() {
+    var o = readJ(PATH_KEY, null);
+    return o && o.vis ? o : null;
+  }
+  function pathItems() {
+    var o = pathStore();
+    if (!o) return [];
+    return Object.keys(o.vis).map(function (id) {
+      var v = o.vis[id] || {};
+      return { group: 'path', id: 'p:' + id, title: clip(v.title || id, 50), sub: '이 기기 · ' + (v.n || 0) + '번' + (v.t ? ' · ' + when(v.t) : '') };
+    }).filter(function (x) { return x.title; });
+  }
+  function removePaths(ids) {
+    var o = pathStore();
+    if (!o) return 0;
+    var before = Object.keys(o.vis).length;
+    ids.forEach(function (id) {
+      delete o.vis[id];
+      Object.keys(o.tr || {}).forEach(function (k) {
+        var i = k.indexOf('>');
+        if (i < 0) return;
+        if (k.slice(0, i) === id || k.slice(i + 1) === id) delete o.tr[k];
+      });
+      if (o.last && o.last.id === id) o.last = { id: '', t: 0 };
+    });
+    try { LS().setItem(PATH_KEY, JSON.stringify(o)); } catch (e) {}
+    return before - Object.keys(o.vis).length;
+  }
+
   /* ---------- 목록 만들기 ---------- */
   var GROUPS = [
     { id: 'note', name: '포스트잇 메모', why: '지면에 붙인 메모' },
     { id: 'mark', name: '형광펜', why: '지면에 칠한 표시' },
     { id: 'chat', name: '비서 대화', why: '내 대화 기록함' },
     { id: 'key', name: '저장한 키', why: '내가 등록한 Gemini 키' },
-    { id: 'deck', name: '마이덱', why: '저장한 상담 덱' }
+    { id: 'deck', name: '마이덱', why: '저장한 상담 덱' },
+    { id: 'path', name: '섹터 이동 기록', why: '이 기기 · 다음 자료 미리 받기' }
   ];
 
   var st = { items: [], sel: {}, busy: false, msg: '', confirm: false, loading: true, err: '' };
@@ -195,6 +229,7 @@
     localDecks().forEach(function (x) {
       items.push({ group: 'deck', id: 'l:' + x.id, title: clip(x.name || '이름 없는 덱', 50), sub: '이 브라우저 · ' + ((x.steps || []).length) + '단계' });
     });
+    pathItems().forEach(function (x) { items.push(x); });
 
     if (!loggedIn()) { st.items = items; st.loading = false; render(); return Promise.resolve(); }
     return Promise.all([
@@ -252,6 +287,9 @@
     picked.filter(function (x) { return x.group === 'key'; }).forEach(function () {
       jobs.push(proxyCall('assistant-proxy', { action: 'delete_key' }).then(function () { return 1; }, function () { return 0; }));
     });
+
+    var paths = picked.filter(function (x) { return x.group === 'path' && x.id.indexOf('p:') === 0; });
+    if (paths.length) jobs.push(Promise.resolve(removePaths(paths.map(function (x) { return x.id.slice(2); }))));
 
     Promise.all(jobs).then(function (counts) {
       var done = counts.reduce(function (n, c) { return n + (Number(c) || 0); }, 0);

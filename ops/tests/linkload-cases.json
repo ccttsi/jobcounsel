@@ -1,0 +1,489 @@
+{
+  "_note": "링크 선로딩 단위 시험 — ops/tests/linkload_cases.cjs 가 읽는다. 점수는 «고정된 작은 판»(fixture)으로 재고, 진짜 연관 지도는 data 검사로 따로 본다.",
+  "fixture": {
+    "sectors": {
+      "a": {
+        "t": "가 자료",
+        "p": "a",
+        "b": 1200,
+        "g": [
+          "이론",
+          "상담"
+        ],
+        "n": [
+          {
+            "to": "b",
+            "s": 770,
+            "why": "link+pair"
+          },
+          {
+            "to": "c",
+            "s": 760,
+            "why": "tags"
+          },
+          {
+            "to": "d",
+            "s": 100,
+            "why": "tags"
+          }
+        ],
+        "e": [
+          [
+            "a/data/x.json",
+            500
+          ]
+        ]
+      },
+      "b": {
+        "t": "나 자료",
+        "p": "b",
+        "b": 200000,
+        "g": [
+          "계산"
+        ],
+        "n": [
+          {
+            "to": "a",
+            "s": 800,
+            "why": "link+pair"
+          }
+        ],
+        "e": [
+          [
+            "b/data/y.json",
+            4000
+          ]
+        ]
+      },
+      "c": {
+        "t": "다 자료",
+        "p": "c",
+        "b": 1000,
+        "g": [
+          "면접",
+          "상담"
+        ],
+        "n": [
+          {
+            "to": "a",
+            "s": 760,
+            "why": "tags"
+          }
+        ]
+      },
+      "d": {
+        "t": "라 자료",
+        "p": "d",
+        "b": 500000,
+        "g": [
+          "산업"
+        ],
+        "n": [
+          {
+            "to": "a",
+            "s": 100,
+            "why": "tags"
+          }
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "정적 연관도만 — 내용 상관관계 순서 그대로",
+      "kind": "rank",
+      "cur": "a",
+      "store": null,
+      "now": 1000000,
+      "expect": {
+        "order": [
+          "b",
+          "c",
+          "d"
+        ]
+      }
+    },
+    {
+      "name": "이동 기록이 붙으면 자주 오간 곳이 1순위로 올라온다",
+      "kind": "rank",
+      "cur": "a",
+      "now": 1000000,
+      "store": {
+        "v": 1,
+        "vis": {},
+        "tr": {
+          "a>c": [
+            5,
+            1000000
+          ]
+        },
+        "last": {
+          "id": "a",
+          "t": 1000000
+        }
+      },
+      "expect": {
+        "order": [
+          "c",
+          "b"
+        ],
+        "score": {
+          "c": [
+            830,
+            845
+          ]
+        }
+      }
+    },
+    {
+      "name": "오래된 이동은 힘이 줄어 2순위로 내려간다 (반감기 14일)",
+      "kind": "rank",
+      "cur": "a",
+      "now": 3000000000,
+      "store": {
+        "v": 1,
+        "vis": {},
+        "tr": {
+          "a>c": [
+            1,
+            408000000
+          ]
+        },
+        "last": {
+          "id": "a",
+          "t": 408000000
+        }
+      },
+      "expect": {
+        "order": [
+          "b",
+          "c"
+        ]
+      }
+    },
+    {
+      "name": "주소의 ?q= 가 후보의 검색어와 겹치면 그 후보를 올린다",
+      "kind": "rank",
+      "cur": "a",
+      "store": null,
+      "now": 1000000,
+      "search": "?q=면접",
+      "expect": {
+        "top": "c",
+        "score": {
+          "c": [
+            780,
+            795
+          ]
+        }
+      }
+    },
+    {
+      "name": "겹치지 않는 질문 낱말은 순서를 바꾸지 않는다",
+      "kind": "rank",
+      "cur": "a",
+      "store": null,
+      "now": 1000000,
+      "search": "?q=자격증",
+      "expect": {
+        "order": [
+          "b",
+          "c"
+        ]
+      }
+    },
+    {
+      "name": "모르는 섹터에서는 아무것도 고르지 않는다",
+      "kind": "rank",
+      "cur": "zzz",
+      "store": null,
+      "now": 1000000,
+      "expect": {
+        "count": 0
+      }
+    },
+    {
+      "name": "이동 기록은 「지금 섹터 → 다음」 한 방향만 센다",
+      "kind": "visit",
+      "id": "b",
+      "now": 2000000,
+      "store": {
+        "v": 1,
+        "vis": {
+          "a": {
+            "n": 2,
+            "t": 1
+          }
+        },
+        "tr": {
+          "c>a": [
+            3,
+            1
+          ]
+        },
+        "last": {
+          "id": "a",
+          "t": 1
+        }
+      },
+      "expect": {
+        "visits": {
+          "a": 2,
+          "b": 1
+        },
+        "transition": {
+          "c>a": 3,
+          "a>b": 1
+        },
+        "absent": [
+          "b>a"
+        ]
+      }
+    },
+    {
+      "name": "같은 섹터를 다시 열면 이동으로 세지 않고 방문만 는다",
+      "kind": "visit",
+      "id": "a",
+      "now": 2000000,
+      "store": {
+        "v": 1,
+        "vis": {
+          "a": {
+            "n": 1,
+            "t": 1
+          }
+        },
+        "tr": {},
+        "last": {
+          "id": "a",
+          "t": 1
+        }
+      },
+      "expect": {
+        "visits": {
+          "a": 2
+        },
+        "transition": {},
+        "absent": [
+          "a>a"
+        ]
+      }
+    },
+    {
+      "name": "기록은 정해 둔 수(방문 60·이동 90)를 넘지 않는다 — 오래된 것부터 버린다",
+      "kind": "caps",
+      "expect": {
+        "visits_max": 60,
+        "tr_max": 90
+      }
+    },
+    {
+      "name": "14일 지난 이동의 무게는 절반이다",
+      "kind": "decay",
+      "now": 1000000000000,
+      "expect": {
+        "half": [
+          0.49,
+          0.51
+        ],
+        "fresh": [
+          0.999,
+          1.0
+        ]
+      }
+    },
+    {
+      "name": "데이터 절약 모드에서는 받지 않는다",
+      "kind": "guard",
+      "state": {
+        "saveData": true
+      },
+      "expect": "save-data"
+    },
+    {
+      "name": "2g·slow-2g에서는 받지 않는다",
+      "kind": "guard",
+      "state": {
+        "effectiveType": "2g"
+      },
+      "expect": "slow-network"
+    },
+    {
+      "name": "slow-2g도 같다",
+      "kind": "guard",
+      "state": {
+        "effectiveType": "slow-2g"
+      },
+      "expect": "slow-network"
+    },
+    {
+      "name": "초저속 회선(0.4Mbps 미만)은 2g처럼 본다",
+      "kind": "guard",
+      "state": {
+        "effectiveType": "4g",
+        "downlink": 0.2
+      },
+      "expect": "slow-network"
+    },
+    {
+      "name": "연결이 끊겼으면 받지 않는다",
+      "kind": "guard",
+      "state": {
+        "online": false
+      },
+      "expect": "offline"
+    },
+    {
+      "name": "화면이 가려져 있으면 받지 않는다",
+      "kind": "guard",
+      "state": {
+        "visibility": "hidden"
+      },
+      "expect": "hidden"
+    },
+    {
+      "name": "기기 설정이 데이터 줄이기면 받지 않는다",
+      "kind": "guard",
+      "state": {
+        "reducedData": true
+      },
+      "expect": "reduced-data"
+    },
+    {
+      "name": "세션 상한(4g 6곳)에 닿으면 멈춘다",
+      "kind": "guard",
+      "state": {
+        "session": 6
+      },
+      "expect": "session-cap"
+    },
+    {
+      "name": "3g에서는 세션 상한이 3곳이다",
+      "kind": "guard",
+      "state": {
+        "session": 3,
+        "effectiveType": "3g"
+      },
+      "limits": "3g",
+      "expect": "session-cap"
+    },
+    {
+      "name": "받기로 한 양을 다 썼으면 멈춘다",
+      "kind": "guard",
+      "state": {
+        "bytes": 491520
+      },
+      "expect": "byte-cap"
+    },
+    {
+      "name": "아무 문제 없으면 받아도 된다",
+      "kind": "guard",
+      "state": {},
+      "expect": null
+    },
+    {
+      "name": "4g에서는 둘까지, 지면 + 작은 자료 하나를 함께 받는다",
+      "kind": "plan",
+      "cur": "a",
+      "limits": "fast",
+      "state": {},
+      "expect": {
+        "ids": [
+          "b",
+          "c"
+        ],
+        "urls": {
+          "b": [
+            "b/",
+            "b/data/y.json"
+          ],
+          "c": [
+            "c/"
+          ]
+        }
+      }
+    },
+    {
+      "name": "이미 받은 주소는 다시 부르지 않는다",
+      "kind": "plan",
+      "cur": "a",
+      "limits": "fast",
+      "state": {
+        "seen": {
+          "b/": 1
+        }
+      },
+      "expect": {
+        "ids": [
+          "c"
+        ],
+        "not_ids": [
+          "b",
+          "d"
+        ]
+      }
+    },
+    {
+      "name": "지면 하나가 상한(4g 320KB)을 넘으면 그 섹터는 쉰다",
+      "kind": "plan",
+      "cur": "a",
+      "limits": "fast",
+      "state": {},
+      "expect": {
+        "not_ids": [
+          "d"
+        ]
+      }
+    },
+    {
+      "name": "3g에서는 한 곳·작은 지면만 받는다",
+      "kind": "plan",
+      "cur": "a",
+      "limits": "mid",
+      "state": {},
+      "expect": {
+        "ids": [
+          "c"
+        ],
+        "not_ids": [
+          "b",
+          "d"
+        ]
+      }
+    },
+    {
+      "name": "남은 양이 적으면 그 안에 드는 것만 고른다",
+      "kind": "plan",
+      "cur": "a",
+      "limits": "fast",
+      "state": {
+        "bytes": 481280
+      },
+      "expect": {
+        "ids": [
+          "c"
+        ]
+      }
+    },
+    {
+      "name": "같은 판·같은 입력이면 늘 같은 순서 (결정론)",
+      "kind": "same",
+      "cur": "a",
+      "now": 1000000,
+      "store": {
+        "v": 1,
+        "vis": {},
+        "tr": {
+          "a>d": [
+            2,
+            1000000
+          ]
+        },
+        "last": {
+          "id": "a",
+          "t": 1000000
+        }
+      }
+    }
+  ]
+}
