@@ -62,6 +62,97 @@
     (d.head || root).appendChild(l);
   })();
 
+  /* ---------- 0-2) 휴대폰 «앱으로 설치» + 앱 시작 막 (2026-11-30 태화님 지시) ----------
+   * 안드로이드 크롬 「홈 화면에 추가 → 설치」로 깐 자료실은 주소창 없이(manifest.webmanifest의 display: standalone)
+   * 화면 맨 위 색띠부터 쓴다. 매니페스트 링크를 지면마다 적지 않아도 이 공용 첫 스크립트가 단다 — 어느 지면에서 설치해도 같다.
+   * 서비스 워커·Cache Storage는 쓰지 않는다(CLAUDE.md: 자료실 내용을 기기에 보관하지 않는다). 설치는 바로가기 창일 뿐이다.
+   *
+   * 앱으로 열었을 때만(display-mode: standalone/fullscreen) 첫 화면 위에 로고 막을 한 번 덮는다.
+   *   · 마름모 바깥 겹은 시계, 안쪽 겹은 반시계로 한 바퀴씩 돈다(대문 로고 1분 모션 ①과 같은 결).
+   *   · 최소 MIN_TURNS 바퀴는 다 보여 주고, 지면 load가 끝난 뒤 «도는 중간이 아니라 한 바퀴가 끝난 자리에서» 사라진다.
+   *   · 늦어도 MAX_MS에는 걷힌다. 눌러도 바로 걷힌다. 같은 앱 창 안에서 섹터를 옮겨 다닐 때는 다시 덮지 않는다(sessionStorage).
+   *   · 움직임은 transform·opacity만, 동작 줄이기 설정이면 돌지 않고 잠깐 보였다가 걷힌다. */
+  (function () {
+    if (!d.querySelector('link[rel="manifest"]') && BASE) {
+      var mf = d.createElement('link'); mf.rel = 'manifest'; mf.href = BASE + 'manifest.webmanifest';
+      (d.head || root).appendChild(mf);
+    }
+    var mm = window.matchMedia ? function (q) { try { return window.matchMedia(q).matches; } catch (e) { return false; } } : function () { return false; };
+    // 테마 색: 지면에 theme-color가 없으면 여기서 단다(앱 상태 표시줄 색). 고르는 값은 prefs.js가 이어받아 바꾼다.
+    var t = 'auto', sep = false;
+    try { t = localStorage.getItem('jc-theme') || 'auto'; sep = localStorage.getItem('jc-tone') === 'sepia'; } catch (e) {}
+    var h = new Date().getHours(), dark = t === 'dark' || (t !== 'light' && !(h >= 7 && h < 19));
+    var BG = dark ? '#08090c' : sep ? '#f3e7cf' : '#faf6ef', INK = dark ? '#f3efe8' : sep ? '#261c12' : '#1b1611', HI = dark ? '#7fc3b2' : sep ? '#1d6657' : '#1e6b5c';
+    if (!d.querySelector('meta[name="theme-color"]')) {
+      var tc = d.createElement('meta'); tc.name = 'theme-color'; tc.content = BG; (d.head || root).appendChild(tc);
+    }
+
+    var app = mm('(display-mode: standalone)') || mm('(display-mode: fullscreen)') || navigator.standalone === true;
+    if (!app || !BASE) return;
+    try { if (sessionStorage.getItem('jc-launch')) return; sessionStorage.setItem('jc-launch', '1'); } catch (e) {}
+
+    var TURN = 1500, MIN_TURNS = 2, MAX_MS = 6000, still = mm('(prefers-reduced-motion: reduce)');
+    var t0 = Date.now(), loaded = d.readyState === 'complete', gone = false;
+    try { // 로고 글자(Josefin Sans, OFL) — 그림자 DOM 안의 @font-face는 크롬이 무시하므로 FontFace로 문서에 단다
+      if (window.FontFace && d.fonts) {
+        var ff = new FontFace('JC Launch Josefin', 'url(' + BASE + 'assets/fonts/josefin-sans-latin-500.woff2) format("woff2")', { weight: '500' });
+        d.fonts.add(ff); ff.load().then(function () { if (sr2) sr2.host.setAttribute('data-font', ''); }, function () {});
+      }
+    } catch (e) {}
+    var host2 = d.createElement('div'), sr2 = null;
+    host2.id = 'jc-launch'; host2.setAttribute('data-jc-ignore', ''); host2.setAttribute('aria-hidden', 'true');
+    host2.style.cssText = 'position:fixed;inset:0;z-index:2147483600;background:' + BG;
+    sr2 = host2.attachShadow ? host2.attachShadow({ mode: 'open' }) : null;
+    if (!sr2) return;
+    var G1 = '<path d="M137 3.5L270.5 137L137 270.5L3.5 137Z"/><path d="M137 11.5L262.5 137L137 262.5L11.5 137Z" transform="rotate(-3.78 137 137)"/>',
+        G2 = '<path d="M137 51.5L222.5 137L137 222.5L51.5 137Z"/><path d="M137 59.5L214.5 137L137 214.5L59.5 137Z" transform="rotate(-6.27 137 137)"/>';
+    sr2.innerHTML = '<style>' +
+      ':host{all:initial;position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;background:' + BG + ';' +
+      'opacity:1;transition:opacity .42s cubic-bezier(.4,0,.2,1);-webkit-tap-highlight-color:transparent}' +
+      ':host([data-out]){opacity:0}' +
+      '.c{display:flex;flex-direction:column;align-items:center;gap:22px;transform:translateY(-2vh);transition:transform .42s cubic-bezier(.4,0,.2,1)}' +
+      ':host([data-out]) .c{transform:translateY(-2vh) scale(1.04)}' +
+      'svg{display:block;width:clamp(88px,24vw,132px);height:auto;overflow:visible}' +
+      'path{fill:none;stroke:' + INK + ';stroke-width:6.5;stroke-linejoin:miter;stroke-miterlimit:4}' +
+      'g{transform-box:view-box;transform-origin:50% 50%}' +
+      '.o{animation:cw ' + TURN + 'ms cubic-bezier(.42,0,.26,1) infinite}' +
+      '.i{animation:ccw ' + TURN + 'ms cubic-bezier(.42,0,.26,1) 140ms infinite}' +
+      '@keyframes cw{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}' +
+      '@keyframes ccw{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}' +
+      '.w{font:500 clamp(20px,5.6vw,28px)/1 "JC Launch Josefin","Josefin Sans",system-ui,sans-serif;letter-spacing:.02em;color:' + INK + ';' +
+      'white-space:nowrap;opacity:0;transition:opacity .3s}' +
+      ':host([data-font]) .w,:host([data-late]) .w{opacity:1}' +
+      '.w b{font-weight:inherit;color:' + HI + '}' +
+      (still ? '.o,.i{animation:none}' : '') +
+      '@media (prefers-reduced-motion:reduce){.o,.i{animation:none}.c,:host{transition-duration:.2s}}' +
+      '</style><div class="c"><svg viewBox="0 0 274 274" focusable="false"><g class="o">' + G1 + '</g><g class="i">' + G2 + '</g></svg>' +
+      '<div class="w"><b>Wa</b>lk i<b>nt</b>o <b>Work</b></div></div>';
+    root.appendChild(host2);                      // body가 생기기 전이라 html에 바로 붙인다 — 첫 그림부터 덮는다
+    setTimeout(function () { host2.setAttribute('data-late', ''); }, 500); // 글꼴이 늦어도 0.5초 뒤엔 글자를 보인다
+
+    function leave() {
+      if (gone) return; gone = true;
+      host2.setAttribute('data-out', '');
+      setTimeout(function () { if (host2.parentNode) host2.parentNode.removeChild(host2); }, 480);
+    }
+    /* 걷는 순간: 지면 load가 끝났고 바깥 겹이 MIN_TURNS 바퀴를 다 돈 뒤, 바퀴가 끝나는 그 자리에서 바깥 겹을 세우고,
+       엇박으로 뒤따르는 안쪽 겹도 제 바퀴를 마치면 세운 다음 걷는다 — 도는 도중에 끊긴 모양으로 사라지지 않는다. */
+    var go = sr2.querySelector('.o'), gi = sr2.querySelector('.i'), turns = 0, oStop = false;
+    function stopAt(g) { g.style.animationPlayState = 'paused'; g.style.transform = 'rotate(0deg)'; g.style.animation = 'none'; }
+    go.addEventListener('animationiteration', function () {
+      turns++;
+      if (loaded && turns >= MIN_TURNS && !oStop) { oStop = true; stopAt(go); }
+    });
+    gi.addEventListener('animationiteration', function () { if (oStop) { stopAt(gi); leave(); } });
+    function settle() {
+      loaded = true;
+      if (still) setTimeout(leave, Math.max(0, 900 - (Date.now() - t0)));
+    }
+    if (loaded) settle(); else window.addEventListener('load', settle, { once: true });
+    setTimeout(leave, MAX_MS);
+    host2.addEventListener('pointerdown', leave);
+  })();
+
   /* ---------- 0) 오류 수집(Sentry) ----------
    * Sentry 프로젝트 jobcounsel의 Browser JavaScript Loader Script.
    * 운영 도메인(witw.pages.dev · 옛 자리 ccttsi.github.io · ccttsi.pages.dev)에서만, 한 번만 붙인다. 로컬 서버·Playwright 검사(127.0.0.1·localhost)에서는 요청이 나가지 않는다.
