@@ -1,6 +1,7 @@
 /* Career Consultant Tutorial (CCTT) · 형광펜과 포스트잇 도구함
    - 모든 페이지가 <script src="…/assets/marker.js" defer></script> 한 줄로 불러 쓴다.
-   - 기록은 이 기기의 localStorage에 페이지별로 저장된다(서버로 보내지 않는다).
+   - 기록은 이 기기의 localStorage에 페이지별로 저장되고, 로그인했으면 계정에도 올린다.
+     계정으로 올리는 사본의 개인정보(이름·연락처)는 pii-guard 가 이름표로 가린다 — 이 기기의 글은 그대로 둔다.
    - 형광펜은 문서 구조를 건드리지 않도록 CSS Custom Highlight API로 칠한다. 지원하지 않는 브라우저는 <mark>로 감싼다.
    - 칠한 곳과 메모 위치는 "글자 자체"(앞뒤 문맥 포함)로 기억하므로 화면이 다시 그려져도 같은 글을 찾아 다시 칠한다. */
 (function () {
@@ -8,11 +9,26 @@
   if (window.__jcMarker) return;
   window.__jcMarker = true;
   var ME = (document.currentScript && document.currentScript.src) || '';
-  // 기기 간 연동(로그인) 모듈을 함께 불러온다
+  // 함께 불러오는 모듈 — 개인정보 마스킹(pii-mask) → 지면 안내·보낼 사본 가리기(pii-guard) → 기기 간 연동(sync).
+  //   순서가 중요하다: 연동이 계정으로 올릴 사본(포스트잇 글)을 가릴 때 guard 를 쓰고, guard 는 mask 를 쓴다.
+  //   모든 지면(46장)이 이 한 줄로 마스킹을 함께 쓴다 — 지면마다 <script> 를 더하지 않는다.
   (function () {
-    if (!ME || window.JCSync) return;
-    var s = document.createElement('script'); s.src = ME.replace(/marker\.js(\?.*)?$/, 'sync.js'); s.defer = true;
-    (document.head || document.documentElement).appendChild(s);
+    if (!ME) return;
+    var head = document.head || document.documentElement;
+    var base = ME.replace(/marker\.js(\?.*)?$/, '');
+    function load(file, attr, done) {
+      var s = document.createElement('script');
+      s.src = base + file; s.defer = true;
+      if (attr) s.setAttribute(attr, '');
+      s.onload = s.onerror = function () { if (done) done(); };   // 못 받아도 다음 모듈은 부른다(화면을 멈추지 않는다)
+      head.appendChild(s);
+      return s;
+    }
+    load('pii-mask.js', 'data-jca-pii', function () {           // 대문 assistant.js 가 같은 파일을 또 받지 않게 표시
+      load('pii-guard.js', '', function () {
+        if (!window.JCSync) load('sync.js');
+      });
+    });
   })();
 
   /* ---------------- 설정 ---------------- */
@@ -324,6 +340,14 @@
     }
     return s + '</div>';
   }
+  /* 메모 글도 로그인하면 계정으로 올라간다 — 적는 동안 가려질 곳을 알린다(pii-guard). */
+  function notePii() {
+    var G = window.JCPiiGuard;
+    if (!G || !notesEl || typeof G.scan !== 'function') return;
+    try { G.scan(notesEl, 'account'); } catch (e) {}
+  }
+  d.addEventListener('jc-pii-ready', notePii);
+
   function placeNotes() {
     if (!notesEl) return;
     var notes = data.items.filter(function (it) { return it.type === 'note' && !it.off; });
@@ -332,6 +356,7 @@
       var focusId = null, caret = null, ae = layerHost && layerHost.shadowRoot && layerHost.shadowRoot.activeElement;
       if (ae && ae.tagName === 'TEXTAREA') { focusId = ae.closest('.pn').getAttribute('data-id'); caret = [ae.selectionStart, ae.selectionEnd]; }
       notesEl.innerHTML = html; notesEl._html = html;
+      notePii();
       if (focusId) { var ta = notesEl.querySelector('[data-id="' + focusId + '"] textarea'); if (ta) { ta.focus(); try { ta.setSelectionRange(caret[0], caret[1]); } catch (e) {} } }
     }
     position();
@@ -373,8 +398,7 @@
   /* 쪽 넘김 시작·끝에 메모를 부드럽게 숨기고 띄운다(2026-11-16).
      시작: 넘어가는 면과 함께 .14초 동안 옅어진다.
      끝: 새 면의 글자를 다시 찾아 자리를 잰 뒤(숨긴 채로) .26초 동안 떠오른다. */
-  var noteHold = false, riseT = 0, flatT = 0;
-  function holdNotes() {
+  var noteHold = false, riseT = 0, flatT = 0;  function holdNotes() {
     if (!notesEl || noteHold) return;
     noteHold = true;
     clearTimeout(riseT); clearTimeout(flatT);

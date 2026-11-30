@@ -977,6 +977,7 @@
     el.chatInput.className = 'jca-in';
     el.chatInput.placeholder = PH;
     el.chatInput.setAttribute('aria-label', '비서에게 묻기');
+    el.chatInput.setAttribute('data-pii', 'off');      /* 가림 안내는 비서가 직접 붙인다(지면 공용 안내와 겹치지 않게) */
     el.chatInput.setAttribute('autocomplete', 'off');
     el.chatInput.setAttribute('enterkeyhint', 'send');
     el.chatInput.addEventListener('keydown', function (e) {

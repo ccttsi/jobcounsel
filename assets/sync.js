@@ -27,6 +27,12 @@
   function put(k, v) { try { if (v === null || v === undefined) rawRemove.call(LS, k); else rawSet.call(LS, k, v); } catch (e) {} }
   function readJ(k, def) { try { var v = get(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
   function writeJ(k, v) { put(k, JSON.stringify(v)); }
+  /* 계정으로 올리는 사본만 가린다 — 포스트잇 글에 섞인 이름·연락처를 이름표로(pii-guard).
+     이 기기의 원본은 그대로 둔다(적은 글을 되돌릴 수 없게 바꾸지 않는다). 모듈이 아직 없으면 그대로 올린다. */
+  function outCopy(k, v) {
+    var G = window.JCPiiGuard;
+    try { return (G && typeof G.storage === 'function') ? G.storage(k, v) : v; } catch (e) { return v; }
+  }
   var sess = readJ(SESS, null);
   var dirty = {};
 
@@ -92,7 +98,7 @@
           if (s.v !== lv) { put(k, s.v); changed.push(k); }
           meta[k] = st;
         } else if (lt > st || (!s && lv !== null)) {
-          var t = lt || now; out[k] = { v: lv, t: t }; meta[k] = t;
+          var t = lt || now; out[k] = { v: outCopy(k, lv), t: t }; meta[k] = t;
         }
       });
       writeJ(META, meta);
@@ -115,7 +121,7 @@
   function pushNow() {   // 페이지를 떠날 때: 받기 없이 바뀐 것만 올린다
     if (!sess) return; var ks = Object.keys(dirty); if (!ks.length) return;
     var meta = readJ(META, {}), out = {};
-    ks.forEach(function (k) { out[k] = { v: get(k), t: meta[k] || Date.now() }; });
+    ks.forEach(function (k) { out[k] = { v: outCopy(k, get(k)), t: meta[k] || Date.now() }; });
     try { rpc('jc_push', { p_token: sess.token, p_keys: out }, true).catch(function () {}); } catch (e) {}
   }
   function expire() { sess = null; put(SESS, null); status = { at: 0, err: '' }; paint(); toast('로그인이 만료됐어요. 다시 로그인해 주세요.'); }

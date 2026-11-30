@@ -406,7 +406,7 @@
     var lab = el('label', null, '덱 이름');
     lab.setAttribute('for', 'nm');
     var inp = document.createElement('input');
-    inp.id = 'nm'; inp.type = 'text'; inp.maxLength = 60; inp.value = PICK.name;
+    inp.id = 'nm'; inp.type = 'text'; inp.maxLength = 60; inp.setAttribute('data-pii', 'account'); inp.value = PICK.name;
     field.appendChild(lab); field.appendChild(inp);
     host.appendChild(field);
     var msg = el('p', 'diy-msg');

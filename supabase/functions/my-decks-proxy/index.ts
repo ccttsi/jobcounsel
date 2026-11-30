@@ -40,6 +40,22 @@ const HEX_KEYS = ['bg_custom', 'ink_custom'];
 
 const enc = new TextEncoder();
 
+/* 개인정보 마스킹(pii-mask.js, assets/pii-mask.js 와 바이트까지 같은 사본) — 덱 이름에 섞여 온
+   이름·전화번호를 계정에 넣기 전에 이름표([이름])로 바꾼다. 화면(assets/mydeck-store.js)이 먼저
+   가리지만, 화면을 건너뛴 호출도 있으므로 여기가 마지막 관문이다. */
+import './pii-mask.js';
+type PiiMasked = { text: string; total: number };
+const PII = (globalThis as unknown as { JCPiiMask: { mask: (q: string) => PiiMasked } }).JCPiiMask;
+/** 덱 이름에서 개인정보만 가린다 — 종류 이름표가 들어가 길어지면 다시 자른다. */
+function maskName(name: string): string {
+  try {
+    const r = PII.mask(name);
+    return r.total ? r.text.slice(0, MAX_NAME) : name;
+  } catch (_e) {
+    return name;
+  }
+}
+
 function cors(origin: string | null): Headers {
   const h = new Headers({
     'content-type': 'application/json; charset=utf-8',
@@ -182,7 +198,7 @@ async function handle(req: Request, origin: string | null): Promise<Response> {
   /* --- 저장(새 덱 / 있던 덱) --- */
   if (action === 'save') {
     const deck = (body.deck && typeof body.deck === 'object') ? body.deck as Record<string, unknown> : {};
-    const name = oneLine(deck.name, MAX_NAME);
+    const name = maskName(oneLine(deck.name, MAX_NAME));
     const steps = cleanSteps(deck.steps);
     if (!name) return bad(origin, 'bad_name', '이름은 1~' + MAX_NAME + '자로 적어 주세요.');
     if (!steps.length) return bad(origin, 'bad_deck', '담을 자료가 없습니다.');
@@ -223,7 +239,7 @@ async function handle(req: Request, origin: string | null): Promise<Response> {
   /* --- 이름 바꾸기 --- */
   if (action === 'rename') {
     const id = cleanUuid(body.id);
-    const name = oneLine(body.name, MAX_NAME);
+    const name = maskName(oneLine(body.name, MAX_NAME));
     if (!id) return bad(origin, 'not_found', '그 덱을 찾지 못했어요.', 404);
     if (!name) return bad(origin, 'bad_name', '이름은 1~' + MAX_NAME + '자로 적어 주세요.');
     const r = await sb('jc_my_decks?id=eq.' + id + '&user_id=eq.' + userId, {

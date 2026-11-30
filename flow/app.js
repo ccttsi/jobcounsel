@@ -1182,6 +1182,7 @@
     inp.id = 'deckName';
     inp.type = 'text';
     inp.maxLength = 60;
+    inp.setAttribute('data-pii', 'account');      /* 덱 이름은 계정으로 올라간다 — 가려서 */
     inp.value = DECK_NAME || defaultName();
     inp.addEventListener('input', function () { DECK_NAME = inp.value; });
     field.appendChild(lab); field.appendChild(inp);

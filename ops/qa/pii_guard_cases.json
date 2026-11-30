@@ -1,0 +1,69 @@
+{
+  "v": 1,
+  "note": "지면 공용 개인정보 안내(pii-guard.js) 실측 사례 — 자유 입력칸에 이름·연락처를 적으면 칸 아래 한 줄로 알리고, 값은 건드리지 않으며, 숫자·날짜만 적으면 아무 말도 하지 않는다. 2026-12-01",
+  "cases": [
+    {
+      "id": "intake-memo",
+      "kind": "field",
+      "page": "intake/",
+      "sel": "#memo",
+      "text": "내담자 김민수 씨가 010-1234-5678로 연락 달라 함. 다음 주 재상담.",
+      "mode": "local"
+    },
+    {
+      "id": "hud-memo",
+      "kind": "field",
+      "page": "hud/",
+      "sel": "#lMemo",
+      "prep": "document.querySelector('[data-v=\"log\"]').click()",
+      "text": "이름: 김민수 / 희망직종 사무보조, 통근 40분",
+      "mode": "local"
+    },
+    {
+      "id": "hud-numbers-only",
+      "kind": "field",
+      "page": "hud/",
+      "sel": "#lNum",
+      "prep": "document.querySelector('[data-v=\"log\"]').click()",
+      "text": "3회차 · 2026년 1월 1일 · 3명 · 시급 10,320원",
+      "mode": "none"
+    },
+    {
+      "id": "posting-text",
+      "kind": "field",
+      "page": "posting/",
+      "sel": "#posting",
+      "text": "채용 담당 김민수, 문의 010-1234-5678, 서류는 minsu.kim@example.com",
+      "mode": "local"
+    },
+    {
+      "id": "layer-merge-exp",
+      "kind": "field",
+      "page": "layer-merge/",
+      "sel": "#l1in",
+      "text": "편의점 2년, 김민수 씨와 조별과제 팀장, 010-1234-5678",
+      "mode": "local"
+    },
+    {
+      "id": "postit-note",
+      "kind": "note",
+      "page": "intake/",
+      "text": "내담자 김민수 씨 010-1234-5678",
+      "mode": "account"
+    }
+  ],
+  "sweep": [
+    "",
+    "intake/",
+    "hud/",
+    "posting/",
+    "layer-merge/",
+    "theory/",
+    "transit/",
+    "dacum/",
+    "flow/",
+    "mydeck/",
+    "pay-calc/",
+    "kdt-calc/"
+  ]
+}
