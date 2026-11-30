@@ -29,6 +29,11 @@
  * 화면 밖으로 내보내는 것은 없다. 외부 서버를 부르지 않는다 — 예외는 6) 오류 수집 하나뿐이고,
  * 그마저도 운영 도메인에서만이다.
  */
+/* 섹터 머리말 제목(.brand·.jc-title)은 로고처럼 자기 크기 규칙만 따른다 — 화면 설정 「글자 크기」를 키우면
+   휴대폰 머리말에서 제목이 세 줄로 넘쳐 잘렸다(2026-11-30, 360px · 1.3배). 본문 글자는 그대로 커진다.
+   대문이 로고(.cctt-lockup)를 빼는 것과 같은 장치(prefs.js가 window.JC_FS_SKIP을 읽는다). */
+window.JC_FS_SKIP = ((window.JC_FS_SKIP ? window.JC_FS_SKIP + ',' : '') + '.brand,.jc-title');
+
 (function () {
   'use strict';
   if (window.JCCore) return;

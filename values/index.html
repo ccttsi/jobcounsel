@@ -54,7 +54,7 @@ button{font-family:inherit;font-size:inherit;color:inherit;letter-spacing:inheri
 
 /* ── 머리말 (공통 패턴) ── */
 .hd{display:flex;align-items:center;gap:10px;padding:14px 0 12px;border-bottom:1px solid var(--line);margin-bottom:22px}
-.hd .ib{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:var(--muted)}
+.hd .ib{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:12px;color:var(--muted);border:1px solid var(--line);background:var(--panel)}
 .hd .ib svg{width:22px;height:22px}
 .hd .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink);text-decoration:none;min-height:44px}
 .hd .brand svg{width:24px;height:24px;color:var(--acc)}
@@ -190,7 +190,7 @@ button{font-family:inherit;font-size:inherit;color:inherit;letter-spacing:inheri
 
 /* ── 좁은 화면 다듬기 ── */
 .hd .rst{white-space:nowrap}.hd .brand{min-width:0}
-@media (max-width:380px){.hd{gap:6px}.hd .brand{font-size:16.5px;gap:6px}.hd .brand .jc-tt span{display:none}.hd .rst{padding:0 11px;font-size:13px}
+@media (max-width:380px){.hd{gap:6px}.hd .brand{font-size:16.5px;gap:6px}.hd .rst{padding:0 11px;font-size:13px}
  .steps{gap:5px}.steps li{flex-direction:column;justify-content:flex-start;text-align:center;gap:5px;padding:9px 4px;font-size:12px;line-height:1.35}}
 @media (min-width:381px) and (max-width:480px){.steps li{padding:9px 8px;gap:6px}}
 .beam{margin-bottom:12px}
@@ -316,13 +316,22 @@ button{font-family:inherit;font-size:inherit;color:inherit;letter-spacing:inheri
   .result{row-gap:8px}
   .radar{width:min(290px,100%)}
 }
+/* 휴대폰: 「처음으로」는 아이콘만 — 누르는 칸 44px, 보이는 상자 34px(분류 교차 사전 규격, 2026-11-30) */
+@media (max-width:420px){
+  .hd .brand{font-size:14px}
+  .hd .rst{position:relative;flex:none;width:44px;padding:0;justify-content:center;border-color:transparent;background:transparent}
+  .hd .rst span{display:none}
+  .hd .rst::before{content:"";position:absolute;inset:5px;border-radius:10px;border:1px solid var(--line-2);background:var(--panel)}
+  .hd .rst svg{position:relative;color:var(--acc)}
+}
+@media (max-width:380px){.hd .brand{font-size:13.5px}}
 </style>
 </head>
 <body data-jc-tool="values">
 <div class="wrap">
   <header class="hd">
     <a class="ib" href="../" aria-label="자료실 첫 화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></a>
-    <a class="brand" href="./"><svg class="jc-hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3"/><path d="M5 6h14"/><path d="m5 6-2.5 6a3.5 3.5 0 0 0 7 0L7 6"/><path d="m19 6-2.5 6a3.5 3.5 0 0 0 7 0L21 6"/><path d="M12 6v15"/><path d="M8 21h8"/></svg><span class="jc-tt">가치 저울 <span>카드 소트</span></span></a>
+    <a class="brand" href="./"><svg class="jc-hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3"/><path d="M5 6h14"/><path d="m5 6-2.5 6a3.5 3.5 0 0 0 7 0L7 6"/><path d="m19 6-2.5 6a3.5 3.5 0 0 0 7 0L21 6"/><path d="M12 6v15"/><path d="M8 21h8"/></svg><span class="jc-tt">가치&nbsp;저울 <span>카드&nbsp;소트</span></span></a>
     <button type="button" class="rst" id="rst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>처음으로</span></button>
     <span data-jc-prefs></span>
   </header>
