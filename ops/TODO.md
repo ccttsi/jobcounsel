@@ -19,7 +19,8 @@
   - [x] **규칙 보정** — 「성명: 이영희」가 「[이름]희」로 끝 글자를 남기던 것을 고쳤다(이름 뒤 낱말 경계까지 2~4글자). 세 사본 바이트 동일 · 시험 53문 + 지면 글 8,283문 오탐 0 그대로.
   - [x] **시험** — `assistant/test/pii-guard-cases.json`(11문: 나갈 사본만 가림·가릴 것 없으면 원래 문자열 그대로·다른 키·깨진 값 불변) · `validate_repo.py --only pii` 가 세 사본·배선·지면 46장 커버리지를 본다.
   - [x] **실측** — `ops/qa/pii_guard_probe.py`: 390·1280에서 6개 사례(포스트잇 포함) + 12개 지면 쓸기 = 36건 통과(콘솔 0·넘침 0·44px 미달 0).
-  - [ ] PR · CI 3종 · 머지 · 라이브 확인
+  - [x] PR **#649** → CI 3종 초록(static-checks 31초 · smoke-tests 9분50초 · Cloudflare Pages) → 스쿼시 머지 **`25b864fc`** → main ci-gate run 46508585236 **static·smoke 모두 success** · `deploy-edge` **성공**(assistant-proxy 81kB · my-decks-proxy 14kB 재배포).
+  - [x] **라이브 확인** — `witw.pages.dev/assets/pii-guard.js` 200 · 저장소와 SHA-256 일치(`903cbc80…`) · `marker.js` 가 `pii-guard.js` 를 부름 · 라이브 실측 36건 통과(390·1280, 포스트잇 「계정에 올릴 때 … 가려서 저장해요」 포함, 콘솔 0·넘침 0·44px 미달 0). 원격 브랜치 `feat/pii-mask-all-sectors-1201` 삭제 완료.
 
 - **2026-11-30 [3번] FTN-4 — AUP 비서 vs FTN-3b v16 맞대기 실측 (누가: 피클)** — 태화님 「순차진행」의 3번(2번 트랙 ①·② 배선 #635·#637 뒤).
   - [x] **규격 확인** — 노션 「FTN — 진짜 파인튜닝 하부계획」 FTN-4: 같은 시험 문항으로 ① AUP 비서(Gemini) ② FTN 모델(+같은 근거·같은 검사기) 항목별 비교, G-FTN(자료 안내·답 모양·거절에서 AUP 이상 · 수치는 검사기 뒤 100% · 공격 시험 통과).
