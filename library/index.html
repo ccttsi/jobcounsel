@@ -3794,7 +3794,7 @@ icons();
 const m = location.hash.match(/^#vol-(\d{2,3})$/);   // 권이 늘어나도 그대로(VOLS에 있는 번호만 연다)
 if (m && VOLS.some(v => v.id === parseInt(m[1], 10))) setTimeout(() => openSlate(parseInt(m[1], 10)), 300);
 </script>
-<script>window.JC_FS_SKIP = '.book, .bookend';</script>
+<script>window.JC_FS_SKIP = ((window.JC_FS_SKIP ? window.JC_FS_SKIP + ',' : '') + '.book, .bookend');</script>
 <script src="../assets/marker.js" defer></script>
 <script>/* 휴대폰에서는 읽기 책상의 섹션을 제목만 보이게 접어 두고(첫 섹션 「핵심 메시지」는 펼친 채), 누르면 펼친다 */
 window.JC_FOLD = [{ box: '#dBody > section.sec:first-of-type', head: '.sec-title', open: true }, { box: '#dBody > section.sec', head: '.sec-title' }];</script>

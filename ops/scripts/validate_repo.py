@@ -1469,7 +1469,10 @@ TEXT_QUOTED_PREFIXES = (
 )
 # 값 자체가 인용문인 칸 — 어느 파일에 있든 표기를 고치지 않는다.
 TEXT_QUOTED_KEYS = {"text", "title_original", "source_name", "quote", "excerpt",
-                    "raw", "kw_source", "trainGoal", "name_original"}
+                    "raw", "kw_source", "trainGoal", "name_original",
+                    # 모델이 쓴 답의 기록(성적표·FTN-4 보고서) — 화면 문구가 아니라 «원문 그대로» 남기는 값이다.
+                    # 고치면 무엇을 채점했는지가 달라지므로 린터가 손대지 않는다.
+                    "answer_head"}
 
 TEXT_RULES = (
     # (규칙 이름, 찾을 모양, 고칠 말, 왜 그런가)

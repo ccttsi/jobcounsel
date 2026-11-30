@@ -22,13 +22,19 @@ import dev.witw.widget.Store.motionOn
 
 abstract class CardWidget(private val feed: Feed) : AppWidgetProvider() {
     override fun onUpdate(c: Context, m: AppWidgetManager, ids: IntArray) {
-        Render.full(c, feed)
+        offMain { Render.full(c, feed) }
         RefreshJob.schedule(c)
         if (Store.edition(c, feed) == null) RefreshJob.now(c)
     }
     override fun onEnabled(c: Context) { RefreshJob.schedule(c); RefreshJob.now(c) }
     /** 크기를 바꾸면 줄바꿈·요약 줄 수를 다시 잰다. */
-    override fun onAppWidgetOptionsChanged(c: Context, m: AppWidgetManager, id: Int, o: Bundle) = Render.full(c, feed)
+    override fun onAppWidgetOptionsChanged(c: Context, m: AppWidgetManager, id: Int, o: Bundle) = offMain { Render.full(c, feed) }
+
+    /** 카드 그림·줄바꿈 재기는 메인 스레드 밖에서 — 런처·흔들기 서비스가 기다리지 않게. */
+    private fun offMain(work: () -> Unit) {
+        val p = goAsync()
+        Thread { try { work() } finally { p.finish() } }.start()
+    }
 }
 
 class BriefingWidget : CardWidget(Feed.BRIEFING)
@@ -119,8 +125,8 @@ object Render {
         on.setViewVisibility(id, View.VISIBLE)
         m.partiallyUpdateAppWidget(ids, on)
         val key = "${f.key}:$id"
-        tokens[key]?.let { main.removeCallbacksAndMessages(it) }
-        val token = Any(); tokens[key] = token
+        val token = Any()
+        synchronized(tokens) { tokens[key]?.let { main.removeCallbacksAndMessages(it) }; tokens[key] = token }
         main.postDelayed({
             val off = RemoteViews(c.packageName, R.layout.widget_root)
             off.setViewVisibility(id, View.GONE)
@@ -167,12 +173,14 @@ object Render {
     fun root(c: Context, f: Feed, g: Geom, preview: Boolean = false): RemoteViews {
         val v = RemoteViews(c.packageName, R.layout.widget_root)
         val base = if (f == Feed.BRIEFING) 100 else 200
-        val cards = Store.edition(c, f)?.cards ?: emptyList()
+        val ed = Store.edition(c, f)
+        val cards = ed?.cards ?: emptyList()
+        val date = ed?.date?.split("-")?.takeIf { it.size == 3 }?.let { "${it[1].toInt()}.${it[2].toInt()}" } ?: ""
         v.removeAllViews(R.id.flipper)
         v.removeAllViews(R.id.flipper_back)
         // 같은 카드 묶음을 두 벌(다음·이전 방향) — 카드 그림은 한 번만 만들어 두 묶음이 함께 쓴다(그래프 비트맵도 한 장)
         cards.forEachIndexed { i, card ->
-            val one = item(c, f, i, cards.size, card, g)
+            val one = item(c, f, i, cards.size, card, g, date)
             v.addView(R.id.flipper, one); v.addView(R.id.flipper_back, one)
         }
         val has = cards.isNotEmpty()
@@ -296,7 +304,7 @@ object Render {
 
     /* ───────── 카드 한 장 ───────── */
 
-    fun item(c: Context, f: Feed, i: Int, n: Int, card: Card, g: Geom): RemoteViews {
+    fun item(c: Context, f: Feed, i: Int, n: Int, card: Card, g: Geom, date: String = ""): RemoteViews {
         val v = RemoteViews(c.packageName, R.layout.widget_item)
         val hue = hueOf(f, i, card.cat)
         v.setInt(R.id.item, "setBackgroundResource", GLOW[hue])
@@ -305,6 +313,7 @@ object Render {
         v.setTextViewText(R.id.label, if (f == Feed.BRIEFING) "BRIEFING" else "EMERGING")
         v.setTextViewText(R.id.cat, card.cat)
         v.setTextViewText(R.id.folio, "%02d / %02d".format(i + 1, n))
+        v.setTextViewText(R.id.date, date)
         v.setTextViewText(R.id.mark, "%02d".format(i + 1))
 
         val dm = c.resources.displayMetrics
@@ -313,13 +322,29 @@ object Render {
 
         // 숫자 줄 + 미니 그래프
         val (big, unit) = splitNum(card.num)
-        val small = listOf(unit, card.numLabel).filter { it.isNotBlank() }.joinToString(" · ")
         val bmp = chart(c, card.bars, card.dim)
         val hasNum = big.isNotBlank()
         v.setViewVisibility(R.id.numrow, if (hasNum || bmp != null) View.VISIBLE else View.GONE)
         v.setTextViewText(R.id.num, big)
         v.setViewVisibility(R.id.num, if (hasNum) View.VISIBLE else View.GONE)
-        v.setTextViewText(R.id.unit, if (hasNum) small else card.numLabel)
+        // 숫자 옆 두 줄: 단위(갈래 색) / 설명(옅게). 숫자가 없으면 설명만 한 줄.
+        v.setTextViewText(R.id.unit, if (hasNum) unit else "")
+        v.setViewVisibility(R.id.unit, if (hasNum && unit.isNotBlank()) View.VISIBLE else View.GONE)
+        // 설명은 통째로 들어갈 때만 둔다(«참여 청…»처럼 잘린 꼬리는 남기지 않는다 — 부제에 같은 말이 있다).
+        val subPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 11.5f, dm)
+            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+        }
+        val label = card.numLabel.trim()
+        val numPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 46f, dm)
+            typeface = Typeface.create("sans-serif-condensed", Typeface.BOLD)
+        }
+        // 숫자 옆 칸의 실제 폭 = 본문 폭 − 그래프(104+8) − 숫자 − 왼쪽 여백 8 − 여유 4
+        val room = contentW - (if (bmp != null) px(112f) else 0f) - (if (hasNum) numPaint.measureText(big) else 0f) - px(12f)
+        val fits = label.isNotEmpty() && subPaint.measureText(label) <= room
+        v.setTextViewText(R.id.unitsub, if (fits) label else "")
+        v.setViewVisibility(R.id.unitsub, if (fits) View.VISIBLE else View.GONE)
         if (bmp != null) {
             v.setImageViewBitmap(R.id.chart, bmp)
             if (Build.VERSION.SDK_INT >= 31) v.setColorStateList(R.id.chart, "setImageTintList", HUE[hue])

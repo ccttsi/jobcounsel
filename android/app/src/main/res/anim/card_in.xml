@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 다음 카드(▶): 오른쪽에서 밀려 들어오며 나타난다. 나가는 장과 동시에 겹쳐 흐른다(transform·opacity만). -->
+<!-- 다음 카드(▶): 오른쪽에서 밀려 들어온다.
+     깜빡임 방지: 들어오는 장은 0.2초 만에 다 진해지고(선형), 나가는 장은 그 뒤에야 옅어진다 — 두 장이 함께 반투명해지는 순간이 없다. -->
 <set xmlns:android="http://schemas.android.com/apk/res/android"
-    android:duration="460"
-    android:interpolator="@android:interpolator/fast_out_slow_in"
-    android:shareInterpolator="true">
-    <alpha android:fromAlpha="0" android:toAlpha="1" />
-    <translate android:fromXDelta="26%" android:toXDelta="0" />
+    android:shareInterpolator="false">
+    <alpha android:fromAlpha="0" android:toAlpha="1" android:duration="200"
+        android:interpolator="@android:interpolator/linear" />
+    <translate android:fromXDelta="26%" android:toXDelta="0" android:duration="460"
+        android:interpolator="@android:interpolator/fast_out_slow_in" />
     <scale android:fromXScale="0.97" android:toXScale="1" android:fromYScale="0.97" android:toYScale="1"
-        android:pivotX="50%" android:pivotY="50%" />
+        android:pivotX="50%" android:pivotY="50%" android:duration="460"
+        android:interpolator="@android:interpolator/fast_out_slow_in" />
 </set>

@@ -5,6 +5,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
+import dev.witw.widget.Store.failedAt
 
 /** 자료실의 두 지면. 데이터 주소는 사이트가 이미 공개하는 data 폴더의 json — 읽기만 한다. */
 enum class Feed(val key: String, val label: String, val page: String, val json: String) {
@@ -81,16 +82,28 @@ object Store {
         } catch (e: Exception) { null }
     }
 
-    fun save(c: Context, e: Edition) {
+    /** 저장하고, 내용이 실제로 바뀌었으면 true. 같은 판이면 확인 시각만 고친다(위젯을 다시 그리지 않게). */
+    fun save(c: Context, e: Edition): Boolean {
         val a = JSONArray(); e.cards.forEach { a.put(it.toJson()) }
-        val o = JSONObject().put("date", e.date).put("head", e.head).put("cards", a)
-        val prev = edition(c, e.feed)
+        val o = JSONObject().put("date", e.date).put("head", e.head).put("cards", a).toString()
+        val old = sp(c).getString("ed_" + e.feed.key, null)
+        val prevDate = edition(c, e.feed)?.date
         sp(c).edit().apply {
-            putString("ed_" + e.feed.key, o.toString())
-            if (prev?.date != e.date) putInt("ix_" + e.feed.key, 0)   // 새 판은 표지부터
+            if (old != o) putString("ed_" + e.feed.key, o)
+            if (prevDate != e.date) putInt("ix_" + e.feed.key, 0)   // 새 판은 표지부터
             putLong("at_" + e.feed.key, System.currentTimeMillis())
         }.apply()
+        return old != o
     }
+
+    fun touch(c: Context, f: Feed) = sp(c).edit().putLong("at_" + f.key, System.currentTimeMillis()).apply()
+    private fun tagKey(f: Feed) = "etag_" + f.key
+    fun etag(c: Context, f: Feed): String? = sp(c).getString(tagKey(f), null)
+    fun setEtag(c: Context, f: Feed, v: String?) = sp(c).edit().putString(tagKey(f), v).apply()
+    /** 마지막으로 받기에 실패한 시각(0이면 최근 성공). 앱 화면의 «연결 상태»에 쓴다. */
+    var Context.failedAt: Long
+        get() = sp(this).getLong("failed_at", 0)
+        set(v) = sp(this).edit().putLong("failed_at", v).apply()
 
     fun index(c: Context, f: Feed): Int = sp(c).getInt("ix_" + f.key, 0)
     fun setIndex(c: Context, f: Feed, i: Int) = sp(c).edit().putInt("ix_" + f.key, i).apply()
@@ -116,21 +129,33 @@ object Store {
 }
 
 object Fetcher {
-    private fun get(url: String): String {
-        val u = URL(url + "?t=" + System.currentTimeMillis() / 600000)   // 10분 단위로만 캐시를 비켜 간다
-        val con = u.openConnection() as HttpURLConnection
-        con.connectTimeout = 15000; con.readTimeout = 20000
-        con.setRequestProperty("Accept", "application/json")
-        con.setRequestProperty("User-Agent", "WitwWidget/1.0 (Android)")
-        try {
-            if (con.responseCode !in 200..299) throw IllegalStateException("HTTP " + con.responseCode)
-            return con.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
-        } finally { con.disconnect() }
+    /** 결과: 새 본문(바뀜) 또는 null(서버가 «바뀐 것 없음» 304). 실패하면 예외. */
+    private fun get(c: Context, f: Feed): String? {
+        var last: Exception? = null
+        for (attempt in 0..1) {                                     // 일시적인 끊김에 한 번 더(2초 뒤)
+            try {
+                val con = URL(f.json).openConnection() as HttpURLConnection
+                con.connectTimeout = 12000; con.readTimeout = 20000
+                con.useCaches = false
+                con.setRequestProperty("Accept", "application/json")
+                con.setRequestProperty("User-Agent", "WitwWidget/1.1 (Android)")
+                Store.etag(c, f)?.let { con.setRequestProperty("If-None-Match", it) }
+                try {
+                    val code = con.responseCode
+                    if (code == 304) return null
+                    if (code !in 200..299) throw IllegalStateException("HTTP $code")
+                    val body = con.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+                    Store.setEtag(c, f, con.getHeaderField("ETag"))
+                    return body
+                } finally { con.disconnect() }
+            } catch (e: Exception) { last = e; if (attempt == 0) Thread.sleep(2000) }
+        }
+        throw last ?: IllegalStateException("fetch failed")
     }
 
-    fun fetch(f: Feed): Edition = when (f) {
-        Feed.BRIEFING -> briefing(JSONObject(get(f.json)))
-        Feed.EMERGING -> emerging(JSONObject(get(f.json)))
+    fun parse(f: Feed, body: String): Edition = when (f) {
+        Feed.BRIEFING -> briefing(JSONObject(body))
+        Feed.EMERGING -> emerging(JSONObject(body))
     }
 
     private fun firstNum(a: JSONArray?): Pair<String, String> {
@@ -189,15 +214,22 @@ object Fetcher {
         return Edition(Feed.EMERGING, date, head, list)
     }
 
-    /** 두 지면을 받아 저장한다. 한쪽이 실패해도 다른 쪽은 저장하고, 실패한 쪽은 어제 판을 그대로 둔다. */
-    fun refreshAll(c: Context): Boolean {
+    /**
+     * 두 지면을 받아 저장한다. 한쪽이 실패해도 다른 쪽은 저장하고, 실패한 쪽은 어제 판을 그대로 둔다.
+     * 결과: (모두 성공했는지, 내용이 실제로 바뀐 지면들).
+     */
+    fun refreshAll(c: Context): Pair<Boolean, List<Feed>> {
         var ok = true
+        val changed = mutableListOf<Feed>()
         for (f in Feed.entries) {
             try {
-                val e = fetch(f)
-                if (e.cards.size > 1) Store.save(c, e) else ok = false
+                val body = get(c, f)
+                if (body == null) { Store.touch(c, f); continue }   // 304: 바뀐 것 없음
+                val e = parse(f, body)
+                if (e.cards.size > 1) { if (Store.save(c, e)) changed += f } else ok = false
             } catch (e: Exception) { ok = false }
         }
-        return ok
+        c.failedAt = if (ok) 0 else System.currentTimeMillis()
+        return ok to changed
     }
 }

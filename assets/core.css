@@ -86,3 +86,20 @@ body[data-jc-tool] .jc-hic {
     letter-spacing: -.03em;
   }
 }
+/* 2026-11-30 태화님(안드로이드 360px대 사진): 휴대폰에서 섹터 제목이 「Today’s Briefi…」「장점 ↔ 단점 뒤집…」처럼 한 줄 말줄임으로 잘렸다.
+   좁은 화면(≤419px)에서는 줄임표 대신 띄어쓰기 기준으로 고르게 «최대 두 줄»로 접는다 — 두 줄(약 33px)은 44px 머리말 줄 안에 들어간다. */
+@media (max-width: 419px) {
+  body[data-jc-tool] :is(header:not(.hero), .top, .top-in, .hd, .hdr, .bar) :is(.brand, h1, .jc-title, .kick) > .jc-tt,
+  body[data-jc-tool] :is(header:not(.hero), .top, .top-in, .hd, .hdr, .bar) :is(.brand, h1) > a:only-child > .jc-tt {
+    white-space: normal;
+    text-overflow: clip;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    line-height: 1.2;
+    text-wrap: balance;
+    word-break: keep-all;
+    overflow-wrap: normal;
+  }
+}

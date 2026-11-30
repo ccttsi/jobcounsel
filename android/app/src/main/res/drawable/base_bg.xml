@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <corners android:radius="@dimen/widget_radius" />
-    <gradient android:angle="270" android:startColor="@color/w_base_top" android:endColor="@color/w_base_bot" />
-</shape>
+<!-- 바탕: 은은한 세로 그라데이션 + 가장자리 얇은 선(유리판 마감). 위쪽 1dp는 살짝 밝게 — 빛이 위에서 닿는 느낌. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <corners android:radius="@dimen/widget_radius" />
+            <gradient android:angle="270" android:startColor="@color/w_base_top" android:endColor="@color/w_base_bot" />
+            <stroke android:width="1dp" android:color="@color/w_hair" />
+        </shape>
+    </item>
+    <item android:left="1dp" android:right="1dp" android:top="1dp" android:bottom="1dp">
+        <shape>
+            <corners android:radius="@dimen/widget_radius" />
+            <gradient android:angle="270" android:startColor="@color/w_hair_hi" android:centerColor="#00000000" android:endColor="#00000000" />
+        </shape>
+    </item>
+</layer-list>
