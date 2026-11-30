@@ -143,7 +143,8 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
                     "source": record.get("source", ""),
                     "status": status or "draft",
                     "evidence": len(inputs["evidence"].split("\n")) if inputs["evidence"] else 0,
-                    "refs": sft_format.refs_list(record.get("refs")),
+                    "refs": sft_format.refs_list(record.get("refs"), inputs["n_evidence"]),
+                    "refs_line": sft_format.refs_line(record.get("refs"), inputs["n_evidence"]),
                     "answer_chars": len(answer),
                     "prompt_chars": size,
                 },
@@ -166,6 +167,7 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
         "evidence": histogram(str(r["meta"]["evidence"]) for r in out),
         "answer_chars": stats([r["meta"]["answer_chars"] for r in out]),
         "prompt_chars": stats([r["meta"]["prompt_chars"] for r in out]),
+        "refs": refs_stats(out),
         "refusal_share": round(
             sum(1 for r in out if r["meta"]["style"] == "거절") / len(out), 3) if out else 0.0,
         "drafts_included": sum(1 for r in out if r["meta"]["status"] == "draft"),
@@ -173,6 +175,23 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
         "dropped_sample": dropped[:20],
     }
     return out, report
+
+
+def refs_stats(rows):
+    """답 끝 인용 줄의 분포 — e번호별 몇 건이 인용했는지와 «인용 없음» 건수.
+
+    FTN-4 가 찾은 «e1 0건» 같은 밀림을 표 하나로 보이게 한다(정상이면 e1 이 가장 많다).
+    """
+    by_number, none, multi = {}, 0, 0
+    for row in rows:
+        nums = row["meta"]["refs"]
+        if not nums:
+            none += 1
+        if len(nums) > 1:
+            multi += 1
+        for n in nums:
+            by_number[f"e{n}"] = by_number.get(f"e{n}", 0) + 1
+    return {"e_number": dict(sorted(by_number.items())), "none": none, "two_or_more": multi}
 
 
 def histogram(values):
@@ -284,7 +303,8 @@ def main(argv=None):
     with open(os.path.join(args.out, "manifest.json"), "w", encoding="utf-8") as fh:
         json.dump(report, fh, ensure_ascii=False, indent=2, sort_keys=True)
         fh.write("\n")
-    print(json.dumps({k: report[k] for k in ("source", "kept", "dropped", "split", "drafts_included", "fingerprint")},
+    print(json.dumps({k: report[k] for k in ("source", "kept", "dropped", "split", "drafts_included",
+                                            "refs", "fingerprint")},
                      ensure_ascii=False))
     print(f"저장: {args.out}/train.jsonl · valid.jsonl · manifest.json")
     return 0

@@ -36,7 +36,7 @@ GUIDE = sft_format.guide_text()
 
 
 def record(ident="T-001", q="최저임금 시급이 얼마예요?", answer="2026년 최저임금은 시간급 10,320원입니다. 자료실 계산기에서 확인할 수 있어요.",
-           evidence=("【최저임금】 2026년 시간급 10,320원.",), refs=(0,), status="train", ok=True):
+           evidence=("【최저임금】 2026년 시간급 10,320원.",), refs=(1,), status="train", ok=True):
     blocks = [f"<guide>\n{GUIDE}\n</guide>"]
     for n, body in enumerate(evidence, 1):
         blocks.append(f'<evidence id="e{n}">\n{body}\n</evidence>')
@@ -88,12 +88,55 @@ class FormatTest(unittest.TestCase):
         self.assertTrue(messages[2]["content"].endswith("[[REFS:]]"))
 
     def test_refs_line_uses_one_based_ids(self):
-        rec = record(refs=(0, 2))
+        """`refs` 는 1부터 세는 번호다 — 더하지 않고 그대로 e번호가 된다(FTN-4 회귀)."""
+        rec = record(refs=(1, 3))
         self.assertEqual(sft_format.refs_line(rec["refs"]), "[[REFS:e1,e3]]")
+        self.assertEqual(sft_format.refs_list([2]), [2])
+        self.assertEqual(sft_format.refs_list([1, 2, 1]), [1, 2])
+        self.assertEqual(sft_format.refs_list([]), [])
+        self.assertEqual(sft_format.refs_line([]), "[[REFS:]]")
         body, nums = sft_format.strip_refs("답입니다\n[[REFS:e2,e3]]")
         self.assertEqual((body, nums), ("답입니다", [2, 3]))
         body, nums = sft_format.strip_refs("답입니다")
         self.assertEqual((body, nums), ("답입니다", []))
+
+    def test_refs_zero_is_legacy_zero_based(self):
+        """0 이 섞인 옛 초안만 한 칸 올린다(1-based 초안에는 0 이 나오지 않는다)."""
+        self.assertEqual(sft_format.refs_list([0, 2]), [1, 3])
+
+    def test_refs_beyond_evidence_are_dropped(self):
+        self.assertEqual(sft_format.refs_list([1, 4], n_evidence=2), [1])
+        self.assertEqual(sft_format.refs_line([3], n_evidence=2), "[[REFS:]]")
+
+    def test_answer_has_single_trailing_refs_line(self):
+        """답 본문에 남은 인용 표시는 떼고 끝에 한 줄만 붙인다 — 검수 뒤 `refs` 가 정본이다."""
+        rec = record(answer="2026년 최저임금은 시간급 10,320원입니다[[REFS:e2]]. 계산기에서 확인하세요.", refs=(1,))
+        answer = sft_format.build_messages(rec)[2]["content"]
+        self.assertEqual(answer.count("[[REFS:"), 1)
+        self.assertTrue(answer.endswith("[[REFS:e1]]"))
+        self.assertNotIn("e2", answer)
+
+    def test_approved_data_keeps_e1(self):
+        """확정 490건의 인용 줄에 e1 이 있고, 근거 밖 번호·e0 이 없다(한 칸 밀림 회귀)."""
+        counted = {}
+        rows = 0
+        for name in ("train.jsonl", "valid.jsonl"):
+            path = os.path.join(ROOT, "mlc", "qa", name)
+            with open(path, encoding="utf-8") as fh:
+                for line in fh:
+                    if not line.strip():
+                        continue
+                    rows += 1
+                    rec = json.loads(line)
+                    bodies = sft_format.parse_input(rec.get("input", ""))[2]
+                    nums = sft_format.refs_list(rec.get("refs"), len(bodies))
+                    self.assertTrue(all(1 <= n <= len(bodies) for n in nums), rec["id"])
+                    for n in nums:
+                        counted[f"e{n}"] = counted.get(f"e{n}", 0) + 1
+        self.assertGreater(rows, 400)
+        self.assertIn("e1", counted, "e1 이 하나도 없다 — 인용 번호가 다시 밀렸다")
+        self.assertNotIn("e0", counted)
+        self.assertGreater(counted["e1"], counted.get("e2", 0))
 
     def test_without_refs(self):
         messages = sft_format.build_messages(record(), with_refs=False)
@@ -113,7 +156,7 @@ class PrepareTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             rows = [
                 record("OK-1"),
-                record("OK-2", q="구직급여 상한은 얼마인가요?", refs=(0,)),
+                record("OK-2", q="구직급여 상한은 얼마인가요?", refs=(1,)),
                 record("DRAFT-1", q="실업급여 신청은 어떻게 하나요?", status="draft"),
                 record("BAD-1", q="국민연금 요율은요?", ok=False),
                 record("PII-1", q="010-1234-5678로 연락 주세요"),
