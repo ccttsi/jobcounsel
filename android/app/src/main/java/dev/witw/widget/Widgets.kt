@@ -83,36 +83,64 @@ object Render {
         return Geom(w, h)
     }
 
-    /** 한 장 넘기기: 위젯은 보이는 장만 바꿔 두 장이 겹쳐 흐르게 하고, 알림도 같은 장으로 맞춘다. */
+    /* ───────── 장면: 늘 도는 장면(바탕) · 넘김 효과 · 흔들기 효과 ───────── */
+
+    fun sceneId(f: Feed) = if (f == Feed.BRIEFING) R.id.aura else R.id.orbit
+    fun turnId(f: Feed) = if (f == Feed.BRIEFING) R.id.turn_br else R.id.turn_em
+    fun burstId(f: Feed) = if (f == Feed.BRIEFING) R.id.burst_br else R.id.burst_em
+
+    /** 지금 보이는 카드의 갈래 색(자원 id). */
+    fun hueRes(c: Context, f: Feed): Int? {
+        val i = index(c, f)
+        val card = Store.edition(c, f)?.cards?.getOrNull(i) ?: return null
+        return HUE[hueOf(f, i, card.cat)]
+    }
+
+    private val main = android.os.Handler(android.os.Looper.getMainLooper())
+    private val tokens = HashMap<String, Any>()
+
+    /**
+     * 한 번 재생하는 효과를 띄운다: GONE→VISIBLE로 되켜서 처음부터 재생하고(연달아 눌러도 깔끔하게 다시 시작),
+     * 장면 안에서 다 옅어진 뒤(hideMs) 치운다. 앞서 걸어 둔 «치우기»는 지워서 새 효과를 중간에 끊지 않는다.
+     */
+    private fun play(c: Context, f: Feed, id: Int, hideMs: Long) {
+        val ids = ids(c, f)
+        if (ids.isEmpty()) return
+        val m = AppWidgetManager.getInstance(c)
+        val on = RemoteViews(c.packageName, R.layout.widget_root)
+        on.setViewVisibility(id, View.GONE)
+        if (Build.VERSION.SDK_INT >= 31) hueRes(c, f)?.let { on.setColorStateList(id, "setIndeterminateTintList", it) }
+        on.setViewVisibility(id, View.VISIBLE)
+        m.partiallyUpdateAppWidget(ids, on)
+        val key = "${f.key}:$id"
+        tokens[key]?.let { main.removeCallbacksAndMessages(it) }
+        val token = Any(); tokens[key] = token
+        main.postDelayed({
+            val off = RemoteViews(c.packageName, R.layout.widget_root)
+            off.setViewVisibility(id, View.GONE)
+            m.partiallyUpdateAppWidget(ids, off)
+        }, token, hideMs)
+    }
+
+    /**
+     * 한 장 넘기기: 보이는 장만 바꿔 두 장이 겹쳐 흐르게 한다.
+     * 늘 도는 장면은 다시 시작하지 않고 색만 새 카드 색으로 바꾼다(이어서 흐른다). 넘김 효과를 한 번 재생하고, 알림도 같은 장으로 맞춘다.
+     */
     fun move(c: Context, f: Feed) {
         val ids = ids(c, f)
         if (ids.isNotEmpty()) {
             val v = RemoteViews(c.packageName, R.layout.widget_root)
             v.setDisplayedChild(R.id.flipper, index(c, f))
+            if (Build.VERSION.SDK_INT >= 31) hueRes(c, f)?.let { v.setColorStateList(sceneId(f), "setIndeterminateTintList", it) }
             AppWidgetManager.getInstance(c).partiallyUpdateAppWidget(ids, v)
+            if (c.motionOn) play(c, f, turnId(f), 1700)
         }
         Notifier.show(c)
     }
 
-    /** 흔들기: 지금 보이는 카드 색으로 효과 장면을 잠깐 보였다가(보일 때 한 번 재생) 다시 감춘다. 카드는 넘기지 않는다. */
+    /** 흔들기: 지금 보이는 카드 색으로 효과 장면을 한 번 재생한다(끝 0.6초는 장면 안에서 옅어짐). 카드는 넘기지 않는다. */
     fun shake(c: Context) {
-        val m = AppWidgetManager.getInstance(c)
-        for (f in Feed.entries) {
-            val ids = ids(c, f)
-            if (ids.isEmpty()) continue
-            val burst = if (f == Feed.BRIEFING) R.id.burst_br else R.id.burst_em
-            val card = Store.edition(c, f)?.cards?.getOrNull(index(c, f))
-            val on = RemoteViews(c.packageName, R.layout.widget_root)
-            if (Build.VERSION.SDK_INT >= 31 && card != null)
-                on.setColorStateList(burst, "setIndeterminateTintList", HUE[hueOf(f, index(c, f), card.cat)])
-            on.setViewVisibility(burst, View.VISIBLE)
-            m.partiallyUpdateAppWidget(ids, on)
-            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
-                val off = RemoteViews(c.packageName, R.layout.widget_root)
-                off.setViewVisibility(burst, View.GONE)
-                m.partiallyUpdateAppWidget(ids, off)
-            }, 2600)
-        }
+        for (f in Feed.entries) play(c, f, burstId(f), 3000)
     }
 
     fun action(c: Context, act: String, f: Feed, code: Int): PendingIntent {
@@ -142,6 +170,10 @@ object Render {
         v.setOnClickPendingIntent(R.id.prev, action(c, ActionReceiver.PREV, f, base + 1))
         v.setOnClickPendingIntent(R.id.next, action(c, ActionReceiver.NEXT, f, base + 2))
         if (has) v.setDisplayedChild(R.id.flipper, index(c, f))
+        // 늘 도는 장면(바탕): 브리핑은 어항, 이머징은 궤도 관측. 지금 카드 색으로 물든다. 움직임을 끄면 GONE이라 그리기도 멈춘다.
+        v.setViewVisibility(sceneId(f), if (has && c.motionOn) View.VISIBLE else View.GONE)
+        v.setViewVisibility(sceneId(f.other()), View.GONE)
+        if (Build.VERSION.SDK_INT >= 31) hueRes(c, f)?.let { v.setColorStateList(sceneId(f), "setIndeterminateTintList", it) }
         return v
     }
 
@@ -254,12 +286,6 @@ object Render {
         v.setInt(R.id.item, "setBackgroundResource", GLOW[hue])
         v.tint(c, R.id.dot, "setTextColor", HUE[hue])
         v.tint(c, R.id.unit, "setTextColor", HUE[hue])
-        // 멍때리는 장면: 브리핑은 어항, 이머징은 궤도 관측. 카드 색으로 물든다. 움직임을 끄면 GONE이라 그리기도 멈춘다.
-        val scene = if (f == Feed.BRIEFING) R.id.aura else R.id.orbit
-        val other = if (f == Feed.BRIEFING) R.id.orbit else R.id.aura
-        if (Build.VERSION.SDK_INT >= 31) v.setColorStateList(scene, "setIndeterminateTintList", HUE[hue])
-        v.setViewVisibility(scene, if (c.motionOn) View.VISIBLE else View.GONE)
-        v.setViewVisibility(other, View.GONE)
         v.setTextViewText(R.id.label, if (f == Feed.BRIEFING) "BRIEFING" else "EMERGING")
         v.setTextViewText(R.id.cat, card.cat)
         v.setTextViewText(R.id.folio, "%02d / %02d".format(i + 1, n))

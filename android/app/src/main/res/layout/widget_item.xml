@@ -1,31 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 카드 한 장 = 한 장면. 바탕에서 브리핑은 어항(aura), 이머징은 궤도 관측(orbit)이 움직인다. 갈래마다 다른 빛(glow_N), 뒤에 큰 쪽번호 워터마크, 앞에 글자.
+<!-- 카드 한 장 = 한 장면. 늘 도는 장면(어항·궤도)은 카드가 아니라 위젯 바탕(widget_root)에 있어서 넘겨도 끊기지 않는다. 갈래마다 다른 빛(glow_N), 뒤에 큰 쪽번호 워터마크, 앞에 글자.
      글자 줄바꿈은 앱이 띄어쓰기 단위로 미리 계산해 넣는다(한글이 낱자 사이에서 끊기지 않게). -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/item"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
-
-    <ProgressBar
-        android:id="@+id/aura"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:indeterminate="true"
-        android:indeterminateDrawable="@drawable/aura"
-        android:indeterminateOnly="true"
-        android:minHeight="0dp"
-        android:minWidth="0dp" />
-
-    <ProgressBar
-        android:id="@+id/orbit"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:indeterminate="true"
-        android:indeterminateDrawable="@drawable/orbit"
-        android:indeterminateOnly="true"
-        android:minHeight="0dp"
-        android:minWidth="0dp"
-        android:visibility="gone" />
 
     <FrameLayout
         android:id="@+id/veil"

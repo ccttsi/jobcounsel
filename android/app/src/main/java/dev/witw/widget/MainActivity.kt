@@ -141,13 +141,20 @@ class MainActivity : Activity() {
         shown[f] = Store.index(this, f)
     }
 
+    /** 한 번 재생 효과를 처음부터 다시 틀고, 앞서 걸어 둔 «치우기»는 지운 뒤 hideMs 뒤에 치운다(연달아 눌러도 끊기지 않게). */
+    private fun replay(v: View, hideMs: Long) {
+        (v.getTag(R.id.tap) as? Runnable)?.let { v.removeCallbacks(it) }
+        v.visibility = View.GONE; v.visibility = View.VISIBLE
+        val hide = Runnable { v.visibility = View.GONE }
+        v.setTag(R.id.tap, hide); v.postDelayed(hide, hideMs)
+    }
+
     /** 앱 안 미리보기에서도 흔들기 장면을 한 번 재생한다(홈 위젯과 같은 그림). */
     private fun burstPreview() {
         for ((f, frame) in holders) {
-            val id = if (f == Feed.BRIEFING) R.id.burst_br else R.id.burst_em
-            val v = frame.findViewById<View>(id) ?: continue
-            v.visibility = View.VISIBLE
-            v.postDelayed({ v.visibility = View.GONE }, 2600)
+            val v = frame.findViewById<android.widget.ProgressBar>(Render.burstId(f)) ?: continue
+            Render.hueRes(this, f)?.let { v.indeterminateTintList = getColorStateList(it) }
+            replay(v, 3000)
         }
     }
 
@@ -155,7 +162,13 @@ class MainActivity : Activity() {
     private fun turn(f: Feed) {
         val flip = holders[f]?.findViewById<ViewFlipper>(R.id.flipper) ?: return drawCard(f)
         val i = Store.index(this, f)
-        if (i < flip.childCount && flip.displayedChild != i) flip.displayedChild = i
+        if (i < flip.childCount && flip.displayedChild != i) {
+            flip.displayedChild = i
+            val frame = holders[f] ?: return
+            // 늘 도는 장면은 그대로 이어 가며 색만 바꾸고, 넘김 효과를 한 번 재생한다(홈 위젯과 같은 그림)
+            Render.hueRes(this, f)?.let { frame.findViewById<android.widget.ProgressBar>(Render.sceneId(f))?.indeterminateTintList = getColorStateList(it) }
+            if (motionOn) frame.findViewById<View>(Render.turnId(f))?.let { replay(it, 1700) }
+        }
         shown[f] = i
     }
 
