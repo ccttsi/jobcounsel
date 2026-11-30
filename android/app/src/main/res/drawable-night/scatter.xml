@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 흔들기(브리핑): 물고기 떼가 사방으로 흩어지고, 공기방울이 한꺼번에 솟구치고, 물결 고리가 퍼진다 — 한 번만(약 2초).
+     흰색으로 그리고 카드 색으로 물들인다. 글자보다 «뒤»에 있도록 모양은 또렷하게 두되 많이 투명하게 했다.
+     움직임은 이동·회전·확대·투명도만(렌더 스레드에서 돈다, 경로 따라가기 금지). 생성기: android/tools/scenes.py -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="360dp" android:height="200dp" android:viewportWidth="360" android:viewportHeight="200">
+            <group android:name="rip" android:pivotX="180" android:pivotY="100" android:scaleX="0.2" android:scaleY="0.2">
+                <path android:name="ripp" android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeAlpha="0.65" android:pathData="M300,100 A120,60 0 1,1 60,100 A120,60 0 1,1 300,100" />
+            </group>
+            <group android:name="d0" android:translateX="200" android:translateY="90">
+                <group android:rotation="-15" android:scaleX="0.8" android:scaleY="0.8">
+                    <path android:name="d0a" android:fillColor="#99FFFFFF" android:pathData="M-16,0 C-10,-8.5 6,-9 17,0 C6,9 -10,8.5 -16,0 Z" />
+                    <path android:name="d0b" android:fillColor="#99FFFFFF" android:pathData="M-14,0 L-26,-8.5 L-22.5,0 L-26,8.5 Z" />
+                </group>
+            </group>
+            <group android:name="d1" android:translateX="170" android:translateY="110">
+                <group android:rotation="170" android:scaleX="0.7" android:scaleY="0.7">
+                    <path android:name="d1a" android:fillColor="#99FFFFFF" android:pathData="M-16,0 C-10,-8.5 6,-9 17,0 C6,9 -10,8.5 -16,0 Z" />
+                    <path android:name="d1b" android:fillColor="#99FFFFFF" android:pathData="M-14,0 L-26,-8.5 L-22.5,0 L-26,8.5 Z" />
+                </group>
+            </group>
+            <group android:name="d2" android:translateX="190" android:translateY="80">
+                <group android:rotation="-39" android:scaleX="0.75" android:scaleY="0.75">
+                    <path android:name="d2a" android:fillColor="#99FFFFFF" android:pathData="M-16,0 C-10,-8.5 6,-9 17,0 C6,9 -10,8.5 -16,0 Z" />
+                    <path android:name="d2b" android:fillColor="#99FFFFFF" android:pathData="M-14,0 L-26,-8.5 L-22.5,0 L-26,8.5 Z" />
+                </group>
+            </group>
+            <group android:name="d3" android:translateX="160" android:translateY="95">
+                <group android:rotation="-160" android:scaleX="0.85" android:scaleY="0.85">
+                    <path android:name="d3a" android:fillColor="#99FFFFFF" android:pathData="M-16,0 C-10,-8.5 6,-9 17,0 C6,9 -10,8.5 -16,0 Z" />
+                    <path android:name="d3b" android:fillColor="#99FFFFFF" android:pathData="M-14,0 L-26,-8.5 L-22.5,0 L-26,8.5 Z" />
+                </group>
+            </group>
+            <group android:name="d4" android:translateX="210" android:translateY="115">
+                <group android:rotation="27" android:scaleX="0.7" android:scaleY="0.7">
+                    <path android:name="d4a" android:fillColor="#99FFFFFF" android:pathData="M-16,0 C-10,-8.5 6,-9 17,0 C6,9 -10,8.5 -16,0 Z" />
+                    <path android:name="d4b" android:fillColor="#99FFFFFF" android:pathData="M-14,0 L-26,-8.5 L-22.5,0 L-26,8.5 Z" />
+                </group>
+            </group>
+            <group android:name="d5" android:translateX="175" android:translateY="85">
+                <group android:rotation="-130" android:scaleX="0.65" android:scaleY="0.65">
+                    <path android:name="d5a" android:fillColor="#99FFFFFF" android:pathData="M-16,0 C-10,-8.5 6,-9 17,0 C6,9 -10,8.5 -16,0 Z" />
+                    <path android:name="d5b" android:fillColor="#99FFFFFF" android:pathData="M-14,0 L-26,-8.5 L-22.5,0 L-26,8.5 Z" />
+                </group>
+            </group>
+            <group android:name="d6" android:translateX="195" android:translateY="105">
+                <group android:rotation="119" android:scaleX="0.7" android:scaleY="0.7">
+                    <path android:name="d6a" android:fillColor="#99FFFFFF" android:pathData="M-16,0 C-10,-8.5 6,-9 17,0 C6,9 -10,8.5 -16,0 Z" />
+                    <path android:name="d6b" android:fillColor="#99FFFFFF" android:pathData="M-14,0 L-26,-8.5 L-22.5,0 L-26,8.5 Z" />
+                </group>
+            </group>
+            <group android:name="d7" android:translateX="185" android:translateY="100">
+                <group android:rotation="5" android:scaleX="0.8" android:scaleY="0.8">
+                    <path android:name="d7a" android:fillColor="#99FFFFFF" android:pathData="M-16,0 C-10,-8.5 6,-9 17,0 C6,9 -10,8.5 -16,0 Z" />
+                    <path android:name="d7b" android:fillColor="#99FFFFFF" android:pathData="M-14,0 L-26,-8.5 L-22.5,0 L-26,8.5 Z" />
+                </group>
+            </group>
+            <group android:name="q0" android:translateX="40" android:translateY="230">
+                <path android:name="q0p" android:fillColor="#A5FFFFFF" android:pathData="M-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+            </group>
+            <group android:name="q1" android:translateX="62" android:translateY="230">
+                <path android:name="q1p" android:fillColor="#A5FFFFFF" android:pathData="M-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+            </group>
+            <group android:name="q2" android:translateX="84" android:translateY="230">
+                <path android:name="q2p" android:fillColor="#A5FFFFFF" android:pathData="M-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+            </group>
+            <group android:name="q3" android:translateX="106" android:translateY="230">
+                <path android:name="q3p" android:fillColor="#A5FFFFFF" android:pathData="M-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+            </group>
+            <group android:name="q4" android:translateX="128" android:translateY="230">
+                <path android:name="q4p" android:fillColor="#A5FFFFFF" android:pathData="M-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+            </group>
+            <group android:name="q5" android:translateX="150" android:translateY="230">
+                <path android:name="q5p" android:fillColor="#A5FFFFFF" android:pathData="M-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+            </group>
+            <group android:name="q6" android:translateX="172" android:translateY="230">
+                <path android:name="q6p" android:fillColor="#A5FFFFFF" android:pathData="M-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+            </group>
+            <group android:name="q7" android:translateX="194" android:translateY="230">
+                <path android:name="q7p" android:fillColor="#A5FFFFFF" android:pathData="M-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+            </group>
+            <group android:name="q8" android:translateX="216" android:translateY="230">
+                <path android:name="q8p" android:fillColor="#A5FFFFFF" android:pathData="M-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+            </group>
+            <group android:name="q9" android:translateX="238" android:translateY="230">
+                <path android:name="q9p" android:fillColor="#A5FFFFFF" android:pathData="M-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+            </group>
+            <group android:name="q10" android:translateX="260" android:translateY="230">
+                <path android:name="q10p" android:fillColor="#A5FFFFFF" android:pathData="M-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+            </group>
+            <group android:name="q11" android:translateX="282" android:translateY="230">
+                <path android:name="q11p" android:fillColor="#A5FFFFFF" android:pathData="M-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+            </group>
+            <group android:name="q12" android:translateX="304" android:translateY="230">
+                <path android:name="q12p" android:fillColor="#A5FFFFFF" android:pathData="M-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+            </group>
+            <group android:name="q13" android:translateX="326" android:translateY="230">
+                <path android:name="q13p" android:fillColor="#A5FFFFFF" android:pathData="M-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="rip"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="scaleX" android:valueFrom="0.2" android:valueTo="1.8" android:valueType="floatType" android:duration="1400" android:interpolator="@android:interpolator/decelerate_cubic" /><objectAnimator android:propertyName="scaleY" android:valueFrom="0.2" android:valueTo="1.8" android:valueType="floatType" android:duration="1400" android:interpolator="@android:interpolator/decelerate_cubic" /></set></aapt:attr></target>
+    <target android:name="ripp"><aapt:attr name="android:animation"><objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0.65" android:valueTo="0" android:valueType="floatType" android:duration="1400" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="d0"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="translateX" android:valueFrom="200" android:valueTo="420" android:valueType="floatType" android:duration="900" android:interpolator="@android:interpolator/decelerate_cubic" /><objectAnimator android:propertyName="translateY" android:valueFrom="90" android:valueTo="30" android:valueType="floatType" android:duration="900" android:interpolator="@android:interpolator/decelerate_cubic" /></set></aapt:attr></target>
+    <target android:name="d0a"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1200" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="d0b"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1200" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="d1"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="translateX" android:valueFrom="170" android:valueTo="-60" android:valueType="floatType" android:duration="1100" android:interpolator="@android:interpolator/decelerate_cubic" /><objectAnimator android:propertyName="translateY" android:valueFrom="110" android:valueTo="150" android:valueType="floatType" android:duration="1100" android:interpolator="@android:interpolator/decelerate_cubic" /></set></aapt:attr></target>
+    <target android:name="d1a"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1400" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="d1b"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1400" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="d2"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="translateX" android:valueFrom="190" android:valueTo="340" android:valueType="floatType" android:duration="1300" android:interpolator="@android:interpolator/decelerate_cubic" /><objectAnimator android:propertyName="translateY" android:valueFrom="80" android:valueTo="-40" android:valueType="floatType" android:duration="1300" android:interpolator="@android:interpolator/decelerate_cubic" /></set></aapt:attr></target>
+    <target android:name="d2a"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1600" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="d2b"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1600" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="d3"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="translateX" android:valueFrom="160" android:valueTo="-50" android:valueType="floatType" android:duration="900" android:interpolator="@android:interpolator/decelerate_cubic" /><objectAnimator android:propertyName="translateY" android:valueFrom="95" android:valueTo="20" android:valueType="floatType" android:duration="900" android:interpolator="@android:interpolator/decelerate_cubic" /></set></aapt:attr></target>
+    <target android:name="d3a"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1200" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="d3b"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1200" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="d4"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="translateX" android:valueFrom="210" android:valueTo="400" android:valueType="floatType" android:duration="1100" android:interpolator="@android:interpolator/decelerate_cubic" /><objectAnimator android:propertyName="translateY" android:valueFrom="115" android:valueTo="210" android:valueType="floatType" android:duration="1100" android:interpolator="@android:interpolator/decelerate_cubic" /></set></aapt:attr></target>
+    <target android:name="d4a"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1400" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="d4b"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1400" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="d5"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="translateX" android:valueFrom="175" android:valueTo="60" android:valueType="floatType" android:duration="1300" android:interpolator="@android:interpolator/decelerate_cubic" /><objectAnimator android:propertyName="translateY" android:valueFrom="85" android:valueTo="-50" android:valueType="floatType" android:duration="1300" android:interpolator="@android:interpolator/decelerate_cubic" /></set></aapt:attr></target>
+    <target android:name="d5a"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1600" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="d5b"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1600" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="d6"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="translateX" android:valueFrom="195" android:valueTo="120" android:valueType="floatType" android:duration="900" android:interpolator="@android:interpolator/decelerate_cubic" /><objectAnimator android:propertyName="translateY" android:valueFrom="105" android:valueTo="240" android:valueType="floatType" android:duration="900" android:interpolator="@android:interpolator/decelerate_cubic" /></set></aapt:attr></target>
+    <target android:name="d6a"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1200" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="d6b"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1200" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="d7"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="translateX" android:valueFrom="185" android:valueTo="420" android:valueType="floatType" android:duration="1100" android:interpolator="@android:interpolator/decelerate_cubic" /><objectAnimator android:propertyName="translateY" android:valueFrom="100" android:valueTo="120" android:valueType="floatType" android:duration="1100" android:interpolator="@android:interpolator/decelerate_cubic" /></set></aapt:attr></target>
+    <target android:name="d7a"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1400" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="d7b"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1400" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="q0"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="230" android:valueTo="-20" android:valueType="floatType" android:duration="1100" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="q0p"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1100" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="q1"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="230" android:valueTo="-20" android:valueType="floatType" android:duration="1280" android:startOffset="70" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="q1p"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1350" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="q2"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="230" android:valueTo="-20" android:valueType="floatType" android:duration="1460" android:startOffset="140" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="q2p"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1600" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="q3"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="230" android:valueTo="-20" android:valueType="floatType" android:duration="1640" android:startOffset="210" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="q3p"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1850" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="q4"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="230" android:valueTo="-20" android:valueType="floatType" android:duration="1100" android:startOffset="280" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="q4p"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1380" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="q5"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="230" android:valueTo="-20" android:valueType="floatType" android:duration="1280" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="q5p"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1280" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="q6"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="230" android:valueTo="-20" android:valueType="floatType" android:duration="1460" android:startOffset="70" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="q6p"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1530" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="q7"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="230" android:valueTo="-20" android:valueType="floatType" android:duration="1640" android:startOffset="140" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="q7p"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1780" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="q8"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="230" android:valueTo="-20" android:valueType="floatType" android:duration="1100" android:startOffset="210" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="q8p"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1310" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="q9"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="230" android:valueTo="-20" android:valueType="floatType" android:duration="1280" android:startOffset="280" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="q9p"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1560" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="q10"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="230" android:valueTo="-20" android:valueType="floatType" android:duration="1460" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="q10p"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1460" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="q11"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="230" android:valueTo="-20" android:valueType="floatType" android:duration="1640" android:startOffset="70" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="q11p"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1710" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="q12"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="230" android:valueTo="-20" android:valueType="floatType" android:duration="1100" android:startOffset="140" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="q12p"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1240" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="q13"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="230" android:valueTo="-20" android:valueType="floatType" android:duration="1280" android:startOffset="210" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="q13p"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1490" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+</animated-vector>

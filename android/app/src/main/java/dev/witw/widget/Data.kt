@@ -106,6 +106,10 @@ object Store {
     var Context.motionOn: Boolean
         get() = sp(this).getBoolean("motion", true)
         set(v) = sp(this).edit().putBoolean("motion", v).apply()
+    /** 폰을 흔들면 위젯이 반응하는지(기본 끔 — 켜면 알림창에 작은 상시 알림이 생긴다). */
+    var Context.shakeOn: Boolean
+        get() = sp(this).getBoolean("shake", false)
+        set(v) = sp(this).edit().putBoolean("shake", v).apply()
     var Context.notifyHidden: String
         get() = sp(this).getString("notify_hidden", "") ?: ""
         set(v) = sp(this).edit().putString("notify_hidden", v).apply()

@@ -1,0 +1,197 @@
+"""위젯 장면(animated-vector) 생성기 — 실행: cd android/app/src/main/res && python3 ../../../../tools/scenes.py
+또렷한 모양 + 높은 투명도(번짐 겹 없음). 움직임은 이동·회전·확대·투명도만(경로 따라가기 금지).
+흔들기 효과(scatter·shower)는 한 번만 재생하는 짧은 장면이다."""
+import os
+
+def circle(cx, cy, r): return f"M{cx-r},{cy} a{r},{r} 0 1,0 {2*r},0 a{r},{r} 0 1,0 {-2*r},0"
+def ell(cx, cy, rx, ry): return f"M{cx+rx},{cy} A{rx},{ry} 0 1,1 {cx-rx},{cy} A{rx},{ry} 0 1,1 {cx+rx},{cy}"
+def A(x): return f"{max(0, min(255, int(x*255))):02X}"
+
+def oa(prop, a, b, ms, mode="reverse", interp="accelerate_decelerate", off=0, rep="infinite"):
+    o = f' android:startOffset="{off}"' if off else ""
+    r = f' android:repeatCount="{rep}" android:repeatMode="{mode}"' if rep != "0" else ""
+    return (f'<objectAnimator android:propertyName="{prop}" android:valueFrom="{a}" android:valueTo="{b}" '
+            f'android:valueType="floatType" android:duration="{ms}"{r}{o} '
+            f'android:interpolator="@android:interpolator/{interp}" />')
+
+def once(prop, a, b, ms, interp="decelerate_cubic", off=0):
+    return oa(prop, a, b, ms, interp=interp, off=off, rep="0")
+
+def tgt(name, *anims):
+    inner = anims[0] if len(anims) == 1 else "<set>" + "".join(anims) + "</set>"
+    return f'    <target android:name="{name}"><aapt:attr name="android:animation">{inner}</aapt:attr></target>\n'
+
+def wrap(groups, targets, comment):
+    return f'''<?xml version="1.0" encoding="utf-8"?>
+<!-- {comment}
+     흰색으로 그리고 카드 색으로 물들인다. 글자보다 «뒤»에 있도록 모양은 또렷하게 두되 많이 투명하게 했다.
+     움직임은 이동·회전·확대·투명도만(렌더 스레드에서 돈다, 경로 따라가기 금지). 생성기: android/tools/scenes.py -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="360dp" android:height="200dp" android:viewportWidth="360" android:viewportHeight="200">
+{groups}        </vector>
+    </aapt:attr>
+{targets}</animated-vector>
+'''
+
+BODY = "M-16,0 C-10,-8.5 6,-9 17,0 C6,9 -10,8.5 -16,0 Z"
+TAIL = "M-14,0 L-26,-8.5 L-22.5,0 L-26,8.5 Z"
+FIN = "M-2,-5.5 L4,-11 L7,-4.5 Z"
+
+def fishpaths(a, ind):
+    return (f'{ind}<path android:fillColor="#{a}FFFFFF" android:pathData="{BODY}" />\n'
+            f'{ind}<path android:fillColor="#{a}FFFFFF" android:pathData="{FIN}" />\n')
+
+# ── 브리핑: 어항 ──
+def tank(fa, ba, beam):
+    g = ""; t = ""
+    for k, (d, ms) in enumerate([("M150,0 L200,0 L150,200 L92,200 Z", 5200), ("M268,0 L300,0 L258,200 L214,200 Z", 7000)]):
+        g += f'            <path android:name="l{k}" android:fillColor="#FFFFFFFF" android:fillAlpha="{beam[0]}" android:pathData="{d}" />\n'
+        t += tgt(f"l{k}", oa("fillAlpha", beam[0], beam[1], ms))
+    fish = [("f1", 62, 15000, 22, 3900, 1.5, False, 1.0, 1300, 420),
+            ("f2", 122, 19000, 18, 4700, 1.15, True, 0.85, 1500, 480),
+            ("f3", 40, 23000, 14, 3300, 0.9, False, 0.7, 1100, 380)]
+    for n, y, ms, wv, wms, sc, left, al, sw, tl in fish:
+        a = A(fa*al); x0, x1 = (420, -60) if left else (-60, 420)
+        ind = "                            "
+        g += f'''            <group android:name="{n}" android:translateX="{x0}" android:translateY="{y}">
+                <group android:name="{n}y">
+                    <group android:scaleX="{-sc if left else sc}" android:scaleY="{sc}">
+                        <group android:name="{n}w">
+{fishpaths(a, ind)}                            <group android:name="{n}t" android:pivotX="-14" android:pivotY="0">
+                                <path android:fillColor="#{a}FFFFFF" android:pathData="{TAIL}" />
+                            </group>
+                        </group>
+                    </group>
+                </group>
+            </group>
+'''
+        t += tgt(n, oa("translateX", x0, x1, ms, "restart", "linear"))
+        t += tgt(n+"y", oa("translateY", -wv, wv, wms))
+        t += tgt(n+"w", oa("rotation", -6, 6, sw))
+        t += tgt(n+"t", oa("rotation", -22, 22, tl))
+    for k, (x, r, ms, sx, sms) in enumerate([(206, 2.8, 5200, 7, 1300), (232, 2.0, 6800, 5, 1700), (262, 3.4, 6000, 8, 1500),
+                                             (298, 2.4, 7600, 6, 1900), (330, 3.0, 5600, 7, 1400), (180, 2.2, 8200, 5, 2100)]):
+        g += f'''            <group android:name="b{k}" android:translateX="{x}" android:translateY="214">
+                <group android:name="b{k}x">
+                    <path android:name="b{k}p" android:fillColor="#{A(ba)}FFFFFF" android:pathData="{circle(0,0,r)}" />
+                </group>
+            </group>
+'''
+        t += tgt(f"b{k}", oa("translateY", 214, -14, ms, "restart", "linear"))
+        t += tgt(f"b{k}x", oa("translateX", -sx, sx, sms))
+        t += tgt(f"b{k}p", oa("fillAlpha", 1, 0, ms, "restart", "accelerate_quad"))
+    return wrap(g, t, "브리핑 = 어항: 물고기 셋이 서로 다른 속도·물결로 지나가고(꼬리·몸 흔들림), 공기방울이 흔들리며 올라가고, 물빛 줄기가 숨 쉰다.")
+
+# ── 이머징: 궤도 관측 ──
+def orbit(pa, ra, sa):
+    cx, cy = 282, 78; g = ""; t = ""
+    for k, (x, y, r, ms) in enumerate([(40,22,1.3,2600),(118,14,1.0,3400),(196,34,1.6,2200),(338,170,1.2,3000),
+                                       (150,180,1.0,3800),(24,120,1.4,2900),(230,150,1.1,2500),(350,22,1.3,3600)]):
+        g += f'            <path android:name="s{k}" android:fillColor="#{A(sa)}FFFFFF" android:fillAlpha="0.25" android:pathData="{circle(x,y,r)}" />\n'
+        t += tgt(f"s{k}", oa("fillAlpha", 0.25, 1, ms))
+    rings = [(46, 17), (76, 29), (108, 41)]
+    for rx, ry in rings:
+        g += f'            <path android:strokeColor="#{A(ra)}FFFFFF" android:strokeWidth="0.8" android:pathData="{ell(cx,cy,rx,ry)}" />\n'
+    g += f'''            <group android:name="sun" android:pivotX="{cx}" android:pivotY="{cy}">
+                <path android:fillColor="#{A(pa*0.35)}FFFFFF" android:pathData="{circle(cx,cy,15)}" />
+                <path android:fillColor="#{A(pa)}FFFFFF" android:pathData="{circle(cx,cy,8)}" />
+            </group>
+'''
+    t += tgt("sun", oa("scaleX", 1, 1.18, 2400), oa("scaleY", 1, 1.18, 2400))
+    for n, (rx, ry), r, T in [("p1", rings[0], 7.5, 8000), ("p2", rings[1], 6.0, 14000), ("p3", rings[2], 8.5, 22000)]:
+        moon = ""
+        if n == "p2":
+            moon = f'''                    <group android:name="m1">
+                        <path android:fillColor="#{A(pa*0.9)}FFFFFF" android:pathData="{circle(13,0,2.4)}" />
+                    </group>
+'''
+            t += tgt("m1", oa("rotation", 0, 360, 2600, "restart", "linear"))
+        g += f'''            <group android:name="{n}x" android:translateX="{cx+rx}">
+                <group android:name="{n}y" android:translateY="{cy}">
+                    <path android:fillColor="#{A(pa*0.3)}FFFFFF" android:pathData="{circle(0,0,r*1.9)}" />
+                    <path android:fillColor="#{A(pa)}FFFFFF" android:pathData="{circle(0,0,r)}" />
+{moon}                </group>
+            </group>
+'''
+        t += tgt(n+"x", oa("translateX", cx+rx, cx-rx, T//2))
+        t += tgt(n+"y", oa("translateY", cy-ry, cy+ry, T//2, off=T//4))
+    g += f'''            <group android:name="c1" android:translateX="-40" android:translateY="-10">
+                <path android:name="c1p" android:fillColor="#{A(pa)}FFFFFF" android:pathData="M0,0 L-34,-12 L-34,-10 Z M-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
+            </group>
+'''
+    t += tgt("c1", oa("translateX", -40, 150, 9000, "restart", "decelerate_quad"), oa("translateY", -10, 62, 9000, "restart", "decelerate_quad"))
+    t += tgt("c1p", oa("fillAlpha", 1, 0, 9000, "restart", "accelerate_cubic"))
+    return wrap(g, t, "이머징 = 궤도 관측: 행성 셋이 서로 다른 주기(8·14·22초)로 타원 궤도를 돌고(가운데 별은 숨 쉼, 한 행성엔 위성), 별이 반짝이고 유성이 지나간다.")
+
+# ── 흔들기: 브리핑 = 물고기 떼가 흩어지고 공기방울이 솟구치고 물결이 퍼진다(한 번, 약 2초) ──
+def scatter(fa, ba):
+    g = ""; t = ""
+    cx, cy = 180, 100
+    g += f'            <group android:name="rip" android:pivotX="{cx}" android:pivotY="{cy}" android:scaleX="0.2" android:scaleY="0.2">\n'
+    g += f'                <path android:name="ripp" android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeAlpha="{ba}" android:pathData="{ell(cx,cy,120,60)}" />\n            </group>\n'
+    t += tgt("rip", once("scaleX", 0.2, 1.8, 1400), once("scaleY", 0.2, 1.8, 1400))
+    t += tgt("ripp", once("strokeAlpha", ba, 0, 1400, "accelerate_quad"))
+    darts = [(200, 90, 420, 30, 0.8), (170, 110, -60, 150, 0.7), (190, 80, 340, -40, 0.75), (160, 95, -50, 20, 0.85),
+             (210, 115, 400, 210, 0.7), (175, 85, 60, -50, 0.65), (195, 105, 120, 240, 0.7), (185, 100, 420, 120, 0.8)]
+    import math
+    for k, (x0, y0, x1, y1, sc) in enumerate(darts):
+        ang = math.degrees(math.atan2(y1-y0, x1-x0))
+        a = A(fa)
+        g += f'''            <group android:name="d{k}" android:translateX="{x0}" android:translateY="{y0}">
+                <group android:rotation="{ang:.0f}" android:scaleX="{sc}" android:scaleY="{sc}">
+                    <path android:name="d{k}a" android:fillColor="#{a}FFFFFF" android:pathData="{BODY}" />
+                    <path android:name="d{k}b" android:fillColor="#{a}FFFFFF" android:pathData="{TAIL}" />
+                </group>
+            </group>
+'''
+        ms = 900 + (k % 3) * 200
+        t += tgt(f"d{k}", once("translateX", x0, x1, ms), once("translateY", y0, y1, ms))
+        t += tgt(f"d{k}a", once("fillAlpha", 1, 0, ms + 300, "accelerate_quad"))
+        t += tgt(f"d{k}b", once("fillAlpha", 1, 0, ms + 300, "accelerate_quad"))
+    for k in range(14):
+        x = 40 + k * 22; r = 2 + (k % 3); ms = 1100 + (k % 4) * 180; off = (k % 5) * 70
+        g += f'''            <group android:name="q{k}" android:translateX="{x}" android:translateY="230">
+                <path android:name="q{k}p" android:fillColor="#{A(ba)}FFFFFF" android:pathData="{circle(0,0,r)}" />
+            </group>
+'''
+        t += tgt(f"q{k}", once("translateY", 230, -20, ms, "decelerate_quad", off))
+        t += tgt(f"q{k}p", once("fillAlpha", 1, 0, ms + off, "accelerate_quad"))
+    return wrap(g, t, "흔들기(브리핑): 물고기 떼가 사방으로 흩어지고, 공기방울이 한꺼번에 솟구치고, 물결 고리가 퍼진다 — 한 번만(약 2초).")
+
+# ── 흔들기: 이머징 = 유성우 + 궤도 고리 파동 + 별 번쩍 ──
+def shower(pa, sa):
+    g = ""; t = ""
+    cx, cy = 282, 78
+    for k, off in enumerate([0, 350]):
+        g += f'            <group android:name="w{k}" android:pivotX="{cx}" android:pivotY="{cy}">\n'
+        g += f'                <path android:name="w{k}p" android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeAlpha="0" android:pathData="{ell(cx,cy,60,23)}" />\n            </group>\n'
+        t += tgt(f"w{k}", once("scaleX", 0.6, 3.0, 1500, off=off), once("scaleY", 0.6, 3.0, 1500, off=off))
+        t += tgt(f"w{k}p", once("strokeAlpha", sa, 0, 1500, "accelerate_quad", off))
+    for k in range(7):
+        x0 = -40 + k * 45; y0 = -30 - (k % 3) * 10; off = k * 130
+        g += f'''            <group android:name="m{k}" android:translateX="{x0}" android:translateY="{y0}">
+                <path android:name="m{k}p" android:fillColor="#{A(pa)}FFFFFF" android:fillAlpha="0" android:pathData="M0,0 L-38,-13 L-38,-10 Z M-2.4,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0" />
+            </group>
+'''
+        t += tgt(f"m{k}", once("translateX", x0, x0 + 230, 800, "decelerate_quad", off), once("translateY", y0, y0 + 85, 800, "decelerate_quad", off))
+        t += tgt(f"m{k}p", once("fillAlpha", 1, 0, 800, "accelerate_cubic", off))
+    for k, (x, y) in enumerate([(40,30),(120,20),(200,40),(330,160),(150,170),(30,130),(240,150),(345,30),(90,90),(300,120)]):
+        g += f'            <path android:name="x{k}" android:fillColor="#{A(sa)}FFFFFF" android:fillAlpha="0" android:pathData="{circle(x,y,1.8)}" />\n'
+        t += tgt(f"x{k}", oa("fillAlpha", 0, 1, 280, "reverse", "decelerate_quad", (k % 5) * 120, "1"))
+    return wrap(g, t, "흔들기(이머징): 유성우 일곱 줄기, 궤도 중심에서 고리 두 겹이 퍼지고, 별이 번쩍인다 — 한 번만(약 2초).")
+
+def write_all():
+    # 밤은 밝은 카드 색이라 조금 진하게, 낮은 짙은 카드 색이라 더 옅게. 둘 다 글자 뒤에서 비치는 정도.
+    open("drawable/aura.xml", "w").write(tank(0.30, 0.34, (0.025, 0.07)))
+    open("drawable-night/aura.xml", "w").write(tank(0.40, 0.45, (0.03, 0.10)))
+    open("drawable/orbit.xml", "w").write(orbit(0.34, 0.20, 0.45))
+    open("drawable-night/orbit.xml", "w").write(orbit(0.46, 0.24, 0.65))
+    open("drawable/scatter.xml", "w").write(scatter(0.45, 0.5))
+    open("drawable-night/scatter.xml", "w").write(scatter(0.6, 0.65))
+    open("drawable/shower.xml", "w").write(shower(0.55, 0.6))
+    open("drawable-night/shower.xml", "w").write(shower(0.75, 0.8))
+
+if __name__ == "__main__":
+    write_all()

@@ -94,6 +94,27 @@ object Render {
         Notifier.show(c)
     }
 
+    /** 흔들기: 지금 보이는 카드 색으로 효과 장면을 잠깐 보였다가(보일 때 한 번 재생) 다시 감춘다. 카드는 넘기지 않는다. */
+    fun shake(c: Context) {
+        val m = AppWidgetManager.getInstance(c)
+        for (f in Feed.entries) {
+            val ids = ids(c, f)
+            if (ids.isEmpty()) continue
+            val burst = if (f == Feed.BRIEFING) R.id.burst_br else R.id.burst_em
+            val card = Store.edition(c, f)?.cards?.getOrNull(index(c, f))
+            val on = RemoteViews(c.packageName, R.layout.widget_root)
+            if (Build.VERSION.SDK_INT >= 31 && card != null)
+                on.setColorStateList(burst, "setIndeterminateTintList", HUE[hueOf(f, index(c, f), card.cat)])
+            on.setViewVisibility(burst, View.VISIBLE)
+            m.partiallyUpdateAppWidget(ids, on)
+            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+                val off = RemoteViews(c.packageName, R.layout.widget_root)
+                off.setViewVisibility(burst, View.GONE)
+                m.partiallyUpdateAppWidget(ids, off)
+            }, 2600)
+        }
+    }
+
     fun action(c: Context, act: String, f: Feed, code: Int): PendingIntent {
         val i = Intent(c, ActionReceiver::class.java).setAction(act).putExtra("feed", f.key)
         return PendingIntent.getBroadcast(c, code, i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
