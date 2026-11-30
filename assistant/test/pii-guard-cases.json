@@ -1,0 +1,94 @@
+{
+  "v": 1,
+  "note": "pii-guard.js 시험 — 지면에서 계정으로 나가는 사본(포스트잇 글·마이덱 이름)만 가리는지, 가릴 것이 없으면 원래 값을 그대로 돌려주는지, 이 기기 원본·다른 키·깨진 값을 건드리지 않는지. 2026-12-01",
+  "cases": [
+    {
+      "id": "marks-note-phone",
+      "kind": "storage",
+      "key": "jc-marks:/intake/",
+      "value": "{\"v\":1,\"items\":[{\"id\":\"n1\",\"type\":\"note\",\"text\":\"내담자 김민수 씨가 010-1234-5678로 연락 달라 함\",\"quote\":\"초기상담 질문\",\"t\":1}]}",
+      "want": "{\"v\":1,\"items\":[{\"id\":\"n1\",\"type\":\"note\",\"text\":\"내담자 [이름] 씨가 [전화번호]로 연락 달라 함\",\"quote\":\"초기상담 질문\",\"t\":1}]}"
+    },
+    {
+      "id": "marks-note-rrn-email",
+      "kind": "storage",
+      "key": "jc-marks:/hud/",
+      "value": "{\"v\":1,\"items\":[{\"id\":\"n2\",\"type\":\"note\",\"text\":\"주민번호 900101-1234567, 메일 minsu.kim@example.com 으로 제출\",\"t\":2}]}",
+      "want": "{\"v\":1,\"items\":[{\"id\":\"n2\",\"type\":\"note\",\"text\":\"주민번호 [주민번호], 메일 [이메일] 으로 제출\",\"t\":2}]}"
+    },
+    {
+      "id": "marks-note-account",
+      "kind": "storage",
+      "key": "jc-marks:/posting/",
+      "value": "{\"v\":1,\"items\":[{\"id\":\"n3\",\"type\":\"note\",\"text\":\"계좌 110-123-456789로 환불 요청\",\"t\":3}]}",
+      "want": "{\"v\":1,\"items\":[{\"id\":\"n3\",\"type\":\"note\",\"text\":\"계좌 [카드·계좌번호]로 환불 요청\",\"t\":3}]}"
+    },
+    {
+      "id": "marks-note-two",
+      "kind": "storage",
+      "key": "jc-marks:/theory/",
+      "value": "{\"v\":1,\"items\":[{\"id\":\"n4\",\"type\":\"note\",\"text\":\"내담자 김민수 씨가 010-1234-5678로 연락 달라 함\",\"t\":4},{\"id\":\"n5\",\"type\":\"note\",\"text\":\"시급 10,320원 · 2026년 1월 1일부터 적용 · 3명 채용\",\"t\":5}]}",
+      "want": "{\"v\":1,\"items\":[{\"id\":\"n4\",\"type\":\"note\",\"text\":\"내담자 [이름] 씨가 [전화번호]로 연락 달라 함\",\"t\":4},{\"id\":\"n5\",\"type\":\"note\",\"text\":\"시급 10,320원 · 2026년 1월 1일부터 적용 · 3명 채용\",\"t\":5}]}"
+    },
+    {
+      "id": "marks-clean-keeps-bytes",
+      "kind": "storage",
+      "key": "jc-marks:/hud/",
+      "value": "{\"v\":1,\"items\":[{\"id\":\"n6\",\"type\":\"note\",\"text\":\"시급 10,320원 · 2026년 1월 1일부터 적용 · 3명 채용\",\"t\":6}]}",
+      "want": "{\"v\":1,\"items\":[{\"id\":\"n6\",\"type\":\"note\",\"text\":\"시급 10,320원 · 2026년 1월 1일부터 적용 · 3명 채용\",\"t\":6}]}",
+      "same": true
+    },
+    {
+      "id": "marks-highlight-only",
+      "kind": "storage",
+      "key": "jc-marks:/law/",
+      "value": "{\"v\":1,\"items\":[{\"id\":\"h1\",\"type\":\"hl\",\"quote\":\"제32조 상담일지\",\"t\":7}],\"del\":[]}",
+      "want": "{\"v\":1,\"items\":[{\"id\":\"h1\",\"type\":\"hl\",\"quote\":\"제32조 상담일지\",\"t\":7}],\"del\":[]}",
+      "same": true
+    },
+    {
+      "id": "other-key-untouched",
+      "kind": "storage",
+      "key": "jc-theme",
+      "value": "\"sepia\"",
+      "want": "\"sepia\"",
+      "same": true
+    },
+    {
+      "id": "broken-json-untouched",
+      "kind": "storage",
+      "key": "jc-marks:/x/",
+      "value": "{\"v\":1,\"items\":[",
+      "want": "{\"v\":1,\"items\":[",
+      "same": true
+    },
+    {
+      "id": "deck-name-context",
+      "kind": "deck",
+      "deck": {
+        "id": "3f0c2a1e-1111-4222-8333-944455556666",
+        "name": "이름: 김민수 상담 덱",
+        "steps": [{ "id": "triage", "no": "01", "title": "트리아지", "badge": "응급" }]
+      },
+      "wantName": "이름: [이름] 상담 덱",
+      "keepKeys": ["id", "steps"]
+    },
+    {
+      "id": "deck-name-clean",
+      "kind": "deck",
+      "deck": {
+        "name": "중장년 IT 직무전환 3단계",
+        "steps": [{ "id": "hud", "no": "16", "title": "상담일지", "badge": "일지" }]
+      },
+      "wantName": "중장년 IT 직무전환 3단계",
+      "keepSame": true
+    },
+    {
+      "id": "deck-empty",
+      "kind": "deck",
+      "deck": { "name": "" },
+      "wantName": "",
+      "keepSame": true
+    }
+  ]
+}

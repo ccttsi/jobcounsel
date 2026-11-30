@@ -1,11 +1,14 @@
 /* pii_runner.cjs — 개인정보 마스킹(pii-mask.js) 시험 실행기 (validate_repo.py --only pii 가 부른다)
  *
- *   node ops/scripts/pii_runner.cjs <pii-mask.js 경로>  < cases.json
+ *   node ops/scripts/pii_runner.cjs <pii-mask.js 경로> [pii-guard.js 경로]  < cases.json
  *
  * 하는 일
  *   ① 시험 문장마다 mask() 를 돌려 기대한 종류(types)와 가린 글(text)이 같은지 본다
  *   ② 자료실 지면 글(색인·근거 조각)을 전부 돌려 «한 곳도 가리지 않는지» 센다(오탐 0)
- *   ③ 두 사본(assets/ · supabase/functions/assistant-proxy/)이 같은 모양인지 돌려준다
+ *   ③ 지면 공용 관문(pii-guard.js) — 계정으로 나가는 사본(포스트잇 글·마이덱 이름)만 가리는지,
+ *      가릴 것이 없으면 원래 값을 «그대로» 돌려주는지(연동이 바뀐 줄 오인하지 않게),
+ *      이 기기 원본·다른 키·깨진 값은 건드리지 않는지 본다
+ *   ④ 두 사본(assets/ · supabase/functions/…)이 같은 모양인지 돌려준다
  * 결과는 JSON 하나로 stdout 에 쓴다. 실패는 bad 배열에 문장 id 와 이유를 담는다.
  */
 'use strict';
@@ -13,10 +16,18 @@ const fs = require('fs');
 const path = require('path');
 
 const file = process.argv[2];
+const guardFile = process.argv[3];
 if (!file) { process.stdout.write(JSON.stringify({ error: 'pii-mask.js 경로가 없다' })); process.exit(0); }
 require(path.resolve(file));
 const M = globalThis.JCPiiMask;
 if (!M || typeof M.mask !== 'function') { process.stdout.write(JSON.stringify({ error: 'JCPiiMask.mask 를 찾지 못했다' })); process.exit(0); }
+if (guardFile) {
+  require(path.resolve(guardFile));
+  if (!globalThis.JCPiiGuard || typeof globalThis.JCPiiGuard.storage !== 'function') {
+    process.stdout.write(JSON.stringify({ error: 'JCPiiGuard.storage 를 찾지 못했다 — pii-guard.js 경로를 본다' }));
+    process.exit(0);
+  }
+}
 
 let input = {};
 try { input = JSON.parse(fs.readFileSync(0, 'utf8') || '{}'); } catch (e) { input = {}; }
@@ -69,4 +80,33 @@ corpus.forEach((s) => {
 });
 falsePos.slice(0, 10).forEach((f) => bad.push(['오탐', `${f[0]} «${f[1]}» — …${f[2]}…`]));
 
-process.stdout.write(JSON.stringify({ bad, cases: cases.length, corpus: corpus.length, falsePos: falsePos.length }));
+/* ③ 지면 공용 관문 — 계정으로 나가는 사본만 가리는가 */
+const GUARD = globalThis.JCPiiGuard;
+const gcases = Array.isArray(input.guardCases) ? input.guardCases : [];
+let gdone = 0;
+if (!GUARD && gcases.length) {
+  bad.push(['guard', 'pii-guard.js 가 실리지 않았다']);
+} else if (GUARD) {
+  gcases.forEach((c) => {
+    const id = String(c.id || '');
+    if (!id) { bad.push(['(빈 id)', 'guard 시험에 id 가 없다']); return; }
+    if (c.kind === 'storage') {
+      const got = GUARD.storage(c.key, c.value);
+      if (got !== c.want) bad.push([id, `나갈 사본이 다르다 — 기대 «${c.want}», 실제 «${got}»`]);
+      if (c.same && got !== c.value) bad.push([id, '가릴 것이 없는데 값이 바뀌었다(연동이 바뀐 줄 안다)']);
+    } else if (c.kind === 'deck') {
+      const got = GUARD.deck(c.deck);
+      if (String(got && got.name) !== String(c.wantName)) bad.push([id, `덱 이름이 다르다 — 기대 «${c.wantName}», 실제 «${got && got.name}»`]);
+      (c.keepKeys || []).forEach((k) => {
+        if (JSON.stringify(got && got[k]) !== JSON.stringify(c.deck[k])) bad.push([id, `덱의 «${k}» 가 바뀌었다`]);
+      });
+      if (c.keepSame && got !== c.deck) bad.push([id, '가릴 것이 없는데 새 객체를 만들었다(원본을 그대로 돌려줘야 한다)']);
+    } else {
+      bad.push([id, `모르는 kind «${c.kind}»`]);
+      return;
+    }
+    gdone++;
+  });
+}
+
+process.stdout.write(JSON.stringify({ bad, cases: cases.length, corpus: corpus.length, falsePos: falsePos.length, guard: gdone }));

@@ -1880,30 +1880,46 @@ def run_guard_checks():
     note(f"비서 주입·탈옥 분류기 — 시험 {len(cases)}문 · 오탐 확인 질의 {len(clean)}문 · 색인 문장 {len(docs)}개 (서버 사본 동기 포함)")
 
 
-# ---------------------------------------------------------------- 3-8d-2) 개인정보 마스킹 (2026-11-30)
-#   assets/pii-mask.js — 비서에게 보내는 글에서 이름·전화번호·주민번호·이메일·계좌·주소·생년월일을
-#   이름표([전화번호])로 가린다. 네 가지를 본다.
-#     ① 서버 사본(supabase/functions/assistant-proxy/pii-mask.js)이 원본과 바이트까지 같은가
+# ---------------------------------------------------------------- 3-8d-2) 개인정보 마스킹 (2026-11-30 · 전 지면 2026-12-01)
+#   assets/pii-mask.js — 이름·전화번호·주민번호·이메일·계좌·주소·생년월일을 이름표([전화번호])로 가린다.
+#   assets/pii-guard.js — 그 규칙 하나로 ① 지면의 자유 입력칸에서 적는 동안 알리고 ② 계정으로 나가는
+#   사본(포스트잇 글 jc-marks:* · 마이덱 이름)만 가린다(이 기기 원본은 그대로).
+#   여섯 가지를 본다.
+#     ① 세 사본(assets/ · assistant-proxy/ · my-decks-proxy/)이 바이트까지 같은가
 #     ② 시험 문장(assistant/test/pii-cases.json) — 가려야 할 것과 «정상 상담 수치»(최저임금·연도·4자리 코드)가
 #        하나도 안 가려지는지를 함께 본다
 #     ③ 오탐 0 — 자료실 지면 글 8천여 문장을 돌려 한 곳도 가리지 않는가
-#     ④ 배선 — 화면(assets/assistant.js)이 JCPiiMask 로 보내기 전에 가리고, 서버(index.ts)가 질문을 다시 가리는가
+#     ④ 지면 관문 시험(assistant/test/pii-guard-cases.json) — 나갈 사본만 가리고, 가릴 것이 없으면
+#        원래 값을 «그대로» 돌려주는가(연동이 바뀐 줄 오인하지 않게)
+#     ⑤ 배선 — 비서 화면(assets/assistant.js)·서버(assistant-proxy/index.ts)와, 지면 공용 로더
+#        (assets/marker.js → pii-mask → pii-guard → sync) · 연동(assets/sync.js) · 마이덱(assets/mydeck-store.js
+#        · my-decks-proxy/index.ts)이 실제로 부르는가
+#     ⑥ 모든 지면이 그 로더 한 줄로 마스킹을 함께 쓰는가(지면마다 <script> 를 더하지 않았는가)
 PII_JS = "assets/pii-mask.js"
+PII_GUARD = "assets/pii-guard.js"
 PII_SERVER = "supabase/functions/assistant-proxy/pii-mask.js"
+PII_DECK_SERVER = "supabase/functions/my-decks-proxy/pii-mask.js"
 PII_CASES = "assistant/test/pii-cases.json"
+PII_GUARD_CASES = "assistant/test/pii-guard-cases.json"
 PII_RUNNER = "ops/scripts/pii_runner.cjs"
 PII_MIN_CASES = 40
+PII_MIN_GUARD_CASES = 8
+PII_MIN_PAGES = 46
 
 
 def run_pii_checks():
     import shutil
-    src, server = os.path.join(ROOT, PII_JS), os.path.join(ROOT, PII_SERVER)
-    if not os.path.exists(src) or not os.path.exists(server):
-        fail("pii", f"{PII_JS} 또는 서버 사본 {PII_SERVER} 이 없다")
-        return
-    with open(src, "rb") as a, open(server, "rb") as b:
-        if a.read() != b.read():
-            fail("pii", f"{PII_SERVER} 이 {PII_JS} 와 다르다 — cp {PII_JS} {PII_SERVER}")
+    src = os.path.join(ROOT, PII_JS)
+    for rel in (PII_JS, PII_GUARD, PII_SERVER, PII_DECK_SERVER):
+        if not os.path.exists(os.path.join(ROOT, rel)):
+            fail("pii", f"{rel} 이 없다")
+            return
+    with open(src, "rb") as a:
+        base = a.read()
+    for rel in (PII_SERVER, PII_DECK_SERVER):
+        with open(os.path.join(ROOT, rel), "rb") as b:
+            if b.read() != base:
+                fail("pii", f"{rel} 이 {PII_JS} 와 다르다 — cp {PII_JS} {rel}")
     cases_doc = load_json(os.path.join(ROOT, PII_CASES))[0] or {}
     cases = cases_doc.get("cases", [])
     if len(cases) < PII_MIN_CASES:
@@ -1911,22 +1927,80 @@ def run_pii_checks():
     for case in cases:
         if not isinstance(case.get("q"), str) or not isinstance(case.get("types"), list):
             fail("pii", f"문항 {case.get('id', '(빈 id)')} — q·types 모양이 아니다")
-    # ④ 배선 — 화면·서버가 실제로 부르는가
+    guard_doc = load_json(os.path.join(ROOT, PII_GUARD_CASES))[0] or {}
+    gcases = guard_doc.get("cases", [])
+    if len(gcases) < PII_MIN_GUARD_CASES:
+        fail("pii", f"지면 관문 시험이 {len(gcases)}개뿐이다 — {PII_MIN_GUARD_CASES}개 이상이어야 나갈 사본을 지킬 수 있다")
+    for case in gcases:
+        if case.get("kind") not in ("storage", "deck"):
+            fail("pii", f"관문 문항 {case.get('id', '(빈 id)')} — kind 는 storage·deck 중 하나다")
+    # ⑤ 배선 — 화면·서버·지면 공용 로더가 실제로 부르는가
     client = open(os.path.join(ROOT, "assets", "assistant.js"), encoding="utf-8").read()
-    for need in ("JCPiiMask", "maskedQ(", "pii-mask.js"):
+    for need in ("JCPiiMask", "maskedQ(", "pii-mask.js", "data-pii', 'off'"):
         if need not in client:
             fail("pii", f"assets/assistant.js 가 마스킹을 부르지 않는다(«{need}» 없음)")
+    guard = open(os.path.join(ROOT, PII_GUARD), encoding="utf-8").read()
+    for need in ("JCPiiMask", "G.JCPiiGuard = {", "function markItems", "function deckName", "function attach", "function scan"):
+        if need not in guard:
+            fail("pii", f"{PII_GUARD} 가 맡은 일을 하지 않는다(«{need}» 없음)")
+    loader = open(os.path.join(ROOT, "assets", "marker.js"), encoding="utf-8").read()
+    for need in ("'pii-mask.js'", "'pii-guard.js'", "'data-jca-pii'", "'sync.js'"):
+        if need not in loader:
+            fail("pii", f"assets/marker.js 가 지면 공용 로더로 마스킹을 부르지 않는다(«{need}» 없음)")
+    sync_js = open(os.path.join(ROOT, "assets", "sync.js"), encoding="utf-8").read()
+    for need in ("JCPiiGuard", "outCopy("):
+        if need not in sync_js:
+            fail("pii", f"assets/sync.js 가 계정으로 올릴 사본을 가리지 않는다(«{need}» 없음)")
+    deck_js = open(os.path.join(ROOT, "assets", "mydeck-store.js"), encoding="utf-8").read()
+    for need in ("JCPiiGuard", "outName("):
+        if need not in deck_js:
+            fail("pii", f"assets/mydeck-store.js 가 계정으로 보낼 덱 이름을 가리지 않는다(«{need}» 없음)")
     server_ts = open(os.path.join(ROOT, "supabase", "functions", "assistant-proxy", "index.ts"), encoding="utf-8").read()
     for need in ("import './pii-mask.js';", "PII.mask("):
         if need not in server_ts:
             fail("pii", f"assistant-proxy/index.ts 가 질문을 가리지 않는다(«{need}» 없음)")
+    deck_ts = open(os.path.join(ROOT, "supabase", "functions", "my-decks-proxy", "index.ts"), encoding="utf-8").read()
+    for need in ("import './pii-mask.js';", "PII.mask(", "maskName("):
+        if need not in deck_ts:
+            fail("pii", f"my-decks-proxy/index.ts 가 덱 이름을 가리지 않는다(«{need}» 없음)")
+    # ⑥ 지면 전부 — 지면마다 <script> 를 더하지 않고 공용 로더(marker.js) 한 줄로 함께 쓴다
+    pages = []
+    for entry in sorted(os.listdir(ROOT)):
+        p1 = os.path.join(ROOT, entry, "index.html")
+        if os.path.isfile(p1):
+            pages.append(os.path.join(entry, "index.html"))
+            sub = os.path.join(ROOT, entry)
+            for child in sorted(os.listdir(sub)):
+                p2 = os.path.join(sub, child, "index.html")
+                if os.path.isfile(p2):
+                    pages.append(os.path.join(entry, child, "index.html"))
+    if os.path.isfile(os.path.join(ROOT, "index.html")):
+        pages.append("index.html")
+    if len(pages) < PII_MIN_PAGES:
+        fail("pii", f"지면이 {len(pages)}장뿐이다 — {PII_MIN_PAGES}장 이상이어야 «전체 섹터»다")
+    #   자유 입력칸(글을 적는 칸)이 있는 지면은 모두 공용 로더(marker.js)를 쓴다 — 그 로더가 mask → guard 를
+    #   차례로 불러 적는 동안 알리고 나갈 사본을 가린다. 검색·수치만 있는 지면(verify/ 같은 검사 내역)은 해당 없음.
+    text_field = re.compile(r"<textarea|<input[^>]*type=[\"']text[\"']", re.I)
+    uncovered, covered = [], 0
+    for rel in pages:
+        body = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        has_field = bool(text_field.search(body))
+        has_loader = "assets/marker.js" in body
+        if has_loader:
+            covered += 1
+        elif has_field:
+            uncovered.append(rel)
+    if uncovered:
+        fail("pii", "자유 입력칸이 있는데 개인정보 마스킹을 함께 쓰지 않는 지면 " + str(len(uncovered)) + "장 — " + ", ".join(uncovered[:6]))
+    if covered < PII_MIN_PAGES:
+        fail("pii", f"공용 로더를 쓰는 지면이 {covered}장뿐이다 — {PII_MIN_PAGES}장 이상이어야 «전체 섹터»다")
     node = shutil.which("node")
     if not node:
-        note("이 환경에는 node가 없어 개인정보 마스킹 시험 문장을 건너뛰었다 — 서버 사본 동기·배선만 확인했다")
+        note("이 환경에는 node가 없어 개인정보 마스킹 시험 문장을 건너뛰었다 — 사본 동기·배선만 확인했다")
         return
     try:
-        result = subprocess.run([node, os.path.join(ROOT, PII_RUNNER), src],
-                                input=json.dumps({"cases": cases, "root": ROOT}),
+        result = subprocess.run([node, os.path.join(ROOT, PII_RUNNER), src, os.path.join(ROOT, PII_GUARD)],
+                                input=json.dumps({"cases": cases, "guardCases": gcases, "root": ROOT}),
                                 capture_output=True, text=True, timeout=180)
     except (OSError, subprocess.TimeoutExpired) as exc:
         fail("pii", f"시험을 돌리지 못했다 ({exc})")
@@ -1944,8 +2018,8 @@ def run_pii_checks():
         return
     for cid, why in got.get("bad", []):
         fail("pii", f"{cid} — {why}")
-    note(f"개인정보 마스킹 — 시험 {got.get('cases', 0)}문 · 지면 글 {got.get('corpus', 0)}문 오탐 {got.get('falsePos', 0)} "
-         f"(서버 사본 동기·화면·서버 배선 포함)")
+    note(f"개인정보 마스킹 — 시험 {got.get('cases', 0)}문 · 지면 글 {got.get('corpus', 0)}문 오탐 {got.get('falsePos', 0)} · "
+         f"지면 관문 {got.get('guard', 0)}문 · 지면 {covered}/{len(pages)}장 공용 로더(사본 3장 동기·비서·연동·마이덱 배선 포함)")
 
 
 # ---------------------------------------------------------------- 3-8e) AUP-5 답 검사기 (2026-11-26)

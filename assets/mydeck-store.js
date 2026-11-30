@@ -111,12 +111,23 @@
   }
 
   /* ---------- 서버(Edge Function) ---------- */
+  /* 계정으로 보내는 이름만 가린다 — 「김민수 상담 덱」 → 「[이름] 상담 덱」(pii-guard).
+     이 기기 사본은 적은 그대로 둔다. */
+  function outName(n) {
+    var G = window.JCPiiGuard;
+    try { return (G && typeof G.deckName === 'function') ? G.deckName(n) : n; } catch (e) { return n; }
+  }
   function call(action, extra) {
     var s = sess();
     if (!s) return Promise.reject({ error: 'session' });
     if (st.off) return Promise.reject({ error: 'off' });
     var body = { action: action, session_token: s.token };
     Object.keys(extra || {}).forEach(function (k) { body[k] = extra[k]; });
+    if (body.deck && typeof body.deck === 'object') {
+      body.deck = { id: String(body.deck.id || ''), name: outName(body.deck.name), steps: body.deck.steps };
+    } else if (typeof body.name === 'string') {
+      body.name = outName(body.name);            /* 이름 바꾸기 */
+    }
     return fetch(API, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
@@ -179,6 +190,7 @@
     }
     return call('save', { deck: { id: c.id || '', name: c.name, steps: c.steps } }).then(function (j) {
       var out = cleanDeck(j.deck, 'server') || c;
+      out.name = c.name;       /* 이 기기 사본은 적은 그대로 — 계정 사본만 가려서 올렸다 */
       localSave(out);          /* 이 기기에도 사본을 둔다(오프라인에서 목록이 비지 않게) */
       return { deck: out, source: 'server' };
     }, function (e) {
