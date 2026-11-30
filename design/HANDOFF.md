@@ -10,6 +10,7 @@
 - 남은 일(선택): 서명 열쇠를 고정하면 받은 사람들도 «지우고 다시 깔기» 없이 덮어 깔기만으로 업데이트된다. GitHub Secrets에 `ANDROID_KEYSTORE_B64`·`ANDROID_KEYSTORE_PASS`를 한 번 넣으면 된다(워크플로는 이미 준비됨).
 ## 2026-11-30 — 안드로이드 크롬 «앱으로 설치»: 주소창 없는 화면 + 시작 로고 회전 (누가: 클로드)
 
+
 - **지시**(태화님): 크롬의 «웹을 앱으로 설치» — 로딩 때 witw 로고 회전이 충분히 보이고, 들어가면 주소창 없이 색띠부터 넓게.
 - **무엇이 달라졌나**: `manifest.webmanifest`(display `standalone`) — 설치한 앱은 주소창 없이 상태 표시줄 바로 아래 색띠부터 쓴다. 앱 아이콘 `assets/app-icon-192/512.png`·`app-icon-maskable-512.png`(대문 마름모, 크림 바탕).
 - **앱 시작 막**(`assets/core.js` 0-2): `display-mode: standalone`일 때만, 앱 창마다 한 번(sessionStorage). 마름모 바깥 시계·안쪽 반시계 1.5초 한 바퀴, 최소 2바퀴 → `load` 뒤 바퀴 끝 자리에서 정지 → 0.42초 opacity 페이드. 최대 6초, 누르면 즉시. 동작 줄이기면 회전 없이 0.9초. 테마(낮·밤·세피아) 색을 첫 그림부터 따른다. transform·opacity만.
