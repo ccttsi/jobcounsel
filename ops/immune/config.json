@@ -29,6 +29,14 @@
       "taxonomy/data"
     ],
     "key_pattern": "^(url|homepage|link|source_url|official_url|law_url|qnet_url|site|href|endpoint|portal_url|reference_url|apply_url|detail_url|website)$",
+    "skip_paths": [
+      [
+        "meta",
+        "verification",
+        "excluded"
+      ]
+    ],
+    "skip_paths_note": "키 경로가 이어서 같으면 그 아래 주소는 점검하지 않는다 — 「일부러 넣지 않은 곳」 기록(안내판의 제외 목록)은 살아 있는 링크가 아니라서다. 제외한 곳의 옮긴 주소는 items 에 따로 수록한다.",
     "max_urls": 600,
     "per_host_limit": 30
   },
@@ -67,6 +75,11 @@
     {
       "host": "www.superookie.com",
       "reason": "봇 차단(403) — 일반 브라우저로는 열린다. 죽은 링크가 아니다.",
+      "since": "2026-11-30"
+    },
+    {
+      "host": "www.kcla.kr",
+      "reason": "해외망·자동 접속에는 모든 경로가 404를 돌려주지만(서버는 응답), 관세청 보도자료(2026-08-12)와 2026년 보세사 시험공고가 www.kcla.kr을 시험 접수·합격자 명단 누리집으로 안내한다 — 국내망 브라우저 확인이 필요한 곳, 죽은 링크로 보지 않음.",
       "since": "2026-11-30"
     }
   ],

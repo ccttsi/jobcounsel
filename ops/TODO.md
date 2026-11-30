@@ -3,9 +3,9 @@
 세션이 바뀌어도 이어 갈 수 있게, **태화님 지시**와 **남은 작업**을 한곳에 적는다. 작업을 끝내면 줄을 지우지 말고 `[x]`로 바꾸고 PR 번호를 붙인다. 새 지시를 받으면 맨 위 「지시사항」에 날짜와 함께 더한다.
 
 <!-- immune:begin (자동 생성 — ops/scripts/immune_check.py --apply) -->
-### 🛡️ 자가 면역 점검 — 2026-11-30 08:02 KST (live)
-- 점검: 파일 83개 · URL 483곳(정상 264 · 죽음 17 · 실패 24 · 차단 17) · 마감 578건(임박 293 · 마감 0) · 기준연도 8곳(노후 0) · 수리 큐 90건
-- 수리 큐 **90건** — P0 17 · P1 24 · P2 46 · P3 1 · P4 2
+### 🛡️ 자가 면역 점검 — 2026-11-30 21:37 KST (live)
+- 점검: 파일 84개 · URL 455곳(정상 268 · 죽음 0 · 실패 19 · 차단 14) · 마감 578건(임박 293 · 마감 0) · 기준연도 8곳(노후 0) · 수리 큐 54건
+- 수리 큐 **54건** — P0 0 · P1 19 · P2 32 · P3 1 · P4 2
 - 큐 전문 `ops/immune/queue.md` · 기계용 `ops/immune/report.json` · 판정 기준 `ops/immune/config.json`
 <!-- immune:end -->
 
@@ -34,7 +34,15 @@
   - [x] **실측**(2026-11-30 첫 점검): 파일 83개 · **URL 483곳**(정상 264 · 넘김 129 · 죽음 **17** · 실패 24 · 느림 29 · 차단 17·허용 1·브라우저로 열림 2) · **마감 578건**(열림 285 · 7일 안 마감 293 · 마감 0) · 기준연도 8곳(노후 0, 연말 갱신 예고 6곳) · 신선도 83파일(365일 초과 0) · **수리 큐 90건**(P0 17 · P1 24 · P2 46 · P3 1 · P4 2).
   - [x] 대표 죽은 링크 — `hrd.korcham.net`·`www.kcpi.or.kr`·`recruit.posco.co.kr`·`www.unico.co.kr`·`www.bctp.or.kr`(DNS 없음), `www.kcla.kr`·`www.ikpe.or.kr/index.asp`·`youth.incheon.go.kr/...`(404) — 전부 `curl`로 재확인.
   - [x] PR **#620** 스쿼시 머지 **`4ec755a3`** — CI 3종 초록(static-checks 30s · smoke-tests 9m44s · Cloudflare Pages) · `main` ci-gate 초록 · 노션 대화실 `= 1 → 0`·MCL 진행일지·이 파일·HANDOFF 기록.
-  - [ ] **남은 것** — P0 17곳의 대체 주소 확인·반영(자료실 출처 칸), P1 24곳(TLS·5xx) 사람 확인, P2 46곳(`*.work.go.kr` 지역차단·봇차단) 브라우저 확인, 주 1회 workflow 등록(권한 필요)과 첫 정기 실행 확인.
+  - [x] **P0 17곳 수리 — 17 → 0** (2026-11-30 저녁 · 전부 `curl -L`로 200·리다이렉트 도착지 확인, 지어낸 주소 0) — ① 살아 있는 공식 새 주소 13곳을 원천 칸에 반영 ② 제외 목록에만 남아 있던 옛 주소 2곳은 점검 범위에서 제외 ③ 이미 11-30에 바뀐 1곳(포스코) ④ 국내망 확인이 필요한 1곳은 허용표.
+    - `cert/data/certifications.json` — 화훼장식기사 `hrdkoera.or.kr`→`q-net.or.kr` · 보육교사·어린이집원장 `kcpi.or.kr`→`kicece.or.kr`(기관명도 「한국영유아보육·교육진흥원」으로) · 건축물에너지평가사 `bea.kemco.or.kr`→`min24.energy.or.kr/nbea/` · 사회복지사 `lic.welfare.net`→`welfare.net/lic` · 전문간호사 `exam.koreanurse.or.kr`→`exam.koreanursing.or.kr` · 맞춤형화장품조제관리사 `ccmm.kpc.or.kr`→`license.korcham.net`(운영기관은 식약처 고시 제2024-15호로 한국생산성본부→대한상공회의소) · 한국한자검정 `ikpe.or.kr/index.asp`(404)→`ikpe.or.kr` · 종이접기 `전통공예문화협회.com`→`origami.or.kr` · KBS한국어능력시험 `klt.or.kr`→`kbskorean.org` · 보행지도사 `unycompany.com`→`kbuwel.or.kr/Intro/WalkInstructor`
+    - `cert/data/schedule-2027.json` — bctp `www.bctp.or.kr`→`www.kca.kr` · mireco `www.mireco.or.kr`→`www.komir.or.kr` (기관 개편 뒤 새 누리집)
+    - `policy-match/data/policy.json` — 인천 청년도전지원사업 공고 404 → 유유기지 인천 게시판 같은 공고 `bbsMsgDetail.do?bcd=yic_notice&msg_seq=3770`
+    - `portals/data/portals.json` — 포스코 `recruit.posco.co.kr`은 11-30 #625에서 이미 `recruit.posco.com`으로 바뀌어 있었고(자료에 옛 주소 없음), `hrd.korcham.net`·`www.unico.co.kr`은 **제외 목록 기록**에만 남아 있었다 → 점검기가 제외 목록을 링크로 세지 않게 `url_scan.skip_paths`(config) 추가(482→455곳).
+    - `www.kcla.kr`(보세사) — 해외망에서 모든 경로 404지만 서버는 응답하고, 관세청 보도자료(2026-08-12)·2026년 시험공고가 접수처로 안내한다 → `allowlist_hosts`에 이유·날짜를 적어 올림(허용표 호스트는 어떤 응답이든 큐에 올리지 않게 판정 수정, DNS 소멸은 예외).
+    - 덤 — 같은 옛 주소가 남아 있던 `decalcomania/data/jobs.json`(전문간호사 3·KBS한국어능력시험 1)도 새 주소로, `cert/data/README.md` #7 규칙(원문 표기 유지)도 「사라진 주소는 바꾼다」로 고쳤다.
+  - [x] **재점검 실측** — 파일 84 · **URL 455곳**(정상 268 · 넘김 132 · **죽음 0** · 실패 19 · 느림 18 · 차단 14·허용 2·브라우저로 열림 2) · 마감 578건 · **수리 큐 90 → 54건**(P0 17→**0** · P1 24→19 · P2 46→32) · `validate_repo.py --only immune` 초록 · `test_immune.py` 32건(새 시험 3건: 허용표 404·제외 목록 건너뛰기·skip_paths 없을 때).
+  - [ ] **남은 것** — P1 19곳(TLS·5xx) 사람 확인, P2 32곳(`*.work.go.kr` 지역차단·봇차단) 브라우저 확인, `www.kcla.kr` 국내망 확인, 주 1회 workflow 등록(권한 필요)과 첫 정기 실행 확인.
 
 - **2026-11-30 [대기열 1-②] 개인정보 자동 마스킹 · 기록 체크박스 취사선택 삭제 (누가: 피클)** — 태화님 지시 「자동마스킹, 그리고 개인페이지에 로그 삭제 누르면 기록 해둔거 목록 체크박스로 나오고 취사선택해서 삭제 가능. 메모부터 api key와 마이덱 목록도 하나하나 뜨고」.
   - [x] **마스킹** `assets/pii-mask.js`(+서버 사본 바이트 동일) — 주민등록번호·전화번호·이메일·카드/계좌·주소·이름·생년월일을 종류 이름표(`[전화번호]`)로. 화면은 보내기 전에 가리고 적는 동안 미리 알리며, 서버(`index.ts`)는 `ask` 질문·앞 질문을 한 번 더 가린다(값은 응답에 되돌려 보내지 않고 종류·수만).
