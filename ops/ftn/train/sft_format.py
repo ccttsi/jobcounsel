@@ -28,6 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.a
 GUIDE = os.path.join(ROOT, "ops", "ftn", "sources", "guide_summary.md")
 
 REFS_TAIL = re.compile(r"\s*\[\[REFS:([^\]]*)\]\]\s*$")
+REFS_INLINE = re.compile(r"\s*\[\[REFS:[^\]]*\]\]")
 GUIDE_BLOCK = re.compile(r"<guide>\s*(.*?)\s*</guide>", re.S)
 PAGE_BLOCK = re.compile(r"<current_page>\s*(.*?)\s*</current_page>", re.S)
 EVIDENCE_BLOCK = re.compile(r'<evidence id="e(\d+)">\s*(.*?)\s*</evidence>', re.S)
@@ -70,23 +71,47 @@ def parse_input(text):
     return guide, page, [body for _n, body in evidence], question
 
 
-def refs_list(refs):
-    """FTN-1 `refs` 는 0부터 세는 근거 자리표시다 → 답에 쓰는 e번호(1부터)로 바꾼다."""
-    out = []
+def refs_list(refs, n_evidence=None):
+    """FTN-1 `refs` → 답에 쓰는 e번호. `refs` 는 근거 목록에서 **1부터** 세는 번호다.
+
+    FTN-1 초안(`ops/ftn/draft.py` 의 `parse_refs`)·검사기(`ops/ftn/check.py`)·AUP-5 검사기가 모두
+    `refs` 를 1부터 세는 번호로 읽는다 — 초안에 `0` 이 한 번도 없는 것이 그 증거다. 그래서 여기서
+    **더하지 않고 그대로** e번호로 옮긴다(v16 학습 정답이 한 칸씩 밀린 원인은 여기서 +1 을 더한 것).
+
+    · `0` 이 섞여 있으면 0부터 세던 옛 초안으로 보고 한 칸 올린다(1-based 초안에는 0 이 나오지 않는다).
+    · `n_evidence` 를 주면 근거 목록 밖 번호는 버린다 — 서빙 근거에 없는 e번호는 가리킬 수 없다.
+    """
+    raw = []
     for ref in refs or []:
         try:
-            n = int(ref) + 1
+            raw.append(int(ref))
         except (TypeError, ValueError):
             continue
-        if n >= 1 and n not in out:
-            out.append(n)
+    if any(n == 0 for n in raw):
+        raw = [n + 1 for n in raw]
+    out = []
+    for n in raw:
+        if n < 1 or n in out:
+            continue
+        if n_evidence is not None and n > n_evidence:
+            continue
+        out.append(n)
     return out
 
 
-def refs_line(refs):
+def refs_line(refs, n_evidence=None):
     """답 끝에 붙는 인용 줄. 근거를 하나도 안 썼으면 `[[REFS:]]`."""
-    nums = refs_list(refs)
+    nums = refs_list(refs, n_evidence)
     return "[[REFS:" + ",".join(f"e{n}" for n in nums) + "]]"
+
+
+def strip_inline_refs(text):
+    """답 본문에 섞여 있는 `[[REFS:…]]` 를 모두 뗀다 — 인용 줄은 답 끝 한 줄로만 붙인다.
+
+    초안 단계에서 답 본문에 남은 인용 표시는 검수 뒤 `refs` 칸과 어긋날 수 있다(17/490건).
+    그대로 두면 학습 답에 «본문 중간 인용 + 낡은 번호 + 끝 인용» 이 함께 들어간다.
+    """
+    return REFS_INLINE.sub("", text or "").strip()
 
 
 def strip_refs(text):
@@ -109,12 +134,17 @@ def evidence_text(bodies):
 
 
 def to_serve_inputs(record):
-    """한 레코드 → 스페이스 세 칸(지침·근거·질문). 스페이스 코드를 고치지 않고 그대로 넣는다."""
+    """한 레코드 → 스페이스 세 칸(지침·근거·질문). 스페이스 코드를 고치지 않고 그대로 넣는다.
+
+    `n_evidence` 는 근거 조각 수(앞 화면 줄 제외) — 인용 번호를 이 수로 자를 때 쓴다.
+    스페이스는 앞의 세 값만 읽는다.
+    """
     guide, page, bodies, question = parse_input(record.get("input", ""))
     evidence = evidence_text(bodies)
     if page:
         evidence = (evidence + "\n\n" if evidence else "") + f"[앞 화면] {page}"
-    return {"instruction": guide or guide_text(), "evidence": evidence, "question": question}
+    return {"instruction": guide or guide_text(), "evidence": evidence, "question": question,
+            "n_evidence": len(bodies)}
 
 
 def build_messages(record, guide=None, with_refs=True):
@@ -125,7 +155,8 @@ def build_messages(record, guide=None, with_refs=True):
            "질문: " + inputs["question"]
     answer = (record.get("answer") or "").strip()
     if with_refs:
-        answer = (answer + "\n" + refs_line(record.get("refs"))) if answer else answer
+        answer = strip_inline_refs(answer)
+        answer = (answer + "\n" + refs_line(record.get("refs"), inputs["n_evidence"])) if answer else answer
     return [
         {"role": "system", "content": system},
         {"role": "user", "content": body},

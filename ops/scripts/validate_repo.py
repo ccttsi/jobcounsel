@@ -2483,6 +2483,48 @@ def run_ftn_checks():
         else:
             note("FTN-1 초안 미리보기 — train/valid/눈검수 표본이 초안과 동기(모두 status=draft)")
     note(f"FTN-1 문답집 후보 — {n}건 (원천 동기·시험 문항 겹침 0·칸·개인정보 모양·유형 균형)")
+    check_ftn_refs_one_based()
+
+
+def check_ftn_refs_one_based():
+    """확정 문답(490건)의 인용 줄이 «1부터» 번호를 그대로 쓰는지 본다(FTN-4 회귀).
+
+    `sft_format.refs_list()` 가 `refs`(1-based)에 +1 을 더하면 모든 정답 인용이 한 칸 밀려
+    `e1` 이 0건이 된다(v16 이 그렇게 학습됐다). 학습 답을 조립하는 함수를 그대로 불러
+    확정 문답에 `e1` 이 있고 근거 목록 밖 번호·`e0` 이 없는지 확인한다.
+    """
+    train_dir = os.path.join(ROOT, "ops", "ftn", "train")
+    if train_dir not in sys.path:
+        sys.path.insert(0, train_dir)
+    try:
+        import sft_format
+    except Exception as exc:  # noqa: BLE001 — 원인이 무엇이든 학습 입력 조립이 깨진 것이다
+        fail("ftn", f"sft_format.py 를 싣지 못했다 — {type(exc).__name__}: {exc}")
+        return
+    counts, rows = {}, 0
+    for name in ("train.jsonl", "valid.jsonl"):
+        path = os.path.join(ROOT, "mlc", "qa", name)
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                if not line.strip():
+                    continue
+                record = json.loads(line)
+                bodies = sft_format.parse_input(record.get("input", ""))[2]
+                for num in sft_format.refs_list(record.get("refs"), len(bodies)):
+                    key = f"e{num}"
+                    counts[key] = counts.get(key, 0) + 1
+                rows += 1
+    if not rows:
+        fail("ftn", "확정 문답(mlc/qa/train.jsonl·valid.jsonl)이 비었다 — 인용 번호를 볼 수 없다")
+        return
+    if "e0" in counts:
+        fail("ftn", "인용 줄에 e0 이 있다 — 번호가 0부터 세어지고 있다(FTN-4 밀림)")
+    if "e1" not in counts:
+        fail("ftn", "확정 문답의 인용 줄에 e1 이 하나도 없다 — 인용 번호가 한 칸 밀렸다(FTN-4)")
+    note(f"FTN 인용 번호 — 1부터 그대로(e1 {counts.get('e1', 0)} · e2 {counts.get('e2', 0)} · "
+         f"e3 {counts.get('e3', 0)} · e4 {counts.get('e4', 0)}) · 문답 {rows}건")
 
 
 # ---------------------------------------------------------------- 섹터 연관 지도·미리 받기 (대기열 1-③, 2026-11-30)
