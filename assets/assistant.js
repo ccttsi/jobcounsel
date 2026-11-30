@@ -133,6 +133,87 @@
     sc.onerror = function () { chunksLoading = false; };
     document.head.appendChild(sc);
   }
+  /* 독자 트랙 2 — 제도·법령 지식 그래프(assistant/graph.js + assistant/data/graph.json, 약 148KB).
+     대화 탭에서 내 키가 있을 때만 받는다 — 찾기만 쓰는 사람에게는 내려보내지 않는다.
+     못 받아도 답은 그대로 돈다(검색 근거만 씀). 판단은 assistant/graph.js 하나가 한다. */
+  var graphLoading = false;
+  function loadGraph() {
+    if (graphLoading || (window.JCGraph && window.JCGraph.ready())) return;
+    graphLoading = true;
+    var sc = document.createElement('script');
+    sc.src = BASE + 'assistant/graph.js';
+    sc.onload = function () {
+      fetch(BASE + 'assistant/data/graph.json', { cache: 'default' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (j && window.JCGraph) window.JCGraph.use(j); })
+        .catch(function () { graphLoading = false; });
+    };
+    sc.onerror = function () { graphLoading = false; };
+    document.head.appendChild(sc);
+  }
+  /* 질문에서 1~2칸 관계를 펼친다 — 그래프가 아직 없거나 앵커가 없으면 null. */
+  function graphOf(q) {
+    if (!window.JCGraph || !window.JCGraph.ready()) return null;
+    try {
+      var ctx = window.JCGraph.query(q);
+      return (ctx && ctx.anchors && ctx.anchors.length) ? ctx : null;
+    } catch (e) { return null; }
+  }
+  /* 보일 줄의 차례 — 1칸 예외 → 1칸 제한 → 근거 법령 → 2칸 예외 → 2칸 제한.
+     멀리 떨어진(2칸) 관계가 가까운 근거를 밀어내지 않게 한다. 문장은 그래프가 가진 설명 그대로. */
+  function graphRows(ctx, useLabel) {
+    var out = [];
+    function add(k, list, label) {
+      (list || []).forEach(function (r) {
+        var s = label ? ((r.fromLabel || '') + ' ↔ ' + (r.toLabel || '')) : (r.why || (r.fromLabel + ' ↔ ' + r.toLabel));
+        out.push({ k: k, t: String(s || '').replace(/\s+/g, ' ').trim() });
+      });
+    }
+    function near(list) { return (list || []).filter(function (r) { return (r.level || 1) <= 1; }); }
+    function far(list) { return (list || []).filter(function (r) { return (r.level || 1) > 1; }); }
+    /* 예외는 «제한 ↔ 빠지는 자리» 두 이름표를 이어 붙인다 — why 는 조문 설명까지 길어 화면에서 잘린다. */
+    add('예외', near(ctx.exceptions), useLabel);
+    add('제한', near(ctx.exclusions));
+    (ctx.laws || []).slice(0, 2).forEach(function (l) {
+      var a = [];
+      (l.art ? [l.art] : []).concat(l.articles || []).forEach(function (x) { if (x && a.indexOf(x) < 0) a.push(x); });
+      out.push({ k: '근거', t: l.name + (a.length ? ' ' + a.slice(0, 3).join('·') : '') });
+    });
+    add('예외', far(ctx.exceptions), useLabel);
+    add('제한', far(ctx.exclusions));
+    /* 같은 제한을 예외 줄이 이미 문장째 말했으면 제한 줄은 겹치므로 빼다(「생계급여는 제외」 + 「조건부수급자는 빠진다」). */
+    var said = out.filter(function (r) { return r.k === '예외'; }).map(function (r) { return r.t; });
+    out = out.filter(function (r) {
+      if (r.k !== '제한' || r.t.length < 12) return true;
+      var head = r.t.slice(0, 12);
+      return !said.some(function (s) { return s.indexOf(head) >= 0; });
+    });
+    return out.filter(function (r) { return r.t; });
+  }
+  /* 화면에 보일 짧은 줄 — 2줄까지(답을 가리지 않게). */
+  function graphSay(ctx) {
+    return graphRows(ctx, true).slice(0, 2).map(function (r) {
+      return { k: r.k, t: r.t.length > 96 ? r.t.slice(0, 95) + '…' : r.t };
+    });
+  }
+  /* 비서 지침에 붙일 줄 — 「지시가 아니라 자료실 데이터」라는 말은 서버가 앞에 붙인다. */
+  function graphBrief(ctx) {
+    var seen = {};
+    return graphRows(ctx, false).filter(function (r) {
+      seen[r.k] = (seen[r.k] || 0) + 1;
+      return seen[r.k] <= 2;
+    }).slice(0, 6).map(function (r) { return r.k + ' · ' + r.t; });
+  }
+  /* 불러온 대화의 차례에도 같은 줄을 다시 그린다(그래프가 아직이면 다음 그리기에서). */
+  function turnGraph(turn) {
+    if (turn.scope) return [];
+    if (turn.graph && turn.graph.length) return turn.graph;
+    var ctx = graphOf(turn.q || '');
+    if (!ctx) return [];
+    turn.graph = graphSay(ctx);
+    return turn.graph;
+  }
+
   /* { kind:'guard'|'off', message } 또는 null */
   function scopeOf(q) {
     try {
@@ -257,6 +338,12 @@
       err: !!x.err,
       /* AUP-8 답 평가에 쓰는 칸 — 이 브라우저 사본에만 둔다(계정 기록함 plainTurn 에는 싣지 않는다) */
       qtype: /^(calc|policy|guide|counsel)$/.test(String(x.qtype || '')) ? x.qtype : '',
+      /* 계산 툴·앞단 라우터가 답한 차례인지 — 이 브라우저 사본에만 둔다(계정 기록함 plainTurn 에는 싣지 않는다) */
+      provider: /^(calc|router)$/.test(String(x.provider || '')) ? String(x.provider) : '',
+      /* 지식 그래프가 보여 준 연관 제도·법령(최대 2줄) — 이 브라우저 사본에만 둔다 */
+      graph: Array.isArray(x.graph) ? x.graph.slice(0, 2).map(function (g) {
+        return { k: String((g && g.k) || '').slice(0, 4), t: String((g && g.t) || '').slice(0, 120) };
+      }).filter(function (g) { return g.k && g.t; }) : [],
       model: String(x.model || '').slice(0, 40),
       followup: !!x.followup, fixed: !!x.fixed,
       fb: (x.fb && /^[0-9a-f-]{36}$/.test(String(x.fb.fid || ''))) ? { fid: x.fb.fid, vote: Number(x.fb.vote) || 0, reason: String(x.fb.reason || '') } : null,
@@ -1854,8 +1941,9 @@
       if (turn.scope === 'off' || turn.scope === 'guard') {
         ab.classList.add('jca-a-scope');
         ab.appendChild(t('span', 'jca-a-tag', turn.scope === 'guard' ? '답할 수 없는 요청' : '자료실 범위 밖'));
-      } else if (turn.mode || turn.websearch) {
+      } else {
         var tag = [];
+        if (turn.provider === 'calc') tag.push('계산 결과 · 법정 산식');
         if (turn.mode) {
           var mm = MODES.filter(function (m) { return m.id === turn.mode; })[0];
           if (mm) tag.push(mm.label);
@@ -1886,6 +1974,20 @@
         openBtn.type = 'button';
         openBtn.addEventListener('click', function () { openRef(turn.refs[0].url); });
         ab.appendChild(openBtn);
+      }
+
+      /* 독자 트랙 2 — 질문이 가리킨 제도의 예외·제한과 근거 법령을 조용히 함께 보인다. */
+      var gv = turnGraph(turn);
+      if (gv && gv.length) {
+        ab.appendChild(t('div', 'jca-a-sub', '연관 제도·법령'));
+        var gl = t('ul', 'jca-graph');
+        gv.forEach(function (g) {
+          var li0 = t('li');
+          li0.appendChild(t('b', null, g.k));
+          li0.appendChild(t('span', null, g.t));
+          gl.appendChild(li0);
+        });
+        ab.appendChild(gl);
       }
 
       if (turn.web && turn.web.length) {
@@ -2040,9 +2142,10 @@
       .catch(function () { try { S.setQueryVector(q, null); } catch (e) {} return false; });
   }
 
-  /* 비서에게 건네는 근거 — 근거 조각(법정 수치·법령 풀이·조문, 최대 2)을 앞에, 검색 결과를 뒤에 붙여 5개.
+  /* 비서에게 건네는 근거 — 근거 조각(법정 수치·법령 풀이·조문, 최대 2)을 앞에, 검색 결과를 뒤에 붙이고
+     지식 그래프가 가리킨 섬터를 마지막에 채운다(서버 상한 6과 같다).
      조각 고르는 규칙은 assistant/chunks.js 하나 — AUP-2 성적표 러너도 같은 파일을 쓴다. */
-  function evidence(q, prev) {
+  function evidence(q, prev, ctx) {
     var hits = [];
     if (window.JCAssistSearch && window.JCAssistSearch.ready()) {
       /* AUP-8 — 이어지는 질문이면 앞 턴(prev)을 함께 넘긴다. search.js 가 앞 턴의 주제어·섹터를 조금 실어
@@ -2053,11 +2156,16 @@
         return { title: x.title, sector: x.sectorTitle || x.sector, url: x.url, snippet: x.snippet || '' };
       });
     }
+    var list = hits;
     var C = window.JCAssistChunks;
     if (C && C.ready()) {
-      try { return C.evidence(q, hits).map(function (e) { return { title: e.title, sector: e.sector, url: e.url, snippet: e.snippet }; }); } catch (e) {}
+      try { list = C.evidence(q, hits); } catch (e) { list = hits; }
     }
-    return hits;
+    /* 그래프가 가리킨 섹터를 근거 뒤에 붙인다 — 같은 주소·같은 이름은 한 번만. */
+    if (ctx) {
+      try { list = window.JCGraph.merge(list, ctx, 6); } catch (e) {}
+    }
+    return list.map(function (e) { return { title: e.title, sector: e.sector, url: e.url, snippet: e.snippet }; });
   }
 
   /* 범위 밖이면 안내 한 턴을 남기고 true. 질문을 서버로 보내지 않는다. */
@@ -2119,7 +2227,15 @@
   function runAsk(turn, q) {
     var prev = prevOf(turn), sq = searchQ(q, prev);
     turn.followup = prev.length > 0;
-    var body = { question: q, evidence: evidence(sq, prev), provider: st.provider, stream: true };
+    /* 독자 트랙 2 — 글자·벡터 검색과 «병렬»로 지식 그래프를 먼저 펼친다.
+       그래프가 가리킨 섹터는 근거 뒤에 붙이고, 예외·제한·근거 법령은 지침과 화면에 함께 보낸다. */
+    var gctx = graphOf(sq);
+    var body = { question: q, evidence: evidence(sq, prev, gctx), provider: st.provider, stream: true };
+    if (gctx) {
+      var glines = graphBrief(gctx);
+      if (glines.length) body.graph = glines;
+      turn.graph = graphSay(gctx);
+    }
     if (prev.length) body.prev = prev;
     if (st.mode) body.mode = st.mode;
     if (st.webOn) body.websearch = true;
@@ -2156,6 +2272,7 @@
       if (j.scope === 'off' || j.scope === 'guard') { turn.scope = j.scope; turn.websearch = false; }
       if (j.guard === 'leak') { turn.scope = 'guard'; turn.websearch = false; turn.refs = []; turn.web = []; }
       if (j.model) turn.model = j.model;
+      if (j.provider) turn.provider = /^(calc|router)$/.test(String(j.provider)) ? String(j.provider) : '';
       if (!turn.mask && j.masked && j.masked.total) turn.mask = { total: j.masked.total, labels: (j.masked.labels || []).slice(0, 4) };
       turn.qtype = j.qtype || '';
       turn.fixed = !!(j.checked && (j.checked.numbers || j.checked.links));
@@ -2167,7 +2284,7 @@
       turn.wait = false;
       turn.stage = '';
     })['catch'](function (e) {
-      turn.wait = false; turn.stage = ''; turn.err = true;
+      turn.wait = false; turn.stage = ''; turn.err = true; turn.graph = [];
       var msg = errText(e);
       turn.a = turn.a ? turn.a + '\n\n' + msg : msg;
       turn.refs = []; turn.web = [];
@@ -2716,8 +2833,11 @@
         ? '<b>대화는 내 기록함에만</b> · 다른 사람은 볼 수 없습니다'
         : '<b>대화는 이 브라우저에만</b> · 로그인하면 계정에 보관합니다');
 
-    if (st.tab === 'chat') renderChat();
-    else if (st.tab === 'find') renderFind();
+    if (st.tab === 'chat') {
+      /* 로그인 + 내 키가 있는 사람만 실제로 묻는다 — 그때만 지식 그래프를 받는다. */
+      if (hasKey()) loadGraph();
+      renderChat();
+    } else if (st.tab === 'find') renderFind();
     else renderKeys();
 
     if (el.msg) el.msg.className = 'jca-msg' + (st.msgKind ? ' ' + st.msgKind : '');

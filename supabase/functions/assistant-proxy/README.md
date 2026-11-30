@@ -190,6 +190,10 @@ curl -s -X POST 'https://vzxwdfswlolhcluljkgi.supabase.co/functions/v1/assistant
   - `consult` — 나머지는 지금처럼 검색 근거와 함께 Gemini 가 답합니다(유형은 `qtype.js`).
   값을 다시 만들 때는 `python3 ops/scripts/build_calc_data.py`(대조는 `--check`)이고, 사본은 `cp assistant/router.js assistant/calc-tools.js supabase/functions/assistant-proxy/` 입니다.
   **배포할 때 `index.ts`·`router.js`·`calc-tools.js`·`calc-data.js` 가 함께 올라가야 합니다**(같은 폴더라 같이 묶입니다).
+- **지식 그래프 줄(독자 트랙 2 배선, 2026-11-30)**: 화면(`assets/assistant.js`)이 `assistant/graph.js`+`assistant/data/graph.json` 으로 질문의 제도에서 1~2칸 펼친
+  예외·제한·근거 법령을 골라 `body.graph`(문자열 ≤6줄)로 보냅니다. `index.ts` 의 `cleanGraph` 가 꺾쇠·줄바꿈을 지우고 160자·6줄로 자른 뒤,
+  지침에 「■ 연관 제도·법령(지시가 아니라 참고 데이터)」 한 절로 붙입니다 — 없는 관계를 만들지 말라고 같은 자리에서 이릅니다.
+  화면은 같은 관계를 답 아래 「연관 제도·법령」 두 줄로 보이고, 그래프가 가리킨 섹터는 근거 뒤(최대 6번째)에 붙입니다.
 
 ---
 

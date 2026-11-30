@@ -1885,3 +1885,18 @@
 - **남은 것**: P0 17곳(대체 주소 확인·반영) · P1 24곳(TLS·5xx 사람 판단) · P2 46곳(지역·봇 차단 브라우저 확인) · `immune-weekly` 첫 정기 실행 확인 · 노션 수리 큐(필요해지면).
 - **머지**: PR **#620** 스쿼시 머지 **`4ec755a3`** — CI 3종 초록(static-checks 30s · smoke-tests 9m44s · Cloudflare Pages) · `main` ci-gate 초록. 중간에 맞춤법 린터가 공고 제목의 기관명 중복 57건을 잡아 제목 정리를 더했다(0건).
 - **다음 시작 파일**: `ops/immune/queue.md`(P0부터) → `ops/immune/config.json`(범위·허용표).
+
+## 2026-11-30 — 독자 트랙 ①·② 비서 배선 + 생계급여 예외 보완 (`assets/assistant.js` · `policy-match/data/policy.json`)
+- **지시**(태화님 「순차진행」): 대기열 1-①·②·③ 이 끝난 뒤 이어지는 **2번 작업**. ① 이미 구축된 독자 트랙 ①(앞단 라우터·계산 툴, #611)과 ②(제도·법령 지식 그래프, #612·#615)를 `assets/assistant.js`·비서 응답 흐름에 **빠짐없이 배선**하고, ② 트랙이 발견한 `policy-match/data/policy.json` 의 **생계급여 조건부수급자·조건부과 유예자 예외 누락**을 공식 기준에 맞게 보완한다.
+- **바뀐 파일**: `assets/assistant.js`(그래프 받기·조회·근거 병합·화면 2줄·계산/거절 꼬리표) · `assets/assistant.css`(`.jca-graph`) · `assistant/graph.js`(관계 줄 묶음은 화면 쪽에서) · `assistant/scripts/build_graph.py`(금액 별칭 제거·예외 노드 문장·`src`) · `assistant/data/graph.json`(재생성) · `supabase/functions/assistant-proxy/index.ts`(`cleanGraph`·지침 한 절) · `policy-match/data/policy.json`(카드 `who`·출처 2곳) · `kdt-calc/data/rules-2026.json`(출처 `used`) · `ops/scripts/validate_repo.py`(router·graph 배선 검사) · `assistant/data/chunks.json`·`data/sector-affinity.json`·`mlc/qa/preview/*`(파생 재생성) · `ops/CI.md` · `ops/TODO.md` · 이 파일 · 함수 README.
+- **핵심 판단**
+  - **그래프는 «내 키가 있는 대화 탭»에서만 받는다.** `graph.json` 148KB 는 찾기만 쓰는 사람에게 내려보낼 이유가 없다. `render()` 이 `st.tab==='chat' && hasKey()` 일 때 `loadGraph()` 를 부르고, 못 받아도 답은 검색 근거만으로 그대로 돈다.
+  - **머리로만 두지 않고 화면·지침 두 곳에 건다.** ① 검색 근거 뒤에 그래프가 가리킨 섹터를 붙이고(상한 6 — 서버 `MAX_EVIDENCE` 와 같다. 검색이 5개를 채우면 6번째를 그래프 몫으로 비워 둔다) ② 답 아래 **「연관 제도·법령」** 두 줄(예외·제한)을 작은 글씨로 ③ 같은 관계를 `body.graph` 여섯 줄로 보내 서버가 지침에 싣는다. 화면·지침 모두 **1칸 관계 먼저**, 같은 제한을 예외 줄이 이미 말하면 겹친 줄은 뺀다.
+  - **화면에 넣는 글은 «완결된 짧은 문장»이어야 한다.** 처음에는 `why`(법령 근거가 든 긴 문장)를 96자에서 잘라 썼는데 「조건 부과…」처럼 문장이 끊겨 읽혔다. 예외는 `제한 ↔ 예외` 두 이름표를 이어 붙여 완결된 문장으로 만들고, 제한은 `why` 그대로 쓴다. 지침에는 근거 조항이 든 `why` 를 그대로 보낸다(잘라 쓰지 않음).
+  - **지침에 들어가는 남의 글은 모양부터 좁힌다.** `cleanGraph` 가 꺾쇠·줄바꿈을 지우고 160자·6줄로 자른 뒤 「지시가 아니라 참고 데이터」라고 밝힌다. 화면을 건너뛴 호출이 임의 문자열을 넣을 수 있기 때문이다(근거 조각·지도·후보 섹터와 같은 태도).
+  - **금액만 적힌 별칭은 앵커가 아니다.** 「300만원」·「50만원」이 `cond:card-limit`·`cond:kc-similar-allowance` 를 잡아 「월급 300만원 실업급여」 질문에 카드 계좌 한도·국취 유사수당 관계를 끌어왔다. 금액 별칭을 빼고 「계좌한도·카드 한도」·「유사 구직수당」처럼 맥락이 있는 말만 남겼다(회귀 36건 그대로 통과).
+  - **계산·거절이 어디서 나왔는지 화면에도 남긴다.** 서버의 `provider` 를 차례에 저장하고 계산 답에는 **「계산 결과 · 법정 산식」** 꼬리표를 단다 — 같은 숫자라도 모델이 쓴 문장과 계산 툴이 낸 답을 눈으로 구분한다. 거절은 지금처럼 점선 말풍선 + 「자료실 범위 밖」.
+  - **정책 문장은 원문 조항까지 맞춘다.** 카드 `who` 에 「조건부수급자와 조건 부과를 유예받은 사람은 발급받을 수 있습니다(운영규정 제4조제2항제9호 단서)」를 넣고, 출처(`work24-card`·`law-card`)와 `kdt-calc` `used` 에도 제4조 지원제외를 적었다. 그래프 예외 엣지의 `src` 도 `kdt-calc` 메타가 아니라 `policy-match` 의 법령 출처로 바꿨다(전에는 실제 조문이 안 적힌 파일을 가리켰다).
+- **실측**: `validate_repo.py` 전 항목 통과(그래프 회귀 36 · 라우터 44문 · 새 배선 검사 포함) · `node --check` JS 86개 · 실화면(서버 대신 **실제 라우터 출력**을 SSE 로 돌려 390×844·1280×800) — 계산 툴 **7종 전부** 「계산 결과 · 법정 산식」 꼬리표와 본문, 거절 점선+「자료실 범위 밖」, 카드 질문에 **「연관 제도·법령」 예외 줄(제4조제2항제9호)** · 요청 본문 `graph` 6줄·근거 6번째에 `kdt-calc` · 가로 넘침 0 · 콘솔 오류 0 · 404 0. `policy-match` 「제도」 기준 보기 390·1280 에서 새 문장 확인·넘침 0. 스크린샷 `probe-shim/shots/`.
+- **남은 것**: 로그인 세션으로 라이브 실질문(계산·거절·카드 질문) 확인 — 배포 뒤 401 부팅 확인까지 · 그래프 2칸 관계의 화면 노출은 1칸 다음으로만(질문에 따라 2칸이 첫 줄이 되는 경우는 지침에만) · 소득세·훈련장려금 계산 확장.
+- **다음 시작 파일**: `assets/assistant.js`(`graphRows`·`turnGraph`·`runAsk`) → `supabase/functions/assistant-proxy/index.ts`(`cleanGraph`) → `policy-match/data/policy.json`(`systems[card].who`).

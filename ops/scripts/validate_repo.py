@@ -2198,6 +2198,12 @@ def run_router_checks():
     for need in ("provider: 'calc'", "qtype: 'calc'", "streamFixed(", "lane.context"):
         if need not in index_txt:
             fail("router", f"index.ts 에 «{need}» 배선이 없다")
+    # 화면 — 계산 툴이 낸 답을 그냥 본문으로만 뿌리지 않고 «계산 결과 · 법정 산식» 꼬리표를 달며,
+    #   서버가 보낸 provider 를 받아 두는지(거절·계산이 어느 관문에서 나왔는지 화면에도 남긴다).
+    page_txt = open(os.path.join(ROOT, "assets", "assistant.js"), encoding="utf-8").read()
+    for need in ("계산 결과 · 법정 산식", "turn.provider = "):
+        if need not in page_txt:
+            fail("router", f"assets/assistant.js 에 «{need}» 배선이 없다")
     counts = got.get("counts") or {}
     note(f"앞단 라우터 — 시험 {len(cases)}문(거절 {counts.get('refusals', 0)}·계산 {counts.get('calcs', 0)}·상담 {counts.get('consults', 0)}) · "
          f"계산 값이 법정 수치와 같음 · 서버 사본 동기·index.ts 배선 확인")
@@ -2551,6 +2557,18 @@ def run_graph_checks():
             fail("graph", "그래프 회귀 케이스 실패 — " + (" / ".join(head[:3])[:220]))
         else:
             note((runner.stdout.strip().splitlines() or ["그래프 회귀 검사 통과"])[-1][:160])
+
+    # 배선 — 비서 화면이 그래프를 실제로 받고 부르는가, 서버가 그 줄을 지침에 넣는가.
+    #   모듈만 있고 화면이 안 부르면 사용자는 아무 것도 달라지지 않는다(독자 트랙 2 남은 일).
+    page = open(os.path.join(ROOT, "assets", "assistant.js"), encoding="utf-8").read()
+    for need in ("assistant/graph.js", "assistant/data/graph.json", "window.JCGraph.query(", "window.JCGraph.merge("):
+        if need not in page:
+            fail("graph", f"assets/assistant.js 에 «{need}» 배선이 없다")
+    proxy = open(os.path.join(ROOT, ROUTER_PROXY_DIR, "index.ts"), encoding="utf-8").read()
+    for need in ("function cleanGraph", "cleanGraph(body.graph)", "■ 연관 제도·법령"):
+        if need not in proxy:
+            fail("graph", f"assistant-proxy/index.ts 에 «{need}» 배선이 없다")
+    note("지식 그래프 배선 — assets/assistant.js 가 모듈·데이터를 받아 query/merge 로 부르고, index.ts 가 cleanGraph 로 지침에 싣는다")
 
 
 
