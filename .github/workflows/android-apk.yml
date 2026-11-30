@@ -42,17 +42,27 @@ jobs:
       - name: 서명 열쇠 풀기 (Secrets가 있을 때만)
         env:
           KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
         run: |
-          if [ -n "$KS_B64" ]; then
-            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/witw.jks"
-            echo "WITW_KEYSTORE=$RUNNER_TEMP/witw.jks" >> "$GITHUB_ENV"
-          else
+          if [ -z "$KS_B64" ]; then
             echo "::notice::ANDROID_KEYSTORE_B64 가 없어 디버그 열쇠로 서명합니다."
+            exit 0
           fi
+          # 붙여 넣을 때 섞인 빈칸·줄바꿈은 걷어 낸다
+          printf '%s' "$KS_B64" | tr -d ' \r\n\t' | base64 -d > "$RUNNER_TEMP/witw.jks" || { echo "::error::ANDROID_KEYSTORE_B64 를 풀 수 없습니다(값이 잘렸거나 다른 글자가 섞임)."; exit 1; }
+          PASS=$(printf '%s' "$KS_PASS" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')
+          echo "::add-mask::$PASS"
+          # 비밀이 아닌 점검값만 남긴다: 열쇠 파일 지문 앞 16자 · 길이
+          echo "열쇠 파일 sha256(앞 16자): $(sha256sum "$RUNNER_TEMP/witw.jks" | cut -c1-16) · base64 길이: $(printf '%s' "$KS_B64" | tr -d ' \r\n\t' | wc -c)"
+          if ! keytool -list -keystore "$RUNNER_TEMP/witw.jks" -storepass "$PASS" -alias witw > /dev/null 2>&1; then
+            echo "::error::열쇠 파일과 ANDROID_KEYSTORE_PASS 가 맞지 않습니다(둘 중 하나가 다른 값)."
+            exit 1
+          fi
+          echo "인증서 지문: $(keytool -list -v -keystore "$RUNNER_TEMP/witw.jks" -storepass "$PASS" -alias witw | grep -m1 'SHA256:')"
+          echo "WITW_KEYSTORE=$RUNNER_TEMP/witw.jks" >> "$GITHUB_ENV"
+          echo "WITW_KEYSTORE_PASS=$PASS" >> "$GITHUB_ENV"
 
       - name: 빌드
-        env:
-          WITW_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease lintRelease
