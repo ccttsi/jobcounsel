@@ -1396,7 +1396,7 @@ var resetArm=0;function confirmReset(){if(Date.now()<resetArm)return true;resetA
 })();
 </script>
 <script src="../assets/marker.js" defer></script>
-<script>window.JC_FS_SKIP = '.stamp, .rail .dot, .tl .tx';</script>
+<script>window.JC_FS_SKIP = ((window.JC_FS_SKIP ? window.JC_FS_SKIP + ',' : '') + '.stamp, .rail .dot, .tl .tx');</script>
 <script>/* 휴대폰에서는 역 카드의 실무 팁·상담 질문을 접어 둔다 */
 window.JC_FOLD = [{ box: '.st .tip', title: '실무 팁 · 상담에서 물어볼 질문' }];</script>
 <script src="../assets/prefs.js" defer></script>

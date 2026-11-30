@@ -126,6 +126,8 @@ h2{font-size:clamp(23px,4.6vw,30px);line-height:1.3;letter-spacing:-.03em;margin
 
 /* 2026-11-22(C3-25): 누르는 칸 44px — 이 화면에서 44px에 못 미치던 단추·칩·쪽 번호·입력칸 */
 .per button,.filt .fb,nav.pg button{min-height:44px}.per button,nav.pg button{min-width:44px}
+/* 휴대폰 360px 미만: 띄어쓰기 없는 제목(대학학과위키)이 잘리지 않게 개념 아이콘을 접는다(2026-11-30) */
+@media (max-width:359px){.hd .brand .jc-hic,header .brand .jc-hic{display:none}}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
@@ -370,7 +372,7 @@ fetch('../decalcomania/data/majors.json',{cache:'force-cache'}).then(function(r)
 })();
 </script>
 <script src="../assets/marker.js" defer></script>
-<script>window.JC_FS_SKIP = '.stat b';</script>
+<script>window.JC_FS_SKIP = ((window.JC_FS_SKIP ? window.JC_FS_SKIP + ',' : '') + '.stat b');</script>
 <script src="../assets/prefs.js" defer></script>
 </body>
 </html>
