@@ -14,6 +14,7 @@
 - **고친 파일**: `assets/core.js`(비대문 지면에서 `linkload.js` 한 줄) · `assets/records.js`(섹터 이동 기록 갈래) · `ops/scripts/validate_repo.py`(`preload` 검사 — json에 함께) · `ops/CI.md`(§1-6·표·명령) · `README.md` · `ops/TODO.md` · 이 파일.
 - **실측**: 시험 28건 통과 · `validate_repo` 전 항목 통과 · 390·1280 `/pay-calc/` 콘솔 오류 0 · `load` 뒤 `first-year/`·`first-year/data/first-year.json`·`posting/` 요청(2곳) · 절약 모드·2g는 0건 · 미리 받은 지면으로 이동할 때 전송량 **33,253 → 0바이트** · 기록 관리 390·1280에서 3건 표시·고른 1건만 삭제.
 - **남은 것**: `flow`(앱)는 지도에서 뺐다 · 큰 지면(`theory` 166KB·`library` 246KB)은 4g에서만 · 실기기(갤럭시) 체감 확인.
+- **머지**: PR **#633** 스쿼시 머지 **`8be22d0c`** — CI 3종 초록(static-checks 43초 · smoke-tests 10분 2초 · Cloudflare Pages) · `main` ci-gate run 46343091260 초록 · 라이브 `data/sector-affinity.json`(24,656B)·`assets/linkload.js` 200 · 라이브 프로브 통과(390·1280에서 2곳 미리 받음, 절약·2g 0건).
 - **다음 시작 파일**: `data/sector-affinity.json` → `assets/linkload.js`(`rank`·`plan`·`guard`).
 
 ## 2026-11-30 — 갤럭시 위젯 7차: 넘김 효과 차별화 · 방향 따라 거울 (태화님: «넘길 때 효과가 브리핑·이머징 차이가 안 남», «좌로/우로 넘기기도 방향 따라 바뀌게 — 자연스럽고 어울리게», 누가: 클로드)

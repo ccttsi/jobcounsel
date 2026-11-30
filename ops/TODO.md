@@ -38,6 +38,7 @@
   - [x] **지울 수 있게** `assets/records.js` — 「기록 관리」에 **섹터 이동 기록** 갈래(하나씩 목록·체크박스로 고른 것만 삭제).
   - [x] **시험** `ops/tests/linkload_cases.cjs`+`linkload-cases.json` 28건 — 점수 순서·이동 기록(한 방향·상한)·반감기·가드레일 9종·고르기(중복·크기·상한)·결정론·진짜 지도 정합성(양쪽 줄 대칭·이은 짝이 다 실렸는지). CI `validate_repo.py --only preload`(json에 함께)가 이 시험과 `core.js` 배선을 본다.
   - [x] **실측** — 390·1280 `/pay-calc/` 콘솔 오류 0 · `load` 뒤 `first-year/`·`first-year/data/first-year.json`·`posting/` 요청(2곳) · 절약 모드·2g는 0건 · 미리 받은 지면으로 이동할 때 전송량 **33,253 → 0바이트** · 기록 관리 390·1280 3건 표시·고른 1건만 삭제.
+  - [x] PR **#633** 스쿼시 머지 **`8be22d0c`** — CI 3종 초록(static-checks 43초 · smoke-tests 10분 2초 · Cloudflare Pages) · main ci-gate run 46343091260 static·smoke 모두 success · 라이브 `witw.pages.dev/data/sector-affinity.json`·`/assets/linkload.js` 200 · 라이브 프로브 통과(2곳 미리 받음·절약/2g 0건).
   - [ ] **남은 것** — `flow`(앱)는 지도에서 뺌 · 큰 지면(`theory` 166KB·`library` 246KB)은 4g에서만 · 실기기(갤럭시) 체감 확인.
 
 - **2026-11-30 [AUP-3] 근거 조각 적중률 31% 원인 진단·보강 (누가: 피클)** — 태화님 지시 「1,2 두개 진행」 중 2번.
