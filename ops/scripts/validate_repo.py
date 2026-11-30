@@ -24,10 +24,12 @@
   qtype    — 비서 질문 유형 판정기(AUP-6) — 서버 사본 동기·시험 문장·성적표 정답표 정확도·prompt.ts 배선
   router   — 앞단 라우터·결정론적 계산 툴(2026-11-30) — 서버 사본 동기·값 사본 원천 동기·시험 30문·계산 값이 법정 수치와 같은지·index.ts 배선
   gaup     — G-AUP 판정기(관문) — 자기시험·성적표 러너와의 칸 계약
+  graph    — 제도·법령 지식 그래프 — 저장본=원천(--check)·복합 질문 회귀 케이스
+  preload  — 섹터 연관 지도(data/sector-affinity.json) — 저장본=원천·점수/이동 기록/선로딩 가드레일 시험·core.js 배선
   role     — PR 제목/라벨 기반 역할 분리 가드레일 ([data-only] PR이 화면 코드를 건드리면 실패)
   expose   — 내부 운영·설계 문서가 배포본에서 열리지 않는지(functions/_middleware.js·_routes.json). js와 함께 돈다
 
-  text·count·dates·legal·answercheck·qtype·router 는 --only 에 넣지 않아도 json과 함께 돈다(CI 워크플로를 고치지 않아도 되게).
+  text·count·dates·legal·answercheck·qtype·router·graph·preload 는 --only 에 넣지 않아도 json과 함께 돈다(CI 워크플로를 고치지 않아도 되게).
   shell·motion·anchor·expose는 js와 함께 돈다(같은 이유). 예외는 ops/css-allow.tsv에 한 줄씩 남긴다.
 
 종료 코드 0 = 통과, 1 = 실패. 실패 항목은 전부 모아서 한 번에 보여 준다(첫 오류에서 멈추지 않는다).
@@ -2473,6 +2475,49 @@ def run_ftn_checks():
     note(f"FTN-1 문답집 후보 — {n}건 (원천 동기·시험 문항 겹침 0·칸·개인정보 모양·유형 균형)")
 
 
+# ---------------------------------------------------------------- 섹터 연관 지도·미리 받기 (대기열 1-③, 2026-11-30)
+#   data/sector-affinity.json 은 build_sector_affinity.py 가 섹터 장부·플로우 시너지·제도 지식 그래프에서
+#   결정적으로 굽는다. 원천(섹터·연결 짝·태그)을 고치고 지도를 다시 굽지 않으면, 화면이 옛 동선을 미리 받는다.
+#   그래서 ① 저장본 = 지금 원천인지(--check) ② 점수·이동 기록·가드레일 시험(ops/tests/linkload_cases.cjs)과
+#   진짜 지도의 정합성(양쪽 줄 대칭·이은 짝이 다 실렸는지) ③ 화면이 실제로 이 파일을 부르는지(core.js 배선)를 본다.
+PRELOAD_BUILDER = "ops/scripts/build_sector_affinity.py"
+PRELOAD_DATA = "data/sector-affinity.json"
+PRELOAD_CASES = "ops/tests/linkload_cases.cjs"
+PRELOAD_JS = "assets/linkload.js"
+
+
+def run_preload_checks():
+    builder = os.path.join(ROOT, PRELOAD_BUILDER)
+    data = os.path.join(ROOT, PRELOAD_DATA)
+    cases = os.path.join(ROOT, PRELOAD_CASES)
+    script = os.path.join(ROOT, PRELOAD_JS)
+    core = os.path.join(ROOT, "assets", "core.js")
+    for path in (builder, data, cases, script, core):
+        if not os.path.exists(path):
+            fail("preload", f"{rel(path)} 이 없다 — 섹터 연관 지도·미리 받기 한 벌이 빠졌다")
+            return
+    result = subprocess.run([sys.executable, builder, "--check"], capture_output=True, text=True)
+    if result.returncode != 0:
+        fail("preload", (result.stdout.strip().splitlines() or ["(연관 지도 대조 실패)"])[-1][:220])
+        return
+    try:
+        runner = subprocess.run([answer_check_node(), cases], capture_output=True, text=True)
+    except FileNotFoundError:
+        note("이 환경에는 node가 없어 미리 받기 시험을 건너뛰었다 — CI(ubuntu)에서는 그대로 돈다")
+        return
+    if runner.returncode != 0:
+        head = (runner.stderr or runner.stdout or "").strip().splitlines()
+        fail("preload", "미리 받기 시험 실패 — " + (" / ".join(head[:3])[:220]))
+        return
+    core_text = open(core, encoding="utf-8").read()
+    if "assets/linkload.js" not in core_text:
+        fail("preload", "assets/core.js 가 linkload.js 를 부르지 않는다 — 미리 받기가 화면에 붙지 않는다")
+    js_text = open(script, encoding="utf-8").read()
+    if "data/sector-affinity.json" not in js_text:
+        fail("preload", f"{PRELOAD_JS} 가 {PRELOAD_DATA} 를 읽지 않는다")
+    note((runner.stdout.strip().splitlines() or ["미리 받기 검사 통과"])[-1][:180])
+
+
 # ---------------------------------------------------------------- 제도·법령 지식 그래프 (독자 트랙 2)
 #   assistant/data/graph.json 은 build_graph.py 가 py 의 원천(index·policy·law·first-year·kdt·flow·cert)에서
 #   결정적으로 만든다. 원천을 고치고 그래프를 다시 만들지 않으면 저장본이 낡아, 비서가 옛 관계를 말한다.
@@ -3218,6 +3263,8 @@ def main():
         run_ftn_checks()           # FTN-1 문답집 후보 — 원천 동기·시험 문항 겹침 0·개인정보 0
     if "json" in selected or "graph" in selected:
         run_graph_checks()         # 제도·법령 지식 그래프 — 원천 동기·회귀 케이스
+    if "json" in selected or "preload" in selected:
+        run_preload_checks()       # 섹터 연관 지도·미리 받기 — 원천 동기·점수/가드레일 시험·배선
     if "json" in selected or "immune" in selected:
         run_immune_checks()        # 죽은 링크·마감·기준연도 자가 면역 — 자기시험·저장본 정합성(네트워크 0)
     if "license" in selected:
@@ -3254,8 +3301,8 @@ def main():
         print(f"· {line}")
     print("-" * 72)
     if problems:
-        labels = {"json": "데이터·스키마", "license": "저작권 가드레일", "js": "JS·CSS 문법", "css": "CSS 문법", "numflow": "숫자 칸 줄바꿈", "ecg": "심전도 60분 표", "shell": "공통 셸(전 지면)", "motion": "금지 모션 속성", "anchor": "보조 액션 정렬 기준점", "presets": "상담 프리셋 장부", "gate": "수집 게이트 단위 검사", "sectors": "섹터 장부·색", "flow": "27번 플로우·마이덱", "text": "화면 문구(맞춤법·중복)", "count": "자료 개수 수치", "dates": "법령 시행일", "legal": "공용 법정 수치", "scope": "비서 질문 범위", "guard": "비서 주입·탈옥 분류기", "pii": "개인정보 마스킹", "eval": "AUP-2 성적표 문항", "answercheck": "AUP-5 답 검사기", "qtype": "AUP-6 질문 유형 판정기", "router": "앞단 라우터·계산 툴", "gaup": "G-AUP 판정기", "ftn": "FTN-1 문답집 후보", "graph": "제도·법령 지식 그래프", "immune": "죽은 링크·마감 자가 면역", "role": "역할 가드레일", "expose": "내부 문서 노출 차단"}
-        for check in ("json", "license", "js", "css", "numflow", "ecg", "shell", "motion", "anchor", "presets", "gate", "sectors", "flow", "text", "count", "dates", "legal", "scope", "guard", "pii", "eval", "answercheck", "qtype", "router", "gaup", "ftn", "graph", "immune", "role", "expose"):
+        labels = {"json": "데이터·스키마", "license": "저작권 가드레일", "js": "JS·CSS 문법", "css": "CSS 문법", "numflow": "숫자 칸 줄바꿈", "ecg": "심전도 60분 표", "shell": "공통 셸(전 지면)", "motion": "금지 모션 속성", "anchor": "보조 액션 정렬 기준점", "presets": "상담 프리셋 장부", "gate": "수집 게이트 단위 검사", "sectors": "섹터 장부·색", "flow": "27번 플로우·마이덱", "text": "화면 문구(맞춤법·중복)", "count": "자료 개수 수치", "dates": "법령 시행일", "legal": "공용 법정 수치", "scope": "비서 질문 범위", "guard": "비서 주입·탈옥 분류기", "pii": "개인정보 마스킹", "eval": "AUP-2 성적표 문항", "answercheck": "AUP-5 답 검사기", "qtype": "AUP-6 질문 유형 판정기", "router": "앞단 라우터·계산 툴", "gaup": "G-AUP 판정기", "ftn": "FTN-1 문답집 후보", "graph": "제도·법령 지식 그래프", "preload": "섹터 연관 지도·미리 받기", "immune": "죽은 링크·마감 자가 면역", "role": "역할 가드레일", "expose": "내부 문서 노출 차단"}
+        for check in ("json", "license", "js", "css", "numflow", "ecg", "shell", "motion", "anchor", "presets", "gate", "sectors", "flow", "text", "count", "dates", "legal", "scope", "guard", "pii", "eval", "answercheck", "qtype", "router", "gaup", "ftn", "graph", "preload", "immune", "role", "expose"):
             if check not in by_check:
                 continue
             print(f"✗ {labels[check]} — {len(by_check[check])}건")

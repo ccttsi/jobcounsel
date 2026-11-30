@@ -30,6 +30,7 @@
 | | **개인정보 자동 마스킹** (`json`에 함께 돈다 — `--only pii`로 따로) — `assets/pii-mask.js` 와 서버 사본(`supabase/functions/assistant-proxy/pii-mask.js`)이 바이트까지 같은지, 시험 53문(가려야 할 것 + **법정 수치·연도·4자리 코드처럼 가리면 안 되는 것**), 자료실 지면 글 8,283문 **오탐 0**, 화면(`assets/assistant.js`)·서버(`index.ts`)가 실제로 부르는지. **네트워크 0** | 사본은 `cp assets/pii-mask.js supabase/functions/assistant-proxy/pii-mask.js`. 오탐이 나면 규칙을 좁힌다 — 정상 상담 수치를 가리면 답이 망가진다. §1-5 |
 | | **자가 면역 점검** (`json`에 함께 돈다 — `--only immune`로 따로) — 죽은 링크·마감 경과·기준연도 노후를 찾는 `ops/scripts/immune_check.py` 의 판정 규칙 자기시험(네트워크 0), `ops/immune/config.json` 의 원천 파일이 실제로 있는지·허용표에 이유와 날짜가 있는지, `ops/immune/report.json` 의 요약 숫자가 목록 길이와 같은지, `queue.md`·`state.json`·`ops/TODO.md` 요약 줄이 리포트와 같은 수를 말하는지. **실제 URL 생존 점검은 CI에서 하지 않는다**(외부 응답에 머지가 흔들리지 않게) — 주 1회 `immune-weekly` 워크플로가 `--live --apply` 로 돌린다 | `python3 ops/scripts/immune_check.py --live --apply` 로 리포트·큐를 다시 만든다. 숫자가 계속 어긋나면 `ops/tests/test_immune.py` 가 어느 칸인지 알려 준다. §1-4 |
 | | **내부 문서 노출 차단** (`js`에 함께 돈다 — `--only expose`로 따로) — 배포 루트에 있는 것이 «공개 화면»인지 «내부 문서»인지 정해져 있는지, `functions/_middleware.js`의 규칙(`INTERNAL_DIRS`·`INTERNAL_EXTS`)이 내부 파일 **80곳**을 빠짐없이 막고 화면이 받는 공개 파일 **187곳**은 막지 않는지, `_routes.json`이 모든 요청을 함수로 보내는지. 판정은 middleware를 **node로 실제로 불러** 받고, 검사 쪽 사본과 어긋나면 실패한다 | 규칙을 고치거나 새 폴더를 `INTERNAL_DIRS`에 넣는다(화면이면 `assets/tools.js` 장부에). §1-3 |
+| | **섹터 연관 지도·미리 받기** (`json`에 함께 돈다 — `--only preload`로 따로) — `data/sector-affinity.json` 이 원천(`assets/tools.js`의 JC_TOOLS·JC_LINKS · `flow/data/graph.json` · `assistant/data/graph.json`)에서 결정적으로 구운 것과 같은지(`--check`), 점수·이동 기록(한 방향·상한·반감기)·가드레일 9종·고르기(중복·크기·상한)·진짜 지도 정합성(양쪽 줄 대칭·이은 짝이 다 실렸는지) 시험이 통과하는지, `assets/core.js` 가 `assets/linkload.js` 를 부르는지. **네트워크 0** | `python3 ops/scripts/build_sector_affinity.py` 로 지도를 다시 굽는다. 섹터를 더하고 JC_LINKS를 이었으면 같은 커밋에서 굽는다. §1-6 |
 | `smoke-tests` | 대문·`/briefing/`·`/emerging/` 을 Chromium으로 390·1280에서 열어 콘솔 오류 0 · 같은 사이트 404 0 · 가로 넘침 0 · 44px 미달 0 · 화면이 실제로 그려졌는지 | 실패한 화면 그림(Actions artifact `smoke-failure-shots`)을 보고 고친다 |
 | | **공통 UI·모션 실증**(`ops/qa/shared_ui_probe.py`가 같은 게이트에서 돈다) — 대문 **기본·시드·매치** 세 보기에서 방치 유도 트리거(`JC_HINT.run`)가 걸리고 로고가 **실제로 움직이는지**, 시드·매치 대표 섹터(`/theory/`·`/talk/`)에서 테마 단추를 눌러 `data-theme`이 바뀌고 카드덱 단추·도구함이 붙는지, 카드 보조 액션의 좌표가 항목 전환에서 흔들리지 않는지 | 게이트가 선 사례(`gate`)가 어긋나면 실패한다. 숫자·이유·재는 법은 아래 §1-2 |
 | `live-check` (매일) | 대문 + `assets/tools.js`의 지면 전부 200, `briefing.json`·`emerging.json`의 오늘 자 여부 | Actions 요약 표에서 실패한 지면을 본다. 2일 이상 지난 자료는 실패 |
@@ -154,6 +155,23 @@ python3 ops/qa/shared_ui_probe.py --base https://witw.pages.dev/   # 배포본�
 - **왜 지면 글까지 재나** — 규칙이 조금만 느슨해도 「2026년 시급 10,320원이면」 같은 정상 문장이 가려진다. 8천여 문장 오탐 0을 게이트로 두어 그런 회귀를 막는다.
 - **오탐이 나면** `assistant/test/pii-cases.json` 에 그 문장을 «가리면 안 되는 것»으로 넣고 규칙을 좁힌다(시험을 지우지 않는다).
 
+## 1-6. 섹터 연관 지도·미리 받기 — 다음에 열 자료를 먼저 (`linkload.js`)
+
+섹터와 섹터를 오갈 때 한 박자 멈추지 않도록, **지금 보는 섹터에서 다음에 열 확률이 높은 1~3곳의 지면을 브라우저가 쉬는 시간에 미리 받아 둔다**.
+화면에 보이는 것은 없다(단추·안내·색이 늘지 않는다). 사용 기록은 **이 기기 안에서만** 더하고 서버로 보내지 않는다.
+
+| 문서 | 무엇 | 어디 |
+|---|---|---|
+| ① 내용 상관관계 | 섹터 장부 연결 짝(JC\_LINKS)·플로우 시너지·제도 지식 그래프·겹치는 검색어로 만든 연관도 0~1000 | `data/sector-affinity.json` ← `ops/scripts/build_sector_affinity.py` |
+| ② 이 기기의 이동 기록 | 섹터 id·방문 수·마지막 시각·제목만. 반감기 14일. 「기록 관리」에서 지울 수 있다 | `assets/linkload.js`(localStorage `jc:path:v1`) · `assets/records.js` |
+| ③ 미리 받기 | 0.62·0.30·0.08 비중으로 합쳐 1~2곳을 골라 지면 + 작은 JSON 하나(≤120KB)를 순차로 받는다 | `assets/linkload.js` ← `assets/core.js`(대문 아닌 지면에서 한 줄) |
+
+- **가드레일** — Save-Data·2g·slow-2g·하향 0.4Mbps 미만·화면 가려짐·`prefers-reduced-data`면 하지 않는다. 3g는 1곳(120KB/160KB/세션 3)·4g는 2곳(320KB/480KB/세션 6). 상한을 넘는 응답은 본문을 읽지 않고 버린다.
+- **첫 화면을 늦추지 않는다** — `load` + 0.6초 뒤 `requestIdleCallback`에서 시작하고, 탭을 닫으면 진행 중인 요청을 끊는다.
+- **지도를 다시 굽는 때** — 섹터를 더하거나 `JC_LINKS`를 이었으면 같은 커밋에서 `python3 ops/scripts/build_sector_affinity.py`. 안 구우면 CI가 실패한다.
+- **실화면** — `python3 ops/qa/linkload_probe.py`(390·1280·데이터 절약 모드·2g). CI `smoke-tests`는 콘솔 오류 0만 본다 — 「실제로 요청했는가」는 이 프로브가 본다.
+- 상세 설명·실측 숫자는 [`docs/sector-preload.md`](sector-preload.md).
+
 ## 2. 로컬에서 먼저 돌리기
 
 ```bash
@@ -164,6 +182,8 @@ python3 ops/scripts/validate_repo.py --only dates    # 법령 시행일만
 python3 ops/scripts/smoke_test.py                    # 저장소를 로컬 서버로 띄워 잰다
 python3 ops/scripts/health_check.py                  # 배포본 라이브 점검
 python3 ops/scripts/collect_gate.py briefing/data/briefing.json   # 수집 게이트(적재 전 관문)를 손으로
+python3 ops/scripts/validate_repo.py --only preload                   # 섹터 연관 지도·미리 받기 — 원천 동기·시험 28건·배선(2초)
+python3 ops/qa/linkload_probe.py                     # 미리 받기 실화면(390·1280·절약 모드·2g)
 python3 ops/scripts/validate_repo.py --only gate                    # 수집 게이트 단위 검사(27건·1초)
 python3 ops/scripts/validate_repo.py --only expose                   # 내부 문서 차단 규칙·공개 파일 대조(2초)
 python3 ops/qa/internal_exposure_probe.py --base https://witw.pages.dev/   # 배포본에서 막혀야 할 곳 404·열려야 할 곳 200
