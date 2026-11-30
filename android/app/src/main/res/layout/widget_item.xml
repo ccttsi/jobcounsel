@@ -27,6 +27,12 @@
         android:minWidth="0dp"
         android:visibility="gone" />
 
+    <FrameLayout
+        android:id="@+id/veil"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/w_veil" />
+
     <TextView
         android:id="@+id/mark"
         android:layout_width="wrap_content"
@@ -67,6 +73,10 @@
 
             <TextView
                 android:id="@+id/label"
+                android:shadowColor="@color/w_shadow"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:shadowRadius="9"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-condensed"
@@ -77,6 +87,10 @@
 
             <TextView
                 android:id="@+id/cat"
+                android:shadowColor="@color/w_shadow"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:shadowRadius="9"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -89,6 +103,10 @@
 
             <TextView
                 android:id="@+id/folio"
+                android:shadowColor="@color/w_shadow"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:shadowRadius="9"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-condensed"
@@ -115,6 +133,10 @@
 
                 <TextView
                     android:id="@+id/num"
+                    android:shadowColor="@color/w_shadow"
+                    android:shadowDx="0"
+                    android:shadowDy="1"
+                    android:shadowRadius="9"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-condensed"
@@ -127,6 +149,10 @@
 
                 <TextView
                     android:id="@+id/unit"
+                    android:shadowColor="@color/w_shadow"
+                    android:shadowDx="0"
+                    android:shadowDy="1"
+                    android:shadowRadius="9"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -150,6 +176,10 @@
 
         <TextView
             android:id="@+id/title"
+            android:shadowColor="@color/w_shadow"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="9"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
@@ -160,20 +190,30 @@
 
         <TextView
             android:id="@+id/sub"
+            android:shadowColor="@color/w_shadow"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="9"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="3dp"
             android:maxLines="1"
+            android:fontFamily="sans-serif-medium"
             android:textColor="@color/w_sub"
             android:textSize="12.5sp" />
 
         <TextView
             android:id="@+id/body"
+            android:shadowColor="@color/w_shadow"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="9"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_marginTop="9dp"
             android:layout_weight="1"
             android:lineSpacingMultiplier="1.3"
+            android:fontFamily="sans-serif-medium"
             android:textColor="@color/w_body"
             android:textSize="13.5sp" />
 

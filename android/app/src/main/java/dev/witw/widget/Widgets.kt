@@ -94,6 +94,27 @@ object Render {
         Notifier.show(c)
     }
 
+    /** 흔들기: 지금 보이는 카드 색으로 효과 장면을 잠깐 보였다가(보일 때 한 번 재생) 다시 감춘다. 카드는 넘기지 않는다. */
+    fun shake(c: Context) {
+        val m = AppWidgetManager.getInstance(c)
+        for (f in Feed.entries) {
+            val ids = ids(c, f)
+            if (ids.isEmpty()) continue
+            val burst = if (f == Feed.BRIEFING) R.id.burst_br else R.id.burst_em
+            val card = Store.edition(c, f)?.cards?.getOrNull(index(c, f))
+            val on = RemoteViews(c.packageName, R.layout.widget_root)
+            if (Build.VERSION.SDK_INT >= 31 && card != null)
+                on.setColorStateList(burst, "setIndeterminateTintList", HUE[hueOf(f, index(c, f), card.cat)])
+            on.setViewVisibility(burst, View.VISIBLE)
+            m.partiallyUpdateAppWidget(ids, on)
+            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+                val off = RemoteViews(c.packageName, R.layout.widget_root)
+                off.setViewVisibility(burst, View.GONE)
+                m.partiallyUpdateAppWidget(ids, off)
+            }, 2600)
+        }
+    }
+
     fun action(c: Context, act: String, f: Feed, code: Int): PendingIntent {
         val i = Intent(c, ActionReceiver::class.java).setAction(act).putExtra("feed", f.key)
         return PendingIntent.getBroadcast(c, code, i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
@@ -154,9 +175,12 @@ object Render {
         return num to unit.trim()
     }
 
-    private fun paint(c: Context, sp: Float, bold: Boolean) = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+    private val MEDIUM: Typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+
+    /** 줄바꿈을 재는 붓. 위젯 글자와 같은 글꼴이어야 한다(부제·요약은 중간 굵기). */
+    private fun paint(c: Context, sp: Float, bold: Boolean, medium: Boolean = false) = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
         textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, c.resources.displayMetrics)
-        typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
+        typeface = when { bold -> Typeface.DEFAULT_BOLD; medium -> MEDIUM; else -> Typeface.DEFAULT }
     }
 
     /**
@@ -265,7 +289,7 @@ object Render {
         val (title, tl) = wrap(card.title, paint(c, 16f, true), contentW, 2)
         v.setTextViewText(R.id.title, title)
         val subText = card.sub.ifBlank { if (i == 0) "" else card.text.lineSequence().firstOrNull() ?: "" }
-        val (sub, sl) = wrap(subText, paint(c, 12.5f, false), contentW, 1)
+        val (sub, sl) = wrap(subText, paint(c, 12.5f, false, medium = true), contentW, 1)
         v.setTextViewText(R.id.sub, sub)
         v.setViewVisibility(R.id.sub, if (sl > 0) View.VISIBLE else View.GONE)
         // 고정 칸 높이를 실제 글꼴 높이로 잰다(dp). 남는 높이를 요약 한 줄 높이로 나눠 줄 수를 정한다.
@@ -276,7 +300,7 @@ object Render {
             9f + 48f + 8f
         val lines = ((g.hDp - fixed) / lh(13.5f, false, 1.3f)).toInt().coerceIn(0, 14)
         val bodyText = if (card.sub.isBlank() && i != 0) card.text.lines().drop(1).joinToString("\n") else card.text
-        val (body, bl) = wrap(bodyText, paint(c, 13.5f, false), contentW, lines)
+        val (body, bl) = wrap(bodyText, paint(c, 13.5f, false, medium = true), contentW, lines)
         v.setTextViewText(R.id.body, body)
         v.setViewVisibility(R.id.body, if (bl > 0) View.VISIBLE else View.INVISIBLE)
 

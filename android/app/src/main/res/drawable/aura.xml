@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 브리핑 = 어항: 물고기 셋이 서로 다른 속도·물결로 지나가고(꼬리·몸 흔들림), 공기방울이 흔들리며 올라가고, 물빛 줄기가 숨 쉰다.
-     흰색으로 그려 두고 카드 색으로 물들인다(진행바의 무한 애니메이션).
-     모든 움직임을 단순 이동·회전·확대·투명도로 쪼갰다 → 렌더 스레드에서 돌아 런처 화면을 붙잡지 않는다(경로 따라가기 금지). -->
+     흰색으로 그리고 카드 색으로 물들인다. 글자보다 «뒤»에 있도록 모양은 또렷하게 두되 많이 투명하게 했다.
+     움직임은 이동·회전·확대·투명도만(렌더 스레드에서 돈다, 경로 따라가기 금지). 생성기: android/tools/scenes.py -->
 <animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt">
     <aapt:attr name="android:drawable">
         <vector android:width="360dp" android:height="200dp" android:viewportWidth="360" android:viewportHeight="200">
-            <path android:name="l0" android:fillColor="#FFFFFFFF" android:fillAlpha="0.05" android:pathData="M150,0 L200,0 L150,200 L92,200 Z" />
-            <path android:name="l1" android:fillColor="#FFFFFFFF" android:fillAlpha="0.05" android:pathData="M268,0 L300,0 L258,200 L214,200 Z" />
+            <path android:name="l0" android:fillColor="#FFFFFFFF" android:fillAlpha="0.025" android:pathData="M150,0 L200,0 L150,200 L92,200 Z" />
+            <path android:name="l1" android:fillColor="#FFFFFFFF" android:fillAlpha="0.025" android:pathData="M268,0 L300,0 L258,200 L214,200 Z" />
             <group android:name="f1" android:translateX="-60" android:translateY="62">
                 <group android:name="f1y">
                     <group android:scaleX="1.5" android:scaleY="1.5">
                         <group android:name="f1w">
-                            <path android:fillColor="#9EFFFFFF" android:pathData="M-16,0 C-10,-8.5 6,-9 17,0 C6,9 -10,8.5 -16,0 Z" />
-                            <path android:fillColor="#9EFFFFFF" android:pathData="M-2,-5.5 L4,-11 L7,-4.5 Z" />
+                            <path android:fillColor="#4CFFFFFF" android:pathData="M-16,0 C-10,-8.5 6,-9 17,0 C6,9 -10,8.5 -16,0 Z" />
+                            <path android:fillColor="#4CFFFFFF" android:pathData="M-2,-5.5 L4,-11 L7,-4.5 Z" />
                             <group android:name="f1t" android:pivotX="-14" android:pivotY="0">
-                                <path android:fillColor="#9EFFFFFF" android:pathData="M-14,0 L-26,-8.5 L-22.5,0 L-26,8.5 Z" />
+                                <path android:fillColor="#4CFFFFFF" android:pathData="M-14,0 L-26,-8.5 L-22.5,0 L-26,8.5 Z" />
                             </group>
                         </group>
                     </group>
@@ -25,10 +25,10 @@
                 <group android:name="f2y">
                     <group android:scaleX="-1.15" android:scaleY="1.15">
                         <group android:name="f2w">
-                            <path android:fillColor="#8EFFFFFF" android:pathData="M-16,0 C-10,-8.5 6,-9 17,0 C6,9 -10,8.5 -16,0 Z" />
-                            <path android:fillColor="#8EFFFFFF" android:pathData="M-2,-5.5 L4,-11 L7,-4.5 Z" />
+                            <path android:fillColor="#41FFFFFF" android:pathData="M-16,0 C-10,-8.5 6,-9 17,0 C6,9 -10,8.5 -16,0 Z" />
+                            <path android:fillColor="#41FFFFFF" android:pathData="M-2,-5.5 L4,-11 L7,-4.5 Z" />
                             <group android:name="f2t" android:pivotX="-14" android:pivotY="0">
-                                <path android:fillColor="#8EFFFFFF" android:pathData="M-14,0 L-26,-8.5 L-22.5,0 L-26,8.5 Z" />
+                                <path android:fillColor="#41FFFFFF" android:pathData="M-14,0 L-26,-8.5 L-22.5,0 L-26,8.5 Z" />
                             </group>
                         </group>
                     </group>
@@ -38,10 +38,10 @@
                 <group android:name="f3y">
                     <group android:scaleX="0.9" android:scaleY="0.9">
                         <group android:name="f3w">
-                            <path android:fillColor="#6EFFFFFF" android:pathData="M-16,0 C-10,-8.5 6,-9 17,0 C6,9 -10,8.5 -16,0 Z" />
-                            <path android:fillColor="#6EFFFFFF" android:pathData="M-2,-5.5 L4,-11 L7,-4.5 Z" />
+                            <path android:fillColor="#35FFFFFF" android:pathData="M-16,0 C-10,-8.5 6,-9 17,0 C6,9 -10,8.5 -16,0 Z" />
+                            <path android:fillColor="#35FFFFFF" android:pathData="M-2,-5.5 L4,-11 L7,-4.5 Z" />
                             <group android:name="f3t" android:pivotX="-14" android:pivotY="0">
-                                <path android:fillColor="#6EFFFFFF" android:pathData="M-14,0 L-26,-8.5 L-22.5,0 L-26,8.5 Z" />
+                                <path android:fillColor="#35FFFFFF" android:pathData="M-14,0 L-26,-8.5 L-22.5,0 L-26,8.5 Z" />
                             </group>
                         </group>
                     </group>
@@ -49,258 +49,66 @@
             </group>
             <group android:name="b0" android:translateX="206" android:translateY="214">
                 <group android:name="b0x">
-                    <path android:name="b0p" android:fillColor="#99FFFFFF" android:pathData="M-2.8,0 a2.8,2.8 0 1,0 5.6,0 a2.8,2.8 0 1,0 -5.6,0" />
+                    <path android:name="b0p" android:fillColor="#56FFFFFF" android:pathData="M-2.8,0 a2.8,2.8 0 1,0 5.6,0 a2.8,2.8 0 1,0 -5.6,0" />
                 </group>
             </group>
             <group android:name="b1" android:translateX="232" android:translateY="214">
                 <group android:name="b1x">
-                    <path android:name="b1p" android:fillColor="#99FFFFFF" android:pathData="M-2.0,0 a2.0,2.0 0 1,0 4.0,0 a2.0,2.0 0 1,0 -4.0,0" />
+                    <path android:name="b1p" android:fillColor="#56FFFFFF" android:pathData="M-2.0,0 a2.0,2.0 0 1,0 4.0,0 a2.0,2.0 0 1,0 -4.0,0" />
                 </group>
             </group>
             <group android:name="b2" android:translateX="262" android:translateY="214">
                 <group android:name="b2x">
-                    <path android:name="b2p" android:fillColor="#99FFFFFF" android:pathData="M-3.4,0 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0" />
+                    <path android:name="b2p" android:fillColor="#56FFFFFF" android:pathData="M-3.4,0 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0" />
                 </group>
             </group>
             <group android:name="b3" android:translateX="298" android:translateY="214">
                 <group android:name="b3x">
-                    <path android:name="b3p" android:fillColor="#99FFFFFF" android:pathData="M-2.4,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0" />
+                    <path android:name="b3p" android:fillColor="#56FFFFFF" android:pathData="M-2.4,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0" />
                 </group>
             </group>
             <group android:name="b4" android:translateX="330" android:translateY="214">
                 <group android:name="b4x">
-                    <path android:name="b4p" android:fillColor="#99FFFFFF" android:pathData="M-3.0,0 a3.0,3.0 0 1,0 6.0,0 a3.0,3.0 0 1,0 -6.0,0" />
+                    <path android:name="b4p" android:fillColor="#56FFFFFF" android:pathData="M-3.0,0 a3.0,3.0 0 1,0 6.0,0 a3.0,3.0 0 1,0 -6.0,0" />
                 </group>
             </group>
             <group android:name="b5" android:translateX="180" android:translateY="214">
                 <group android:name="b5x">
-                    <path android:name="b5p" android:fillColor="#99FFFFFF" android:pathData="M-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
+                    <path android:name="b5p" android:fillColor="#56FFFFFF" android:pathData="M-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
                 </group>
             </group>
         </vector>
     </aapt:attr>
-    <target android:name="l0">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.05" android:valueTo="0.16" android:valueType="floatType"
-                    android:duration="5200" android:repeatCount="infinite" android:repeatMode="reverse"
-                    android:interpolator="@android:interpolator/accelerate_decelerate" />
-        </aapt:attr>
-    </target>
-    <target android:name="l1">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.05" android:valueTo="0.16" android:valueType="floatType"
-                    android:duration="7000" android:repeatCount="infinite" android:repeatMode="reverse"
-                    android:interpolator="@android:interpolator/accelerate_decelerate" />
-        </aapt:attr>
-    </target>
-    <target android:name="f1">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateX" android:valueFrom="-60" android:valueTo="420" android:valueType="floatType"
-                    android:duration="15000" android:repeatCount="infinite" android:repeatMode="restart"
-                    android:interpolator="@android:interpolator/linear" />
-        </aapt:attr>
-    </target>
-    <target android:name="f1y">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateY" android:valueFrom="-22" android:valueTo="22" android:valueType="floatType"
-                    android:duration="3900" android:repeatCount="infinite" android:repeatMode="reverse"
-                    android:interpolator="@android:interpolator/accelerate_decelerate" />
-        </aapt:attr>
-    </target>
-    <target android:name="f1w">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="rotation" android:valueFrom="-6" android:valueTo="6" android:valueType="floatType"
-                    android:duration="1300" android:repeatCount="infinite" android:repeatMode="reverse"
-                    android:interpolator="@android:interpolator/accelerate_decelerate" />
-        </aapt:attr>
-    </target>
-    <target android:name="f1t">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="rotation" android:valueFrom="-22" android:valueTo="22" android:valueType="floatType"
-                    android:duration="420" android:repeatCount="infinite" android:repeatMode="reverse"
-                    android:interpolator="@android:interpolator/accelerate_decelerate" />
-        </aapt:attr>
-    </target>
-    <target android:name="f2">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateX" android:valueFrom="420" android:valueTo="-60" android:valueType="floatType"
-                    android:duration="19000" android:repeatCount="infinite" android:repeatMode="restart"
-                    android:interpolator="@android:interpolator/linear" />
-        </aapt:attr>
-    </target>
-    <target android:name="f2y">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateY" android:valueFrom="-18" android:valueTo="18" android:valueType="floatType"
-                    android:duration="4700" android:repeatCount="infinite" android:repeatMode="reverse"
-                    android:interpolator="@android:interpolator/accelerate_decelerate" />
-        </aapt:attr>
-    </target>
-    <target android:name="f2w">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="rotation" android:valueFrom="-6" android:valueTo="6" android:valueType="floatType"
-                    android:duration="1500" android:repeatCount="infinite" android:repeatMode="reverse"
-                    android:interpolator="@android:interpolator/accelerate_decelerate" />
-        </aapt:attr>
-    </target>
-    <target android:name="f2t">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="rotation" android:valueFrom="-22" android:valueTo="22" android:valueType="floatType"
-                    android:duration="480" android:repeatCount="infinite" android:repeatMode="reverse"
-                    android:interpolator="@android:interpolator/accelerate_decelerate" />
-        </aapt:attr>
-    </target>
-    <target android:name="f3">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateX" android:valueFrom="-60" android:valueTo="420" android:valueType="floatType"
-                    android:duration="23000" android:repeatCount="infinite" android:repeatMode="restart"
-                    android:interpolator="@android:interpolator/linear" />
-        </aapt:attr>
-    </target>
-    <target android:name="f3y">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateY" android:valueFrom="-14" android:valueTo="14" android:valueType="floatType"
-                    android:duration="3300" android:repeatCount="infinite" android:repeatMode="reverse"
-                    android:interpolator="@android:interpolator/accelerate_decelerate" />
-        </aapt:attr>
-    </target>
-    <target android:name="f3w">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="rotation" android:valueFrom="-6" android:valueTo="6" android:valueType="floatType"
-                    android:duration="1100" android:repeatCount="infinite" android:repeatMode="reverse"
-                    android:interpolator="@android:interpolator/accelerate_decelerate" />
-        </aapt:attr>
-    </target>
-    <target android:name="f3t">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="rotation" android:valueFrom="-22" android:valueTo="22" android:valueType="floatType"
-                    android:duration="380" android:repeatCount="infinite" android:repeatMode="reverse"
-                    android:interpolator="@android:interpolator/accelerate_decelerate" />
-        </aapt:attr>
-    </target>
-    <target android:name="b0">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateY" android:valueFrom="214" android:valueTo="-14" android:valueType="floatType"
-                    android:duration="5200" android:repeatCount="infinite" android:repeatMode="restart"
-                    android:interpolator="@android:interpolator/linear" />
-        </aapt:attr>
-    </target>
-    <target android:name="b0x">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateX" android:valueFrom="-7" android:valueTo="7" android:valueType="floatType"
-                    android:duration="1300" android:repeatCount="infinite" android:repeatMode="reverse"
-                    android:interpolator="@android:interpolator/accelerate_decelerate" />
-        </aapt:attr>
-    </target>
-    <target android:name="b0p">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType"
-                    android:duration="5200" android:repeatCount="infinite" android:repeatMode="restart"
-                    android:interpolator="@android:interpolator/accelerate_quad" />
-        </aapt:attr>
-    </target>
-    <target android:name="b1">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateY" android:valueFrom="214" android:valueTo="-14" android:valueType="floatType"
-                    android:duration="6800" android:repeatCount="infinite" android:repeatMode="restart"
-                    android:interpolator="@android:interpolator/linear" />
-        </aapt:attr>
-    </target>
-    <target android:name="b1x">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateX" android:valueFrom="-5" android:valueTo="5" android:valueType="floatType"
-                    android:duration="1700" android:repeatCount="infinite" android:repeatMode="reverse"
-                    android:interpolator="@android:interpolator/accelerate_decelerate" />
-        </aapt:attr>
-    </target>
-    <target android:name="b1p">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType"
-                    android:duration="6800" android:repeatCount="infinite" android:repeatMode="restart"
-                    android:interpolator="@android:interpolator/accelerate_quad" />
-        </aapt:attr>
-    </target>
-    <target android:name="b2">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateY" android:valueFrom="214" android:valueTo="-14" android:valueType="floatType"
-                    android:duration="6000" android:repeatCount="infinite" android:repeatMode="restart"
-                    android:interpolator="@android:interpolator/linear" />
-        </aapt:attr>
-    </target>
-    <target android:name="b2x">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateX" android:valueFrom="-8" android:valueTo="8" android:valueType="floatType"
-                    android:duration="1500" android:repeatCount="infinite" android:repeatMode="reverse"
-                    android:interpolator="@android:interpolator/accelerate_decelerate" />
-        </aapt:attr>
-    </target>
-    <target android:name="b2p">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType"
-                    android:duration="6000" android:repeatCount="infinite" android:repeatMode="restart"
-                    android:interpolator="@android:interpolator/accelerate_quad" />
-        </aapt:attr>
-    </target>
-    <target android:name="b3">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateY" android:valueFrom="214" android:valueTo="-14" android:valueType="floatType"
-                    android:duration="7600" android:repeatCount="infinite" android:repeatMode="restart"
-                    android:interpolator="@android:interpolator/linear" />
-        </aapt:attr>
-    </target>
-    <target android:name="b3x">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateX" android:valueFrom="-6" android:valueTo="6" android:valueType="floatType"
-                    android:duration="1900" android:repeatCount="infinite" android:repeatMode="reverse"
-                    android:interpolator="@android:interpolator/accelerate_decelerate" />
-        </aapt:attr>
-    </target>
-    <target android:name="b3p">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType"
-                    android:duration="7600" android:repeatCount="infinite" android:repeatMode="restart"
-                    android:interpolator="@android:interpolator/accelerate_quad" />
-        </aapt:attr>
-    </target>
-    <target android:name="b4">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateY" android:valueFrom="214" android:valueTo="-14" android:valueType="floatType"
-                    android:duration="5600" android:repeatCount="infinite" android:repeatMode="restart"
-                    android:interpolator="@android:interpolator/linear" />
-        </aapt:attr>
-    </target>
-    <target android:name="b4x">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateX" android:valueFrom="-7" android:valueTo="7" android:valueType="floatType"
-                    android:duration="1400" android:repeatCount="infinite" android:repeatMode="reverse"
-                    android:interpolator="@android:interpolator/accelerate_decelerate" />
-        </aapt:attr>
-    </target>
-    <target android:name="b4p">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType"
-                    android:duration="5600" android:repeatCount="infinite" android:repeatMode="restart"
-                    android:interpolator="@android:interpolator/accelerate_quad" />
-        </aapt:attr>
-    </target>
-    <target android:name="b5">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateY" android:valueFrom="214" android:valueTo="-14" android:valueType="floatType"
-                    android:duration="8200" android:repeatCount="infinite" android:repeatMode="restart"
-                    android:interpolator="@android:interpolator/linear" />
-        </aapt:attr>
-    </target>
-    <target android:name="b5x">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateX" android:valueFrom="-5" android:valueTo="5" android:valueType="floatType"
-                    android:duration="2100" android:repeatCount="infinite" android:repeatMode="reverse"
-                    android:interpolator="@android:interpolator/accelerate_decelerate" />
-        </aapt:attr>
-    </target>
-    <target android:name="b5p">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType"
-                    android:duration="8200" android:repeatCount="infinite" android:repeatMode="restart"
-                    android:interpolator="@android:interpolator/accelerate_quad" />
-        </aapt:attr>
-    </target>
+    <target android:name="l0"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.025" android:valueTo="0.07" android:valueType="floatType" android:duration="5200" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/accelerate_decelerate" /></aapt:attr></target>
+    <target android:name="l1"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.025" android:valueTo="0.07" android:valueType="floatType" android:duration="7000" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/accelerate_decelerate" /></aapt:attr></target>
+    <target android:name="f1"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateX" android:valueFrom="-60" android:valueTo="420" android:valueType="floatType" android:duration="15000" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/linear" /></aapt:attr></target>
+    <target android:name="f1y"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="-22" android:valueTo="22" android:valueType="floatType" android:duration="3900" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/accelerate_decelerate" /></aapt:attr></target>
+    <target android:name="f1w"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:valueFrom="-6" android:valueTo="6" android:valueType="floatType" android:duration="1300" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/accelerate_decelerate" /></aapt:attr></target>
+    <target android:name="f1t"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:valueFrom="-22" android:valueTo="22" android:valueType="floatType" android:duration="420" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/accelerate_decelerate" /></aapt:attr></target>
+    <target android:name="f2"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateX" android:valueFrom="420" android:valueTo="-60" android:valueType="floatType" android:duration="19000" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/linear" /></aapt:attr></target>
+    <target android:name="f2y"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="-18" android:valueTo="18" android:valueType="floatType" android:duration="4700" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/accelerate_decelerate" /></aapt:attr></target>
+    <target android:name="f2w"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:valueFrom="-6" android:valueTo="6" android:valueType="floatType" android:duration="1500" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/accelerate_decelerate" /></aapt:attr></target>
+    <target android:name="f2t"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:valueFrom="-22" android:valueTo="22" android:valueType="floatType" android:duration="480" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/accelerate_decelerate" /></aapt:attr></target>
+    <target android:name="f3"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateX" android:valueFrom="-60" android:valueTo="420" android:valueType="floatType" android:duration="23000" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/linear" /></aapt:attr></target>
+    <target android:name="f3y"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="-14" android:valueTo="14" android:valueType="floatType" android:duration="3300" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/accelerate_decelerate" /></aapt:attr></target>
+    <target android:name="f3w"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:valueFrom="-6" android:valueTo="6" android:valueType="floatType" android:duration="1100" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/accelerate_decelerate" /></aapt:attr></target>
+    <target android:name="f3t"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:valueFrom="-22" android:valueTo="22" android:valueType="floatType" android:duration="380" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/accelerate_decelerate" /></aapt:attr></target>
+    <target android:name="b0"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="214" android:valueTo="-14" android:valueType="floatType" android:duration="5200" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/linear" /></aapt:attr></target>
+    <target android:name="b0x"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateX" android:valueFrom="-7" android:valueTo="7" android:valueType="floatType" android:duration="1300" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/accelerate_decelerate" /></aapt:attr></target>
+    <target android:name="b0p"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="5200" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="b1"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="214" android:valueTo="-14" android:valueType="floatType" android:duration="6800" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/linear" /></aapt:attr></target>
+    <target android:name="b1x"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateX" android:valueFrom="-5" android:valueTo="5" android:valueType="floatType" android:duration="1700" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/accelerate_decelerate" /></aapt:attr></target>
+    <target android:name="b1p"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="6800" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="b2"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="214" android:valueTo="-14" android:valueType="floatType" android:duration="6000" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/linear" /></aapt:attr></target>
+    <target android:name="b2x"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateX" android:valueFrom="-8" android:valueTo="8" android:valueType="floatType" android:duration="1500" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/accelerate_decelerate" /></aapt:attr></target>
+    <target android:name="b2p"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="6000" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="b3"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="214" android:valueTo="-14" android:valueType="floatType" android:duration="7600" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/linear" /></aapt:attr></target>
+    <target android:name="b3x"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateX" android:valueFrom="-6" android:valueTo="6" android:valueType="floatType" android:duration="1900" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/accelerate_decelerate" /></aapt:attr></target>
+    <target android:name="b3p"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="7600" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="b4"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="214" android:valueTo="-14" android:valueType="floatType" android:duration="5600" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/linear" /></aapt:attr></target>
+    <target android:name="b4x"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateX" android:valueFrom="-7" android:valueTo="7" android:valueType="floatType" android:duration="1400" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/accelerate_decelerate" /></aapt:attr></target>
+    <target android:name="b4p"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="5600" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="b5"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="214" android:valueTo="-14" android:valueType="floatType" android:duration="8200" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/linear" /></aapt:attr></target>
+    <target android:name="b5x"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateX" android:valueFrom="-5" android:valueTo="5" android:valueType="floatType" android:duration="2100" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/accelerate_decelerate" /></aapt:attr></target>
+    <target android:name="b5p"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="8200" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
 </animated-vector>

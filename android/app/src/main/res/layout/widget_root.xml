@@ -16,6 +16,29 @@
         android:inAnimation="@anim/card_in"
         android:outAnimation="@anim/card_out" />
 
+    <!-- 흔들기 효과: 평소엔 GONE, 흔들면 2.6초 동안 보였다가 다시 GONE(보일 때 한 번 재생). 지면마다 다른 장면. -->
+    <ProgressBar
+        android:id="@+id/burst_br"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:indeterminate="true"
+        android:indeterminateDrawable="@drawable/scatter"
+        android:indeterminateOnly="true"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:visibility="gone" />
+
+    <ProgressBar
+        android:id="@+id/burst_em"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:indeterminate="true"
+        android:indeterminateDrawable="@drawable/shower"
+        android:indeterminateOnly="true"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:visibility="gone" />
+
     <FrameLayout
         android:id="@+id/tap"
         android:layout_width="match_parent"

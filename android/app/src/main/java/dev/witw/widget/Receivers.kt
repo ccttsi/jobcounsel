@@ -47,6 +47,7 @@ class BootReceiver : BroadcastReceiver() {
         if (i.action != Intent.ACTION_BOOT_COMPLETED && i.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
         RefreshJob.schedule(c)
         Render.all(c)
+        ShakeService.sync(c)
     }
 }
 

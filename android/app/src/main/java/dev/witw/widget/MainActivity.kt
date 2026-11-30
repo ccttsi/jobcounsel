@@ -32,6 +32,7 @@ import android.widget.ViewFlipper
 import dev.witw.widget.Store.notifyFeed
 import dev.witw.widget.Store.notifyHidden
 import dev.witw.widget.Store.motionOn
+import dev.witw.widget.Store.shakeOn
 import dev.witw.widget.Store.notifyOn
 
 /** 설정 한 장: 살아 있는 미리보기(위젯과 같은 넘김) · 홈 화면에 놓기 · 알림창/잠금화면 · 새로 받기 */
@@ -94,7 +95,23 @@ class MainActivity : Activity() {
             isChecked = motionOn
             setOnCheckedChangeListener { _, on -> motionOn = on; Render.all(this@MainActivity); shown.clear(); sync() }
         }
-        col.addView(panel().apply { addView(motion) }, lp(top = 14f))
+        val shake = Switch(this).apply {
+            text = "흔들면 반응(알림창에 작은 상시 알림)"
+            textSize = 16f
+            setTextColor(color(R.color.ink))
+            minHeight = dp(48f)
+            isChecked = shakeOn
+            setOnCheckedChangeListener { _, on ->
+                shakeOn = on; ShakeService.sync(this@MainActivity)
+                if (on && !Notifier.allowed(this@MainActivity) && Build.VERSION.SDK_INT >= 33)
+                    requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 2)
+            }
+        }
+        col.addView(panel().apply {
+            addView(motion)
+            addView(shake)
+            addView(button("흔들기 효과 미리 보기") { burstPreview(); Render.shake(this@MainActivity) }, lp(top = 8f))
+        }, lp(top = 14f))
 
         col.addView(button("지금 새로 받기") { refresh() }, lp(top = 14f))
         status = text("", 12.5f, R.color.muted).apply { setPadding(dp(4f), dp(10f), 0, 0) }
@@ -124,6 +141,16 @@ class MainActivity : Activity() {
         shown[f] = Store.index(this, f)
     }
 
+    /** 앱 안 미리보기에서도 흔들기 장면을 한 번 재생한다(홈 위젯과 같은 그림). */
+    private fun burstPreview() {
+        for ((f, frame) in holders) {
+            val id = if (f == Feed.BRIEFING) R.id.burst_br else R.id.burst_em
+            val v = frame.findViewById<View>(id) ?: continue
+            v.visibility = View.VISIBLE
+            v.postDelayed({ v.visibility = View.GONE }, 2600)
+        }
+    }
+
     /** 위젯·알림·미리보기 어디서 넘겨도 미리보기는 같은 움직임(겹쳐 흐름)으로 따라간다. */
     private fun turn(f: Feed) {
         val flip = holders[f]?.findViewById<ViewFlipper>(R.id.flipper) ?: return drawCard(f)
@@ -143,8 +170,20 @@ class MainActivity : Activity() {
         }
     }
 
-    override fun onResume() { super.onResume(); Store.sp(this).registerOnSharedPreferenceChangeListener(onPref); shown.clear(); sync() }
-    override fun onPause() { Store.sp(this).unregisterOnSharedPreferenceChangeListener(onPref); super.onPause() }
+    private var resumed = false
+
+    override fun onResume() {
+        super.onResume(); resumed = true
+        // 흔들기 서비스는 앱이 앞에 있을 때만 시작할 수 있다. 화면을 다 그린 뒤(메인 스레드가 한가할 때) 시작한다.
+        window.decorView.postDelayed({ if (resumed) ShakeService.sync(this) }, 800)
+        Store.sp(this).registerOnSharedPreferenceChangeListener(onPref)
+        shown.clear(); sync()
+    }
+    override fun onPause() {
+        resumed = false
+        Store.sp(this).unregisterOnSharedPreferenceChangeListener(onPref)
+        super.onPause()
+    }
 
     private fun sync() {
         Feed.entries.forEach { if (shown[it] == null) drawCard(it) }
