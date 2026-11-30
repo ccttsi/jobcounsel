@@ -1,6 +1,6 @@
 {
  "schema_version": "1.1.0",
- "updated_at": "2026-11-30T07:12:00+09:00",
+ "updated_at": "2026-11-30T23:12:26+09:00",
  "date": "2026-11-30",
  "data_status": "ok",
  "data_status_note": null,
@@ -13,9 +13,9 @@
   },
   "global-2300": {
    "status": "ok",
-   "updated_at": "2026-11-29T23:09:47+09:00",
-   "last_ok": "2026-11-29",
-   "run_id": "br-20261129-2309"
+   "updated_at": "2026-11-30T23:12:26+09:00",
+   "last_ok": "2026-11-30",
+   "run_id": "br-20261130-2312"
   }
  },
  "main_themes": [
@@ -23,8 +23,59 @@
    "theme_id": "th-ai-job-restructuring",
    "title": "AI 직무 재편",
    "summary": "AI가 일을 없애는가보다 일을 다시 묶는 쪽으로 움직인다. 직무 단위가 흔들리면 상담에서 묻는 것도 직업명이 아니라 \"어떤 일 묶음을 할 수 있는가\"로 바뀐다.",
-   "updated_at": "2026-11-29T23:09:47+09:00",
+   "updated_at": "2026-11-30T23:12:26+09:00",
    "items": [
+    {
+     "issue_id": "iss-ai-work-sample-test-2026",
+     "title": "AI 허용한 채용 과제 — 'AI 바닥' 보정 없이는 사람 능력을 못 가른다(arXiv:2611.37080)",
+     "source": {
+      "source_name": "arXiv (Julian Peh 외)",
+      "source_url": "https://arxiv.org/abs/2611.37080"
+     },
+     "license": {
+      "type": "CC-BY-4.0",
+      "name": "CC BY 4.0 (Attribution 4.0 International)",
+      "verified": true,
+      "verified_at": "2026-11-30"
+     },
+     "first_seen": "2026-11-30",
+     "last_updated": "2026-11-30",
+     "track": "A"
+    },
+    {
+     "issue_id": "iss-white-collar-hiring-pockets-2026",
+     "title": "화이트칼라 고용 -2%·산출 +16% — AI 붙이는 직무는 여전히 뽑는다(번링글래스연구소 분석)",
+     "source": {
+      "source_name": "Business Insider",
+      "source_url": "https://www.businessinsider.com/career-experts-say-these-white-collar-jobs-still-hiring-ai-2026-11"
+     },
+     "license": {
+      "type": "PRESS",
+      "name": "언론사 기사(사실·수치 요약·원문 링크만)",
+      "verified": true,
+      "verified_at": "2026-11-30"
+     },
+     "first_seen": "2026-11-30",
+     "last_updated": "2026-11-30",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-imf-ai-postings-2026",
+     "title": "AI 고노출 직종 구인 -9.5% — 대체형은 더 크게, 보완형은 덜 줄었다(IMF WP/26/220)",
+     "source": {
+      "source_name": "CEPR VoxEU·국제통화기금(IMF)",
+      "source_url": "https://cepr.org/voxeu/columns/how-labour-demand-changing-ai-improves"
+     },
+     "license": {
+      "type": "PRESS",
+      "name": "연구기관 칼럼(사실·수치만 인용)",
+      "verified": true,
+      "verified_at": "2026-11-30"
+     },
+     "first_seen": "2026-11-30",
+     "last_updated": "2026-11-30",
+     "track": "B"
+    },
     {
      "issue_id": "iss-tech-layoffs-ai-2026",
      "title": "기술업계 감원 22만6,482명 — 49.8%가 AI 연계(트레이딩플랫폼스 집계)",
@@ -88,78 +139,6 @@
      },
      "first_seen": "2026-11-28",
      "last_updated": "2026-11-28",
-     "track": "B"
-    },
-    {
-     "issue_id": "iss-legal-ai-specialization",
-     "title": "AI가 법률 일을 다시 나눈다 — 자기대리 16.8%, 로펌 매출 +13%(arXiv:2611.23354)",
-     "source": {
-      "source_name": "arXiv (micro1·노스이스턴대)",
-      "source_url": "https://arxiv.org/abs/2611.23354"
-     },
-     "license": {
-      "name": "CC BY 4.0 (Attribution 4.0 International)",
-      "type": "CC-BY-4.0",
-      "url": "https://creativecommons.org/licenses/by/4.0/",
-      "scope": "논문 본문(초록·본문 텍스트)",
-      "attribution_required": true,
-      "commercial_use": "allowed",
-      "modification": "allowed",
-      "verified": true,
-      "verified_at": "2026-11-19",
-      "evidence": "arXiv 초록 페이지(https://arxiv.org/abs/2611.23354)의 'view license' 링크가 creativecommons.org/licenses/by/4.0/로 열리는 것을 직접 확인(2026-11-19). arXiv 기본 라이선스(재배포 제한) 논문은 수록 제외.",
-      "attribution_text": "Zhang, L., Esposito, M., & Yang, I. (2026), AI, Specialization, and the Organization of Knowledge Work: Evidence from Legal Services, arXiv:2611.23354, CC BY 4.0. AI 한국어 번역, 내용 변경 없음(초록·주요 결과 부분)."
-     },
-     "first_seen": "2026-11-19",
-     "last_updated": "2026-11-19",
-     "track": "A"
-    },
-    {
-     "issue_id": "iss-bok-ai-productivity",
-     "title": "한은 분석 — AI로 아낀 주간 3.7시간, 그 63%는 다시 업무로",
-     "source": {
-      "source_name": "연합뉴스",
-      "source_url": "https://www.yna.co.kr/view/AKR20261117075000002"
-     },
-     "license": {
-      "name": "언론사 저작권 — 본문 복제·번역 금지",
-      "type": "PRESS",
-      "url": null,
-      "scope": "기사 본문·제목·이미지",
-      "attribution_required": true,
-      "commercial_use": "not_allowed",
-      "modification": "not_allowed",
-      "verified": true,
-      "verified_at": "2026-11-19",
-      "evidence": "언론사 기사로 재가공 허락 없음. 수치·사실만 새로 서술",
-      "attribution_text": "수치 출처: 한국은행 BOK 이슈노트(연합뉴스 2026-11-17 보도)"
-     },
-     "first_seen": "2026-11-19",
-     "last_updated": "2026-11-19",
-     "track": "B"
-    },
-    {
-     "issue_id": "iss-ai-green-paper",
-     "title": "AI시대 새로운 사회계약을 위한 녹서 — 국민참여창구 운영(2026.11.17~12.7)",
-     "source": {
-      "source_name": "고용노동부",
-      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156789516"
-     },
-     "license": {
-      "name": "공공누리 미부착(사전 협의 필요)",
-      "type": "KOGL-NONE",
-      "url": null,
-      "scope": "보도자료 본문·첨부 이미지",
-      "attribution_required": true,
-      "commercial_use": "not_allowed",
-      "modification": "not_allowed",
-      "verified": true,
-      "verified_at": "2026-11-18",
-      "evidence": "정책브리핑 해당 보도자료 페이지 하단 고지 직접 확인(2026-11-18): '이 자료는 고용노동부의 보도자료를 전재하여 제공함을 알려드립니다. 공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다.'",
-      "attribution_text": "출처: 고용노동부 「인공지능(AI) 시대 고용노동정책, 국민이 질문한다」(2026.11.17) — 공공누리 미부착 자료로 본문을 옮기지 않고 사실·수치만 새로 썼습니다."
-     },
-     "first_seen": "2026-11-18",
-     "last_updated": "2026-11-18",
      "track": "B"
     },
     {
@@ -349,8 +328,25 @@
    "theme_id": "th-employment-indicators-ui",
    "title": "고용 지표·실업급여 변화",
    "summary": "구인·실업·고용보험·임금 지표와 실업급여 수급 조건이 함께 움직인다. 수치 하나가 아니라 지표 간 방향이 어긋나는 지점을 읽어야 상담에서 \"지금 지원해도 되는가\"를 판단할 수 있다.",
-   "updated_at": "2026-11-20T23:04:00+09:00",
+   "updated_at": "2026-11-30T23:12:26+09:00",
    "items": [
+    {
+     "issue_id": "iss-uk-hiring-freeze-2026",
+     "title": "영국 채용·분리율 4.0→3.3·3.5 — ONS 'AI 확산이 초기 채용 누른다'",
+     "source": {
+      "source_name": "The Guardian",
+      "source_url": "https://www.theguardian.com/business/2026/nov/29/anxious-workers-financial-insecurity-uk-labour-market-risks-entering-deep-freeze"
+     },
+     "license": {
+      "type": "PRESS",
+      "name": "언론사 기사(사실·수치 요약·원문 링크만)",
+      "verified": true,
+      "verified_at": "2026-11-30"
+     },
+     "first_seen": "2026-11-30",
+     "last_updated": "2026-11-30",
+     "track": "B"
+    },
     {
      "issue_id": "iss-us-ic-final-rule-2026",
      "title": "미국 근로자·독립계약자 구분 최종규칙 — 핵심 2요소·사례 14개(미 노동부)",
@@ -436,26 +432,6 @@
      "track": "B"
     },
     {
-     "issue_id": "iss-us-employment-oct",
-     "title": "2026년 10월 고용상황(미국 노동통계국)",
-     "source": {
-      "source_name": "미국 노동통계국(BLS)",
-      "source_url": "https://www.bls.gov/news.release/empsit.nr0.htm"
-     },
-     "license": {
-      "type": "PUBLIC-DOMAIN",
-      "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
-      "url": "https://www.bls.gov/opub/copyright-information.htm",
-      "attribution_text": "Source: U.S. Bureau of Labor Statistics, The Employment Situation — October 2026 (USDL-26-1632)",
-      "verified": true,
-      "verified_at": "2026-11-16",
-      "evidence": "미국 저작권법 17 U.S.C. §105(연방정부 저작물은 저작권 보호 대상 아님)와 BLS 저작권 안내(https://www.bls.gov/opub/copyright-information.htm, 2026-11-16 확인): 'BLS가 발행하는 모든 자료는 퍼블릭 도메인이며 사진·삽화 등 기존 저작권 자료만 예외'."
-     },
-     "first_seen": "2026-11-16",
-     "last_updated": "2026-11-16",
-     "track": "A"
-    },
-    {
      "issue_id": "iss-us-job-openings-sep",
      "title": "2026년 9월 구인율 4.5%, 큰 변화 없음(미국 노동통계국)",
      "source": {
@@ -516,19 +492,72 @@
    "count": 2
   },
   {
-   "word": "교육과정",
+   "word": "데이터센터",
    "count": 1
   },
   {
-   "word": "말하기",
+   "word": "지역고용",
    "count": 1
   },
   {
-   "word": "AI 리터러시",
+   "word": "미국",
    "count": 1
   }
  ],
  "items": [
+  {
+   "id": "n20261130-01",
+   "issue_id": "iss-datacenter-local-resistance-2026",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-11-30T23:12:26+09:00",
+   "run_id": "br-20261130-2312",
+   "headline": true,
+   "published_at": "2026-11-30T01:00:00+00:00",
+   "source": {
+    "source_name": "arXiv (Jason Miklian)",
+    "source_url": "https://arxiv.org/abs/2611.35260",
+    "country": "US",
+    "license": {
+     "name": "CC BY 4.0 (Attribution 4.0 International)",
+     "type": "CC-BY-4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "논문 초록·본문 텍스트(사진·이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-11-30",
+     "evidence": "arXiv 초록 페이지(arXiv:2611.35260) 라이선스 표기 'Creative Commons Attribution 4.0' 직접 확인(2026-11-30).",
+     "attribution_text": "Miklian, J., \"Data Center Constructions in the United States: When and How does Local Resistance Succeed?\", arXiv:2611.35260 (2026), CC BY 4.0. AI 한국어 번역, 내용 변경 없음."
+    }
+   },
+   "title_original": "Data Center Constructions in the United States: When and How does Local Resistance Succeed?",
+   "title_ko": "미국 데이터센터 2,191건 분석 — 445개 카운티가 규제 603건, 11월 주민투표 42건 전부 부결",
+   "body_original": "Residents across the United States are organizing against data centers proposed by the world's largest companies. Local governments have adopted 603 moratoria and other restrictions in 445 different counties through October 2026, most this year. Firms pitch the projects by offering jobs and tax revenue, while residents bear the brunt of the facilities' power demand, water use, noise, and societal consequences, reflected in the fact that all 42 data center proposals on ballots across the US in November 2026 were rejected. When are local communities able to restrict data centers, what are the most successful strategies, and can we decipher the conditions for when this resistance succeeds?\n\nTo answer, this paper collects 2,191 data center projects across the United States, matching them to local policy records to establish when counties acted and which activities lead to construction, a moratorium, or cancellation. The analysis finds that successful resisters were most likely to adopt restrictions in the first six months after a project announcement. After one county adopted a restriction, restrictions were more frequent in neighboring counties, suggesting a spillover effect. Projects in counties with no opposition had the largest construction gap after early restrictions, and correlated with lower local media penetration, suggesting that access to local media helps increase awareness of projects and more successful resistance via moratoria engagement after projects are permitted. A firm's threat to build elsewhere gives it bargaining power, but since residents do not receive the typical benefits from such sorts of project (e.g. jobs), the power of this forum shopping threat is diminished. These findings show where and why new data center projects succeed or are shelved, building evidence for scholars, policymakers, and the public on this polarizing issue.",
+   "body_ko_ai": "미국 전역의 주민들이 세계 최대 기업들이 제안하는 데이터센터에 반대해 조직적으로 움직이고 있다. 2026년 10월까지 445개 카운티의 지방정부가 603건의 모라토리엄과 기타 규제를 채택했으며, 대부분이 올해 나왔다. 기업은 일자리와 세수를 내세워 사업을 제안하지만, 주민들은 시설의 전력 수요, 용수 사용, 소음, 사회적 결과를 고스란히 떠안는다. 2026년 11월 미국 전역의 투표에 오른 데이터센터 제안 42건이 모두 부결된 사실이 이를 보여준다. 지역사회는 언제 데이터센터를 규제할 수 있고, 가장 성공적인 전략은 무엇이며, 이 반대가 성공하는 조건을 읽어낼 수 있을까?\n\n이 질문에 답하기 위해 이 논문은 미국 전역의 데이터센터 프로젝트 2,191건을 모아 지방 정책 기록과 대조해, 카운티가 언제 행동했는지 그리고 어떤 활동이 착공, 모라토리엄, 취소로 이어지는지 밝힌다. 분석에 따르면 성공한 반대 측은 프로젝트 발표 후 첫 6개월 안에 규제를 채택할 가능성이 가장 높았다. 한 카운티가 규제를 채택한 뒤에는 인접 카운티에서 규제가 더 자주 나타났으며, 이는 파급 효과를 시사한다. 반대가 없었던 카운티의 프로젝트는 조기 규제 이후 착공 격차가 가장 컸고, 지역 언론 침투율이 낮은 것과 상관관계를 보였다. 이는 지역 언론 접근성이 프로젝트에 대한 인식을 높이고, 사업이 허가된 뒤 모라토리엄 참여를 통한 성공적 반대로 이어진다는 것을 시사한다. 기업이 다른 곳에 짓겠다는 위협은 협상력을 주지만, 주민들이 이런 종류의 프로젝트에서 통상적인 이익(예: 일자리)을 받지 못하기 때문에 그 '입지 선택(forum shopping)' 위협의 힘은 약해진다. 이 결과는 새로운 데이터센터 프로젝트가 어디서, 왜 성공하거나 보류되는지를 보여주며, 이 논쟁적인 사안에 대해 학자, 정책입안자, 대중을 위한 근거를 쌓는다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "pickle-ai-translation",
+    "translated_at": "2026-11-30T23:12:26+09:00"
+   },
+   "topics": [
+    "AI·직무"
+   ],
+   "keywords": [
+    "데이터센터",
+    "지역고용",
+    "미국"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
   {
    "id": "n20261129-02",
    "issue_id": "iss-uk-curriculum-2026",

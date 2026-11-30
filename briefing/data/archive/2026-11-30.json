@@ -1,6 +1,6 @@
 {
  "schema_version": "1.4.0",
- "updated_at": "2026-11-30T07:12:00+09:00",
+ "updated_at": "2026-11-30T23:12:26+09:00",
  "edition": {
   "date": "2026-11-30",
   "weekday": "월",
@@ -89,8 +89,59 @@
    "theme_id": "th-ai-job-restructuring",
    "title": "AI 직무 재편",
    "summary": "AI가 일을 없애는가보다 일을 다시 묶는 쪽으로 움직인다. 직무 단위가 흔들리면 상담에서 묻는 것도 직업명이 아니라 \"어떤 일 묶음을 할 수 있는가\"로 바뀐다.",
-   "updated_at": "2026-11-29T23:09:47+09:00",
+   "updated_at": "2026-11-30T23:12:26+09:00",
    "items": [
+    {
+     "issue_id": "iss-ai-work-sample-test-2026",
+     "title": "AI 허용한 채용 과제 — 'AI 바닥' 보정 없이는 사람 능력을 못 가른다(arXiv:2611.37080)",
+     "source": {
+      "source_name": "arXiv (Julian Peh 외)",
+      "source_url": "https://arxiv.org/abs/2611.37080"
+     },
+     "license": {
+      "type": "CC-BY-4.0",
+      "name": "CC BY 4.0 (Attribution 4.0 International)",
+      "verified": true,
+      "verified_at": "2026-11-30"
+     },
+     "first_seen": "2026-11-30",
+     "last_updated": "2026-11-30",
+     "track": "A"
+    },
+    {
+     "issue_id": "iss-white-collar-hiring-pockets-2026",
+     "title": "화이트칼라 고용 -2%·산출 +16% — AI 붙이는 직무는 여전히 뽑는다(번링글래스연구소 분석)",
+     "source": {
+      "source_name": "Business Insider",
+      "source_url": "https://www.businessinsider.com/career-experts-say-these-white-collar-jobs-still-hiring-ai-2026-11"
+     },
+     "license": {
+      "type": "PRESS",
+      "name": "언론사 기사(사실·수치 요약·원문 링크만)",
+      "verified": true,
+      "verified_at": "2026-11-30"
+     },
+     "first_seen": "2026-11-30",
+     "last_updated": "2026-11-30",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-imf-ai-postings-2026",
+     "title": "AI 고노출 직종 구인 -9.5% — 대체형은 더 크게, 보완형은 덜 줄었다(IMF WP/26/220)",
+     "source": {
+      "source_name": "CEPR VoxEU·국제통화기금(IMF)",
+      "source_url": "https://cepr.org/voxeu/columns/how-labour-demand-changing-ai-improves"
+     },
+     "license": {
+      "type": "PRESS",
+      "name": "연구기관 칼럼(사실·수치만 인용)",
+      "verified": true,
+      "verified_at": "2026-11-30"
+     },
+     "first_seen": "2026-11-30",
+     "last_updated": "2026-11-30",
+     "track": "B"
+    },
     {
      "issue_id": "iss-tech-layoffs-ai-2026",
      "title": "기술업계 감원 22만6,482명 — 49.8%가 AI 연계(트레이딩플랫폼스 집계)",
@@ -154,78 +205,6 @@
      },
      "first_seen": "2026-11-28",
      "last_updated": "2026-11-28",
-     "track": "B"
-    },
-    {
-     "issue_id": "iss-legal-ai-specialization",
-     "title": "AI가 법률 일을 다시 나눈다 — 자기대리 16.8%, 로펌 매출 +13%(arXiv:2611.23354)",
-     "source": {
-      "source_name": "arXiv (micro1·노스이스턴대)",
-      "source_url": "https://arxiv.org/abs/2611.23354"
-     },
-     "license": {
-      "name": "CC BY 4.0 (Attribution 4.0 International)",
-      "type": "CC-BY-4.0",
-      "url": "https://creativecommons.org/licenses/by/4.0/",
-      "scope": "논문 본문(초록·본문 텍스트)",
-      "attribution_required": true,
-      "commercial_use": "allowed",
-      "modification": "allowed",
-      "verified": true,
-      "verified_at": "2026-11-19",
-      "evidence": "arXiv 초록 페이지(https://arxiv.org/abs/2611.23354)의 'view license' 링크가 creativecommons.org/licenses/by/4.0/로 열리는 것을 직접 확인(2026-11-19). arXiv 기본 라이선스(재배포 제한) 논문은 수록 제외.",
-      "attribution_text": "Zhang, L., Esposito, M., & Yang, I. (2026), AI, Specialization, and the Organization of Knowledge Work: Evidence from Legal Services, arXiv:2611.23354, CC BY 4.0. AI 한국어 번역, 내용 변경 없음(초록·주요 결과 부분)."
-     },
-     "first_seen": "2026-11-19",
-     "last_updated": "2026-11-19",
-     "track": "A"
-    },
-    {
-     "issue_id": "iss-bok-ai-productivity",
-     "title": "한은 분석 — AI로 아낀 주간 3.7시간, 그 63%는 다시 업무로",
-     "source": {
-      "source_name": "연합뉴스",
-      "source_url": "https://www.yna.co.kr/view/AKR20261117075000002"
-     },
-     "license": {
-      "name": "언론사 저작권 — 본문 복제·번역 금지",
-      "type": "PRESS",
-      "url": null,
-      "scope": "기사 본문·제목·이미지",
-      "attribution_required": true,
-      "commercial_use": "not_allowed",
-      "modification": "not_allowed",
-      "verified": true,
-      "verified_at": "2026-11-19",
-      "evidence": "언론사 기사로 재가공 허락 없음. 수치·사실만 새로 서술",
-      "attribution_text": "수치 출처: 한국은행 BOK 이슈노트(연합뉴스 2026-11-17 보도)"
-     },
-     "first_seen": "2026-11-19",
-     "last_updated": "2026-11-19",
-     "track": "B"
-    },
-    {
-     "issue_id": "iss-ai-green-paper",
-     "title": "AI시대 새로운 사회계약을 위한 녹서 — 국민참여창구 운영(2026.11.17~12.7)",
-     "source": {
-      "source_name": "고용노동부",
-      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156789516"
-     },
-     "license": {
-      "name": "공공누리 미부착(사전 협의 필요)",
-      "type": "KOGL-NONE",
-      "url": null,
-      "scope": "보도자료 본문·첨부 이미지",
-      "attribution_required": true,
-      "commercial_use": "not_allowed",
-      "modification": "not_allowed",
-      "verified": true,
-      "verified_at": "2026-11-18",
-      "evidence": "정책브리핑 해당 보도자료 페이지 하단 고지 직접 확인(2026-11-18): '이 자료는 고용노동부의 보도자료를 전재하여 제공함을 알려드립니다. 공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다.'",
-      "attribution_text": "출처: 고용노동부 「인공지능(AI) 시대 고용노동정책, 국민이 질문한다」(2026.11.17) — 공공누리 미부착 자료로 본문을 옮기지 않고 사실·수치만 새로 썼습니다."
-     },
-     "first_seen": "2026-11-18",
-     "last_updated": "2026-11-18",
      "track": "B"
     },
     {
@@ -415,8 +394,25 @@
    "theme_id": "th-employment-indicators-ui",
    "title": "고용 지표·실업급여 변화",
    "summary": "구인·실업·고용보험·임금 지표와 실업급여 수급 조건이 함께 움직인다. 수치 하나가 아니라 지표 간 방향이 어긋나는 지점을 읽어야 상담에서 \"지금 지원해도 되는가\"를 판단할 수 있다.",
-   "updated_at": "2026-11-20T23:04:00+09:00",
+   "updated_at": "2026-11-30T23:12:26+09:00",
    "items": [
+    {
+     "issue_id": "iss-uk-hiring-freeze-2026",
+     "title": "영국 채용·분리율 4.0→3.3·3.5 — ONS 'AI 확산이 초기 채용 누른다'",
+     "source": {
+      "source_name": "The Guardian",
+      "source_url": "https://www.theguardian.com/business/2026/nov/29/anxious-workers-financial-insecurity-uk-labour-market-risks-entering-deep-freeze"
+     },
+     "license": {
+      "type": "PRESS",
+      "name": "언론사 기사(사실·수치 요약·원문 링크만)",
+      "verified": true,
+      "verified_at": "2026-11-30"
+     },
+     "first_seen": "2026-11-30",
+     "last_updated": "2026-11-30",
+     "track": "B"
+    },
     {
      "issue_id": "iss-us-ic-final-rule-2026",
      "title": "미국 근로자·독립계약자 구분 최종규칙 — 핵심 2요소·사례 14개(미 노동부)",
@@ -500,26 +496,6 @@
      "first_seen": "2026-11-17",
      "last_updated": "2026-11-17",
      "track": "B"
-    },
-    {
-     "issue_id": "iss-us-employment-oct",
-     "title": "2026년 10월 고용상황(미국 노동통계국)",
-     "source": {
-      "source_name": "미국 노동통계국(BLS)",
-      "source_url": "https://www.bls.gov/news.release/empsit.nr0.htm"
-     },
-     "license": {
-      "type": "PUBLIC-DOMAIN",
-      "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
-      "url": "https://www.bls.gov/opub/copyright-information.htm",
-      "attribution_text": "Source: U.S. Bureau of Labor Statistics, The Employment Situation — October 2026 (USDL-26-1632)",
-      "verified": true,
-      "verified_at": "2026-11-16",
-      "evidence": "미국 저작권법 17 U.S.C. §105(연방정부 저작물은 저작권 보호 대상 아님)와 BLS 저작권 안내(https://www.bls.gov/opub/copyright-information.htm, 2026-11-16 확인): 'BLS가 발행하는 모든 자료는 퍼블릭 도메인이며 사진·삽화 등 기존 저작권 자료만 예외'."
-     },
-     "first_seen": "2026-11-16",
-     "last_updated": "2026-11-16",
-     "track": "A"
     },
     {
      "issue_id": "iss-us-job-openings-sep",
@@ -875,88 +851,84 @@
    "order": 4,
    "track": "B",
    "category": "해외 노동시장",
-   "theme_key": "th-youth-employment",
-   "theme_label": "청년 고용",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
    "region": "global",
-   "issue_id": "iss-cl-youth-unemployment-2026",
-   "title": "칠레 청년 실업 25.4% — 1년 새 5%p 더 뛰었다",
-   "kicker": "전체 실업률 10.0%(+1.6%p) · 청년 4명 중 1명 / 1년 이상 장기실업 19만4,000명",
+   "issue_id": "iss-imf-ai-postings-2026",
+   "title": "AI가 대신하는 일자리 구인 -9.5% — 3년째 그 자리",
+   "kicker": "7억 건 구인·110개국 분석 / 대체형 -9.5%·보완형 -4.7%·비노출 보완형 +2.5%",
    "three_step": {
-    "what": "칠레 국가통계청(INE)이 11월 27일 내놓은 8~10월 이동분기 고용통계에서 전국 실업률이 10.0%로 1년 전보다 1.6%포인트 올랐다. 디에고 포르탈레스대 경제맥락관측소(OCEC UDP)와 칠레가톨릭대 조사·종단연구센터가 같은 자료를 다시 뜯어 11월 28일 청년·장기실업·일자리 질의 악화를 짚었다.",
-    "evidence": "15~24세 실업률은 25.4%로 1년 전보다 5.0%포인트 올랐고(2019년 같은 분기 18.4%), 청년 여성은 27.5%다. 25~34세는 12.3%로 2.6%포인트 올랐으며, 이 연령대 대졸자도 11.2%로 전국 평균(10.0%)을 웃돈다. 실업자는 103만6,291명으로 1년 전보다 19.7% 늘었고, 1년 이상 장기실업자는 19만4,019명(전체 실업자의 18.7%)이다. 12개월 동안 정규 일자리 10만1,247개가 줄고 비정규 일자리 6만5,833개가 늘었는데, 정규 임금근로 감소의 대부분(11만9,793개)이 소상공·중소기업에서 나왔다.",
-    "implication": "청년 내담자를 볼 때 학력보다 '첫 일자리로 들어가는 경로가 끊겼는지'를 먼저 확인하고, 비정규로 들어간 뒤 정규로 옮기는 경로(직업훈련·자격·경력인정)를 상담 계획에 함께 넣어 주게 하라."
+    "what": "IMF 경제학자 네 명(사카이 안도·디브야 키르티·윌라 린·아시파 자미 일만)이 11월 29일 VoxEU 칼럼에서 IMF 워킹페이퍼 26/220(2026년 10월) 결과를 요약했다. 110개국 온라인 구인 7억 건 이상(2021년 11월~2026년 4월)을 같은 경제·산업·월 안에서 직종끼리 비교해, AI에 더 노출된 직종의 구인이 덜 노출된 직종보다 얼마나 줄었는지 쟀다.",
+    "evidence": "워킹페이퍼 표 B.3(전 경제)에서 고노출·대체형 직종 구인은 ChatGPT 출시 전 대비 9.51% 줄었고, 고노출·보완형은 4.69% 줄었다. 저노출·보완형은 2.46% 늘었다. 칼럼은 '고노출 직종 구인이 거의 10% 줄었지만, AI가 하루치 일을 할 만큼 좋아진 뒤에도 낙폭이 더 커지지 않았다'고 적었다. 대신 프롬프트 설계·검색증강생성(RAG)·AI 에이전트 같은 '새 AI 기술'을 요구하는 구인이 고노출 직종에서 빠르게 늘었고, 그런 인력을 찾는 기업은 구인 자체가 더 빨리 늘었다.",
+    "implication": "내담자 직무를 'AI가 대신하는 과업'과 'AI를 쓰면 더 잘하게 되는 과업'으로 나눠 표로 만들고, 뒤쪽 과업(검증·조정·설명·고객 대응)을 자기소개·이력서 문장으로 옮기게 하라."
    },
    "key_numbers": [
     {
-     "label": "전국 실업률",
-     "value": "10.0%",
-     "delta": "+1.6%p",
-     "period": "2026년 8~10월 이동분기"
+     "label": "고노출·대체형 구인",
+     "value": "-9.51%",
+     "delta": "ChatGPT 출시 전 대비",
+     "period": "2021.11~2026.4"
     },
     {
-     "label": "청년(15~24세) 실업률",
-     "value": "25.4%",
-     "delta": "+5.0%p",
-     "period": "2026년 8~10월"
+     "label": "고노출·보완형 구인",
+     "value": "-4.69%",
+     "delta": "",
+     "period": "같은 기간"
     },
     {
-     "label": "1년 이상 장기실업",
-     "value": "19만4,019명",
-     "delta": "+3만361명",
-     "period": "2026년 8~10월"
+     "label": "저노출·보완형 구인",
+     "value": "+2.46%",
+     "delta": "",
+     "period": "같은 기간"
     },
     {
-     "label": "정규·비정규 순변화",
-     "value": "-10만1,247 / +6만5,833",
-     "delta": "12개월",
-     "period": "2026년 8~10월"
+     "label": "분석한 구인",
+     "value": "7억 건 이상",
+     "delta": "110개국",
+     "period": "2021.11~2026.4"
     }
    ],
    "chart_data": {
-    "type": "bar",
+    "type": "diverging_bar",
     "unit": "%",
     "labels": [
-     "전체",
-     "청년(15~24)",
-     "청년 여성",
-     "25~34세",
-     "대졸(25~34세)"
+     "고노출·대체형",
+     "고노출·보완형",
+     "저노출·보완형"
     ],
     "series": [
      {
-      "name": "실업률",
+      "name": "구인 증감(ChatGPT 출시 전 대비)",
       "values": [
-       10.0,
-       25.4,
-       27.5,
-       12.3,
-       11.2
+       -9.51,
+       -4.69,
+       2.46
       ],
       "emphasis": true
      }
     ],
-    "reference_value": null,
-    "note": "칠레 INE 고용 분기통계(2026년 8~10월 이동분기, 11월 27일 공표)를 OCEC UDP·칠레가톨릭대가 분석한 값.",
-    "source_id": "src_periodismo2_cl_youth_20261128"
+    "reference_value": 0,
+    "note": "IMF Working Paper 26/220 표 B.3(110개국, 2021.11~2026.4 구인, 같은 경제·산업·월 안 비교).",
+    "source_id": "src_voxeu_imf_ai_postings_20261129"
    },
-   "counselor_question": "지금까지 지원한 자리 중 '경력이 없어서' 떨어진 경우가 몇 번인가요? 그 자리들이 요구한 경력은 어디서 쌓을 수 있을까요.",
+   "counselor_question": "지금 하는 일 가운데 AI가 그대로 대신할 수 있는 과업과, AI를 옆에 두면 더 잘하게 되는 과업을 각각 세 가지씩 적어 볼까요?",
    "tags": [
-    "청년",
-    "장기실업",
-    "칠레"
+    "AI",
+    "구인",
+    "IMF"
    ],
    "ncs": [
     "직업상담서비스",
     "취업지원"
    ],
    "source": {
-    "source_id": "src_periodismo2_cl_youth_20261128",
-    "source_name": "Periodismo2 (INE·OCEC UDP 분석 인용)",
-    "source_title": "Youth unemployment reaches 25.4% as small and medium-sized businesses lose nearly 120,000 formal jobs",
-    "source_url": "https://periodismo2.cl/en/article/8fffcbb9-a10d-4728-91c5-1427c3982777",
-    "published_at": "2026-11-28",
+    "source_id": "src_voxeu_imf_ai_postings_20261129",
+    "source_name": "CEPR VoxEU·국제통화기금(IMF)",
+    "source_title": "How labour demand is changing as AI improves (IMF Working Paper 26/220 요약)",
+    "source_url": "https://cepr.org/voxeu/columns/how-labour-demand-changing-ai-improves",
+    "published_at": "2026-11-29",
     "license": {
-     "name": "언론사 기사(본문 재게시·번역 불가, 사실·수치만 인용)",
+     "name": "CEPR VoxEU 칼럼·IMF 워킹페이퍼(재사용 허락 미확인 — 사실·수치만 인용)",
      "type": "PRESS",
      "url": null,
      "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
@@ -964,102 +936,105 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-11-29",
-     "evidence": "기사 페이지에 재사용 허락 표시 없음 — 트랙 B로 내려 사실·수치만 새로 썼다. 원자료는 칠레 INE 고용 분기통계(11-27)와 OCEC UDP·칠레가톨릭대 분석.",
-     "attribution_text": "자료: 칠레 INE 고용 분기통계(2026-11-27), OCEC UDP·칠레가톨릭대 분석, Periodismo2 보도(2026-11-28)"
+     "verified_at": "2026-11-30",
+     "evidence": "VoxEU 칼럼 페이지에 재사용 허락 표시 없음(2026-11-30 직접 확인) — 트랙 B로 내려 사실·수치만 새로 썼다. 수치는 IMF Working Paper 26/220 표 B.3(전 경제)에서 직접 확인.",
+     "attribution_text": "자료: Ando, Kirti, Lin & Ilman, \"How labour demand is changing as AI improves\", VoxEU/CEPR(2026-11-29)·IMF Working Paper 26/220 표 B.3"
     },
     "usage": "수치만 재구성. 원문 문장 복제·번역 없음."
    },
    "edition": "global-2300",
    "labor_walk": true,
-   "labor_walk_topic": "청년·중장년 고용",
-   "updated_at": "2026-11-29T23:09:47+09:00",
-   "run_id": "br-20261129-2309"
+   "labor_walk_topic": "해외 노동시장",
+   "updated_at": "2026-11-30T23:12:26+09:00",
+   "run_id": "br-20261130-2312"
   },
   {
    "id": "c05",
    "order": 5,
    "track": "B",
-   "category": "AI·직무",
-   "theme_key": "th-ai-labor",
-   "theme_label": "AI와 직무 재편",
+   "category": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
    "region": "global",
-   "issue_id": "iss-tech-layoffs-ai-2026",
-   "title": "기술업계 감원 22만6,000명 — 절반이 'AI 연계'",
-   "kicker": "2026년 1~11월 226,482명 중 112,851명(49.8%) / 오라클 29,554명 최다",
+   "issue_id": "iss-uk-hiring-freeze-2026",
+   "title": "영국 채용·이직률 4.0→3.3 — 노동시장 '깊은 동결'",
+   "kicker": "100개 일자리당 신규 채용 3.3·분리 3.5(코로나 전 4.0·4.0) / 실직 후 소득대체율 16%",
    "three_step": {
-    "what": "디지털저널이 11월 28일 트레이딩플랫폼스 집계를 인용해, 2026년 1월 이후 세계 기술기업에서 보고된 감원이 22만6,482명이라고 전했다. 이 가운데 11만2,851명(49.8%)이 AI 도입·개발·투자와 연결된 것으로 분류됐다.",
-    "evidence": "기업별로는 오라클 2만9,554명(AI 연계 감원의 26%)이 가장 많고, 코그니전트 1만5,000명, SAP 1만명(확정 전 검토 단계), 메타 8,900명, 페이팔 4,760명, 블록·시스코 각 4,000명 규모다. 11월 초 집계(19만6,335명)보다 3만여 명 늘었다. 매체는 이 수치가 공개 감원 발표·감원 추적기·미국 WARN 신고를 모은 '연구 추정치'이며, AI가 모든 감원의 원인이라는 뜻은 아니라고 밝혔다.",
-    "implication": "내담자가 'AI 때문에 내 자리가 없어졌다'고 말할 때 감원인지 채용 축소인지 먼저 구분해 확인하고, 같은 직무에서 남는 과업(검토·조정·고객 대응)을 이력서 문장으로 옮기게 하라."
+    "what": "가디언이 11월 29일 영국 통계청(ONS) 자료와 조셉 라운트리 재단(JRF) 연구를 묶어, 영국 노동시장의 채용과 이직이 코로나 이전보다 눈에 띄게 둔해졌다고 보도했다. ONS는 이 둔화가 저성장·고금리와 겹친 가운데 AI 확산이 채용, 특히 초기 직업(starter jobs)을 누르는 것과 시기가 같다고 짚었다.",
+    "evidence": "코로나 전에는 매달 일자리 100개당 신규 채용과 분리가 각각 4.0건 안팎이었는데, 지난해에는 신규 채용 3.3건·분리 3.5건으로 줄었다. JRF 연구는 생계가 불안한 근로자일수록 더 나은 일자리로 옮길 확률이 낮고, 노동시장이 약할 때 그 경향이 더 강하다고 밝혔다. OECD 자료로 영국 실직자의 소득대체율은 16%로 OECD 평균 62%, 미국 55%보다 크게 낮다.",
+    "implication": "내담자가 이직을 망설이면 '실직하면 몇 달을 버틸 수 있는지'를 먼저 계산하게 하고, 재직 중 자격·훈련으로 이동 비용을 낮춘 뒤 옮기는 순서로 상담 계획을 짜라."
    },
    "key_numbers": [
     {
-     "label": "2026년 기술업계 감원",
-     "value": "226,482명",
-     "delta": "11월 초보다 +3만여 명",
-     "period": "2026년 1~11월"
+     "label": "신규 채용(100개당)",
+     "value": "3.3건",
+     "delta": "코로나 전 4.0건",
+     "period": "지난해(ONS)"
     },
     {
-     "label": "AI 연계 감원",
-     "value": "112,851명",
-     "delta": "49.8%",
-     "period": "2026년 1~11월"
+     "label": "분리·이직(100개당)",
+     "value": "3.5건",
+     "delta": "코로나 전 4.0건",
+     "period": "지난해(ONS)"
     },
     {
-     "label": "오라클",
-     "value": "29,554명",
-     "delta": "AI 연계의 26%",
-     "period": "2026년"
+     "label": "영국 실직자 소득대체율",
+     "value": "16%",
+     "delta": "",
+     "period": "OECD, 자녀 없는 1인"
     },
     {
-     "label": "SAP 검토",
-     "value": "10,000명",
-     "delta": "전체 인력의 9%",
-     "period": "2026년 11월 보도"
+     "label": "OECD 평균 소득대체율",
+     "value": "62%",
+     "delta": "미국 55%",
+     "period": "OECD"
     }
    ],
    "chart_data": {
-    "type": "bar",
-    "unit": "천명",
+    "type": "grouped_bar",
+    "unit": "100개 일자리당 건",
     "labels": [
-     "오라클",
-     "코그니전트",
-     "SAP",
-     "메타",
-     "페이팔"
+     "신규 채용",
+     "분리(이직·퇴사)"
     ],
     "series": [
      {
-      "name": "AI 연계 감원(보고·추정)",
+      "name": "코로나 이전",
       "values": [
-       29.6,
-       15.0,
-       10.0,
-       8.9,
-       4.8
+       4.0,
+       4.0
+      ],
+      "emphasis": false
+     },
+     {
+      "name": "지난해",
+      "values": [
+       3.3,
+       3.5
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "트레이딩플랫폼스 집계를 디지털저널이 2026-11-28 보도. 공개 발표·감원 추적기·WARN 신고 기반 연구 추정치.",
-    "source_id": "src_digitaljournal_layoffs_20261128"
+    "note": "영국 ONS 고용·이직 흐름(가디언 2026-11-29 보도 인용).",
+    "source_id": "src_guardian_uk_freeze_20261129"
    },
-   "counselor_question": "지금 하던 일 중에서 AI가 대신하기 어려운 부분은 무엇이라고 생각하나요? 그 부분을 어떤 자료로 보여 줄 수 있을까요.",
+   "counselor_question": "지금 일을 그만두고 옮긴다면 생활비를 몇 달까지 버틸 수 있나요? 그 기간을 늘리려면 어떤 준비가 먼저 필요할까요?",
    "tags": [
-    "AI",
-    "감원",
-    "기술업"
+    "영국",
+    "이직",
+    "실업급여"
    ],
    "ncs": [
-    "직업상담서비스"
+    "직업상담서비스",
+    "취업지원"
    ],
    "source": {
-    "source_id": "src_digitaljournal_layoffs_20261128",
-    "source_name": "Digital Journal",
-    "source_title": "AI revolution comes at a human cost as technology sector sheds more than 226,000 jobs",
-    "source_url": "https://www.digitaljournal.com/article/ai-revolution-comes-at-a-human-cost-as-technology-sector-sheds-more-than-226000-jobs/",
-    "published_at": "2026-11-28",
+    "source_id": "src_guardian_uk_freeze_20261129",
+    "source_name": "The Guardian",
+    "source_title": "As anxious workers battle insecurity, UK labour market risks entering the deep freeze",
+    "source_url": "https://www.theguardian.com/business/2026/nov/29/anxious-workers-financial-insecurity-uk-labour-market-risks-entering-deep-freeze",
+    "published_at": "2026-11-29",
     "license": {
      "name": "언론사 기사(본문 재게시·번역 불가, 사실·수치만 인용)",
      "type": "PRESS",
@@ -1069,17 +1044,17 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-11-29",
-     "evidence": "기사 페이지에 재사용 허락 표시 없음 — 트랙 B로 내려 사실·수치만 새로 썼다.",
-     "attribution_text": "자료: Digital Journal, 2026-11-28 (원자료: TradingPlatforms 집계)"
+     "verified_at": "2026-11-30",
+     "evidence": "가디언 기사 페이지에 재사용 허락 표시 없음(2026-11-30 직접 확인) — 트랙 B로 사실·수치만 새로 썼다. 원자료는 영국 ONS·JRF·OECD.",
+     "attribution_text": "자료: The Guardian, \"As anxious workers battle insecurity, UK labour market risks entering the deep freeze\"(2026-11-29), 원자료 ONS·JRF·OECD"
     },
     "usage": "수치만 재구성. 원문 문장 복제·번역 없음."
    },
    "edition": "global-2300",
    "labor_walk": true,
-   "labor_walk_topic": "AI와 직무",
-   "updated_at": "2026-11-29T23:09:47+09:00",
-   "run_id": "br-20261129-2309"
+   "labor_walk_topic": "해외 노동시장",
+   "updated_at": "2026-11-30T23:12:26+09:00",
+   "run_id": "br-20261130-2312"
   },
   {
    "id": "c06",
@@ -1089,74 +1064,77 @@
    "theme_key": "th-ai-labor",
    "theme_label": "AI와 직무 재편",
    "region": "global",
-   "issue_id": "iss-london-ai-youth-2026",
-   "title": "런던 일자리 46%가 AI 노출 — 영국 평균은 38%",
-   "kicker": "런던의회 논의(11-28) · 초기 경력 채용 줄이겠다는 고용주 40%, 늘리겠다 27%",
+   "issue_id": "iss-white-collar-hiring-pockets-2026",
+   "title": "화이트칼라 고용 -2%·산출 +16% — 그래도 뽑는 네 직무",
+   "kicker": "금융·보험·정보·전문서비스 고용 -2% vs 실질 산출 +16% / FDE 구인 2025년 1월 대비 +5,230%",
    "three_step": {
-    "what": "런던의회 경제·문화·기술위원회가 11월 28일 공개한 논의에서, 런던 노동시장이 영국 다른 지역보다 AI 영향에 크게 노출돼 있다는 진단이 나왔다. 구인, 특히 초기 경력 일자리가 줄어든 원인으로 AI 활용 확대가 함께 지목됐다.",
-    "evidence": "런던시(GLA) 자료: 런던 근로자 46%가 AI로 업무 일부가 자동화될 수 있는 직무로, 영국 평균 38%보다 높다. 정형 사무직 30만 명 이상이 여기에 포함된다. 인사관리협회(CIPD)가 고위 의사결정자 2,000여 명을 조사한 결과, 향후 3년 초기 경력 채용을 줄이겠다는 응답이 40%, 늘리겠다는 응답이 27%였다. 런던 AI·일자리 태스크포스(마사 레인폭스 의장)는 7월 초기 대응이 없으면 '초기 일자리 감소와 경력 사다리 약화'가 온다고 경고했다.",
-    "implication": "청년 내담자에게 높은 노출도를 곧 '일자리 없음'으로 옮겨 말하지 말고, 같은 직무에서 남는 판단·조정·대응 업무를 함께 적어 지원서에 드러나게 하라."
+    "what": "비즈니스인사이더가 11월 30일 번링글래스연구소 분석과 채용 데이터를 인용해, 화이트칼라 전반의 고용은 줄었지만 AI를 기업 안에 붙이는 직무는 여전히 뽑는다고 보도했다. 꼽은 네 갈래는 전방배치엔지니어(FDE), 임원 커뮤니케이션(경영진 글쓰기), AI 안전, AI 훈련(모델 평가)이다.",
+    "evidence": "금융·보험·정보·전문·비즈니스서비스 고용은 2022년 말 정점보다 약 2% 줄었는데, 같은 부문 실질 산출은 약 16% 늘었다. 인디드 자료로 FDE 구인은 2026년 4월 기준 2025년 1월보다 5,230% 많았고, 링크트인 조사로 AI 안전 구인은 1년 새 91% 늘었다. 임원 커뮤니케이션에 앤스로픽은 연 29만5,000~34만5,000달러, AWS는 12만6,700~17만1,400달러를 제시했고, AI 훈련은 시간당 15달러에서 100달러까지 오른 사례가 있다.",
+    "implication": "내담자 경력에서 'AI를 도입·검증·교육한 경험'을 찾아 한 줄로 만들게 하고, 같은 직무 안에서도 산출이 늘어난 부분(품질 판단·고객 설명)을 성과 숫자로 바꿔 적게 하라."
    },
    "key_numbers": [
     {
-     "label": "런던 AI 노출 직무",
-     "value": "46%",
-     "delta": "영국 평균 38%",
-     "period": "2026년 GLA 자료"
+     "label": "화이트칼라 고용",
+     "value": "-2%",
+     "delta": "2022년 말 정점 대비",
+     "period": "금융·보험·정보·전문서비스"
     },
     {
-     "label": "정형 사무직",
-     "value": "30만 명+",
-     "delta": "AI 대체 가능성 높음",
-     "period": "런던"
+     "label": "같은 부문 실질 산출",
+     "value": "+16%",
+     "delta": "",
+     "period": "같은 기간"
     },
     {
-     "label": "초기 경력 채용 축소 전망",
-     "value": "40%",
-     "delta": "확대 27%",
-     "period": "향후 3년, CIPD 조사"
+     "label": "FDE 구인",
+     "value": "+5,230%",
+     "delta": "2025년 1월 대비",
+     "period": "2026년 4월(인디드)"
+    },
+    {
+     "label": "AI 안전 구인",
+     "value": "+91%",
+     "delta": "1년 전 대비",
+     "period": "2026년(링크트인)"
     }
    ],
    "chart_data": {
-    "type": "bar",
+    "type": "diverging_bar",
     "unit": "%",
     "labels": [
-     "런던 AI 노출",
-     "영국 평균",
-     "초기채용 축소 전망",
-     "초기채용 확대 전망"
+     "고용(2022년 말 대비)",
+     "실질 산출(같은 기간)"
     ],
     "series": [
      {
-      "name": "비중",
+      "name": "증감률",
       "values": [
-       46,
-       38,
-       40,
-       27
+       -2,
+       16
       ],
       "emphasis": true
      }
     ],
-    "reference_value": null,
-    "note": "노출도=GLA 자료(2026), 채용 전망=CIPD 고위 의사결정자 2,000여 명 조사. 이브닝스탠더드 2026-11-28 보도.",
-    "source_id": "src_standard_london_ai_20261128"
+    "reference_value": 0,
+    "note": "번링글래스연구소 분석(비즈니스인사이더 2026-11-30 보도 인용).",
+    "source_id": "src_bi_whitecollar_20261130"
    },
-   "counselor_question": "본인 업무 중 AI가 대신하기 어려운 부분을 한 문장으로 말해 본다면 무엇인가요?",
+   "counselor_question": "본인 경력에서 AI 도구를 도입하거나, AI가 낸 결과를 검증하거나, 동료에게 AI를 가르친 경험은 무엇인가요?",
    "tags": [
-    "청년",
+    "화이트칼라",
     "AI",
-    "영국"
+    "채용"
    ],
    "ncs": [
-    "직업상담서비스"
+    "직업상담서비스",
+    "취업지원"
    ],
    "source": {
-    "source_id": "src_standard_london_ai_20261128",
-    "source_name": "Evening Standard",
-    "source_title": "London 'highly exposed' to risk of AI on youth employment",
-    "source_url": "https://www.standard.co.uk/news/london/london-highly-exposed-risk-ai-youth-employment-b1306655.html",
-    "published_at": "2026-11-28",
+    "source_id": "src_bi_whitecollar_20261130",
+    "source_name": "Business Insider",
+    "source_title": "CEOs and career coaches say these are the white-collar jobs that are still hiring in 2026",
+    "source_url": "https://www.businessinsider.com/career-experts-say-these-white-collar-jobs-still-hiring-ai-2026-11",
+    "published_at": "2026-11-30",
     "license": {
      "name": "언론사 기사(본문 재게시·번역 불가, 사실·수치만 인용)",
      "type": "PRESS",
@@ -1166,211 +1144,119 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-11-29",
-     "evidence": "기사 페이지에 재사용 허락 표시 없음 — 트랙 B로 내려 사실·수치만 새로 썼다.",
-     "attribution_text": "자료: Evening Standard, 2026-11-28 (런던의회 경제·문화·기술위원회 논의)"
+     "verified_at": "2026-11-30",
+     "evidence": "비즈니스인사이더 기사 페이지에 재사용 허락 표시 없음(2026-11-30 직접 확인) — 트랙 B로 사실·수치만 새로 썼다. 원자료는 번링글래스연구소·인디드·링크트인.",
+     "attribution_text": "자료: Business Insider, \"CEOs and career coaches say these are the white-collar jobs that are still hiring in 2026\"(2026-11-30), 원자료 Burning Glass Institute·Indeed·LinkedIn"
     },
     "usage": "수치만 재구성. 원문 문장 복제·번역 없음."
    },
    "edition": "global-2300",
    "labor_walk": true,
    "labor_walk_topic": "AI와 직무",
-   "updated_at": "2026-11-29T23:09:47+09:00",
-   "run_id": "br-20261129-2309"
+   "updated_at": "2026-11-30T23:12:26+09:00",
+   "run_id": "br-20261130-2312"
   },
   {
    "id": "c07",
    "order": 7,
-   "track": "B",
-   "category": "채용시장",
-   "theme_key": "th-skills-training",
-   "theme_label": "재취업과 직업훈련",
-   "region": "global",
-   "issue_id": "iss-us-datacenter-trades-2026",
-   "title": "AI 데이터센터가 전기공을 데려간다 — 건설 34.9만 명 부족",
-   "kicker": "ABC 2026년 순증 필요 349,000명 / 메타·ABC 훈련 아카데미 1억1,500만 달러",
-   "three_step": {
-    "what": "CNBC가 11월 28일 텍사스 애빌린 현장을 전했다. AI 데이터센터 공사가 몰리면서 더 높은 임금을 앞세운 데이터센터 현장이 숙련 전기공·배관공을 빨아들이고, 그 결과 지역 주택·상업 건설 현장이 인력난과 공사 지연을 겪고 있다.",
-    "evidence": "미국 건설협회(ABC) 추정으로 건설업은 2026년 수요를 따라가려면 순증 34만9,000명이 필요하다. 메타는 ABC와 1억1,500만 달러 규모의 '아메리칸 워크포스 아카데미'를 운영하며 참가자를 현장에 배치하고, 프로그램에는 수천 명이 몰렸다. 애빌린의 한 전기공은 데이터센터 현장이 지역 임금의 최소 3배를 준다고 했고, '한 회사가 하루에 42명을 잃었다'고 말했다. 애빌린에는 5,000억 달러 규모 스타게이트 프로젝트의 데이터센터가 들어선다.",
-    "implication": "짧은 훈련과 자격으로 고임금 현장에 들어갈 수 있는 분야(전기·배관·냉동)를 직업정보에 함께 제시하고, 내담자가 '현장 경험+자격' 조합을 먼저 만들게 하라."
-   },
-   "key_numbers": [
-    {
-     "label": "2026년 건설업 순증 필요",
-     "value": "349,000명",
-     "delta": "ABC 추정",
-     "period": "2026년"
-    },
-    {
-     "label": "데이터센터 현장 임금",
-     "value": "지역의 3배",
-     "delta": "애빌린 전기공 증언",
-     "period": "2026년 11월"
-    },
-    {
-     "label": "메타 훈련 아카데미",
-     "value": "1억1,500만 달러",
-     "delta": "ABC 공동 운영",
-     "period": "2026년"
-    }
-   ],
-   "chart_data": {
-    "type": "bar",
-    "unit": "배(지역 임금=1)",
-    "labels": [
-     "데이터센터 건설 현장",
-     "지역 상업 전기업체"
-    ],
-    "series": [
-     {
-      "name": "임금 수준(증언 기준)",
-      "values": [
-       3,
-       1
-      ],
-      "emphasis": true
-     }
-    ],
-    "reference_value": null,
-    "note": "애빌린 전기공 스코티 리스텐의 증언(최소 3배). CNBC 2026-11-28 보도, 개별 사례임.",
-    "source_id": "src_cnbc_datacenter_trades_20261128"
-   },
-   "counselor_question": "손으로 다루는 기술이나 자격증 중에서 다시 도전해 볼 만한 것이 있나요? 있다면 어떤 자격부터 딸 수 있을까요.",
-   "tags": [
-    "건설",
-    "직업훈련",
-    "AI 인프라"
-   ],
-   "ncs": [
-    "직업상담서비스",
-    "취업지원"
-   ],
-   "source": {
-    "source_id": "src_cnbc_datacenter_trades_20261128",
-    "source_name": "CNBC",
-    "source_title": "AI data center boom strains construction workers in Texas",
-    "source_url": "https://www.cnbc.com/2026/11/28/ai-data-center-construction-worker-shortage-texas.html",
-    "published_at": "2026-11-28",
-    "license": {
-     "name": "언론사 기사(본문 재게시·번역 불가, 사실·수치만 인용)",
-     "type": "PRESS",
-     "url": null,
-     "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
-     "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
-     "verified": true,
-     "verified_at": "2026-11-29",
-     "evidence": "기사 페이지에 재사용 허락 표시 없음 — 트랙 B로 내려 사실·수치만 새로 썼다.",
-     "attribution_text": "자료: CNBC, 2026-11-28 (원자료: Associated Builders and Contractors 추정)"
-    },
-    "usage": "수치만 재구성. 원문 문장 복제·번역 없음."
-   },
-   "edition": "global-2300",
-   "labor_walk": true,
-   "labor_walk_topic": "훈련·재취업",
-   "updated_at": "2026-11-29T23:09:47+09:00",
-   "run_id": "br-20261129-2309"
-  },
-  {
-   "id": "c08",
-   "order": 8,
    "track": "A",
    "category": "AI·직무",
-   "theme_key": "th-skills-training",
-   "theme_label": "재취업과 직업훈련",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
    "region": "global",
-   "issue_id": "iss-uk-curriculum-2026",
-   "title": "영국 교육과정 개편 — 컴퓨팅 GCSE에 AI·데이터",
-   "kicker": "디지털·미디어·금융 리터러시를 초등~GCSE 전 단계에 / 고용주 73% '말하기가 먼저'",
+   "issue_id": "iss-datacenter-local-resistance-2026",
+   "title": "데이터센터 유치, 11월 주민투표 42건 전부 부결",
+   "kicker": "미국 445개 카운티가 규제 603건 / 데이터센터 898건 중 취소 95건",
    "three_step": {
-    "what": "영국 교육부가 11월 29일 국가교육과정 개편안 1차분을 발표했다. 디지털·미디어·금융 리터러시를 초등부터 GCSE까지 전 단계에 넣고, 프로그래밍 기초와 함께 데이터·AI·디지털 제품 제작을 다루는 새 컴퓨팅 GCSE를 도입한다. 전체안은 11월 30일(월) 의회에 제출된다.",
-    "evidence": "디지털·미디어 리터러시는 Key Stage 1~4(4단계)에 걸쳐 들어가고, 초등에서는 오해를 부르는 콘텐츠 식별, 중등에서는 편향과 알고리즘·AI 생성 콘텐츠의 작동 이해를 다룬다. Key Stage 3은 3년 단계로 되살아나고, 초등 6학년에는 말하기(oracy) 평가가 새로 들어간다. 영국상공회의소(BCC)는 교육·고용·훈련 상태가 아닌 청년(NEET)이 거의 100만 명이라며, 고용주 73%가 '구두 의사소통'을 가장 원하는 역량으로 꼽았다고 밝혔다. 금융교육을 받은 기억이 있다는 학생은 3명 중 1명(33%)에 그쳤다.",
-    "implication": "청년 내담자의 준비물에 'AI 툴 사용'만 적지 말고, 설명·발표·검증 같은 말하기 역량을 보여 줄 자료(발표 영상·상담 보고서·교육 이수)를 함께 만들게 하라."
+    "what": "미국 데이터센터 2,191건을 지방 정책 기록과 맞춰 분석한 논문이 11월 30일 arXiv에 공개됐다(제이슨 미클리안, CC BY 4.0). 기업은 일자리와 세수를 내세워 유치를 제안하지만 주민은 전력·용수·소음 부담을 지며, 2026년 11월 3일 선거에서 데이터센터 관련 주민투표 42건이 모두 규제·부결 쪽으로 나왔다.",
+    "evidence": "2017년 1월 이후 445개 카운티가 데이터센터 규제 603건을 채택했고 그중 534건이 2026년에 나왔다. 카운티와 발표 시점이 확인된 프로젝트 898건 가운데 388건은 착공, 415건은 발표만 된 상태, 95건은 취소됐다(2026년 10월 기준). 반대가 성공한 곳은 프로젝트 발표 뒤 6개월 안에 규제를 채택하는 경우가 가장 많았고, 한 카운티가 규제하면 옆 카운티로 번지는 경향이 있었다.",
+    "implication": "'데이터센터 유치 = 지역 일자리'라는 홍보를 그대로 전하지 말고, 착공·운영 단계별 실제 고용 규모와 고용 형태(건설직·운영직)를 확인해 지역 취업 정보로 쓰게 하라."
    },
    "key_numbers": [
     {
-     "label": "디지털·미디어 리터러시 적용",
-     "value": "KS1~4 · 4단계",
-     "delta": "초등~GCSE",
-     "period": "2026년 11월 개편안"
-    },
-    {
-     "label": "Key Stage 3",
-     "value": "3년 단계로 복원",
+     "label": "분석한 데이터센터",
+     "value": "2,191건",
      "delta": "",
-     "period": "2026년 개편안"
+     "period": "미국, 2017~2026"
     },
     {
-     "label": "영국 NEET 청년",
-     "value": "약 100만 명",
-     "delta": "",
-     "period": "2026년, BCC 인용"
+     "label": "지방정부 규제",
+     "value": "603건",
+     "delta": "445개 카운티",
+     "period": "2026년 10월까지"
     },
     {
-     "label": "구두 의사소통을 원하는 고용주",
-     "value": "73%",
-     "delta": "1순위 역량",
-     "period": "2026년, BCC 조사"
+     "label": "2026년 채택 규제",
+     "value": "534건",
+     "delta": "전체의 89%",
+     "period": "2026년"
+    },
+    {
+     "label": "11월 주민투표",
+     "value": "42건 전부 부결",
+     "delta": "39개 관할·8개 주",
+     "period": "2026-11-03"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "%",
+    "unit": "건",
     "labels": [
-     "구두 의사소통 원하는 고용주",
-     "금융교육 받은 기억 있는 학생"
+     "착공",
+     "발표만",
+     "취소"
     ],
     "series": [
      {
-      "name": "비중",
+      "name": "카운티·발표월이 확인된 898건",
       "values": [
-       73,
-       33
+       388,
+       415,
+       95
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "영국상공회의소(BCC) 73%, 머니세이빙엑스퍼트 마틴 루이스 인용 33%. 교육부 보도자료(2026-11-29) 안의 수치.",
-    "source_id": "src_dfe_curriculum_20261129"
+    "note": "미국 데이터센터 898건의 2026년 10월 기준 상태(arXiv:2611.35260).",
+    "source_id": "src_arxiv_datacenter_20261130"
    },
-   "counselor_question": "새 교육과정이 강조하는 '설명하고 말하는 힘'을 본인 경험으로 증명한다면 어떤 사례를 들 수 있나요?",
+   "counselor_question": "지역에서 대형 시설 유치 소식이 들릴 때, 실제로 몇 명을 언제부터 어떤 고용 형태로 뽑는지 확인해 본 적이 있나요?",
    "tags": [
-    "교육과정",
-    "AI 리터러시",
-    "영국"
+    "데이터센터",
+    "지역고용",
+    "미국"
    ],
    "ncs": [
     "직업상담서비스",
     "취업지원"
    ],
    "source": {
-    "source_id": "src_dfe_curriculum_20261129",
-    "source_name": "영국 교육부(Department for Education, GOV.UK)",
-    "source_title": "Major National Curriculum overhaul to \"equip young people for their fast-changing future, not some bygone past\"",
-    "source_url": "https://www.gov.uk/government/news/major-national-curriculum-overhaul-to-equip-young-people-for-their-fast-changing-future-not-some-bygone-past-with-the-knowledge-skills-know-how-and-ap",
-    "published_at": "2026-11-29",
+    "source_id": "src_arxiv_datacenter_20261130",
+    "source_name": "arXiv (Jason Miklian)",
+    "source_title": "Data Center Constructions in the United States: When and How does Local Resistance Succeed?",
+    "source_url": "https://arxiv.org/abs/2611.35260",
+    "published_at": "2026-11-30",
     "license": {
-     "name": "Open Government Licence v3.0 (출처표시·변경·상업이용 허용, CC BY 4.0 호환)",
+     "name": "CC BY 4.0 (Attribution 4.0 International)",
      "type": "CC-BY-4.0",
-     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-     "scope": "GOV.UK 페이지 본문 텍스트(사진·로고 제외)",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "논문 초록·본문 텍스트(사진·이미지 제외)",
      "attribution_required": true,
      "commercial_use": "allowed",
      "modification": "allowed",
      "verified": true,
-     "verified_at": "2026-11-29",
-     "evidence": "GOV.UK 모든 페이지 하단 'Open Government Licence v3.0' 고지와 라이선스 원문(2026-11-29 직접 확인): 복제·배포·변경·상업적 이용 허용, 출처 표시 의무. OGL v3.0은 CC BY 4.0과 호환되는 개방 라이선스로 보아 이 지면의 CC-BY-4.0 트랙 A로 처리했다.",
-     "attribution_text": "Source: Department for Education, \"Major National Curriculum overhaul…\", GOV.UK (29 November 2026), Open Government Licence v3.0. AI 한국어 번역, 내용 변경 없음."
+     "verified_at": "2026-11-30",
+     "evidence": "arXiv 초록 페이지(arXiv:2611.35260) 라이선스 표기 'Creative Commons Attribution 4.0' 직접 확인(2026-11-30).",
+     "attribution_text": "Miklian, J., \"Data Center Constructions in the United States: When and How does Local Resistance Succeed?\", arXiv:2611.35260 (2026-11-30), CC BY 4.0. AI 한국어 요약·도표화."
     },
-    "usage": "OGL v3.0에 따라 본문을 한국어로 번역·요약하고 도표화했습니다. 원문은 17-1 「오늘의 원문」에 AI 번역과 함께 실었습니다."
+    "usage": "CC BY 4.0에 따라 초록·본문 수치를 한국어로 요약하고 도표화했습니다."
    },
    "edition": "global-2300",
    "labor_walk": true,
-   "labor_walk_topic": "훈련·재취업",
-   "updated_at": "2026-11-29T23:09:47+09:00",
-   "run_id": "br-20261129-2309"
+   "labor_walk_topic": "AI와 직무",
+   "updated_at": "2026-11-30T23:12:26+09:00",
+   "run_id": "br-20261130-2312"
   }
  ],
  "radar": null,
@@ -1383,9 +1269,9 @@
   },
   "global-2300": {
    "status": "ok",
-   "updated_at": "2026-11-29T23:09:47+09:00",
-   "last_ok": "2026-11-29",
-   "run_id": "br-20261129-2309"
+   "updated_at": "2026-11-30T23:12:26+09:00",
+   "last_ok": "2026-11-30",
+   "run_id": "br-20261130-2312"
   }
  },
  "sources": [
@@ -1453,109 +1339,92 @@
    "id": "src_msit_sw_week_20261129"
   },
   {
-   "source_name": "Periodismo2 (INE·OCEC UDP 분석 인용)",
-   "source_title": "Youth unemployment reaches 25.4% as small and medium-sized businesses lose nearly 120,000 formal jobs",
-   "source_url": "https://periodismo2.cl/en/article/8fffcbb9-a10d-4728-91c5-1427c3982777",
-   "published_at": "2026-11-28",
-   "license": {
-    "name": "언론사 기사(본문 재게시·번역 불가, 사실·수치만 인용)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-11-29",
-    "evidence": "기사 페이지에 재사용 허락 표시 없음 — 트랙 B로 내려 사실·수치만 새로 썼다. 원자료는 칠레 INE 고용 분기통계(11-27)와 OCEC UDP·칠레가톨릭대 분석.",
-    "attribution_text": "자료: 칠레 INE 고용 분기통계(2026-11-27), OCEC UDP·칠레가톨릭대 분석, Periodismo2 보도(2026-11-28)"
-   },
-   "usage": "수치만 재구성. 원문 문장 복제·번역 없음.",
-   "id": "src_periodismo2_cl_youth_20261128"
-  },
-  {
-   "source_name": "Digital Journal",
-   "source_title": "AI revolution comes at a human cost as technology sector sheds more than 226,000 jobs",
-   "source_url": "https://www.digitaljournal.com/article/ai-revolution-comes-at-a-human-cost-as-technology-sector-sheds-more-than-226000-jobs/",
-   "published_at": "2026-11-28",
-   "license": {
-    "name": "언론사 기사(본문 재게시·번역 불가, 사실·수치만 인용)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-11-29",
-    "evidence": "기사 페이지에 재사용 허락 표시 없음 — 트랙 B로 내려 사실·수치만 새로 썼다.",
-    "attribution_text": "자료: Digital Journal, 2026-11-28 (원자료: TradingPlatforms 집계)"
-   },
-   "usage": "수치만 재구성. 원문 문장 복제·번역 없음.",
-   "id": "src_digitaljournal_layoffs_20261128"
-  },
-  {
-   "source_name": "Evening Standard",
-   "source_title": "London 'highly exposed' to risk of AI on youth employment",
-   "source_url": "https://www.standard.co.uk/news/london/london-highly-exposed-risk-ai-youth-employment-b1306655.html",
-   "published_at": "2026-11-28",
-   "license": {
-    "name": "언론사 기사(본문 재게시·번역 불가, 사실·수치만 인용)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-11-29",
-    "evidence": "기사 페이지에 재사용 허락 표시 없음 — 트랙 B로 내려 사실·수치만 새로 썼다.",
-    "attribution_text": "자료: Evening Standard, 2026-11-28 (런던의회 경제·문화·기술위원회 논의)"
-   },
-   "usage": "수치만 재구성. 원문 문장 복제·번역 없음.",
-   "id": "src_standard_london_ai_20261128"
-  },
-  {
-   "source_name": "CNBC",
-   "source_title": "AI data center boom strains construction workers in Texas",
-   "source_url": "https://www.cnbc.com/2026/11/28/ai-data-center-construction-worker-shortage-texas.html",
-   "published_at": "2026-11-28",
-   "license": {
-    "name": "언론사 기사(본문 재게시·번역 불가, 사실·수치만 인용)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-11-29",
-    "evidence": "기사 페이지에 재사용 허락 표시 없음 — 트랙 B로 내려 사실·수치만 새로 썼다.",
-    "attribution_text": "자료: CNBC, 2026-11-28 (원자료: Associated Builders and Contractors 추정)"
-   },
-   "usage": "수치만 재구성. 원문 문장 복제·번역 없음.",
-   "id": "src_cnbc_datacenter_trades_20261128"
-  },
-  {
-   "source_name": "영국 교육부(Department for Education, GOV.UK)",
-   "source_title": "Major National Curriculum overhaul to \"equip young people for their fast-changing future, not some bygone past\"",
-   "source_url": "https://www.gov.uk/government/news/major-national-curriculum-overhaul-to-equip-young-people-for-their-fast-changing-future-not-some-bygone-past-with-the-knowledge-skills-know-how-and-ap",
+   "source_id": "src_voxeu_imf_ai_postings_20261129",
+   "source_name": "CEPR VoxEU·국제통화기금(IMF)",
+   "source_title": "How labour demand is changing as AI improves (IMF Working Paper 26/220 요약)",
+   "source_url": "https://cepr.org/voxeu/columns/how-labour-demand-changing-ai-improves",
    "published_at": "2026-11-29",
    "license": {
-    "name": "Open Government Licence v3.0 (출처표시·변경·상업이용 허용, CC BY 4.0 호환)",
+    "name": "CEPR VoxEU 칼럼·IMF 워킹페이퍼(재사용 허락 미확인 — 사실·수치만 인용)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-11-30",
+    "evidence": "VoxEU 칼럼 페이지에 재사용 허락 표시 없음(2026-11-30 직접 확인) — 트랙 B로 내려 사실·수치만 새로 썼다. 수치는 IMF Working Paper 26/220 표 B.3(전 경제)에서 직접 확인.",
+    "attribution_text": "자료: Ando, Kirti, Lin & Ilman, \"How labour demand is changing as AI improves\", VoxEU/CEPR(2026-11-29)·IMF Working Paper 26/220 표 B.3"
+   },
+   "usage": "수치만 재구성. 원문 문장 복제·번역 없음.",
+   "id": "src_voxeu_imf_ai_postings_20261129"
+  },
+  {
+   "source_id": "src_guardian_uk_freeze_20261129",
+   "source_name": "The Guardian",
+   "source_title": "As anxious workers battle insecurity, UK labour market risks entering the deep freeze",
+   "source_url": "https://www.theguardian.com/business/2026/nov/29/anxious-workers-financial-insecurity-uk-labour-market-risks-entering-deep-freeze",
+   "published_at": "2026-11-29",
+   "license": {
+    "name": "언론사 기사(본문 재게시·번역 불가, 사실·수치만 인용)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-11-30",
+    "evidence": "가디언 기사 페이지에 재사용 허락 표시 없음(2026-11-30 직접 확인) — 트랙 B로 사실·수치만 새로 썼다. 원자료는 영국 ONS·JRF·OECD.",
+    "attribution_text": "자료: The Guardian, \"As anxious workers battle insecurity, UK labour market risks entering the deep freeze\"(2026-11-29), 원자료 ONS·JRF·OECD"
+   },
+   "usage": "수치만 재구성. 원문 문장 복제·번역 없음.",
+   "id": "src_guardian_uk_freeze_20261129"
+  },
+  {
+   "source_id": "src_bi_whitecollar_20261130",
+   "source_name": "Business Insider",
+   "source_title": "CEOs and career coaches say these are the white-collar jobs that are still hiring in 2026",
+   "source_url": "https://www.businessinsider.com/career-experts-say-these-white-collar-jobs-still-hiring-ai-2026-11",
+   "published_at": "2026-11-30",
+   "license": {
+    "name": "언론사 기사(본문 재게시·번역 불가, 사실·수치만 인용)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-11-30",
+    "evidence": "비즈니스인사이더 기사 페이지에 재사용 허락 표시 없음(2026-11-30 직접 확인) — 트랙 B로 사실·수치만 새로 썼다. 원자료는 번링글래스연구소·인디드·링크트인.",
+    "attribution_text": "자료: Business Insider, \"CEOs and career coaches say these are the white-collar jobs that are still hiring in 2026\"(2026-11-30), 원자료 Burning Glass Institute·Indeed·LinkedIn"
+   },
+   "usage": "수치만 재구성. 원문 문장 복제·번역 없음.",
+   "id": "src_bi_whitecollar_20261130"
+  },
+  {
+   "source_id": "src_arxiv_datacenter_20261130",
+   "source_name": "arXiv (Jason Miklian)",
+   "source_title": "Data Center Constructions in the United States: When and How does Local Resistance Succeed?",
+   "source_url": "https://arxiv.org/abs/2611.35260",
+   "published_at": "2026-11-30",
+   "license": {
+    "name": "CC BY 4.0 (Attribution 4.0 International)",
     "type": "CC-BY-4.0",
-    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-    "scope": "GOV.UK 페이지 본문 텍스트(사진·로고 제외)",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "scope": "논문 초록·본문 텍스트(사진·이미지 제외)",
     "attribution_required": true,
     "commercial_use": "allowed",
     "modification": "allowed",
     "verified": true,
-    "verified_at": "2026-11-29",
-    "evidence": "GOV.UK 모든 페이지 하단 'Open Government Licence v3.0' 고지와 라이선스 원문(2026-11-29 직접 확인): 복제·배포·변경·상업적 이용 허용, 출처 표시 의무. OGL v3.0은 CC BY 4.0과 호환되는 개방 라이선스로 보아 이 지면의 CC-BY-4.0 트랙 A로 처리했다.",
-    "attribution_text": "Source: Department for Education, \"Major National Curriculum overhaul…\", GOV.UK (29 November 2026), Open Government Licence v3.0. AI 한국어 번역, 내용 변경 없음."
+    "verified_at": "2026-11-30",
+    "evidence": "arXiv 초록 페이지(arXiv:2611.35260) 라이선스 표기 'Creative Commons Attribution 4.0' 직접 확인(2026-11-30).",
+    "attribution_text": "Miklian, J., \"Data Center Constructions in the United States: When and How does Local Resistance Succeed?\", arXiv:2611.35260 (2026-11-30), CC BY 4.0. AI 한국어 요약·도표화."
    },
-   "usage": "OGL v3.0에 따라 본문을 한국어로 번역·요약하고 도표화했습니다. 원문은 17-1 「오늘의 원문」에 AI 번역과 함께 실었습니다.",
-   "id": "src_dfe_curriculum_20261129"
+   "usage": "CC BY 4.0에 따라 초록·본문 수치를 한국어로 요약하고 도표화했습니다.",
+   "id": "src_arxiv_datacenter_20261130"
   }
  ],
  "copyright_policy": {
