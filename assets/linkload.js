@@ -276,7 +276,7 @@
 
     function run() {
       var me = currentSector();
-      if (!me) return;
+      if (!me) return;   // 섬터 지면이 아니거나(대문·계정·관리) 장부가 아직 안 왔다 — 아래에서 한 번 더 본다
       state.at = Date.now();
       try {
         var store = read(KEY, blank());
@@ -297,7 +297,7 @@
             if (!list.length) { state.reason = 'nothing-fits'; return; }
             var i = 0;
             (function next() {
-              if (i >= list.length) return;
+              if (i >= list.length) { state.reason = state.reason || 'done'; return; }
               var job = list[i++], j = 0;
               (function step() {
                 var now = guard(nowState(), lim);
@@ -317,16 +317,22 @@
                 });
               })();
             })();
-            setTimeout(function () { state.reason = state.reason || 'done'; }, 0);
           }, function () { state.reason = 'no-data'; });
       });
+    }
+
+    /* 섬터 장부(tools.js)가 아직 안 붙였으면 잡시 뒤 다시 본다 — 미리 받기는 늦어도 되고, 놓치면 안 된다. */
+    function start(n) {
+      if (window.JC_TOOLS && window.JC_TOOLS.length) return run();
+      if ((n || 0) >= 4) return;
+      setTimeout(function () { start((n || 0) + 1); }, 400);
     }
 
     window.addEventListener('pagehide', function () {
       inflight.forEach(function (c) { try { c && c.abort(); } catch (e) {} });
     });
-    if (d.readyState === 'complete') setTimeout(run, 600);
-    else window.addEventListener('load', function () { setTimeout(run, 600); }, { once: true });
+    if (d.readyState === 'complete') setTimeout(start, 600);
+    else window.addEventListener('load', function () { setTimeout(start, 600); }, { once: true });
 
     API.state = function () { return { picked: state.picked.slice(), skipped: state.skipped.slice(), reason: state.reason, bytes: state.bytes }; };
     API.run = run;
