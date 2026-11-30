@@ -8,6 +8,29 @@
     android:background="@drawable/base_bg"
     android:clipToOutline="true">
 
+    <!-- 늘 도는 장면: 카드 밖(바탕)에 하나만 두어 카드를 넘겨도 처음부터 다시 시작하지 않고 이어진다. 색만 새 카드 색으로 바뀐다. -->
+    <ProgressBar
+        android:id="@+id/aura"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:indeterminate="true"
+        android:indeterminateDrawable="@drawable/aura"
+        android:indeterminateOnly="true"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:visibility="gone" />
+
+    <ProgressBar
+        android:id="@+id/orbit"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:indeterminate="true"
+        android:indeterminateDrawable="@drawable/orbit"
+        android:indeterminateOnly="true"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:visibility="gone" />
+
     <ViewFlipper
         android:id="@+id/flipper"
         android:layout_width="match_parent"
@@ -16,7 +39,30 @@
         android:inAnimation="@anim/card_in"
         android:outAnimation="@anim/card_out" />
 
-    <!-- 흔들기 효과: 평소엔 GONE, 흔들면 2.6초 동안 보였다가 다시 GONE(보일 때 한 번 재생). 지면마다 다른 장면. -->
+    <!-- 카드 넘김 효과: 넘길 때 1.3초 한 번 재생(브리핑 물살 · 이머징 별 흐름). -->
+    <ProgressBar
+        android:id="@+id/turn_br"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:indeterminate="true"
+        android:indeterminateDrawable="@drawable/turn_br"
+        android:indeterminateOnly="true"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:visibility="gone" />
+
+    <ProgressBar
+        android:id="@+id/turn_em"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:indeterminate="true"
+        android:indeterminateDrawable="@drawable/turn_em"
+        android:indeterminateOnly="true"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:visibility="gone" />
+
+    <!-- 흔들기 효과: 평소엔 GONE, 흔들면 3초 동안 보였다가(끝 0.6초는 장면 안에서 옅어짐) 다시 GONE(보일 때 한 번 재생). 지면마다 다른 장면. -->
     <ProgressBar
         android:id="@+id/burst_br"
         android:layout_width="match_parent"

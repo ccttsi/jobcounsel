@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 흔들기(브리핑): 물고기 떼가 사방으로 흩어지고, 공기방울이 한꺼번에 솟구치고, 물결 고리가 퍼진다 — 한 번만(약 2초).
+<!-- 흔들기(브리핑·어항): 물이 좌우로 철썩 출렁였다 잦아들고, 물고기 떼가 사방으로 흩어지고, 공기방울이 솟구친다 — 한 번만, 끝 0.6초는 전체가 옅어진다.
      흰색으로 그리고 카드 색으로 물들인다. 글자보다 «뒤»에 있도록 모양은 또렷하게 두되 많이 투명하게 했다.
      움직임은 이동·회전·확대·투명도만(렌더 스레드에서 돈다, 경로 따라가기 금지). 생성기: android/tools/scenes.py -->
 <animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt">
     <aapt:attr name="android:drawable">
-        <vector android:width="360dp" android:height="200dp" android:viewportWidth="360" android:viewportHeight="200">
-            <group android:name="rip" android:pivotX="180" android:pivotY="100" android:scaleX="0.2" android:scaleY="0.2">
-                <path android:name="ripp" android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeAlpha="0.65" android:pathData="M300,100 A120,60 0 1,1 60,100 A120,60 0 1,1 300,100" />
+        <vector android:name="root" android:width="360dp" android:height="200dp" android:viewportWidth="360" android:viewportHeight="200">
+            <group android:name="sl" android:translateY="30">
+                <path android:name="slp" android:fillColor="#FFFFFFFF" android:fillAlpha="0.18" android:pathData="M-80,70 C-20,40 40,100 100,70 S220,40 280,70 S400,100 460,70 L460,230 L-80,230 Z" />
             </group>
             <group android:name="d0" android:translateX="200" android:translateY="90">
                 <group android:rotation="-15" android:scaleX="0.8" android:scaleY="0.8">
@@ -101,8 +101,7 @@
             </group>
         </vector>
     </aapt:attr>
-    <target android:name="rip"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="scaleX" android:valueFrom="0.2" android:valueTo="1.8" android:valueType="floatType" android:duration="1400" android:interpolator="@android:interpolator/decelerate_cubic" /><objectAnimator android:propertyName="scaleY" android:valueFrom="0.2" android:valueTo="1.8" android:valueType="floatType" android:duration="1400" android:interpolator="@android:interpolator/decelerate_cubic" /></set></aapt:attr></target>
-    <target android:name="ripp"><aapt:attr name="android:animation"><objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0.65" android:valueTo="0" android:valueType="floatType" android:duration="1400" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="sl"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="translateX" android:valueFrom="0" android:valueTo="-44" android:valueType="floatType" android:duration="260" android:interpolator="@android:interpolator/accelerate_decelerate" /><objectAnimator android:propertyName="translateX" android:valueFrom="-44" android:valueTo="34" android:valueType="floatType" android:duration="360" android:startOffset="260" android:interpolator="@android:interpolator/accelerate_decelerate" /><objectAnimator android:propertyName="translateX" android:valueFrom="34" android:valueTo="-20" android:valueType="floatType" android:duration="380" android:startOffset="620" android:interpolator="@android:interpolator/accelerate_decelerate" /><objectAnimator android:propertyName="translateX" android:valueFrom="-20" android:valueTo="10" android:valueType="floatType" android:duration="420" android:startOffset="1000" android:interpolator="@android:interpolator/accelerate_decelerate" /><objectAnimator android:propertyName="translateX" android:valueFrom="10" android:valueTo="0" android:valueType="floatType" android:duration="460" android:startOffset="1420" android:interpolator="@android:interpolator/accelerate_decelerate" /><objectAnimator android:propertyName="translateY" android:valueFrom="30" android:valueTo="12" android:valueType="floatType" android:duration="700" android:interpolator="@android:interpolator/decelerate_quad" /><objectAnimator android:propertyName="translateY" android:valueFrom="12" android:valueTo="40" android:valueType="floatType" android:duration="1100" android:startOffset="700" android:interpolator="@android:interpolator/accelerate_decelerate" /></set></aapt:attr></target>
     <target android:name="d0"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="translateX" android:valueFrom="200" android:valueTo="420" android:valueType="floatType" android:duration="900" android:interpolator="@android:interpolator/decelerate_cubic" /><objectAnimator android:propertyName="translateY" android:valueFrom="90" android:valueTo="30" android:valueType="floatType" android:duration="900" android:interpolator="@android:interpolator/decelerate_cubic" /></set></aapt:attr></target>
     <target android:name="d0a"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1200" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
     <target android:name="d0b"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1200" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
@@ -155,4 +154,5 @@
     <target android:name="q12p"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1240" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
     <target android:name="q13"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="230" android:valueTo="-20" android:valueType="floatType" android:duration="1280" android:startOffset="210" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
     <target android:name="q13p"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="1490" android:interpolator="@android:interpolator/accelerate_quad" /></aapt:attr></target>
+    <target android:name="root"><aapt:attr name="android:animation"><objectAnimator android:propertyName="alpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="600" android:startOffset="1800" android:interpolator="@android:interpolator/accelerate_decelerate" /></aapt:attr></target>
 </animated-vector>

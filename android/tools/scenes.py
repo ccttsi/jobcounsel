@@ -21,7 +21,8 @@ def tgt(name, *anims):
     inner = anims[0] if len(anims) == 1 else "<set>" + "".join(anims) + "</set>"
     return f'    <target android:name="{name}"><aapt:attr name="android:animation">{inner}</aapt:attr></target>\n'
 
-def wrap(groups, targets, comment):
+def wrap(groups, targets, comment, vname=None):
+    vn = f' android:name="{vname}"' if vname else ""
     return f'''<?xml version="1.0" encoding="utf-8"?>
 <!-- {comment}
      흰색으로 그리고 카드 색으로 물들인다. 글자보다 «뒤»에 있도록 모양은 또렷하게 두되 많이 투명하게 했다.
@@ -29,7 +30,7 @@ def wrap(groups, targets, comment):
 <animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt">
     <aapt:attr name="android:drawable">
-        <vector android:width="360dp" android:height="200dp" android:viewportWidth="360" android:viewportHeight="200">
+        <vector{vn} android:width="360dp" android:height="200dp" android:viewportWidth="360" android:viewportHeight="200">
 {groups}        </vector>
     </aapt:attr>
 {targets}</animated-vector>
@@ -125,20 +126,27 @@ def orbit(pa, ra, sa):
     t += tgt("c1p", oa("fillAlpha", 1, 0, 9000, "restart", "accelerate_cubic"))
     return wrap(g, t, "이머징 = 궤도 관측: 행성 셋이 서로 다른 주기(8·14·22초)로 타원 궤도를 돌고(가운데 별은 숨 쉼, 한 행성엔 위성), 별이 반짝이고 유성이 지나간다.")
 
-# ── 흔들기: 브리핑 = 물고기 떼가 흩어지고 공기방울이 솟구치고 물결이 퍼진다(한 번, 약 2초) ──
+# 흔들기 장면 공통: 끝나기 0.6초 전부터 장면 전체가 부드럽게 옅어진다(뚝 끊기지 않게). 위젯은 2.6초 뒤에 치운다.
+FADE = lambda: tgt("root", once("alpha", 1, 0, 600, "accelerate_decelerate", 1800))
+
+# ── 흔들기: 브리핑 = 물이 좌우로 철썩 출렁였다 잦아들고, 물고기 떼가 흩어지고, 공기방울이 솟는다 ──
 def scatter(fa, ba):
     g = ""; t = ""
-    cx, cy = 180, 100
-    g += f'            <group android:name="rip" android:pivotX="{cx}" android:pivotY="{cy}" android:scaleX="0.2" android:scaleY="0.2">\n'
-    g += f'                <path android:name="ripp" android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeAlpha="{ba}" android:pathData="{ell(cx,cy,120,60)}" />\n            </group>\n'
-    t += tgt("rip", once("scaleX", 0.2, 1.8, 1400), once("scaleY", 0.2, 1.8, 1400))
-    t += tgt("ripp", once("strokeAlpha", ba, 0, 1400, "accelerate_quad"))
+    # 출렁이는 물 덩어리: 물결 윗면을 가진 넓은 면이 좌우로 흔들리며 점점 잦아든다
+    wave = "M-80,70 C-20,40 40,100 100,70 S220,40 280,70 S400,100 460,70 L460,230 L-80,230 Z"
+    g += f'''            <group android:name="sl" android:translateY="30">
+                <path android:name="slp" android:fillColor="#FFFFFFFF" android:fillAlpha="{ba*0.28:.2f}" android:pathData="{wave}" />
+            </group>
+'''
+    swing = [(0, -44, 260), (-44, 34, 360), (34, -20, 380), (-20, 10, 420), (10, 0, 460)]
+    seq = "".join(once("translateX", a, b, ms, "accelerate_decelerate", off) for (a, b, ms), off in
+                  zip(swing, [0, 260, 620, 1000, 1420]))
+    t += tgt("sl", "<set>" + seq + once("translateY", 30, 12, 700, "decelerate_quad") + once("translateY", 12, 40, 1100, "accelerate_decelerate", 700) + "</set>")
     darts = [(200, 90, 420, 30, 0.8), (170, 110, -60, 150, 0.7), (190, 80, 340, -40, 0.75), (160, 95, -50, 20, 0.85),
              (210, 115, 400, 210, 0.7), (175, 85, 60, -50, 0.65), (195, 105, 120, 240, 0.7), (185, 100, 420, 120, 0.8)]
     import math
     for k, (x0, y0, x1, y1, sc) in enumerate(darts):
-        ang = math.degrees(math.atan2(y1-y0, x1-x0))
-        a = A(fa)
+        ang = math.degrees(math.atan2(y1-y0, x1-x0)); a = A(fa)
         g += f'''            <group android:name="d{k}" android:translateX="{x0}" android:translateY="{y0}">
                 <group android:rotation="{ang:.0f}" android:scaleX="{sc}" android:scaleY="{sc}">
                     <path android:name="d{k}a" android:fillColor="#{a}FFFFFF" android:pathData="{BODY}" />
@@ -158,29 +166,78 @@ def scatter(fa, ba):
 '''
         t += tgt(f"q{k}", once("translateY", 230, -20, ms, "decelerate_quad", off))
         t += tgt(f"q{k}p", once("fillAlpha", 1, 0, ms + off, "accelerate_quad"))
-    return wrap(g, t, "흔들기(브리핑): 물고기 떼가 사방으로 흩어지고, 공기방울이 한꺼번에 솟구치고, 물결 고리가 퍼진다 — 한 번만(약 2초).")
+    t += FADE()
+    return wrap(g, t, "흔들기(브리핑·어항): 물이 좌우로 철썩 출렁였다 잦아들고, 물고기 떼가 사방으로 흩어지고, 공기방울이 솟구친다 — 한 번만, 끝 0.6초는 전체가 옅어진다.", "root")
 
-# ── 흔들기: 이머징 = 유성우 + 궤도 고리 파동 + 별 번쩍 ──
+# ── 흔들기: 이머징 = 워프 — 궤도 중심이 번쩍하고 빛줄기가 사방으로 쭉 뻗어 나간다 ──
 def shower(pa, sa):
     g = ""; t = ""
     cx, cy = 282, 78
-    for k, off in enumerate([0, 350]):
-        g += f'            <group android:name="w{k}" android:pivotX="{cx}" android:pivotY="{cy}">\n'
-        g += f'                <path android:name="w{k}p" android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeAlpha="0" android:pathData="{ell(cx,cy,60,23)}" />\n            </group>\n'
-        t += tgt(f"w{k}", once("scaleX", 0.6, 3.0, 1500, off=off), once("scaleY", 0.6, 3.0, 1500, off=off))
-        t += tgt(f"w{k}p", once("strokeAlpha", sa, 0, 1500, "accelerate_quad", off))
-    for k in range(7):
-        x0 = -40 + k * 45; y0 = -30 - (k % 3) * 10; off = k * 130
-        g += f'''            <group android:name="m{k}" android:translateX="{x0}" android:translateY="{y0}">
-                <path android:name="m{k}p" android:fillColor="#{A(pa)}FFFFFF" android:fillAlpha="0" android:pathData="M0,0 L-38,-13 L-38,-10 Z M-2.4,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0" />
+    import math
+    # 중심 섬광: 커지며 사라진다
+    g += f'''            <group android:name="fl" android:pivotX="{cx}" android:pivotY="{cy}" android:scaleX="0.3" android:scaleY="0.3">
+                <path android:name="flp" android:fillColor="#FFFFFFFF" android:fillAlpha="0" android:pathData="{circle(cx,cy,26)}" />
             </group>
 '''
-        t += tgt(f"m{k}", once("translateX", x0, x0 + 230, 800, "decelerate_quad", off), once("translateY", y0, y0 + 85, 800, "decelerate_quad", off))
-        t += tgt(f"m{k}p", once("fillAlpha", 1, 0, 800, "accelerate_cubic", off))
+    t += tgt("fl", once("scaleX", 0.3, 3.2, 900), once("scaleY", 0.3, 3.2, 900))
+    t += tgt("flp", "<set>" + once("fillAlpha", 0, pa*0.55, 120, "linear") + once("fillAlpha", pa*0.55, 0, 780, "decelerate_quad", 120) + "</set>")
+    # 빛줄기 18가닥: 중심에서 사방으로 길어지며 뻗어 나간다(바깥쪽으로 갈수록 가속)
+    for k in range(18):
+        ang = k * 20 + (7 if k % 2 else 0); off = (k % 6) * 60; ms = 800 + (k % 3) * 120
+        g += f'''            <group android:translateX="{cx}" android:translateY="{cy}" android:rotation="{ang}">
+                <group android:name="r{k}" android:translateX="8" android:scaleX="0.3">
+                    <path android:name="r{k}p" android:fillColor="#{A(pa)}FFFFFF" android:fillAlpha="0" android:pathData="M0,-0.8 L34,-0.4 L34,0.4 L0,0.8 Z" />
+                </group>
+            </group>
+'''
+        t += tgt(f"r{k}", once("translateX", 8, 230, ms, "accelerate_quad", off), once("scaleX", 0.3, 2.2, ms, "accelerate_quad", off))
+        t += tgt(f"r{k}p", "<set>" + once("fillAlpha", 0, 1, 120, "linear", off) + once("fillAlpha", 1, 0, ms - 120, "accelerate_quad", off + 120) + "</set>")
     for k, (x, y) in enumerate([(40,30),(120,20),(200,40),(330,160),(150,170),(30,130),(240,150),(345,30),(90,90),(300,120)]):
         g += f'            <path android:name="x{k}" android:fillColor="#{A(sa)}FFFFFF" android:fillAlpha="0" android:pathData="{circle(x,y,1.8)}" />\n'
-        t += tgt(f"x{k}", oa("fillAlpha", 0, 1, 280, "reverse", "decelerate_quad", (k % 5) * 120, "1"))
-    return wrap(g, t, "흔들기(이머징): 유성우 일곱 줄기, 궤도 중심에서 고리 두 겹이 퍼지고, 별이 번쩍인다 — 한 번만(약 2초).")
+        t += tgt(f"x{k}", oa("fillAlpha", 0, 1, 280, "reverse", "decelerate_quad", 300 + (k % 5) * 120, "1"))
+    t += FADE()
+    return wrap(g, t, "흔들기(이머징·우주): 워프 — 궤도 중심이 번쩍하고 빛줄기 열여덟 가닥이 사방으로 길어지며 뻗어 나가고, 별이 반짝인다 — 한 번만, 끝 0.6초는 전체가 옅어진다.", "root")
+
+# ── 카드 넘김: 브리핑 = 물살 — 공기방울과 물결 줄기가 오른쪽에서 왼쪽으로 한 번 쓸려 지나간다(약 1.3초, 끝은 옅어짐) ──
+def turn_water(pa):
+    g = ""; t = ""
+    for k in range(3):
+        y = 52 + k * 46; off = k * 90
+        g += f'''            <group android:name="w{k}" android:translateX="380" android:translateY="{y}">
+                <path android:name="w{k}p" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.6" android:strokeAlpha="0" android:pathData="M0,0 C30,-8 60,8 90,0 S150,-8 180,0" />
+            </group>
+'''
+        t += tgt(f"w{k}", once("translateX", 380, -220, 1000, "decelerate_quad", off))
+        t += tgt(f"w{k}p", "<set>" + once("strokeAlpha", 0, pa*0.7, 160, "linear", off) + once("strokeAlpha", pa*0.7, 0, 840, "accelerate_quad", off + 160) + "</set>")
+    for k in range(16):
+        y = 30 + (k * 37) % 150; r = 1.6 + (k % 3) * 0.9; off = (k % 8) * 55; ms = 820 + (k % 4) * 110
+        g += f'''            <group android:name="p{k}" android:translateX="{370 + (k%3)*12}" android:translateY="{y}">
+                <group android:name="p{k}y">
+                    <path android:name="p{k}c" android:fillColor="#{A(pa)}FFFFFF" android:fillAlpha="0" android:pathData="{circle(0,0,r)}" />
+                </group>
+            </group>
+'''
+        t += tgt(f"p{k}", once("translateX", 370 + (k%3)*12, -20, ms, "decelerate_quad", off))
+        t += tgt(f"p{k}y", once("translateY", 0, -10 - (k % 3) * 5, ms, "decelerate_quad", off))
+        t += tgt(f"p{k}c", "<set>" + once("fillAlpha", 0, 1, 140, "linear", off) + once("fillAlpha", 1, 0, ms - 140, "accelerate_quad", off + 140) + "</set>")
+    return wrap(g, t, "카드 넘김(브리핑·어항): 물살 — 공기방울과 물결 줄기가 오른쪽에서 왼쪽으로 한 번 쓸려 지나간다. 나타날 때·사라질 때 모두 옅어지며.")
+
+# ── 카드 넘김: 이머징 = 별이 흐른다 — 카메라가 옆으로 도는 듯 별들이 깊이별 다른 빠르기로 길게 흘러간다 ──
+def turn_space(pa):
+    g = ""; t = ""
+    for k in range(18):
+        y = 18 + (k * 53) % 170; depth = 1 + (k % 3); off = (k % 6) * 40; ms = 700 + (3 - depth) * 160
+        x0 = 340 - (k * 71) % 300; dist = 70 * depth
+        g += f'''            <group android:name="s{k}" android:translateX="{x0}" android:translateY="{y}">
+                <group android:name="s{k}l" android:scaleX="0.1">
+                    <path android:name="s{k}p" android:fillColor="#{A(pa)}FFFFFF" android:fillAlpha="0" android:pathData="M0,-{0.5*depth} L{10*depth},-0.3 L{10*depth},0.3 L0,{0.5*depth} Z" />
+                </group>
+            </group>
+'''
+        t += tgt(f"s{k}", once("translateX", x0, x0 - dist, ms, "accelerate_decelerate", off))
+        t += tgt(f"s{k}l", "<set>" + once("scaleX", 0.1, 1.6, ms // 2, "decelerate_quad", off) + once("scaleX", 1.6, 0.2, ms // 2, "accelerate_quad", off + ms // 2) + "</set>")
+        t += tgt(f"s{k}p", "<set>" + once("fillAlpha", 0, 1, 120, "linear", off) + once("fillAlpha", 1, 0, ms - 120, "accelerate_quad", off + 120) + "</set>")
+    return wrap(g, t, "카드 넘김(이머징·우주): 별이 흐른다 — 깊이별로 빠르기가 다른 별빛이 옆으로 길게 늘어났다 줄며 흘러간다. 나타날 때·사라질 때 모두 옅어지며.")
 
 def write_all():
     # 밤은 밝은 카드 색이라 조금 진하게, 낮은 짙은 카드 색이라 더 옅게. 둘 다 글자 뒤에서 비치는 정도.
@@ -192,6 +249,10 @@ def write_all():
     open("drawable-night/scatter.xml", "w").write(scatter(0.6, 0.65))
     open("drawable/shower.xml", "w").write(shower(0.55, 0.6))
     open("drawable-night/shower.xml", "w").write(shower(0.75, 0.8))
+    open("drawable/turn_br.xml", "w").write(turn_water(0.5))
+    open("drawable-night/turn_br.xml", "w").write(turn_water(0.7))
+    open("drawable/turn_em.xml", "w").write(turn_space(0.55))
+    open("drawable-night/turn_em.xml", "w").write(turn_space(0.8))
 
 if __name__ == "__main__":
     write_all()
