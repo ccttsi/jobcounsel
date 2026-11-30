@@ -125,8 +125,8 @@ object Render {
         on.setViewVisibility(id, View.VISIBLE)
         m.partiallyUpdateAppWidget(ids, on)
         val key = "${f.key}:$id"
-        tokens[key]?.let { main.removeCallbacksAndMessages(it) }
-        val token = Any(); tokens[key] = token
+        val token = Any()
+        synchronized(tokens) { tokens[key]?.let { main.removeCallbacksAndMessages(it) }; tokens[key] = token }
         main.postDelayed({
             val off = RemoteViews(c.packageName, R.layout.widget_root)
             off.setViewVisibility(id, View.GONE)

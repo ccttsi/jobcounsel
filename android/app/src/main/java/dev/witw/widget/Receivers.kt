@@ -19,6 +19,11 @@ class ActionReceiver : BroadcastReceiver() {
         const val REFRESH = "dev.witw.widget.REFRESH"
         const val SWAP = "dev.witw.widget.SWAP"
         const val HIDE = "dev.witw.widget.HIDE"
+        /** 넘김은 한 줄로 차례차례(연달아 눌러도 순서가 뒤섞이지 않게) */
+        private val turns = java.util.concurrent.Executors.newSingleThreadExecutor()
+        /** 지면마다 «이미 줄 선 넘김이 있나» · 마지막으로 누른 방향. 빠르게 연달아 누르면 사이 장은 건너뛰고 마지막 장으로 한 번에 간다. */
+        private val queued = Feed.entries.associateWith { java.util.concurrent.atomic.AtomicBoolean(false) }
+        private val lastDir = java.util.concurrent.ConcurrentHashMap<Feed, Int>()
     }
 
     override fun onReceive(c: Context, i: Intent) {
@@ -28,7 +33,15 @@ class ActionReceiver : BroadcastReceiver() {
                 val n = Store.edition(c, f)?.cards?.size ?: return
                 val d = if (i.action == NEXT) 1 else -1
                 Store.setIndex(c, f, ((Store.index(c, f) + d) % n + n) % n)   // 끝에서 처음으로 돈다
-                Render.move(c, f, d)
+                // 위젯 넘김·알림 다시 그리기는 메인 스레드 밖에서 — 연달아 눌러도 앱이 멈추지 않게
+                lastDir[f] = d
+                val q = queued.getValue(f)
+                if (q.compareAndSet(false, true)) {
+                    val p = goAsync()
+                    turns.execute {
+                        try { q.set(false); Render.move(c, f, lastDir[f] ?: d) } finally { p.finish() }
+                    }
+                }
             }
             SWAP -> { c.notifyFeed = f.other(); Notifier.show(c) }
             HIDE -> { Store.edition(c, f)?.let { c.notifyHidden = f.key + ":" + it.date } }
@@ -50,7 +63,10 @@ class BootReceiver : BroadcastReceiver() {
         // 위젯 그리기는 메인 스레드 밖에서(흔들기 서비스 시작이 밀리지 않게).
         // 덮어깔기 직후엔 런처가 새 앱을 다시 읽는 중일 수 있다 — 몇 초 뒤 한 번 더 깔아 «불러올 수 없음»을 남기지 않는다.
         val p = goAsync()
-        Thread { try { Render.all(c); Thread.sleep(4000); Render.all(c) } finally { p.finish() } }.start()
+        Thread {
+            try { Render.all(c) } finally { p.finish() }   // 방송은 첫 그리기까지만 붙잡는다
+            Thread.sleep(4000); Render.all(c)
+        }.start()
     }
 }
 
