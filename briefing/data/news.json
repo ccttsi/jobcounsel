@@ -1,15 +1,15 @@
 {
  "schema_version": "1.1.0",
- "updated_at": "2026-11-30T23:12:26+09:00",
- "date": "2026-11-30",
+ "updated_at": "2026-12-01T07:08:00+09:00",
+ "date": "2026-12-01",
  "data_status": "ok",
  "data_status_note": null,
  "runs": {
   "kr-0700": {
    "status": "ok",
-   "updated_at": "2026-11-30T07:12:00+09:00",
-   "last_ok": "2026-11-30",
-   "run_id": "br-20261130-0712"
+   "updated_at": "2026-12-01T07:08:00+09:00",
+   "last_ok": "2026-12-01",
+   "run_id": "br-20261201-0708"
   },
   "global-2300": {
    "status": "ok",
@@ -165,8 +165,32 @@
    "theme_id": "th-youth-employment-gap",
    "title": "청년 고용 사각지대",
    "summary": "취업자 총수는 늘어도 청년층만 빠지는 구조가 이어진다. 청년 고용률·구직단념·첫 일자리 정책을 한 묶음으로 보고, 상담에서는 \"몇 살이라서\"가 아니라 \"어느 업종·직무에서 빠졌는지\"를 먼저 확인한다.",
-   "updated_at": "2026-11-29T23:09:47+09:00",
+   "updated_at": "2026-12-01T07:08:00+09:00",
    "items": [
+    {
+     "issue_id": "iss-neet-youth-reservation-wage-2026",
+     "title": "한국고용정보원 『고용이슈』 2026년 가을호 — '쉬었음' 청년 59.9만·유보임금 254.9만원",
+     "source": {
+      "source_name": "한국고용정보원(고용노동부 보도자료)",
+      "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20327"
+     },
+     "license": {
+      "name": "공공누리 미부착(담당자 협의 필요)",
+      "type": "KOGL-NONE",
+      "url": "https://www.kogl.or.kr/info/license.do",
+      "scope": "텍스트 — 원문 재게시·번역 불가, 사실·수치 인용만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-01",
+      "evidence": "고용노동부 보도자료 페이지(news_seq=20327)에 공공누리 표시가 없고, 고용노동부 저작권정책(2026-12-01 직접 확인)이 '공공누리가 부착되지 않은 자료는 담당자와 사전 협의 후 이용'이라고 밝혀 트랙 B로 두고 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
+      "attribution_text": "출처: 한국고용정보원 「고용이슈」 2026년 가을호(2026.11.30, 고용노동부 보도자료). 본문은 옮기지 않고 사실·수치만 정리했습니다."
+     },
+     "first_seen": "2026-12-01",
+     "last_updated": "2026-12-01",
+     "track": "B"
+    },
     {
      "issue_id": "iss-cl-youth-unemployment-2026",
      "title": "칠레 청년 실업 25.4% — 1년 새 5.0%p 상승, 장기실업 19만4,000명(OCEC UDP 분석)",
@@ -278,30 +302,6 @@
      },
      "first_seen": "2026-11-24",
      "last_updated": "2026-11-24",
-     "track": "B"
-    },
-    {
-     "issue_id": "iss-youth-first-job-2027",
-     "title": "2027 청년일자리 예산 3.3조 — K-유스개런티 신설(구직촉진수당 월 65만원·16만명)",
-     "source": {
-      "source_name": "고용노동부(정책브리핑)",
-      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790054"
-     },
-     "license": {
-      "name": "공공누리 미부착(사전 협의 필요)",
-      "type": "KOGL-NONE",
-      "url": null,
-      "scope": "보도자료 본문·첨부파일",
-      "attribution_required": true,
-      "commercial_use": "unknown",
-      "modification": "not_allowed",
-      "verified": true,
-      "verified_at": "2026-11-21",
-      "evidence": "정책브리핑 전재본 하단 고지 직접 확인(2026-11-21): '이 자료는 고용노동부의 보도자료를 전재하여 제공함을 알려드립니다. 공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다.' — 공공누리 배지·이용허락 문구 없음. 본문을 옮기지 않고 사실·수치만 사용.",
-      "attribution_text": "출처: 고용노동부 「딱딱한 정책은 이제 그만, 친근하게 만나는 청년고용정책」 보도자료(2026.11.20, 정책브리핑 게재). 공공누리 미부착 자료로 본문을 옮기지 않고 사실·수치만 새로 썼습니다."
-     },
-     "first_seen": "2026-11-21",
-     "last_updated": "2026-11-21",
      "track": "B"
     },
     {
@@ -1504,27 +1504,20 @@
   }
  ],
  "excluded": {
-  "count": 9,
+  "count": 6,
   "reasons": [
    {
-    "reason": "공공누리 미부착 공공자료(고용노동부 보도자료 3건·과학기술정보통신부 보도자료 1건) — 원문 재게시 불가, 이번 호는 카드 3장으로만 수록",
+    "reason": "공공누리 미부착 공공자료(고용노동부 보도자료 4건 — 청년도약 멤버십·사업체노동력조사·고용이슈 가을호·노동절 유공자) — 원문 재게시 불가, 이번 호는 카드 3장으로만 수록",
     "count": 4
    },
    {
-    "reason": "공공누리 미부착 공공자료(과기정통부 보도자료 2건) — 원문 재게시 불가, 카드로만 수록",
+    "reason": "공공누리 미부착·제2유형 공공자료(개인정보보호위원회 1건·국가데이터처 「2026년 10월 산업활동동향」 1건) — 원문 재게시 불가, 개인정보위 자료만 카드로 수록",
     "count": 2
-   },
-   {
-    "reason": "공공누리 미부착 공공자료(고용노동부 보도자료 2건) — 원문 재게시 불가, 이번 호 카드에서도 제외",
-    "count": 2
-   },
-   {
-    "reason": "보건복지부 국가시험 현장점검 — 이미 다룬 국가자격시험 부정행위 이슈와 겹쳐 제외",
-    "count": 1
    }
   ]
  },
  "archive_dates": [
+  "2026-12-01",
   "2026-11-30",
   "2026-11-29",
   "2026-11-28",

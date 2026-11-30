@@ -1,87 +1,99 @@
 {
  "schema_version": "1.4.0",
- "updated_at": "2026-11-30T23:12:26+09:00",
+ "updated_at": "2026-12-01T07:08:00+09:00",
  "edition": {
-  "date": "2026-11-30",
-  "weekday": "월",
-  "title": "야간노동 첫 가이드라인, 체불 사업주 4,631명 제재",
-  "subtitle": "노사정 야간노동 권고 · 대지급금 신용제재 · AI 취업 부트캠프를 한 장으로",
+  "date": "2026-12-01",
+  "weekday": "화",
+  "title": "'쉬었음' 청년 59.9만 — 눈높이보다 기회가 먼저",
+  "subtitle": "청년 유보임금은 시장임금보다 11.6만원 낮았다 · 사업체 종사자 +23.8만명 · 제조업 새 일자리 7.8%를 한 장으로",
   "reading_minutes": 3,
   "data_status": "ok",
   "data_status_note": null
  },
  "headline_metrics": [
   {
-   "id": "hm_daijigeup_people",
-   "label": "대지급금 추가 신용제재",
-   "value": 2574,
-   "unit": "명",
-   "value_text": "+2,574명",
-   "base_value": 4631,
-   "base_unit": "명(누적)",
+   "id": "hm_establishment_workers",
+   "label": "사업체 종사자",
+   "value": 23.8,
+   "unit": "만명",
+   "value_text": "+23.8만명",
+   "base_value": 2078.4,
+   "base_unit": "만명",
    "direction": "up",
-   "period": "2026년 11월",
-   "delta_from": "5월 제재(2,057명)",
-   "source_id": "src_moel_daijigeup_20261129",
+   "period": "2026년 10월",
+   "delta_from": "전년동월",
+   "source_id": "src_moel_establishment_202610",
    "track": "B",
    "edition": "kr-0700",
-   "updated_at": "2026-11-30T07:12:00+09:00",
-   "run_id": "br-20261130-0712",
-   "spark": null
+   "updated_at": "2026-12-01T07:08:00+09:00",
+   "run_id": "br-20261201-0708",
+   "spark": {
+    "labels": [
+     "2025년 10월",
+     "2026년 10월"
+    ],
+    "values": [
+     20546,
+     20784
+    ],
+    "unit": "천명"
+   }
   },
   {
-   "id": "hm_daijigeup_unpaid",
-   "label": "미납 대지급금",
-   "value": 2833,
-   "unit": "억원",
-   "value_text": "2,833억원",
+   "id": "hm_establishment_hires",
+   "label": "입직자",
+   "value": 26.5,
+   "unit": "%",
+   "value_text": "+26.5%",
+   "base_value": 103.1,
+   "base_unit": "만명",
+   "direction": "up",
+   "period": "2026년 10월",
+   "delta_from": "전년동월",
+   "source_id": "src_moel_establishment_202610",
+   "track": "B",
+   "edition": "kr-0700",
+   "updated_at": "2026-12-01T07:08:00+09:00",
+   "run_id": "br-20261201-0708",
+   "spark": {
+    "labels": [
+     "2025년 10월",
+     "2026년 10월"
+    ],
+    "values": [
+     815,
+     1031
+    ],
+    "unit": "천명"
+   }
+  },
+  {
+   "id": "hm_neet_youth",
+   "label": "'쉬었음' 청년(19~34세)",
+   "value": 59.9,
+   "unit": "만명",
+   "value_text": "59.9만명",
    "base_value": null,
    "base_unit": null,
    "direction": "up",
-   "period": "2026년 11월",
-   "delta_from": "",
-   "source_id": "src_moel_daijigeup_20261129",
+   "period": "2025년",
+   "delta_from": "2016년 34.5만명",
+   "source_id": "src_keis_issue_2026autumn",
    "track": "B",
    "edition": "kr-0700",
-   "updated_at": "2026-11-30T07:12:00+09:00",
-   "run_id": "br-20261130-0712",
-   "spark": null
-  },
-  {
-   "id": "hm_sw_attendees",
-   "label": "소프트웨어 주간 참석 예상",
-   "value": 25000,
-   "unit": "명",
-   "value_text": "2만5,000명",
-   "base_value": 23000,
-   "base_unit": "명(2025년)",
-   "direction": "up",
-   "period": "2026년 11월 30일~12월 4일",
-   "delta_from": "2025년(12개 행사)",
-   "source_id": "src_msit_sw_week_20261129",
-   "track": "B",
-   "edition": "kr-0700",
-   "updated_at": "2026-11-30T07:12:00+09:00",
-   "run_id": "br-20261130-0712",
-   "spark": null
-  },
-  {
-   "id": "hm_deep_night",
-   "label": "초심야 보호 구간",
-   "value": 4,
-   "unit": "시간",
-   "value_text": "0~4시",
-   "base_value": null,
-   "base_unit": null,
-   "direction": "flat",
-   "period": "2026년 11월",
-   "delta_from": "",
-   "source_id": "src_moel_night_work_20261129",
-   "track": "B",
-   "edition": "kr-0700",
-   "updated_at": "2026-11-30T07:12:00+09:00",
-   "run_id": "br-20261130-0712",
-   "spark": null
+   "updated_at": "2026-12-01T07:08:00+09:00",
+   "run_id": "br-20261201-0708",
+   "spark": {
+    "labels": [
+     "2016년",
+     "2025년"
+    ],
+    "values": [
+     34.5,
+     59.9
+    ],
+    "unit": "만명"
+   }
   }
  ],
  "main_themes": [
@@ -231,8 +243,32 @@
    "theme_id": "th-youth-employment-gap",
    "title": "청년 고용 사각지대",
    "summary": "취업자 총수는 늘어도 청년층만 빠지는 구조가 이어진다. 청년 고용률·구직단념·첫 일자리 정책을 한 묶음으로 보고, 상담에서는 \"몇 살이라서\"가 아니라 \"어느 업종·직무에서 빠졌는지\"를 먼저 확인한다.",
-   "updated_at": "2026-11-29T23:09:47+09:00",
+   "updated_at": "2026-12-01T07:08:00+09:00",
    "items": [
+    {
+     "issue_id": "iss-neet-youth-reservation-wage-2026",
+     "title": "한국고용정보원 『고용이슈』 2026년 가을호 — '쉬었음' 청년 59.9만·유보임금 254.9만원",
+     "source": {
+      "source_name": "한국고용정보원(고용노동부 보도자료)",
+      "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20327"
+     },
+     "license": {
+      "name": "공공누리 미부착(담당자 협의 필요)",
+      "type": "KOGL-NONE",
+      "url": "https://www.kogl.or.kr/info/license.do",
+      "scope": "텍스트 — 원문 재게시·번역 불가, 사실·수치 인용만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-01",
+      "evidence": "고용노동부 보도자료 페이지(news_seq=20327)에 공공누리 표시가 없고, 고용노동부 저작권정책(2026-12-01 직접 확인)이 '공공누리가 부착되지 않은 자료는 담당자와 사전 협의 후 이용'이라고 밝혀 트랙 B로 두고 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
+      "attribution_text": "출처: 한국고용정보원 「고용이슈」 2026년 가을호(2026.11.30, 고용노동부 보도자료). 본문은 옮기지 않고 사실·수치만 정리했습니다."
+     },
+     "first_seen": "2026-12-01",
+     "last_updated": "2026-12-01",
+     "track": "B"
+    },
     {
      "issue_id": "iss-cl-youth-unemployment-2026",
      "title": "칠레 청년 실업 25.4% — 1년 새 5.0%p 상승, 장기실업 19만4,000명(OCEC UDP 분석)",
@@ -344,30 +380,6 @@
      },
      "first_seen": "2026-11-24",
      "last_updated": "2026-11-24",
-     "track": "B"
-    },
-    {
-     "issue_id": "iss-youth-first-job-2027",
-     "title": "2027 청년일자리 예산 3.3조 — K-유스개런티 신설(구직촉진수당 월 65만원·16만명)",
-     "source": {
-      "source_name": "고용노동부(정책브리핑)",
-      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790054"
-     },
-     "license": {
-      "name": "공공누리 미부착(사전 협의 필요)",
-      "type": "KOGL-NONE",
-      "url": null,
-      "scope": "보도자료 본문·첨부파일",
-      "attribution_required": true,
-      "commercial_use": "unknown",
-      "modification": "not_allowed",
-      "verified": true,
-      "verified_at": "2026-11-21",
-      "evidence": "정책브리핑 전재본 하단 고지 직접 확인(2026-11-21): '이 자료는 고용노동부의 보도자료를 전재하여 제공함을 알려드립니다. 공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다.' — 공공누리 배지·이용허락 문구 없음. 본문을 옮기지 않고 사실·수치만 사용.",
-      "attribution_text": "출처: 고용노동부 「딱딱한 정책은 이제 그만, 친근하게 만나는 청년고용정책」 보도자료(2026.11.20, 정책브리핑 게재). 공공누리 미부착 자료로 본문을 옮기지 않고 사실·수치만 새로 썼습니다."
-     },
-     "first_seen": "2026-11-21",
-     "last_updated": "2026-11-21",
      "track": "B"
     },
     {
@@ -545,82 +557,81 @@
    "id": "c01",
    "order": 1,
    "track": "B",
-   "theme_key": "th-labor-policy",
-   "theme_label": "고용정책과 감독",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
    "region": "kr",
-   "issue_id": "iss-night-work-guide-2026",
-   "category": "국내 고용행정",
-   "title": "야간노동 첫 가이드라인 — 초심야 0~4시는 더 두텁게",
-   "kicker": "노사정 첫 권고 · 2027년 야간노동 단축 지원 신설",
+   "issue_id": "iss-neet-youth-reservation-wage-2026",
+   "category": "국내 고용지표",
+   "title": "'쉬었음' 청년 59.9만 — 10명 중 8명은 일한 적 있다",
+   "kicker": "2016년 34.5만→2025년 59.9만 / 취업한 청년 4명 중 3명은 유보임금보다 적게 받아",
    "three_step": {
-    "what": "고용노동부가 노사정 논의를 거쳐 「야간노동 자율적 관리체계 구축 권고」를 포함한 '야간노동자 건강보호 방안'을 11월 29일 발표했다. 사업장이 노사와 함께 야간노동을 기록·관리하고 건강 위험을 살피도록 한 첫 가이드라인이며, 근로시간 상한을 법으로 정한 것은 아니다.",
-    "evidence": "권고는 주기적으로 야간작업을 하는 노동자(산업안전보건법상 특수건강진단 대상 — 6개월간 0~5시를 포함한 8시간 작업을 월평균 4회 이상, 또는 22~6시 작업이 월평균 60시간 이상)에게 근무시간·연속근무 횟수 관리, 야간 중 휴게, 근무 전후 건강 확인을 요구한다. 0~4시 초심야에 주기적으로 반복 근무하는 노동자에게는 노사 협의를 바탕으로 추가 휴게나 보상휴가로 회복을 보장하도록 권고했다. 정부는 2027년부터 '워라밸+4.5 프로젝트'에 야간노동 단축 지원을 새로 넣고, 생명·안전·교대제 개편·장시간 노동 유형은 300인 이상 사업장도 지원 대상에 포함한다.",
-    "implication": "야간·교대 근무 경력자와 상담할 때는 근무표에서 연속 야간 일수와 초심야(0~4시) 근무 시간을 먼저 확인하고, 2027년 지원사업과 건강진단 사후관리를 근로조건 협의 항목으로 함께 정리하게 한다."
+    "what": "한국고용정보원이 11월 30일 『고용이슈』 2026년 가을호를 발간했다. 기획주제는 '청년 노동시장의 변화와 과제'로, 경제활동인구조사·청년패널조사와 청년·부모·고용서비스 실무자·전문가 35명 심층면접(FGI)을 함께 분석했다.",
+    "evidence": "만 19~34세 '쉬었음' 청년은 2016년 34.5만 명에서 2025년 59.9만 명으로 늘었고, 2025년 기준 그중 80.3%가 이미 취업 경험이 있었다. 미취업 청년 556명의 월평균 유보임금은 254.9만 원으로 잠재적 시장임금(266.5만 원)보다 11.6만 원 낮았고, 유보임금이 시장임금을 넘은 비율은 39.0%였다. 다음 조사에서 임금근로자로 취업한 233명 가운데 약 4분의 3은 유보임금보다 낮은 임금을 받았다(2020년 가격 기준 실질 월임금).",
+    "implication": "상담에서 '눈높이'를 먼저 낮추라고 하기 전에, 이전 일자리의 규모와 퇴직 사유, 희망직종의 실제 채용 임금을 함께 확인하는 순서로 바꿔라."
    },
    "key_numbers": [
     {
-     "label": "초심야 보호 구간",
-     "value": "0~4시",
-     "delta": "",
-     "period": "2026-11-29"
+     "label": "'쉬었음' 청년(19~34세)",
+     "value": "59.9만명",
+     "delta": "2016년 34.5만명",
+     "period": "2025년"
     },
     {
-     "label": "특수건강진단 유형1",
-     "value": "월평균 4회 이상",
+     "label": "취업 경험 비율",
+     "value": "80.3%",
      "delta": "",
-     "period": "2026-11-29"
+     "period": "2025년"
     },
     {
-     "label": "특수건강진단 유형2",
-     "value": "월평균 60시간 이상",
-     "delta": "",
-     "period": "2026-11-29"
+     "label": "유보임금",
+     "value": "254.9만원",
+     "delta": "시장임금 266.5만원(-11.6만원)",
+     "period": "미취업 청년 556명"
     },
     {
-     "label": "야간노동 단축 지원 신설",
-     "value": "2027년",
+     "label": "유보임금이 시장임금보다 높은 비율",
+     "value": "39.0%",
      "delta": "",
-     "period": "2027년 시행"
+     "period": "같은 조사"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "시간",
+    "unit": "만명",
     "labels": [
-     "초심야(0~4시)",
-     "야간(22~6시)"
+     "2016년",
+     "2025년"
     ],
     "series": [
      {
-      "name": "권고가 따로 다루는 시간대",
+      "name": "'쉬었음' 청년(19~34세)",
       "values": [
-       4,
-       8
+       34.5,
+       59.9
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "초심야는 일반 야간보다 두터운 보호 대상으로 따로 다룬다. 시간대 길이 기준(고용노동부, 2026-11-29).",
-    "source_id": "src_moel_night_work_20261129"
+    "note": "경제활동인구조사 기준. 한국고용정보원 『고용이슈』 2026년 가을호(2026.11.30).",
+    "source_id": "src_keis_issue_2026autumn"
    },
-   "counselor_question": "지금 근무표에서 야간 근무가 며칠 연속으로 이어지고, 그중 0~4시 근무는 몇 시간인가요?",
+   "counselor_question": "쉬기 전 마지막 일자리에서 무엇이 가장 힘들었고, 다시 일한다면 무엇은 바꾸고 싶으세요?",
    "tags": [
-    "야간노동",
-    "근로시간",
-    "건강보호",
-    "노사정"
+    "청년",
+    "쉬었음",
+    "유보임금",
+    "고용이슈"
    ],
    "ncs": [
     "직업상담서비스",
     "취업지원"
    ],
    "source": {
-    "source_id": "src_moel_night_work_20261129",
-    "source_name": "고용노동부",
-    "source_title": "야간노동자 건강보호 방안 — 야간노동 자율적 관리체계 구축 권고 포함",
-    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791284",
-    "published_at": "2026-11-29",
+    "source_name": "한국고용정보원(고용노동부 보도자료)",
+    "source_title": "「고용이슈」 2026년 가을호 — 청년 노동시장의 변화와 과제",
+    "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20327",
+    "published_at": "2026-11-30",
     "license": {
      "name": "공공누리 미부착(담당자 협의 필요)",
      "type": "KOGL-NONE",
@@ -630,100 +641,91 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-11-30",
-     "evidence": "정책브리핑 전재본(newsId=156791284) 하단 고지 직접 확인(2026-11-30): '이 자료는 고용노동부의 보도자료를 전재하여 제공함을 알려드립니다.' '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다.' → 공공누리 표시가 없어 트랙 B로 두고 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
-     "attribution_text": "출처: 고용노동부 「야간노동자 건강보호 방안」(2026.11.29, 정책브리핑 전재). 본문은 옮기지 않고 사실·수치만 새로 정리했습니다."
+     "verified_at": "2026-12-01",
+     "evidence": "고용노동부 보도자료 페이지(news_seq=20327)에 공공누리 표시가 없고, 고용노동부 저작권정책(2026-12-01 직접 확인)이 '공공누리가 부착되지 않은 자료는 담당자와 사전 협의 후 이용'이라고 밝혀 트랙 B로 두고 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
+     "attribution_text": "출처: 한국고용정보원 「고용이슈」 2026년 가을호(2026.11.30, 고용노동부 보도자료). 본문은 옮기지 않고 사실·수치만 정리했습니다."
     },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제 없음(직접 인용 15단어 이내)."
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
+    "source_id": "src_keis_issue_2026autumn"
    },
    "edition": "kr-0700",
-   "updated_at": "2026-11-30T07:12:00+09:00",
-   "run_id": "br-20261130-0712",
+   "updated_at": "2026-12-01T07:08:00+09:00",
+   "run_id": "br-20261201-0708",
    "labor_walk": true,
-   "labor_walk_topic": "고용정책·감독"
+   "labor_walk_topic": "청년·중장년 고용"
   },
   {
    "id": "c02",
    "order": 2,
    "track": "B",
-   "theme_key": "th-wage-income",
-   "theme_label": "임금과 소득",
+   "theme_key": "th-macro-economy",
+   "theme_label": "거시경제와 고용",
    "region": "kr",
-   "issue_id": "iss-daijigeup-credit-2026",
-   "category": "국내 고용행정",
-   "title": "대지급금 안 갚은 사업주 2,574명 추가 신용제재",
-   "kicker": "누적 4,631명 · 미납 2,833억원",
+   "issue_id": "iss-establishment-labor-survey-202610",
+   "category": "국내 고용지표",
+   "title": "사업체 종사자 2,078만명 — 1년 새 23.8만명 늘었다",
+   "kicker": "전년동월비 +1.2% / 입직 103.1만명(+26.5%)·이직 100.4만명(+23.1%)",
    "three_step": {
-    "what": "고용노동부와 근로복지공단이 11월 30일, 체불임금을 대신 지급한 뒤 오래 갚지 않은 사업주 2,574명에게 추가 신용제재를 시작했다. 지난 5월 첫 제재(2,057명)에 이은 두 번째 조치다.",
-    "evidence": "이들이 갚지 않은 대지급금은 2,833억원이다. 제재는 2,000만원 이상을 1년 넘게 미납한 사업주에게 대출·금리 등 금융거래 불이익을 주고, 명단이 신용정보원에 넘어가면 전액 납부 전까지 7년간 유지된다. 제재 뒤 월평균 회수액은 8.7억원에서 28억원으로 약 3배 늘었고, 올해 10월 말까지 회수액은 1,766억원(2025년 연간 1,793억원)이다.",
-    "implication": "임금체불 상담에서는 대지급금(국가가 먼저 지급하는 체불임금)과 사업주 제재 절차를 한 묶음으로 설명하고, 신청 기한과 필요한 서류를 확인해 바로 준비하게 한다."
+    "what": "고용노동부가 11월 30일 「2026년 10월 사업체노동력조사 결과」를 발표했다. 10월 마지막 영업일 기준 종사자 1인 이상 사업체의 종사자 수와, 10월 한 달 사이의 입직·이직 규모를 집계한 잠정치다.",
+    "evidence": "종사자는 2,078만 4천 명(20,784천 명)으로 전년동월(2,054만 6천 명)보다 23만 8천 명(+1.2%) 늘었다. 10월 중 입직자는 103만 1천 명으로 전년동월보다 21만 6천 명(+26.5%) 늘었고, 이직자는 100만 4천 명으로 18만 8천 명(+23.1%) 늘었다. 입직이 이직보다 2만 7천 명 많았다.",
+    "implication": "구직자에게 '지금은 아무 데도 뽑지 않는다'는 인식만 주지 말고, 10월 한 달 입직 103만 1천 명·이직 100만 4천 명이라는 실제 이동 규모를 근거로 지원처를 넓히는 상담으로 이끌어라."
    },
    "key_numbers": [
     {
-     "label": "추가 신용제재 대상",
-     "value": "2,574명",
-     "delta": "",
-     "period": "2026-11-30"
+     "label": "사업체 종사자",
+     "value": "2,078.4만명",
+     "delta": "+23.8만명(+1.2%)",
+     "period": "2026년 10월 말"
     },
     {
-     "label": "누적 제재 대상",
-     "value": "4,631명",
-     "delta": "+2,574명",
-     "period": "2026-11-30"
+     "label": "입직자",
+     "value": "103.1만명",
+     "delta": "+21.6만명(+26.5%)",
+     "period": "2026년 10월"
     },
     {
-     "label": "미납 대지급금",
-     "value": "2,833억원",
-     "delta": "",
-     "period": "2026-11-30"
-    },
-    {
-     "label": "올해 회수액",
-     "value": "1,766억원",
-     "delta": "-27억원",
-     "period": "2026년 1~10월 누계"
+     "label": "이직자",
+     "value": "100.4만명",
+     "delta": "+18.8만명(+23.1%)",
+     "period": "2026년 10월"
     }
    ],
    "chart_data": {
-    "type": "bar",
-    "unit": "억원",
+    "type": "diverging_bar",
+    "unit": "천명",
     "labels": [
-     "2024년",
-     "2025년",
-     "2026년 1~10월"
+     "입직자",
+     "이직자"
     ],
     "series": [
      {
-      "name": "대지급금 회수액",
+      "name": "전년동월비 증감",
       "values": [
-       1582,
-       1793,
-       1766
+       216,
+       188
       ],
       "emphasis": true
      }
     ],
-    "reference_value": null,
-    "note": "연간 회수액. 2026년은 10월 말 누계(고용노동부·근로복지공단, 2026-11-29).",
-    "source_id": "src_moel_daijigeup_20261129"
+    "reference_value": 0,
+    "note": "전년동월(2025년 10월) 대비. 고용노동부 「2026년 10월 사업체노동력조사 결과」(2026.11.30).",
+    "source_id": "src_moel_establishment_202610"
    },
-   "counselor_question": "체불 임금을 받지 못한 기간과 금액을 먼저 정리해 볼까요? 대지급금 신청 요건에 해당하는지 함께 확인해 보겠습니다.",
+   "counselor_question": "지원하려는 직무가 실제로 사람을 뽑고 있는지, 어떤 자료로 확인해 보셨나요?",
    "tags": [
-    "임금체불",
-    "대지급금",
-    "신용제재",
-    "근로복지"
+    "사업체노동력조사",
+    "종사자",
+    "입이직"
    ],
    "ncs": [
     "직업상담서비스",
     "취업지원"
    ],
    "source": {
-    "source_id": "src_moel_daijigeup_20261129",
-    "source_name": "고용노동부·근로복지공단",
-    "source_title": "대지급금 장기 미변제 사업주 추가 신용제재 실시(총 4,631명)",
-    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791283",
-    "published_at": "2026-11-29",
+    "source_name": "고용노동부",
+    "source_title": "2026년 10월 사업체노동력조사 결과",
+    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791460",
+    "published_at": "2026-11-30",
     "license": {
      "name": "공공누리 미부착(담당자 협의 필요)",
      "type": "KOGL-NONE",
@@ -733,17 +735,18 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-11-30",
-     "evidence": "정책브리핑 전재본(newsId=156791283) 하단 고지 직접 확인(2026-11-30): '이 자료는 고용노동부의 보도자료를 전재하여 제공함을 알려드립니다.' '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다.' → 공공누리 표시가 없어 트랙 B로 두고 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
-     "attribution_text": "출처: 고용노동부·근로복지공단 「대지급금 장기 미변제 사업주 추가 신용제재 실시」(2026.11.29, 정책브리핑 전재). 본문은 옮기지 않고 사실·수치만 새로 정리했습니다."
+     "verified_at": "2026-12-01",
+     "evidence": "정책브리핑 전재본(newsId=156791460) 하단 고지 직접 확인(2026-12-01): '이 자료는 고용노동부의 보도자료를 전재하여 제공함을 알려드립니다.' '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다.' → 공공누리 표시가 없어 트랙 B로 두고 본문을 옮기지 않았습니다.",
+     "attribution_text": "출처: 고용노동부 「2026년 10월 사업체노동력조사 결과」(2026.11.30, 정책브리핑 전재). 본문은 옮기지 않고 사실·수치만 정리했습니다."
     },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제 없음(직접 인용 15단어 이내)."
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
+    "source_id": "src_moel_establishment_202610"
    },
    "edition": "kr-0700",
-   "updated_at": "2026-11-30T07:12:00+09:00",
-   "run_id": "br-20261130-0712",
+   "updated_at": "2026-12-01T07:08:00+09:00",
+   "run_id": "br-20261201-0708",
    "labor_walk": true,
-   "labor_walk_topic": "임금·물가"
+   "labor_walk_topic": "거시경제와 고용"
   },
   {
    "id": "c03",
@@ -752,79 +755,72 @@
    "theme_key": "th-skills-training",
    "theme_label": "재취업과 직업훈련",
    "region": "kr",
-   "issue_id": "iss-sw-week-2026",
+   "issue_id": "iss-youth-leap-membership-2026",
    "category": "채용시장",
-   "title": "SW 주간 개막 — AI 취업 부트캠프·기업 300곳",
-   "kicker": "13개 행사(11.30~12.4) · 참석 예상 2만5,000명",
+   "title": "청년도약 멤버십 148개사 — 기아·증권사 8곳 새로 합류",
+   "kicker": "2021년 11개사로 시작 → 148개사 / 기아, 다문화·탈북청소년 4개 분야 실습·인턴십",
    "three_step": {
-    "what": "과학기술정보통신부가 11월 30일부터 12월 4일까지 서울 코엑스와 엘타워에서 '2026 소프트웨어 주간'을 연다. 열여섯 번째 행사로, 소프트웨어 기업의 AI 전환 성과와 AI 시대 인재 양성이 주제다.",
-    "evidence": "컨퍼런스·전시회·시상식 등 13개 행사가 열리고 참석자는 2만5,000명으로 예상된다(지난해 12개 행사에 2만3,000명). 12월 2~4일 'AI×소프트웨이브 2026'에는 약 300개 기업이 참가하고, 취업준비생과 주니어 개발자를 위한 'AI 커리어 부트캠프'가 AI 채용 동향 강연, 실무과제, 모의면접, 멘토링으로 진행된다. 첫날 기념식에서는 소프트웨어 산업 유공 정부포상 44점이 수여된다.",
-    "implication": "소프트웨어·AI 직무로 옮기려는 내담자에게 이번 주 일정을 알려 주고, 모의면접·멘토링처럼 당일 참여할 수 있는 프로그램을 구직활동 기록에 남기게 한다."
+    "what": "고용노동부와 한국경영자총협회가 11월 30일 서울 코리아나호텔에서 '청년도약 멤버십' 가입행사를 열고 신규 가입 8개 기업에 가입 증서를 줬다. 기업이 일경험·인턴·훈련을 제공하고 정부가 재정지원과 모집 홍보를 맡는 민관 협력 방식이다.",
+    "evidence": "2021년 삼성전자·포스코·SK하이닉스·롯데 등 11개사로 시작해, 이날 8개사(기아, 한국콜마, SGI서울보증, 한국투자증권, 신한투자증권, 행복F&C재단, 국립낙동강생물자원관, 동명기술공단종합건축사사무소)가 더해져 모두 148개사가 됐다. 기아는 다문화·탈북청소년을 대상으로 IT·F&B·영상편집·조경 4개 분야 실습과 인턴십(하모니움)을 운영하고, 동아일보사는 D-Bridge 미디어 커리어 빌드업으로 미디어 일경험을 지원한다.",
+    "implication": "내담자와 함께 기업이 직접 운영하는 일경험 프로그램을 찾아보고, 지원 전에 참여 기간·보상·실제 업무 비중을 확인해 경력으로 쓸 수 있는지 따져보게 하라."
    },
    "key_numbers": [
     {
-     "label": "행사 수",
-     "value": "13개",
-     "delta": "+1개",
-     "period": "2026-11-30~12-04"
+     "label": "멤버십 참여 기업",
+     "value": "148개사",
+     "delta": "2021년 11개사",
+     "period": "2026년 11월"
     },
     {
-     "label": "참석 예상",
-     "value": "2만5,000명",
-     "delta": "+2,000명",
-     "period": "2026-11-30~12-04"
-    },
-    {
-     "label": "전시 참가 기업",
-     "value": "약 300개",
+     "label": "신규 가입 기업",
+     "value": "8개사",
      "delta": "",
-     "period": "2026-12-02~12-04"
+     "period": "2026년 11월 30일"
     },
     {
-     "label": "정부포상",
-     "value": "44점",
-     "delta": "",
-     "period": "2026-11-30"
+     "label": "기아 하모니움 분야",
+     "value": "4개",
+     "delta": "IT·F&B·영상편집·조경",
+     "period": "2026년"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "명",
+    "unit": "개사",
     "labels": [
-     "2025년(12개 행사)",
-     "2026년 예상(13개 행사)"
+     "2021년",
+     "2026년"
     ],
     "series": [
      {
-      "name": "소프트웨어 주간 참석자",
+      "name": "청년도약 멤버십 참여 기업",
       "values": [
-       23000,
-       25000
+       11,
+       148
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "지난해 실적과 올해 주최 측 예상치(과학기술정보통신부, 2026-11-29 보도).",
-    "source_id": "src_msit_sw_week_20261129"
+    "note": "청년도약 멤버십 참여 기업 수. 고용노동부·한국경영자총협회(2026.11.30).",
+    "source_id": "src_moel_youth_leap_20261130"
    },
-   "counselor_question": "AI·SW 직무로 옮기려면 지금 부족한 것이 기술인지, 포트폴리오인지 먼저 나눠 볼까요?",
+   "counselor_question": "기업이 직접 운영하는 일경험 프로그램에 지원해 본 적 있나요? 참여 기간과 실제 업무 비중을 확인해 보셨나요?",
    "tags": [
-    "소프트웨어",
-    "AI",
-    "취업준비",
-    "채용행사"
+    "청년",
+    "일경험",
+    "인턴십",
+    "민관협력"
    ],
    "ncs": [
     "직업상담서비스",
     "취업지원"
    ],
    "source": {
-    "source_id": "src_msit_sw_week_20261129",
-    "source_name": "과학기술정보통신부",
-    "source_title": "2026 소프트웨어 주간 개최 계획",
-    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791273",
-    "published_at": "2026-11-29",
+    "source_name": "고용노동부·한국경영자총협회",
+    "source_title": "청년도약 멤버십 신규 가입행사 개최 — 8개사 신규, 총 148개사",
+    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791488",
+    "published_at": "2026-11-30",
     "license": {
      "name": "공공누리 미부착(담당자 협의 필요)",
      "type": "KOGL-NONE",
@@ -834,21 +830,123 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-11-30",
-     "evidence": "정책브리핑 전재본(newsId=156791273) 하단 고지 직접 확인(2026-11-30): '이 자료는 과학기술정보통신부의 보도자료를 전재하여 제공함을 알려드립니다.' '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다.' → 공공누리 표시가 없어 트랙 B로 두고 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
-     "attribution_text": "출처: 과학기술정보통신부 「2026 소프트웨어 주간 개최」(2026.11.29 보도, 11.30 조간, 정책브리핑 전재). 본문은 옮기지 않고 사실·수치만 새로 정리했습니다."
+     "verified_at": "2026-12-01",
+     "evidence": "정책브리핑 전재본(newsId=156791488) 하단 고지 직접 확인(2026-12-01): '이 자료는 고용노동부의 보도자료를 전재하여 제공함을 알려드립니다.' '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다.' → 공공누리 표시가 없어 트랙 B로 두고 본문을 옮기지 않았습니다.",
+     "attribution_text": "출처: 고용노동부 「정부와 기업, 청년 취업 지원을 위한 협력망 확대한다」(2026.11.30, 정책브리핑 전재). 본문은 옮기지 않고 사실·수치만 정리했습니다."
     },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제 없음(직접 인용 15단어 이내)."
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
+    "source_id": "src_moel_youth_leap_20261130"
    },
    "edition": "kr-0700",
-   "updated_at": "2026-11-30T07:12:00+09:00",
-   "run_id": "br-20261130-0712",
+   "updated_at": "2026-12-01T07:08:00+09:00",
+   "run_id": "br-20261201-0708",
    "labor_walk": true,
    "labor_walk_topic": "훈련·재취업"
   },
   {
    "id": "c04",
    "order": 4,
+   "track": "B",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "kr",
+   "issue_id": "iss-manufacturing-new-jobs-2026q2",
+   "category": "AI·직무",
+   "title": "제조업 새 일자리 7.8% — 전체 11.5%보다 3.7%p 낮다",
+   "kicker": "2분기 제조업 일자리 429.7만개 중 신규 33.5만개 / 미충원 9.6만명",
+   "three_step": {
+    "what": "이투데이가 12월 1일 국가데이터처 일자리 통계와 고용노동부 직종별사업체노동력조사를 인용해 제조업 고용구조를 분석했다. AI·로봇 자동화가 번지면서 제조업의 과제가 '새 일자리 만들기'에서 '직무 전환과 전문인력 확보'로 옮겨간다는 진단이다.",
+    "evidence": "2026년 2분기 제조업 일자리 429만 7,000개 중 지속일자리는 353만 7,000개(82.3%), 신규일자리는 33만 5,000개(7.8%)로 전체 산업 신규일자리 비중(11.5%)보다 3.7%p 낮았다. 1분기 종사자 1인 이상 사업체의 미충원 인원은 9만 6,000명이고, 미충원 사유는 요구 경력 지원자 부족 25.8%, 요구 학력·자격 지원자 부족 18.5%였다. 자동차 분야 AI·디지털 채용공고에서는 생산정보화(MES) 직무가 47.9%, 자동화 설비와 로봇 자동화가 각각 18.8%를 차지했다.",
+    "implication": "제조업 지원자에게 단순 생산직만 보지 말고 설비 운영·데이터 판독·로봇 유지보수 같은 '공정을 읽는 직무'로 지원 폭을 넓히게 하고, 관련 훈련 이력을 이력서 첫 줄에 두게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "제조업 신규일자리 비중",
+     "value": "7.8%",
+     "delta": "전체 산업 11.5%(-3.7%p)",
+     "period": "2026년 2분기"
+    },
+    {
+     "label": "지속일자리",
+     "value": "353.7만개",
+     "delta": "82.3%",
+     "period": "2026년 2분기"
+    },
+    {
+     "label": "미충원 인원",
+     "value": "9.6만명",
+     "delta": "경력자 부족 25.8%",
+     "period": "2026년 1분기"
+    },
+    {
+     "label": "생산정보화(MES) 채용공고 비중",
+     "value": "47.9%",
+     "delta": "자동화·로봇 각 18.8%",
+     "period": "2024.6~2026.3"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "%",
+    "labels": [
+     "제조업",
+     "전체 산업"
+    ],
+    "series": [
+     {
+      "name": "신규일자리 비중",
+      "values": [
+       7.8,
+       11.5
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "2026년 2분기 일자리행정통계 기준. 이투데이(2026.12.1)가 인용한 국가데이터처 집계.",
+    "source_id": "src_etoday_manufacturing_jobs_20261201"
+   },
+   "counselor_question": "제조업에서 다뤄 본 설비나 데이터를 한 줄로 설명하면 무엇인가요?",
+   "tags": [
+    "제조업",
+    "직무전환",
+    "자동화",
+    "미충원"
+   ],
+   "ncs": [
+    "직업상담서비스",
+    "취업지원"
+   ],
+   "source": {
+    "source_name": "이투데이",
+    "source_title": "제조업 새 일자리 비중 7.8%…채용문 좁아지고 직무는 바뀐다 [제조업 일터 대전환]",
+    "source_url": "https://www.etoday.co.kr/news/view/2654854",
+    "published_at": "2026-12-01",
+    "license": {
+     "name": "언론사 기사(재가공 불허 — 사실·수치만 인용)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-01",
+     "evidence": "이투데이 기사(2026-12-01 05:00 게시)에 재사용 허락 표시 없음(2026-12-01 직접 확인) — 트랙 B로 내려 사실·수치만 새로 썼습니다. 수치는 기사가 인용한 국가데이터처 2026년 2분기 일자리 통계, 고용노동부 직종별사업체노동력조사, 한국자동차연구원 분석에서 확인했습니다.",
+     "attribution_text": "자료: 이투데이 「제조업 새 일자리 비중 7.8%…채용문 좁아지고 직무는 바뀐다」(2026.12.1). 본문은 옮기지 않고 사실·수치만 정리했습니다."
+    },
+    "usage": "수치만 재구성. 원문 문장 복제·번역 없음.",
+    "source_id": "src_etoday_manufacturing_jobs_20261201"
+   },
+   "edition": "kr-0700",
+   "updated_at": "2026-12-01T07:08:00+09:00",
+   "run_id": "br-20261201-0708",
+   "labor_walk": true,
+   "labor_walk_topic": "AI와 직무"
+  },
+  {
+   "id": "c05",
+   "order": 5,
    "track": "B",
    "category": "해외 노동시장",
    "theme_key": "th-global-labor",
@@ -949,8 +1047,8 @@
    "run_id": "br-20261130-2312"
   },
   {
-   "id": "c05",
-   "order": 5,
+   "id": "c06",
+   "order": 6,
    "track": "B",
    "category": "해외 노동시장",
    "theme_key": "th-global-labor",
@@ -1057,8 +1155,8 @@
    "run_id": "br-20261130-2312"
   },
   {
-   "id": "c06",
-   "order": 6,
+   "id": "c07",
+   "order": 7,
    "track": "B",
    "category": "AI·직무",
    "theme_key": "th-ai-labor",
@@ -1157,8 +1255,8 @@
    "run_id": "br-20261130-2312"
   },
   {
-   "id": "c07",
-   "order": 7,
+   "id": "c08",
+   "order": 8,
    "track": "A",
    "category": "AI·직무",
    "theme_key": "th-ai-labor",
@@ -1263,9 +1361,9 @@
  "runs": {
   "kr-0700": {
    "status": "ok",
-   "updated_at": "2026-11-30T07:12:00+09:00",
-   "last_ok": "2026-11-30",
-   "run_id": "br-20261130-0712"
+   "updated_at": "2026-12-01T07:08:00+09:00",
+   "last_ok": "2026-12-01",
+   "run_id": "br-20261201-0708"
   },
   "global-2300": {
    "status": "ok",
@@ -1276,10 +1374,32 @@
  },
  "sources": [
   {
+   "source_name": "한국고용정보원(고용노동부 보도자료)",
+   "source_title": "「고용이슈」 2026년 가을호 — 청년 노동시장의 변화와 과제",
+   "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20327",
+   "published_at": "2026-11-30",
+   "license": {
+    "name": "공공누리 미부착(담당자 협의 필요)",
+    "type": "KOGL-NONE",
+    "url": "https://www.kogl.or.kr/info/license.do",
+    "scope": "텍스트 — 원문 재게시·번역 불가, 사실·수치 인용만",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-01",
+    "evidence": "고용노동부 보도자료 페이지(news_seq=20327)에 공공누리 표시가 없고, 고용노동부 저작권정책(2026-12-01 직접 확인)이 '공공누리가 부착되지 않은 자료는 담당자와 사전 협의 후 이용'이라고 밝혀 트랙 B로 두고 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
+    "attribution_text": "출처: 한국고용정보원 「고용이슈」 2026년 가을호(2026.11.30, 고용노동부 보도자료). 본문은 옮기지 않고 사실·수치만 정리했습니다."
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
+   "source_id": "src_keis_issue_2026autumn",
+   "id": "src_keis_issue_2026autumn"
+  },
+  {
    "source_name": "고용노동부",
-   "source_title": "야간노동자 건강보호 방안 — 야간노동 자율적 관리체계 구축 권고 포함",
-   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791284",
-   "published_at": "2026-11-29",
+   "source_title": "2026년 10월 사업체노동력조사 결과",
+   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791460",
+   "published_at": "2026-11-30",
    "license": {
     "name": "공공누리 미부착(담당자 협의 필요)",
     "type": "KOGL-NONE",
@@ -1289,18 +1409,19 @@
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-11-30",
-    "evidence": "정책브리핑 전재본(newsId=156791284) 하단 고지 직접 확인(2026-11-30): '이 자료는 고용노동부의 보도자료를 전재하여 제공함을 알려드립니다.' '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다.' → 공공누리 표시가 없어 트랙 B로 두고 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
-    "attribution_text": "출처: 고용노동부 「야간노동자 건강보호 방안」(2026.11.29, 정책브리핑 전재). 본문은 옮기지 않고 사실·수치만 새로 정리했습니다."
+    "verified_at": "2026-12-01",
+    "evidence": "정책브리핑 전재본(newsId=156791460) 하단 고지 직접 확인(2026-12-01): '이 자료는 고용노동부의 보도자료를 전재하여 제공함을 알려드립니다.' '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다.' → 공공누리 표시가 없어 트랙 B로 두고 본문을 옮기지 않았습니다.",
+    "attribution_text": "출처: 고용노동부 「2026년 10월 사업체노동력조사 결과」(2026.11.30, 정책브리핑 전재). 본문은 옮기지 않고 사실·수치만 정리했습니다."
    },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제 없음(직접 인용 15단어 이내).",
-   "id": "src_moel_night_work_20261129"
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
+   "source_id": "src_moel_establishment_202610",
+   "id": "src_moel_establishment_202610"
   },
   {
-   "source_name": "고용노동부·근로복지공단",
-   "source_title": "대지급금 장기 미변제 사업주 추가 신용제재 실시(총 4,631명)",
-   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791283",
-   "published_at": "2026-11-29",
+   "source_name": "고용노동부·한국경영자총협회",
+   "source_title": "청년도약 멤버십 신규 가입행사 개최 — 8개사 신규, 총 148개사",
+   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791488",
+   "published_at": "2026-11-30",
    "license": {
     "name": "공공누리 미부착(담당자 협의 필요)",
     "type": "KOGL-NONE",
@@ -1310,33 +1431,35 @@
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-11-30",
-    "evidence": "정책브리핑 전재본(newsId=156791283) 하단 고지 직접 확인(2026-11-30): '이 자료는 고용노동부의 보도자료를 전재하여 제공함을 알려드립니다.' '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다.' → 공공누리 표시가 없어 트랙 B로 두고 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
-    "attribution_text": "출처: 고용노동부·근로복지공단 「대지급금 장기 미변제 사업주 추가 신용제재 실시」(2026.11.29, 정책브리핑 전재). 본문은 옮기지 않고 사실·수치만 새로 정리했습니다."
+    "verified_at": "2026-12-01",
+    "evidence": "정책브리핑 전재본(newsId=156791488) 하단 고지 직접 확인(2026-12-01): '이 자료는 고용노동부의 보도자료를 전재하여 제공함을 알려드립니다.' '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다.' → 공공누리 표시가 없어 트랙 B로 두고 본문을 옮기지 않았습니다.",
+    "attribution_text": "출처: 고용노동부 「정부와 기업, 청년 취업 지원을 위한 협력망 확대한다」(2026.11.30, 정책브리핑 전재). 본문은 옮기지 않고 사실·수치만 정리했습니다."
    },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제 없음(직접 인용 15단어 이내).",
-   "id": "src_moel_daijigeup_20261129"
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
+   "source_id": "src_moel_youth_leap_20261130",
+   "id": "src_moel_youth_leap_20261130"
   },
   {
-   "source_name": "과학기술정보통신부",
-   "source_title": "2026 소프트웨어 주간 개최 계획",
-   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791273",
-   "published_at": "2026-11-29",
+   "source_name": "이투데이",
+   "source_title": "제조업 새 일자리 비중 7.8%…채용문 좁아지고 직무는 바뀐다 [제조업 일터 대전환]",
+   "source_url": "https://www.etoday.co.kr/news/view/2654854",
+   "published_at": "2026-12-01",
    "license": {
-    "name": "공공누리 미부착(담당자 협의 필요)",
-    "type": "KOGL-NONE",
-    "url": "https://www.kogl.or.kr/info/license.do",
-    "scope": "텍스트 — 원문 재게시·번역 불가, 사실·수치 인용만",
+    "name": "언론사 기사(재가공 불허 — 사실·수치만 인용)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
     "attribution_required": true,
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-11-30",
-    "evidence": "정책브리핑 전재본(newsId=156791273) 하단 고지 직접 확인(2026-11-30): '이 자료는 과학기술정보통신부의 보도자료를 전재하여 제공함을 알려드립니다.' '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다.' → 공공누리 표시가 없어 트랙 B로 두고 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
-    "attribution_text": "출처: 과학기술정보통신부 「2026 소프트웨어 주간 개최」(2026.11.29 보도, 11.30 조간, 정책브리핑 전재). 본문은 옮기지 않고 사실·수치만 새로 정리했습니다."
+    "verified_at": "2026-12-01",
+    "evidence": "이투데이 기사(2026-12-01 05:00 게시)에 재사용 허락 표시 없음(2026-12-01 직접 확인) — 트랙 B로 내려 사실·수치만 새로 썼습니다. 수치는 기사가 인용한 국가데이터처 2026년 2분기 일자리 통계, 고용노동부 직종별사업체노동력조사, 한국자동차연구원 분석에서 확인했습니다.",
+    "attribution_text": "자료: 이투데이 「제조업 새 일자리 비중 7.8%…채용문 좁아지고 직무는 바뀐다」(2026.12.1). 본문은 옮기지 않고 사실·수치만 정리했습니다."
    },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제 없음(직접 인용 15단어 이내).",
-   "id": "src_msit_sw_week_20261129"
+   "usage": "수치만 재구성. 원문 문장 복제·번역 없음.",
+   "source_id": "src_etoday_manufacturing_jobs_20261201",
+   "id": "src_etoday_manufacturing_jobs_20261201"
   },
   {
    "source_id": "src_voxeu_imf_ai_postings_20261129",
@@ -1436,6 +1559,7 @@
  },
  "disclaimer": "이 브리핑은 직업상담과 구직 준비를 돕기 위한 사실·수치 요약이며 투자·법률 조언이 아닙니다. 수치는 발표 기관의 기준 시점 값이고 이후 개정될 수 있습니다.",
  "archive_dates": [
+  "2026-12-01",
   "2026-11-30",
   "2026-11-29",
   "2026-11-28",
