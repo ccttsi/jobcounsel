@@ -1874,6 +1874,74 @@ def run_guard_checks():
     note(f"비서 주입·탈옥 분류기 — 시험 {len(cases)}문 · 오탐 확인 질의 {len(clean)}문 · 색인 문장 {len(docs)}개 (서버 사본 동기 포함)")
 
 
+# ---------------------------------------------------------------- 3-8d-2) 개인정보 마스킹 (2026-11-30)
+#   assets/pii-mask.js — 비서에게 보내는 글에서 이름·전화번호·주민번호·이메일·계좌·주소·생년월일을
+#   이름표([전화번호])로 가린다. 네 가지를 본다.
+#     ① 서버 사본(supabase/functions/assistant-proxy/pii-mask.js)이 원본과 바이트까지 같은가
+#     ② 시험 문장(assistant/test/pii-cases.json) — 가려야 할 것과 «정상 상담 수치»(최저임금·연도·4자리 코드)가
+#        하나도 안 가려지는지를 함께 본다
+#     ③ 오탐 0 — 자료실 지면 글 8천여 문장을 돌려 한 곳도 가리지 않는가
+#     ④ 배선 — 화면(assets/assistant.js)이 JCPiiMask 로 보내기 전에 가리고, 서버(index.ts)가 질문을 다시 가리는가
+PII_JS = "assets/pii-mask.js"
+PII_SERVER = "supabase/functions/assistant-proxy/pii-mask.js"
+PII_CASES = "assistant/test/pii-cases.json"
+PII_RUNNER = "ops/scripts/pii_runner.cjs"
+PII_MIN_CASES = 40
+
+
+def run_pii_checks():
+    import shutil
+    src, server = os.path.join(ROOT, PII_JS), os.path.join(ROOT, PII_SERVER)
+    if not os.path.exists(src) or not os.path.exists(server):
+        fail("pii", f"{PII_JS} 또는 서버 사본 {PII_SERVER} 이 없다")
+        return
+    with open(src, "rb") as a, open(server, "rb") as b:
+        if a.read() != b.read():
+            fail("pii", f"{PII_SERVER} 이 {PII_JS} 와 다르다 — cp {PII_JS} {PII_SERVER}")
+    cases_doc = load_json(os.path.join(ROOT, PII_CASES))[0] or {}
+    cases = cases_doc.get("cases", [])
+    if len(cases) < PII_MIN_CASES:
+        fail("pii", f"시험 문장이 {len(cases)}개뿐이다 — {PII_MIN_CASES}개 이상 있어야 마스킹을 지킬 수 있다")
+    for case in cases:
+        if not isinstance(case.get("q"), str) or not isinstance(case.get("types"), list):
+            fail("pii", f"문항 {case.get('id', '(빈 id)')} — q·types 모양이 아니다")
+    # ④ 배선 — 화면·서버가 실제로 부르는가
+    client = open(os.path.join(ROOT, "assets", "assistant.js"), encoding="utf-8").read()
+    for need in ("JCPiiMask", "maskedQ(", "pii-mask.js"):
+        if need not in client:
+            fail("pii", f"assets/assistant.js 가 마스킹을 부르지 않는다(«{need}» 없음)")
+    server_ts = open(os.path.join(ROOT, "supabase", "functions", "assistant-proxy", "index.ts"), encoding="utf-8").read()
+    for need in ("import './pii-mask.js';", "PII.mask("):
+        if need not in server_ts:
+            fail("pii", f"assistant-proxy/index.ts 가 질문을 가리지 않는다(«{need}» 없음)")
+    node = shutil.which("node")
+    if not node:
+        note("이 환경에는 node가 없어 개인정보 마스킹 시험 문장을 건너뛰었다 — 서버 사본 동기·배선만 확인했다")
+        return
+    try:
+        result = subprocess.run([node, os.path.join(ROOT, PII_RUNNER), src],
+                                input=json.dumps({"cases": cases, "root": ROOT}),
+                                capture_output=True, text=True, timeout=180)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        fail("pii", f"시험을 돌리지 못했다 ({exc})")
+        return
+    if result.returncode != 0:
+        fail("pii", f"시험 실행 오류 — {result.stderr.strip()[:200]}")
+        return
+    try:
+        got = json.loads(result.stdout or "{}")
+    except json.JSONDecodeError:
+        fail("pii", "시험 결과를 읽지 못했다")
+        return
+    if got.get("error"):
+        fail("pii", got["error"])
+        return
+    for cid, why in got.get("bad", []):
+        fail("pii", f"{cid} — {why}")
+    note(f"개인정보 마스킹 — 시험 {got.get('cases', 0)}문 · 지면 글 {got.get('corpus', 0)}문 오탐 {got.get('falsePos', 0)} "
+         f"(서버 사본 동기·화면·서버 배선 포함)")
+
+
 # ---------------------------------------------------------------- 3-8e) AUP-5 답 검사기 (2026-11-26)
 #   assistant/answer-check.js — 답을 내보내기 전에 법정 수치를 data/legal-constants.json 과 대조하고,
 #   자료실 장부(assets/tools.js)에 없는 주소를 지운다. 네 가지를 본다.
@@ -3136,6 +3204,8 @@ def main():
         run_scope_checks()    # 비서 질문 범위 판정기 — 서버 사본 동기·시험 문장·오탐 0
     if "json" in selected or "guard" in selected:
         run_guard_checks()    # 비서 프롬프트 주입·탈옥 분류기 — 서버 사본 동기·시험 문장·오탐 0
+    if "json" in selected or "pii" in selected:
+        run_pii_checks()      # 개인정보 마스킹 — 서버 사본 동기·시험 문장·지면 글 오탐 0·화면/서버 배선
     if "json" in selected or "eval" in selected:
         run_eval_items_checks()  # AUP-2 성적표 문항 — 원천 동기·중복·섹터·수치 경로·개인정보
     if "json" in selected or "answercheck" in selected:
@@ -3184,8 +3254,8 @@ def main():
         print(f"· {line}")
     print("-" * 72)
     if problems:
-        labels = {"json": "데이터·스키마", "license": "저작권 가드레일", "js": "JS·CSS 문법", "css": "CSS 문법", "numflow": "숫자 칸 줄바꿈", "ecg": "심전도 60분 표", "shell": "공통 셸(전 지면)", "motion": "금지 모션 속성", "anchor": "보조 액션 정렬 기준점", "presets": "상담 프리셋 장부", "gate": "수집 게이트 단위 검사", "sectors": "섹터 장부·색", "flow": "27번 플로우·마이덱", "text": "화면 문구(맞춤법·중복)", "count": "자료 개수 수치", "dates": "법령 시행일", "legal": "공용 법정 수치", "scope": "비서 질문 범위", "guard": "비서 주입·탈옥 분류기", "eval": "AUP-2 성적표 문항", "answercheck": "AUP-5 답 검사기", "qtype": "AUP-6 질문 유형 판정기", "router": "앞단 라우터·계산 툴", "gaup": "G-AUP 판정기", "ftn": "FTN-1 문답집 후보", "graph": "제도·법령 지식 그래프", "immune": "죽은 링크·마감 자가 면역", "role": "역할 가드레일", "expose": "내부 문서 노출 차단"}
-        for check in ("json", "license", "js", "css", "numflow", "ecg", "shell", "motion", "anchor", "presets", "gate", "sectors", "flow", "text", "count", "dates", "legal", "scope", "guard", "eval", "answercheck", "qtype", "router", "gaup", "ftn", "graph", "immune", "role", "expose"):
+        labels = {"json": "데이터·스키마", "license": "저작권 가드레일", "js": "JS·CSS 문법", "css": "CSS 문법", "numflow": "숫자 칸 줄바꿈", "ecg": "심전도 60분 표", "shell": "공통 셸(전 지면)", "motion": "금지 모션 속성", "anchor": "보조 액션 정렬 기준점", "presets": "상담 프리셋 장부", "gate": "수집 게이트 단위 검사", "sectors": "섹터 장부·색", "flow": "27번 플로우·마이덱", "text": "화면 문구(맞춤법·중복)", "count": "자료 개수 수치", "dates": "법령 시행일", "legal": "공용 법정 수치", "scope": "비서 질문 범위", "guard": "비서 주입·탈옥 분류기", "pii": "개인정보 마스킹", "eval": "AUP-2 성적표 문항", "answercheck": "AUP-5 답 검사기", "qtype": "AUP-6 질문 유형 판정기", "router": "앞단 라우터·계산 툴", "gaup": "G-AUP 판정기", "ftn": "FTN-1 문답집 후보", "graph": "제도·법령 지식 그래프", "immune": "죽은 링크·마감 자가 면역", "role": "역할 가드레일", "expose": "내부 문서 노출 차단"}
+        for check in ("json", "license", "js", "css", "numflow", "ecg", "shell", "motion", "anchor", "presets", "gate", "sectors", "flow", "text", "count", "dates", "legal", "scope", "guard", "pii", "eval", "answercheck", "qtype", "router", "gaup", "ftn", "graph", "immune", "role", "expose"):
             if check not in by_check:
                 continue
             print(f"✗ {labels[check]} — {len(by_check[check])}건")

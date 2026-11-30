@@ -13,6 +13,8 @@
  *   - 「묻기」를 누르면 기다리는 동안 지금 무엇을 하는지 네 단계(검색 → 정리 → 추론 → 작성)로 알린다.
  *     단계는 서버가 SSE stage 이벤트(추론)와 첫 글자(작성)로 알려 주고, 나머지는 화면에서 잰다.
  *   - 키는 서버에서만 풀린다. 브라우저에는 끝 4자리만 보인다.
+ *   - 질문에 섞인 개인정보(이름·전화번호·주민번호·이메일·계좌·주소·생년월일)는 보내기 전에
+ *     이름표([전화번호])로 가린다(pii-mask.js). 가린 곳은 말풍선에 「전화번호 1곳 가림」으로 밝힌다.
  *   - 답변은 텍스트로만 그린다(innerHTML 로 넣지 않는다).
  */
 (function () {
@@ -52,6 +54,25 @@
     link.href = BASE + 'assets/assistant.css';
     link.setAttribute('data-jca-css', '');
     document.head.appendChild(link);
+  }
+
+  /* 개인정보 마스킹 — 질문을 보내기 전에 부른다(작은 파일이라 비서와 함께 미리 받아 둔다). */
+  if (!window.JCPiiMask && !document.querySelector('script[data-jca-pii]')) {
+    var piiS = document.createElement('script');
+    piiS.src = BASE + 'assets/pii-mask.js';
+    piiS.setAttribute('data-jca-pii', '');
+    document.head.appendChild(piiS);
+  }
+  /* 글에서 개인정보를 가린다 — {q: 가린 글, mask: {total, labels}} (모듈이 아직 없으면 그대로 보낸다) */
+  function maskedQ(q) {
+    var M = window.JCPiiMask;
+    if (!M || typeof M.mask !== 'function') return { q: q, mask: null };
+    var r = M.mask(q);
+    return { q: r.text, mask: r.total ? { total: r.total, labels: r.labels } : null };
+  }
+  function maskLabel(m) {
+    if (!m || !m.total) return '';
+    return (m.labels || []).join('·') + ' ' + m.total + '곳 가림';
   }
 
   /* ---------- 검색 엔진 ---------- */
@@ -238,7 +259,9 @@
       qtype: /^(calc|policy|guide|counsel)$/.test(String(x.qtype || '')) ? x.qtype : '',
       model: String(x.model || '').slice(0, 40),
       followup: !!x.followup, fixed: !!x.fixed,
-      fb: (x.fb && /^[0-9a-f-]{36}$/.test(String(x.fb.fid || ''))) ? { fid: x.fb.fid, vote: Number(x.fb.vote) || 0, reason: String(x.fb.reason || '') } : null
+      fb: (x.fb && /^[0-9a-f-]{36}$/.test(String(x.fb.fid || ''))) ? { fid: x.fb.fid, vote: Number(x.fb.vote) || 0, reason: String(x.fb.reason || '') } : null,
+      /* 가린 개인정보의 종류와 수 — 이 브라우저 사본에만 둔다(글 자체는 이미 가려 저장된다) */
+      mask: (x.mask && +x.mask.total > 0) ? { total: Math.min(9, +x.mask.total || 0), labels: (Array.isArray(x.mask.labels) ? x.mask.labels : []).slice(0, 4).map(String) } : null
     };
   }
   function normTurns(list) {
@@ -878,6 +901,12 @@
     el.send.addEventListener('click', send);
     el.chatFoot.appendChild(el.send);
     chat.appendChild(el.chatFoot);
+    /* 가림 안내 — 늘 같은 높이를 차지해 글자를 쳐도 단추·입력칸이 흔들리지 않는다 */
+    el.maskNote = t('div', 'jca-masknote');
+    el.maskNote.setAttribute('aria-live', 'polite');
+    el.maskNote.textContent = '';
+    chat.appendChild(el.maskNote);
+    el.chatInput.addEventListener('input', updateMaskNote);
 
     var opts = t('div', 'jca-opts');
     var autoToggle = t('label', 'jca-tog');
@@ -1604,6 +1633,11 @@
     ttl.appendChild(t('b', null, '내 대화'));
     ttl.appendChild(t('span', null, loggedIn() ? '내 계정에만 보관 · 다른 사람은 볼 수 없어요' : '이 브라우저에만 보관돼요'));
     hd.appendChild(ttl);
+    var recBtn = t('button', 'jca-mini', '기록 관리');
+    recBtn.type = 'button';
+    recBtn.title = '메모·대화·키·마이덱을 골라 지우기';
+    recBtn.addEventListener('click', openRecords);
+    hd.appendChild(recBtn);
     var closeBtn = t('button', 'jca-mini', '닫기');
     closeBtn.type = 'button';
     closeBtn.addEventListener('click', function () { st.histOpen = false; render(); });
@@ -1789,6 +1823,11 @@
     var wrap = t('div', 'jca-turn');
     var qb = t('div', 'jca-q');
     qb.appendChild(t('span', 'jca-q-t', turn.q));
+    if (turn.mask && turn.mask.total) {
+      var mtag = t('span', 'jca-q-mask', maskLabel(turn.mask));
+      mtag.title = '이름·연락처 같은 개인정보는 보내기 전에 이름표로 바꿔 보냈어요.';
+      qb.appendChild(mtag);
+    }
     var acts = t('div', 'jca-turn-acts');
     var ed = t('button', 'jca-mini', '수정');
     ed.type = 'button';
@@ -1959,15 +1998,26 @@
 
   function newId() { return 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 
+  /* 지금 적는 글에서 몇 곳이 가려질지 미리 알린다(보내기 전에 알 수 있게) */
+  function updateMaskNote() {
+    if (!el.maskNote || !el.chatInput) return;
+    var v = (el.chatInput.value || '').trim();
+    var M = window.JCPiiMask;
+    if (!M || v.length < 4) { el.maskNote.textContent = ''; return; }
+    var r = M.mask(v);
+    el.maskNote.textContent = r.total ? r.labels.join('·') + ' ' + r.total + '곳은 가려서 보내요' : '';
+  }
+
   function send() {
     if (st.busy) return;
-    var q = (el.chatInput.value || '').trim();
+    var mq = maskedQ((el.chatInput.value || '').trim());
+    var q = mq.q;
     if (q.length < 2) { el.chatInput.focus(); return; }
     /* 범위 밖 요청은 로그인·키가 없어도 바로 안내한다 — 모델을 부르지 않는다. */
-    if (scopeBlock(q)) { el.chatInput.value = ''; return; }
+    if (scopeBlock(q)) { el.chatInput.value = ''; updateMaskNote(); return; }
     if (!loggedIn()) { st.tab = 'find'; render(); if (window.JCSync) window.JCSync.open('login'); return; }
     if (!hasKey()) { st.tab = 'key'; render(); return; }
-    ask(q, true);
+    ask(q, true, mq.mask);
   }
 
   /* AUP-7 — 질문 벡터. 경량 질의 임베딩 경로가 켜져 있을 때(assistant/data/semantic-vectors.json 의
@@ -2019,15 +2069,18 @@
     return true;
   }
 
-  function ask(q, clearInput) {
-    if (scopeBlock(q)) { if (clearInput && el.chatInput) el.chatInput.value = ''; return; }
+  function ask(q, clearInput, maskNote) {
+    var mq = maskNote ? { q: q, mask: maskNote } : maskedQ(q);
+    q = mq.q;
+    if (scopeBlock(q)) { if (clearInput && el.chatInput) el.chatInput.value = ''; updateMaskNote(); return; }
     var turn = { id: newId(), ts: Date.now(), q: q, a: '', refs: [], web: [], wait: true, stage: 'search',
-                 mode: st.mode || '', websearch: st.webOn };
+                 mode: st.mode || '', websearch: st.webOn, mask: mq.mask };
     st.thread.push(turn);
     st.busy = true;
     st.askStart = Date.now();
     startStageClock();
     if (clearInput && el.chatInput) el.chatInput.value = '';
+    updateMaskNote();
     render(); saveChat();
 
     /* 「검색 중」을 먼저 한 프레임 그리고서 실제 일을 시작한다 — 같은 틱에 끝나면 단계가 보이지 않는다. */
@@ -2103,6 +2156,7 @@
       if (j.scope === 'off' || j.scope === 'guard') { turn.scope = j.scope; turn.websearch = false; }
       if (j.guard === 'leak') { turn.scope = 'guard'; turn.websearch = false; turn.refs = []; turn.web = []; }
       if (j.model) turn.model = j.model;
+      if (!turn.mask && j.masked && j.masked.total) turn.mask = { total: j.masked.total, labels: (j.masked.labels || []).slice(0, 4) };
       turn.qtype = j.qtype || '';
       turn.fixed = !!(j.checked && (j.checked.numbers || j.checked.links));
       delete turn.live;
@@ -2702,6 +2756,34 @@
     }, 120);
   }
 
+  /* ---------- 내 기록 관리(assets/records.js) — 처음 열 때만 받아 온다 ---------- */
+  var recLoading = null;
+  function withRecords(fn) {
+    if (window.JCRecords) { fn(); return; }
+    if (!recLoading) {
+      recLoading = new Promise(function (res) {
+        var sc = document.createElement('script');
+        sc.src = BASE + 'assets/records.js';
+        sc.setAttribute('data-jc-records', '');
+        sc.onload = function () { res(); };
+        sc.onerror = function () { res(); };
+        document.head.appendChild(sc);
+      });
+    }
+    recLoading.then(fn);
+  }
+  function openRecords() {
+    close();                                   /* 비서 패널을 접고 기록 화면만 연다 */
+    withRecords(function () { if (window.JCRecords) window.JCRecords.open(); });
+  }
+  /* 기록을 지우면 이 화면의 목록·키도 다시 읽는다 */
+  window.addEventListener('jc-records-change', function () {
+    st.keysLoaded = false; st.keys = []; st.ktest = null;
+    localLoad();
+    if (loggedIn()) { st.threadsLoaded = false; ensureHistory(); }
+    if (st.open) render();
+  });
+
   /* ---------- 시작 ---------- */
   function boot() {
     loadLocal();
@@ -2730,6 +2812,7 @@
       open();
       render();
     },
+    openRecords: openRecords,
     close: close,
     history: function () { return st.thread.slice(); },
     threads: function () { return (loggedIn() ? st.threads : st.localThreads).slice(); },
