@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 보이는 원 36dp, 누르는 칸 44dp -->
-<inset xmlns:android="http://schemas.android.com/apk/res/android" android:inset="4dp">
-    <shape android:shape="oval"><solid android:color="@color/btn" /></shape>
-</inset>
+<!-- 단추: 유리 원(보이는 원 36dp, 누르는 칸 44dp) + 얇은 테두리, 누르면 물결이 번진다. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/w_ripple">
+    <item>
+        <inset android:inset="4dp">
+            <shape android:shape="oval">
+                <solid android:color="@color/btn" />
+                <stroke android:width="1dp" android:color="@color/w_hair" />
+            </shape>
+        </inset>
+    </item>
+</ripple>

@@ -31,6 +31,7 @@ import android.widget.Toast
 import android.widget.ViewFlipper
 import dev.witw.widget.Store.notifyFeed
 import dev.witw.widget.Store.notifyHidden
+import dev.witw.widget.Store.failedAt
 import dev.witw.widget.Store.motionOn
 import dev.witw.widget.Store.shakeOn
 import dev.witw.widget.Store.notifyOn
@@ -93,7 +94,7 @@ class MainActivity : Activity() {
             setTextColor(color(R.color.ink))
             minHeight = dp(48f)
             isChecked = motionOn
-            setOnCheckedChangeListener { _, on -> motionOn = on; Render.all(this@MainActivity); shown.clear(); sync() }
+            setOnCheckedChangeListener { _, on -> motionOn = on; Thread { Render.all(applicationContext) }.start(); shown.clear(); sync() }
         }
         val shake = Switch(this).apply {
             text = "흔들면 반응(알림창에 작은 상시 알림)"
@@ -127,18 +128,36 @@ class MainActivity : Activity() {
                 override fun getOutline(v: View, o: Outline) = o.setRoundRect(0, 0, v.width, v.height, resources.getDimension(R.dimen.widget_radius))
             }
             clipToOutline = true
+            setBackgroundResource(R.drawable.base_bg)   // 펼치기 전 잠깐도 빈 구멍 대신 카드 바탕
         }
         holders[f] = frame
         return frame
     }
 
+    private val drawGen = HashMap<Feed, Int>()
+
+    /**
+     * 미리보기 그리기는 첫 화면을 막지 않는다: 카드 묶음 만들기(줄바꿈 재기·그래프)는 뒤 스레드에서 하고,
+     * 펼치기는 화면이 뜬 뒤 지면마다 따로 한다. 펼치기 전에는 카드 바탕이 먼저 보인다.
+     */
     private fun drawCard(f: Feed) {
         val frame = holders[f] ?: return
-        frame.removeAllViews()
-        val wDp = ((resources.displayMetrics.widthPixels / resources.displayMetrics.density) - 40).toInt()
-        val v = Render.root(this, f, Geom(wDp, 196), preview = true).apply(this, frame)
-        frame.addView(v, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        val gen = (drawGen[f] ?: 0) + 1; drawGen[f] = gen
         shown[f] = Store.index(this, f)
+        val wDp = ((resources.displayMetrics.widthPixels / resources.displayMetrics.density) - 40).toInt()
+        val app = applicationContext
+        Thread {
+            val rv = Render.root(app, f, Geom(wDp, 196), preview = true)
+            // 첫 화면이 다 그려진 뒤, 지면마다 한 프레임씩 떨어뜨려 펼친다(두 장을 한 프레임에 몰지 않게)
+            frame.postDelayed({
+                if (isDestroyed || drawGen[f] != gen) return@postDelayed
+                val v = rv.apply(this, frame)
+                frame.removeAllViews()
+                frame.addView(v, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+                // 그리는 사이 넘겼으면 그 장으로 맞춘다
+                if (shown[f] != Store.index(this, f)) turn(f)
+            }, if (f.ordinal == 0) 16L else 48L)
+        }.start()
     }
 
     /** 한 번 재생 효과를 처음부터 다시 틀고, 앞서 걸어 둔 «치우기»는 지운 뒤 hideMs 뒤에 치운다(연달아 눌러도 끊기지 않게). */
@@ -161,7 +180,8 @@ class MainActivity : Activity() {
     /** 위젯·알림·미리보기 어디서 넘겨도 미리보기는 같은 움직임(겹쳐 흐름)으로 따라간다. */
     private fun turn(f: Feed) {
         val frame = holders[f] ?: return drawCard(f)
-        val flip = frame.findViewById<ViewFlipper>(R.id.flipper) ?: return drawCard(f)
+        // 아직 펼치는 중이면 기다린다(다 펼친 뒤 onViewApplied가 이 장으로 맞춘다)
+        val flip = frame.findViewById<ViewFlipper>(R.id.flipper) ?: return
         val back = frame.findViewById<ViewFlipper>(R.id.flipper_back)
         val i = Store.index(this, f)
         val n = flip.childCount
@@ -196,6 +216,8 @@ class MainActivity : Activity() {
         super.onResume(); resumed = true
         // 흔들기 서비스는 앱이 앞에 있을 때만 시작할 수 있다. 화면을 다 그린 뒤(메인 스레드가 한가할 때) 시작한다.
         window.decorView.postDelayed({ if (resumed) ShakeService.sync(this) }, 800)
+        // 앱을 열면 위젯을 한 번 새로 깐다 — 덮어깔기 직후 런처가 옛 화면을 붙잡고 «불러올 수 없음»을 띄워도 여기서 낫는다.
+        window.decorView.postDelayed({ Thread { Render.all(applicationContext) }.start() }, 1200)
         Store.sp(this).registerOnSharedPreferenceChangeListener(onPref)
         shown.clear(); sync()
     }
@@ -214,7 +236,9 @@ class MainActivity : Activity() {
             val e = Store.edition(this, f) ?: return@mapNotNull null
             "${e.head} · ${e.cards.size}장 · 확인 " + DateFormat.format("M.d HH:mm", Store.fetchedAt(this, f))
         }
-        status.text = if (parts.isEmpty()) "아직 받은 판이 없습니다." else parts.joinToString("\n") + "\n세 시간마다 새 판을 확인합니다."
+        val net = if (failedAt > 0) "연결이 안 돼 " + DateFormat.format("M.d HH:mm", failedAt) + "에 받지 못했습니다 — 지금 보이는 건 마지막으로 받은 판입니다.\n" else ""
+        status.text = net + (if (parts.isEmpty()) "아직 받은 판이 없습니다." else parts.joinToString("\n")) +
+            "\n두 시간마다, 그리고 매일 아침 7시 20분쯤 새 판을 확인합니다. 바뀐 게 있을 때만 위젯을 새로 그립니다."
     }
 
     private fun setNotify(on: Boolean) {
@@ -242,9 +266,10 @@ class MainActivity : Activity() {
     private fun refresh() {
         status.text = "받는 중…"
         Thread {
-            val ok = Fetcher.refreshAll(this)
+            val (ok, changed) = Fetcher.refreshAll(this)
             runOnUiThread {
-                Render.all(this); shown.clear(); sync()
+                changed.forEach { Render.full(this, it) }; Notifier.show(this)
+                if (changed.isNotEmpty()) { shown.clear() }; sync()
                 if (!ok) Toast.makeText(this, "일부를 받지 못했습니다. 인터넷 연결을 확인해 주세요.", Toast.LENGTH_SHORT).show()
             }
         }.start()
