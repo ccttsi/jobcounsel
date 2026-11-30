@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 이전 카드(◀): 지금 카드는 오른쪽으로 밀려 나가며 옅어진다. -->
+<!-- 이전 카드(◀): 지금 카드는 오른쪽으로 밀려 나간다.
+     깜빡임 방지: 들어오는 장이 거의 다 진해진 뒤(0.14초)부터 옅어진다. transform·opacity만. -->
 <set xmlns:android="http://schemas.android.com/apk/res/android"
-    android:duration="320"
-    android:interpolator="@android:interpolator/fast_out_linear_in"
-    android:shareInterpolator="true">
-    <alpha android:fromAlpha="1" android:toAlpha="0" />
-    <translate android:fromXDelta="0" android:toXDelta="18%" />
+    android:shareInterpolator="false">
+    <alpha android:fromAlpha="1" android:toAlpha="0" android:startOffset="140" android:duration="220"
+        android:interpolator="@android:interpolator/linear" />
+    <translate android:fromXDelta="0" android:toXDelta="18%" android:duration="360"
+        android:interpolator="@android:interpolator/fast_out_linear_in" />
     <scale android:fromXScale="1" android:toXScale="0.98" android:fromYScale="1" android:toYScale="0.98"
-        android:pivotX="50%" android:pivotY="50%" />
+        android:pivotX="50%" android:pivotY="50%" android:duration="360"
+        android:interpolator="@android:interpolator/fast_out_linear_in" />
 </set>
