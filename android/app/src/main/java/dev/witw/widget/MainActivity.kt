@@ -160,14 +160,21 @@ class MainActivity : Activity() {
 
     /** 위젯·알림·미리보기 어디서 넘겨도 미리보기는 같은 움직임(겹쳐 흐름)으로 따라간다. */
     private fun turn(f: Feed) {
-        val flip = holders[f]?.findViewById<ViewFlipper>(R.id.flipper) ?: return drawCard(f)
+        val frame = holders[f] ?: return drawCard(f)
+        val flip = frame.findViewById<ViewFlipper>(R.id.flipper) ?: return drawCard(f)
+        val back = frame.findViewById<ViewFlipper>(R.id.flipper_back)
         val i = Store.index(this, f)
-        if (i < flip.childCount && flip.displayedChild != i) {
-            flip.displayedChild = i
-            val frame = holders[f] ?: return
-            // 늘 도는 장면은 그대로 이어 가며 색만 바꾸고, 넘김 효과를 한 번 재생한다(홈 위젯과 같은 그림)
+        val n = flip.childCount
+        val prev = shown[f] ?: flip.displayedChild
+        if (i < n && prev != i) {
+            // 방향: 한 칸 앞(끝에서 처음으로 도는 경우 포함)이면 다음, 아니면 이전
+            val dir = if (n > 0 && i == (prev + 1) % n) 1 else -1
+            flip.alpha = if (dir > 0) 1f else 0f
+            back?.alpha = if (dir > 0) 0f else 1f
+            flip.displayedChild = i; back?.displayedChild = i
+            // 늘 도는 장면은 그대로 이어 가며 색만 바꾸고, 그 방향의 넘김 효과를 한 번 재생한다(홈 위젯과 같은 그림)
             Render.hueRes(this, f)?.let { frame.findViewById<android.widget.ProgressBar>(Render.sceneId(f))?.indeterminateTintList = getColorStateList(it) }
-            if (motionOn) frame.findViewById<View>(Render.turnId(f))?.let { replay(it, 1700) }
+            if (motionOn) frame.findViewById<View>(Render.turnId(f, dir))?.let { replay(it, 1700) }
         }
         shown[f] = i
     }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 이전 카드(◀): 지금 카드는 오른쪽으로 밀려 나가며 옅어진다. -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="320"
+    android:interpolator="@android:interpolator/fast_out_linear_in"
+    android:shareInterpolator="true">
+    <alpha android:fromAlpha="1" android:toAlpha="0" />
+    <translate android:fromXDelta="0" android:toXDelta="18%" />
+    <scale android:fromXScale="1" android:toXScale="0.98" android:fromYScale="1" android:toYScale="0.98"
+        android:pivotX="50%" android:pivotY="50%" />
+</set>

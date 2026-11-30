@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 카드 넘김(이머징·우주): 궤도 위로 빛의 꼬리가 시계 방향(이전 카드)으로 감겨 돌고, 불꽃 알갱이가 궤도를 따라 회전한다. 나타날 때·사라질 때 옅어지며.
+     흰색으로 그리고 카드 색으로 물들인다. 글자보다 «뒤»에 있도록 모양은 또렷하게 두되 많이 투명하게 했다.
+     움직임은 이동·회전·확대·투명도만(렌더 스레드에서 돈다, 경로 따라가기 금지). 생성기: android/tools/scenes.py -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="360dp" android:height="200dp" android:viewportWidth="360" android:viewportHeight="200">
+            <path android:name="t0" android:strokeColor="#D8FFFFFF" android:strokeWidth="2.6" android:strokeAlpha="0" android:strokeLineCap="round" android:trimPathStart="0" android:trimPathEnd="0.22" android:trimPathOffset="0.00" android:pathData="M328,78 A46,17 0 1,1 236,78 A46,17 0 1,1 328,78" />
+            <path android:name="t1" android:strokeColor="#D8FFFFFF" android:strokeWidth="2.1" android:strokeAlpha="0" android:strokeLineCap="round" android:trimPathStart="0" android:trimPathEnd="0.22" android:trimPathOffset="0.33" android:pathData="M358,78 A76,29 0 1,1 206,78 A76,29 0 1,1 358,78" />
+            <path android:name="t2" android:strokeColor="#D8FFFFFF" android:strokeWidth="1.6" android:strokeAlpha="0" android:strokeLineCap="round" android:trimPathStart="0" android:trimPathEnd="0.22" android:trimPathOffset="0.66" android:pathData="M390,78 A108,41 0 1,1 174,78 A108,41 0 1,1 390,78" />
+            <group android:translateX="282" android:translateY="78" android:scaleY="0.38">
+                <group android:name="s0" android:rotation="0">
+                    <path android:name="s0p" android:fillColor="#D8FFFFFF" android:fillAlpha="0" android:pathData="M37.6,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0" />
+                </group>
+            </group>
+            <group android:translateX="282" android:translateY="78" android:scaleY="0.38">
+                <group android:name="s1" android:rotation="30">
+                    <path android:name="s1p" android:fillColor="#D8FFFFFF" android:fillAlpha="0" android:pathData="M60.1,0 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0" />
+                </group>
+            </group>
+            <group android:translateX="282" android:translateY="78" android:scaleY="0.38">
+                <group android:name="s2" android:rotation="60">
+                    <path android:name="s2p" android:fillColor="#D8FFFFFF" android:fillAlpha="0" android:pathData="M82.6,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
+                </group>
+            </group>
+            <group android:translateX="282" android:translateY="78" android:scaleY="0.38">
+                <group android:name="s3" android:rotation="90">
+                    <path android:name="s3p" android:fillColor="#D8FFFFFF" android:fillAlpha="0" android:pathData="M103.6,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0" />
+                </group>
+            </group>
+            <group android:translateX="282" android:translateY="78" android:scaleY="0.38">
+                <group android:name="s4" android:rotation="120">
+                    <path android:name="s4p" android:fillColor="#D8FFFFFF" android:fillAlpha="0" android:pathData="M38.1,0 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0" />
+                </group>
+            </group>
+            <group android:translateX="282" android:translateY="78" android:scaleY="0.38">
+                <group android:name="s5" android:rotation="150">
+                    <path android:name="s5p" android:fillColor="#D8FFFFFF" android:fillAlpha="0" android:pathData="M60.6,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
+                </group>
+            </group>
+            <group android:translateX="282" android:translateY="78" android:scaleY="0.38">
+                <group android:name="s6" android:rotation="180">
+                    <path android:name="s6p" android:fillColor="#D8FFFFFF" android:fillAlpha="0" android:pathData="M81.6,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0" />
+                </group>
+            </group>
+            <group android:translateX="282" android:translateY="78" android:scaleY="0.38">
+                <group android:name="s7" android:rotation="210">
+                    <path android:name="s7p" android:fillColor="#D8FFFFFF" android:fillAlpha="0" android:pathData="M104.1,0 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0" />
+                </group>
+            </group>
+            <group android:translateX="282" android:translateY="78" android:scaleY="0.38">
+                <group android:name="s8" android:rotation="240">
+                    <path android:name="s8p" android:fillColor="#D8FFFFFF" android:fillAlpha="0" android:pathData="M38.6,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
+                </group>
+            </group>
+            <group android:translateX="282" android:translateY="78" android:scaleY="0.38">
+                <group android:name="s9" android:rotation="270">
+                    <path android:name="s9p" android:fillColor="#D8FFFFFF" android:fillAlpha="0" android:pathData="M59.6,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0" />
+                </group>
+            </group>
+            <group android:translateX="282" android:translateY="78" android:scaleY="0.38">
+                <group android:name="s10" android:rotation="300">
+                    <path android:name="s10p" android:fillColor="#D8FFFFFF" android:fillAlpha="0" android:pathData="M82.1,0 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0" />
+                </group>
+            </group>
+            <group android:translateX="282" android:translateY="78" android:scaleY="0.38">
+                <group android:name="s11" android:rotation="330">
+                    <path android:name="s11p" android:fillColor="#D8FFFFFF" android:fillAlpha="0" android:pathData="M104.6,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
+                </group>
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="t0"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="trimPathOffset" android:valueFrom="0.0" android:valueTo="0.75" android:valueType="floatType" android:duration="1000" android:interpolator="@android:interpolator/decelerate_quad" /><objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:duration="140" android:interpolator="@android:interpolator/linear" /><objectAnimator android:propertyName="strokeAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="860" android:startOffset="140" android:interpolator="@android:interpolator/accelerate_quad" /><objectAnimator android:propertyName="trimPathEnd" android:valueFrom="0.22" android:valueTo="0.04" android:valueType="floatType" android:duration="1000" android:interpolator="@android:interpolator/accelerate_quad" /></set></aapt:attr></target>
+    <target android:name="t1"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="trimPathOffset" android:valueFrom="0.33" android:valueTo="1.08" android:valueType="floatType" android:duration="1000" android:startOffset="70" android:interpolator="@android:interpolator/decelerate_quad" /><objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:duration="140" android:startOffset="70" android:interpolator="@android:interpolator/linear" /><objectAnimator android:propertyName="strokeAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="860" android:startOffset="210" android:interpolator="@android:interpolator/accelerate_quad" /><objectAnimator android:propertyName="trimPathEnd" android:valueFrom="0.22" android:valueTo="0.04" android:valueType="floatType" android:duration="1000" android:startOffset="70" android:interpolator="@android:interpolator/accelerate_quad" /></set></aapt:attr></target>
+    <target android:name="t2"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="trimPathOffset" android:valueFrom="0.66" android:valueTo="1.41" android:valueType="floatType" android:duration="1000" android:startOffset="140" android:interpolator="@android:interpolator/decelerate_quad" /><objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:duration="140" android:startOffset="140" android:interpolator="@android:interpolator/linear" /><objectAnimator android:propertyName="strokeAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="860" android:startOffset="280" android:interpolator="@android:interpolator/accelerate_quad" /><objectAnimator android:propertyName="trimPathEnd" android:valueFrom="0.22" android:valueTo="0.04" android:valueType="floatType" android:duration="1000" android:startOffset="140" android:interpolator="@android:interpolator/accelerate_quad" /></set></aapt:attr></target>
+    <target android:name="s0"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:valueFrom="0" android:valueTo="150" android:valueType="floatType" android:duration="900" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="s0p"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:duration="120" android:interpolator="@android:interpolator/linear" /><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="780" android:startOffset="120" android:interpolator="@android:interpolator/accelerate_quad" /></set></aapt:attr></target>
+    <target android:name="s1"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:valueFrom="30" android:valueTo="180" android:valueType="floatType" android:duration="900" android:startOffset="50" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="s1p"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:duration="120" android:startOffset="50" android:interpolator="@android:interpolator/linear" /><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="780" android:startOffset="170" android:interpolator="@android:interpolator/accelerate_quad" /></set></aapt:attr></target>
+    <target android:name="s2"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:valueFrom="60" android:valueTo="210" android:valueType="floatType" android:duration="900" android:startOffset="100" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="s2p"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:duration="120" android:startOffset="100" android:interpolator="@android:interpolator/linear" /><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="780" android:startOffset="220" android:interpolator="@android:interpolator/accelerate_quad" /></set></aapt:attr></target>
+    <target android:name="s3"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:valueFrom="90" android:valueTo="240" android:valueType="floatType" android:duration="900" android:startOffset="150" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="s3p"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:duration="120" android:startOffset="150" android:interpolator="@android:interpolator/linear" /><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="780" android:startOffset="270" android:interpolator="@android:interpolator/accelerate_quad" /></set></aapt:attr></target>
+    <target android:name="s4"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:valueFrom="120" android:valueTo="270" android:valueType="floatType" android:duration="900" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="s4p"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:duration="120" android:interpolator="@android:interpolator/linear" /><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="780" android:startOffset="120" android:interpolator="@android:interpolator/accelerate_quad" /></set></aapt:attr></target>
+    <target android:name="s5"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:valueFrom="150" android:valueTo="300" android:valueType="floatType" android:duration="900" android:startOffset="50" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="s5p"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:duration="120" android:startOffset="50" android:interpolator="@android:interpolator/linear" /><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="780" android:startOffset="170" android:interpolator="@android:interpolator/accelerate_quad" /></set></aapt:attr></target>
+    <target android:name="s6"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:valueFrom="180" android:valueTo="330" android:valueType="floatType" android:duration="900" android:startOffset="100" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="s6p"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:duration="120" android:startOffset="100" android:interpolator="@android:interpolator/linear" /><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="780" android:startOffset="220" android:interpolator="@android:interpolator/accelerate_quad" /></set></aapt:attr></target>
+    <target android:name="s7"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:valueFrom="210" android:valueTo="360" android:valueType="floatType" android:duration="900" android:startOffset="150" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="s7p"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:duration="120" android:startOffset="150" android:interpolator="@android:interpolator/linear" /><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="780" android:startOffset="270" android:interpolator="@android:interpolator/accelerate_quad" /></set></aapt:attr></target>
+    <target android:name="s8"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:valueFrom="240" android:valueTo="390" android:valueType="floatType" android:duration="900" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="s8p"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:duration="120" android:interpolator="@android:interpolator/linear" /><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="780" android:startOffset="120" android:interpolator="@android:interpolator/accelerate_quad" /></set></aapt:attr></target>
+    <target android:name="s9"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:valueFrom="270" android:valueTo="420" android:valueType="floatType" android:duration="900" android:startOffset="50" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="s9p"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:duration="120" android:startOffset="50" android:interpolator="@android:interpolator/linear" /><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="780" android:startOffset="170" android:interpolator="@android:interpolator/accelerate_quad" /></set></aapt:attr></target>
+    <target android:name="s10"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:valueFrom="300" android:valueTo="450" android:valueType="floatType" android:duration="900" android:startOffset="100" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="s10p"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:duration="120" android:startOffset="100" android:interpolator="@android:interpolator/linear" /><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="780" android:startOffset="220" android:interpolator="@android:interpolator/accelerate_quad" /></set></aapt:attr></target>
+    <target android:name="s11"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:valueFrom="330" android:valueTo="480" android:valueType="floatType" android:duration="900" android:startOffset="150" android:interpolator="@android:interpolator/decelerate_quad" /></aapt:attr></target>
+    <target android:name="s11p"><aapt:attr name="android:animation"><set><objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:duration="120" android:startOffset="150" android:interpolator="@android:interpolator/linear" /><objectAnimator android:propertyName="fillAlpha" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:duration="780" android:startOffset="270" android:interpolator="@android:interpolator/accelerate_quad" /></set></aapt:attr></target>
+</animated-vector>

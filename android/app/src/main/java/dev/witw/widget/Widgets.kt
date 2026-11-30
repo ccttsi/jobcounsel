@@ -86,7 +86,13 @@ object Render {
     /* ───────── 장면: 늘 도는 장면(바탕) · 넘김 효과 · 흔들기 효과 ───────── */
 
     fun sceneId(f: Feed) = if (f == Feed.BRIEFING) R.id.aura else R.id.orbit
-    fun turnId(f: Feed) = if (f == Feed.BRIEFING) R.id.turn_br else R.id.turn_em
+    /** 넘김 효과: dir > 0 다음(▶), dir < 0 이전(◀) — 방향이 거울로 바뀐다. */
+    fun turnId(f: Feed, dir: Int) = when {
+        f == Feed.BRIEFING && dir >= 0 -> R.id.turn_br_n
+        f == Feed.BRIEFING -> R.id.turn_br_p
+        dir >= 0 -> R.id.turn_em_n
+        else -> R.id.turn_em_p
+    }
     fun burstId(f: Feed) = if (f == Feed.BRIEFING) R.id.burst_br else R.id.burst_em
 
     /** 지금 보이는 카드의 갈래 색(자원 id). */
@@ -126,14 +132,18 @@ object Render {
      * 한 장 넘기기: 보이는 장만 바꿔 두 장이 겹쳐 흐르게 한다.
      * 늘 도는 장면은 다시 시작하지 않고 색만 새 카드 색으로 바꾼다(이어서 흐른다). 넘김 효과를 한 번 재생하고, 알림도 같은 장으로 맞춘다.
      */
-    fun move(c: Context, f: Feed) {
+    fun move(c: Context, f: Feed, dir: Int = 1) {
         val ids = ids(c, f)
         if (ids.isNotEmpty()) {
             val v = RemoteViews(c.packageName, R.layout.widget_root)
+            // 누른 방향의 카드 묶음만 보이게 하고, 두 묶음 모두 같은 장으로 맞춘다(보이는 쪽만 그 방향으로 밀려 들어온다)
+            v.setFloat(R.id.flipper, "setAlpha", if (dir >= 0) 1f else 0f)
+            v.setFloat(R.id.flipper_back, "setAlpha", if (dir >= 0) 0f else 1f)
             v.setDisplayedChild(R.id.flipper, index(c, f))
+            v.setDisplayedChild(R.id.flipper_back, index(c, f))
             if (Build.VERSION.SDK_INT >= 31) hueRes(c, f)?.let { v.setColorStateList(sceneId(f), "setIndeterminateTintList", it) }
             AppWidgetManager.getInstance(c).partiallyUpdateAppWidget(ids, v)
-            if (c.motionOn) play(c, f, turnId(f), 1700)
+            if (c.motionOn) play(c, f, turnId(f, dir), 1700)
         }
         Notifier.show(c)
     }
@@ -159,7 +169,12 @@ object Render {
         val base = if (f == Feed.BRIEFING) 100 else 200
         val cards = Store.edition(c, f)?.cards ?: emptyList()
         v.removeAllViews(R.id.flipper)
-        cards.forEachIndexed { i, card -> v.addView(R.id.flipper, item(c, f, i, cards.size, card, g)) }
+        v.removeAllViews(R.id.flipper_back)
+        // 같은 카드 묶음을 두 벌(다음·이전 방향) — 카드 그림은 한 번만 만들어 두 묶음이 함께 쓴다(그래프 비트맵도 한 장)
+        cards.forEachIndexed { i, card ->
+            val one = item(c, f, i, cards.size, card, g)
+            v.addView(R.id.flipper, one); v.addView(R.id.flipper_back, one)
+        }
         val has = cards.isNotEmpty()
         v.setViewVisibility(R.id.empty, if (has) View.GONE else View.VISIBLE)
         v.setViewVisibility(R.id.nav, if (has) View.VISIBLE else View.GONE)
@@ -169,7 +184,8 @@ object Render {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
         v.setOnClickPendingIntent(R.id.prev, action(c, ActionReceiver.PREV, f, base + 1))
         v.setOnClickPendingIntent(R.id.next, action(c, ActionReceiver.NEXT, f, base + 2))
-        if (has) v.setDisplayedChild(R.id.flipper, index(c, f))
+        if (has) { v.setDisplayedChild(R.id.flipper, index(c, f)); v.setDisplayedChild(R.id.flipper_back, index(c, f)) }
+        v.setFloat(R.id.flipper, "setAlpha", 1f); v.setFloat(R.id.flipper_back, "setAlpha", 0f)
         // 늘 도는 장면(바탕): 브리핑은 어항, 이머징은 궤도 관측. 지금 카드 색으로 물든다. 움직임을 끄면 GONE이라 그리기도 멈춘다.
         v.setViewVisibility(sceneId(f), if (has && c.motionOn) View.VISIBLE else View.GONE)
         v.setViewVisibility(sceneId(f.other()), View.GONE)
