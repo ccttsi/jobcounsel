@@ -194,7 +194,7 @@ class MainActivity : Activity() {
             flip.displayedChild = i; back?.displayedChild = i
             // 늘 도는 장면은 그대로 이어 가며 색만 바꾸고, 그 방향의 넘김 효과를 한 번 재생한다(홈 위젯과 같은 그림)
             Render.hueRes(this, f)?.let { frame.findViewById<android.widget.ProgressBar>(Render.sceneId(f))?.indeterminateTintList = getColorStateList(it) }
-            if (motionOn) frame.findViewById<View>(Render.turnId(f, dir))?.let { replay(it, 1700) }
+            if (motionOn) frame.findViewById<View>(Render.turnId(f, dir))?.let { replay(it, 2000) }
         }
         shown[f] = i
     }

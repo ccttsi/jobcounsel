@@ -202,8 +202,8 @@ def shower(pa, sa):
 #    dir = -1: 다음 카드(오른쪽→왼쪽으로 쓸림), +1: 이전 카드(왼쪽→오른쪽).
 def turn_water(pa, dir):
     g = ""; t = ""
-    x0, x1 = (400, -60) if dir < 0 else (-40, 420)
-    ms = 950
+    x0, x1 = (400, 70) if dir < 0 else (-40, 290)
+    ms = 1050
     # 물결 마루: 휘어진 초승달 몇 겹(앞이 진하고 뒤로 갈수록 옅게) — 쓸리는 방향으로 볼록
     crest = "M0,-30 C{b},40 {b},160 0,230 C{c},160 {c},40 0,-30 Z"
     for k, (bulge, al, lag) in enumerate([(26, 1.0, 0), (18, 0.55, 60), (12, 0.3, 120)]):
@@ -214,12 +214,13 @@ def turn_water(pa, dir):
             </group>
 '''
         t += tgt(f"c{k}", once("translateX", x0, x1, ms, "decelerate_quad", lag))
-        t += tgt(f"c{k}p", "<set>" + once("fillAlpha", 0, al, 150, "linear", lag) + once("fillAlpha", al, 0, ms - 150, "accelerate_quad", lag + 150) + "</set>")
+        t += tgt(f"c{k}p", "<set>" + once("fillAlpha", 0, al, 150, "linear", lag) + once("fillAlpha", al, 0, ms - 150, "linear_out_slow_in", lag + 150) + "</set>")
     # 공기방울: 마루가 지나간 자리에서 생겨 마루를 따라 조금 끌려가며 위로 구르고 커졌다 사라진다
     for k in range(14):
-        bx = 30 + k * 23 if dir < 0 else 330 - k * 23
+        bx = 80 + k * 20 if dir < 0 else 280 - k * 20
         by = 40 + (k * 41) % 130
-        pass_t = int(abs(bx - x0) / abs(x1 - x0) * ms)          # 마루가 이 자리를 지나는 때
+        frac = min(1.0, abs(bx - x0) / abs(x1 - x0))
+        pass_t = int((1 - (1 - frac) ** 0.5) * ms)               # 마루가 이 자리를 지나는 때(감속 이동의 역함수)
         life = 650 + (k % 3) * 120
         drift = 28 * (-1 if dir < 0 else 1)
         r = 1.8 + (k % 3) * 1.0
@@ -231,7 +232,7 @@ def turn_water(pa, dir):
 '''
         t += tgt(f"b{k}", once("translateX", bx, bx + drift, life, "decelerate_quad", pass_t), once("translateY", by, by - 34, life, "decelerate_quad", pass_t))
         t += tgt(f"b{k}s", once("scaleX", 0.3, 1.25, life, "decelerate_quad", pass_t), once("scaleY", 0.3, 1.25, life, "decelerate_quad", pass_t))
-        t += tgt(f"b{k}p", "<set>" + once("fillAlpha", 0, 1, 120, "linear", pass_t) + once("fillAlpha", 1, 0, life - 120, "accelerate_quad", pass_t + 120) + "</set>")
+        t += tgt(f"b{k}p", "<set>" + once("fillAlpha", 0, 1, 120, "linear", pass_t) + once("fillAlpha", 1, 0, life - 120, "linear_out_slow_in", pass_t + 120) + "</set>")
     side = "오른쪽→왼쪽(다음 카드)" if dir < 0 else "왼쪽→오른쪽(이전 카드)"
     return wrap(g, t, f"카드 넘김(브리핑·어항): 물결 마루가 {side}으로 쓸고 지나가고, 지나간 자리에서 공기방울이 구르며 떠올랐다 사라진다. 나타날 때·사라질 때 옅어지며.")
 
@@ -247,8 +248,8 @@ def turn_orbit(pa, dir):
         a0, a1 = (0.0, -0.75) if dir < 0 else (0.0, 0.75)
         g += f'            <path android:name="t{k}" android:strokeColor="#{A(pa)}FFFFFF" android:strokeWidth="{2.6 - k*0.5:.1f}" android:strokeAlpha="0" android:strokeLineCap="round" android:trimPathStart="0" android:trimPathEnd="0.22" android:trimPathOffset="{(k*0.33)%1:.2f}" android:pathData="{d}" />\n'
         t += tgt(f"t{k}", "<set>" + once("trimPathOffset", round((k*0.33)%1, 2), round((k*0.33)%1 + a1, 2), ms, "decelerate_quad", off)
-                 + once("strokeAlpha", 0, 1, 140, "linear", off) + once("strokeAlpha", 1, 0, ms - 140, "accelerate_quad", off + 140)
-                 + once("trimPathEnd", 0.22, 0.04, ms, "accelerate_quad", off) + "</set>")
+                 + once("strokeAlpha", 0, 1, 140, "linear", off) + once("strokeAlpha", 1, 0, ms - 140, "linear_out_slow_in", off + 140)
+                 + once("trimPathEnd", 0.22, 0.04, ms, "linear_out_slow_in", off) + "</set>")
     # 불꽃 알갱이: 궤도 중심을 돌며 빠르게 감겨 나간다(납작한 궤도: 바깥 그룹이 세로 0.38배)
     for k in range(12):
         rad = 40 + (k % 4) * 22; a0 = k * 30; sweep = 150 * (-1 if dir < 0 else 1); off = (k % 4) * 50
@@ -259,7 +260,7 @@ def turn_orbit(pa, dir):
             </group>
 '''
         t += tgt(f"s{k}", once("rotation", a0, a0 + sweep, ms - 100, "decelerate_quad", off))
-        t += tgt(f"s{k}p", "<set>" + once("fillAlpha", 0, 1, 120, "linear", off) + once("fillAlpha", 1, 0, ms - 220, "accelerate_quad", off + 120) + "</set>")
+        t += tgt(f"s{k}p", "<set>" + once("fillAlpha", 0, 1, 120, "linear", off) + once("fillAlpha", 1, 0, ms - 220, "linear_out_slow_in", off + 120) + "</set>")
     way = "시계 반대 방향(다음 카드)" if dir < 0 else "시계 방향(이전 카드)"
     return wrap(g, t, f"카드 넘김(이머징·우주): 궤도 위로 빛의 꼬리가 {way}으로 감겨 돌고, 불꽃 알갱이가 궤도를 따라 회전한다. 나타날 때·사라질 때 옅어지며.")
 

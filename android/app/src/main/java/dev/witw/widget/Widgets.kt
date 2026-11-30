@@ -149,7 +149,7 @@ object Render {
             v.setDisplayedChild(R.id.flipper_back, index(c, f))
             if (Build.VERSION.SDK_INT >= 31) hueRes(c, f)?.let { v.setColorStateList(sceneId(f), "setIndeterminateTintList", it) }
             AppWidgetManager.getInstance(c).partiallyUpdateAppWidget(ids, v)
-            if (c.motionOn) play(c, f, turnId(f, dir), 1700)
+            if (c.motionOn) play(c, f, turnId(f, dir), 2000)
         }
         Notifier.show(c)
     }
