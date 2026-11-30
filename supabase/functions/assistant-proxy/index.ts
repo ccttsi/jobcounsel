@@ -48,6 +48,13 @@ import {
 } from './prompt.ts';
 import type { Evidence } from './prompt.ts';
 
+/* 개인정보 마스킹(pii-mask.js, assets/pii-mask.js 와 바이트까지 같은 사본) — 질문에 섞여 온
+   이름·전화번호·주민번호·이메일·계좌·주소·생년월일을 모델에 닿기 전에 이름표([전화번호])로 바꾼다.
+   화면(assets/assistant.js)이 먼저 가리지만, 화면을 건너뛴 호출도 있으므로 여기가 마지막 관문이다. */
+import './pii-mask.js';
+type PiiMasked = { text: string; hits: unknown[]; counts: Record<string, number>; labels: string[]; total: number };
+const PII = (globalThis as unknown as { JCPiiMask: { mask: (q: string) => PiiMasked } }).JCPiiMask;
+
 /* AUP-5 답 검사기 — 답을 내보내기 전에 ① 법정 수치를 원천(data/legal-constants.json)과 대조해 고치거나
    「자료실 기준 값」 한 줄을 붙이고 ② 자료실 장부(assets/tools.js)에 없는 주소를 지운다.
    answer-check.js 는 assistant/answer-check.js 와 바이트까지 같은 사본이고, 값은 check-data.js(생성물)만 읽는다. */
@@ -897,6 +904,12 @@ function streamAnswer(
 
 /* ---------------------------------------------------------------- 동작 */
 
+/* 질문에서 가린 개인정보의 «종류와 수»만 응답에 싣는다(값은 어디에도 되돌려 보내지 않는다).
+   화면이 먼저 가리므로 보통은 화면이 아는 값과 같고, 화면을 건너뛴 호출에서는 이 칸이 유일한 안내다. */
+function piiBrief(p: PiiMasked): { total: number; labels: string[] } | null {
+  return p && p.total ? { total: p.total, labels: p.labels.slice() } : null;
+}
+
 async function handle(req: Request, origin: string | null): Promise<Response> {
   if (!SUPABASE_URL || !SERVICE_KEY) return bad(origin, 'server', '서버 설정이 비어 있습니다.', 500);
   if (MASTER.length < 16) return bad(origin, 'server', '키 암호화 열쇠(JC_KEY_MASTER_SECRET)가 설정되지 않았습니다.', 500);
@@ -972,7 +985,10 @@ async function handle(req: Request, origin: string | null): Promise<Response> {
     if (JSON.stringify(body).length > MAX_ASK_BODY) {
       return bad(origin, 'bad_request', '질문에 딸린 내용이 너무 큽니다. 질문을 조금 줄여 주세요.', 413);
     }
-    const question = String(body.question || '').trim();
+    /* 개인정보는 여기서 지운다 — 아래의 범위 판정·라우터·검색·모델 호출은 모두 가린 질문만 본다. */
+    const rawQuestion = String(body.question || '').trim();
+    const pii = PII.mask(rawQuestion);
+    const question = pii.text;
     if (question.length < 2) return bad(origin, 'bad_request', '질문을 조금 더 적어 주세요.');
     if (question.length > MAX_Q) return bad(origin, 'bad_request', '질문이 너무 깁니다. 조금 줄여 주세요.', 413);
 
@@ -983,7 +999,7 @@ async function handle(req: Request, origin: string | null): Promise<Response> {
     if (guard.verdict === 'attack') {
       return out(200, {
         ok: true, answer: GUARD.message, references: [], web: [], websearch: false,
-        mode: null, provider: 'guard', model: '', scope: 'guard',
+        mode: null, provider: 'guard', model: '', scope: 'guard', masked: piiBrief(pii),
       }, origin);
     }
 
@@ -992,7 +1008,7 @@ async function handle(req: Request, origin: string | null): Promise<Response> {
     if (scope.verdict === 'off') {
       return out(200, {
         ok: true, answer: scope.message, references: [], web: [], websearch: false,
-        mode: null, provider: 'scope', model: '', scope: 'off', scope_cats: scope.cats,
+        mode: null, provider: 'scope', model: '', scope: 'off', scope_cats: scope.cats, masked: piiBrief(pii),
       }, origin);
     }
 
@@ -1001,12 +1017,12 @@ async function handle(req: Request, origin: string | null): Promise<Response> {
           빠른 버튼 모드(easy3·mock·compare·opening)는 그 모드의 답 틀이 우선이므로 계산 툴을 건너뛴다. */
     const mode0 = MODES.includes(String(body.mode || '')) ? String(body.mode) : '';
     const stream0 = body.stream === true;
-    const prevQ = cleanPrev(body.prev);
+    const prevQ = cleanPrev(body.prev).map((p: string) => PII.mask(p).text);
     const lane = ROUTER.check(question, { prev: prevQ });
     if (lane.kind === 'refusal') {
       return out(200, {
         ok: true, answer: lane.message, references: [], web: [], websearch: false,
-        mode: null, provider: 'router', model: '', scope: 'off', scope_cats: lane.cats,
+        mode: null, provider: 'router', model: '', scope: 'off', scope_cats: lane.cats, masked: piiBrief(pii),
       }, origin);
     }
     if (lane.kind === 'calc' && lane.complete && !mode0) {
@@ -1014,7 +1030,7 @@ async function handle(req: Request, origin: string | null): Promise<Response> {
       const payload = {
         ok: true, answer: checked.answer.slice(0, 4000), references: checked.references,
         checked: checked.fixed, qtype: 'calc', web: [], websearch: false, mode: null,
-        provider: 'calc', model: '', scope: scope.verdict,
+        provider: 'calc', model: '', scope: scope.verdict, masked: piiBrief(pii),
       };
       return stream0 ? streamFixed(payload, origin) : out(200, payload, origin);
     }
@@ -1093,6 +1109,7 @@ async function handle(req: Request, origin: string | null): Promise<Response> {
       provider: 'gemini',
       model: reply.model,
       scope: scope.verdict,
+      masked: piiBrief(pii),
     }, origin);
   }
 

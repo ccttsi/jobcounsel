@@ -27,6 +27,7 @@
 | | **비서 답 검사기** (`json`에 함께 돈다 — `--only answercheck`로 따로) — 서버가 답을 내보내기 전에 쓰는 규칙(`supabase/functions/assistant-proxy/check-data.js`)이 원천(`data/legal-constants.json`·`assets/tools.js`)과 같은지, `assistant/answer-check.js`와 서버 사본이 바이트까지 같은지, 시험 문항 21개(고쳐야 할 것·건드리면 안 되는 것)가 기대대로인지, 자료실 지면 글 8천여 문장이 하나도 바뀌지 않는지(오탐 0) | 규칙을 고쳤으면 `python3 ops/scripts/build_answer_check.py`로 다시 만들고, 사본은 `cp assistant/answer-check.js supabase/functions/assistant-proxy/answer-check.js` |
 | | **비서 질문 유형 판정기** (`json`에 함께 돈다 — `--only qtype`로 따로) — 질문을 계산·제도·안내·상담 진행으로 나누는 `assistant/qtype.js`와 서버 사본이 바이트까지 같은지, 시험 문장 42개(구어·줄임말)가 기대대로인지, 성적표 문항 248개의 사람이 적은 정답표(`ops/eval/qtype-labels.json`)와 견준 정확도가 문턱(훈련 98%·시험 85%·전체 90%·유형마다 80%)을 넘는지, `prompt.ts`에 네 유형의 답 틀·공통 원칙이 있고 `typeBrief`가 질문·앞 질문을 따라 골라 주는지 | 판정 낱말을 고쳤으면 `cp assistant/qtype.js supabase/functions/assistant-proxy/qtype.js`로 사본을 맞춘다. 정확도가 떨어지면 어느 문항이 틀렸는지(최대 3개) 실패 줄에 함께 나온다 |
 | | **앞단 라우터·결정론적 계산 툴** (`json`에 함께 돈다 — `--only router`로 따로) — 비서가 모델을 부르기 전에 질문을 거절·계산·상담으로 나누는 `assistant/router.js`와 계산 툴 `assistant/calc-tools.js`·값 사본 `supabase/functions/assistant-proxy/calc-data.js` 가 서버 사본(`supabase/functions/assistant-proxy/`)과 바이트까지 같은지, 값 사본이 원천(`data/legal-constants.json`·`data/calc-tables.json`)과 같은지(`build_calc_data.py --check`), 시험 44문(거절 12·계산 24·상담 8)이 기대 갈래·툴·완결 여부와 같은지, 계산 값이 법정 수치와 같은지, 계산 답이 AUP-5 답 검사기를 고치지 않고 지나가는지, `index.ts` 가 **키를 꺼내기 전에** 라우터를 부르고 거절은 즉시·계산은 `provider: 'calc'` 로 답하는지. 부수 검사로 `assistant/test/answer-check-cases.json` 의 «계산 결과 기초일액은 건드리지 않는다» 문항이 상한 오탐을 막는다 | 판정 낱말·산식을 고쳤으면 `cp assistant/router.js assistant/calc-tools.js supabase/functions/assistant-proxy/` 로 사본을 맞추고, 값은 원천만 고친 뒤 `python3 ops/scripts/build_calc_data.py`. 기대값을 고칠 때는 원천 수치로 다시 손계산해 `router-cases.json` 에 적는다 |
+| | **개인정보 자동 마스킹** (`json`에 함께 돈다 — `--only pii`로 따로) — `assets/pii-mask.js` 와 서버 사본(`supabase/functions/assistant-proxy/pii-mask.js`)이 바이트까지 같은지, 시험 53문(가려야 할 것 + **법정 수치·연도·4자리 코드처럼 가리면 안 되는 것**), 자료실 지면 글 8,283문 **오탐 0**, 화면(`assets/assistant.js`)·서버(`index.ts`)가 실제로 부르는지. **네트워크 0** | 사본은 `cp assets/pii-mask.js supabase/functions/assistant-proxy/pii-mask.js`. 오탐이 나면 규칙을 좁힌다 — 정상 상담 수치를 가리면 답이 망가진다. §1-5 |
 | | **자가 면역 점검** (`json`에 함께 돈다 — `--only immune`로 따로) — 죽은 링크·마감 경과·기준연도 노후를 찾는 `ops/scripts/immune_check.py` 의 판정 규칙 자기시험(네트워크 0), `ops/immune/config.json` 의 원천 파일이 실제로 있는지·허용표에 이유와 날짜가 있는지, `ops/immune/report.json` 의 요약 숫자가 목록 길이와 같은지, `queue.md`·`state.json`·`ops/TODO.md` 요약 줄이 리포트와 같은 수를 말하는지. **실제 URL 생존 점검은 CI에서 하지 않는다**(외부 응답에 머지가 흔들리지 않게) — 주 1회 `immune-weekly` 워크플로가 `--live --apply` 로 돌린다 | `python3 ops/scripts/immune_check.py --live --apply` 로 리포트·큐를 다시 만든다. 숫자가 계속 어긋나면 `ops/tests/test_immune.py` 가 어느 칸인지 알려 준다. §1-4 |
 | | **내부 문서 노출 차단** (`js`에 함께 돈다 — `--only expose`로 따로) — 배포 루트에 있는 것이 «공개 화면»인지 «내부 문서»인지 정해져 있는지, `functions/_middleware.js`의 규칙(`INTERNAL_DIRS`·`INTERNAL_EXTS`)이 내부 파일 **80곳**을 빠짐없이 막고 화면이 받는 공개 파일 **187곳**은 막지 않는지, `_routes.json`이 모든 요청을 함수로 보내는지. 판정은 middleware를 **node로 실제로 불러** 받고, 검사 쪽 사본과 어긋나면 실패한다 | 규칙을 고치거나 새 폴더를 `INTERNAL_DIRS`에 넣는다(화면이면 `assets/tools.js` 장부에). §1-3 |
 | `smoke-tests` | 대문·`/briefing/`·`/emerging/` 을 Chromium으로 390·1280에서 열어 콘솔 오류 0 · 같은 사이트 404 0 · 가로 넘침 0 · 44px 미달 0 · 화면이 실제로 그려졌는지 | 실패한 화면 그림(Actions artifact `smoke-failure-shots`)을 보고 고친다 |
@@ -136,6 +137,22 @@ python3 ops/qa/shared_ui_probe.py --base https://witw.pages.dev/   # 배포본�
 - **오탐 방지** — 끊김은 한 번 더, 403·429는 브라우저 UA로 다시(열리면 «봇 차단»으로 기록), 실패·시간 초과는 `--recheck`로 천천히 다시. 그래도 실패한 것만 P0·P1로 올린다.
 - **원본 수집 파일은 고치지 않는다** — 「마감」은 `state.json`에만 적는다(브리핑·알리오 수집과 같은 파일을 두 곳에서 쓰지 않게).
 - 리포트가 45일을 넘기면 실패가 아니라 **참고**로 알린다 — 주 1회 워크플로가 멈춘 것을 알아채기 위해서다.
+
+## 1-5. 개인정보 자동 마스킹 — 보내기 전에 이름표로 (`pii-mask.js`)
+
+비서에게 적는 글은 자유 문장이라 내담자 이름·연락처가 섞여 들어올 수 있다. 자료실은 그런 값을 **받지 않는 것이 원칙**(헌법 제3조 3-3)이므로,
+보내기 전에 종류만 남기고 값을 지운다 — 「김민수」 → 「[이름]」, 「010-1234-5678」 → 「[전화번호]」.
+
+| 단계 | 무엇 | 어디 |
+|---|---|---|
+| ① 화면 | 적는 동안 가려질 곳을 미리 알리고(`전화번호 1곳은 가려서 보내요`), 보내기 전에 가린다. 보낸 말풍선에 종류·수가 붙는다 | `assets/assistant.js` · `assets/pii-mask.js` |
+| ② 서버 | 화면을 건너뛴 호출도 있으므로 `ask` 가 질문과 앞 질문을 한 번 더 가린 뒤 범위 판정·라우터·검색·모델로 넘긴다. 응답에는 **종류·수만** 싣는다(값은 되돌려 보내지 않는다) | `supabase/functions/assistant-proxy/index.ts` |
+| ③ 시험 | 시험 53문 + 지면 글 8,283문 오탐 0. 서버 사본은 **바이트까지 같아야** 통과 | `validate_repo.py --only pii` |
+
+- **가리는 일곱 가지** — 주민등록번호 · 전화번호(휴대폰·지역·+82) · 이메일 · 카드(4-4-4-4·4-6-5)·계좌(앞에 「계좌·통장·입금」이 있을 때만) · 도로명·지번·아파트 주소 · 이름 · 생년월일.
+- **가리지 않는 것** — 법정 수치·금액·시급·지원금, 연도·날짜·기간(2026년 1월 1일), 4자리 이하 코드·개수·나이·비율, 사업자등록번호(3-2-5, 회사 정보). 이름·주소·생년월일은 **문맥이 분명할 때만** 가린다(이름은 성씨+이름 꼴과 앞말을 함께 보고, 「고객 동의가」·「근로자 대표」 같은 낱말은 건드리지 않는다).
+- **왜 지면 글까지 재나** — 규칙이 조금만 느슨해도 「2026년 시급 10,320원이면」 같은 정상 문장이 가려진다. 8천여 문장 오탐 0을 게이트로 두어 그런 회귀를 막는다.
+- **오탐이 나면** `assistant/test/pii-cases.json` 에 그 문장을 «가리면 안 되는 것»으로 넣고 규칙을 좁힌다(시험을 지우지 않는다).
 
 ## 2. 로컬에서 먼저 돌리기
 

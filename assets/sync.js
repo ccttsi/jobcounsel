@@ -219,11 +219,11 @@
       body = '<h2>내 계정</h2><p class="sub">이 기기의 학습 기록과 메모가 계정과 연동되고 있어요.</p>' +
         '<div class="who"><span class="av" aria-hidden="true">' + esc(sess.username.charAt(0).toUpperCase()) + '</span><div><b>' + esc(sess.username) + '</b><span>' + (status.err ? esc(status.err) : ago(status.at || sess.last)) + '</span></div></div>' +
         (sess.admin ? adminCard() : '') +
-        '<div class="row"><button class="btn" data-act="now">지금 연동하기</button><button class="btn keys" data-act="keys">API 키 관리</button><a class="btn deck" href="' + esc(myDeckURL()) + '">마이덱</a><button class="btn" data-act="logout">로그아웃</button></div>' +
+        '<div class="row"><button class="btn" data-act="now">지금 연동하기</button><button class="btn keys" data-act="keys">API 키 관리</button><button class="btn" data-act="records">기록 관리</button><a class="btn deck" href="' + esc(myDeckURL()) + '">마이덱</a><button class="btn" data-act="logout">로그아웃</button></div>' +
         '<p class="msg' + (msg && msg.ok ? ' ok' : '') + '" role="status">' + esc(msg ? msg.t : '') + '</p>' +
         '<details><summary>비밀번호 바꾸기</summary><form data-form="pw"><label class="f">지금 비밀번호' + pwInput('name="old" autocomplete="current-password" required') + '</label>' +
         '<label class="f">새 비밀번호 <small>8자 이상</small>' + pwInput('name="pw" autocomplete="new-password" minlength="8" maxlength="72" required') + '</label><button class="go" type="submit">바꾸기</button></form></details>' +
-        '<details><summary>계정과 기록 완전히 삭제</summary><form data-form="del"><p class="sub">서버에 저장된 아이디·비밀번호·학습 기록·메모가 모두 지워지고 되돌릴 수 없어요. 이 기기에 남은 기록은 그대로 둡니다.</p>' +
+        '<details><summary>계정과 기록 완전히 삭제</summary><form data-form="del"><p class="sub">하나씩 골라 지우려면 위 「기록 관리」를 쓰세요. 여기서는 서버에 저장된 아이디·비밀번호·학습 기록·메모가 모두 지워지고 되돌릴 수 없어요. 이 기기에 남은 기록은 그대로 둡니다.</p>' +
         '<label class="f">비밀번호 확인' + pwInput('name="pw" autocomplete="current-password" required') + '</label><button class="btn bad" type="submit">삭제하기</button></form></details>';
     } else {
       var su = view === 'signup';
@@ -280,6 +280,13 @@
         close();
         if (window.JCAssistant && window.JCAssistant.openKeys) window.JCAssistant.openKeys();
         else setTimeout(function () { if (window.JCAssistant && window.JCAssistant.openKeys) window.JCAssistant.openKeys(); }, 400);
+        return;
+      }
+      if (a === 'records') {
+        /* 내 기록 관리 — 메모·대화·키·마이덱을 하나씩 골라 지우는 화면(비서가 열어 준다). */
+        close();
+        if (window.JCAssistant && window.JCAssistant.openRecords) window.JCAssistant.openRecords();
+        else setTimeout(function () { if (window.JCAssistant && window.JCAssistant.openRecords) window.JCAssistant.openRecords(); }, 500);
         return;
       }
       if (a === 'close') close();
