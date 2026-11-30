@@ -9,6 +9,7 @@
   - 기록 목록은 **화면마다 흩어진 저장소를 한자리로 모은 것**이지 새 저장소를 만든 것이 아니다(메모=localStorage `jc-marks:*`, 대화=계정 기록함+`jc-assist-threads-v1`, 키=계정, 덱=계정+`jc-mydeck-local`). 지운 메모는 `del` 표시를 함께 남겨 다른 기기·계정 사본에서 되살아나지 않게 했다.
   - 지우는 단추는 **목록 아래**(손이 닿는 자리)에 두고 한 번 더 묻는다 — 되돌릴 수 없기 때문. 모두 지우는 길은 기존 「계정과 기록 완전히 삭제」로 남겼다.
 - **잰 값**: 390·1280 × 밝게·세피아·어둡게 — 44px 미달 0 · 가로 넘침 0 · 콘솔 오류 0 · 목록 5갈래 정확 · 고른 2건만 삭제(나머지 보존).
+- **머지**: PR **#624** `13432e72`(본체) · **#626** `c50d27cb`(줄바꿈 keep-all) · `deploy-edge` 성공(assistant-proxy) · 라이브 200.
 - **파일**: 새 `assets/pii-mask.js`·`assets/records.js`·`assistant/test/pii-cases.json`·`ops/scripts/pii_runner.cjs`, 고친 `assets/assistant.js`·`assets/assistant.css`·`assets/sync.js`·`supabase/functions/assistant-proxy/index.ts`(+`pii-mask.js` 사본)·`ops/scripts/validate_repo.py`·`index.html`(#privacy)·`ops/CI.md` §1-5·README·`ops/TODO.md`.
 
 ## 2026-11-30 — 갤럭시 위젯 5차: 번짐 되돌림·투명도 조절 · 흔들기 반응 (태화님: «블러는 뭉개는 게 아니라 투명하게», «물리 흔들기, 넘기기 아님», 누가: 클로드)
