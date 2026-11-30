@@ -209,13 +209,13 @@ CONDITIONS = [
     ("cond:card-age", "condition", "만 75세 미만(실업자·재직자·자영업자)", "kdt-calc",
      ["75세", "재직자", "자영업자"], "policy-match/data/policy.json#systems[card].age"),
     ("cond:card-limit", "condition", "발급 후 5년 300만원 + 200만원 한도", "kdt-calc",
-     ["300만원", "계좌한도", "한도"], "policy-match/data/policy.json#systems[card].one"),
+     ["계좌한도", "내일배움카드 한도", "카드 한도"], "policy-match/data/policy.json#systems[card].one"),
     ("cond:card-allowance", "condition", "훈련장려금은 총 140시간 이상·출석률 80% 이상", "kdt-calc",
      ["훈련장려금", "장려금", "140시간", "출석률", "출석 80"], "policy-match/data/policy.json#systems[card].caveat"),
     ("exc:card-excl", "exception", "생계급여 수급자 등 지원 제외 대상은 카드를 발급받을 수 없다", "kdt-calc",
      ["생계급여", "발급 제외", "지원 제외"], "policy-match/data/policy.json#systems[card].who"),
-    ("exc:card-conditional", "exception", "조건부수급자·조건부과 유예자는 카드 발급 제외에서 빠진다", "kdt-calc",
-     ["조건부수급자", "조건부과 유예", "조건부 수급"], "kdt-calc/data/rules-2026.json#meta.sources"),
+    ("exc:card-conditional", "exception", "조건부수급자·조건 부과 유예자는 카드 발급 제외에서 빠진다(운영규정 제4조제2항제9호 단서)", "kdt-calc",
+     ["조건부수급자", "조건부과 유예", "조건부 수급"], "policy-match/data/policy.json#sources[law-card]"),
     ("cond:exp-age", "condition", "만 15~34세 미취업 청년(군필자는 최대 39세)", "transit",
      ["34세", "39세", "미취업 청년"], "policy-match/data/policy.json#systems[exp].age"),
     ("cond:exp-unemp", "condition", "취업·사업자등록 중이면 제외, 주 30시간 미만은 미취업으로 본다", "transit",
@@ -273,7 +273,7 @@ CONDITIONS = [
     ("exc:kc-early-not-ui", "exception", "조기재취업수당 같은 취업촉진수당은 구직급여가 아니어서 참여 제한 사유가 아니다", "manual",
      ["조기재취업수당"], "manual/index.html#S(2,4)"),
     ("cond:kc-similar-allowance", "condition", "유사 구직수당은 세 요건(구직활동 의무·이행 조건 지급·월 50만원 또는 총 300만원 이상)을 모두 채울 때만 제한", "manual",
-     ["유사 수당", "구직활동 수당", "50만원", "300만원"], "manual/index.html#S(2,4)"),
+     ["유사 수당", "구직활동 수당", "유사 구직수당"], "manual/index.html#S(2,4)"),
     ("cond:kc-rejoin-3y", "condition", "국취는 종료일부터 3년이 지나야 다시 참여(취·창업은 1~2년, 부정수급은 5년)", "manual",
      ["재참여", "3년", "재신청"], "manual/index.html#S(3,19)"),
     ("exc:kc-direct-linked", "exception", "국취 연계 직접일자리 사업을 중도탈락 없이 마치면 6개월 대기 없이 Ⅰ유형 참여", "manual",
@@ -564,8 +564,8 @@ def add_condition_edges(g):
     for a, b, why in EXCEPTION:
         g.edge(a, "EXCEPTION", b, why, "policy-match/data/policy.json#systems")
     g.edge("exc:card-excl", "EXCEPTION", "exc:card-conditional",
-           "국민내일배움카드 운영규정 제4조제2항은 생계급여 수급자를 지원제외로 두면서 조건부수급자와 조건부과 유예자는 빼 둔다.",
-           "kdt-calc/data/rules-2026.json#meta.sources")
+           "국민내일배움카드 운영규정 제4조제2항제9호는 생계급여 수급자를 지원제외로 두면서, 같은 법 제9조제5항에 따른 조건부수급자와 같은 법 시행령 제8조제2항에 따라 조건 부과를 유예받은 사람은 제외하지 않는다.",
+           "policy-match/data/policy.json#sources[law-card]")
     g.edge("sys:kuk2", "CONNECTS_TO", "exc:kc-2026-abolished",
            "2026년에 Ⅱ유형으로 신청하면 훈련참여지원수당은 지급되지 않는다(2025년 신청자까지만 받았다).",
            "manual/index.html#S(4,11)")

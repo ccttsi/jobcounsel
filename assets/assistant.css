@@ -565,6 +565,15 @@ html[data-jc-tone="sepia"][data-theme="light"] .jca-panel {
 .jca-refs b { display: block; font-size: 13px; font-weight: 700; letter-spacing: -.01em; }
 .jca-refs span { display: block; margin-top: 2px; font-size: 11.5px; color: var(--_dim); }
 .jca-open { margin-top: 8px; }
+/* 지식 그래프 — 질문이 가리킨 제도의 예외·제한과 근거 법령. 근거 목록보다 한 급 낮게, 줄마다 이름표 하나. */
+.jca-graph { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.jca-graph li { display: flex; gap: 7px; align-items: flex-start; font-size: 11.8px; line-height: 1.55; color: var(--_muted); }
+.jca-graph b {
+  flex: none; min-width: 2.4em; padding: 1px 5px; border-radius: 6px;
+  background: color-mix(in srgb, var(--_acc) 8%, transparent); color: var(--_acc);
+  font-size: 10px; font-weight: 800; text-align: center;
+}
+.jca-graph span { min-width: 0; word-break: keep-all; }
 .jca-a-live::after {
   content: "▍"; margin-left: 1px; color: var(--_acc);
   animation: jca-caret 1s steps(2, start) infinite;
