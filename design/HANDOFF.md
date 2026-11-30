@@ -5,7 +5,7 @@
 - **다시 조립**(확정 490건, 초안 275건은 `--promote` 안 함): 인용 **`e1` 0 → 283** · `e2` 77 · `e3` 48 · `e4` 32 · 인용 없음 140(거절 120 + 근거 있는데 인용 없는 20) · 두 개 이상 49. 지문 `cc03b93e908ebbd3` → `0baded4bcd4c2a5f`. 토큰 p50 1,386 · 최대 2,416 그대로(초과 0).
 - **회귀 방지**: 자기시험 33 → 37건 · `validate_repo.py --only ftn` 에 «확정 문답 인용 줄에 `e1` 이 있고 `e0`·근거 밖 번호가 없는지» 추가. 전체 `validate_repo.py` 통과.
 - **다음**: PR → CI → 머지 → Kaggle Dataset 판 올림 → 커널 v17(2시간 이상) → `FTN4_COMPARISON.md` 의 같은 스크립트로 재맞대기. 진단 상한은 «번호만 당겨도 65.7 → 80.2%», 나머지는 «맞는 근거 고르기»의 몫.
-- **머지·푸시**: PR **#643** 스쿼시 머지 **`14e9880`** · main `ci-gate` 초록 · Kaggle Dataset `ccttsi/witw-ftn-sft-v1` v2 ready · 커널 `ccttsi/ftn-3-qlora-v1` 버전 17 `QUEUED`(T4). 브랜치 `fix/ftn-refs-1based` 는 권한(403)으로 원격 삭제가 막혀 이름만 남습니다.
+- **머지·푸시**: PR **#643** 스쿼시 머지 **`14e9880`** · main `ci-gate` 초록(`a690f68`) · Kaggle Dataset `ccttsi/witw-ftn-sft-v1` v2 ready · 커널 `ccttsi/ftn-3-qlora-v1` 버전 17 `QUEUED`(T4 · 23:31 까지 대기). 원격 브랜치 `fix/ftn-refs-1based`·`docs/ftn-refs-ledger-1130` 는 삭제했습니다.
 - **다음 시작 파일**: `ops/ftn/train/sft_format.py` → `ops/ftn/FTN4_COMPARISON.md` §6 → `ops/ftn/eval/README.md`(재맞대기).
 
 ## 2026-11-30 — 갤럭시 위젯 10차: 넘김 효과 끝맺음 (태화님: «넘김 시 애니메이션 효과가 뚝 끊기고 사라지는 거 안 고쳐졌어», 누가: 클로드)
