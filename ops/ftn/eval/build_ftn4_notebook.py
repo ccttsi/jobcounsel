@@ -8,8 +8,8 @@
   `aup_eval.mjs --dump-inputs` 가 남긴 문항별 입력(system·user)을 **그대로** 받아,
   FTN-3b LoRA 어댑터(Qwen3-4B-Instruct-2507)로 답만 만든다. 검색·근거·채점은 저장소의
   성적표 러너가 그대로 하므로, 이 노트북은 «답 생성» 한 가지만 책임진다(역할을 섞지 않는다).
-  판 이름표(`CONFIG["label"]`)는 답 파일 `model` 칸에 그대로 적힌다 — v16 은 `ftn3b-v16`,
-  v17 은 `ftn3b-v17`. 다른 판을 돌릴 때는 이 값만 바꾸고 노트북을 다시 만든다.
+  판 이름표(`CONFIG["label"]`)는 답 파일 `model` 칸에 그대로 적힌다 — v16 `ftn3b-v16`,
+  v17 `ftn3b-v17`, v18 `ftn3b-v18`. 다른 판을 돌릴 때는 이 값만 바꾸고 노트북을 다시 만든다.
 
 지키는 선:
   · 입력 글자를 고치지 않는다 — 프롬프트 조립은 로컬 러너(`aup_eval.mjs`) 몫이고, 여기서는 읽기만 한다.
@@ -50,7 +50,7 @@ md(r"""
 
 - 입력: `ftn4_inputs.jsonl` — `ops/eval/aup_eval.mjs --dry --dump-inputs` 가 남긴 문항별 `system`(지침 요약)·`user`(근거·질문).
   **검색·근거 고르기·번호(e1…)는 성적표 러너가 이미 끝낸 것**을 그대로 받습니다(여기서 다시 찾지 않습니다).
-- 모델: `Qwen/Qwen3-4B-Instruct-2507` + LoRA 어댑터 `FTN-3b`(r=16·α=32 · 학습 답 토큰만 손실). 판 이름표는 `CONFIG["label"]`(현재 `ftn3b-v17`).
+- 모델: `Qwen/Qwen3-4B-Instruct-2507` + LoRA 어댑터 `FTN-3b`(r=16·α=32 · 학습 답 토큰만 손실). 판 이름표는 `CONFIG["label"]`(현재 `ftn3b-v18`).
 - 출력: `answers.jsonl` — `{id, answer, new_tokens, seconds, truncated, model}`. 답은 학습 때 모양(평문 + 끝 `[[REFS:eN]]`).
 - 채점은 이 노트북이 하지 않습니다 — 저장소에서 `node ops/eval/aup_eval.mjs --answers answers.jsonl` 로
   **라이브 비서와 같은 코드**로 채점합니다(같은 검사기·같은 규칙).
@@ -58,7 +58,7 @@ md(r"""
 ## 실행
 
 1. 이전에 `ops/ftn/eval/ftn4_inputs.jsonl` 을 만든다(로컬).
-2. Kaggle Dataset(`ccttsi/witw-ftn4-eval` = v16, `ccttsi/witw-ftn4-eval-v17` = v17)에 `ftn4_inputs.jsonl` 과 어댑터 파일을 올린다.
+2. Kaggle Dataset(`ccttsi/witw-ftn4-eval` = v16, `ccttsi/witw-ftn4-eval-v17` = v17 · `ccttsi/witw-ftn4-eval-v18` = v18)에 `ftn4_inputs.jsonl` 과 어댑터 파일을 올린다.
 3. 이 노트북을 **비공개 · GPU T4 ×1 · Internet On** 으로 올린다(`kernel-metadata.json`).
 4. 끝나면 `answers.jsonl`·`run.json` 을 내려받아 로컬 채점에 쓴다.
 
@@ -75,7 +75,7 @@ import glob, hashlib, json, subprocess, sys, time, traceback
 
 CONFIG = {
     "base_model": "Qwen/Qwen3-4B-Instruct-2507",
-    "label": "ftn3b-v17",           # 답 파일·run.json 의 판 이름표(학습 판과 맞춘다 — v16 이면 ftn3b-v16)
+    "label": "ftn3b-v18",           # 답 파일·run.json 의 판 이름표(학습 판과 맞춘다 — v16 이면 ftn3b-v16)
     "adapter_dir": "",              # 비우면 /kaggle/input 아래에서 adapter_config.json 을 찾는다
     "inputs": "",                   # 비우면 /kaggle/input 아래에서 ftn4_inputs.jsonl 을 찾는다
     "out_dir": "/kaggle/working/out",
@@ -290,7 +290,7 @@ md(r"""
 ## 다음 — 채점(저장소, 같은 코드)
 
 ```
-python3 -m kaggle kernels output ccttsi/ftn-4-compare-v17 -p ./ftn4-out
+python3 -m kaggle kernels output ccttsi/ftn-4-compare-v18 -p ./ftn4-out
 node --experimental-strip-types ops/eval/aup_eval.mjs --answers ./ftn4-out/answers.jsonl \
      --dump-inputs ops/ftn/eval/ftn4_inputs.jsonl --no-norm --out ops/ftn/eval/ftn4_report.json
 ```
