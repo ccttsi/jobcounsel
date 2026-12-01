@@ -1,6 +1,6 @@
 {
  "schema_version": "1.1.0",
- "updated_at": "2026-12-01T07:08:00+09:00",
+ "updated_at": "2026-12-01T23:07:00+09:00",
  "date": "2026-12-01",
  "data_status": "ok",
  "data_status_note": null,
@@ -13,9 +13,9 @@
   },
   "global-2300": {
    "status": "ok",
-   "updated_at": "2026-11-30T23:12:26+09:00",
-   "last_ok": "2026-11-30",
-   "run_id": "br-20261130-2312"
+   "updated_at": "2026-12-01T23:07:00+09:00",
+   "last_ok": "2026-12-01",
+   "run_id": "br-20261201-2307"
   }
  },
  "main_themes": [
@@ -23,8 +23,32 @@
    "theme_id": "th-ai-job-restructuring",
    "title": "AI 직무 재편",
    "summary": "AI가 일을 없애는가보다 일을 다시 묶는 쪽으로 움직인다. 직무 단위가 흔들리면 상담에서 묻는 것도 직업명이 아니라 \"어떤 일 묶음을 할 수 있는가\"로 바뀐다.",
-   "updated_at": "2026-11-30T23:12:26+09:00",
+   "updated_at": "2026-12-01T23:07:00+09:00",
    "items": [
+    {
+     "issue_id": "iss-oecd-ai-employment-2026",
+     "title": "OECD 「AI의 고용 영향」 — 감원 주범은 아니지만 신입·저숙련에 먼저 온다",
+     "source": {
+      "source_name": "OECD",
+      "source_url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en.html"
+     },
+     "license": {
+      "name": "CC BY 4.0 (Attribution 4.0 International)",
+      "type": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "보고서 본문 텍스트·수치(제3자 저작물·OECD 로고·표지 이미지 제외)",
+      "attribution_required": true,
+      "commercial_use": "allowed",
+      "modification": "allowed",
+      "verified": true,
+      "verified_at": "2026-12-01",
+      "evidence": "정책브리프 'Disclaimers' 절에 '© OECD 2026'과 'Attribution 4.0 International (CC BY 4.0)' 표기, 번역·변경 시 원문 표기·변경 사실 명시·불일치 시 원문 우선 문구를 직접 확인(2026-12-01). 해당 조건에 따라 한국어 번역본에 원문·변경 사실을 표기했다.",
+      "attribution_text": "OECD (2026), \"The employment impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers\", OECD Publishing, Paris, CC BY 4.0. AI 한국어 번역, 내용 변경 없음. 원문과 번역이 다를 경우 원문이 우선한다."
+     },
+     "first_seen": "2026-12-01",
+     "last_updated": "2026-12-01",
+     "track": "A"
+    },
     {
      "issue_id": "iss-ai-work-sample-test-2026",
      "title": "AI 허용한 채용 과제 — 'AI 바닥' 보정 없이는 사람 능력을 못 가른다(arXiv:2611.37080)",
@@ -140,24 +164,6 @@
      "first_seen": "2026-11-28",
      "last_updated": "2026-11-28",
      "track": "B"
-    },
-    {
-     "issue_id": "iss-ai-exam-integrity",
-     "title": "AI 악용 시험 부정행위 대책 — 국가자격시험제도 전반 재검토 지시",
-     "source": {
-      "source_name": "국무조정실",
-      "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148975789"
-     },
-     "license": {
-      "type": "KOGL-1",
-      "name": "공공누리 제1유형(출처표시)",
-      "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
-      "verified": true,
-      "verified_at": "2026-11-17"
-     },
-     "first_seen": "2026-11-17",
-     "last_updated": "2026-11-25",
-     "track": "A"
     }
    ]
   },
@@ -165,8 +171,32 @@
    "theme_id": "th-youth-employment-gap",
    "title": "청년 고용 사각지대",
    "summary": "취업자 총수는 늘어도 청년층만 빠지는 구조가 이어진다. 청년 고용률·구직단념·첫 일자리 정책을 한 묶음으로 보고, 상담에서는 \"몇 살이라서\"가 아니라 \"어느 업종·직무에서 빠졌는지\"를 먼저 확인한다.",
-   "updated_at": "2026-12-01T07:08:00+09:00",
+   "updated_at": "2026-12-01T23:07:00+09:00",
    "items": [
+    {
+     "issue_id": "iss-de-entry-level-2026",
+     "title": "독일 인사담당 29% \"신입 안 뽑는다\" — 이유는 AI가 아니라 비용·경력 선호",
+     "source": {
+      "source_name": "The Local (독일)",
+      "source_url": "https://www.thelocal.de/20261201/why-german-employers-say-theyre-not-hiring-beginners"
+     },
+     "license": {
+      "name": "언론사 기사(본문 재게시·번역 불가, 사실·수치만 인용)",
+      "type": "PRESS",
+      "url": null,
+      "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-01",
+      "evidence": "The Local 기사 페이지에 재사용 허락 표시 없음(2026-12-01 직접 확인) — 트랙 B로 내려 사실·수치만 새로 썼다. 원자료는 ifo연구소·스텝스톤(Stepstone) 조사 보도자료(2026-12-01).",
+      "attribution_text": "자료: The Local, \"Why German employers say they're not hiring beginners\"(2026-12-01), 원자료 ifo Institut·Stepstone"
+     },
+     "first_seen": "2026-12-01",
+     "last_updated": "2026-12-01",
+     "track": "B"
+    },
     {
      "issue_id": "iss-neet-youth-reservation-wage-2026",
      "title": "한국고용정보원 『고용이슈』 2026년 가을호 — '쉬었음' 청년 59.9만·유보임금 254.9만원",
@@ -302,24 +332,6 @@
      },
      "first_seen": "2026-11-24",
      "last_updated": "2026-11-24",
-     "track": "B"
-    },
-    {
-     "issue_id": "iss-youth-nonregular-2026",
-     "title": "청년 비정규직 46.0% — 2003년 이후 최고, 자영업자는 19.4% 늘었다",
-     "source": {
-      "source_name": "뉴시스",
-      "source_url": "https://www.newsis.com/view/NISX20261120_0003877451"
-     },
-     "license": {
-      "name": "언론사 기사(재가공 불가)",
-      "type": "PRESS",
-      "url": null,
-      "verified": true,
-      "verified_at": "2026-11-22"
-     },
-     "first_seen": "2026-11-22",
-     "last_updated": "2026-11-22",
      "track": "B"
     }
    ]
@@ -480,6 +492,14 @@
    "count": 4
   },
   {
+   "word": "신입",
+   "count": 2
+  },
+  {
+   "word": "미국",
+   "count": 2
+  },
+  {
    "word": "AI 인재",
    "count": 2
   },
@@ -492,19 +512,117 @@
    "count": 2
   },
   {
-   "word": "데이터센터",
-   "count": 1
-  },
-  {
-   "word": "지역고용",
-   "count": 1
-  },
-  {
-   "word": "미국",
+   "word": "AI 고용",
    "count": 1
   }
  ],
  "items": [
+  {
+   "id": "n20261201-01",
+   "issue_id": "iss-oecd-ai-employment-2026",
+   "theme_id": "th-ai-job-restructuring",
+   "edition": "global-2300",
+   "updated_at": "2026-12-01T23:07:00+09:00",
+   "run_id": "br-20261201-2307",
+   "headline": true,
+   "published_at": "2026-12-01",
+   "source": {
+    "source_name": "OECD",
+    "source_url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+    "country": "FR",
+    "license": {
+     "name": "CC BY 4.0 (Attribution 4.0 International)",
+     "type": "CC-BY-4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "보고서 본문 텍스트·수치(제3자 저작물·OECD 로고·표지 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-01",
+     "evidence": "정책브리프 'Disclaimers' 절에 '© OECD 2026'과 'Attribution 4.0 International (CC BY 4.0)' 표기, 번역·변경 시 원문 표기·변경 사실 명시·불일치 시 원문 우선 문구를 직접 확인(2026-12-01). 해당 조건에 따라 한국어 번역본에 원문·변경 사실을 표기했다.",
+     "attribution_text": "OECD (2026), \"The employment impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers\", OECD Publishing, Paris, CC BY 4.0. AI 한국어 번역, 내용 변경 없음. 원문과 번역이 다를 경우 원문이 우선한다."
+    }
+   },
+   "title_original": "The employment impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers",
+   "title_ko": "OECD 「AI의 고용 영향」 — 감원 주범은 아니지만 신입·저숙련에 먼저 온다",
+   "body_original": "Key messages\n\nNew OECD survey evidence suggests that AI has not been a major driver of job loss. Among AI-adopting employers, 11% report reducing headcount over the past year and only 9% of those employers say AI played a major role in the reduction, while another 24% said that AI played a minor role, but that it was mostly other factors. AI-adopting employers are more than three times as likely to report increasing headcount (39%) as reducing it (11%) and are no more likely to report reductions than non-adopting employers.\n\nWhile rare, when AI-related headcount reductions occur, they disproportionately impact early-career and low-skilled workers. Where AI played either a major or minor role in headcount reductions, 47% of employers say that early-career employees have been more impacted than advanced-career employees, compared to just 9% that say the opposite. However, this is still only 1.7% of all AI-adopting employers.\n\nWorkers’ concerns about AI-related job loss remain substantial. 16% are extremely or very worried about losing their job due to AI within the next year and a further 40% are moderately or slightly worried. While overall levels of worry have remained relatively stable since the 2022 OECD AI Survey of Employers and Workers, it is now non-users of AI who are more worried than AI users. Worries are also higher among younger workers and workers with lower levels of educational attainment.\n\nPolicymakers should focus on sharing the benefits of AI while supporting workers and employers through adjustment. Priority areas include strengthening AI-related skills and training, monitoring labour market impacts, supporting workers likely to be displaced, and ensuring that early-career workers continue to have pathways to gain professional expertise, for example, through white-collar apprenticeships or by addressing skill gaps through micro-credentials.\n\nWhat’s the issue?\n\nThere is an apparent paradox at the heart of discussions around the impact of AI on work. AI can perform an impressive and growing array of work tasks, to the extent that some high-profile companies have attributed layoffs to AI automation. Yet there is little evidence so far that AI has led to a decline in overall employment. In fact, employment rates remain near historically high levels in most OECD countries. Some studies indicate weaker hiring and employment growth among young and junior workers in occupations highly exposed to AI, while other studies find no such indications. AI also has the potential to increase employment through productivity gains. Policymakers will want to know how their own countries’ labour markets are evolving, whether changes are due to AI or other factors, and whether they represent a temporary period of adjustment or a new equilibrium.\n\nThe 2026 OECD AI Surveys of Employers and Workers contribute to the existing evidence by fusing over 8 000 employers’ and over 22 000 workers’ perspectives on AI at work and delivering timely, comparable and representative data across 13 OECD countries: Australia, Austria, Belgium (worker survey only), Germany, Ireland, Israel, Italy, Luxembourg, Poland (worker survey only), Spain, Switzerland, the United Kingdom and the United States. In addition, similar data was collected in Japan through a partnership with the Japan Institute for Labour Policy and Training (JILPT). The surveys capture individual employers’ and workers’ reported AI use and intensity of use rather than relying on occupation-level exposure measures. They are designed to illuminate the mechanisms through which AI reshapes work, including task reorganisation, hiring and headcount adjustment, and evolving skill needs. The surveys reveal differences in perceptions and reported outcomes across different types of workers and according to employer practices such as training, governance and worker consultation.\n\nHow is AI impacting overall headcount?\n\nVery few employers say that AI is a major factor in decisions to reduce headcount. Just 11% of AI-adopting employers report a reduction in headcount over the past year and just 9% of those employers say that AI played a major role in this reduction, while 64% say that AI played no role and 24% say that it played a minor role but that it was mostly other factors. That just 1% of AI-adopting employers say that AI played a major role in headcount reductions may help explain why employment rates remain high in most OECD countries.\n\nAI-adopting employers were more likely to increase headcount than decrease it in the past year (Figure 1). More than three times as many report an increase (39%) than a decrease (11%). Non-adopting employers are roughly equally likely to report a decrease (12%). These patterns appear roughly consistent with high aggregate employment rates across the OECD, even if direct comparison is prevented due to the impossibility of surveying employers that ceased operations. 7% of AI-adopting employers reporting an increase in headcount say that AI played a major role, roughly mirroring the views among those experiencing a headcount reduction and reinforcing the idea that other factors are driving overall employment trends.\n\nLarger employers are more likely to attribute decisions to reduce headcount to AI. Employers with 250 or more employees are more likely (19%) as employers with 50 to 249 employees (13%) and three times as likely as employers with under 50 employees (6%) to say that AI played a major role in headcount reductions, although there is little difference in the likelihood to report headcount reductions in the first place. This difference may reflect the more mature and extensive use of AI in larger employers. The surveys show that larger employers are more likely to have adopted AI before the public launch of ChatGPT, to use AI across a wider range of business activities, and to use AI in core business activities (i.e. producing goods or delivering services). Understanding that AI-related headcount reductions are more likely in larger employers with more extensive AI use can help policymakers implement effective support for displaced workers today while also anticipating that displacement risk may increase as the technology matures.\n\nWhich workers are most affected by AI-related headcount reductions?\n\nWhere AI plays any role in headcount reductions (major or minor), the impact appears to fall disproportionately on early-career and low-skilled workers. 47% of employers reporting AI-related headcount reductions say that early-career employees have been more impacted by reductions than advanced-career employees (Figure 2), compared to just 9% that say the opposite, although many report both groups are equally impacted (44%). Employers are also more likely to implement AI-related headcount reductions through hiring freezes (38%) than through redundancies (28%), while 31% report using both approaches.\n\nTogether, these findings suggest that the initial negative employment effects of AI, although rare, may be concentrated among labour market entrants and younger workers rather than existing employees. If these early signs of weaker early-career hiring are sustained, this could have important policy implications, including higher youth unemployment, erosion of the traditional career ladder and future skill and labour shortages. It could also weaken the connection between education systems and labour market opportunities by making it harder for young people to convert formal qualifications into meaningful early-career employment. These impacts are still small. For context, only 1.7% of AI-adopting employers report AI-related headcount reductions that impacted early-career employees more than others. A practical implication is that further analysis of this subset of the sample by country or industry is not feasible.\n\nPolicymakers will need to monitor these trends while recognising that AI is one of several forces reshaping early-career employment opportunities. The 2026 OECD Employment Outlook shows that unemployment rates for young graduates in some OECD countries have been deteriorating relative to overall unemployment rates for at least a decade, i.e. well before the public launch of ChatGPT in late 2022. This suggests that longer-term structural changes in technology and skill needs, including growing digital offshoring and remote work and the diminishing signalling value of formal qualifications, are at play. AI may be reinforcing these trends even if it did not initiate them.\n\nEmployers also say that AI-related headcount reductions have thus far fallen more heavily on low-skilled employees. 45% of employers reporting AI-related headcount reductions say that low-skilled employees have been more impacted by reductions than high-skilled employees, compared to just 18% that say the opposite, although many also report that both groups have been impacted equally (33%). At the same time, employers also view AI-related employment opportunities as favouring high-skilled workers. 42% of employers reporting AI-related headcount increases say that high-skilled employees have been more impacted by these increases, compared to just 9% that say that low-skilled employees have been more impacted. These results suggest that AI’s employment opportunities primarily favour high-skilled employees while AI-driven displacement primarily threatens low-skilled employees. This may be because many high-skilled occupations still require skills that are complementary to AI, such as problem solving and social interaction. These are areas where the gap between AI capabilities and what is required from humans in their jobs is still the largest (OECD, 2025).\n\nHow do workers and employers expect AI to impact employment in future?\n\nAlthough relatively few employers report AI-related headcount reductions in the past year, many workers are concerned about their own job security. 16% of workers say they are extremely or very worried about losing their job as a result of AI in the next year, while 39% are moderately or slightly worried and 43% are not worried at all. These worries appear to outweigh reported incidences of job loss to date, with just 8% of workers saying they know of job losses in their organisation due to AI in the last year. This gap between job losses observed to date and expected for the future may reflect underlying concerns about how rapidly AI capabilities will improve.\n\nSome workers are more worried than others. 25% of workers who have not completed secondary education report being extremely or very worried, compared with 16% of workers with secondary education and 14% of tertiary-educated workers (Figure 3). Workers aged 18 to 24 report more worries than workers aged 55 to 65, which is consistent with employers’ suggestion that early-career workers are more affected by AI-related headcount reductions. Men are more worried than women, although differences are small. Workers in Spain and Italy are the most likely to say they are extremely or very worried.\n\nDespite major advances in AI in recent years, workers are just as likely to report they are extremely or very worried about job loss today as they were in 2022. In the 2022 OECD AI Survey of Workers (Lane, Williams and Broecke, 2023), 17% of workers in the manufacturing and financial sectors reported being extremely or very worried about losing their job due to AI within the subsequent two years. Comparisons based on these two sectors should be interpreted cautiously however because the 2022 survey covered a different set of countries and refers to a longer time horizon. Some demographic patterns are consistent across time, with younger workers continuing to report higher levels of concern about AI-related job loss. However, there are also notable differences. In the 2022 survey, workers who used AI for their work and workers with a university degree were more worried about job loss whereas in 2026, concerns are higher among non-users and workers with lower educational attainment. As AI has become more visible and widely adopted, concerns appear to have shifted away from those most familiar with the technology toward groups who may feel less prepared to adapt.\n\nAmid these concerns, it is worth noting that employers do not anticipate substantial labour market disruption in the immediate future. 19% of AI-adopting employers expect AI to increase headcount over the next year, while only 9% expect AI to reduce it (Figure 4). A further 71% expect no change. The limited expectations of future headcount reductions thus roughly match employers’ reports of headcount changes in the last year. The largest employers (with over 250 employees) are more likely to expect decreases (13%) and just as likely to expect increases (18%) as Small and Medium Enterprises (SMEs), predictions mirroring the changes to date. Employers in Italy and Australia are most likely to expect AI to increase headcount, while employers in Luxembourg are most likely to expect it to decrease headcount.\n\nWhat can policymakers do?\n\nResults from the 2026 OECD AI Surveys of Employers and Workers do not point to widespread AI-driven job displacement today but they do highlight emerging issues that require attention from policymakers. While few employers say that AI was a major factor in headcount reductions over the last year, AI appears to pose a larger automation risk to early-career and low-skilled workers. Worker concerns about job security remain substantial even if most employers do not anticipate headcount reductions due to AI in the near future. Policymakers can promote a wide sharing of the benefits of AI through the following measures:\n\nMonitor AI’s labour market impacts. The earliest indicators of AI’s impact on employment appear concentrated rather than widespread. Initiatives such as the forthcoming OECD Employment Monitor can help detect emerging displacement risks and employment opportunities and identify groups of workers or employers experiencing the biggest impacts.\n\nEquip workers and employers with the skills needed to thrive in an AI-enabled economy. Employers can play an important role in developing and delivering training that builds skills complementary to AI and responds to workplace needs, including where headcount is expected to increase due to AI. A forthcoming policy brief on AI, skills and training reveals how skill needs are evolving, based on the 2026 OECD AI Surveys of Employers and Workers. Targeted upskilling and reskilling support may be needed for workers with lower levels of educational attainment, who report the greatest concerns about job security and who typically participate less in training.\n\nEnsure timely support for displaced workers. The surveys help identify those at greater risk: early-career and low-skilled workers and workers in larger employers. Re-employment services, social protection and re-skilling support should therefore be implemented with these groups in mind.\n\nHelp young people build experience and establish careers. If AI leads to permanently lower hiring of early-career workers, policymakers may need to rethink pathways for developing professional expertise. They could consider expanded access to white-collar apprenticeships or mentoring, greater use of micro-credentials to address skill gaps, employer engagement to ensure that training delivers as needed, and enhanced focus within formal education on the skills currently accumulated through workplace experience.\n\n[도표(Figure 1~4) 캡션·주석, 참고문헌, 집필진·후원 기관 목록은 이 번역에서 옮기지 않았습니다. 원문 전체는 링크를 참고하세요.]",
+   "body_ko_ai": "핵심 메시지\n\nOECD의 새 설문 증거는 AI가 일자리 감소의 주된 동인이 아니었음을 시사한다. AI를 도입한 고용주 가운데 11%가 지난 1년간 인력 감축을 보고했고, 이들 가운데 AI가 감축에서 주된 역할을 했다고 답한 곳은 9%뿐이었다. 또 다른 24%는 AI가 부차적 역할을 했지만 대부분은 다른 요인이었다고 답했다. AI를 도입한 고용주는 인력 감축(11%)보다 인력 증가(39%)를 보고할 가능성이 3배 이상 높았고, AI를 도입하지 않은 고용주에 비해 감축을 보고할 가능성도 더 높지 않았다.\n\n드물지만 AI 관련 인력 감축이 일어날 때는 초기 경력자와 저숙련 근로자가 불균형적으로 영향을 받는다. AI가 감축에서 주된 또는 부차적 역할을 했다고 답한 고용주 가운데 47%는 초기 경력 직원이 경력 직원보다 더 영향을 받았다고 답했고, 반대라고 답한 곳은 9%에 그쳤다. 다만 이는 AI 도입 고용주 전체의 1.7%에 해당한다.\n\n근로자들의 AI 관련 일자리 상실 우려는 여전히 상당하다. 16%는 앞으로 1년 안에 AI 때문에 일자리를 잃을까 '매우' 또는 '극히' 걱정한다고 답했고, 추가로 40%는 '다소' 또는 '약간' 걱정한다고 답했다. 전반적 우려 수준은 2022년 OECD 고용주·근로자 AI 조사 이후 비교적 안정적으로 유지됐지만, 이제는 AI 이용자가 아닌 사람들이 AI 이용자보다 더 걱정한다. 우려는 젊은 근로자와 교육 수준이 낮은 근로자에게서 더 높다.\n\n정책 입안자는 AI의 혜택을 넓게 나누는 동시에 조정 과정의 근로자와 고용주를 지원하는 데 초점을 맞춰야 한다. 우선 분야는 AI 관련 역량과 훈련 강화, 노동시장 영향 모니터링, 감원 가능성이 큰 근로자 지원, 그리고 초기 경력 근로자가 화이트칼라 도제나 마이크로 크리덴셜을 통한 역량 격차 해소 등으로 전문성을 쌓을 경로를 계속 갖도록 하는 것이다.\n\n문제는 무엇인가\n\nAI가 노동에 미치는 영향에 관한 논의의 중심에는 겉보기 역설이 있다. AI는 놀랍고도 늘어나는 작업을 수행할 수 있어, 일부 유명 기업들은 AI 자동화를 감원 이유로 들었다. 그러나 지금까지 AI가 전체 고용 감소로 이어졌다는 증거는 거의 없다. 실제로 대부분의 OECD 국가에서 고용률은 역사적 고점 근처에 머물러 있다. 일부 연구는 AI 노출도가 높은 직종에서 청년·주니어 근로자의 채용과 고용 성장이 약해졌다고 보고하지만, 그런 징후가 없다고 보는 연구도 있다. AI는 생산성 향상을 통해 고용을 늘릴 가능성도 있다. 정책 입안자는 자국의 노동시장이 어떻게 변하는지, 그 변화가 AI 때문인지 다른 요인 때문인지, 일시적 조정기인지 새로운 균형인지를 알고 싶어 한다.\n\n2026년 OECD 고용주·근로자 AI 조사는 고용주 8,000여 곳과 근로자 22,000여 명의 관점을 결합해 13개 OECD 국가(호주, 오스트리아, 벨기에(근로자 조사만), 독일, 아일랜드, 이스라엘, 이탈리아, 룩셈부르크, 폴란드(근로자 조사만), 스페인, 스위스, 영국, 미국)의 시의적절하고 비교 가능하며 대표성 있는 자료를 제공한다. 여기에 일본노동정책훈련연구소(JILPT)와의 협력으로 일본에서도 유사한 자료를 수집했다. 이 조사는 직종 수준의 노출도 지표에 의존하지 않고 개별 고용주와 근로자가 보고한 AI 이용 여부와 이용 강도를 포착한다. 업무 재편, 채용과 인력 조정, 변화하는 기술 수요 등 AI가 노동을 재편하는 기제를 밝히도록 설계됐다. 조사는 근로자 유형과 훈련·거버넌스·근로자 협의 같은 고용주 관행에 따라 인식과 보고된 결과가 어떻게 다른지 보여 준다.\n\nAI는 전체 인력 규모에 어떤 영향을 주고 있나\n\nAI가 감원 결정의 주된 요인이라고 답하는 고용주는 매우 적다. AI를 도입한 고용주 가운데 지난 1년간 인력 감축을 보고한 곳은 11%뿐이고, 그중 AI가 이 감축에서 주된 역할을 했다고 답한 곳은 9%다. 64%는 AI가 아무 역할도 하지 않았다고, 24%는 부차적 역할을 했지만 대부분 다른 요인이었다고 답했다. AI 도입 고용주의 1%만이 감원에서 AI가 주된 역할을 했다고 답한 점은 대부분의 OECD 국가에서 고용률이 높게 유지되는 이유를 설명하는 데 도움이 될 수 있다.\n\nAI를 도입한 고용주는 지난 1년간 인력을 줄이기보다 늘렸을 가능성이 더 컸다(도표 1). 증가(39%)를 보고한 곳은 감소(11%)를 보고한 곳의 3배가 넘었다. AI를 도입하지 않은 고용주도 감소(12%)를 보고할 가능성이 비슷했다. 이런 양상은 OECD 전반의 높은 총고용률과 대체로 일치해 보이는데, 다만 문을 닫은 고용주는 설문할 수 없어 직접 비교에는 한계가 있다. 인력 증가를 보고한 AI 도입 고용주의 7%는 AI가 주된 역할을 했다고 답해, 감축을 겪은 곳의 견해와 대체로 대칭을 이룬다. 이는 전체 고용 추세를 움직이는 것이 다른 요인이라는 생각을 뒷받침한다.\n\n규모가 큰 고용주일수록 감원 결정을 AI 탓으로 돌릴 가능성이 크다. 종업원 250명 이상 고용주는 19%, 50~249명은 13%, 50명 미만은 6%가 감원에서 AI가 주된 역할을 했다고 답해, 250명 이상은 50명 미만보다 3배나 높았다. 다만 애초에 감원을 보고할 가능성 자체는 큰 차이가 없었다. 이 차이는 AI를 더 성숙하고 폭넓게 활용하는 데서 비롯될 수 있다. 조사에 따르면 규모가 큰 고용주는 ChatGPT 공개 전에 AI를 도입했을 가능성이 크고, 더 많은 사업 활동에 AI를 쓰며, 핵심 사업 활동(재화 생산·서비스 제공)에도 AI를 쓴다. AI 활용이 넓은 대형 고용주에서 AI 관련 감원이 더 잘 일어난다는 점을 이해하면, 정책 입안자는 오늘의 감원 근로자를 효과적으로 지원하면서 기술이 성숙할수록 감원 위험이 커질 수 있음을 대비할 수 있다.\n\nAI 관련 감원에서 누가 가장 영향을 받나\n\nAI가 감축에 어떤 역할이든(주된 또는 부차적) 한 경우, 그 영향은 초기 경력자와 저숙련 근로자에게 불균형적으로 나타나는 것으로 보인다. AI 관련 감축을 보고한 고용주 가운데 47%는 초기 경력 직원이 경력 직원보다 더 영향을 받았다고 답했고(도표 2), 반대라고 답한 곳은 9%뿐이었다. 다만 두 집단이 똑같이 영향을 받았다고 답한 곳도 44%였다. 고용주는 또 AI 관련 감원을 정리해고(28%)보다 채용동결(38%)로 실행할 가능성이 컸고, 두 방식을 함께 쓴 곳은 31%였다.\n\n종합하면, AI의 초기 부정적 고용 효과는 드물지만 기존 직원보다 노동시장 진입자와 젊은 근로자에게 집중될 수 있다는 뜻이다. 초기 경력 채용 약화의 이런 초기 징후가 지속된다면 청년 실업 상승, 전통적 경력 사다리 훼손, 미래의 기술·노동 부족 같은 중요한 정책적 함의가 생길 수 있다. 또한 젊은이가 정식 자격을 의미 있는 초기 경력 고용으로 전환하기 어려워지면서 교육 체계와 노동시장 기회의 연결이 약해질 수 있다. 이런 영향은 아직 작다. 맥락을 보면 AI 도입 고용주의 1.7%만이 초기 경력자에게 더 큰 영향을 준 AI 관련 감축을 보고했다. 실무적으로는 이 표본 부분집합을 국가·산업별로 더 분석하는 것이 가능하지 않다는 뜻이기도 하다.\n\n정책 입안자는 AI가 초기 경력 고용 기회를 재편하는 여러 힘 중 하나임을 인식하면서 이 추세를 지켜봐야 한다. 2026년 OECD 고용전망은 일부 OECD 국가에서 젊은 졸업자의 실업률이 전체 실업률에 비해 적어도 10년째 악화돼 왔다고 보여 준다. 이는 2022년 말 ChatGPT가 공개되기 훨씬 전의 일이다. 이는 디지털 오프쇼어링과 원격근무의 확대, 정식 자격의 신호 가치 약화 등 기술과 역량 수요의 장기 구조 변화가 작동하고 있음을 시사한다. AI는 이 추세를 시작한 것이 아니라 강화하고 있을 수 있다.\n\n고용주는 또 AI 관련 감원이 지금까지 저숙련 직원에게 더 무겁게 떨어졌다고 답한다. AI 관련 감축을 보고한 고용주 가운데 45%는 저숙련 직원이 고숙련 직원보다 더 영향을 받았다고 답했고, 반대는 18%였으며, 두 집단이 똑같이 영향을 받았다고 답한 곳도 33%였다. 동시에 고용주는 AI 관련 고용 기회가 고숙련 근로자에게 유리하다고 본다. AI 관련 인력 증가를 보고한 고용주 가운데 42%는 고숙련 직원이 더 영향을 받았다고 답했고, 저숙련이 더 영향을 받았다고 답한 곳은 9%뿐이었다. 이 결과는 AI의 고용 기회가 주로 고숙련 근로자에게 유리하고, AI로 인한 감원은 주로 저숙련 근로자를 위협한다는 것을 시사한다. 많은 고숙련 직종이 문제 해결, 사회적 상호작용처럼 AI와 보완적인 역량을 여전히 요구하기 때문일 수 있다. 이 분야들은 AI의 능력과 직무에서 인간에게 요구되는 것 사이의 격차가 여전히 가장 큰 영역이다(OECD, 2025).\n\n근로자와 고용주는 앞으로 AI가 고용에 어떤 영향을 줄 것으로 보나\n\n지난 1년간 AI 관련 감원을 보고한 고용주는 비교적 적지만, 많은 근로자가 자기 고용 안정을 걱정한다. 근로자의 16%는 앞으로 1년 안에 AI 때문에 일자리를 잃을까 '매우' 또는 '극히' 걱정한다고 답했고, 39%는 '다소' 또는 '약간' 걱정한다고, 43%는 전혀 걱정하지 않는다고 답했다. 이런 우려는 지금까지 보고된 실제 일자리 상실 사례보다 큰 것으로 보인다. 지난 1년간 자기 조직에서 AI로 인한 일자리 상실을 안다고 답한 근로자는 8%뿐이었다. 지금까지 관찰된 상실과 미래에 대한 기대 사이의 이 격차는 AI 능력이 얼마나 빠르게 향상될지에 대한 근본적 우려를 반영할 수 있다.\n\n일부 근로자는 더 걱정한다. 중등교육을 마치지 않은 근로자의 25%가 '매우' 또는 '극히' 걱정한다고 답해, 중등교육 이수자 16%, 고등교육 이수자 14%보다 높았다(도표 3). 18~24세 근로자는 55~65세보다 더 걱정한다고 답해, 초기 경력 근로자가 AI 관련 감원에서 더 영향을 받는다는 고용주의 지적과 일치한다. 남성이 여성보다 더 걱정하지만 차이는 작다. 스페인과 이탈리아 근로자가 '매우' 또는 '극히' 걱정한다고 답할 가능성이 가장 높았다.\n\n최근 몇 년간 AI가 크게 발전했는데도 근로자는 오늘날 2022년과 마찬가지로 일자리 상실을 '매우' 또는 '극히' 걱정한다고 답한다. 2022년 OECD 근로자 AI 조사(Lane, Williams and Broecke, 2023)에서 제조업과 금융 부문 근로자의 17%가 앞으로 2년 안에 AI 때문에 일자리를 잃을까 '매우' 또는 '극히' 걱정한다고 답했다. 다만 2022년 조사는 대상 국가가 다르고 기간도 길어 두 부문 비교는 신중해야 한다. 젊은 근로자가 AI 관련 일자리 상실을 더 걱정한다는 등 일부 인구학적 양상은 시기에 걸쳐 일관된다. 그러나 뚜렷한 차이도 있다. 2022년 조사에서는 일에 AI를 쓰는 근로자와 대학 학위 근로자가 더 걱정했는데, 2026년에는 AI 비이용자와 교육 수준이 낮은 근로자의 우려가 더 높다. AI가 더 눈에 띄고 널리 도입되면서, 우려가 기술에 가장 익숙한 집단에서 적응 준비가 덜 됐다고 느끼는 집단으로 옮겨간 것으로 보인다.\n\n이런 우려와 별개로, 고용주는 가까운 미래에 큰 노동시장 혼란을 예상하지 않는다는 점을 짚을 만하다. AI를 도입한 고용주의 19%는 앞으로 1년간 AI가 인력을 늘릴 것으로, 9%만 줄일 것으로 예상한다(도표 4). 나머지 71%는 변화가 없을 것으로 본다. 향후 감원에 대한 제한적 기대는 지난 1년간 고용주가 보고한 인력 변화와 대체로 맞아떨어진다. 250명 이상 대형 고용주는 감소(13%)를 예상할 가능성이 더 크고, 증가(18%)는 중소기업과 비슷하게 예상한다. 이는 지금까지의 변화를 그대로 비추는 예측이다. 이탈리아와 호주 고용주는 AI가 인력을 늘릴 것으로, 룩셈부르크 고용주는 줄일 것으로 예상할 가능성이 가장 높았다.\n\n정책 입안자는 무엇을 할 수 있나\n\n2026년 OECD 고용주·근로자 AI 조사 결과는 오늘날 광범위한 AI발 일자리 감소를 가리키지 않지만, 정책 입안자의 관심이 필요한 새로운 문제를 드러낸다. 지난 1년간 감원에서 AI가 주된 요인이었다고 답한 고용주는 적지만, AI는 초기 경력자와 저숙련 근로자에게 더 큰 자동화 위험을 주는 것으로 보인다. 대부분 고용주가 가까운 미래의 AI발 감원을 예상하지 않더라도 근로자의 고용 안정 우려는 여전히 상당하다. 정책 입안자는 다음 조치로 AI의 혜택을 넓게 나눌 수 있다.\n\nAI의 노동시장 영향을 모니터링한다. AI가 고용에 미치는 영향의 가장 이른 지표는 광범위하기보다 집중된 것으로 보인다. 예정된 OECD 고용 모니터 같은 사업은 새로운 감원 위험과 고용 기회를 감지하고, 가장 큰 영향을 겪는 근로자·고용주 집단을 식별하는 데 도움이 될 수 있다.\n\n근로자와 고용주에게 AI 시대에 필요한 역량을 갖추게 한다. 고용주는 AI와 보완적인 역량을 키우고 직장 수요에 맞는 훈련을 개발·제공하는 데 중요한 역할을 할 수 있다. AI 때문에 인력이 늘 것으로 예상되는 곳에서도 마찬가지다. 곧 나올 AI·역량·훈련 정책브리프는 2026년 OECD 고용주·근로자 AI 조사를 바탕으로 역량 수요가 어떻게 변하는지 보여 준다. 고용 안정에 대한 우려가 가장 크고 훈련 참여가 상대적으로 적은 저학력 근로자에게는 표적화된 상향·재훈련 지원이 필요할 수 있다.\n\n감원 근로자를 시의적절하게 지원한다. 조사는 위험이 큰 집단을 식별하는 데 도움을 준다. 초기 경력자, 저숙련 근로자, 대형 고용주의 근로자다. 따라서 재취업 서비스, 사회보장, 재훈련 지원은 이 집단을 염두에 두고 시행해야 한다.\n\n청년이 경험을 쌓고 경력을 세우도록 돕는다. AI가 초기 경력자 채용을 영구히 줄인다면, 정책 입안자는 전문성을 쌓는 경로를 다시 생각해야 할 수 있다. 화이트칼라 도제나 멘토링의 확대, 역량 격차를 메우는 마이크로 크레덴셜 활용 확대, 훈련이 필요에 맞게 이뤄지도록 하는 고용주 참여, 직장 경험으로 축적되는 역량에 대한 정규교육의 초점 강화를 고려할 수 있다.\n\n[도표(Figure 1~4) 캡션·주석, 참고문헌, 집필진·후원 기관 목록은 이 번역에서 옮기지 않았습니다. 원문 전체는 링크를 참고하세요.]",
+   "translation": {
+    "mode": "ai",
+    "engine": "pickle-ai-translation",
+    "translated_at": "2026-12-01T23:07:00+09:00"
+   },
+   "topics": [
+    "AI·직무",
+    "고용·정책"
+   ],
+   "keywords": [
+    "AI 고용",
+    "신입"
+   ],
+   "related_jobs": [
+    "직업상담사",
+    "인사·노무 담당자"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261201-02",
+   "issue_id": "iss-bls-ors-driving-2025",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-01T23:07:00+09:00",
+   "run_id": "br-20261201-2307",
+   "headline": false,
+   "published_at": "2026-11-30T00:00:00-05:00",
+   "source": {
+    "source_name": "U.S. Bureau of Labor Statistics",
+    "source_url": "https://www.bls.gov/opub/ted/2026/26-6-percent-of-workers-were-required-to-drive-on-the-job-in-2025.htm",
+    "country": "US",
+    "license": {
+     "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
+     "type": "PUBLIC-DOMAIN",
+     "url": "https://www.bls.gov/opub/copyright-information.htm",
+     "scope": "본문 텍스트·도표 수치(기존 저작권 사진·삽화·BLS 엠블럼 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-01",
+     "evidence": "미국 노동통계국 저작권 안내(https://www.bls.gov/opub/copyright-information.htm) 직접 확인(2026-12-01): 'BLS가 발행하는 모든 자료(인쇄·전자)는 기존 저작권이 있는 사진·삽화를 제외하고 퍼블릭 도메인이며 별도 허가 없이 사용할 수 있다'. 도표는 글자 표로만 옮기고 그림은 싣지 않았다.",
+     "attribution_text": "Source: U.S. Bureau of Labor Statistics, The Economics Daily, \"26.6 percent of workers were required to drive on the job in 2025\" (November 30, 2026), Occupational Requirements Survey. AI 한국어 번역, 내용 변경 없음."
+    }
+   },
+   "title_original": "26.6 percent of workers were required to drive on the job in 2025",
+   "title_ko": "일하는 사람 26.6%는 운전이 업무 — 재가요양·전기 직무도 운전이 요건",
+   "body_original": "Get your kicks ... with these BLS data. November 2026 marks the 100th anniversary of the establishment of the \"mother road\" from Chicago to L.A., more than two thousand miles all the way, Route 66. While public highways and byways serve all sorts of drivers, driving to make great time or to have a great time, BLS has data on workers who drive on the job. Let's start with this fact you \"auto\" know: On average, 26.6 percent of workers had jobs that required driving in 2025.\n\nPercent of workers that required driving, selected occupations, 2025\n\n[Table: Percent of workers that required driving, selected occupations, 2025. Heavy and tractor-trailer truck drivers 99.5; light truck drivers 99.5; bus drivers, school 99.5; shuttle drivers and chauffeurs 99.5; construction managers 98.3; couriers and messengers 89.4; automotive service technicians and mechanics 89.2; refuse and recyclable material collectors 88.9; parking attendants 77.8; firefighters 72.8; landscaping and groundskeeping workers 65.0; electricians 58.0; home health aides 56.9; construction laborers 47.5; computer network support specialists 46.1; paralegals and legal assistants 35.6; network and computer systems administrators 32.2; all occupations 26.6; amusement and recreation attendants 23.2; computer user support specialists 17.8; maids and housekeeping cleaners 13.0; registered nurses 7.9; childcare workers 4.8; packers and packagers, hand 0.5. Note: Values of 99.5 indicate 99.5 percent or more.]\n\nIt makes sense that more than 99.5 percent of heavy and tractor-trailer truck drivers, light truck drivers, school bus drivers, and shuttle drivers and chauffeurs were required to drive. Most (98.3 percent) construction managers had driving duties, while only 47.5 percent of construction laborers had that same job requirement. Among computer support specialists, more computer network support specialists (46.1 percent) were required to drive in 2025 than computer user support specialists (17.8 percent). These data are from the Occupational Requirements Survey. Want to learn more? Get hip to this timely tip and see Occupational Requirements in the United States — 2025.",
+   "body_ko_ai": "깜짝 놀랄 BLS 자료를 준비했습니다. 2026년 11월은 시카고에서 로스앤젤레스까지 2,000마일이 넘는 '어머니의 길' 루트 66이 개통된 지 100주년이 되는 달입니다. 공공도로는 온갖 운전자를 위한 것이지만, BLS는 일 때문에 운전하는 근로자에 대한 자료도 갖고 있습니다. 여러분이 '이미 아는' 사실부터 시작하죠. 2025년 평균 26.6%의 근로자가 운전이 필요한 직업에 종사했습니다.\n\n운전이 필요한 근로자 비율(주요 직업, 2025년)\n\n[표: 운전이 필요한 근로자 비율(주요 직업, 2025년). 중형·대형 트럭 기사 99.5, 경트럭 기사 99.5, 학교 버스 기사 99.5, 셔틀·전세버스 기사 99.5, 건설관리자 98.3, 택배·전령 89.4, 자동차 정비사 89.2, 쓰레기·재활용 수거원 88.9, 주차관리원 77.8, 소방관 72.8, 조경·정원 관리원 65.0, 전기공 58.0, 재가요양보호사 56.9, 건설 노무자 47.5, 컴퓨터 네트워크 지원 전문가 46.1, 법무 보조·비서 35.6, 네트워크·컴퓨터 시스템 관리자 32.2, 전체 직업 26.6, 오락·레저 안내원 23.2, 컴퓨터 사용자 지원 전문가 17.8, 객실·하우스키핑 청소원 13.0, 등록간호사 7.9, 보육교사 4.8, 수작업 포장·포장보조 0.5. 주: 99.5는 99.5% 이상을 뜻한다.]\n\n중형·대형 트럭 기사, 경트럭 기사, 학교 버스 기사, 셔틀·전세버스 기사의 99.5% 이상이 운전을 해야 했다는 것은 당연합니다. 건설관리자는 대부분(98.3%)이 운전 업무를 했지만, 건설 노무자는 같은 요건이 47.5%에 그쳤습니다. 컴퓨터 지원 전문가 중에서는 컴퓨터 사용자 지원 전문가(17.8%)보다 컴퓨터 네트워크 지원 전문가(46.1%)가 운전이 필요한 비율이 높았습니다. 이 자료는 직업요건조사(Occupational Requirements Survey)에서 나왔습니다. 더 알고 싶다면 「Occupational Requirements in the United States — 2025」를 참고하세요.",
+   "translation": {
+    "mode": "ai",
+    "engine": "pickle-ai-translation",
+    "translated_at": "2026-12-01T23:07:00+09:00"
+   },
+   "topics": [
+    "글로벌"
+   ],
+   "keywords": [
+    "운전직",
+    "미국"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
   {
    "id": "n20261130-01",
    "issue_id": "iss-datacenter-local-resistance-2026",

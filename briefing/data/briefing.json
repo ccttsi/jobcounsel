@@ -1,6 +1,6 @@
 {
  "schema_version": "1.4.0",
- "updated_at": "2026-12-01T07:08:00+09:00",
+ "updated_at": "2026-12-01T23:07:00+09:00",
  "edition": {
   "date": "2026-12-01",
   "weekday": "화",
@@ -101,8 +101,32 @@
    "theme_id": "th-ai-job-restructuring",
    "title": "AI 직무 재편",
    "summary": "AI가 일을 없애는가보다 일을 다시 묶는 쪽으로 움직인다. 직무 단위가 흔들리면 상담에서 묻는 것도 직업명이 아니라 \"어떤 일 묶음을 할 수 있는가\"로 바뀐다.",
-   "updated_at": "2026-11-30T23:12:26+09:00",
+   "updated_at": "2026-12-01T23:07:00+09:00",
    "items": [
+    {
+     "issue_id": "iss-oecd-ai-employment-2026",
+     "title": "OECD 「AI의 고용 영향」 — 감원 주범은 아니지만 신입·저숙련에 먼저 온다",
+     "source": {
+      "source_name": "OECD",
+      "source_url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en.html"
+     },
+     "license": {
+      "name": "CC BY 4.0 (Attribution 4.0 International)",
+      "type": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "보고서 본문 텍스트·수치(제3자 저작물·OECD 로고·표지 이미지 제외)",
+      "attribution_required": true,
+      "commercial_use": "allowed",
+      "modification": "allowed",
+      "verified": true,
+      "verified_at": "2026-12-01",
+      "evidence": "정책브리프 'Disclaimers' 절에 '© OECD 2026'과 'Attribution 4.0 International (CC BY 4.0)' 표기, 번역·변경 시 원문 표기·변경 사실 명시·불일치 시 원문 우선 문구를 직접 확인(2026-12-01). 해당 조건에 따라 한국어 번역본에 원문·변경 사실을 표기했다.",
+      "attribution_text": "OECD (2026), \"The employment impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers\", OECD Publishing, Paris, CC BY 4.0. AI 한국어 번역, 내용 변경 없음. 원문과 번역이 다를 경우 원문이 우선한다."
+     },
+     "first_seen": "2026-12-01",
+     "last_updated": "2026-12-01",
+     "track": "A"
+    },
     {
      "issue_id": "iss-ai-work-sample-test-2026",
      "title": "AI 허용한 채용 과제 — 'AI 바닥' 보정 없이는 사람 능력을 못 가른다(arXiv:2611.37080)",
@@ -218,24 +242,6 @@
      "first_seen": "2026-11-28",
      "last_updated": "2026-11-28",
      "track": "B"
-    },
-    {
-     "issue_id": "iss-ai-exam-integrity",
-     "title": "AI 악용 시험 부정행위 대책 — 국가자격시험제도 전반 재검토 지시",
-     "source": {
-      "source_name": "국무조정실",
-      "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148975789"
-     },
-     "license": {
-      "type": "KOGL-1",
-      "name": "공공누리 제1유형(출처표시)",
-      "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
-      "verified": true,
-      "verified_at": "2026-11-17"
-     },
-     "first_seen": "2026-11-17",
-     "last_updated": "2026-11-25",
-     "track": "A"
     }
    ]
   },
@@ -243,8 +249,32 @@
    "theme_id": "th-youth-employment-gap",
    "title": "청년 고용 사각지대",
    "summary": "취업자 총수는 늘어도 청년층만 빠지는 구조가 이어진다. 청년 고용률·구직단념·첫 일자리 정책을 한 묶음으로 보고, 상담에서는 \"몇 살이라서\"가 아니라 \"어느 업종·직무에서 빠졌는지\"를 먼저 확인한다.",
-   "updated_at": "2026-12-01T07:08:00+09:00",
+   "updated_at": "2026-12-01T23:07:00+09:00",
    "items": [
+    {
+     "issue_id": "iss-de-entry-level-2026",
+     "title": "독일 인사담당 29% \"신입 안 뽑는다\" — 이유는 AI가 아니라 비용·경력 선호",
+     "source": {
+      "source_name": "The Local (독일)",
+      "source_url": "https://www.thelocal.de/20261201/why-german-employers-say-theyre-not-hiring-beginners"
+     },
+     "license": {
+      "name": "언론사 기사(본문 재게시·번역 불가, 사실·수치만 인용)",
+      "type": "PRESS",
+      "url": null,
+      "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-01",
+      "evidence": "The Local 기사 페이지에 재사용 허락 표시 없음(2026-12-01 직접 확인) — 트랙 B로 내려 사실·수치만 새로 썼다. 원자료는 ifo연구소·스텝스톤(Stepstone) 조사 보도자료(2026-12-01).",
+      "attribution_text": "자료: The Local, \"Why German employers say they're not hiring beginners\"(2026-12-01), 원자료 ifo Institut·Stepstone"
+     },
+     "first_seen": "2026-12-01",
+     "last_updated": "2026-12-01",
+     "track": "B"
+    },
     {
      "issue_id": "iss-neet-youth-reservation-wage-2026",
      "title": "한국고용정보원 『고용이슈』 2026년 가을호 — '쉬었음' 청년 59.9만·유보임금 254.9만원",
@@ -380,24 +410,6 @@
      },
      "first_seen": "2026-11-24",
      "last_updated": "2026-11-24",
-     "track": "B"
-    },
-    {
-     "issue_id": "iss-youth-nonregular-2026",
-     "title": "청년 비정규직 46.0% — 2003년 이후 최고, 자영업자는 19.4% 늘었다",
-     "source": {
-      "source_name": "뉴시스",
-      "source_url": "https://www.newsis.com/view/NISX20261120_0003877451"
-     },
-     "license": {
-      "name": "언론사 기사(재가공 불가)",
-      "type": "PRESS",
-      "url": null,
-      "verified": true,
-      "verified_at": "2026-11-22"
-     },
-     "first_seen": "2026-11-22",
-     "last_updated": "2026-11-22",
      "track": "B"
     }
    ]
@@ -947,192 +959,188 @@
   {
    "id": "c05",
    "order": 5,
-   "track": "B",
-   "category": "해외 노동시장",
-   "theme_key": "th-global-labor",
-   "theme_label": "해외 노동시장",
+   "track": "A",
+   "category": "AI·직무",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
    "region": "global",
-   "issue_id": "iss-imf-ai-postings-2026",
-   "title": "AI가 대신하는 일자리 구인 -9.5% — 3년째 그 자리",
-   "kicker": "7억 건 구인·110개국 분석 / 대체형 -9.5%·보완형 -4.7%·비노출 보완형 +2.5%",
+   "issue_id": "iss-oecd-ai-employment-2026",
+   "title": "AI 감원은 1% — 그 1%가 신입에게 먼저 왔다",
+   "kicker": "AI 도입 기업 39%는 늘고 11%는 줄어 / 감원에 AI가 관여한 기업 47% \"신입이 더 타격\"",
    "three_step": {
-    "what": "IMF 경제학자 네 명(사카이 안도·디브야 키르티·윌라 린·아시파 자미 일만)이 11월 29일 VoxEU 칼럼에서 IMF 워킹페이퍼 26/220(2026년 10월) 결과를 요약했다. 110개국 온라인 구인 7억 건 이상(2021년 11월~2026년 4월)을 같은 경제·산업·월 안에서 직종끼리 비교해, AI에 더 노출된 직종의 구인이 덜 노출된 직종보다 얼마나 줄었는지 쟀다.",
-    "evidence": "워킹페이퍼 표 B.3(전 경제)에서 고노출·대체형 직종 구인은 ChatGPT 출시 전 대비 9.51% 줄었고, 고노출·보완형은 4.69% 줄었다. 저노출·보완형은 2.46% 늘었다. 칼럼은 '고노출 직종 구인이 거의 10% 줄었지만, AI가 하루치 일을 할 만큼 좋아진 뒤에도 낙폭이 더 커지지 않았다'고 적었다. 대신 프롬프트 설계·검색증강생성(RAG)·AI 에이전트 같은 '새 AI 기술'을 요구하는 구인이 고노출 직종에서 빠르게 늘었고, 그런 인력을 찾는 기업은 구인 자체가 더 빨리 늘었다.",
-    "implication": "내담자 직무를 'AI가 대신하는 과업'과 'AI를 쓰면 더 잘하게 되는 과업'으로 나눠 표로 만들고, 뒤쪽 과업(검증·조정·설명·고객 대응)을 자기소개·이력서 문장으로 옮기게 하라."
+    "what": "OECD가 12월 1일 정책브리프 「AI의 고용 영향」을 발표했다. 13개 회원국에서 고용주 8,000여 곳과 근로자 22,000여 명을 설문한 2026년 조사(일본은 JILPT와 별도 조사)로, 기업이 보고한 실제 감원·채용과 근로자가 느끼는 고용 불안을 같은 틀에서 쟀다.",
+    "evidence": "AI를 도입한 고용주 가운데 지난 1년 감원을 보고한 곳은 11%였고, 그중 AI가 '주된 이유'라고 한 곳은 9%(전체 AI 도입 기업의 1%)에 그쳤다. 반대로 39%는 인력을 늘렸다. AI가 감원에 관여했다는 고용주 중 47%는 초기 경력자가 경력자보다 더 영향을 받았다고 답했고(반대 9%·비슷 44%), 저숙련이 더 타격받았다는 답도 45%(반대 18%)였다. 감원 방식은 채용동결 38%가 정리해고 28%보다 많았다. 근로자는 16%가 '매우 걱정', 39%가 '다소 걱정'이었지만, 자기 조직에서 AI로 인한 감원을 아는 사람은 8%였다.",
+    "implication": "내담자에게 'AI 때문에 일자리가 줄었다'고 단정해 전하지 말고, 감원이 신입·저숙련 구간에서 먼저 채용동결로 나타난다는 근거를 보여 준 뒤 첫 직장 진입을 위한 실무 경험·멘토링·자격 가운데 이번 달에 시작할 1가지를 정하게 하라."
    },
    "key_numbers": [
     {
-     "label": "고노출·대체형 구인",
-     "value": "-9.51%",
-     "delta": "ChatGPT 출시 전 대비",
-     "period": "2021.11~2026.4"
+     "label": "AI 도입 기업 중 감원 보고",
+     "value": "11%",
+     "delta": "지난 1년",
+     "period": "2026년 OECD 조사"
     },
     {
-     "label": "고노출·보완형 구인",
-     "value": "-4.69%",
-     "delta": "",
+     "label": "AI가 '주된 이유'인 감원",
+     "value": "1%",
+     "delta": "감원 기업의 9%",
      "period": "같은 기간"
     },
     {
-     "label": "저노출·보완형 구인",
-     "value": "+2.46%",
-     "delta": "",
-     "period": "같은 기간"
+     "label": "신입이 더 타격받았다는 응답",
+     "value": "47%",
+     "delta": "경력자 9%·비슷 44%",
+     "period": "AI 관여 감원 기업"
     },
     {
-     "label": "분석한 구인",
-     "value": "7억 건 이상",
-     "delta": "110개국",
-     "period": "2021.11~2026.4"
+     "label": "근로자 '매우 걱정'",
+     "value": "16%",
+     "delta": "다소 걱정 39%",
+     "period": "2026년 조사"
     }
    ],
    "chart_data": {
-    "type": "diverging_bar",
+    "type": "bar",
     "unit": "%",
     "labels": [
-     "고노출·대체형",
-     "고노출·보완형",
-     "저노출·보완형"
+     "신입·초기 경력",
+     "비슷하다",
+     "경력자"
     ],
     "series": [
      {
-      "name": "구인 증감(ChatGPT 출시 전 대비)",
+      "name": "AI 관련 감원에서 더 타격받은 집단(고용주 응답)",
       "values": [
-       -9.51,
-       -4.69,
-       2.46
+       47,
+       44,
+       9
       ],
       "emphasis": true
      }
     ],
-    "reference_value": 0,
-    "note": "IMF Working Paper 26/220 표 B.3(110개국, 2021.11~2026.4 구인, 같은 경제·산업·월 안 비교).",
-    "source_id": "src_voxeu_imf_ai_postings_20261129"
+    "reference_value": null,
+    "note": "AI가 감원에 관여(주된+부차적)했다고 답한 고용주의 응답. OECD 2026 AI 고용주·근로자 조사(2026-12-01).",
+    "source_id": "src_oecd_ai_employment_2026"
    },
-   "counselor_question": "지금 하는 일 가운데 AI가 그대로 대신할 수 있는 과업과, AI를 옆에 두면 더 잘하게 되는 과업을 각각 세 가지씩 적어 볼까요?",
+   "counselor_question": "지금 지원하는 직무에서 AI가 대신할 수 있는 과업과, AI를 써서 더 잘하게 되는 과업을 각각 세 가지씩 적어볼 수 있을까요?",
    "tags": [
     "AI",
-    "구인",
-    "IMF"
+    "감원",
+    "신입"
    ],
    "ncs": [
-    "직업상담서비스",
-    "취업지원"
+    "직업상담서비스"
    ],
    "source": {
-    "source_id": "src_voxeu_imf_ai_postings_20261129",
-    "source_name": "CEPR VoxEU·국제통화기금(IMF)",
-    "source_title": "How labour demand is changing as AI improves (IMF Working Paper 26/220 요약)",
-    "source_url": "https://cepr.org/voxeu/columns/how-labour-demand-changing-ai-improves",
-    "published_at": "2026-11-29",
+    "source_id": "src_oecd_ai_employment_2026",
+    "source_name": "OECD",
+    "source_title": "The employment impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers (Policy brief)",
+    "source_url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en.html",
+    "published_at": "2026-12-01",
     "license": {
-     "name": "CEPR VoxEU 칼럼·IMF 워킹페이퍼(재사용 허락 미확인 — 사실·수치만 인용)",
-     "type": "PRESS",
-     "url": null,
-     "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
+     "name": "CC BY 4.0 (Attribution 4.0 International)",
+     "type": "CC-BY-4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "보고서 본문 텍스트·수치(제3자 저작물·OECD 로고·표지 이미지 제외)",
      "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
+     "commercial_use": "allowed",
+     "modification": "allowed",
      "verified": true,
-     "verified_at": "2026-11-30",
-     "evidence": "VoxEU 칼럼 페이지에 재사용 허락 표시 없음(2026-11-30 직접 확인) — 트랙 B로 내려 사실·수치만 새로 썼다. 수치는 IMF Working Paper 26/220 표 B.3(전 경제)에서 직접 확인.",
-     "attribution_text": "자료: Ando, Kirti, Lin & Ilman, \"How labour demand is changing as AI improves\", VoxEU/CEPR(2026-11-29)·IMF Working Paper 26/220 표 B.3"
+     "verified_at": "2026-12-01",
+     "evidence": "정책브리프 'Disclaimers' 절에 '© OECD 2026'과 'Attribution 4.0 International (CC BY 4.0)' 표기, 번역·변경 시 원문 표기·변경 사실 명시·불일치 시 원문 우선 문구를 직접 확인(2026-12-01). 해당 조건에 따라 한국어 번역본에 원문·변경 사실을 표기했다.",
+     "attribution_text": "OECD (2026), \"The employment impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers\", OECD Publishing, Paris, CC BY 4.0. AI 한국어 번역, 내용 변경 없음. 원문과 번역이 다를 경우 원문이 우선한다."
     },
-    "usage": "수치만 재구성. 원문 문장 복제·번역 없음."
+    "usage": "CC BY 4.0에 따라 본문을 한국어로 번역·요약하고 도표로 재구성했습니다."
    },
    "edition": "global-2300",
+   "updated_at": "2026-12-01T23:07:00+09:00",
+   "run_id": "br-20261201-2307",
    "labor_walk": true,
-   "labor_walk_topic": "해외 노동시장",
-   "updated_at": "2026-11-30T23:12:26+09:00",
-   "run_id": "br-20261130-2312"
+   "labor_walk_topic": "AI와 직무"
   },
   {
    "id": "c06",
    "order": 6,
    "track": "B",
    "category": "해외 노동시장",
-   "theme_key": "th-global-labor",
-   "theme_label": "해외 노동시장",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
    "region": "global",
-   "issue_id": "iss-uk-hiring-freeze-2026",
-   "title": "영국 채용·이직률 4.0→3.3 — 노동시장 '깊은 동결'",
-   "kicker": "100개 일자리당 신규 채용 3.3·분리 3.5(코로나 전 4.0·4.0) / 실직 후 소득대체율 16%",
+   "issue_id": "iss-de-entry-level-2026",
+   "title": "독일 인사담당 29% \"신입 안 뽑는다\" — AI 탓은 4%",
+   "kicker": "이유는 인력 필요 없음 38%·비용 26%·경력자 선호 26% / 신입 46%는 \"AI가 내 자리를 위협\"",
    "three_step": {
-    "what": "가디언이 11월 29일 영국 통계청(ONS) 자료와 조셉 라운트리 재단(JRF) 연구를 묶어, 영국 노동시장의 채용과 이직이 코로나 이전보다 눈에 띄게 둔해졌다고 보도했다. ONS는 이 둔화가 저성장·고금리와 겹친 가운데 AI 확산이 채용, 특히 초기 직업(starter jobs)을 누르는 것과 시기가 같다고 짚었다.",
-    "evidence": "코로나 전에는 매달 일자리 100개당 신규 채용과 분리가 각각 4.0건 안팎이었는데, 지난해에는 신규 채용 3.3건·분리 3.5건으로 줄었다. JRF 연구는 생계가 불안한 근로자일수록 더 나은 일자리로 옮길 확률이 낮고, 노동시장이 약할 때 그 경향이 더 강하다고 밝혔다. OECD 자료로 영국 실직자의 소득대체율은 16%로 OECD 평균 62%, 미국 55%보다 크게 낮다.",
-    "implication": "내담자가 이직을 망설이면 '실직하면 몇 달을 버틸 수 있는지'를 먼저 계산하게 하고, 재직 중 자격·훈련으로 이동 비용을 낮춘 뒤 옮기는 순서로 상담 계획을 짜라."
+    "what": "독일 ifo연구소와 채용플랫폼 스텝스톤(Stepstone)이 12월 1일, 인사담당자 1,227명과 구직자·재직자 7,652명을 설문한 결과를 공개했다. 인사담당자 3명 중 1명꼴(29%)이 지금 신입(경력 4년 이하)을 뽑지 않는다고 답했고, 그 이유로 AI를 든 곳은 4%뿐이었다.",
+    "evidence": "신입을 뽑지 않는 인사담당자(356명)의 이유는 '당장 인력이 필요 없어서' 38%, '비용 부담' 26%, '경력자 선호' 26%, '향후 인력 수요 불확실' 20%, '교육·멘토링 부담' 13% 순이었다. 다만 인사담당자들은 AI가 이미 신입 업무의 평균 3분의 1 정도를 대신할 수 있다고 봤다. 구직자·재직자는 46%가 AI·자동화로 자기 역할이 없어질까 걱정한다고 답했고(봄 조사 42%), 분야별로는 마케팅·커뮤니케이션 62%, 사무·비서 54%, 금융·보험 50%로 높았던 반면 간호·치료 22%, 교육·사회서비스 23%, 기능직 24%로 낮았다.",
+    "implication": "내담자가 'AI 때문에 신입을 안 뽑는다'고 단정하면, 실제 채용 결정에서는 비용·경력 선호·수요 불확실이 더 크다는 것을 보여 주고, 인턴·현장실습·멘토링처럼 '경력자에 가까워 보이는' 경험을 지원서에 한 줄이라도 만들게 하라."
    },
    "key_numbers": [
     {
-     "label": "신규 채용(100개당)",
-     "value": "3.3건",
-     "delta": "코로나 전 4.0건",
-     "period": "지난해(ONS)"
+     "label": "신입 채용 중단 인사담당",
+     "value": "29%",
+     "delta": "356명 응답",
+     "period": "2026년 ifo·Stepstone"
     },
     {
-     "label": "분리·이직(100개당)",
-     "value": "3.5건",
-     "delta": "코로나 전 4.0건",
-     "period": "지난해(ONS)"
+     "label": "AI를 이유로 든 비율",
+     "value": "4%",
+     "delta": "전체 채용담당자 23%",
+     "period": "같은 조사"
     },
     {
-     "label": "영국 실직자 소득대체율",
-     "value": "16%",
-     "delta": "",
-     "period": "OECD, 자녀 없는 1인"
+     "label": "신입의 'AI로 역할 소멸' 걱정",
+     "value": "46%",
+     "delta": "봄 42%",
+     "period": "구직자·재직자"
     },
     {
-     "label": "OECD 평균 소득대체율",
+     "label": "마케팅·커뮤니케이션 걱정",
      "value": "62%",
-     "delta": "미국 55%",
-     "period": "OECD"
+     "delta": "간호·치료 22%",
+     "period": "분야별"
     }
    ],
    "chart_data": {
-    "type": "grouped_bar",
-    "unit": "100개 일자리당 건",
+    "type": "bar",
+    "unit": "%",
     "labels": [
-     "신규 채용",
-     "분리(이직·퇴사)"
+     "인력 필요 없음",
+     "비용 부담",
+     "경력자 선호",
+     "수요 불확실",
+     "교육·멘토링"
     ],
     "series": [
      {
-      "name": "코로나 이전",
+      "name": "신입을 뽑지 않는 이유(복수 응답)",
       "values": [
-       4.0,
-       4.0
-      ],
-      "emphasis": false
-     },
-     {
-      "name": "지난해",
-      "values": [
-       3.3,
-       3.5
+       38,
+       26,
+       26,
+       20,
+       13
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "영국 ONS 고용·이직 흐름(가디언 2026-11-29 보도 인용).",
-    "source_id": "src_guardian_uk_freeze_20261129"
+    "note": "신입(경력 4년 이하)을 뽑지 않는 인사담당자 356명 응답. ifo Institut·Stepstone 조사(2026-12-01).",
+    "source_id": "src_thelocal_de_entry_level_2026"
    },
-   "counselor_question": "지금 일을 그만두고 옮긴다면 생활비를 몇 달까지 버틸 수 있나요? 그 기간을 늘리려면 어떤 준비가 먼저 필요할까요?",
+   "counselor_question": "최근 지원한 곳에서 '경력자 대신 나를 뽑아야 할 이유'를 한 문장으로 말한다면 무엇인가요?",
    "tags": [
-    "영국",
-    "이직",
-    "실업급여"
+    "독일",
+    "신입",
+    "AI"
    ],
    "ncs": [
-    "직업상담서비스",
-    "취업지원"
+    "직업상담서비스"
    ],
    "source": {
-    "source_id": "src_guardian_uk_freeze_20261129",
-    "source_name": "The Guardian",
-    "source_title": "As anxious workers battle insecurity, UK labour market risks entering the deep freeze",
-    "source_url": "https://www.theguardian.com/business/2026/nov/29/anxious-workers-financial-insecurity-uk-labour-market-risks-entering-deep-freeze",
-    "published_at": "2026-11-29",
+    "source_id": "src_thelocal_de_entry_level_2026",
+    "source_name": "The Local (독일)",
+    "source_title": "Why German employers say they're not hiring beginners",
+    "source_url": "https://www.thelocal.de/20261201/why-german-employers-say-theyre-not-hiring-beginners",
+    "published_at": "2026-12-01",
     "license": {
      "name": "언론사 기사(본문 재게시·번역 불가, 사실·수치만 인용)",
      "type": "PRESS",
@@ -1142,97 +1150,91 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-11-30",
-     "evidence": "가디언 기사 페이지에 재사용 허락 표시 없음(2026-11-30 직접 확인) — 트랙 B로 사실·수치만 새로 썼다. 원자료는 영국 ONS·JRF·OECD.",
-     "attribution_text": "자료: The Guardian, \"As anxious workers battle insecurity, UK labour market risks entering the deep freeze\"(2026-11-29), 원자료 ONS·JRF·OECD"
+     "verified_at": "2026-12-01",
+     "evidence": "The Local 기사 페이지에 재사용 허락 표시 없음(2026-12-01 직접 확인) — 트랙 B로 내려 사실·수치만 새로 썼다. 원자료는 ifo연구소·스텝스톤(Stepstone) 조사 보도자료(2026-12-01).",
+     "attribution_text": "자료: The Local, \"Why German employers say they're not hiring beginners\"(2026-12-01), 원자료 ifo Institut·Stepstone"
     },
     "usage": "수치만 재구성. 원문 문장 복제·번역 없음."
    },
    "edition": "global-2300",
+   "updated_at": "2026-12-01T23:07:00+09:00",
+   "run_id": "br-20261201-2307",
    "labor_walk": true,
-   "labor_walk_topic": "해외 노동시장",
-   "updated_at": "2026-11-30T23:12:26+09:00",
-   "run_id": "br-20261130-2312"
+   "labor_walk_topic": "청년·중장년 고용"
   },
   {
    "id": "c07",
    "order": 7,
    "track": "B",
-   "category": "AI·직무",
-   "theme_key": "th-ai-labor",
-   "theme_label": "AI와 직무 재편",
+   "category": "채용시장",
+   "theme_key": "th-employment-service",
+   "theme_label": "고용서비스와 상담",
    "region": "global",
-   "issue_id": "iss-white-collar-hiring-pockets-2026",
-   "title": "화이트칼라 고용 -2%·산출 +16% — 그래도 뽑는 네 직무",
-   "kicker": "금융·보험·정보·전문서비스 고용 -2% vs 실질 산출 +16% / FDE 구인 2025년 1월 대비 +5,230%",
+   "issue_id": "iss-ai-hiring-loop-2026",
+   "title": "이력서 43%는 AI가 먼저 읽는다 — 신입은 AI와 겨룬다",
+   "kicker": "고용주 43% AI 서류심사·40% AI로 후보자 소통 / 샌호세주립대 취업·진학 54%→43%",
    "three_step": {
-    "what": "비즈니스인사이더가 11월 30일 번링글래스연구소 분석과 채용 데이터를 인용해, 화이트칼라 전반의 고용은 줄었지만 AI를 기업 안에 붙이는 직무는 여전히 뽑는다고 보도했다. 꼽은 네 갈래는 전방배치엔지니어(FDE), 임원 커뮤니케이션(경영진 글쓰기), AI 안전, AI 훈련(모델 평가)이다.",
-    "evidence": "금융·보험·정보·전문·비즈니스서비스 고용은 2022년 말 정점보다 약 2% 줄었는데, 같은 부문 실질 산출은 약 16% 늘었다. 인디드 자료로 FDE 구인은 2026년 4월 기준 2025년 1월보다 5,230% 많았고, 링크트인 조사로 AI 안전 구인은 1년 새 91% 늘었다. 임원 커뮤니케이션에 앤스로픽은 연 29만5,000~34만5,000달러, AWS는 12만6,700~17만1,400달러를 제시했고, AI 훈련은 시간당 15달러에서 100달러까지 오른 사례가 있다.",
-    "implication": "내담자 경력에서 'AI를 도입·검증·교육한 경험'을 찾아 한 줄로 만들게 하고, 같은 직무 안에서도 산출이 늘어난 부분(품질 판단·고객 설명)을 성과 숫자로 바꿔 적게 하라."
+    "what": "LA타임스가 12월 1일, 구직자가 AI로 지원서를 대량 제출하고 기업이 AI로 그 지원서를 걸러내는 순환이 신입 채용을 더 어렵게 만들고 있다고 보도했다. 채용플랫폼 하이어뷰가 채용담당자 3,000여 명을 설문한 결과 43%가 AI로 이력서를 심사하고 40%는 AI로 지원자와 소통한다고 답했다.",
+    "evidence": "보도에 따르면 샌프란시스코 베이 지역 신입 구직자는 1년에 500건 가까이 지원하고도 사람 면접까지 가기 어렵다. 비영리 브레이븐(Braven)의 추적 결과, 샌호세주립대 졸업생이 졸업 6개월 뒤 정규직(학사 요건)에 취업하거나 대학원에 진학한 비율은 2024년 졸업생 54%에서 2025년 졸업생 43%로 떨어졌다. UCLA 노동센터 연구자는 이런 변화가 '아는 사람을 통한 진입'이라는 옛 모델로 되돌아가는 것이라고 짚었다.",
+    "implication": "내담자에게 지원 건수를 늘리는 대신, 지원 전에 (1) 직무기술서의 핵심어를 그대로 쓰고 (2) AI가 확인할 수 있는 결과물(포트폴리오·수치)을 붙이고 (3) 같은 직무 종사자 1명과 연결되는 경로를 만들게 하라."
    },
    "key_numbers": [
     {
-     "label": "화이트칼라 고용",
-     "value": "-2%",
-     "delta": "2022년 말 정점 대비",
-     "period": "금융·보험·정보·전문서비스"
-    },
-    {
-     "label": "같은 부문 실질 산출",
-     "value": "+16%",
+     "label": "AI로 이력서 심사하는 기업",
+     "value": "43%",
      "delta": "",
-     "period": "같은 기간"
+     "period": "채용담당자 3,000여 명"
     },
     {
-     "label": "FDE 구인",
-     "value": "+5,230%",
-     "delta": "2025년 1월 대비",
-     "period": "2026년 4월(인디드)"
+     "label": "AI로 후보자와 소통",
+     "value": "40%",
+     "delta": "",
+     "period": "같은 설문"
     },
     {
-     "label": "AI 안전 구인",
-     "value": "+91%",
-     "delta": "1년 전 대비",
-     "period": "2026년(링크트인)"
+     "label": "졸업 6개월 내 취업·진학",
+     "value": "43%",
+     "delta": "2024년 54%",
+     "period": "샌호세주립대 2025년 졸업생"
     }
    ],
    "chart_data": {
-    "type": "diverging_bar",
+    "type": "slope",
     "unit": "%",
     "labels": [
-     "고용(2022년 말 대비)",
-     "실질 산출(같은 기간)"
+     "2024년 졸업생",
+     "2025년 졸업생"
     ],
     "series": [
      {
-      "name": "증감률",
+      "name": "졸업 6개월 뒤 정규직 취업·대학원 진학(샌호세주립대·Braven)",
       "values": [
-       -2,
-       16
+       54,
+       43
       ],
       "emphasis": true
      }
     ],
-    "reference_value": 0,
-    "note": "번링글래스연구소 분석(비즈니스인사이더 2026-11-30 보도 인용).",
-    "source_id": "src_bi_whitecollar_20261130"
+    "reference_value": null,
+    "note": "Braven 베이 지역 추적조사, Los Angeles Times(2026-12-01) 보도.",
+    "source_id": "src_latimes_ai_hiring_20261201"
    },
-   "counselor_question": "본인 경력에서 AI 도구를 도입하거나, AI가 낸 결과를 검증하거나, 동료에게 AI를 가르친 경험은 무엇인가요?",
+   "counselor_question": "지금 지원하는 회사 가운데 그 일을 하고 있는 사람을 한 명이라도 알고 있나요? 없다면 이번 주에 연결할 수 있는 사람은 누구일까요?",
    "tags": [
-    "화이트칼라",
+    "채용",
     "AI",
-    "채용"
+    "신입"
    ],
    "ncs": [
     "직업상담서비스",
     "취업지원"
    ],
    "source": {
-    "source_id": "src_bi_whitecollar_20261130",
-    "source_name": "Business Insider",
-    "source_title": "CEOs and career coaches say these are the white-collar jobs that are still hiring in 2026",
-    "source_url": "https://www.businessinsider.com/career-experts-say-these-white-collar-jobs-still-hiring-ai-2026-11",
-    "published_at": "2026-11-30",
+    "source_id": "src_latimes_ai_hiring_20261201",
+    "source_name": "Los Angeles Times",
+    "source_title": "Trapped in an AI loop: Why recent college grads can't land a human interview",
+    "source_url": "https://www.latimes.com/california/story/2026-12-01/ai-hiring-tools-recent-college-grads-job-search",
+    "published_at": "2026-12-01",
     "license": {
      "name": "언론사 기사(본문 재게시·번역 불가, 사실·수치만 인용)",
      "type": "PRESS",
@@ -1242,119 +1244,128 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-11-30",
-     "evidence": "비즈니스인사이더 기사 페이지에 재사용 허락 표시 없음(2026-11-30 직접 확인) — 트랙 B로 사실·수치만 새로 썼다. 원자료는 번링글래스연구소·인디드·링크트인.",
-     "attribution_text": "자료: Business Insider, \"CEOs and career coaches say these are the white-collar jobs that are still hiring in 2026\"(2026-11-30), 원자료 Burning Glass Institute·Indeed·LinkedIn"
+     "verified_at": "2026-12-01",
+     "evidence": "LA타임스 기사 페이지에 재사용 허락 표시 없음(2026-12-01 직접 확인) — 트랙 B로 내려 사실·수치만 새로 썼다. 원자료는 하이어뷰(HireVue) 설문·브레이븐(Braven) 추적조사.",
+     "attribution_text": "자료: Los Angeles Times, \"Trapped in an AI loop: Why recent college grads can't land a human interview\"(2026-12-01), 원자료 HireVue·Braven"
     },
     "usage": "수치만 재구성. 원문 문장 복제·번역 없음."
    },
    "edition": "global-2300",
+   "updated_at": "2026-12-01T23:07:00+09:00",
+   "run_id": "br-20261201-2307",
    "labor_walk": true,
-   "labor_walk_topic": "AI와 직무",
-   "updated_at": "2026-11-30T23:12:26+09:00",
-   "run_id": "br-20261130-2312"
+   "labor_walk_topic": "고용서비스·채용"
   },
   {
    "id": "c08",
    "order": 8,
    "track": "A",
-   "category": "AI·직무",
-   "theme_key": "th-ai-labor",
-   "theme_label": "AI와 직무 재편",
+   "category": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
    "region": "global",
-   "issue_id": "iss-datacenter-local-resistance-2026",
-   "title": "데이터센터 유치, 11월 주민투표 42건 전부 부결",
-   "kicker": "미국 445개 카운티가 규제 603건 / 데이터센터 898건 중 취소 95건",
+   "issue_id": "iss-bls-ors-driving-2025",
+   "title": "일하는 사람 26.6%는 운전이 업무 — 재가요양 56.9%",
+   "kicker": "트럭·버스 기사 99.5% 이상 / 전기공 58.0%·재가요양보호사 56.9%도 운전이 요건",
    "three_step": {
-    "what": "미국 데이터센터 2,191건을 지방 정책 기록과 맞춰 분석한 논문이 11월 30일 arXiv에 공개됐다(제이슨 미클리안, CC BY 4.0). 기업은 일자리와 세수를 내세워 유치를 제안하지만 주민은 전력·용수·소음 부담을 지며, 2026년 11월 3일 선거에서 데이터센터 관련 주민투표 42건이 모두 규제·부결 쪽으로 나왔다.",
-    "evidence": "2017년 1월 이후 445개 카운티가 데이터센터 규제 603건을 채택했고 그중 534건이 2026년에 나왔다. 카운티와 발표 시점이 확인된 프로젝트 898건 가운데 388건은 착공, 415건은 발표만 된 상태, 95건은 취소됐다(2026년 10월 기준). 반대가 성공한 곳은 프로젝트 발표 뒤 6개월 안에 규제를 채택하는 경우가 가장 많았고, 한 카운티가 규제하면 옆 카운티로 번지는 경향이 있었다.",
-    "implication": "'데이터센터 유치 = 지역 일자리'라는 홍보를 그대로 전하지 말고, 착공·운영 단계별 실제 고용 규모와 고용 형태(건설직·운영직)를 확인해 지역 취업 정보로 쓰게 하라."
+    "what": "미국 노동통계국(BLS)이 11월 30일 「The Economics Daily」에서 2025년 직업요건조사(ORS)로 '업무에 운전이 필요한 직업'의 비중을 정리해 발표했다. 임금·급여 근로자 4명 중 1명이 조금 넘는 26.6%가 운전을 업무로 했다.",
+    "evidence": "직업별로는 중형·대형 트럭 기사, 경트럭 기사, 학교 버스 기사, 셔틀·전세버스 기사가 99.5% 이상이었고 건설관리자 98.3%, 택배·전령 89.4%, 자동차 정비사 89.2%, 소방관 72.8%, 조경 65.0%, 전기공 58.0%, 재가요양보호사 56.9%, 건설 노무자 47.5%였다. 반면 등록간호사 7.9%, 보육교사 4.8%는 낮았다.",
+    "implication": "운전면허나 차량이 필요한 직업을 알아볼 때 트럭·택배뿐 아니라 재가요양·전기·조경처럼 '운전이 곁들여지는' 직무까지 함께 확인해, 자격·이동 조건을 상담 계획에 넣으라."
    },
    "key_numbers": [
     {
-     "label": "분석한 데이터센터",
-     "value": "2,191건",
+     "label": "운전이 필요한 직업(전체)",
+     "value": "26.6%",
      "delta": "",
-     "period": "미국, 2017~2026"
+     "period": "2025년(미국 ORS)"
     },
     {
-     "label": "지방정부 규제",
-     "value": "603건",
-     "delta": "445개 카운티",
-     "period": "2026년 10월까지"
+     "label": "트럭·버스 기사",
+     "value": "99.5% 이상",
+     "delta": "",
+     "period": "같은 조사"
     },
     {
-     "label": "2026년 채택 규제",
-     "value": "534건",
-     "delta": "전체의 89%",
-     "period": "2026년"
+     "label": "재가요양보호사",
+     "value": "56.9%",
+     "delta": "전기공 58.0%",
+     "period": "같은 조사"
     },
     {
-     "label": "11월 주민투표",
-     "value": "42건 전부 부결",
-     "delta": "39개 관할·8개 주",
-     "period": "2026-11-03"
+     "label": "등록간호사",
+     "value": "7.9%",
+     "delta": "보육교사 4.8%",
+     "period": "같은 조사"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "건",
+    "unit": "%",
     "labels": [
-     "착공",
-     "발표만",
-     "취소"
+     "트럭·버스 기사",
+     "건설관리자",
+     "택배·전령",
+     "자동차 정비",
+     "소방관",
+     "전기공",
+     "재가요양",
+     "전체"
     ],
     "series": [
      {
-      "name": "카운티·발표월이 확인된 898건",
+      "name": "업무에 운전이 필요한 비율",
       "values": [
-       388,
-       415,
-       95
+       99.5,
+       98.3,
+       89.4,
+       89.2,
+       72.8,
+       58.0,
+       56.9,
+       26.6
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "미국 데이터센터 898건의 2026년 10월 기준 상태(arXiv:2611.35260).",
-    "source_id": "src_arxiv_datacenter_20261130"
+    "note": "99.5는 '99.5% 이상'을 뜻한다. 미국 직업요건조사(ORS) 2025, BLS The Economics Daily(2026-11-30).",
+    "source_id": "src_bls_ors_driving_2025"
    },
-   "counselor_question": "지역에서 대형 시설 유치 소식이 들릴 때, 실제로 몇 명을 언제부터 어떤 고용 형태로 뽑는지 확인해 본 적이 있나요?",
+   "counselor_question": "지금 알아보는 직무 가운데 차량이나 운전면허가 필요한 곳이 있나요?",
    "tags": [
-    "데이터센터",
-    "지역고용",
+    "운전",
+    "직업요건",
     "미국"
    ],
    "ncs": [
-    "직업상담서비스",
-    "취업지원"
+    "직업상담서비스"
    ],
    "source": {
-    "source_id": "src_arxiv_datacenter_20261130",
-    "source_name": "arXiv (Jason Miklian)",
-    "source_title": "Data Center Constructions in the United States: When and How does Local Resistance Succeed?",
-    "source_url": "https://arxiv.org/abs/2611.35260",
+    "source_id": "src_bls_ors_driving_2025",
+    "source_name": "미국 노동통계국(BLS) The Economics Daily",
+    "source_title": "26.6 percent of workers were required to drive on the job in 2025",
+    "source_url": "https://www.bls.gov/opub/ted/2026/26-6-percent-of-workers-were-required-to-drive-on-the-job-in-2025.htm",
     "published_at": "2026-11-30",
     "license": {
-     "name": "CC BY 4.0 (Attribution 4.0 International)",
-     "type": "CC-BY-4.0",
-     "url": "https://creativecommons.org/licenses/by/4.0/",
-     "scope": "논문 초록·본문 텍스트(사진·이미지 제외)",
+     "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
+     "type": "PUBLIC-DOMAIN",
+     "url": "https://www.bls.gov/opub/copyright-information.htm",
+     "scope": "본문 텍스트·도표 수치(기존 저작권 사진·삽화·BLS 엠블럼 제외)",
      "attribution_required": true,
      "commercial_use": "allowed",
      "modification": "allowed",
      "verified": true,
-     "verified_at": "2026-11-30",
-     "evidence": "arXiv 초록 페이지(arXiv:2611.35260) 라이선스 표기 'Creative Commons Attribution 4.0' 직접 확인(2026-11-30).",
-     "attribution_text": "Miklian, J., \"Data Center Constructions in the United States: When and How does Local Resistance Succeed?\", arXiv:2611.35260 (2026-11-30), CC BY 4.0. AI 한국어 요약·도표화."
+     "verified_at": "2026-12-01",
+     "evidence": "미국 노동통계국 저작권 안내(https://www.bls.gov/opub/copyright-information.htm) 직접 확인(2026-12-01): 'BLS가 발행하는 모든 자료(인쇄·전자)는 기존 저작권이 있는 사진·삽화를 제외하고 퍼블릭 도메인이며 별도 허가 없이 사용할 수 있다'. 도표는 글자 표로만 옮기고 그림은 싣지 않았다.",
+     "attribution_text": "Source: U.S. Bureau of Labor Statistics, The Economics Daily, \"26.6 percent of workers were required to drive on the job in 2025\" (November 30, 2026), Occupational Requirements Survey. AI 한국어 번역, 내용 변경 없음."
     },
-    "usage": "CC BY 4.0에 따라 초록·본문 수치를 한국어로 요약하고 도표화했습니다."
+    "usage": "본문과 도표 수치를 그대로 싣고 AI 한국어 번역을 함께 올렸습니다(퍼블릭 도메인)."
    },
    "edition": "global-2300",
+   "updated_at": "2026-12-01T23:07:00+09:00",
+   "run_id": "br-20261201-2307",
    "labor_walk": true,
-   "labor_walk_topic": "AI와 직무",
-   "updated_at": "2026-11-30T23:12:26+09:00",
-   "run_id": "br-20261130-2312"
+   "labor_walk_topic": "해외 노동시장"
   }
  ],
  "radar": null,
@@ -1367,9 +1378,9 @@
   },
   "global-2300": {
    "status": "ok",
-   "updated_at": "2026-11-30T23:12:26+09:00",
-   "last_ok": "2026-11-30",
-   "run_id": "br-20261130-2312"
+   "updated_at": "2026-12-01T23:07:00+09:00",
+   "last_ok": "2026-12-01",
+   "run_id": "br-20261201-2307"
   }
  },
  "sources": [
@@ -1462,92 +1473,92 @@
    "id": "src_etoday_manufacturing_jobs_20261201"
   },
   {
-   "source_id": "src_voxeu_imf_ai_postings_20261129",
-   "source_name": "CEPR VoxEU·국제통화기금(IMF)",
-   "source_title": "How labour demand is changing as AI improves (IMF Working Paper 26/220 요약)",
-   "source_url": "https://cepr.org/voxeu/columns/how-labour-demand-changing-ai-improves",
-   "published_at": "2026-11-29",
-   "license": {
-    "name": "CEPR VoxEU 칼럼·IMF 워킹페이퍼(재사용 허락 미확인 — 사실·수치만 인용)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-11-30",
-    "evidence": "VoxEU 칼럼 페이지에 재사용 허락 표시 없음(2026-11-30 직접 확인) — 트랙 B로 내려 사실·수치만 새로 썼다. 수치는 IMF Working Paper 26/220 표 B.3(전 경제)에서 직접 확인.",
-    "attribution_text": "자료: Ando, Kirti, Lin & Ilman, \"How labour demand is changing as AI improves\", VoxEU/CEPR(2026-11-29)·IMF Working Paper 26/220 표 B.3"
-   },
-   "usage": "수치만 재구성. 원문 문장 복제·번역 없음.",
-   "id": "src_voxeu_imf_ai_postings_20261129"
-  },
-  {
-   "source_id": "src_guardian_uk_freeze_20261129",
-   "source_name": "The Guardian",
-   "source_title": "As anxious workers battle insecurity, UK labour market risks entering the deep freeze",
-   "source_url": "https://www.theguardian.com/business/2026/nov/29/anxious-workers-financial-insecurity-uk-labour-market-risks-entering-deep-freeze",
-   "published_at": "2026-11-29",
-   "license": {
-    "name": "언론사 기사(본문 재게시·번역 불가, 사실·수치만 인용)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-11-30",
-    "evidence": "가디언 기사 페이지에 재사용 허락 표시 없음(2026-11-30 직접 확인) — 트랙 B로 사실·수치만 새로 썼다. 원자료는 영국 ONS·JRF·OECD.",
-    "attribution_text": "자료: The Guardian, \"As anxious workers battle insecurity, UK labour market risks entering the deep freeze\"(2026-11-29), 원자료 ONS·JRF·OECD"
-   },
-   "usage": "수치만 재구성. 원문 문장 복제·번역 없음.",
-   "id": "src_guardian_uk_freeze_20261129"
-  },
-  {
-   "source_id": "src_bi_whitecollar_20261130",
-   "source_name": "Business Insider",
-   "source_title": "CEOs and career coaches say these are the white-collar jobs that are still hiring in 2026",
-   "source_url": "https://www.businessinsider.com/career-experts-say-these-white-collar-jobs-still-hiring-ai-2026-11",
-   "published_at": "2026-11-30",
-   "license": {
-    "name": "언론사 기사(본문 재게시·번역 불가, 사실·수치만 인용)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-11-30",
-    "evidence": "비즈니스인사이더 기사 페이지에 재사용 허락 표시 없음(2026-11-30 직접 확인) — 트랙 B로 사실·수치만 새로 썼다. 원자료는 번링글래스연구소·인디드·링크트인.",
-    "attribution_text": "자료: Business Insider, \"CEOs and career coaches say these are the white-collar jobs that are still hiring in 2026\"(2026-11-30), 원자료 Burning Glass Institute·Indeed·LinkedIn"
-   },
-   "usage": "수치만 재구성. 원문 문장 복제·번역 없음.",
-   "id": "src_bi_whitecollar_20261130"
-  },
-  {
-   "source_id": "src_arxiv_datacenter_20261130",
-   "source_name": "arXiv (Jason Miklian)",
-   "source_title": "Data Center Constructions in the United States: When and How does Local Resistance Succeed?",
-   "source_url": "https://arxiv.org/abs/2611.35260",
-   "published_at": "2026-11-30",
+   "source_id": "src_oecd_ai_employment_2026",
+   "source_name": "OECD",
+   "source_title": "The employment impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers (Policy brief)",
+   "source_url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en.html",
+   "published_at": "2026-12-01",
    "license": {
     "name": "CC BY 4.0 (Attribution 4.0 International)",
     "type": "CC-BY-4.0",
     "url": "https://creativecommons.org/licenses/by/4.0/",
-    "scope": "논문 초록·본문 텍스트(사진·이미지 제외)",
+    "scope": "보고서 본문 텍스트·수치(제3자 저작물·OECD 로고·표지 이미지 제외)",
     "attribution_required": true,
     "commercial_use": "allowed",
     "modification": "allowed",
     "verified": true,
-    "verified_at": "2026-11-30",
-    "evidence": "arXiv 초록 페이지(arXiv:2611.35260) 라이선스 표기 'Creative Commons Attribution 4.0' 직접 확인(2026-11-30).",
-    "attribution_text": "Miklian, J., \"Data Center Constructions in the United States: When and How does Local Resistance Succeed?\", arXiv:2611.35260 (2026-11-30), CC BY 4.0. AI 한국어 요약·도표화."
+    "verified_at": "2026-12-01",
+    "evidence": "정책브리프 'Disclaimers' 절에 '© OECD 2026'과 'Attribution 4.0 International (CC BY 4.0)' 표기, 번역·변경 시 원문 표기·변경 사실 명시·불일치 시 원문 우선 문구를 직접 확인(2026-12-01). 해당 조건에 따라 한국어 번역본에 원문·변경 사실을 표기했다.",
+    "attribution_text": "OECD (2026), \"The employment impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers\", OECD Publishing, Paris, CC BY 4.0. AI 한국어 번역, 내용 변경 없음. 원문과 번역이 다를 경우 원문이 우선한다."
    },
-   "usage": "CC BY 4.0에 따라 초록·본문 수치를 한국어로 요약하고 도표화했습니다.",
-   "id": "src_arxiv_datacenter_20261130"
+   "usage": "CC BY 4.0에 따라 본문을 한국어로 번역·요약하고 도표로 재구성했습니다.",
+   "id": "src_oecd_ai_employment_2026"
+  },
+  {
+   "source_id": "src_thelocal_de_entry_level_2026",
+   "source_name": "The Local (독일)",
+   "source_title": "Why German employers say they're not hiring beginners",
+   "source_url": "https://www.thelocal.de/20261201/why-german-employers-say-theyre-not-hiring-beginners",
+   "published_at": "2026-12-01",
+   "license": {
+    "name": "언론사 기사(본문 재게시·번역 불가, 사실·수치만 인용)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-01",
+    "evidence": "The Local 기사 페이지에 재사용 허락 표시 없음(2026-12-01 직접 확인) — 트랙 B로 내려 사실·수치만 새로 썼다. 원자료는 ifo연구소·스텝스톤(Stepstone) 조사 보도자료(2026-12-01).",
+    "attribution_text": "자료: The Local, \"Why German employers say they're not hiring beginners\"(2026-12-01), 원자료 ifo Institut·Stepstone"
+   },
+   "usage": "수치만 재구성. 원문 문장 복제·번역 없음.",
+   "id": "src_thelocal_de_entry_level_2026"
+  },
+  {
+   "source_id": "src_latimes_ai_hiring_20261201",
+   "source_name": "Los Angeles Times",
+   "source_title": "Trapped in an AI loop: Why recent college grads can't land a human interview",
+   "source_url": "https://www.latimes.com/california/story/2026-12-01/ai-hiring-tools-recent-college-grads-job-search",
+   "published_at": "2026-12-01",
+   "license": {
+    "name": "언론사 기사(본문 재게시·번역 불가, 사실·수치만 인용)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-01",
+    "evidence": "LA타임스 기사 페이지에 재사용 허락 표시 없음(2026-12-01 직접 확인) — 트랙 B로 내려 사실·수치만 새로 썼다. 원자료는 하이어뷰(HireVue) 설문·브레이븐(Braven) 추적조사.",
+    "attribution_text": "자료: Los Angeles Times, \"Trapped in an AI loop: Why recent college grads can't land a human interview\"(2026-12-01), 원자료 HireVue·Braven"
+   },
+   "usage": "수치만 재구성. 원문 문장 복제·번역 없음.",
+   "id": "src_latimes_ai_hiring_20261201"
+  },
+  {
+   "source_id": "src_bls_ors_driving_2025",
+   "source_name": "미국 노동통계국(BLS) The Economics Daily",
+   "source_title": "26.6 percent of workers were required to drive on the job in 2025",
+   "source_url": "https://www.bls.gov/opub/ted/2026/26-6-percent-of-workers-were-required-to-drive-on-the-job-in-2025.htm",
+   "published_at": "2026-11-30",
+   "license": {
+    "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
+    "type": "PUBLIC-DOMAIN",
+    "url": "https://www.bls.gov/opub/copyright-information.htm",
+    "scope": "본문 텍스트·도표 수치(기존 저작권 사진·삽화·BLS 엠블럼 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-01",
+    "evidence": "미국 노동통계국 저작권 안내(https://www.bls.gov/opub/copyright-information.htm) 직접 확인(2026-12-01): 'BLS가 발행하는 모든 자료(인쇄·전자)는 기존 저작권이 있는 사진·삽화를 제외하고 퍼블릭 도메인이며 별도 허가 없이 사용할 수 있다'. 도표는 글자 표로만 옮기고 그림은 싣지 않았다.",
+    "attribution_text": "Source: U.S. Bureau of Labor Statistics, The Economics Daily, \"26.6 percent of workers were required to drive on the job in 2025\" (November 30, 2026), Occupational Requirements Survey. AI 한국어 번역, 내용 변경 없음."
+   },
+   "usage": "본문과 도표 수치를 그대로 싣고 AI 한국어 번역을 함께 올렸습니다(퍼블릭 도메인).",
+   "id": "src_bls_ors_driving_2025"
   }
  ],
  "copyright_policy": {
