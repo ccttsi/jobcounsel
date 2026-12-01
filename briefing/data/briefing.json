@@ -1,98 +1,116 @@
 {
  "schema_version": "1.4.0",
- "updated_at": "2026-12-01T23:07:00+09:00",
+ "updated_at": "2026-12-02T07:09:50+09:00",
  "edition": {
-  "date": "2026-12-01",
-  "weekday": "화",
-  "title": "'쉬었음' 청년 59.9만 — 눈높이보다 기회가 먼저",
-  "subtitle": "청년 유보임금은 시장임금보다 11.6만원 낮았다 · 사업체 종사자 +23.8만명 · 제조업 새 일자리 7.8%를 한 장으로",
+  "date": "2026-12-02",
+  "weekday": "수",
+  "title": "65세 고용률 39.5% OECD 1위 — 새 채용은 AI가 먼저 좁혔다",
+  "subtitle": "고령자 일자리 만족 33.3%·상대빈곤 35.9% · AI 고노출 직종 신규 구인 한때 -10% · 게임 개발자 88.2%가 업무에 AI · 미청구 퇴직연금 1,710억",
   "reading_minutes": 3,
   "data_status": "ok",
   "data_status_note": null
  },
  "headline_metrics": [
   {
-   "id": "hm_establishment_workers",
-   "label": "사업체 종사자",
-   "value": 23.8,
-   "unit": "만명",
-   "value_text": "+23.8만명",
-   "base_value": 2078.4,
-   "base_unit": "만명",
-   "direction": "up",
-   "period": "2026년 10월",
-   "delta_from": "전년동월",
-   "source_id": "src_moel_establishment_202610",
-   "track": "B",
-   "edition": "kr-0700",
-   "updated_at": "2026-12-01T07:08:00+09:00",
-   "run_id": "br-20261201-0708",
-   "spark": {
-    "labels": [
-     "2025년 10월",
-     "2026년 10월"
-    ],
-    "values": [
-     20546,
-     20784
-    ],
-    "unit": "천명"
-   }
-  },
-  {
-   "id": "hm_establishment_hires",
-   "label": "입직자",
-   "value": 26.5,
+   "id": "hm_senior_employment",
+   "label": "65세 이상 고용률",
+   "value": 39.5,
    "unit": "%",
-   "value_text": "+26.5%",
-   "base_value": 103.1,
-   "base_unit": "만명",
-   "direction": "up",
-   "period": "2026년 10월",
-   "delta_from": "전년동월",
-   "source_id": "src_moel_establishment_202610",
-   "track": "B",
-   "edition": "kr-0700",
-   "updated_at": "2026-12-01T07:08:00+09:00",
-   "run_id": "br-20261201-0708",
-   "spark": {
-    "labels": [
-     "2025년 10월",
-     "2026년 10월"
-    ],
-    "values": [
-     815,
-     1031
-    ],
-    "unit": "천명"
-   }
-  },
-  {
-   "id": "hm_neet_youth",
-   "label": "'쉬었음' 청년(19~34세)",
-   "value": 59.9,
-   "unit": "만명",
-   "value_text": "59.9만명",
+   "value_text": "39.5%",
    "base_value": null,
    "base_unit": null,
    "direction": "up",
    "period": "2025년",
-   "delta_from": "2016년 34.5만명",
-   "source_id": "src_keis_issue_2026autumn",
+   "delta_from": "2010년 29.0%",
+   "source_id": "src_mods_senior_qol_2026",
    "track": "B",
    "edition": "kr-0700",
-   "updated_at": "2026-12-01T07:08:00+09:00",
-   "run_id": "br-20261201-0708",
+   "updated_at": "2026-12-02T07:09:50+09:00",
+   "run_id": "br-20261202-0709",
    "spark": {
     "labels": [
-     "2016년",
+     "2010년",
      "2025년"
     ],
     "values": [
-     34.5,
-     59.9
+     29.0,
+     39.5
     ],
-    "unit": "만명"
+    "unit": "%"
+   }
+  },
+  {
+   "id": "hm_ai_exposure_postings",
+   "label": "AI 고노출 직종 신규 구인",
+   "value": -10,
+   "unit": "%",
+   "value_text": "-10%",
+   "base_value": null,
+   "base_unit": null,
+   "direction": "down",
+   "period": "2026년 12월 발표",
+   "delta_from": "AI 저노출 직종",
+   "source_id": "src_etoday_imf_kiEP_2026",
+   "track": "B",
+   "edition": "kr-0700",
+   "updated_at": "2026-12-02T07:09:50+09:00",
+   "run_id": "br-20261202-0709",
+   "spark": null
+  },
+  {
+   "id": "hm_game_ai_use",
+   "label": "게임 개발자 AI 활용",
+   "value": 88.2,
+   "unit": "%",
+   "value_text": "88.2%",
+   "base_value": null,
+   "base_unit": null,
+   "direction": "up",
+   "period": "2026년",
+   "delta_from": "전년 72.0%",
+   "source_id": "src_yna_game_2026",
+   "track": "B",
+   "edition": "kr-0700",
+   "updated_at": "2026-12-02T07:09:50+09:00",
+   "run_id": "br-20261202-0709",
+   "spark": {
+    "labels": [
+     "2025년",
+     "2026년"
+    ],
+    "values": [
+     72.0,
+     88.2
+    ],
+    "unit": "%"
+   }
+  },
+  {
+   "id": "hm_unclaimed_pension",
+   "label": "미청구 퇴직연금",
+   "value": 1710.3,
+   "unit": "억원",
+   "value_text": "1,710.3억원",
+   "base_value": 76108,
+   "base_unit": "명",
+   "direction": "up",
+   "period": "2026년 9월 말",
+   "delta_from": "2025년 말 1,602.4억원",
+   "source_id": "src_moel_unclaimed_pension_2026",
+   "track": "B",
+   "edition": "kr-0700",
+   "updated_at": "2026-12-02T07:09:50+09:00",
+   "run_id": "br-20261202-0709",
+   "spark": {
+    "labels": [
+     "2025년 말",
+     "2026년 9월 말"
+    ],
+    "values": [
+     1602.4,
+     1710.3
+    ],
+    "unit": "억원"
    }
   }
  ],
@@ -569,102 +587,102 @@
    "id": "c01",
    "order": 1,
    "track": "B",
-   "theme_key": "th-youth-employment",
-   "theme_label": "청년 고용",
+   "theme_key": "th-wage-income",
+   "theme_label": "임금과 소득",
    "region": "kr",
-   "issue_id": "iss-neet-youth-reservation-wage-2026",
+   "issue_id": "iss-senior-qol-2026",
    "category": "국내 고용지표",
-   "title": "'쉬었음' 청년 59.9만 — 10명 중 8명은 일한 적 있다",
-   "kicker": "2016년 34.5만→2025년 59.9만 / 취업한 청년 4명 중 3명은 유보임금보다 적게 받아",
+   "title": "65세 고용률 39.5% OECD 1위 — 일자리 만족은 33.3%",
+   "kicker": "2010년 29.0%→2025년 39.5%, OECD 38개국 중 가장 높아 / 일자리 만족 18.2%(2011)→33.3%(2025)",
    "three_step": {
-    "what": "한국고용정보원이 11월 30일 『고용이슈』 2026년 가을호를 발간했다. 기획주제는 '청년 노동시장의 변화와 과제'로, 경제활동인구조사·청년패널조사와 청년·부모·고용서비스 실무자·전문가 35명 심층면접(FGI)을 함께 분석했다.",
-    "evidence": "만 19~34세 '쉬었음' 청년은 2016년 34.5만 명에서 2025년 59.9만 명으로 늘었고, 2025년 기준 그중 80.3%가 이미 취업 경험이 있었다. 미취업 청년 556명의 월평균 유보임금은 254.9만 원으로 잠재적 시장임금(266.5만 원)보다 11.6만 원 낮았고, 유보임금이 시장임금을 넘은 비율은 39.0%였다. 다음 조사에서 임금근로자로 취업한 233명 가운데 약 4분의 3은 유보임금보다 낮은 임금을 받았다(2020년 가격 기준 실질 월임금).",
-    "implication": "상담에서 '눈높이'를 먼저 낮추라고 하기 전에, 이전 일자리의 규모와 퇴직 사유, 희망직종의 실제 채용 임금을 함께 확인하는 순서로 바꿔라."
+    "what": "국가데이터처 국가데이터연구원이 12월 1일 「고령자 삶의 질 2026」을 처음 발간했다. 건강·고용·임금·소득 등 10개 영역 65개 지표로 65세 이상의 삶을 정리한 보고서로, 고용은 늘었지만 일의 만족과 소득은 따라오지 않았다.",
+    "evidence": "2025년 65세 이상 고용률은 39.5%로 2010년(29.0%)보다 10.5%p 올라 OECD 38개국 가운데 가장 높다. 다만 일자리 만족도는 33.3%로 세 명 중 한 명꼴이고, 상대적 빈곤율은 35.9%(2024년)로 전체 인구(15.3%)의 두 배를 넘는다. 76세 이상은 53.8%다.",
+    "implication": "65세 이상 내담자에게는 일자리 유무보다 지금 일의 만족과 일이 끊겼을 때의 소득을 먼저 묻고, 연금 수급액과 빈곤선을 함께 계산해 재취업 목표를 세워라."
    },
    "key_numbers": [
     {
-     "label": "'쉬었음' 청년(19~34세)",
-     "value": "59.9만명",
-     "delta": "2016년 34.5만명",
+     "label": "65세 이상 고용률",
+     "value": "39.5%",
+     "delta": "+10.5%p(2010년)",
      "period": "2025년"
     },
     {
-     "label": "취업 경험 비율",
-     "value": "80.3%",
-     "delta": "",
+     "label": "일자리 만족도",
+     "value": "33.3%",
+     "delta": "+15.1%p(2011년)",
      "period": "2025년"
     },
     {
-     "label": "유보임금",
-     "value": "254.9만원",
-     "delta": "시장임금 266.5만원(-11.6만원)",
-     "period": "미취업 청년 556명"
+     "label": "상대적 빈곤율",
+     "value": "35.9%",
+     "delta": "전체 인구 15.3%",
+     "period": "2024년"
     },
     {
-     "label": "유보임금이 시장임금보다 높은 비율",
-     "value": "39.0%",
-     "delta": "",
-     "period": "같은 조사"
+     "label": "연금 월평균 수급액",
+     "value": "73.7만원",
+     "delta": "+31.4만원(2016년)",
+     "period": "2024년"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "만명",
+    "unit": "%",
     "labels": [
-     "2016년",
+     "2010년",
      "2025년"
     ],
     "series": [
      {
-      "name": "'쉬었음' 청년(19~34세)",
+      "name": "65세 이상 고용률",
       "values": [
-       34.5,
-       59.9
+       29.0,
+       39.5
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "경제활동인구조사 기준. 한국고용정보원 『고용이슈』 2026년 가을호(2026.11.30).",
-    "source_id": "src_keis_issue_2026autumn"
+    "note": "65세 이상 고용률. 국가데이터처 「고령자 삶의 질 2026」(2026.12.1)·OECD Labour Force Statistics.",
+    "source_id": "src_mods_senior_qol_2026"
    },
-   "counselor_question": "쉬기 전 마지막 일자리에서 무엇이 가장 힘들었고, 다시 일한다면 무엇은 바꾸고 싶으세요?",
+   "counselor_question": "지금 하는 일(또는 마지막 일)에서 가장 만족스러운 점은 무엇이고, 소득이 끊기면 몇 달을 버틸 수 있나요?",
    "tags": [
-    "청년",
-    "쉬었음",
-    "유보임금",
-    "고용이슈"
+    "고령자",
+    "고용률",
+    "노후소득",
+    "삶의질"
    ],
    "ncs": [
     "직업상담서비스",
     "취업지원"
    ],
    "source": {
-    "source_name": "한국고용정보원(고용노동부 보도자료)",
-    "source_title": "「고용이슈」 2026년 가을호 — 청년 노동시장의 변화와 과제",
-    "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20327",
-    "published_at": "2026-11-30",
+    "source_name": "국가데이터처",
+    "source_title": "「고령자 삶의 질 2026」 보고서 발간",
+    "source_url": "https://mods.go.kr/board.es?act=view&bid=246&list_no=448170&mid=a10301010000",
+    "published_at": "2026-12-01",
     "license": {
-     "name": "공공누리 미부착(담당자 협의 필요)",
+     "name": "공공누리 제4유형(출처표시+상업적 이용금지+변경금지) — 사실·수치만",
      "type": "KOGL-NONE",
      "url": "https://www.kogl.or.kr/info/license.do",
-     "scope": "텍스트 — 원문 재게시·번역 불가, 사실·수치 인용만",
+     "scope": "텍스트 — 원문 재게시·변경 불가, 사실·수치 인용만",
      "attribution_required": true,
-     "commercial_use": "unknown",
+     "commercial_use": "not_allowed",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-01",
-     "evidence": "고용노동부 보도자료 페이지(news_seq=20327)에 공공누리 표시가 없고, 고용노동부 저작권정책(2026-12-01 직접 확인)이 '공공누리가 부착되지 않은 자료는 담당자와 사전 협의 후 이용'이라고 밝혀 트랙 B로 두고 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
-     "attribution_text": "출처: 한국고용정보원 「고용이슈」 2026년 가을호(2026.11.30, 고용노동부 보도자료). 본문은 옮기지 않고 사실·수치만 정리했습니다."
+     "verified_at": "2026-12-02",
+     "evidence": "정책브리핑 게시본(www.korea.kr newsId=156791689) 하단 고지에 '이 자료는 텍스트에 한하여 공공누리 제4유형(출처표시+상업적 이용금지+변경금지)'이 명시돼 있어 재가공 불가로 판정, 트랙 B로 두고 사실·수치만 인용했습니다.",
+     "attribution_text": "출처: 국가데이터처 「고령자 삶의 질 2026」(2026.12.1). 본문은 옮기지 않고 사실·수치만 정리했습니다."
     },
     "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
-    "source_id": "src_keis_issue_2026autumn"
+    "source_id": "src_mods_senior_qol_2026"
    },
    "edition": "kr-0700",
-   "updated_at": "2026-12-01T07:08:00+09:00",
-   "run_id": "br-20261201-0708",
+   "updated_at": "2026-12-02T07:09:50+09:00",
+   "run_id": "br-20261202-0709",
    "labor_walk": true,
-   "labor_walk_topic": "청년·중장년 고용"
+   "labor_walk_topic": "임금·물가"
   },
   {
    "id": "c02",
@@ -673,90 +691,91 @@
    "theme_key": "th-macro-economy",
    "theme_label": "거시경제와 고용",
    "region": "kr",
-   "issue_id": "iss-establishment-labor-survey-202610",
-   "category": "국내 고용지표",
-   "title": "사업체 종사자 2,078만명 — 1년 새 23.8만명 늘었다",
-   "kicker": "전년동월비 +1.2% / 입직 103.1만명(+26.5%)·이직 100.4만명(+23.1%)",
+   "issue_id": "iss-imf-kiEp-postings-2026",
+   "category": "AI·직무",
+   "title": "AI 고노출 직종 신규 구인 -10% — 새 채용 문이 먼저 좁아졌다",
+   "kicker": "아태 19개 경제권 구인공고 4,000만 건 분석 / 국내 상장기업 고용 변화는 통계적으로 확인 안 돼",
    "three_step": {
-    "what": "고용노동부가 11월 30일 「2026년 10월 사업체노동력조사 결과」를 발표했다. 10월 마지막 영업일 기준 종사자 1인 이상 사업체의 종사자 수와, 10월 한 달 사이의 입직·이직 규모를 집계한 잠정치다.",
-    "evidence": "종사자는 2,078만 4천 명(20,784천 명)으로 전년동월(2,054만 6천 명)보다 23만 8천 명(+1.2%) 늘었다. 10월 중 입직자는 103만 1천 명으로 전년동월보다 21만 6천 명(+26.5%) 늘었고, 이직자는 100만 4천 명으로 18만 8천 명(+23.1%) 늘었다. 입직이 이직보다 2만 7천 명 많았다.",
-    "implication": "구직자에게 '지금은 아무 데도 뽑지 않는다'는 인식만 주지 말고, 10월 한 달 입직 103만 1천 명·이직 100만 4천 명이라는 실제 이동 규모를 근거로 지원처를 넓히는 상담으로 이끌어라."
+    "what": "IMF 아시아·태평양국 이코노미스트가 12월 1일 서울의 제16차 KIEP·IMF 공동컨퍼런스에서 아시아·태평양 19개 경제권 온라인 구인공고 약 4,000만 건을 분석한 결과를 발표했다. 챗GPT 등장 뒤 AI 노출도가 높은 직종에서 새 채용이 상대적으로 줄었다.",
+    "evidence": "AI 노출도가 높은 직종의 신규 구인공고는 낮은 직종보다 한때 약 10% 적었다. 국내 상장기업을 첫 AI 공시 전후로 비교한 분석에서는 고용이 늘거나 줄었다고 판단할 통계적 근거가 나오지 않았고, AI를 공급하는 기업의 자본 증가만 두드러졌다.",
+    "implication": "상담에서는 지금 있는 자리보다 새로 열리는 자리를 확인하게 하고, AI 노출도가 높은 직무는 같은 직군 안에서 AI를 다루는 쪽으로 이동 경로를 잡아라."
    },
    "key_numbers": [
     {
-     "label": "사업체 종사자",
-     "value": "2,078.4만명",
-     "delta": "+23.8만명(+1.2%)",
-     "period": "2026년 10월 말"
+     "label": "분석한 온라인 구인공고",
+     "value": "약 4,000만 건",
+     "delta": "",
+     "period": "아태 19개 경제권"
     },
     {
-     "label": "입직자",
-     "value": "103.1만명",
-     "delta": "+21.6만명(+26.5%)",
-     "period": "2026년 10월"
+     "label": "AI 고노출 직종 신규 구인",
+     "value": "-10%",
+     "delta": "AI 저노출 직종 대비, 한때",
+     "period": "챗GPT 출시 후"
     },
     {
-     "label": "이직자",
-     "value": "100.4만명",
-     "delta": "+18.8만명(+23.1%)",
-     "period": "2026년 10월"
+     "label": "국내 상장기업 고용 효과",
+     "value": "통계적 근거 없음",
+     "delta": "",
+     "period": "첫 AI 공시 전후"
     }
    ],
    "chart_data": {
     "type": "diverging_bar",
-    "unit": "천명",
+    "unit": "%",
     "labels": [
-     "입직자",
-     "이직자"
+     "AI 저노출 직종",
+     "AI 고노출 직종"
     ],
     "series": [
      {
-      "name": "전년동월비 증감",
+      "name": "신규 구인공고 상대 변화",
       "values": [
-       216,
-       188
+       0,
+       -10
       ],
       "emphasis": true
      }
     ],
     "reference_value": 0,
-    "note": "전년동월(2025년 10월) 대비. 고용노동부 「2026년 10월 사업체노동력조사 결과」(2026.11.30).",
-    "source_id": "src_moel_establishment_202610"
+    "note": "AI 저노출 직종 대비 상대 변화(저노출=0 기준), 챗GPT 출시 후 한때. 이투데이 2026.12.1.",
+    "source_id": "src_etoday_imf_kiEP_2026"
    },
-   "counselor_question": "지원하려는 직무가 실제로 사람을 뽑고 있는지, 어떤 자료로 확인해 보셨나요?",
+   "counselor_question": "최근 6개월 새로 올라온 공고를 몇 건 확인해 보셨나요? 그중 AI를 다룰 줄 알면 지원할 수 있는 곳은 어디인가요?",
    "tags": [
-    "사업체노동력조사",
-    "종사자",
-    "입이직"
+    "AI",
+    "채용",
+    "구인공고",
+    "직무전환"
    ],
    "ncs": [
     "직업상담서비스",
-    "취업지원"
+    "고용서비스"
    ],
    "source": {
-    "source_name": "고용노동부",
-    "source_title": "2026년 10월 사업체노동력조사 결과",
-    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791460",
-    "published_at": "2026-11-30",
+    "source_name": "이투데이",
+    "source_title": "IMF “AI 영향 큰 직종부터 채용 위축…신규 구인공고 10% 줄어”",
+    "source_url": "https://www.etoday.co.kr/news/view/2655069",
+    "published_at": "2026-12-01",
     "license": {
-     "name": "공공누리 미부착(담당자 협의 필요)",
-     "type": "KOGL-NONE",
-     "url": "https://www.kogl.or.kr/info/license.do",
-     "scope": "텍스트 — 원문 재게시·번역 불가, 사실·수치 인용만",
+     "name": "언론사 기사(저작권자 보유)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "본문 복제·번역 금지, 사실·수치만",
      "attribution_required": true,
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-01",
-     "evidence": "정책브리핑 전재본(newsId=156791460) 하단 고지 직접 확인(2026-12-01): '이 자료는 고용노동부의 보도자료를 전재하여 제공함을 알려드립니다.' '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다.' → 공공누리 표시가 없어 트랙 B로 두고 본문을 옮기지 않았습니다.",
-     "attribution_text": "출처: 고용노동부 「2026년 10월 사업체노동력조사 결과」(2026.11.30, 정책브리핑 전재). 본문은 옮기지 않고 사실·수치만 정리했습니다."
+     "verified_at": "2026-12-02",
+     "evidence": "이투데이 기사 하단 저작권 고지(무단 전재·재배포 금지) 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
+     "attribution_text": "출처: 이투데이 「IMF “AI 영향 큰 직종부터 채용 위축…신규 구인공고 10% 줄어”」(2026.12.1)"
     },
     "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
-    "source_id": "src_moel_establishment_202610"
+    "source_id": "src_etoday_imf_kiEP_2026"
    },
    "edition": "kr-0700",
-   "updated_at": "2026-12-01T07:08:00+09:00",
-   "run_id": "br-20261201-0708",
+   "updated_at": "2026-12-02T07:09:50+09:00",
+   "run_id": "br-20261202-0709",
    "labor_walk": true,
    "labor_walk_topic": "거시경제와 고용"
   },
@@ -764,75 +783,188 @@
    "id": "c03",
    "order": 3,
    "track": "B",
-   "theme_key": "th-skills-training",
-   "theme_label": "재취업과 직업훈련",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
    "region": "kr",
-   "issue_id": "iss-youth-leap-membership-2026",
-   "category": "채용시장",
-   "title": "청년도약 멤버십 148개사 — 기아·증권사 8곳 새로 합류",
-   "kicker": "2021년 11개사로 시작 → 148개사 / 기아, 다문화·탈북청소년 4개 분야 실습·인턴십",
+   "issue_id": "iss-game-workers-ai-2026",
+   "category": "AI·직무",
+   "title": "게임 개발자 88.2%가 AI를 쓴다 — 절반은 내 자리가 불안하다",
+   "kicker": "전년 72.0%→88.2%, 프로그래밍 직군 92.2% / 고용 불안 53.9% vs 긍정 24.6%",
    "three_step": {
-    "what": "고용노동부와 한국경영자총협회가 11월 30일 서울 코리아나호텔에서 '청년도약 멤버십' 가입행사를 열고 신규 가입 8개 기업에 가입 증서를 줬다. 기업이 일경험·인턴·훈련을 제공하고 정부가 재정지원과 모집 홍보를 맡는 민관 협력 방식이다.",
-    "evidence": "2021년 삼성전자·포스코·SK하이닉스·롯데 등 11개사로 시작해, 이날 8개사(기아, 한국콜마, SGI서울보증, 한국투자증권, 신한투자증권, 행복F&C재단, 국립낙동강생물자원관, 동명기술공단종합건축사사무소)가 더해져 모두 148개사가 됐다. 기아는 다문화·탈북청소년을 대상으로 IT·F&B·영상편집·조경 4개 분야 실습과 인턴십(하모니움)을 운영하고, 동아일보사는 D-Bridge 미디어 커리어 빌드업으로 미디어 일경험을 지원한다.",
-    "implication": "내담자와 함께 기업이 직접 운영하는 일경험 프로그램을 찾아보고, 지원 전에 참여 기간·보상·실제 업무 비중을 확인해 경력으로 쓸 수 있는지 따져보게 하라."
+    "what": "한국콘텐츠진흥원이 게임업계 종사자 3,000명을 설문한 「2026 게임종사자 노동환경 조사」를 12월 1일 공개했다. AI는 이미 개발 현장의 기본 도구가 됐지만, 종사자 절반 이상은 AI가 자기 고용을 불안하게 만든다고 봤다.",
+    "evidence": "업무에 AI를 쓴 경험이 있는 개발자는 88.2%로 전년(72.0%)보다 16.2%p 늘었고, 프로그래밍 직군이 92.2%로 가장 높다. 반면 AI 고도화가 고용 안정성에 부정적이라고 답한 비율이 53.9%로 긍정(24.6%)의 두 배를 넘고, 향후 5~10년 일자리 감소를 예상한 응답도 72.0%였다.",
+    "implication": "게임·콘텐츠 직군 내담자에게는 AI를 쓸 줄 아는지와 함께 AI로 줄어든 시간에 무엇을 더 만들었는지를 포트폴리오로 남기게 하라."
    },
    "key_numbers": [
     {
-     "label": "멤버십 참여 기업",
-     "value": "148개사",
-     "delta": "2021년 11개사",
-     "period": "2026년 11월"
+     "label": "개발자 AI 활용 경험",
+     "value": "88.2%",
+     "delta": "+16.2%p(전년)",
+     "period": "2026년"
     },
     {
-     "label": "신규 가입 기업",
-     "value": "8개사",
+     "label": "프로그래밍 직군",
+     "value": "92.2%",
      "delta": "",
-     "period": "2026년 11월 30일"
+     "period": "2026년"
     },
     {
-     "label": "기아 하모니움 분야",
-     "value": "4개",
-     "delta": "IT·F&B·영상편집·조경",
+     "label": "AI로 고용 불안",
+     "value": "53.9%",
+     "delta": "긍정 24.6%",
+     "period": "2026년"
+    },
+    {
+     "label": "향후 5~10년 일자리 감소 전망",
+     "value": "72.0%",
+     "delta": "",
      "period": "2026년"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "개사",
+    "unit": "%",
     "labels": [
-     "2021년",
-     "2026년"
+     "프로그래밍",
+     "아트·사운드",
+     "기획",
+     "지원",
+     "전체"
     ],
     "series": [
      {
-      "name": "청년도약 멤버십 참여 기업",
+      "name": "업무에 AI 활용 경험",
       "values": [
-       11,
-       148
+       92.2,
+       87.4,
+       86.7,
+       83.7,
+       88.2
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "청년도약 멤버십 참여 기업 수. 고용노동부·한국경영자총협회(2026.11.30).",
-    "source_id": "src_moel_youth_leap_20261130"
+    "note": "직군별 업무 AI 활용 경험. 한국콘텐츠진흥원 「2026 게임종사자 노동환경 조사」, 연합뉴스 2026.12.1.",
+    "source_id": "src_yna_game_2026"
    },
-   "counselor_question": "기업이 직접 운영하는 일경험 프로그램에 지원해 본 적 있나요? 참여 기간과 실제 업무 비중을 확인해 보셨나요?",
+   "counselor_question": "AI로 줄어든 시간만큼 무엇을 더 만들었는지, 최근 작업물에서 한 가지로 보여줄 수 있나요?",
    "tags": [
-    "청년",
-    "일경험",
-    "인턴십",
-    "민관협력"
+    "게임",
+    "AI",
+    "고용불안",
+    "콘텐츠"
    ],
    "ncs": [
     "직업상담서비스",
     "취업지원"
    ],
    "source": {
-    "source_name": "고용노동부·한국경영자총협회",
-    "source_title": "청년도약 멤버십 신규 가입행사 개최 — 8개사 신규, 총 148개사",
-    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791488",
-    "published_at": "2026-11-30",
+    "source_name": "연합뉴스",
+    "source_title": "국내 게임 종사자 절반 이상 “AI 기술 고도화로 고용 불안정”",
+    "source_url": "https://www.yna.co.kr/view/AKR20261201043300017",
+    "published_at": "2026-12-01",
+    "license": {
+     "name": "언론사 기사(저작권자 보유)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "본문 복제·번역 금지, 사실·수치만",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-02",
+     "evidence": "연합뉴스 기사 하단 저작권 고지(무단 전재·재배포 금지) 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
+     "attribution_text": "출처: 연합뉴스 「국내 게임 종사자 절반 이상 “AI 기술 고도화로 고용 불안정”」(2026.12.1)"
+    },
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
+    "source_id": "src_yna_game_2026"
+   },
+   "edition": "kr-0700",
+   "updated_at": "2026-12-02T07:09:50+09:00",
+   "run_id": "br-20261202-0709",
+   "labor_walk": true,
+   "labor_walk_topic": "AI와 직무"
+  },
+  {
+   "id": "c04",
+   "order": 4,
+   "track": "B",
+   "theme_key": "th-pension-social",
+   "theme_label": "퇴직과 사회안전망",
+   "region": "kr",
+   "issue_id": "iss-unclaimed-pension-2026",
+   "category": "국내 고용행정",
+   "title": "미청구 퇴직연금 1,710억 — 7만6,108명이 아직 못 찾았다",
+   "kicker": "1인당 평균 224.7만원, DC형 1,035억(60.1%) / 올해 1~9월 461억 환급",
+   "three_step": {
+    "what": "고용노동부와 금융위원회·금융감독원이 12월부터 미청구 퇴직연금 찾아주기 캠페인을 시작했다. 회사가 갑자기 문을 닫아 가입 사실을 모른 채 남은 퇴직연금을 우편·문자·모바일 전자고지로 알리고, 영업점에 가지 않고 청구하는 길도 열었다.",
+    "evidence": "2026년 9월 말 기준 미청구 적립금은 1,710.3억원, 가입자는 7만6,108명으로 1인당 평균 224.7만원이다. 2025년 말(1,602.4억원·7만5,374명)보다 늘었고, 올해 1~9월 환급은 461.3억원(6,868명)이었다. 확정기여형(DC)이 1,035억원으로 60.1%를 차지한다.",
+    "implication": "퇴직·이직 상담에서 내담자에게 계좌정보통합관리서비스(payinfo.or.kr)에서 미청구 퇴직연금을 조회하라고 안내하고, 없으면 IRP 이전·수령 절차로 넘어가라."
+   },
+   "key_numbers": [
+    {
+     "label": "미청구 적립금",
+     "value": "1,710.3억원",
+     "delta": "+107.9억원(2025년 말)",
+     "period": "2026년 9월 말"
+    },
+    {
+     "label": "미청구 가입자",
+     "value": "7만6,108명",
+     "delta": "+734명(2025년 말)",
+     "period": "2026년 9월 말"
+    },
+    {
+     "label": "1인당 평균",
+     "value": "224.7만원",
+     "delta": "",
+     "period": "2026년 9월 말"
+    },
+    {
+     "label": "확정기여형(DC) 비중",
+     "value": "1,035억원",
+     "delta": "60.1%",
+     "period": "2026년 9월 말"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "억원",
+    "labels": [
+     "2025년 말",
+     "2026년 9월 말"
+    ],
+    "series": [
+     {
+      "name": "미청구 퇴직연금 적립금",
+      "values": [
+       1602.4,
+       1710.3
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "미청구 퇴직연금 적립금. 고용노동부·금융위원회·금융감독원 보도자료(2026.12.1).",
+    "source_id": "src_moel_unclaimed_pension_2026"
+   },
+   "counselor_question": "이직·퇴직 때 받은 퇴직연금이 지금 어디에 있는지 확인해 보셨나요?",
+   "tags": [
+    "퇴직연금",
+    "미청구",
+    "이직",
+    "노후소득"
+   ],
+   "ncs": [
+    "직업상담서비스",
+    "고용서비스"
+   ],
+   "source": {
+    "source_name": "고용노동부",
+    "source_title": "몰라서 못 찾은 퇴직연금, 아직 1,710억원이 남아 있습니다! — 미청구 퇴직연금 찾아주기 캠페인",
+    "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20333",
+    "published_at": "2026-12-01",
     "license": {
      "name": "공공누리 미부착(담당자 협의 필요)",
      "type": "KOGL-NONE",
@@ -842,119 +974,18 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-01",
-     "evidence": "정책브리핑 전재본(newsId=156791488) 하단 고지 직접 확인(2026-12-01): '이 자료는 고용노동부의 보도자료를 전재하여 제공함을 알려드립니다.' '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다.' → 공공누리 표시가 없어 트랙 B로 두고 본문을 옮기지 않았습니다.",
-     "attribution_text": "출처: 고용노동부 「정부와 기업, 청년 취업 지원을 위한 협력망 확대한다」(2026.11.30, 정책브리핑 전재). 본문은 옮기지 않고 사실·수치만 정리했습니다."
+     "verified_at": "2026-12-02",
+     "evidence": "고용노동부 보도자료 페이지(news_seq=20333)와 정책브리핑 게시본(newsId=156791651) 모두 '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용' 고지 — 트랙 B로 두고 사실·수치만 새로 썼습니다.",
+     "attribution_text": "출처: 고용노동부 「몰라서 못 찾은 퇴직연금, 아직 1,710억원이 남아 있습니다!」(2026.12.1)"
     },
     "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
-    "source_id": "src_moel_youth_leap_20261130"
+    "source_id": "src_moel_unclaimed_pension_2026"
    },
    "edition": "kr-0700",
-   "updated_at": "2026-12-01T07:08:00+09:00",
-   "run_id": "br-20261201-0708",
+   "updated_at": "2026-12-02T07:09:50+09:00",
+   "run_id": "br-20261202-0709",
    "labor_walk": true,
-   "labor_walk_topic": "훈련·재취업"
-  },
-  {
-   "id": "c04",
-   "order": 4,
-   "track": "B",
-   "theme_key": "th-ai-labor",
-   "theme_label": "AI와 직무 재편",
-   "region": "kr",
-   "issue_id": "iss-manufacturing-new-jobs-2026q2",
-   "category": "AI·직무",
-   "title": "제조업 새 일자리 7.8% — 전체 11.5%보다 3.7%p 낮다",
-   "kicker": "2분기 제조업 일자리 429.7만개 중 신규 33.5만개 / 미충원 9.6만명",
-   "three_step": {
-    "what": "이투데이가 12월 1일 국가데이터처 일자리 통계와 고용노동부 직종별사업체노동력조사를 인용해 제조업 고용구조를 분석했다. AI·로봇 자동화가 번지면서 제조업의 과제가 '새 일자리 만들기'에서 '직무 전환과 전문인력 확보'로 옮겨간다는 진단이다.",
-    "evidence": "2026년 2분기 제조업 일자리 429만 7,000개 중 지속일자리는 353만 7,000개(82.3%), 신규일자리는 33만 5,000개(7.8%)로 전체 산업 신규일자리 비중(11.5%)보다 3.7%p 낮았다. 1분기 종사자 1인 이상 사업체의 미충원 인원은 9만 6,000명이고, 미충원 사유는 요구 경력 지원자 부족 25.8%, 요구 학력·자격 지원자 부족 18.5%였다. 자동차 분야 AI·디지털 채용공고에서는 생산정보화(MES) 직무가 47.9%, 자동화 설비와 로봇 자동화가 각각 18.8%를 차지했다.",
-    "implication": "제조업 지원자에게 단순 생산직만 보지 말고 설비 운영·데이터 판독·로봇 유지보수 같은 '공정을 읽는 직무'로 지원 폭을 넓히게 하고, 관련 훈련 이력을 이력서 첫 줄에 두게 하라."
-   },
-   "key_numbers": [
-    {
-     "label": "제조업 신규일자리 비중",
-     "value": "7.8%",
-     "delta": "전체 산업 11.5%(-3.7%p)",
-     "period": "2026년 2분기"
-    },
-    {
-     "label": "지속일자리",
-     "value": "353.7만개",
-     "delta": "82.3%",
-     "period": "2026년 2분기"
-    },
-    {
-     "label": "미충원 인원",
-     "value": "9.6만명",
-     "delta": "경력자 부족 25.8%",
-     "period": "2026년 1분기"
-    },
-    {
-     "label": "생산정보화(MES) 채용공고 비중",
-     "value": "47.9%",
-     "delta": "자동화·로봇 각 18.8%",
-     "period": "2024.6~2026.3"
-    }
-   ],
-   "chart_data": {
-    "type": "bar",
-    "unit": "%",
-    "labels": [
-     "제조업",
-     "전체 산업"
-    ],
-    "series": [
-     {
-      "name": "신규일자리 비중",
-      "values": [
-       7.8,
-       11.5
-      ],
-      "emphasis": true
-     }
-    ],
-    "reference_value": null,
-    "note": "2026년 2분기 일자리행정통계 기준. 이투데이(2026.12.1)가 인용한 국가데이터처 집계.",
-    "source_id": "src_etoday_manufacturing_jobs_20261201"
-   },
-   "counselor_question": "제조업에서 다뤄 본 설비나 데이터를 한 줄로 설명하면 무엇인가요?",
-   "tags": [
-    "제조업",
-    "직무전환",
-    "자동화",
-    "미충원"
-   ],
-   "ncs": [
-    "직업상담서비스",
-    "취업지원"
-   ],
-   "source": {
-    "source_name": "이투데이",
-    "source_title": "제조업 새 일자리 비중 7.8%…채용문 좁아지고 직무는 바뀐다 [제조업 일터 대전환]",
-    "source_url": "https://www.etoday.co.kr/news/view/2654854",
-    "published_at": "2026-12-01",
-    "license": {
-     "name": "언론사 기사(재가공 불허 — 사실·수치만 인용)",
-     "type": "PRESS",
-     "url": null,
-     "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
-     "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
-     "verified": true,
-     "verified_at": "2026-12-01",
-     "evidence": "이투데이 기사(2026-12-01 05:00 게시)에 재사용 허락 표시 없음(2026-12-01 직접 확인) — 트랙 B로 내려 사실·수치만 새로 썼습니다. 수치는 기사가 인용한 국가데이터처 2026년 2분기 일자리 통계, 고용노동부 직종별사업체노동력조사, 한국자동차연구원 분석에서 확인했습니다.",
-     "attribution_text": "자료: 이투데이 「제조업 새 일자리 비중 7.8%…채용문 좁아지고 직무는 바뀐다」(2026.12.1). 본문은 옮기지 않고 사실·수치만 정리했습니다."
-    },
-    "usage": "수치만 재구성. 원문 문장 복제·번역 없음.",
-    "source_id": "src_etoday_manufacturing_jobs_20261201"
-   },
-   "edition": "kr-0700",
-   "updated_at": "2026-12-01T07:08:00+09:00",
-   "run_id": "br-20261201-0708",
-   "labor_walk": true,
-   "labor_walk_topic": "AI와 직무"
+   "labor_walk_topic": "퇴직·사회안전망"
   },
   {
    "id": "c05",
@@ -1372,9 +1403,9 @@
  "runs": {
   "kr-0700": {
    "status": "ok",
-   "updated_at": "2026-12-01T07:08:00+09:00",
-   "last_ok": "2026-12-01",
-   "run_id": "br-20261201-0708"
+   "updated_at": "2026-12-02T07:09:50+09:00",
+   "last_ok": "2026-12-02",
+   "run_id": "br-20261202-0709"
   },
   "global-2300": {
    "status": "ok",
@@ -1385,92 +1416,92 @@
  },
  "sources": [
   {
-   "source_name": "한국고용정보원(고용노동부 보도자료)",
-   "source_title": "「고용이슈」 2026년 가을호 — 청년 노동시장의 변화와 과제",
-   "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20327",
-   "published_at": "2026-11-30",
+   "source_name": "국가데이터처",
+   "source_title": "「고령자 삶의 질 2026」 보고서 발간",
+   "source_url": "https://mods.go.kr/board.es?act=view&bid=246&list_no=448170&mid=a10301010000",
+   "published_at": "2026-12-01",
    "license": {
-    "name": "공공누리 미부착(담당자 협의 필요)",
+    "name": "공공누리 제4유형(출처표시+상업적 이용금지+변경금지) — 사실·수치만",
     "type": "KOGL-NONE",
     "url": "https://www.kogl.or.kr/info/license.do",
-    "scope": "텍스트 — 원문 재게시·번역 불가, 사실·수치 인용만",
+    "scope": "텍스트 — 원문 재게시·변경 불가, 사실·수치 인용만",
     "attribution_required": true,
-    "commercial_use": "unknown",
+    "commercial_use": "not_allowed",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-01",
-    "evidence": "고용노동부 보도자료 페이지(news_seq=20327)에 공공누리 표시가 없고, 고용노동부 저작권정책(2026-12-01 직접 확인)이 '공공누리가 부착되지 않은 자료는 담당자와 사전 협의 후 이용'이라고 밝혀 트랙 B로 두고 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
-    "attribution_text": "출처: 한국고용정보원 「고용이슈」 2026년 가을호(2026.11.30, 고용노동부 보도자료). 본문은 옮기지 않고 사실·수치만 정리했습니다."
+    "verified_at": "2026-12-02",
+    "evidence": "정책브리핑 게시본(www.korea.kr newsId=156791689) 하단 고지에 '이 자료는 텍스트에 한하여 공공누리 제4유형(출처표시+상업적 이용금지+변경금지)'이 명시돼 있어 재가공 불가로 판정, 트랙 B로 두고 사실·수치만 인용했습니다.",
+    "attribution_text": "출처: 국가데이터처 「고령자 삶의 질 2026」(2026.12.1). 본문은 옮기지 않고 사실·수치만 정리했습니다."
    },
    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
-   "source_id": "src_keis_issue_2026autumn",
-   "id": "src_keis_issue_2026autumn"
-  },
-  {
-   "source_name": "고용노동부",
-   "source_title": "2026년 10월 사업체노동력조사 결과",
-   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791460",
-   "published_at": "2026-11-30",
-   "license": {
-    "name": "공공누리 미부착(담당자 협의 필요)",
-    "type": "KOGL-NONE",
-    "url": "https://www.kogl.or.kr/info/license.do",
-    "scope": "텍스트 — 원문 재게시·번역 불가, 사실·수치 인용만",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-01",
-    "evidence": "정책브리핑 전재본(newsId=156791460) 하단 고지 직접 확인(2026-12-01): '이 자료는 고용노동부의 보도자료를 전재하여 제공함을 알려드립니다.' '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다.' → 공공누리 표시가 없어 트랙 B로 두고 본문을 옮기지 않았습니다.",
-    "attribution_text": "출처: 고용노동부 「2026년 10월 사업체노동력조사 결과」(2026.11.30, 정책브리핑 전재). 본문은 옮기지 않고 사실·수치만 정리했습니다."
-   },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
-   "source_id": "src_moel_establishment_202610",
-   "id": "src_moel_establishment_202610"
-  },
-  {
-   "source_name": "고용노동부·한국경영자총협회",
-   "source_title": "청년도약 멤버십 신규 가입행사 개최 — 8개사 신규, 총 148개사",
-   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791488",
-   "published_at": "2026-11-30",
-   "license": {
-    "name": "공공누리 미부착(담당자 협의 필요)",
-    "type": "KOGL-NONE",
-    "url": "https://www.kogl.or.kr/info/license.do",
-    "scope": "텍스트 — 원문 재게시·번역 불가, 사실·수치 인용만",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-01",
-    "evidence": "정책브리핑 전재본(newsId=156791488) 하단 고지 직접 확인(2026-12-01): '이 자료는 고용노동부의 보도자료를 전재하여 제공함을 알려드립니다.' '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다.' → 공공누리 표시가 없어 트랙 B로 두고 본문을 옮기지 않았습니다.",
-    "attribution_text": "출처: 고용노동부 「정부와 기업, 청년 취업 지원을 위한 협력망 확대한다」(2026.11.30, 정책브리핑 전재). 본문은 옮기지 않고 사실·수치만 정리했습니다."
-   },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
-   "source_id": "src_moel_youth_leap_20261130",
-   "id": "src_moel_youth_leap_20261130"
+   "source_id": "src_mods_senior_qol_2026",
+   "id": "src_mods_senior_qol_2026"
   },
   {
    "source_name": "이투데이",
-   "source_title": "제조업 새 일자리 비중 7.8%…채용문 좁아지고 직무는 바뀐다 [제조업 일터 대전환]",
-   "source_url": "https://www.etoday.co.kr/news/view/2654854",
+   "source_title": "IMF “AI 영향 큰 직종부터 채용 위축…신규 구인공고 10% 줄어”",
+   "source_url": "https://www.etoday.co.kr/news/view/2655069",
    "published_at": "2026-12-01",
    "license": {
-    "name": "언론사 기사(재가공 불허 — 사실·수치만 인용)",
+    "name": "언론사 기사(저작권자 보유)",
     "type": "PRESS",
     "url": null,
-    "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
+    "scope": "본문 복제·번역 금지, 사실·수치만",
     "attribution_required": true,
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-01",
-    "evidence": "이투데이 기사(2026-12-01 05:00 게시)에 재사용 허락 표시 없음(2026-12-01 직접 확인) — 트랙 B로 내려 사실·수치만 새로 썼습니다. 수치는 기사가 인용한 국가데이터처 2026년 2분기 일자리 통계, 고용노동부 직종별사업체노동력조사, 한국자동차연구원 분석에서 확인했습니다.",
-    "attribution_text": "자료: 이투데이 「제조업 새 일자리 비중 7.8%…채용문 좁아지고 직무는 바뀐다」(2026.12.1). 본문은 옮기지 않고 사실·수치만 정리했습니다."
+    "verified_at": "2026-12-02",
+    "evidence": "이투데이 기사 하단 저작권 고지(무단 전재·재배포 금지) 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
+    "attribution_text": "출처: 이투데이 「IMF “AI 영향 큰 직종부터 채용 위축…신규 구인공고 10% 줄어”」(2026.12.1)"
    },
-   "usage": "수치만 재구성. 원문 문장 복제·번역 없음.",
-   "source_id": "src_etoday_manufacturing_jobs_20261201",
-   "id": "src_etoday_manufacturing_jobs_20261201"
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
+   "source_id": "src_etoday_imf_kiEP_2026",
+   "id": "src_etoday_imf_kiEP_2026"
+  },
+  {
+   "source_name": "연합뉴스",
+   "source_title": "국내 게임 종사자 절반 이상 “AI 기술 고도화로 고용 불안정”",
+   "source_url": "https://www.yna.co.kr/view/AKR20261201043300017",
+   "published_at": "2026-12-01",
+   "license": {
+    "name": "언론사 기사(저작권자 보유)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "본문 복제·번역 금지, 사실·수치만",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-02",
+    "evidence": "연합뉴스 기사 하단 저작권 고지(무단 전재·재배포 금지) 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
+    "attribution_text": "출처: 연합뉴스 「국내 게임 종사자 절반 이상 “AI 기술 고도화로 고용 불안정”」(2026.12.1)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
+   "source_id": "src_yna_game_2026",
+   "id": "src_yna_game_2026"
+  },
+  {
+   "source_name": "고용노동부",
+   "source_title": "몰라서 못 찾은 퇴직연금, 아직 1,710억원이 남아 있습니다! — 미청구 퇴직연금 찾아주기 캠페인",
+   "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20333",
+   "published_at": "2026-12-01",
+   "license": {
+    "name": "공공누리 미부착(담당자 협의 필요)",
+    "type": "KOGL-NONE",
+    "url": "https://www.kogl.or.kr/info/license.do",
+    "scope": "텍스트 — 원문 재게시·번역 불가, 사실·수치 인용만",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-02",
+    "evidence": "고용노동부 보도자료 페이지(news_seq=20333)와 정책브리핑 게시본(newsId=156791651) 모두 '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용' 고지 — 트랙 B로 두고 사실·수치만 새로 썼습니다.",
+    "attribution_text": "출처: 고용노동부 「몰라서 못 찾은 퇴직연금, 아직 1,710억원이 남아 있습니다!」(2026.12.1)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
+   "source_id": "src_moel_unclaimed_pension_2026",
+   "id": "src_moel_unclaimed_pension_2026"
   },
   {
    "source_id": "src_oecd_ai_employment_2026",
@@ -1570,6 +1601,7 @@
  },
  "disclaimer": "이 브리핑은 직업상담과 구직 준비를 돕기 위한 사실·수치 요약이며 투자·법률 조언이 아닙니다. 수치는 발표 기관의 기준 시점 값이고 이후 개정될 수 있습니다.",
  "archive_dates": [
+  "2026-12-02",
   "2026-12-01",
   "2026-11-30",
   "2026-11-29",
