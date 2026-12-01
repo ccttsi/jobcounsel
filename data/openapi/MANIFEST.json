@@ -1,7 +1,7 @@
 {
  "schema": "jobcounsel.openapi.v1",
  "kind": "manifest",
- "generated_at": "2026-12-01T09:20:09+09:00",
+ "generated_at": "2026-12-02T00:53:30+09:00",
  "tiers": {
   "daily": [
    "alio_recruitment",
@@ -25,7 +25,7 @@
    "qnet_stats"
   ]
  },
- "total_bytes": 27621556,
+ "total_bytes": 27622058,
  "sources": [
   {
    "key": "alio_recruitment",
@@ -73,9 +73,9 @@
    "tier": "monthly",
    "path": "data/openapi/fsc/corp-basic.json",
    "count": 3490,
-   "fetched_at": "2026-11-21T01:29:28+09:00",
-   "bytes": 2720195,
-   "sha256": "15c8ac721348dd217709dd0760871f600f9c4f2d1bbf58967e2ed9626db96466",
+   "fetched_at": "2026-12-02T00:36:16+09:00",
+   "bytes": 2720180,
+   "sha256": "655732eb69e9073831748d770dc856f3245fe6e0eec3c695175e82faff9f5fe1",
    "license": "이용허락범위 제한 없음",
    "official_url": "https://www.data.go.kr/data/15043184/openapi.do"
   },
@@ -85,10 +85,10 @@
    "service_id": "15043459",
    "tier": "monthly",
    "path": "data/openapi/fsc/fin-stat.json",
-   "count": 1522,
-   "fetched_at": "2026-11-21T01:31:21+09:00",
-   "bytes": 731954,
-   "sha256": "cd23ca9d842e9826cab893a1e290fedf605635a937ec70f7f626daadda9e006b",
+   "count": 1523,
+   "fetched_at": "2026-12-02T00:53:29+09:00",
+   "bytes": 732471,
+   "sha256": "d1ff9bfe55c01144c13662377f2f1f00dacd03caefb21d6ec63be9b51b152089",
    "license": "이용허락범위 제한 없음",
    "official_url": "https://www.data.go.kr/data/15043459/openapi.do"
   },
