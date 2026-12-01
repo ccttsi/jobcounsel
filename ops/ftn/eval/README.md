@@ -49,8 +49,13 @@ python3 ops/ftn/eval/compare_ftn4.py --ftn ops/ftn/eval/ftn4_report_v17.json --a
 | --- | --- | --- | --- | --- | --- |
 | v16 (2026-11-30) | `ftn4_inputs.jsonl` (같음) | `ccttsi/witw-ftn4-eval` | `ccttsi/ftn-4-compare-v16` | `ftn4_answers_v16.jsonl` | `ftn4_report.json` |
 | v17 (2026-12-01) | `ftn4_inputs.jsonl` (같음) | `ccttsi/witw-ftn4-eval-v17` | `ccttsi/ftn-4-compare-v17` | `ftn4_answers_v17.jsonl` | `ftn4_report_v17.json` |
+| v18 (2026-12-01) | **`ftn4_inputs_v18.jsonl`** (`system` 만 바뀜) | (v18 추론 때 만든다) | (v18 추론 때) | (v18 추론 때) | (v18 추론 때) |
 
 - **입력은 판이 달라도 같은 파일입니다**(`sha256_16 = 1ff0689e427fa801`). 검색·근거·번호가 같아야 두 판을 견줄 수 있으므로 덤프를 다시 만들지 않습니다.
+  **예외 — v18**: FTN 지침 요약(`guide_summary.md`) 10번을 AUP `prompt.ts` 의 refs 규칙에 맞추면서 `system` 칸이 바뀌었습니다.
+  그래서 v18 은 `ftn4_inputs_v18.jsonl`(sha256_16 `e2500bf9cd10be61`)을 씁니다. 다시 만들어 대조한 결과 차이는
+  **`system` 248건**(지침 1,284 → 1,451자)과 알려진 동점 1문(`INT-YTH-023` 의 `talk`↔`interview`)뿐이고,
+  `evidence`·`user`(근거 목록·본문·질문)는 v17 과 같습니다. 채점할 때도 이 파일의 사본을 `--dump-inputs` 로 줍니다.
 - 답 파일의 `model` 칸은 노트북 `CONFIG["label"]` 이 적습니다(`ftn3b-v16` / `ftn3b-v17`). 판을 바꿀 때는 이 값만 고치고 노트북을 다시 만듭니다.
 - AUP 기준선(`ftn4_aup_baseline.json`)은 한 벌만 씁니다 — 같은 커밋 `2d1c7a28` 에서 248/248문을 답한 판입니다.
 - 채점은 **AUP 기준선을 잰 커밋과 데이터가 같은 지점**에서 합니다(v16·v17 모두 `d5b5ce74`). 채점 환경이 같은지는 커밋된 v16 답을 다시 채점해 확인합니다 — 인용 66.5% · 빼야 할 자료 인용 0 97.0% · 수치 100%(32문) · 검사기 수치 고침 5건 · 검색 83.5/94.0 이 그대로 나와야 하고, `ev_match`(추론에 쓴 근거 = 지금 다시 찾은 근거)는 100%에 가까워야 합니다(v17은 99.6%).

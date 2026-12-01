@@ -27,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
 
+import citation  # noqa: E402
 import measure_base  # noqa: E402
 import prepare_sft  # noqa: E402
 import sft_format  # noqa: E402
@@ -209,6 +210,74 @@ class PrepareTest(unittest.TestCase):
             self._write(os.path.join(tmp, "in"), [record("OK-1"), record("OK-2", q="다른 질문인가요?")])
             self.assertEqual(prepare_sft.main(["--from", os.path.join(tmp, "in"), "--out", out,
                                                "--no-leak-check", "--check"]), 1)
+
+
+class CitationTest(unittest.TestCase):
+    """FTN-4 v18 — 근거 고르기를 «위치»가 아니라 «내용»으로 가르치는지(FTN4_COMPARISON.md §7).
+
+    v17 은 답 248문 중 172문에서 `e1` 만 인용했다. 학습 답의 인용이 `e1` 283건(81%)에 몰려 있었기
+    때문이다. 조립 단계에서 ① 순서를 섞고 ② 답이 부른 자료를 인용으로 확정한다.
+    """
+
+    def _four(self, ident="C-1", refs=(1,), answer="자료실 계산기에서 확인하세요."):
+        return record(ident, answer=answer, refs=refs,
+                      evidence=("【최저임금】 시간급 10,320원.", "【실업급여 계산기】 일액 상한 68,100원.",
+                                "【고용24】 채용·훈련 신청.", "【직업상담 법전】 조문 모음."))
+
+    def test_permutation_keeps_bodies_and_refs_point_to_same_text(self):
+        base = self._four(refs=(1, 3))
+        shaped, info = citation.apply(base)
+        self.assertTrue(info["permuted"])
+        before = citation.evidence_blocks(base["input"])
+        after = citation.evidence_blocks(shaped["input"])
+        self.assertEqual(len(before), len(after))
+        self.assertEqual(sorted(b for _n, b in before), sorted(b for _n, b in after))   # 본문은 그대로
+        self.assertEqual([n for n, _b in after], [1, 2, 3, 4])                          # 번호는 1부터 다시
+        cited_before = {before[n - 1][1] for n in base["refs"]}
+        cited_after = {after[n - 1][1] for n in shaped["refs"]}
+        self.assertEqual(cited_before, cited_after)                                     # 같은 근거를 가리킨다
+
+    def test_permutation_moves_the_answer_number(self):
+        """인용 번호가 제자리에 남으면 «첫째를 고르면 맞는다»는 지름길이 그대로 남는다."""
+        moved = 0
+        for i in range(40):
+            base = self._four(ident=f"M-{i}", refs=(1,))
+            shaped, info = citation.apply(base)
+            self.assertTrue(info["permuted"])
+            if shaped["refs"] != [1]:
+                moved += 1
+        self.assertEqual(moved, 40)
+
+    def test_shape_is_deterministic(self):
+        base = self._four(ident="D-1", refs=(2,))
+        one, _ = citation.apply(base)
+        two, _ = citation.apply(base)
+        self.assertEqual(one["input"], two["input"])
+        self.assertEqual(one["refs"], two["refs"])
+
+    def test_mentioned_title_becomes_a_ref(self):
+        base = self._four(ident="N-1", refs=(1,), answer="먼저 직업상담 법전에서 조문을 보고, 자료실 계산기를 쓰세요.")
+        shaped, info = citation.apply(base)
+        bodies = {n: b for n, b in citation.evidence_blocks(shaped["input"])}
+        cited = " ".join(bodies[n] for n in shaped["refs"])
+        self.assertIn("직업상담 법전", cited)          # 답이 부른 자료가 인용에 들어온다
+        self.assertIn(4, info["mentioned"])
+        self.assertLessEqual(len(shaped["refs"]), citation.MAX_REFS)
+
+    def test_refusal_is_untouched(self):
+        base = record("R-1", q="오늘 날씨 어때요?", answer="자료실 범위 밖이라 답하지 않아요. 진로 상담으로 물어보세요.",
+                      evidence=(), refs=())
+        shaped, info = citation.apply(base)
+        self.assertEqual(shaped["input"], base["input"])
+        self.assertEqual(shaped["refs"], [])
+        self.assertFalse(info["permuted"])
+
+    def test_assembled_data_does_not_pile_on_one_position(self):
+        rows, report = prepare_sft.prepare(check_leak=False)
+        block = report.get("citation") or {}
+        self.assertTrue(block.get("enabled"))
+        self.assertLess(block.get("top_share", 1), 0.5)      # 한 자리가 절반을 넘지 않는다
+        self.assertGreater(report["refs"]["two_or_more"], 49)   # v17(49건)보다 여러 근거 인용이 늘었다
 
 
 class MeasureTest(unittest.TestCase):

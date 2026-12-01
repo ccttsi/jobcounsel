@@ -5,6 +5,8 @@
         · 이름표가 숫자 바로 앞에 붙은 것(「최저임금 시급 9,860원」)만 원천 값으로 고친다.
         · 계산 중간값·예시 금액(내담자 시급 12,000원, 3개월, 180일)은 건드리지 않는다.
         · 어긋난 값이 보이면 답 끝에 「※ 자료실 기준 값」 한 줄을 붙인다(고치지 못한 것도 안내가 남는다).
+        · 값이 **아예 빠진** 답(「수습 3개월은 최저임금의 90%」)은 원천의 `ensure` 조건이 다 맞을 때
+          고치지 않고 같은 «기준 값» 줄로 금액을 채운다(FTN-4 FW-002).
      ② 자료실 안 링크 — `/sector/`·`./sector/`·`witw.pages.dev/sector/` 를 `assets/tools.js` 의 섹터 장부와
         대조해, 없는 폴더를 가리키는 주소는 지운다(본문·references 둘 다).
 
@@ -123,6 +125,30 @@
         hitGroups[r.group] = true;       // 고쳤든 못 고쳤든 «기준 값» 줄은 남긴다
       }
     });
+
+    /* ①-2 값이 아예 빠진 답 — 고칠 숫자가 없어 위 규칙이 잡지 못하는 자리.
+       「수습 3개월 90%만 지급」처럼 비율·제도가 문장에 다 있는데 원 단위 금액이 없으면,
+       상담사가 그대로 안내할 금액이 비어 있다(FTN-4 FW-002, 2026-12-01). 조건이 모두 맞고
+       그 값의 표기가 하나도 없을 때만 «자료실 기준 값» 줄을 붙인다(값은 원천에 있는 그대로). */
+    var ensure = Array.isArray(d.ensure) ? d.ensure : [];
+    for (var e = 0; e < ensure.length; e++) {
+      var rule = ensure[e];
+      var conds = Array.isArray(rule.all) ? rule.all : [];
+      if (!conds.length) continue;
+      var meet = true;
+      for (var c = 0; c < conds.length; c++) {
+        try { if (!new RegExp(conds[c]).test(out)) { meet = false; break; } } catch (err) { meet = false; break; }
+      }
+      if (!meet) continue;
+      var forms = Array.isArray(rule.forms) ? rule.forms : [];
+      var flat = out.replace(/\s+/g, '');      // 「9,288 원/시간」처럼 띄어 쓴 것도 «이미 있음» 으로 본다
+      var has = false;
+      for (var f = 0; f < forms.length; f++) {
+        var want = String(forms[f]).replace(/\s+/g, '');
+        if (want && (out.indexOf(forms[f]) >= 0 || flat.indexOf(want) >= 0)) { has = true; break; }
+      }
+      if (!has && d.groups && d.groups[rule.group]) hitGroups[rule.group] = true;
+    }
 
     if (!Object.keys(hitGroups).length) return { text: out, fixed: fixed, groups: [] };
     var lines = [];

@@ -2558,6 +2558,53 @@ def run_ftn_checks():
             note("FTN-1 초안 미리보기 — train/valid/눈검수 표본이 초안과 동기(모두 status=draft)")
     note(f"FTN-1 문답집 후보 — {n}건 (원천 동기·시험 문항 겹침 0·칸·개인정보 모양·유형 균형)")
     check_ftn_refs_one_based()
+    check_ftn_citation_balance()
+
+
+def check_ftn_citation_balance():
+    """학습 답의 인용 번호가 «한 자리»에 몰리지 않는지 본다(FTN-4 v17 회귀).
+
+    v17 은 답 248문 중 172문에서 `e1` 만 인용했다 — 학습 답의 인용이 `e1` 283건(81%)에 몰려
+    있었기 때문이다. 지금은 `ops/ftn/train/citation.py` 가 근거 순서를 섞고 번호를 다시 매겨
+    정답 번호가 자리마다 고르게 퍼진다. 조립 산출물은 저장소에 넣지 않으므로(2MB),
+    확정 문답에 같은 함수를 그대로 걸어 센다.
+    """
+    sys.path.insert(0, os.path.join(ROOT, "ops", "ftn", "train"))
+    try:
+        import citation
+    except Exception as exc:  # noqa: BLE001
+        fail("ftn", f"citation.py 를 싣지 못했다 — {type(exc).__name__}: {exc}")
+        return
+    counts, rows, permuted = {}, 0, 0
+    for name in ("train.jsonl", "valid.jsonl"):
+        path = os.path.join(ROOT, "mlc", "qa", name)
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                if not line.strip():
+                    continue
+                shaped, info = citation.apply(json.loads(line))
+                rows += 1
+                permuted += 1 if info["permuted"] else 0
+                for num in shaped.get("refs") or []:
+                    counts[f"e{num}"] = counts.get(f"e{num}", 0) + 1
+    total = sum(counts.values())
+    if not rows:
+        return
+    if not total:
+        fail("ftn", f"확정 문답 {rows}건에 인용이 하나도 없다 — citation.apply 를 확인한다")
+        return
+    top = max(counts.values())
+    share = round(top / total, 3)
+    if share >= 0.5:
+        fail("ftn", f"학습 답의 인용이 한 자리에 몰렸다(최다 {share:.0%}) — 근거 순서 섞기(citation.apply)가 꺼졌다")
+        return
+    if rows and permuted < rows // 3:
+        fail("ftn", f"순서를 섞은 문답이 {permuted}/{rows}건뿐이다 — 근거가 하나뿐인 거절 문답 말고도 섞여야 한다")
+        return
+    note(f"FTN 근거 고르기 — 인용 {total}건이 자리마다 퍼짐(최다 {share:.0%} · 순서 섞음 {permuted}/{rows}건 · "
+         f"{dict(sorted(counts.items()))})")
 
 
 def check_ftn_refs_one_based():
