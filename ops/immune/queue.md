@@ -1,117 +1,9 @@
 # 🛡️ 자가 면역 수리 큐
 
-> 2026-11-30T21:37:34+09:00 · **live** · 자료 84개 파일 · URL 455곳(정상 268 · 넘김 132 · 죽음 0 · 실패 19 · 느림 18 · 차단 14 · 봇차단(열림) 2 · 미확인 0) · 마감 578건(열림 285 · 임박 293 · 마감 0) · 기준연도 8곳(노후 0) · 수리 큐 54건
+> 2026-12-02T02:11:55+09:00 · **live** · 자료 84개 파일 · URL 452곳(정상 276 · 넘김 131 · 죽음 0 · 실패 0 · 느림 0 · 차단 0 · 봇차단(열림) 8 · TLS체인 4 · 미확인 0) · 마감 595건(열림 281 · 임박 273 · 마감 41) · 기준연도 8곳(노후 0) · 수리 큐 3건
 >
 > 이 파일은 `python3 ops/scripts/immune_check.py --live --apply` 가 만든다. 손으로 고치지 말고 원천을 고친 뒤 다시 돌린다.
 > 「마감」 표시는 `ops/immune/state.json` 에 남는다(원본 수집 파일은 건드리지 않는다 — 매일 갱신되는 수집과 충돌하지 않게).
-
-## P1 — 응답 실패·곧 마감 — 오늘 안에 확인 (19건)
-
-- [ ] `http://license.agrohealing.go.kr` — HTTP 400  
-      출처 `cert/data/certifications.json` · 다시 열어 보고 계속 실패하면 대체 주소로 바꾼다(일시 장애일 수 있음)
-- [ ] `http://www.hanja.re.kr` — 연결 거부·끊김  
-      출처 `cert/data/certifications.json` · 다시 열어 보고 계속 실패하면 대체 주소로 바꾼다(일시 장애일 수 있음)
-- [ ] `http://www.tta.or.kr` — Remote end closed connection without response  
-      출처 `cert/data/certifications.json` · 다시 열어 보고 계속 실패하면 대체 주소로 바꾼다(일시 장애일 수 있음)
-- [ ] `https://job.ubpi.or.kr/job/main.do` — TLS 인증서 오류  
-      출처 `portals/data/portals.json` · 다시 열어 보고 계속 실패하면 대체 주소로 바꾼다(일시 장애일 수 있음)
-- [ ] `https://kssc.mods.go.kr:8443/` — 연결 거부·끊김  
-      출처 `work-filter/data/work-context.json` · 다시 열어 보고 계속 실패하면 대체 주소로 바꾼다(일시 장애일 수 있음)
-- [ ] `https://qtest.me.go.kr` — TLS 인증서 오류  
-      출처 `cert/data/certifications.json` · 다시 열어 보고 계속 실패하면 대체 주소로 바꾼다(일시 장애일 수 있음)
-- [ ] `https://www.ceia.re.kr` — TLS 인증서 오류  
-      출처 `cert/data/certifications.json` · 다시 열어 보고 계속 실패하면 대체 주소로 바꾼다(일시 장애일 수 있음)
-- [ ] `https://www.chungbuk.go.kr/jobinfo/index.do` — 연결 거부·끊김  
-      출처 `portals/data/portals.json` · 다시 열어 보고 계속 실패하면 대체 주소로 바꾼다(일시 장애일 수 있음)
-- [ ] `https://www.comwel.or.kr/comwel/main.jsp` — HTTP 400  
-      출처 `portals/data/portals.json` · 다시 열어 보고 계속 실패하면 대체 주소로 바꾼다(일시 장애일 수 있음)
-- [ ] `https://www.gjf.or.kr/` — 연결 거부·끊김  
-      출처 `portals/data/portals.json` · 다시 열어 보고 계속 실패하면 대체 주소로 바꾼다(일시 장애일 수 있음)
-- [ ] `https://www.insis.or.kr:8443` — 연결 거부·끊김  
-      출처 `cert/data/certifications.json` · 다시 열어 보고 계속 실패하면 대체 주소로 바꾼다(일시 장애일 수 있음)
-- [ ] `https://www.kams.or.kr` — TLS 인증서 오류  
-      출처 `cert/data/certifications.json` · 다시 열어 보고 계속 실패하면 대체 주소로 바꾼다(일시 장애일 수 있음)
-- [ ] `https://www.kdata.or.kr` — TLS 인증서 오류  
-      출처 `cert/data/schedule-2027.json` · 다시 열어 보고 계속 실패하면 대체 주소로 바꾼다(일시 장애일 수 있음)
-- [ ] `https://www.kdata.or.kr/` — TLS 인증서 오류  
-      출처 `portals/data/portals.json` · 다시 열어 보고 계속 실패하면 대체 주소로 바꾼다(일시 장애일 수 있음)
-- [ ] `https://www.knrotc.or.kr:50015` — 연결 거부·끊김  
-      출처 `cert/data/certifications.json` · 다시 열어 보고 계속 실패하면 대체 주소로 바꾼다(일시 장애일 수 있음)
-- [ ] `https://www.modunong.or.kr:449` — 연결 거부·끊김  
-      출처 `cert/data/certifications.json` · 다시 열어 보고 계속 실패하면 대체 주소로 바꾼다(일시 장애일 수 있음)
-- [ ] `https://www.ncmh.go.kr:2450` — 연결 거부·끊김  
-      출처 `cert/data/certifications.json` · 다시 열어 보고 계속 실패하면 대체 주소로 바꾼다(일시 장애일 수 있음)
-- [ ] `https://www.staff.or.kr` — TLS 인증서 오류  
-      출처 `cert/data/certifications.json` · 다시 열어 보고 계속 실패하면 대체 주소로 바꾼다(일시 장애일 수 있음)
-- [ ] `https://yachtmnr.or.kr` — TLS 인증서 오류  
-      출처 `cert/data/certifications.json` · 다시 열어 보고 계속 실패하면 대체 주소로 바꾼다(일시 장애일 수 있음)
-
-## P2 — 봇 차단·기준연도 — 사람이 확인 (32건)
-
-- [ ] `http://alok.co.kr` — HTTP 403  
-      출처 `cert/data/certifications.json` · 봇 차단이면 config.json allowlist_hosts 에 이유와 함께 올리고, 폐지면 주소를 바꾼다
-- [ ] `http://www.kamsw.or.kr` — HTTP 403  
-      출처 `cert/data/certifications.json` · 봇 차단이면 config.json allowlist_hosts 에 이유와 함께 올리고, 폐지면 주소를 바꾼다
-- [ ] `http://www.kcaa.or.kr` — HTTP 403  
-      출처 `cert/data/certifications.json` · 봇 차단이면 config.json allowlist_hosts 에 이유와 함께 올리고, 폐지면 주소를 바꾼다
-- [ ] `https://careers.nexon.com/` — HTTP 403  
-      출처 `portals/data/portals.json` · 봇 차단이면 config.json allowlist_hosts 에 이유와 함께 올리고, 폐지면 주소를 바꾼다
-- [ ] `https://kind.krx.co.kr/` — HTTP 403  
-      출처 `portals/data/portals.json` · 봇 차단이면 config.json allowlist_hosts 에 이유와 함께 올리고, 폐지면 주소를 바꾼다
-- [ ] `https://kr.indeed.com/` — HTTP 403  
-      출처 `portals/data/portals.json` · 봇 차단이면 config.json allowlist_hosts 에 이유와 함께 올리고, 폐지면 주소를 바꾼다
-- [ ] `https://www.bls.gov/ces/` — HTTP 403  
-      출처 `thermometer/data/sources.json` · 봇 차단이면 config.json allowlist_hosts 에 이유와 함께 올리고, 폐지면 주소를 바꾼다
-- [ ] `https://www.bls.gov/soc/2018/crosswalks.htm` — HTTP 403  
-      출처 `work-filter/data/work-context.json` · 봇 차단이면 config.json allowlist_hosts 에 이유와 함께 올리고, 폐지면 주소를 바꾼다
-- [ ] `https://www.bls.gov/soc/soccrosswalks.htm` — HTTP 403  
-      출처 `work-filter/data/work-context.json` · 봇 차단이면 config.json allowlist_hosts 에 이유와 함께 올리고, 폐지면 주소를 바꾼다
-- [ ] `https://www.catch.co.kr/` — HTTP 403  
-      출처 `portals/data/portals.json` · 봇 차단이면 config.json allowlist_hosts 에 이유와 함께 올리고, 폐지면 주소를 바꾼다
-- [ ] `https://www.e-unwto.org/doi/abs/10.18111/wtobarometereng.2026.24.1.3` — HTTP 403  
-      출처 `thermometer/data/sources.json` · 봇 차단이면 config.json allowlist_hosts 에 이유와 함께 올리고, 폐지면 주소를 바꾼다
-- [ ] `https://www.hrdive.com/news/executives-get-more-ai-training-than-other-workers-hurting-adoption/875395/` — HTTP 403  
-      출처 `transit/data/ai-adjacent.json` · 봇 차단이면 config.json allowlist_hosts 에 이유와 함께 올리고, 폐지면 주소를 바꾼다
-- [ ] `https://www.jobplanet.co.kr/` — HTTP 403  
-      출처 `portals/data/portals.json` · 봇 차단이면 config.json allowlist_hosts 에 이유와 함께 올리고, 폐지면 주소를 바꾼다
-- [ ] `https://www.rocketpunch.com/` — HTTP 403  
-      출처 `portals/data/portals.json` · 봇 차단이면 config.json allowlist_hosts 에 이유와 함께 올리고, 폐지면 주소를 바꾼다
-- [ ] `http://builder.kr` — 시간 초과  
-      출처 `cert/data/certifications.json` · 이 점검 환경에서 시간 안에 응답하지 않았다 — 브라우저로 한 번 열어 보고, 지역·기관 차단이면 허용표에 올린다
-- [ ] `http://counselor.ccrs.or.kr` — 시간 초과  
-      출처 `cert/data/certifications.json` · 이 점검 환경에서 시간 안에 응답하지 않았다 — 브라우저로 한 번 열어 보고, 지역·기관 차단이면 허용표에 올린다
-- [ ] `http://www.cica.or.kr` — 시간 초과  
-      출처 `cert/data/certifications.json` · 이 점검 환경에서 시간 안에 응답하지 않았다 — 브라우저로 한 번 열어 보고, 지역·기관 차단이면 허용표에 올린다
-- [ ] `http://www.icqa.or.kr` — 시간 초과  
-      출처 `cert/data/certifications.json` · 이 점검 환경에서 시간 안에 응답하지 않았다 — 브라우저로 한 번 열어 보고, 지역·기관 차단이면 허용표에 올린다
-- [ ] `http://www.in.or.kr` — 시간 초과  
-      출처 `cert/data/certifications.json` · 이 점검 환경에서 시간 안에 응답하지 않았다 — 브라우저로 한 번 열어 보고, 지역·기관 차단이면 허용표에 올린다
-- [ ] `http://www.koroad.or.kr` — 시간 초과  
-      출처 `cert/data/certifications.json` · 이 점검 환경에서 시간 안에 응답하지 않았다 — 브라우저로 한 번 열어 보고, 지역·기관 차단이면 허용표에 올린다
-- [ ] `http://www.origin.or.kr` — 시간 초과  
-      출처 `cert/data/certifications.json` · 이 점검 환경에서 시간 안에 응답하지 않았다 — 브라우저로 한 번 열어 보고, 지역·기관 차단이면 허용표에 올린다
-- [ ] `https://chungnam.work.go.kr/` — 시간 초과  
-      출처 `portals/data/portals.json` · 이 점검 환경에서 시간 안에 응답하지 않았다 — 브라우저로 한 번 열어 보고, 지역·기관 차단이면 허용표에 올린다
-- [ ] `https://edu.kmiti.or.kr` — 시간 초과  
-      출처 `cert/data/certifications.json` · 이 점검 환경에서 시간 안에 응답하지 않았다 — 브라우저로 한 번 열어 보고, 지역·기관 차단이면 허용표에 올린다
-- [ ] `https://jeju.work.go.kr/` — 시간 초과  
-      출처 `portals/data/portals.json` · 이 점검 환경에서 시간 안에 응답하지 않았다 — 브라우저로 한 번 열어 보고, 지역·기관 차단이면 허용표에 올린다
-- [ ] `https://job.cleaneye.go.kr/` — 시간 초과  
-      출처 `portals/data/portals.json` · 이 점검 환경에서 시간 안에 응답하지 않았다 — 브라우저로 한 번 열어 보고, 지역·기관 차단이면 허용표에 올린다
-- [ ] `https://local.gosi.go.kr/` — 시간 초과  
-      출처 `portals/data/portals.json` · 이 점검 환경에서 시간 안에 응답하지 않았다 — 브라우저로 한 번 열어 보고, 지역·기관 차단이면 허용표에 올린다
-- [ ] `https://namudr.kofpi.or.kr` — 시간 초과  
-      출처 `cert/data/certifications.json` · 이 점검 환경에서 시간 안에 응답하지 않았다 — 브라우저로 한 번 열어 보고, 지역·기관 차단이면 허용표에 올린다
-- [ ] `https://www.busan.go.kr/woman/whintern` — 시간 초과  
-      출처 `policy-match/data/policy.json` · 이 점검 환경에서 시간 안에 응답하지 않았다 — 브라우저로 한 번 열어 보고, 지역·기관 차단이면 허용표에 올린다
-- [ ] `https://www.cleaneye.go.kr/` — 시간 초과  
-      출처 `portals/data/portals.json` · 이 점검 환경에서 시간 안에 응답하지 않았다 — 브라우저로 한 번 열어 보고, 지역·기관 차단이면 허용표에 올린다
-- [ ] `https://www.jobgb.co.kr/` — 시간 초과  
-      출처 `portals/data/portals.json` · 이 점검 환경에서 시간 안에 응답하지 않았다 — 브라우저로 한 번 열어 보고, 지역·기관 차단이면 허용표에 올린다
-- [ ] `https://www.work.go.kr/cyberedu/main.do` — 시간 초과  
-      출처 `portals/data/portals.json` · 이 점검 환경에서 시간 안에 응답하지 않았다 — 브라우저로 한 번 열어 보고, 지역·기관 차단이면 허용표에 올린다
-- [ ] `https://www.yulchon.com/ko/resources/publications/legal-update-view/37582/page.do` — 시간 초과  
-      출처 `interview/data/deck.json` · 이 점검 환경에서 시간 안에 응답하지 않았다 — 브라우저로 한 번 열어 보고, 지역·기관 차단이면 허용표에 올린다
 
 ## P3 — 마감·노후 — 자동 표시/다음 수집 때 (1건)
 
@@ -120,13 +12,52 @@
 
 ## P4 — 참고 — 고칠 것이 아님 (2건)
 
-- [ ] `data/openapi/alio/recruitment.json` — 마감 0건 · 7일 안 마감 293건 · 열림 285건  
+- [ ] `data/openapi/alio/recruitment.json` — 마감 41건 · 7일 안 마감 273건 · 열림 281건  
       출처 `data/openapi/alio/recruitment.json` · 자동 갱신 수집이라 개별 마감은 상태 장부(state.json)에만 적는다 — 수집이 살아 있으면 저절로 정리된다
-- [ ] `넘김 주소 132곳` — 지금도 열리지만 다른 주소로 넘겨 준다  
+- [ ] `넘김 주소 131곳` — 지금도 열리지만 다른 주소로 넘겨 준다  
       출처 `ops/immune/report.json (urls 중 verdict=moved)` · 저장된 주소를 최종 주소로 바꿔 둘지 판단(급하지 않음)
 
 ## 허용표에 올려 둔 차단 (조치 없음)
 
+- `https://careers.nexon.com/` — HTTP 403 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://chungnam.work.go.kr/` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://jeju.work.go.kr/` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://job.cleaneye.go.kr/` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://kr.indeed.com/` — HTTP 403 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://local.gosi.go.kr/` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://www.catch.co.kr/` — HTTP 403 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://www.chungbuk.go.kr/jobinfo/index.do` — 연결 거부·끊김 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://www.cleaneye.go.kr/` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://www.comwel.or.kr/comwel/main.jsp` — HTTP 400 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://www.jobgb.co.kr/` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://www.rocketpunch.com/` — HTTP 403 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://www.superookie.com/` — HTTP 403 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://www.work.go.kr/cyberedu/main.do` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://www.busan.go.kr/woman/whintern` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `http://builder.kr` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `http://www.kcaa.or.kr` — HTTP 403 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://alok.co.kr` — HTTP 403 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://certi.kidi.or.kr/` — HTTP 302 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://counselor.ccrs.or.kr/ccedu/main/main.do` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://www.cica.or.kr` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://www.hanja.re.kr` — 연결 거부·끊김 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://www.icqa.or.kr` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://www.in.or.kr` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://www.kams.or.kr` — TLS 인증서 오류 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://www.kamsw.or.kr` — HTTP 403 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://www.kcla.kr` — HTTP 404 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://www.koroad.or.kr` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://www.ncmh.go.kr:2450` — 연결 거부·끊김 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://www.hrdive.com/news/executives-get-more-ai-training-than-other-workers-hurting-adoption/875395/` — HTTP 403 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://kssc.mods.go.kr:8443/` — 연결 거부·끊김 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://www.yulchon.com/ko/resources/publications/legal-update-view/37582/page.do` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://www.e-unwto.org/doi/abs/10.18111/wtobarometereng.2026.24.1.3` — HTTP 403 (허용표 — 조치 없음) (config.json allowlist_hosts)
+
+## TLS 중간 인증서 누락 (조치 없음)
+
+> 서버는 정상 응답하는데 인증서 «체인»이 불완전해 점검기의 curl 이 신뢰하지 못한다 — 브라우저는 중간 인증서를 스스로 받아 연다. 사이트 담당자가 체인을 고치면 이 줄이 사라진다.
+- `https://job.ubpi.or.kr/job/main.do` — TLS 중간 인증서 누락 — 서버는 정상 응답(브라우저는 열린다)
+- `https://www.kdata.or.kr/` — TLS 중간 인증서 누락 — 서버는 정상 응답(브라우저는 열린다)
+- `https://www.kdata.or.kr` — TLS 중간 인증서 누락 — 서버는 정상 응답(브라우저는 열린다)
+- `https://yachtmnr.or.kr` — TLS 중간 인증서 누락 — 서버는 정상 응답(브라우저는 열린다)
 
