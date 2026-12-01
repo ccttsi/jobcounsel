@@ -260,6 +260,36 @@ def build_rules(document: dict) -> list[dict]:
     return rules
 
 
+def build_ensure(document: dict) -> list[dict]:
+    """«값이 빠진 답» 에 기준 값을 붙이는 규칙 — 이름표가 없어 고칠 숫자가 없는 자리.
+
+    `all` 의 정규식이 **모두** 답에 있고, 그 항목의 표기가 **하나도** 없을 때만 그룹 줄을 붙인다.
+    FTN-4 FW-002: «수습 3개월 90%만 지급» 이라고 비율만 답하고 9,288원을 빼면 상담사가 그대로
+    안내할 금액이 없다 — 고칠 숫자가 없으니 fix 규칙으로는 잡히지 않는다.
+    """
+    groups = document.get("groups") or {}
+    out = []
+    for item in document.get("ensure") or []:
+        full = item.get("key") or ""
+        group_key, _, value_key = full.partition(".")
+        spec = ((groups.get(group_key) or {}).get("values") or {}).get(value_key)
+        if not spec:
+            raise SystemExit(f"✗ ensure 규칙 {full} 이 원천 값에 없다 — 값을 지어내지 않는다")
+        if full not in RULES:
+            raise SystemExit(f"✗ ensure 규칙 {full} 에 RULES 의 kind 가 없다")
+        if not item.get("all"):
+            raise SystemExit(f"✗ ensure 규칙 {full} 에 all(문장 조건)이 없다")
+        kind = (RULES.get(full) or {}).get("kind") or "won"
+        out.append({
+            "key": full,
+            "group": group_key,
+            "label": item.get("label") or full,
+            "all": [re.sub(r"\[\^0-9\]\{0,(\d+)\}", r"[^0-9.?!\n]{0,\1}", one) for one in item["all"]],
+            "forms": amount_forms(spec, kind),
+        })
+    return out
+
+
 def build_group_lines(document: dict) -> dict:
     groups = document.get("groups") or {}
     out = {}
@@ -286,6 +316,7 @@ def render(document: dict) -> str:
         .get("year", {}).get("value"),
         "sectors": sector_ids(),
         "rules": build_rules(document),
+        "ensure": build_ensure(document),
         "groups": build_group_lines(document),
     }
     body = json.dumps(payload, ensure_ascii=False, indent=1)
