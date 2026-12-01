@@ -1,446 +1,285 @@
 {
  "schema": "jobcounsel.immune.state.v1",
- "updated_at": "2026-11-30T21:37:34+09:00",
- "today": "2026-11-30",
- "links": {
-  "http://alok.co.kr": {
-   "verdict": "blocked",
-   "http": 403,
-   "error": "HTTP 403",
-   "source": "cert/data/certifications.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+ "updated_at": "2026-12-02T02:11:55+09:00",
+ "today": "2026-12-02",
+ "links": {},
+ "closed": {
+  "data/openapi/alio/recruitment.json#306403-C0051": {
+   "end": "2026-12-01",
+   "title": "대외경제정책연구원(KIEP) 정규직 박사급(해외) 채용 공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "http://builder.kr": {
-   "verdict": "timeout",
-   "http": null,
-   "error": "시간 초과",
-   "source": "cert/data/certifications.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#306873-C0459": {
+   "end": "2026-12-01",
+   "title": "국민건강보험공단 일산병원 2026년 11월 업무지원직 모집공고(사무직, 기능직)",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "http://counselor.ccrs.or.kr": {
-   "verdict": "timeout",
-   "http": null,
-   "error": "시간 초과",
-   "source": "cert/data/certifications.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#306972-C0459": {
+   "end": "2026-12-01",
+   "title": "국민건강보험공단 일산병원 2027년 상반기 정규직(보건직-치과위생사) 모집공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "http://license.agrohealing.go.kr": {
-   "verdict": "error",
-   "http": 400,
-   "error": "HTTP 400",
-   "source": "cert/data/certifications.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#306973-C0459": {
+   "end": "2026-12-01",
+   "title": "국민건강보험공단 일산병원 2026년 11월 기간제근로자 모집공고(간호직, 보건직, 사무직, 기능직)",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "http://www.cica.or.kr": {
-   "verdict": "timeout",
-   "http": null,
-   "error": "시간 초과",
-   "source": "cert/data/certifications.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#306974-C0459": {
+   "end": "2026-12-01",
+   "title": "국민건강보험공단 일산병원 2027년도 상반기 수련생(체험형 청년인턴) 모집공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "http://www.hanja.re.kr": {
-   "verdict": "error",
-   "http": null,
-   "error": "연결 거부·끊김",
-   "source": "cert/data/certifications.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#306979-C0655": {
+   "end": "2026-12-01",
+   "title": "한국공정거래조정원 2026년 제5차 기간제 근로자 채용 공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "http://www.icqa.or.kr": {
-   "verdict": "timeout",
-   "http": null,
-   "error": "시간 초과",
-   "source": "cert/data/certifications.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#306988-C0028": {
+   "end": "2026-12-01",
+   "title": "2026년 제1차 국민연금공단 준법감시담당자(기금운용직) 채용공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "http://www.in.or.kr": {
-   "verdict": "timeout",
-   "http": null,
-   "error": "시간 초과",
-   "source": "cert/data/certifications.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#306997-C0306": {
+   "end": "2026-12-01",
+   "title": "한전KDN(주) 천안지사 배전분야 작업원 모집공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "http://www.kamsw.or.kr": {
-   "verdict": "blocked",
-   "http": 403,
-   "error": "HTTP 403",
-   "source": "cert/data/certifications.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307005-C0856": {
+   "end": "2026-12-01",
+   "title": "제2026-7회 기초과학연구원 원자제어 저차원 전자계 연구단 연구직 채용 공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "http://www.kcaa.or.kr": {
-   "verdict": "blocked",
-   "http": 403,
-   "error": "HTTP 403",
-   "source": "cert/data/certifications.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307044-C0278": {
+   "end": "2026-12-01",
+   "title": "제2026-7호 한국청소년상담복지개발원 직원(온라인상담원) 모집",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "http://www.koroad.or.kr": {
-   "verdict": "timeout",
-   "http": null,
-   "error": "시간 초과",
-   "source": "cert/data/certifications.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307060-C0377": {
+   "end": "2026-12-01",
+   "title": "한국사회복지협의회 2026년 제4차 직원 채용 공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "http://www.origin.or.kr": {
-   "verdict": "timeout",
-   "http": null,
-   "error": "시간 초과",
-   "source": "cert/data/certifications.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307067-C0112": {
+   "end": "2026-12-01",
+   "title": "2026년 제2차 신용보증재단중앙회 신입직원(5급) 공개채용",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "http://www.tta.or.kr": {
-   "verdict": "error",
-   "http": null,
-   "error": "Remote end closed connection without response",
-   "source": "cert/data/certifications.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307078-C0290": {
+   "end": "2026-12-01",
+   "title": "한국학중앙연구원 비정규직(휴직 대체인력) 채용 공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://careers.nexon.com/": {
-   "verdict": "blocked",
-   "http": 403,
-   "error": "HTTP 403",
-   "source": "portals/data/portals.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307081-C0072": {
+   "end": "2026-12-01",
+   "title": "부산항만공사 기간제 직원(장애인 바리스타) 채용 공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://chungnam.work.go.kr/": {
-   "verdict": "timeout",
-   "http": null,
-   "error": "시간 초과",
-   "source": "portals/data/portals.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307097-C0243": {
+   "end": "2026-12-01",
+   "title": "한국장애인개발원 [제2026-123호] 2026년 제3차 정책지원부 통합돌봄지원팀 육아휴직 대체인력 채용 공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://edu.kmiti.or.kr": {
-   "verdict": "timeout",
-   "http": null,
-   "error": "시간 초과",
-   "source": "cert/data/certifications.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307104-C0887": {
+   "end": "2026-12-01",
+   "title": "2026년 제9차 (재)한국통계진흥원 직원 채용 공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://jeju.work.go.kr/": {
-   "verdict": "timeout",
-   "http": null,
-   "error": "시간 초과",
-   "source": "portals/data/portals.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307106-C0221": {
+   "end": "2026-12-01",
+   "title": "[한국수자원공사] (재공고) 청송권지사 청송현대화사업팀 특수직(기술관리_건설사업) 채용 공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://job.cleaneye.go.kr/": {
-   "verdict": "timeout",
-   "http": null,
-   "error": "시간 초과",
-   "source": "portals/data/portals.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307111-C0451": {
+   "end": "2026-12-01",
+   "title": "2026년 창업진흥원 제3차 전문계약직 채용 공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://job.ubpi.or.kr/job/main.do": {
-   "verdict": "error",
-   "http": null,
-   "error": "TLS 인증서 오류",
-   "source": "portals/data/portals.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307121-C0446": {
+   "end": "2026-12-01",
+   "title": "국립중앙의료원 계약직 단시간근로자(장애인 미술작가) 채용 공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://kind.krx.co.kr/": {
-   "verdict": "blocked",
-   "http": 403,
-   "error": "HTTP 403",
-   "source": "portals/data/portals.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307122-C0306": {
+   "end": "2026-12-01",
+   "title": "한전KDN(주) 울산지사 배전분야 일용원 모집공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://kr.indeed.com/": {
-   "verdict": "blocked",
-   "http": 403,
-   "error": "HTTP 403",
-   "source": "portals/data/portals.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307139-C0203": {
+   "end": "2026-12-01",
+   "title": "한국보훈복지의료공단 [중앙보훈병원] 의사직 채용 공고(서울요양병원 주간진료 전문의·당직전담의)",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://kssc.mods.go.kr:8443/": {
-   "verdict": "error",
-   "http": null,
-   "error": "연결 거부·끊김",
-   "source": "work-filter/data/work-context.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307141-C0151": {
+   "end": "2026-12-01",
+   "title": "2026년 4분기 2차 한국개발연구원(KDI) 직원 채용 공고(연구직)",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://local.gosi.go.kr/": {
-   "verdict": "timeout",
-   "http": null,
-   "error": "시간 초과",
-   "source": "portals/data/portals.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307146-C0331": {
+   "end": "2026-12-01",
+   "title": "(재)우체국물류지원단 2027년도 1분기 정기채용(개방형직위_인천국제물류사업소장) 공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://namudr.kofpi.or.kr": {
-   "verdict": "timeout",
-   "http": null,
-   "error": "시간 초과",
-   "source": "cert/data/certifications.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307147-C0331": {
+   "end": "2026-12-01",
+   "title": "(재)우체국물류지원단 2027년도 1분기 정기채용(개방형직위_안동사업소장) 공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://qtest.me.go.kr": {
-   "verdict": "error",
-   "http": null,
-   "error": "TLS 인증서 오류",
-   "source": "cert/data/certifications.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307149-C0066": {
+   "end": "2026-12-01",
+   "title": "한국동서발전(주) 2027년 상반기 신입직원(대졸수준(일반/보훈) 및 고졸) 선발",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://www.bls.gov/ces/": {
-   "verdict": "blocked",
-   "http": 403,
-   "error": "HTTP 403",
-   "source": "thermometer/data/sources.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307150-C0331": {
+   "end": "2026-12-01",
+   "title": "(재)우체국물류지원단 2027년도 1분기 정기채용(기술직_운전) 공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://www.bls.gov/soc/2018/crosswalks.htm": {
-   "verdict": "blocked",
-   "http": 403,
-   "error": "HTTP 403",
-   "source": "work-filter/data/work-context.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307151-C0331": {
+   "end": "2026-12-01",
+   "title": "(재)우체국물류지원단 2027년도 1분기 정기채용(기술직_물류) 공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://www.bls.gov/soc/soccrosswalks.htm": {
-   "verdict": "blocked",
-   "http": 403,
-   "error": "HTTP 403",
-   "source": "work-filter/data/work-context.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307154-C0331": {
+   "end": "2026-12-01",
+   "title": "(재)우체국물류지원단 2027년도 1분기 정기채용(공무직, 소포) 공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://www.busan.go.kr/woman/whintern": {
-   "verdict": "timeout",
-   "http": null,
-   "error": "시간 초과",
-   "source": "policy-match/data/policy.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307158-C0331": {
+   "end": "2026-12-01",
+   "title": "(재)우체국물류지원단 2027년도 1분기 정기채용(공무직, 사무) 공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://www.catch.co.kr/": {
-   "verdict": "blocked",
-   "http": 403,
-   "error": "HTTP 403",
-   "source": "portals/data/portals.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307159-C0331": {
+   "end": "2026-12-01",
+   "title": "(재)우체국물류지원단 2027년도 1분기 정기채용(공무직, 발착) 공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://www.ceia.re.kr": {
-   "verdict": "error",
-   "http": null,
-   "error": "TLS 인증서 오류",
-   "source": "cert/data/certifications.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307160-C0331": {
+   "end": "2026-12-01",
+   "title": "(재)우체국물류지원단 2027년도 1분기 정기채용(공무직, 발착행정) 공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://www.chungbuk.go.kr/jobinfo/index.do": {
-   "verdict": "error",
-   "http": null,
-   "error": "연결 거부·끊김",
-   "source": "portals/data/portals.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307161-C0331": {
+   "end": "2026-12-01",
+   "title": "(재)우체국물류지원단 2027년도 1분기 정기채용(채용형 청년인턴) 공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://www.cleaneye.go.kr/": {
-   "verdict": "timeout",
-   "http": null,
-   "error": "시간 초과",
-   "source": "portals/data/portals.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307162-C0331": {
+   "end": "2026-12-01",
+   "title": "(재)우체국물류지원단 2027년도 1분기 정기채용(체험형 청년인턴) 공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://www.comwel.or.kr/comwel/main.jsp": {
-   "verdict": "error",
-   "http": 400,
-   "error": "HTTP 400",
-   "source": "portals/data/portals.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307288-C0183": {
+   "end": "2026-12-01",
+   "title": "한국도로공사 수도권본부 제 2차 관내 지사(화성, 파주) 제설 기간제근로자(도로관리원) 채용",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://www.e-unwto.org/doi/abs/10.18111/wtobarometereng.2026.24.1.3": {
-   "verdict": "blocked",
-   "http": 403,
-   "error": "HTTP 403",
-   "source": "thermometer/data/sources.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307289-C0183": {
+   "end": "2026-12-01",
+   "title": "한국도로공사 수도권본부 제 2차 관내 지사(인천, 화성, 파주) 제설 기간제근로자(운전원) 채용",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://www.gjf.or.kr/": {
-   "verdict": "error",
-   "http": null,
-   "error": "연결 거부·끊김",
-   "source": "portals/data/portals.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307290-C0183": {
+   "end": "2026-12-01",
+   "title": "한국도로공사 수도권본부 제 2차 관내 지사(인천, 시흥, 화성) 제설 기간제근로자(정비원) 채용",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://www.hrdive.com/news/executives-get-more-ai-training-than-other-workers-hurting-adoption/875395/": {
-   "verdict": "blocked",
-   "http": 403,
-   "error": "HTTP 403",
-   "source": "transit/data/ai-adjacent.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307319-C0035": {
+   "end": "2026-12-01",
+   "title": "[근로복지공단] 공무직(시설미화원, 전기·기계·통신기사-기계분야) 채용 공고",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://www.insis.or.kr:8443": {
-   "verdict": "error",
-   "http": null,
-   "error": "연결 거부·끊김",
-   "source": "cert/data/certifications.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307353-C0221": {
+   "end": "2026-12-01",
+   "title": "[한국수자원공사] SKH산업용수관리단 단기계약근로자(수탁운영_산업용수 시설운영(교대근무)) 채용 재공고(육아휴직 대체인력)",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://www.jobgb.co.kr/": {
-   "verdict": "timeout",
-   "http": null,
-   "error": "시간 초과",
-   "source": "portals/data/portals.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307359-C0221": {
+   "end": "2026-12-01",
+   "title": "[한국수자원공사] 대청댐지사 사회형평적 인재 단기계약근로자(물문화관 운영지원) 채용 공고(장애인 제한채용)",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://www.jobplanet.co.kr/": {
-   "verdict": "blocked",
-   "http": 403,
-   "error": "HTTP 403",
-   "source": "portals/data/portals.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307396-C0305": {
+   "end": "2026-12-01",
+   "title": "한전KPS(주) 한전KPS 원자력정비기술센터 단기노무원(사무보조)모집(영광근무)",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   },
-  "https://www.kams.or.kr": {
-   "verdict": "error",
-   "http": null,
-   "error": "TLS 인증서 오류",
-   "source": "cert/data/certifications.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
-  },
-  "https://www.kdata.or.kr": {
-   "verdict": "error",
-   "http": null,
-   "error": "TLS 인증서 오류",
-   "source": "cert/data/schedule-2027.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
-  },
-  "https://www.kdata.or.kr/": {
-   "verdict": "error",
-   "http": null,
-   "error": "TLS 인증서 오류",
-   "source": "portals/data/portals.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
-  },
-  "https://www.knrotc.or.kr:50015": {
-   "verdict": "error",
-   "http": null,
-   "error": "연결 거부·끊김",
-   "source": "cert/data/certifications.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
-  },
-  "https://www.modunong.or.kr:449": {
-   "verdict": "error",
-   "http": null,
-   "error": "연결 거부·끊김",
-   "source": "cert/data/certifications.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
-  },
-  "https://www.ncmh.go.kr:2450": {
-   "verdict": "error",
-   "http": null,
-   "error": "연결 거부·끊김",
-   "source": "cert/data/certifications.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
-  },
-  "https://www.rocketpunch.com/": {
-   "verdict": "blocked",
-   "http": 403,
-   "error": "HTTP 403",
-   "source": "portals/data/portals.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
-  },
-  "https://www.staff.or.kr": {
-   "verdict": "error",
-   "http": null,
-   "error": "TLS 인증서 오류",
-   "source": "cert/data/certifications.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
-  },
-  "https://www.work.go.kr/cyberedu/main.do": {
-   "verdict": "timeout",
-   "http": null,
-   "error": "시간 초과",
-   "source": "portals/data/portals.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
-  },
-  "https://www.yulchon.com/ko/resources/publications/legal-update-view/37582/page.do": {
-   "verdict": "timeout",
-   "http": null,
-   "error": "시간 초과",
-   "source": "interview/data/deck.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
-  },
-  "https://yachtmnr.or.kr": {
-   "verdict": "error",
-   "http": null,
-   "error": "TLS 인증서 오류",
-   "source": "cert/data/certifications.json",
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30"
+  "data/openapi/alio/recruitment.json#307466-C0008": {
+   "end": "2026-12-01",
+   "title": "경북대학교병원 2026년 11월 제4차 임시직원 모집 공고(별정(임상배아), 기계설비, 응급구조사, 중대재해(안전), 조리원, 염습)",
+   "marked": "2026-12-02",
+   "last_seen": "2026-12-02"
   }
  },
- "closed": {},
  "summary": {
   "mode": "live",
-  "url_checked_at": "2026-11-30T21:32:31+09:00",
+  "url_checked_at": "2026-12-02T02:10:01+09:00",
   "files_scanned": 84,
-  "urls_total": 455,
-  "urls_ok": 268,
-  "urls_moved": 132,
-  "urls_blocked": 14,
-  "urls_blocked_allowlisted": 2,
-  "urls_blocked_browser": 2,
+  "urls_total": 452,
+  "urls_ok": 276,
+  "urls_moved": 131,
+  "urls_blocked": 0,
+  "urls_blocked_allowlisted": 33,
+  "urls_blocked_browser": 8,
+  "urls_tls_chain": 4,
   "urls_dead": 0,
-  "urls_error": 19,
-  "urls_timeout": 18,
+  "urls_error": 0,
+  "urls_timeout": 0,
   "urls_unverified": 0,
-  "deadlines_scanned": 578,
-  "deadlines_open": 285,
-  "deadlines_expiring": 293,
-  "deadlines_closed": 0,
+  "deadlines_scanned": 595,
+  "deadlines_open": 281,
+  "deadlines_expiring": 273,
+  "deadlines_closed": 41,
   "years_scanned": 8,
   "years_stale": 0,
   "years_expiring": 7,
   "freshness_scanned": 0,
   "freshness_stale": 0,
   "freshness_warn": 0,
-  "queue_items": 54,
+  "queue_items": 3,
   "queue_p0": 0,
-  "queue_p1": 19,
-  "queue_p2": 32,
+  "queue_p1": 0,
+  "queue_p2": 0,
   "queue_p3": 1,
   "queue_p4": 2
  }

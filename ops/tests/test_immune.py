@@ -90,6 +90,10 @@ class ClassificationTest(unittest.TestCase):
         # 허용표는 사람이 확인해 「고칠 것이 아님」으로 둔 곳 — 404·403 이라도 죽은 링크로 올리지 않는다.
         self.assertEqual(self.verdict("https://blocked.example/x", 404)[0], "blocked_allowlisted")
         self.assertEqual(self.verdict("https://blocked.example/x", 200)[0], "ok")
+        self.assertEqual(self.verdict("https://blocked.example/x", None, None, "timed out")[0],
+                         "blocked_allowlisted")          # 국내망 전용·비표준 포트는 시간 초과도 큐에 안 올린다
+        self.assertEqual(self.verdict("https://blocked.example/x", None, None, "connection reset")[0],
+                         "blocked_allowlisted")
         self.assertEqual(self.verdict("https://blocked.example/x", None, None, "Name or service not known"),
                          ("dead", "도메인 없음(DNS)"))          # 도메인이 사라진 것은 허용표도 덮지 않는다
 
@@ -100,6 +104,14 @@ class ClassificationTest(unittest.TestCase):
 
     def test_ipv6_limitation_is_not_a_failure(self):
         self.assertEqual(self.verdict("https://a.example/x", None, None, "Address family not supported by protocol")[0], "unverified")
+
+    def test_tls_chain_is_only_the_missing_intermediate(self):
+        # 중간 인증서 누락(exit 60 · X509 20)만 «체인» — 만료·호스트명 불일치는 사이트가 고칠 문제다.
+        self.assertTrue(I.tls_chain_applies(60, "20", "SSL certificate problem: unable to get local issuer certificate"))
+        self.assertFalse(I.tls_chain_applies(60, "10", "SSL certificate problem: certificate has expired"))
+        self.assertFalse(I.tls_chain_applies(60, "1", "SSL: no alternative certificate subject name matches target hostname"))
+        self.assertFalse(I.tls_chain_applies(7, "0", "connection refused"))
+        self.assertTrue(I.tls_chain_applies(60, "", "unable to get local issuer certificate"))
 
 
 class DeadlineStateTest(unittest.TestCase):
@@ -274,6 +286,15 @@ class QueueTest(unittest.TestCase):
         self.assertEqual(queue[0]["kind"], "link_moved")
         self.assertIn("9곳", queue[0]["target"])
 
+    def test_tls_chain_is_counted_but_never_a_repair_item(self):
+        rows = [self.row("https://chain.example/", "tls_chain", "TLS 중간 인증서 누락 — 서버는 정상 응답(브라우저는 열린다)", 200)]
+        queue = I.build_queue(self.config(), rows, [], [], [], TODAY)
+        self.assertEqual(queue, [])
+        report = I.build_report(self.config(), TODAY, "live", rows, [], [], [], 1,
+                                datetime(2026, 11, 30, 7, 0, tzinfo=KST))
+        self.assertEqual(report["summary"]["urls_tls_chain"], 1)
+        self.assertIn("TLS 중간 인증서 누락", I.queue_markdown(report, self.config()))
+
     def test_blocked_and_timeout_are_not_dead(self):
         queue = I.build_queue(self.config(), [
             self.row("https://b.example/", "blocked", "HTTP 403", 403),
@@ -361,6 +382,9 @@ class CommittedReportTest(unittest.TestCase):
             self.assertTrue(os.path.exists(os.path.join(REPO, source["path"])), source["path"])
         for host in self.config.get("allowlist_hosts", []):
             self.assertTrue(host.get("reason") and host.get("since"), host)
+        headers = self.config["http"].get("browser_headers") or {}
+        self.assertIn("Accept-Language", headers, "봇 차단 재확인에는 브라우저 머리글이 필요하다")
+        self.assertIn("Accept", headers)
 
     def test_report_schema_and_counts(self):
         report = self.report

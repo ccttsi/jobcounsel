@@ -303,10 +303,24 @@ def classify_http(url, code, final, error, config):
         low = error.lower()
         if "address family" in low:
             return "unverified", "이 점검 환경에서 IPv6 미지원"
-        if "timed out" in low or "timeout" in low:
-            return "timeout", "시간 초과"
         if "name or service not known" in low or "nodename nor servname" in low or "getaddrinfo" in low:
             return "dead", "도메인 없음(DNS)"
+        if host in allow:
+            # 허용표는 사람이 직접 확인해 「고칠 것이 아님」으로 둔 곳 — 시간 초과·끊김·구형 TLS 도 큐로 올리지 않는다.
+            # (도메인이 사라진 것만은 허용표도 덮지 않는다 — 바로 위에서 dead 로 끝난다.)
+            if "timed out" in low or "timeout" in low:
+                label = "시간 초과"
+            elif "certificate" in low or "ssl" in low:
+                label = "TLS 인증서 오류"
+            elif "refused" in low or "reset" in low or "unreachable" in low:
+                label = "연결 거부·끊김"
+            elif "redirect" in low:
+                label = "넘김 반복"
+            else:
+                label = error[:60]
+            return "blocked_allowlisted", f"{label} (허용표 — 조치 없음)"
+        if "timed out" in low or "timeout" in low:
+            return "timeout", "시간 초과"
         if "certificate" in low or "ssl" in low:
             return "error", "TLS 인증서 오류"
         if "redirect" in low:
@@ -339,28 +353,50 @@ def check_one(entry, config):
     return check_one_urllib(entry, config)
 
 
-def check_one_curl(entry, config):
-    http = config["http"]
-    url = entry["url"]
-    started = time.time()
+def curl_request(url, http, insecure=False):
+    """curl 한 번 — 머리글은 설정에서, `insecure` 면 인증서 확인을 끈다(-k)."""
     command = [
         _CURL, "-sS", "-L", "-o", os.devnull,
         "--max-time", str(http["timeout_s"]),
         "--max-redirs", str(http["max_redirects"]),
         "-A", http["user_agent"],
-        "-w", "%{http_code}\t%{time_total}\t%{url_effective}\t%{errormsg}",
-        url,
     ]
+    for name, value in (http.get("headers") or {}).items():
+        command += ["-H", f"{name}: {value}"]
+    if insecure:
+        command.append("-k")
+    command += ["-w", "%{http_code}\t%{time_total}\t%{url_effective}\t%{errormsg}\t%{ssl_verify_result}", url]
     try:
         done = subprocess.run(command, capture_output=True, text=True, timeout=float(http["timeout_s"]) + 8)
         parts = (done.stdout or "").split("\t")
         code_text = parts[0].strip() if parts else "0"
         final = parts[2].strip() if len(parts) > 2 else ""
         errormsg = parts[3].strip() if len(parts) > 3 else ""
+        ssl_result = parts[4].strip() if len(parts) > 4 else ""
         code = int(code_text) if code_text.isdigit() and int(code_text) > 0 else None
-        exit_code = done.returncode
+        return code, final, errormsg, done.returncode, ssl_result
     except subprocess.TimeoutExpired:
-        code, final, errormsg, exit_code = None, "", "시간 초과", 28
+        return None, "", "시간 초과", 28, ""
+
+
+def tls_chain_applies(exit_code, ssl_result, error):
+    """인증서 «체인 불완전»(중간 인증서 누락)만 — 만료·호스트명 불일치는 사이트가 고칠 문제다.
+
+    curl 은 중간 인증서를 스스로 받아 오지 못해 신뢰에 실패하지만(exit 60, X509 20),
+    브라우저는 AIA 로 받아 연다. 그래서 -k 로 한 번 더 열어 «서버가 살아 있는지»만 가른다.
+    """
+    low = (error or "").lower()
+    chain_message = "unable to get local issuer" in low
+    if exit_code != 60 and not chain_message:
+        return False
+    return str(ssl_result) == "20" or chain_message
+
+
+def check_one_curl(entry, config):
+    http = config["http"]
+    url = entry["url"]
+    started = time.time()
+    code, final, errormsg, exit_code, ssl_result = curl_request(url, http)
 
     error = None
     if code is None:
@@ -378,7 +414,7 @@ def check_one_curl(entry, config):
     elif code >= 400 and code not in config["url_verdicts"]["dead_codes"] + config["url_verdicts"]["blocked_codes"] + config["url_verdicts"]["server_codes"]:
         error = f"HTTP {code}"
     verdict, why = classify_http(url, code, final or None, error, config)
-    return {
+    row = {
         "url": url,
         "host": entry["host"],
         "source": entry["source"],
@@ -388,6 +424,22 @@ def check_one_curl(entry, config):
         "error": why or None,
         "ms": int((time.time() - started) * 1000),
     }
+    # 체인만 불완전한 곳은 «죽은 링크»가 아니다 — -k 로 열어 실제 응답을 본다.
+    if verdict == "error" and tls_chain_applies(exit_code, ssl_result, error):
+        chain_code, chain_final, _, _, _ = curl_request(url, http, insecure=True)
+        if chain_code is not None:
+            chain_verdict, chain_why = classify_http(url, chain_code, chain_final or None, None, config)
+            if chain_verdict in ("ok", "moved"):
+                row.update({
+                    "verdict": "tls_chain",
+                    "error": "TLS 중간 인증서 누락 — 서버는 정상 응답(브라우저는 열린다)",
+                    "http": chain_code,
+                    "final": chain_final if chain_final and chain_final != url else None,
+                })
+            else:
+                # -k 로도 404·403 이면 그 응답이 사실에 가깝다
+                row.update({"verdict": chain_verdict, "error": chain_why or row["error"], "http": chain_code})
+    return row
 
 
 def check_one_urllib(entry, config):
@@ -487,15 +539,22 @@ def check_urls_live(entries, config):
                     previous["retried"] = True
         results = list(by_url.values())
 
-    # 403·429 는 «죽은 링크»가 아니라 «봇 차단»인 경우가 많다 — 브라우저 UA로 다시 열어 가른다.
-    blocked = [entry for entry in entries if any(r["url"] == entry["url"] and r["verdict"] == "blocked" for r in results)]
-    if blocked:
+    # 403·429(봇 차단)와 «끊김»은 «죽은 링크»가 아닌 경우가 많다 — 진짜 브라우저와 같은
+    # UA·머리글(Accept-Language·Sec-Fetch 등)로 다시 열어 가른다. 머리글 없이 UA만 보내면
+    # 정상 사이트도 403을 돌려주는 곳이 있다(2026-12-02 실측: bls.gov·kind.krx·gjf.or.kr).
+    browser_like = ("blocked", "error")
+    retest = [entry for entry in entries if any(
+        r["url"] == entry["url"] and (r["verdict"] == "blocked" or (
+            r["verdict"] == "error" and any(word in (r.get("error") or "") for word in transient)))
+        for r in results)]
+    if retest:
         browser = json.loads(json.dumps(config))
         browser["http"]["user_agent"] = browser["http"].get("browser_user_agent", browser["http"]["user_agent"])
+        browser["http"]["headers"] = browser["http"].get("browser_headers") or {}
         browser["http"]["workers"] = 4
         by_url = {row["url"]: row for row in results}
         with ThreadPoolExecutor(max_workers=4) as pool:
-            for row in pool.map(lambda entry: check_one(entry, browser), blocked):
+            for row in pool.map(lambda entry: check_one(entry, browser), retest):
                 if row["verdict"] in ("ok", "moved"):
                     row["verdict"] = "blocked_browser"
                     row["error"] = "봇 차단 — 브라우저로는 열린다"
@@ -838,7 +897,7 @@ def build_queue(config, urls_report, deadlines, years, freshness, today):
 
 
 def summarize(config, files_scanned, deadlines, years, freshness, urls_report, queue, mode):
-    counts = {"ok": 0, "moved": 0, "blocked": 0, "blocked_allowlisted": 0, "blocked_browser": 0, "dead": 0, "error": 0, "timeout": 0, "unverified": 0, "unchecked": 0}
+    counts = {"ok": 0, "moved": 0, "blocked": 0, "blocked_allowlisted": 0, "blocked_browser": 0, "tls_chain": 0, "dead": 0, "error": 0, "timeout": 0, "unverified": 0, "unchecked": 0}
     for row in urls_report:
         counts[row["verdict"]] = counts.get(row["verdict"], 0) + 1
     active = [row for row in deadlines if not row.get("schedule")]
@@ -852,6 +911,7 @@ def summarize(config, files_scanned, deadlines, years, freshness, urls_report, q
         "urls_blocked": counts["blocked"],
         "urls_blocked_allowlisted": counts["blocked_allowlisted"],
         "urls_blocked_browser": counts["blocked_browser"],
+        "urls_tls_chain": counts["tls_chain"],
         "urls_dead": counts["dead"] if mode == "live" else 0,
         "urls_error": counts["error"],
         "urls_timeout": counts["timeout"],
@@ -910,7 +970,7 @@ def queue_markdown(report, config):
         "# 🛡️ 자가 면역 수리 큐",
         "",
         f"> {now} · **{summary['mode']}** · 자료 {summary['files_scanned']}개 파일 · "
-        f"URL {summary['urls_total']}곳(정상 {summary['urls_ok']} · 넘김 {summary['urls_moved']} · 죽음 {summary['urls_dead']} · 실패 {summary['urls_error']} · 느림 {summary['urls_timeout']} · 차단 {summary['urls_blocked']} · 봇차단(열림) {summary['urls_blocked_browser']} · 미확인 {summary['urls_unverified']}) · "
+        f"URL {summary['urls_total']}곳(정상 {summary['urls_ok']} · 넘김 {summary['urls_moved']} · 죽음 {summary['urls_dead']} · 실패 {summary['urls_error']} · 느림 {summary['urls_timeout']} · 차단 {summary['urls_blocked']} · 봇차단(열림) {summary['urls_blocked_browser']} · TLS체인 {summary['urls_tls_chain']} · 미확인 {summary['urls_unverified']}) · "
         f"마감 {summary['deadlines_scanned']}건(열림 {summary['deadlines_open']} · 임박 {summary['deadlines_expiring']} · 마감 {summary['deadlines_closed']}) · "
         f"기준연도 {summary['years_scanned']}곳(노후 {summary['years_stale']}) · 수리 큐 {summary['queue_items']}건",
         ">",
@@ -945,6 +1005,15 @@ def queue_markdown(report, config):
         for row in blocked_allow:
             lines.append(f"- `{row['url']}` — {row['error']} (config.json allowlist_hosts)")
         lines.append("")
+    tls_chain = [row for row in report["urls"] if row["verdict"] == "tls_chain"]
+    if tls_chain:
+        lines.append("## TLS 중간 인증서 누락 (조치 없음)")
+        lines.append("")
+        lines.append("> 서버는 정상 응답하는데 인증서 «체인»이 불완전해 점검기의 curl 이 신뢰하지 못한다 — "
+                     "브라우저는 중간 인증서를 스스로 받아 연다. 사이트 담당자가 체인을 고치면 이 줄이 사라진다.")
+        for row in tls_chain:
+            lines.append(f"- `{row['url']}` — {row['error']}")
+        lines.append("")
     return "\n".join(lines)
 
 
@@ -961,7 +1030,7 @@ def apply_state(report, today, now, scanned=None):
 
     new_links = {}
     for row in report["urls"]:
-        if row["verdict"] in ("ok", "moved", "blocked_allowlisted", "blocked_browser"):
+        if row["verdict"] in ("ok", "moved", "blocked_allowlisted", "blocked_browser", "tls_chain"):
             links.pop(row["url"], None)
             continue
         old = links.get(row["url"], {})
@@ -1011,7 +1080,7 @@ def todo_block(report):
         TODO_BEGIN,
         f"### 🛡️ 자가 면역 점검 — {stamp} KST ({summary['mode']})",
         f"- 점검: 파일 {summary['files_scanned']}개 · URL {summary['urls_total']}곳(정상 {summary['urls_ok']} · "
-        f"죽음 {summary['urls_dead']} · 실패 {summary['urls_error']} · 차단 {summary['urls_blocked']}) · "
+        f"죽음 {summary['urls_dead']} · 실패 {summary['urls_error']} · 차단 {summary['urls_blocked']} · TLS체인 {summary['urls_tls_chain']}) · "
         f"마감 {summary['deadlines_scanned']}건(임박 {summary['deadlines_expiring']} · 마감 {summary['deadlines_closed']}) · "
         f"기준연도 {summary['years_scanned']}곳(노후 {summary['years_stale']}) · 수리 큐 {summary['queue_items']}건",
         f"- 수리 큐 **{summary['queue_items']}건** — P0 {summary['queue_p0']} · P1 {summary['queue_p1']} · "
@@ -1064,12 +1133,18 @@ def self_test():
     expect("410", classify_http("https://a.example/p", 410, None, None, config)[0], "dead")
     expect("403", classify_http("https://a.example/p", 403, None, None, config)[0], "blocked")
     expect("403 허용표", classify_http("https://blocked.example/", 403, None, None, config)[0], "blocked_allowlisted")
+    expect("허용표 시간 초과", classify_http("https://blocked.example/", None, None, "timed out", config)[0], "blocked_allowlisted")
+    expect("허용표 끊김", classify_http("https://blocked.example/", None, None, "connection reset", config)[0], "blocked_allowlisted")
+    expect("허용표라도 DNS 소멸은 죽음", classify_http("https://blocked.example/", None, None, "Name or service not known", config)[0], "dead")
     expect("500", classify_http("https://a.example/p", 500, None, None, config)[0], "error")
     expect("200", classify_http("https://a.example/p", 200, None, None, config), ("ok", ""))
     expect("넘김", classify_http("https://a.example/p", 200, "https://a.example/q", None, config)[0], "moved")
     expect("DNS", classify_http("https://gone.example/", None, None, "Name or service not known", config), ("dead", "도메인 없음(DNS)"))
     expect("시간 초과", classify_http("https://slow.example/", None, None, "timed out", config)[0], "timeout")
     expect("TLS", classify_http("https://bad.example/", None, None, "certificate verify failed", config)[0], "error")
+    expect("TLS 체인", tls_chain_applies(60, "20", "SSL certificate problem: unable to get local issuer certificate"), True)
+    expect("TLS 만료는 체인 아님", tls_chain_applies(60, "10", "SSL certificate problem: certificate has expired"), False)
+    expect("TLS 호스트명 불일치도 체인 아님", tls_chain_applies(60, "1", "SSL: no alternative certificate subject name matches target hostname"), False)
 
     expect("날짜 ISO", parse_date("2026-11-30"), date(2026, 11, 30))
     expect("날짜 8자리", parse_date("20261130"), date(2026, 11, 30))
@@ -1108,12 +1183,20 @@ def self_test():
     expect("요약 마감", summary["deadlines_scanned"], 2)
     expect("죽음 수", summary["urls_dead"], 1)
 
+    # 체인만 불완전한 곳(TLS체인)은 «조치 없음» — 수리 큐에 올리지 않고 수만 센다.
+    chain_rows = [{"url": "https://chain.example/", "host": "chain.example", "source": "x.json",
+                   "verdict": "tls_chain", "http": 200, "final": None,
+                   "error": "TLS 중간 인증서 누락 — 서버는 정상 응답(브라우저는 열린다)", "ms": 10}]
+    chain_report = build_report(config, today, "live", chain_rows, [], [], [], 1, datetime(2026, 11, 30, 7, 0, tzinfo=KST))
+    expect("TLS체인 수", chain_report["summary"]["urls_tls_chain"], 1)
+    expect("TLS체인은 큐에 안 올림", chain_report["summary"]["queue_items"], 0)
+
     if failures:
         print("✗ 자가 면역 자기시험 실패")
         for line in failures:
             print("   - " + line)
         return 2
-    print("✓ 자가 면역 자기시험 통과 — 판정 14 · 날짜 6 · 마감 4 · 큐 3")
+    print("✓ 자가 면역 자기시험 통과 — 판정 17 · 날짜 6 · 마감 4 · 큐 4")
     return 0
 
 
@@ -1208,7 +1291,7 @@ def run(args):
     summary = report["summary"]
     print(
         f"· 파일 {summary['files_scanned']} · URL {summary['urls_total']} "
-        f"(정상 {summary['urls_ok']} · 넘김 {summary['urls_moved']} · 차단 {summary['urls_blocked']}+{summary['urls_blocked_allowlisted']} · 봇차단(열림) {summary['urls_blocked_browser']} · "
+        f"(정상 {summary['urls_ok']} · 넘김 {summary['urls_moved']} · 차단 {summary['urls_blocked']}+{summary['urls_blocked_allowlisted']} · 봇차단(열림) {summary['urls_blocked_browser']} · TLS체인 {summary['urls_tls_chain']} · "
         f"죽음 {summary['urls_dead']} · 실패 {summary['urls_error']} · 느림 {summary['urls_timeout']} · 미확인 {summary['urls_unverified']})"
         f" · 마감 {summary['deadlines_scanned']}(열림 {summary['deadlines_open']} · 임박 {summary['deadlines_expiring']} · 마감 {summary['deadlines_closed']})"
         f" · 기준연도 {summary['years_scanned']}(노후 {summary['years_stale']})"
@@ -1245,7 +1328,7 @@ def write_summary(path, report):
         "",
         f"- 모드 **{summary['mode']}** · 점검 {report['generated_at']} · 파일 {summary['files_scanned']}개",
         f"- URL **{summary['urls_total']}**곳 — 정상 {summary['urls_ok']} · 넘김 {summary['urls_moved']} · "
-        f"**죽음 {summary['urls_dead']}** · 실패 {summary['urls_error']} · 느림 {summary['urls_timeout']} · 차단 {summary['urls_blocked']}",
+        f"**죽음 {summary['urls_dead']}** · 실패 {summary['urls_error']} · 느림 {summary['urls_timeout']} · 차단 {summary['urls_blocked']} · TLS체인 {summary['urls_tls_chain']}",
         f"- 마감 **{summary['deadlines_scanned']}**건 — 열림 {summary['deadlines_open']} · 임박 {summary['deadlines_expiring']} · 마감 {summary['deadlines_closed']}",
         f"- 기준연도 {summary['years_scanned']}곳(노후 {summary['years_stale']}) · 기준일 지난 자료 {summary['freshness_scanned']}곳(365일 초과 {summary['freshness_stale']} · 120일 초과 {summary['freshness_warn']})",
         "",
