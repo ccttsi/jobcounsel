@@ -25,28 +25,47 @@
 node --experimental-strip-types ops/eval/aup_eval.mjs --dry --no-norm \
      --dump-inputs ops/ftn/eval/ftn4_inputs.jsonl --out /tmp/dump.json
 
-# ② 답 생성 — Kaggle GPU(T4). 입력·어댑터를 비공개 Dataset(ccttsi/witw-ftn4-eval)으로 올리고 커널 실행.
+# ② 답 생성 — Kaggle GPU(T4). 입력·어댑터를 비공개 Dataset 으로 올리고 커널 실행.
+#    v16 = Dataset ccttsi/witw-ftn4-eval   · 커널 ccttsi/ftn-4-compare-v16
+#    v17 = Dataset ccttsi/witw-ftn4-eval-v17 · 커널 ccttsi/ftn-4-compare-v17
 python3 ops/ftn/eval/build_ftn4_notebook.py            # ftn4_infer.ipynb 생성(손으로 고치지 않는다)
 python3 -m kaggle kernels push -p <커널 폴더>
-python3 -m kaggle kernels output ccttsi/ftn-4-compare-v16 -p ./ftn4-out
+python3 -m kaggle kernels output ccttsi/ftn-4-compare-v17 -p ./ftn4-out
 
 # ③ 채점·비교 — 라이브와 같은 코드로 248문. 보조 채점(말투·결론)도 같은 자리.
+#    --dump-inputs 는 파일을 덮어쓰므로 **커밋본의 사본**을 준다(아래 «지문과 덮어쓰기»).
+cp ops/ftn/eval/ftn4_inputs.jsonl /tmp/ftn4_dump_check.jsonl
 node --experimental-strip-types ops/eval/aup_eval.mjs --answers ./ftn4-out/answers.jsonl \
-     --dump-inputs ops/ftn/eval/ftn4_inputs.jsonl --no-norm --out ops/ftn/eval/ftn4_report.json
-python3 ops/ftn/eval/compare_ftn4.py --ftn ops/ftn/eval/ftn4_report.json --aup <AUP 보고서> \
-        --json ops/ftn/eval/ftn4_compare.json
+     --dump-inputs /tmp/ftn4_dump_check.jsonl --no-norm --out ops/ftn/eval/ftn4_report_v17.json
+python3 ops/ftn/eval/compare_ftn4.py --ftn ops/ftn/eval/ftn4_report_v17.json --aup ops/ftn/eval/ftn4_aup_baseline.json \
+        --json ops/ftn/eval/ftn4_compare_v17.json
 ```
 
 결과는 [`../FTN4_COMPARISON.md`](../FTN4_COMPARISON.md) 에 접어 적습니다.
+
+## 판(버전) 바꿔 재기 — v16 · v17
+
+| | 입력 | Kaggle Dataset | 커널 | 답 파일 | 보고서 |
+| --- | --- | --- | --- | --- | --- |
+| v16 (2026-11-30) | `ftn4_inputs.jsonl` (같음) | `ccttsi/witw-ftn4-eval` | `ccttsi/ftn-4-compare-v16` | `ftn4_answers_v16.jsonl` | `ftn4_report.json` |
+| v17 (2026-12-01) | `ftn4_inputs.jsonl` (같음) | `ccttsi/witw-ftn4-eval-v17` | `ccttsi/ftn-4-compare-v17` | `ftn4_answers_v17.jsonl` | `ftn4_report_v17.json` |
+
+- **입력은 판이 달라도 같은 파일입니다**(`sha256_16 = 1ff0689e427fa801`). 검색·근거·번호가 같아야 두 판을 견줄 수 있으므로 덤프를 다시 만들지 않습니다.
+- 답 파일의 `model` 칸은 노트북 `CONFIG["label"]` 이 적습니다(`ftn3b-v16` / `ftn3b-v17`). 판을 바꿀 때는 이 값만 고치고 노트북을 다시 만듭니다.
+- AUP 기준선(`ftn4_aup_baseline.json`)은 한 벌만 씁니다 — 같은 커밋 `2d1c7a28` 에서 248/248문을 답한 판입니다.
+- 채점은 **AUP 기준선을 잰 커밋과 데이터가 같은 지점**에서 합니다(v16·v17 모두 `d5b5ce74`). 채점 환경이 같은지는 커밋된 v16 답을 다시 채점해 확인합니다 — 인용 66.5% · 빼야 할 자료 인용 0 97.0% · 수치 100%(32문) · 검사기 수치 고침 5건 · 검색 83.5/94.0 이 그대로 나와야 하고, `ev_match`(추론에 쓴 근거 = 지금 다시 찾은 근거)는 100%에 가까워야 합니다(v17은 99.6%).
 
 ## 지문과 덮어쓰기 (2026-11-30 실수 기록)
 
 - `--dump-inputs <파일>` 은 **파일을 덮어씁니다.** 채점 실행(③)에도 같은 경로를 주면 그 실행이 처리한 문항만 남습니다
   (`--ids` 로 나눠 돌렸다면 마지막 조각만 남는다). 채점할 때는 덤프 경로를 주지 말거나 다른 경로를 주세요.
-- 덤프는 **결정적**입니다 — 같은 커밋·같은 검색이면 두 번 만들어도 바이트까지 같습니다(`sha256_16 = 1ff0689e427fa801`).
+- 덤프는 **결정적**입니다 — 같은 커밋·같은 검색이면 두 번 만들어도 같은 값입니다(`sha256_16 = 1ff0689e427fa801`).
   문항별 보안 표식(canary)은 덤프에 넣지 않습니다(추론에 쓰이지 않고, 넣으면 무작위 값 때문에 지문이 매번 달라진다).
+- **다만 같은 점수 동점 자리는 뒤바뀔 수 있습니다** — v17 채점에서 다시 찾은 근거가 248문 중 1문(`INT-YTH-023`)만
+  `talk`↔`interview` 로 순서가 바뀌었습니다(`ev_match` **99.6%**). 그 문항이 인용한 `e2` 는 양쪽 다 interview 라 판정에는
+  영향이 없었지만, **`ev_match` 를 꼭 확인**하고 1문이라도 어긋나면 그 문항의 인용을 따로 보세요.
 - FTN 의 답은 `--answers` 로 넣고, **답 끝 `[[REFS:eN]]` 의 eN 은 그 문항 근거 목록의 1부터 세는 번호**로 푼다(프롬프트의 `[e1]` 과 같다).
-  인용이 한 칸씩 밀리는 문제는 [FTN4_COMPARISON.md §0](../FTN4_COMPARISON.md) 참고 — FTN-1 의 `refs` 를 1-based 로 통일해야 한다.
+  한 칸 밀림은 v17 에서 고쳤습니다([FTN4_COMPARISON.md §7](../FTN4_COMPARISON.md) — 인용 66.5 → 80.2%, `e1` 0 → 172문).
 
 ## 문항 302 → 모델 248
 
