@@ -1,8 +1,9 @@
 {
  "schema_version": "1.4.0",
- "generated_at": "2026-12-02T02:35:15+09:00",
+ "generated_at": "2026-12-02T07:09:52+09:00",
  "note": "briefing.json·archive/*.json의 카드 중 labor_walk:true(고용·임금·직무·정책 등)를 모은 실기사 색인. 본문은 카드의 「무슨 일·수치·근거」를 그대로 옮긴 우리 말 요약이며 원문 문장이 아니다.",
  "dates": [
+  "2026-12-02",
   "2026-12-01",
   "2026-11-30",
   "2026-11-29",
@@ -296,6 +297,7 @@
   "2025-05-15"
  ],
  "counts": {
+  "2026-12-02": 8,
   "2026-12-01": 8,
   "2026-11-30": 7,
   "2026-11-29": 8,
@@ -589,6 +591,354 @@
   "2025-05-15": 1
  },
  "articles": [
+  {
+   "date": "2026-12-02",
+   "card_id": "c01",
+   "order": 1,
+   "title": "65세 고용률 39.5% OECD 1위 — 일자리 만족은 33.3%",
+   "kicker": "2010년 29.0%→2025년 39.5%, OECD 38개국 중 가장 높아 / 일자리 만족 18.2%(2011)→33.3%(2025)",
+   "category": "국내 고용지표",
+   "topic": "임금·물가",
+   "theme_key": "th-wage-income",
+   "theme_label": "임금과 소득",
+   "region": "kr",
+   "track": "B",
+   "source_name": "국가데이터처",
+   "source_title": "「고령자 삶의 질 2026」 보고서 발간",
+   "source_url": "https://mods.go.kr/board.es?act=view&bid=246&list_no=448170&mid=a10301010000",
+   "published_at": "2026-12-01",
+   "license_type": "KOGL-NONE",
+   "key_numbers": [
+    {
+     "label": "65세 이상 고용률",
+     "value": "39.5%",
+     "delta": "+10.5%p(2010년)",
+     "period": "2025년"
+    },
+    {
+     "label": "일자리 만족도",
+     "value": "33.3%",
+     "delta": "+15.1%p(2011년)",
+     "period": "2025년"
+    },
+    {
+     "label": "상대적 빈곤율",
+     "value": "35.9%",
+     "delta": "전체 인구 15.3%",
+     "period": "2024년"
+    },
+    {
+     "label": "연금 월평균 수급액",
+     "value": "73.7만원",
+     "delta": "+31.4만원(2016년)",
+     "period": "2024년"
+    }
+   ],
+   "text": "국가데이터처 국가데이터연구원이 12월 1일 「고령자 삶의 질 2026」을 처음 발간했다. 건강·고용·임금·소득 등 10개 영역 65개 지표로 65세 이상의 삶을 정리한 보고서로, 고용은 늘었지만 일의 만족과 소득은 따라오지 않았다.\n\n2025년 65세 이상 고용률은 39.5%로 2010년(29.0%)보다 10.5%p 올라 OECD 38개국 가운데 가장 높다. 다만 일자리 만족도는 33.3%로 세 명 중 한 명꼴이고, 상대적 빈곤율은 35.9%(2024년)로 전체 인구(15.3%)의 두 배를 넘는다. 76세 이상은 53.8%다."
+  },
+  {
+   "date": "2026-12-02",
+   "card_id": "c02",
+   "order": 2,
+   "title": "AI 고노출 직종 신규 구인 -10% — 새 채용 문이 먼저 좁아졌다",
+   "kicker": "아태 19개 경제권 구인공고 4,000만 건 분석 / 국내 상장기업 고용 변화는 통계적으로 확인 안 돼",
+   "category": "AI·직무",
+   "topic": "거시경제와 고용",
+   "theme_key": "th-macro-economy",
+   "theme_label": "거시경제와 고용",
+   "region": "kr",
+   "track": "B",
+   "source_name": "이투데이",
+   "source_title": "IMF “AI 영향 큰 직종부터 채용 위축…신규 구인공고 10% 줄어”",
+   "source_url": "https://www.etoday.co.kr/news/view/2655069",
+   "published_at": "2026-12-01",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "분석한 온라인 구인공고",
+     "value": "약 4,000만 건",
+     "delta": "",
+     "period": "아태 19개 경제권"
+    },
+    {
+     "label": "AI 고노출 직종 신규 구인",
+     "value": "-10%",
+     "delta": "AI 저노출 직종 대비, 한때",
+     "period": "챗GPT 출시 후"
+    },
+    {
+     "label": "국내 상장기업 고용 효과",
+     "value": "통계적 근거 없음",
+     "delta": "",
+     "period": "첫 AI 공시 전후"
+    }
+   ],
+   "text": "IMF 아시아·태평양국 이코노미스트가 12월 1일 서울의 제16차 KIEP·IMF 공동컨퍼런스에서 아시아·태평양 19개 경제권 온라인 구인공고 약 4,000만 건을 분석한 결과를 발표했다. 챗GPT 등장 뒤 AI 노출도가 높은 직종에서 새 채용이 상대적으로 줄었다.\n\nAI 노출도가 높은 직종의 신규 구인공고는 낮은 직종보다 한때 약 10% 적었다. 국내 상장기업을 첫 AI 공시 전후로 비교한 분석에서는 고용이 늘거나 줄었다고 판단할 통계적 근거가 나오지 않았고, AI를 공급하는 기업의 자본 증가만 두드러졌다."
+  },
+  {
+   "date": "2026-12-02",
+   "card_id": "c03",
+   "order": 3,
+   "title": "게임 개발자 88.2%가 AI를 쓴다 — 절반은 내 자리가 불안하다",
+   "kicker": "전년 72.0%→88.2%, 프로그래밍 직군 92.2% / 고용 불안 53.9% vs 긍정 24.6%",
+   "category": "AI·직무",
+   "topic": "AI와 직무",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "kr",
+   "track": "B",
+   "source_name": "연합뉴스",
+   "source_title": "국내 게임 종사자 절반 이상 “AI 기술 고도화로 고용 불안정”",
+   "source_url": "https://www.yna.co.kr/view/AKR20261201043300017",
+   "published_at": "2026-12-01",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "개발자 AI 활용 경험",
+     "value": "88.2%",
+     "delta": "+16.2%p(전년)",
+     "period": "2026년"
+    },
+    {
+     "label": "프로그래밍 직군",
+     "value": "92.2%",
+     "delta": "",
+     "period": "2026년"
+    },
+    {
+     "label": "AI로 고용 불안",
+     "value": "53.9%",
+     "delta": "긍정 24.6%",
+     "period": "2026년"
+    },
+    {
+     "label": "향후 5~10년 일자리 감소 전망",
+     "value": "72.0%",
+     "delta": "",
+     "period": "2026년"
+    }
+   ],
+   "text": "한국콘텐츠진흥원이 게임업계 종사자 3,000명을 설문한 「2026 게임종사자 노동환경 조사」를 12월 1일 공개했다. AI는 이미 개발 현장의 기본 도구가 됐지만, 종사자 절반 이상은 AI가 자기 고용을 불안하게 만든다고 봤다.\n\n업무에 AI를 쓴 경험이 있는 개발자는 88.2%로 전년(72.0%)보다 16.2%p 늘었고, 프로그래밍 직군이 92.2%로 가장 높다. 반면 AI 고도화가 고용 안정성에 부정적이라고 답한 비율이 53.9%로 긍정(24.6%)의 두 배를 넘고, 향후 5~10년 일자리 감소를 예상한 응답도 72.0%였다."
+  },
+  {
+   "date": "2026-12-02",
+   "card_id": "c04",
+   "order": 4,
+   "title": "미청구 퇴직연금 1,710억 — 7만6,108명이 아직 못 찾았다",
+   "kicker": "1인당 평균 224.7만원, DC형 1,035억(60.1%) / 올해 1~9월 461억 환급",
+   "category": "국내 고용행정",
+   "topic": "퇴직·사회안전망",
+   "theme_key": "th-pension-social",
+   "theme_label": "퇴직과 사회안전망",
+   "region": "kr",
+   "track": "B",
+   "source_name": "고용노동부",
+   "source_title": "몰라서 못 찾은 퇴직연금, 아직 1,710억원이 남아 있습니다! — 미청구 퇴직연금 찾아주기 캠페인",
+   "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20333",
+   "published_at": "2026-12-01",
+   "license_type": "KOGL-NONE",
+   "key_numbers": [
+    {
+     "label": "미청구 적립금",
+     "value": "1,710.3억원",
+     "delta": "+107.9억원(2025년 말)",
+     "period": "2026년 9월 말"
+    },
+    {
+     "label": "미청구 가입자",
+     "value": "7만6,108명",
+     "delta": "+734명(2025년 말)",
+     "period": "2026년 9월 말"
+    },
+    {
+     "label": "1인당 평균",
+     "value": "224.7만원",
+     "delta": "",
+     "period": "2026년 9월 말"
+    },
+    {
+     "label": "확정기여형(DC) 비중",
+     "value": "1,035억원",
+     "delta": "60.1%",
+     "period": "2026년 9월 말"
+    }
+   ],
+   "text": "고용노동부와 금융위원회·금융감독원이 12월부터 미청구 퇴직연금 찾아주기 캠페인을 시작했다. 회사가 갑자기 문을 닫아 가입 사실을 모른 채 남은 퇴직연금을 우편·문자·모바일 전자고지로 알리고, 영업점에 가지 않고 청구하는 길도 열었다.\n\n2026년 9월 말 기준 미청구 적립금은 1,710.3억원, 가입자는 7만6,108명으로 1인당 평균 224.7만원이다. 2025년 말(1,602.4억원·7만5,374명)보다 늘었고, 올해 1~9월 환급은 461.3억원(6,868명)이었다. 확정기여형(DC)이 1,035억원으로 60.1%를 차지한다."
+  },
+  {
+   "date": "2026-12-02",
+   "card_id": "c05",
+   "order": 5,
+   "title": "AI 감원은 1% — 그 1%가 신입에게 먼저 왔다",
+   "kicker": "AI 도입 기업 39%는 늘고 11%는 줄어 / 감원에 AI가 관여한 기업 47% \"신입이 더 타격\"",
+   "category": "AI·직무",
+   "topic": "AI와 직무",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "global",
+   "track": "A",
+   "source_name": "OECD",
+   "source_title": "The employment impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers (Policy brief)",
+   "source_url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en.html",
+   "published_at": "2026-12-01",
+   "license_type": "CC-BY-4.0",
+   "key_numbers": [
+    {
+     "label": "AI 도입 기업 중 감원 보고",
+     "value": "11%",
+     "delta": "지난 1년",
+     "period": "2026년 OECD 조사"
+    },
+    {
+     "label": "AI가 '주된 이유'인 감원",
+     "value": "1%",
+     "delta": "감원 기업의 9%",
+     "period": "같은 기간"
+    },
+    {
+     "label": "신입이 더 타격받았다는 응답",
+     "value": "47%",
+     "delta": "경력자 9%·비슷 44%",
+     "period": "AI 관여 감원 기업"
+    },
+    {
+     "label": "근로자 '매우 걱정'",
+     "value": "16%",
+     "delta": "다소 걱정 39%",
+     "period": "2026년 조사"
+    }
+   ],
+   "text": "OECD가 12월 1일 정책브리프 「AI의 고용 영향」을 발표했다. 13개 회원국에서 고용주 8,000여 곳과 근로자 22,000여 명을 설문한 2026년 조사(일본은 JILPT와 별도 조사)로, 기업이 보고한 실제 감원·채용과 근로자가 느끼는 고용 불안을 같은 틀에서 쟀다.\n\nAI를 도입한 고용주 가운데 지난 1년 감원을 보고한 곳은 11%였고, 그중 AI가 '주된 이유'라고 한 곳은 9%(전체 AI 도입 기업의 1%)에 그쳤다. 반대로 39%는 인력을 늘렸다. AI가 감원에 관여했다는 고용주 중 47%는 초기 경력자가 경력자보다 더 영향을 받았다고 답했고(반대 9%·비슷 44%), 저숙련이 더 타격받았다는 답도 45%(반대 18%)였다. 감원 방식은 채용동결 38%가 정리해고 28%보다 많았다. 근로자는 16%가 '매우 걱정', 39%가 '다소 걱정'이었지만, 자기 조직에서 AI로 인한 감원을 아는 사람은 8%였다."
+  },
+  {
+   "date": "2026-12-02",
+   "card_id": "c06",
+   "order": 6,
+   "title": "독일 인사담당 29% \"신입 안 뽑는다\" — AI 탓은 4%",
+   "kicker": "이유는 인력 필요 없음 38%·비용 26%·경력자 선호 26% / 신입 46%는 \"AI가 내 자리를 위협\"",
+   "category": "해외 노동시장",
+   "topic": "청년·중장년 고용",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "global",
+   "track": "B",
+   "source_name": "The Local (독일)",
+   "source_title": "Why German employers say they're not hiring beginners",
+   "source_url": "https://www.thelocal.de/20261201/why-german-employers-say-theyre-not-hiring-beginners",
+   "published_at": "2026-12-01",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "신입 채용 중단 인사담당",
+     "value": "29%",
+     "delta": "356명 응답",
+     "period": "2026년 ifo·Stepstone"
+    },
+    {
+     "label": "AI를 이유로 든 비율",
+     "value": "4%",
+     "delta": "전체 채용담당자 23%",
+     "period": "같은 조사"
+    },
+    {
+     "label": "신입의 'AI로 역할 소멸' 걱정",
+     "value": "46%",
+     "delta": "봄 42%",
+     "period": "구직자·재직자"
+    },
+    {
+     "label": "마케팅·커뮤니케이션 걱정",
+     "value": "62%",
+     "delta": "간호·치료 22%",
+     "period": "분야별"
+    }
+   ],
+   "text": "독일 ifo연구소와 채용플랫폼 스텝스톤(Stepstone)이 12월 1일, 인사담당자 1,227명과 구직자·재직자 7,652명을 설문한 결과를 공개했다. 인사담당자 3명 중 1명꼴(29%)이 지금 신입(경력 4년 이하)을 뽑지 않는다고 답했고, 그 이유로 AI를 든 곳은 4%뿐이었다.\n\n신입을 뽑지 않는 인사담당자(356명)의 이유는 '당장 인력이 필요 없어서' 38%, '비용 부담' 26%, '경력자 선호' 26%, '향후 인력 수요 불확실' 20%, '교육·멘토링 부담' 13% 순이었다. 다만 인사담당자들은 AI가 이미 신입 업무의 평균 3분의 1 정도를 대신할 수 있다고 봤다. 구직자·재직자는 46%가 AI·자동화로 자기 역할이 없어질까 걱정한다고 답했고(봄 조사 42%), 분야별로는 마케팅·커뮤니케이션 62%, 사무·비서 54%, 금융·보험 50%로 높았던 반면 간호·치료 22%, 교육·사회서비스 23%, 기능직 24%로 낮았다."
+  },
+  {
+   "date": "2026-12-02",
+   "card_id": "c07",
+   "order": 7,
+   "title": "이력서 43%는 AI가 먼저 읽는다 — 신입은 AI와 겨룬다",
+   "kicker": "고용주 43% AI 서류심사·40% AI로 후보자 소통 / 샌호세주립대 취업·진학 54%→43%",
+   "category": "채용시장",
+   "topic": "고용서비스·채용",
+   "theme_key": "th-employment-service",
+   "theme_label": "고용서비스와 상담",
+   "region": "global",
+   "track": "B",
+   "source_name": "Los Angeles Times",
+   "source_title": "Trapped in an AI loop: Why recent college grads can't land a human interview",
+   "source_url": "https://www.latimes.com/california/story/2026-12-01/ai-hiring-tools-recent-college-grads-job-search",
+   "published_at": "2026-12-01",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "AI로 이력서 심사하는 기업",
+     "value": "43%",
+     "delta": "",
+     "period": "채용담당자 3,000여 명"
+    },
+    {
+     "label": "AI로 후보자와 소통",
+     "value": "40%",
+     "delta": "",
+     "period": "같은 설문"
+    },
+    {
+     "label": "졸업 6개월 내 취업·진학",
+     "value": "43%",
+     "delta": "2024년 54%",
+     "period": "샌호세주립대 2025년 졸업생"
+    }
+   ],
+   "text": "LA타임스가 12월 1일, 구직자가 AI로 지원서를 대량 제출하고 기업이 AI로 그 지원서를 걸러내는 순환이 신입 채용을 더 어렵게 만들고 있다고 보도했다. 채용플랫폼 하이어뷰가 채용담당자 3,000여 명을 설문한 결과 43%가 AI로 이력서를 심사하고 40%는 AI로 지원자와 소통한다고 답했다.\n\n보도에 따르면 샌프란시스코 베이 지역 신입 구직자는 1년에 500건 가까이 지원하고도 사람 면접까지 가기 어렵다. 비영리 브레이븐(Braven)의 추적 결과, 샌호세주립대 졸업생이 졸업 6개월 뒤 정규직(학사 요건)에 취업하거나 대학원에 진학한 비율은 2024년 졸업생 54%에서 2025년 졸업생 43%로 떨어졌다. UCLA 노동센터 연구자는 이런 변화가 '아는 사람을 통한 진입'이라는 옛 모델로 되돌아가는 것이라고 짚었다."
+  },
+  {
+   "date": "2026-12-02",
+   "card_id": "c08",
+   "order": 8,
+   "title": "일하는 사람 26.6%는 운전이 업무 — 재가요양 56.9%",
+   "kicker": "트럭·버스 기사 99.5% 이상 / 전기공 58.0%·재가요양보호사 56.9%도 운전이 요건",
+   "category": "해외 노동시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "track": "A",
+   "source_name": "미국 노동통계국(BLS) The Economics Daily",
+   "source_title": "26.6 percent of workers were required to drive on the job in 2025",
+   "source_url": "https://www.bls.gov/opub/ted/2026/26-6-percent-of-workers-were-required-to-drive-on-the-job-in-2025.htm",
+   "published_at": "2026-11-30",
+   "license_type": "PUBLIC-DOMAIN",
+   "key_numbers": [
+    {
+     "label": "운전이 필요한 직업(전체)",
+     "value": "26.6%",
+     "delta": "",
+     "period": "2025년(미국 ORS)"
+    },
+    {
+     "label": "트럭·버스 기사",
+     "value": "99.5% 이상",
+     "delta": "",
+     "period": "같은 조사"
+    },
+    {
+     "label": "재가요양보호사",
+     "value": "56.9%",
+     "delta": "전기공 58.0%",
+     "period": "같은 조사"
+    },
+    {
+     "label": "등록간호사",
+     "value": "7.9%",
+     "delta": "보육교사 4.8%",
+     "period": "같은 조사"
+    }
+   ],
+   "text": "미국 노동통계국(BLS)이 11월 30일 「The Economics Daily」에서 2025년 직업요건조사(ORS)로 '업무에 운전이 필요한 직업'의 비중을 정리해 발표했다. 임금·급여 근로자 4명 중 1명이 조금 넘는 26.6%가 운전을 업무로 했다.\n\n직업별로는 중형·대형 트럭 기사, 경트럭 기사, 학교 버스 기사, 셔틀·전세버스 기사가 99.5% 이상이었고 건설관리자 98.3%, 택배·전령 89.4%, 자동차 정비사 89.2%, 소방관 72.8%, 조경 65.0%, 전기공 58.0%, 재가요양보호사 56.9%, 건설 노무자 47.5%였다. 반면 등록간호사 7.9%, 보육교사 4.8%는 낮았다."
+  },
   {
    "date": "2026-12-01",
    "card_id": "c01",
