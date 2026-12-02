@@ -4,6 +4,7 @@
   python3 ops/scripts/smoke_test.py                       # 저장소를 로컬 정적 서버로 띄워 잰다
   python3 ops/scripts/smoke_test.py --base https://witw.pages.dev/
   python3 ops/scripts/smoke_test.py --summary-file "$GITHUB_STEP_SUMMARY"
+  python3 ops/scripts/smoke_test.py --jobs 1                # 병렬 없이 예전처럼 한 줄로(원인 좁힐 때)
 
 재는 화면: 개별 지시가 있는 화면(PAGES — 대문·브리핑·신산업·온도계·번역기·포털·플로우·마이덱·현실 필터·국비계산·트리아지·재무 시뮬레이터)은 전부,
            나머지 섹터는 기초 배치 4종만 — 모두 휴대폰 390·데스크톱 1280
@@ -20,12 +21,13 @@
 종료 코드 0 = 통과, 1 = 실패. 실패하면 화면 그림을 --shot-dir에 남긴다.
 """
 import argparse
+import concurrent.futures
 import functools
 import http.server
 import os
-import socketserver
 import sys
 import threading
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -780,10 +782,29 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+class QuietServer(http.server.ThreadingHTTPServer):
+    # 칸(화면×폭)을 여러 thread가 동시에 열므로 요청도 함께 받는다 — 한 줄 서버면 대기가 쌓여
+    # 병렬 실행이 순차 실행처럼 느려진다(정적 파일 서버라 요청끼리 부딪히지 않는다).
+    # 연결마다 thread를 새로 만들면 브라우저 여러 개가 한꺼번에 요청할 때 thread가 수백 개로 불어나므로,
+    # 열두 자리로 정해 둔 pool이 돌려 쓴다(요청 하나는 곧바로 끝나는 파일 읽기다).
+    allow_reuse_address = True
+    daemon_threads = True
+
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        self._pool = concurrent.futures.ThreadPoolExecutor(max_workers=12, thread_name_prefix="serve")
+
+    def process_request(self, request, client_address):
+        self._pool.submit(self.process_request_thread, request, client_address)
+
+    def server_close(self):
+        super().server_close()
+        self._pool.shutdown(wait=False)
+
+
 def serve():
     handler = functools.partial(QuietHandler, directory=ROOT)
-    socketserver.TCPServer.allow_reuse_address = True
-    httpd = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    httpd = QuietServer(("127.0.0.1", 0), handler)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd, f"http://127.0.0.1:{httpd.server_address[1]}/"
 
@@ -1245,191 +1266,271 @@ def layout_issues(lay):
     return issues
 
 
-def run_sweep(browser, base, pages, args, results):
-    """전 섹터 기초 배치 스위프 — 이번에 새로 넣은 기초 배치 4종만 전 섹터에 건다.
+def measure_page(browser, base, page_path, width, height, args):
+    """화면 하나 × 폭 하나 — 콘솔·404·44px·대비·겹침·지면별 조작 검수까지 전부 잰다.
+
+    돌려주는 값: [(화면, 폭, 문제 목록, 참고 상세)] — 문제 목록이 비면 통과다.
+    """
+    context = browser.new_context(viewport={"width": width, "height": height})
+    page = context.new_page()
+    issues, console_errors, broken_assets = [], [], []
+
+    page.on("pageerror", lambda err: console_errors.append(f"페이지 오류: {str(err)[:160]}"))
+
+    def on_console(message, _page=page):
+        if message.type != "error":
+            return
+        location = (message.location or {}).get("url", "")
+        if external(location, base):
+            return          # 외부 CDN·글꼴 사정은 사이트 회귀로 보지 않는다
+        console_errors.append(f"콘솔 오류: {message.text[:160]}")
+
+    page.on("console", on_console)
+
+    def on_response(response):
+        # 브라우저가 저절로 찾는 favicon은 사이트 회귀가 아니므로 뺀다.
+        if response.url.rstrip('/').endswith('/favicon.ico'):
+            return
+        if response.url.startswith(base) and response.status >= 400:
+            broken_assets.append(f"{response.status} {response.url[len(base) - 1:][:80]}")
+
+    page.on("response", on_response)
+
+    url = base + page_path.lstrip("/")
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=45000)
+    except Exception as exc:                       # noqa: BLE001 — 실패 사유를 그대로 보여 준다
+        issues.append(f"화면 열기 실패: {str(exc).splitlines()[0][:120]}")
+        return [(page_path, f"{width}×{height}", issues, "")]
+
+    page.wait_for_timeout(args.settle)
+    measured = page.evaluate(MEASURE)
+    probe = page.evaluate(PROBES.get(page_path, GENERIC_PROBE))
+    if page_path in ("/briefing/", "/emerging/"):
+        # 도표 ⓘ 말풍선이 값 라벨을 가리는가 — 누를 칸을 실제로 열어 잰다
+        tip_bad = page.evaluate(CHART_TIPS_JS)
+        if tip_bad:
+            issues.extend(tip_bad[:4])
+            if len(tip_bad) > 4:
+                issues.append(f"도표 말풍선 가림 {len(tip_bad)}곳")
+
+    if console_errors:
+        issues.extend(console_errors[:4])
+    if broken_assets:
+        issues.append("404: " + ", ".join(sorted(set(broken_assets))[:4]))
+    if measured["overflow"] > 1:
+        issues.append(f"가로 넘침 {measured['overflow']}px")
+    if measured["smallCount"]:
+        issues.append(f"44px 미달 {measured['smallCount']}개 — " + " | ".join(measured["small"][:4]))
+    if not probe["ok"]:
+        issues.append(f"화면이 그려지지 않았다 — {probe['detail']}")
+
+    # ---- 7종 기초 결함 게이트 (②③⑥ + ④ 3테마) ----
+    ui = page.evaluate(UI_JS)
+    for item in ui["center"][:3]:
+        issues.append(f"단추 글자가 정중앙이 아니다({item['dx']}px·{item['dy']}px): {item['text']}")
+    if len(ui["center"]) > 3:
+        issues.append(f"단추 글자 정렬 어긋남 {len(ui['center'])}곳")
+    for item in ui["size"][:3]:
+        issues.append(f"한 줄 단추 높이/패딩 불일치 {item['heights']} {item['pads']}: {' / '.join(item['texts'])}")
+    if len(ui["size"]) > 3:
+        issues.append(f"형제 단추 크기 불일치 {len(ui['size'])}줄")
+    for item in ui["overlap"][:3]:
+        issues.append(f"요소 {item['kind']}({item.get('ox', item.get('gap'))}px): {item['a']} ↔ {item['b']}")
+    if len(ui["overlap"]) > 3:
+        issues.append(f"겹침·밀착 {len(ui['overlap'])}곳")
+
+    # ---- 기초 배치 4종 (카드 이탈 · 표 단차 · 뱃지 줄바꿈 · 좌우 쏠림) ----
+    issues.extend(layout_issues(page.evaluate(LAYOUT_JS)))
+
+    # ---- ⑤ 시트 잘림 · ⑦ 비서 3탭 클릭 검수 (비서가 있는 대문에서) ----
+    #   첫 화면 안내를 먼저 확인하고 닫은 뒤에 잰다(안내가 떠 있으면 시트를 누를 수 없다).
+    if page_path == "/":
+        issues.extend(check_onboarding(page))
+        issues.extend(check_panels(page))
+        if width >= 1000:   # 링크 목록은 화면 폭과 무관 — 한 번만 연다
+            issues.extend(check_brief_links(page))
+    if page_path == "/briefing/":
+        issues.extend(check_brief_index(page))
+    if page_path == "/flow/":
+        issues.extend(check_flow(page))
+    if page_path == "/mydeck/":
+        issues.extend(check_mydeck(page))
+
+    # ---- ④ 3테마 대비: 테마는 저장값으로 바꿔 **다시 열어** 잰다 ----
+    #   요소의 data-theme만 바꾸면 페이지 쪽 코드가 곧 되돌려 실제 화면과 다르게 잰다.
+    #   사용자가 테마를 고를 때와 같은 길(localStorage)로 바꾸고 새로 연다.
+    saved_theme = page.evaluate(
+        "() => [localStorage.getItem('jc-theme'), localStorage.getItem('jc-tone')]")
+    for label, theme, tone in THEMES:
+        page.evaluate(
+            "([t, n]) => { localStorage.setItem('jc-theme', t);"
+            " if (n) localStorage.setItem('jc-tone', n); else localStorage.removeItem('jc-tone'); }",
+            [theme, tone])
+        try:
+            page.reload(wait_until="domcontentloaded", timeout=45000)
+        except Exception:                       # noqa: BLE001
+            issues.append(f"{label} 테마로 다시 열지 못했다")
+            continue
+        page.wait_for_timeout(1600)
+        bad = page.evaluate(CONTRAST_JS)
+        for item in bad[:2]:
+            issues.append(f"{label} 테마 대비 {item['ratio']}:1 (기준 {item['need']}:1, {item['size']}px) — {item['text']}")
+        if len(bad) > 2:
+            issues.append(f"{label} 테마 대비 미달 {len(bad)}곳")
+    page.evaluate(
+        "([t, n]) => { if (t) localStorage.setItem('jc-theme', t); else localStorage.removeItem('jc-theme');"
+        " if (n) localStorage.setItem('jc-tone', n); else localStorage.removeItem('jc-tone'); }", saved_theme)
+
+    if issues and args.shot_dir:
+        os.makedirs(args.shot_dir, exist_ok=True)
+        name = page_path.strip("/").replace("/", "-") or "home"
+        page.screenshot(path=os.path.join(args.shot_dir, f"{name}-{width}.png"), full_page=False)
+
+    return [(page_path, f"{width}×{height}", issues, probe["detail"])]
+
+def measure_sweep(browser, base, page_path, width, height, args):
+    """전 섹터 기초 배치 스위프 — 한 화면 × 한 폭. run_sweep과 같은 것을 같은 이름으로 잰다.
 
     PAGES의 화면은 본 검사에서 이미 네 가지를 다 쟀으므로 뺀다. 오래된 섹터에는 44px 미달·대비
     같은 «이번 변경과 무관한» 결함이 남아 있어(2026-11-20 실측) 그것까지 한꺼번에 켜면 CI가
     이유 없이 서므로, 새 게이트만 넓게 걸어 숨은 기초 결함을 찾는다. 넷 다 전 섹터 오탐 0건을
     확인하고 켰다(카드 밖 밀림·표 단차·뱃지 줄바꿈·좌우 쏠림).
     """
-    caught = 0
-    for page_path in pages:
-        for width, height, _kind in VIEWPORTS:
-            context = browser.new_context(viewport={"width": width, "height": height})
-            page = context.new_page()
+    context = browser.new_context(viewport={"width": width, "height": height})
+    page = context.new_page()
+    try:
+        page.goto(base + page_path.lstrip("/"), wait_until="domcontentloaded", timeout=45000)
+        page.wait_for_timeout(args.sweep_settle)
+        issues = layout_issues(page.evaluate(LAYOUT_JS))
+    except Exception as exc:                      # noqa: BLE001 — 실패 사유를 그대로 보여 준다
+        issues = [f"화면 열기 실패: {str(exc).splitlines()[0][:120]}"]
+    if issues and args.shot_dir:
+        os.makedirs(args.shot_dir, exist_ok=True)
+        name = page_path.strip("/").replace("/", "-") or "home"
+        try:
+            page.screenshot(path=os.path.join(args.shot_dir, f"{name}-{width}-layout.png"))
+        except Exception:                         # noqa: BLE001
+            pass
+    context.close()
+    return [(page_path, f"{width}×{height} · 배치", issues, "기초 배치 스위프")]
+
+# ---------------------------------------------------------------- 병렬 실행 (2026-12-03)
+#   CI에서 이 검사가 15분 한도에 붙어 타임아웃으로 흔들렸다(9m50s~15m14s). 재는 «칸»(화면 × 폭)은
+#   서로 독립이므로 여러 thread에 나눠 동시에 잰다 — 재는 값·판정 기준은 하나도 바꾸지 않는다.
+#   sync API는 thread 사이에서 안전하지 않아 thread마다 Playwright·브라우저를 따로 띄운다.
+#   결과는 칸 순서대로 되돌려 합치므로 출력·요약표의 순서는 예전과 같다.
+def default_jobs():
+    """동시에 돌릴 칸 수 — 기본은 CPU 수만큼(최대 4). JC_SMOKE_JOBS로 바꿀 수 있다."""
+    env = os.environ.get("JC_SMOKE_JOBS", "").strip()
+    if env.isdigit() and int(env) > 0:
+        return int(env)
+    return max(1, min(4, os.cpu_count() or 1))
+
+
+def plan_units(args):
+    """잴 «칸» 목록 — (종류, 화면, 폭, 높이)를 결과 순서대로 돌려준다.
+
+    · page  — PAGES의 화면 × 두 폭(콘솔·404·44px·대비·겹침·지면별 조작까지 전부)
+    · deck  — 덱 도구 줄(프리셋을 꽂은 상태) 네 조합 — 한 번만 잰다
+    · sweep — 나머지 섹터 × 두 폭(기초 배치 4종만)
+    """
+    listed, founded = sector_pages()
+    sweep_pages = [] if args.sweep is False else [f"/{name}/" for name in sorted(set(listed) | set(founded))]
+    sweep_pages = [p for p in sweep_pages if p not in set(args.pages)]
+    units = [("page", path, w, h) for path in args.pages for w, h, _k in VIEWPORTS]
+    if "/" in args.pages:
+        units.append(("deck", "/", 0, 0))
+    units += [("sweep", path, w, h) for path in sweep_pages for w, h, _k in VIEWPORTS]
+    return units, sweep_pages
+
+
+def run_unit(browser, base, unit, args):
+    """칸 하나를 재고 결과 줄을 돌려준다."""
+    kind, path, width, height = unit
+    if kind == "page":
+        return measure_page(browser, base, path, width, height, args)
+    if kind == "sweep":
+        return measure_sweep(browser, base, path, width, height, args)
+    rows = []
+    check_deck_preset_row(browser, base, rows)
+    return rows
+
+
+def run_units(base, units, args):
+    """칸을 나눠 동시에 잰다(한 칸 = 한 thread의 브라우저). 돌려주는 값은 칸 순서 그대로.
+
+    브라우저·renderer가 죽으면(«Target crashed») 그 칸만 다시 띄워 한 번 더 잰다.
+    다시 재도 죽을 때만 실패로 남긴다 — 판정이 흔들리지 않게 «예외»에서만 다시 잰다.
+    """
+    jobs = max(1, min(args.jobs or default_jobs(), len(units) or 1))
+    results = [None] * len(units)
+
+    def crashed(i, exc):
+        kind, path, width, height = units[i]
+        return [(path or "(덱)", f"{width}×{height}" if kind != "deck" else "-",
+                 [f"검수를 돌리지 못했습니다: {str(exc).splitlines()[0][:140]}"], "")]
+
+    def work(indices):
+        from playwright.sync_api import sync_playwright  # 게이트에서만 쓰는 의존성
+        browser = None
+        try:
+            with sync_playwright() as pw:
+                for i in indices:
+                    for attempt in (1, 2):
+                        try:
+                            if browser is None or not browser.is_connected():
+                                browser = pw.chromium.launch()
+                            results[i] = run_unit(browser, base, units[i], args)
+                            break
+                        except Exception as exc:      # noqa: BLE001 — 브라우저가 죽었을 수 있다
+                            try:
+                                if browser is not None and browser.is_connected():
+                                    browser.close()
+                            except Exception:         # noqa: BLE001
+                                pass
+                            browser = None
+                            if attempt == 2:
+                                results[i] = crashed(i, exc)
+        finally:
             try:
-                page.goto(base + page_path.lstrip("/"), wait_until="domcontentloaded", timeout=45000)
-                page.wait_for_timeout(args.sweep_settle)
-                issues = layout_issues(page.evaluate(LAYOUT_JS))
-            except Exception as exc:                      # noqa: BLE001 — 실패 사유를 그대로 보여 준다
-                issues = [f"화면 열기 실패: {str(exc).splitlines()[0][:120]}"]
-            if issues:
-                caught += 1
-                if args.shot_dir:
-                    os.makedirs(args.shot_dir, exist_ok=True)
-                    name = page_path.strip("/").replace("/", "-") or "home"
-                    try:
-                        page.screenshot(path=os.path.join(args.shot_dir, f"{name}-{width}-layout.png"))
-                    except Exception:                     # noqa: BLE001
-                        pass
-            results.append((page_path, f"{width}×{height} · 배치", issues, "기초 배치 스위프"))
-            context.close()
-    return caught
+                if browser is not None and browser.is_connected():
+                    browser.close()
+            except Exception:                         # noqa: BLE001
+                pass
+
+    shards = [list(range(i, len(units), jobs)) for i in range(jobs)]
+    if jobs == 1:
+        work(shards[0] if shards else [])
+    else:
+        threads = [threading.Thread(target=work, args=(shard,), daemon=True) for shard in shards if shard]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join()
+    return [row for rows in results if rows for row in rows], jobs
 
 
 def run(args):
-    from playwright.sync_api import sync_playwright  # 게이트에서만 쓰는 의존성
-
     httpd = None
     if args.base:
         base = args.base if args.base.endswith("/") else args.base + "/"
     else:
         httpd, base = serve()
 
-    listed, founded = sector_pages()
-    sweep = [] if args.sweep is False else [f"/{name}/" for name in sorted(set(listed) | set(founded))]
-    sweep = [p for p in sweep if p not in set(args.pages)]
-
+    units, sweep_pages = plan_units(args)
     results = []   # (page, viewport, 문제 목록, 참고 상세)
     if args.coverage:
-        missing = check_page_coverage(args.pages, sweep)
+        missing = check_page_coverage(args.pages, sweep_pages)
         results.append(("(섹터 목록)", "-", missing, "" if not missing else f"{len(missing)}개 빠짐"))
+
+    started = time.time()
     try:
-        with sync_playwright() as pw:
-            browser = pw.chromium.launch()
-            for page_path in args.pages:
-                for width, height, kind in VIEWPORTS:
-                    context = browser.new_context(viewport={"width": width, "height": height})
-                    page = context.new_page()
-                    issues, console_errors, broken_assets = [], [], []
-
-                    page.on("pageerror", lambda err: console_errors.append(f"페이지 오류: {str(err)[:160]}"))
-
-                    def on_console(message, _page=page):
-                        if message.type != "error":
-                            return
-                        location = (message.location or {}).get("url", "")
-                        if external(location, base):
-                            return          # 외부 CDN·글꼴 사정은 사이트 회귀로 보지 않는다
-                        console_errors.append(f"콘솔 오류: {message.text[:160]}")
-
-                    page.on("console", on_console)
-
-                    def on_response(response):
-                        # 브라우저가 저절로 찾는 favicon은 사이트 회귀가 아니므로 뺀다.
-                        if response.url.rstrip('/').endswith('/favicon.ico'):
-                            return
-                        if response.url.startswith(base) and response.status >= 400:
-                            broken_assets.append(f"{response.status} {response.url[len(base) - 1:][:80]}")
-
-                    page.on("response", on_response)
-
-                    url = base + page_path.lstrip("/")
-                    try:
-                        page.goto(url, wait_until="domcontentloaded", timeout=45000)
-                    except Exception as exc:                       # noqa: BLE001 — 실패 사유를 그대로 보여 준다
-                        issues.append(f"화면 열기 실패: {str(exc).splitlines()[0][:120]}")
-                        results.append((page_path, f"{width}×{height}", issues, ""))
-                        context.close()
-                        continue
-
-                    page.wait_for_timeout(args.settle)
-                    measured = page.evaluate(MEASURE)
-                    probe = page.evaluate(PROBES.get(page_path, GENERIC_PROBE))
-                    if page_path in ("/briefing/", "/emerging/"):
-                        # 도표 ⓘ 말풍선이 값 라벨을 가리는가 — 누를 칸을 실제로 열어 잰다
-                        tip_bad = page.evaluate(CHART_TIPS_JS)
-                        if tip_bad:
-                            issues.extend(tip_bad[:4])
-                            if len(tip_bad) > 4:
-                                issues.append(f"도표 말풍선 가림 {len(tip_bad)}곳")
-
-                    if console_errors:
-                        issues.extend(console_errors[:4])
-                    if broken_assets:
-                        issues.append("404: " + ", ".join(sorted(set(broken_assets))[:4]))
-                    if measured["overflow"] > 1:
-                        issues.append(f"가로 넘침 {measured['overflow']}px")
-                    if measured["smallCount"]:
-                        issues.append(f"44px 미달 {measured['smallCount']}개 — " + " | ".join(measured["small"][:4]))
-                    if not probe["ok"]:
-                        issues.append(f"화면이 그려지지 않았다 — {probe['detail']}")
-
-                    # ---- 7종 기초 결함 게이트 (②③⑥ + ④ 3테마) ----
-                    ui = page.evaluate(UI_JS)
-                    for item in ui["center"][:3]:
-                        issues.append(f"단추 글자가 정중앙이 아니다({item['dx']}px·{item['dy']}px): {item['text']}")
-                    if len(ui["center"]) > 3:
-                        issues.append(f"단추 글자 정렬 어긋남 {len(ui['center'])}곳")
-                    for item in ui["size"][:3]:
-                        issues.append(f"한 줄 단추 높이/패딩 불일치 {item['heights']} {item['pads']}: {' / '.join(item['texts'])}")
-                    if len(ui["size"]) > 3:
-                        issues.append(f"형제 단추 크기 불일치 {len(ui['size'])}줄")
-                    for item in ui["overlap"][:3]:
-                        issues.append(f"요소 {item['kind']}({item.get('ox', item.get('gap'))}px): {item['a']} ↔ {item['b']}")
-                    if len(ui["overlap"]) > 3:
-                        issues.append(f"겹침·밀착 {len(ui['overlap'])}곳")
-
-                    # ---- 기초 배치 4종 (카드 이탈 · 표 단차 · 뱃지 줄바꿈 · 좌우 쏠림) ----
-                    issues.extend(layout_issues(page.evaluate(LAYOUT_JS)))
-
-                    # ---- ⑤ 시트 잘림 · ⑦ 비서 3탭 클릭 검수 (비서가 있는 대문에서) ----
-                    #   첫 화면 안내를 먼저 확인하고 닫은 뒤에 잰다(안내가 떠 있으면 시트를 누를 수 없다).
-                    if page_path == "/":
-                        issues.extend(check_onboarding(page))
-                        issues.extend(check_panels(page))
-                        if width >= 1000:   # 링크 목록은 화면 폭과 무관 — 한 번만 연다
-                            issues.extend(check_brief_links(page))
-                    if page_path == "/briefing/":
-                        issues.extend(check_brief_index(page))
-                    if page_path == "/flow/":
-                        issues.extend(check_flow(page))
-                    if page_path == "/mydeck/":
-                        issues.extend(check_mydeck(page))
-
-                    # ---- ④ 3테마 대비: 테마는 저장값으로 바꿔 **다시 열어** 잰다 ----
-                    #   요소의 data-theme만 바꾸면 페이지 쪽 코드가 곧 되돌려 실제 화면과 다르게 잰다.
-                    #   사용자가 테마를 고를 때와 같은 길(localStorage)로 바꾸고 새로 연다.
-                    saved_theme = page.evaluate(
-                        "() => [localStorage.getItem('jc-theme'), localStorage.getItem('jc-tone')]")
-                    for label, theme, tone in THEMES:
-                        page.evaluate(
-                            "([t, n]) => { localStorage.setItem('jc-theme', t);"
-                            " if (n) localStorage.setItem('jc-tone', n); else localStorage.removeItem('jc-tone'); }",
-                            [theme, tone])
-                        try:
-                            page.reload(wait_until="domcontentloaded", timeout=45000)
-                        except Exception:                       # noqa: BLE001
-                            issues.append(f"{label} 테마로 다시 열지 못했다")
-                            continue
-                        page.wait_for_timeout(1600)
-                        bad = page.evaluate(CONTRAST_JS)
-                        for item in bad[:2]:
-                            issues.append(f"{label} 테마 대비 {item['ratio']}:1 (기준 {item['need']}:1, {item['size']}px) — {item['text']}")
-                        if len(bad) > 2:
-                            issues.append(f"{label} 테마 대비 미달 {len(bad)}곳")
-                    page.evaluate(
-                        "([t, n]) => { if (t) localStorage.setItem('jc-theme', t); else localStorage.removeItem('jc-theme');"
-                        " if (n) localStorage.setItem('jc-tone', n); else localStorage.removeItem('jc-tone'); }", saved_theme)
-
-                    if issues and args.shot_dir:
-                        os.makedirs(args.shot_dir, exist_ok=True)
-                        name = page_path.strip("/").replace("/", "-") or "home"
-                        page.screenshot(path=os.path.join(args.shot_dir, f"{name}-{width}.png"), full_page=False)
-
-                    results.append((page_path, f"{width}×{height}", issues, probe["detail"]))
-                    context.close()
-            if sweep:
-                run_sweep(browser, base, sweep, args, results)
-            # 덱 도구 줄 — 프리셋을 꽂은 상태의 간격(2026-11-29). 지면 기본 상태만 재면
-            # 프리셋이 켜졌을 때만 나타나는 「프리셋 풀기」 단추 자리는 어느 게이트에도 걸리지 않는다.
-            if "/" in args.pages:
-                check_deck_preset_row(browser, base, results)
-            browser.close()
+        unit_results, jobs = run_units(base, units, args)
     finally:
         if httpd:
             httpd.shutdown()
+    results.extend(unit_results)
 
     print("=" * 72)
     failed = 0
@@ -1454,20 +1555,21 @@ def run(args):
             for issue in issues[:4]:
                 print(f"      - {issue}")
     print("-" * 72)
+    print(f"· 칸 {len(units)}개 · worker {jobs}개 · {time.time() - started:.1f}초")
     print("✓ 실화면 스모크 통과" if not failed else f"✗ 기준을 넘은 조합 {failed}곳 — 위 항목을 고친 뒤 다시 잰다")
 
     if args.summary_file:
         lines = ["## 실화면 스모크 (대문·브리핑·신산업)", "",
                  "| 화면 | 화면 폭 | 결과 | 잰 것 |", "|---|---|---|---|"]
-        swept = [(p, v, i) for p, v, i, _d in results if v.endswith("· 배치")]
+        swept_rows = [(p, v, i) for p, v, i, _d in results if v.endswith("· 배치")]
         for page_path, viewport, issues, detail in results:
             if viewport.endswith("· 배치"):
                 continue
             verdict = "✗ " + issues[0] if issues else "✓ 통과"
             lines.append(f"| `{page_path}` | {viewport} | {verdict} | {detail} |")
-        if swept:
-            bad = [row for row in swept if row[2]]
-            lines.append(f"| (전 섹터 기초 배치 스위프) | {len(swept)}회 | "
+        if swept_rows:
+            bad = [row for row in swept_rows if row[2]]
+            lines.append(f"| (전 섹터 기초 배치 스위프) | {len(swept_rows)}회 | "
                          f"{'✗ 걸린 곳 ' + str(len(bad)) if bad else '✓ 통과'} | 카드 이탈·표 단차·뱃지 줄바꿈·좌우 쏠림 |")
         lines.append("")
         lines.append("**모두 통과**" if not failed else f"**기준 초과 {failed}곳**")
@@ -1558,6 +1660,8 @@ def main():
                         help="전 섹터 기초 배치 스위프를 건너뛴다(빠른 확인용)")
     parser.add_argument("--sweep-settle", type=int, default=2200,
                         help="스위프에서 화면이 그려질 때까지 기다리는 ms")
+    parser.add_argument("--jobs", type=int, default=None,
+                        help="동시에 돌릴 칸 수(기본: CPU 수, 최대 4). 1이면 예전처럼 한 줄로 잰다")
     args = parser.parse_args()
     args.pages = [p.strip() for p in args.pages.split(",") if p.strip()]
     return run(args)

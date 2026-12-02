@@ -187,6 +187,8 @@ python3 ops/scripts/validate_repo.py --only text     # 화면 문구(맞춤법·
 python3 ops/scripts/validate_repo.py --only count    # 자료 개수 수치만
 python3 ops/scripts/validate_repo.py --only dates    # 법령 시행일만
 python3 ops/scripts/smoke_test.py                    # 저장소를 로컬 서버로 띄워 잰다
+python3 ops/scripts/smoke_test.py --jobs 1           # 병렬 없이 한 줄로(느림 — 원인 좁힐 때만)
+python3 ops/scripts/smoke_test.py --pages "/briefing/" --no-sweep   # 한 지면만 빠르게
 python3 ops/scripts/health_check.py                  # 배포본 라이브 점검
 python3 ops/scripts/collect_gate.py briefing/data/briefing.json   # 수집 게이트(적재 전 관문)를 손으로
 python3 ops/scripts/validate_repo.py --only preload                   # 섹터 연관 지도·미리 받기 — 원천 동기·시험 28건·배선(2초)
@@ -206,6 +208,7 @@ python3 ops/scripts/synonym_eval.py                  # 상담 은어·동의어 
 ```
 
 - `smoke_test.py`·`shared_ui_probe.py`·`synonym_eval.py`는 `pip install playwright && python -m playwright install chromium`이 먼저 필요하다.
+- **`smoke_test.py`는 «칸»(화면 × 폭)을 나눠 동시에 잰다** — 기본은 CPU 수만큼(최대 4), `--jobs N` 또는 `JC_SMOKE_JOBS`로 바꾼다. thread마다 Playwright·브라우저를 따로 띄우고 결과는 칸 순서대로 합치므로 **재는 값·판정 기준·출력 순서는 예전과 같다**. 브라우저가 죽으면(`Target crashed`) 그 칸만 다시 띄워 한 번 더 잰다. 2026-12-03 도입 전 `smoke-tests` 9m24s(15분 한도에서 타임아웃 흔들림) → 도입 뒤 3분대.
 - 공통 셸·금지 모션·정렬 기준점(`--only shell,motion,anchor`)은 `js` 검사에 함께 붙여 두었다 — 워크플로를 고치지 않아도 CI에서 돈다. 예외는 `ops/css-allow.tsv`에 이유와 함께 적고, **예외 한 줄은 위반 한 건만 덮는다**(같은 자리에 하나 더 생기면 실패).
 - 위 세 검사의 판정 로직은 `ops/tests/test_ui_checks.py`가 **고의 위반 샘플**로 시험한다. 규칙을 고칠 때 그 시험도 함께 고친다.
 - `synonym_eval.py`는 사전(`assistant/data/synonym-map.json`)이나 검색 엔진(`assistant/search.js`)을 고친 뒤
