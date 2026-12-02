@@ -435,9 +435,22 @@ def body_items(body) -> list:
 
 
 def gateway_code(payload: dict) -> tuple[str, str]:
-    """공공데이터포털 공통 응답의 결과코드·메시지를 꺼낸다(모양이 여러 가지다)."""
+    """공공데이터포털 공통 응답의 결과코드·메시지를 꺼낸다(모양이 여러 가지다).
+
+    **`OpenAPI_ServiceResponse.cmmMsgHeader` 도 본다**(2026-12-02). 이 모양을 못 보면 오류 응답이
+    «코드도 메시지도 없는 정상 응답»으로 지나가 **0건 성공**으로 둔갑하고, 기존 파일을 빈 파일로
+    덮어썼다 — 국가자격 시험일정이 12-02 이렇게 160건 → 0건이 됐다(`returnReasonCode 04` · «HTTP 에러»).
+    """
     if not isinstance(payload, dict):
         return "", ""
+    service = payload.get("OpenAPI_ServiceResponse")
+    if isinstance(service, dict):
+        header = service.get("cmmMsgHeader")
+        header = header if isinstance(header, dict) else service
+        code = header.get("returnReasonCode") or header.get("resultCode") or ""
+        msg = header.get("returnAuthMsg") or header.get("errMsg") or header.get("resultMsg") or ""
+        if code or msg:
+            return str(code), str(msg)
     for key in ("header", "dataInfo", "response"):
         node = payload.get(key)
         if isinstance(node, dict):
@@ -449,13 +462,17 @@ def gateway_code(payload: dict) -> tuple[str, str]:
 
 
 AUTH_HINTS = ("인증", "SERVICE_KEY", "등록되지 않은", "활용신청", "권한")
+QUOTA_CODES = ("22",)   # returnReasonCode 22 — 일일 서비스 요청한도 초과
+AUTH_CODES = ("20", "30", "31", "32")
 
 
 def ensure_ok(payload: dict, ok_codes=("00", "000", "0", "200")) -> None:
     code, msg = gateway_code(payload)
     if code in ok_codes or (not code and not msg):
         return
-    if any(hint in msg for hint in AUTH_HINTS) or code in ("20", "30", "31", "32"):
+    if code in QUOTA_CODES:
+        raise QuotaExceeded(f"결과코드 {code}: {msg}")
+    if any(hint in msg for hint in AUTH_HINTS) or code in AUTH_CODES:
         raise AuthPending(f"결과코드 {code}: {msg}")
     raise SourceError(f"결과코드 {code}: {msg}")
 
@@ -522,8 +539,22 @@ def _gate(key: str, items: list) -> None:
     )
 
 
+ALLOW_EMPTY = False
+
+
+def set_allow_empty(value: bool) -> None:
+    """응답 0건으로 기존 자료를 지우는 것을 허락할지(`--allow-empty`)."""
+    global ALLOW_EMPTY
+    ALLOW_EMPTY = bool(value)
+
+
 def write_source(key: str, items: list, *, dry_run: bool = False, extra: dict | None = None) -> bool:
-    """바뀐 것이 있을 때만 쓴다. 반환값 = 파일을 새로 썼는지."""
+    """바뀐 것이 있을 때만 쓴다. 반환값 = 파일을 새로 썼는지.
+
+    **빈 응답은 기존 자료를 지우지 않는다**(2026-12-02). 원천이 오류 봉투를 주는데 코드를 못 읽거나
+    잠시 0건을 주면 «0건 정상»으로 보이고, 그대로 쓰면 멀쩡하던 자료가 빈 파일이 된다
+    (국가자격 시험일정 160 → 0건). 정말로 비었으면 `--allow-empty`로 한 번만 허락한다.
+    """
     meta = SOURCES[key]
     path = DATA_DIR / meta["path"]
     old = None
@@ -532,6 +563,13 @@ def write_source(key: str, items: list, *, dry_run: bool = False, extra: dict | 
             old = json.loads(path.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
             old = None
+    if not items and old and old.get("items") and not ALLOW_EMPTY:
+        have = len(old["items"])
+        notice("warning", "Open API 빈 응답 — 기존 자료를 지우지 않았다", f"{key}: 응답 0건 (기존 {have:,}건 유지)")
+        raise SourceError(
+            f"응답이 0건인데 기존 파일에 {have:,}건이 있다 — 지우지 않았다. "
+            "원천 오류나 일시 장애일 수 있으니 확인하고, 정말로 비었으면 `--allow-empty`로 다시 돌린다"
+        )
     if old and _canonical(old.get("items")) == _canonical(items):
         print(f"  = {key}: 변경 없음 ({len(items):,}건)")
         return False
@@ -971,6 +1009,11 @@ def make_parser(description: str, tier: str) -> argparse.ArgumentParser:
         "--strict",
         action="store_true",
         help="한 소스라도 실패하면 종료코드 1(예전 동작 — 커밋이 막힌다)",
+    )
+    parser.add_argument(
+        "--allow-empty",
+        action="store_true",
+        help="응답 0건으로 기존 자료를 지우는 것을 이번 한 번만 허락한다(기본: 지우지 않고 실패로 보고)",
     )
     return parser
 
