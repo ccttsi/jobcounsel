@@ -310,6 +310,15 @@ class CommitConflictTest(_GitRepo):
     def test_nothing_changed_is_not_a_commit(self):
         self.assertFalse(run_quiet(commit_data, "🔄 시험 갱신", validate=False))
 
+    def test_merge_ref_is_not_used_as_push_target(self):
+        """PR 검사의 GITHUB_REF_NAME은 `667/merge` 같은 브랜치가 아닌 참조다 — 그걸로 푸시하지 않는다."""
+        self.git(self.work, "checkout", "--detach", "HEAD")
+        os.environ["GITHUB_REF_NAME"] = "667/merge"
+        try:
+            self.assertEqual(common._current_ref(), "main")
+        finally:
+            os.environ.pop("GITHUB_REF_NAME", None)
+
     def test_conflict_outside_data_is_not_touched(self):
         """data/openapi 밖이 층돌하면 우리 일이 아니다 — 리베이스를 되돌리고 실패로 알린다."""
         (self.work / "README.md").write_text("hello\nmine\n", encoding="utf-8")

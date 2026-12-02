@@ -800,11 +800,19 @@ def _rebase_in_progress() -> bool:
 
 
 def _current_ref() -> str:
-    """푸시할 브랜치 이름 — Actions 면 GITHUB_REF_NAME, 로컬이면 현재 브랜치."""
+    """푸시할 브랜치 이름.
+
+    Actions 의 PR 검사에서는 `GITHUB_REF_NAME` 이 `667/merge` 처럼 **브랜치가 아닌** 참조다.
+    그대로 쓰면 없는 브랜치로 푸시하려다 실패한다(2026-12-02 CI 에서 그렇게 걸렸다).
+    로컬 브랜치 → `origin/<ref>` 가 있는 `GITHUB_REF_NAME` → `main` 순서로 고른다.
+    """
+    local = _git("symbolic-ref", "--short", "HEAD", check=False).stdout.strip()
+    if local:
+        return local
     ref = os.environ.get("GITHUB_REF_NAME", "").strip()
-    if ref:
+    if ref and _git("rev-parse", "--verify", "--quiet", f"refs/remotes/origin/{ref}", check=False).returncode == 0:
         return ref
-    return _git("symbolic-ref", "--short", "HEAD", check=False).stdout.strip() or "main"
+    return "main"
 
 
 def _conflicted_paths() -> list[str]:
