@@ -1,6 +1,6 @@
 {
  "schema_version": "1.4.0",
- "generated_at": "2026-12-02T07:09:52+09:00",
+ "generated_at": "2026-12-02T23:11:28+09:00",
  "note": "briefing.json·archive/*.json의 카드 중 labor_walk:true(고용·임금·직무·정책 등)를 모은 실기사 색인. 본문은 카드의 「무슨 일·수치·근거」를 그대로 옮긴 우리 말 요약이며 원문 문장이 아니다.",
  "dates": [
   "2026-12-02",
@@ -769,175 +769,175 @@
    "date": "2026-12-02",
    "card_id": "c05",
    "order": 5,
-   "title": "AI 감원은 1% — 그 1%가 신입에게 먼저 왔다",
-   "kicker": "AI 도입 기업 39%는 늘고 11%는 줄어 / 감원에 AI가 관여한 기업 47% \"신입이 더 타격\"",
-   "category": "AI·직무",
-   "topic": "AI와 직무",
-   "theme_key": "th-ai-labor",
-   "theme_label": "AI와 직무 재편",
+   "title": "미국 구인 770만 건 — 채용도 퇴사도 제자리",
+   "kicker": "10월 구인 770만·구인율 4.6% / 정보업 해고 +2만5,000건",
+   "category": "해외 노동시장",
+   "topic": "거시경제와 고용",
+   "theme_key": "th-macro-economy",
+   "theme_label": "거시경제와 고용",
    "region": "global",
    "track": "A",
-   "source_name": "OECD",
-   "source_title": "The employment impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers (Policy brief)",
-   "source_url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en.html",
+   "source_name": "미국 노동통계국(BLS)",
+   "source_title": "Job Openings and Labor Turnover Summary — 2026 M10 (USDL-26-1744)",
+   "source_url": "https://www.bls.gov/news.release/jolts.nr0.htm",
    "published_at": "2026-12-01",
-   "license_type": "CC-BY-4.0",
+   "license_type": "PUBLIC-DOMAIN",
    "key_numbers": [
     {
-     "label": "AI 도입 기업 중 감원 보고",
-     "value": "11%",
-     "delta": "지난 1년",
-     "period": "2026년 OECD 조사"
+     "label": "구인",
+     "value": "770만 건",
+     "delta": "거의 변동 없음",
+     "period": "2026년 10월"
     },
     {
-     "label": "AI가 '주된 이유'인 감원",
-     "value": "1%",
-     "delta": "감원 기업의 9%",
-     "period": "같은 기간"
+     "label": "구인율",
+     "value": "4.6%",
+     "delta": "전년 대비 구인 +56만9,000건",
+     "period": "2026년 10월"
     },
     {
-     "label": "신입이 더 타격받았다는 응답",
-     "value": "47%",
-     "delta": "경력자 9%·비슷 44%",
-     "period": "AI 관여 감원 기업"
+     "label": "자발적 퇴사",
+     "value": "330만 건",
+     "delta": "2.1% · 전년 +32만 건",
+     "period": "2026년 10월"
     },
     {
-     "label": "근로자 '매우 걱정'",
-     "value": "16%",
-     "delta": "다소 걱정 39%",
-     "period": "2026년 조사"
+     "label": "정보업 해고·해고처분",
+     "value": "+2만5,000건",
+     "delta": "전월 대비",
+     "period": "2026년 10월"
     }
    ],
-   "text": "OECD가 12월 1일 정책브리프 「AI의 고용 영향」을 발표했다. 13개 회원국에서 고용주 8,000여 곳과 근로자 22,000여 명을 설문한 2026년 조사(일본은 JILPT와 별도 조사)로, 기업이 보고한 실제 감원·채용과 근로자가 느끼는 고용 불안을 같은 틀에서 쟀다.\n\nAI를 도입한 고용주 가운데 지난 1년 감원을 보고한 곳은 11%였고, 그중 AI가 '주된 이유'라고 한 곳은 9%(전체 AI 도입 기업의 1%)에 그쳤다. 반대로 39%는 인력을 늘렸다. AI가 감원에 관여했다는 고용주 중 47%는 초기 경력자가 경력자보다 더 영향을 받았다고 답했고(반대 9%·비슷 44%), 저숙련이 더 타격받았다는 답도 45%(반대 18%)였다. 감원 방식은 채용동결 38%가 정리해고 28%보다 많았다. 근로자는 16%가 '매우 걱정', 39%가 '다소 걱정'이었지만, 자기 조직에서 AI로 인한 감원을 아는 사람은 8%였다."
+   "text": "미국 노동통계국(BLS)이 12월 1일 2026년 10월 구인·이직조사(JOLTS)를 발표했다. 구인은 770만 건으로 거의 변동이 없었고, 채용(540만 건)과 총 분리(520만 건)도 비슷한 수준을 유지했다.\n\n10월 구인율은 4.6%로 한 달 전과 비슷했고, 1년 전보다 구인은 56만9,000건 늘었다. 자발적 퇴사는 330만 건(2.1%)으로 1년 전보다 32만 건 늘었지만, 해고·해고처분은 160만 건(1.0%)으로 같은 기간 32만4,000건 줄었다. 업종별로는 금융·보험이 16만2,000건 늘고 주·지방정부(교육 제외)가 6만9,000건 줄었으며, 해고는 운송·창고·유틸리티가 3만6,000건 줄고 정보업이 2만5,000건 늘었다."
   },
   {
    "date": "2026-12-02",
    "card_id": "c06",
    "order": 6,
-   "title": "독일 인사담당 29% \"신입 안 뽑는다\" — AI 탓은 4%",
-   "kicker": "이유는 인력 필요 없음 38%·비용 26%·경력자 선호 26% / 신입 46%는 \"AI가 내 자리를 위협\"",
-   "category": "해외 노동시장",
-   "topic": "청년·중장년 고용",
-   "theme_key": "th-youth-employment",
-   "theme_label": "청년 고용",
-   "region": "global",
-   "track": "B",
-   "source_name": "The Local (독일)",
-   "source_title": "Why German employers say they're not hiring beginners",
-   "source_url": "https://www.thelocal.de/20261201/why-german-employers-say-theyre-not-hiring-beginners",
-   "published_at": "2026-12-01",
-   "license_type": "PRESS",
-   "key_numbers": [
-    {
-     "label": "신입 채용 중단 인사담당",
-     "value": "29%",
-     "delta": "356명 응답",
-     "period": "2026년 ifo·Stepstone"
-    },
-    {
-     "label": "AI를 이유로 든 비율",
-     "value": "4%",
-     "delta": "전체 채용담당자 23%",
-     "period": "같은 조사"
-    },
-    {
-     "label": "신입의 'AI로 역할 소멸' 걱정",
-     "value": "46%",
-     "delta": "봄 42%",
-     "period": "구직자·재직자"
-    },
-    {
-     "label": "마케팅·커뮤니케이션 걱정",
-     "value": "62%",
-     "delta": "간호·치료 22%",
-     "period": "분야별"
-    }
-   ],
-   "text": "독일 ifo연구소와 채용플랫폼 스텝스톤(Stepstone)이 12월 1일, 인사담당자 1,227명과 구직자·재직자 7,652명을 설문한 결과를 공개했다. 인사담당자 3명 중 1명꼴(29%)이 지금 신입(경력 4년 이하)을 뽑지 않는다고 답했고, 그 이유로 AI를 든 곳은 4%뿐이었다.\n\n신입을 뽑지 않는 인사담당자(356명)의 이유는 '당장 인력이 필요 없어서' 38%, '비용 부담' 26%, '경력자 선호' 26%, '향후 인력 수요 불확실' 20%, '교육·멘토링 부담' 13% 순이었다. 다만 인사담당자들은 AI가 이미 신입 업무의 평균 3분의 1 정도를 대신할 수 있다고 봤다. 구직자·재직자는 46%가 AI·자동화로 자기 역할이 없어질까 걱정한다고 답했고(봄 조사 42%), 분야별로는 마케팅·커뮤니케이션 62%, 사무·비서 54%, 금융·보험 50%로 높았던 반면 간호·치료 22%, 교육·사회서비스 23%, 기능직 24%로 낮았다."
-  },
-  {
-   "date": "2026-12-02",
-   "card_id": "c07",
-   "order": 7,
-   "title": "이력서 43%는 AI가 먼저 읽는다 — 신입은 AI와 겨룬다",
-   "kicker": "고용주 43% AI 서류심사·40% AI로 후보자 소통 / 샌호세주립대 취업·진학 54%→43%",
-   "category": "채용시장",
-   "topic": "고용서비스·채용",
-   "theme_key": "th-employment-service",
-   "theme_label": "고용서비스와 상담",
-   "region": "global",
-   "track": "B",
-   "source_name": "Los Angeles Times",
-   "source_title": "Trapped in an AI loop: Why recent college grads can't land a human interview",
-   "source_url": "https://www.latimes.com/california/story/2026-12-01/ai-hiring-tools-recent-college-grads-job-search",
-   "published_at": "2026-12-01",
-   "license_type": "PRESS",
-   "key_numbers": [
-    {
-     "label": "AI로 이력서 심사하는 기업",
-     "value": "43%",
-     "delta": "",
-     "period": "채용담당자 3,000여 명"
-    },
-    {
-     "label": "AI로 후보자와 소통",
-     "value": "40%",
-     "delta": "",
-     "period": "같은 설문"
-    },
-    {
-     "label": "졸업 6개월 내 취업·진학",
-     "value": "43%",
-     "delta": "2024년 54%",
-     "period": "샌호세주립대 2025년 졸업생"
-    }
-   ],
-   "text": "LA타임스가 12월 1일, 구직자가 AI로 지원서를 대량 제출하고 기업이 AI로 그 지원서를 걸러내는 순환이 신입 채용을 더 어렵게 만들고 있다고 보도했다. 채용플랫폼 하이어뷰가 채용담당자 3,000여 명을 설문한 결과 43%가 AI로 이력서를 심사하고 40%는 AI로 지원자와 소통한다고 답했다.\n\n보도에 따르면 샌프란시스코 베이 지역 신입 구직자는 1년에 500건 가까이 지원하고도 사람 면접까지 가기 어렵다. 비영리 브레이븐(Braven)의 추적 결과, 샌호세주립대 졸업생이 졸업 6개월 뒤 정규직(학사 요건)에 취업하거나 대학원에 진학한 비율은 2024년 졸업생 54%에서 2025년 졸업생 43%로 떨어졌다. UCLA 노동센터 연구자는 이런 변화가 '아는 사람을 통한 진입'이라는 옛 모델로 되돌아가는 것이라고 짚었다."
-  },
-  {
-   "date": "2026-12-02",
-   "card_id": "c08",
-   "order": 8,
-   "title": "일하는 사람 26.6%는 운전이 업무 — 재가요양 56.9%",
-   "kicker": "트럭·버스 기사 99.5% 이상 / 전기공 58.0%·재가요양보호사 56.9%도 운전이 요건",
+   "title": "유로존 실업 6.6% — 청년은 15.7%로 더 올랐다",
+   "kicker": "10월 유로존 6.6%·EU 6.2% / 청년 실업 EU 15.9%",
    "category": "해외 노동시장",
    "topic": "해외 노동시장",
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
    "track": "A",
-   "source_name": "미국 노동통계국(BLS) The Economics Daily",
-   "source_title": "26.6 percent of workers were required to drive on the job in 2025",
-   "source_url": "https://www.bls.gov/opub/ted/2026/26-6-percent-of-workers-were-required-to-drive-on-the-job-in-2025.htm",
-   "published_at": "2026-11-30",
-   "license_type": "PUBLIC-DOMAIN",
+   "source_name": "유로스타트(Eurostat)",
+   "source_title": "Euro area unemployment at 6.6% (Euro indicators, 2026년 10월)",
+   "source_url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-02122026-ap",
+   "published_at": "2026-12-02",
+   "license_type": "CC-BY-4.0",
    "key_numbers": [
     {
-     "label": "운전이 필요한 직업(전체)",
-     "value": "26.6%",
-     "delta": "",
-     "period": "2025년(미국 ORS)"
+     "label": "유로존 실업률",
+     "value": "6.6%",
+     "delta": "전월 +0.1%p",
+     "period": "2026년 10월"
     },
     {
-     "label": "트럭·버스 기사",
-     "value": "99.5% 이상",
-     "delta": "",
-     "period": "같은 조사"
+     "label": "EU 실업자",
+     "value": "1,387만 명",
+     "delta": "전년 +51만2,000명",
+     "period": "2026년 10월"
     },
     {
-     "label": "재가요양보호사",
-     "value": "56.9%",
-     "delta": "전기공 58.0%",
-     "period": "같은 조사"
+     "label": "EU 청년(25세 미만) 실업률",
+     "value": "15.9%",
+     "delta": "전월 +0.1%p",
+     "period": "2026년 10월"
     },
     {
-     "label": "등록간호사",
-     "value": "7.9%",
-     "delta": "보육교사 4.8%",
-     "period": "같은 조사"
+     "label": "국가별 격차",
+     "value": "10.5% ~ 3.0%",
+     "delta": "핀란드 10.5%·체코 3.0%",
+     "period": "2026년 10월"
     }
    ],
-   "text": "미국 노동통계국(BLS)이 11월 30일 「The Economics Daily」에서 2025년 직업요건조사(ORS)로 '업무에 운전이 필요한 직업'의 비중을 정리해 발표했다. 임금·급여 근로자 4명 중 1명이 조금 넘는 26.6%가 운전을 업무로 했다.\n\n직업별로는 중형·대형 트럭 기사, 경트럭 기사, 학교 버스 기사, 셔틀·전세버스 기사가 99.5% 이상이었고 건설관리자 98.3%, 택배·전령 89.4%, 자동차 정비사 89.2%, 소방관 72.8%, 조경 65.0%, 전기공 58.0%, 재가요양보호사 56.9%, 건설 노무자 47.5%였다. 반면 등록간호사 7.9%, 보육교사 4.8%는 낮았다."
+   "text": "유럽연합 통계청(유로스타트)이 12월 2일 2026년 10월 실업률을 발표했다. 유로존(20개국)은 6.6%로 9월보다 0.1%p 올랐고, EU 27개국은 6.2%로 9월과 같았다.\n\n유로존 실업률은 1년 전 6.3%에서 6.6%로 높아졌고, 실업자는 EU 1,387만 명·유로존 1,163만2,000명이다. 1년 전보다 EU에서 51만2,000명, 유로존에서 50만7,000명 늘었다. 25세 미만 청년 실업률은 EU 15.9%(312만2,000명), 유로존 15.7%(254만2,000명)로 두 지역 모두 전월보다 0.1%p 올랐다. 국가별로는 핀란드 10.5%, 스페인 10.3%가 높고 체코 3.0%, 불가리아 3.4%가 낮았다."
+  },
+  {
+   "date": "2026-12-02",
+   "card_id": "c07",
+   "order": 7,
+   "title": "일하는 사람 4명 중 1명 AI 노출 — 여성 직종은 2배",
+   "kicker": "ILO \"생성형 AI 노출 직종 25%\" / 여성 다수 직종은 남성의 2배",
+   "category": "AI·직무",
+   "topic": "AI와 직무",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "global",
+   "track": "A",
+   "source_name": "국제노동기구(ILO)",
+   "source_title": "Sharing benefits of AI requires integrated skills policies and social dialogue (ILO News)",
+   "source_url": "https://www.ilo.org/resource/news/sharing-benefits-ai-requires-integrated-skills-policies-and-social-dialogue",
+   "published_at": "2026-12-01",
+   "license_type": "CC-BY-4.0",
+   "key_numbers": [
+    {
+     "label": "생성형 AI 노출 직종 종사자",
+     "value": "약 25%",
+     "delta": "근로자 4명 중 1명",
+     "period": "ILO 연구"
+    },
+    {
+     "label": "여성 다수 직종의 노출",
+     "value": "남성 다수 직종의 약 2배",
+     "delta": "",
+     "period": "ILO 연구"
+    },
+    {
+     "label": "AI 성과의 배분",
+     "value": "자동 연결 아님",
+     "delta": "임금·근로조건·일자리",
+     "period": "ILO 정책 대화(2026-12-01)"
+    }
+   ],
+   "text": "국제노동기구(ILO)가 12월 1일 브뤼셀에서 열린 유럽정책센터(EPC) 정책 대화에서 AI의 혜택을 나누려면 기술·고용·개발 정책을 함께 묶어야 한다고 밝혔다. ILO는 생성형 AI가 일자리를 통째로 없애기보다 직무 안의 과업을 바꾸는 쪽이라고 설명했다.\n\nILO 연구에 따르면 근로자 4명 중 1명(약 25%)이 생성형 AI에 어느 정도 노출된 직종에 종사한다. 여성이 다수인 직종은 남성이 다수인 직종보다 노출이 거의 2배 높다. 부유한 국가와 큰 기업이 AI를 더 빨리 도입해 격차가 생겼고, 생산성 향상이 임금·근로조건·일자리로 자동 연결되지는 않는다고 ILO는 지적했다. ILO의 평생학습·기술 보고서는 기술·디지털 역량과 함께 비판적 사고·문제해결·의사소통 같은 인간 역량을 갖추라고 권한다."
+  },
+  {
+   "date": "2026-12-02",
+   "card_id": "c08",
+   "order": 8,
+   "title": "미국 민간고용 +7.6만 — 옮긴 사람 급여는 4.8% 올랐다",
+   "kicker": "11월 민간 +7.6만(10월 6.7만) / 이직자 4.8% 대 재직자 3.0%",
+   "category": "채용시장",
+   "topic": "임금·물가",
+   "theme_key": "th-wage-income",
+   "theme_label": "임금과 소득",
+   "region": "global",
+   "track": "B",
+   "source_name": "ADP연구소(ADP Research)",
+   "source_title": "ADP National Employment Report: Private-Sector Employment Increased by 76,000 Jobs in November",
+   "source_url": "https://mediacenter.adp.com/2026-12-02-ADP-National-Employment-Report-Private-Sector-Employment-Increased-by-76,000-Jobs-in-November",
+   "published_at": "2026-12-02",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "민간고용",
+     "value": "+7.6만 명",
+     "delta": "10월 +6.7만(수정)",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "교육·의료",
+     "value": "+4만 명",
+     "delta": "여가·숙박 +1만8,000명",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "이직자 임금",
+     "value": "+4.8%",
+     "delta": "재직자 +3.0%",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "전문·사업서비스",
+     "value": "-5,000명",
+     "delta": "제조업 -5,000명",
+     "period": "2026년 11월"
+    }
+   ],
+   "text": "ADP연구소가 12월 2일 스탠퍼드 디지털경제연구소와 함께 만든 11월 전국고용보고서를 발표했다. 미국 민간 고용은 11월 7만6,000명 늘었고, 10월 증가분은 8만6,000명에서 6만7,000명으로 아래로 수정됐다.\n\n업종별로는 교육·의료 4만 명, 여가·숙박 1만8,000명, 금융 1만3,000명, 건설 1만2,000명이 늘었고, 전문·사업서비스와 제조업이 각각 5,000명, 천연자원·광업이 4,000명 줄었다. 임금은 이직자가 1년 전보다 4.8%, 재직자가 3.0% 올라 격차가 1.8%p였다. 2026년 들어 매달 고용이 늘어난 곳은 건설과 교육·의료뿐이고, 전문·사업서비스와 천연자원·광업은 연간으로 마이너스다."
   },
   {
    "date": "2026-12-01",

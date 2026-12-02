@@ -1,6 +1,6 @@
 {
  "schema_version": "1.2.0",
- "updated_at": "2026-12-02T07:09:50+09:00",
+ "updated_at": "2026-12-02T23:11:26+09:00",
  "date": "2026-12-02",
  "data_status": "ok",
  "data_status_note": null,
@@ -13,9 +13,9 @@
   },
   "global-2300": {
    "status": "ok",
-   "updated_at": "2026-12-01T23:07:00+09:00",
-   "last_ok": "2026-12-01",
-   "run_id": "br-20261201-2307"
+   "updated_at": "2026-12-02T23:11:26+09:00",
+   "last_ok": "2026-12-02",
+   "run_id": "br-20261202-2311"
   }
  },
  "main_themes": [
@@ -492,11 +492,11 @@
    "count": 4
   },
   {
-   "word": "신입",
-   "count": 2
+   "word": "미국",
+   "count": 3
   },
   {
-   "word": "미국",
+   "word": "신입",
    "count": 2
   },
   {
@@ -512,11 +512,173 @@
    "count": 2
   },
   {
-   "word": "AI 고용",
+   "word": "실업률",
    "count": 1
   }
  ],
  "items": [
+  {
+   "id": "n20261202-01",
+   "issue_id": "iss-eu-unemployment-oct-2026",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-02T23:11:26+09:00",
+   "run_id": "br-20261202-2311",
+   "headline": true,
+   "published_at": "2026-12-02",
+   "source": {
+    "source_name": "유로스타트(Eurostat)",
+    "source_url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-02122026-ap",
+    "country": "EU",
+    "license": {
+     "name": "CC BY 4.0 (Creative Commons Attribution 4.0 International)",
+     "type": "CC-BY-4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "보도자료 본문·통계표(제3자 저작물·로고·상표 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-02",
+     "evidence": "유로스타트 저작권·무료 재이용 안내(https://ec.europa.eu/eurostat/web/main/help/copyright-notice, 2026-12-02 직접 확인): 편집 콘텐츠는 CC BY 4.0, 통계데이터·발간물은 출처 표기 시 상업·비상업 재이용 허용. 번역 시 원문 표기·번역자 명시·불일치 시 원문 우선 문구를 넣어야 한다고 확인.",
+     "attribution_text": "Source: Eurostat, “Euro area unemployment at 6.6%” (2 December 2026), © European Union, CC BY 4.0. AI 한국어 번역, 내용 변경 없음. 원문과 번역이 다를 경우 원문이 우선한다."
+    }
+   },
+   "title_original": "Euro area unemployment at 6.6%",
+   "title_ko": "유로존 실업률 6.6% — 청년 실업률은 15.9%로 올라",
+   "body_original": "Euro area unemployment at 6.6%\n\nIn October 2026, the euro area seasonally adjusted unemployment rate was 6.6%, up from 6.5% in September 2026 and from 6.3% in October 2025. The EU unemployment rate was 6.2% in October 2026, stable compared with September 2026 and up from 6.0% in October 2025. These figures are published by Eurostat, the statistical office of the European Union.\n\nEurostat estimates that 13.870 million persons in the EU, of whom 11.632 million in the euro area, were unemployed in October 2026.\n\n- Compared with September 2026, unemployment increased by 6 thousand in the EU and by 47 thousand in the euro area.\n- Compared with October 2025, unemployment increased by 512 thousand in the EU and by 507 thousand in the euro area.\n\nYouth unemployment\n\nIn October 2026, 3.122 million young persons (under 25) were unemployed in the EU, of whom 2.542 million were in the euro area. In October 2026, the youth unemployment rate was 15.9% in the EU, up from 15.8% in the previous month, and 15.7% in the euro area, also up from 15.6% in September 2026.\n\n- Compared with September 2026, youth unemployment increased by 25 thousand in the EU and by 23 thousand in the euro area.\n- Compared with October 2025, youth unemployment increased by 111 thousand in the EU and by 125 thousand in the euro area.\n\nUnemployment by sex\n\nIn October 2026, the unemployment rate for women was 6.3% in the EU, stable compared with September 2026, and the unemployment rate for men was 6.2%, up from 6.1% in the previous month. In the euro area, the unemployment rate for women was 6.6% and the unemployment rate for men was 6.5%, both stable compared with the previous month.\n\nAdditional labour market indicators\n\nThe estimates in this News Release are based on the globally used International Labour Organisation (ILO) standard definition of unemployment, which counts as unemployed people without a job who have been actively seeking work in the last four weeks and are available to start work within the next two weeks.\n\nTo capture in full the labour market situation, the data on unemployment have been complemented by additional indicators, e.g. underemployed part-time workers, persons seeking work but not immediately available and persons available to work but not seeking, released together with EU Labour Force Survey (EU-LFS) data for the second quarter of 2026.\n\nEU-LFS data for the third quarter of 2026 will be released on 11 December 2026.",
+   "body_ko_ai": "[번역 고지] 이 번역은 Eurostat이 2026년 12월 2일 발표한 「Euro area unemployment at 6.6%」를 AI(Pickle)가 한국어로 옮긴 것입니다. Eurostat은 번역 내용에 책임이 없으며, 원문과 번역이 다를 경우 원문이 우선합니다.\n\n유로존 실업률 6.6%\n\n2026년 10월 유로존의 계절조정 실업률은 6.6%로, 2026년 9월의 6.5%와 2025년 10월의 6.3%에서 올랐다. 2026년 10월 EU 실업률은 6.2%로 2026년 9월과 같았고, 2025년 10월의 6.0%보다는 높았다. 이 수치는 유럽연합 통계청인 유로스타트가 발표한다.\n\n유로스타트는 2026년 10월 EU에서 1,387만 명이, 이 가운데 유로존에서 1,163만2,000명이 실업 상태였다고 추정한다.\n\n- 2026년 9월과 비교하면 실업자는 EU에서 6,000명, 유로존에서 4만7,000명 늘었다.\n- 2025년 10월과 비교하면 실업자는 EU에서 51만2,000명, 유로존에서 50만7,000명 늘었다.\n\n청년 실업\n\n2026년 10월 EU에서는 25세 미만 청년 312만2,000명이 실업 상태였고, 이 가운데 254만2,000명이 유로존에 있었다. 2026년 10월 청년 실업률은 EU 15.9%로 전월 15.8%에서, 유로존 15.7%로 2026년 9월 15.6%에서 각각 올랐다.\n\n- 2026년 9월과 비교하면 청년 실업자는 EU에서 2만5,000명, 유로존에서 2만3,000명 늘었다.\n- 2025년 10월과 비교하면 청년 실업자는 EU에서 11만1,000명, 유로존에서 12만5,000명 늘었다.\n\n성별 실업\n\n2026년 10월 EU 여성 실업률은 6.3%로 2026년 9월과 같았고, 남성 실업률은 6.2%로 전월 6.1%에서 올랐다. 유로존에서는 여성 실업률 6.6%, 남성 실업률 6.5%로 둘 다 전월과 같았다.\n\n추가 노동시장 지표\n\n이 보도자료의 추정치는 전 세계적으로 쓰이는 국제노동기구(ILO) 기준의 실업 정의에 따른다. 이 정의는 일자리가 없고, 지난 4주 안에 적극적으로 구직했으며, 앞으로 2주 안에 일을 시작할 수 있는 사람을 실업자로 센다.\n\n노동시장 상황을 온전히 보여 주기 위해 실업 자료는 추가 지표로 보완된다. 예를 들어 시간제로 일하면서 더 일하기를 원하는 사람, 구직 중이지만 곧바로 일할 수 없는 사람, 일할 수 있지만 구직하지 않는 사람 등이며, 이는 2026년 2분기 EU 노동력조사(EU-LFS) 자료와 함께 발표된다.\n\n2026년 3분기 EU-LFS 자료는 2026년 12월 11일에 발표될 예정이다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "pickle-ai-translation",
+    "translated_at": "2026-12-02T23:11:26+09:00"
+   },
+   "topics": [
+    "고용·정책",
+    "글로벌"
+   ],
+   "keywords": [
+    "실업률",
+    "유럽"
+   ],
+   "related_jobs": [
+    "직업상담사",
+    "노동시장 분석"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261202-02",
+   "issue_id": "iss-us-jolts-oct-2026",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-02T23:11:26+09:00",
+   "run_id": "br-20261202-2311",
+   "headline": true,
+   "published_at": "2026-12-01",
+   "source": {
+    "source_name": "미국 노동통계국(BLS)",
+    "source_url": "https://www.bls.gov/news.release/jolts.nr0.htm",
+    "country": "US",
+    "license": {
+     "name": "미국 연방정부 저작물 · 퍼블릭 도메인",
+     "type": "PUBLIC-DOMAIN",
+     "url": null,
+     "scope": "보도자료·표의 텍스트와 수치(사진·일러스트·BLS 엠블럼 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-02",
+     "evidence": "미국 노동통계국 저작권 안내(https://www.bls.gov/opub/copyright-information.htm, 2026-12-02 직접 확인): 'BLS가 발간하는 모든 자료는 퍼블릭 도메인이며 출처로 BLS를 밝혀 달라. BLS 엠블럼은 등록상표로 사용 금지.' 재가공·번역 허용으로 판정.",
+     "attribution_text": "Source: U.S. Bureau of Labor Statistics, “Job Openings and Labor Turnover Summary — October 2026” (December 1, 2026)."
+    }
+   },
+   "title_original": "Job Openings and Labor Turnover Summary — October 2026",
+   "title_ko": "미국 구인 770만 건 — 정보업 해고는 늘고 구인은 제자리",
+   "body_original": "Job Openings and Labor Turnover – October 2026\n\nThe number of job openings was little changed at 7.7 million in October, the U.S. Bureau of Labor Statistics reported today. Hires and total separations changed little at 5.4 million and 5.2 million, respectively. Within separations, quits (3.3 million) and layoffs and discharges (1.6 million) were little changed.\n\nThis release includes estimates of the number and rate of job openings, hires, and separations for the total nonfarm sector, by industry, and by establishment size class. Job openings include all positions that are open on the last business day of the month. Hires and separations include all changes to the payroll during the entire month.\n\nJob Openings\n\nThe number and rate of job openings were little changed at 7.7 million and 4.6 percent, respectively, in October. Job openings increased in finance and insurance (+162,000) and in federal government (+28,000) but decreased in state and local government, excluding education (-69,000). Over the year, total nonfarm job openings increased by 569,000.\n\nHires\n\nThe number of hires in October changed little at 5.4 million, while the rate was unchanged at 3.4 percent. Hires changed little in all industries.\n\nSeparations\n\nTotal separations include quits, layoffs and discharges, and other separations. Quits are generally voluntary separations initiated by the employee. Therefore, the quits rate can serve as a measure of workers' willingness or ability to leave jobs. Layoffs and discharges are involuntary separations initiated by the employer. Other separations include separations due to retirement, death, disability, and transfers to other locations of the same firm.\n\nIn October, the number and rate of total separations were little changed at 5.2 million and 3.3 percent, respectively. Total separations increased in state and local government, excluding education (+37,000).\n\nThe number and rate of quits were little changed over the month at 3.3 million and 2.1 percent, respectively. Quits increased in state and local government, excluding education (+21,000). Over the year, total nonfarm quits increased by 320,000.\n\nIn October, the number of layoffs and discharges changed little at 1.6 million, while the rate was unchanged at 1.0 percent. Layoffs and discharges decreased in transportation, warehousing, and utilities (-36,000) but increased in information (+25,000) and in state and local government, excluding education (+13,000). Over the year, total nonfarm layoffs and discharges decreased by 324,000.\n\nThe number of other separations was little changed at 334,000 in October.\n\nEstablishment Size Class\n\nIn October, establishments with 1 to 9 employees showed little change in job openings, hires, and separations rates. The layoffs and discharges rate decreased for establishments with 5,000 or more employees, while the job openings, hires, quits, and total separations rates showed little or no change.\n\nSeptember 2026 Revisions\n\nThe number of job openings for September was revised up by 2,000 to 7.5 million, the number of hires was revised up by 67,000 to 5.5 million, and the number of total separations was revised up by 81,000 to 5.4 million. Within separations, the number of quits was revised up by 69,000 to 3.4 million, and the number of layoffs and discharges was revised up by 16,000 to 1.7 million. (Monthly revisions result from additional reports received from businesses and government agencies since the last published estimates and from the recalculation of seasonal factors.)",
+   "body_ko_ai": "구인·이직조사 – 2026년 10월\n\n미국 노동통계국(BLS)이 오늘 발표한 자료에 따르면 10월 구인 수는 770만 건으로 거의 변동이 없었다. 채용과 총 분리(이직·해고 등)는 각각 540만 건, 520만 건으로 큰 변화가 없었다. 분리 가운데 자발적 퇴사(330만 건)와 해고·해고처분(160만 건)도 거의 변동이 없었다.\n\n이 자료는 비농업 민간·공공 전 부문의 구인·채용·분리 건수와 비율을 산업별, 사업장 규모별로 담고 있다. 구인은 그 달 마지막 영업일에 열려 있던 모든 자리를 포함하고, 채용과 분리는 그 달 전체의 급여명세 변동을 포함한다.\n\n구인\n\n10월 구인 수와 구인율은 각각 770만 건, 4.6%로 거의 변동이 없었다. 구인은 금융·보험(+16만2,000건)과 연방정부(+2만8,000건)에서 늘었고, 교육을 제외한 주·지방정부(-6만9,000건)에서 줄었다. 1년 전과 비교하면 비농업 전체 구인은 56만9,000건 늘었다.\n\n채용\n\n10월 채용은 540만 건으로 거의 변동이 없었고 채용률은 3.4%로 같았다. 모든 산업에서 채용은 큰 변화가 없었다.\n\n분리\n\n분리에는 자발적 퇴사, 해고·해고처분, 그 밖의 분리가 포함된다. 자발적 퇴사는 보통 근로자가 시작한 자발적 이직으로, 퇴사율은 근로자가 일자리를 떠날 의사나 능력의 척도로 쓰인다. 해고·해고처분은 사용자가 시작한 비자발적 분리이고, 그 밖의 분리는 은퇴·사망·장애·같은 회사의 다른 사업장 전출 등에 따른 분리다.\n\n10월 총 분리 수와 비율은 각각 520만 건, 3.3%로 거의 변동이 없었다. 총 분리는 교육을 제외한 주·지방정부(+3만7,000건)에서 늘었다.\n\n자발적 퇴사 수와 비율은 각각 330만 건, 2.1%로 한 달 사이 거의 변동이 없었다. 퇴사는 교육을 제외한 주·지방정부(+2만1,000건)에서 늘었다. 1년 전과 비교하면 비농업 전체 퇴사는 32만 건 늘었다.\n\n10월 해고·해고처분은 160만 건으로 거의 변동이 없었고 비율은 1.0%로 같았다. 해고·해고처분은 운송·창고·유틸리티(-3만6,000건)에서 줄었고, 정보(+2만5,000건)와 교육을 제외한 주·지방정부(+1만3,000건)에서 늘었다. 1년 전과 비교하면 비농업 전체 해고·해고처분은 32만4,000건 줄었다.\n\n그 밖의 분리는 10월 33만4,000건으로 거의 변동이 없었다.\n\n사업장 규모별\n\n10월에 종사자 1~9명 사업장은 구인·채용·분리 비율이 모두 큰 변화가 없었다. 종사자 5,000명 이상 사업장은 해고·해고처분 비율이 줄었고, 구인·채용·퇴사·총 분리 비율은 변화가 없거나 미미했다.\n\n2026년 9월 수정치\n\n9월 구인은 2,000건 늘어난 750만 건, 채용은 6만7,000건 늘어난 550만 건, 총 분리는 8만1,000건 늘어난 540만 건으로 각각 위로 수정됐다. 분리 가운데 퇴사는 6만9,000건 늘어난 340만 건, 해고·해고처분은 1만6,000건 늘어난 170만 건으로 수정됐다. (월간 수정치는 지난 발표 이후 기업·정부기관이 보낸 추가 보고와 계절조정 요인 재계산에서 나온다.)",
+   "translation": {
+    "mode": "ai",
+    "engine": "pickle-ai-translation",
+    "translated_at": "2026-12-02T23:11:26+09:00"
+   },
+   "topics": [
+    "취업시장",
+    "글로벌"
+   ],
+   "keywords": [
+    "구인",
+    "미국"
+   ],
+   "related_jobs": [
+    "직업상담사",
+    "노동시장 분석"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261202-03",
+   "issue_id": "iss-ilo-ai-skills-2026",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-02T23:11:26+09:00",
+   "run_id": "br-20261202-2311",
+   "headline": true,
+   "published_at": "2026-12-01",
+   "source": {
+    "source_name": "국제노동기구(ILO)",
+    "source_url": "https://www.ilo.org/resource/news/sharing-benefits-ai-requires-integrated-skills-policies-and-social-dialogue",
+    "country": "BE",
+    "license": {
+     "name": "CC BY 4.0 (ILO Open Access 기본 라이선스)",
+     "type": "CC-BY-4.0",
+     "url": "https://www.ilo.org/rights-and-permissions",
+     "scope": "기사 본문 텍스트(사진·영상·ILO 엠블럼 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-02",
+     "evidence": "ILO 「Rights and permissions」 직접 확인(2026-12-02): 2023년 5월 3일 이후 발간된 ILO 지식생산물은 별도 표시가 없으면 CC BY 4.0으로 출처를 밝히면 복제·배포·번역이 허용된다. 같은 문서에 'ILO 웹사이트의 보도자료·프레스킷 자료는 자유롭게 재생산할 수 있고 ILO를 출처로 밝혀 달라'고 적혀 있다. 번역물 앞부분에 ILO가 검토·승인하지 않았다는 고지를 넣었다.",
+     "attribution_text": "Source: International Labour Organization, “Sharing benefits of AI requires integrated skills policies and social dialogue” (1 December 2026), CC BY 4.0. AI 한국어 번역, 내용 변경 없음. 이 번역은 ILO가 준비·검토·승인한 공식 번역이 아니다."
+    }
+   },
+   "title_original": "Sharing benefits of AI requires integrated skills policies and social dialogue",
+   "title_ko": "AI 혜택을 나누려면 기술 정책과 사회적 대화를 함께 — ILO",
+   "body_original": "Sharing benefits of AI requires integrated skills policies and social dialogue\n\nBRUSSELS (ILO News) - Artificial intelligence (AI) offers significant opportunities to boost productivity, drive innovation and strengthen European competitiveness, but ensuring that its benefits are widely shared requires coordinated skills, employment and development policies, the International Labour Organization (ILO) emphasized at a policy dialogue.\n\nSpeaking at an event on AI readiness and the Union of Skills, the Director of the ILO Office for the EU and the Benelux countries highlighted the importance of preparing workers for technological change while ensuring that AI contributes to better jobs and working conditions.\n\nAccording to ILO research, around one in four workers is employed in an occupation with some exposure to generative AI. Artificial intelligence is expected to transform tasks within jobs, automating some activities, enhancing others and creating new responsibilities.\n\nWhile AI can improve productivity, these gains do not automatically translate into higher wages, better working conditions or more jobs. The benefits also vary considerably between countries, workers, and enterprises.\n\n\"The challenge is therefore not simply how quickly AI can be adopted, but how it is introduced into workplaces, how workers are prepared and supported and how the resulting benefits are shared,\" said Carlien van Empel, Director of the ILO Brussels Office.\n\nRicher economies and larger firms have adopted AI more swiftly, creating a digital divide. Occupations which are mostly held by women are almost twice as much exposed to generative AI than those held by men. Ensuring that women benefit from technological change requires equal access to training, addressing barriers to participation, protecting the quality of work, and involving women in decisions about AI in the workplace. Meanwhile, young people may face challenges entering professions where traditional entry-level tasks are increasingly automated.\n\nAn ILO report on lifelong learning and skills for the future highlights the growing importance for workers to combine technical and digital competencies with human skills, including critical thinking, problem-solving and communication, as well as the ability to work effectively with new technologies.\n\nHowever, access to quality training remains unequal, and skills development is most effective when connected to real employment opportunities and supported by appropriate labour market institutions.\n\nThe ILO therefore advocates an integrated approach linking skills development with employment policies, social protection and decent work. Social dialogue plays a central role in this process, bringing together governments, employers and workers to anticipate changing skills needs and shape the introduction of new technologies.\n\nThe EU's Union of Skills initiative offers an important opportunity to strengthen these connections, and the ILO reaffirmed its commitment to deepen its cooperation with European institutions and social partners to ensure that technological progress supports both competitiveness and decent work.\n\nIn concluding, the Director underlined the international dimension of AI governance. As European companies operate within global supply chains, promoting fair AI practices and decent work beyond Europe's borders is also in Europe's interest.",
+   "body_ko_ai": "[번역 고지] 이 번역은 국제노동기구(ILO)의 저작물을 AI(Pickle)가 한국어로 옮긴 것으로, ILO가 준비·검토·승인한 공식 번역이 아닙니다. ILO는 번역의 내용과 정확성에 대해 책임지지 않으며, 원문과 번역이 다를 경우 원문이 우선합니다.\n\nAI의 혜택을 나누려면 기술 정책과 사회적 대화를 함께 묶어야\n\n브뤼셀(ILO 뉴스) – 인공지능(AI)은 생산성을 높이고 혁신을 이끌며 유럽의 경쟁력을 강화할 큰 기회를 주지만, 그 혜택이 널리 공유되게 하려면 기술·고용·개발 정책을 함께 짜야 한다고 국제노동기구(ILO)가 정책 대화에서 강조했다.\n\nAI 준비도와 '기술 연합(Union of Skills)'을 주제로 열린 행사에서 ILO 유럽연합·베네룩스 사무소장은 기술 변화에 대비해 근로자를 준비시키는 일과 AI가 더 나은 일자리와 근로조건에 기여하게 하는 일이 함께 가야 한다고 밝혔다.\n\nILO 연구에 따르면 근로자 4명 중 1명꼴로 생성형 AI에 어느 정도 노출된 직종에 종사한다. AI는 일자리 자체보다 직무 안의 과업을 바꾸는 쪽으로 작동해, 일부 활동은 자동화하고 다른 활동은 강화하며 새로운 책무를 만든다.\n\nAI가 생산성을 높일 수는 있지만 그 성과가 임금 인상, 더 나은 근로조건, 일자리 증가로 자동으로 이어지지는 않는다. 혜택은 국가·근로자·기업에 따라 크게 다르다.\n\nILO 브뤼셀 사무소장 카를린 판 엠펠은 \"따라서 과제는 AI를 얼마나 빨리 도입하느냐가 아니라, 일터에 어떻게 들여오고 근로자를 어떻게 준비시키고 지원하며 그 결과를 어떻게 나누느냐다\"라고 말했다.\n\n부유한 경제권과 큰 기업이 AI를 더 빠르게 도입해 디지털 격차가 생겼다. 여성이 다수인 직종은 남성이 다수인 직종보다 생성형 AI 노출이 거의 두 배 높다. 여성이 기술 변화의 혜택을 받게 하려면 훈련에 같은 수준으로 접근하게 하고, 참여를 막는 장벽을 없애고, 일의 질을 지키고, 일터의 AI 결정에 여성을 참여시켜야 한다. 한편 청년은 전통적인 초임 과업이 자동화되는 직업에 진입하기 어려워질 수 있다.\n\nILO의 평생학습·미래 기술 보고서는 근로자가 기술·디지털 역량과 함께 비판적 사고, 문제해결, 의사소통 같은 인간 역량, 그리고 새 기술을 효과적으로 다루는 능력을 겸비해야 한다고 강조한다.\n\n그러나 양질의 훈련에 대한 접근은 여전히 불평등하고, 기술개발은 실제 고용 기회와 연결되고 노동시장 제도가 뒷받침할 때 가장 효과적이다.\n\n그래서 ILO는 기술개발을 고용정책, 사회보장, 양질의 일자리와 잇는 통합적 접근을 권한다. 이 과정에서 정부·사용자·근로자를 모아 달라지는 기술 수요를 미리 읽고 새 기술의 도입 방식을 함께 설계하는 사회적 대화가 중심 역할을 한다.\n\nEU의 '기술 연합' 구상은 이 연결을 강화할 중요한 기회이며, ILO는 기술 발전이 경쟁력과 양질의 일자리를 함께 뒷받침하도록 유럽 기관·사회적 파트너와의 협력을 더 깊게 하겠다고 밝혔다.\n\n마무리에서 사무소장은 AI 거버넌스의 국제적 차원을 강조했다. 유럽 기업이 글로벌 공급망 안에서 활동하는 만큼, 유럽 밖에서도 공정한 AI 관행과 양질의 일자리를 확산하는 것이 유럽의 이익에도 맞는다는 것이다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "pickle-ai-translation",
+    "translated_at": "2026-12-02T23:11:26+09:00"
+   },
+   "topics": [
+    "AI·직무",
+    "고용·정책"
+   ],
+   "keywords": [
+    "AI 노출",
+    "훈련"
+   ],
+   "related_jobs": [
+    "직업상담사",
+    "직업훈련 교강사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
   {
    "id": "n20261201-01",
    "issue_id": "iss-oecd-ai-employment-2026",
@@ -1622,7 +1784,7 @@
   }
  ],
  "excluded": {
-  "count": 6,
+  "count": 7,
   "reasons": [
    {
     "reason": "공공누리 미부착 공공자료(고용노동부 보도자료 4건 — 청년도약 멤버십·사업체노동력조사·고용이슈 가을호·노동절 유공자) — 원문 재게시 불가, 이번 호는 카드 3장으로만 수록",
@@ -1631,6 +1793,10 @@
    {
     "reason": "공공누리 미부착·제2유형 공공자료(개인정보보호위원회 1건·국가데이터처 「2026년 10월 산업활동동향」 1건) — 원문 재게시 불가, 개인정보위 자료만 카드로 수록",
     "count": 2
+   },
+   {
+    "reason": "arXiv 비독점 라이선스 논문 1건(2612.00544 「Not Worth the Effort: Generative AI and Effort Opacity in Collaborative Work」) — CC BY가 아니라 원문 재게시·AI 번역 불가, 이번 호에서 제외",
+    "count": 1
    }
   ]
  },
