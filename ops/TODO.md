@@ -11,6 +11,13 @@
 
 ## 1. 태화님 지시사항 (앞으로의 기준)
 
+- **2026-12-02 Open API 정기 갱신 구조 개선 — 부분 성공 커밋·매니페스트 층돌 자동 해소 (누가: 피클)** — 12-01 실장애 2건: ① 금융위 2종 429(일일 한도)로 수집 단계 exit 1 → **나머지 10개 소스(국세청 7,452·OpenDART 9,232·법제처 7)의 커밋까지 취소**(run 46500840593 attempt 1·3) ② 일일·월간이 같은 `data/openapi/MANIFEST.json`을 각자 다시 만들어 `git pull --rebase` 층돌 → 푸시 거절(attempt 2).
+  - [x] **① 부분 성공 허용** — `run_sources()`: 일부 소스가 실패해도 통과한 소스는 그대로 저장·커밋. 종료코드는 전부 정상 0 · 일부 실패 0(경고 주석 `::warning::` · 요약 표 `한도 초과`/`실패` · 커밋 본문 `실패 소스: …`) · 한 소스도 못 받았을 때만 1. 예전 동작이 필요한 시험용으로 `--strict`. 요약에 「다시 받기: `--only <그 소스>`」 줄을 남긴다.
+  - [x] **② 매니페스트 층돌 자동 해소** — 매니페스트를 디스크 자료에서 **전수 재계산**(`manifest_document()`; 주기별 항목 보존·사라진 파일 줄 유지). 커밋·푸시를 스크립트가 맡고(`commit_data()`, 기본값 = Actions에서만 · `--no-commit`으로 끔) 층돌 시 `data/openapi/` 자료는 **우리 수집본**, `MANIFEST.json`은 **지금 자료로 재생성** → `git rebase --continue` → 푸시 3회. data/openapi 밖 층돌은 손대지 않고 되돌린다. 커밋 전에 `validate_repo.py --only json,license,js`를 스크립트가 직접 돌려 검사보다 푸시가 앞서지 않게 유지(워크플로 커밋 단계는 그대로 두어도 「변경 없음」으로 지나가는 안전망).
+  - [x] **③ 429 일일 한도는 재시도하지 않는다** — `LIMITED_NUMBER_OF_SERVICE_REQUESTS`/`returnReasonCode 22`를 `QuotaExceeded`로 갈라 그 소스만 접고 나머지를 받는다(12-01에는 재시도 3회가 한도를 더 태웠다). 초당 제한(429)은 예전처럼 재시도.
+  - [x] **시험** — `ops/tests/test_openapi_sync.py` **16건**(부분 성공 종료코드 5 · 한도 분류 2 · 매니페스트 보존/재생성 4 · 임시 원격 저장소로 실제 층돌을 만들어 해소·푸시·sha256 대조 3 · data 밖 층돌 보호 1 · 푸시 대상 브랜치 1). `--only json`에 자동 포함(CI 155건 실패 0·오류 0).
+  - [x] **PR #667** → CI 초록(static-checks 39초 · smoke-tests 10분17초 · Cloudflare Pages) → 스쿼시 머지 **`e3d18dfc`** → 원격 브랜치 `fix/openapi-partial-commit-manifest-merge-1202` 삭제.
+  - [ ] **태화님 손 (워크플로 3파일)** — GitHub App에 `workflows` 권한이 없어 `.github/workflows/openapi-{daily,weekly,monthly}.yml`은 저장소 화면에서 바꿔야 한다. 파일마다 **두 줄**: ① 동시성 그룹 `group: openapi-data-${{ github.ref_name }}`(세 워크플로가 한 줄로 서서 돈다) ② 월간 크론 `'30 22 28-31 * *'`(04:00 → 07:30 KST, 일일 06:00 KST가 끝난 뒤). 최종본 YAML 3개·바뀐 줄 diff·붙여 넣는 절차·확인법·되돌리기는 `docs/openapi-workflows/README.md`·`docs/openapi-workflows/2026-12-02-구조개선.md`. **스크립트 변경만으로 두 결함은 이미 막히고**, 워크플로 변경은 시간이 겹치지 않게 하는 두 번째 그물이다.
 - **2026-12-02 [FTN-4 v19] 보강 4건·재학습 착수 (누가: 피클)** — v18 이 1문 차로 놓친 G-FTN 합격선(안내 93.8%+ · 수치 100% · 빼야 할 자료 99.4%+ · 답 모양 1.58+)을 넘기 위한 원인 4건을 고치고 v19 를 돌린다.
   - [x] **① FW-001** — `data/legal-constants.json` `ensure` 에 «최저임금 + 위반 판정 + 시급 + (9,288원·수습)» 이고 10,320원 표기가 없을 때 기준 값 줄을 붙이는 규칙 추가(고치지 않음). 시험 28문 · 지면 글 8,585문 **오탐 0** · v18 답 재채점 시 수치 **96.9 → 100%(32문)**.
   - [x] **② 빼야 할 자료 2문** — `ops/ftn/train/citation.py` 가 «답이 부른 자료»를 인용으로 확정할 때 레코드 `exclude`(없으면 theory·parsons·dacum·grad·library) 섹터는 더하지 않는다(섹터는 근거 블록의 `(화면: ./섹터/)` 로 읽음). 초안 인용은 그대로 — 더한 인용 43 → **41**, 여러 근거 인용 87 → **85**.
