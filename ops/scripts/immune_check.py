@@ -781,9 +781,43 @@ def scan_freshness(config, today):
 
 
 # ---------------------------------------------------------------- ⑤ 큐 · 리포트
+def queue_policy(config):
+    """수리 큐에 넣지 않고 「확인함 — 조치 없음」 칸에만 남길 종류. config.json queue_policy."""
+    policy = config.get("queue_policy") or {}
+    kinds = policy.get("notice_kinds") if isinstance(policy, dict) else None
+    return kinds if isinstance(kinds, dict) else {}
+
+
+def feed_age_days(path, today):
+    """자동 갱신 수집(feed) 파일이 마지막으로 갱신된 날로부터 며칠 지났는가. 못 읽으면 None."""
+    data = load_json(path)
+    stamps = []
+    if isinstance(data, dict):
+        for key in ("fetched_at", "collected_at", "updated_at", "generated_at", "as_of"):
+            stamp = parse_date(data.get(key))
+            if stamp:
+                stamps.append(stamp)
+    if not stamps:
+        full = path if os.path.isabs(path) else os.path.join(ROOT, path)
+        try:
+            stamps.append(datetime.fromtimestamp(os.path.getmtime(full), KST).date())
+        except OSError:
+            return None
+    return (today - max(stamps)).days
+
+
 def build_queue(config, urls_report, deadlines, years, freshness, today):
+    """수리 큐(queue)와 「확인함 — 조치 없음」(notices)을 가른다.
+
+    큐는 「지금 고칠 것이 있는 줄」만 담는다. 해 말 알림(year_expiring)처럼 아직 때가 아닌 것,
+    자동 갱신이 살아 있는 수집(deadline_feed)처럼 지난 줄이 섞이는 것이 정상인 것은
+    config.json queue_policy.notice_kinds 에 근거를 적어 큐에서 빼고 notices 로 보낸다.
+    """
     queue = []
+    notices = []
     moved_count = 0
+    stuck_moved = {row.get("host"): row for row in config.get("moved_stay_hosts", []) if isinstance(row, dict)}
+    feed_max_age = int((config.get("queue_policy") or {}).get("deadline_feed_max_age_days", 3))
     for row in urls_report:
         verdict = row["verdict"]
         if verdict == "dead":
@@ -811,7 +845,15 @@ def build_queue(config, urls_report, deadlines, years, freshness, today):
                 "action": "봇 차단이면 config.json allowlist_hosts 에 이유와 함께 올리고, 폐지면 주소를 바꾼다",
             })
         elif verdict == "moved":
-            moved_count += 1
+            stay = stuck_moved.get(row["host"])
+            if stay:
+                notices.append({
+                    "kind": "link_moved", "target": row["url"], "source": row["source"],
+                    "evidence": f"지금도 열리지만 최종 주소를 그대로 저장할 수 없다 — {stay.get('reason', '')}",
+                    "action": "그대로 둔다", "reason": stay.get("reason", ""),
+                })
+            else:
+                moved_count += 1
 
     # 날마다 자동 갱신되는 수집(feed)은 지난 공고가 섞여 있는 것이 정상이다 —
     # 개별 줄을 큐에 쏟으면(293건) 큐가 못 쓰게 되므로 원천마다 요약 한 줄로만 알린다.
@@ -824,11 +866,23 @@ def build_queue(config, urls_report, deadlines, years, freshness, today):
         bucket[key] += 1
     for source, feed in sorted(feed_seen.items()):
         if feed["closed"] or feed["expiring"]:
-            queue.append({
+            age = feed_age_days(source, today)
+            item = {
                 "kind": "deadline_feed", "target": source, "source": source,
                 "evidence": f"마감 {feed['closed']}건 · 7일 안 마감 {feed['expiring']}건 · 열림 {feed['open']}건",
                 "action": "자동 갱신 수집이라 개별 마감은 상태 장부(state.json)에만 적는다 — 수집이 살아 있으면 저절로 정리된다",
-            })
+            }
+            if age is not None and age > feed_max_age:
+                # 수집이 멈춘 것은 고칠 것이 있다 — 큐에 올린다
+                item["force_queue"] = True
+                item["evidence"] += f" · 수집 {age}일 멈춤(기준 {feed_max_age}일)"
+            elif age is not None:
+                item["evidence"] += f" · 수집 정상({age}일 전 갱신)"
+            else:
+                # 기준일을 읽지 못했다 — 살아 있는지 알 수 없으니 큐에 남긴다
+                item["force_queue"] = True
+                item["evidence"] += " · 수집 기준일을 읽지 못했다"
+            queue.append(item)
 
     for row in deadlines:
         if row.get("schedule") or row.get("auto_refresh"):
@@ -892,8 +946,21 @@ def build_queue(config, urls_report, deadlines, years, freshness, today):
             "action": "저장된 주소를 최종 주소로 바꿔 둘지 판단(급하지 않음)",
         })
 
+    # 해 말 알림·살아 있는 수집처럼 「지금 고칠 것이 없는 줄」은 큐에서 빼 notices 로
+    policy = queue_policy(config)
+    kept = []
+    for item in queue:
+        reason = policy.get(item["kind"])
+        if reason and not item.get("force_queue"):
+            item = {key: value for key, value in item.items() if key != "force_queue"}
+            item["reason"] = reason
+            notices.append(item)
+        else:
+            kept.append({key: value for key, value in item.items() if key != "force_queue"})
+    queue = kept
     queue.sort(key=lambda item: (PRIORITY.get(item["kind"], 9), item["kind"], item["target"]))
-    return queue
+    notices.sort(key=lambda item: (PRIORITY.get(item["kind"], 9), item["kind"], item["target"]))
+    return queue, notices
 
 
 def summarize(config, files_scanned, deadlines, years, freshness, urls_report, queue, mode):
@@ -936,8 +1003,9 @@ def summarize(config, files_scanned, deadlines, years, freshness, urls_report, q
 
 
 def build_report(config, today, mode, urls_report, deadlines, years, freshness, files_scanned, now):
-    queue = build_queue(config, urls_report, deadlines, years, freshness, today)
+    queue, notices = build_queue(config, urls_report, deadlines, years, freshness, today)
     summary = summarize(config, files_scanned, deadlines, years, freshness, urls_report, queue, mode)
+    summary["notices_total"] = len(notices)
     # 날마다 갱신되는 수집(feed)의 «열린» 항목은 리포트에 다 싣지 않는다 — 578줄 중 대부분이 열림이라
     # 매주 커밋이 무거워지고 읽을 값도 없다. 원천마다 센 수(deadline_feeds)와 마감·임박 줄만 남긴다.
     feeds = {}
@@ -960,6 +1028,7 @@ def build_report(config, today, mode, urls_report, deadlines, years, freshness, 
         "years": years,
         "freshness": freshness,
         "queue": queue,
+        "notices": notices,
     }
 
 
@@ -972,7 +1041,8 @@ def queue_markdown(report, config):
         f"> {now} · **{summary['mode']}** · 자료 {summary['files_scanned']}개 파일 · "
         f"URL {summary['urls_total']}곳(정상 {summary['urls_ok']} · 넘김 {summary['urls_moved']} · 죽음 {summary['urls_dead']} · 실패 {summary['urls_error']} · 느림 {summary['urls_timeout']} · 차단 {summary['urls_blocked']} · 봇차단(열림) {summary['urls_blocked_browser']} · TLS체인 {summary['urls_tls_chain']} · 미확인 {summary['urls_unverified']}) · "
         f"마감 {summary['deadlines_scanned']}건(열림 {summary['deadlines_open']} · 임박 {summary['deadlines_expiring']} · 마감 {summary['deadlines_closed']}) · "
-        f"기준연도 {summary['years_scanned']}곳(노후 {summary['years_stale']}) · 수리 큐 {summary['queue_items']}건",
+        f"기준연도 {summary['years_scanned']}곳(노후 {summary['years_stale']}) · 수리 큐 {summary['queue_items']}건"
+        f" · 확인함(조치 없음) {summary.get('notices_total', 0)}건",
         ">",
         "> 이 파일은 `python3 ops/scripts/immune_check.py --live --apply` 가 만든다. 손으로 고치지 말고 원천을 고친 뒤 다시 돌린다.",
         "> 「마감」 표시는 `ops/immune/state.json` 에 남는다(원본 수집 파일은 건드리지 않는다 — 매일 갱신되는 수집과 충돌하지 않게).",
@@ -996,6 +1066,18 @@ def queue_markdown(report, config):
         for item in items:
             lines.append(f"- [ ] `{item['target']}` — {item['evidence']}  ")
             lines.append(f"      출처 `{item['source']}` · {item['action']}")
+        lines.append("")
+
+    notices = report.get("notices") or []
+    if notices:
+        lines.append(f"## 확인함 — 조치 없음 (알림, {len(notices)}건)")
+        lines.append("")
+        lines.append("> 수리 큐 건수에서 뺀 줄이다 — 확인 결과 지금 고칠 것이 없거나, 아직 때가 아니거나, "
+                     "그대로 저장하면 오히려 해가 되는 곳이다. 판단 근거는 `ops/immune/config.json` 의 `queue_policy`·`moved_stay_hosts` 에 있다.")
+        lines.append("")
+        for item in notices:
+            lines.append(f"- `{item['target']}` — {item['evidence']}  ")
+            lines.append(f"      출처 `{item['source']}` · {item.get('reason') or item['action']}")
         lines.append("")
 
     blocked_allow = [row for row in report["urls"] if row["verdict"] == "blocked_allowlisted"]
@@ -1084,7 +1166,8 @@ def todo_block(report):
         f"마감 {summary['deadlines_scanned']}건(임박 {summary['deadlines_expiring']} · 마감 {summary['deadlines_closed']}) · "
         f"기준연도 {summary['years_scanned']}곳(노후 {summary['years_stale']}) · 수리 큐 {summary['queue_items']}건",
         f"- 수리 큐 **{summary['queue_items']}건** — P0 {summary['queue_p0']} · P1 {summary['queue_p1']} · "
-        f"P2 {summary['queue_p2']} · P3 {summary['queue_p3']} · P4 {summary['queue_p4']}",
+        f"P2 {summary['queue_p2']} · P3 {summary['queue_p3']} · P4 {summary['queue_p4']} · "
+        f"확인함(조치 없음) {summary.get('notices_total', 0)}건",
         "- 큐 전문 `ops/immune/queue.md` · 기계용 `ops/immune/report.json` · 판정 기준 `ops/immune/config.json`",
         TODO_END,
     ]
@@ -1166,7 +1249,7 @@ def self_test():
         {"source": "a.json", "item_id": "3", "title": "soon", "state": "expiring", "end": "2026-12-02", "days_left": 2, "closable": True, "schedule": False},
     ]
     urls = [{"url": "https://dead.example/", "host": "dead.example", "source": "x.json", "verdict": "dead", "http": 404, "final": None, "error": "HTTP 404", "ms": 10}]
-    queue = build_queue(config, urls, deadlines, [], [], today)
+    queue, notices = build_queue(config, urls, deadlines, [], [], today)
     kinds = [item["kind"] for item in queue]
     if kinds[0] != "dead_link":
         failures.append("큐: 죽은 링크가 P0 로 맨 앞에 오지 않는다 — " + ", ".join(kinds))
@@ -1174,6 +1257,22 @@ def self_test():
         failures.append("큐: 마감·임박이 들어가지 않았다 — " + ", ".join(kinds))
     if any(item["target"].endswith("#2") for item in queue):
         failures.append("큐: 시험일정 기록(기록 보존)이 수리 큐에 들어갔다")
+
+    # 정책 알림 — 해 말 알림·살아 있는 수집은 큐가 아니라 「확인함」으로 간다
+    policy_config = {**config, "queue_policy": {"notice_kinds": {"year_expiring": "해 말 알림(시험)"}}}
+    expiring_years = [{"source": "y.json", "label": "Y", "field": "year", "year": 2026, "state": "expiring", "note": ""}]
+    policy_queue, policy_notices = build_queue(policy_config, [], [], expiring_years, [], today)
+    if policy_queue:
+        failures.append("정책 알림: year_expiring 이 큐에 남았다")
+    if [item["kind"] for item in policy_notices] != ["year_expiring"] or policy_notices[0].get("reason") != "해 말 알림(시험)":
+        failures.append("정책 알림: year_expiring 이 이유와 함께 notices 로 가지 않았다")
+
+    # 수집이 살아 있는 feed 는 큐가 아니라 알림 — 멈춘 feed 만 강제로 큐에 올린다
+    feed_config = {"queue_policy": {"notice_kinds": {"deadline_feed": "자동 갱신 수집(시험)"}, "deadline_feed_max_age_days": 3}}
+    feed_rows = [{"source": "no/such/feed.json", "item_id": "1", "title": "x", "state": "closed", "end": "2026-11-01", "days_left": -29, "closable": True, "auto_refresh": True, "schedule": False}]
+    feed_queue, feed_notices = build_queue(feed_config, [], feed_rows, [], [], today)
+    if [item["kind"] for item in feed_queue] != ["deadline_feed"] or feed_notices:
+        failures.append("feed: 기준일을 읽을 수 없으면 큐에 남겨야 한다")
 
     # 리포트·큐 정합 — 요약 숫자가 실제 목록 길이와 같아야 한다
     report = build_report(config, today, "live", urls, deadlines, [], [], 3, datetime(2026, 11, 30, 7, 0, tzinfo=KST))
@@ -1196,7 +1295,7 @@ def self_test():
         for line in failures:
             print("   - " + line)
         return 2
-    print("✓ 자가 면역 자기시험 통과 — 판정 17 · 날짜 6 · 마감 4 · 큐 4")
+    print("✓ 자가 면역 자기시험 통과 — 판정 17 · 날짜 6 · 마감 4 · 큐 6")
     return 0
 
 

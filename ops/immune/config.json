@@ -1,6 +1,6 @@
 {
   "schema": "jobcounsel.immune.config.v1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "purpose": "자료실 전체의 죽은 링크·마감 경과·기준연도 노후를 주기적으로 점검하는 자가 면역 점검기의 범위와 판정 기준. 값을 바꾸면 ops/tests/test_immune.py 와 validate_repo.py --only immune 가 함께 본다.",
   "url_scan": {
     "roots": [
@@ -249,6 +249,21 @@
       "host": "www.hrdive.com",
       "reason": "HTTP 403 — 자동 요청을 걸러 내는 곳(같은 머리글에도 그때그때 403). HR Dive 기사 본문(브라우저 요청에는 200) — 죽은 링크 아님. 주소를 바꿀 곳이 없다.",
       "since": "2026-12-02"
+    },
+    {
+      "host": "www.hankyung.com",
+      "reason": "HTTP 403 — 데이터센터 IP·자동 요청 차단(정상 사이트). 2026-12-03 국내 브라우저(exit: KR)로 대문 열림(제목 한국경제) 확인 — 죽은 링크 아님. 저장 주소는 http → https 로 올렸다.",
+      "since": "2026-12-03"
+    },
+    {
+      "host": "www.jobplanet.co.kr",
+      "reason": "HTTP 403 — 데이터센터 IP·자동 요청 차단(정상 사이트). 2026-12-03 국내 브라우저(exit: KR)로 잡플래닛 대문(기업 리뷰·채용 공고) 열림 확인 — 죽은 링크 아님.",
+      "since": "2026-12-03"
+    },
+    {
+      "host": "www.liblicense.kr",
+      "reason": "응답이 8~9초로 점검기 한도(8초)를 넘어 「느림」으로 잡힌다 — 2026-12-03 국내 브라우저(exit: KR)로 한국도서관협회 사서자격증 화면(자격제도·공지) 바로 열림 확인. 죽은 링크 아님.",
+      "since": "2026-12-03"
     }
   ],
   "deadline_sources": [
@@ -429,5 +444,25 @@
   "thresholds": {
     "expiring_days": 7,
     "year_end_warn_days": 45
-  }
+  },
+  "queue_policy": {
+    "note": "수리 큐는 「지금 고칠 것이 있는 줄」만 센다. 아래 종류는 확인 결과 조치할 것이 없거나 아직 때가 아닌 알림이라 큐 건수에서 빼고 queue.md 의 「확인함 — 조치 없음」 칸에 근거와 함께 남긴다. 값을 바꾸면 ops/tests/test_immune.py 의 QueuePolicyTest 가 함께 본다.",
+    "notice_kinds": {
+      "year_expiring": "해 말 알림 — 올해 판이 아직 정상이다. 다음 해 공식 고시·공고가 나온 뒤에 바꾸고, 1월 1일이 지나면 같은 줄이 year_stale 로 큐에 오른다.",
+      "deadline_feed": "자동 갱신 수집 — 마감된 지난 공고가 섞이는 것이 정상이다. 수집이 deadline_feed_max_age_days 보다 오래 멈췄거나 기준일을 읽지 못했을 때만 큐에 오른다."
+    },
+    "deadline_feed_max_age_days": 3
+  },
+  "moved_stay_hosts": [
+    {
+      "host": "www.kaits.or.kr",
+      "reason": "넘겨 주는 최종 주소에 세션 ID(jsessionid=…)가 붙는다 — 그대로 저장하면 다음 방문이 남의 세션으로 열려 오류가 난다. 원래 주소는 지금도 열린다(2026-12-03 실측).",
+      "since": "2026-12-03"
+    },
+    {
+      "host": "www.keep.go.kr",
+      "reason": "넘겨 주는 최종 주소에 세션 ID(LICSSESSIONID=…)가 붙는다 — 저장하면 세션이 굳는다. 원래 주소는 지금도 열린다(2026-12-03 실측).",
+      "since": "2026-12-03"
+    }
+  ]
 }

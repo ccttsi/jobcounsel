@@ -165,7 +165,7 @@
      "tip": "재직 중이라면 구직등록 없이 회원가입과 훈련 검색만 먼저 해 두어도 됩니다.",
      "ask": "지금 이력서에 적힌 문장 가운데, 처음 보는 사람이 읽고 ‘이 일을 해 봤구나’ 알 수 있는 문장은 몇 개인가요?",
      "where": "고용24 누리집·앱, 가까운 고용센터",
-     "url": "https://www.work24.go.kr", "basis": "고용노동부 고용24 안내"},
+     "url": "https://www.work24.go.kr/cm/main.do", "basis": "고용노동부 고용24 안내"},
 
     {"id": "benefit", "tier": "t1", "name": "구직급여 타임라인", "kicker": "생활을 지키는 첫 환승",
      "dur": [1, 2], "diff": 1, "for": ["shift", "return", "second"], "widget": "ui",
@@ -180,7 +180,7 @@
      "tip": "이직확인서가 회사에서 처리되었는지 먼저 확인합니다. 이직 사유 코드가 실제와 다르면 고용센터에 바로잡아 달라고 요청할 수 있습니다.",
      "ask": "이직한 날과 고용보험 가입기간을 정확히 알고 계신가요? 수급기간 12개월이 언제 끝나는지 함께 달력에 표시해 볼까요?",
      "where": "고용24 온라인 신청 → 거주지 관할 고용센터, 고객상담센터 1350",
-     "url": "https://www.work24.go.kr", "basis": "고용보험법 제40조·제45조·제50조, 고용노동부 2026년 구직급여 상한액 조정 안내"},
+     "url": "https://www.work24.go.kr/cm/main.do", "basis": "고용보험법 제40조·제45조·제50조, 고용노동부 2026년 구직급여 상한액 조정 안내"},
 
     {"id": "early", "tier": "t1", "name": "조기재취업수당", "kicker": "절반 지점에서 내리면 덤이 있는 역",
      "dur": [0, 1], "diff": 1, "for": ["shift", "return", "second"],
@@ -194,7 +194,7 @@
      "tip": "입사 후 1년이 되는 달을 달력에 미리 표시해 두면 청구 시기를 놓치지 않습니다.",
      "ask": "입사 제안이 왔을 때, 지금 남은 날수가 소정급여일수의 절반을 넘는지 계산해 보셨나요?",
      "where": "고용24 또는 관할 고용센터",
-     "url": "https://www.work24.go.kr", "basis": "고용보험법 제64조, 같은 법 시행령 제84조"},
+     "url": "https://www.work24.go.kr/cm/main.do", "basis": "고용보험법 제64조, 같은 법 시행령 제84조"},
 
     {"id": "outplace", "tier": "t1", "name": "기업 재취업지원서비스", "kicker": "회사가 태워 주는 환승 셔틀",
      "dur": [1, 4], "diff": 1, "for": ["shift", "second"], "age": ["40s", "50p"],
@@ -221,7 +221,7 @@
      "tip": "첫 상담에는 경력기술서 초안을 들고 가면 상담 시간이 훨씬 구체적으로 쓰입니다.",
      "ask": "앞으로 몇 년을 더 일하고 싶으신가요? 그 기간에 맞는 일의 형태(전일·시간제·프로젝트)는 무엇일까요?",
      "where": "지역 중장년내일센터 (고용24에서 센터 찾기)",
-     "url": "https://www.work24.go.kr", "basis": "고용노동부 중장년내일센터 서비스 안내"},
+     "url": "https://www.work24.go.kr/cm/main.do", "basis": "고용노동부 중장년내일센터 서비스 안내"},
 
     {"id": "saeil", "tier": "t1", "name": "여성새로일하기센터(새일센터)", "kicker": "다시 출발하는 사람을 위한 환승센터",
      "dur": [1, 4], "diff": 1, "for": ["return", "first", "shift"],
@@ -234,7 +234,7 @@
      "tip": "과정을 고를 때 이름보다 ‘수료생이 실제로 어디에 취업했는지’를 먼저 물어봅니다.",
      "ask": "쉬기 전에 하던 일 가운데 다시 하고 싶은 부분과 다시는 하고 싶지 않은 부분은 각각 무엇인가요?",
      "where": "새일센터 대표번호 1544-1199, 지역 새일센터",
-     "url": "https://saeil.mogef.go.kr", "basis": "여성가족부·고용노동부 새일센터 안내(2026)"},
+     "url": "https://saeil.mogef.go.kr/hom/HOM_Main.do", "basis": "여성가족부·고용노동부 새일센터 안내(2026)"},
 
     {"id": "youth", "tier": "t1", "name": "대학일자리플러스센터·청년센터", "kicker": "첫차 승강장",
      "dur": [1, 4], "diff": 1, "for": ["first"], "age": ["u30", "30s"],
@@ -247,7 +247,7 @@
      "tip": "모교가 아니어도 지역 청년을 받는 센터가 많습니다. 집에서 가까운 대학 센터에 문의해 봅니다.",
      "ask": "해 본 일 가운데 시간이 빨리 갔던 일은 무엇이었나요? 그 일의 어떤 부분이 좋았나요?",
      "where": "지역 대학 대학일자리플러스센터, 지자체 청년센터",
-     "url": "https://www.youthcenter.go.kr", "basis": "고용노동부·온통청년 안내"},
+     "url": "https://www.youthcenter.go.kr/", "basis": "고용노동부·온통청년 안내"},
 
     {"id": "psytest", "tier": "t1", "name": "직업심리검사와 진로상담", "kicker": "노선도를 펴기 전 나침반",
      "dur": [0, 2], "diff": 1, "for": ["first", "return", "shift", "second"],
@@ -286,7 +286,7 @@
      "tip": "과정 상세 화면의 ‘취업률·수료율·만족도’와 훈련기관 평가 등급을 함께 비교합니다.",
      "ask": "이 과정을 마친 뒤 지원할 공고를 지금 세 개 찾을 수 있나요?",
      "where": "고용24 → 국민내일배움카드 신청·훈련과정 검색",
-     "url": "https://www.work24.go.kr", "basis": "국민내일배움카드 운영규정(2026 개정) 및 고용24 안내"},
+     "url": "https://www.work24.go.kr/cm/main.do", "basis": "국민내일배움카드 운영규정(2026 개정) 및 고용24 안내"},
 
     {"id": "kdt", "tier": "t2", "name": "K-디지털 트레이닝(KDT)·기초역량훈련", "kicker": "디지털 급행",
      "dur": [8, 26], "diff": 2, "for": ["first", "return", "shift", "second"],
@@ -300,7 +300,7 @@
      "tip": "수료 프로젝트가 포트폴리오가 되므로, 과정 설명에서 ‘기업 연계 프로젝트’ 유무를 확인합니다.",
      "ask": "하루 여섯 시간 이상, 몇 달 동안 이어지는 수업을 지금 생활에서 감당할 수 있나요?",
      "where": "고용24 → K-디지털 트레이닝",
-     "url": "https://www.work24.go.kr", "basis": "고용노동부 2026 국민내일배움카드 운영규정 개정 안내"},
+     "url": "https://www.work24.go.kr/cm/main.do", "basis": "고용노동부 2026 국민내일배움카드 운영규정 개정 안내"},
 
     {"id": "intern", "tier": "t2", "name": "미래내일 일경험", "kicker": "첫 경력 한 칸을 채우는 역",
      "dur": [4, 12], "diff": 2, "for": ["first"], "age": ["u30", "30s"],
@@ -314,7 +314,7 @@
      "tip": "같은 해에 여러 번 참여할 수 있는 경우가 있으니, 짧은 과정으로 직무를 먼저 맛보는 방법도 있습니다.",
      "ask": "일경험에서 확인하고 싶은 것은 ‘이 직무가 맞는지’인가요, ‘이 업계가 맞는지’인가요?",
      "where": "고용24 청년 일경험, 운영기관(대학·상공회의소·협회 등) 공고",
-     "url": "https://www.work24.go.kr", "basis": "고용노동부 2026 청년 일경험 민관협의회 보도자료"},
+     "url": "https://www.work24.go.kr/cm/main.do", "basis": "고용노동부 2026 청년 일경험 민관협의회 보도자료"},
 
     {"id": "saeilintern", "tier": "t2", "name": "새일여성인턴", "kicker": "감각을 되찾는 완행 구간",
      "dur": [8, 13], "diff": 2, "for": ["return"],
@@ -327,7 +327,7 @@
      "tip": "시간선택제·단축 근무가 가능한 기업인지 인턴 연결 전에 상담사에게 미리 말해 둡니다.",
      "ask": "다시 일을 시작할 때 가장 걱정되는 장면은 무엇인가요? 그 장면을 연습해 볼 수 있는 자리는 어디일까요?",
      "where": "지역 새일센터",
-     "url": "https://saeil.mogef.go.kr", "basis": "서울시·여성가족부 새일여성인턴제 안내(2026)"},
+     "url": "https://saeil.mogef.go.kr/hom/HOM_Main.do", "basis": "서울시·여성가족부 새일여성인턴제 안내(2026)"},
 
     {"id": "midcareer", "tier": "t2", "name": "중장년 경력지원제", "kicker": "자격을 경력으로 바꾸는 역",
      "dur": [4, 13], "diff": 2, "for": ["shift", "second", "return"], "age": ["50p"],
@@ -340,7 +340,7 @@
      "tip": "일경험 기관이 실제로 채용할 계획이 있는지, 끝난 뒤 경력증명서를 발급해 주는지 확인합니다.",
      "ask": "새로 딴 자격으로 일하려면 어떤 경력 한 줄이 가장 필요할까요?",
      "where": "고용24, 중장년내일센터",
-     "url": "https://www.work24.go.kr", "basis": "고용노동부 2026 중장년 고용지원 사업 안내"},
+     "url": "https://www.work24.go.kr/cm/main.do", "basis": "고용노동부 2026 중장년 고용지원 사업 안내"},
 
     {"id": "shortcert", "tier": "t2", "name": "단기 자격 정류장", "kicker": "1~3개월 안에 닿는 자격",
      "dur": [4, 13], "diff": 2, "for": ["first", "return", "shift", "second"],
@@ -367,7 +367,7 @@
      "tip": "브리지 일을 하면서도 ③종착역 직무 공고를 계속 저장해, 6개월 뒤 다음 환승을 준비합니다.",
      "ask": "이 일이 끝났을 때 이력서에 어떤 한 줄이 남기를 바라나요?",
      "where": "고용24 채용정보, 나라일터·잡알리오(공공), 지역 일자리센터",
-     "url": "https://www.work24.go.kr", "basis": "상담 실무 원칙"},
+     "url": "https://www.work24.go.kr/cm/main.do", "basis": "상담 실무 원칙"},
 
     {"id": "polytech", "tier": "t2", "name": "한국폴리텍대학 직업교육과정", "kicker": "기술 노선 직통",
      "dur": [13, 52], "diff": 2, "for": ["first", "return", "shift", "second"],
@@ -381,7 +381,7 @@
      "tip": "캠퍼스마다 학과와 모집 시기가 다르니, 집에서 다닐 수 있는 캠퍼스의 모집 요강부터 봅니다.",
      "ask": "몸을 쓰는 기술 일을 오래 해도 괜찮을지, 현장 견학으로 먼저 확인해 볼까요?",
      "where": "한국폴리텍대학 누리집, 캠퍼스 입학 상담",
-     "url": "https://www.kopo.ac.kr", "basis": "고용노동부 보도자료(2026.11.2) 폴리텍 직업교육과정 교육생 모집"},
+     "url": "https://www.kopo.ac.kr/intro.do", "basis": "고용노동부 보도자료(2026.11.2) 폴리텍 직업교육과정 교육생 모집"},
 
     {"id": "engineer", "tier": "t3", "name": "기사·산업기사 국가기술자격", "kicker": "전문 노선 종착 직전",
      "dur": [26, 78], "diff": 3, "for": ["shift", "second", "first"],
@@ -433,7 +433,7 @@
      "tip": "학위 과정에 들어가기 전, 그 학위로 지원할 공고를 최소 다섯 개 찾아 저장해 둡니다.",
      "ask": "이 학위가 없어서 지원조차 못 하는 공고가 실제로 몇 개나 있나요?",
      "where": "국가평생교육진흥원 학점은행제, 각 원격대학",
-     "url": "https://www.cb.or.kr", "basis": "국가평생교육진흥원 학점은행제 안내"},
+     "url": "https://www.cb.or.kr/", "basis": "국가평생교육진흥원 학점은행제 안내"},
 
     {"id": "startup", "tier": "t3", "name": "1인 창업·프리랜서 검증", "kicker": "내가 만드는 새 노선",
      "dur": [26, 78], "diff": 3, "for": ["second", "shift"],
@@ -446,7 +446,7 @@
      "tip": "구직급여를 받는 중에 사업을 시작하면 신고 의무가 있습니다. 반드시 고용센터와 먼저 상의합니다.",
      "ask": "지금 돈을 받고 해 줄 수 있는 일을 한 문장으로 말하면 무엇인가요? 그 일을 누가 사나요?",
      "where": "K-Startup(창업진흥원), 소상공인시장진흥공단, 지역 창업지원센터",
-     "url": "https://www.k-startup.go.kr", "basis": "창업진흥원 2026 창업지원사업 통합공고"}
+     "url": "https://www.k-startup.go.kr/", "basis": "창업진흥원 2026 창업지원사업 통합공고"}
   ],
 
   "dests": [
@@ -471,13 +471,13 @@
   ],
 
   "sources": [
-    {"name": "고용노동부 고용24", "url": "https://www.work24.go.kr"},
+    {"name": "고용노동부 고용24", "url": "https://www.work24.go.kr/cm/main.do"},
     {"name": "고용노동부 재취업지원서비스 사업주 매뉴얼", "url": "https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20240300367"},
     {"name": "고용노동부 보도자료: 폴리텍 직업교육과정 교육생 모집(2026.11.2)", "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20178"},
     {"name": "정책브리핑: 고령자고용법 시행령 개정안 국무회의 의결(2026.11.3)", "url": "https://m.korea.kr/multi/visualNewsView.do?newsId=148975088"},
-    {"name": "여성새로일하기센터", "url": "https://saeil.mogef.go.kr"},
-    {"name": "한국폴리텍대학", "url": "https://www.kopo.ac.kr"},
+    {"name": "여성새로일하기센터", "url": "https://saeil.mogef.go.kr/hom/HOM_Main.do"},
+    {"name": "한국폴리텍대학", "url": "https://www.kopo.ac.kr/intro.do"},
     {"name": "Q-Net 한국산업인력공단", "url": "https://www.q-net.or.kr"},
-    {"name": "K-Startup 창업진흥원", "url": "https://www.k-startup.go.kr"}
+    {"name": "K-Startup 창업진흥원", "url": "https://www.k-startup.go.kr/"}
   ]
 }
