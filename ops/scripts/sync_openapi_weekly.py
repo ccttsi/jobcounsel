@@ -19,10 +19,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sync_openapi_common import (  # noqa: E402
     SOURCES,
     as_list,
+    GitError,
+    commit_data,
+    commit_requested,
     ensure_ok,
     get_json,
+    kst_now,
+    last_run,
     load_key,
     make_parser,
+    notice,
     run_sources,
     selected,
     update_manifest,
@@ -31,6 +37,8 @@ from sync_openapi_common import (  # noqa: E402
 )
 
 KEY = None
+DRY_RUN = False
+LIMIT = 0
 NCS_LCLAS = [f"{n:02d}" for n in range(1, 25)]
 
 
@@ -79,9 +87,19 @@ def main() -> int:
     args = parser.parse_args()
     KEY, LIMIT, DRY_RUN = load_key("DATA_GO_KR_API_KEY", "data_go_kr_key"), args.limit, args.dry_run
     keys = selected(args.only, "weekly")
-    code = run_sources(keys, {"ncs_training": ncs_training}, "Open API 주간 동기화 (월 05:00 KST)", args.summary_file)
+    code = run_sources(keys, {"ncs_training": ncs_training}, "Open API 주간 동기화 (월 05:00 KST)", args.summary_file, strict=args.strict)
     validate_outputs((KEY,))
     update_manifest()
+    if commit_requested(args):
+        try:
+            commit_data(
+                f"🔄 Open API 주간 갱신 — NCS 훈련과정 {kst_now():%Y-%m-%d}",
+                failed_keys=tuple(last_run()["failed"]),
+                summary_file=args.summary_file,
+            )
+        except GitError as exc:
+            notice("error", "Open API 커밋·푸시 실패", str(exc))
+            return 2
     return code
 
 

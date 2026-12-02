@@ -1,13 +1,20 @@
-# Open API 월간 동기화 (매월 1일 04:00 KST)
+# Open API 월간 동기화 (매월 1일 07:30 KST)
 #   OpenDART 공시·기업정보 / 금융위 기업기본·재무 / Q-net 합격률·통계 / 법제처 법령 / 국세청 사업자 상태
-#   크론은 28~31일 19:00 UTC(= 다음 날 04:00 KST)에 깨어나고, 가드가 **KST 날짜가 1일일 때만** 본 작업을 돌린다.
-#   '0 19 1 * *'로 두면 2일 04:00 KST가 되어 하루 늦으므로 이렇게 잡았다.
+#   크론은 28~31일 22:30 UTC(= 다음 날 07:30 KST)에 깨어나고, 가드가 **KST 날짜가 1일일 때만** 본 작업을 돌린다.
+#   '30 22 1 * *'로 두면 2일 07:30 KST가 되어 하루 늦으므로 이렇게 잡았다.
+#   시간을 04:00 → 07:30 KST로 미룬 까닭(2026-12-02): 일일(06:00 KST)이 끝나기 전에 월간이 시작해
+#   수집 1~3시간 동안 같은 매니페스트를 함께 쓰다가 `git pull --rebase` 층돌로 푸시가 거절됐다(12-01 attempt 2).
 #   수동: Actions → openapi-monthly → Run workflow
+#   수집·매니페스트·커밋은 `ops/scripts/sync_openapi_{tier}.py` 가 맡는다 — 바뀐 자료가 있으면 스크립트가
+#   먼저 커밋·푸시하고(매니페스트 층돌은 스스로 다시 만들어 푼다), 아래 «바뀐 자료 커밋» 단계는
+#   "변경 없음"으로 조용히 지나간다. 스크립트가 커밋하지 못한 경우의 안전망으로 남겨 둔다.
+#   동시성 그룹을 세 워크플로가 함께 쓴다(`openapi-data-…`) — 긴 월간 수집이 끝난 뒤에 일일이 시작해
+#   같은 `data/openapi/MANIFEST.json` 을 동시에 다시 만드는 일 자체를 줄인다(2026-12-02).
 name: openapi-monthly
 
 on:
   schedule:
-    - cron: '0 19 28-31 * *'   # 19:00 UTC = 다음 날 04:00 KST
+    - cron: '30 22 28-31 * *'   # 22:30 UTC = 다음 날 07:30 KST
   workflow_dispatch:
     inputs:
       dry_run:
@@ -23,7 +30,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: openapi-monthly-${{ github.ref_name }}
+  group: openapi-data-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -63,6 +70,7 @@ jobs:
         env:
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
           OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
+          CAREERNET_API_KEY: ${{ secrets.CAREERNET_API_KEY }}
           DRY_RUN: ${{ inputs.dry_run }}
           ONLY: ${{ inputs.only }}
         run: |

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""매월 1일 04:00 KST — 기업·자격·법령 대량 동기화
+"""매월 1일 07:30 KST — 기업·자격·법령 대량 동기화
 
   python3 ops/scripts/sync_openapi_monthly.py [--dry-run] [--only fsc_corp_basic] [--limit 30]
 
@@ -36,10 +36,14 @@ from sync_openapi_common import (  # noqa: E402
     as_list,
     body_items,
     careernet_all,
+    GitError,
+    commit_data,
+    commit_requested,
     companies,
     ensure_ok,
     get_json,
     kst_now,
+    last_run,
     load_key,
     make_parser,
     month_window,
@@ -543,9 +547,19 @@ def main() -> int:
         "careernet_majors": careernet_majors,
         "careernet_high_majors": careernet_high_majors,
     }
-    code = run_sources(keys, funcs, "Open API 월간 동기화 (1일 04:00 KST)", args.summary_file)
+    code = run_sources(keys, funcs, "Open API 월간 동기화 (1일 07:30 KST)", args.summary_file, strict=args.strict)
     validate_outputs((DATA_KEY, DART_KEY, CAREERNET_KEY))
     update_manifest()
+    if commit_requested(args):
+        try:
+            commit_data(
+                f"🔄 Open API 월간 갱신 — 기업·자격·법령 {kst_now():%Y-%m-%d}",
+                failed_keys=tuple(last_run()["failed"]),
+                summary_file=args.summary_file,
+            )
+        except GitError as exc:
+            notice("error", "Open API 커밋·푸시 실패", str(exc))
+            return 2
     return code
 
 

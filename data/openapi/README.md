@@ -10,7 +10,7 @@
 |---|---|---|
 | 매일 06:00 KST | 알리오 공공기관 채용정보(`15125273`) · 국가자격 시험일정(`15074408`) | `alio/recruitment.json` · `qnet/exam-schedule.json` |
 | 매주 월 05:00 KST | NCS 훈련과정 정보(`15086447`) | `ncs/training-courses.json` |
-| 매월 1일 04:00 KST | OpenDART 공시·기업 고유번호 · 금융위 기업기본(`15043184`)·재무(`15043459`) · Q-net 합격률(`15089380`)·통계(`15025329`) · 법제처 법령(`15000115`) · 국세청 사업자 상태(`15081808`) · **커리어넷 직업사전·직업분류·학과(대학·고교)** | `dart/*.json` · `fsc/*.json` · `qnet/pass-rate.json` · `qnet/stats.json` · `law/revisions.json` · `nts/status.json` · `careernet/*.json` |
+| 매월 1일 07:30 KST | OpenDART 공시·기업 고유번호 · 금융위 기업기본(`15043184`)·재무(`15043459`) · Q-net 합격률(`15089380`)·통계(`15025329`) · 법제처 법령(`15000115`) · 국세청 사업자 상태(`15081808`) · **커리어넷 직업사전·직업분류·학과(대학·고교)** | `dart/*.json` · `fsc/*.json` · `qnet/pass-rate.json` · `qnet/stats.json` · `law/revisions.json` · `nts/status.json` · `careernet/*.json` |
 
 워크플로: `.github/workflows/openapi-daily.yml` · `openapi-weekly.yml` · `openapi-monthly.yml`
 (셋 다 `workflow_dispatch`가 있어 Actions 화면에서 바로 수동 실행할 수 있다). 저장소에 아직 이 세 파일이 없으면 `docs/openapi-workflows/`에 같은 내용이 있으니 그 경로로 옮겨 두면 된다.
@@ -54,6 +54,10 @@
 ```
 
 `MANIFEST.json`은 산출물별 건수·크기·sha256·마지막 갱신 시각을 모은 색인이다.
+주기별 파일을 **전수 재계산**해 만든다 — 월간 동기화가 다시 만들어도 일일·주간 항목이 사라지지 않는다.
+일일·주간·월간이 같은 파일을 함께 쓰다가 `git pull --rebase`가 층돌하면, 커밋하는 스크립트가
+`data/openapi/` 자료는 우리 수집본을 남기고 이 매니페스트만 지금 자료로 다시 만들어 리베이스를 잇는다
+(2026-12-01 attempt 2 층돌 — `docs/openapi-workflows/2026-12-02-구조개선.md`).
 
 ## 직접 돌려 보기
 
@@ -72,6 +76,12 @@ gh workflow run openapi-daily.yml -R ccttsi/jobcounsel
 - `--dry-run`은 호출·파싱만 하고 파일을 쓰지 않는다.
 - `--only`로 소스 하나만, `--limit`으로 시험용 일부만 받을 수 있다.
 - 값이 하나도 안 바뀌면 파일을 다시 쓰지 않는다(커밋이 생기지 않는다).
+- 커밋·푸시는 기본값이 «GitHub Actions에서만»이다(`--commit`/`--no-commit`으로 정한다). 로컬에서 하려면 `--commit`.
+- **한 소스가 실패해도 나머지는 그대로 커밋된다**(2026-12-02). 종료코드는 «한 소스도 못 받았을 때»만 1이고,
+  일부 실패는 Step Summary 표(`한도 초과`·`실패`)와 경고 주석, 커밋 본문(`실패 소스: …`)에 남는다.
+  실패한 소스만 다시 받으려면 `--only <그 소스>`로 한 번 더 돌린다.
+- 429 `LIMITED_NUMBER_OF_SERVICE_REQUESTS`(일일 한도)는 **재시도하지 않는다** — 그 소스를 접고 나머지를 받는다.
+  한도는 00:00 KST에 다시 차므로 그 뒤에 `--only`로 그 소스만 받는다.
 - 저장 전 검증만 따로: `python3 ops/scripts/collect_gate.py data/openapi/law/revisions.json --kind openapi`.
 
 ## 처음 연결할 때

@@ -29,6 +29,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -262,6 +263,37 @@ class SourceError(RuntimeError):
     """그 밖의 호출·파싱 실패."""
 
 
+class QuotaExceeded(SourceError):
+    """일일 호출 한도 초과(429 LIMITED_NUMBER_OF_SERVICE_REQUESTS).
+
+    초당 제한과 달리 **재시도로 풀리지 않는다**(한도는 00:00 KST에 다시 찬다). 다시 부르면
+    남은 한도와 실행 시간만 축내므로, 이 오류를 만나면 그 소스는 곧바로 접고 나머지 소스를
+    받아 커밋한다(2026-12-01 금융위 429 사고 — 재시도 3회가 다른 소스의 커밋까지 막았다).
+    """
+
+
+def quota_exhausted(body: bytes) -> bool:
+    """429 본문이 «일일 한도»인가. 초당 제한(잠깐 쉬면 풀림)과 가른다."""
+    text = body.decode("utf-8", errors="replace")
+    return (
+        "LIMITED_NUMBER_OF_SERVICE_REQUESTS" in text
+        or "일일 서비스 요청한도" in text
+        or ("returnReasonCode" in text and '"22"' in text)
+    )
+
+
+def notice(level: str, title: str, message: str) -> None:
+    """GitHub Actions 주석(::warning/::error) 또는 사람이 읽는 한 줄.
+
+    요약 표(Step Summary)는 실행이 끝나야 보이지만, 주석은 실행 중 화면과 PR 검사 목록에
+    바로 뜬다 — 부분 성공을 «초록»으로 넘기면서도 눈에 띄게 남기려고 함께 쓴다.
+    """
+    line = " ".join(str(message).split())
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        print(f"::{level} title={title}::{line}")
+    else:
+        print(f"[{level}] {title}: {line}")
+
 # ------------------------------------------------------------------ 기본 도우미
 def kst_now() -> datetime:
     return datetime.now(KST).replace(microsecond=0)
@@ -317,6 +349,9 @@ def request_raw(
             body = exc.read()[:500]
             if exc.code in (401, 403):
                 raise AuthPending(f"HTTP {exc.code}: {body[:200]!r}") from exc
+            if exc.code == 429 and quota_exhausted(body):
+                # 일일 한도 — 재시도하지 않는다(불러도 같은 답이고, 남은 시간만 버린다).
+                raise QuotaExceeded(f"HTTP 429 일일 한도 초과: {body[:200]!r}") from exc
             if exc.code in (429, 500, 502, 503, 504) and attempt < retries:
                 last = exc
                 time.sleep(1.5 * (attempt + 1))
@@ -603,62 +638,308 @@ def validate_outputs(secret_values: tuple[str, ...] = ()) -> None:
     print("산출물 검사 통과 — JSON·count·수집 게이트(라이선스·시행일·출처)·인증키 노출 없음")
 
 
-def update_manifest(tiers: list[str] | None = None) -> bool:
-    """data/openapi 아래 산출물을 훑어 MANIFEST.json을 다시 만든다(사람이 읽는 색인)."""
+MANIFEST_REL = "data/openapi/MANIFEST.json"
+MANIFEST_PATH = DATA_DIR / "MANIFEST.json"
+
+
+def _manifest_row(key: str, meta: dict) -> dict | None:
+    """한 소스의 매니페스트 줄 — 파일이 없으면 None."""
+    path = DATA_DIR / meta["path"]
+    if not path.exists():
+        return None
+    raw = path.read_bytes()
+    try:
+        doc = json.loads(raw.decode("utf-8"))
+        count, fetched_at = doc.get("count"), doc.get("fetched_at")
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        count, fetched_at = None, None
+    return {
+        "key": key,
+        "name": meta["name"],
+        "service_id": meta["service_id"],
+        "tier": meta["tier"],
+        "path": f"data/openapi/{meta['path']}",
+        "count": count,
+        "fetched_at": fetched_at,
+        "bytes": len(raw),
+        "sha256": hashlib.sha256(raw).hexdigest(),
+        "license": meta["license"],
+        "official_url": meta["official_url"],
+    }
+
+
+def manifest_document(tiers: list[str] | None = None, *, preserve_missing: bool = True) -> dict:
+    """`data/openapi/` 아래 산출물을 훑어 매니페스트를 **통째로 다시 만든다**.
+
+    주기별(daily·weekly·monthly) 파일을 한꺼번에 보므로, 월간 동기화가 다시 만들어도
+    일일·주간 항목이 사라지지 않는다(「기존 daily 영역 보존」은 이 «전수 재계산»이 보장한다).
+    디스크에 사라진 파일은 **이전 매니페스트의 줄을 그대로 둔다**(preserve_missing) — 리베이스
+    층돌을 풀어 가는 중처럼 파일이 잠시 없는 순간에 그 소스의 이력이 지워지지 않게 한다.
+    """
     rows = []
     total_bytes = 0
+    seen_paths = set()
     for key, meta in SOURCES.items():
         if tiers and meta["tier"] not in tiers:
             continue
-        path = DATA_DIR / meta["path"]
-        if not path.exists():
+        row = _manifest_row(key, meta)
+        if row is None:
             continue
-        raw = path.read_bytes()
-        total_bytes += len(raw)
+        seen_paths.add(row["path"])
+        total_bytes += row["bytes"]
+        rows.append(row)
+    kept = []
+    if preserve_missing and MANIFEST_PATH.exists():
         try:
-            doc = json.loads(raw.decode("utf-8"))
-            count = doc.get("count")
-            fetched_at = doc.get("fetched_at")
-        except json.JSONDecodeError:
-            count, fetched_at = None, None
-        rows.append(
-            {
-                "key": key,
-                "name": meta["name"],
-                "service_id": meta["service_id"],
-                "tier": meta["tier"],
-                "path": f"data/openapi/{meta['path']}",
-                "count": count,
-                "fetched_at": fetched_at,
-                "bytes": len(raw),
-                "sha256": hashlib.sha256(raw).hexdigest(),
-                "license": meta["license"],
-                "official_url": meta["official_url"],
-            }
-        )
-    manifest = {
+            old = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+            kept = [r for r in old.get("sources") or [] if r.get("path") not in seen_paths]
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            kept = []  # 층돌 표시(<<<<<<<)가 남은 매니페스트는 이전 줄을 읽을 수 없다 — 버리고 새로 만든다.
+    rows.extend(sorted(kept, key=lambda r: str(r.get("path"))))
+    total_bytes += sum(int(r.get("bytes") or 0) for r in kept)
+    return {
         "schema": SCHEMA,
         "kind": "manifest",
         "generated_at": kst_now().isoformat(),
-        "tiers": {tier: sorted({r["key"] for r in rows if r["tier"] == tier}) for tier in ("daily", "weekly", "monthly")},
+        "tiers": {tier: sorted({r["key"] for r in rows if r.get("tier") == tier}) for tier in ("daily", "weekly", "monthly")},
         "total_bytes": total_bytes,
         "sources": rows,
         "note": "값은 공식 Open API 응답 그대로다. 확인되지 않은 값은 지어내지 않고 빈 문자열/null로 둔다.",
     }
-    path = DATA_DIR / "MANIFEST.json"
+
+
+def _without_time(document: dict) -> dict:
+    """바뀜없음 비교용 — 생성 시각만 다른 것을 커밋으로 만들지 않는다."""
+    fixed = dict(document)
+    fixed.pop("generated_at", None)
+    return fixed
+
+
+def update_manifest(tiers: list[str] | None = None, *, force: bool = False) -> bool:
+    """매니페스트를 다시 만들고, 바뀐 것이 있을 때만 쓴다(반환값 = 썼는지).
+
+    force=True는 파일이 있든 없든 다시 쓰는 길 — 리베이스 층돌을 풀면서
+    읽은 내용과 상관없이 «지금 디스크의 사실»로 덮어쓸 때 쓴다.
+    """
+    manifest = manifest_document(tiers)
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    if path.exists():
+    if not force and MANIFEST_PATH.exists():
         try:
-            old = json.loads(path.read_text(encoding="utf-8"))
-            old.pop("generated_at", None)
-            fresh = dict(manifest)
-            fresh.pop("generated_at", None)
-            if old == fresh:
-                return False  # 내용이 같으면 시각만 바뀌어도 쓰지 않는다(커밋 소음 방지)
-        except json.JSONDecodeError:
+            if _without_time(json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))) == _without_time(manifest):
+                return False
+        except (json.JSONDecodeError, UnicodeDecodeError):
             pass
-    path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    MANIFEST_PATH.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return True
+
+
+# ------------------------------------------------------------------ 커밋·푸시 (GitHub Actions)
+#   까닭(2026-12-02 실장애): 일일·주간·월간 세 워크플로가 같은 `data/openapi/MANIFEST.json`을
+#   각자 다시 만든다. 한쪽이 먼저 푸시하면 다른 쪽은 `git pull --rebase` 에서 **그 한 파일**로
+#   층돌하고 push 가 거절된다(12-01 attempt 2: 수집·검사까지 통과하고도 커밋이 사라졌다).
+#   매니페스트는 «디스크의 자료에서 언제든 다시 만들 수 있는 색인»이므로, 층돌이 나면 그 파일만
+#   지금 자료로 다시 만들어 리베이스를 이어 가면 맞는 결과가 나온다. «다시 만들기»를 하려면
+#   git 을 우리 손에 두어야 해서 커밋·푸시를 여기서 한다 — 워크플로의 커밋 단계는 그대로 두어도
+#   «변경 없음»으로 조용히 지나간다(GitHub App 에 workflows 권한이 없어 그 단계는 우리가 고칠 수 없다).
+
+
+class GitError(RuntimeError):
+    """커밋·리베이스·푸시 실패 — 자료는 디스크에 남아 있고 다음 실행이 다시 받는다."""
+
+
+BOT_NAME = "jobcounsel-openapi[bot]"
+BOT_EMAIL = "openapi-sync@users.noreply.github.com"
+_GIT_ENV: dict | None = None
+
+
+def _git_env() -> dict:
+    """git 명령 환경 — 편집기를 열지 않게 하고, 저장소에 신분이 없으면 봇 신분을 넣는다.
+
+    Actions 러너는 git 신분이 비어 있다. 워크플로의 «바뀐 자료 커밋» 단계가 `git config`를 하는데,
+    이제 커밋을 스크립트가 먼저 하므로 그 단계는 "변경 없음"으로 지나간다 — 신분을 여기서 챙긴다
+    (없으면 `git rebase --continue` 가 "Committer identity unknown" 으로 멈춘다).
+    """
+    global _GIT_ENV
+    if _GIT_ENV is None:
+        env = os.environ.copy()
+        env["GIT_EDITOR"] = "true"          # rebase --continue 가 편집기를 열지 않게
+        env["GIT_TERMINAL_PROMPT"] = "0"     # 비번을 물으면 멈추지 않고 실패하게
+        who = subprocess.run(
+            ["git", "config", "user.email"], cwd=str(ROOT), text=True, capture_output=True
+        ).stdout.strip()
+        if not who:
+            env.update(
+                {
+                    "GIT_AUTHOR_NAME": BOT_NAME,
+                    "GIT_AUTHOR_EMAIL": BOT_EMAIL,
+                    "GIT_COMMITTER_NAME": BOT_NAME,
+                    "GIT_COMMITTER_EMAIL": BOT_EMAIL,
+                }
+            )
+        _GIT_ENV = env
+    return dict(_GIT_ENV)
+
+
+def _git(*args: str, check: bool = True, timeout: int = 240) -> subprocess.CompletedProcess:
+    proc = subprocess.run(
+        ["git", *args], cwd=str(ROOT), text=True, capture_output=True, env=_git_env(), timeout=timeout
+    )
+    if check and proc.returncode != 0:
+        detail = (proc.stderr or proc.stdout).strip().replace("\n", " ")[:400]
+        raise GitError(f"git {' '.join(args)} 실패({proc.returncode}) — {detail}")
+    return proc
+
+
+def _git_dir() -> Path:
+    return Path(_git("rev-parse", "--absolute-git-dir").stdout.strip())
+
+
+def _rebase_in_progress() -> bool:
+    base = _git_dir()
+    return (base / "rebase-merge").exists() or (base / "rebase-apply").exists()
+
+
+def _current_ref() -> str:
+    """푸시할 브랜치 이름 — Actions 면 GITHUB_REF_NAME, 로컬이면 현재 브랜치."""
+    ref = os.environ.get("GITHUB_REF_NAME", "").strip()
+    if ref:
+        return ref
+    return _git("symbolic-ref", "--short", "HEAD", check=False).stdout.strip() or "main"
+
+
+def _conflicted_paths() -> list[str]:
+    out = _git("diff", "--name-only", "--diff-filter=U", check=False).stdout
+    return [line.strip() for line in out.splitlines() if line.strip()]
+
+
+def _take_our_version(path: str) -> None:
+    """리베이스 도중 «우리가 방금 받은 자료»는 --theirs 다(기준 --ours 는 원격 쪽)."""
+    _git("checkout", "--theirs", "--", path, check=False)
+    _git("add", "--", path, check=False)
+
+
+def repair_rebase() -> bool:
+    """data/openapi 층돌을 풀고 리베이스를 이어 간다. 풀었으면 True.
+
+    · 매니페스트가 아닌 자료 파일: **우리 수집본**을 남긴다(방금 받은 값이 더 새롭다).
+    · `MANIFEST.json`: 어느 쪽을 받아 두든 상관없이 **지금 디스크의 자료로 다시 만든다**.
+    · data/openapi 밖이 층돌했으면 우리 일이 아니므로 리베이스를 되돌리고 알린다.
+    """
+    conflicts = _conflicted_paths()
+    if not conflicts:
+        return False
+    outside = [path for path in conflicts if not path.startswith("data/openapi/")]
+    if outside:
+        _git("rebase", "--abort", check=False)
+        notice("error", "Open API 커밋 층돌", f"data/openapi 밖 파일이 층돌해 자동으로 풀지 않았다: {', '.join(outside[:5])}")
+        return False
+    for path in conflicts:
+        if path == MANIFEST_REL:
+            continue
+        _take_our_version(path)
+        print(f"  · 층돌 해소(우리 수집본) {path}")
+    _git("checkout", "--theirs", "--", MANIFEST_REL, check=False)
+    update_manifest(force=True)
+    _git("add", "--", MANIFEST_REL)
+    print(f"  · 층돌 해소(매니페스트 재생성) {MANIFEST_REL}")
+    cont = _git("rebase", "--continue", check=False)
+    if cont.returncode != 0 or _rebase_in_progress():
+        _git("rebase", "--abort", check=False)
+        detail = (cont.stderr or cont.stdout).strip().replace("\n", " ")[:300]
+        notice("error", "Open API 커밋 층돌", f"리베이스를 이어 가지 못했다: {detail}")
+        return False
+    return True
+
+
+def _pull_rebase(ref: str) -> bool:
+    """원격을 당겨 리베이스한다. 층돌하면 `repair_rebase()` 로 푼다."""
+    pull = _git("pull", "--rebase", "origin", ref, check=False)
+    if pull.returncode == 0:
+        return True
+    if _rebase_in_progress():
+        return repair_rebase()
+    detail = (pull.stderr or pull.stdout).strip().replace("\n", " ")[:300]
+    print(f"  ! pull --rebase 실패: {detail}")
+    return False
+
+
+def _append_summary(path: str, text: str) -> None:
+    if not path:
+        return
+    try:
+        with Path(path).open("a", encoding="utf-8") as fh:
+            fh.write(text.rstrip() + "\n")
+    except OSError as exc:  # 요약을 못 써도 커밋은 계속한다
+        print(f"  ! 요약 파일에 쓰지 못했다: {exc}")
+
+
+def _validate_before_commit() -> None:
+    """커밋 전에 저장소 검사를 돌린다 — 워크플로의 «저장소 검사» 단계보다 앞에 두어,
+    검사를 통과하지 못한 자료가 푸시되지 않게 한다(예전 순서를 그대로 지킨다)."""
+    script = Path(__file__).resolve().parent / "validate_repo.py"
+    if not script.exists():
+        print("  · validate_repo.py 가 없어 커밋 전 검사를 건너뛴다")
+        return
+    proc = subprocess.run(
+        [sys.executable, str(script), "--only", "json,license,js"],
+        cwd=str(ROOT), text=True, capture_output=True, timeout=900,
+    )
+    if proc.returncode != 0:
+        tail = " ".join((proc.stdout or proc.stderr or "").strip().splitlines()[-3:])[:500]
+        raise GitError(f"커밋 전 저장소 검사(json·license·js) 실패 — 커밋하지 않았다: {tail}")
+    print("  · 커밋 전 저장소 검사 통과(json·license·js)")
+
+
+def commit_data(
+    title: str,
+    *,
+    failed_keys: tuple[str, ...] = (),
+    summary_file: str = "",
+    ref: str = "",
+    attempts: int = 3,
+    validate: bool = True,
+) -> bool:
+    """`data/openapi` 바뀐 자료를 커밋하고, 층돌을 스스로 풀면서 푸시한다.
+
+    반환값 = 커밋·푸시했는지(바뀐 것이 없으면 False). 푸시까지 못 하면 GitError.
+    `attempts` 번 안에 끝나지 않으면 커밋은 로컬에 남기고 실패로 알린다 — 반쯤 올린 채로 조용히 끝나지 않는다.
+    """
+    update_manifest()  # 들어온 자료와 색인이 어긋난 채 커밋되지 않게(부르는 쪽이 이미 했어도 무방하다)
+    _git("add", "--", "data/openapi")
+    if _git("diff", "--cached", "--quiet", check=False).returncode == 0:
+        print("변경 없음 — 이번에는 새 자료가 없다.")
+        _append_summary(summary_file, "변경 없음 — 이번에는 새 자료가 없다.")
+        return False
+    stat = _git("diff", "--cached", "--stat").stdout.strip()
+    _append_summary(summary_file, "### 바뀐 파일\n```\n" + stat + "\n```")
+    if validate:
+        _validate_before_commit()
+    message = title
+    if failed_keys:
+        message += "\n\n실패 소스: " + ", ".join(failed_keys) + " — 다음 실행에서 그 소스만 다시 받는다."
+    _git(
+        "-c", f"user.name={BOT_NAME}",
+        "-c", f"user.email={BOT_EMAIL}",
+        "commit", "-m", message,
+    )
+    target = ref or _current_ref()
+    for attempt in range(1, attempts + 1):
+        if not _pull_rebase(target):
+            time.sleep(2 * attempt)
+            continue
+        push = _git("push", "origin", f"HEAD:{target}", check=False)
+        if push.returncode == 0:
+            summary_line = stat.splitlines()[-1].strip() if stat else ""
+            print(f"  ↑ 푸시 완료 — {target} ({summary_line})")
+            _append_summary(summary_file, f"커밋·푸시 완료 — `{target}`")
+            return True
+        detail = (push.stderr or push.stdout).strip().replace("\n", " ")[:300]
+        print(f"  ! push 실패({attempt}/{attempts}): {detail}")
+        time.sleep(2 * attempt)
+    raise GitError(
+        f"{attempts}번 시도에도 푸시하지 못했다 — 커밋은 로컬에 남아 있다(다음 실행이 그대로 다시 받는다). "
+        f"대상 브랜치 `{target}`."
+    )
 
 
 # ------------------------------------------------------------------ 실행 틀
@@ -672,7 +953,27 @@ def make_parser(description: str, tier: str) -> argparse.ArgumentParser:
     parser.add_argument("--dart-budget", type=int, default=2000, help="OpenDART에서 한 번에 새로 검증할 최대 기업 수(기본 2,000)")
     parser.add_argument("--summary-file", default="", help="GitHub Step Summary 경로")
     parser.add_argument("--max-age-days", type=int, default=0, help="주기 갱신 창(일)")
+    parser.add_argument(
+        "--commit",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="바뀐 자료를 커밋·푸시한다(기본: GitHub Actions에서만 켜지고, --no-commit으로 끈다)",
+    )
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="한 소스라도 실패하면 종료코드 1(예전 동작 — 커밋이 막힌다)",
+    )
     return parser
+
+
+def commit_requested(args) -> bool:
+    """커밋할 것인가 — 드라이런은 안 하고, 지정이 없으면 Actions에서만 커밋한다."""
+    if getattr(args, "dry_run", False):
+        return False
+    if getattr(args, "commit", None) is not None:
+        return bool(args.commit)
+    return os.environ.get("GITHUB_ACTIONS") == "true"
 
 
 def selected(only: str, tier: str) -> list[str]:
@@ -702,28 +1003,69 @@ def write_summary(path: str, title: str, rows: list[dict], notes: list[str]) -> 
         Path(path).write_text(text, encoding="utf-8")
 
 
-def run_sources(keys: list[str], funcs: dict, summary_title: str, summary_file: str) -> int:
-    """소스별로 실행하고, 인증 대기는 실패로 세지 않는다. 하나라도 실패하면 종료코드 1."""
+# 마지막 실행 결과(소스 키) — 커밋 본문·보고에 «어느 소스가 실패했는지»를 남기려고 둔다.
+LAST_RUN: dict = {"ok": [], "failed": [], "waiting": [], "quota": []}
+
+
+def last_run() -> dict:
+    return {key: list(value) for key, value in LAST_RUN.items()}
+
+
+def run_sources(keys: list[str], funcs: dict, summary_title: str, summary_file: str, *, strict: bool = False) -> int:
+    """소스별로 실행하고, **통과한 소스는 그대로 저장해 둔다**(저장은 각 소스 함수가 이미 마쳤다).
+
+    종료코드 — 2026-12-02 개편(부분 성공 허용)
+      0 = 전부 정상, 또는 **일부만 실패했지만 한 소스라도 받았다** (실패는 경고 주석·요약·커밋 본문에 남긴다)
+      1 = 한 소스도 받지 못했다(전부 실패) 또는 strict=True 에서 하나라도 실패
+
+    까닭: 12-01 에 금융위 2종이 429(일일 한도)로 실패하자 종료코드 1 때문에 워크플로가 멈춰
+    **나머지 10개 소스(국세청 7,452·OpenDART 9,232·법제처 7 등)의 커밋까지 사라졌다**. 한 소스의
+    실패가 그 달의 자료 전체를 잃게 해서는 안 된다 — 실패한 소스만 다음 실행에서 다시 받는다.
+    """
     rows, notes = [], []
-    failed = False
+    ok_keys, failed_keys, waiting_keys, quota_keys = [], [], [], []
+    LAST_RUN.update({"ok": ok_keys, "failed": failed_keys, "waiting": waiting_keys, "quota": quota_keys})
     for key in keys:
         meta = SOURCES[key]
         started = time.time()
         try:
             count = funcs[key]()
+            ok_keys.append(key)
             rows.append({"name": meta["name"], "service_id": meta["service_id"], "count": count, "status": "정상"})
             print(f"완료 {key}: {count:,}건 · {time.time() - started:.1f}s")
         except AuthPending as exc:
+            waiting_keys.append(key)
             rows.append({"name": meta["name"], "service_id": meta["service_id"], "status": "인증 대기"})
             notes.append(f"{key}: 인증 반영 대기 — {exc}")
             print(f"인증 대기 {key}: {exc}")
+        except QuotaExceeded as exc:
+            failed_keys.append(key)
+            quota_keys.append(key)
+            rows.append({"name": meta["name"], "service_id": meta["service_id"], "status": "한도 초과"})
+            notes.append(f"{key}: 일일 호출 한도 초과 — 00:00 KST 이후 다시 부른다 — {exc}")
+            print(f"한도 초과 {key}: {exc}")
         except (SourceError, Exception) as exc:  # noqa: BLE001 — 한 소스 실패가 나머지를 막지 않게
-            failed = True
+            failed_keys.append(key)
             rows.append({"name": meta["name"], "service_id": meta["service_id"], "status": "실패"})
             notes.append(f"{key}: {type(exc).__name__} — {exc}")
             print(f"실패 {key}: {type(exc).__name__} — {exc}")
+
+    if failed_keys:
+        tier = SOURCES[keys[0]]["tier"] if keys else ""
+        notes.append(
+            f"실패 {len(failed_keys)}/{len(keys)}개 — 통과한 {len(ok_keys)}개는 그대로 저장·커밋한다. "
+            f"다시 받기: `python3 ops/scripts/sync_openapi_{tier}.py --only {','.join(failed_keys)}` "
+            "(Actions 면 같은 워크플로를 Run workflow → only 칸에 이 목록)"
+        )
+        notice(
+            "warning",
+            "Open API 일부 소스 실패",
+            f"{', '.join(failed_keys)} — 나머지 {len(ok_keys)}개 소스는 정상 저장됐다",
+        )
     write_summary(summary_file, summary_title, rows, notes)
-    return 1 if failed else 0
+    if failed_keys and (strict or not ok_keys):
+        return 1
+    return 0
 
 
 def paginate(fetch_page, *, label: str, page_size: int = 100, max_pages: int = 1000, limit: int = 0):
@@ -780,7 +1122,11 @@ def month_window(today: date | None = None, days: int = 0) -> tuple[str, str]:
 
 
 def parallel_map(func, items, workers: int, label: str, fail_ratio: float = 0.1):
-    """동시 호출 — 실패가 fail_ratio를 넘으면 멈춘다(한도·장애를 조용히 넘기지 않게)."""
+    """동시 호출 — 실패가 fail_ratio를 넘으면 멈춘다(한도·장애를 조용히 넘기지 않게).
+
+    단 «일일 한도(QuotaExceeded)» 는 한 건이라도 만나면 곳바로 접는다 — 더 부르면 다른 소스에
+    쓸 한도와 시간을 축내기만 하고, 결국 이 소스는 이번 달 자료를 못 받는다(나머지 소스는 받아야 한다).
+    """
     results, errors = [], []
     total = len(items)
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
@@ -788,6 +1134,12 @@ def parallel_map(func, items, workers: int, label: str, fail_ratio: float = 0.1)
         for idx, future in enumerate(as_completed(futures), 1):
             try:
                 results.append(future.result())
+            except QuotaExceeded as exc:
+                for f in futures:
+                    f.cancel()
+                raise QuotaExceeded(
+                    f"{label}: 일일 한도 초과로 중단 — {label} {idx:,}/{total:,}번째에서 멈췄다 — {exc}"
+                ) from exc
             except Exception as exc:  # noqa: BLE001
                 errors.append((futures[future], exc))
                 if len(errors) > total * fail_ratio:
