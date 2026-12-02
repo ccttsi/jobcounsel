@@ -347,7 +347,7 @@ window.JC_FS_SKIP = ((window.JC_FS_SKIP ? window.JC_FS_SKIP + ',' : '') + '.bran
          조용히 받아 둔다. 데이터 절약 모드·2g에서는 스스로 쉰다. 화면에 보이는 것은 없다. */
       load(BASE + 'assets/linkload.js');
     }
-    /* 카드덱 단추는 대문에도 있다 — 자료 목록(01~41)에서 빠진 상담 플로우로 가는 유일한 상시 동선이다. */
+    /* 카드덱 단추는 대문에도 있다 — 자료 목록(01~42)에서 빠진 상담 플로우로 가는 유일한 상시 동선이다. */
     load(BASE + 'assets/deckfab.js');
   });
 

@@ -29,6 +29,7 @@ globalThis.JCAssistCheckData = {
   "talk",
   "translator",
   "vpi",
+  "typetalk",
   "values",
   "policy-match",
   "hud",
