@@ -9,6 +9,9 @@
  *     집단명·동일인·계열회사 수·공정자산총액·순위는 공시 그대로이고, members 는 companies.json 의 group 값과
  *     대조해 이 명함첩에 실린 계열사 id 만 이었다. 집단의 매출·직원수는 공시에 없어 만들지 않았다.
  *     SPC그룹은 2026년 공시대상기업집단이 아니어서(자산 5조 원 미만) undesignated 에 따로 담았다.
+ *   data/gangso.json       강소기업(2026-12-02) — 고용노동부·중기부 「청년일자리 강소기업」(2024~2026년도 선정 공고, 2024년도는 옛 이름
+ *     「청년친화강소기업」)과 서울시 「서울형 강소기업」(열린데이터광장 OA-23042). 이미 실린 법인은 marks(id → {y 선정 연도[], s 서울형})로
+ *     표시만 켜고, 없던 곳은 companies(SMB-…)로 더한다. 「강소기업」 탭은 두 명단에 든 곳을 분류와 상관없이 모두 보여 준다.
  *   data/enrich.json       보강 레이어(2026-11-19) — 실제 법인명으로 대조한 별칭(검색용)과 회사 요약·주요 제품/서비스·주요 고객층(표시용).
  *     원자료는 고치지 않는다. 별칭은 .aliases, 설명은 .profiles 이고, 없는 법인은 만들지 않았다.
  *     행정안전부 「지방공기업(2026.6.30. 기준) 현황」·「지방자치단체 출자출연기관 현황(2026.6.30. 기준)」의
@@ -40,9 +43,18 @@
     { k: 'PUB', key: '공공기관', name: '중앙', full: '중앙 공공기관', post: '공공기관', unit: '곳', src: 'ALIO',
       def: '알리오에 공시되는 지정 공공기관 342곳과 부설기관 13곳입니다. 직원수는 정원, 매출은 2025년 결산입니다.' },
     { k: 'LPI', key: '지방공공기관', name: '지방', full: '지방 공공기관', post: '공공기관', unit: '곳', src: '행안부',
-      def: '행정안전부 2026-06-30 기준 1,315곳입니다. 원자료에 매출·정원이 없어 숫자로 줄 세우지 않습니다.' }
+      def: '행정안전부 2026-06-30 기준 1,315곳입니다. 원자료에 매출·정원이 없어 숫자로 줄 세우지 않습니다.' },
+    { k: 'SMB', key: '강소기업', name: '강소기업', unit: '곳', src: '노동부 · 서울시',
+      def: '고용노동부·중소벤처기업부가 뽑은 「청년일자리 강소기업」(2024~2026년도 선정, 유효 3년)과 서울시가 인증한 「서울형 강소기업」을 합쳤습니다. 이미 실린 중견기업·대기업 소속 법인도 이 탭에 함께 보이고, 명함마다 두 명단 가운데 어디에 들었는지 표시등이 켜집니다.' }
   ];
+  CATS = ['ENT', 'MID', 'SMB', 'PUB', 'LPI'].map(function (k) { return CATS.filter(function (c) { return c.k === k; })[0]; });
   var CK = {}, CN = {}; CATS.forEach(function (c, i) { c.i = i; CK[c.k] = c; CN[c.key] = c; });
+  /* 강소기업 두 명단(표시등). y: 청년일자리 강소기업 선정 연도, s: 서울형 강소기업 */
+  var GS = [
+    { k: 'y', name: '청년일자리 강소기업', short: '청년일자리', by: '고용노동부·중소벤처기업부' },
+    { k: 's', name: '서울형 강소기업', short: '서울형', by: '서울특별시' }
+  ];
+  var GSM = {}, SMETA = null;
   /* 「대기업 그룹」 꼭지 — 법인이 아니라 기업집단이라 분류(CATS)에 넣지 않고 따로 다룬다.
      정렬·쪽 나누기·찾기는 같은 틀을 쓰고, 목록·상세만 집단용으로 그린다. */
   var GCAT = { k: 'GRP', key: '대기업 그룹', name: '대기업 그룹', full: '대기업 그룹', unit: '곳', src: 'FTC · 기업집단', n: 0,
@@ -94,8 +106,8 @@
     turn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>',
     filt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>'
   };
-  var KEYS = ['c', 'g', 'k', 'k2', 'bt', 'ct', 'ls', 't', 'tt', 'mi', 'sd', 'rg', 'sc', 'fd', 've', 'rv', 'em', 'in', 'mu', 'nw', 'o', 'q'];
-  var FKEYS = ['g', 'k', 'k2', 'bt', 'ct', 'ls', 't', 'tt', 'mi', 'sd', 'rg', 'sc', 'fd', 've', 'rv', 'em', 'in', 'mu', 'nw'];
+  var KEYS = ['c', 'g', 'k', 'k2', 'bt', 'ct', 'ls', 't', 'tt', 'mi', 'sd', 'rg', 'sc', 'fd', 've', 'rv', 'em', 'in', 'mu', 'nw', 'gs', 'gy', 'o', 'q'];
+  var FKEYS = ['g', 'k', 'k2', 'bt', 'ct', 'ls', 't', 'tt', 'mi', 'sd', 'rg', 'sc', 'fd', 've', 'rv', 'em', 'in', 'mu', 'nw', 'gs', 'gy'];
   var META, LMETA = null, ITEMS = [], BYID = {}, BYN = {}, GRP = {}, SAME = {}, DIST = {}, SRC = {}, ENTREV = [], TAGV = {}, TAGS = {};
   /* 기업집단(data/groups.json): GROUPS(공시 102곳) · GUNDES(비공시 SPC) · GBYID(집단 id → 집단) · GMAP(집단명 → id) */
   var GROUPS = [], GUNDES = [], GBYID = {}, GMAP = {}, GMETA = null, GMUTUAL = 0, GNEW = 0;
@@ -178,6 +190,8 @@
     x._n = sn; x._cho = cho(sn);
     if (ALI[x.id]) x._al = ALI[x.id];
     if (PROF[x.id]) x._px = PROF[x.id];
+    x._gs = x.gs || GSM[x.id] || null;
+    x._gy = x._gs && x._gs.y ? x._gs.y[x._gs.y.length - 1] : null;   // 가장 최근 선정 연도(서울형만이면 없음)
     x._id = digits(x.biz_no) + ' ' + digits(x.corp_reg_no) + ' ' + digits(x.certificate_no);
     // 찾기 열쇠: [낱말, 무게, 이름표]
     x._f = [];
@@ -186,7 +200,10 @@
     add('dtl', x._c === 'LPI' ? x.type_detail : '', 10);
     add('ceo', x.ceo, 7); add('hq', has(x.headquarters) ? x.headquarters : (x._c === 'LPI' ? x.founder : ''), 6);
     add('sum', x._c === 'PUB' ? x.business_summary : '', 2);
-    add('prod', x._c === 'MID' ? x.main_products : '', 4);
+    add('prod', x._c === 'MID' ? x.main_products : x._c === 'SMB' ? x.business_summary : '', 4);
+    if (x._c === 'SMB') { add('hq', [x.location_sido, x.district].filter(has).join(' '), 6); add('ind', x.industry, 14); }
+    if (x._gs) x._f.push({ k: 'gs', t: GS.filter(function (g) { return x._gs[g.k]; }).map(function (g) { return g.name; }).join(' · '), s: norm('강소기업 ' + GS.filter(function (g) { return x._gs[g.k]; }).map(function (g) { return g.name + ' ' + g.short; }).join(' ')), w: 20 });
+    if (has(x.former_name)) x._f.push({ k: 'alias', t: x.former_name, s: norm(x.former_name), w: 150 });
     /* 중견기업 검색 보강(data/companies.json 의 kw·alias, 2026-11-20): 대표 제품·업종 낱말과 영문·약칭으로도 찾힌다 */
     add('kw', x._c === 'MID' && x.kw && x.kw.length ? x.kw.join(' ') : '', 22);
     if (x._c === 'MID') (x.alias || []).forEach(function (a) { if (a) x._f.push({ k: 'alias', t: a, s: norm(a), w: 150 }); });
@@ -220,7 +237,7 @@
   function readHash() {
     var h = location.hash.replace(/^#/, '');
     try { h = decodeURIComponent(h); } catch (e) {}
-    if (/^(ENT|MID|PUB|LPI)-/.test(h) && BYID[h]) return { v: 'item', id: h };
+    if (/^(ENT|MID|PUB|LPI|SMB)-/.test(h) && BYID[h]) return { v: 'item', id: h };
     if (/^GRP-/.test(h) && GBYID[h]) return { v: 'item', id: h };
     if (h === 'about') return { v: 'about' };
     var s = blank(), q = h.indexOf('?');
@@ -239,8 +256,12 @@
     if (s.c !== 'ENT') { s.g = ''; s.ct = ''; s.ls = ''; s.k2 = ''; }
     if (s.c !== 'GRP') { s.mu = ''; s.nw = ''; }
     if (s.o && !sortOpts(s).some(function (o) { return o[0] === s.o; })) s.o = '';   // 이 분류에서 쓸 수 없는 정렬은 기본으로
-    if (s.c !== 'ENT' && s.c !== 'MID') { s.k = ''; s.in = ''; }
-    if (s.c !== 'PUB' && s.c !== 'MID' && s.c !== 'LPI') { s.t = ''; s.sd = ''; }
+    if (s.c !== 'ENT' && s.c !== 'MID' && s.c !== 'SMB') s.k = '';
+    if (s.c !== 'ENT' && s.c !== 'MID') s.in = '';
+    if (s.c !== 'PUB' && s.c !== 'MID' && s.c !== 'LPI') s.t = '';
+    if (s.c !== 'PUB' && s.c !== 'MID' && s.c !== 'LPI' && s.c !== 'SMB') s.sd = '';
+    if (s.c !== 'SMB') { s.gs = ''; s.gy = ''; }
+    if (s.c === 'SMB') { s.rv = ''; s.em = ''; }
     if (s.c !== 'PUB' && s.c !== 'MID') s.mi = '';
     if (s.c !== 'LPI') { s.tt = ''; s.rg = ''; s.sc = ''; s.fd = ''; }
     if (s.c !== 'MID') s.ve = '';
@@ -291,7 +312,9 @@
     return { sc: total, hit: hit && hit.t ? hit : null };
   }
   function pass(x, s, skip) {
-    if (skip !== 'c' && s.c && x._c !== s.c) return false;
+    if (skip !== 'c' && s.c && (s.c === 'SMB' ? !x._gs : x._c !== s.c)) return false;
+    if (skip !== 'gs' && s.gs && !(x._gs && (s.gs === 'b' ? x._gs.y && x._gs.s : s.gs === 'yo' ? x._gs.y && !x._gs.s : s.gs === 'so' ? x._gs.s && !x._gs.y : x._gs[s.gs]))) return false;
+    if (skip !== 'gy' && s.gy && !(x._gs && x._gs.y && x._gs.y.indexOf(+s.gy) > -1)) return false;
     if (skip !== 'g' && s.g && x._grp.indexOf(s.g) < 0) return false;
     if (skip !== 'k' && s.k && x._k !== s.k) return false;
     if (skip !== 'k2' && s.k2 && x._k2 !== s.k2) return false;
@@ -444,9 +467,10 @@
     if (s.c === 'MID') return [['', '가입자 많은 순'], ['name', '이름순'], ['sido', '소재지순'], ['ve', '확인서 만료 이른 순']];
     if (s.c === 'PUB') return [['', '매출 큰 순'], ['emp', '정원 많은 순'], ['old', '설립 오래된 순'], ['new', '설립 최근 순'], ['name', '이름순']];
     if (s.c === 'LPI') return [['', '이름순'], ['sido', '시·도순'], ['fd', '설립 지자체순'], ['tt', '업무 유형순']];
+    if (s.c === 'SMB') return [['', '이름순'], ['yr', '최근 선정 순'], ['sido', '소재지순']];
     return [['', '매출 큰 순'], ['emp', '직원 많은 순'], ['ast', '자산 큰 순'], ['old', '설립 오래된 순'], ['new', '설립 최근 순'], ['name', '이름순']];
   }
-  var SORTF = { emp: '_emp', ast: '_ast', old: 'established_year', new: 'established_year', ve: '_ve', sido: 'location_sido', fd: 'founder', tt: 'type_detail' };
+  var SORTF = { yr: '_gy', emp: '_emp', ast: '_ast', old: 'established_year', new: 'established_year', ve: '_ve', sido: 'location_sido', fd: 'founder', tt: 'type_detail' };
   function sorted(arr, s) {
     var m = qmap(s.q), byQ = !!m && !s.o, f;
     if (s.o === 'name') f = function (a, b) { return ko(a._n, b._n); };
@@ -460,9 +484,10 @@
       if (s.c === 'LPI') f = function (a, b) { var ia = SIDO.indexOf(a.location_sido), ib = SIDO.indexOf(b.location_sido); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); };
       else f = function (a, b) { var va = a.location_sido, vb = b.location_sido; if (!va && !vb) return 0; if (!va) return 1; if (!vb) return -1; return ko(va, vb); };
     }
+    else if (s.o === 'yr') f = cmpNum('_gy', 1);
     else if (s.o === 'fd' || s.o === 'tt') { var k2 = SORTF[s.o]; f = function (a, b) { var va = a[k2], vb = b[k2]; if (!va && !vb) return 0; if (!va) return 1; if (!vb) return -1; return ko(va, vb); }; }
     else if (s.c === 'MID') f = cmpNum('_emp', 1);
-    else if (s.c === 'LPI') f = function (a, b) { return ko(a._n, b._n); };
+    else if (s.c === 'LPI' || s.c === 'SMB') f = function (a, b) { return ko(a._n, b._n); };
     else f = cmpNum('_rev', 1);
     return arr.slice().sort(function (a, b) {
       if (byQ) { var d1 = m[b.id].sc - m[a.id].sc; if (d1) return d1; }
@@ -484,7 +509,7 @@
     });
     return t;
   }
-  var FLAB = { group: '기업집단', ind: '업종', min: '주무부처', type: '기관 유형', dtl: '업무 유형', hq: '소재지', ceo: '대표자', sum: '하는 일', prod: '주요 사업', tag: '고용노동부 허가·등록', alias: '별칭' };
+  var FLAB = { gs: '강소기업', group: '기업집단', ind: '업종', min: '주무부처', type: '기관 유형', dtl: '업무 유형', hq: '소재지', ceo: '대표자', sum: '하는 일', prod: '주요 사업', tag: '고용노동부 허가·등록', alias: '별칭' };
   function snippet(f, q) {
     var t = f.t, w = (String(q || '').trim().split(/\s+/)[0] || '').toLowerCase(), at = t.toLowerCase().indexOf(w);
     if (at < 0) at = 0;
@@ -523,7 +548,23 @@
     if (x._c === 'ENT') return [x.group, x.industry].filter(has).join(' · ');
     if (x._c === 'PUB') return [ptype(x), x.ministry].filter(has).join(' · ');
     if (x._c === 'LPI') return [ptype(x), x.type_detail].filter(has).join(' · ');
+    if (x._c === 'SMB') return [x.industry, [sidoS(x.location_sido), x.district].filter(has).join(' ')].filter(has).join(' · ') || '강소기업';
     return [x.industry, x.location_sido].filter(has).join(' · ') || '중견기업 확인서 발급기업';
+  }
+
+  /* ---------- 강소기업 표시등: 두 명단 가운데 든 쪽만 켜진다 ---------- */
+  function gsYears(g) { return g && g.y ? g.y.join('·') + '년도 선정' : ''; }
+  function lamps(x) {
+    var g = x._gs; if (!g) return '';
+    return '<ul class="lamps" aria-label="강소기업 선정">' + GS.map(function (L) {
+      var on = !!g[L.k], sub = on ? (L.k === 'y' ? gsYears(g) : '서울시 인증') : '해당 없음';
+      return '<li class="lamp' + (on ? ' on' : '') + '"><i aria-hidden="true"></i><b>' + esc(L.name) + '</b><small>' + esc(sub) + '</small><span class="sr">' + (on ? ' — 해당' : '') + '</span></li>';
+    }).join('') + '</ul>';
+  }
+  /* 목록 한 줄에 붙는 작은 표시등(켜진 것만) */
+  function lampTags(x) {
+    var g = x._gs; if (!g) return '';
+    return GS.filter(function (L) { return g[L.k]; }).map(function (L) { return '<span class="gsr"><i aria-hidden="true"></i>' + esc(L.short) + '</span>'; }).join('');
   }
 
   /* ---------- 탭·첫머리 ---------- */
@@ -559,7 +600,8 @@
       ENT: '공시대상기업집단 ' + Object.keys(GRP).length + '곳 소속회사',
       MID: '확인서 발급기업 · 업종·가입자 보강 ' + fmt(ITEMS.filter(function (x) { return x._c === 'MID' && x.employees; }).length) + '곳',
       PUB: PMETA && PMETA.counts ? '알리오 지정 ' + fmt(PMETA.counts['지정']) + ' · 부설기관 ' + fmt(ITEMS.filter(function (x) { return x._sub; }).length) : '알리오 ' + PUBT.length + '개 유형',
-      LPI: '직영·공사공단·출자·출연 ' + LPIT.length + '갈래'
+      LPI: '직영·공사공단·출자·출연 ' + LPIT.length + '갈래',
+      SMB: '청년일자리 ' + fmt(ITEMS.filter(function (x) { return x._gs && x._gs.y; }).length) + ' · 서울형 ' + fmt(ITEMS.filter(function (x) { return x._gs && x._gs.s; }).length)
     };
     var el = d.getElementById('album'), h = '';
     CATS.forEach(function (c) {
@@ -733,7 +775,19 @@
       var vc = counts(st, 've', function (x) { return x._ve.slice(0, 7); });
       h += fg('ve', '확인서가 끝나는 달', st.ve ? st.ve.replace('-', '년 ') + '월' : '', '<div class="opts">' + Object.keys(vc).sort().map(function (k) { return chip('ve', k, k.replace('-', '년 ') + '월', vc[k]); }).join('') + '</div><p class="nt">중견기업정보마당은 이름·사업자등록번호·확인서 정보만 공개합니다.</p>');
     }
-    if (c !== 'MID' && c !== 'LPI') {
+    if (c === 'SMB') {
+      var gc = { y: 0, s: 0, b: 0 }; filtered(st, 'gs').forEach(function (x) { if (x._gs.y) gc.y++; if (x._gs.s) gc.s++; if (x._gs.y && x._gs.s) gc.b++; });
+      h += fg('gs', '명단', st.gs ? { y: '청년일자리 강소기업', s: '서울형 강소기업', b: '두 명단 모두', yo: '청년일자리만', so: '서울형만' }[st.gs] : '', '<div class="opts">' + chip('gs', 'y', '청년일자리 강소기업', gc.y) + chip('gs', 's', '서울형 강소기업', gc.s) + chip('gs', 'b', '두 명단 모두', gc.b) + '</div>' +
+        '<p class="nt">청년일자리 강소기업은 고용노동부·중소벤처기업부가 해마다 뽑고(유효 3년), 서울형 강소기업은 서울시가 인증합니다. 두 명단은 서로 다른 기준으로 뽑습니다.</p>');
+      var yc = counts(st, 'gy', function (x) { return x._gs.y ? x._gs.y.map(String) : []; });
+      h += fg('gy', '청년일자리 선정 연도', st.gy ? st.gy + '년도' : '', '<div class="opts">' + ['2024', '2025', '2026'].map(function (y) { return chip('gy', y, y + '년도', yc[y], (+y) + '.1.1 ~ ' + (+y + 2) + '.12.31 유효'); }).join('') + '</div>' +
+        '<p class="nt">2024년도 선정분의 공고 이름은 「청년친화강소기업」입니다. 두 해 이상 거듭 뽑힌 곳은 그 해마다 셉니다.</p>');
+      var sk = counts(st, 'k', function (x) { return x._k; });
+      h += fg('k', '업종 대분류', st.k ? KSIC[st.k][0] : '', '<div class="opts">' + Object.keys(KSIC).filter(function (k) { return sk[k] || st.k === k; }).sort(function (a, b) { return (sk[b] || 0) - (sk[a] || 0); }).map(function (k) { return chip('k', k, KSIC[k][0], sk[k], KSIC[k][1]); }).join('') + '</div>' +
+        '<p class="nt">서울형 강소기업 명단은 업종 대분류를 공개하지 않아, 서울형에만 든 곳은 업종을 고르면 빠집니다.</p>');
+      h += fg('sd', '소재지', st.sd, sidoSelect('sd', '소재지 시·도', counts(st, 'sd', function (x) { return x.location_sido; }), '모든 시·도'));
+    }
+    if (c !== 'MID' && c !== 'LPI' && c !== 'SMB') {
       var rc = counts(st, 'rv', function (x) { return x._rb; }), ec = counts(st, 'em', function (x) { return x._eb; });
       h += fg('rv', '매출 규모', rvLab(st.rv), '<div class="opts">' + RV.map(function (r) { return chip('rv', r[0], r[1], rc[r[0]]); }).join('') + '</div>');
       h += fg('em', '직원 규모', emLab(st.em), '<div class="opts">' + EM.map(function (r) { return chip('em', r[0], r[1], ec[r[0]]); }).join('') + '</div>');
@@ -750,6 +804,7 @@
     if (st.t) a.push(['t', (st.c === 'PUB' ? (PUBNAME[st.t] || st.t) : (LPINAME[st.t] || st.t))]); if (st.tt) a.push(['tt', '업무 ' + st.tt]); if (st.mi) a.push(['mi', st.mi]); if (st.sd) a.push(['sd', st.sd]);
     if (st.rg) a.push(['rg', st.rg]); if (st.sc) a.push(['sc', st.sc + ' 설립']); if (st.fd) a.push(['fd', '설립 ' + st.fd]);
     if (st.ve) a.push(['ve', st.ve.replace('-', '년 ') + '월 만료']);
+    if (st.gs) a.push(['gs', { y: '청년일자리 강소기업', s: '서울형 강소기업', b: '두 명단 모두', yo: '청년일자리만', so: '서울형만' }[st.gs] || st.gs]); if (st.gy) a.push(['gy', st.gy + '년도 선정']);
     if (st.rv) a.push(['rv', '매출 ' + rvLab(st.rv)]); if (st.em) a.push(['em', '직원 ' + emLab(st.em)]);
     return a;
   }
@@ -763,30 +818,33 @@
     if (x._emp != null) h += '<span class="mv"><small>' + (x._c === 'PUB' ? '정원' : x._c === 'MID' ? '가입자' : '직원') + '</small><em>' + fmt(x._emp) + '</em></span>';
     if (st.o === 'ast' && x._ast != null) h += '<span class="mv"><small>자산</small><em>' + wonShort(x._ast) + '</em></span>';
     if ((st.o === 'old' || st.o === 'new') && has(x.established_year)) h += '<span class="mv"><small>설립</small><em>' + x.established_year + '</em></span>';
+    if (st.c === 'SMB' && x._gy) h += '<span class="mv"><small>선정</small><em>' + x._gy + '</em></span>';
     if (x._c === 'MID' && x._ve) h += '<span class="mv"><small>확인서</small><em>~' + esc(x._ve.slice(0, 7).replace('-', '.')) + '</em></span>';
     return h ? '<span class="r-m">' + h + '</span>' : '';
   }
   // 「한눈에」: 지금 걸러진 곳들의 구성(도넛)과 매출 규모(막대). 조각·막대를 누르면 그 조건으로 고른다.
   function glancePanel() {
     var c = st.c, key, rows;
-    if (!c) { key = 'c'; var cc = counts(st, 'c', function (x) { return x._c; }); var CCOL = { ENT: 'var(--ce)', MID: 'var(--cm)', PUB: 'var(--cp)', LPI: 'var(--cl)' }; rows = CATS.map(function (k) { return { v: k.k, label: k.name, n: cc[k.k] || 0, col: CCOL[k.k] }; }); }
+    if (!c) { key = 'c'; var cc = counts(st, 'c', function (x) { return x._c; }); var CCOL = { ENT: 'var(--ce)', MID: 'var(--cm)', SMB: 'var(--ck)', PUB: 'var(--cp)', LPI: 'var(--cl)' }; rows = CATS.map(function (k) { return { v: k.k, label: k.name, n: cc[k.k] || 0, col: CCOL[k.k] }; }); }
     else if (c === 'ENT') { key = 'k'; var kc = counts(st, 'k', function (x) { return x._k; }); rows = Object.keys(kc).sort(function (a, b) { return kc[b] - kc[a]; }).map(function (k) { return { v: k, label: KSIC[k][0], n: kc[k] }; }); }
     else if (c === 'PUB') { key = 't'; var tc = counts(st, 't', function (x) { return x._pt; }); rows = PUBT.map(function (t) { return { v: t.k, label: t.n, n: tc[t.k] || 0 }; }); rows.push({ v: PUBSUB, label: PUBSUB, n: tc[PUBSUB] || 0 }); }
     else if (c === 'MID') { key = 'k'; var mk2 = counts(st, 'k', function (x) { return x._k; }); rows = Object.keys(mk2).sort(function (a, b) { return mk2[b] - mk2[a]; }).map(function (k) { return { v: k, label: KSIC[k][0], n: mk2[k] }; }); }
+    else if (c === 'SMB') { key = 'gs'; var g3 = { yo: 0, so: 0, b: 0 }; filtered(st, 'gs').forEach(function (x) { if (x._gs.y && x._gs.s) g3.b++; else if (x._gs.y) g3.yo++; else g3.so++; });
+      rows = [{ v: 'yo', label: '청년일자리만', n: g3.yo, col: 'var(--ck)' }, { v: 'b', label: '두 명단 모두', n: g3.b, col: 'var(--p3)' }, { v: 'so', label: '서울형만', n: g3.so, col: 'var(--p6)' }]; }
     else if (c === 'LPI') { key = 't'; var lt2 = counts(st, 't', function (x) { return x._pt; }); rows = LPIT.map(function (t) { return { v: t.k, label: t.n, n: lt2[t.k] || 0 }; }); }
     else { key = 've'; var vc = counts(st, 've', function (x) { return x._ve.slice(0, 7); }); rows = Object.keys(vc).sort(function (a, b) { return vc[b] - vc[a]; }).map(function (k) { return { v: k, label: k.replace('-', '.') + ' 만료', n: vc[k] }; }); }
     rows = rows.filter(function (r) { return r.n; });
     if (rows.length > 6) { var rest = rows.slice(5).reduce(function (a, r) { return a + r.n; }, 0); rows = rows.slice(0, 5).concat([{ v: '', label: '그 밖 ' + (rows.length - 5) + '갈래', n: rest, col: 'var(--p0)' }]); }
     var tot = rows.reduce(function (a, r) { return a + r.n; }, 0);
-    var title = { c: '분류', k: c === 'MID' ? '업종 갈래' : '업종 대분류', t: c === 'LPI' ? '세부 유형' : '기관 유형', ve: '확인서 만료 달' }[key];
+    var title = { c: '분류', k: c === 'MID' ? '업종 갈래' : '업종 대분류', t: c === 'LPI' ? '세부 유형' : '기관 유형', ve: '확인서 만료 달', gs: '명단' }[key];
     var leg = '<ul class="leg">' + rows.map(function (r, i) {
       var col = r.col || PAL[i % PAL.length], on = r.v && st[key] === r.v, pct = Math.round(r.n / tot * 1000) / 10;
       return '<li>' + (r.v ? '<button type="button" data-k="' + key + '" data-v="' + esc(r.v) + '" aria-pressed="' + on + '">' : '<span>') + '<i style="background:' + col + '"></i><b>' + esc(r.label) + '</b><em>' + fmt(r.n) + '<small>' + pct + '%</small></em>' + (r.v ? '</button>' : '</span>') + '</li>';
     }).join('') + '</ul>';
     var h = '<div class="gl" data-run data-jc-still><div class="gl-a"><h3>' + title + ' 구성 <small>누르면 고릅니다</small></h3><div class="gl-d">' +
       donut(rows.map(function (r, i) { return { v: r.n, col: r.col || PAL[i % PAL.length] }; }), fmt(tot), '곳', title + ' 구성') + leg + '</div></div>';
-    if (c === 'LPI') {
-      // 지방공공기관은 매출·정원이 없어, 원자료에 있는 시·도 분포를 보여 준다.
+    if (c === 'LPI' || c === 'SMB') {
+      // 지방공공기관·강소기업은 매출·정원이 없어, 원자료에 있는 시·도 분포를 보여 준다.
       var sdc = counts(st, 'sd', function (x) { return x.location_sido; });
       var srows = SIDO.filter(function (s) { return sdc[s]; }).map(function (s) { return { v: s, label: sidoS(s), n: sdc[s] }; }).sort(function (a, b) { return b.n - a.n; });
       if (srows.length > 7) { var rest = srows.slice(6).reduce(function (a, r) { return a + r.n; }, 0); srows = srows.slice(0, 6).concat([{ v: '', label: '그 밖 ' + (srows.length - 6) + '개 시·도', n: rest }]); }
@@ -858,7 +916,7 @@
     var cur = arr.slice((st.p - 1) * PER, st.p * PER), m = qmap(st.q) || {};
     var sdef = sortOpts(st);
     if (st.q) sdef = [['', '찾는 말과 가까운 순']].concat(sdef.slice(1));
-    var sf = SORTF[st.o] || (st.o ? '' : (st.c === 'MID' ? '_emp' : st.c === 'LPI' ? '' : '_rev')), miss = sf ? arr.filter(function (x) { return x[sf] == null || x[sf] === ''; }).length : 0;
+    var sf = SORTF[st.o] || (st.o ? '' : (st.c === 'MID' ? '_emp' : st.c === 'LPI' || st.c === 'SMB' ? '' : '_rev')), miss = sf ? arr.filter(function (x) { return x[sf] == null || x[sf] === ''; }).length : 0;
     var so = '<label class="so"><span>정렬</span><select name="o" aria-label="정렬">' + sdef.map(function (s) { return '<option value="' + s[0] + '"' + (st.o === s[0] ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select></label>';
     var per = '<span class="per" role="group" aria-label="한 쪽에 보일 개수"><span>보기</span>' + PERS.map(function (n) { return '<button type="button" data-per="' + n + '" aria-pressed="' + (n === PER) + '" aria-label="' + n + '개씩 보기">' + n + '</button>'; }).join('') + '</span>';
     var r = '<div class="vw"><button type="button" class="fl-t" id="flOpen">' + IC.filt + '조건' + (act.length ? '<i>' + act.length + '</i>' : '') + '</button>' +
@@ -867,7 +925,7 @@
       (act.length ? '<div class="act">' + act.map(function (a) { return '<button type="button" data-un="' + a[0] + '" aria-label="' + esc(a[1]) + ' 조건 풀기">' + esc(a[1]) + '</button>'; }).join('') + '</div>' : '') +
       (glance && arr.length ? glancePanel() : '') + (st.q ? groupBand(st.q, st.c) : '');
     if (!arr.length) r += '<p class="empty">조건에 맞는 곳이 없습니다. 검색어를 줄이거나 <a href="#list' + (st.c ? '?c=' + st.c : '') + '">조건을 풀어</a> 보십시오.' + (st.c && st.q ? ' 다른 분류에 있을 수도 있습니다: <a href="' + q1({ q: st.q }) + '">전체에서 찾기</a>' : '') +
-      (st.q ? ' <span class="fnote">이 명함첩은 공정위 공시대상기업집단 소속 법인·중견기업 확인서 발급기업·중앙·지방 공공기관만 담습니다. 금융지주회사나 창업·벤처기업처럼 이 명단에 없는 곳은 나오지 않습니다.</span>' : '') + '</p>';
+      (st.q ? ' <span class="fnote">이 명함첩은 공정위 공시대상기업집단 소속 법인·중견기업 확인서 발급기업·강소기업(청년일자리·서울형)·중앙·지방 공공기관만 담습니다. 금융지주회사나 창업·벤처기업처럼 이 명단에 없는 곳은 나오지 않습니다.</span>' : '') + '</p>';
     else {
       r += '<div class="rows' + (PER > 5 ? ' two' : '') + '" data-jc-still>';
       cur.forEach(function (x, i) {
@@ -877,6 +935,7 @@
         else if (x._c === 'LPI') sub = '<span class="tg">' + esc(ptype(x)) + '</span>' + (has(x.type_detail) ? '<span>' + esc(x.type_detail) + '</span>' : '') + (has(x.founder) ? '<span>' + esc(x.founder) + '</span>' : '');
         else sub = (has(x.industry) ? '<span>' + esc(x.industry) + '</span>' : '') + (has(x.location_sido) ? '<span>' + esc(x.location_sido) + '</span>' : '') || (has(x.biz_no) ? '<span class="code">' + esc(x.biz_no) + '</span>' : '');
         if (x.business_tags && x.business_tags.length) sub += x.business_tags.map(function (t) { return '<span class="bt">' + esc(t) + '</span>'; }).join('');
+        sub += lampTags(x);
         r += '<a class="row k-' + x._c + '" href="#' + x.id + '"><span class="r-n">' + hl(x.name, st.q) + '</span>' +
           '<span class="r-s"><span class="ty">' + esc(CK[x._c].full || CK[x._c].name) + '</span>' + sub + '</span>' +
           descLine(x, hit, st.q) +
@@ -1099,6 +1158,14 @@
       if (has(x.operating)) row(0, '운영 구분', x.operating === '직영' ? '직영(지자체 직접 운영)' : '간접(지자체 출자 법인)');
       if (has(x.note)) row(0, '원자료 비고', esc(x.note));
       if (has(x.source_no)) row(0, '원자료 연번', '<span class="code">' + esc(x.source) + ' ' + esc(x.source_no) + '</span>');
+    } else if (x._c === 'SMB') {
+      if (has(x.industry)) row(1, '업종', x._k ? lk(q1({ c: 'SMB', k: x._k }), x.industry) : esc(x.industry));
+      if (has(x.location_sido)) row(1, '소재지', lk(q1({ c: 'SMB', sd: x.location_sido }), x.location_sido) + (has(x.district) ? ' ' + esc(x.district) : ''));
+      if (x._gs.y) row(0, '청년일자리', x._gs.y.map(function (y) { return lk(q1({ c: 'SMB', gy: String(y) }), y + '년도'); }).join(' · ') + ' 선정 <span class="code">~' + (x._gs.y[x._gs.y.length - 1] + 2) + '.12.31</span>');
+      if (x._gs.s) row(0, '서울형', '서울시 인증 <span class="code">' + esc((SMETA && SMETA.as_of) || '') + ' 현황</span>');
+      if (has(x.former_name)) row(0, '옛 이름', esc(x.former_name));
+      var us = safeUrl(x.official_url); if (us) row(0, '홈페이지', '<a href="' + esc(us) + '" target="_blank" rel="noopener noreferrer">' + esc(host(us)) + '</a> <span class="code">서울시 명단</span>');
+      row(0, '공개 범위', '공고 명단은 이름·소재지·업종만, 서울형 명단은 이름·소재지·사업 내용·홈페이지를 공개합니다. 매출·직원 수는 두 명단 모두 공개하지 않아 싣지 않았습니다.');
     } else {
       var gids = (x._gids || []).filter(function (gid) { return !!GBYID[gid]; });
       if (gids.length) row(1, '기업집단', gids.map(function (gid) { var g = GBYID[gid]; return lk('#' + gid, g.name) + (g.undesignated ? ' <span class="code">공시대상 아님</span>' : ''); }).join(' · '));
@@ -1116,12 +1183,12 @@
       if (has(x.industry)) row(0, '업종·가입자 출처', '국민연금 가입 사업장 내역 <span class="code">2026-09</span>');
       row(0, '공개 범위', has(x.biz_no) && has(x.certificate_no) ? '이름·사업자등록번호·확인서는 중견기업정보마당, 업종·가입자수·사업장 주소는 국민연금 가입 사업장 공개 자료입니다.' : '중견기업정보마당은 확인서 발급기업의 이름·사업자등록번호·발급번호·유효기간만 공개합니다.');
     }
-    var seal = x._c === 'PUB' ? '<span class="seal round" aria-hidden="true">공공<br>기관</span>' : x._c === 'MID' ? '<span class="seal" aria-hidden="true">확인서<br>발급</span>' : x._c === 'LPI' ? '<span class="seal round" aria-hidden="true">지방<br>공공</span>' : '<span class="seal" aria-hidden="true">공시<br>대상</span>';
+    var seal = x._c === 'SMB' ? '<span class="seal round" aria-hidden="true">강소<br>기업</span>' : x._c === 'PUB' ? '<span class="seal round" aria-hidden="true">공공<br>기관</span>' : x._c === 'MID' ? '<span class="seal" aria-hidden="true">확인서<br>발급</span>' : x._c === 'LPI' ? '<span class="seal round" aria-hidden="true">지방<br>공공</span>' : '<span class="seal" aria-hidden="true">공시<br>대상</span>';
     var flipB = function (t) { return '<button type="button" class="flip-b" data-flip aria-label="' + t + '">' + IC.turn + '<span>' + t + '</span></button>'; };
     var card = '<div class="flip k-' + x._c + '" id="flip"><div class="flip-in">' +
-      '<article class="card face front"><p class="card-top"><b>' + esc(c.name) + '</b><span>' + esc((x.sources || [x.source]).filter(Boolean).map(function (id) { return (x._c === 'LPI' && SRC[id] && SRC[id].short) ? SRC[id].short : id; }).join(' · ')) + '</span><span class="code">' + esc(x.id) + '</span></p>' + seal +
+      '<article class="card face front"><p class="card-top"><b>' + esc(c.name) + '</b><span>' + esc((x.sources || [x.source]).filter(Boolean).map(function (id) { return ((x._c === 'LPI' || x._c === 'SMB') && SRC[id] && SRC[id].short) ? SRC[id].short : id; }).join(' · ')) + '</span><span class="code">' + esc(x.id) + '</span></p>' + seal +
       '<div class="card-id"><span class="mono" aria-hidden="true">' + esc(initial(x)) + '</span><div><h1>' + esc(x.name) + '</h1><p class="sub">' + esc(lineOf(x)) + '</p></div></div>' +
-      (fr ? '<dl>' + fr + '</dl>' : '') + (bk ? '<div class="card-ft">' + flipB('뒷면 · 상세 정보') + '</div>' : '') + '</article>' +
+      lamps(x) + (fr ? '<dl>' + fr + '</dl>' : '') + (bk ? '<div class="card-ft">' + flipB('뒷면 · 상세 정보') + '</div>' : '') + '</article>' +
       (bk ? '<article class="card face back" inert aria-label="명함 뒷면"><p class="card-top"><b>상세 정보</b><span class="code">' + esc(x.id) + '</span></p><dl>' + bk + '</dl><div class="card-ft">' + flipB('앞면으로') + '</div></article>' : '') +
       '</div></div>';
     /* 본문 */
@@ -1175,6 +1242,27 @@
         sec('무슨 회사인가', midSum + midPar, '', midSum
           ? (x.dart && x.dart.report ? '금융감독원 DART 사업보고서 「주요 제품 및 서비스」' : '공식 홈페이지·공개 자료에서 확인')
           : '국민연금 가입 사업장 · 상장 종목 정보 기준'));
+    }
+    if (x._c === 'SMB') {
+      var smbPar = '<p class="t">' + (has(x.location_sido) ? esc(x.location_sido) + (has(x.district) ? ' ' + esc(x.district) : '') + '에 있는 ' : '') +
+        (has(x.industry) ? '<b>' + esc(x.industry) + '</b> 기업으로, ' : '') +
+        GS.filter(function (L) { return x._gs[L.k]; }).map(function (L) { return L.name; }).join('과 ') + '에 든 곳입니다.' + '</p>' +
+        (has(x.business_summary) ? '<p class="t"><b>사업 내용</b> ' + esc(x.business_summary) + (/\([^)]*$/.test(x.business_summary) ? '…' : '') + '</p>' : '') +
+        '<p class="t fnote">' + (has(x.business_summary) ? '사업 내용은 서울시 명단에 기업이 적은 값을 그대로 옮겼습니다. ' : '') + '업종은 고용노동부 공고 명단의 한국표준산업분류 대분류입니다. 매출·직원 수·대표자는 싣지 않았습니다.</p>';
+      b += sec('무슨 회사인가', smbPar, '', [x._gs.y ? '노동부 공고' : '', x._gs.s ? '서울시 명단' : ''].filter(Boolean).join(' · '));
+    }
+    if (x._gs && SMETA) {
+      var P = SMETA.programs || {}, PY = P.youth || {}, PS = P.seoul || {};
+      var gsRow = function (L, on, body) { return '<li class="' + (on ? 'on' : '') + '"><i aria-hidden="true"></i><div><b>' + esc(L.name) + '</b><span class="st">' + (on ? '해당' : '해당 없음') + '</span><p>' + body + '</p></div></li>'; };
+      var yBody = x._gs.y
+        ? x._gs.y.map(function (y) { var Y = (PY.years || {})[y] || {}; return esc(y + '년도 ' + (Y.name || '') + ' · ' + (Y.notice || '') + ' · 유효 ' + (Y.valid || []).join(' ~ ')); }).join('<br>')
+        : '2024~2026년도 공고 명단에 없습니다.';
+      var sBody = x._gs.s ? '서울시 일자리포털 서울형 강소기업 현황(' + esc(PS.updated || '') + ')에 있습니다.' : '서울형 강소기업 현황(' + esc(PS.updated || '') + ')에 없습니다.' + (has(x.location_sido) && x.location_sido !== '서울특별시' ? ' 서울형은 서울 소재 기업만 인증합니다.' : '');
+      b += sec('강소기업 선정', '<ul class="gsl">' + gsRow(GS[0], !!x._gs.y, yBody) + gsRow(GS[1], !!x._gs.s, sBody) + '</ul>' +
+        '<details class="gsd"><summary>두 명단의 선정 기준</summary><dl>' +
+        '<dt>청년일자리 강소기업</dt><dd>' + esc(PY.by || '') + ' 공동 선정. 대상은 ' + esc(PY.eligible || '') + '입니다. ' + esc(PY.exclude || '') + '은 결격으로 빠지고, ' + esc(PY.criteria || '') + '을 심사합니다. 절차는 ' + esc(PY.process || '') + '이고, 선정 효력은 ' + esc(PY.valid || '') + '입니다.</dd>' +
+        '<dt>서울형 강소기업</dt><dd>' + esc(PS.by || '') + '가 인증하는 서울 소재 중소기업입니다. 세부 심사 기준은 해마다 서울시 모집 공고로 정하며, 이 화면은 서울시가 공개한 현재 인증 명단만 옮겼습니다.</dd>' +
+        '</dl></details>', 'gs', (SMETA.as_of || '') + ' 기준');
     }
     if (x.business_tags_detail && x.business_tags_detail.length) b += sec('고용서비스 허가·등록', '<ul class="btl">' + x.business_tags_detail.map(function (t) {
       var v = TAGV[t.tag] || {}, S = SRC[t.source] || {};
@@ -1246,8 +1334,14 @@
     }
     if (x._c === 'MID' && x._eb) near.push([q1({ c: 'MID', em: x._eb }), '가입자 ' + emLab(x._eb), ITEMS.filter(function (y) { return y._c === 'MID' && y._eb === x._eb; }).length]);
     if (x._c === 'MID' && x._ve) near.push([q1({ c: 'MID', ve: x._ve.slice(0, 7) }), x._ve.slice(0, 7).replace('-', '년 ') + '월에 확인서가 끝나는 곳', ITEMS.filter(function (y) { return y._ve && y._ve.slice(0, 7) === x._ve.slice(0, 7); }).length]);
+    if (x._gs) {
+      if (x._gy) near.push([q1({ c: 'SMB', gy: String(x._gy) }), x._gy + '년도 청년일자리 강소기업', ITEMS.filter(function (y) { return y._gs && y._gs.y && y._gs.y.indexOf(x._gy) > -1; }).length]);
+      if (x._gs.s) near.push([q1({ c: 'SMB', gs: 's' }), '서울형 강소기업 전체', ITEMS.filter(function (y) { return y._gs && y._gs.s; }).length]);
+      if (has(x.location_sido)) near.push([q1({ c: 'SMB', sd: x.location_sido }), sidoS(x.location_sido) + '의 강소기업', ITEMS.filter(function (y) { return y._gs && y.location_sido === x.location_sido; }).length]);
+      if (x._c === 'SMB' && x._k) near.push([q1({ c: 'SMB', k: x._k }), KSIC[x._k][0] + ' 강소기업', ITEMS.filter(function (y) { return y._gs && y._k === x._k; }).length]);
+    }
     near = near.filter(function (n) { return n[2] > 1; });
-    if (near.length) s2 += '<section class="box s2"><h2>이어서 찾기</h2>' + (x._c !== 'PUB' ? '<p class="fnote">대기업(KSIC)과 중견기업(국민연금 신고 업종)은 업종 코드 체계가 달라 서로 잇지 않습니다.</p>' : '') + '<ul class="mates">' + near.map(function (n) { return '<li><a href="' + n[0] + '"><span>' + esc(n[1]) + '</span><i>' + fmt(n[2]) + '곳</i></a></li>'; }).join('') + '</ul></section>';
+    if (near.length) s2 += '<section class="box s2"><h2>이어서 찾기</h2>' + (x._c === 'ENT' || x._c === 'MID' ? '<p class="fnote">대기업(KSIC)과 중견기업(국민연금 신고 업종)은 업종 코드 체계가 달라 서로 잇지 않습니다.</p>' : '') + '<ul class="mates">' + near.map(function (n) { return '<li><a href="' + n[0] + '"><span>' + esc(n[1]) + '</span><i>' + fmt(n[2]) + '곳</i></a></li>'; }).join('') + '</ul></section>';
     /* 최하단: 미표기 안내 + 공식 홈페이지 + 출처 */
     var u = safeUrl(x.official_url), ids = (x.sources || [x.source]).filter(Boolean), links = '', names = [];
     ids.forEach(function (id) {
@@ -1255,7 +1349,7 @@
       if (su) links += '<a class="go' + ((u || links) ? ' line' : '') + '" href="' + esc(su) + '" target="_blank" rel="noopener noreferrer">' + IC.out + '<span>원자료 · ' + esc(S.short || host(su)) + '</span></a>';
       if (has(S.name)) names.push(S.name + (has(S.as_of) ? ' (' + S.as_of + ')' : ''));
     });
-    var scope = { ENT: '공정위·기업집단포털', PUB: '알리오', MID: '중견기업정보마당·국민연금 가입 사업장 내역', LPI: '행정안전부 지방공기업·출자출연기관 현황' }[x._c] || '공식 공개 데이터';
+    var scope = { ENT: '공정위·기업집단포털', PUB: '알리오', MID: '중견기업정보마당·국민연금 가입 사업장 내역', LPI: '행정안전부 지방공기업·출자출연기관 현황', SMB: '고용노동부 공고 명단·서울시 강소기업 현황' }[x._c] || '공식 공개 데이터';
     var mt = '<section class="miss"><p><b>미표기 항목은 ' + esc(scope) + '에 포함되지 않은 정보입니다.</b></p>' +
       (u ? '<a class="go" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + IC.out + '<span>공식 홈페이지 · ' + esc(host(u)) + '</span></a>' : '') +
       links +
@@ -1299,10 +1393,11 @@
       ENT: [['매출', '_rev'], ['종업원수', '_emp'], ['자산총액', '_ast'], ['업종', 'industry'], ['소재지', 'headquarters']],
       MID: [['국민연금 가입자', '_emp'], ['업종', 'industry'], ['주요 사업', 'main_products'], ['공식 홈페이지', 'official_url'], ['상장 종목코드', 'stock_code'], ['소재지', 'headquarters'], ['확인서', 'certificate_no']],
       PUB: [['매출', '_rev'], ['정원', '_emp'], ['하는 일', 'business_summary'], ['소재지', 'headquarters'], ['홈페이지', 'official_url']],
-      LPI: [['세부 유형', 'sub_category'], ['업무 유형', 'type_detail'], ['설립 지자체', 'founder'], ['시·도', 'location_sido'], ['설립 단위', 'region_scope']]
+      LPI: [['세부 유형', 'sub_category'], ['업무 유형', 'type_detail'], ['설립 지자체', 'founder'], ['시·도', 'location_sido'], ['설립 단위', 'region_scope']],
+      SMB: [['청년일자리 선정', '_gy'], ['업종', 'industry'], ['시·도', 'location_sido'], ['사업 내용', 'business_summary'], ['홈페이지', 'official_url']]
     };
-    h += '<h2>4대 분류와 채움 현황</h2><div class="cats">' + CATS.map(function (c) {
-      var l = ITEMS.filter(function (x) { return x._c === c.k; }), N = l.length || 1;
+    h += '<h2>분류와 채움 현황</h2><div class="cats">' + CATS.map(function (c) {
+      var l = ITEMS.filter(function (x) { return c.k === 'SMB' ? !!x._gs : x._c === c.k; }), N = l.length || 1;
       var bars = F[c.k].map(function (b) {
         var n = l.filter(function (x) { return x[b[1]] != null && x[b[1]] !== ''; }).length;
         return '<div><span>' + b[0] + '</span><u><s style="transform:scaleX(' + (n / N).toFixed(3) + ')"></s></u><em>' + fmt(n) + '</em></div>';
@@ -1339,7 +1434,14 @@
       '<li><b>숫자·업종·주소·분류는 원자료 그대로</b>입니다. 중견기업의 검색 낱말(<span class="code">kw</span>)·약칭(<span class="code">alias</span>)·사업 설명(<span class="code">business_summary</span>)은 공식 홈페이지·공시에서 확인해 <span class="code">data/companies.json</span>에 함께 적었고, 근거는 각 기업의 <span class="code">kw_source</span>에 남겼습니다. 확인되지 않은 기업은 업종 낱말만 있습니다.</li>' +
       '<li><b>금융감독원 DART 전자공시로 확인한 중견기업은 2,897곳</b>입니다(2026-11-21 조회). 이름만 같은 다른 법인을 피하려고 <b>DART 기업개황의 사업자등록번호가 이 명단과 같은 법인만</b> 붙였습니다(<span class="code">dart.biz_no_verified</span>). 그중 사업보고서를 내는 583곳의 「II. 사업의 내용 — 주요 제품 및 서비스」 표에서 제품·서비스 이름을 그대로 뽑아 456곳의 검색 낱말과 한 줄 설명을 채웠고, 나머지는 공시에 제품 표가 없어(서비스업·지주회사·건설공사 현황만 있는 경우) 억지로 만들지 않았습니다. 비상장 외감법인은 사업보고서를 내지 않아 DART에 사업 내용이 없고, 홈페이지 주소·업종코드만 확인해 넣었습니다.</li>' +
       '</ul>';
-    h += '<h2>원자료</h2><table class="tbl"><thead><tr><th>출처</th><th>무엇을 가져왔나</th><th>기준일 · 이용 조건</th></tr></thead><tbody>' + (m.sources || []).concat((LMETA && LMETA.sources) || []).concat((PMETA && PMETA.sources) || []).concat((GMETA && GMETA.sources) || []).map(function (s) {
+    if (SMETA) {
+      var SC = SMETA.counts || {};
+      h += '<h2>강소기업 두 명단</h2><p class="lead">고용노동부·중소벤처기업부 「청년일자리 강소기업」과 서울시 「서울형 강소기업」을 합친 ' + fmt(SC.total || 0) + '곳입니다(청년일자리 ' + fmt(SC.youth || 0) + ' · 서울형 ' + fmt(SC.seoul || 0) + ' · 두 명단 모두 ' + fmt(SC.both || 0) + '). 그중 ' + fmt(SC.marked || 0) + '곳은 이미 실린 중견기업·대기업 소속 법인이라 그 명함에 표시등만 켰습니다.</p><ul class="lim">' +
+        '<li><b>청년일자리 강소기업</b>은 2024~2026년도 선정 공고 명단(' + ['2024', '2025', '2026'].map(function (y) { return y + '년도 ' + fmt((SC.youth_by_year || {})[y] || 0); }).join(' · ') + ', 합계 ' + fmt(SC.youth_selections || 0) + '건)을 사업자등록번호로 합친 값입니다. 고용노동부 보도자료(2025-12-31)는 유효기간 3년 안의 기업을 ' + fmt(SC.youth_reported_valid || 0) + '곳이라 적었는데, 공고 명단을 합치면 ' + fmt(SC.youth || 0) + '곳입니다. 차이의 내역(선정 취소 등)은 공개되지 않아 공고 명단 그대로 실었습니다.</li>' +
+        '<li><b>서울형 강소기업</b>은 사업자등록번호가 공개되지 않아 이름(법인 표기를 뗀 이름)으로만 대조했습니다. 같은 이름이 둘 이상이거나 서울 소재가 아니면 잇지 않고 따로 실었습니다.</li>' +
+        '<li>대표자 이름·대표 전화·상세 주소는 옮기지 않았습니다. 소재지는 시·군·구까지입니다. 선정 뒤 상호가 바뀐 곳은 공고 당시 이름으로 실립니다.</li></ul>';
+    }
+    h += '<h2>원자료</h2><table class="tbl"><thead><tr><th>출처</th><th>무엇을 가져왔나</th><th>기준일 · 이용 조건</th></tr></thead><tbody>' + (m.sources || []).concat((LMETA && LMETA.sources) || []).concat((PMETA && PMETA.sources) || []).concat((GMETA && GMETA.sources) || []).concat(SMETA ? [{ id: 'MOEL', name: SRC.MOEL.name, url: SRC.MOEL.url, used_for: '청년일자리 강소기업 이름·소재지·업종·선정 연도', as_of: '2024~2026년도 공고', license: SMETA.sources.MOEL.license }, { id: 'SEOUL', name: SRC.SEOUL.name, url: SRC.SEOUL.url, used_for: '서울형 강소기업 이름·소재지·사업 내용·홈페이지', as_of: SRC.SEOUL.as_of, license: SMETA.sources.SEOUL.license }] : []).map(function (s) {
       var u = safeUrl(s.url);
       return '<tr><td>' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(s.name) + '</a>' : esc(s.name)) + ' <span class="code">' + esc(s.id) + '</span></td><td>' + esc(s.used_for || '') + '</td><td>' + esc(s.as_of || '') + ' · ' + esc(s.license || '') + '</td></tr>';
     }).join('') + '</tbody></table>';
@@ -1369,7 +1471,7 @@
     var r = readHash();
     if (view === 'list' && r.v !== 'list') { listY = window.pageYOffset; lastList = listHash(st); }
     if (r.v === 'item') { if (GBYID[r.id]) renderGroup(r.id); else renderItem(r.id); return; }
-    try { d.title = '기업 명함첩 · 대기업·대기업 그룹·중견기업·중앙·지방 공공기관 기업 위키'; } catch (e) {}
+    try { d.title = '기업 명함첩 · 대기업·대기업 그룹·중견기업·강소기업·중앙·지방 공공기관 기업 위키'; } catch (e) {}
     if (r.v === 'about') { renderAbout(); return; }
     var wasList = view === 'list', from = view;
     st = r.s;
@@ -1405,9 +1507,10 @@
       fetchJson('./data/local-public.json', function (n) { done += n - (gotL.lpi || 0); gotL.lpi = n; prog(done); }).catch(function () { return null; }),
       fetchJson('./data/public-2026.json').catch(function () { return null; }),
       fetchJson('./data/enrich.json').catch(function () { return null; }),
-      fetchJson('./data/groups.json').catch(function () { return null; })
+      fetchJson('./data/groups.json').catch(function () { return null; }),
+      fetchJson('./data/gangso.json').catch(function () { return null; })
     ]).then(function (R) {
-      var D = R[0], L = R[1], P = R[2], E = R[3], G = R[4];
+      var D = R[0], L = R[1], P = R[2], E = R[3], G = R[4], K = R[5];
       META = D.meta || {}; ITEMS = (D.companies || []).slice();
       /* 보강 레이어: 없거나 깨져도 원자료만으로 화면이 열린다(실패는 조용히 넘긴다) */
       if (E && E.aliases && E.profiles) {
@@ -1421,6 +1524,13 @@
         (P.sources || []).forEach(function (s) { SRC[s.id] = s; });
       }
       if (L) { LMETA = L.meta || {}; ITEMS = ITEMS.concat(L.institutions || []); }
+      /* 강소기업: 없거나 깨져도 나머지 분류는 그대로 연다(탭에서 뺀다) */
+      if (K && K.meta && K.companies) {
+        SMETA = K.meta; GSM = K.marks || {}; ITEMS = ITEMS.concat(K.companies);
+        var PG = SMETA.programs || {};
+        SRC.MOEL = { short: '고용노동부', name: '고용노동부 청년일자리 강소기업 선정 결과 공고(2024~2026년도)', url: (PG.youth || {}).press, as_of: SMETA.as_of };
+        SRC.SEOUL = { short: '서울시', name: '서울 열린데이터광장 서울형 강소기업 현황', url: (PG.seoul || {}).url, as_of: (PG.seoul || {}).updated };
+      }
       (META.sources || []).forEach(function (s) { SRC[s.id] = s; });
       ((LMETA && LMETA.sources) || []).forEach(function (s) { SRC[s.id] = s; });
       (META.tag_vocabulary || []).forEach(function (t) { TAGV[t.tag] = t; });
@@ -1428,6 +1538,7 @@
       if (SRC.MOIS_LGI) SRC.MOIS_LGI.short = '행정안전부'; if (SRC.MOIS_INV) SRC.MOIS_INV.short = '행정안전부'; if (SRC.PUBDATA_LGI) SRC.PUBDATA_LGI.short = '공공데이터포털'; if (SRC.PUBDATA_INV) SRC.PUBDATA_INV.short = '공공데이터포털';
       if (SRC.ALIO_STATUS) SRC.ALIO_STATUS.short = '알리오 지정현황'; if (SRC.MOFE_NOTICE) SRC.MOFE_NOTICE.short = '재정경제부 고시'; if (SRC.ALIO_LIST) SRC.ALIO_LIST.short = '공공기관 일반현황';
       if (!L) { CATS = CATS.filter(function (c) { return c.k !== 'LPI'; }); delete CK.LPI; }
+      if (!SMETA) { CATS = CATS.filter(function (c) { return c.k !== 'SMB'; }); delete CK.SMB; }
       for (var i = 0; i < ITEMS.length; i++) { BYID[ITEMS[i].id] = ITEMS[i]; prep(ITEMS[i]); }
       /* 기업집단: 없거나 깨져도 나머지 분류는 그대로 연다(탭에서 뺀다) */
       if (G && G.groups && G.groups.length) {
@@ -1440,7 +1551,7 @@
         GCAT.n = GROUPS.length;
       } else { GCAT.n = 0; }
       ENTREV = ITEMS.filter(function (x) { return x._c === 'ENT' && x._rev > 0; }).sort(function (a, b) { return b._rev - a._rev; });
-      CATS.forEach(function (c) { c.n = ITEMS.filter(function (x) { return x._c === c.k; }).length; });
+      CATS.forEach(function (c) { c.n = ITEMS.filter(function (x) { return c.k === 'SMB' ? !!x._gs : x._c === c.k; }).length; });
       dist(); album();
       /* 다른 섹터에서 ?q=로 들어오면 그 이름으로 바로 찾는다(직무·학과·지면에서 넘어오는 길). */
       var uq = '';
