@@ -209,7 +209,7 @@ python3 ops/scripts/synonym_eval.py                  # 상담 은어·동의어 
 ```
 
 - `smoke_test.py`·`shared_ui_probe.py`·`synonym_eval.py`는 `pip install playwright && python -m playwright install chromium`이 먼저 필요하다.
-- **`smoke_test.py`는 «칸»(화면 × 폭)을 나눠 동시에 잰다** — 기본은 CPU 수만큼(최대 4), `--jobs N` 또는 `JC_SMOKE_JOBS`로 바꾼다. thread마다 Playwright·브라우저를 따로 띄우고 결과는 칸 순서대로 합치므로 **재는 값·판정 기준·출력 순서는 예전과 같다**. 브라우저가 죽으면(`Target crashed`) 그 칸만 다시 띄워 한 번 더 잰다. 2026-12-03 도입 전 `smoke-tests` 9m24s(15분 한도에서 타임아웃 흔들림) → 도입 뒤 3분대.
+- **`smoke_test.py`는 «칸»(화면 × 폭)을 나눠 동시에 잰다** — 기본은 CPU 수만큼(최대 4), `--jobs N` 또는 `JC_SMOKE_JOBS`로 바꾼다. thread마다 Playwright·브라우저를 따로 띄우고 결과는 칸 순서대로 합치므로 **재는 값·판정 기준·출력 순서는 예전과 같다**. 브라우저가 죽으면(`Target crashed`) 그 칸만 다시 띄워 한 번 더 잰다. 2026-12-03 도입 전 `smoke-tests` 9m24s·10m18s(15분 한도에서 타임아웃 흔들림) → 도입 뒤 **3m50s**(run `46939284445` · 99칸 worker 4 · 재는 시간 143.7초) · 4m37s(run `46940805213`).
 - 공통 셸·금지 모션·정렬 기준점(`--only shell,motion,anchor`)은 `js` 검사에 함께 붙여 두었다 — 워크플로를 고치지 않아도 CI에서 돈다. 예외는 `ops/css-allow.tsv`에 이유와 함께 적고, **예외 한 줄은 위반 한 건만 덮는다**(같은 자리에 하나 더 생기면 실패).
 - 위 세 검사의 판정 로직은 `ops/tests/test_ui_checks.py`가 **고의 위반 샘플**로 시험한다. 규칙을 고칠 때 그 시험도 함께 고친다.
 - `synonym_eval.py`는 사전(`assistant/data/synonym-map.json`)이나 검색 엔진(`assistant/search.js`)을 고친 뒤
