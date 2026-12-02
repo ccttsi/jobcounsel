@@ -5,7 +5,7 @@
 - **왜 인용이 내려갔나**: 지침 10번 «낱말만 맞춘 색인은 인용하지 않는다»가 «그럼 아예 안 쓴다»로 학습됨 — 다중 인용 128 → 111문 · 인용 0문 1건(첫 발생) · 상담 −4.0(76.0)·제도 −1.5(74.6). ②③은 의도대로 작동(빼야 할 2 → 1문, FW-001 통과).
 - **채점 환경을 고정했다**: 덤프를 만든 검색 지점(`f378127e`)에 워크트리를 두고 검사기 3파일만 지금 판으로 올렸다 — HEAD 색인(typetalk·강소기업 12-02 합류)으로 재면 `ev_match` 90.3%(24문 어긋남)·인용 84.7 로 §9 재현이 깨진다. 이 조합에서 v18 답이 §9 숫자를 그대로 재현(85.1 · 98.8 · 100 · ev_match 100)한 뒤 v19 를 쟀다.
 - **보조 채점 심사자 교체**: qwen 하루 토큰 한도(198,933/200,000) 소진 → `openai/gpt-oss-20b` 로 v19 60문 + v18 같은 60문을 다시 채점(워크트리에서만 routing·출력 한도 조정, 커밋 안 함). AUP 1.58 과 같은 자 비교는 09:00 KST 한도 회복 뒤 qwen 재측정으로 채운다.
-- **산출물**: `ops/ftn/FTN4_COMPARISON.md` §11(결과·항목표·조건·바뀐 자리·증거 답·채점 환경·남은 것) · `ops/ftn/eval/`(ftn4_answers_v19 · ftn4_report_v19 · ftn4_compare_v19 · ftn4_run_v19 · README 판 표) · `ops/TODO.md`. PR **#___PENDING___**.
+- **산출물**: `ops/ftn/FTN4_COMPARISON.md` §11(결과·항목표·조건·바뀐 자리·증거 답·채점 환경·남은 것) · `ops/ftn/eval/`(ftn4_answers_v19 · ftn4_report_v19 · ftn4_compare_v19 · ftn4_run_v19 · README 판 표) · `ops/TODO.md`. PR **#678**.
 - **다음 시작 파일**: `ops/ftn/sources/guide_summary.md` 10번(인용 기준) · `ops/ftn/FTN4_COMPARISON.md` §11-7 · `ops/ftn/eval/README.md`(채점 환경 고정 규율).
 
 ## 2026-12-02 — 브리핑 색인 번호 칸 44px — 9장일 때 5+4 두 줄 (누가: 피클)
