@@ -2,6 +2,11 @@
 #   15125273 알리오 공공기관 채용정보 + 15074408 국가자격 시험일정
 #   바뀐 것이 있을 때만 data/openapi/에 커밋한다(변경 없으면 조용히 끝난다).
 #   수동: Actions → openapi-daily → Run workflow
+#   수집·매니페스트·커밋은 `ops/scripts/sync_openapi_{tier}.py` 가 맡는다 — 바뀐 자료가 있으면 스크립트가
+#   먼저 커밋·푸시하고(매니페스트 층돌은 스스로 다시 만들어 푼다), 아래 «바뀐 자료 커밋» 단계는
+#   "변경 없음"으로 조용히 지나간다. 스크립트가 커밋하지 못한 경우의 안전망으로 남겨 둔다.
+#   동시성 그룹을 세 워크플로가 함께 쓴다(`openapi-data-…`) — 긴 월간 수집이 끝난 뒤에 일일이 시작해
+#   같은 `data/openapi/MANIFEST.json` 을 동시에 다시 만드는 일 자체를 줄인다(2026-12-02).
 name: openapi-daily
 
 on:
@@ -22,7 +27,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: openapi-daily-${{ github.ref_name }}
+  group: openapi-data-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -50,7 +55,6 @@ jobs:
           if [ -n "$ONLY" ]; then ARGS="$ARGS --only $ONLY"; fi
           python3 ops/scripts/sync_openapi_daily.py $ARGS --summary-file "$GITHUB_STEP_SUMMARY"
 
-      # 저장 전에 저장소 규칙(JSON·저작권·JS)을 한 번 더 통과시킨다.
       - name: 저장소 검사
         if: ${{ inputs.dry_run != true }}
         run: python3 ops/scripts/validate_repo.py --only json,license,js

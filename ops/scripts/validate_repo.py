@@ -1818,8 +1818,8 @@ def run_gate_checks():
     for case, trace in list(result.failures) + list(result.errors):
         last = (trace.strip().splitlines() or [""])[-1]
         fail("gate", f"{case.id().rsplit('.', 1)[-1]} — {last[:160]}")
-    note(f"수집 게이트 단위 검사 — {result.testsRun}건 중 실패 {len(result.failures)}·오류 {len(result.errors)}"
-         " (라이선스·미래 시행일·필수값 차단 + 저장소 자료 오탐 0)")
+    note(f"수집 게이트·Open API 동기화 단위 검사 — {result.testsRun}건 중 실패 {len(result.failures)}·오류 {len(result.errors)}"
+         " (라이선스·미래 시행일·필수값 차단 + 저장소 자료 오탐 0 + 부분 성공·매니페스트 층돌 해소)")
 # ---------------------------------------------------------------- 3-8b) 비서 질문 범위 판정기 (2026-11-25)
 #   자료실과 관계없는 요청(코드 작성·주가·날씨 …)을 거르는 assistant/scope.js 를 브라우저와 서버가 함께 쓴다.
 #     ① 서버 사본(supabase/functions/assistant-proxy/scope.js)이 원본과 바이트까지 같은가
@@ -3629,7 +3629,7 @@ def main():
         print(f"· {line}")
     print("-" * 72)
     if problems:
-        labels = {"json": "데이터·스키마", "license": "저작권 가드레일", "js": "JS·CSS 문법", "css": "CSS 문법", "numflow": "숫자 칸 줄바꿈", "ecg": "심전도 60분 표", "shell": "공통 셸(전 지면)", "motion": "금지 모션 속성", "anchor": "보조 액션 정렬 기준점", "presets": "상담 프리셋 장부", "gate": "수집 게이트 단위 검사", "sectors": "섹터 장부·색", "flow": "27번 플로우·마이덱", "text": "화면 문구(맞춤법·중복)", "count": "자료 개수 수치", "dates": "법령 시행일", "legal": "공용 법정 수치", "scope": "비서 질문 범위", "guard": "비서 주입·탈옥 분류기", "pii": "개인정보 마스킹", "eval": "AUP-2 성적표 문항", "answercheck": "AUP-5 답 검사기", "qtype": "AUP-6 질문 유형 판정기", "router": "앞단 라우터·계산 툴", "gaup": "G-AUP 판정기", "ftn": "FTN-1 문답집 후보", "graph": "제도·법령 지식 그래프", "preload": "섹터 연관 지도·미리 받기", "immune": "죽은 링크·마감 자가 면역", "role": "역할 가드레일", "expose": "내부 문서 노출 차단"}
+        labels = {"json": "데이터·스키마", "license": "저작권 가드레일", "js": "JS·CSS 문법", "css": "CSS 문법", "numflow": "숫자 칸 줄바꿈", "ecg": "심전도 60분 표", "shell": "공통 셸(전 지면)", "motion": "금지 모션 속성", "anchor": "보조 액션 정렬 기준점", "presets": "상담 프리셋 장부", "gate": "수집 게이트·동기화 단위 검사", "sectors": "섹터 장부·색", "flow": "27번 플로우·마이덱", "text": "화면 문구(맞춤법·중복)", "count": "자료 개수 수치", "dates": "법령 시행일", "legal": "공용 법정 수치", "scope": "비서 질문 범위", "guard": "비서 주입·탈옥 분류기", "pii": "개인정보 마스킹", "eval": "AUP-2 성적표 문항", "answercheck": "AUP-5 답 검사기", "qtype": "AUP-6 질문 유형 판정기", "router": "앞단 라우터·계산 툴", "gaup": "G-AUP 판정기", "ftn": "FTN-1 문답집 후보", "graph": "제도·법령 지식 그래프", "preload": "섹터 연관 지도·미리 받기", "immune": "죽은 링크·마감 자가 면역", "role": "역할 가드레일", "expose": "내부 문서 노출 차단"}
         for check in ("json", "license", "js", "css", "numflow", "ecg", "shell", "motion", "anchor", "presets", "gate", "sectors", "flow", "text", "count", "dates", "legal", "scope", "guard", "pii", "eval", "answercheck", "qtype", "router", "gaup", "ftn", "graph", "preload", "immune", "role", "expose"):
             if check not in by_check:
                 continue

@@ -20,9 +20,13 @@ from sync_openapi_common import (  # noqa: E402
     SOURCES,
     as_list,
     body_items,
+    GitError,
+    commit_data,
+    commit_requested,
     ensure_ok,
     get_json,
     kst_now,
+    last_run,
     load_key,
     make_parser,
     paginate,
@@ -34,6 +38,8 @@ from sync_openapi_common import (  # noqa: E402
 )
 
 KEY = None
+DRY_RUN = False
+LIMIT = 0
 
 
 def alio() -> int:
@@ -118,9 +124,19 @@ def main() -> int:
     KEY, LIMIT, DRY_RUN = load_key("DATA_GO_KR_API_KEY", "data_go_kr_key"), args.limit, args.dry_run
     keys = selected(args.only, "daily")
     funcs = {"alio_recruitment": alio, "qual_exam_schedule": exam}
-    code = run_sources(keys, funcs, "Open API 일일 동기화 (06:00 KST)", args.summary_file)
+    code = run_sources(keys, funcs, "Open API 일일 동기화 (06:00 KST)", args.summary_file, strict=args.strict)
     validate_outputs((KEY,))
     update_manifest()
+    if commit_requested(args):
+        try:
+            commit_data(
+                f"🔄 Open API 일일 갱신 — 알리오 채용·국가자격 시험일정 {kst_now():%Y-%m-%d}",
+                failed_keys=tuple(last_run()["failed"]),
+                summary_file=args.summary_file,
+            )
+        except GitError as exc:
+            notice("error", "Open API 커밋·푸시 실패", str(exc))
+            return 2
     return code
 
 
