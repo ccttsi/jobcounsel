@@ -264,6 +264,39 @@ class CitationTest(unittest.TestCase):
         self.assertIn(4, info["mentioned"])
         self.assertLessEqual(len(shaped["refs"]), citation.MAX_REFS)
 
+    def test_exclude_sector_is_not_added_even_if_answer_names_it(self):
+        """FTN-4 v18 — 답이 이름을 불러도 «빼야 할 섹터»(theory 등)는 인용으로 더하지 않는다(§9-5 ②)."""
+        base = self._four(ident="X-1", refs=(1,),
+                          answer="먼저 최저임금을 확인하고, 직업상담 이론 위키에서 배경 이론을 보세요.")
+        base["input"] = base["input"].replace(
+            "【직업상담 법전】 조문 모음.", "【직업상담 이론 위키】 이론 163개를 모았습니다. (화면: ./theory/)")
+        shaped, info = citation.apply(base)
+        bodies = {n: b for n, b in citation.evidence_blocks(shaped["input"])}
+        cited = " ".join(bodies[n] for n in shaped["refs"])
+        self.assertNotIn("직업상담 이론 위키", cited)     # 더하지 않는다
+        self.assertIn(4, info["skipped"])                 # 왜인지 기록에 남는다
+        self.assertEqual(info["mentioned"], [])
+
+    def test_record_exclude_overrides_default(self):
+        """레코드에 `exclude` 칸이 있으면 그 목록이 기본 다섯 섹터를 이긴다(문항마다 다를 수 있다)."""
+        base = self._four(ident="X-2", refs=(1,), answer="고용24에서 확인하고 고용 사이트 안내판도 보세요.")
+        base["input"] = base["input"].replace("【고용24】 채용·훈련 신청.", "【고용 사이트 안내판】 고용24. (화면: ./portals/)")
+        base["exclude"] = ["portals"]
+        shaped, info = citation.apply(base)
+        bodies = {n: b for n, b in citation.evidence_blocks(shaped["input"])}
+        self.assertNotIn("고용 사이트 안내판", " ".join(bodies[n] for n in shaped["refs"]))
+        self.assertEqual(info["exclude"], ["portals"])
+
+    def test_draft_refs_keep_exclude_sector(self):
+        """초안이 스스로 적은 인용은 건드리지 않는다 — 이론 질문에서는 theory 가 정답이다."""
+        base = record("X-3", q="크럼볼츠의 사회학습이론 네 요인은?", answer="학습 경험·환경 사건·우연 활용·자기효능감입니다.",
+                      evidence=("【직업상담 이론 위키】 크럼볼츠 이론. (화면: ./theory/)",
+                                "【커리어데칼코마니】 학과→직업. (화면: ./decalcomania/)"), refs=(1,))
+        shaped, info = citation.apply(base)
+        bodies = {n: b for n, b in citation.evidence_blocks(shaped["input"])}
+        self.assertIn("직업상담 이론 위키", " ".join(bodies[n] for n in shaped["refs"]))
+        self.assertEqual(len(shaped["refs"]), 1)
+
     def test_refusal_is_untouched(self):
         base = record("R-1", q="오늘 날씨 어때요?", answer="자료실 범위 밖이라 답하지 않아요. 진로 상담으로 물어보세요.",
                       evidence=(), refs=())

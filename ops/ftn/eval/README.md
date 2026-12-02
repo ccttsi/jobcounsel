@@ -50,12 +50,13 @@ python3 ops/ftn/eval/compare_ftn4.py --ftn ops/ftn/eval/ftn4_report_v17.json --a
 | v16 (2026-11-30) | `ftn4_inputs.jsonl` (같음) | `ccttsi/witw-ftn4-eval` | `ccttsi/ftn-4-compare-v16` | `ftn4_answers_v16.jsonl` | `ftn4_report.json` |
 | v17 (2026-12-01) | `ftn4_inputs.jsonl` (같음) | `ccttsi/witw-ftn4-eval-v17` | `ccttsi/ftn-4-compare-v17` | `ftn4_answers_v17.jsonl` | `ftn4_report_v17.json` |
 | v18 (2026-12-01 학습 · 12-02 추론) | **`ftn4_inputs_v18.jsonl`** (`system` 만 바뀜) | `ccttsi/witw-ftn4-eval-v18` | `ccttsi/ftn-4-compare-v18` | `ftn4_answers_v18.jsonl` | `ftn4_report_v18.json` · 비교 `ftn4_compare_v18.json` · 추론 기록 `ftn4_run_v18.json` |
+| v19 (2026-12-02 학습·추론) | **`ftn4_inputs_v19.jsonl`** (`system` 만 바뀜 · sha256_16 `576e693c194163a3`) | `ccttsi/witw-ftn4-eval-v19` | `ccttsi/ftn-4-compare-v19` | `ftn4_answers_v19.jsonl` | `ftn4_report_v19.json` · 비교 `ftn4_compare_v19.json` · 추론 기록 `ftn4_run_v19.json` |
 
 - **입력은 판이 달라도 같은 파일입니다**(`sha256_16 = 1ff0689e427fa801`). 검색·근거·번호가 같아야 두 판을 견줄 수 있으므로 덤프를 다시 만들지 않습니다.
-  **예외 — v18**: FTN 지침 요약(`guide_summary.md`) 10번을 AUP `prompt.ts` 의 refs 규칙에 맞추면서 `system` 칸이 바뀌었습니다.
-  그래서 v18 은 `ftn4_inputs_v18.jsonl`(sha256_16 `e2500bf9cd10be61`)을 씁니다. 다시 만들어 대조한 결과 차이는
-  **`system` 248건**(지침 1,284 → 1,451자)과 알려진 동점 1문(`INT-YTH-023` 의 `talk`↔`interview`)뿐이고,
-  `evidence`·`user`(근거 목록·본문·질문)는 v17 과 같습니다. 채점할 때도 이 파일의 사본을 `--dump-inputs` 로 줍니다.
+  **예외 — v18·v19**: FTN 지침 요약(`guide_summary.md`)을 고칠 때마다 `system` 칸이 바뀝니다. v18 은 10번(refs 규칙)을 AUP `prompt.ts` 에 맞추면서
+  `ftn4_inputs_v18.jsonl`(sha256_16 `e2500bf9cd10be61`)을, v19 는 2번(근거 밖 예시 금지)·10번(낱말만 맞춘 색인 인용 금지)·안내 틀을 보강하면서
+  `ftn4_inputs_v19.jsonl`(sha256_16 `576e693c194163a3`)을 씁니다. v19 파일은 v18 파일에서 **`system` 칸 248개만** 지금 지침(1,731자)으로 바꾸고
+  `evidence`·`user`(근거 목록·본문·질문)는 한 글자도 건드리지 않았습니다(대조 확인 — 바뀐 키가 `system` 하나뿐).
 - **v18 완료(2026-12-02 03:48 KST · 107.2분 · 248/248 · 완주)** — 위 ⓐⓑ 를 그대로 돌렸습니다. 다만 채점은 셸 한 번 5분 한도와 보조 채점(Groq) 간격 때문에 **문항을 60+30+62+63+63+54(거절)로 나눠 돌리고 `--merge` 로 이어 붙였습니다**(`ftn4_report_v18.json` 의 `merged_from` 6장). 보조 채점은 **AUP 기준선이 채점된 바로 그 60문**으로 맞췄습니다.
 - 채점기 환경은 v16 답과 v17 답을 다시 채점해 확인했습니다 — v16 인용 66.5 · 빼야 할 자료 97.0 · 수치 100(32) · 검색 83.5/94.0, v17 인용 80.2 · 수치 100(32) · 빼야 할 100 · `ev_match` 99.6 이 그대로 나왔습니다(`ensure` 규칙이 든 지금 검사기 기준 — v17의 옛 96.9 는 §8-3 뒤 100).
 - 답 파일의 `model` 칸은 노트북 `CONFIG["label"]` 이 적습니다(`ftn3b-v16` / `ftn3b-v17`). 판을 바꿀 때는 이 값만 고치고 노트북을 다시 만듭니다.

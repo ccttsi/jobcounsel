@@ -367,6 +367,20 @@ globalThis.JCAssistCheckData = {
    "forms": [
     "9,288원"
    ]
+  },
+  {
+   "key": "minimumWage.hourly",
+   "group": "minimumWage",
+   "label": "최저임금 시급(기준 금액)",
+   "all": [
+    "최저임금",
+    "(?:위반|위배|미달|못\\s*미치|불법)",
+    "(?:시급|시간급|시간당)",
+    "(?:9,?288|수습)"
+   ],
+   "forms": [
+    "10,320원"
+   ]
   }
  ],
  "groups": {

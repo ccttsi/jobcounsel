@@ -2627,6 +2627,23 @@ def run_ftn_checks():
     check_ftn_citation_balance()
 
 
+def shaded_banned(citation, shaped, info, record):
+    """«답이 부른 자료» 로 더한 인용이 빼야 할 섹터(theory·parsons·dacum·grad·library)인지 — 회귀 감시.
+
+    v18 은 이 자리에서 theory·dacum 을 끌어와 «빼야 할 자료 인용 0» 을 두 문항 깨뜨렸다(§9-5 ②).
+    초안이 스스로 적은 `refs` 는 이론 질문의 정답일 수 있으므로 더하기(`mentioned`)만 본다.
+    """
+    banned = set(info.get("exclude") or citation.EXCLUDE_SECTORS)
+    bodies = {n: body for n, body in citation.evidence_blocks(record.get("input", ""))}
+    where = {old + 1: new + 1 for new, old in enumerate(info.get("order") or [])}
+    out = []
+    for before in info.get("mentioned") or []:
+        body = bodies.get(before, "")
+        if citation.sector_of(body) in banned:
+            out.append(where.get(before, before))
+    return out
+
+
 def check_ftn_citation_balance():
     """학습 답의 인용 번호가 «한 자리»에 몰리지 않는지 본다(FTN-4 v17 회귀).
 
@@ -2642,6 +2659,7 @@ def check_ftn_citation_balance():
         fail("ftn", f"citation.py 를 싣지 못했다 — {type(exc).__name__}: {exc}")
         return
     counts, rows, permuted = {}, 0, 0
+    banned_added = []
     for name in ("train.jsonl", "valid.jsonl"):
         path = os.path.join(ROOT, "mlc", "qa", name)
         if not os.path.exists(path):
@@ -2650,11 +2668,18 @@ def check_ftn_citation_balance():
             for line in fh:
                 if not line.strip():
                     continue
-                shaped, info = citation.apply(json.loads(line))
+                record = json.loads(line)
+                shaped, info = citation.apply(record)
                 rows += 1
                 permuted += 1 if info["permuted"] else 0
+                for num in shaded_banned(citation, shaped, info, record):
+                    banned_added.append(f"{record.get('id')}:e{num}")
                 for num in shaped.get("refs") or []:
                     counts[f"e{num}"] = counts.get(f"e{num}", 0) + 1
+    if banned_added:
+        fail("ftn", "«답이 부른 자료» 인용 확정이 빼야 할 섹터를 더했다(FTN-4 v18 회귀) — "
+                   + ", ".join(banned_added[:5]))
+        return
     total = sum(counts.values())
     if not rows:
         return
