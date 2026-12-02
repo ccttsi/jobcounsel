@@ -3,13 +3,18 @@
 
     python3 -m unittest ops/tests/test_openapi_sync.py -v
 
-2026-12-01 실장애 두 건을 잡는 시험이다.
+2026-12-01·12-02 실장애를 잡는 시험이다.
 
   ① **부분 성공** — 소스 하나가 실패해도 나머지가 받은 자료의 커밋이 사라지지 않는다.
      (금융위 2종 429 → 국세청 7,452·OpenDART 9,232·법제처 7건까지 커밋 취소)
   ② **매니페스트 층돌 자동 해소** — 일일·주간·월간이 같은 `MANIFEST.json`을 다시 만들다
      `git pull --rebase`가 층돌해도, 매니페스트만 디스크의 자료로 다시 만들어 두 주기의
      자료가 모두 남은 채로 푸시된다. data/openapi 밖이 층돌하면 손대지 않고 멈춘다.
+  ③ **오류 봉투** — `OpenAPI_ServiceResponse.cmmMsgHeader`(returnReasonCode 04·22·30 …)를
+     «코드도 메시지도 없는 정상 응답»으로 읽어 0건 성공으로 둔갑하지 않는다.
+     (12-02 국가자격 시험일정 160건 → 0건)
+  ④ **빈 응답 가드** — 응답 0건이 와도 기존 JSON을 빈 파일로 덮어쓰지 않는다.
+     `--allow-empty`를 준 실행에서만 지운다(첫 수집은 예외).
 
 네트워크·인증키는 쓰지 않는다(임시 폴더의 가짜 저장소로만 돈다).
 """
@@ -38,11 +43,18 @@ from sync_openapi_common import (  # noqa: E402
     GitError,
     QuotaExceeded,
     SourceError,
+    body_items,
     commit_data,
+    ensure_ok,
+    gateway_code,
+    make_parser,
     manifest_document,
+    parse_xml,
     quota_exhausted,
     run_sources,
+    set_allow_empty,
     update_manifest,
+    write_source,
 )
 
 
@@ -335,6 +347,138 @@ class CommitConflictTest(_GitRepo):
         self.assertEqual(
             self.git(self.work, "diff", "--name-only", "--diff-filter=U").stdout.strip(), ""
         )
+
+
+class GatewayErrorTest(unittest.TestCase):
+    """공공데이터포털 오류 봉투를 «0건 정상»으로 읽지 않는다(12-02 국가자격 시험일정 사고)."""
+
+    @staticmethod
+    def service_response(code: str, msg: str = "HTTP 에러") -> dict:
+        return {
+            "OpenAPI_ServiceResponse": {
+                "cmmMsgHeader": {
+                    "errMsg": msg,
+                    "returnAuthMsg": msg,
+                    "returnReasonCode": code,
+                }
+            }
+        }
+
+    def test_code_is_read_from_service_response_header(self):
+        self.assertEqual(gateway_code(self.service_response("04")), ("04", "HTTP 에러"))
+
+    def test_04_http_error_is_a_source_error_not_zero_rows(self):
+        with self.assertRaises(SourceError) as ctx:
+            ensure_ok(self.service_response("04"))
+        self.assertIn("04", str(ctx.exception))
+
+    def test_22_daily_quota_is_quota_not_failure(self):
+        with self.assertRaises(QuotaExceeded):
+            ensure_ok(self.service_response("22", "일일 서비스 요청한도 횟수 초과"))
+
+    def test_30_unregistered_key_waits_for_approval(self):
+        with self.assertRaises(AuthPending):
+            ensure_ok(self.service_response("30", "등록되지 않은 서비스키"))
+
+    def test_header_without_wrapper_is_read_too(self):
+        """`cmmMsgHeader` 없이 `OpenAPI_ServiceResponse` 밑에 바로 온 경우."""
+        payload = {"OpenAPI_ServiceResponse": {"returnReasonCode": "04", "returnAuthMsg": "HTTP 에러"}}
+        self.assertEqual(gateway_code(payload), ("04", "HTTP 에러"))
+
+    def test_xml_error_envelope_is_read_too(self):
+        xml = (
+            b"<OpenAPI_ServiceResponse><cmmMsgHeader>"
+            b"<errMsg>HTTP \xec\x97\x90\xeb\x9f\xac</errMsg>"
+            b"<returnAuthMsg>HTTP \xec\x97\x90\xeb\x9f\xac</returnAuthMsg>"
+            b"<returnReasonCode>04</returnReasonCode>"
+            b"</cmmMsgHeader></OpenAPI_ServiceResponse>"
+        )
+        with self.assertRaises(SourceError):
+            ensure_ok(parse_xml(xml))
+
+    def test_normal_envelope_still_passes(self):
+        payload = {
+            "response": {
+                "header": {"resultCode": "00", "resultMsg": "NORMAL SERVICE"},
+                "body": {"items": {"item": [{"qualgbNm": "국가기술자격"}]}, "totalCount": 1},
+            }
+        }
+        ensure_ok(payload)  # 예외가 나지 않아야 한다
+        self.assertEqual(len(body_items(payload["response"]["body"])), 1)
+
+    def test_body_without_any_code_is_not_an_error_by_itself(self):
+        """코드가 없는 평범한 본문은 여기서 막지 않는다 — 빈 응답 가드가 두 번째 그물이다."""
+        payload = {"body": {"items": {"item": []}, "totalCount": 0}}
+        ensure_ok(payload)
+        self.assertEqual(gateway_code(payload), ("", ""))
+
+
+class EmptyResponseTest(_FakeData):
+    """응답 0건이 기존 자료를 지우지 않는다 — `--allow-empty`만 예외(12-02 재발 방지)."""
+
+    def setUp(self):
+        super().setUp()
+        self.write("alio/recruitment.json", [{"id": 1}, {"id": 2}])
+        common.set_allow_empty(False)
+
+    def tearDown(self):
+        common.set_allow_empty(False)
+        super().tearDown()
+
+    def _document(self, rel: str = "alio/recruitment.json") -> dict:
+        return json.loads((self.data / rel).read_text(encoding="utf-8"))
+
+    def test_empty_response_keeps_existing_file(self):
+        with self.assertRaises(SourceError) as ctx:
+            run_quiet(write_source, "alio_recruitment", [])
+        self.assertIn("지우지 않았다", str(ctx.exception))
+        self.assertIn("2건", str(ctx.exception))
+        self.assertEqual(len(self._document()["items"]), 2)  # 파일은 그대로
+
+    def test_allow_empty_lets_the_file_be_blanked(self):
+        common.set_allow_empty(True)
+        self.assertTrue(run_quiet(write_source, "alio_recruitment", []))
+        document = self._document()
+        self.assertEqual(document["count"], 0)
+        self.assertEqual(document["items"], [])
+
+    def test_first_collection_may_be_empty(self):
+        """처음 받는 소스가 정말 0건일 수 있다 — 기존 파일이 없으면 그대로 쓴다."""
+        (self.data / "alio/recruitment.json").unlink()
+        self.assertTrue(run_quiet(write_source, "alio_recruitment", []))
+        self.assertEqual(self._document()["items"], [])
+
+    def test_empty_over_empty_is_no_change(self):
+        self.write("alio/recruitment.json", [])
+        self.assertFalse(run_quiet(write_source, "alio_recruitment", []))
+
+    def test_guard_failure_marks_source_failed_and_keeps_data(self):
+        summary = self.root / "summary.md"
+        code = run_quiet(
+            run_sources,
+            ["alio_recruitment"],
+            {"alio_recruitment": lambda: write_source("alio_recruitment", [])},
+            "시험 동기화",
+            str(summary),
+        )
+        self.assertEqual(code, 1)                      # 받은 것이 없으니 실행은 실패로
+        self.assertEqual(common.last_run()["failed"], ["alio_recruitment"])
+        self.assertIn("실패", summary.read_text(encoding="utf-8"))
+        self.assertEqual(len(self._document()["items"]), 2)  # 그래도 기존 자료는 남는다
+
+
+class AllowEmptyFlagTest(unittest.TestCase):
+    """`--allow-empty`는 기본으로 꺼져 있고, 세 주기 모두 같은 스위치를 적용한다."""
+
+    def test_flag_defaults_off(self):
+        parser = make_parser("시험", "daily")
+        self.assertFalse(parser.parse_args([]).allow_empty)
+        self.assertTrue(parser.parse_args(["--allow-empty"]).allow_empty)
+
+    def test_every_tier_applies_the_flag(self):
+        for tier in ("daily", "weekly", "monthly"):
+            source = (Path(SCRIPTS) / f"sync_openapi_{tier}.py").read_text(encoding="utf-8")
+            self.assertIn("set_allow_empty(args.allow_empty)", source, tier)
 
 
 if __name__ == "__main__":

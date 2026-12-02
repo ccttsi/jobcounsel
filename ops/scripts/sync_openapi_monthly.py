@@ -46,6 +46,7 @@ from sync_openapi_common import (  # noqa: E402
     last_run,
     load_key,
     make_parser,
+    notice,
     month_window,
     parallel_map,
     parse_xml,
@@ -53,6 +54,7 @@ from sync_openapi_common import (  # noqa: E402
     request_raw,
     run_sources,
     selected,
+    set_allow_empty,
     update_manifest,
     validate_outputs,
     write_source,
@@ -528,6 +530,7 @@ def main() -> int:
     global DATA_KEY, DART_KEY, CAREERNET_KEY, LIMIT, OFFSET, DRY_RUN, WORKERS, MAX_AGE_DAYS
     parser = make_parser(__doc__ or "", "monthly")
     args = parser.parse_args()
+    set_allow_empty(args.allow_empty)
     DRY_RUN, LIMIT, OFFSET, WORKERS, MAX_AGE_DAYS = args.dry_run, args.limit, args.offset, args.workers, args.max_age_days
     keys = selected(args.only, "monthly")
     DATA_KEY = load_key("DATA_GO_KR_API_KEY", "data_go_kr_key")

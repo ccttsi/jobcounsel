@@ -29,9 +29,11 @@ from sync_openapi_common import (  # noqa: E402
     last_run,
     load_key,
     make_parser,
+    notice,
     paginate,
     run_sources,
     selected,
+    set_allow_empty,
     update_manifest,
     validate_outputs,
     write_source,
@@ -121,6 +123,7 @@ def main() -> int:
     global KEY, LIMIT, DRY_RUN
     parser = make_parser(__doc__ or "", "daily")
     args = parser.parse_args()
+    set_allow_empty(args.allow_empty)
     KEY, LIMIT, DRY_RUN = load_key("DATA_GO_KR_API_KEY", "data_go_kr_key"), args.limit, args.dry_run
     keys = selected(args.only, "daily")
     funcs = {"alio_recruitment": alio, "qual_exam_schedule": exam}
