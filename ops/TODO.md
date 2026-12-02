@@ -17,7 +17,7 @@
   - [x] **덤 허용표 3곳** — 2026-12-03 국내 브라우저(exit: KR)로 확인: `www.hankyung.com`(403·대문 열림, http→https 로 주소도 올림) · `www.jobplanet.co.kr`(403·잡플래닛 대문 열림) · `www.liblicense.kr`(응답 8~9초로 점검기 한도 8초 초과·사서자격증 화면 바로 열림).
   - [x] **시험** — `immune_check.py --self-test`(판정 17 · 날짜 6 · 마감 4 · 큐 6, 신규 2) · `test_immune.py` **40건**(신규 4: 알림 분리·수집 나이·넘김 그대로 두기·리포트 분리) · `validate_repo.py --only json,license` 통과(node 22) · `data/sector-affinity.json` 재생성(URL 길이 변화).
   - [x] **결과** — 수리 큐 **3 → 0건**(P0 0 · P1 0 · P2 0 · P3 0 · P4 0) · 확인함 4건 · 죽음·실패·느림·차단 0 · 문서 `ops/IMMUNE.md`·`ops/CI.md` 갱신.
-  - [ ] PR #675 → CI 3종 초록 → 스쿼시 머지 · 원격 브랜치 삭제 · 노션 대화실 `= 0`(머지 해시는 그 줄에 적는다).
+  - [x] PR #675 → CI 3종 초록(static-checks 44초 · smoke-tests 3분50초 · Cloudflare Pages) → 스쿼시 머지 **`3adef7d4`** · 원격 브랜치 `fix/immune-queue-1203` 삭제 · 노션 대화실 `= 0` · 라이브 `witw.pages.dev` 확인(portals `cm/main.do`·cert `q-net.or.kr/`·`tta.or.kr/tta` 반영, immune report 큐 0).
 - **2026-12-03 smoke-tests 실행 시간 단축 — 화면×폭 «칸» 병렬 (누가: 피클)** — `smoke-tests`가 15분 한도에 붙어 타임아웃으로 흔들렸다(run `46933691513` **9m24s** · `46934567721` **10m18s** · 15m14s 타임아웃 flake).
   - [x] **원인(프로파일)** — 21지면×2폭을 한 줄로 열면서 지면마다 **3테마 재열기(1.6초 대기×3)** 와 **settle 2.5초**를 기다렸고, 전 섹터 스위프 54회(화면×폭)도 순차였다. 고정 대기 합계가 CPU 일보다 길었다.
   - [x] **수정** — `ops/scripts/smoke_test.py`가 «칸»(화면×폭)을 thread로 나눠 동시에 잰다. thread마다 Playwright·브라우저를 따로 띄우고(sync API는 thread 사이에서 안전하지 않다), 결과는 **칸 순서대로 되돌려 합쳐** 출력·요약표·실패 그림 이름을 예전과 같게 둔다. 정적 서버는 `ThreadingHTTPServer` + 12자리 pool. 브라우저가 죽으면(`Target crashed`) 그 칸만 다시 띄워 **한 번 더** 잰다(«예외»일 때만 — 실패 판정은 다시 재지 않는다). `--jobs`(기본 CPU 수·최대 4)·`JC_SMOKE_JOBS`로 조절, `--jobs 1`이면 예전과 똑같이 한 줄.
