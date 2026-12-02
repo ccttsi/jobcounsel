@@ -263,40 +263,42 @@ class QueueTest(unittest.TestCase):
                 "end": end, "days_left": -1, "closable": closable, "auto_refresh": auto, "schedule": schedule}
 
     def test_dead_link_first(self):
-        queue = I.build_queue(self.config(), [self.row("https://dead.example/", "dead", "HTTP 404", 404)],
-                              [self.deadline("1", "expiring", end="2026-12-02")], [], [], TODAY)
+        queue, _ = I.build_queue(self.config(), [self.row("https://dead.example/", "dead", "HTTP 404", 404)],
+                                 [self.deadline("1", "expiring", end="2026-12-02")], [], [], TODAY)
         self.assertEqual(queue[0]["kind"], "dead_link")
         self.assertIn("deadline_expiring", [item["kind"] for item in queue])
 
     def test_feed_does_not_flood_the_queue(self):
         rows = [self.deadline(str(i), "closed", auto=True) for i in range(50)]
         rows += [self.deadline("soon", "expiring", auto=True)]
-        queue = I.build_queue(self.config(), [], rows, [], [], TODAY)
+        queue, notices = I.build_queue(self.config(), [], rows, [], [], TODAY)
         self.assertEqual([item["kind"] for item in queue], ["deadline_feed"])
+        self.assertEqual(notices, [])
         self.assertIn("마감 50건", queue[0]["evidence"])
 
     def test_schedule_records_are_not_repair_items(self):
-        queue = I.build_queue(self.config(), [], [self.deadline("1", "closed", closable=False, schedule=True)], [], [], TODAY)
+        queue, _ = I.build_queue(self.config(), [], [self.deadline("1", "closed", closable=False, schedule=True)], [], [], TODAY)
         self.assertEqual(queue, [])
 
     def test_moved_links_are_one_line(self):
         rows = [self.row(f"https://m{i}.example/", "moved", final=f"https://m{i}.example/new") for i in range(9)]
-        queue = I.build_queue(self.config(), rows, [], [], [], TODAY)
+        queue, _ = I.build_queue(self.config(), rows, [], [], [], TODAY)
         self.assertEqual(len(queue), 1)
         self.assertEqual(queue[0]["kind"], "link_moved")
         self.assertIn("9곳", queue[0]["target"])
 
     def test_tls_chain_is_counted_but_never_a_repair_item(self):
         rows = [self.row("https://chain.example/", "tls_chain", "TLS 중간 인증서 누락 — 서버는 정상 응답(브라우저는 열린다)", 200)]
-        queue = I.build_queue(self.config(), rows, [], [], [], TODAY)
+        queue, notices = I.build_queue(self.config(), rows, [], [], [], TODAY)
         self.assertEqual(queue, [])
+        self.assertEqual(notices, [])
         report = I.build_report(self.config(), TODAY, "live", rows, [], [], [], 1,
                                 datetime(2026, 11, 30, 7, 0, tzinfo=KST))
         self.assertEqual(report["summary"]["urls_tls_chain"], 1)
         self.assertIn("TLS 중간 인증서 누락", I.queue_markdown(report, self.config()))
 
     def test_blocked_and_timeout_are_not_dead(self):
-        queue = I.build_queue(self.config(), [
+        queue, _ = I.build_queue(self.config(), [
             self.row("https://b.example/", "blocked", "HTTP 403", 403),
             self.row("https://t.example/", "timeout", "시간 초과"),
         ], [], [], [], TODAY)
@@ -310,7 +312,7 @@ class QueueTest(unittest.TestCase):
             {"source": "b.json", "label": "B", "field": "year", "year": 2026, "state": "expiring", "note": ""},
             {"source": "c.json", "label": "C", "field": "year", "year": 2025, "state": "stale", "note": "2025년 기준"},
         ]
-        queue = I.build_queue(self.config(), [], [], years, [], TODAY)
+        queue, _ = I.build_queue(self.config(), [], [], years, [], TODAY)
         self.assertEqual(sorted(item["kind"] for item in queue), ["year_expiring", "year_stale"])
         grouped = [item for item in queue if item["kind"] == "year_expiring"][0]
         self.assertIn("2곳", grouped["target"])
@@ -327,6 +329,80 @@ class QueueTest(unittest.TestCase):
         self.assertEqual(summary["deadlines_closed"], 1)
         markdown = I.queue_markdown(report, self.config())
         self.assertIn("P0 — 죽은 링크", markdown)
+
+
+class QueuePolicyTest(unittest.TestCase):
+    """큐는 «지금 고칠 것»만 — 해 말 알림·살아 있는 수집·저장하면 안 되는 넘김은 「확인함」으로."""
+
+    def setUp(self):
+        self.root = tempfile.mkdtemp(prefix="immune-policy-")
+        self.saved_root = I.ROOT
+        I.ROOT = self.root
+
+    def tearDown(self):
+        I.ROOT = self.saved_root
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def write(self, path, data):
+        full = os.path.join(self.root, path)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        with open(full, "w", encoding="utf-8") as fh:
+            json.dump(data, fh, ensure_ascii=False)
+
+    def config(self, **extra):
+        base = {"version": "test",
+                "url_verdicts": {"dead_codes": [404], "blocked_codes": [403], "server_codes": [500]},
+                "thresholds": {"expiring_days": 7, "year_end_warn_days": 45},
+                "allowlist_hosts": []}
+        base.update(extra)
+        return base
+
+    def test_year_expiring_becomes_a_notice_with_reason(self):
+        config = self.config(queue_policy={"notice_kinds": {"year_expiring": "해 말 알림 — 다음 해 판이 나오면 교체"}})
+        years = [{"source": "a.json", "label": "A", "field": "year", "year": 2026, "state": "expiring", "note": ""}]
+        queue, notices = I.build_queue(config, [], [], years, [], TODAY)
+        self.assertEqual(queue, [])
+        self.assertEqual([item["kind"] for item in notices], ["year_expiring"])
+        self.assertEqual(notices[0]["reason"], "해 말 알림 — 다음 해 판이 나오면 교체")
+
+    def test_fresh_feed_is_a_notice_and_stopped_feed_is_a_queue_item(self):
+        row = {"source": "feed/a.json", "item_id": "1", "title": "지난 공고", "state": "closed",
+               "end": "2026-11-28", "days_left": -2, "closable": True, "auto_refresh": True, "schedule": False}
+        config = self.config(queue_policy={"notice_kinds": {"deadline_feed": "자동 갱신 수집"}, "deadline_feed_max_age_days": 3})
+        self.write("feed/a.json", {"fetched_at": "2026-11-29T07:00:00+09:00", "items": []})
+        queue, notices = I.build_queue(config, [], [row], [], [], TODAY)
+        self.assertEqual(queue, [])
+        self.assertEqual([item["kind"] for item in notices], ["deadline_feed"])
+        self.assertIn("수집 정상(1일 전 갱신)", notices[0]["evidence"])
+
+        self.write("feed/a.json", {"fetched_at": "2026-11-19T07:00:00+09:00", "items": []})
+        queue, notices = I.build_queue(config, [], [row], [], [], TODAY)
+        self.assertEqual(notices, [])
+        self.assertEqual([item["kind"] for item in queue], ["deadline_feed"])
+        self.assertIn("수집 11일 멈춤", queue[0]["evidence"])
+
+    def test_moved_hosts_that_must_not_be_stored_are_notices(self):
+        config = self.config(moved_stay_hosts=[{"host": "s.example", "reason": "최종 주소에 세션 ID 가 붙는다", "since": "2026-12-03"}])
+        rows = [
+            {"url": "https://s.example/", "host": "s.example", "source": "x.json", "verdict": "moved",
+             "http": 200, "final": "https://s.example/home;jsessionid=ABC", "error": None, "ms": 5},
+            {"url": "https://m.example/", "host": "m.example", "source": "x.json", "verdict": "moved",
+             "http": 200, "final": "https://m.example/home", "error": None, "ms": 5},
+        ]
+        queue, notices = I.build_queue(config, rows, [], [], [], TODAY)
+        self.assertEqual([item["target"] for item in notices], ["https://s.example/"])
+        self.assertEqual([item["kind"] for item in queue], ["link_moved"])
+        self.assertIn("1곳", queue[0]["target"])
+
+    def test_report_counts_queue_and_notices_separately(self):
+        config = self.config(queue_policy={"notice_kinds": {"year_expiring": "해 말 알림"}})
+        years = [{"source": "a.json", "label": "A", "field": "year", "year": 2026, "state": "expiring", "note": ""}]
+        report = I.build_report(config, TODAY, "live", [], [], years, [], 1, datetime(2026, 11, 30, 7, 0, tzinfo=KST))
+        self.assertEqual(report["summary"]["queue_items"], 0)
+        self.assertEqual(report["summary"]["notices_total"], 1)
+        markdown = I.queue_markdown(report, config)
+        self.assertIn("확인함 — 조치 없음", markdown)
+        self.assertIn("해 말 알림", markdown)
 
 
 class StateLedgerTest(unittest.TestCase):
@@ -400,6 +476,9 @@ class CommittedReportTest(unittest.TestCase):
         levels = I.PRIORITY
         self.assertEqual(summary["queue_p0"], sum(1 for item in report["queue"] if levels.get(item["kind"]) == 0))
         self.assertEqual(summary["queue_p1"], sum(1 for item in report["queue"] if levels.get(item["kind"]) == 1))
+        self.assertEqual(summary.get("notices_total", len(report.get("notices") or [])), len(report.get("notices") or []))
+        for item in report.get("notices") or []:
+            self.assertTrue(item.get("target") and item.get("reason"), item)
 
     def test_every_queue_item_is_traceable(self):
         for item in self.report["queue"]:

@@ -3184,6 +3184,18 @@ def run_immune_checks():
     for host in config.get("allowlist_hosts") or []:
         if not (host.get("host") and host.get("reason") and host.get("since")):
             fail("immune", f"허용표에 이유·날짜 없는 줄: {host}")
+    policy = config.get("queue_policy") or {}
+    for kind, reason in (policy.get("notice_kinds") or {}).items():
+        if kind not in IMMUNE_KINDS:
+            fail("immune", f"queue_policy 에 모르는 종류: {kind}")
+        if not isinstance(reason, str) or not reason.strip():
+            fail("immune", f"queue_policy 알림에 이유가 없다: {kind}")
+    feed_age = policy.get("deadline_feed_max_age_days")
+    if feed_age is not None and (not isinstance(feed_age, int) or feed_age < 0):
+        fail("immune", f"deadline_feed_max_age_days 가 이상하다: {feed_age!r}")
+    for host in config.get("moved_stay_hosts") or []:
+        if not (host.get("host") and host.get("reason") and host.get("since")):
+            fail("immune", f"넘김을 그대로 두는 곳에 이유·날짜 없는 줄: {host}")
 
     report, error = load_json(os.path.join(ROOT, IMMUNE_REPORT))
     if error or not isinstance(report, dict):
@@ -3192,12 +3204,14 @@ def run_immune_checks():
     summary = report.get("summary") or {}
     urls = report.get("urls") or []
     queue = report.get("queue") or []
+    notices = report.get("notices") or []
     deadlines = report.get("deadlines") or []
     if report.get("schema") != "jobcounsel.immune.report.v1":
         fail("immune", f"리포트 schema 가 다르다: {report.get('schema')!r}")
     checks = [
         (summary.get("urls_total"), len(urls), "URL"),
         (summary.get("queue_items"), len(queue), "수리 큐"),
+        (summary.get("notices_total", len(notices)), len(notices), "확인함"),
         (summary.get("years_scanned"), len(report.get("years") or []), "기준연도"),
         (summary.get("freshness_scanned"), len(report.get("freshness") or []), "신선도"),
         (summary.get("deadlines_scanned"),
@@ -3212,6 +3226,11 @@ def run_immune_checks():
             fail("immune", f"모르는 수리 큐 종류: {item.get('kind')}")
         if not (item.get("target") and item.get("action")):
             fail("immune", f"수리 큐 줄에 대상·할 일이 빠졌다: {item}")
+    for item in notices:
+        if item.get("kind") not in IMMUNE_KINDS:
+            fail("immune", f"모르는 알림 종류: {item.get('kind')}")
+        if not (item.get("target") and item.get("evidence") and item.get("reason")):
+            fail("immune", f"알림 줄에 대상·근거·이유가 빠졌다: {item}")
     generated = str(report.get("generated_at") or "")[:10]
     try:
         stamp = datetime.strptime(generated, "%Y-%m-%d").date()
