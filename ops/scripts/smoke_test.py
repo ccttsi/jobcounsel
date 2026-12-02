@@ -417,6 +417,33 @@ MEASURE = """() => {
 }"""
 
 
+# ---------------------------------------------------------------- 색인 44px 게이트 (2026-12-02)
+#   오늘 지면의 장수만 재면 9장인 날에만 깨지는 색인 칸을 놓친다. 마지막 칸을 복제해 9장으로 재고 되돌린다.
+BRIEF_INDEX_JS = r"""() => {
+  const ol = document.querySelector('.idx');
+  const lis = ol ? [...ol.children] : [];
+  if (!ol || !lis.length) return {skip: true};
+  const n = lis.length;
+  const box = () => [...ol.querySelectorAll('button')].map(b => b.getBoundingClientRect());
+  const before = box().map(q => Math.round(q.top));       /* 지금 장수에서의 줄 배치 */
+  const add = document.createDocumentFragment();
+  for (let i = n; i < 9; i++) {
+    const c = lis[lis.length - 1].cloneNode(true);
+    const b = c.querySelector('button');
+    if (b) { b.setAttribute('data-card', 'x' + i); b.removeAttribute('aria-current'); b.classList.remove('jc-pop'); }
+    add.appendChild(c);
+  }
+  ol.appendChild(add);
+  const cells = box();
+  const small = cells.filter(q => q.width < 43.5 || q.height < 43.5)
+    .map(q => Math.round(q.width) + 'x' + Math.round(q.height));
+  const overflow = document.documentElement.scrollWidth - innerWidth;
+  const rows = new Set(cells.map(q => Math.round(q.top))).size;
+  [...ol.children].slice(n).forEach(c => c.remove());
+  return {skip: false, n, cells: cells.length, small: small.slice(0, 4), smallCount: small.length,
+          overflow, rows, restored: ol.children.length, beforeRows: new Set(before).size};
+}"""
+
 # ---------------------------------------------------------------- 7종 기초 결함 게이트 (2026-11-19)
 #   반복되는 디자인·UI 결함을 배포 전에 잡는다. 브라우저 안에서 실제 좌표·색을 재므로
 #   CSS만 읽어서는 알 수 없는 겹침·잘림·정렬 어긋남을 잡아낸다.
@@ -1065,6 +1092,26 @@ def check_brief_links(page):
     return issues
 
 
+def check_brief_index(page):
+    """색인 번호 칸이 하루 최대 장수(9장)에서도 44px 규격을 지키는가(2026-12-02).
+
+    카드는 하루 1~9장인데 오늘 지면은 8장이라, 9장인 날에만 드러나는 결함은 이 게이트가 놓친다.
+    2026-12-01 07시 브리핑이 9장을 실으려다 390px에서 색인 칸이 38×44px로 44px에 걸려 8장으로 줄였다.
+    그래서 마지막 칸을 복제해 9장으로 만든 뒤 재고, 재자마자 되돌린다(자료는 건드리지 않는다).
+    """
+    r = page.evaluate(BRIEF_INDEX_JS)
+    if r["skip"]:
+        return []
+    issues = []
+    if r["smallCount"]:
+        issues.append(f"색인 칸 — 9장이면 44px 미달 {r['smallCount']}개({' · '.join(r['small'])})")
+    if r["overflow"] > 1:
+        issues.append(f"색인 칸 — 9장이면 가로 넘침 {r['overflow']}px")
+    if r["restored"] != r["n"]:
+        issues.append(f"색인 칸 시험 뒤 칸 수가 {r['restored']}개 — {r['n']}개로 돌아오지 않았다")
+    return issues
+
+
 def check_panels(page):
     """⑤ 시트 잘림 · ⑦ 비서 3탭 실제 클릭 검수.
 
@@ -1334,6 +1381,8 @@ def run(args):
                         issues.extend(check_panels(page))
                         if width >= 1000:   # 링크 목록은 화면 폭과 무관 — 한 번만 연다
                             issues.extend(check_brief_links(page))
+                    if page_path == "/briefing/":
+                        issues.extend(check_brief_index(page))
                     if page_path == "/flow/":
                         issues.extend(check_flow(page))
                     if page_path == "/mydeck/":

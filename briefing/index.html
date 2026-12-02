@@ -133,10 +133,20 @@ a{color:inherit}
 .idx button{min-width:44px;min-height:44px;padding:0 6px;border-radius:12px;border:1px solid var(--line-2);background:var(--panel);font-weight:850;font-size:14px;font-variant-numeric:tabular-nums;text-align:center;line-height:1}
 .idx button[aria-current="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .idx .ca,.idx .ti{display:none}
-/* 좁은 화면: 이슈가 많아도 색인 번호가 한 줄에 앉게(8장이면 08만 둘째 줄로 떨어지던 것) */
-@media (max-width:520px){.idx{flex-wrap:nowrap;gap:2px}.idx>li{flex:1 1 44px;min-width:0}.idx button{width:100%;min-width:0;padding:0 2px}}
-/* 아주 좁은 화면(360 이하)은 한 줄에 4개씩 두 줄 — 44px 손가락 칸을 지킨다 */
-@media (max-width:370px){.idx{flex-wrap:wrap}.idx>li{flex:1 1 calc(25% - 2px)}}
+/* 좁은 화면: 이슈가 많아도 색인 번호가 한 줄에 앉게(8장이면 08만 둘째 줄로 떨어지던 것).
+   간격은 1px — 2px이면 390px에서 8칸이 43.5px로 44px 규격에 반 픽셀 모자란다(2026-12-02). */
+@media (max-width:520px){.idx{flex-wrap:nowrap;gap:1px}.idx>li{flex:1 1 44px;min-width:0}.idx button{width:100%;min-width:0;padding:0 2px}}
+/* 아주 좁은 화면(370 이하)은 한 줄에 4개씩 두 줄 — 44px 손가락 칸을 지킨다 */
+@media (max-width:370px){.idx{flex-wrap:wrap}.idx>li{flex:1 1 calc(25% - 1px)}}
+/* 9장부터는 한 줄에 44px을 줄 수 없다 — 390px에서 9×44=396px인데 색인 칸은 362px다.
+   두 줄에 고르게 접는다: 5칸이면 9장은 5+4, 10장은 5+5. 한 줄을 채우려 번호를 38px까지 좁히면
+   터치 규격에 걸리고(2026-12-01 07시 브리핑이 9장을 8장으로 줄인 까닭), 8+1처럼 한 칸만 남겨
+   떨어뜨리면 줄이 깨져 보인다. 칸은 minmax(44px)로 44px 아래로 내려가지 않는다. */
+@media (max-width:520px){
+  .idx:has(>li:nth-child(9)){display:grid;grid-template-columns:repeat(5,minmax(44px,1fr));gap:1px}
+  .idx:has(>li:nth-child(9))>li{min-width:0}
+  .idx:has(>li:nth-child(9)) button{width:100%;min-width:0;padding:0 2px}
+}
 @media (min-width:1100px){
   .idx{flex-direction:column;flex-wrap:nowrap;gap:2px}
   .idx button{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 8px;width:100%;padding:8px 10px;border:0;background:none;text-align:left;font-weight:700}
