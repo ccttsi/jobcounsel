@@ -68,7 +68,7 @@
 | `updated_at` | string (ISO 8601, +09:00) | ✔ | 이 파일을 마지막으로 쓴 시각(= 가장 최근에 갱신된 권역의 실행 시각). |
 | `edition` | object | ✔ | §4 |
 | `headline_metrics` | array(3~4) | ✔ | §5. **첫 화면 최상단 숫자 카드.** |
-| `cards` | array(5~7) | ✔ | §6. 이슈 카드. `order` 오름차순으로 그립니다. |
+| `cards` | array(5~9) | ✔ | §6. 이슈 카드. `order` 오름차순으로 그립니다. |
 | `radar` | object | ✔ | §7. 해외 ↔ 국내 2열 대비. |
 | `runs` | object | – | §10. 권역별 실행 상태(`status`·`updated_at`·`last_ok`). 없으면 엔진은 배지 옆 갱신 시각만 항목에서 계산합니다. |
 | `main_themes` | array(0~) | – | §11. 하단 「메인테마」 — 날짜가 지나도 유지되는 상시 핵심 구획. 없으면 그 구획을 그리지 않습니다. |
@@ -148,7 +148,7 @@
 
 ---
 
-## 6. `cards[]` — 이슈별 3단 카드 (5~7장)
+## 6. `cards[]` — 이슈별 3단 카드 (5~9장)
 
 ```json
 {
@@ -465,7 +465,7 @@
 
 - [ ] `python3 -m json.tool briefing/data/briefing.json` 통과(문법)
 - [ ] `schema_version`이 `"1.3.0"`, `updated_at`이 `+09:00`
-- [ ] `cards` 5~7장, `order`가 1..N 연속, `id` 중복 없음
+- [ ] `cards` 5~9장, `order`가 1..N 연속, `id` 중복 없음
 - [ ] 모든 `series[].values` 길이 == `labels` 길이
 - [ ] 모든 `source_id`·`source_ids`가 `sources[].id`에 존재
 - [ ] `license.type`과 `track`의 짝이 §8 규칙과 일치
