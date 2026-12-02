@@ -776,8 +776,10 @@ def build():
     flow_pairs = add_sector_edges(g, flow)
 
     # ---- 무결성
-    if sector_count != 43:
-        g.problems.append(f"지면이 43개(섹터 41+프리셋·플로우)가 아니라 {sector_count}개다")
+    # 섹터 수는 장부(assets/tools.js)에서 센다 — 새 섹터가 들어올 때마다 이 숫자를 고치지 않게(2026-12-02).
+    tools_n = len(re.findall(r"^ \{id:'[a-z-]+',(?!app:1)", open(os.path.join(ROOT, "assets", "tools.js"), encoding="utf-8").read(), re.M))
+    if sector_count != tools_n + 2:
+        g.problems.append(f"지면이 {tools_n + 2}개(섹터 {tools_n}+프리셋·플로우)가 아니라 {sector_count}개다")
     if len(policy["systems"]) != 8:
         g.problems.append(f"policy.json 제도가 8개가 아니라 {len(policy['systems'])}개다")
     seen = set()

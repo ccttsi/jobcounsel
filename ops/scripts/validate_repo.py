@@ -651,6 +651,72 @@ def run_values_checks():
     note(f"가치 저울 — 카드 {len(cards)} · 축 {len(axes)} · 모티프 {motifs} · 복사 장치 없음")
 
 
+def run_typetalk_checks():
+    """흥미·성격 대화 가이드(typetalk) — 해석 문장 자료의 계약.
+
+    여섯 흥미 유형·열다섯 짝·여덟 성격 극·어울림 표(8×6) 가운데 한 칸이라도 비면
+    120 × 16 조합 가운데 일부가 조용히 빈 문장을 낸다. 상표명(MBTI)은 화면 문구에 쓰지 않고
+    출처의 상표 안내(meta.trademark)에서만 밝힌다. 통계가 아니라는 표기도 함께 센다.
+    """
+    path = os.path.join(ROOT, "typetalk", "data", "typetalk.json")
+    html = os.path.join(ROOT, "typetalk", "index.html")
+    if not os.path.exists(path) or not os.path.exists(html):
+        fail("json", "typetalk: index.html 또는 data/typetalk.json 이 없다 — 장부(tools.js)에는 typetalk가 있다")
+        return
+    d = load_json(path)[0] or {}
+    hexs = d.get("hex") or []
+    types, pairs, poles, fit = d.get("types") or {}, d.get("pairs") or {}, d.get("poles") or {}, d.get("fit") or {}
+    if hexs != ["R", "I", "A", "S", "E", "C"]:
+        fail("json", f"typetalk: 육각형 순서가 {hexs} — R I A S E C 여야 한다")
+    tkeys = ("name", "key", "obj", "one", "interest", "behavior", "talk", "voice", "like", "dislike", "ask", "topic")
+    for k in hexs:
+        t = types.get(k) or {}
+        for f in tkeys:
+            v = t.get(f)
+            if not v or (isinstance(v, list) and (len(v) < 2 or not all(str(x).strip() for x in v))):
+                fail("json", f"typetalk: 흥미 유형 {k} 의 «{f}» 이 비었거나 두 개 미만이다")
+    for i, a in enumerate(hexs):
+        for b in hexs[i + 1:]:
+            pr = pairs.get(a + b) or {}
+            if not pr.get("scene") or not pr.get("ask"):
+                fail("json", f"typetalk: 흥미 짝 {a}{b} 의 장면·질문이 비었다")
+    if len(pairs) != 15:
+        fail("json", f"typetalk: 흥미 짝이 {len(pairs)}개 — 열다섯 개여야 한다")
+    pkeys = ("name", "short", "talk", "voice", "like", "dislike", "behavior", "step", "with", "against", "ask_against")
+    for p in "EISNTFJP":
+        q = poles.get(p) or {}
+        for f in pkeys:
+            if not str(q.get(f) or "").strip():
+                fail("json", f"typetalk: 성격 극 {p} 의 «{f}» 이 비었다")
+        for f in ("with", "against"):
+            if "{obj" not in str(q.get(f) or ""):
+                fail("json", f"typetalk: 성격 극 {p} 의 «{f}» 문장에 흥미 자리({{obj}})가 없다")
+        row = fit.get(p) or {}
+        if sorted(row) != sorted(hexs) or any(v not in (-1, 0, 1) for v in row.values()):
+            fail("json", f"typetalk: 어울림 표 {p} 줄이 여섯 칸(−1·0·1)이 아니다")
+    for k in ("ST", "SF", "NF", "NT"):
+        if not all(str((d.get("fpairs") or {}).get(k, {}).get(f) or "").strip() for f in ("lens", "interest", "behavior", "like", "dislike", "ask")):
+            fail("json", f"typetalk: 기능 짝 {k} 의 칸이 비었다")
+    for k in ("EJ", "EP", "IJ", "IP"):
+        if not all(str((d.get("apairs") or {}).get(k, {}).get(f) or "").strip() for f in ("rhythm", "behavior", "like", "ask")):
+            fail("json", f"typetalk: 태도 짝 {k} 의 칸이 비었다")
+    meta = d.get("meta") or {}
+    if "통계" not in str(meta.get("nature") or "") or not meta.get("trademark"):
+        fail("json", "typetalk: «통계가 아님» 표기(meta.nature)나 상표 안내(meta.trademark)가 빠졌다")
+    text = open(html, encoding="utf-8").read()
+    body = re.sub(r"<script.*?</script>|<style.*?</style>|<meta[^>]*>", "", text, flags=re.S)
+    if re.search(r"MBTI|Myers", body, re.I):
+        fail("json", "typetalk: 화면 문구에 상표명(MBTI·Myers-Briggs)이 들어갔다 — 네 축의 이름으로 풀어 쓴다")
+    if "통계 아님" not in text:
+        fail("json", "typetalk: 화면에 «이론 기반 해석 · 통계 아님» 표기가 없다")
+    if "clipboard" in text:
+        fail("json", "typetalk: 클립보드 복사 장치가 들어 있다(헌법 3-1 · §7 #7)")
+    for shell in ("../assets/core.js", "../assets/prefs.js", "../assets/marker.js", "data-jc-prefs"):
+        if shell not in text:
+            fail("json", f"typetalk: 공통 셸 연결 «{shell}» 이 빠졌다")
+    note(f"흥미·성격 대화 가이드 — 흥미 유형 {len(types)} · 짝 {len(pairs)} · 성격 극 {len(poles)} · 어울림 {len(fit)}×6 · 조합 120×16")
+
+
 CURRENT_CHECKERS = {
     "briefing/data/briefing.json": check_briefing,
     "briefing/data/news.json": check_news,
@@ -3479,6 +3545,7 @@ def main():
         run_gate_checks()     # 수집 게이트의 불량 샘플 시험도 같은 이유로 json에 붙여 돈다
     if "json" in selected or "values" in selected:
         run_values_checks()   # 가치 저울 — 카드·축·모티프 수와 내보내기 금지
+        run_typetalk_checks()   # 흥미·성격 대화 가이드 — 문장 자료 칸·어울림 표·상표명·통계 아님 표기
     if "json" in selected or "scope" in selected:
         run_scope_checks()    # 비서 질문 범위 판정기 — 서버 사본 동기·시험 문장·오탐 0
     if "json" in selected or "guard" in selected:
