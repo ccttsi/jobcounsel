@@ -102,7 +102,7 @@ user   = ("근거:\n" + evidence + "\n\n" if evidence else "") + "질문: " + qu
 | 답 토큰에만 손실 | 프롬프트 `-100` · 답 `>=0` | FTN-3b 에서 바꿨다. 지침·근거를 통째로 외우는 대신 «근거를 읽고 답하는 법» 을 배우게 하려면 답 토큰만 손실을 걸어야 한다. 4절이 `sft_format.encode_supervised()` 로 labels 를 만들고(끝 토큰 `<|im_end|>` 포함), 7절 루프는 그 labels 를 그대로 쓴다. v14 는 전체 토큰에 손실을 걸었다(``run.json`` 의 ``notes``). |
 | 생성 파라미터 | `repetition_penalty` 1.12 · greedy | v14 표본 3번(수습 1·3개월)이 같은 문장을 반복하는 퇴화를 보여 반복 벌점을 걸었다. `CONFIG["gen"]` 한 곳에 있고 표본·추론이 같은 값을 쓴다. `no_repeat_ngram_size` 는 0(4 로 두면 정상적인 짧은 반복까지 틀어진다). |
 | 병합본 저장 | `max_shard_size="400MB"` | v14 는 단일 7.6GB 파일이라 Kaggle Output 에서 «File too large» 로 내려받지 못했다. 400MB 조각으로 나눠 저장하고 조각 수·크기를 `run.json` 의 `merged` 에 남긴다. **예외 하나**: safetensors 는 «텐서 하나» 를 쪼개지 못해 임베딩(151,936×2,560 fp16 ≈ 742MB) 조각은 0.72GB 다 — v15 실측 21조각 중 20개 ≤ 0.4GB · 임베딩 1개 0.72GB. 그래서 조각 크기를 `assert` 로 막지 않고 `merged.shards_over_limit` 에 기록만 한다(v15 는 그 assert 때문에 학습을 84스텝 다 끝낸 뒤 ERROR 가 됐다). |
-| 시간 상한 | 150분 | Kaggle 주 30시간 중 6시간 비축 규칙 — 넘으면 스스로 멈춘다 |
+| 시간 상한 | 220분 | Kaggle 주 30시간 중 6시간 비축 규칙 — 넘으면 스스로 멈춘다. v18 이 82/84 스텝(151.1분)에서 150분 상한에 걸려 두 스텝을 남겼으므로 v19 부터 220분(2026-12-02) |
 
 T4 는 bf16 텐서코어가 없어 fp16 으로 돕니다 — 노트북이 `compute_dtype = torch.float16` 으로 못박고 autocast 도 fp16 입니다.
 `is_bf16_supported()` 는 torch 2.11 에서 T4 에도 True 를 답하지만, bf16 은 T4 에서 emulation 이라 느립니다(v12: bf16 5스텝/27.7분). 게다가 v4 는 bf16 으로 돌다 첫 backward 에서 gemm(CC 8.0 이상) 조건에 걸렸습니다. 8B(Kanana)로 바꾸면 `max_seq_len` 을 2,048 로 낮추세요.

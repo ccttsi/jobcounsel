@@ -17,11 +17,17 @@
   ② **답에 쓴 근거 확정** — 답 본문이 근거의 자료 이름(`【…】`)을 그대로 부르는데 `refs` 에 빠져
      있으면 그 번호를 더한다. 지침 10(«인용은 답에 실제로 쓴 근거만»)과 안내 틀(«추천 자료
      2~3개»)을 학습 답이 지키게 하는 것이고, 새 인용을 지어내는 것과는 다르다 — 답에 적힌 이름만 본다.
+     다만 **«배경으로 곁들인 자료» 는 더하지 않는다** — 자료실 의도 정답표가 «빼야 할 섹터» 로 두는
+     다섯 곳(theory·parsons·dacum·grad·library)의 근거는 답이 이름을 불렀더라도 인용으로 확정하지 않는다.
+     FTN-4 v18 은 이 더하기가 theory·dacum 을 끌어와 «빼야 할 자료 인용 0» 을 두 문항 깨뜨렸다(§9-5 ②).
+     레코드에 `exclude` 칸이 있으면 그 목록이 이긴다(문항마다 다를 수 있으므로).
 
 지키는 선:
   · 근거 본문·질문·답 글자는 한 글자도 고치지 않는다(번호표와 순서만 다시 쓴다).
   · 인용은 최대 `MAX_REFS`개 — 답 한 편이 근거를 5개씩 달고 다니면 «빼야 할 자료 인용 0» 이 깨진다.
   · 거절 문답(근거 0)은 손대지 않는다.
+  · 초안이 스스로 적은 `refs` 는 건드리지 않는다 — 이론 질문처럼 그 섹터가 정답인 문답이 있어,
+    빼는 것은 «더하기» 자리에서만 한다.
 """
 import hashlib
 import random
@@ -30,8 +36,13 @@ import re
 EVIDENCE_BLOCK = re.compile(r'<evidence id="e(\d+)">\s*(.*?)\s*</evidence>', re.S)
 TITLE = re.compile(r"^\s*【(.+?)】")
 TITLE_CUT = re.compile(r"\s+[—–-]\s+")
+# 근거 블록이 가리키는 자료실 섹터 — 초안 근거 본문은 끝에 `(화면: ./vpi/?…)` 로 화면 주소를 적는다.
+SCREEN = re.compile(r"\(화면:\s*(?:\.{0,2}/)+([a-z0-9-]+)")
 MAX_REFS = 3
 MIN_TITLE = 3            # 자료 이름이 2자 이하면 우연히 본문에 나온다(「공고」·「법전」)
+# 「빼야 할 섹터」 — 자료실 의도 정답표(assistant/test/witw-counseling-intents.jsonl)와 성적표 문항
+# (assistant/eval/items.jsonl)이 168문에서 같은 다섯 섹터를 쓴다. 답의 근거로 삼기보다 배경·원전·학습용인 곳이다.
+EXCLUDE_SECTORS = ("dacum", "grad", "library", "parsons", "theory")
 
 
 def evidence_blocks(text):
@@ -49,16 +60,28 @@ def title_name(body):
     return TITLE_CUT.split(match.group(1).strip())[0].strip()
 
 
-def mentioned_refs(answer, blocks, skip=(), limit=MAX_REFS):
-    """답 본문이 이름으로 부른 자료의 번호 — `skip`(이미 인용한 번호)은 빼고, `limit`까지만."""
+def sector_of(body):
+    """근거 본문이 가리키는 섹터 — `(화면: ./vpi/?q=…)` → `vpi`. 주소가 없으면 빈 값."""
+    match = SCREEN.search(body or "")
+    return match.group(1) if match else ""
+
+
+def mentioned_refs(answer, blocks, skip=(), limit=MAX_REFS, exclude=()):
+    """답 본문이 이름으로 부른 자료의 번호 — `skip`(이미 인용한 번호)은 빼고, `limit`까지만.
+
+    `exclude`(빼야 할 섹터)에 드는 근거는 답이 이름을 불렀어도 더하지 않는다.
+    """
     text = re.sub(r"\[\[REFS:[^\]]*\]\]", " ", answer or "")
     out = []
     if limit <= 0:
         return out
+    banned = {str(s) for s in (exclude or ())}
     for num, body in blocks:
         if len(out) >= limit:
             break
         if num in skip or num in out:
+            continue
+        if banned and sector_of(body) in banned:
             continue
         name = title_name(body)
         if len(name) < MIN_TITLE or name not in text:
@@ -96,15 +119,21 @@ def plan_order(ident, n, refs=()):
     return identity[shift:] + identity[:shift]
 
 
-def apply(record, max_refs=MAX_REFS):
+def apply(record, max_refs=MAX_REFS, exclude=None):
     """한 레코드에 ①·②를 적용한 사본과 «무엇을 했는지»를 돌려준다.
 
     돌려주는 사본의 `input` 은 근거 블록의 순서·번호만 바뀌고(본문은 그대로), `refs` 는 새 번호다.
     근거가 1개 이하거나 거절 문답이면 그대로 돌려준다(했음 = False).
+    `exclude` 를 주지 않으면 레코드의 `exclude` 칸을 쓰고, 그도 없으면 `EXCLUDE_SECTORS` 다.
     """
     text = record.get("input", "") or ""
     blocks = evidence_blocks(text)
-    info = {"permuted": False, "refs_before": list(record.get("refs") or []), "mentioned": [], "order": []}
+    banned = record.get("exclude") if exclude is None else exclude
+    if banned is None:
+        banned = EXCLUDE_SECTORS
+    banned = {str(s) for s in (banned or ())}
+    info = {"permuted": False, "refs_before": list(record.get("refs") or []), "mentioned": [],
+            "skipped": [], "order": [], "exclude": sorted(banned)}
     if len(blocks) < 2:
         return dict(record), info
 
@@ -118,10 +147,12 @@ def apply(record, max_refs=MAX_REFS):
         if 1 <= num <= len(blocks) and num not in seen:
             seen.add(num)
             refs.append(num)
-    extra = mentioned_refs(record.get("answer") or "", blocks, skip=seen, limit=max_refs - len(refs))
+    extra = mentioned_refs(record.get("answer") or "", blocks, skip=seen, limit=max_refs - len(refs), exclude=banned)
     if len(refs) < max_refs:
         refs.extend(extra)
     info["mentioned"] = extra
+    info["skipped"] = [num for num, body in blocks if sector_of(body) in banned]
+
 
     order = plan_order(record.get("id", "?"), len(blocks), refs)
     info["order"] = order
