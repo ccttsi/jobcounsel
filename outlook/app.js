@@ -73,7 +73,7 @@
     var rest = ps.slice(1);
     return '<div class="col">' + para(ps[0], 'lede') +
       (rest.length ? '<div class="rest" id="rest"' + (UI.open ? '' : ' hidden') + '>' + rest.map(function (t) { return para(t); }).join('') + '</div>' +
-        '<button type="button" class="more" id="more" aria-expanded="' + UI.open + '" aria-controls="rest">' + (UI.open ? '접기' : '칼럼 이어 읽기 · ' + rest.length + '문단') + ' <svg class="ar" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : '') +
+        '<button type="button" class="more" id="more" aria-expanded="' + UI.open + '" aria-controls="rest">' + (UI.open ? '접기' : '칼럼 이어 읽기 · ' + rest.length + '문단' + (it.outlook || it.question ? ' · 전망' : '')) + ' <svg class="ar" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : '') +
       '</div>';
   }
 
@@ -151,7 +151,7 @@
         var v = counts[d.id] || 0;
         return '<li><span>' + esc(d.short) + '</span><span class="tr"><i style="transform:scaleX(' + (v / mx).toFixed(3) + ')"></i></span><b class="num">' + v + '</b></li>';
       }).join('') + '</ul><p class="note" style="margin-top:6px">칼럼 ' + total + '편. 자료가 없던 날의 동인은 세지 않았습니다.</p></section>' +
-      '<section class="card"><h4>읽는 법</h4><p class="note"><b>본문의 수치는 출처의 공표값</b>이고, <b>«(해석)»</b>이 붙은 문장과 전망 렌즈는 자료실의 해석입니다. 출처마다 «재가공 허용»·«사실만 요약»을 표시했습니다.</p></section>';
+      '';
   }
 
   function renderMast() {
@@ -168,6 +168,7 @@
     if (!DAY) return;
     renderMast(); renderRail(); renderArticle(); renderSide();
     var a = $('art');
+    a.toggleAttribute('data-fold', !!$('more') && !UI.open);   // 휴대폰: 접힌 동안 전망 렌즈·질문도 함께 접는다
     if (anim && !reduced()) { a.classList.remove('turn', 'back'); void a.offsetWidth; a.classList.add('turn'); if (UI.dir < 0) a.classList.add('back'); }
     try { history.replaceState(null, '', location.pathname + '?date=' + UI.date + (UI.item ? '#i' + (UI.item + 1) : '')); } catch (err) {}
   }
@@ -251,8 +252,9 @@
     if ((t = e.target.closest('#more'))) {
       UI.open = !UI.open;
       var r = $('rest'); if (r) r.hidden = !UI.open;
+      $('art').toggleAttribute('data-fold', !UI.open);
       t.setAttribute('aria-expanded', String(UI.open));
-      t.innerHTML = (UI.open ? '접기' : '칼럼 이어 읽기 · ' + (r ? r.children.length : 0) + '문단') + ' <svg class="ar" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      t.innerHTML = (UI.open ? '접기' : '칼럼 이어 읽기 · ' + (r ? r.children.length : 0) + '문단' + (document.querySelector('#art .after') ? ' · 전망' : '')) + ' <svg class="ar" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     }
   });
   document.addEventListener('keydown', function (e) {
