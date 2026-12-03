@@ -1,7 +1,9 @@
 /* desk/app.js — 업무 데스크 화면.
  *
  * 하는 일
- *  1) 업무 단계판: desk/data/board.json(단계 묶음·«이럴 때» 한 줄) + assets/tools.js(JC_TOOLS: 도구 이름·주소).
+ *  1) 파트판: 메인에 사업·내담자 유형(=파트)을 먼저 띄우고, 파트를 누르면 그 일의 핵심 도구만 모아 보인다.
+ *     desk/data/board.json(파트·도구 순서·«이럴 때» 한 줄) + assets/tools.js(JC_TOOLS: 도구 이름·주소).
+ *     한 도구가 여러 파트에 들어간다. 연 파트는 주소(#p=…)에 남아 뒤로가기·공유 주소로 돌아온다.
  *  2) 비서: 질문 → 자료실 검색 엔진(assistant/search.js)·근거 조각(assistant/chunks.js)으로 근거를 고르고
  *     → /api/desk-ask(키 없는 서버 대화)에 보낸다 → 답·근거·«이어서 쓸 도구» 단추를 그린다.
  *     서버가 답을 못 쓰면(한도·시간 초과) 찾은 자료만으로 같은 모양의 카드를 그린다(빈 화면 0).
@@ -17,7 +19,7 @@
   var MAX_TURNS = 20;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var st = { board: null, stage: 0, thread: [], busy: false };
+  var st = { board: null, part: null, thread: [], busy: false };
 
   /* ── 공통 ─────────────────────────────────────────── */
   function esc(s) {
@@ -42,9 +44,20 @@
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
   }
+  function toolRef(x) { return typeof x === 'string' ? { id: x } : (x || {}); }
+  function partById(id) {
+    var ps = st.board ? st.board.parts : [];
+    for (var i = 0; i < ps.length; i++) if (ps[i].id === id) return ps[i];
+    return null;
+  }
+  /* 데스크에 올린 도구 전부 — 지금 연 파트의 도구가 앞에 선다(이어서 쓸 도구 고르기). */
   function boardIds() {
-    var out = {};
-    (st.board ? st.board.stages : []).forEach(function (s) { s.tools.forEach(function (t) { out[t.id] = t; }); });
+    var out = {}, order = [];
+    var ps = st.board ? st.board.parts.slice() : [];
+    if (st.part) ps.unshift(st.part);
+    ps.forEach(function (p) {
+      p.tools.forEach(function (x) { var id = toolRef(x).id; if (!out[id]) { out[id] = order.length + 1; order.push(id); } });
+    });
     return out;
   }
   function enter(el, cls) {
@@ -89,7 +102,7 @@
 
   /* ── 휴대폰 보기 바꾸기(비서 | 업무 도구) ───────────── */
   function showTab(which) {
-    var ask = which !== 'board';
+    var ask = which === 'ask';
     $('tabAsk').setAttribute('aria-selected', ask ? 'true' : 'false');
     $('tabBoard').setAttribute('aria-selected', ask ? 'false' : 'true');
     $('ask').hidden = !ask;
@@ -98,55 +111,101 @@
   }
   function initTabs() {
     $('tabAsk').addEventListener('click', function () { showTab('ask'); });
+    $('tabBoard').addEventListener('click', function () { if (window.innerWidth < 900) window.scrollTo(0, 0); });
     $('tabBoard').addEventListener('click', function () { showTab('board'); });
-    showTab('ask');
+    showTab('board');
     window.addEventListener('resize', function () {
       if (window.innerWidth >= 900) $('composer').hidden = false;
       else $('composer').hidden = $('tabBoard').getAttribute('aria-selected') === 'true';
     });
   }
 
-  /* ── 업무 단계판 ───────────────────────────────────── */
-  function renderStages() {
-    var b = st.board;
-    var count = 0;
-    b.stages.forEach(function (s) { count += s.tools.length; });
-    $('boardSub').textContent = b.stages.length + '단계 · 도구 ' + count + '가지';
-    $('stages').innerHTML = b.stages.map(function (s, i) {
-      return '<button type="button" role="tab" class="press" data-i="' + i + '" aria-selected="' + (i === st.stage) + '">' +
-        '<span class="no">' + String(i + 1).padStart(2, '0') + '</span><span>' + esc(s.label) + '</span></button>';
-    }).join('');
-    renderTools();
+  /* ── 파트판 ─────────────────────────────────────── */
+  function toolCount(p) {
+    var n = 0;
+    p.tools.forEach(function (x) { if (toolById(toolRef(x).id)) n++; });
+    return n;
   }
-  function renderTools() {
-    var s = st.board.stages[st.stage];
-    var html = '<p class="tools-lead">' + esc(s.lead) + '</p>';
-    s.tools.forEach(function (t) {
-      var tool = toolById(t.id);
+  function renderHome() {
+    var b = st.board;
+    $('groups').innerHTML = b.groups.map(function (g) {
+      var parts = b.parts.filter(function (p) { return p.group === g.id; });
+      if (!parts.length) return '';
+      return '<section class="grp" data-g="' + esc(g.id) + '"><div class="grp-h"><h2>' + esc(g.label) + '</h2><p>' + esc(g.lead) + '</p></div>' +
+        '<ul class="parts">' + parts.map(function (p) {
+          return '<li><button type="button" class="pcard press" data-p="' + esc(p.id) + '"><b>' + esc(p.label) + '</b>' +
+            '<span>' + esc(p.lead) + '</span><small>도구 ' + toolCount(p) + '</small></button></li>';
+        }).join('') + '</ul></section>';
+    }).join('');
+  }
+  function renderPart(p) {
+    var g = null;
+    st.board.groups.forEach(function (x) { if (x.id === p.group) g = x; });
+    $('partG').textContent = g ? g.label : '';
+    $('partT').textContent = p.label;
+    $('partS').textContent = p.lead;
+    var html = '';
+    p.tools.forEach(function (x) {
+      var r = toolRef(x), tool = toolById(r.id);
       if (!tool) return;                         // 장부에 없는 도구는 그리지 않는다(빈 칸 0)
+      var when = r.when || st.board.tools[r.id] || '';
       html += '<a class="tool press" href="' + esc(local(tool.path)) + '">' +
-        '<b>' + esc(tool.title) + '</b><span>' + esc(t.when) + '</span><i aria-hidden="true">→</i></a>';
+        '<b>' + esc(tool.title) + '</b>' + (when ? '<span>' + esc(when) + '</span>' : '') + '<i aria-hidden="true">→</i></a>';
     });
-    var box = $('tools');
-    box.innerHTML = html;
-    enter(box);
+    $('tools').innerHTML = html;
+    $('partAsks').innerHTML = (p.asks || []).map(function (q) {
+      return '<li><button type="button" class="press">' + esc(q) + '</button></li>';
+    }).join('');
+    $('partAsks').parentNode.hidden = !(p.asks && p.asks.length);
+    enter($('tools'));
+  }
+  /* 파트 열기·닫기 — 주소의 #p= 와 함께 움직인다. */
+  function openPart(id, push) {
+    var p = id ? partById(id) : null;
+    st.part = p;
+    $('home').hidden = !!p;
+    $('part').hidden = !p;
+    $('askT').textContent = p ? '비서 · ' + p.short : '비서';
+    if (p) renderPart(p);
+    else enter($('groups'));
+    if (push) {
+      var url = location.pathname + location.search + (p ? '#p=' + p.id : '');
+      try { history[p ? 'pushState' : 'replaceState']({ p: p ? p.id : '' }, '', url); } catch (e) {}
+    }
+    var board = $('board');
+    if (board.scrollTop) board.scrollTop = 0;
+    if (window.innerWidth < 900) window.scrollTo(0, 0);
+    if (p && push) { var bk = $('back'); if (bk) bk.focus({ preventScroll: true }); }
+  }
+  function partFromHash() {
+    var m = /[#&]p=([a-z0-9-]+)/.exec(location.hash || '');
+    return m ? m[1] : '';
   }
   function initBoard() {
-    $('stages').addEventListener('click', function (e) {
-      var btn = e.target.closest('button[data-i]');
-      if (!btn) return;
-      st.stage = +btn.getAttribute('data-i');
-      Array.prototype.forEach.call($('stages').children, function (b, i) { b.setAttribute('aria-selected', i === st.stage ? 'true' : 'false'); });
-      renderTools();
+    $('groups').addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-p]');
+      if (btn) openPart(btn.getAttribute('data-p'), true);
+    });
+    $('back').addEventListener('click', function () {
+      if (history.state && history.state.p) history.back();
+      else openPart('', true);
+    });
+    window.addEventListener('popstate', function () { openPart(partFromHash(), false); });
+    $('partAsks').addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      if (window.innerWidth < 900) showTab('ask');
+      ask(b.textContent);
     });
     return fetch('/desk/data/board.json', { cache: 'default' })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         st.board = j;
-        renderStages();
+        renderHome();
         $('asks').innerHTML = (j.asks || []).map(function (q) {
           return '<li><button type="button" class="press">' + esc(q) + '</button></li>';
         }).join('');
+        openPart(partFromHash(), false);
       });
   }
 
@@ -211,6 +270,15 @@
       out.push({ id: id, title: t.title, url: local(url) || local(t.path) });
     }
     if (tool) add(tool, '');
+    /* 지금 연 파트의 도구가 근거에 있으면 먼저 — 그다음 근거 순서대로. */
+    if (st.part) {
+      var inPart = {};
+      st.part.tools.forEach(function (x) { inPart[toolRef(x).id] = 1; });
+      (refs || []).concat(ev || []).forEach(function (r) {
+        var id = r.sid || sectorOf(r.url);
+        if (inPart[id]) add(id, r.url);
+      });
+    }
     (refs || []).forEach(function (r) { add(sectorOf(r.url), r.url); });
     (ev || []).forEach(function (e) { add(e.sid || sectorOf(e.url), e.url); });
     return out;
@@ -274,7 +342,7 @@
     var th = $('thread');
     var hello = $('hello');
     hello.hidden = st.thread.length > 0;
-    $('askH').hidden = st.thread.length === 0;
+    $('newChat').hidden = st.thread.length === 0;
     Array.prototype.slice.call(th.querySelectorAll('.turn')).forEach(function (n) { n.remove(); });
     st.thread.forEach(function (t) {
       var el = d.createElement('div');
