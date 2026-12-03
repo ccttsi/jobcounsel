@@ -1,0 +1,90 @@
+/* durumodu/durumodu.css — 두루모두(durumodu.pages.dev) 도메인 선점용 «준비 중» 한 장.
+   위트(witw)와 같은 저장소를 쓰지만 자료실 셸(카드덱·도구함·비서)을 싣지 않는 별도 사이트라
+   이 파일 하나로 끝낸다. 바깥 글꼴·CDN을 부르지 않고 기기 글꼴만 쓴다. */
+:root{
+  color-scheme: light dark;
+  --bg:#f6f4ef;
+  --ink:#171a1f;
+  --muted:#565e6b;
+  --acc:#24456f;
+  --btn-ink:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0f141b;--ink:#eef2f7;--muted:#a7b2c2;--acc:#8fb8ee;--btn-ink:#0b1a2c}
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px;
+  line-height:1.65;
+  -webkit-text-size-adjust:100%;
+}
+main{
+  max-width:460px;
+  min-height:100vh;
+  min-height:100dvh;
+  margin:0 auto;
+  padding:clamp(32px,9vw,64px) 22px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  word-break:keep-all;
+}
+.mark{
+  width:60px;
+  height:60px;
+  margin:0 0 18px;
+}
+.mark .ring{
+  fill:none;
+  stroke:var(--acc);
+  stroke-width:5;
+  opacity:.34;
+}
+.mark .dot{fill:var(--acc)}
+.eyebrow{
+  margin:0 0 10px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.18em;
+  color:var(--acc);
+}
+h1{
+  margin:0 0 14px;
+  font-size:clamp(21px,5.8vw,27px);
+  line-height:1.36;
+  letter-spacing:-.02em;
+}
+.lead{
+  margin:0 0 28px;
+  color:var(--muted);
+  font-size:15.5px;
+  line-height:1.7;
+}
+.go{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:48px;
+  padding:0 22px;
+  border-radius:12px;
+  background:var(--acc);
+  color:var(--btn-ink);
+  font-size:15px;
+  font-weight:700;
+  text-decoration:none;
+}
+.go:hover{filter:brightness(1.06)}
+.go:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.note{
+  margin:26px 0 0;
+  color:var(--muted);
+  font-size:12.5px;
+  line-height:1.6;
+}
+.nowrap{white-space:nowrap}
