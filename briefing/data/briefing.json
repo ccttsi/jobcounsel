@@ -1,6 +1,6 @@
 {
  "schema_version": "1.4.0",
- "updated_at": "2026-12-03T07:14:31+09:00",
+ "updated_at": "2026-12-03T23:16:00+09:00",
  "edition": {
   "date": "2026-12-03",
   "weekday": "목",
@@ -107,8 +107,25 @@
    "theme_id": "th-ai-job-restructuring",
    "title": "AI 직무 재편",
    "summary": "AI가 일을 없애는가보다 일을 다시 묶는 쪽으로 움직인다. 직무 단위가 흔들리면 상담에서 묻는 것도 직업명이 아니라 \"어떤 일 묶음을 할 수 있는가\"로 바뀐다.",
-   "updated_at": "2026-12-01T23:07:00+09:00",
+   "updated_at": "2026-12-03T23:16:00+09:00",
    "items": [
+    {
+     "issue_id": "iss-us-challenger-ai-cuts-2026",
+     "title": "미국 11월 감원 7만5,321건 — AI를 이유로 든 감원 2만992건(28%)",
+     "source": {
+      "source_name": "Challenger, Gray & Christmas",
+      "source_url": "https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf"
+     },
+     "license": {
+      "type": "PRESS",
+      "name": "민간 기업 보도자료(사실·수치 요약·원문 링크만)",
+      "verified": true,
+      "verified_at": "2026-12-03"
+     },
+     "first_seen": "2026-12-03",
+     "last_updated": "2026-12-03",
+     "track": "B"
+    },
     {
      "issue_id": "iss-oecd-ai-employment-2026",
      "title": "OECD 「AI의 고용 영향」 — 감원 주범은 아니지만 신입·저숙련에 먼저 온다",
@@ -223,30 +240,6 @@
      },
      "first_seen": "2026-11-29",
      "last_updated": "2026-11-29",
-     "track": "B"
-    },
-    {
-     "issue_id": "iss-mckinsey-career-switch-2026",
-     "title": "AI 시대 직업 전환 — 흑인·라틴계가 '새 직업'으로 옮겨야 할 확률 20% 높아(맥킨지 경제이동성연구소)",
-     "source": {
-      "source_name": "포춘(Fortune)",
-      "source_url": "https://fortune.com/2026/11/27/mckinsey-ai-jobs-displacement-black-latino-workers-economic-mobility/"
-     },
-     "license": {
-      "name": "언론사 기사(저작권자 보유) — 사실·수치만 인용",
-      "type": "PRESS",
-      "url": null,
-      "scope": "본문 복제·번역 금지, 사실·수치 요약과 원문 링크만",
-      "attribution_required": true,
-      "commercial_use": "not_allowed",
-      "modification": "not_allowed",
-      "verified": true,
-      "verified_at": "2026-11-28",
-      "evidence": "포춘 기사(2026-11-27) 원문 직접 확인 — 언론사 저작권 자료라 본문을 옮기지 않고 사실·수치만 우리 말로 새로 썼습니다.",
-      "attribution_text": "출처: 포춘, “Black and Latino workers are about 20% likelier than White workers to need a new career by 2035 as AI reshapes work, McKinsey says” (2026-11-27)"
-     },
-     "first_seen": "2026-11-28",
-     "last_updated": "2026-11-28",
      "track": "B"
     }
    ]
@@ -984,423 +977,524 @@
   {
    "id": "c05",
    "order": 5,
-   "track": "A",
-   "category": "해외 노동시장",
-   "theme_key": "th-macro-economy",
-   "theme_label": "거시경제와 고용",
+   "track": "B",
+   "category": "AI·직무",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
    "region": "global",
-   "issue_id": "iss-us-jolts-oct-2026",
-   "title": "미국 구인 770만 건 — 채용도 퇴사도 제자리",
-   "kicker": "10월 구인 770만·구인율 4.6% / 정보업 해고 +2만5,000건",
+   "issue_id": "iss-us-challenger-ai-cuts-2026",
+   "title": "미국 감원 7만5,321건 — 28%는 이유로 'AI'를 적었다",
+   "kicker": "11월 감원 +71% 전월비 · AI 사유 2만992건(28%)",
    "three_step": {
-    "what": "미국 노동통계국(BLS)이 12월 1일 2026년 10월 구인·이직조사(JOLTS)를 발표했다. 구인은 770만 건으로 거의 변동이 없었고, 채용(540만 건)과 총 분리(520만 건)도 비슷한 수준을 유지했다.",
-    "evidence": "10월 구인율은 4.6%로 한 달 전과 비슷했고, 1년 전보다 구인은 56만9,000건 늘었다. 자발적 퇴사는 330만 건(2.1%)으로 1년 전보다 32만 건 늘었지만, 해고·해고처분은 160만 건(1.0%)으로 같은 기간 32만4,000건 줄었다. 업종별로는 금융·보험이 16만2,000건 늘고 주·지방정부(교육 제외)가 6만9,000건 줄었으며, 해고는 운송·창고·유틸리티가 3만6,000건 줄고 정보업이 2만5,000건 늘었다.",
-    "implication": "구인이 늘지 않는 국면에서는 지원 횟수를 늘리는 전략만으로는 한계가 있으니, 내담자와 함께 ① 같은 직무로 옮길 수 있는 업종 ② 지금 회사에서 맡을 수 있는 새 과업 ③ 6개월 뒤 지원할 대안 직무를 한 장에 정리하게 하라."
+    "what": "미국 기업들이 11월에 발표한 감원 계획이 7만5,321건으로 한 달 전(4만3,994건)보다 71% 늘었다. 이 가운데 2만992건(28%)은 회사가 감원 이유로 인공지능(AI)·자동화를 직접 적은 건수다.",
+    "evidence": "11월 감원은 2022년 11월(7만6,835건) 이후 같은 달 기준 가장 많고 1년 전 11월(7만1,321건)보다 6% 많다. 올해 AI를 이유로 든 감원은 14만2,393건으로 지난해 같은 기간(5만4,694건)의 2.6배(+160%)이며 전체 감원의 21%다. 다만 올해 누적 감원은 69만2,510건으로 지난해(117만821건)보다 41% 적고, 11월 채용 계획은 2만2,884건으로 1년 전(9,074건)보다 152% 늘었다.",
+    "implication": "내담자가 'AI 때문에 잘렸다'고 말할 때 곧바로 동의하지 말고, 실제로 자동화된 과업과 남은 과업을 나눠 적게 한 뒤 지원할 직무를 고르게 하라."
    },
    "key_numbers": [
     {
-     "label": "구인",
-     "value": "770만 건",
-     "delta": "거의 변동 없음",
-     "period": "2026년 10월"
+     "label": "11월 감원 발표",
+     "value": "75,321건",
+     "delta": "+71% 전월비",
+     "period": "2026년 11월"
     },
     {
-     "label": "구인율",
-     "value": "4.6%",
-     "delta": "전년 대비 구인 +56만9,000건",
-     "period": "2026년 10월"
+     "label": "AI 사유 감원",
+     "value": "20,992건",
+     "delta": "전체의 28%",
+     "period": "2026년 11월"
     },
     {
-     "label": "자발적 퇴사",
-     "value": "330만 건",
-     "delta": "2.1% · 전년 +32만 건",
-     "period": "2026년 10월"
+     "label": "올해 AI 사유 누적",
+     "value": "142,393건",
+     "delta": "+160% 전년동기",
+     "period": "2026년 1~11월"
     },
     {
-     "label": "정보업 해고·해고처분",
-     "value": "+2만5,000건",
-     "delta": "전월 대비",
-     "period": "2026년 10월"
+     "label": "올해 누적 감원",
+     "value": "692,510건",
+     "delta": "-41% 전년동기",
+     "period": "2026년 1~11월"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "백만명",
+    "unit": "천 건",
     "labels": [
-     "구인",
-     "채용",
-     "총 분리",
-     "자발적 퇴사",
-     "해고·해고처분"
+     "6월",
+     "7월",
+     "8월",
+     "9월",
+     "10월",
+     "11월"
     ],
     "series": [
      {
-      "name": "2026년 10월 수준",
+      "name": "월별 감원 발표",
       "values": [
-       7.7,
-       5.4,
-       5.2,
-       3.3,
-       1.6
+       45.8,
+       33.4,
+       52.9,
+       43.3,
+       44.0,
+       75.3
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "2026년 10월 계절조정. 미국 노동통계국 구인·이직조사(2026-12-01).",
-    "source_id": "src_bls_jolts_202610"
+    "note": "월별 감원 발표 건수(계절조정 없음). Challenger, Gray & Christmas 2026년 11월 보고서(2026-12-03).",
+    "source_id": "src_challenger_cuts_202611"
    },
-   "counselor_question": "지금 지원하려는 분야가 구인이 늘어난 곳인지, 해고가 늘어난 곳인지 먼저 확인하고 지원 순서를 바꿔볼 수 있을까요?",
+   "counselor_question": "회사가 감원 이유로 AI를 들었다면, 내가 하던 일 중 실제로 기계가 대신하게 된 과업은 무엇이었나요?",
    "tags": [
     "미국",
-    "구인",
-    "JOLTS"
+    "감원",
+    "AI"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "source_id": "src_bls_jolts_202610",
-    "source_name": "미국 노동통계국(BLS)",
-    "source_title": "Job Openings and Labor Turnover Summary — 2026 M10 (USDL-26-1744)",
-    "source_url": "https://www.bls.gov/news.release/jolts.nr0.htm",
-    "published_at": "2026-12-01",
+    "id": "src_challenger_cuts_202611",
+    "source_id": "src_challenger_cuts_202611",
+    "source_name": "Challenger, Gray & Christmas",
+    "source_title": "Challenger Report — November 2026 Job Cut Announcements",
+    "source_url": "https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf",
+    "published_at": "2026-12-03",
     "license": {
-     "name": "미국 연방정부 저작물 · 퍼블릭 도메인",
-     "type": "PUBLIC-DOMAIN",
+     "name": "민간 기업 보도자료(원문 재게시 불가)",
+     "type": "PRESS",
      "url": null,
-     "scope": "보도자료·표의 텍스트와 수치(사진·일러스트·BLS 엠블럼 제외)",
+     "scope": "보도자료의 사실·수치(본문 문장 복제·번역 금지, 직접인용 15단어 이내)",
      "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-02",
-     "evidence": "미국 노동통계국 저작권 안내(https://www.bls.gov/opub/copyright-information.htm, 2026-12-02 직접 확인): 'BLS가 발간하는 모든 자료는 퍼블릭 도메인이며 출처로 BLS를 밝혀 달라. BLS 엠블럼은 등록상표로 사용 금지.' 재가공·번역 허용으로 판정.",
-     "attribution_text": "Source: U.S. Bureau of Labor Statistics, “Job Openings and Labor Turnover Summary — October 2026” (December 1, 2026)."
+     "verified_at": "2026-12-03",
+     "evidence": "Challenger, Gray & Christmas(민간 아웃플레이스먼트 업체)가 2026-12-03 05:30 ET에 낸 월간 감원 보고서 PDF를 직접 열람: 재가공·번역을 허용하는 라이선스 표기가 없어 트랙 B(PRESS)로 분류했고, 본문 문장은 옮기지 않고 수치·사실만 우리 말로 새로 썼다.",
+     "attribution_text": "Source: Challenger, Gray & Christmas, “Challenger Report — November 2026” (December 3, 2026)."
     },
-    "usage": "보도자료 본문·수치를 그대로 싣고 AI로 한국어 번역했다(사진·표 이미지 제외)."
+    "usage": "수치·사실만 추출해 새로 쓴 요약. 원문 문장 복제·번역 없음."
    },
    "edition": "global-2300",
-   "updated_at": "2026-12-02T23:11:26+09:00",
-   "run_id": "br-20261202-2311",
+   "updated_at": "2026-12-03T23:16:00+09:00",
+   "run_id": "br-20261203-2316",
    "labor_walk": true,
-   "labor_walk_topic": "거시경제와 고용"
+   "labor_walk_topic": "AI와 직무"
   },
   {
    "id": "c06",
    "order": 6,
    "track": "A",
    "category": "해외 노동시장",
-   "theme_key": "th-global-labor",
-   "theme_label": "해외 노동시장",
+   "theme_key": "th-macro-economy",
+   "theme_label": "거시경제와 고용",
    "region": "global",
-   "issue_id": "iss-eu-unemployment-oct-2026",
-   "title": "유로존 실업 6.6% — 청년은 15.7%로 더 올랐다",
-   "kicker": "10월 유로존 6.6%·EU 6.2% / 청년 실업 EU 15.9%",
+   "issue_id": "iss-us-initial-claims-20261203",
+   "title": "미국 실업수당 청구 18만1,000건 — 한 주 새 1만 건 줄었다",
+   "kicker": "신규 청구 181,000건 · 4주 평균 194,000건(11/28 주)",
    "three_step": {
-    "what": "유럽연합 통계청(유로스타트)이 12월 2일 2026년 10월 실업률을 발표했다. 유로존(20개국)은 6.6%로 9월보다 0.1%p 올랐고, EU 27개국은 6.2%로 9월과 같았다.",
-    "evidence": "유로존 실업률은 1년 전 6.3%에서 6.6%로 높아졌고, 실업자는 EU 1,387만 명·유로존 1,163만2,000명이다. 1년 전보다 EU에서 51만2,000명, 유로존에서 50만7,000명 늘었다. 25세 미만 청년 실업률은 EU 15.9%(312만2,000명), 유로존 15.7%(254만2,000명)로 두 지역 모두 전월보다 0.1%p 올랐다. 국가별로는 핀란드 10.5%, 스페인 10.3%가 높고 체코 3.0%, 불가리아 3.4%가 낮았다.",
-    "implication": "청년 실업률이 전체의 2.5배(15.9% 대 6.2%)라는 격차는 우리 시장에서도 같은 구조이므로, 청년 내담자에게는 정규직 한 줄기 대신 인턴·계약직·직업훈련 이수 가운데 진입 경로 2개를 골라 동시에 준비하게 하라."
+    "what": "미국 노동부가 11월 28일까지 한 주 동안 신규 실업수당을 청구한 사람이 계절조정 18만1,000명이라고 발표했다. 직전 주(19만1,000명)보다 1만 명 줄었고 4주 이동평균은 19만4,000명이다.",
+    "evidence": "직전 주 청구는 2,000명 상향 수정돼 19만1,000명이 됐고 4주 이동평균은 2,500명 줄었다. 실업수당을 계속 받는 사람은 11월 21일까지 한 주에 173만 명으로 4만4,000명 늘었고 계속 수급률은 1.1%로 전주와 같았다. 계절조정 전 실제 청구는 18만2,427명으로 전주보다 14.9% 줄었다.",
+    "implication": "신규 청구가 낮아도 계속 수급자가 늘면 '해고는 적지만 재취업은 느리다'는 신호이니, 내담자와 지원 기간·재교육 시점을 함께 정리하게 하라."
    },
    "key_numbers": [
     {
-     "label": "유로존 실업률",
-     "value": "6.6%",
-     "delta": "전월 +0.1%p",
-     "period": "2026년 10월"
+     "label": "신규 청구(계절조정)",
+     "value": "181,000건",
+     "delta": "-10,000건 전주비",
+     "period": "2026년 11월 28일 주"
     },
     {
-     "label": "EU 실업자",
-     "value": "1,387만 명",
-     "delta": "전년 +51만2,000명",
-     "period": "2026년 10월"
+     "label": "4주 이동평균",
+     "value": "194,000건",
+     "delta": "-2,500건",
+     "period": "2026년 11월 28일 주"
     },
     {
-     "label": "EU 청년(25세 미만) 실업률",
-     "value": "15.9%",
-     "delta": "전월 +0.1%p",
-     "period": "2026년 10월"
+     "label": "계속 수급",
+     "value": "1,730,000건",
+     "delta": "+44,000건",
+     "period": "2026년 11월 21일 주"
     },
     {
-     "label": "국가별 격차",
-     "value": "10.5% ~ 3.0%",
-     "delta": "핀란드 10.5%·체코 3.0%",
-     "period": "2026년 10월"
+     "label": "계속 수급률",
+     "value": "1.1%",
+     "delta": "전주와 동일",
+     "period": "2026년 11월 21일 주"
     }
    ],
    "chart_data": {
     "type": "grouped_bar",
-    "unit": "%",
+    "unit": "천 건",
     "labels": [
-     "2025년 10월",
-     "2026년 7월",
-     "8월",
-     "9월",
-     "2026년 10월"
+     "11/21 주",
+     "11/28 주"
     ],
     "series": [
      {
-      "name": "유로존(20개국)",
+      "name": "신규 청구",
       "values": [
-       6.3,
-       6.5,
-       6.5,
-       6.5,
-       6.6
+       191,
+       181
       ],
       "emphasis": true
      },
      {
-      "name": "EU(27개국)",
+      "name": "4주 이동평균",
       "values": [
-       6.0,
-       6.2,
-       6.2,
-       6.2,
-       6.2
+       196.5,
+       194
       ],
       "emphasis": false
      }
     ],
     "reference_value": null,
-    "note": "계절조정 실업률(%). 유로스타트 2026년 10월 실업률(2026-12-02).",
-    "source_id": "src_eurostat_unemp_202610"
+    "note": "계절조정. 미국 노동부 주간 실업보험 청구(2026-12-03 발표).",
+    "source_id": "src_dol_ui_claims_20261203"
    },
-   "counselor_question": "일자리가 적은 국면에서 내담자는 눈높이를 낮추는 쪽과 진입 경로를 늘리는 쪽 가운데 무엇을 먼저 선택할 수 있을까요?",
+   "counselor_question": "지금 일을 그만두면 실업수당을 언제부터 얼마나 받을 수 있는지 함께 계산해 둘까요?",
    "tags": [
-    "유로존",
-    "실업률",
-    "청년"
+    "미국",
+    "실업수당",
+    "노동시장"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "source_id": "src_eurostat_unemp_202610",
-    "source_name": "유로스타트(Eurostat)",
-    "source_title": "Euro area unemployment at 6.6% (Euro indicators, 2026년 10월)",
-    "source_url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-02122026-ap",
-    "published_at": "2026-12-02",
+    "id": "src_dol_ui_claims_20261203",
+    "source_id": "src_dol_ui_claims_20261203",
+    "source_name": "미국 노동부 고용훈련청(DOL ETA)",
+    "source_title": "Unemployment Insurance Weekly Claims — week ending November 28, 2026",
+    "source_url": "https://www.dol.gov/newsroom/releases/eta/eta20261203",
+    "published_at": "2026-12-03",
     "license": {
-     "name": "CC BY 4.0 (Creative Commons Attribution 4.0 International)",
-     "type": "CC-BY-4.0",
-     "url": "https://creativecommons.org/licenses/by/4.0/",
-     "scope": "보도자료 본문·통계표(제3자 저작물·로고·상표 제외)",
+     "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
+     "type": "PUBLIC-DOMAIN",
+     "url": "https://www.dol.gov/general/aboutdol/copyright",
+     "scope": "보도자료 본문 텍스트·통계 수치(제3자 저작물 사진·삽화 제외)",
      "attribution_required": true,
      "commercial_use": "allowed",
      "modification": "allowed",
      "verified": true,
-     "verified_at": "2026-12-02",
-     "evidence": "유로스타트 저작권·무료 재이용 안내(https://ec.europa.eu/eurostat/web/main/help/copyright-notice, 2026-12-02 직접 확인): 편집 콘텐츠는 CC BY 4.0, 통계데이터·발간물은 출처 표기 시 상업·비상업 재이용 허용. 번역 시 원문 표기·번역자 명시·불일치 시 원문 우선 문구를 넣어야 한다고 확인.",
-     "attribution_text": "Source: Eurostat, “Euro area unemployment at 6.6%” (2 December 2026), © European Union, CC BY 4.0. AI 한국어 번역, 내용 변경 없음. 원문과 번역이 다를 경우 원문이 우선한다."
+     "verified_at": "2026-12-03",
+     "evidence": "미국 노동부 「Public Domain Copyright Trademark & Patent Information Schedule」(https://www.dol.gov/general/aboutdol/copyright, 2026-12-03 직접 확인): 연방정부가 만든 자료는 원칙적으로 퍼블릭 도메인이라 허가 없이 사용·복제·배포할 수 있고, 출처를 미국 노동부로 표기하면 된다. 제3자 저작물은 별도 표기가 있다고 안내되어 있어 본문 텍스트와 수치만 실었습니다.",
+     "attribution_text": "Source: U.S. Department of Labor, Employment and Training Administration, “UNEMPLOYMENT INSURANCE WEEKLY CLAIMS” (December 3, 2026)."
     },
-    "usage": "보도자료 본문·수치를 그대로 싣고 AI로 한국어 번역했다(통계표는 핵심 수치만 인용)."
+    "usage": "보도자료 본문·수치를 그대로 싣고 AI로 한국어 번역했다(사진·도표 이미지 제외)."
    },
    "edition": "global-2300",
-   "updated_at": "2026-12-02T23:11:26+09:00",
-   "run_id": "br-20261202-2311",
+   "updated_at": "2026-12-03T23:16:00+09:00",
+   "run_id": "br-20261203-2316",
    "labor_walk": true,
-   "labor_walk_topic": "해외 노동시장"
+   "labor_walk_topic": "거시경제와 고용"
   },
   {
    "id": "c07",
    "order": 7,
-   "track": "A",
-   "category": "AI·직무",
-   "theme_key": "th-ai-labor",
-   "theme_label": "AI와 직무 재편",
+   "track": "B",
+   "category": "해외 노동시장",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
    "region": "global",
-   "issue_id": "iss-ilo-ai-skills-2026",
-   "title": "일하는 사람 4명 중 1명 AI 노출 — 여성 직종은 2배",
-   "kicker": "ILO \"생성형 AI 노출 직종 25%\" / 여성 다수 직종은 남성의 2배",
+   "issue_id": "iss-de-disabled-youth-transition-2026",
+   "title": "독일 장애 청년 실업자 35%, 졸업장 없이 일자리로",
+   "kicker": "25세 미만 중증장애 실업자 8,400명 · 무학력 35% vs 20%",
    "three_step": {
-    "what": "국제노동기구(ILO)가 12월 1일 브뤼셀에서 열린 유럽정책센터(EPC) 정책 대화에서 AI의 혜택을 나누려면 기술·고용·개발 정책을 함께 묶어야 한다고 밝혔다. ILO는 생성형 AI가 일자리를 통째로 없애기보다 직무 안의 과업을 바꾸는 쪽이라고 설명했다.",
-    "evidence": "ILO 연구에 따르면 근로자 4명 중 1명(약 25%)이 생성형 AI에 어느 정도 노출된 직종에 종사한다. 여성이 다수인 직종은 남성이 다수인 직종보다 노출이 거의 2배 높다. 부유한 국가와 큰 기업이 AI를 더 빨리 도입해 격차가 생겼고, 생산성 향상이 임금·근로조건·일자리로 자동 연결되지는 않는다고 ILO는 지적했다. ILO의 평생학습·기술 보고서는 기술·디지털 역량과 함께 비판적 사고·문제해결·의사소통 같은 인간 역량을 갖추라고 권한다.",
-    "implication": "내담자의 직무를 '없어지는 직업'으로 규정하지 말고 과업 단위로 나눠 AI가 대신하는 일·도와주는 일·사람이 남는 일을 표로 만들고, 여성 다수 직종 내담자에게는 AI 활용 교육을 첫 훈련으로 권하라."
+    "what": "독일 연방고용청이 12월 3일 '장애인 주간'을 맞아 낸 자료에 따르면 25세 미만 중증장애 실업자는 8,400명이고, 이들의 35%가 학교 졸업장 없이 노동시장에 들어선다. 같은 연령대 비장애 실업자의 무학력 비율(20%)의 1.75배다.",
+    "evidence": "2026년 11월 중증장애 실업자는 19만2,000명으로 1년 전보다 4% 늘어 비장애(2%)보다 많이 늘었고 44%가 장기실업이다. 최근 12개월 평균 실업 탈출률은 중증장애 청년 6.0%로 비장애 청년(10.1%)의 60% 수준이며, 재활 대상 9만 명 중 75%가 25세 미만이다.",
+    "implication": "학력·경력이 끊긴 장애 청년에게는 훈련 과정을 먼저 권하기보다 학력·자격 인정 경로와 사업주 현장 접촉을 한 묶음으로 설계하라."
    },
    "key_numbers": [
     {
-     "label": "생성형 AI 노출 직종 종사자",
-     "value": "약 25%",
-     "delta": "근로자 4명 중 1명",
-     "period": "ILO 연구"
+     "label": "25세 미만 중증장애 실업자",
+     "value": "8,400명",
+     "delta": "중증장애 실업자의 4%",
+     "period": "2026년 11월"
     },
     {
-     "label": "여성 다수 직종의 노출",
-     "value": "남성 다수 직종의 약 2배",
-     "delta": "",
-     "period": "ILO 연구"
+     "label": "무학력 비율",
+     "value": "35%",
+     "delta": "비장애 20%",
+     "period": "2026년 11월"
     },
     {
-     "label": "AI 성과의 배분",
-     "value": "자동 연결 아님",
-     "delta": "임금·근로조건·일자리",
-     "period": "ILO 정책 대화(2026-12-01)"
+     "label": "실업 탈출률(12개월 평균)",
+     "value": "6.0%",
+     "delta": "비장애 10.1%",
+     "period": "2025년 12월~2026년 11월"
+    },
+    {
+     "label": "장기실업 비율",
+     "value": "44%",
+     "delta": "중증장애 실업자",
+     "period": "2026년 11월"
     }
    ],
    "chart_data": {
     "type": "bar",
     "unit": "%",
     "labels": [
-     "생성형 AI 노출 직종",
-     "그 밖의 직종"
+     "중증장애 청년",
+     "비장애 청년"
     ],
     "series": [
      {
-      "name": "근로자 비중",
+      "name": "실업 탈출률(12개월 평균)",
       "values": [
-       25,
-       75
+       6.0,
+       10.1
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "ILO 연구: 근로자 4명 중 1명이 생성형 AI에 어느 정도 노출된 직종에 종사(2026-12-01 보도). 75%는 그 나머지.",
-    "source_id": "src_ilo_ai_skills_20261201"
+    "note": "최근 12개월 평균 실업 탈출률. 독일 연방고용청 보도자료(2026-12-03).",
+    "source_id": "src_ba_disability_20261203"
    },
-   "counselor_question": "내담자 직무에서 AI가 대신하는 일·도와주는 일·사람이 남는 일을 각각 하나씩 말해볼 수 있을까요?",
+   "counselor_question": "훈련을 시작하기 전에, 지금 가진 자격·경력을 인정받을 수 있는 경로부터 확인해 볼까요?",
    "tags": [
-    "ILO",
-    "AI 노출",
-    "훈련"
+    "독일",
+    "장애",
+    "청년"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "source_id": "src_ilo_ai_skills_20261201",
-    "source_name": "국제노동기구(ILO)",
-    "source_title": "Sharing benefits of AI requires integrated skills policies and social dialogue (ILO News)",
-    "source_url": "https://www.ilo.org/resource/news/sharing-benefits-ai-requires-integrated-skills-policies-and-social-dialogue",
-    "published_at": "2026-12-01",
+    "id": "src_ba_disability_20261203",
+    "source_id": "src_ba_disability_20261203",
+    "source_name": "독일 연방고용청(Bundesagentur für Arbeit)",
+    "source_title": "Woche der Menschen mit Behinderungen: Junge Schwerbehinderte starten oft ohne Abschluss ins Berufsleben (Presseinfo Nr. 48)",
+    "source_url": "https://www.arbeitsagentur.de/presse/2026-48-woche-der-menschen-mit-behinderungen-junge-schwerbehinderte-starten-oft-ohne-abschluss-ins-berufsleben",
+    "published_at": "2026-12-03",
     "license": {
-     "name": "CC BY 4.0 (ILO Open Access 기본 라이선스)",
-     "type": "CC-BY-4.0",
-     "url": "https://www.ilo.org/rights-and-permissions",
-     "scope": "기사 본문 텍스트(사진·영상·ILO 엠블럼 제외)",
+     "name": "공공기관 보도자료(원문 재게시 불가)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "보도자료의 사실·수치(본문 문장 복제·번역 금지, 직접인용 15단어 이내)",
      "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-02",
-     "evidence": "ILO 「Rights and permissions」 직접 확인(2026-12-02): 2023년 5월 3일 이후 발간된 ILO 지식생산물은 별도 표시가 없으면 CC BY 4.0으로 출처를 밝히면 복제·배포·번역이 허용된다. 같은 문서에 'ILO 웹사이트의 보도자료·프레스킷 자료는 자유롭게 재생산할 수 있고 ILO를 출처로 밝혀 달라'고 적혀 있다. 번역물 앞부분에 ILO가 검토·승인하지 않았다는 고지를 넣었다.",
-     "attribution_text": "Source: International Labour Organization, “Sharing benefits of AI requires integrated skills policies and social dialogue” (1 December 2026), CC BY 4.0. AI 한국어 번역, 내용 변경 없음. 이 번역은 ILO가 준비·검토·승인한 공식 번역이 아니다."
+     "verified_at": "2026-12-03",
+     "evidence": "독일 연방고용청 보도자료(2026-12-03, Presseinfo Nr. 48)를 직접 열람: 재가공·번역 허용을 밝히는 라이선스 표기가 없고 사진은 별도 저작권(Impressum)으로 안내되어 있어 트랙 B(PRESS)로 분류했다. 본문 문장은 옮기지 않고 수치·사실만 새로 썼다.",
+     "attribution_text": "Source: Bundesagentur für Arbeit, “Woche der Menschen mit Behinderungen: Junge Schwerbehinderte starten oft ohne Abschluss ins Berufsleben”, Presseinfo Nr. 48 (3. Dezember 2026)."
     },
-    "usage": "기사 본문을 그대로 싣고 AI로 한국어 번역했다(사진 제외, 번역 고지 문구 포함)."
+    "usage": "수치·사실만 추출해 새로 쓴 요약. 원문 문장 복제·번역 없음."
    },
    "edition": "global-2300",
-   "updated_at": "2026-12-02T23:11:26+09:00",
-   "run_id": "br-20261202-2311",
+   "updated_at": "2026-12-03T23:16:00+09:00",
+   "run_id": "br-20261203-2316",
    "labor_walk": true,
-   "labor_walk_topic": "AI와 직무"
+   "labor_walk_topic": "청년·중장년 고용"
   },
   {
    "id": "c08",
    "order": 8,
-   "track": "B",
-   "category": "채용시장",
-   "theme_key": "th-wage-income",
-   "theme_label": "임금과 소득",
+   "track": "A",
+   "category": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
    "region": "global",
-   "issue_id": "iss-adp-ner-nov-2026",
-   "title": "미국 민간고용 +7.6만 — 옮긴 사람 급여는 4.8% 올랐다",
-   "kicker": "11월 민간 +7.6만(10월 6.7만) / 이직자 4.8% 대 재직자 3.0%",
+   "issue_id": "iss-ilo-el-nino-exposure-2026",
+   "title": "아·태 일자리 3분의 1, 엘니뇨 고노출 — 7억5,600만 개",
+   "kicker": "고노출 37%=7억5,600만 · 중간 41%=8억2,600만",
    "three_step": {
-    "what": "ADP연구소가 12월 2일 스탠퍼드 디지털경제연구소와 함께 만든 11월 전국고용보고서를 발표했다. 미국 민간 고용은 11월 7만6,000명 늘었고, 10월 증가분은 8만6,000명에서 6만7,000명으로 아래로 수정됐다.",
-    "evidence": "업종별로는 교육·의료 4만 명, 여가·숙박 1만8,000명, 금융 1만3,000명, 건설 1만2,000명이 늘었고, 전문·사업서비스와 제조업이 각각 5,000명, 천연자원·광업이 4,000명 줄었다. 임금은 이직자가 1년 전보다 4.8%, 재직자가 3.0% 올라 격차가 1.8%p였다. 2026년 들어 매달 고용이 늘어난 곳은 건설과 교육·의료뿐이고, 전문·사업서비스와 천연자원·광업은 연간으로 마이너스다.",
-    "implication": "이직 프리미엄(4.8%)이 재직 상승(3.0%)보다 큰 지금은 내담자에게 '옮길까'보다 '무엇을 갖춰야 옮길 수 있나'를 먼저 정하게 하고, 전문·사업서비스 지원자는 채용이 줄어든 업종임을 감안해 지원 범위를 넓히게 하라."
+    "what": "국제노동기구(ILO)가 12월 3일 낸 브리프에서 아시아·태평양 일자리의 37%(7억5,600만 개)를 2026~27년 엘니뇨에 따른 노동시장 위험 '고노출'로 분류했다. 중간 노출 41%(8억2,600만 개)까지 더하면 지역 일자리의 78%가 중간 이상 노출이다.",
+    "evidence": "고노출 37%·중간 41%·낮음 22%(4억5,400만 개)다. 남아시아가 56%로 가장 높고 태평양은 43%(호주·뉴질랜드 제외 88%)다. 농촌 근로자 69%·비공식 근로자 52%가 고노출로 도시 12%·공식 9%의 5~6배이고, 저·중숙련은 42%로 고숙련(10%)의 4배다. 청년은 38%로 성인(37%)과 비슷하다.",
+    "implication": "농업·건설·물류 내담자에게는 직무 전환을 권하기 전에 폭염·가뭄 대응 안전조치와 소득 공백을 메울 사회보장·고용서비스를 함께 확인하게 하라."
    },
    "key_numbers": [
     {
-     "label": "민간고용",
-     "value": "+7.6만 명",
-     "delta": "10월 +6.7만(수정)",
-     "period": "2026년 11월"
+     "label": "고노출 일자리",
+     "value": "7억5,600만 개",
+     "delta": "전체의 37%",
+     "period": "2026년"
     },
     {
-     "label": "교육·의료",
-     "value": "+4만 명",
-     "delta": "여가·숙박 +1만8,000명",
-     "period": "2026년 11월"
+     "label": "중간 노출 일자리",
+     "value": "8억2,600만 개",
+     "delta": "전체의 41%",
+     "period": "2026년"
     },
     {
-     "label": "이직자 임금",
-     "value": "+4.8%",
-     "delta": "재직자 +3.0%",
-     "period": "2026년 11월"
+     "label": "남아시아 고노출",
+     "value": "56%",
+     "delta": "태평양 43%",
+     "period": "2026년"
     },
     {
-     "label": "전문·사업서비스",
-     "value": "-5,000명",
-     "delta": "제조업 -5,000명",
-     "period": "2026년 11월"
+     "label": "농촌·비공식 고노출",
+     "value": "69%·52%",
+     "delta": "도시 12%·공식 9%",
+     "period": "2026년"
     }
    ],
    "chart_data": {
-    "type": "diverging_bar",
-    "unit": "천명",
+    "type": "bar",
+    "unit": "%",
     "labels": [
-     "교육·의료",
-     "여가·숙박",
-     "금융",
-     "건설",
-     "전문·사업서비스",
-     "제조업",
-     "천연자원·광업"
+     "아·태 전체",
+     "남아시아",
+     "태평양",
+     "태평양(호주·뉴질랜드 제외)"
     ],
     "series": [
      {
-      "name": "업종별 민간고용 증감",
+      "name": "고노출 고용 비중",
       "values": [
-       40,
-       18,
-       13,
-       12,
-       -5,
-       -5,
-       -4
+       37,
+       56,
+       43,
+       88
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "엘니뇨 관련 고노출 고용 비중. ILO 브리프(2026-12-03).",
+    "source_id": "src_ilo_el_nino_2026"
+   },
+   "counselor_question": "다니는 일이 폭염·가뭄에 영향을 받는 업종이라면, 일이 줄 때 쓸 수 있는 소득·훈련 지원을 알고 있나요?",
+   "tags": [
+    "ILO",
+    "기후",
+    "고용"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_ilo_el_nino_2026",
+    "source_id": "src_ilo_el_nino_2026",
+    "source_name": "국제노동기구(ILO)",
+    "source_title": "More than one in three jobs in Asia-Pacific highly exposed to El Niño-related risks",
+    "source_url": "https://www.ilo.org/resource/news/more-one-three-jobs-asia-pacific-highly-exposed-el-ni%C3%B1o-related-risks",
+    "published_at": "2026-12-03",
+    "license": {
+     "name": "CC BY 4.0 (ILO Open Access 기본 라이선스)",
+     "type": "CC-BY-4.0",
+     "url": "https://www.ilo.org/rights-and-permissions",
+     "scope": "보도자료·브리프 본문 텍스트(사진·영상·ILO 엠블럼 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-03",
+     "evidence": "ILO 「Rights and permissions」 직접 확인(2026-12-03): 2023년 5월 3일 이후 ILO 지식생산물은 별도 표시가 없으면 CC BY 4.0으로 복제·배포·번역이 허용되고, 같은 문서에 'ILO 웹사이트의 보도자료·프레스킷 자료는 자유롭게 재생산할 수 있고 ILO를 출처로 밝혀 달라'고 적혀 있다. 번역물 앞부분에 ILO가 검토·승인하지 않았다는 고지를 넣었다.",
+     "attribution_text": "Source: International Labour Organization, “More than one in three jobs in Asia-Pacific highly exposed to El Niño-related risks” (3 December 2026), CC BY 4.0. AI 한국어 번역, 내용 변경 없음. 이 번역은 ILO가 준비·검토·승인한 공식 번역이 아니다."
+    },
+    "usage": "보도자료 본문·수치를 그대로 싣고 AI로 한국어 번역했다(사진 제외). 브리프 본문의 수치는 원문 수치와 대조해 카드에만 요약했다."
+   },
+   "edition": "global-2300",
+   "updated_at": "2026-12-03T23:16:00+09:00",
+   "run_id": "br-20261203-2316",
+   "labor_walk": true,
+   "labor_walk_topic": "해외 노동시장"
+  },
+  {
+   "id": "c09",
+   "order": 9,
+   "track": "A",
+   "category": "해외 노동시장",
+   "theme_key": "th-wage-income",
+   "theme_label": "임금과 소득",
+   "region": "global",
+   "issue_id": "iss-us-qcew-2026q2",
+   "title": "미국 카운티 주급 1,500달러 — 376곳 중 354곳 올랐다",
+   "kicker": "2분기 평균 주급 $1,500(+4.5%) · 산타클라라 +19.8%",
+   "three_step": {
+    "what": "미국 노동통계국이 12월 2일(현지시각) 발표한 분기 고용·임금 통계에 따르면 2026년 2분기 전국 평균 주급은 1,500달러로 1년 전보다 4.5% 올랐다. 연평균 고용이 7만5,000명 이상인 376개 카운티 가운데 354곳에서 주급이 늘었다.",
+    "evidence": "산타클라라 카운티가 19.8%로 가장 많이 올랐고 제조업 주급이 2,308달러(+38.2%) 늘며 이를 이끌었다. 마이애미데이드 7.0%, 올름스테드는 -6.3%였다. 2026년 6월 전국 고용은 1억5,730만 명으로 1년 새 0.5% 늘었고, 워싱턴DC만 4.1% 줄어 정부 부문에서 2만3,968명이 감소했다.",
+    "implication": "이직·임금 협상 상담에서는 전국 평균 대신 같은 직무의 카운티·업종 임금을 찾아보게 하라 — 같은 직무도 지역에 따라 20% 가까이 벌어진다."
+   },
+   "key_numbers": [
+    {
+     "label": "전국 평균 주급",
+     "value": "$1,500",
+     "delta": "+4.5% 전년비",
+     "period": "2026년 2분기"
+    },
+    {
+     "label": "주급 오른 대형 카운티",
+     "value": "354곳",
+     "delta": "376곳 중",
+     "period": "2026년 2분기"
+    },
+    {
+     "label": "산타클라라 주급 상승",
+     "value": "+19.8%",
+     "delta": "전년비",
+     "period": "2026년 2분기"
+    },
+    {
+     "label": "워싱턴DC 고용",
+     "value": "-4.1%",
+     "delta": "전년비",
+     "period": "2026년 6월"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "%",
+    "labels": [
+     "올름스테드",
+     "전국 평균",
+     "마이애미데이드",
+     "산타클라라"
+    ],
+    "series": [
+     {
+      "name": "평균 주급 전년동기비",
+      "values": [
+       -6.3,
+       4.5,
+       7.0,
+       19.8
       ],
       "emphasis": true
      }
     ],
     "reference_value": 0,
-    "note": "2026년 11월 민간고용 증감(계절조정, 천명). ADP 전국고용보고서(2026-12-02).",
-    "source_id": "src_adp_ner_202611"
+    "note": "2분기 평균 주급 전년동기비. 미국 노동통계국 카운티 고용·임금(2026-12-02).",
+    "source_id": "src_bls_qcew_2026q2"
    },
-   "counselor_question": "지금 이직하면 급여가 얼마나 오를지, 6개월 뒤에는 어떻게 달라질지 내담자와 함께 계산해 볼까요?",
+   "counselor_question": "같은 직무라도 지역에 따라 임금이 얼마나 다른지, 우리 지역과 옮기려는 지역을 비교해 볼까요?",
    "tags": [
     "미국",
-    "민간고용",
-    "임금"
+    "임금",
+    "지역"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "source_id": "src_adp_ner_202611",
-    "source_name": "ADP연구소(ADP Research)",
-    "source_title": "ADP National Employment Report: Private-Sector Employment Increased by 76,000 Jobs in November",
-    "source_url": "https://mediacenter.adp.com/2026-12-02-ADP-National-Employment-Report-Private-Sector-Employment-Increased-by-76,000-Jobs-in-November",
+    "id": "src_bls_qcew_2026q2",
+    "source_id": "src_bls_qcew_2026q2",
+    "source_name": "미국 노동통계국(BLS)",
+    "source_title": "County Employment and Wages — Second Quarter 2026 (USDL-26-1745)",
+    "source_url": "https://www.bls.gov/news.release/cewqtr.nr0.htm",
     "published_at": "2026-12-02",
     "license": {
-     "name": "기업 보도자료(저작권자 보유)",
-     "type": "PRESS",
-     "url": null,
-     "scope": "본문 복제·번역 금지, 사실·수치만",
+     "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
+     "type": "PUBLIC-DOMAIN",
+     "url": "https://www.bls.gov/opub/copyright-information.htm",
+     "scope": "보도자료·표의 텍스트와 수치(사진·일러스트·BLS 엠블럼 제외)",
      "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
+     "commercial_use": "allowed",
+     "modification": "allowed",
      "verified": true,
-     "verified_at": "2026-12-02",
-     "evidence": "ADP 미디어센터 보도자료(2026-12-02)를 직접 확인 — 페이지 하단 'Copyright © 2026 ADP, Inc. All rights reserved.'이고 재사용·번역을 허락하는 표기가 없어 트랙 B로 두고 사실·수치만 우리 말로 새로 썼습니다.",
-     "attribution_text": "출처: ADP Research, “ADP National Employment Report: Private-Sector Employment Increased by 76,000 Jobs in November”(2026.12.2)"
+     "verified_at": "2026-12-03",
+     "evidence": "미국 노동통계국 저작권 안내(https://www.bls.gov/opub/copyright-information.htm, 2026-12-03 직접 확인): 'BLS가 발간하는 모든 자료는 퍼블릭 도메인이며 출처로 BLS를 밝혀 달라. BLS 엠블럼은 등록상표로 사용 금지.' 재가공·번역 허용으로 판정.",
+     "attribution_text": "Source: U.S. Bureau of Labor Statistics, “County Employment and Wages — Second Quarter 2026” (December 2, 2026)."
     },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내)."
+    "usage": "보도자료 본문·수치를 그대로 싣고 AI로 한국어 번역했다(사진·표 이미지 제외)."
    },
    "edition": "global-2300",
-   "updated_at": "2026-12-02T23:11:26+09:00",
-   "run_id": "br-20261202-2311",
+   "updated_at": "2026-12-03T23:16:00+09:00",
+   "run_id": "br-20261203-2316",
    "labor_walk": true,
    "labor_walk_topic": "임금·물가"
   }
@@ -1415,9 +1509,9 @@
   },
   "global-2300": {
    "status": "ok",
-   "updated_at": "2026-12-02T23:11:26+09:00",
-   "last_ok": "2026-12-02",
-   "run_id": "br-20261202-2311"
+   "updated_at": "2026-12-03T23:16:00+09:00",
+   "last_ok": "2026-12-03",
+   "run_id": "br-20261203-2316"
   }
  },
  "sources": [
@@ -1510,92 +1604,114 @@
    "id": "src_moel_delivery_winter_2026"
   },
   {
-   "id": "src_bls_jolts_202610",
-   "source_id": "src_bls_jolts_202610",
-   "source_name": "미국 노동통계국(BLS)",
-   "source_title": "Job Openings and Labor Turnover Summary — 2026 M10 (USDL-26-1744)",
-   "source_url": "https://www.bls.gov/news.release/jolts.nr0.htm",
-   "published_at": "2026-12-01",
+   "id": "src_challenger_cuts_202611",
+   "source_id": "src_challenger_cuts_202611",
+   "source_name": "Challenger, Gray & Christmas",
+   "source_title": "Challenger Report — November 2026 Job Cut Announcements",
+   "source_url": "https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf",
+   "published_at": "2026-12-03",
    "license": {
-    "name": "미국 연방정부 저작물 · 퍼블릭 도메인",
-    "type": "PUBLIC-DOMAIN",
+    "name": "민간 기업 보도자료(원문 재게시 불가)",
+    "type": "PRESS",
     "url": null,
+    "scope": "보도자료의 사실·수치(본문 문장 복제·번역 금지, 직접인용 15단어 이내)",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-03",
+    "evidence": "Challenger, Gray & Christmas(민간 아웃플레이스먼트 업체)가 2026-12-03 05:30 ET에 낸 월간 감원 보고서 PDF를 직접 열람: 재가공·번역을 허용하는 라이선스 표기가 없어 트랙 B(PRESS)로 분류했고, 본문 문장은 옮기지 않고 수치·사실만 우리 말로 새로 썼다.",
+    "attribution_text": "Source: Challenger, Gray & Christmas, “Challenger Report — November 2026” (December 3, 2026)."
+   },
+   "usage": "수치·사실만 추출해 새로 쓴 요약. 원문 문장 복제·번역 없음."
+  },
+  {
+   "id": "src_dol_ui_claims_20261203",
+   "source_id": "src_dol_ui_claims_20261203",
+   "source_name": "미국 노동부 고용훈련청(DOL ETA)",
+   "source_title": "Unemployment Insurance Weekly Claims — week ending November 28, 2026",
+   "source_url": "https://www.dol.gov/newsroom/releases/eta/eta20261203",
+   "published_at": "2026-12-03",
+   "license": {
+    "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
+    "type": "PUBLIC-DOMAIN",
+    "url": "https://www.dol.gov/general/aboutdol/copyright",
+    "scope": "보도자료 본문 텍스트·통계 수치(제3자 저작물 사진·삽화 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-03",
+    "evidence": "미국 노동부 「Public Domain Copyright Trademark & Patent Information Schedule」(https://www.dol.gov/general/aboutdol/copyright, 2026-12-03 직접 확인): 연방정부가 만든 자료는 원칙적으로 퍼블릭 도메인이라 허가 없이 사용·복제·배포할 수 있고, 출처를 미국 노동부로 표기하면 된다. 제3자 저작물은 별도 표기가 있다고 안내되어 있어 본문 텍스트와 수치만 실었습니다.",
+    "attribution_text": "Source: U.S. Department of Labor, Employment and Training Administration, “UNEMPLOYMENT INSURANCE WEEKLY CLAIMS” (December 3, 2026)."
+   },
+   "usage": "보도자료 본문·수치를 그대로 싣고 AI로 한국어 번역했다(사진·도표 이미지 제외)."
+  },
+  {
+   "id": "src_ba_disability_20261203",
+   "source_id": "src_ba_disability_20261203",
+   "source_name": "독일 연방고용청(Bundesagentur für Arbeit)",
+   "source_title": "Woche der Menschen mit Behinderungen: Junge Schwerbehinderte starten oft ohne Abschluss ins Berufsleben (Presseinfo Nr. 48)",
+   "source_url": "https://www.arbeitsagentur.de/presse/2026-48-woche-der-menschen-mit-behinderungen-junge-schwerbehinderte-starten-oft-ohne-abschluss-ins-berufsleben",
+   "published_at": "2026-12-03",
+   "license": {
+    "name": "공공기관 보도자료(원문 재게시 불가)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "보도자료의 사실·수치(본문 문장 복제·번역 금지, 직접인용 15단어 이내)",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-03",
+    "evidence": "독일 연방고용청 보도자료(2026-12-03, Presseinfo Nr. 48)를 직접 열람: 재가공·번역 허용을 밝히는 라이선스 표기가 없고 사진은 별도 저작권(Impressum)으로 안내되어 있어 트랙 B(PRESS)로 분류했다. 본문 문장은 옮기지 않고 수치·사실만 새로 썼다.",
+    "attribution_text": "Source: Bundesagentur für Arbeit, “Woche der Menschen mit Behinderungen: Junge Schwerbehinderte starten oft ohne Abschluss ins Berufsleben”, Presseinfo Nr. 48 (3. Dezember 2026)."
+   },
+   "usage": "수치·사실만 추출해 새로 쓴 요약. 원문 문장 복제·번역 없음."
+  },
+  {
+   "id": "src_ilo_el_nino_2026",
+   "source_id": "src_ilo_el_nino_2026",
+   "source_name": "국제노동기구(ILO)",
+   "source_title": "More than one in three jobs in Asia-Pacific highly exposed to El Niño-related risks",
+   "source_url": "https://www.ilo.org/resource/news/more-one-three-jobs-asia-pacific-highly-exposed-el-ni%C3%B1o-related-risks",
+   "published_at": "2026-12-03",
+   "license": {
+    "name": "CC BY 4.0 (ILO Open Access 기본 라이선스)",
+    "type": "CC-BY-4.0",
+    "url": "https://www.ilo.org/rights-and-permissions",
+    "scope": "보도자료·브리프 본문 텍스트(사진·영상·ILO 엠블럼 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-03",
+    "evidence": "ILO 「Rights and permissions」 직접 확인(2026-12-03): 2023년 5월 3일 이후 ILO 지식생산물은 별도 표시가 없으면 CC BY 4.0으로 복제·배포·번역이 허용되고, 같은 문서에 'ILO 웹사이트의 보도자료·프레스킷 자료는 자유롭게 재생산할 수 있고 ILO를 출처로 밝혀 달라'고 적혀 있다. 번역물 앞부분에 ILO가 검토·승인하지 않았다는 고지를 넣었다.",
+    "attribution_text": "Source: International Labour Organization, “More than one in three jobs in Asia-Pacific highly exposed to El Niño-related risks” (3 December 2026), CC BY 4.0. AI 한국어 번역, 내용 변경 없음. 이 번역은 ILO가 준비·검토·승인한 공식 번역이 아니다."
+   },
+   "usage": "보도자료 본문·수치를 그대로 싣고 AI로 한국어 번역했다(사진 제외). 브리프 본문의 수치는 원문 수치와 대조해 카드에만 요약했다."
+  },
+  {
+   "id": "src_bls_qcew_2026q2",
+   "source_id": "src_bls_qcew_2026q2",
+   "source_name": "미국 노동통계국(BLS)",
+   "source_title": "County Employment and Wages — Second Quarter 2026 (USDL-26-1745)",
+   "source_url": "https://www.bls.gov/news.release/cewqtr.nr0.htm",
+   "published_at": "2026-12-02",
+   "license": {
+    "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
+    "type": "PUBLIC-DOMAIN",
+    "url": "https://www.bls.gov/opub/copyright-information.htm",
     "scope": "보도자료·표의 텍스트와 수치(사진·일러스트·BLS 엠블럼 제외)",
     "attribution_required": true,
     "commercial_use": "allowed",
     "modification": "allowed",
     "verified": true,
-    "verified_at": "2026-12-02",
-    "evidence": "미국 노동통계국 저작권 안내(https://www.bls.gov/opub/copyright-information.htm, 2026-12-02 직접 확인): 'BLS가 발간하는 모든 자료는 퍼블릭 도메인이며 출처로 BLS를 밝혀 달라. BLS 엠블럼은 등록상표로 사용 금지.' 재가공·번역 허용으로 판정.",
-    "attribution_text": "Source: U.S. Bureau of Labor Statistics, “Job Openings and Labor Turnover Summary — October 2026” (December 1, 2026)."
+    "verified_at": "2026-12-03",
+    "evidence": "미국 노동통계국 저작권 안내(https://www.bls.gov/opub/copyright-information.htm, 2026-12-03 직접 확인): 'BLS가 발간하는 모든 자료는 퍼블릭 도메인이며 출처로 BLS를 밝혀 달라. BLS 엠블럼은 등록상표로 사용 금지.' 재가공·번역 허용으로 판정.",
+    "attribution_text": "Source: U.S. Bureau of Labor Statistics, “County Employment and Wages — Second Quarter 2026” (December 2, 2026)."
    },
    "usage": "보도자료 본문·수치를 그대로 싣고 AI로 한국어 번역했다(사진·표 이미지 제외)."
-  },
-  {
-   "id": "src_eurostat_unemp_202610",
-   "source_id": "src_eurostat_unemp_202610",
-   "source_name": "유로스타트(Eurostat)",
-   "source_title": "Euro area unemployment at 6.6% (Euro indicators, 2026년 10월)",
-   "source_url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-02122026-ap",
-   "published_at": "2026-12-02",
-   "license": {
-    "name": "CC BY 4.0 (Creative Commons Attribution 4.0 International)",
-    "type": "CC-BY-4.0",
-    "url": "https://creativecommons.org/licenses/by/4.0/",
-    "scope": "보도자료 본문·통계표(제3자 저작물·로고·상표 제외)",
-    "attribution_required": true,
-    "commercial_use": "allowed",
-    "modification": "allowed",
-    "verified": true,
-    "verified_at": "2026-12-02",
-    "evidence": "유로스타트 저작권·무료 재이용 안내(https://ec.europa.eu/eurostat/web/main/help/copyright-notice, 2026-12-02 직접 확인): 편집 콘텐츠는 CC BY 4.0, 통계데이터·발간물은 출처 표기 시 상업·비상업 재이용 허용. 번역 시 원문 표기·번역자 명시·불일치 시 원문 우선 문구를 넣어야 한다고 확인.",
-    "attribution_text": "Source: Eurostat, “Euro area unemployment at 6.6%” (2 December 2026), © European Union, CC BY 4.0. AI 한국어 번역, 내용 변경 없음. 원문과 번역이 다를 경우 원문이 우선한다."
-   },
-   "usage": "보도자료 본문·수치를 그대로 싣고 AI로 한국어 번역했다(통계표는 핵심 수치만 인용)."
-  },
-  {
-   "id": "src_ilo_ai_skills_20261201",
-   "source_id": "src_ilo_ai_skills_20261201",
-   "source_name": "국제노동기구(ILO)",
-   "source_title": "Sharing benefits of AI requires integrated skills policies and social dialogue (ILO News)",
-   "source_url": "https://www.ilo.org/resource/news/sharing-benefits-ai-requires-integrated-skills-policies-and-social-dialogue",
-   "published_at": "2026-12-01",
-   "license": {
-    "name": "CC BY 4.0 (ILO Open Access 기본 라이선스)",
-    "type": "CC-BY-4.0",
-    "url": "https://www.ilo.org/rights-and-permissions",
-    "scope": "기사 본문 텍스트(사진·영상·ILO 엠블럼 제외)",
-    "attribution_required": true,
-    "commercial_use": "allowed",
-    "modification": "allowed",
-    "verified": true,
-    "verified_at": "2026-12-02",
-    "evidence": "ILO 「Rights and permissions」 직접 확인(2026-12-02): 2023년 5월 3일 이후 발간된 ILO 지식생산물은 별도 표시가 없으면 CC BY 4.0으로 출처를 밝히면 복제·배포·번역이 허용된다. 같은 문서에 'ILO 웹사이트의 보도자료·프레스킷 자료는 자유롭게 재생산할 수 있고 ILO를 출처로 밝혀 달라'고 적혀 있다. 번역물 앞부분에 ILO가 검토·승인하지 않았다는 고지를 넣었다.",
-    "attribution_text": "Source: International Labour Organization, “Sharing benefits of AI requires integrated skills policies and social dialogue” (1 December 2026), CC BY 4.0. AI 한국어 번역, 내용 변경 없음. 이 번역은 ILO가 준비·검토·승인한 공식 번역이 아니다."
-   },
-   "usage": "기사 본문을 그대로 싣고 AI로 한국어 번역했다(사진 제외, 번역 고지 문구 포함)."
-  },
-  {
-   "id": "src_adp_ner_202611",
-   "source_id": "src_adp_ner_202611",
-   "source_name": "ADP연구소(ADP Research)",
-   "source_title": "ADP National Employment Report: Private-Sector Employment Increased by 76,000 Jobs in November",
-   "source_url": "https://mediacenter.adp.com/2026-12-02-ADP-National-Employment-Report-Private-Sector-Employment-Increased-by-76,000-Jobs-in-November",
-   "published_at": "2026-12-02",
-   "license": {
-    "name": "기업 보도자료(저작권자 보유)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "본문 복제·번역 금지, 사실·수치만",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-02",
-    "evidence": "ADP 미디어센터 보도자료(2026-12-02)를 직접 확인 — 페이지 하단 'Copyright © 2026 ADP, Inc. All rights reserved.'이고 재사용·번역을 허락하는 표기가 없어 트랙 B로 두고 사실·수치만 우리 말로 새로 썼습니다.",
-    "attribution_text": "출처: ADP Research, “ADP National Employment Report: Private-Sector Employment Increased by 76,000 Jobs in November”(2026.12.2)"
-   },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내)."
   }
  ],
  "copyright_policy": {
