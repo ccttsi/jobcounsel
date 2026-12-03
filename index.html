@@ -258,6 +258,17 @@ body.a-root{background:var(--bg);color:var(--ink);font-family:var(--sans);font-s
 .a-root .a-btn.a-pri{background:var(--pri-bg);color:var(--pri-ink);border-color:var(--pri-line)}
 .a-root .a-btn.a-pri:hover{filter:brightness(1.08)}
 .a-kbd{font-size:11px;color:var(--muted);border-width:1px;border-color:var(--line-2);border-radius:6px;padding:1px 6px}
+/* 일다리로 가는 단추(2026-12-03) — 일다리의 실제 로고(붓 상판·청바지 주탑·케이블)를 그대로 작게 앉힌다.
+   색은 일다리 로고의 세이지→데님·청바지 톤이고, 테마마다 일다리 쪽 색으로 바꾼다(검정은 민트·라벤더, 세피아는 차분한 톤). */
+.a-root .a-btn.a-ild{flex:0 0 auto}
+.a-ild-mark{display:block;flex:none;overflow:visible;--ild-1:#7aab95;--ild-2:#5b74c4;--ild-pant:#4b5777}
+:root[data-theme="dark"] .a-ild-mark{--ild-1:#7ef0c0;--ild-2:#a3afff;--ild-pant:#a8b6ff}
+:root[data-jc-tone="sepia"] .a-ild-mark{--ild-1:#6f9a84;--ild-2:#566bb0;--ild-pant:#46506b}
+.a-root .a-btn.a-ild:hover .a-ild-mark{filter:brightness(1.08) saturate(1.05)}
+@media (max-width:599px){
+  .a-root .a-actions .a-btn.a-ild{flex:0 0 44px;width:44px;padding:0}
+  .a-ild .a-ild-lb{display:none}
+}
 .a-ico{width:16px;height:16px;flex:none;display:inline-block}
 .a-root .a-ico svg,.a-root svg.a-ico{width:16px;height:16px;display:block}
 .a-ico:empty{display:none}
@@ -1002,6 +1013,16 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
         <button class="a-btn a-tour-btn" id="tourBtn" aria-label="자료실 안내 보기" aria-haspopup="dialog" aria-controls="onb" title="자료실 안내 — 이 화면 쓰는 법 세 장">
           <i class="a-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.4 8.6 13.5 13.5 8.6 15.4 10.5 10.5Z" fill="currentColor"/></svg></i><span class="a-tour-lb">튜토리얼</span>
         </button>
+        <a class="a-btn a-ild" id="ildariLnk" href="desk/" aria-label="일다리 — 사람과 일을 잇는 상담 도구로 이동" title="일다리 — 사람과 일을 잇는 상담 도구">
+          <svg class="a-ild-mark" viewBox="-5 0 59 24" width="34" height="14" aria-hidden="true" focusable="false">
+            <defs><linearGradient id="ildMarkG" x1="-4" y1="0" x2="54" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="var(--ild-1)"/><stop offset="1" stop-color="var(--ild-2)"/></linearGradient></defs>
+            <path d="M5 14Q14 4.2 24 3.2Q34 4.2 43 14M12.5 14Q17 6.8 24 5.4Q31 6.8 35.5 14" fill="none" stroke="url(#ildMarkG)" stroke-width="1.5"/>
+            <g fill="url(#ildMarkG)"><path d="M-4.2 15.6C-4.5 14.2 -3 13.2 -0.8 13.3C6 13.6 15 13.7 24 13.8C32 13.9 39 14.1 44 14.4L52.4 14.8L44.6 15.05L50.4 15.4L44.4 15.7L48.6 16.05L44 16.25L46.2 16.6L42.6 16.4C36 16.5 28 16.5 20 16.5C11 16.5 3 16.8 -1.6 16.9C-3 16.9 -4 16.5 -4.2 15.6Z"/><circle cx="53.2" cy="15.2" r=".34"/><circle cx="51.6" cy="16.3" r=".3"/><circle cx="50.2" cy="14.05" r=".24"/><circle cx="48.6" cy="16.75" r=".2"/></g>
+            <path d="M20.4 1.6H27.6L31.2 22.6H27.3L24 8.6L20.7 22.6H16.8Z" fill="var(--ild-pant)"/>
+            <path d="M20.6 3.4H27.4" fill="none" stroke="var(--panel)" stroke-width=".7"/>
+          </svg>
+          <span class="a-ild-lb">일다리</span>
+        </a>
       </div>
       <div class="a-status" role="status" aria-label="사이트 상태와 한국 시간">
         <span class="a-dot" aria-hidden="true"></span>

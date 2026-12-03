@@ -1282,10 +1282,11 @@ def where(name, line):
 
 # 두 번째 사이트(업무 데스크, 2026-12-03 태화님 지시) — 자료실과 같은 저장소·같은 데이터를 쓰지만 자료실의 셸
 # (core.js의 카드덱·도구함·자료실 비서 위젯)을 싣지 않는 별도 화면이다. 대신 자기 셸을 빠짐없이 실었는지 본다.
-#   · 화면 층 desk/desk.css · 화면 desk/app.js · 개인정보 가림 assets/pii-mask.js(보내기 전에 이름·연락처를 가린다)
-#   · 테마 단추(#themeBtn) · 본문 <main>
+#   · 화면 층 desk/desk.css · 화면 desk/app.js · 화면 설정 desk/settings.js(테마 4종·글자 크기)
+#   · 개인정보 가림 assets/pii-mask.js(보내기 전에 이름·연락처를 가린다)
+#   · 보기 설정 단추(#lookBtn) · 본문 <main>
 SITE2_SHELL = {
-    "desk/index.html": ("/desk/desk.css", "/desk/app.js", "/assets/pii-mask.js", 'id="themeBtn"', "<main"),
+    "desk/index.html": ("/desk/desk.css", "/desk/app.js", "/desk/settings.js", "/assets/pii-mask.js", 'id="lookBtn"', "<main"),
 }
 
 

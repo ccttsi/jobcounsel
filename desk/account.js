@@ -32,8 +32,11 @@
       body: JSON.stringify(body)
     }).then(function (r) { return r.json().catch(function () { return {}; }); });
   }
-  /* 자료실 주소 — witw 주소 안(/desk/)에서 열었으면 같은 곳, 일다리 주소에서는 witw. */
-  function hub() { return /^\/desk\//.test(location.pathname) ? '/' : WITW; }
+  /* 자료실 주소 — witw 주소 안(/desk/)에서 열었으면 같은 곳, 일다리 주소에서는 witw(desk/app.js initHub 와 같은 규칙). */
+  function hub() {
+    var host = location.hostname || '';
+    return /^\/desk\//.test(location.pathname) && !/^ildari\./.test(host) ? '/' : WITW;
+  }
 
   var sess = read(), busy = false, msg = null, lastFocus = null;
 
