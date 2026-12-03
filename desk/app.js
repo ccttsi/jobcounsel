@@ -157,15 +157,35 @@
     return n;
   }
   function pierHtml(p, i) {
-    return '<li><button type="button" class="pier press" data-p="' + esc(p.id) + '" aria-pressed="false">' +
+    return '<li><button type="button" class="pier press" data-p="' + esc(p.id) + '" aria-pressed="false" title="' + esc(p.label + ' — ' + p.lead) + '">' +
       '<span class="ix">' + (i < 9 ? '0' : '') + (i + 1) + '</span><b><span class="pl">' + esc(p.label) + '</span><span class="ps">' + esc(p.short) + '</span></b>' +
       '<span class="n" aria-label="도구 ' + toolCount(p) + '개">' + toolCount(p) + '</span>' +
       '<span class="ld">' + esc(p.lead) + '</span></button></li>';
   }
+  /* 묶음(band)마다 작은 머리줄을 끼우고, 번호는 둑 안에서 01부터 끊김 없이 센다. 묶음이 없으면 그냥 나열. */
+  function bankHtml(gid) {
+    var g = (st.board.groups || []).filter(function (x) { return x.id === gid; })[0] || {};
+    var ps = st.board.parts.filter(function (p) { return p.group === gid; });
+    var bands = g.bands || [];
+    if (!bands.length) return ps.map(pierHtml).join('');
+    var i = 0, html = '';
+    bands.concat([{ id: '', label: '' }]).forEach(function (b) {
+      var inB = ps.filter(function (p) { return b.id ? p.band === b.id : !bands.some(function (x) { return x.id === p.band; }); });
+      if (!inB.length) return;
+      if (b.label) html += '<li class="band" role="presentation"><span>' + esc(b.label) + '</span><i>' + inB.length + '</i></li>';
+      /* 묶음의 마지막 칸이 줄을 다 못 채우면 남은 칸만큼 늘려 표 모서리를 닫는다(3칸·2칸 격자 각각) */
+      var r3 = 3 - (inB.length % 3 || 3) + 1, r2 = 2 - (inB.length % 2 || 2) + 1;
+      inB.forEach(function (p, k) {
+        var h = pierHtml(p, i++);
+        if (k === inB.length - 1) h = h.replace('<li>', '<li class="s3-' + r3 + ' s2-' + r2 + '">');
+        html += h;
+      });
+    });
+    return html;
+  }
   function renderPiers() {
-    var ps = st.board.parts;
-    $('piersC').innerHTML = ps.filter(function (p) { return p.group === 'client'; }).map(pierHtml).join('');
-    $('piersW').innerHTML = ps.filter(function (p) { return p.group === 'program'; }).map(pierHtml).join('');
+    $('piersC').innerHTML = bankHtml('client');
+    $('piersW').innerHTML = bankHtml('program');
   }
   /* 한 파트의 도구 → [{id, when}] (장부에 없는 도구는 뺀다 — 빈 칸 0) */
   function partTools(p) {
@@ -226,7 +246,7 @@
       html = '<div class="guide"><p class="guide-t">A에서 한 칸, B에서 한 칸.<br><em>다리를 놓으면</em> 그 상담에 쓸 도구가 모입니다.</p>' +
         '<p class="guide-s">한쪽만 골라도 됩니다. 상황을 바로 묻고 싶으면 아래 «묻기»에 적어 주세요.</p></div>' +
         '<div class="lane"><span class="lbl">자주 걸림</span><span>여러 파트에 함께 놓인 도구</span></div>' +
-        '<div class="rows stagger two">' + top.map(function (r) {
+        '<div class="rows stagger two freq">' + top.map(function (r) {
           return rowHtml(r, '×' + cnt[r.id]);
         }).join('') + '</div>';
       n = 0;
@@ -248,8 +268,18 @@
     ['piersC', 'piersW'].forEach(function (id) {
       Array.prototype.forEach.call($(id).querySelectorAll('.pier'), function (b) {
         var pid = b.getAttribute('data-p');
-        b.setAttribute('aria-pressed', ((st.c && st.c.id === pid) || (st.w && st.w.id === pid)) ? 'true' : 'false');
+        var on = (st.c && st.c.id === pid) || (st.w && st.w.id === pid);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.parentNode.classList.toggle('sel', !!on);
       });
+    });
+    /* 휴대폰: 고른 둑은 고른 칸 하나만 남기고 접는다(«모두 보기»로 다시 펼침) — 사람·사업이 늘어도 분량이 늘지 않게 */
+    [['bankC', st.c], ['bankW', st.w]].forEach(function (x) {
+      var bank = $(x[0]);
+      bank.classList.toggle('picked', !!x[1]);
+      if (!x[1]) bank.classList.remove('open');
+      var t = bank.querySelector('.bank-more');
+      if (t) t.setAttribute('aria-expanded', bank.classList.contains('open') ? 'true' : 'false');
     });
     var eC = $('endC'), eW = $('endW'), cab = $('cable');
     var code = function (p, L) {
@@ -300,6 +330,13 @@
   function initBoard() {
     $('piersC').addEventListener('click', onPier);
     $('piersW').addEventListener('click', onPier);
+    ['bankC', 'bankW'].forEach(function (id) {
+      var bank = $(id), btn = bank.querySelector('.bank-more');
+      if (btn) btn.addEventListener('click', function () {
+        bank.classList.toggle('open');
+        btn.setAttribute('aria-expanded', bank.classList.contains('open') ? 'true' : 'false');
+      });
+    });
     window.addEventListener('hashchange', function () { fromHash(); bridge(false); });
     return fetch('/desk/data/board.json', { cache: 'default' })
       .then(function (r) { return r.json(); })
