@@ -121,6 +121,23 @@ html[data-theme="dark"] .sweep { opacity: .5; }
   flex: none; border: 1px solid var(--ink); background: transparent; cursor: pointer; line-height: 0;
 }
 
+/* 머리말 접기(2026-12-03) — 접으면 34px 띠로 줄어 로고 마크와 펼치기 단추만 남는다(글자·계정·자료실·밝기는 숨김).
+   높이는 --top 하나로 바뀌어 상판 높이·고정 줄이 함께 따라온다. 상태 전환이라 높이 애니메이션은 없고, 띠 안의 것만 opacity로 들어온다.
+   단추의 보이는 칸은 띠에 맞춰 34px, 누르는 칸은 ::before로 44px을 지킨다. */
+.sq.fold { position: relative; margin-left: 6px; }
+.sq.fold svg { transition: transform 180ms var(--ease); }
+html[data-desk-hf="off"] { --top: 34px; }
+html[data-desk-hf="off"] .top { border-bottom-width: 1px; }
+html[data-desk-hf="off"] .top .word,
+html[data-desk-hf="off"] .top-r > :not(.fold) { display: none; }
+html[data-desk-hf="off"] .brand { min-height: 34px; }
+html[data-desk-hf="off"] .glyph { width: 52px; height: 21.2px; }
+html[data-desk-hf="off"] .sq.fold { width: 34px; height: 34px; margin: 0 -1px 0 0; border-width: 0 0 0 1px; }
+html[data-desk-hf="off"] .sq.fold::before { content: ""; position: absolute; inset: -5px -5px -5px -5px; }
+html[data-desk-hf="off"] .sq.fold svg { transform: rotate(180deg); }
+.top.hf-in .brand, .top.hf-in .top-r { animation: hfIn 160ms var(--ease) both; }
+@keyframes hfIn { from { opacity: 0; } to { opacity: 1; } }
+
 /* ── 다리: 둑 | 상판 | 둑 ───────────────────────────── */
 .span { display: flex; flex-direction: column; }
 /* 휴대폰: 두 둑을 먼저 잇달아 보이고(A → B) 상판이 아래에 온다 */
@@ -405,6 +422,7 @@ html[data-theme="dark"] .ab-body strong { background: linear-gradient(transparen
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .press, .turn, .rows > *, .thread > *, .bar i, .cable i, .modes [role="tab"]::after { transition: none !important; }
+  .press, .turn, .rows > *, .thread > *, .bar i, .cable i, .modes [role="tab"]::after, .sq.fold svg { transition: none !important; }
+  .top.hf-in .brand, .top.hf-in .top-r { animation: none; }
   .turn.enter, .stagger > * { opacity: 1; transform: none; }
 }
