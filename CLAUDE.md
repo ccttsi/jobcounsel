@@ -4,7 +4,7 @@
 >
 > **다음: 역할 분리 헌장 [`ops/ROLES.md`](ops/ROLES.md)** — 누가(태화님·클로드·피클·Make·예약 작업) 무엇을 하고, 연결 툴(Notion·Make·Drive/Sheets·Supabase·Playwright·GitHub)을 어떻게 쓰는지의 원본이다. ID·링크는 [`ops/CONNECTORS.md`](ops/CONNECTORS.md). 세션 시작 훅(`.claude/hooks/session-start.sh`)이 요약을 자동으로 보여 준다.
 
-직업상담 통합 자료실(정적 사이트, 빌드 없음, GitHub Pages). 각 섹터는 `폴더/index.html` 한 파일(일부는 `app.js`·`data/` 분리)이고, 공용 층은 `assets/core.js`(언더시스템 — 모든 지면 머리의 첫 스크립트), `assets/prefs.js`(테마·글자 크기·집중 보기·디자인 층·접기), `assets/marker.js`(형광펜·포스트잇), `assets/sync.js`(선택 로그인·연동), `assets/assistant.js`(자료실 비서 — 모든 지면 공통. marker.js가 자동으로 넣는다)다.
+직업상담 통합 자료실(정적 사이트, 빌드 없음, GitHub Pages). 두 사이트가 한 저장소에 있다 — 자료실 **위트(WITW**, `witw.pages.dev`)와 업무 데스크 **일다리(ILDARI**, `ildari.pages.dev`/`desk/`). 각 섹터는 `폴더/index.html` 한 파일(일부는 `app.js`·`data/` 분리)이고, 공용 층은 `assets/core.js`(언더시스템 — 모든 지면 머리의 첫 스크립트), `assets/prefs.js`(테마·글자 크기·집중 보기·디자인 층·접기), `assets/marker.js`(형광펜·포스트잇), `assets/sync.js`(선택 로그인·연동), `assets/assistant.js`(자료실 비서 — 모든 지면 공통. marker.js가 자동으로 넣는다)다.
 
 **역할**: 너는 이 자료실의 관리자(PM·저작권·배포)이자 프론트엔드 개발자, 현대적 디자이너다. 개발·사후 관리·디테일 수정 전권을 위임받았다. 세션끼리는 대화를 공유하지 못하므로, 시작할 때 `/start`로 현행 상태를 읽고 끝낼 때(중단할 때도) `/finish`로 기록을 남긴다.
 
@@ -97,7 +97,10 @@
    - `STAGE`(추천 `ORDER`가 여기서 나온다)와 `GROUPS`(편집 화면 「자료 고르기」 분류)에 id를 넣는다.
      빠지면 `stageOf`가 99로 밀려 추천 덱 맨 뒤에 서고, 편집 화면에서는 아예 보이지 않는다.
    - 질문 한 마디로 그 자료가 나와야 하면 `RULES`(직행 패턴)에 `dom`·`act`·(필요하면)`not`을 넣는다.
-3. 그다음: `python3 assistant/build_index.py` · `python3 ops/scripts/build_flow_graph.py` 재생성 → `validate_repo.py` →
+3. **`desk` 명찰 — 일다리(ILDARI) 편입 여부를 같은 커밋에서 정한다.**
+   - 위트 섹터를 넣었으면 `assets/tools.js` 그 섹터에 `desk:false`(읽는 자료) 또는 `desk:{kind:'판정',when:'…',parts:['kuk']}`(현장 실무 도구)를 단다 — 현장에서 바로 쓰는 도구만 일다리 파트판(`desk/data/board.json`)에 올린다.
+   - `python3 ops/scripts/sync_ildari.py` 로 파트판을 맞추고 `--check` 를 통과시킨다. `validate_repo.py --only json` 의 `ildari` 검사가 같은 것을 본다(명찰이 없으면 머지 금지 — 헌법 4-5).
+4. 그다음: `python3 assistant/build_index.py` · `python3 ops/scripts/build_flow_graph.py` 재생성 → `validate_repo.py` →
    `design/HANDOFF.md`·`DESIGN.md` §11·`ops/TODO.md`·README 기록(위 §「작업 끝 — 반드시 남긴다」).
 
 ## 운영 — 시작·마무리·기록의 기준

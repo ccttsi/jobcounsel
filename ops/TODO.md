@@ -48,6 +48,8 @@
   - [x] 자료실 비서(`assistant-proxy/index.ts`)도 앞 질문을 라우터에 늘 넘기는 같은 결함이 있다 — 2026-12-04 고쳤다(공용 규칙 `assistant/router-prev.js`, 일다리와 같은 파일). PR **#704**.
   - [x] **사람별 사용량 상한** — `functions/api/desk-ask.js` `allow()`: 모델을 부르는 질문만 한 사람 1분 6회·하루(KST) 60회. 접속 주소는 그날 소금 + SHA-256 짧은 표지로만 세고 질문·답은 세지 않는다. 카운터는 Supabase `jc_desk_quota`(횟수·만료만, RPC `jc_desk_hit` 하나로만 접근 · 표 직접 접근 401). 처음 넣은 워커 메모리 방식은 라이브에서 복제본마다 따로 세어 걸리지 않아(12-03 실측) Supabase로 옮겼다. Supabase가 1.5초 안에 답하지 않을 때만 메모리. 넘으면 429 폴백 → 화면은 «찾은 자료».
   - [ ] **일다리 Workers AI 바인딩(태화님 1회)** — Groq 무료는 분당 토큰 한도가 작아 연달아 3~4문이면 «찾은 자료»로 떨어진다(12-03 라이브 실측). ildari 설정 → 바인딩 → 추가 → Workers AI, 이름 `AI` → 다시 배포.
+  - [x] **로그인 시 BYOK(내 Gemini 키) 연동** (2026-12-04) — 자료실 계정으로 로그인한 사람이 «내 Gemini 키»를 두었으면 일다리 대화가 공용 무료 한도(1분 6회·하루 60회)를 쓰지 않고 그 키로 답한다(`functions/api/desk-ask.js` ⑤-1 → 비서 서버 `ask`+`desk:true`, 안전장치·무로깅은 같은 파일). 계정 창에서 상태·등록·삭제(`functions/api/desk-key.js` → `list_keys`·`set_key`·`delete_key`, 키는 서버에서만 풀리고 끝 4자리만 표시). 키가 없거나 틀리면 조용히 공용 무료로. 지침 한 단락(`DESK`)은 `prompt.ts` 한 곳에서 두 갈래가 함께 쓴다.
+  - [x] **위트 섹터 → 일다리 자동 편입 규칙·스크립트** (2026-12-04) — `assets/tools.js` 섹터마다 `desk:false` 또는 `desk:{kind,when,parts}` 명찰(43섹터 100% 적용), `ops/scripts/sync_ildari.py`가 `desk/data/board.json`(tools·kinds·parts[].tools) 동기화·`--check`, `validate_repo.py` `ildari` 검사(CI `static-checks`), 헌법 4-5·CLAUDE.md·ops/ROLES.md·README·design/HANDOFF.md 명문화. 파트 순서·«이럴 때» 덮어쓰기는 사람이 고른 값으로 보존.
 - **2026-12-03 새 섹터 «일자리 전망» — 아홉 동인 칼럼, 매일 피클 갱신, 위젯에도 (누가: 클로드)**
   - [x] `/outlook/` 지면(브리핑·이머징과 같은 구조) · 계약 `outlook/data/SCHEMA.md` · 첫 지면 12-03(8편, d6 없음)
   - [x] 장부 연결(tools.js 시드 11 · JC_LINKS · brand.css · mydeck · 동의어 · 색인 재생성 · validate_repo `check_outlook`)

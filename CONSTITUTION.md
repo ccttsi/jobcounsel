@@ -123,6 +123,7 @@
 | 추천 덱 | `mydeck/assemble.js` | 실용성 티어(`TIER1`·`STUDY`·기본 2) · `STAGE`(→추천 `ORDER`) · `GROUPS`(편집 화면 분류) · `RULES`(직행 패턴) |
 | 내담자 말 | `assistant/data/synonym-map.json` | 은어·동의어 → 섹터 연결(1순위 적중률을 떨어뜨리지 않는다) |
 | 검색·선참조 | `assistant/build_index.py` | `index.json`·`rag-preface.json`(96KB 이하) 재생성 |
+| 일다리 파트판 | `assets/tools.js` → `desk/data/board.json` | 섹터의 `desk` 명찰(kind·when·parts)과 파트판의 tools·kinds·parts[].tools — `ops/scripts/sync_ildari.py`(헌법 4-5) |
 | 순서 지도 | `ops/scripts/build_flow_graph.py` | `flow/data/graph.json` 재생성 |
 | 동선 | 화면 안 | 「이어질 자료」·딥링크(`?q=`)·섹터 사이 짝이 **양쪽 화면에 모두** 걸리게 |
 
@@ -136,6 +137,15 @@
 - 모든 화면에 **시작·복귀·취소** 경로가 있고, **죽은 단추·빈 칸·끊긴 링크**가 없다.
 - 딥링크·뒤로가기로 들어와도 상태가 어긋나지 않고(팝업·탭·필터), 이어질 자료가 이어진다.
 - 새 섹터를 넣었으면 **대문·검색·마이덱·플로우·비서** 어디에서도 그 섹터가 «없는 것»처럼 보이지 않는지 확인한다.
+
+### 4-5. 위트(WITW) 섹터 신설 → 일다리(ILDARI) 자동 편입 (2026-12-04 태화님 지시)
+
+- **이름** — 자료실 사이트는 **위트(WITW**, `witw.pages.dev`), 두 번째 사이트 업무 데스크는 **일다리(ILDARI**, `ildari.pages.dev` · `witw.pages.dev/desk/`)다. 규칙·문서·커밋·보고에서 이 이름을 쓴다.
+- **`desk` 명찰** — 위트에 섹터를 새로 만들거나 크게 고칠 때는 `assets/tools.js` 그 섹터에 `desk` 명찰을 **같은 커밋에서** 단다.
+  `desk:false`(읽는 자료 — 이론·원전·서재·브리핑…) 또는 `desk:{kind:'판정',when:'…',parts:['kuk']}`(현장 실무 도구 — 일다리 파트판에 올린다).
+- **파트판 동기화** — 명찰을 달았으면 `python3 ops/scripts/sync_ildari.py`로 `desk/data/board.json`(tools·kinds·parts[].tools)을 맞춘다. 파트의 이름·«이럴 때»·예시 질문·**도구 순서**는 사람이 고른 값이라 스크립트가 건드리지 않는다(새 도구는 그 파트 맨 뒤에 붙고, 빠진 도구는 뺀다).
+- **게이트** — `validate_repo.py --only json`(CI `static-checks`)의 `ildari` 검사가 명찰·파트판을 견준다. 명찰이 없거나, `desk:false` 인데 파트판에 남았거나, 명찰의 `parts` 와 파트 구성원이 다르면 머지할 수 없다.
+- **일다리의 대화** — 로그인한 사람이 자기 Gemini 키(BYOK)를 두었으면 그 키로, 없으면 공용 무료(Groq·Workers AI — 1분 6회·하루 60회)로 답한다. 두 갈래 모두 같은 안전장치(개인정보 가림·주입 분류기·범위 판정·계산 라우터·답 검사기·지침)를 지나고, 키 보관·암호화·마스킹은 자료실 비서 서버(`assistant-proxy`) 한 곳에서만 한다 — 일다리 함수는 그 서버로 넘기는 다리만 놓는다.
 
 ---
 

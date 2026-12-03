@@ -5,6 +5,15 @@
 //   자료실 비서와 «같은 지침·같은 안전장치»로 답한다. 키는 Cloudflare Pages 환경변수 GROQ_API_KEY 하나뿐이고,
 //   화면에는 끝까지 나가지 않는다.
 //
+// 내 키(BYOK) — 2026-12-04 추가
+//   자료실(witw) 계정으로 로그인한 사람이 «내 Gemini 키»를 등록해 두었으면, 그 질문은 공용 무료 한도(1분 6회·하루 60회)를
+//   쓰지 않고 **본인 키**로 답한다. 보내는 곳은 자료실 비서와 **같은 서버**(assistant-proxy 의 ask)다 — 키는 그 서버에서만
+//   풀리고, 개인정보 가림·주입 분류기·범위 판정·계산 라우터·답 검사기·지침·지식 그래프를 그 서버가 같은 파일로 다시 건다.
+//   브라우저에서 그 서버를 곧바로 부르지 않는 이유: 그 서버의 허용 출처(JC_ALLOW_ORIGINS)에 ildari 주소가 없고,
+//   키를 푸는 일은 키 암호화 열쇠를 가진 서버 안에서만 해야 한다. 여기는 그 서버로 넘기는 다리 하나만 놓는다.
+//   키가 없거나·틀렸거나·로그인이 만료됐으면 조용히 아래 공용 무료 갈래로 내려간다(키 없는 사람은 지금과 똑같다).
+//   요청 본문의 session 은 화면이 localStorage(jc-sync-session)에서 꺼낸 로그인 토큰이다 — 여기서 저장하지 않는다.
+//
 // 같은 파일을 쓰는 안전장치(바이트 사본이 아니라 원본을 그대로 묶는다 — 고치면 비서와 데스크가 함께 바뀐다)
 //   · 개인정보 가림  assets/pii-mask.js       — 모델에 닿기 전에 이름·연락처·주민번호를 [이름표]로
 //   · 주입·탈옥      assistant/guard.js        — 막힌 질문은 모델에 닿지 않는다
@@ -22,6 +31,7 @@
 //
 // 무료 한도(ops/model-routing.json «desk»): Groq 모델마다 하루 1,000회·분당 30회 → 429면 다음 모델,
 // 다 막히면 Cloudflare Workers AI 바인딩(env.AI)이 있을 때 그 모델로 한 번 더, 그래도 안 되면 폴백.
+// 내 키(BYOK)로 답한 질문은 이 한도에 잡히지 않는다 — 위 ⑤-1에서 끝나 아래 카운터를 지나지 않는다.
 //
 // 사용량 상한(한 사람이 공용 무료 한도를 다 쓰지 않게): 모델을 부르는 질문만 센다(범위 밖·계산·거절은 0).
 //   접속 주소는 그날의 소금과 함께 SHA-256으로 바꾼 짧은 표지로만 세고, 질문·답은 세지 않는다.
@@ -39,7 +49,7 @@ import '../../assistant/answer-check.js';
 import '../../assistant/rewrite.js';
 import '../../assistant/router-prev.js';
 import {
-  GUARD, SYS, SYS_SIGS, FMT_PLAIN, QTYPE, typeBrief, cleanEvidence, cleanMap, cleanRoute, cleanPrev, buildUser,
+  GUARD, SYS, SYS_SIGS, FMT_PLAIN, QTYPE, DESK, typeBrief, cleanEvidence, cleanMap, cleanRoute, cleanPrev, buildUser,
 } from '../../supabase/functions/assistant-proxy/prompt.ts';
 
 const G = globalThis;
@@ -51,6 +61,8 @@ const REWRITE = G.JCAssistRewrite;
 const PREV = G.JCAssistRouterPrev;
 
 const ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
+const PROXY = 'https://vzxwdfswlolhcluljkgi.supabase.co/functions/v1/assistant-proxy';  // 자료실 비서 서버(내 키 경로)
+const BYOK_TIMEOUT_MS = 35000;   // 내 키로 답할 때 기다리는 상한 — 넘기면 공용 무료 갈래로 내려간다
 const CHAIN = ['openai/gpt-oss-20b', 'qwen/qwen3.8-27b'];      // ops/model-routing.json «desk»와 같게
 const WORKERS_AI = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const TIMEOUT_MS = 20000;
@@ -60,14 +72,7 @@ const MAX_OUT = 2200;
 const PER_MIN = 6;             // 한 사람 1분에 모델 호출
 const PER_DAY = 60;            // 한 사람 하루(KST)에 모델 호출          // gpt-oss 는 생각 토큰도 출력 한도에 센다(layer-merge.js 와 같은 교훈)
 
-/* 데스크는 «실무자의 업무 비서»다 — 비서 지침(SYS) 위에 쓰는 사람과 화면만 덧댄다. */
-const DESK = [
-  '■ 이 화면 — 업무 데스크',
-  '   쓰는 사람은 현장 직업상담사(고용센터·위탁기관·대학 일자리센터)입니다. 상담 중에 옆에서 바로 쓰는 업무 비서처럼 답합니다.',
-  '   첫 문장에 결론, 그다음 «확인할 것»(요건·서류·기한)을 짧은 목록으로, 마지막에 내담자에게 그대로 건넬 수 있는 한 문장을 붙입니다.',
-  '   자료실 근거에 없는 지침·서식 번호·내부 전산 메뉴 이름은 만들지 않고 «관할 고용센터 확인»으로 남깁니다.',
-  '   화면이 답 아래에 근거와 «이어서 쓸 도구» 단추를 따로 붙이므로, 본문에 주소를 길게 늘어놓지 않습니다.',
-].join('\n');
+/* 데스크는 «실무자의 업무 비서»다 — 비서 지침(SYS) 위에 쓰는 사람과 화면만 덧댄다(비서 서버와 같은 글: prompt.ts 의 DESK). */
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -201,6 +206,42 @@ async function callWorkersAI(env, chat) {
   }
 }
 
+/* ── 내 키(BYOK) ─────────────────────────────────────────────
+   자료실 비서 서버(assistant-proxy)의 ask 로 그대로 넘긴다 — 키를 푸는 곳도, 안전장치를 다시 거는 곳도 그 서버다.
+   돌려주는 것: 답이면 응답 JSON, 못 하면 null(공용 무료 갈래로 내려간다).
+   넘기는 값은 이미 가린 질문과 근거뿐이다. 세션 토큰은 여기서 저장·기록하지 않는다.                                      */
+async function byokAsk(token, q, ev, map, route, graph, prev) {
+  if (!token) return null;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), BYOK_TIMEOUT_MS);
+  try {
+    const res = await fetch(PROXY, {
+      method: 'POST',
+      signal: ctrl.signal,
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        action: 'ask',
+        session_token: token,
+        question: q,
+        desk: true,            // 같은 화면 지침(«이 화면 — 업무 데스크»)을 서버가 덧대게 한다
+        evidence: ev,
+        map,
+        route,
+        graph,
+        prev,
+      }),
+    });
+    if (!res.ok) return null;               // no_key·session·bad_key·rate·quota·upstream — 공용 무료로
+    const j = await res.json().catch(() => null);
+    if (!j || j.ok === false || !j.answer) return null;
+    return j;
+  } catch {
+    return null;                            // 시간 초과·연결 실패
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
   let raw = '';
@@ -239,14 +280,37 @@ export async function onRequestPost(context) {
     return json({ ok: true, answer: c.answer.slice(0, 4000), references: c.references, qtype: 'calc', provider: 'calc', tool: lane.tool, masked: masked(pii) });
   }
 
-  if (!env || (!env.GROQ_API_KEY && !env.AI)) return fallback('no_model');
-  if (!(await allow(request, env))) return json({ ok: false, fallback: true, error: 'rate' }, 429);
-
-  /* ⑤ 지침 조립 — 비서 서버와 같은 순서(지침 → 데스크 → 유형 틀 → 계산 맥락 → 범위·보안 → 형식) */
+  /* ⑤ 근거·지도 정리 — 내 키 갈래와 공용 갈래가 같은 값을 쓴다 */
   const ev = cleanEvidence(body.evidence);
   const map = cleanMap(body.map);
   const route = cleanRoute(body.route);
   const graph = cleanGraph(body.graph);
+
+  /* ⑤-1 내 키(BYOK) — 자료실 계정으로 로그인한 사람이 본인 Gemini 키를 두었으면 공용 무료 한도를 쓰지 않는다.
+     답을 받으면 여기서 끝난다(카운터를 아예 건드리지 않는다). 못 하면 조용히 아래 공용 갈래로 내려간다. */
+  const token = String((body && body.session) || '').slice(0, 200);
+  if (/^[A-Za-z0-9._-]{20,}$/.test(token)) {
+    const byok = await byokAsk(token, q, ev, map, route, graph, prev);
+    if (byok) {
+      return json({
+        ok: true,
+        answer: String(byok.answer).slice(0, 4000),
+        references: Array.isArray(byok.references) ? byok.references : [],
+        checked: byok.checked,
+        qtype: byok.qtype || '',
+        provider: byok.provider === 'gemini' ? 'byok' : String(byok.provider || 'byok'),
+        model: String(byok.model || ''),
+        scope: byok.scope,
+        masked: masked(pii),
+        byok: byok.provider === 'gemini',
+      });
+    }
+  }
+
+  if (!env || (!env.GROQ_API_KEY && !env.AI)) return fallback('no_model');
+  if (!(await allow(request, env))) return json({ ok: false, fallback: true, error: 'rate' }, 429);
+
+  /* ⑥ 지침 조립 — 비서 서버와 같은 순서(지침 → 데스크 → 유형 틀 → 계산 맥락 → 범위·보안 → 형식) */
   let system = SYS + '\n\n' + DESK + typeBrief(q, prev);
   const qtype = lane.kind === 'calc' ? 'calc' : QTYPE.check(q, prev).type;
   if (lane.kind === 'calc' && lane.context) system += '\n\n' + lane.context;
@@ -264,7 +328,7 @@ export async function onRequestPost(context) {
   system += '\n\n■ 형식\n' + FMT_PLAIN;
   const chat = { system, user: buildUser(q, ev, null, true, map, route, prev) };
 
-  /* ⑥ 모델 체인 — Groq(429·오류면 다음) → Workers AI → 폴백 */
+  /* ⑦ 모델 체인 — Groq(429·오류면 다음) → Workers AI → 폴백 */
   let reply = null;
   if (env.GROQ_API_KEY) {
     for (const m of CHAIN) {
