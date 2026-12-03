@@ -44,6 +44,15 @@ html[data-theme="dark"] {
   color-scheme: dark;
 }
 
+/* 글자 로고 «일다리» — 나눔손글씨 붓(NHN, SIL OFL 1.1)에서 «일·다·리» 세 글자만 담은 부분 글꼴.
+   예약 글꼴 이름(Nanum…)을 피해 이 화면 안에서만 «Ildari Brush»로 부른다. 허가문 desk/fonts/OFL-NanumBrushScript.txt */
+@font-face {
+  font-family: "Ildari Brush";
+  src: url("/desk/fonts/nanum-brush-script-ildari.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+C77C, U+B2E4, U+B9AC;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -72,14 +81,13 @@ p { text-wrap: pretty; }
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; min-width: 0; }
 .glyph { flex: none; overflow: visible; }
-/* 로고: 붓글씨 상판(왼쪽에서 눌러 시작해 오른쪽 끝이 갈라지고 흩뿌려짐)(세이지→데님 / 어둡게 민트→라벤더) · 청바지 실루엣 주탑(= 걷는 두 다리, 데님 그레이 / 형광 페리윙클) · 한 점에서 양쪽으로 잇는 곡선 케이블 */
+/* 로고: 붓글씨 상판(왼쪽에서 눌러 시작해 오른쪽 끝이 갈라지고 흩뿌려짐 · 케이블 끝을 덮도록 좌우로 길게)(세이지→데님 / 어둡게 민트→라벤더) · 청바지 실루엣 주탑(= 걷는 두 다리, 데님 그레이 / 형광 페리윙클) · 한 점에서 양쪽으로 잇는 곡선 케이블 */
 .glyph .g-s1 { stop-color: var(--logo-1); }
 .glyph .g-s2 { stop-color: var(--logo-2); }
 .glyph .g-cab { fill: none; stroke-width: .9; }
 .glyph .g-jeans { fill: var(--logo-pant); }
 .glyph .g-belt { fill: none; stroke: var(--bg); stroke-width: .6; }
-.word { white-space: nowrap; font-size: 23px; font-weight: 850; letter-spacing: -.06em; line-height: 1; }
-.tag { font-family: var(--mono); font-size: 11.5px; color: var(--dim); white-space: nowrap; padding-top: 3px; }
+.word { white-space: nowrap; font-family: "Ildari Brush", var(--sans); font-size: 33px; font-weight: 400; letter-spacing: -.01em; line-height: 1; transform: translateY(-3px); }
 .top-r { display: flex; align-items: center; gap: 0; }
 .navlnk {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
@@ -292,8 +300,7 @@ html[data-theme="dark"] .ab-body strong { background: linear-gradient(transparen
 .note.mask { color: var(--warn); }
 
 @media (max-width: 599px) {
-  .tag { display: none; }
-  .navlnk { padding: 0 10px; }
+    .navlnk { padding: 0 10px; }
   .acct { padding: 0 10px; max-width: 108px; }
   .acct:not(.in) .who { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .adm-tag { display: none; }
