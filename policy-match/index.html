@@ -246,7 +246,7 @@ table.mx thead th:first-child{left:0;z-index:3}
 .refhead{display:flex;align-items:baseline;gap:7px;margin-bottom:6px;flex-wrap:wrap}
 .refhead h2{margin:0;font-size:13px;font-weight:800;letter-spacing:-.02em}
 .refhead span{font-size:11.5px;color:var(--dim)}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 .tabs button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 8px;border:1px solid var(--line-2);border-radius:10px;background:var(--panel);font-size:12px;font-weight:750;color:var(--muted);text-align:center;line-height:1.2;white-space:nowrap}
 .tabs button svg{width:12px;height:12px;flex:none;transition:transform .18s}
 .tabs button[aria-expanded="true"]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
@@ -260,6 +260,8 @@ table.mx thead th:first-child{left:0;z-index:3}
 .sys b em{font-style:normal;font-size:11px;font-weight:700;color:var(--dim);margin-left:5px}
 .sys span{display:block;font-size:11.5px;line-height:1.45;color:var(--muted)}
 .sys .give{margin-top:2px;color:var(--ink)}
+.sys a{color:var(--acc);font-weight:750;text-decoration:underline;text-underline-offset:2px}
+.more-l{margin:0 0 8px;font-size:11.5px;line-height:1.5;color:var(--dim)}
 .rules{margin:0;padding:0 0 0 17px;display:grid;gap:5px;font-size:12.5px;line-height:1.5;color:var(--muted)}
 .rules li::marker{color:var(--acc);font-weight:800}
 .mtab{width:100%;max-width:520px;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums}
@@ -290,6 +292,7 @@ table.mx thead th:first-child{left:0;z-index:3}
   .ts-w{font-size:12px}
   .panel{padding:11px}
   .lead{padding:8px 0 2px}
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 /* ---------- 상태·모션 ---------- */
@@ -461,9 +464,10 @@ html[data-jc-imm] .strip{display:none}
   <section class="refs">
     <div class="refhead"><h2>기준 보기</h2><span>제도 요약 · 순서 규칙 · 기준값과 출처</span></div>
     <div class="tabs" id="refTabs">
-      <button type="button" data-panel="0" aria-expanded="false" aria-controls="pnl-0">제도 7<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button type="button" data-panel="0" aria-expanded="false" aria-controls="pnl-0"><span id="sysCount">제도 8</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <button type="button" data-panel="1" aria-expanded="false" aria-controls="pnl-1">순서 규칙<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <button type="button" data-panel="2" aria-expanded="false" aria-controls="pnl-2">기준값·출처<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button type="button" data-panel="3" aria-expanded="false" aria-controls="pnl-3"><span id="moreCount">그 밖의 지원</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     </div>
     <div class="panel" id="pnl-0" hidden><ul class="sys" id="sysList"></ul></div>
     <div class="panel" id="pnl-1" hidden><ol class="rules" id="ruleList"></ol></div>
@@ -473,10 +477,14 @@ html[data-jc-imm] .strip{display:none}
       <h3 style="margin-top:11px">출처·이용 조건</h3>
       <ul class="srcs" id="srcs"></ul>
     </div>
+    <div class="panel" id="pnl-3" hidden>
+      <p class="more-l">위 매칭 표에 넣지 않은 제도입니다 — 사업주 지원금과 특정 대상(제대군인·법무보호대상자) 제도라, 내담자 한 사람의 신청 순서를 계산하는 표와 따로 적었습니다. 요건·금액은 「기준값·출처」에 있는 공식 문서에서 확인한 값입니다.</p>
+      <ul class="sys" id="extraList"></ul>
+    </div>
   </section>
 
   <p class="foot">
-    <b>풀이</b> 순서·문장은 자료실이 새로 쓴 글. <b>기준값</b>은 「기준값·출처」에 기관·기준일과 함께. <b>주의</b> 최종 수급 여부는 기관 심사, 금액은 2026-11-21 확인값.
+    <b>풀이</b> 순서·문장은 자료실이 새로 쓴 글. <b>기준값</b>은 「기준값·출처」에 기관·기준일과 함께. <b>주의</b> 최종 수급 여부는 기관 심사, 금액은 2026-11-21·2026-12-04 확인값.
   </p>
 </div>
 

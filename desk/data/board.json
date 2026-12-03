@@ -1,6 +1,6 @@
 {
-  "v": "desk-board/3.0.0",
-  "about": "업무 데스크의 파트판. 메인에 띄우는 사업·내담자 유형 하나하나를 «파트»라 부른다. 도구 이름·주소는 assets/tools.js(JC_TOOLS)에서 읽고, 여기에는 파트 묶음·도구 순서·«이럴 때» 한 줄·도구 종류 표지(kinds: 계산·법령·판정·검사·서류·면접·탐색·제도·점검·접수·용어·통계·대화 — 도구가 하는 일로 나눈 일다리 자체 분류)만 적는다. 한 도구가 여러 파트에 들어가도 된다(파트마다 «이럴 때»를 덮어쓸 수 있다). 파트·도구 개수는 화면이 배열에서 센다. 사업 이름은 자료실 원천(policy-match/data/policy.json·transit/data/transit.json)에 있는 이름만 쓴다. 사람·사업은 groups[].bands의 묶음(band)으로 나눠 보이며, 새 사업 이름은 portals/data/portals.json의 기관 안내(eligibility·strengths)에서 확인한 것만 쓴다.",
+  "v": "desk-board/3.1.0",
+  "about": "업무 데스크의 파트판. 메인에 띄우는 사업·내담자 유형 하나하나를 «파트»라 부른다. 도구 이름·주소는 assets/tools.js(JC_TOOLS)에서 읽고, 여기에는 파트 묶음·도구 순서·«이럴 때» 한 줄·도구 종류 표지(kinds: 계산·법령·판정·검사·서류·면접·탐색·제도·점검·접수·용어·통계·대화 — 도구가 하는 일로 나눈 일다리 자체 분류)만 적는다. 한 도구가 여러 파트에 들어가도 된다(파트마다 «이럴 때»를 덮어쓸 수 있다). 파트·도구 개수는 화면이 배열에서 센다. 사업 이름은 자료실 원천(policy-match/data/policy.json·transit/data/transit.json)에 있는 이름만 쓴다. 사람·사업은 groups[].bands의 묶음(band)으로 나눠 보이며, 새 사업 이름은 portals/data/portals.json의 기관 안내(eligibility·strengths)에서, 사업주 지원금·특정 대상 제도는 policy-match/data/policy.json#support에서 확인한 것만 쓴다.",
   "groups": [
     {
       "id": "program",
@@ -61,6 +61,9 @@
     "typetalk": "흥미 코드와 성격 선호를 함께 놓고 대화 방식을 정할 때",
     "values": "일에서 꼭 지키고 싶은 가치를 카드로 좁힐 때",
     "work-filter": "희망 직무의 근무 환경·조건을 견딜 수 있는지 점검할 때",
+    "labor": "고용 뉴스·지표의 함정과 노동시장 원리를 짚을 때",
+    "thermometer": "그 산업의 업황을 국내·글로벌 두 온도로 볼 때",
+    "valuechain": "산업 공정과 단계별 직무·기업을 설명할 때",
     "reality": "취업 기대와 공식 통계를 견주어 현실적인 목표를 세울 때",
     "surgery": "이력서·자기소개서의 감점 문장과 재배치를 짚을 때",
     "layer-merge": "경험을 공고 요구(K·S·A)에 맞춰 연결할 때",
@@ -112,7 +115,10 @@
     "talk": "대화",
     "briefing": "통계",
     "fin-lab": "점검",
-    "emerging": "통계"
+    "emerging": "통계",
+    "labor": "통계",
+    "thermometer": "통계",
+    "valuechain": "탐색"
   },
   "parts": [
     {
@@ -141,7 +147,7 @@
       "band": "job",
       "label": "청년 일자리 사업",
       "short": "청년사업",
-      "lead": "청년도전지원사업 · 미래내일 일경험 연계",
+      "lead": "청년도전 · 미래내일 일경험 · 청년일자리도약장려금 연계",
       "tools": [
         "policy-match",
         {
@@ -155,6 +161,7 @@
       ],
       "asks": [
         "청년도전지원사업 대상 요건이 뭐예요?",
+        "청년일자리도약장려금으로 채용되면 청년이 받는 지원도 있나요?",
         "미래내일 일경험은 일하는 중에도 참여할 수 있나요?"
       ]
     },
@@ -173,7 +180,10 @@
         "trait-flip",
         "interview",
         "company",
-        "outlook"
+        "outlook",
+        "labor",
+        "thermometer",
+        "valuechain"
       ],
       "asks": [
         "퇴직한 50대 사무직, 경력을 살릴 인접 직무가 있을까요?",
@@ -411,7 +421,8 @@
         "decalcomania",
         "surgery",
         "interview",
-        "first-year"
+        "first-year",
+        "valuechain"
       ],
       "asks": [
         "특성화고 졸업 예정자 취업 상담은 어떻게 하죠?",
@@ -493,7 +504,7 @@
       "band": "biz",
       "label": "사업주·채용 상담",
       "short": "사업주",
-      "lead": "공고 점검 · 직무 분석 · 채용 지원 제도",
+      "lead": "공고 점검 · 사업주 지원금 · 직무 분석",
       "tools": [
         "posting",
         "surgery",
@@ -504,9 +515,14 @@
           "id": "portals",
           "when": "외국인 고용(EPS)·장애인 고용 사업주 창구를 찾을 때"
         },
-        "policy-match"
+        "policy-match",
+        "thermometer",
+        "valuechain"
       ],
       "asks": [
+        "청년일자리도약장려금, 5인 미만 사업장도 받을 수 있나요?",
+        "매출이 줄어 휴업할 때 고용유지지원금은 어떻게 신청하나요?",
+        "제대군인이나 출소자를 채용하면 사업주가 받는 지원금이 있나요?",
         "구인 공고에 나이 제한을 써도 되나요?",
         "외국인 근로자 고용허가 절차는 어디서 확인하나요?"
       ]
@@ -528,7 +544,8 @@
         "outlook",
         "emerging",
         "policy-match",
-        "translator"
+        "translator",
+        "thermometer"
       ],
       "asks": [
         "취업과 창업 사이에서 고민하는 내담자, 어떤 정보부터 보여 주죠?",
@@ -596,7 +613,8 @@
         "kdt-calc",
         "cert",
         "surgery",
-        "reality"
+        "reality",
+        "labor"
       ],
       "asks": [
         "중장년 경력지원제는 누가 받을 수 있나요?",
@@ -738,6 +756,71 @@
       "asks": [
         "북한이탈주민 취업 상담은 어디와 연계하죠?",
         "북한에서의 경력을 이력서에 어떻게 쓰면 좋을까요?"
+      ]
+    },
+    {
+      "id": "veteran",
+      "group": "client",
+      "band": "cond",
+      "label": "제대군인(중·장기복무)",
+      "short": "제대군인",
+      "lead": "전역 뒤 전직 — 전직지원금 · 교육 · 민간 일자리",
+      "tools": [
+        {
+          "id": "intake",
+          "when": "전역 시기·복무 기간·군인연금 대상 여부를 첫 상담에서 정리할 때"
+        },
+        {
+          "id": "policy-match",
+          "when": "전직지원금·직업교육 지원 요건을 확인할 때"
+        },
+        {
+          "id": "portals",
+          "when": "제대군인지원센터 창구와 동행면접을 안내할 때"
+        },
+        "transit",
+        "work-filter",
+        "layer-merge",
+        "interview",
+        "cert"
+      ],
+      "asks": [
+        "제대군인 전직지원금은 언제까지 신청해야 하나요?",
+        "중·장기복무 전역 예정자, 민간 직무로 어떻게 옮기죠?"
+      ]
+    },
+    {
+      "id": "exoffender",
+      "group": "client",
+      "band": "cond",
+      "label": "출소자·보호관찰대상자",
+      "short": "출소자",
+      "lead": "법무보호 연계 — 취업지원 · 훈련 · 결격사유",
+      "tools": [
+        {
+          "id": "intake",
+          "when": "출소 시기·보호관찰 상태·생계 조건을 첫 상담에서 정리할 때"
+        },
+        {
+          "id": "policy-match",
+          "when": "허그일자리 참여 요건과 제외 대상을 확인할 때"
+        },
+        {
+          "id": "portals",
+          "when": "한국법무보호복지공단 지부·지소 창구를 찾을 때"
+        },
+        {
+          "id": "triage",
+          "when": "생계·주거 위기가 먼저인지 가를 때"
+        },
+        "law",
+        "surgery",
+        "interview",
+        "cert"
+      ],
+      "asks": [
+        "출소자 취업지원은 어디서 신청하나요?",
+        "결격사유가 있는 직종은 어떻게 확인하죠?"
       ]
     },
     {
