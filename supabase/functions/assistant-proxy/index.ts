@@ -69,12 +69,24 @@ const CHECK = (globalThis as unknown as { JCAssistCheck: { check: (a: string, r:
 import './calc-data.js';
 import './calc-tools.js';
 import './router.js';
+/* 이어지는 질문 규칙 — 일다리(functions/api/desk-ask.js)와 같은 파일을 쓴다(사본 0).
+   rewrite.js 는 제 주제어(topicOf)·이어지는 질문 판정(isFollow), router-prev.js 는 «라우터에 넘길
+   앞 질문»을 고르는 규칙이다(자세한 이유는 assistant/router-prev.js 머리말). */
+import './rewrite.js';
+import './router-prev.js';
 type RouterOut = {
   kind: 'refusal' | 'calc' | 'consult'; source: string; cats: string[]; message: string;
   tool: string; tools: string[]; complete: boolean; answer: string; references: unknown[];
   context: string; qtype: string;
 };
 const ROUTER = (globalThis as unknown as { JCAssistRouter: { check: (q: string, o?: { prev?: string[] }) => RouterOut } }).JCAssistRouter;
+type RewriteApi = { topicOf: (q: string) => string[]; isFollow: (q: string) => boolean };
+const REWRITE = (globalThis as unknown as { JCAssistRewrite: RewriteApi }).JCAssistRewrite;
+type PrevApi = {
+  prevFor: (q: string, prev: string[], rw: RewriteApi) => string[];
+  isFollow: (q: string, rw: RewriteApi) => boolean;
+};
+const PREV = (globalThis as unknown as { JCAssistRouterPrev: PrevApi }).JCAssistRouterPrev;
 
 const enc = new TextEncoder();
 
@@ -1031,7 +1043,16 @@ async function handle(req: Request, origin: string | null): Promise<Response> {
     const mode0 = MODES.includes(String(body.mode || '')) ? String(body.mode) : '';
     const stream0 = body.stream === true;
     const prevQ = cleanPrev(body.prev).map((p: string) => PII.mask(p).text);
-    const lane = ROUTER.check(question, { prev: prevQ });
+    /* 앞 질문은 «제 주제가 아예 없는 짧은 물음»(«얼마예요?»·«몇 퍼센트예요?»)일 때만 라우터에 넘긴다.
+       라우터는 앞 질문의 낱말까지 계산 도구 점수에 세고, 앞 질문의 월급·나이·가입 기간을 이번 계산의
+       입력으로 이어받는다. 앞 턴을 늘 넘기면 «자발적으로 그만둬도 실업급여를 받을 수 있나요?»가
+       앞 턴의 월급으로 계산한 구직급여 금액을 «결정론적 계산 결과»로 물려받아, 물어본 것(수급 자격)과
+       다른 확정 금액이 답에 실렸다(2026-12-03 실측 — 일다리에서 먼저 고친 결함, ops/TODO.md).
+       규칙은 assistant/router-prev.js 한 곳 — 일다리 서버와 같은 파일을 쓴다(사본 0).
+       지침에 붙이는 prev(맥락)는 그대로 둔다: 이어지는 질문의 문장을 세우는 맥락이고, 성적표 러너
+       (ops/eval/aup_eval.mjs)도 같은 자리에서 prev 를 넣어 채점하므로 여기서 줄이면 채점이 라이브와 갈라진다. */
+    const prevCalc = PREV.prevFor(question, prevQ, REWRITE);
+    const lane = ROUTER.check(question, { prev: prevCalc });
     if (lane.kind === 'refusal') {
       return out(200, {
         ok: true, answer: lane.message, references: [], web: [], websearch: false,

@@ -2344,6 +2344,10 @@ def run_qtype_checks():
 #     ⑤ index.ts 배선 — 라우터가 키를 꺼내기 전에 돌고, 거절은 즉시·계산은 provider 'calc' 로 답하는가
 ROUTER_JS = "assistant/router.js"
 ROUTER_CALC_JS = "assistant/calc-tools.js"
+# 라우터에 넘길 앞 질문 고르기 — 두 서버(자료실 index.ts·일다리 desk-ask.js)가 같은 파일을 쓴다(2026-12-04).
+ROUTER_PREV_JS = "assistant/router-prev.js"
+ROUTER_REWRITE_JS = "assistant/rewrite.js"
+ROUTER_PREV_CASES = "assistant/test/router-prev-cases.json"
 ROUTER_PROXY_DIR = os.path.join("supabase", "functions", "assistant-proxy")
 ROUTER_CASES = "assistant/test/router-cases.json"
 ROUTER_PROBE = "ops/scripts/router_probe.mjs"
@@ -2355,6 +2359,8 @@ def run_router_checks():
     pairs = [
         (ROUTER_JS, os.path.join(ROUTER_PROXY_DIR, "router.js")),
         (ROUTER_CALC_JS, os.path.join(ROUTER_PROXY_DIR, "calc-tools.js")),
+        (ROUTER_PREV_JS, os.path.join(ROUTER_PROXY_DIR, "router-prev.js")),
+        (ROUTER_REWRITE_JS, os.path.join(ROUTER_PROXY_DIR, "rewrite.js")),
     ]
     for src_rel, dst_rel in pairs:
         src, dst = os.path.join(ROOT, src_rel), os.path.join(ROOT, dst_rel)
@@ -2409,19 +2415,31 @@ def run_router_checks():
         return
     for case_id, q, why in got.get("cases", []):
         fail("router", f"문항 {case_id} «{q[:32]}» — {why}")
+    for one in got.get("prev", []):
+        fail("router", "앞 질문 고르기 — " + one)
     for one in got.get("constants", []):
         fail("router", f"법정 수치 대조 — {one}")
     for one in got.get("answerCheck", []):
         fail("router", f"거절 판정 — {one}")
 
     index_txt = open(os.path.join(ROOT, os.path.join(ROUTER_PROXY_DIR, "index.ts")), encoding="utf-8").read()
-    for need in ("import './router.js';", "import './calc-tools.js';", "import './calc-data.js';"):
+    for need in ("import './router.js';", "import './calc-tools.js';", "import './calc-data.js';",
+                 "import './router-prev.js';", "import './rewrite.js';"):
         if need not in index_txt:
             fail("router", f"index.ts 가 {need} 를 싣지 않는다")
     if "ROUTER.check(question" not in index_txt:
         fail("router", "index.ts 가 라우터를 부르지 않는다")
     elif index_txt.find("ROUTER.check(question") > index_txt.find("const row = await getKeyRow(userId)"):
         fail("router", "index.ts 가 키를 꺼낸 뒤에 라우터를 부른다 — 거절·계산은 모델·키 없이 먼저 끝나야 한다")
+    # 라우터에 «늘» 앞 질문을 넘기면 앞 턴의 확정 금액을 물려받는다(2026-12-03 실측). 고른 값만 넘긴다.
+    if "PREV.prevFor(question" not in index_txt:
+        fail("router", "index.ts 가 router-prev.js(제 주제 없는 짧은 물음에만 앞 질문)를 쓰지 않는다")
+    if "ROUTER.check(question, { prev: prevCalc })" not in index_txt:
+        fail("router", "index.ts 가 라우터에 고른 앞 질문(prevCalc)을 넘기지 않는다")
+    desk_txt = open(os.path.join(ROOT, "functions", "api", "desk-ask.js"), encoding="utf-8").read()
+    for need in ("import '../../assistant/router-prev.js';", "PREV.prevFor(q, prevAll, REWRITE)", "{ prev: prevCalc }"):
+        if need not in desk_txt:
+            fail("router", f"functions/api/desk-ask.js 에 «{need}» 배선이 없다(두 서버가 같은 규칙을 써야 한다)")
     for need in ("provider: 'calc'", "qtype: 'calc'", "streamFixed(", "lane.context"):
         if need not in index_txt:
             fail("router", f"index.ts 에 «{need}» 배선이 없다")
@@ -2432,7 +2450,10 @@ def run_router_checks():
         if need not in page_txt:
             fail("router", f"assets/assistant.js 에 «{need}» 배선이 없다")
     counts = got.get("counts") or {}
+    prev_info = got.get("prevInfo") or {}
     note(f"앞단 라우터 — 시험 {len(cases)}문(거절 {counts.get('refusals', 0)}·계산 {counts.get('calcs', 0)}·상담 {counts.get('consults', 0)}) · "
+         f"앞 질문 고르기 {counts.get('prevCases', 0)}문(앞 턴 금액 물려받기 {'막힘' if not prev_info.get('gatedAmount') else '샘'} · "
+         f"규칙 안 태우면 {'샘' if prev_info.get('baselineAmount') else '안 샘'}) · "
          f"계산 값이 법정 수치와 같음 · 서버 사본 동기·index.ts 배선 확인")
 
 

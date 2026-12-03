@@ -37,6 +37,7 @@ import '../../assistant/router.js';
 import '../../supabase/functions/assistant-proxy/check-data.js';
 import '../../assistant/answer-check.js';
 import '../../assistant/rewrite.js';
+import '../../assistant/router-prev.js';
 import {
   GUARD, SYS, SYS_SIGS, FMT_PLAIN, QTYPE, typeBrief, cleanEvidence, cleanMap, cleanRoute, cleanPrev, buildUser,
 } from '../../supabase/functions/assistant-proxy/prompt.ts';
@@ -47,6 +48,7 @@ const SCOPE = G.JCAssistScope;
 const ROUTER = G.JCAssistRouter;
 const CHECK = G.JCAssistCheck;
 const REWRITE = G.JCAssistRewrite;
+const PREV = G.JCAssistRouterPrev;
 
 const ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
 const CHAIN = ['openai/gpt-oss-20b', 'qwen/qwen3.8-27b'];      // ops/model-routing.json «desk»와 같게
@@ -217,14 +219,11 @@ export async function onRequestPost(context) {
      라우터는 앞 질문의 낱말까지 계산 도구 점수에 세므로, 앞 턴을 늘 넘기면 «실업급여 받는 중에
      국민취업지원제도 같이 되나요?»가 앞 턴의 최저임금 계산으로, «자발적으로 그만둬도 실업급여 받을
      수 있나요?»가 앞 턴의 실업급여 금액 계산으로 확정 답된다(2026-12-03 실측 — 틀린 금액이 나간다).
-     주제어가 있는 질문은 앞 턴 없이 라우터가 제 판단을 하고, 맥락은 검색(rewrite)·지침(prev)이 맡는다. */
-  let own = [];
-  try { own = (REWRITE && REWRITE.topicOf ? REWRITE.topicOf(q) : [q]) || []; } catch { own = [q]; }
-  const prevCalc = q.length <= 24 && own.length === 0 ? prevAll : [];
+     주제어가 있는 질문은 앞 턴 없이 라우터가 제 판단을 하고, 맥락은 검색(rewrite)·지침(prev)이 맡는다.
+     규칙은 assistant/router-prev.js 한 곳 — 자료실 비서 서버(index.ts)와 같은 파일을 쓴다(사본 0). */
+  const prevCalc = PREV.prevFor(q, prevAll, REWRITE);
   /* 지침에 붙이는 «앞 질문»은 이어지는 질문일 때만 — 사실의 근거가 아니라 맥락일 뿐이다(buildUser 가 그렇게 적는다). */
-  let follow = false;
-  try { follow = !!(REWRITE && REWRITE.isFollow && REWRITE.isFollow(q)); } catch { follow = false; }
-  const prev = follow ? prevAll : [];
+  const prev = PREV.isFollow(q, REWRITE) ? prevAll : [];
 
   /* ② 주입·탈옥 ③ 자료실 범위 — 모델 호출 0 */
   const guard = GUARD.check(q);
