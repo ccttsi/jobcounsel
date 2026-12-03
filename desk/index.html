@@ -13,76 +13,68 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>업무 데스크 — 직업상담 실무 비서</title>
-<meta name="description" content="직업상담 현장에서 바로 쓰는 업무 비서. 상황을 적으면 법령·제도 근거로 답하고, 이어서 쓸 계산기·점검 도구를 엽니다.">
-<meta name="theme-color" content="#f3f4f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1214" media="(prefers-color-scheme: dark)">
+<title>일다리 — 사람과 일을 잇는 직업상담 실무 도구</title>
+<meta name="description" content="일다리: 내담자와 사업을 골라 다리를 놓으면 그 상담에 쓰는 도구가 모입니다. 상황을 적으면 법령·제도 근거로 답하는 키 없는 비서가 함께 있습니다.">
+<meta name="theme-color" content="#f1f1ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0d0b" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/desk/desk.css">
 </head>
 <body>
 <header class="top">
-  <a class="mark" href="/desk/" aria-label="업무 데스크 처음으로">
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7 10h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    <span class="mark-t">업무 데스크</span>
+  <a class="brand" href="/desk/" aria-label="일다리 처음으로">
+    <svg class="glyph" viewBox="0 0 40 20" width="40" height="20" aria-hidden="true"><rect x="1" y="5" width="9" height="12"/><rect x="30" y="5" width="9" height="12"/><path d="M10 9 H30"/></svg>
+    <span class="word">일다리</span>
+    <span class="tag">ILDARI · 직업상담 실무 도구</span>
   </a>
   <nav class="top-r" aria-label="바로 가기">
-    <a class="lnk" href="/" id="toLib">자료실</a>
-    <button type="button" class="ico" id="themeBtn" aria-label="화면 밝기: 자동">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
-    </button>
+    <a class="navlnk" href="/">자료실</a>
+    <button type="button" class="sq" id="themeBtn" aria-label="화면 밝기: 자동"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2 A8 8 0 0 1 10 18 Z" fill="currentColor"/></svg></button>
   </nav>
 </header>
 
-<div class="tabs" role="tablist" aria-label="보기 바꾸기">
-  <button type="button" role="tab" id="tabBoard" aria-controls="board" aria-selected="true">파트</button>
-  <button type="button" role="tab" id="tabAsk" aria-controls="ask" aria-selected="false">비서</button>
-</div>
-
-<main class="desk" id="main">
-  <section class="board" id="board" role="tabpanel" aria-labelledby="tabBoard">
-    <div class="home" id="home">
-      <h1 class="home-t">어떤 일을 하고 계세요?</h1>
-      <p class="home-s">사업이나 내담자를 고르면, 그 일에 쓰는 핵심 도구만 모아 보여 드려요.</p>
-      <div id="groups"></div>
-    </div>
-    <div class="part" id="part" hidden>
-      <div class="part-h">
-        <button type="button" class="back press" id="back" aria-label="파트 목록으로">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>파트</span>
-        </button>
-        <span class="part-g" id="partG"></span>
-      </div>
-      <h2 class="part-t" id="partT"></h2>
-      <p class="part-s" id="partS"></p>
-      <div class="tools" id="tools"></div>
-      <div class="part-ask">
-        <p class="sub-t">이 파트로 비서에게 묻기</p>
-        <ul class="asks" id="partAsks"></ul>
-      </div>
-    </div>
+<main class="span" id="main">
+  <!-- 왼쪽 둑: 사람(내담자) -->
+  <section class="bank" id="bankC" aria-labelledby="bankCH">
+    <h2 class="bank-h" id="bankCH"><span class="lbl">A · 사람</span><span class="bank-t">누구를 만나나요</span></h2>
+    <ul class="piers" id="piersC"></ul>
   </section>
 
-  <section class="ask" id="ask" role="tabpanel" aria-labelledby="tabAsk">
-    <div class="ask-h" id="askH">
-      <span class="ask-t" id="askT">비서</span>
-      <button type="button" class="reset" id="newChat" hidden>새 대화</button>
+  <!-- 가운데 상판: 다리 · 도구 · 대화 -->
+  <section class="deck" id="deck" aria-label="다리">
+    <div class="beam" id="beam">
+      <span class="end" id="endC">사람</span>
+      <span class="cable" aria-hidden="true"><i id="cable"></i></span>
+      <span class="end r" id="endW">일</span>
     </div>
-    <div class="thread" id="thread" aria-live="polite">
-      <div class="hello" id="hello">
-        <p class="hello-t">상담 중인 상황을 적어 주세요</p>
-        <p class="hello-s">자료실의 법령·제도 근거로 답하고, 이어서 쓸 도구를 바로 엽니다.</p>
-        <ul class="asks" id="asks" aria-label="자주 묻는 상황"></ul>
+    <div class="modes" role="tablist" aria-label="상판 보기">
+      <button type="button" role="tab" id="modeTools" aria-selected="true" aria-controls="tools">도구 <b id="toolN"></b></button>
+      <button type="button" role="tab" id="modeChat" aria-selected="false" aria-controls="chat">대화 <b id="chatN"></b></button>
+      <button type="button" class="clear" id="clearSel" hidden>다리 풀기</button>
+    </div>
+    <div class="pane" id="tools" role="tabpanel" aria-labelledby="modeTools"></div>
+    <div class="pane" id="chat" role="tabpanel" aria-labelledby="modeChat" hidden>
+      <div class="thread" id="thread" aria-live="polite">
+        <div class="hello" id="hello">
+          <p class="hello-t">상담 중인 상황을 적어 주세요</p>
+          <p class="hello-s">법령·제도 근거로 답하고, 이어서 쓸 도구를 엽니다. 로그인·키 없이, 질문은 저장하지 않습니다.</p>
+          <ul class="asks" id="asks" aria-label="자주 묻는 상황"></ul>
+        </div>
       </div>
+      <div class="chat-f"><button type="button" class="ghost" id="newChat" hidden>새 대화</button></div>
     </div>
-    <form class="composer" id="composer" autocomplete="off">
-      <label class="sr" for="q">질문</label>
+    <form class="cmd" id="composer" autocomplete="off">
+      <label class="sr" for="q">일다리에게 묻기</label>
+      <span class="cmd-l" aria-hidden="true">묻기</span>
       <textarea id="q" rows="1" maxlength="600" placeholder="상황을 적어 주세요" enterkeyhint="send"></textarea>
-      <button type="submit" class="send" id="send" aria-label="보내기">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <p class="note" id="note">로그인·키 없이 바로 · 질문은 저장하지 않아요</p>
+      <button type="submit" class="go" id="send" aria-label="보내기">→</button>
+      <p class="note" id="note" aria-live="polite"></p>
     </form>
+  </section>
+
+  <!-- 오른쪽 둑: 일(사업) -->
+  <section class="bank" id="bankW" aria-labelledby="bankWH">
+    <h2 class="bank-h" id="bankWH"><span class="lbl">B · 일</span><span class="bank-t">어떤 사업인가요</span></h2>
+    <ul class="piers" id="piersW"></ul>
   </section>
 </main>
 

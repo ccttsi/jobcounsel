@@ -76,7 +76,14 @@ function splitRefs(text) {
   const t = String(text || '');
   const m = t.match(/\[\[REFS:([^\]]*)\]\]\s*$/);
   const refs = m ? m[1].split(',').map((s) => s.trim()).filter((s) => /^e\d+$/.test(s)) : [];
-  return { answer: (m ? t.slice(0, m.index) : t).replace(/<think>[\s\S]*?<\/think>/g, '').trim(), refs };
+  let body = (m ? t.slice(0, m.index) : t).replace(/<think>[\s\S]*?<\/think>/g, '');
+  /* 본문에 새어 나온 근거 번호 «(e1)»·«[e1, e2]»는 지우고, 꼬리표가 없을 때만 근거 목록으로 쓴다. */
+  const MARK = /\s*[(（\[]\s*(e\d+(?:\s*[,·]\s*e\d+)*)\s*[)）\]]/g;
+  body = body.replace(MARK, (_, ids) => {
+    if (!m) ids.split(/[,·]/).map((x) => x.trim()).forEach((x) => { if (!refs.includes(x)) refs.push(x); });
+    return '';
+  });
+  return { answer: body.trim(), refs };
 }
 
 async function callGroq(env, model, chat) {
