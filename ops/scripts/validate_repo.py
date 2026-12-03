@@ -45,7 +45,7 @@ from datetime import datetime, timedelta, timezone
 from urllib.parse import unquote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DATA_DIRS = ("briefing/data", "emerging/data", "thermometer/data", "translator/data", "trait-flip/data")
+DATA_DIRS = ("briefing/data", "emerging/data", "outlook/data", "thermometer/data", "translator/data", "trait-flip/data")
 KST = timezone(timedelta(hours=9))
 
 # 재가공이 허락되지 않는 라이선스 — 이 라이선스를 단 자료는 절대 Track A가 될 수 없다.
@@ -358,6 +358,72 @@ def check_emerging(document, path):
         fail("json", f"{label}: archive_dates가 비어 있다")
     elif not all(is_date(d) for d in dates):
         fail("json", f"{label}: archive_dates에 YYYY-MM-DD가 아닌 값이 있다")
+
+
+OUTLOOK_DRIVERS = ["d1", "d2", "d3", "d4", "d5", "d6", "d7", "d8", "d9"]
+
+
+def check_outlook(document, path):
+    """outlook.json — 일자리 전망의 계약(outlook/data/SCHEMA.md v1.0.0). 아홉 동인, 하루 한 동인 한 편."""
+    label = rel(path)
+    for key in ("schema_version", "edition", "drivers", "items", "sources", "updated_at", "archive_dates", "archive_index"):
+        if key not in document:
+            fail("json", f"{label}: 필수 키 '{key}'가 없다")
+    edition = document.get("edition") or {}
+    if not is_date(edition.get("date")):
+        fail("json", f"{label}: edition.date가 YYYY-MM-DD가 아니다")
+    if [d.get("id") for d in document.get("drivers") or []] != OUTLOOK_DRIVERS:
+        fail("json", f"{label}: drivers가 아홉 동인(d1~d9) 순서와 다르다")
+    sources = document.get("sources") or []
+    source_ids = {s.get("id") for s in sources}
+    for src in sources:
+        if not isinstance(src.get("license"), dict):
+            fail("json", f"{label}: 출처 {src.get('id')}에 license가 없다")
+        if not str(src.get("url") or "").startswith("https://"):
+            fail("json", f"{label}: 출처 {src.get('id')}의 url이 https가 아니다")
+        if not is_date(src.get("published")):
+            fail("json", f"{label}: 출처 {src.get('id')}의 published가 YYYY-MM-DD가 아니다")
+    items = document.get("items") or []
+    if not 1 <= len(items) <= 9:
+        fail("json", f"{label}: 칼럼은 1~9편이어야 한다({len(items)}편)")
+    seen = set()
+    for item in items:
+        iid = item.get("id", "?")
+        drv = item.get("driver")
+        if drv not in OUTLOOK_DRIVERS:
+            fail("json", f"{label}: 칼럼 {iid}의 driver '{drv}'가 아홉 동인이 아니다")
+        elif drv in seen:
+            fail("json", f"{label}: 동인 {drv}에 칼럼이 두 편 이상이다(하루 한 편)")
+        seen.add(drv)
+        for key in ("title", "subtitle"):
+            if not str(item.get(key) or "").strip():
+                fail("json", f"{label}: 칼럼 {iid}에 {key}가 없다")
+        if not isinstance(item.get("body"), list) or not item.get("body"):
+            fail("json", f"{label}: 칼럼 {iid}의 body가 비어 있다")
+        refs = item.get("source_ids") or []
+        if not refs:
+            fail("json", f"{label}: 칼럼 {iid}에 source_ids가 없다")
+        for ref in refs:
+            if ref not in source_ids:
+                fail("json", f"{label}: 칼럼 {iid}의 출처 '{ref}'가 sources에 없다")
+        fig = item.get("figure")
+        if fig:
+            if len(fig.get("labels") or []) != len(fig.get("values") or []):
+                fail("json", f"{label}: 칼럼 {iid}의 figure labels·values 길이가 다르다")
+            if fig.get("source_id") not in source_ids:
+                fail("json", f"{label}: 칼럼 {iid}의 figure 출처가 sources에 없다")
+    empty = set(edition.get("empty_drivers") or [])
+    if empty & seen:
+        fail("json", f"{label}: empty_drivers에 칼럼이 있는 동인이 들어 있다")
+    dates = document.get("archive_dates") or []
+    if not all(is_date(d) for d in dates):
+        fail("json", f"{label}: archive_dates에 YYYY-MM-DD가 아닌 값이 있다")
+    if [d.get("date") for d in document.get("archive_index") or []] != dates:
+        fail("json", f"{label}: archive_index 날짜가 archive_dates와 다르다")
+    for d in dates:
+        if not os.path.exists(os.path.join(os.path.dirname(path), "archive", d + ".json")):
+            fail("json", f"{label}: archive/{d}.json이 없다")
+    note(f"일자리 전망 — 지면 {len(dates)}일 · 오늘 칼럼 {len(items)}편 · 출처 {len(sources)}곳")
 
 
 def check_thermometer(document, path):
@@ -722,6 +788,7 @@ CURRENT_CHECKERS = {
     "briefing/data/news.json": check_news,
     "briefing/data/chain.json": check_chain,
     "emerging/data/emerging.json": check_emerging,
+    "outlook/data/outlook.json": check_outlook,
     "thermometer/data/thermometer.json": check_thermometer,
     "translator/data/terms.json": check_terms,
     "trait-flip/data/traits.json": check_trait_flip,

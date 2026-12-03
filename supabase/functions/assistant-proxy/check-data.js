@@ -18,6 +18,7 @@ globalThis.JCAssistCheckData = {
   "library",
   "briefing",
   "emerging",
+  "outlook",
   "labor",
   "reality",
   "work-filter",
