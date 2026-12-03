@@ -1,3 +1,12 @@
+## 2026-12-03 — 새 섹터 「일자리 전망」(outlook, 시드 11 · 신산업 브리핑 옆) + 위젯 세 번째 지면 (누가: 클로드)
+
+- **무엇**: 아홉 동인(인구구조·노동인구·가치관/라이프 스타일·과학기술·국내외 경기·기업 경영전략·산업구조·환경/에너지·법/제도/정책)마다 하루 한 편의 **칼럼** 지면. 브리핑·이머징과 같은 구조(`outlook.json` + `archive/DATE.json` + `archive_index`), 화면은 읽기만. 자료가 없는 동인은 칼럼을 만들지 않고 나침반 칸이 꺼진다(`empty_drivers`). 첫 지면 12-03: 8편(d6 없음) — 사실은 모두 피클이 검수한 브리핑·이머징 원천(KOGL-1·CC BY·퍼블릭 도메인·Track B 사실만)에서, 해석 문장은 `(해석)` 표시.
+- **매일 갱신**: 피클 담당. 노션 「📈 일자리 전망 — 피클 매일 갱신 지시문」(모바일에서 시작하기 아래) — 08:00 KST 전후, 45일 이내 자료, Track A/B, `validate_repo --only json,license,dates`, `[data-only]` PR. 계약 원본은 `outlook/data/SCHEMA.md`.
+- **장부**: `tools.js` emerging 뒤 시드 11(뒤 번호 labor 12 … law 17 · 매치 no 18~43) · JC_LINKS 6쌍 · `brand.css` `--tc-outlook` 3테마 · `mydeck/assemble.js`(trend 그룹 · STAGE 58.5 · RULES · SEEDS 전망) · 동의어 «동향» · 색인·의미 벡터(45)·flow·그래프·답 검사·FTN 후보·미리보기·섹터 친화도 재생성 · 대문 data-count 43 · `validate_repo.py` `check_outlook()`.
+- **위젯**: `android/` 세 번째 지면 OUTLOOK. 늘 도는 장면 **나침반 관측대**(눈금 아홉이 차례로 켜짐·바늘 흔들림·등고선), 넘김 = 눈금 고리 한 칸(40°) + 바늘 넘쳤다 섬, 흔들기 = 바늘 두 바퀴 + 아홉 방향 빛줄기. 장면 자리·투명도·길이는 어항·궤도와 같은 규격. 갈래 이름표 «04 과학기술», 음수 섞인 도표는 막대 생략. 로컬 `assembleDebug`·`lintDebug` 통과(실기기 확인 필요).
+- **실측**: `node ops/qa/audit.js outlook/` 6폭 × 2테마 통과(오류 0·넘침 0·44px) · 1280 화면 분량 1.5 · `validate_repo.py` 전체 통과.
+- **다음 시작 파일**: `outlook/data/outlook.json`(피클 매일) · `outlook/app.js` · `android/app/src/main/java/dev/witw/widget/Data.kt`(`Fetcher.outlook`).
+
 ## 2026-12-03 — [FTN-4 v19] 네 번째 맞대기 — 인용 83.1% · 안내 90.1%, G-FTN 불합격 2항 (누가: 피클)
 
 - **무엇**: §10 의 네 보강을 넣고 재학습한 v19 를 §9 와 같은 러너·같은 248문으로 네 번째 맞댔다. 학습 **81/81 완주·164.2분**(지문 `99d5287ef65b9576`), 추론 `ccttsi/ftn-4-compare-v19` **113.3분·248/248·완주**·잘림 1.
