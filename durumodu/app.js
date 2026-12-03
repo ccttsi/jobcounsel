@@ -5,6 +5,140 @@
   var LEGAL = window.JC_LEGAL || null;
   var SIGNALS = [];
   var POLICIES = [];
+  var dmRagPromise = null;
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function loadScriptOnce(src) {
+    return new Promise(function (resolve) {
+      if (document.querySelector('script[src="' + src + '"]')) { resolve(true); return; }
+      var sc = document.createElement('script');
+      sc.src = src;
+      sc.async = true;
+      sc.onload = function () { resolve(true); };
+      sc.onerror = function () { resolve(false); };
+      document.head.appendChild(sc);
+    });
+  }
+
+  function ensureDmRag() {
+    if (dmRagPromise) return dmRagPromise;
+    dmRagPromise = Promise.all([
+      loadScriptOnce('/assistant/search.js'),
+      loadScriptOnce('/assistant/chunks.js')
+    ]).then(function () {
+      var tasks = [];
+      if (window.JCAssistSearch && typeof window.JCAssistSearch.load === 'function') {
+        tasks.push(Promise.resolve(window.JCAssistSearch.load()).catch(function () { return null; }));
+      }
+      if (window.JCAssistChunks && typeof window.JCAssistChunks.use === 'function') {
+        tasks.push(
+          fetch('/assistant/data/chunks.json')
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (j) { if (j) window.JCAssistChunks.use(j); })
+            .catch(function () { return null; })
+        );
+      }
+      return Promise.all(tasks);
+    }).catch(function () { return null; });
+    return dmRagPromise;
+  }
+
+  function findDmEvidence(query) {
+    var hits = [];
+    var S = window.JCAssistSearch;
+    if (S && typeof S.ready === 'function' && S.ready()) {
+      try {
+        hits = S.search(query, { limit: 5 }).map(function (x) {
+          return { title: x.title || '', sector: x.sectorTitle || x.sector || '', url: x.url || '', snippet: x.snippet || '' };
+        });
+      } catch (e) { hits = []; }
+    }
+    var C = window.JCAssistChunks;
+    if (C && typeof C.ready === 'function' && C.ready()) {
+      try { hits = C.evidence(query, hits); } catch (e) {}
+    }
+    return hits.slice(0, 5).map(function (e) {
+      return {
+        title: String(e.title || '').slice(0, 70),
+        sector: String(e.sector || '').slice(0, 40),
+        url: String(e.url || '').slice(0, 120),
+        snippet: String(e.snippet || '').slice(0, 180)
+      };
+    }).filter(function (e) { return e.title; });
+  }
+
+  function buildLocalSos(question, sizeLabel, evidence) {
+    var q = String(question || '');
+    var isUnder5 = /5인\s*미만/.test(sizeLabel);
+    if (/수습|해고\s*예고|본채용/.test(q)) {
+      return {
+        verdict: '계속근로기간 3개월 미만이면 해고예고수당 예외에 해당할 수 있으나, 정당한 사유·서면 통지는 별도 점검이 필요합니다.',
+        summary: '근로기준법 제26조에 따라 3개월 미만 근로자는 30일 전 해고예고 의무가 제외됩니다. 다만 ' + (isUnder5 ? '5인 미만 사업장이라도 해고예고 규정은 적용되므로 3개월 도래 시점을 정확히 계산해야 합니다.' : '5인 이상 사업장은 수습 중이라도 객관적·합리적 사유와 서면 통지(제27조)가 없으면 부당해고 분쟁이 생깁니다.'),
+        actions: [
+          '입사일 기준 계속근로기간이 3개월(90일) 미만인지 근로계약서로 먼저 확인하세요.',
+          '수습 평가표·피드백 기록 등 본채용 거절의 객관적 근거를 문서로 남기세요.',
+          '5인 이상 사업장이라면 해고 사유와 시기를 반드시 서면으로 교부하세요.'
+        ],
+        lawRefs: ['근로기준법 제26조(해고의 예고)', '근로기준법 제27조(해고사유 등의 서면통지)']
+      };
+    }
+    if (/주휴|14시간|15시간|초단시간/.test(q)) {
+      return {
+        verdict: '4주 평균 1주 소정근로시간이 15시간 미만이면 법정 주휴수당·퇴직금·연차 의무 대상에서 제외됩니다.',
+        summary: '근로기준법 제18조 제3항에 따라 1주 소정근로시간이 15시간 미만인 초단시간 근로자는 주휴수당과 퇴직금 적용이 제외됩니다. 단, 실제 근무가 반복 연장되어 4주 평균 15시간 이상이 되면 지급 의무가 발생합니다.',
+        actions: [
+          '근로계약서상 소정근로시간뿐 아니라 실제 출퇴근 기록(4주 평균)이 15시간 미만인지 확인하세요.',
+          '15시간 미만이라도 서면 근로계약서 교부(제17조)와 2026년 최저시급 10,320원은 필수입니다.',
+          '산재보험은 1시간만 일해도 가입 의무이며, 3개월 이상 계속 근무 시 고용보험 가입 대상입니다.'
+        ],
+        lawRefs: ['근로기준법 제18조 제3항', '최저임금법 제6조(2026년 10,320원)']
+      };
+    }
+    if (/5인\s*미만|연차|가산\s*수당|야근/.test(q)) {
+      return {
+        verdict: '상시 5인 미만 사업장은 법정 연차유급휴가와 연장·야간·휴일 50% 가산수당 의무가 제외됩니다.',
+        summary: '근로기준법 제11조에 따라 5인 미만 사업장은 연차(제60조), 연장·야간·휴일 가산수당(제56조), 부당해고 구제신청(제23조)이 적용되지 않습니다. 다만 실제 일한 시간만큼의 100% 통상임금, 최저임금, 주휴수당, 퇴직금은 반드시 지급해야 합니다.',
+        actions: [
+          '대표자·가족 제외하고 알바·단시간·기간제 포함 1개월 평균 상시근로자 수가 5인 미만인지 확인하세요.',
+          '가산(50%)은 없더라도 추가 근로시간에 대한 100% 임금과 주휴수당은 누락 없이 지급하세요.',
+          '5인 이상으로 늘어나는 시점부터 연차·가산수당·서면 해고통지가 즉시 적용됩니다.'
+        ],
+        lawRefs: ['근로기준법 제11조(적용 범위)', '근로기준법 제56조·제60조']
+      };
+    }
+    if (/퇴직금|14일|금품\s*청산|마지막\s*급여/.test(q)) {
+      return {
+        verdict: '퇴직금과 미지급 급여는 퇴사일(지급 사유 발생일)로부터 14일 이내에 전액 지급해야 합니다.',
+        summary: '근로기준법 제36조와 퇴직급여보장법 제9조에 따라 퇴직일로부터 14일 내 청산이 원칙입니다. 특별한 사정이 있어 기일을 연장하려면 반드시 퇴사자와 명시적으로 합의해야 하며, 미지급 시 연 20% 지연이자가 발생할 수 있습니다.',
+        actions: [
+          '1년 이상 계속 근로 + 4주 평균 주 15시간 이상 요건 충족 여부를 먼저 확인하세요.',
+          '퇴직급여는 2022년 4월 이후 원칙적으로 근로자 개인형 퇴직연금(IRP) 계좌로 이전해야 합니다.',
+          '14일 내 지급이 어렵다면 사전에 서면·문자 등으로 지급 기일 연장 합의를 받아 두세요.'
+        ],
+        lawRefs: ['근로기준법 제36조(금품 청산)', '근로자퇴직급여 보장법 제9조']
+      };
+    }
+    var ev0 = evidence[0];
+    return {
+      verdict: ev0 ? ('위트 자료 「' + ev0.title + '」 기준을 먼저 확인하세요 (' + sizeLabel + ').') : (sizeLabel + ' 기준 법령 적용 여부와 서면 증빙을 우선 점검하세요.'),
+      summary: ev0 && ev0.snippet
+        ? ev0.snippet
+        : '2026년 최저임금(시급 10,320원 · 월 2,156,880원)과 근로기준법 기본 요건(서면 계약서·임금명세서·4대보험)을 우선 확인하고, 구체적 분쟁 사안은 고용노동부(1350) 또는 공인노무사 상담을 권합니다.',
+      actions: [
+        '근로계약서·출퇴근 기록·임금명세서 등 객관적 증빙이 모두 갖춰져 있는지 점검하세요.',
+        sizeLabel + ' 기준 해당 조항(연차·가산수당·취업규칙) 적용 대상인지 확인하세요.',
+        '아래 연결된 위트(WITW) 공식 자료에서 세부 조건과 계산기를 바로 확인해 보세요.'
+      ],
+      lawRefs: ['근로기준법', '고용노동부 고객상담센터(1350)']
+    };
+  }
 
   var ROLE_BENCHMARKS = {
     dev: {
@@ -194,25 +328,41 @@
 
   function renderStrategy() {
     var roleKey = (document.getElementById('dm-role') || {}).value || 'dev';
-    var sizeKey = (document.getElementById('dm-size') || {}).value || 'under10';
-    var hours = Number((document.getElementById('dm-hours') || {}).value || 40);
+    var sizeKey = (document.getElementById('dm-size') || {}).value || '5to9';
+    var hours = Math.max(1, Math.min(40, Number((document.getElementById('dm-hours') || {}).value || 40)));
+    var headcount = Math.max(1, Math.min(20, Number((document.getElementById('dm-headcount') || {}).value || 1)));
+    var industrialRate = Number((document.getElementById('dm-industry') || {}).value || 0.007);
     var monthlyBudget = Number((document.getElementById('dm-budget') || {}).value || 300);
 
     var mw = LEGAL && LEGAL.minimumWage ? LEGAL.minimumWage : { hourly: 10320, monthly: 2156880 };
-    var si = LEGAL && LEGAL.socialInsurance ? LEGAL.socialInsurance : { pensionRateWorker: 0.0475, healthRateWorker: 0.03595, ltcRateOnHealth: 0.1314, employmentRateWorker: 0.009 };
+    var si = LEGAL && LEGAL.socialInsurance ? LEGAL.socialInsurance : {
+      pensionRateWorker: 0.0475, pensionBaseMin: 410000, pensionBaseMax: 6590000,
+      healthRateWorker: 0.03595, ltcRateOnHealth: 0.1314, employmentRateWorker: 0.009
+    };
 
-    var weeklyTotalHours = hours >= 15 ? hours + (hours / 5) : hours;
-    var monthlyHours = Math.round(weeklyTotalHours * (365 / 12 / 7));
+    var hasWeeklyRest = hours >= 15;
+    var weeklyRestHours = hasWeeklyRest ? (hours / 5) : 0;
+    var monthlyHours = Math.round((hours + weeklyRestHours) * (365 / 12 / 7));
     var minMonthly = Math.round(mw.hourly * monthlyHours);
     var proposedWon = monthlyBudget * 10000;
-    var employerRate = si.pensionRateWorker + si.healthRateWorker + (si.healthRateWorker * si.ltcRateOnHealth) + si.employmentRateWorker;
-    var employerInsuranceEst = Math.round(proposedWon * employerRate);
-    var severanceReserve = Math.round(proposedWon / 12);
+
+    // 4대보험 사업주 부담 항목별 정밀 추정 (2026 법정 요율 + 국민연금 상하한)
+    var pensionBase = Math.max(si.pensionBaseMin || 410000, Math.min(si.pensionBaseMax || 6590000, proposedWon));
+    var pensionEmp = Math.round(pensionBase * si.pensionRateWorker);
+    var healthEmp = Math.round(proposedWon * si.healthRateWorker);
+    var ltcEmp = Math.round(healthEmp * si.ltcRateOnHealth);
+    var employEmp = Math.round(proposedWon * (si.employmentRateWorker + 0.0025)); // 실업급여 0.9% + 고안직능 0.25%(우선지원대상기업)
+    var indEmp = Math.round(proposedWon * industrialRate);
+    var employerInsuranceEst = pensionEmp + healthEmp + ltcEmp + employEmp + indEmp;
+
+    var severanceReserve = hasWeeklyRest ? Math.round(proposedWon / 12) : 0;
     var totalMonthlyCost = proposedWon + employerInsuranceEst + severanceReserve;
+    var annualAllCost = totalMonthlyCost * 12 * headcount;
     var wageShare = totalMonthlyCost > 0 ? Math.min(1, proposedWon / totalMonthlyCost) : 0.8;
 
     var bench = ROLE_BENCHMARKS[roleKey] || ROLE_BENCHMARKS.dev;
     var okWage = proposedWon >= minMonthly;
+    var sizeLabel = sizeKey === 'under5' ? '5인 미만' : (sizeKey === '5to9' ? '5~9인' : '10인 이상');
 
     var statusBadge = document.getElementById('dm-wage-status');
     if (statusBadge) {
@@ -225,18 +375,21 @@
 
     out.innerHTML =
       '<table class="dm-ledger-tbl">' +
-        '<tr><th>2026 법정 월 하한 (' + monthlyHours + '시간)</th><td class="num">' + fmtWon(minMonthly) + '</td></tr>' +
+        '<tr><th>2026 법정 월 하한 (' + monthlyHours + '시간 · ' + (hasWeeklyRest ? '주휴 포함' : '주휴 제외') + ')</th><td class="num">' + fmtWon(minMonthly) + '</td></tr>' +
         '<tr><th>제시 세전 월급 (연 ' + fmtWon(proposedWon * 12) + ')</th><td class="num">' + fmtWon(proposedWon) + '</td></tr>' +
-        '<tr><th>사업주 4대보험 부담 추정 (산재 별도)</th><td class="num">약 ' + fmtWon(employerInsuranceEst) + '</td></tr>' +
-        '<tr><th>퇴직금 월 적립액 (1년 이상 근속 대비)</th><td class="num">약 ' + fmtWon(severanceReserve) + '</td></tr>' +
-        '<tr class="total"><th>월 실질 총 인건비 예상</th><td class="num">' + fmtWon(totalMonthlyCost) + '</td></tr>' +
+        '<tr><th>국민연금 사업주분 (4.75% · 상하한 반영)</th><td class="num">' + fmtWon(pensionEmp) + '</td></tr>' +
+        '<tr><th>건강·장기요양 사업주분 (3.595% + 13.14%)</th><td class="num">' + fmtWon(healthEmp + ltcEmp) + '</td></tr>' +
+        '<tr><th>고용·산재 사업주분 (고안직능·업종요율 포함)</th><td class="num">' + fmtWon(employEmp + indEmp) + '</td></tr>' +
+        '<tr><th>퇴직급여 월 충당금 (' + (hasWeeklyRest ? '1/12 적립' : '주 15시간 미만 제외') + ')</th><td class="num">' + fmtWon(severanceReserve) + '</td></tr>' +
+        '<tr class="total"><th>1인 월 실질 총 인건비</th><td class="num">' + fmtWon(totalMonthlyCost) + '</td></tr>' +
+        '<tr class="total"><th>연간 총 예산 (' + headcount + '명 기준)</th><td class="num">' + fmtWon(annualAllCost) + '</td></tr>' +
       '</table>' +
       '<div class="dm-issue-desc">급여 비중 <strong class="num">' + Math.round(wageShare * 100) + '%</strong> · 4대보험+퇴직충당 <strong class="num">' + Math.round((1 - wageShare) * 100) + '%</strong></div>' +
       '<div class="dm-ratio-bar"><div class="dm-ratio-fill" style="transform:scaleX(' + wageShare.toFixed(3) + ')"></div></div>' +
       '<div class="dm-issue">' +
-        '<div class="dm-issue-top"><span class="dm-issue-title">' + bench.label + ' 핵심 채용 기준(K/S/A)</span><span class="dm-badge neutral">' + (sizeKey === 'under10' ? '10인 미만' : '10인 이상') + '</span></div>' +
+        '<div class="dm-issue-top"><span class="dm-issue-title">' + bench.label + ' 핵심 채용 기준(K/S/A)</span><span class="dm-badge neutral">' + sizeLabel + '</span></div>' +
         bench.ksa.map(function (item) { return '<p class="dm-issue-desc">• ' + item + '</p>'; }).join('') +
-        '<p class="dm-issue-desc"><strong>고문 노무사 메모:</strong> ' + bench.contractNote + '</p>' +
+        '<p class="dm-issue-desc"><strong>고문 노무사 메모:</strong> ' + bench.contractNote + (sizeKey === 'over10' ? ' (상시 10인 이상은 취업규칙 신고 필수)' : '') + '</p>' +
       '</div>';
   }
 
@@ -296,6 +449,21 @@
       }
     }
 
+    var hlEl = document.getElementById('dm-highlight-preview');
+    if (hlEl) {
+      if (!text.trim()) {
+        hlEl.textContent = '공고문을 입력하면 위반 소지가 있는 문구에 빨간 밑줄이 표시됩니다.';
+      } else {
+        var hlHtml = esc(text);
+        hits.forEach(function (h) {
+          var token = esc(h.matched);
+          if (!token) return;
+          hlHtml = hlHtml.split(token).join('<mark class="dm-mark-bad" title="' + esc(h.sig.label) + '">' + token + '</mark>');
+        });
+        hlEl.innerHTML = hlHtml;
+      }
+    }
+
     if (!text.trim()) {
       out.innerHTML = '<div class="dm-issue"><p class="dm-issue-desc">공고문이나 근로조건 초안을 입력하면 위트(WITW) 정본 법령 규칙 12종으로 즉시 사전 검수합니다.</p></div>';
       return;
@@ -340,6 +508,23 @@
     });
   }
 
+  function getSubsidyMeta(s) {
+    var hay = ((s.name || '') + ' ' + (s.who || '') + ' ' + (s.summary || '') + ' ' + (s.id || '')).toLowerCase();
+    if (hay.indexOf('청년') >= 0 || s.id === 'youth' || s.id === 'exp') {
+      return { timing: '채용 전 사전 참여신청 필수', pre: true, annualWon: 7200000, note: '월 60만 원 × 최대 12개월 기준 (유형별 상이)' };
+    }
+    if (hay.indexOf('새일') >= 0 || hay.indexOf('여성') >= 0 || s.id === 'saeil') {
+      return { timing: '채용 전 새일센터 연계 필수', pre: true, annualWon: 3800000, note: '인턴 채용지원금 + 정규직 전환 장려금 합산 추정' };
+    }
+    if (hay.indexOf('중장년') >= 0 || hay.indexOf('고령') >= 0 || s.id === 'mid') {
+      return { timing: '채용 전·후 요건 확인 (고용24)', pre: false, annualWon: 3600000, note: '계속고용·고령자 고용지원금 분기별 신청' };
+    }
+    if (hay.indexOf('배움') >= 0 || hay.indexOf('훈련') >= 0 || s.id === 'card') {
+      return { timing: '훈련 개시 전 사전 신청 필수', pre: true, annualWon: 3000000, note: '직무훈련비 지원 (재직자·채용예정자 과정별 상이)' };
+    }
+    return { timing: '채용 후 요건 충족 시 신청', pre: false, annualWon: 2400000, note: '고용24 세부 지원 단가 및 예산 소진 여부 확인' };
+  }
+
   function renderSubsidies() {
     var activeTags = [];
     document.querySelectorAll('#dm-sub-chips .dm-chip[aria-pressed="true"]').forEach(function (c) {
@@ -347,7 +532,9 @@
     });
 
     var out = document.getElementById('dm-subsidy-out');
+    var sumEl = document.getElementById('dm-sub-summary');
     var kpiSub = document.getElementById('kpi-sub');
+    var cnt = Number((document.getElementById('dm-sub-headcount') || {}).value || 1);
     if (!out) return;
 
     var matched = POLICIES.filter(function (s) {
@@ -364,19 +551,87 @@
 
     if (kpiSub) kpiSub.textContent = '매칭 ' + matched.length + '개 제도';
 
+    var preCount = 0;
+    var maxAnnual = 0;
+    matched.forEach(function (s) {
+      var m = getSubsidyMeta(s);
+      if (m.pre) preCount += 1;
+      if (m.annualWon > maxAnnual) maxAnnual = m.annualWon;
+    });
+
+    if (sumEl) {
+      sumEl.innerHTML =
+        '<div class="dm-sub-banner">' +
+          '<div><div class="dm-sub-kpi-k">매칭된 공식 제도</div><div class="dm-sub-kpi-v num">' + matched.length + '건</div></div>' +
+          '<div><div class="dm-sub-kpi-k">채용 전 사전신청 필수</div><div class="dm-sub-kpi-v num" style="color:var(--warn)">' + preCount + '건 주의</div></div>' +
+          '<div><div class="dm-sub-kpi-k">최대 예상 지원금 (' + cnt + '명/연)</div><div class="dm-sub-kpi-v num">최대 ' + fmtWon(maxAnnual * cnt) + '</div></div>' +
+        '</div>';
+    }
+
     out.innerHTML = '<ul class="dm-list">' + matched.map(function (s, idx) {
       var url = s.official_url || s.url || 'https://www.work24.go.kr/';
+      var meta = getSubsidyMeta(s);
       return (
-        '<li class="dm-issue ok" style="animation-delay:' + Math.min(idx * 35, 280) + 'ms">' +
+        '<li class="dm-issue ' + (meta.pre ? 'warn' : 'ok') + '" style="animation-delay:' + Math.min(idx * 35, 280) + 'ms">' +
           '<div class="dm-issue-top">' +
-            '<span class="dm-issue-title">' + (s.name || s.title || s.id) + '</span>' +
-            '<span class="dm-badge ok">공식 제도</span>' +
+            '<span class="dm-issue-title">' + esc(s.name || s.title || s.id) + '</span>' +
+            '<span class="dm-badge ' + (meta.pre ? 'warn' : 'ok') + '">' + meta.timing + '</span>' +
           '</div>' +
-          '<p class="dm-issue-desc">' + (s.summary || s.oneLine || s.who || '고용24 공식 안내에서 최신 지원 요건을 확인하세요.') + '</p>' +
-          '<a class="dm-btn" href="' + url + '" target="_blank" rel="noopener noreferrer">고용24 공식 안내 →</a>' +
+          '<p class="dm-issue-desc">' + esc(s.summary || s.oneLine || s.who || '고용24 공식 안내에서 최신 지원 요건을 확인하세요.') + '</p>' +
+          '<p class="dm-issue-desc"><strong>예상 지원 규모(' + cnt + '명):</strong> 최대 <span class="num">' + fmtWon(meta.annualWon * cnt) + '</span> · ' + meta.note + '</p>' +
+          '<a class="dm-btn" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">고용24 공식 안내 →</a>' +
         '</li>'
       );
     }).join('') + '</ul>';
+  }
+
+  function askLaborSos(presetQuestion) {
+    var input = document.getElementById('dm-sos-input');
+    var btn = document.getElementById('dm-sos-ask');
+    var out = document.getElementById('dm-sos-out');
+    if (!input || !out) return;
+    if (presetQuestion) input.value = presetQuestion;
+    var q = (input.value || '').trim();
+    if (q.length < 3) { input.focus(); return; }
+
+    var sizeSel = document.getElementById('dm-size');
+    var sizeVal = sizeSel ? sizeSel.value : '5to9';
+    var sizeLabel = sizeVal === 'under5' ? '상시 5인 미만' : (sizeVal === '5to9' ? '상시 5~9인' : '상시 10인 이상');
+
+    if (btn) { btn.disabled = true; btn.textContent = '근거 확인 중…'; }
+    out.innerHTML = '<div class="dm-sos-card"><span class="dm-badge neutral">위트 법령 자료 검색 중…</span></div>';
+
+    ensureDmRag().then(function () {
+      var ev = findDmEvidence(q);
+      return fetch('/api/durumodu-sos', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ question: q, companySize: sizeLabel, evidence: ev })
+      }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (data) {
+        var ans = (data && data.ok && data.verdict) ? data : buildLocalSos(q, sizeLabel, ev);
+        var srcBadge = (data && data.ok) ? 'AI + 위트 법령 근거' : '위트 법령 + 내장 점검 엔진';
+        out.innerHTML =
+          '<div class="dm-sos-card">' +
+            '<div class="dm-issue-top">' +
+              '<span class="dm-badge ok">' + srcBadge + '</span>' +
+              '<span class="dm-badge neutral">' + esc(sizeLabel) + ' 기준</span>' +
+            '</div>' +
+            '<p class="dm-sos-verdict">' + esc(ans.verdict) + '</p>' +
+            '<p class="dm-issue-desc" style="margin:0;color:var(--ink)">' + esc(ans.summary) + '</p>' +
+            (ans.actions && ans.actions.length
+              ? '<ul class="dm-sos-actions">' + ans.actions.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>'
+              : '') +
+            '<div class="dm-sos-refs">' +
+              (ans.lawRefs || []).map(function (l) { return '<span class="dm-badge neutral">' + esc(l) + '</span>'; }).join('') +
+              ev.slice(0, 3).map(function (e) {
+                var href = e.url ? ('/' + e.url.replace(/^\.?\//, '')) : '/';
+                return '<a class="dm-mini-btn" style="text-decoration:none" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(e.title) + ' →</a>';
+              }).join('') +
+            '</div>' +
+          '</div>';
+        if (btn) { btn.disabled = false; btn.textContent = '노무 근거 확인 ⚡'; }
+      });
+    });
   }
 
   function renderOnboarding() {
@@ -409,15 +664,33 @@
     renderStrategy();
     renderOnboarding();
 
-    ['dm-role', 'dm-size', 'dm-hours', 'dm-budget'].forEach(function (id) {
+    ['dm-role', 'dm-size', 'dm-hours', 'dm-headcount', 'dm-industry', 'dm-budget'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) { el.addEventListener('input', renderStrategy); el.addEventListener('change', renderStrategy); }
+    });
+
+    document.querySelectorAll('#dm-wage-presets [data-wage]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var b = document.getElementById('dm-budget');
+        if (b) { b.value = btn.getAttribute('data-wage'); renderStrategy(); }
+      });
     });
 
     var draft = document.getElementById('dm-draft');
     if (draft) {
       draft.value = SAMPLE_DRAFT;
       draft.addEventListener('input', runComplianceCheck);
+    }
+    var fixAllBtn = document.getElementById('dm-fix-all');
+    if (fixAllBtn && draft) {
+      fixAllBtn.addEventListener('click', function () {
+        var next = draft.value || '';
+        Object.keys(SAFE_FIXES).forEach(function (k) {
+          next = next.replace(SAFE_FIXES[k].find, SAFE_FIXES[k].replace);
+        });
+        draft.value = next;
+        runComplianceCheck();
+      });
     }
     var sampleBtn = document.getElementById('dm-load-sample');
     if (sampleBtn && draft) sampleBtn.addEventListener('click', function () { draft.value = SAMPLE_DRAFT; runComplianceCheck(); });
@@ -429,6 +702,22 @@
         var cur = chip.getAttribute('aria-pressed') === 'true';
         chip.setAttribute('aria-pressed', cur ? 'false' : 'true');
         renderSubsidies();
+      });
+    });
+    var subCnt = document.getElementById('dm-sub-headcount');
+    if (subCnt) subCnt.addEventListener('change', renderSubsidies);
+
+    var sosBtn = document.getElementById('dm-sos-ask');
+    var sosInput = document.getElementById('dm-sos-input');
+    if (sosBtn) sosBtn.addEventListener('click', function () { askLaborSos(''); });
+    if (sosInput) {
+      sosInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); askLaborSos(''); }
+      });
+    }
+    document.querySelectorAll('#dm-sos-presets [data-sos]').forEach(function (pbtn) {
+      pbtn.addEventListener('click', function () {
+        askLaborSos(pbtn.getAttribute('data-sos') || '');
       });
     });
 

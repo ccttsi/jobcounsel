@@ -92,6 +92,9 @@
     <button type="button" class="dm-folder-tab" role="tab" aria-selected="false" data-tab="onboarding">
       <span class="dm-folder-num num">04</span><span>입사노무</span>
     </button>
+    <button type="button" class="dm-folder-tab" role="tab" aria-selected="false" data-tab="sos">
+      <span class="dm-folder-num num">05</span><span>노무 SOS</span>
+    </button>
   </nav>
 
   <div class="dm-folio">
@@ -101,6 +104,7 @@
           <div class="dm-sec-head">
             <h2 class="dm-sec-title">채용공고 · 근로조건 초안</h2>
             <div class="dm-row">
+              <button type="button" class="dm-btn primary" id="dm-fix-all">일괄 적법 교체</button>
               <button type="button" class="dm-btn brass" id="dm-load-sample">위험 예시</button>
               <button type="button" class="dm-btn" id="dm-clear-draft">비우기</button>
             </div>
@@ -108,6 +112,10 @@
           <div class="dm-field">
             <label class="dm-label" for="dm-draft">게시 전 공고문 또는 계약 조건을 붙여 넣으세요</label>
             <textarea class="dm-textarea" id="dm-draft" placeholder="예: 급여 최저임금 협의, 수습 6개월 80%, 주휴수당 없음..."></textarea>
+          </div>
+          <div class="dm-field">
+            <div class="dm-label">위반 의심 문구 실시간 하이라이트</div>
+            <div class="dm-hl-box" id="dm-highlight-preview"></div>
           </div>
           <p class="dm-issue-desc">개인 식별 정보(이름·연락처·주민번호)는 받지 않으며 모든 검수는 이 브라우저 안에서만 처리됩니다.</p>
         </div>
@@ -141,17 +149,38 @@
           <div class="dm-field">
             <label class="dm-label" for="dm-size">사업장 상시 근로자 규모</label>
             <select class="dm-select" id="dm-size">
-              <option value="under10">상시 10인 미만</option>
-              <option value="over10">상시 10인 이상</option>
+              <option value="under5">상시 5인 미만 (연차·가산수당 일부 제외)</option>
+              <option value="5to9" selected>상시 5~9인 (연차·가산수당 적용)</option>
+              <option value="over10">상시 10인 이상 (취업규칙 신고 의무)</option>
+            </select>
+          </div>
+          <div class="dm-grid-2">
+            <div class="dm-field">
+              <label class="dm-label" for="dm-hours">주당 근로시간</label>
+              <input class="dm-input num" id="dm-hours" type="number" min="1" max="40" value="40">
+            </div>
+            <div class="dm-field">
+              <label class="dm-label" for="dm-headcount">채용 인원 (명)</label>
+              <input class="dm-input num" id="dm-headcount" type="number" min="1" max="20" value="1">
+            </div>
+          </div>
+          <div class="dm-field">
+            <label class="dm-label" for="dm-industry">산재보험 업종 추정 요율</label>
+            <select class="dm-select" id="dm-industry">
+              <option value="0.007" selected>사무·IT·전문서비스 (약 0.7%)</option>
+              <option value="0.010">도소매·음식·일반서비스 (약 1.0%)</option>
+              <option value="0.015">제조·물류·현장 운영 (약 1.5%)</option>
             </select>
           </div>
           <div class="dm-field">
-            <label class="dm-label" for="dm-hours">주당 소정근로시간 (시간)</label>
-            <input class="dm-input num" id="dm-hours" type="number" min="15" max="40" value="40">
-          </div>
-          <div class="dm-field">
             <label class="dm-label" for="dm-budget">예정 월 급여 (만 원, 세전)</label>
-            <input class="dm-input num" id="dm-budget" type="number" min="100" max="2000" step="10" value="300">
+            <input class="dm-input num" id="dm-budget" type="number" min="50" max="2000" step="5" value="300">
+            <div class="dm-row" style="margin-top:0.45rem" id="dm-wage-presets">
+              <button type="button" class="dm-mini-btn" data-wage="216">최저 216만</button>
+              <button type="button" class="dm-mini-btn" data-wage="250">연 3,000만</button>
+              <button type="button" class="dm-mini-btn" data-wage="300">연 3,600만</button>
+              <button type="button" class="dm-mini-btn" data-wage="400">연 4,800만</button>
+            </div>
           </div>
         </div>
 
@@ -167,17 +196,27 @@
 
     <section class="dm-panel" id="panel-subsidy" role="tabpanel">
       <div class="dm-sec-head">
-        <h2 class="dm-sec-title">채용 조건별 공식 고용지원 제도</h2>
+        <h2 class="dm-sec-title">채용 조건별 공식 고용지원 제도 &amp; 신청 기한</h2>
         <span class="dm-badge neutral" id="kpi-sub">확인 중</span>
       </div>
-      <div class="dm-field">
+      <div class="dm-field dm-sub-ctrl">
         <div class="dm-row" id="dm-sub-chips">
           <button type="button" class="dm-chip" aria-pressed="false" data-tag="youth">청년 채용·일경험</button>
           <button type="button" class="dm-chip" aria-pressed="false" data-tag="mid">중장년 채용</button>
           <button type="button" class="dm-chip" aria-pressed="false" data-tag="woman">경력단절 여성 인턴</button>
           <button type="button" class="dm-chip" aria-pressed="false" data-tag="train">직무훈련·배움카드</button>
         </div>
+        <label class="dm-sub-cnt">
+          <span>채용 예정</span>
+          <select class="dm-select" id="dm-sub-headcount" style="width:auto;min-height:40px;padding:0.25rem 0.65rem">
+            <option value="1" selected>1명</option>
+            <option value="2">2명</option>
+            <option value="3">3명</option>
+            <option value="5">5명</option>
+          </select>
+        </label>
       </div>
+      <div id="dm-sub-summary" style="margin-bottom:0.9rem"></div>
       <div id="dm-subsidy-out"></div>
     </section>
 
@@ -189,12 +228,32 @@
       <div id="dm-onboarding-out"></div>
     </section>
 
+    <section class="dm-panel" id="panel-sos" role="tabpanel">
+      <div class="dm-sec-head">
+        <h2 class="dm-sec-title">노무 리스크 SOS 브리핑 Q&amp;A</h2>
+        <span class="dm-badge neutral">위트 법령 근거 연동 · 저장 없음</span>
+      </div>
+      <p class="dm-issue-desc" style="margin-top:0">채용·수습·주휴수당·연차·퇴직금 등 실무 질문을 넣으면 현재 선택한 사업장 규모와 위트(WITW) 법령 자료를 결합해 사전 점검 기준을 정리합니다.</p>
+      <div class="dm-row" style="margin-bottom:0.75rem" id="dm-sos-presets">
+        <button type="button" class="dm-mini-btn" data-sos="수습 2개월 차 직원을 본채용 거절할 때 해고예고수당을 줘야 하나요?">수습 2개월 해고예고수당</button>
+        <button type="button" class="dm-mini-btn" data-sos="주 14시간 단시간 근로자에게도 주휴수당과 퇴직금을 줘야 하나요?">주 14시간 주휴·퇴직금</button>
+        <button type="button" class="dm-mini-btn" data-sos="상시 5인 미만 사업장도 연차유급휴가와 연장근로 가산수당이 의무인가요?">5인 미만 연차·가산수당</button>
+        <button type="button" class="dm-mini-btn" data-sos="퇴사자 퇴직금과 마지막 급여는 퇴사일로부터 며칠 안에 지급해야 하나요?">퇴직금 14일 지급 기한</button>
+      </div>
+      <div class="dm-sos-form">
+        <input type="text" class="dm-input" id="dm-sos-input" placeholder="예: 수습 기간 급여 90% 감액은 어떤 조건에서 가능한가요? (개인정보 제외)">
+        <button type="button" class="dm-btn primary" id="dm-sos-ask">노무 근거 확인 ⚡</button>
+      </div>
+      <div id="dm-sos-out" style="margin-top:0.9rem"></div>
+    </section>
+
     <footer class="dm-foot">
       모든 법정 수치는 위트(WITW) 공용 법정 수치 원천(2026년 고용노동부 고시·4대사회보험 정보연계센터)을 그대로 불러옵니다. 최종 행정 판단은 관할 고용센터·공인노무사 및 <a href="https://www.work24.go.kr/" target="_blank" rel="noopener noreferrer">고용24</a> 공식 안내를 확인하세요.
     </footer>
   </div>
 </main>
 
+<script>window.JCA_BASE = '/';</script>
 <script src="/assets/legal-constants.js"></script>
 <script src="/assets/pii-mask.js"></script>
 <script src="/durumodu/app.js"></script>

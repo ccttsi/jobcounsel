@@ -607,6 +607,129 @@ html[data-jc-tone="sepia"] .lf-brand{
   .lf-guide-steps{ grid-template-columns: 1fr; }
 }
 
+/* Skill Gap, Self-Diagnostic, Portfolio Builder, Interview Timer */
+.lf-skill-chip{
+  min-height: 32px;
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.lf-skill-chip[aria-pressed="true"]{
+  background: var(--lime);
+  color: var(--lime-ink);
+  border-color: var(--lime);
+}
+.lf-chip.warn{ background: var(--warn-bg); color: var(--warn); border-color: var(--warn); }
+.lf-gap-grid{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.65rem; }
+.lf-gap-col{ padding: 0.75rem 0.85rem; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
+.lf-draft-lim{ display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; font-weight: 800; }
+.lf-stat-grid{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.55rem; margin-bottom: 0.65rem; }
+.lf-stat-box{ padding: 0.65rem 0.75rem; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--border); }
+.lf-stat-k{ font-size: 0.72rem; color: var(--muted); font-weight: 800; }
+.lf-stat-v{ font-size: 1rem; font-weight: 900; margin-top: 0.15rem; color: var(--ink); }
+.lf-stat-v.ok{ color: var(--lime); }
+.lf-stat-v.warn{ color: var(--warn); }
+.lf-pf-card{
+  border-radius: 13px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  padding: 0.8rem 0.95rem;
+}
+.lf-pf-card summary{
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-weight: 900;
+  font-size: 0.92rem;
+}
+.lf-pf-card summary::-webkit-details-marker{ display: none; }
+.lf-pf-body{ margin-top: 0.7rem; padding-top: 0.65rem; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.55rem; }
+.lf-pf-check{ display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.84rem; color: var(--ink); cursor: pointer; }
+.lf-pf-check input{ margin-top: 0.22rem; accent-color: var(--lime); }
+.lf-pf-tackle{ padding: 0.55rem 0.7rem; border-radius: 9px; background: var(--warn-bg); color: var(--warn); font-size: 0.8rem; font-weight: 800; }
+.lf-timer-box{
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.lf-timer-top{ display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; }
+.lf-timer-clock{ font-size: 1.15rem; font-weight: 900; color: var(--lime); min-width: 3.8rem; text-align: right; }
+.lf-preset-btn.active{ background: var(--lime); color: var(--lime-ink); border-style: solid; border-color: var(--lime); }
+
+/* AI Washer Highlight & Human Alternatives */
+.lf-ai-hl{
+  padding: 0.85rem 0.95rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  font-size: 0.88rem;
+  line-height: 1.78;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-bottom: 0.75rem;
+}
+.lf-ai-mark{
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-weight: 800;
+  padding: 0.04rem 0.24rem;
+  border-radius: 4px;
+  border-bottom: 2px solid var(--warn);
+}
+.lf-ai-cards{ display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.65rem; }
+.lf-ai-card{
+  padding: 0.8rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.lf-ai-card-top{ display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+.lf-ai-phrase{ font-size: 0.88rem; font-weight: 900; color: var(--warn); }
+.lf-alt-row{ display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.lf-alt-btn{
+  min-height: 30px;
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--lime);
+  background: var(--lime-soft);
+  color: var(--lime);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.12s ease;
+}
+.lf-alt-btn:active{ transform: scale(0.96); }
+.lf-rhythm-list{ display: flex; flex-direction: column; gap: 0.4rem; margin: 0.65rem 0; }
+.lf-rhythm-item{
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+@media (max-width: 720px){
+  .lf-gap-grid{ grid-template-columns: 1fr; }
+  .lf-stat-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* Floating Bottom Player Dock */
 .lf-dock{
   position: fixed;

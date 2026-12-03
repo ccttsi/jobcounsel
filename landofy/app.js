@@ -4,8 +4,15 @@
 
   var TOOLS = Array.isArray(window.JC_TOOLS) ? window.JC_TOOLS : [];
   var INTERVIEW_DECK = [];
+  var INTERVIEW_PACE = { '30': { intro: 5, case: 15, link: 10 }, '60': { intro: 10, case: 35, link: 15 }, '90': { intro: 15, case: 50, link: 25 } };
   var TRAIT_PAIRS = [];
   var TRAIT_NODES = [];
+  var AI_PATTERNS = [];
+  var AI_SAMPLE_DRAFT = [
+    '저는 다양한 팀 프로젝트를 통해 소통의 중요성을 깨달았습니다. 처음에는 일정 조율에 어려움을 겪었습니다. 하지만 이 과정에서 팀원들과 원활한 소통을 기반으로 문제를 다각도로 분석할 수 있었습니다.',
+    '또한 단순히 기능을 구현하는 것을 넘어, 효율성, 안정성, 그리고 확장성을 함께 고민했습니다 — 즉, 사용자 중심의 최적의 솔루션을 지향했습니다. 이를 바탕으로 결과적으로 시너지를 창출할 수 있었습니다.',
+    '결론적으로, 이러한 경험은 저에게 큰 자산이 되었습니다. 따라서 앞으로도 도전을 멈추지 않는 인재로서 귀사의 발전에 기여하겠습니다.'
+  ].join('\n');
   var currentStep = 1;
   var spinDeg = 0;
   var doneSteps = {};
@@ -15,6 +22,45 @@
   var interviewSeed = 0;
   var interviewDrawn = false;
   var ragPromise = null;
+  var selectedSkills = {};
+  var pfChecks = {};
+  var timerSec = 30;
+  var timerLeft = 30;
+  var timerId = 0;
+
+  var ROLE_SKILLS = {
+    dev: ['HTML', 'CSS', 'JavaScript', 'React', 'TypeScript', 'Git', 'API', '접근성', '데이터'],
+    pm: ['리서치', '지표', '전환율', 'SQL', 'Figma', '협업', '데이터', '프로토타이핑'],
+    design: ['UI/UX', 'Figma', '프로토타이핑', '접근성', 'HTML', 'CSS', '리서치', '협업'],
+    counsel: ['직업상담사', '고용24', '국민취업지원제도', '노동법', '고용보험', '면접', '협업']
+  };
+
+  var PF_BLUEPRINTS = {
+    dev: [
+      { checks: ['해결하려던 사용자 문제 1문장 정의', '본인이 직접 구현한 영역·기여도(%) 분리', '배포 링크·실행 화면 스크린샷 포함'], tackle: '팀 프로젝트라면 본인 코드와 팀원 코드의 경계가 어디였나요?' },
+      { checks: ['초기 병목(로딩·렌더링·API) 수치 기록', '고려한 대안 2개 이상 비교표 제시', '최종 기술 선택의 트레이드오프 명시'], tackle: '왜 그 라이브러리/방식을 골랐고, 다른 대안은 왜 버렸나요?' },
+      { checks: ['개선 전/후 정량 지표(ms·점수·오류율) 비교', '측정에 사용한 도구·조건 명시', '사용자 체감 변화 1줄 요약'], tackle: '그 수치 개선이 실제 사용자 지표나 비즈니스에 어떤 영향을 줬나요?' },
+      { checks: ['배포 후 발생한 장애·버그와 해결 과정', '다시 만든다면 바꿀 구조 1가지', '코드 리뷰·리팩토링 전후 변화'], tackle: '지금 다시 처음부터 설계한다면 무엇을 가장 먼저 고치겠나요?' }
+    ],
+    pm: [
+      { checks: ['데이터·VOC로 확인한 핵심 이탈 구간', '타깃 사용자 페르소나 및 맥락 요약', '기존 화면·프로세스의 구체적 병목'], tackle: '그 문제가 정말 가장 시급한 문제라고 판단한 근거는 무엇인가요?' },
+      { checks: ['핵심 가설 1줄 + 성공 측정 지표 정의', '기능 우선순위(임팩트 vs 공수) 기준표', '이번 범위에서 과감히 뺀 기능 명시'], tackle: '일정이 절반으로 줄었다면 어떤 기능을 가장 먼저 뺐을까요?' },
+      { checks: ['개발·디자인 제약과 조율한 타협 기준', '와이어프레임·정책 예외 케이스 정리', '일정 리스크 대응 및 커뮤니케이션 기록'], tackle: '개발팀이나 디자인팀이 반대했을 때 어떻게 설득하거나 조율했나요?' },
+      { checks: ['출시 후 핵심 지표(전환율·리텐션) 변화', '예상과 달랐던 실패·한계 요인 분석', '다음 이터레이션 액션 아이템 제시'], tackle: '지표가 기대만큼 오르지 않았던 지점은 왜 그랬다고 보시나요?' }
+    ],
+    design: [
+      { checks: ['사용자 여정상 이탈·혼란 지점 캡처', '정성 인터뷰·UT에서 나온 핵심 인사이트', '디자인으로 풀어야 할 문제 1줄 정의'], tackle: '심미적 이유 외에 사용자 행동 데이터로 뒷받침된 근거가 있나요?' },
+      { checks: ['버린 시안 1~2개와 최종안 나란히 비교', '최종 시안을 택한 사용성·가독성 기준', '정보구조(IA) 및 플로우 개선 전후'], tackle: '버린 시안이 가진 장점도 있었을 텐데 왜 최종안을 선택했나요?' },
+      { checks: ['컬러 대비·타이포·간격 토큰 체계 정리', '기본/호버/오류/빈 화면 상태 정의', '개발 핸드오프용 스펙·반응형 규칙'], tackle: '개발 구현 과정에서 디자인이 다르게 나왔을 때 어떻게 협업했나요?' },
+      { checks: ['UT 참여자 과업 성공률·소요시간 변화', '피드백 반영 전후 화면 비교', '운영 중 발견한 접근성·엣지케이스 개선'], tackle: '사용성 테스트에서 예상과 다르게 반응한 지점은 어떻게 수정했나요?' }
+    ],
+    counsel: [
+      { checks: ['개인정보 완전 비식별화 확인(실명·연락처 0)', '내담자 유형별 초기상담(인테이크) 흐름도', '구직 장벽·강점 진단 기준표'], tackle: '초기상담에서 내담자의 진짜 구직 장벽을 어떻게 파악했나요?' },
+      { checks: ['국민취업지원제도·내일배움카드 등 연계 기준', '훈련·지원제도 매칭 근거와 사후관리 주기', '고용24 등 행정 전산 활용 프로세스'], tackle: '제도 요건이 맞지 않는 내담자에게는 어떤 대안을 안내했나요?' },
+      { checks: ['이력서·자소서·면접 클리닉 전후 개선 사례', '비식별 지표(서류 통과·취업 연계율 등)', '구직 의욕 저하 시 동기부여 개입 방법'], tackle: '상담을 중도 포기하려는 내담자를 어떻게 다시 이끌었나요?' },
+      { checks: ['최신 노동법·고용정책 변화 정리 체계', '현장 상담 도구·체크리스트 활용 사례', '유관 기관(고용센터·새일센터 등) 협업 기록'], tackle: '정책이나 법령이 바뀔 때 현장에 어떻게 빠르게 반영하나요?' }
+    ]
+  };
 
   var ROLE_LABELS = {
     dev: '프론트엔드·웹 개발자',
@@ -862,6 +908,300 @@
     return picked.slice(0, 6);
   }
 
+  function renderSkillChips(roleKey) {
+    var box = document.getElementById('lf-skill-chips');
+    if (!box) return;
+    var list = ROLE_SKILLS[roleKey] || ROLE_SKILLS.dev;
+    box.innerHTML = list.map(function (sk) {
+      var on = !!selectedSkills[sk];
+      return '<button type="button" class="lf-skill-chip" data-skill="' + esc(sk) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(sk) + '</button>';
+    }).join('');
+  }
+
+  function getUserSkills() {
+    var out = Object.keys(selectedSkills).filter(function (k) { return selectedSkills[k]; });
+    var raw = ((document.getElementById('lf-my-skills') || {}).value || '').trim();
+    if (raw) {
+      raw.split(/[,/\n]+/).forEach(function (s) {
+        var t = s.trim();
+        if (t && out.indexOf(t) < 0) out.push(t);
+      });
+    }
+    return out;
+  }
+
+  function renderSkillGap(parsed) {
+    var out = document.getElementById('lf-gap-out');
+    var badge = document.getElementById('lf-gap-badge');
+    if (!out) return;
+    var reqKws = parsed.keywords || [];
+    var mySkills = getUserSkills();
+    var myLow = mySkills.map(function (s) { return s.toLowerCase(); });
+
+    var matched = [];
+    var missing = [];
+    reqKws.forEach(function (kw) {
+      var hit = myLow.some(function (ms) {
+        return ms === kw.toLowerCase() || ms.indexOf(kw.toLowerCase()) >= 0 || kw.toLowerCase().indexOf(ms) >= 0;
+      });
+      if (hit) matched.push(kw);
+      else missing.push(kw);
+    });
+
+    var pct = reqKws.length ? Math.round((matched.length / reqKws.length) * 100) : 0;
+    if (badge) badge.textContent = '공고 매칭률 ' + pct + '% (' + matched.length + '/' + reqKws.length + ')';
+
+    var defenseTip = missing.length
+      ? ('부족 역량(' + missing.slice(0, 3).join(' · ') + ')은 Track 03 자소서에서 유사 경험·학습 산출물로 방어하고, Track 04 포폴에 학습 검증 1장을 추가하세요.')
+      : (reqKws.length ? '공고 핵심 키워드를 모두 보유했습니다! Track 03·04에서 정량 수치와 의사결정 근거로 차별화하세요.' : 'Track 01에서 공고와 내 보유 스킬을 선택하면 매칭률이 자동 계산됩니다.');
+
+    out.innerHTML =
+      '<div class="lf-bar-row" style="margin-bottom:0.4rem"><span>스킬 매칭</span><div class="lf-bar-track"><div class="lf-bar-fill" style="transform:scaleX(' + (pct / 100).toFixed(2) + ')"></div></div><span class="num">' + pct + '%</span></div>' +
+      '<div class="lf-gap-grid">' +
+        '<div class="lf-gap-col">' +
+          '<div class="lf-label">충족한 공고 역량 (' + matched.length + ')</div>' +
+          '<div class="lf-chip-row">' +
+            (matched.length ? matched.map(function (k) { return '<span class="lf-chip accent">' + esc(k) + ' ✓</span>'; }).join('') : '<span class="lf-chip">Track 01에서 내 스킬을 눌러 선택해 보세요</span>') +
+          '</div>' +
+        '</div>' +
+        '<div class="lf-gap-col">' +
+          '<div class="lf-label">보완·방어 필요 역량 (' + missing.length + ')</div>' +
+          '<div class="lf-chip-row">' +
+            (missing.length ? missing.map(function (k) { return '<span class="lf-chip warn">' + esc(k) + '</span>'; }).join('') : '<span class="lf-chip accent">누락 키워드 없음</span>') +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<p class="lf-item-desc" style="margin-top:0.65rem;color:var(--ink)"><strong>보완 전략:</strong> ' + esc(defenseTip) + '</p>';
+  }
+
+  function analyzeAiWash(raw) {
+    var text = String(raw || '');
+    var hits = [];
+    var catCounts = { translation: 0, connector: 0, cliche: 0, structure: 0 };
+    var modelScores = { GPT: 0, Claude: 0, Gemini: 0 };
+    var totalWeight = 0;
+
+    AI_PATTERNS.forEach(function (p) {
+      try {
+        var re = new RegExp(p.regex, 'g');
+        var m;
+        var matchedSamples = [];
+        while ((m = re.exec(text)) !== null) {
+          var frag = m[0].replace(/^[.?!\n\s]+/, '').trim();
+          if (frag && matchedSamples.indexOf(frag) < 0) matchedSamples.push(frag);
+          if (matchedSamples.length >= 3) break;
+        }
+        if (matchedSamples.length) {
+          hits.push({ p: p, matches: matchedSamples });
+          catCounts[p.cat] = (catCounts[p.cat] || 0) + matchedSamples.length;
+          totalWeight += (p.weight || 5) * matchedSamples.length;
+          (p.models || []).forEach(function (md) {
+            if (md in modelScores) modelScores[md] += (p.weight || 5) * matchedSamples.length;
+          });
+        }
+      } catch (e) {}
+    });
+
+    // 문체론(Stylometry) · 구조/리듬 진단 (KatFishNet ACL + 버스티니스)
+    var sentences = text.split(/[.?!\n]+/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length >= 6; });
+    var rhythmFlags = [];
+    var rhythmWeight = 0;
+
+    if (sentences.length >= 4) {
+      var lens = sentences.map(function (s) { return s.length; });
+      var mean = lens.reduce(function (a, b) { return a + b; }, 0) / lens.length;
+      var variance = lens.reduce(function (a, b) { return a + Math.pow(b - mean, 2); }, 0) / lens.length;
+      var cv = mean > 0 ? Math.sqrt(variance) / mean : 1;
+      if (cv < 0.24) {
+        rhythmFlags.push('문장 길이 균일도 경고 (버스티니스 낮음 · 편차 ' + Math.round(cv * 100) + '%): AI처럼 문장 길이가 비슷하게 정렬돼 있습니다. 15~20자 짧은 단문과 긴 문장을 섞어 호흡을 깨세요.');
+        rhythmWeight += 14;
+      }
+      var commas = (text.match(/,/g) || []).length;
+      var commaPerSent = commas / sentences.length;
+      if (commaPerSent >= 1.5) {
+        rhythmFlags.push('쉼표 밀도 과다 (문장당 ' + commaPerSent.toFixed(1) + '개 · KatFishNet 핵심 지표): 한국어 자연문 대비 쉼표가 많습니다. 쉼표로 잇지 말고 문장을 두 개로 끊어 보세요.');
+        rhythmWeight += 12;
+      }
+    }
+
+    var endingRun = 0;
+    var maxEndingRun = 0;
+    sentences.forEach(function (s) {
+      if (/(?:습니다|였습니다|했습니다|됩니다)$/.test(s)) {
+        endingRun += 1;
+        if (endingRun > maxEndingRun) maxEndingRun = endingRun;
+      } else {
+        endingRun = 0;
+      }
+    });
+    if (maxEndingRun >= 4) {
+      rhythmFlags.push('동일 종결어미 연속 반복 (' + maxEndingRun + '문장 연속 ~습니다): 단조로운 기계 리듬이 생깁니다. 중간에 명사형 요약이나 다른 서술어미로 리듬을 바꾸세요.');
+      rhythmWeight += 10;
+    }
+
+    var selfSubj = (text.match(/(?:^|[.?!\n]\s*)(?:저는|제가)/g) || []).length;
+    if (selfSubj >= 3) {
+      rhythmFlags.push('「저는 / 제가」 주어 반복 (' + selfSubj + '회): AI 초안의 대표 습관입니다. 주어를 «당시 프로젝트에서», «그 문제를 풀기 위해»처럼 행동·사건 중심으로 바꾸세요.');
+      rhythmWeight += 8;
+    }
+
+    var aiScore = Math.min(100, Math.round(totalWeight * 1.45 + rhythmWeight));
+    var topModel = '균형(자연스러움)';
+    if (aiScore >= 25) {
+      var best = Object.keys(modelScores).sort(function (a, b) { return modelScores[b] - modelScores[a]; })[0];
+      topModel = modelScores[best] > 0 ? (best + ' 패턴 우세') : '3사 공통 AI 패턴';
+    }
+
+    return {
+      hits: hits,
+      catCounts: catCounts,
+      rhythmFlags: rhythmFlags,
+      aiScore: aiScore,
+      topModel: topModel
+    };
+  }
+
+  function renderDraftDiagnosis() {
+    var ta = document.getElementById('lf-draft-text');
+    var limEl = document.getElementById('lf-draft-limit');
+    var out = document.getElementById('lf-draft-stats');
+    if (!ta || !out) return;
+    var raw = ta.value || '';
+    var withSpace = raw.length;
+    var noSpace = raw.replace(/\s+/g, '').length;
+    var limit = Math.max(50, Number((limEl && limEl.value) || 700));
+    var ratio = Math.round((withSpace / limit) * 100);
+
+    var ctx = getUserContext();
+    var reqKws = ctx.keywords || [];
+    var hitKws = reqKws.filter(function (k) { return raw.toLowerCase().indexOf(k.toLowerCase()) >= 0; });
+    var kwRate = reqKws.length ? Math.round((hitKws.length / reqKws.length) * 100) : 0;
+    var numHits = (raw.match(/\d+(?:\.\d+)?\s*(?:%|명|건|회|배|개월|주|일|시간|초|만|원|px|ms)/g) || []);
+
+    if (!withSpace) {
+      out.innerHTML = '<div class="lf-q-empty">초안을 입력하거나 위의 <strong>AI 초안 예시</strong>를 눌러 보세요. 3사(GPT·Claude·Gemini) 말투 패턴과 문장 리듬을 진단해 사람 말투 대안을 제시합니다.</div>';
+      return;
+    }
+
+    var wash = analyzeAiWash(raw);
+    var lenClass = withSpace > limit ? 'warn' : (ratio >= 80 ? 'ok' : '');
+    var aiClass = wash.aiScore >= 55 ? 'warn' : (wash.aiScore <= 20 ? 'ok' : '');
+
+    // 원문 마킹 하이라이트 생성
+    var hlHtml = esc(raw);
+    var markedTokens = [];
+    wash.hits.forEach(function (h) {
+      h.matches.forEach(function (m) {
+        if (m && markedTokens.indexOf(m) < 0) markedTokens.push(m);
+      });
+    });
+    markedTokens.sort(function (a, b) { return b.length - a.length; });
+    markedTokens.forEach(function (tok) {
+      var safeTok = esc(tok);
+      hlHtml = hlHtml.split(safeTok).join('<mark class="lf-ai-mark">' + safeTok + '</mark>');
+    });
+
+    var bars = [
+      { k: '번역투·어휘', v: Math.min(100, wash.catCounts.translation * 22) },
+      { k: '기계 접속사', v: Math.min(100, wash.catCounts.connector * 28) },
+      { k: '판박이 클리셰', v: Math.min(100, wash.catCounts.cliche * 28) },
+      { k: '구조·리듬', v: Math.min(100, (wash.catCounts.structure + wash.rhythmFlags.length) * 28) }
+    ];
+
+    out.innerHTML =
+      '<div class="lf-stat-grid">' +
+        '<div class="lf-stat-box"><div class="lf-stat-k">글자수 (공백 포함/제외)</div><div class="lf-stat-v num ' + lenClass + '">' + withSpace + ' / ' + noSpace + '자</div></div>' +
+        '<div class="lf-stat-box"><div class="lf-stat-k">공고 키워드 반영률</div><div class="lf-stat-v num ' + (kwRate >= 40 ? 'ok' : 'warn') + '">' + kwRate + '% (' + hitKws.length + '/' + reqKws.length + ')</div></div>' +
+        '<div class="lf-stat-box"><div class="lf-stat-k">AI 말투 의심 지수</div><div class="lf-stat-v num ' + aiClass + '">' + wash.aiScore + '% · ' + esc(wash.topModel) + '</div></div>' +
+        '<div class="lf-stat-box"><div class="lf-stat-k">정량 수치 / 탐지 패턴</div><div class="lf-stat-v num">' + numHits.length + '건 / ' + wash.hits.length + '종</div></div>' +
+      '</div>' +
+      '<div class="lf-bars">' +
+        bars.map(function (b) {
+          return '<div class="lf-bar-row"><span>' + b.k + '</span><div class="lf-bar-track"><div class="lf-bar-fill" style="transform:scaleX(' + (b.v / 100).toFixed(2) + ')"></div></div><span class="num">' + b.v + '%</span></div>';
+        }).join('') +
+      '</div>' +
+      '<div class="lf-label">원문 AI 패턴 마킹 (주황 밑줄 부분을 아래 대안으로 직접 다듬어 보세요)</div>' +
+      '<div class="lf-ai-hl">' + hlHtml + '</div>' +
+      (wash.rhythmFlags.length
+        ? '<div class="lf-rhythm-list">' + wash.rhythmFlags.map(function (rf) { return '<div class="lf-rhythm-item">⚡ ' + esc(rf) + '</div>'; }).join('') + '</div>'
+        : '') +
+      (wash.hits.length
+        ? '<div class="lf-ai-cards">' + wash.hits.map(function (h) {
+            var sampleMatch = h.matches[0] || '';
+            return (
+              '<div class="lf-ai-card">' +
+                '<div class="lf-ai-card-top">' +
+                  '<span class="lf-ai-phrase">「' + esc(sampleMatch) + '」</span>' +
+                  '<div class="lf-iv-bar">' +
+                    (h.p.models || []).map(function (md) { return '<span class="lf-pill">' + esc(md) + ' 빈출</span>'; }).join('') +
+                  '</div>' +
+                '</div>' +
+                '<p class="lf-item-desc">' + esc(h.p.why) + '</p>' +
+                '<div class="lf-alt-row"><span class="lf-label" style="margin:0;font-size:0.74rem">사람 말투 대안:</span>' +
+                  (h.p.alts || []).map(function (alt) {
+                    var canSwap = !/^\(|두 문장|삭제|교체|풀기|압축|남기기/.test(alt);
+                    return canSwap
+                      ? '<button type="button" class="lf-alt-btn" data-swap-from="' + esc(sampleMatch) + '" data-swap-to="' + esc(alt) + '" title="클릭하면 이 표현만 대안으로 교체합니다">' + esc(alt) + ' ⇄</button>'
+                      : '<span class="lf-chip">' + esc(alt) + '</span>';
+                  }).join('') +
+                '</div>' +
+              '</div>'
+            );
+          }).join('') + '</div>'
+        : '<div class="lf-q-empty" style="color:var(--lime)">탐지된 기계적 AI 표현이 없습니다! 사람 특유의 담백한 호흡이 잘 살아 있습니다.</div>');
+
+    out.querySelectorAll('[data-swap-from]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var from = btn.getAttribute('data-swap-from') || '';
+        var to = btn.getAttribute('data-swap-to') || '';
+        if (!from || !to) return;
+        ta.value = ta.value.replace(from, to);
+        renderDraftDiagnosis();
+      });
+    });
+  }
+
+  function updateTimerUI() {
+    var clock = document.getElementById('lf-timer-clock');
+    var phaseEl = document.getElementById('lf-timer-phase');
+    var bar = document.getElementById('lf-timer-bar');
+    var pace = INTERVIEW_PACE[String(timerSec)] || { intro: 10, case: 35, link: 15 };
+    var elapsed = Math.max(0, timerSec - timerLeft);
+
+    if (clock) clock.textContent = Math.max(0, timerLeft).toFixed(1) + 's';
+    if (bar) bar.style.transform = 'scaleX(' + Math.max(0, timerLeft / timerSec).toFixed(3) + ')';
+    if (phaseEl) {
+      if (timerLeft <= 0) phaseEl.textContent = '종료 · 핵심 한 문장으로 마무리!';
+      else if (!timerId && elapsed === 0) phaseEl.textContent = '대기 · 도입 ' + pace.intro + '초 → 사례 ' + pace.case + '초 → 연결 ' + pace.link + '초';
+      else if (elapsed < pace.intro) phaseEl.textContent = '① 도입 구간 (결론 선제시 · ' + pace.intro + '초)';
+      else if (elapsed < pace.intro + pace.case) phaseEl.textContent = '② 사례 구간 (행동·기준·수치 · ' + pace.case + '초)';
+      else phaseEl.textContent = '③ 직무 연결 구간 (입사 후 기여 · ' + pace.link + '초)';
+    }
+  }
+
+  function stopInterviewTimer() {
+    if (timerId) { clearInterval(timerId); timerId = 0; }
+    var startBtn = document.getElementById('lf-timer-start');
+    if (startBtn) startBtn.textContent = '시작 ▶';
+  }
+
+  function toggleInterviewTimer() {
+    var startBtn = document.getElementById('lf-timer-start');
+    if (timerId) {
+      stopInterviewTimer();
+      updateTimerUI();
+      return;
+    }
+    if (timerLeft <= 0) timerLeft = timerSec;
+    if (startBtn) startBtn.textContent = '일시정지 ■';
+    timerId = setInterval(function () {
+      timerLeft = Math.max(0, timerLeft - 0.1);
+      updateTimerUI();
+      if (timerLeft <= 0) stopInterviewTimer();
+    }, 100);
+    updateTimerUI();
+  }
+
   function renderAllTracks() {
     var roleKey = (document.getElementById('lf-role') || {}).value || 'dev';
     var rawText = (document.getElementById('lf-posting-text') || {}).value || '';
@@ -916,6 +1256,9 @@
       }).join('') + '</div>';
     }
 
+    renderSkillGap(parsed);
+    renderDraftDiagnosis();
+
     // Track 3: 자소서 전략
     var essayEl = document.getElementById('lf-essay-out');
     if (essayEl) {
@@ -928,15 +1271,46 @@
         '</ul>';
     }
 
-    // Track 4: 포트폴리오 설계
+    // Track 4: 포트폴리오 인터랙티브 카드 빌더
     var pfEl = document.getElementById('lf-portfolio-out');
     if (pfEl) {
+      var bps = PF_BLUEPRINTS[roleKey] || PF_BLUEPRINTS.dev;
       pfEl.innerHTML =
-        '<ul class="lf-list">' +
-          sample.portfolio.map(function (line) {
-            return '<li class="lf-item"><div class="lf-item-title">' + line.split('—')[0].trim() + '</div><p class="lf-item-desc">' + (line.split('—')[1] || '').trim() + '</p></li>';
+        '<div class="lf-list">' +
+          sample.portfolio.map(function (line, idx) {
+            var parts = line.split('—');
+            var title = (parts[0] || '').trim();
+            var sub = (parts[1] || '').trim();
+            var bp = bps[idx] || { checks: ['핵심 문제 정의', '본인 기여도 분리', '결과 수치 명시'], tackle: '이 과정에서 가장 어려웠던 판단 기준은 무엇이었나요?' };
+            var doneCnt = bp.checks.filter(function (_c, ci) { return !!pfChecks[roleKey + '_' + idx + '_' + ci]; }).length;
+            return (
+              '<details class="lf-pf-card"' + (idx === 0 ? ' open' : '') + '>' +
+                '<summary><span>' + esc(title) + '</span><span class="lf-pill num">' + doneCnt + ' / ' + bp.checks.length + ' 체크</span></summary>' +
+                '<div class="lf-pf-body">' +
+                  '<p class="lf-item-desc">' + esc(sub) + '</p>' +
+                  bp.checks.map(function (ck, ci) {
+                    var key = roleKey + '_' + idx + '_' + ci;
+                    return '<label class="lf-pf-check"><input type="checkbox" data-pfk="' + esc(key) + '"' + (pfChecks[key] ? ' checked' : '') + '><span>' + esc(ck) + '</span></label>';
+                  }).join('') +
+                  '<div class="lf-pf-tackle">⚡ 면접관 예상 태클: ' + esc(bp.tackle) + '</div>' +
+                '</div>' +
+              '</details>'
+            );
           }).join('') +
-        '</ul>';
+        '</div>';
+
+      pfEl.querySelectorAll('input[data-pfk]').forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          pfChecks[cb.getAttribute('data-pfk')] = cb.checked;
+          var card = cb.closest('.lf-pf-card');
+          if (card) {
+            var all = card.querySelectorAll('input[data-pfk]');
+            var checked = card.querySelectorAll('input[data-pfk]:checked');
+            var pill = card.querySelector('.lf-pill');
+            if (pill) pill.textContent = checked.length + ' / ' + all.length + ' 체크';
+          }
+        });
+      });
     }
 
     // Track 5: 3D Flip Interview Flashcards (초기 카드 — 사용자가 뽑기 전에도 입력 정보 반영)
@@ -990,8 +1364,63 @@
       var s = ROLE_SAMPLES[roleKey] || ROLE_SAMPLES.dev;
       if (postingTa) postingTa.value = s.text;
       if (urlInput) urlInput.value = s.url;
+      selectedSkills = {};
+      var defaults = (ROLE_SKILLS[roleKey] || []).slice(0, 3);
+      defaults.forEach(function (k) { selectedSkills[k] = true; });
+      renderSkillChips(roleKey);
       renderAllTracks();
     }
+
+    var skillChipsBox = document.getElementById('lf-skill-chips');
+    if (skillChipsBox) {
+      skillChipsBox.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-skill]');
+        if (!btn) return;
+        var sk = btn.getAttribute('data-skill');
+        selectedSkills[sk] = !selectedSkills[sk];
+        btn.setAttribute('aria-pressed', selectedSkills[sk] ? 'true' : 'false');
+        renderSkillGap(parsePosting((postingTa || {}).value || ''));
+      });
+    }
+    var mySkillsInput = document.getElementById('lf-my-skills');
+    if (mySkillsInput) {
+      mySkillsInput.addEventListener('input', function () {
+        renderSkillGap(parsePosting((postingTa || {}).value || ''));
+      });
+    }
+
+    var draftTa = document.getElementById('lf-draft-text');
+    var draftLim = document.getElementById('lf-draft-limit');
+    if (draftTa) draftTa.addEventListener('input', renderDraftDiagnosis);
+    if (draftLim) draftLim.addEventListener('input', renderDraftDiagnosis);
+    var aiSampleBtn = document.getElementById('lf-load-ai-sample');
+    if (aiSampleBtn && draftTa) {
+      aiSampleBtn.addEventListener('click', function () {
+        draftTa.value = AI_SAMPLE_DRAFT;
+        renderDraftDiagnosis();
+      });
+    }
+
+    document.querySelectorAll('[data-pace]').forEach(function (pbtn) {
+      pbtn.addEventListener('click', function () {
+        stopInterviewTimer();
+        timerSec = Number(pbtn.getAttribute('data-pace') || 30);
+        timerLeft = timerSec;
+        document.querySelectorAll('[data-pace]').forEach(function (b) { b.classList.toggle('active', b === pbtn); });
+        updateTimerUI();
+      });
+    });
+    var tStart = document.getElementById('lf-timer-start');
+    var tReset = document.getElementById('lf-timer-reset');
+    if (tStart) tStart.addEventListener('click', toggleInterviewTimer);
+    if (tReset) {
+      tReset.addEventListener('click', function () {
+        stopInterviewTimer();
+        timerLeft = timerSec;
+        updateTimerUI();
+      });
+    }
+    updateTimerUI();
 
     if (roleSel) {
       roleSel.addEventListener('change', function () { loadSampleForRole(roleSel.value); });
@@ -1060,11 +1489,17 @@
 
     Promise.all([
       fetch('/interview/data/deck.json').then(function (r) { return r.json(); }).catch(function () { return { encounters: [] }; }),
-      fetch('/trait-flip/data/traits.json').then(function (r) { return r.json(); }).catch(function () { return { pairs: [], nodes: {} }; })
+      fetch('/trait-flip/data/traits.json').then(function (r) { return r.json(); }).catch(function () { return { pairs: [], nodes: {} }; }),
+      fetch('/landofy/data/ai-patterns.json').then(function (r) { return r.json(); }).catch(function () { return { patterns: [] }; })
     ]).then(function (res) {
       INTERVIEW_DECK = (res[0] && res[0].encounters) ? res[0].encounters : [];
+      if (res[0] && res[0].rules && res[0].rules.pace_table) {
+        INTERVIEW_PACE = res[0].rules.pace_table;
+        updateTimerUI();
+      }
       TRAIT_PAIRS = (res[1] && res[1].pairs) ? res[1].pairs : [];
       TRAIT_NODES = (res[1] && res[1].nodes) ? Object.keys(res[1].nodes).map(function (k) { return res[1].nodes[k]; }) : [];
+      AI_PATTERNS = (res[2] && res[2].patterns) ? res[2].patterns : [];
       renderAllTracks();
     });
   }
