@@ -44,11 +44,11 @@ html[data-theme="dark"] {
   color-scheme: dark;
 }
 
-/* 글자 로고 «일다리» — 나눔손글씨 붓(NHN, SIL OFL 1.1)에서 «일·다·리» 세 글자만 담은 부분 글꼴.
-   예약 글꼴 이름(Nanum…)을 피해 이 화면 안에서만 «Ildari Brush»로 부른다. 허가문 desk/fonts/OFL-NanumBrushScript.txt */
+/* 글자 로고 «일다리» — 송명(The SongMyung Project Authors, SIL OFL 1.1)에서 «일·다·리» 세 글자만 담은 부분 글꼴.
+   허가문 desk/fonts/OFL-SongMyung.txt */
 @font-face {
-  font-family: "Ildari Brush";
-  src: url("/desk/fonts/nanum-brush-script-ildari.woff2") format("woff2");
+  font-family: "Ildari Song";
+  src: url("/desk/fonts/song-myung-ildari.woff2") format("woff2");
   font-display: swap;
   unicode-range: U+C77C, U+B2E4, U+B9AC;
 }
@@ -81,13 +81,26 @@ p { text-wrap: pretty; }
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; min-width: 0; }
 .glyph { flex: none; overflow: visible; }
+.sweep .g-s1 { stop-color: var(--logo-1); }
+.sweep .g-s2 { stop-color: var(--logo-2); }
 /* 로고: 붓글씨 상판(왼쪽에서 눌러 시작해 오른쪽 끝이 갈라지고 흩뿌려짐 · 케이블 끝을 덮도록 좌우로 길게)(세이지→데님 / 어둡게 민트→라벤더) · 청바지 실루엣 주탑(= 걷는 두 다리, 데님 그레이 / 형광 페리윙클) · 한 점에서 양쪽으로 잇는 곡선 케이블 */
 .glyph .g-s1 { stop-color: var(--logo-1); }
 .glyph .g-s2 { stop-color: var(--logo-2); }
 .glyph .g-cab { fill: none; stroke-width: .9; }
 .glyph .g-jeans { fill: var(--logo-pant); }
 .glyph .g-belt { fill: none; stroke: var(--bg); stroke-width: .6; }
-.word { white-space: nowrap; font-family: "Ildari Brush", var(--sans); font-size: 33px; font-weight: 400; letter-spacing: -.01em; line-height: 1; transform: translateY(-3px); }
+.word { position: relative; isolation: isolate; display: inline-block; white-space: nowrap; font-family: "Ildari Song", var(--sans); font-size: 32px; font-weight: 400; letter-spacing: .01em; line-height: 1; }
+.word .wt { position: relative; }
+/* 로고를 가리키거나 누르면 붓 획이 «일다리» 뒤로 한 번 그어진다(transform·opacity만). */
+.sweep {
+  position: absolute; z-index: -1; left: -8px; right: -14px; top: 52%; height: 14px; pointer-events: none;
+  opacity: 0; transform: scaleX(0); transform-origin: 0 50%;
+  transition: opacity 220ms var(--ease), transform 0s linear 220ms;
+}
+.sweep svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.brand.draw .sweep { opacity: .62; transform: scaleX(1); transition: opacity 90ms linear, transform 520ms cubic-bezier(.35, .75, .2, 1); }
+@media (hover: hover) { .brand:hover .sweep { opacity: .62; transform: scaleX(1); transition: opacity 90ms linear, transform 520ms cubic-bezier(.35, .75, .2, 1); } }
+html[data-theme="dark"] .brand.draw .sweep, html[data-theme="dark"] .brand:hover .sweep { opacity: .42; }
 .top-r { display: flex; align-items: center; gap: 0; }
 .navlnk {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
@@ -396,6 +409,7 @@ html[data-theme="dark"] .ab-body strong { background: linear-gradient(transparen
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .sweep { display: none; }
   .press, .turn, .rows > *, .thread > *, .bar i, .cable i, .modes [role="tab"]::after { transition: none !important; }
   .turn.enter, .stagger > * { opacity: 1; transform: none; }
 }

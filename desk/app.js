@@ -593,7 +593,24 @@
     if (!/^\/desk\//.test(location.pathname)) $('hubLnk').href = 'https://witw.pages.dev/';
   }
 
+  /* 로고 → 처음으로: 누르면 붓 획이 «일다리» 뒤로 한 번 그어진 다음 넘어간다.
+     마우스는 가리킬 때 이미 그어지므로 바로 넘어가고, 움직임 줄이기 설정이면 기다리지 않는다. */
+  function initBrand() {
+    var b = d.querySelector('.brand');
+    if (!b) return;
+    var hover = window.matchMedia && matchMedia('(hover: hover)').matches;
+    b.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      if (reduce || (hover && b.matches(':hover'))) return;
+      e.preventDefault();
+      b.classList.add('draw');
+      setTimeout(function () { location.href = b.getAttribute('href'); }, 560);
+    });
+    window.addEventListener('pageshow', function () { b.classList.remove('draw'); });
+  }
+
   function boot() {
+    initBrand();
     initHub();
     initKeys();
     initTheme();
