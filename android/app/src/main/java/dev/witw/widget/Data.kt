@@ -14,7 +14,7 @@ import dev.witw.widget.Store.failedAt
 enum class Feed(val key: String, val label: String, val title: String, val tag: String, val page: String, val json: String) {
     BRIEFING("briefing", "브리핑", "오늘 브리핑", "BRIEFING", "https://witw.pages.dev/briefing/", "https://witw.pages.dev/briefing/data/briefing.json"),
     EMERGING("emerging", "이머징", "이머징 인더스트리", "EMERGING", "https://witw.pages.dev/emerging/", "https://witw.pages.dev/emerging/data/emerging.json"),
-    OUTLOOK("outlook", "전망", "일자리 전망", "OUTLOOK", "https://witw.pages.dev/outlook/", "https://witw.pages.dev/outlook/data/outlook.json");
+    OUTLOOK("outlook", "아웃룩", "잡 아웃룩", "OUTLOOK", "https://witw.pages.dev/outlook/", "https://witw.pages.dev/outlook/data/outlook.json");
 
     /** 알림의 «다른 지면으로» 단추: 브리핑 → 이머징 → 전망 → 브리핑 차례로 돈다. */
     fun other() = entries[(ordinal + 1) % entries.size]
@@ -229,7 +229,7 @@ object Fetcher {
         val ed = d.optJSONObject("edition") ?: JSONObject()
         val date = ed.optString("date")
         val no = ed.optInt("no", 0)
-        val head = "전망" + (if (no > 0) " 제${no}호" else "") + " · " + shortDate(date, ed.optString("weekday"))
+        val head = "아웃룩" + (if (no > 0) " 제${no}호" else "") + " · " + shortDate(date, ed.optString("weekday"))
         val drv = HashMap<String, String>()
         d.optJSONArray("drivers")?.let { a ->
             for (i in 0 until a.length()) a.getJSONObject(i).let { drv[it.optString("id")] = (it.optString("no") + " " + it.optString("name")).trim() }
