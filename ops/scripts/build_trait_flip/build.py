@@ -428,7 +428,7 @@ def main():
     doc['nodes'] = nodes
     doc['pairs'] = old_pairs + new_pairs
     doc['groups'] = [{'id': g, 'name': GROUP_NAME[g]} for g in GROUP_ORDER if any(n['g'] == g for n in nodes.values())]
-    doc['built'] = '2026-11-25'
+    doc['built'] = '2026-12-04'
     json.dump(doc, open(DATA, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(f'낱말 {len(nodes)} (단점 {sum(1 for n in nodes.values() if n["side"]=="weak")} · 장점 {sum(1 for n in nodes.values() if n["side"]=="strong")})'
           f' · 전환 짝 {len(doc["pairs"])} · 카드 {len(doc["pairs"])*2}')
