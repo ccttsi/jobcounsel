@@ -19,6 +19,10 @@
   - [x] **실측** — `/desk/` 390·1280 통과(사람 14·일 23·도구 6·자주 묻는 상황 4 · 설계 예외 3건) · 전 화면 배치(PAGES 47칸 + 덱 4) 통과 · 전 섹터 스위프 94회 걸린 곳 0 · 비서 검색 회귀 37문 실패 0 · 공통 UI·모션 실증 통과 · `validate_repo.py` 전체 통과. 이 환경은 CPU 2개라 동시 4브라우저가 죽어(`Target crashed`) `--jobs 2`로 나눠 쟀다(CI 4코어는 그대로).
   - [x] **PR #704** → CI 3종 초록 확인 → 스쿼시 머지 · 원격 브랜치 삭제 · `main` ci-gate 확인(결과는 머지 뒤 이 줄에 적는다).
 
+- **2026-12-04 위트윈(witwin) 도메인 선점 뼈대 (누가: 피클)** — `witwin.pages.dev` 주소를 먼저 잡아 두려고 «준비 중» 한 장과 `JC_SITE=witwin` 분기를 넣었다.
+  - [x] `witwin/index.html`·`witwin/witwin.css`(준비 중 안내 + 위트(witw)로 가는 길, 바깥 CDN 없음) · `functions/_middleware.js` `witwinRoot()` · `validate_repo.py`(`SITE2_SHELL`·공개 폴더) — PR·머지·라이브 `https://witw.pages.dev/witwin/` HTTP 200 확인.
+  - [ ] **태화님 1회 클릭** — Cloudflare 대시보드에서 이 저장소로 Pages 프로젝트를 하나 더 만들고(빌드 명령 없음 · 출력 폴더 `/`) 환경변수 `JC_SITE=witwin`을 넣는다. 그전에는 `witw.pages.dev/witwin/`에서 본다.
+
 - **2026-12-03 두 번째 사이트 — 실무자용 «일다리»(처음 가칭 «업무 데스크») (누가: 클로드)** — 실무자 평가(현장실무성 없음·표준화·자료를 이어 쓰는 챗봇 필요)를 받고 태화님 지시: witw는 «내가 보는 자료실 + 연습장»으로 두고, 실무에서 든든한 비서가 되는 툴 위주의 사이트를 따로 굴린다.
   - [x] **같은 저장소 · 별도 주소** — `desk/`(화면) + `functions/api/desk-ask.js`(키 없는 대화) + `functions/_middleware.js`(환경변수 `JC_SITE=desk`인 Pages 프로젝트에서 `/` → `/desk/`). 섹터·데이터 주소는 두 사이트가 함께 쓴다.
   - [x] **키 없는 대화** — 로그인·개인 키 없이 바로. 서버 키는 Pages 환경변수 `GROQ_API_KEY`(이미 있음), 체인 `ops/model-routing.json` «desk» → Workers AI → «찾은 자료» 카드. 비서와 같은 안전장치(개인정보 가림·범위·라우터 계산·답 검사기·같은 지침 `prompt.ts`)를 원본 파일 그대로 묶는다.
