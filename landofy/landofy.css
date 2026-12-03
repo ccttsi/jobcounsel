@@ -1,4 +1,4 @@
-/* witwin/witwin.css — 위트윈(witwin.pages.dev) 도메인 선점용 «준비 중» 한 장.
+/* landofy/landofy.css — 랜도파이(landofy.pages.dev — land a job + playlist) 도메인 선점용 «준비 중» 한 장.
    위트(witw)와 같은 저장소를 쓰지만 자료실 셸(카드덱·도구함·비서)을 싣지 않는 별도 사이트라
    이 파일 하나로 끝낸다. 바깥 글꼴·CDN을 부르지 않고 기기 글꼴만 쓴다. */
 :root{
@@ -40,17 +40,20 @@ main{
   height:58px;
   margin:0 0 18px;
 }
-.mark path{
+.mark .ring{
   fill:none;
   stroke:var(--acc);
   stroke-width:9;
-  stroke-linejoin:miter;
+}
+.mark .play{
+  fill:var(--acc);
+  stroke:none;
 }
 .eyebrow{
   margin:0 0 10px;
   font-size:12px;
   font-weight:700;
-  letter-spacing:.22em;
+  letter-spacing:.16em;
   color:var(--acc);
 }
 h1{
