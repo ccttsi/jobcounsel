@@ -1,90 +1,650 @@
-/* durumodu/durumodu.css — 두루모두(durumodu.pages.dev) 도메인 선점용 «준비 중» 한 장.
-   위트(witw)와 같은 저장소를 쓰지만 자료실 셸(카드덱·도구함·비서)을 싣지 않는 별도 사이트라
-   이 파일 하나로 끝낸다. 바깥 글꼴·CDN을 부르지 않고 기기 글꼴만 쓴다. */
+/* durumodu/durumodu.css — 두루모두(DURUMODU) v3: 임원실 결재 원장 · WITW 공용 버튼 규격 · 넘침 0
+   로고 철학: 처마/우산 아크(보호) + ㄷ·ㅁ 결합 문장(대표와 4대 노무축) + 주홍 낙관(결재 확정)
+   외부 CDN 없음 · rem 전면 스케일링(WITW 1 / 1.15 / 1.3 배율) · 우측 화살표 헤드 접기 · 60fps GPU 합성 */
 :root{
-  color-scheme: light dark;
-  --bg:#f6f4ef;
-  --ink:#171a1f;
-  --muted:#565e6b;
-  --acc:#24456f;
-  --btn-ink:#ffffff;
+  color-scheme: light;
+  --scale: 1;
+  --bg: #efeae0;
+  --paper: #faf7f0;
+  --paper-2: #e7e0d2;
+  --line: #cfc6b4;
+  --line-dark: #15253c;
+  --ink: #141c28;
+  --muted: #4b5563;
+  --navy: #15253c;
+  --navy-ink: #faf7f0;
+  --brass: #946822;
+  --brass-bg: #f3e8d2;
+  --seal: #b42318;
+  --ok: #0c6b50;
+  --ok-bg: #dff3ec;
+  --warn: #a34d08;
+  --warn-bg: #fae8cd;
+  --bad: #b42318;
+  --bad-bg: #fce4e2;
+  --edge: #15253c;
+  --serif: "Nanum Myeongjo", "Batang", "AppleMyungjo", Georgia, serif;
+  --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
-@media (prefers-color-scheme: dark){
-  :root{--bg:#0f141b;--ink:#eef2f7;--muted:#a7b2c2;--acc:#8fb8ee;--btn-ink:#0b1a2c}
+html[data-jc-font="0"]{ --scale: 1; }
+html[data-jc-font="1"]{ --scale: 1.15; }
+html[data-jc-font="2"]{ --scale: 1.28; }
+
+html[data-jc-tone="sepia"]{
+  color-scheme: light;
+  --bg: #e8dcc4;
+  --paper: #f6eedc;
+  --paper-2: #dfd0b4;
+  --line: #c4b08c;
+  --line-dark: #2a2015;
+  --ink: #22190f;
+  --muted: #5a4b38;
+  --navy: #22354f;
+  --navy-ink: #f6eedc;
+  --brass: #7d5113;
+  --brass-bg: #ece0c4;
+  --edge: #2a2015;
 }
-*{box-sizing:border-box}
-html,body{margin:0}
+html[data-theme="dark"]{
+  color-scheme: dark;
+  --bg: #0c1118;
+  --paper: #131b26;
+  --paper-2: #1b2636;
+  --line: #2a394e;
+  --line-dark: #8fb7ec;
+  --ink: #eef2f7;
+  --muted: #a6b4c8;
+  --navy: #8fb7ec;
+  --navy-ink: #08121f;
+  --brass: #e0b35c;
+  --brass-bg: #2a2213;
+  --seal: #f87171;
+  --ok: #34d399;
+  --ok-bg: #0f2c24;
+  --warn: #fbbf24;
+  --warn-bg: #33240d;
+  --bad: #f87171;
+  --bad-bg: #38171a;
+  --edge: #05080d;
+}
+
+*{ box-sizing: border-box; }
+html{
+  font-size: calc(16px * var(--scale));
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+}
 body{
-  background:var(--bg);
-  color:var(--ink);
-  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  font-size:16px;
-  line-height:1.65;
-  -webkit-text-size-adjust:100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  background-image: linear-gradient(90deg, rgba(21,37,60,0.03) 1px, transparent 1px),
+                    linear-gradient(rgba(21,37,60,0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
-main{
-  max-width:460px;
-  min-height:100vh;
-  min-height:100dvh;
-  margin:0 auto;
-  padding:clamp(32px,9vw,64px) 22px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  word-break:keep-all;
+.num{ font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Masthead */
+.dm-masthead{
+  background: var(--paper);
+  border-bottom: 3px double var(--line-dark);
+  position: sticky;
+  top: 0;
+  z-index: 30;
 }
-.mark{
-  width:60px;
-  height:60px;
-  margin:0 0 18px;
+.dm-mast-inner{
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0.55rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
 }
-.mark .ring{
-  fill:none;
-  stroke:var(--acc);
-  stroke-width:5;
-  opacity:.34;
+.dm-brand{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: var(--ink);
+  min-height: 44px;
+  min-width: 0;
+  border-radius: 8px;
 }
-.mark .dot{fill:var(--acc)}
-.eyebrow{
-  margin:0 0 10px;
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:.18em;
-  color:var(--acc);
+.dm-logo-svg{
+  height: 2.2rem;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+  transform: translate3d(0, -2px, 0);
 }
-h1{
-  margin:0 0 14px;
-  font-size:clamp(21px,5.8vw,27px);
-  line-height:1.36;
-  letter-spacing:-.02em;
+.dm-seal-mark{ transform-origin: 87px 97px; }
+.dm-wm-stage{
+  position: relative;
+  display: inline-block;
+  height: 1.72rem;
+  flex-shrink: 0;
 }
-.lead{
-  margin:0 0 28px;
-  color:var(--muted);
-  font-size:15.5px;
-  line-height:1.7;
+.dm-wm-base{
+  height: 100%;
+  width: auto;
+  display: block;
 }
-.go{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:48px;
-  padding:0 22px;
-  border-radius:12px;
-  background:var(--acc);
-  color:var(--btn-ink);
-  font-size:15px;
-  font-weight:700;
-  text-decoration:none;
+.dm-wm-char{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  pointer-events: none;
 }
-.go:hover{filter:brightness(1.06)}
-.go:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.note{
-  margin:26px 0 0;
-  color:var(--muted);
-  font-size:12.5px;
-  line-height:1.6;
+/* 호버/터치 시 4글자(두·루·모·두)가 각 획순으로 동시에 그려지고, 마지막에 양쪽 주홍 낙관이 쿵 찍힘 (~1.75초) */
+.dm-brand.writing .dm-wm-base{ opacity: 0; }
+.dm-brand.writing .dm-roof{ animation: dmStrokeSweep 0.95s cubic-bezier(.22,.82,.32,1) both; }
+.dm-brand.writing .dm-mono{ animation: dmBrushCell 1.15s cubic-bezier(.22,.82,.32,1) 0.1s both; }
+.dm-brand.writing .dm-seal-mark{ animation: dmSealStamp 0.48s cubic-bezier(.2,1.45,.4,1) 1.18s both; }
+.dm-brand.writing .dm-wm-char.c1{ animation: dmDrawC1 1.2s cubic-bezier(.22,.82,.32,1) 0.04s both; }
+.dm-brand.writing .dm-wm-char.c2{ animation: dmDrawC2 1.2s cubic-bezier(.22,.82,.32,1) 0.1s both; }
+.dm-brand.writing .dm-wm-char.c3{ animation: dmDrawC3 1.2s cubic-bezier(.22,.82,.32,1) 0.16s both; }
+.dm-brand.writing .dm-wm-char.c4{ animation: dmDrawC4 1.2s cubic-bezier(.22,.82,.32,1) 0.22s both; }
+.dm-brand.writing .dm-wm-char.c5{ animation: dmDrawSeal 0.48s cubic-bezier(.2,1.45,.4,1) 1.18s both; }
+
+@keyframes dmStrokeSweep{
+  0%{ opacity: 0.15; clip-path: inset(0 100% 0 0); }
+  100%{ opacity: 1; clip-path: inset(0 0 0 0); }
 }
-.nowrap{white-space:nowrap}
+@keyframes dmBrushCell{
+  0%{ opacity: 0.1; clip-path: inset(0 100% 100% 0); }
+  45%{ opacity: 1; clip-path: inset(0 0 55% 0); }
+  100%{ opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes dmSealStamp{
+  0%{ opacity: 0; transform: scale(2.1) rotate(-14deg); }
+  100%{ opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes dmDrawC1{
+  0%{ opacity: 0.2; clip-path: inset(0 100% 100% 0); }
+  48%{ opacity: 1; clip-path: inset(0 76% 52% 0); }
+  100%{ opacity: 1; clip-path: inset(0 76% 0 0); }
+}
+@keyframes dmDrawC2{
+  0%{ opacity: 0.2; clip-path: inset(0 76% 100% 24%); }
+  48%{ opacity: 1; clip-path: inset(0 51% 52% 24%); }
+  100%{ opacity: 1; clip-path: inset(0 51% 0 24%); }
+}
+@keyframes dmDrawC3{
+  0%{ opacity: 0.2; clip-path: inset(0 51% 100% 49%); }
+  48%{ opacity: 1; clip-path: inset(0 28% 52% 49%); }
+  100%{ opacity: 1; clip-path: inset(0 28% 0 49%); }
+}
+@keyframes dmDrawC4{
+  0%{ opacity: 0.2; clip-path: inset(0 28% 100% 72%); }
+  48%{ opacity: 1; clip-path: inset(0 6% 52% 72%); }
+  100%{ opacity: 1; clip-path: inset(0 6% 0 72%); }
+}
+@keyframes dmDrawSeal{
+  0%{ opacity: 0; clip-path: inset(50% 0 0 94%); transform: scale(1.35) translate3d(2px, -2px, 0); }
+  100%{ opacity: 1; clip-path: inset(50% 0 0 94%); transform: scale(1) translate3d(0, 0, 0); }
+}
+html[data-theme="dark"] .dm-brand{
+  background: #f6f1e6;
+  padding: 0.25rem 0.7rem;
+}
+
+/* WITW 스타일 공용 상단 컨트롤 (테마 · 가/a · WITW 로고 · 우측 화살표 접기) */
+.dm-toolbar{
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.jc-ibtn{
+  all: unset;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink);
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.14s ease;
+}
+.jc-ibtn:hover{ background: color-mix(in srgb, currentColor 9%, transparent); }
+.jc-ibtn:active{ transform: scale(0.92); }
+.jc-ibtn:focus-visible{ outline: 2px solid currentColor; outline-offset: 2px; }
+.jc-ibtn svg{
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.jc-ibtn.t[data-m="dark"] svg path{ fill: currentColor; stroke-width: 1.2; }
+.jc-ibtn.t[data-m="auto"] svg .sl{ stroke-width: 1.4; opacity: .7; }
+@keyframes jcSw{ from{ opacity: 0; transform: rotate(-45deg) scale(.7); } }
+.jc-ibtn.t.sw svg{ animation: jcSw .26s cubic-bezier(.2,.9,.3,1.2); }
+.jc-ibtn.f{
+  width: auto;
+  min-width: 44px;
+  padding: 0 8px;
+  font: 700 13px/1 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.jc-ibtn.f[data-l="1"]{ font-size: 15px; }
+.jc-ibtn.f[data-l="2"]{ font-size: 17.5px; }
+.jc-ibtn.f small{ font-size: .8em; font-weight: 600; opacity: .75; }
+.jc-ibtn.witw svg{ stroke-width: 15; stroke-linejoin: miter; stroke-linecap: butt; }
+.jc-ibtn.fold svg{ transition: transform 0.22s cubic-bezier(.2,.9,.3,1); }
+.jc-ibtn.fold[aria-expanded="false"] svg{ transform: rotate(180deg); }
+
+/* Action Buttons inside Content */
+.dm-btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: transform 0.13s cubic-bezier(.2,.9,.3,1), opacity 0.13s ease;
+}
+.dm-btn:active{ transform: scale(0.975); }
+.dm-btn.primary{
+  background: var(--navy);
+  color: var(--navy-ink);
+  border-color: var(--navy);
+  box-shadow: 3px 3px 0 var(--edge);
+}
+.dm-btn.brass{
+  background: var(--brass-bg);
+  color: var(--brass);
+  border-color: var(--brass);
+}
+.dm-btn:focus-visible, .dm-folder-tab:focus-visible{ outline: 3px solid var(--navy); outline-offset: 2px; }
+
+/* Main Container */
+.dm-wrap{
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.1rem 1rem 3rem;
+}
+
+/* Collapsible Executive Dossier Hero (overflow-safe) */
+.dm-dossier{
+  background: var(--paper);
+  border: 1.5px solid var(--line-dark);
+  box-shadow: 4px 4px 0 var(--edge);
+  padding: 1.25rem 1.35rem;
+  margin-bottom: 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, auto) minmax(0, auto);
+  gap: 1rem;
+  align-items: center;
+  animation: dmFadeIn 0.28s cubic-bezier(.2,.9,.3,1) both;
+}
+.dm-dossier > *{ min-width: 0; }
+.dm-dossier[hidden]{ display: none; }
+@keyframes dmFadeIn{
+  from{ opacity: 0; transform: translate3d(0, 8px, 0); }
+  to{ opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.dm-doc-kicker{
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: var(--brass);
+  margin-bottom: 0.35rem;
+  line-height: 1.45;
+}
+.dm-doc-h1{
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+}
+.dm-doc-lead{
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* SVG Radial Compliance Gauge */
+.dm-gauge-box{
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.dm-gauge-svg{ width: 3.8rem; height: 3.8rem; flex-shrink: 0; transform: rotate(-90deg); }
+.dm-gauge-bg{ fill: none; stroke: var(--line); stroke-width: 8; }
+.dm-gauge-arc{ fill: none; stroke: var(--ok); stroke-width: 8; stroke-linecap: butt; transition: stroke-dashoffset 0.4s cubic-bezier(.2,.9,.3,1); }
+.dm-gauge-arc.bad{ stroke: var(--bad); }
+.dm-gauge-meta{ font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+.dm-gauge-score{ font-size: 1.45rem; font-weight: 900; line-height: 1.15; color: var(--ink); }
+
+/* Executive Stamp */
+.dm-stamp-col{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+.dm-sign-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 3.3rem);
+  border: 1px solid var(--line-dark);
+  text-align: center;
+  font-size: 0.68rem;
+  background: var(--bg);
+}
+.dm-sign-cell{ border-right: 1px solid var(--line); }
+.dm-sign-cell:last-child{ border-right: none; }
+.dm-sign-h{ background: var(--paper-2); padding: 0.18rem; font-weight: 800; color: var(--muted); border-bottom: 1px solid var(--line); }
+.dm-sign-b{ padding: 0.3rem 0.18rem; font-weight: 900; color: var(--navy); }
+.dm-stamp{
+  padding: 0.3rem 0.75rem;
+  border: 2.5px solid var(--bad);
+  color: var(--bad);
+  font-family: var(--serif);
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: .1em;
+  transform: rotate(-3deg);
+  white-space: nowrap;
+}
+.dm-stamp.ok{ border-color: var(--ok); color: var(--ok); }
+.dm-stamp.pop{ animation: dmStampPop 0.34s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes dmStampPop{
+  0%{ opacity: 0; transform: scale(1.38) rotate(-9deg); }
+  100%{ opacity: 1; transform: scale(1) rotate(-3deg); }
+}
+
+/* Manila Folder Index Tabs (Grid — overflow 0) */
+.dm-folder-bar{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.3rem;
+  padding: 0 0.25rem;
+}
+.dm-folder-tab{
+  min-height: 48px;
+  min-width: 0;
+  padding: 0.55rem 0.6rem;
+  border: 1.5px solid var(--line);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  background: var(--paper-2);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  text-align: center;
+  touch-action: manipulation;
+  transition: transform 0.14s cubic-bezier(.2,.9,.3,1);
+}
+.dm-folder-tab:active{ transform: translate3d(0, 1px, 0); }
+.dm-folder-num{
+  font-size: 0.7rem;
+  padding: 0.08rem 0.35rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--brass);
+  font-weight: 900;
+  flex-shrink: 0;
+}
+.dm-folder-tab[aria-selected="true"]{
+  background: var(--paper);
+  color: var(--navy);
+  border-color: var(--line-dark);
+  border-top: 3px solid var(--brass);
+  position: relative;
+  z-index: 2;
+  transform: translate3d(0, 1.5px, 0);
+}
+
+/* Folder Body Sheet */
+.dm-folio{
+  background: var(--paper);
+  border: 1.5px solid var(--line-dark);
+  box-shadow: 4px 4px 0 var(--edge);
+  padding: 1.35rem;
+  position: relative;
+  z-index: 1;
+}
+.dm-panel{ display: none; }
+.dm-panel.active{
+  display: block;
+  animation: dmFadeIn 0.25s cubic-bezier(.2,.9,.3,1) both;
+}
+.dm-split{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 1.35rem;
+  align-items: start;
+}
+.dm-split > *{ min-width: 0; }
+.dm-sec-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 2px solid var(--line-dark);
+  flex-wrap: wrap;
+}
+.dm-sec-title{
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+.dm-badge{
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.dm-badge.ok{ background: var(--ok-bg); color: var(--ok); }
+.dm-badge.warn{ background: var(--warn-bg); color: var(--warn); }
+.dm-badge.bad{ background: var(--bad-bg); color: var(--bad); }
+.dm-badge.neutral{ background: var(--brass-bg); color: var(--brass); }
+
+.dm-field{ margin-bottom: 0.95rem; }
+.dm-label{ display: block; font-size: 0.86rem; font-weight: 800; margin-bottom: 0.35rem; }
+.dm-select, .dm-input, .dm-textarea{
+  width: 100%;
+  min-height: 46px;
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.dm-textarea{ min-height: 12rem; resize: vertical; }
+.dm-select:focus-visible, .dm-input:focus-visible, .dm-textarea:focus-visible{
+  outline: 3px solid var(--navy);
+  outline-offset: 1px;
+}
+.dm-row{ display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.dm-chip{
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.13s ease;
+}
+.dm-chip:active{ transform: scale(0.975); }
+.dm-chip[aria-pressed="true"]{
+  background: var(--navy);
+  color: var(--navy-ink);
+  border-color: var(--navy);
+}
+
+/* Ledger Table */
+.dm-ledger-tbl{
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 0.9rem;
+  font-size: 0.9rem;
+  table-layout: fixed;
+}
+.dm-ledger-tbl th, .dm-ledger-tbl td{
+  padding: 0.6rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  overflow-wrap: break-word;
+}
+.dm-ledger-tbl th{ color: var(--muted); font-weight: 700; width: 56%; }
+.dm-ledger-tbl td{ text-align: right; font-weight: 900; width: 44%; }
+.dm-ledger-tbl tr.total th, .dm-ledger-tbl tr.total td{
+  border-top: 2px solid var(--line-dark);
+  border-bottom: 2px solid var(--line-dark);
+  background: var(--bg);
+  font-size: 0.98rem;
+}
+.dm-ratio-bar{
+  height: 10px;
+  background: var(--brass-bg);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  margin: 0.45rem 0 0.9rem;
+}
+.dm-ratio-fill{
+  height: 100%;
+  background: var(--navy);
+  transform-origin: left center;
+  transition: transform 0.3s cubic-bezier(.2,.9,.3,1);
+}
+
+/* Diff Issue Cards */
+.dm-list{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.8rem; }
+.dm-issue{
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--navy);
+  padding: 0.9rem 1rem;
+  background: var(--bg);
+  animation: dmFadeIn 0.26s cubic-bezier(.2,.9,.3,1) both;
+}
+.dm-issue.bad{ border-left-color: var(--bad); }
+.dm-issue.ok{ border-left-color: var(--ok); }
+.dm-issue-top{ display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.35rem; flex-wrap: wrap; }
+.dm-issue-title{ font-weight: 800; font-size: 0.96rem; }
+.dm-issue-desc{ font-size: 0.86rem; color: var(--muted); margin: 0 0 0.45rem; }
+.dm-strike{ text-decoration: line-through; color: var(--bad); font-weight: 700; }
+.dm-fix-box{
+  background: var(--paper);
+  border: 1px dashed var(--navy);
+  padding: 0.65rem 0.8rem;
+  font-size: 0.86rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.dm-details{ margin-top: 0.4rem; font-size: 0.8rem; color: var(--muted); }
+.dm-details summary{ cursor: pointer; font-weight: 700; min-height: 36px; display: inline-flex; align-items: center; }
+
+.dm-check-item{
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  cursor: pointer;
+}
+.dm-check-item input{ width: 22px; height: 22px; margin-top: 0.15rem; flex-shrink: 0; accent-color: var(--navy); }
+
+.dm-foot{
+  margin-top: 1.15rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.dm-foot a{ color: var(--navy); font-weight: 700; }
+
+/* 5-Tier Adaptive Breakpoints (DESIGN.md §1-2: 모바일 · 폴더블 · 태블릿 · 랩탑 · 와이드) */
+@media (min-width: 1500px){
+  .dm-mast-inner, .dm-wrap{ max-width: 1500px; }
+  .dm-list{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+  #panel-subsidy .dm-list, #panel-onboarding .dm-list{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) and (max-width: 1499px){
+  .dm-mast-inner, .dm-wrap{ max-width: 1220px; }
+  #panel-subsidy .dm-list, #panel-onboarding .dm-list{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+}
+@media (max-width: 1199px) and (min-width: 900px){
+  .dm-dossier{ grid-template-columns: minmax(0, 1fr) auto; padding: 1.1rem; }
+  .dm-stamp-col{ grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; }
+  .dm-sign-grid{ display: grid; }
+}
+@media (max-width: 899px) and (min-width: 600px){
+  .dm-dossier{ grid-template-columns: 1fr; padding: 1.05rem; }
+  .dm-stamp-col{ flex-direction: row; justify-content: space-between; align-items: center; width: 100%; }
+  .dm-sign-grid{ display: none; }
+  .dm-split{ grid-template-columns: 1fr; }
+  #panel-subsidy .dm-list{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+}
+@media (max-width: 599px){
+  .dm-dossier{ grid-template-columns: 1fr; padding: 0.95rem; }
+  .dm-stamp-col{ flex-direction: row; justify-content: space-between; align-items: center; width: 100%; }
+  .dm-sign-grid, .dm-brand-kicker{ display: none; }
+  .dm-split{ grid-template-columns: 1fr; }
+  .dm-folder-bar{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; padding: 0; }
+  .dm-folder-tab{ border-bottom: 1.5px solid var(--line); border-radius: 8px; }
+  .dm-folder-tab[aria-selected="true"]{ transform: none; border-bottom-color: var(--line-dark); }
+  .dm-folio{ margin-top: 0.5rem; padding: 0.95rem; }
+}
+@media (prefers-reduced-motion: reduce){
+  .jc-ibtn, .jc-ibtn.fold svg, .dm-btn, .dm-folder-tab, .dm-chip, .dm-ratio-fill, .dm-gauge-arc{ transition: none; }
+  .jc-ibtn.t.sw svg, .dm-dossier, .dm-panel.active, .dm-issue, .dm-stamp.pop{ animation: none; }
+}
