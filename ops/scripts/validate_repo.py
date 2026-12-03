@@ -1212,6 +1212,19 @@ def where(name, line):
     return f"{name} 블록 안 {line}번째 줄" if " <style" in name else f"{name}:{line}"
 
 
+# 두 번째 사이트(업무 데스크, 2026-12-03 태화님 지시) — 자료실과 같은 저장소·같은 데이터를 쓰지만 자료실의 셸
+# (core.js의 카드덱·도구함·자료실 비서 위젯)을 싣지 않는 별도 화면이다. 대신 자기 셸을 빠짐없이 실었는지 본다.
+#   · 화면 층 desk/desk.css · 화면 desk/app.js · 개인정보 가림 assets/pii-mask.js(보내기 전에 이름·연락처를 가린다)
+#   · 테마 단추(#themeBtn) · 본문 <main>
+SITE2_SHELL = {
+    "desk/index.html": ("/desk/desk.css", "/desk/app.js", "/assets/pii-mask.js", 'id="themeBtn"', "<main"),
+}
+
+
+def site2_shell_problems(name, text):
+    return [("site2", f"업무 데스크 셸 «{need}»이 없다") for need in SITE2_SHELL[name] if need not in text]
+
+
 def run_shell_checks():
     """모든 지면이 공통 셸을 실었는가 — 한 지면에서만 빠져도 그 화면의 테마·도구함이 조용히 죽는다."""
     allow = css_allow()
@@ -1227,7 +1240,8 @@ def run_shell_checks():
         except OSError as exc:
             fail("shell", f"{name}: 읽지 못했다 — {exc}")
             continue
-        for rule, why in shell_problems(text):
+        probs = site2_shell_problems(name, text) if name in SITE2_SHELL else shell_problems(text)
+        for rule, why in probs:
             if allow_take(allow, ("shell", name, rule)):
                 continue
             fail("shell", f"{name}: {why}")
@@ -2051,7 +2065,7 @@ def run_pii_checks():
     for rel in pages:
         body = open(os.path.join(ROOT, rel), encoding="utf-8").read()
         has_field = bool(text_field.search(body))
-        has_loader = "assets/marker.js" in body
+        has_loader = "assets/marker.js" in body or (rel in SITE2_SHELL and "/assets/pii-mask.js" in body)
         if has_loader:
             covered += 1
         elif has_field:
@@ -3326,7 +3340,7 @@ def run_role_checks(pr_json_path):
 #   `functions/_middleware.js`가 그 자리를 404로 막고, 이 검사는 «차단 규칙이 새 문서·새 폴더를
 #   놓치지 않는지»를 저장소 안에서 센다 — 라이브에서 확인하는 것은 ops/qa/internal_exposure_probe.py.
 EXPOSE_RESERVED = {"_headers", "_redirects", "_routes.json", "_worker.js"}
-EXPOSE_PUBLIC_DIRS = {"assets", "data", "admin", "assistant", "mydeck", "verify"}
+EXPOSE_PUBLIC_DIRS = {"assets", "data", "admin", "assistant", "mydeck", "verify", "desk"}
 # 화면이 실제로 받는 확장자 — 공개 폴더에 있으면 규칙과 상관없이 «열려야 한다».
 # 이 목록이 없으면 INTERNAL_EXTS에 실수로 js를 넣었을 때 검사도 같이 속아 넘어간다(자기 규칙으로 자기 판정).
 EXPOSE_PUBLIC_EXTS = {"html", "css", "js", "mjs", "json", "txt", "xml", "svg", "png", "jpg", "jpeg",
