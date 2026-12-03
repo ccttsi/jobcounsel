@@ -79,6 +79,12 @@ export async function onRequest(context) {
   if (witwinRoot(context.env, pathname)) {
     return context.env.ASSETS.fetch(new Request(new URL("/witwin/", context.request.url), context.request));
   }
+  // 네 번째 사이트(두루모두) — 같은 저장소를 올리는 별도 Pages 프로젝트에 환경변수 JC_SITE=durumodu 를 두면
+  // 그 주소의 첫 화면(/)이 두루모두 «준비 중» 한 장(/durumodu/)을 보여 준다. 다른 프로젝트에서는
+  // 환경변수가 없으니 아무것도 바뀌지 않는다(2026-12-04 도메인 선점).
+  if (durumoduRoot(context.env, pathname)) {
+    return context.env.ASSETS.fetch(new Request(new URL("/durumodu/", context.request.url), context.request));
+  }
   return context.next();
 }
 
@@ -91,5 +97,11 @@ export function deskRoot(env, pathname) {
 /** JC_SITE=witwin 인 프로젝트에서 첫 화면 요청이면 true. 순수 함수라 단위 시험으로도 쓴다. */
 export function witwinRoot(env, pathname) {
   if (!env || String(env.JC_SITE || "").toLowerCase() !== "witwin") return false;
+  return pathname === "/" || pathname === "/index.html";
+}
+
+/** JC_SITE=durumodu 인 프로젝트에서 첫 화면 요청이면 true. 순수 함수라 단위 시험으로도 쓴다. */
+export function durumoduRoot(env, pathname) {
+  if (!env || String(env.JC_SITE || "").toLowerCase() !== "durumodu") return false;
   return pathname === "/" || pathname === "/index.html";
 }
