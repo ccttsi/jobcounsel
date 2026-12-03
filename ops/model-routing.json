@@ -38,6 +38,13 @@
       "chain": ["openai/gpt-oss-20b"],
       "settings": "reasoning_effort low · include_reasoning false · max_completion_tokens 1600 — 생각 토큰도 출력 한도에 함께 세진다",
       "on_block": "화면 내장 엔진 결과를 그대로 둔다(오류를 드러내지 않는다)"
+    },
+    "desk": {
+      "label": "업무 데스크 — 키 없는 대화(화면이 고른 자료실 근거만 받아 답함)",
+      "owner": "클로드(functions/api/desk-ask.js · Cloudflare 환경변수 GROQ_API_KEY)",
+      "chain": ["openai/gpt-oss-20b", "qwen/qwen3.8-27b"],
+      "settings": "gpt-oss: reasoning_effort low · include_reasoning false · max_completion_tokens 2200 / qwen: reasoning_format hidden",
+      "on_block": "Workers AI(env.AI)로 한 번 더 → 그래도 막히면 화면이 «찾은 자료» 카드로 내려간다"
     }
   }
 }

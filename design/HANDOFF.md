@@ -1,3 +1,12 @@
+## 2026-12-03 — 두 번째 사이트 «업무 데스크»(가칭) — 실무자용 업무 비서 (누가: 클로드)
+
+- **왜**: 실무자 평가 «현장실무성 없음 · 표준화 필요 · 자료를 이어 쓰는 챗봇 필요». 비서 대화가 로그인 + 개인 Gemini 키 뒤에 있어 평가자가 써 보지 못했다. 태화님 지시로 witw는 개인 자료실·연습장으로 두고, 실무 툴 위주 사이트를 같은 저장소에서 따로 굴린다.
+- **무엇**: `desk/index.html`·`desk.css`·`app.js`·`data/board.json` · `functions/api/desk-ask.js`(키 없는 대화: Groq `gpt-oss-20b → qwen3.8-27b` → Workers AI → 찾은 자료 카드) · `functions/_middleware.js` `deskRoot()`(`JC_SITE=desk`면 `/` → `/desk/`) · `validate_repo.py` `SITE2_SHELL`(데스크는 자료실 셸 대신 자기 셸을 검사) · `ops/model-routing.json` «desk».
+- **같은 원본을 묶는다**: 개인정보 가림(`assets/pii-mask.js`)·범위(`assistant/scope.js`)·라우터 계산(`router.js`·`calc-tools.js`·`calc-data.js`)·답 검사기(`answer-check.js`·`check-data.js`)·지침(`assistant-proxy/prompt.ts`) — 사본을 만들지 않았다. `wrangler pages functions build` 번들 성공.
+- **실측**: 로컬 `wrangler pages dev` — 범위 밖 질문 모델 호출 0 · 최저임금·수습 질문은 법정 산식으로 즉답 · 키 없을 때 폴백 · `JC_SITE=desk`에서 `/` = 데스크, `/ops/ROLES.md` 404 유지. 화면(답은 가짜 응답 주입) 390·768·1280·1600 — 오류 0 · 가로 넘침 0 · 44px 미달 0 · 화면 분량 1.00 · 밝게/어둡게. `validate_repo.py` 전체 통과.
+- **남은 것**: ① 태화님이 Cloudflare에서 Pages 프로젝트 하나 더 만들기(출력 `/`, 환경변수 `JC_SITE=desk`·`GROQ_API_KEY`) ② 이름 ③ 표준 항목 틀 + 근거 조각 확대 ④ 실무자 질문 20~30개로 채점표 ⑤ 데스크에서 연 도구 화면의 셸 톤 ⑥ 사용량 상한.
+- **다음 시작 파일**: `desk/data/board.json`(단계·도구) · `functions/api/desk-ask.js`(지침 `DESK`) · `ops/TODO.md` 12-03 «업무 데스크».
+
 ## 2026-12-03 — [FTN-4 v19] 네 번째 맞대기 — 인용 83.1% · 안내 90.1%, G-FTN 불합격 2항 (누가: 피클)
 
 - **무엇**: §10 의 네 보강을 넣고 재학습한 v19 를 §9 와 같은 러너·같은 248문으로 네 번째 맞댔다. 학습 **81/81 완주·164.2분**(지문 `99d5287ef65b9576`), 추론 `ccttsi/ftn-4-compare-v19` **113.3분·248/248·완주**·잘림 1.

@@ -67,5 +67,17 @@ export async function onRequest(context) {
       },
     });
   }
+  // 두 번째 사이트(업무 데스크) — 같은 저장소를 올리는 두 번째 Pages 프로젝트에 환경변수 JC_SITE=desk 를 두면
+  // 그 주소의 첫 화면(/)이 자료실 대문 대신 /desk/ 를 보여 준다. 섹터·데이터 주소는 두 사이트가 그대로 함께 쓴다.
+  // 환경변수가 없는 witw.pages.dev 에서는 아무것도 바뀌지 않는다.
+  if (deskRoot(context.env, pathname)) {
+    return context.env.ASSETS.fetch(new Request(new URL("/desk/", context.request.url), context.request));
+  }
   return context.next();
+}
+
+/** JC_SITE=desk 인 프로젝트에서 첫 화면 요청이면 true. 순수 함수라 단위 시험으로도 쓴다. */
+export function deskRoot(env, pathname) {
+  if (!env || String(env.JC_SITE || "").toLowerCase() !== "desk") return false;
+  return pathname === "/" || pathname === "/index.html";
 }
