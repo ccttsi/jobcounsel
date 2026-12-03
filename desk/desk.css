@@ -172,9 +172,11 @@ html[data-desk-hf="off"] .sq.fold svg { transform: rotate(180deg); }
 .piers .band {
   grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; padding: 10px 12px 5px;
   border-right: 1px solid var(--rule-2); border-bottom: 1px solid var(--rule-2);
-  font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: .02em; color: var(--blue);
+  font-size: 12px; font-weight: 750; letter-spacing: -.01em; color: var(--blue);
 }
-.piers .band i { font-style: normal; color: var(--dim); font-weight: 500; }
+.piers .band i { font-style: normal; font-family: var(--mono); font-size: 11.5px; color: var(--dim); font-weight: 500; }
+/* 2칸 격자(600~1199px)에서 묶음 끝 칸 늘이기 */
+@media (min-width: 600px) and (max-width: 1199px) { .piers > li.s2-2 { grid-column: span 2; } }
 
 /* 상판 */
 .deck { display: flex; flex-direction: column; min-width: 0; border-top: 2px solid var(--ink); margin-top: 14px; }
@@ -354,7 +356,9 @@ html[data-theme="dark"] .ab-body strong { background: linear-gradient(transparen
   .piers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pier { min-height: 44px; padding: 7px 9px; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 6px; }
   /* 아무것도 안 골랐을 때의 «자주 걸림»은 휴대폰에서 셋만(나머지는 고르면 모인다) */
-  .rows.top > .row:nth-child(n+4) { display: none; }
+  .rows.freq > .row:nth-child(n+4) { display: none; }
+  .piers > li.s3-2 { grid-column: span 2; }
+  .piers > li.s3-3 { grid-column: span 3; }
   .pier .ix { display: none; }
   .pier b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pier .n { font-size: 11px; }

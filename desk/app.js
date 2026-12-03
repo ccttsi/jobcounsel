@@ -173,7 +173,13 @@
       var inB = ps.filter(function (p) { return b.id ? p.band === b.id : !bands.some(function (x) { return x.id === p.band; }); });
       if (!inB.length) return;
       if (b.label) html += '<li class="band" role="presentation"><span>' + esc(b.label) + '</span><i>' + inB.length + '</i></li>';
-      inB.forEach(function (p) { html += pierHtml(p, i++); });
+      /* 묶음의 마지막 칸이 줄을 다 못 채우면 남은 칸만큼 늘려 표 모서리를 닫는다(3칸·2칸 격자 각각) */
+      var r3 = 3 - (inB.length % 3 || 3) + 1, r2 = 2 - (inB.length % 2 || 2) + 1;
+      inB.forEach(function (p, k) {
+        var h = pierHtml(p, i++);
+        if (k === inB.length - 1) h = h.replace('<li>', '<li class="s3-' + r3 + ' s2-' + r2 + '">');
+        html += h;
+      });
     });
     return html;
   }
@@ -240,7 +246,7 @@
       html = '<div class="guide"><p class="guide-t">A에서 한 칸, B에서 한 칸.<br><em>다리를 놓으면</em> 그 상담에 쓸 도구가 모입니다.</p>' +
         '<p class="guide-s">한쪽만 골라도 됩니다. 상황을 바로 묻고 싶으면 아래 «묻기»에 적어 주세요.</p></div>' +
         '<div class="lane"><span class="lbl">자주 걸림</span><span>여러 파트에 함께 놓인 도구</span></div>' +
-        '<div class="rows stagger two top">' + top.map(function (r) {
+        '<div class="rows stagger two freq">' + top.map(function (r) {
           return rowHtml(r, '×' + cnt[r.id]);
         }).join('') + '</div>';
       n = 0;
