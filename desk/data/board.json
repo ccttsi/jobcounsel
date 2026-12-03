@@ -1,9 +1,49 @@
 {
-  "v": "desk-board/2.2.0",
-  "about": "업무 데스크의 파트판. 메인에 띄우는 사업·내담자 유형 하나하나를 «파트»라 부른다. 도구 이름·주소는 assets/tools.js(JC_TOOLS)에서 읽고, 여기에는 파트 묶음·도구 순서·«이럴 때» 한 줄·도구 종류 표지(kinds: 계산·법령·판정·검사·서류·면접·탐색·제도·점검·접수·용어·통계 — 도구가 하는 일로 나눈 일다리 자체 분류)만 적는다. 한 도구가 여러 파트에 들어가도 된다(파트마다 «이럴 때»를 덮어쓸 수 있다). 파트·도구 개수는 화면이 배열에서 센다. 사업 이름은 자료실 원천(policy-match/data/policy.json·transit/data/transit.json)에 있는 이름만 쓴다.",
+  "v": "desk-board/3.0.0",
+  "about": "업무 데스크의 파트판. 메인에 띄우는 사업·내담자 유형 하나하나를 «파트»라 부른다. 도구 이름·주소는 assets/tools.js(JC_TOOLS)에서 읽고, 여기에는 파트 묶음·도구 순서·«이럴 때» 한 줄·도구 종류 표지(kinds: 계산·법령·판정·검사·서류·면접·탐색·제도·점검·접수·용어·통계·대화 — 도구가 하는 일로 나눈 일다리 자체 분류)만 적는다. 한 도구가 여러 파트에 들어가도 된다(파트마다 «이럴 때»를 덮어쓸 수 있다). 파트·도구 개수는 화면이 배열에서 센다. 사업 이름은 자료실 원천(policy-match/data/policy.json·transit/data/transit.json)에 있는 이름만 쓴다. 사람·사업은 groups[].bands의 묶음(band)으로 나눠 보이며, 새 사업 이름은 portals/data/portals.json의 기관 안내(eligibility·strengths)에서 확인한 것만 쓴다.",
   "groups": [
-    { "id": "program", "label": "사업", "lead": "지금 맡은 사업에서 바로 쓰는 도구" },
-    { "id": "client", "label": "내담자", "lead": "만나는 사람에 맞춰 고르는 도구" }
+    {
+      "id": "program",
+      "label": "사업",
+      "lead": "지금 맡은 사업에서 바로 쓰는 도구",
+      "bands": [
+        {
+          "id": "job",
+          "label": "취업지원"
+        },
+        {
+          "id": "income",
+          "label": "소득·보험"
+        },
+        {
+          "id": "skill",
+          "label": "훈련·학교"
+        },
+        {
+          "id": "rights",
+          "label": "권리·보호"
+        },
+        {
+          "id": "biz",
+          "label": "기업·창업"
+        }
+      ]
+    },
+    {
+      "id": "client",
+      "label": "내담자",
+      "lead": "만나는 사람에 맞춰 고르는 도구",
+      "bands": [
+        {
+          "id": "life",
+          "label": "생애 단계"
+        },
+        {
+          "id": "cond",
+          "label": "처지·배경"
+        }
+      ]
+    }
   ],
   "tools": {
     "intake": "내담자 유형별 오프닝 · 질문 · 지참 서류 · 연계 순서가 필요할 때",
@@ -34,7 +74,10 @@
     "careernet": "커리어넷 직업·학과 정보를 공식 원천 그대로 확인할 때",
     "decalcomania": "학과와 직업을 서로 비춰 진로 선택지를 넓힐 때",
     "univ": "희망 학과를 개설한 대학과 유사 학과를 찾을 때",
-    "outlook": "그 직무·산업의 수요가 늘어날 쪽·줄어들 쪽을 일자리 전망으로 볼 때"
+    "outlook": "그 직무·산업의 수요가 늘어날 쪽·줄어들 쪽을 일자리 전망으로 볼 때",
+    "emerging": "새로 뜨는 산업과 그 산업의 직무를 볼 때",
+    "fin-lab": "회사의 재무제표로 안정성·성장성을 읽을 때",
+    "talk": "말이 적거나 엇갈리는 내담자와의 대화를 연습할 때"
   },
   "kinds": {
     "intake": "접수",
@@ -65,84 +108,741 @@
     "careernet": "탐색",
     "decalcomania": "탐색",
     "univ": "탐색",
-    "outlook": "탐색"
+    "outlook": "탐색",
+    "talk": "대화",
+    "briefing": "통계",
+    "fin-lab": "점검",
+    "emerging": "통계"
   },
   "parts": [
     {
-      "id": "kuk", "group": "program", "label": "국민취업지원제도", "short": "국취",
+      "id": "kuk",
+      "group": "program",
+      "band": "job",
+      "label": "국민취업지원제도",
+      "short": "국취",
       "lead": "유형 판정부터 수당·기한, 상담일지까지",
-      "tools": ["hud", "manual", "policy-match", "intake", "triage", "pay-calc"],
-      "asks": ["국민취업지원제도 Ⅰ유형 소득·재산 요건이 뭐예요?", "실업급여 받는 중에 국민취업지원제도 같이 되나요?"]
+      "tools": [
+        "hud",
+        "manual",
+        "policy-match",
+        "intake",
+        "triage",
+        "pay-calc"
+      ],
+      "asks": [
+        "국민취업지원제도 Ⅰ유형 소득·재산 요건이 뭐예요?",
+        "실업급여 받는 중에 국민취업지원제도 같이 되나요?"
+      ]
     },
     {
-      "id": "ui", "group": "program", "label": "실업급여·고용보험", "short": "실업급여",
-      "lead": "수급 자격·금액 계산과 근거 조문",
-      "tools": ["pay-calc", "policy-match", "law", "first-year", "translator"],
-      "asks": ["월급 250만 원, 3년 일하고 권고사직이면 실업급여 얼마예요?", "자발적으로 그만둬도 실업급여 받을 수 있나요?"]
-    },
-    {
-      "id": "train", "group": "program", "label": "직업훈련·내일배움카드", "short": "훈련",
-      "lead": "훈련비 자부담 계산과 자격·과정 연결",
-      "tools": ["kdt-calc", "policy-match", "cert", "portals", "work-filter"],
-      "asks": ["국민내일배움카드 자부담은 얼마나 나와요?", "국민취업지원제도 참여자도 내일배움카드 쓸 수 있나요?"]
-    },
-    {
-      "id": "youth-prog", "group": "program", "label": "청년 일자리 사업", "short": "청년도전·일경험",
+      "id": "youth-prog",
+      "group": "program",
+      "band": "job",
+      "label": "청년 일자리 사업",
+      "short": "청년사업",
       "lead": "청년도전지원사업 · 미래내일 일경험 연계",
       "tools": [
         "policy-match",
-        { "id": "intake", "when": "구직 활동을 오래 쉰 청년의 첫 상담 순서를 잡을 때" },
-        "values", "typetalk", "surgery", "interview"
+        {
+          "id": "intake",
+          "when": "구직 활동을 오래 쉰 청년의 첫 상담 순서를 잡을 때"
+        },
+        "values",
+        "typetalk",
+        "surgery",
+        "interview"
       ],
-      "asks": ["청년도전지원사업 대상 요건이 뭐예요?", "미래내일 일경험은 일하는 중에도 참여할 수 있나요?"]
+      "asks": [
+        "청년도전지원사업 대상 요건이 뭐예요?",
+        "미래내일 일경험은 일하는 중에도 참여할 수 있나요?"
+      ]
     },
     {
-      "id": "transition", "group": "program", "label": "전직·재취업 지원", "short": "전직지원",
+      "id": "transition",
+      "group": "program",
+      "band": "job",
+      "label": "전직·재취업 지원",
+      "short": "전직지원",
       "lead": "퇴직 뒤 경로 바꾸기 — 인접 직무와 서류",
-      "tools": ["transit", "work-filter", "layer-merge", "surgery", "trait-flip", "interview", "company", "outlook"],
-      "asks": ["퇴직한 50대 사무직, 경력을 살릴 인접 직무가 있을까요?", "중장년 경력지원제는 누가 받을 수 있나요?"]
-    },
-    {
-      "id": "campus", "group": "program", "label": "대학 일자리 사업", "short": "대학",
-      "lead": "검사 해석 · 서류 · 면접 · 기업 탐색",
-      "tools": ["vpi", "typetalk", "values", "layer-merge", "surgery", "interview", "portfolio", "company"],
-      "asks": ["직업선호도검사 결과가 진취형·사회형이면 어떻게 해석하죠?", "자기소개서에 동아리 경험을 직무 역량으로 어떻게 연결하죠?"]
-    },
-    {
-      "id": "rights", "group": "program", "label": "근로조건·노동권 상담", "short": "근로조건",
-      "lead": "공고 점검과 입사 뒤 시점별 권리",
-      "tools": ["posting", "first-year", "pay-calc", "law"],
-      "asks": ["수습 기간에 최저임금보다 적게 줘도 되나요?", "주 15시간 미만 알바도 주휴수당 받나요?"]
-    },
-    {
-      "id": "teen", "group": "client", "label": "청소년", "short": "청소년",
-      "lead": "흥미·가치에서 학과와 직업으로",
-      "tools": ["values", "typetalk", "decalcomania", "careernet", "univ", "outlook", "cert"],
-      "asks": ["사람 돕는 걸 좋아하는 고등학생에게 맞는 학과는 뭐가 있을까요?", "진로를 정하지 못한 학생과 첫 상담은 어떻게 시작하죠?"]
-    },
-    {
-      "id": "youth", "group": "client", "label": "청년", "short": "청년",
-      "lead": "첫 취업 — 제도 연계와 서류·면접",
-      "tools": ["intake", "policy-match", "vpi", "surgery", "layer-merge", "interview", "company", "reality"],
-      "asks": ["졸업 후 1년째 구직 중인 청년, 받을 수 있는 제도가 뭐예요?", "공백기를 면접에서 어떻게 설명하면 좋을까요?"]
-    },
-    {
-      "id": "women", "group": "client", "label": "여성(경력보유여성)", "short": "여성",
-      "lead": "경력 이음 — 새일센터 · 훈련 · 재진입 노선",
       "tools": [
-        { "id": "intake", "when": "경력이 끊긴 기간과 돌봄 상황을 첫 상담에서 정리할 때" },
-        "policy-match", "transit", "kdt-calc", "trait-flip", "surgery", "portals"
+        "transit",
+        "work-filter",
+        "layer-merge",
+        "surgery",
+        "trait-flip",
+        "interview",
+        "company",
+        "outlook"
       ],
-      "asks": ["40대 경력단절 여성 첫 상담, 무엇부터 물어보죠?", "새일여성인턴은 어떤 조건이면 참여할 수 있나요?"]
+      "asks": [
+        "퇴직한 50대 사무직, 경력을 살릴 인접 직무가 있을까요?",
+        "중장년 경력지원제는 누가 받을 수 있나요?"
+      ]
     },
     {
-      "id": "mid", "group": "client", "label": "중장년", "short": "중장년",
+      "id": "saeil",
+      "group": "program",
+      "band": "job",
+      "label": "여성 재취업(새일센터)",
+      "short": "새일",
+      "lead": "새일센터 상담 · 새일여성인턴 · 훈련 연결",
+      "tools": [
+        {
+          "id": "policy-match",
+          "when": "새일여성인턴과 다른 제도를 함께 받을 수 있는지 볼 때"
+        },
+        {
+          "id": "intake",
+          "when": "경력이 끊긴 기간과 돌봄 상황을 첫 상담에서 정리할 때"
+        },
+        "transit",
+        "kdt-calc",
+        "trait-flip",
+        "surgery",
+        "portals"
+      ],
+      "asks": [
+        "새일여성인턴은 누가 참여할 수 없나요?",
+        "경력단절 10년 차, 사무직 재취업 첫 상담은 어떻게 시작하죠?"
+      ]
+    },
+    {
+      "id": "senior-job",
+      "group": "program",
+      "band": "job",
+      "label": "노인일자리",
+      "short": "노인일자리",
+      "lead": "공익활동·사회서비스형·시장형 — 소득·건강에 맞춰",
+      "tools": [
+        {
+          "id": "portals",
+          "when": "노인일자리여기·지역 창구를 함께 찾을 때"
+        },
+        {
+          "id": "triage",
+          "when": "생계·건강 위험부터 먼저 확인할 때"
+        },
+        "work-filter",
+        "policy-match",
+        "transit",
+        "translator"
+      ],
+      "asks": [
+        "노인일자리 사업 유형은 어떻게 나뉘어요?",
+        "60대 후반 구직자, 건강이 걱정될 때 어떤 일부터 보죠?"
+      ]
+    },
+    {
+      "id": "disab-job",
+      "group": "program",
+      "band": "job",
+      "label": "장애인 취업지원",
+      "short": "장애인고용",
+      "lead": "장애 유형·정도에 맞는 직무와 고용 지원",
+      "tools": [
+        {
+          "id": "portals",
+          "when": "한국장애인고용공단 취업지원·고용장려금 창구를 찾을 때"
+        },
+        "work-filter",
+        {
+          "id": "intake",
+          "when": "장애 유형·정도와 필요한 편의를 첫 상담에서 정리할 때"
+        },
+        "policy-match",
+        "law",
+        "company",
+        "interview"
+      ],
+      "asks": [
+        "장애인 구직자 첫 상담에서 무엇을 먼저 확인하죠?",
+        "장애인 고용 사업주 지원 제도는 어디서 확인하나요?"
+      ]
+    },
+    {
+      "id": "abroad",
+      "group": "program",
+      "band": "job",
+      "label": "해외취업",
+      "short": "해외취업",
+      "lead": "비자·어학 기준과 현지 계약 확인",
+      "tools": [
+        {
+          "id": "portals",
+          "when": "월드잡플러스 공고·해외 진출 지원 사업을 볼 때"
+        },
+        "surgery",
+        "layer-merge",
+        "interview",
+        "cert",
+        "outlook"
+      ],
+      "asks": [
+        "해외취업 상담에서 먼저 확인할 것은 뭐예요?",
+        "해외취업 지원 사업은 어디서 찾나요?"
+      ]
+    },
+    {
+      "id": "ui",
+      "group": "program",
+      "band": "income",
+      "label": "실업급여·고용보험",
+      "short": "실업급여",
+      "lead": "수급 자격·금액 계산과 근거 조문",
+      "tools": [
+        "pay-calc",
+        "policy-match",
+        "law",
+        "first-year",
+        "translator"
+      ],
+      "asks": [
+        "월급 250만 원, 3년 일하고 권고사직이면 실업급여 얼마예요?",
+        "자발적으로 그만둬도 실업급여 받을 수 있나요?"
+      ]
+    },
+    {
+      "id": "crisis",
+      "group": "program",
+      "band": "income",
+      "label": "생계 위기 연계(긴급복지)",
+      "short": "긴급복지",
+      "lead": "생계·주거 위기 먼저 — 복지 연계 후 취업",
+      "tools": [
+        {
+          "id": "triage",
+          "when": "생계·주거·심리 위기를 다섯 축으로 먼저 가를 때"
+        },
+        {
+          "id": "intake",
+          "when": "위기 상황과 지금 필요한 것을 첫 상담에서 정리할 때"
+        },
+        "policy-match",
+        "hud",
+        {
+          "id": "portals",
+          "when": "복지로·근로복지공단 생활안정 창구를 함께 찾을 때"
+        },
+        "translator"
+      ],
+      "asks": [
+        "당장 생활비가 없는 구직자, 긴급복지지원은 어떻게 연결하나요?",
+        "상담 중 위기 신호가 보이면 무엇부터 해야 하죠?"
+      ]
+    },
+    {
+      "id": "parent",
+      "group": "program",
+      "band": "income",
+      "label": "출산·육아 지원",
+      "short": "출산·육아",
+      "lead": "육아휴직·출산휴가 권리와 복귀 뒤 근로조건",
+      "tools": [
+        {
+          "id": "law",
+          "when": "육아휴직·출산전후휴가 조문을 상황으로 찾을 때"
+        },
+        "first-year",
+        "pay-calc",
+        "posting",
+        "policy-match"
+      ],
+      "asks": [
+        "육아휴직은 입사 후 언제부터 쓸 수 있나요?",
+        "육아휴직 쓰겠다고 하니 불이익을 준다면 어떻게 하죠?"
+      ]
+    },
+    {
+      "id": "train",
+      "group": "program",
+      "band": "skill",
+      "label": "직업훈련·내일배움카드",
+      "short": "훈련",
+      "lead": "훈련비 자부담 계산과 자격·과정 연결",
+      "tools": [
+        "kdt-calc",
+        "policy-match",
+        "cert",
+        "portals",
+        "work-filter"
+      ],
+      "asks": [
+        "국민내일배움카드 자부담은 얼마나 나와요?",
+        "국민취업지원제도 참여자도 내일배움카드 쓸 수 있나요?"
+      ]
+    },
+    {
+      "id": "campus",
+      "group": "program",
+      "band": "skill",
+      "label": "대학 일자리 사업",
+      "short": "대학",
+      "lead": "검사 해석 · 서류 · 면접 · 기업 탐색",
+      "tools": [
+        "vpi",
+        "typetalk",
+        "values",
+        "layer-merge",
+        "surgery",
+        "interview",
+        "portfolio",
+        "company"
+      ],
+      "asks": [
+        "직업선호도검사 결과가 진취형·사회형이면 어떻게 해석하죠?",
+        "자기소개서에 동아리 경험을 직무 역량으로 어떻게 연결하죠?"
+      ]
+    },
+    {
+      "id": "vocational-hs",
+      "group": "program",
+      "band": "skill",
+      "label": "직업계고 취업지원",
+      "short": "직업계고",
+      "lead": "특성화고·마이스터고 — 현장실습과 채용 연계",
+      "tools": [
+        {
+          "id": "portals",
+          "when": "하이파이브 현장실습·채용 연계를 볼 때"
+        },
+        "cert",
+        "careernet",
+        "decalcomania",
+        "surgery",
+        "interview",
+        "first-year"
+      ],
+      "asks": [
+        "특성화고 졸업 예정자 취업 상담은 어떻게 하죠?",
+        "현장실습생도 근로기준법 보호를 받나요?"
+      ]
+    },
+    {
+      "id": "rights",
+      "group": "program",
+      "band": "rights",
+      "label": "근로조건(입사 전후)",
+      "short": "근로조건",
+      "lead": "공고 점검과 입사 뒤 시점별 권리",
+      "tools": [
+        "posting",
+        "first-year",
+        "pay-calc",
+        "law"
+      ],
+      "asks": [
+        "수습 기간에 최저임금보다 적게 줘도 되나요?",
+        "주 15시간 미만 알바도 주휴수당 받나요?"
+      ]
+    },
+    {
+      "id": "remedy",
+      "group": "program",
+      "band": "rights",
+      "label": "권리구제(체불·해고)",
+      "short": "권리구제",
+      "lead": "임금체불·부당해고 — 기한과 구제 창구",
+      "tools": [
+        {
+          "id": "law",
+          "when": "임금체불·부당해고 조문과 쉬운 풀이를 찾을 때"
+        },
+        "pay-calc",
+        "first-year",
+        {
+          "id": "portals",
+          "when": "중앙노동위원회·대한법률구조공단 구제 창구를 찾을 때"
+        },
+        "translator"
+      ],
+      "asks": [
+        "부당해고 구제신청은 언제까지 해야 하나요?",
+        "임금을 못 받고 퇴사한 구직자, 어디부터 안내하죠?"
+      ]
+    },
+    {
+      "id": "injury",
+      "group": "program",
+      "band": "rights",
+      "label": "산재·직업복귀",
+      "short": "산재",
+      "lead": "산재보상 창구와 복귀·전환 직무",
+      "tools": [
+        {
+          "id": "portals",
+          "when": "근로복지공단 산재보상 창구를 안내할 때"
+        },
+        "law",
+        "work-filter",
+        "transit",
+        {
+          "id": "intake",
+          "when": "다친 뒤 할 수 있는 일과 조건을 첫 상담에서 정리할 때"
+        },
+        "kdt-calc"
+      ],
+      "asks": [
+        "일하다 다친 구직자, 산재 신청은 어디서 하나요?",
+        "산재 뒤 원래 일로 못 돌아가면 어떤 직무를 볼 수 있을까요?"
+      ]
+    },
+    {
+      "id": "employer",
+      "group": "program",
+      "band": "biz",
+      "label": "사업주·채용 상담",
+      "short": "사업주",
+      "lead": "공고 점검 · 직무 분석 · 채용 지원 제도",
+      "tools": [
+        "posting",
+        "surgery",
+        "work-filter",
+        "company",
+        "law",
+        {
+          "id": "portals",
+          "when": "외국인 고용(EPS)·장애인 고용 사업주 창구를 찾을 때"
+        },
+        "policy-match"
+      ],
+      "asks": [
+        "구인 공고에 나이 제한을 써도 되나요?",
+        "외국인 근로자 고용허가 절차는 어디서 확인하나요?"
+      ]
+    },
+    {
+      "id": "startup",
+      "group": "program",
+      "band": "biz",
+      "label": "창업·N잡·프리랜서",
+      "short": "창업·N잡",
+      "lead": "취업과 창업 사이 — 지원사업과 현실 점검",
+      "tools": [
+        {
+          "id": "portals",
+          "when": "K-Startup 지원사업과 프리랜서 창구를 함께 볼 때"
+        },
+        "company",
+        "fin-lab",
+        "outlook",
+        "emerging",
+        "policy-match",
+        "translator"
+      ],
+      "asks": [
+        "취업과 창업 사이에서 고민하는 내담자, 어떤 정보부터 보여 주죠?",
+        "프리랜서도 실업급여를 받을 수 있나요?"
+      ]
+    },
+    {
+      "id": "teen",
+      "group": "client",
+      "band": "life",
+      "label": "청소년",
+      "short": "청소년",
+      "lead": "흥미·가치에서 학과와 직업으로",
+      "tools": [
+        "values",
+        "typetalk",
+        "decalcomania",
+        "careernet",
+        "univ",
+        "outlook",
+        "cert"
+      ],
+      "asks": [
+        "사람 돕는 걸 좋아하는 고등학생에게 맞는 학과는 뭐가 있을까요?",
+        "진로를 정하지 못한 학생과 첫 상담은 어떻게 시작하죠?"
+      ]
+    },
+    {
+      "id": "youth",
+      "group": "client",
+      "band": "life",
+      "label": "청년",
+      "short": "청년",
+      "lead": "첫 취업 — 제도 연계와 서류·면접",
+      "tools": [
+        "intake",
+        "policy-match",
+        "vpi",
+        "surgery",
+        "layer-merge",
+        "interview",
+        "company",
+        "reality"
+      ],
+      "asks": [
+        "졸업 후 1년째 구직 중인 청년, 받을 수 있는 제도가 뭐예요?",
+        "공백기를 면접에서 어떻게 설명하면 좋을까요?"
+      ]
+    },
+    {
+      "id": "mid",
+      "group": "client",
+      "band": "life",
+      "label": "중장년",
+      "short": "중장년",
       "lead": "퇴직 뒤 재취업 — 현실 조건과 인접 직무",
       "tools": [
-        { "id": "intake", "when": "퇴직 사유·경력·건강·생계 조건을 첫 상담에서 정리할 때" },
-        "policy-match", "transit", "work-filter", "kdt-calc", "cert", "surgery", "reality"
+        {
+          "id": "intake",
+          "when": "퇴직 사유·경력·건강·생계 조건을 첫 상담에서 정리할 때"
+        },
+        "policy-match",
+        "transit",
+        "work-filter",
+        "kdt-calc",
+        "cert",
+        "surgery",
+        "reality"
       ],
-      "asks": ["중장년 경력지원제는 누가 받을 수 있나요?", "50대 재취업 상담에서 먼저 확인할 것은 뭐예요?"]
+      "asks": [
+        "중장년 경력지원제는 누가 받을 수 있나요?",
+        "50대 재취업 상담에서 먼저 확인할 것은 뭐예요?"
+      ]
+    },
+    {
+      "id": "senior",
+      "group": "client",
+      "band": "life",
+      "label": "고령자(60세 이상)",
+      "short": "고령자",
+      "lead": "소득·건강에 맞춘 일 — 노인일자리와 재취업",
+      "tools": [
+        {
+          "id": "intake",
+          "when": "소득·건강·이동 조건을 첫 상담에서 정리할 때"
+        },
+        {
+          "id": "triage",
+          "when": "생계·건강 위험이 있는지 먼저 볼 때"
+        },
+        "work-filter",
+        "transit",
+        {
+          "id": "portals",
+          "when": "노인일자리여기·50플러스 창구를 찾을 때"
+        },
+        "cert",
+        "translator"
+      ],
+      "asks": [
+        "65세 구직자, 노인일자리 말고 일반 일자리도 같이 볼 수 있나요?",
+        "고령 구직자 첫 상담에서 무엇을 먼저 묻죠?"
+      ]
+    },
+    {
+      "id": "women",
+      "group": "client",
+      "band": "cond",
+      "label": "여성(경력보유여성)",
+      "short": "여성",
+      "lead": "경력 이음 — 새일센터 · 훈련 · 재진입 노선",
+      "tools": [
+        {
+          "id": "intake",
+          "when": "경력이 끊긴 기간과 돌봄 상황을 첫 상담에서 정리할 때"
+        },
+        "policy-match",
+        "transit",
+        "kdt-calc",
+        "trait-flip",
+        "surgery",
+        "portals"
+      ],
+      "asks": [
+        "40대 경력단절 여성 첫 상담, 무엇부터 물어보죠?",
+        "새일여성인턴은 어떤 조건이면 참여할 수 있나요?"
+      ]
+    },
+    {
+      "id": "disabled",
+      "group": "client",
+      "band": "cond",
+      "label": "장애인",
+      "short": "장애인",
+      "lead": "유형·정도에 맞는 직무와 편의",
+      "tools": [
+        {
+          "id": "intake",
+          "when": "장애 유형·정도와 필요한 편의를 첫 상담에서 정리할 때"
+        },
+        "work-filter",
+        {
+          "id": "portals",
+          "when": "한국장애인고용공단 취업지원을 연결할 때"
+        },
+        "policy-match",
+        "surgery",
+        "interview",
+        "law"
+      ],
+      "asks": [
+        "장애 사실을 면접에서 밝혀야 하나요?",
+        "장애인 구직자에게 맞는 직무는 어떻게 좁혀 가죠?"
+      ]
+    },
+    {
+      "id": "migrant",
+      "group": "client",
+      "band": "cond",
+      "label": "이주배경(결혼이민·외국인)",
+      "short": "이주배경",
+      "lead": "체류 자격 확인 · 한국어 · 다국어 창구",
+      "tools": [
+        {
+          "id": "portals",
+          "when": "다누리·EPS 고용허가제 창구를 찾을 때"
+        },
+        {
+          "id": "translator",
+          "when": "내담자가 쓰는 낯선 현장 용어를 바로 풀 때"
+        },
+        {
+          "id": "intake",
+          "when": "체류 자격과 한국어 수준을 첫 상담에서 정리할 때"
+        },
+        "policy-match",
+        "first-year",
+        "law"
+      ],
+      "asks": [
+        "결혼이민자 취업 상담, 무엇부터 확인하죠?",
+        "외국인 근로자가 사업장을 바꿀 수 있는 경우는요?"
+      ]
+    },
+    {
+      "id": "defector",
+      "group": "client",
+      "band": "cond",
+      "label": "북한이탈주민",
+      "short": "북한이탈",
+      "lead": "정착 지원 연계 · 학력·경력 인정",
+      "tools": [
+        {
+          "id": "portals",
+          "when": "남북하나재단·지역 하나센터를 연결할 때"
+        },
+        {
+          "id": "intake",
+          "when": "학력·경력 인정 상태를 첫 상담에서 정리할 때"
+        },
+        "translator",
+        "kdt-calc",
+        "cert",
+        "surgery",
+        "interview"
+      ],
+      "asks": [
+        "북한이탈주민 취업 상담은 어디와 연계하죠?",
+        "북한에서의 경력을 이력서에 어떻게 쓰면 좋을까요?"
+      ]
+    },
+    {
+      "id": "low-income",
+      "group": "client",
+      "band": "cond",
+      "label": "저소득·위기가구",
+      "short": "위기가구",
+      "lead": "생계 먼저 — 위기 판정과 제도 연계",
+      "tools": [
+        {
+          "id": "triage",
+          "when": "생계·주거·심리 위기를 먼저 가를 때"
+        },
+        "hud",
+        "policy-match",
+        {
+          "id": "intake",
+          "when": "가구 소득·부채·돌봄 상황을 첫 상담에서 정리할 때"
+        },
+        {
+          "id": "portals",
+          "when": "복지로·근로복지공단 생활안정 창구를 찾을 때"
+        },
+        "pay-calc"
+      ],
+      "asks": [
+        "기초생활수급자도 국민취업지원제도에 참여할 수 있나요?",
+        "빚 때문에 급하게 일자리를 찾는 구직자, 무엇부터 보죠?"
+      ]
+    },
+    {
+      "id": "self-employed",
+      "group": "client",
+      "band": "cond",
+      "label": "폐업 자영업자·프리랜서",
+      "short": "자영업",
+      "lead": "폐업 뒤 소득 공백 — 제도 확인과 재취업",
+      "tools": [
+        {
+          "id": "triage",
+          "when": "폐업 뒤 생계 위기와 구직 의지를 함께 볼 때"
+        },
+        "policy-match",
+        "hud",
+        "transit",
+        "trait-flip",
+        "surgery",
+        "translator"
+      ],
+      "asks": [
+        "폐업한 자영업자도 실업급여를 받을 수 있나요?",
+        "사장으로 일한 경력을 이력서에 어떻게 쓰죠?"
+      ]
+    },
+    {
+      "id": "employed",
+      "group": "client",
+      "band": "cond",
+      "label": "재직자·이직 준비",
+      "short": "재직자",
+      "lead": "다니면서 준비 — 역량·조건·이직 동선",
+      "tools": [
+        "first-year",
+        "pay-calc",
+        "layer-merge",
+        "surgery",
+        "kdt-calc",
+        "cert",
+        "company",
+        "fin-lab"
+      ],
+      "asks": [
+        "재직 중에도 내일배움카드를 쓸 수 있나요?",
+        "이직할 회사의 재무 상태는 어떻게 확인하죠?"
+      ]
+    },
+    {
+      "id": "withdrawn",
+      "group": "client",
+      "band": "cond",
+      "label": "구직 단념·고립 청년",
+      "short": "고립 청년",
+      "lead": "쉬었음·은둔 — 관계 회복부터 천천히",
+      "tools": [
+        {
+          "id": "intake",
+          "when": "구직 활동을 오래 쉰 이유와 하루 리듬을 첫 상담에서 정리할 때"
+        },
+        {
+          "id": "talk",
+          "when": "말이 적은 내담자에게 되받아 주기·질문 바꾸기를 연습할 때"
+        },
+        "values",
+        "typetalk",
+        {
+          "id": "policy-match",
+          "when": "청년도전지원사업 등 참여 요건을 확인할 때"
+        },
+        "triage"
+      ],
+      "asks": [
+        "1년 넘게 쉬었다는 청년, 첫 상담에서 부담 없이 시작하려면요?",
+        "구직을 포기한 청년에게 맞는 사업이 있나요?"
+      ]
     }
   ],
   "asks": [
