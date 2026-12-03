@@ -93,7 +93,7 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
     guide = sft_format.guide_text()
     pool, check_line = (leak_pool() if check_leak else (None, None))
     out, dropped, seen_ids, seen_q = [], [], set(), set()
-    shaped = {"permuted": 0, "mentioned": 0, "unchanged": 0}
+    shaped = {"permuted": 0, "mentioned": 0, "coverage": 0, "unchanged": 0}
 
     for split in ("train", "valid"):
         path = os.path.join(root, f"{split}.jsonl")
@@ -129,6 +129,8 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
                 shaped["permuted" if info["permuted"] else "unchanged"] += 1
                 if info["mentioned"]:
                     shaped["mentioned"] += 1
+                if info.get("coverage"):
+                    shaped["coverage"] += 1
             messages = sft_format.build_messages(record, guide=guide)
             inputs = sft_format.to_serve_inputs(record)
             if not inputs["question"]:
