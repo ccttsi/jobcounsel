@@ -65,7 +65,7 @@ class MainActivity : Activity() {
         col.addView(text("홈 화면·알림창·잠금화면에서 오늘의 카드를 한 장씩 넘겨 봅니다.", 14f, R.color.muted).apply { setPadding(0, dp(6f), 0, dp(8f)) })
 
         for (f in Feed.entries) {
-            col.addView(text(if (f == Feed.BRIEFING) "오늘 브리핑" else "이머징 인더스트리", 13f, R.color.muted, bold = true).apply { setPadding(dp(4f), dp(18f), 0, dp(8f)) })
+            col.addView(text(f.title, 13f, R.color.muted, bold = true).apply { setPadding(dp(4f), dp(18f), 0, dp(8f)) })
             col.addView(preview(f), LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(196f)))
             col.addView(button("홈 화면에 놓기") { pin(f) }, lp(top = 10f))
         }
@@ -118,7 +118,7 @@ class MainActivity : Activity() {
         status = text("", 12.5f, R.color.muted).apply { setPadding(dp(4f), dp(10f), 0, 0) }
         col.addView(status)
 
-        if (Store.edition(this, Feed.BRIEFING) == null) refresh()
+        if (Feed.entries.any { Store.edition(this, it) == null }) refresh()   // 새 지면이 더해진 뒤 처음 열 때도 받는다
     }
 
     /** 미리보기 = 홈 위젯과 똑같은 그림(같은 RemoteViews를 앱 안에 펼친다). ◀ ▶·누르기도 위젯과 같이 동작한다. */
@@ -148,7 +148,7 @@ class MainActivity : Activity() {
         val app = applicationContext
         Thread {
             val rv = Render.root(app, f, Geom(wDp, 196), preview = true)
-            // 첫 화면이 다 그려진 뒤, 지면마다 한 프레임씩 떨어뜨려 펼친다(두 장을 한 프레임에 몰지 않게)
+            // 첫 화면이 다 그려진 뒤, 지면마다 두 프레임씩 떨어뜨려 펼친다(여러 장을 한 프레임에 몰지 않게)
             frame.postDelayed({
                 if (isDestroyed || drawGen[f] != gen) return@postDelayed
                 val v = rv.apply(this, frame)
@@ -156,7 +156,7 @@ class MainActivity : Activity() {
                 frame.addView(v, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
                 // 그리는 사이 넘겼으면 그 장으로 맞춘다
                 if (shown[f] != Store.index(this, f)) turn(f)
-            }, if (f.ordinal == 0) 16L else 48L)
+            }, 16L + f.ordinal * 32L)
         }.start()
     }
 
@@ -230,7 +230,7 @@ class MainActivity : Activity() {
     private fun sync() {
         Feed.entries.forEach { if (shown[it] == null) drawCard(it) }
         notifySwitch.isChecked = notifyOn && Notifier.allowed(this)
-        feedBtn.text = "알림에 먼저 띄울 지면 · " + (if (notifyFeed == Feed.BRIEFING) "브리핑" else "이머징")
+        feedBtn.text = "알림에 먼저 띄울 지면 · " + notifyFeed.label
         feedBtn.visibility = if (notifySwitch.isChecked) View.VISIBLE else View.GONE
         val parts = Feed.entries.mapNotNull { f ->
             val e = Store.edition(this, f) ?: return@mapNotNull null

@@ -302,21 +302,152 @@ def turn_orbit(pa, dir):
     t += HOLD()
     return wrap(g, t, f"카드 넘김(이머징·우주): 궤도 위로 빛의 꼬리가 {way}으로 감겨 돌고, 불꽃 알갱이가 궤도를 따라 회전한다. 나타날 때·사라질 때 옅어지며. 끝난 뒤엔 보이지 않는 쉼이 이어진다(다시 재생 방지).", "root")
 
+# ── 전망: 나침반 관측대 — 아홉 동인 눈금이 차례로 켜지고, 바늘이 흔들리다 자리 잡고, 등고선이 천천히 흐른다 ──
+OL_C = (282, 80)
+NEEDLE = "M0,-30 L5.2,0 L0,30 L-5.2,0 Z"
+NEEDLE_N = "M0,-30 L5.2,0 L-5.2,0 Z"
+
+def ticks(a, ind, name="k", alpha0=None):
+    """바깥 고리 위 아홉 눈금(40°마다, 위쪽부터). 각 눈금은 회전 그룹 안의 짧은 막대."""
+    g = ""
+    for k in range(9):
+        fa = f' android:fillAlpha="{alpha0}"' if alpha0 is not None else ""
+        g += (f'{ind}<group android:rotation="{k*40}">\n'
+              f'{ind}    <path android:name="{name}{k}" android:fillColor="#{a}FFFFFF"{fa} android:pathData="M-1.6,-66 L1.6,-66 L1.2,-55 L-1.2,-55 Z" />\n'
+              f'{ind}</group>\n')
+    return g
+
+def compass(na, ra, ka, ca):
+    cx, cy = OL_C; g = ""; t = ""
+    # 등고선: 왼쪽 넓은 곳을 가로지르는 완만한 곡선 셋이 서로 다른 속도로 좌우로 흐른다(지형도의 결)
+    for k, (y, amp, ms, al) in enumerate([(52, 10, 9000, 1.0), (104, 13, 12000, 0.8), (156, 9, 10500, 0.6)]):
+        d = f"M-40,{y} C40,{y-amp} 90,{y+amp} 160,{y} S280,{y-amp} 400,{y}"
+        g += (f'            <group android:name="i{k}">\n'
+              f'                <path android:strokeColor="#{A(ca*al)}FFFFFF" android:strokeWidth="1" android:strokeLineCap="round" android:pathData="{d}" />\n'
+              f'            </group>\n')
+        t += tgt(f"i{k}", oa("translateX", -14, 14, ms), oa("translateY", -3, 3, ms*2//3))
+    # 관측점: 등고선 위 작은 점이 천천히 깜빡인다
+    for k, (x, y, ms) in enumerate([(46, 50, 2600), (128, 104, 3400), (84, 156, 3000), (190, 60, 3800)]):
+        g += f'            <path android:name="o{k}" android:fillColor="#{A(ca*1.6)}FFFFFF" android:fillAlpha="0.25" android:pathData="{circle(x,y,1.8)}" />\n'
+        t += tgt(f"o{k}", oa("fillAlpha", 0.25, 1, ms))
+    # 고리 둘
+    g += f'            <path android:strokeColor="#{A(ra)}FFFFFF" android:strokeWidth="0.9" android:pathData="{circle(cx,cy,60)}" />\n'
+    g += f'            <path android:strokeColor="#{A(ra*0.7)}FFFFFF" android:strokeWidth="0.7" android:pathData="{circle(cx,cy,38)}" />\n'
+    # 안쪽 장미(얇은 네 꼭지): 아주 천천히 한 바퀴(60초)
+    rose = "M0,-36 L2.4,-2.4 L36,0 L2.4,2.4 L0,36 L-2.4,2.4 L-36,0 L-2.4,-2.4 Z"
+    g += (f'            <group android:name="rose" android:translateX="{cx}" android:translateY="{cy}" android:rotation="22">\n'
+          f'                <path android:fillColor="#{A(ra*0.8)}FFFFFF" android:pathData="{rose}" />\n'
+          f'            </group>\n')
+    t += tgt("rose", oa("rotation", 22, 382, 60000, "restart", "linear"))
+    # 아홉 눈금: 위쪽부터 차례로 켜졌다 꺼진다 — 아홉 동인을 차례로 훑는 결
+    g += f'            <group android:translateX="{cx}" android:translateY="{cy}">\n'
+    g += ticks(A(ka), "                ", "k", 0.3)
+    g += '            </group>\n'
+    for k in range(9):
+        t += tgt(f"k{k}", oa("fillAlpha", 0.3, 1, 600, "reverse", "accelerate_decelerate", k*600))
+    # 바늘: 크게 천천히 흔들리고(4.2초) 그 안에서 잘게 떨린다(1.3초) — 자리 잡으려는 나침반
+    g += (f'            <group android:name="nd" android:translateX="{cx}" android:translateY="{cy}" android:rotation="-16">\n'
+          f'                <group android:name="ndj">\n'
+          f'                    <path android:fillColor="#{A(na*0.45)}FFFFFF" android:pathData="{NEEDLE}" />\n'
+          f'                    <path android:fillColor="#{A(na)}FFFFFF" android:pathData="{NEEDLE_N}" />\n'
+          f'                </group>\n'
+          f'            </group>\n'
+          f'            <path android:fillColor="#{A(na)}FFFFFF" android:pathData="{circle(cx,cy,3.2)}" />\n')
+    t += tgt("nd", oa("rotation", -16, 24, 4200))
+    t += tgt("ndj", oa("rotation", -3.5, 3.5, 1300))
+    return wrap(g, t, "전망 = 나침반 관측대: 아홉 동인을 뜻하는 눈금 아홉이 위쪽부터 차례로 켜지고, 바늘이 흔들리며 자리 잡으려 하고, 안쪽 장미가 아주 천천히 돌고(60초), 왼쪽 등고선이 좌우로 흐른다.")
+
+# ── 카드 넘김: 전망 = 눈금 고리가 한 칸(40°) 돌고, 바깥 고리를 훑는 빛이 지나가고, 바늘이 넘쳤다 되돌아와 선다 ──
+#    dir = -1: 다음 카드(시계 방향 한 칸), +1: 이전 카드(시계 반대 방향 한 칸).
+def turn_compass(pa, dir):
+    cx, cy = OL_C; g = ""; t = ""
+    sgn = 1 if dir < 0 else -1
+    d = circle(cx, cy, 60)
+    g += f'            <path android:name="sw" android:strokeColor="#{A(pa)}FFFFFF" android:strokeWidth="2.4" android:strokeAlpha="0" android:strokeLineCap="round" android:trimPathStart="0" android:trimPathEnd="0.16" android:trimPathOffset="0.5" android:pathData="{d}" />\n'
+    t += tgt("sw", "<set>" + once("trimPathOffset", 0.5, round(0.5 - sgn*0.42, 2), 900, "decelerate_quad")
+             + once("strokeAlpha", 0, 1, 120, "linear") + once("strokeAlpha", 1, 0, 780, "linear_out_slow_in", 120)
+             + once("trimPathEnd", 0.16, 0.03, 900, "linear_out_slow_in") + "</set>")
+    g += f'            <group android:name="kr" android:translateX="{cx}" android:translateY="{cy}" android:rotation="0">\n'
+    g += ticks(A(pa), "                ", "q", 0)
+    g += '            </group>\n'
+    t += tgt("kr", once("rotation", 0, sgn*40, 820, "decelerate_cubic"))
+    for k in range(9):
+        off = k*30
+        t += tgt(f"q{k}", "<set>" + once("fillAlpha", 0, 1, 140, "linear", off) + once("fillAlpha", 1, 0, 760, "linear_out_slow_in", off + 140) + "</set>")
+    g += (f'            <group android:name="nd" android:translateX="{cx}" android:translateY="{cy}">\n'
+          f'                <path android:name="ndp" android:fillColor="#{A(pa)}FFFFFF" android:fillAlpha="0" android:pathData="{NEEDLE_N}" />\n'
+          f'            </group>\n')
+    seq = [(0, sgn*52, 260), (sgn*52, sgn*30, 220), (sgn*30, sgn*44, 200), (sgn*44, sgn*40, 220)]
+    off = 0; parts = ""
+    for a, b, ms in seq:
+        parts += once("rotation", a, b, ms, "accelerate_decelerate", off); off += ms
+    t += tgt("nd", "<set>" + parts + "</set>")
+    t += tgt("ndp", "<set>" + once("fillAlpha", 0, 1, 100, "linear") + once("fillAlpha", 1, 0, 500, "linear_out_slow_in", 700) + "</set>")
+    g += (f'            <group android:name="pr" android:translateX="{cx}" android:translateY="{cy}" android:scaleX="0.2" android:scaleY="0.2">\n'
+          f'                <path android:name="prp" android:strokeColor="#{A(pa*0.7)}FFFFFF" android:strokeWidth="2" android:strokeAlpha="0" android:pathData="{circle(0,0,60)}" />\n'
+          f'            </group>\n')
+    t += tgt("pr", once("scaleX", 0.2, 1.25, 1000, "decelerate_cubic"), once("scaleY", 0.2, 1.25, 1000, "decelerate_cubic"))
+    t += tgt("prp", "<set>" + once("strokeAlpha", 0, 1, 90, "linear") + once("strokeAlpha", 1, 0, 910, "linear_out_slow_in", 90) + "</set>")
+    t += HOLD()
+    way = "시계 방향(다음 카드)" if dir < 0 else "시계 반대 방향(이전 카드)"
+    return wrap(g, t, f"카드 넘김(전망·나침반): 아홉 눈금이 {way}으로 한 칸(40°) 돌고, 바깥 고리를 훑는 빛이 지나가고, 바늘이 넘쳤다 되돌아와 선다. 끝난 뒤엔 보이지 않는 쉼(다시 재생 방지).", "root")
+
+# ── 흔들기: 전망 = 바늘이 빙글 두 바퀴 돌다 흔들리며 멈추고, 아홉 방향으로 빛줄기가 뻗고, 고리 둘이 퍼진다 ──
+def spin(pa, ca):
+    cx, cy = OL_C; g = ""; t = ""
+    for k, off in enumerate([0, 220]):
+        g += (f'            <group android:name="g{k}" android:translateX="{cx}" android:translateY="{cy}" android:scaleX="0.3" android:scaleY="0.3">\n'
+              f'                <path android:name="g{k}p" android:strokeColor="#{A(pa*0.8)}FFFFFF" android:strokeWidth="2.2" android:strokeAlpha="0" android:pathData="{circle(0,0,70)}" />\n'
+              f'            </group>\n')
+        t += tgt(f"g{k}", once("scaleX", 0.3, 2.6, 1300, "decelerate_cubic", off), once("scaleY", 0.3, 2.6, 1300, "decelerate_cubic", off))
+        t += tgt(f"g{k}p", "<set>" + once("strokeAlpha", 0, 1, 100, "linear", off) + once("strokeAlpha", 1, 0, 1200, "linear_out_slow_in", off + 100) + "</set>")
+    for k in range(9):
+        off = (k % 3) * 60
+        g += (f'            <group android:translateX="{cx}" android:translateY="{cy}" android:rotation="{k*40 - 90}">\n'
+              f'                <group android:name="r{k}" android:translateX="40" android:scaleX="0.3">\n'
+              f'                    <path android:name="r{k}p" android:fillColor="#{A(pa)}FFFFFF" android:fillAlpha="0" android:pathData="M0,-1 L36,-0.5 L36,0.5 L0,1 Z" />\n'
+              f'                </group>\n'
+              f'            </group>\n')
+        t += tgt(f"r{k}", once("translateX", 40, 210, 900, "accelerate_quad", off), once("scaleX", 0.3, 2.0, 900, "accelerate_quad", off))
+        t += tgt(f"r{k}p", "<set>" + once("fillAlpha", 0, 1, 120, "linear", off) + once("fillAlpha", 1, 0, 780, "accelerate_quad", off + 120) + "</set>")
+    g += (f'            <group android:name="nd" android:translateX="{cx}" android:translateY="{cy}">\n'
+          f'                <path android:fillColor="#{A(pa*0.45)}FFFFFF" android:pathData="{NEEDLE}" />\n'
+          f'                <path android:fillColor="#{A(pa)}FFFFFF" android:pathData="{NEEDLE_N}" />\n'
+          f'            </group>\n'
+          f'            <path android:fillColor="#{A(pa)}FFFFFF" android:pathData="{circle(cx,cy,3.4)}" />\n')
+    seq = [(0, 720, 1000, "decelerate_quad"), (720, 744, 220, "accelerate_decelerate"), (744, 708, 300, "accelerate_decelerate"),
+           (708, 728, 260, "accelerate_decelerate"), (728, 720, 240, "accelerate_decelerate")]
+    off = 0; parts = ""
+    for a, b, ms, ip in seq:
+        parts += once("rotation", a, b, ms, ip, off); off += ms
+    t += tgt("nd", "<set>" + parts + "</set>")
+    for k, (x, y) in enumerate([(40,30),(120,22),(200,40),(330,168),(150,172),(30,128),(240,154),(346,26),(96,96)]):
+        g += f'            <path android:name="x{k}" android:fillColor="#{A(ca)}FFFFFF" android:fillAlpha="0" android:pathData="{circle(x,y,1.8)}" />\n'
+        t += tgt(f"x{k}", oa("fillAlpha", 0, 1, 280, "reverse", "decelerate_quad", 300 + (k % 5) * 120, "1"))
+    t += FADE()
+    return wrap(g, t, "흔들기(전망·나침반): 바늘이 빙글 두 바퀴 돌다 흔들리며 멈추고, 아홉 방향으로 빛줄기가 뻗고, 고리 둘이 퍼진다 — 한 번만, 끝 0.6초는 전체가 옅어진다.", "root")
+
 def write_all():
     # 밤은 밝은 카드 색이라 조금 진하게, 낮은 짙은 카드 색이라 더 옅게. 둘 다 글자 뒤에서 비치는 정도.
     open("drawable/aura.xml", "w").write(tank(0.30, 0.34, (0.025, 0.07)))
     open("drawable-night/aura.xml", "w").write(tank(0.40, 0.45, (0.03, 0.10)))
     open("drawable/orbit.xml", "w").write(orbit(0.34, 0.20, 0.45))
     open("drawable-night/orbit.xml", "w").write(orbit(0.46, 0.24, 0.65))
+    open("drawable/compass.xml", "w").write(compass(0.34, 0.22, 0.42, 0.13))
+    open("drawable-night/compass.xml", "w").write(compass(0.46, 0.26, 0.6, 0.17))
     open("drawable/scatter.xml", "w").write(scatter(0.45, 0.5))
     open("drawable-night/scatter.xml", "w").write(scatter(0.6, 0.65))
     open("drawable/shower.xml", "w").write(shower(0.55, 0.6))
     open("drawable-night/shower.xml", "w").write(shower(0.75, 0.8))
+    open("drawable/spin.xml", "w").write(spin(0.55, 0.6))
+    open("drawable-night/spin.xml", "w").write(spin(0.75, 0.8))
     for d, suf in [(-1, "n"), (1, "p")]:      # n = 다음 카드(▶), p = 이전 카드(◀)
         open(f"drawable/turn_br_{suf}.xml", "w").write(turn_water(0.5, d))
         open(f"drawable-night/turn_br_{suf}.xml", "w").write(turn_water(0.7, d))
         open(f"drawable/turn_em_{suf}.xml", "w").write(turn_orbit(0.6, d))
         open(f"drawable-night/turn_em_{suf}.xml", "w").write(turn_orbit(0.85, d))
+        open(f"drawable/turn_ol_{suf}.xml", "w").write(turn_compass(0.6, d))
+        open(f"drawable-night/turn_ol_{suf}.xml", "w").write(turn_compass(0.85, d))
 
 if __name__ == "__main__":
     write_all()

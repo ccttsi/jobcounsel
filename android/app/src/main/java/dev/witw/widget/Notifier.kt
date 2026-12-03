@@ -21,7 +21,7 @@ object Notifier {
         val nm = c.getSystemService(NotificationManager::class.java)
         if (nm.getNotificationChannel(CH) != null) return
         val ch = NotificationChannel(CH, "오늘 카드", NotificationManager.IMPORTANCE_DEFAULT).apply {
-            description = "브리핑·이머징 카드를 알림창과 잠금화면에 띄웁니다"
+            description = "브리핑·이머징·전망 카드를 알림창과 잠금화면에 띄웁니다"
             setSound(null, null)
             enableVibration(false)
             setShowBadge(false)
@@ -48,12 +48,12 @@ object Notifier {
         val n = e.cards.size
         val i = Store.index(c, e.feed).coerceIn(0, n - 1)
         val card = e.cards[i]
-        val base = if (e.feed == Feed.BRIEFING) 300 else 400
+        val base = when (e.feed) { Feed.BRIEFING -> 300; Feed.EMERGING -> 400; Feed.OUTLOOK -> 600 }
         val body = listOf(card.sub, card.text, listOf(card.num, card.numLabel).filter { it.isNotBlank() }.joinToString("  "))
             .filter { it.isNotBlank() }.joinToString("\n")
         val b = Notification.Builder(c, CH)
             .setSmallIcon(R.drawable.ic_stat)
-            .setColor(c.getColor(if (e.feed == Feed.BRIEFING) R.color.acc_br else R.color.acc_em))
+            .setColor(c.getColor(when (e.feed) { Feed.BRIEFING -> R.color.acc_br; Feed.EMERGING -> R.color.acc_em; Feed.OUTLOOK -> R.color.acc_ol }))
             .setSubText("${e.head} · ${i + 1}/$n")
             .setContentTitle(card.title)
             .setContentText(listOf(card.cat, card.sub).filter { it.isNotBlank() }.joinToString(" · "))

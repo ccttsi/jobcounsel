@@ -39,6 +39,7 @@ abstract class CardWidget(private val feed: Feed) : AppWidgetProvider() {
 
 class BriefingWidget : CardWidget(Feed.BRIEFING)
 class EmergingWidget : CardWidget(Feed.EMERGING)
+class OutlookWidget : CardWidget(Feed.OUTLOOK)
 
 /** 위젯 카드를 누르면 잠깐 거쳐 브라우저로 자료실의 «지금 보이는 카드»를 연다(화면 없음). */
 class OpenActivity : android.app.Activity() {
@@ -58,7 +59,11 @@ class OpenActivity : android.app.Activity() {
 data class Geom(val wDp: Int, val hDp: Int)
 
 object Render {
-    fun provider(f: Feed) = if (f == Feed.BRIEFING) BriefingWidget::class.java else EmergingWidget::class.java
+    fun provider(f: Feed): Class<out CardWidget> = when (f) {
+        Feed.BRIEFING -> BriefingWidget::class.java
+        Feed.EMERGING -> EmergingWidget::class.java
+        Feed.OUTLOOK -> OutlookWidget::class.java
+    }
     private fun ids(c: Context, f: Feed) = AppWidgetManager.getInstance(c).getAppWidgetIds(ComponentName(c, provider(f)))
     private fun index(c: Context, f: Feed): Int {
         val n = Store.edition(c, f)?.cards?.size ?: 0
@@ -91,15 +96,17 @@ object Render {
 
     /* ───────── 장면: 늘 도는 장면(바탕) · 넘김 효과 · 흔들기 효과 ───────── */
 
-    fun sceneId(f: Feed) = if (f == Feed.BRIEFING) R.id.aura else R.id.orbit
+    /** 늘 도는 장면: 브리핑 = 어항, 이머징 = 궤도 관측, 전망 = 나침반(아홉 동인 눈금). */
+    fun sceneId(f: Feed) = when (f) { Feed.BRIEFING -> R.id.aura; Feed.EMERGING -> R.id.orbit; Feed.OUTLOOK -> R.id.compass }
     /** 넘김 효과: dir > 0 다음(▶), dir < 0 이전(◀) — 방향이 거울로 바뀐다. */
-    fun turnId(f: Feed, dir: Int) = when {
-        f == Feed.BRIEFING && dir >= 0 -> R.id.turn_br_n
-        f == Feed.BRIEFING -> R.id.turn_br_p
-        dir >= 0 -> R.id.turn_em_n
-        else -> R.id.turn_em_p
+    fun turnId(f: Feed, dir: Int) = when (f) {
+        Feed.BRIEFING -> if (dir >= 0) R.id.turn_br_n else R.id.turn_br_p
+        Feed.EMERGING -> if (dir >= 0) R.id.turn_em_n else R.id.turn_em_p
+        Feed.OUTLOOK -> if (dir >= 0) R.id.turn_ol_n else R.id.turn_ol_p
     }
-    fun burstId(f: Feed) = if (f == Feed.BRIEFING) R.id.burst_br else R.id.burst_em
+    fun burstId(f: Feed) = when (f) { Feed.BRIEFING -> R.id.burst_br; Feed.EMERGING -> R.id.burst_em; Feed.OUTLOOK -> R.id.burst_ol }
+    /** 위젯 단추의 요청 번호 묶음(지면마다 겹치지 않게). */
+    fun base(f: Feed) = when (f) { Feed.BRIEFING -> 100; Feed.EMERGING -> 200; Feed.OUTLOOK -> 500 }
 
     /** 지금 보이는 카드의 갈래 색(자원 id). */
     fun hueRes(c: Context, f: Feed): Int? {
@@ -172,7 +179,7 @@ object Render {
     /** 위젯 전체. 카드는 모두 ViewFlipper 자식으로 미리 넣는다. 앱 미리보기도 이 함수를 그대로 쓴다. */
     fun root(c: Context, f: Feed, g: Geom, preview: Boolean = false): RemoteViews {
         val v = RemoteViews(c.packageName, R.layout.widget_root)
-        val base = if (f == Feed.BRIEFING) 100 else 200
+        val base = base(f)
         val ed = Store.edition(c, f)
         val cards = ed?.cards ?: emptyList()
         val date = ed?.date?.split("-")?.takeIf { it.size == 3 }?.let { "${it[1].toInt()}.${it[2].toInt()}" } ?: ""
@@ -194,9 +201,9 @@ object Render {
         v.setOnClickPendingIntent(R.id.next, action(c, ActionReceiver.NEXT, f, base + 2))
         if (has) { v.setDisplayedChild(R.id.flipper, index(c, f)); v.setDisplayedChild(R.id.flipper_back, index(c, f)) }
         v.setFloat(R.id.flipper, "setAlpha", 1f); v.setFloat(R.id.flipper_back, "setAlpha", 0f)
-        // 늘 도는 장면(바탕): 브리핑은 어항, 이머징은 궤도 관측. 지금 카드 색으로 물든다. 움직임을 끄면 GONE이라 그리기도 멈춘다.
+        // 늘 도는 장면(바탕): 브리핑은 어항, 이머징은 궤도 관측, 전망은 나침반. 지금 카드 색으로 물든다. 움직임을 끄면 GONE이라 그리기도 멈춘다.
+        for (o in Feed.entries) if (o != f) v.setViewVisibility(sceneId(o), View.GONE)
         v.setViewVisibility(sceneId(f), if (has && c.motionOn) View.VISIBLE else View.GONE)
-        v.setViewVisibility(sceneId(f.other()), View.GONE)
         if (Build.VERSION.SDK_INT >= 31) hueRes(c, f)?.let { v.setColorStateList(sceneId(f), "setIndeterminateTintList", it) }
         return v
     }
@@ -205,10 +212,13 @@ object Render {
 
     private val GLOW = intArrayOf(R.drawable.glow_0, R.drawable.glow_1, R.drawable.glow_2, R.drawable.glow_3, R.drawable.glow_4, R.drawable.glow_5)
     private val HUE = intArrayOf(R.color.hue_0, R.color.hue_1, R.color.hue_2, R.color.hue_3, R.color.hue_4, R.color.hue_5)
+    /** 전망 동인(01~09) → 갈래 색. 이웃한 동인끼리 색이 겹치지 않게 돌려 쓴다. */
+    private val OUTLOOK_HUE = intArrayOf(5, 0, 1, 4, 3, 2, 4, 1, 5, 0)
     private val FIXED = mapOf("국내 고용지표" to 0, "국내 고용행정" to 1, "AI·직무" to 2, "채용시장" to 3, "해외 노동시장" to 4)
 
     fun hueOf(f: Feed, i: Int, cat: String): Int = when {
-        i == 0 -> if (f == Feed.BRIEFING) 0 else 2          // 표지 장은 지면 색
+        i == 0 -> when (f) { Feed.BRIEFING -> 0; Feed.EMERGING -> 2; Feed.OUTLOOK -> 5 }   // 표지 장은 지면 색
+        f == Feed.OUTLOOK -> OUTLOOK_HUE.getOrElse(cat.take(2).toIntOrNull() ?: 0) { Math.floorMod(cat.hashCode(), 6) }
         FIXED.containsKey(cat) -> FIXED.getValue(cat)
         else -> Math.floorMod(cat.hashCode(), 6)
     }
@@ -310,7 +320,7 @@ object Render {
         v.setInt(R.id.item, "setBackgroundResource", GLOW[hue])
         v.tint(c, R.id.dot, "setTextColor", HUE[hue])
         v.tint(c, R.id.unit, "setTextColor", HUE[hue])
-        v.setTextViewText(R.id.label, if (f == Feed.BRIEFING) "BRIEFING" else "EMERGING")
+        v.setTextViewText(R.id.label, f.tag)
         v.setTextViewText(R.id.cat, card.cat)
         v.setTextViewText(R.id.folio, "%02d / %02d".format(i + 1, n))
         v.setTextViewText(R.id.date, date)
