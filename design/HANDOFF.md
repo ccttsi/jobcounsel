@@ -10,7 +10,9 @@
 - **CI** — `validate_repo.py` 에 `ildari` 검사(기본 `json` 묶음에 포함 — 워크플로를 고치지 않아도 `static-checks` 가 돈다). 실패는 `sync_ildari.py --check` 의 줄을 그대로 옮겨 보여 준다.
 - **명문화** — 헌법 **제4조 4-5**(위트=WITW, 일다리=ILDARI 이름 · 명찰 · 파트판 동기화 · 게이트 · BYOK 경계)와 4-2 표의 «일다리 파트판» 줄 · `CLAUDE.md` 신규 섹터 체크리스트 3번 · `design/HANDOFF.md` 같은 체크리스트 3번 · `ops/ROLES.md` «두 사이트 — 위트와 일다리» · `README.md` 사이트 이름 줄과 `/desk/` 행.
 - **검증** — `validate_repo.py --only json,license,js` 전체 통과(일다리 파트판 43섹터=도구 35·파트 32, ildari 검사 포함). `sync_ildari.py` 동작 시험: 명찰을 빼면 실패·새 파트를 더하면 `넣을 도구` 로 알리고 쓰기 모드가 맨 뒤에 붙임·`--check` 재통과. `desk-key.js` 는 모의 서버로 op 4종·오류 3종 확인. 실제 화면은 로컬 정적 서버 + `/api/desk-*` 스텁으로 휴대폰(390)·큰 화면(1280) 실측 — 계정 창 «아직 없어요» → 키 등록 «등록됨 ****AB12 방금 등록» → 대화 배지 «내 Gemini 키 · 한도 없음», 콘솔 오류 0.
-- **남은 확인** — 라이브에서는 **실제 계정 세션 + 실제 Gemini 키**가 있어야 BYOK 갈래를 끝까지 볼 수 있다(태화님 계정으로 한 번). 프록시 재배포(`deploy-edge`)가 끝나야 `desk:true` 지침이 반영된다(머지 push 로 자동).
+- **PR·CI·머지** — **PR #706** → CI 4종 초록(static-checks 39초 · smoke-tests 4분25초 · Cloudflare Pages witw·ildari) → 스쿼시 머지 **`7dc8a3d0`** → 원격 브랜치 삭제 → `main` ci-gate(`cac23b3f`) success · `deploy-edge` success(`desk:true` 지침 라이브).
+- **라이브 확인** — `https://ildari.pages.dev/`·`https://witw.pages.dev/desk/` 200 · `/desk/data/board.json` 이 `kinds` 35(`briefing` 자투리 사라짐) · `tools` 35 · `desk/account.js` 에 «내 Gemini 키» 실림 · `POST /api/desk-key`(잘못된 세션) → 401 `session`(프록시까지 실제로 닿는 것을 확인) · `POST /api/desk-ask`(세션 없음) → 200 `provider: groq`(공용 갈래 그대로) · 프리뷰 브라우저 실화면 390·1280 콘솔 오류 0.
+- **남은 확인** — 라이브 BYOK 갈래는 **실제 계정 세션 + 실제 Gemini 키**가 있어야 끝까지 볼 수 있다(태화님 계정으로 한 번: 일다리 → 계정 → «내 Gemini 키» 등록 → 대화 배지 «내 Gemini 키 · 한도 없음»).
 
 ## 2026-12-04 — 자료실 다각화 공식 원천(제대군인·출소자·청년일자리도약장려금·사업주 지원금) + 일다리 파트·도구 3종 (누가: 피클)
 
