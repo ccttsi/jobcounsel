@@ -23,8 +23,9 @@
 //
 // 사용량 상한(한 사람이 공용 무료 한도를 다 쓰지 않게): 모델을 부르는 질문만 센다(범위 밖·계산·거절은 0).
 //   접속 주소는 그날의 소금과 함께 SHA-256으로 바꾼 짧은 표지로만 세고, 질문·답은 세지 않는다.
-//   Upstash(env.UPSTASH_REDIS_REST_URL·UPSTASH_REDIS_REST_TOKEN)가 있으면 그 카운터(하루 뒤 자동 삭제),
-//   없으면 이 워커 안 메모리(최선 노력)로 센다. 넘으면 폴백 — 화면은 «찾은 자료»를 그대로 보여 준다.
+//   카운터는 자료실 Supabase의 jc_desk_quota(횟수·만료만) — RPC jc_desk_hit(표지) 하나로 센다(공개 키, 표 직접 접근 0).
+//   워커는 요청마다 다른 복제본에서 돌 수 있어 메모리만으로는 못 센다(12-03 실측). Supabase가 1.5초 안에
+//   답하지 않으면 메모리로 센다. 넘으면 폴백 — 화면은 «찾은 자료»를 그대로 보여 준다.
 
 import '../../assets/pii-mask.js';
 import '../../assistant/scope.js';
@@ -100,18 +101,21 @@ async function tagOf(request, day) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('desk|' + day + '|' + ip));
   return [...new Uint8Array(buf).slice(0, 8)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
-async function upstash(env, cmds) {
+const SB_URL = 'https://vzxwdfswlolhcluljkgi.supabase.co';   // assets/sync.js와 같은 공개 주소·공개 키
+const SB_KEY = 'sb_publishable_1qTUCjJRWlAvBTsW6MDwUw_RfgxMsxW';
+async function quotaHit(tag) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 1500);
   try {
-    const res = await fetch(env.UPSTASH_REDIS_REST_URL.replace(/\/$/, '') + '/pipeline', {
+    const res = await fetch(SB_URL + '/rest/v1/rpc/jc_desk_hit', {
       method: 'POST',
       signal: ctrl.signal,
-      headers: { authorization: `Bearer ${env.UPSTASH_REDIS_REST_TOKEN}`, 'content-type': 'application/json' },
-      body: JSON.stringify(cmds),
+      headers: { apikey: SB_KEY, authorization: `Bearer ${SB_KEY}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ p_tag: tag }),
     });
     if (!res.ok) return null;
-    return await res.json();
+    const j = await res.json();
+    return j && typeof j.day === 'number' && typeof j.min === 'number' ? j : null;
   } catch {
     return null;
   } finally {
@@ -123,14 +127,8 @@ async function allow(request, env, now = Date.now()) {
   const day = new Date(now + 9 * 3600e3).toISOString().slice(0, 10);
   const min = Math.floor(now / 60e3);
   const tag = await tagOf(request, day);
-  if (env && env.UPSTASH_REDIS_REST_URL && env.UPSTASH_REDIS_REST_TOKEN) {
-    const kd = `desk:d:${day}:${tag}`;
-    const km = `desk:m:${min}:${tag}`;
-    const r = await upstash(env, [['INCR', kd], ['EXPIRE', kd, '90000'], ['INCR', km], ['EXPIRE', km, '120']]);
-    if (Array.isArray(r) && r[0] && r[2] && typeof r[0].result === 'number') {
-      return r[0].result <= PER_DAY && r[2].result <= PER_MIN;
-    }
-  }
+  const r = await quotaHit(tag);
+  if (r) return r.day <= PER_DAY && r.min <= PER_MIN;
   if (MEM.size > 5000) MEM.clear();
   const c = MEM.get(tag) || [min, 0, day, 0];
   if (c[0] !== min) { c[0] = min; c[1] = 0; }
