@@ -7,12 +7,17 @@ import java.net.HttpURLConnection
 import java.net.URL
 import dev.witw.widget.Store.failedAt
 
-/** 자료실의 두 지면. 데이터 주소는 사이트가 이미 공개하는 data 폴더의 json — 읽기만 한다. */
-enum class Feed(val key: String, val label: String, val page: String, val json: String) {
-    BRIEFING("briefing", "브리핑", "https://witw.pages.dev/briefing/", "https://witw.pages.dev/briefing/data/briefing.json"),
-    EMERGING("emerging", "이머징", "https://witw.pages.dev/emerging/", "https://witw.pages.dev/emerging/data/emerging.json");
+/**
+ * 자료실의 세 지면. 데이터 주소는 사이트가 이미 공개하는 data 폴더의 json — 읽기만 한다.
+ * title = 앱·위젯 목록 이름, tag = 카드 왼쪽 위 영문 이름표.
+ */
+enum class Feed(val key: String, val label: String, val title: String, val tag: String, val page: String, val json: String) {
+    BRIEFING("briefing", "브리핑", "오늘 브리핑", "BRIEFING", "https://witw.pages.dev/briefing/", "https://witw.pages.dev/briefing/data/briefing.json"),
+    EMERGING("emerging", "이머징", "이머징 인더스트리", "EMERGING", "https://witw.pages.dev/emerging/", "https://witw.pages.dev/emerging/data/emerging.json"),
+    OUTLOOK("outlook", "아웃룩", "잡 아웃룩", "OUTLOOK", "https://witw.pages.dev/outlook/", "https://witw.pages.dev/outlook/data/outlook.json");
 
-    fun other() = if (this == BRIEFING) EMERGING else BRIEFING
+    /** 알림의 «다른 지면으로» 단추: 브리핑 → 이머징 → 전망 → 브리핑 차례로 돈다. */
+    fun other() = entries[(ordinal + 1) % entries.size]
 
     companion object {
         fun of(key: String?) = entries.firstOrNull { it.key == key } ?: BRIEFING
@@ -156,6 +161,7 @@ object Fetcher {
     fun parse(f: Feed, body: String): Edition = when (f) {
         Feed.BRIEFING -> briefing(JSONObject(body))
         Feed.EMERGING -> emerging(JSONObject(body))
+        Feed.OUTLOOK -> outlook(JSONObject(body))
     }
 
     private fun firstNum(a: JSONArray?): Pair<String, String> {
@@ -215,7 +221,43 @@ object Fetcher {
     }
 
     /**
-     * 두 지면을 받아 저장한다. 한쪽이 실패해도 다른 쪽은 저장하고, 실패한 쪽은 어제 판을 그대로 둔다.
+     * 일자리 전망: 아홉 동인 가운데 그날 칼럼이 있는 것만(없는 동인은 카드도 없다).
+     * 갈래 이름표는 «04 과학기술»처럼 동인 번호를 붙이고, 요약은 칼럼 리드 문단을 그대로 쓴다(«(해석)» 표시도 지우지 않는다).
+     * 미니 그래프는 도표 값이 모두 0 이상일 때만(증감처럼 음수가 섞이면 막대 방향이 바뀌므로 그리지 않는다).
+     */
+    fun outlook(d: JSONObject): Edition {
+        val ed = d.optJSONObject("edition") ?: JSONObject()
+        val date = ed.optString("date")
+        val no = ed.optInt("no", 0)
+        val head = "아웃룩" + (if (no > 0) " 제${no}호" else "") + " · " + shortDate(date, ed.optString("weekday"))
+        val drv = HashMap<String, String>()
+        d.optJSONArray("drivers")?.let { a ->
+            for (i in 0 until a.length()) a.getJSONObject(i).let { drv[it.optString("id")] = (it.optString("no") + " " + it.optString("name")).trim() }
+        }
+        val a = d.optJSONArray("items") ?: JSONArray()
+        val items = (0 until a.length()).map { a.getJSONObject(it) }.sortedBy { it.optInt("order", 99) }
+        val list = mutableListOf<Card>()
+        val empty = ed.optJSONArray("empty_drivers")?.length() ?: 0
+        list += Card("오늘의 전망", ed.optString("title"),
+            if (items.isNotEmpty()) "아홉 동인 중 ${items.size}편" + (if (empty > 0) " · 소식 없는 동인 ${empty}" else "") else "",
+            items.joinToString("\n") { "· " + it.optString("title") }, "", "", Feed.OUTLOOK.page)
+        items.forEachIndexed { i, it ->
+            val (n, nl) = firstNum(it.optJSONArray("key_numbers"))
+            val body = it.optJSONArray("body")?.optString(0) ?: ""
+            val fig = it.optJSONObject("figure")
+            val vals = fig?.optJSONArray("values")?.let { v -> (0 until v.length()).map { k -> v.optDouble(k, Double.NaN) } } ?: emptyList()
+            val bars = if (vals.size in 2..12 && vals.none { x -> x.isNaN() || x < 0 }) vals else emptyList()
+            list += Card(
+                drv[it.optString("driver")] ?: "", it.optString("title"), it.optString("subtitle"),
+                body, n, nl, Feed.OUTLOOK.page + "#i" + (i + 1),
+                bars, bars.map { false },
+            )
+        }
+        return Edition(Feed.OUTLOOK, date, head, list)
+    }
+
+    /**
+     * 세 지면을 받아 저장한다. 한쪽이 실패해도 다른 쪽은 저장하고, 실패한 쪽은 어제 판을 그대로 둔다.
      * 결과: (모두 성공했는지, 내용이 실제로 바뀐 지면들).
      */
     fun refreshAll(c: Context): Pair<Boolean, List<Feed>> {

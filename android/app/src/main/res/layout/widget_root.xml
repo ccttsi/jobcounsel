@@ -31,6 +31,18 @@
         android:minWidth="0dp"
         android:visibility="gone" />
 
+    <!-- 전망: 나침반 관측대(아홉 동인 눈금) -->
+    <ProgressBar
+        android:id="@+id/compass"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:indeterminate="true"
+        android:indeterminateDrawable="@drawable/compass"
+        android:indeterminateOnly="true"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:visibility="gone" />
+
     <!-- 카드 묶음 두 벌: flipper는 «다음(▶)» 방향(오른쪽에서 들어옴), flipper_back은 «이전(◀)» 방향(왼쪽에서 들어옴).
          위젯은 넘김 애니메이션 방향을 그때그때 바꿀 수 없어서, 둘 다 같은 장을 가리키게 두고 누른 방향의 묶음만 보이게(alpha 1) 한다. -->
     <ViewFlipper
@@ -50,7 +62,7 @@
         android:inAnimation="@anim/card_in_back"
         android:outAnimation="@anim/card_out_back" />
 
-    <!-- 카드 넘김 효과: 넘길 때 한 번 재생(브리핑 물결 마루 · 이머징 궤도 빛 꼬리). _n = 다음(▶), _p = 이전(◀) — 방향이 거울로 바뀐다. -->
+    <!-- 카드 넘김 효과: 넘길 때 한 번 재생(브리핑 물결 마루 · 이머징 궤도 빛 꼬리 · 전망 눈금 한 칸 돌기). _n = 다음(▶), _p = 이전(◀) — 방향이 거울로 바뀐다. -->
     <ProgressBar
         android:id="@+id/turn_br_n"
         android:layout_width="match_parent"
@@ -95,6 +107,28 @@
         android:minWidth="0dp"
         android:visibility="gone" />
 
+    <ProgressBar
+        android:id="@+id/turn_ol_n"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:indeterminate="true"
+        android:indeterminateDrawable="@drawable/turn_ol_n"
+        android:indeterminateOnly="true"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:visibility="gone" />
+
+    <ProgressBar
+        android:id="@+id/turn_ol_p"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:indeterminate="true"
+        android:indeterminateDrawable="@drawable/turn_ol_p"
+        android:indeterminateOnly="true"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:visibility="gone" />
+
     <!-- 흔들기 효과: 평소엔 GONE, 흔들면 3초 동안 보였다가(끝 0.6초는 장면 안에서 옅어짐) 다시 GONE(보일 때 한 번 재생). 지면마다 다른 장면. -->
     <ProgressBar
         android:id="@+id/burst_br"
@@ -113,6 +147,17 @@
         android:layout_height="match_parent"
         android:indeterminate="true"
         android:indeterminateDrawable="@drawable/shower"
+        android:indeterminateOnly="true"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:visibility="gone" />
+
+    <ProgressBar
+        android:id="@+id/burst_ol"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:indeterminate="true"
+        android:indeterminateDrawable="@drawable/spin"
         android:indeterminateOnly="true"
         android:minHeight="0dp"
         android:minWidth="0dp"

@@ -86,7 +86,7 @@
     { id: 'intake', name: '접수·진단', ids: ['triage', 'intake', 'talk', 'translator', 'vpi', 'typetalk', 'values', 'reality', 'hud', 'policy-match', 'pay-calc', 'work-filter'] },
     { id: 'policy', name: '제도·훈련', ids: ['manual', 'law', 'kdt-calc', 'cert', 'posting', 'first-year'] },
     { id: 'corp', name: '기업·직무', ids: ['company', 'fin-lab', 'taxonomy', 'careernet', 'valuechain', 'univ'] },
-    { id: 'trend', name: '산업·동향', ids: ['thermometer', 'labor', 'briefing', 'emerging'] },
+    { id: 'trend', name: '산업·동향', ids: ['thermometer', 'labor', 'briefing', 'emerging', 'outlook'] },
     { id: 'field', name: '실전', ids: ['portals', 'surgery', 'layer-merge', 'trait-flip', 'interview', 'portfolio', 'transit'] },
     { id: 'study', name: '학습·연구', ids: ['theory', 'casecon', 'parsons', 'dacum', 'library', 'grad', 'decalcomania'] }
   ];
@@ -108,7 +108,7 @@
     'work-filter': 30, 'pay-calc': 31, 'policy-match': 32, posting: 33,
     manual: 40, law: 41, 'first-year': 42, hud: 44, 'kdt-calc': 45, cert: 46,
     company: 50, labor: 51, taxonomy: 52, careernet: 53, valuechain: 54, 'fin-lab': 55,
-    thermometer: 56, briefing: 57, emerging: 58, univ: 59,
+    thermometer: 56, briefing: 57, emerging: 58, outlook: 58.5, univ: 59,
     portals: 60, surgery: 61, 'layer-merge': 62, 'trait-flip': 63, interview: 64, portfolio: 65, transit: 66,
     dacum: 67, library: 68, grad: 69, decalcomania: 70
   };
@@ -194,6 +194,7 @@
     { id: 'layer-merge', dom: /(경험|경력|알바|아르바이트|인턴|과제|공고|채용\s*공고|직무)/, act: /(연결|병합|레이어|살리|풀어|KSA|지식.*기술.*태도|어떻게\s*쓸|뭘\s*쓸|뭘\s*넣)/, not: /(자격증|훈련|급여|수당|법령|면접\s*질문)/, why: '경험과 공고를 겹쳐 K·S·A 연결 근거를 잡는 레이어' },
     { id: 'trait-flip', dom: /(장단점|장점|단점|약점|강점)/, act: /(뒤집|바꿔|바꾸|자소서|자기소개서|면접|표현|방어|어떻게\s*말)/, why: '성격 낱말을 장점·단점으로 뒤집어 보는 어휘망' },
     { id: 'interview', dom: /면접/, act: /(압박|질문|답변|대비|전술|꼬리|돌발|준비)/, why: '면접 질문의 의도와 답변을 준비하는 덱' },
+    { id: 'outlook', dom: /(일자리|직업|고용|취업)/, act: /(전망|유망|앞으로|미래|늘어날|사라질|줄어들)/, not: /(계산|급여|수당|자소서|면접)/, why: '아홉 동인으로 읽는 일자리 전망 칼럼' },
     { id: 'company', dom: /(회사|기업|업체|공기업|중견기업|대기업)/, act: /(매출|직원\s*수|규모|정보|재무|소재|확인|어떤|괜찮)/, why: '기업의 규모·매출·최근 소식을 확인하는 명함첩' },
     { id: 'intake', dom: /(초기\s*상담|첫\s*상담|접수\s*상담|인테이크)/, act: /(질문지|질문|체크|양식|무엇을\s*물|어떤\s*것)/, why: '접수에서 무엇을 물을지 정하는 질문지' },
     { id: 'surgery', dom: /(자기소개서|이력서|지원서|서류|입사지원)/, act: /(탈락|이유|첨삭|고치|해부|문장|문제|안\s*쓰|왜)/, why: '서류 문장을 뜯어 보고 고치는 해부실' },
@@ -252,7 +253,8 @@
     { re: /(훈련|국비|내일배움|교육\s*과정)/, ids: ['kdt-calc', 'cert'], why: '훈련' },
     { re: /(서류|자기소개서|이력서|지원서)/, ids: ['surgery', 'portals'], why: '서류' },
     { re: /(기업|회사|업체)/, ids: ['company', 'fin-lab'], why: '기업' },
-    { re: /(산업|업종|전망)/, ids: ['thermometer', 'emerging'], why: '산업' },
+    { re: /(산업|업종)/, ids: ['thermometer', 'emerging'], why: '산업' },
+    { re: /(전망|유망|미래\s*일자리|일자리\s*변화|고용\s*변화)/, ids: ['outlook', 'thermometer'], why: '일자리 전망' },
     { re: /(진로|적성|미정|탐색|무엇을\s*할지|뭘\s*할지)/, ids: ['vpi', 'reality', 'portals'], why: '진로 탐색' },
     { re: /(위기|긴급|생계|노숙)/, ids: ['triage'], why: '위기' },
     { re: /(경력\s*단절|경단|재취업|복귀)/, ids: ['triage', 'manual', 'kdt-calc'], why: '경력단절' },

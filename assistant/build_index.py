@@ -100,6 +100,7 @@ SECTOR_KW = {
     'reality': '통계,착시,현실',
     'briefing': '브리핑,뉴스,오늘',
     'emerging': '신산업,신직무,전망',
+    'outlook': '일자리 전망,잡 아웃룩,전망,칼럼,동인,미래 일자리',
     'taxonomy': '직업,직업분류,코드',
     'portals': '채용,구인,포털,사이트',
     'surgery': '공고,이력서,자기소개서,서류',
@@ -455,6 +456,18 @@ def docs_emerging(add):
     for c in d.get('categories') or []:
         add('emerging:cat:' + str(c.get('id')), 'emerging', str(c.get('name', '')),
             '분류', '', './emerging/')
+
+
+def docs_outlook(add):
+    """잡 아웃룩(일자리 전망) — 최신 지면의 칼럼마다 한 줄. 화면은 ?q=제목으로 그 칼럼을 연다."""
+    d = read_json('outlook', 'data', 'outlook.json')
+    if not d:
+        return
+    names = {x.get('id'): x.get('name', '') for x in d.get('drivers') or []}
+    for it in d.get('items') or []:
+        add('outlook:item:' + str(it.get('id')), 'outlook', it.get('title', ''),
+            keys(names.get(it.get('driver')), it.get('kicker'), '일자리 전망'),
+            clip(it.get('subtitle') or ((it.get('body') or [''])[0]), 150), './outlook/?q=' + _q(it.get('title', '')))
 
 
 def docs_briefing(add):
@@ -1031,7 +1044,7 @@ def build():
         add('sector:' + s['id'], s['id'], s['title'], keys(s['tags'], s['badge'], s['meta'][:4]),
             clip(s['desc'], 180), s['path'])
 
-    for fn in (docs_theory, docs_cert, docs_law, docs_thermometer, docs_emerging, docs_briefing,
+    for fn in (docs_theory, docs_cert, docs_law, docs_thermometer, docs_emerging, docs_outlook, docs_briefing,
                docs_interview, docs_surgery, docs_reality, docs_transit, docs_portals, docs_labor,
                docs_grad, docs_decal, docs_parsons, docs_library, docs_manual, docs_dacum,
                docs_hud, docs_vpi, docs_translator, docs_preset, docs_univ, docs_talk, docs_valuechain):
