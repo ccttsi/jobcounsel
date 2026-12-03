@@ -772,8 +772,10 @@
   /* 자료실 주소 — witw 주소 안(/desk/)에서 열었으면 같은 곳, 일다리 주소(ildari.pages.dev)에서는 witw.
      일다리 주소의 /desk/도 경로만 보면 witw 안과 같으므로 호스트를 함께 본다. */
   function initHub() {
-    var host = location.hostname || '';
-    var inWitw = /^\/desk\//.test(location.pathname) && !/^ildari\./.test(host);
+    /* ildari 사이트(J C_SITE=desk 프로젝트)는 미리보기 주소(<해시>.ildari.pages.dev)까지 포함해 알아본다 —
+       그 주소에서는 «/»가 다시 /desk/로 돌아오므로 자료실은 늘 witw 주소로 보낸다. */
+    var isIldari = /(^|\.)ildari\.pages\.dev$/i.test(location.hostname || '');
+    var inWitw = /^\/desk\//.test(location.pathname) && !isIldari;
     if (!inWitw) $('hubLnk').href = 'https://witw.pages.dev/';
   }
 

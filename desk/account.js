@@ -34,8 +34,8 @@
   }
   /* 자료실 주소 — witw 주소 안(/desk/)에서 열었으면 같은 곳, 일다리 주소에서는 witw(desk/app.js initHub 와 같은 규칙). */
   function hub() {
-    var host = location.hostname || '';
-    return /^\/desk\//.test(location.pathname) && !/^ildari\./.test(host) ? '/' : WITW;
+    var isIldari = /(^|\.)ildari\.pages\.dev$/i.test(location.hostname || '');
+    return /^\/desk\//.test(location.pathname) && !isIldari ? '/' : WITW;
   }
 
   var sess = read(), busy = false, msg = null, lastFocus = null;
