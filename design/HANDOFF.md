@@ -51,6 +51,7 @@
 - **시험**: `assistant/test/router-prev-cases.json` 10문 · `ops/scripts/router_probe.mjs` 가 규칙을 라우터에 태워 금액이 새지 않는지·«얼마예요?»는 그대로 계산이 서는지까지 잼 · `validate_repo.py --only router` 에 사본 동기(`rewrite.js`·`router-prev.js`)·index.ts·desk-ask.js 배선 검사 추가.
 - **스모크**: `smoke_test.py` PAGES 에 `/desk/` · 일다리 probe(사람 14·일 23·도구 6·자주 묻는 상황 4, 장부가 안 그려지면 실패) · `DESIGN_EXCEPTIONS` — 0px 밀착은 `#composer`(묻기 줄)의 `cmd-l↔q`·`q↔send` 만, 탭 여백은 `.modes` 의 «높이 같고 여백 0/2» 만. 다른 자리·다른 짝·«겹침»은 그대로 결함. `ops/tests/test_smoke_exceptions.py` 9건으로 경계 고정.
 - **로컬 실측(CPU 2코어)**: `/desk/` 390·1280 통과 · PAGES 47칸 + 덱 4 통과 · 전 섹터 스위프 94회 걸린 곳 0 · 비서 검색 회귀 37문 0 · 공통 UI·모션 통과 · `validate_repo.py` 전체 통과. 4 worker 는 이 환경에서 브라우저가 죽어(`Target crashed`) `--jobs 2`로 나눠 쟀다.
+- **머지·배포·라이브(2026-12-04 01:12 KST)**: **PR #704** 스쿼시 머지 **`56e12138`** — CI 3종 초록(static-checks 47초 · smoke-tests 4분14초 · Cloudflare Pages witw·ildari 모두 pass). CI 스모크 로그에 `✓ /desk/ 390×844`·`1280×800`(설계 예외 3건)와 전 섹터 스위프 걸린 곳 0이 찍혔다. `main` ci-gate(run 47147813229) static·smoke **success**, `deploy-edge` **성공** — `assistant-proxy` 86kB(Supabase), 살아 있는지 확인 통과. 라이브 `https://witw.pages.dev/desk/` **200** · 390·1280 실측 통과(사람 16·일 23·도구 6·자주 묻는 상황 4) · 원격 브랜치 삭제.
 
 ## 2026-12-03 — 일다리 «Y2K 데스크톱» 전면 개편 + 자료실·일다리 로고 상호 연결 + «서버에 저장하지 않아요» (누가: 피클)
 
