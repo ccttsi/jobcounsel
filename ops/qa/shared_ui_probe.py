@@ -202,7 +202,7 @@ def run_anchor(browser, base, case, args):
             page.wait_for_timeout(args.settle)
             for step, sel in enumerate(case.get("switchers", [])):
                 page.click(sel, timeout=6000)
-                page.wait_for_timeout(args.step_settle)
+                page.wait_for_timeout(case.get("step_settle", args.step_settle))   # 넘김 모션이 긴 지면은 사례에 적는다
                 box = page.evaluate(ANCHOR_BOX_JS, case["control"])
                 if box:
                     boxes.append((step, box))
