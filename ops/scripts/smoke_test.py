@@ -6,7 +6,7 @@
   python3 ops/scripts/smoke_test.py --summary-file "$GITHUB_STEP_SUMMARY"
   python3 ops/scripts/smoke_test.py --jobs 1                # 병렬 없이 예전처럼 한 줄로(원인 좁힐 때)
 
-재는 화면: 개별 지시가 있는 화면(PAGES — 대문·브리핑·신산업·온도계·번역기·포털·플로우·마이덱·현실 필터·국비계산·트리아지·재무 시뮬레이터)은 전부,
+재는 화면: 개별 지시가 있는 화면(PAGES — 대문·브리핑·신산업·온도계·번역기·포털·플로우·마이덱·현실 필터·국비계산·트리아지·재무 시뮬레이터·일다리)은 전부,
            나머지 섹터는 기초 배치 4종만 — 모두 휴대폰 390·데스크톱 1280
 재는 것
   · 콘솔·페이지 오류 0 (외부 CDN에서 온 오류는 제외 — 그쪽 사정으로 게이트가 흔들리지 않게)
@@ -17,6 +17,10 @@
   · 도표 숫자의 폰트·고정폭·자간 — 브리핑·신산업의 「도표숫자」가 0인가(2026-11-24, 500이 「5 00」으로 벌어지던 결함)
   · 기초 배치 4종 — ① 카드 밖으로 밀린 컨트롤·글 ② 표 칸 아래끝 단차 ③ 짧은 뱃지 줄바꿈 ④ 카드 안 좌우 쏠림
   · 어느 섹터도 «재지 않는 화면»으로 남지 않았는가(장부·폴더와 견준다)
+
+화면별 설계 예외: 디자인 언어가 다른 화면(일다리 = Y2K 데스크톱 창)의 0px 밀착·탭 아래 여백처럼
+설계인 것만 «부모 자리 + 종류 + 짝»으로 뺀다(DESIGN_EXCEPTIONS). 화면 통째로 끄지 않으므로
+같은 화면의 넘침·44px·콘솔·404·카드 이탈은 그대로 잡힌다.
 
 종료 코드 0 = 통과, 1 = 실패. 실패하면 화면 그림을 --shot-dir에 남긴다.
 """
@@ -40,7 +44,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 PAGES = ["/", "/briefing/", "/emerging/", "/thermometer/", "/translator/", "/portals/", "/portals/?q=gosi",
          "/portals/#p=work24", "/flow/", "/mydeck/",
          "/work-filter/", "/kdt-calc/", "/triage/", "/fin-lab/", "/valuechain/", "/valuechain/?i=battery&s=3",
-         "/intake/", "/policy-match/", "/pay-calc/", "/posting/", "/first-year/", "/casecon/"]
+         "/intake/", "/policy-match/", "/pay-calc/", "/posting/", "/first-year/", "/casecon/", "/desk/"]
 
 # 화면이 아닌 폴더(섹터 목록 점검에서 뺀다) — 이유를 함께 적는다.
 NON_SCREEN = {
@@ -386,6 +390,17 @@ PROBES = {
         const lab = chartLabels();
         return {ok: art >= 100 && chips >= 1 && !broken && !num.length && !lab.length,
                 detail: `기사 본문 ${art}자 · 분류 칩 ${chips} · 도표숫자 ${num.length} · 도표라벨 ${lab.length}${(num.length || lab.length) ? ' — ' + num.concat(lab).slice(0, 3).join(' / ') : ''}${broken ? ' · 지면 없음' : ''}`};
+    }""",
+    "/desk/": """() => {
+        // 일다리 — 장부(desk/data/board.json)로 사람·일 목록과 도구가 실제로 그려졌는가.
+        // 화면이 죽으면 정적 글자만 남아 본문 길이는 넘기므로, 목록·도구 개수로 본다.
+        const piersC = document.querySelectorAll('#piersC li').length;
+        const piersW = document.querySelectorAll('#piersW li').length;
+        const tools = document.querySelectorAll('#tools .row').length;
+        const asks = document.querySelectorAll('#asks button').length;
+        const broken = /불러오지 못했습니다|장부를 읽지 못했/.test(document.body.innerText);
+        return {ok: piersC >= 6 && piersW >= 8 && tools >= 1 && asks >= 3 && !broken,
+                detail: `사람 ${piersC} · 일 ${piersW} · 도구 ${tools} · 자주 묻는 상황 ${asks}${broken ? ' · 장부 실패' : ''}`};
     }""",
 }
 
@@ -775,6 +790,84 @@ CONTRAST_JS = r"""
 """
 
 THEMES = [("밝게", "light", ""), ("세피아", "light", "sepia"), ("어둡게", "dark", "")]
+
+# ---------------------------------------------------------------- 화면별 디자인 예외 (2026-12-04)
+#   화면마다 설계 언어가 다르다. 일다리(/desk/)는 1990년대 말 데스크톱 창(Y2K·브루탈리즘)이라
+#   «이어 붙인 칸»(0px 밀착)과 «선택한 탭이 1px 내려앉는» 모양이 결함이 아니라 설계다.
+#   그래서 예외를 화면 통째로 끄지 않고 «부모 자리 + 종류 + 짝»으로만 적는다 — 같은 화면의 다른
+#   자리가 우연히 밀착하거나 탭 아닌 단추 패딩이 어긋나면 그대로 걸린다(진짜 결함은 계속 잡는다).
+#   가로 넘침·44px 미달·콘솔 오류·404·카드 밖 밀림·뱃지 줄바꿈·좌우 쏠림에는 예외가 없다.
+DESIGN_EXCEPTIONS = {
+    "/desk/": {
+        "name": "일다리 — Y2K 데스크톱 창",
+        "overlap": [
+            {
+                "name": "묻기 줄(명령 줄)",
+                "parents": {"composer"},          # form#composer.cmd — 화면 아래 붙는 묻기 줄
+                "pairs": {("cmd-l", "q"), ("q", "send")},
+                "kinds": {"밀착"},
+                "why": "입력칸·보내기 단추를 2px 베벨로 이어 붙인 데스크톱 «명령 줄» — desk.css .cmd{grid-template-columns:auto minmax(0,1fr) 56px; gap:0}. 0px 밀착이 설계.",
+            },
+        ],
+        "size": [
+            {
+                "name": "상판 탭",
+                "parents": {"modes"},
+                "only_equal_heights": True,
+                "pads_allowed": [(0.0, 2.0)],
+                "why": "선택한 탭만 아래로 1px 내려앉아 상판과 이어지고(margin-bottom:-1px), 그만큼 padding-bottom 2px로 글자 자리를 지킨다 — 두 탭 높이는 44px로 같고 안쪽 여백 합은 0과 2뿐이다(desk.css .modes [aria-selected]).",
+            },
+        ],
+    },
+}
+
+
+def apply_design_exceptions(page_path, ui):
+    """화면별 설계 예외에 들어맞는 항목만 빼고, 나머지 결함은 그대로 돌려준다.
+
+    돌려주는 값: (남은 ui, 뺀 목록[(종류, 규칙 이름, 뺀 짝 요약)]).
+    뺀 것은 통과시키되 화면 결과 줄에 몇 건인지 남긴다 — 예외가 넓어지는 것을 눈으로 보게.
+    """
+    filtered = {key: list(value) for key, value in ui.items()}
+    rules = DESIGN_EXCEPTIONS.get(page_path) or {}
+    waived = []
+    for kind, items in rules.items():
+        if kind == "name" or kind not in filtered:
+            continue
+        kept = []
+        for item in filtered[kind]:
+            hit_name = None
+            for rule in items:
+                parent = item.get("parent", "")
+                if parent not in rule.get("parents", set()):
+                    continue
+                if kind == "overlap":
+                    if item.get("kind") not in rule.get("kinds", {"밀착"}):
+                        continue
+                    if (item.get("a"), item.get("b")) not in rule.get("pairs", set()):
+                        continue
+                elif kind == "size":
+                    heights = item.get("heights") or []
+                    # 높이가 같은데 안쪽 여백만 다른 경우만 — 높이까지 어긋나면 진짜 결함이다.
+                    if rule.get("only_equal_heights") and (not heights or max(heights) - min(heights) > 1.5):
+                        continue
+                    allowed = rule.get("pads_allowed")
+                    if allowed:
+                        pads = sorted(item.get("pads") or [])
+                        if len(pads) != 2 or not any(abs(pads[0] - lo) <= 0.6 and abs(pads[1] - hi) <= 0.6
+                                                     for lo, hi in allowed):
+                            continue
+                else:
+                    continue
+                hit_name = rule.get("name") or kind
+                break
+            if hit_name is None:
+                kept.append(item)
+            else:
+                pairs = item.get("a", "") + "↔" + item.get("b", "") if kind == "overlap" else "/".join(item.get("texts", []))
+                waived.append((kind, hit_name, pairs))
+        filtered[kind] = kept
+    return filtered, waived
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -1327,6 +1420,11 @@ def measure_page(browser, base, page_path, width, height, args):
 
     # ---- 7종 기초 결함 게이트 (②③⑥ + ④ 3테마) ----
     ui = page.evaluate(UI_JS)
+    # 화면별 설계 예외 — 일다리의 0px 밀착·탭 아래 여백처럼 «설계»인 것만 부모 자리·짝 단위로 뺀다.
+    ui, waived = apply_design_exceptions(page_path, ui)
+    if waived:
+        probe["detail"] += " · 설계 예외 " + str(len(waived)) + "건(" + ", ".join(
+            sorted({w[1] for w in waived})) + ")"
     for item in ui["center"][:3]:
         issues.append(f"단추 글자가 정중앙이 아니다({item['dx']}px·{item['dy']}px): {item['text']}")
     if len(ui["center"]) > 3:
