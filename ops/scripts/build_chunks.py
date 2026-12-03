@@ -260,6 +260,12 @@ POLICY_KW = {
     "youth": ["청년", "청년 지원", "청년수당", "청년도전", "청년일자리"],
     "mid": ["중장년", "40대", "50대", "중장년 지원", "재취업"],
     "saeil": ["새일", "새일센터", "여성", "경력단절여성", "경단녀", "경력단절"],
+    "vet-pay": ["제대군인", "전직지원금", "중장기복무", "군인연금", "전역", "보훈청"],
+    "vet-train": ["제대군인", "위탁교육", "직업능력개발", "사이버교육", "교육비", "전역예정"],
+    "hug": ["출소자", "법무보호", "허그일자리", "보호관찰", "법무보호복지공단", "출소예정"],
+    "leap": ["청년일자리도약장려금", "도약장려금", "취업애로청년", "사업주 지원", "청년 채용", "고용24"],
+    "retain": ["고용유지지원금", "휴업", "휴직", "고용조정", "사업주 지원", "매출 감소"],
+    "promote": ["고용촉진장려금", "취업취약계층", "중증장애인", "여성가장", "사업주 지원", "장려금"],
 }
 TRIAGE_KW = {
     1: ["긴급", "위기", "자살", "자해", "주거", "퇴거", "노숙", "긴급복지", "응급", "단전", "단수", "월세 체납",
@@ -318,18 +324,23 @@ def labor_chunks():
 
 
 # ---------------------------------------------------------------- 원천 5 · 지원제도 매칭
+#   systems — 매칭 표·신청 순서로 엮는 제도(내담자 한 사람이 받는 것).
+#   support — 사업주 지원금·특정 대상(제대군인·법무보호대상자) 제도. 순서 계산에 넣지 않고
+#             요건·금액만 근거로 쓰이다(2026-12-04 «다각화»).
+#   as_of 는 제도마다 적힌 checked 를 먼저 본다 — 12-04에 더한 제도가 11-21 기준으로 적히지 않게.
 def policy_chunks():
     d = load("policy-match", "data", "policy.json")
     when = d.get("checked") or d.get("updated_at", "")
     out = []
-    for s in d.get("systems") or []:
+    for s in list(d.get("systems") or []) + list(d.get("support") or []):
         give = "; ".join(s.get("give") or [])
         how = "; ".join(s.get("how") or [])
-        text = (f"{s.get('name', '')}({s.get('org', '')}) 대상: {s.get('who', '')} 지원: {give} 신청: {how} 주의: {s.get('caveat', '')}")
+        text = (f"{s.get('name', '')}({s.get('org', '')}) 대상: {s.get('who', '')} 지원: {give} 주의: {s.get('caveat', '')} 신청: {how}")
         out.append({"s": "policy-match", "t": f"{s.get('short', '')} — {s.get('one', '')}", "x": clip(text),
                     "u": "./policy-match/", "k": kw(s.get("short"), s.get("name"), s.get("org"),
                                                    POLICY_KW.get(s.get("id"), [])),
-                    "src": f"policy-match/data/policy.json#{s.get('id', '')}", "as_of": when})
+                    "src": f"policy-match/data/policy.json#{s.get('id', '')}",
+                    "as_of": s.get("checked") or when})
     return out
 
 

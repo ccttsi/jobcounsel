@@ -434,6 +434,24 @@
         '<span>' + esc(s.caveat) + '</span></li>';
     }).join('');
 
+    /* 사업주·특정 대상 제도 — 매칭 표(plan)에 넣지 않은 지원금. 표에 넣으면 한 사람의
+       신청 순서를 계산하는 축이 흔들리므로, 요건·금액만 따로 적는다. */
+    var more = D.support || [];
+    $('sysCount').textContent = '제도 ' + D.systems.length;
+    if (more.length) {
+      $('moreCount').textContent = '그 밖의 지원 ' + more.length;
+      $('extraList').innerHTML = more.map(function (s) {
+        var links = (s.links || []).map(function (l) {
+          return '<a href="' + esc(l.h) + '">' + esc(l.t) + '</a>';
+        }).join(' · ');
+        return '<li><b>' + esc(s.name) + ' <em>' + esc(s.org) + '</em></b>' +
+          '<span>' + esc(s.who) + '</span>' +
+          '<span class="give">' + s.give.map(function (g) { return esc(g); }).join(' · ') + '</span>' +
+          '<span>' + esc(s.caveat) + '</span>' +
+          (links ? '<span>' + links + '</span>' : '') + '</li>';
+      }).join('');
+    }
+
     $('ruleList').innerHTML = D.rules.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
 
     var m = D.median;
