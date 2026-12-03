@@ -1280,18 +1280,21 @@ def where(name, line):
     return f"{name} 블록 안 {line}번째 줄" if " <style" in name else f"{name}:{line}"
 
 
-# 두 번째 사이트(업무 데스크, 2026-12-03 태화님 지시) — 자료실과 같은 저장소·같은 데이터를 쓰지만 자료실의 셸
-# (core.js의 카드덱·도구함·자료실 비서 위젯)을 싣지 않는 별도 화면이다. 대신 자기 셸을 빠짐없이 실었는지 본다.
+# 두 번째·세 번째 사이트(업무 데스크·위트윈, 2026-12-03~04 태화님 지시) — 자료실과 같은 저장소·같은 데이터를 쓰지만
+# 자료실의 셸(core.js의 카드덱·도구함·자료실 비서 위젯)을 싣지 않는 별도 화면이다. 대신 자기 셸을 빠짐없이 실었는지 본다.
 #   · 화면 층 desk/desk.css · 화면 desk/app.js · 화면 설정 desk/settings.js(테마 4종·글자 크기)
 #   · 개인정보 가림 assets/pii-mask.js(보내기 전에 이름·연락처를 가린다)
 #   · 보기 설정 단추(#lookBtn) · 본문 <main>
+#   · 위트윈(witwin/)은 도메인 선점용 «준비 중» 한 장이라 자기 CSS·본문 <main>·위트(witw)로 가는 길만 본다.
 SITE2_SHELL = {
     "desk/index.html": ("/desk/desk.css", "/desk/app.js", "/desk/settings.js", "/assets/pii-mask.js", 'id="lookBtn"', "<main"),
+    "witwin/index.html": ("/witwin/witwin.css", "<main", "witw.pages.dev", "<title>WITWIN — 위트윈</title>"),
 }
 
 
 def site2_shell_problems(name, text):
-    return [("site2", f"업무 데스크 셸 «{need}»이 없다") for need in SITE2_SHELL[name] if need not in text]
+    label = "업무 데스크" if name.startswith("desk/") else "위트윈"
+    return [("site2", f"{label} 셸 «{need}»이 없다") for need in SITE2_SHELL[name] if need not in text]
 
 
 def run_shell_checks():
@@ -3442,7 +3445,7 @@ def run_role_checks(pr_json_path):
 #   `functions/_middleware.js`가 그 자리를 404로 막고, 이 검사는 «차단 규칙이 새 문서·새 폴더를
 #   놓치지 않는지»를 저장소 안에서 센다 — 라이브에서 확인하는 것은 ops/qa/internal_exposure_probe.py.
 EXPOSE_RESERVED = {"_headers", "_redirects", "_routes.json", "_worker.js"}
-EXPOSE_PUBLIC_DIRS = {"assets", "data", "admin", "assistant", "mydeck", "verify", "desk"}
+EXPOSE_PUBLIC_DIRS = {"assets", "data", "admin", "assistant", "mydeck", "verify", "desk", "witwin"}
 # 화면이 실제로 받는 확장자 — 공개 폴더에 있으면 규칙과 상관없이 «열려야 한다».
 # 이 목록이 없으면 INTERNAL_EXTS에 실수로 js를 넣었을 때 검사도 같이 속아 넘어간다(자기 규칙으로 자기 판정).
 EXPOSE_PUBLIC_EXTS = {"html", "css", "js", "mjs", "json", "txt", "xml", "svg", "png", "jpg", "jpeg",
