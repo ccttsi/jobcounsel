@@ -19,9 +19,13 @@
   - [x] **실측** — `/desk/` 390·1280 통과(사람 14·일 23·도구 6·자주 묻는 상황 4 · 설계 예외 3건) · 전 화면 배치(PAGES 47칸 + 덱 4) 통과 · 전 섹터 스위프 94회 걸린 곳 0 · 비서 검색 회귀 37문 실패 0 · 공통 UI·모션 실증 통과 · `validate_repo.py` 전체 통과. 이 환경은 CPU 2개라 동시 4브라우저가 죽어(`Target crashed`) `--jobs 2`로 나눠 쟀다(CI 4코어는 그대로).
   - [x] **PR #704 스쿼시 머지 `56e12138`** → CI 3종 초록(static-checks 47초 · smoke-tests 4분14초 · Cloudflare Pages witw·ildari) · `main` ci-gate(run 47147813229) static·smoke **success** · `deploy-edge` **성공**(assistant-proxy **86kB** 재배포 — 81kB에서 늘어난 것은 `router-prev.js`·`rewrite.js` 사본) · 라이브 `https://witw.pages.dev/desk/` **200** · 390·1280 실측 통과(사람 16·일 23·도구 6·자주 묻는 상황 4 · 설계 예외 3건) · 원격 브랜치 `fix/proxy-router-smoke-desk-1204` 삭제 · 노션 대화실 `= 0`.
 
+- **2026-12-04 랜도파이(landofy) — 가칭 «위트윈»에서 이름 교체 (누가: 피클)** — 위트 기반 1번 파생 사이트의 이름을 `witwin(위트윈)`에서 **`landofy(랜도파이)`**로 바꿨다. 이름은 «일자리를 얻다(land a job)»와 «나만의 재생목록(playlist)»에서 왔다 — 공고 해체 분석부터 자소서·포트폴리오·모의면접까지를 «나만의 합격 플레이리스트»로 잇는 구직자 원스톱 코스가 컨셉이다.
+  - [x] `witwin/` → `landofy/`(`index.html`·`landofy.css`, 제목 `LANDOFY — 랜도파이`·«랜도파이는 준비 중입니다»·위트(witw)로 가는 길·바깥 CDN 없음·밝게/어둡게) · `functions/_middleware.js` `landofyRoot()`(`JC_SITE=landofy`, 기존 `witwinRoot` 제거) · `validate_repo.py`(`SITE2_SHELL`·`SITE2_LABEL`·공개 폴더) — PR #710·머지·라이브 `https://witw.pages.dev/landofy/` HTTP 200·`/witwin/` 404 확인.
+  - [ ] **태화님 1회 클릭** — Cloudflare 대시보드에서 기존 `witwin` 프로젝트를 지우고, 이 저장소로 Pages 프로젝트를 `landofy` 이름으로 하나 만들고(빌드 명령 없음 · 출력 폴더 `/`) 환경변수 `JC_SITE=landofy`를 넣는다. 그전에는 `witw.pages.dev/landofy/`에서 본다.
+
 - **2026-12-04 위트윈(witwin) 도메인 선점 뼈대 (누가: 피클)** — `witwin.pages.dev` 주소를 먼저 잡아 두려고 «준비 중» 한 장과 `JC_SITE=witwin` 분기를 넣었다.
   - [x] `witwin/index.html`·`witwin/witwin.css`(준비 중 안내 + 위트(witw)로 가는 길, 바깥 CDN 없음) · `functions/_middleware.js` `witwinRoot()` · `validate_repo.py`(`SITE2_SHELL`·공개 폴더) — PR·머지·라이브 `https://witw.pages.dev/witwin/` HTTP 200 확인.
-  - [ ] **태화님 1회 클릭** — Cloudflare 대시보드에서 이 저장소로 Pages 프로젝트를 하나 더 만들고(빌드 명령 없음 · 출력 폴더 `/`) 환경변수 `JC_SITE=witwin`을 넣는다. 그전에는 `witw.pages.dev/witwin/`에서 본다.
+  - [x] 2026-12-04 같은 날 이름을 **랜도파이(landofy)**로 교체 — 위 «랜도파이» 항목 참조. 남은 태화님 클릭은 그쪽 항목으로 옮겼다.
 
 - **2026-12-04 두루모두(durumodu) 도메인 선점 뼈대 (누가: 피클)** — `durumodu/index.html`·`durumodu/durumodu.css`(준비 중 안내 + 위트(witw)로 가는 길, 바깥 CDN 없음) · `functions/_middleware.js` `durumoduRoot()` · `validate_repo.py`(`SITE2_SHELL`·공개 폴더) — PR·머지·라이브 `https://witw.pages.dev/durumodu/` HTTP 200 확인. **태화님 1회 클릭** — Cloudflare 대시보드에서 이 저장소로 Pages 프로젝트를 하나 더 만들고(빌드 명령 없음 · 출력 폴더 `/`) 환경변수 `JC_SITE=durumodu`를 넣으면 `durumodu.pages.dev`가 섭니다. 그전에는 `witw.pages.dev/durumodu/`에서 봅니다.
 

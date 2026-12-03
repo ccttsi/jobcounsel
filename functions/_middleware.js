@@ -73,11 +73,11 @@ export async function onRequest(context) {
   if (deskRoot(context.env, pathname)) {
     return context.env.ASSETS.fetch(new Request(new URL("/desk/", context.request.url), context.request));
   }
-  // 세 번째 사이트(위트윈) — 같은 저장소를 올리는 별도 Pages 프로젝트에 환경변수 JC_SITE=witwin 을 두면
-  // 그 주소의 첫 화면(/)이 위트윈 «준비 중» 한 장(/witwin/)을 보여 준다. 위트(witw) 프로젝트에서는
-  // 환경변수가 없으니 아무것도 바뀌지 않는다(2026-12-04 도메인 선점).
-  if (witwinRoot(context.env, pathname)) {
-    return context.env.ASSETS.fetch(new Request(new URL("/witwin/", context.request.url), context.request));
+  // 세 번째 사이트(랜도파이, 2026-12-04 가칭 «위트윈»에서 이름을 바꿈) — 같은 저장소를 올리는 별도 Pages
+  // 프로젝트에 환경변수 JC_SITE=landofy 를 두면 그 주소의 첫 화면(/)이 랜도파이 «준비 중» 한 장
+  // (/landofy/)을 보여 준다. 위트(witw) 프로젝트에서는 환경변수가 없으니 아무것도 바뀌지 않는다.
+  if (landofyRoot(context.env, pathname)) {
+    return context.env.ASSETS.fetch(new Request(new URL("/landofy/", context.request.url), context.request));
   }
   // 네 번째 사이트(두루모두) — 같은 저장소를 올리는 별도 Pages 프로젝트에 환경변수 JC_SITE=durumodu 를 두면
   // 그 주소의 첫 화면(/)이 두루모두 «준비 중» 한 장(/durumodu/)을 보여 준다. 다른 프로젝트에서는
@@ -94,9 +94,9 @@ export function deskRoot(env, pathname) {
   return pathname === "/" || pathname === "/index.html";
 }
 
-/** JC_SITE=witwin 인 프로젝트에서 첫 화면 요청이면 true. 순수 함수라 단위 시험으로도 쓴다. */
-export function witwinRoot(env, pathname) {
-  if (!env || String(env.JC_SITE || "").toLowerCase() !== "witwin") return false;
+/** JC_SITE=landofy 인 프로젝트에서 첫 화면 요청이면 true. 순수 함수라 단위 시험으로도 쓴다. */
+export function landofyRoot(env, pathname) {
+  if (!env || String(env.JC_SITE || "").toLowerCase() !== "landofy") return false;
   return pathname === "/" || pathname === "/index.html";
 }
 
