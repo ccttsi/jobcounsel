@@ -72,7 +72,7 @@ p { text-wrap: pretty; }
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; min-width: 0; }
 .glyph { flex: none; overflow: visible; }
-/* 로고: 유선형 상판(세이지→데님 / 어둡게 민트→라벤더) · 청바지 실루엣 주탑(= 걷는 두 다리, 데님 그레이 / 형광 페리윙클) · 한 점에서 양쪽으로 잇는 곡선 케이블 */
+/* 로고: 붓글씨 상판(왼쪽에서 눌러 시작해 오른쪽 끝이 갈라지고 흩뿌려짐)(세이지→데님 / 어둡게 민트→라벤더) · 청바지 실루엣 주탑(= 걷는 두 다리, 데님 그레이 / 형광 페리윙클) · 한 점에서 양쪽으로 잇는 곡선 케이블 */
 .glyph .g-s1 { stop-color: var(--logo-1); }
 .glyph .g-s2 { stop-color: var(--logo-2); }
 .glyph .g-cab { fill: none; stroke-width: .9; }
