@@ -109,10 +109,13 @@
     if (!list.length) return '';
     return '<ul class="srcs" aria-label="출처">' + list.map(function (s) {
       var lic = s.license || {}, u = safeUrl(s.url), a = String(s.track || '').toUpperCase() === 'A';
+      // 휴대폰: 배지 · 기관·날짜 · 원문 제목 링크 · 라이선스를 펼쳐 적는다. 큰 화면: 배지 + «기관·날짜 ↗» 칩 한 개(제목·라이선스는 링크 설명에).
+      var who = esc(s.name) + ' · ' + esc(slash(s.published)), tip = esc((s.title || '') + (lic.name ? ' — ' + lic.name : ''));
       return '<li><span class="bd' + (a ? '' : ' b') + '" title="' + esc(lic.name || '') + '">' + (a ? '재가공 허용' : '사실만 요약') + '</span>' +
-        '<span>' + esc(s.name) + ' · ' + esc(slash(s.published)) + '</span>' +
-        (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">원문 «' + esc(s.title) + '» ↗</a>' : '<span>' + esc(s.title) + '</span>') +
-        '<span>' + esc(lic.name || '') + '</span></li>';
+        (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" title="' + tip + '" aria-label="' + who + ' 원문 «' + esc(s.title) + '»' + (lic.name ? ', ' + esc(lic.name) : '') + '">' +
+            '<span class="sw">' + who + '</span><span class="st">원문 «' + esc(s.title) + '»</span> ↗</a>'
+          : '<span class="sw">' + who + '</span><span class="st">' + esc(s.title) + '</span>') +
+        '<span class="sl">' + esc(lic.name || '') + '</span></li>';
     }).join('') + '</ul>';
   }
 

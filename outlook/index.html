@@ -73,6 +73,7 @@ html.is-locked{overflow:hidden;padding-right:var(--sw,0)}
 @media (min-width:900px){.mast h1{padding-right:84px}.mast h1 .jc-seal{display:block;position:absolute;right:2px;top:0;margin:0;width:70px;height:40px;opacity:.45}}
 .mast .sub{margin:5px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
 .mast .sub b{color:var(--ink)}
+@media (min-width:1000px){.mast .sub{display:none}}   /* 큰 화면은 이용 안내·대문 소개와 겹쳐 뺀다(화면 분량 1.5) */
 .lead-line{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:6px 12px;margin-top:8px;padding:8px 0 6px;border-top:1px solid var(--line);overflow:hidden}
 .lead-line .dek{display:flex;align-items:flex-start;gap:7px;flex:1;min-width:0;margin:0;overflow:hidden}
 .lead-line .dek-n{flex:none;font-size:11px;font-weight:850;line-height:1.5;letter-spacing:.02em;color:var(--acc);padding-top:2px}
@@ -218,10 +219,15 @@ html[data-jc-font="1"] .lead-line .dek-tx,html[data-jc-font="2"] .lead-line .dek
 .srcs a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-weight:700;text-underline-offset:3px;min-width:0}
 .art-f{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin-top:12px;padding-top:6px;border-top:1px solid var(--line)}
 .art-f .srcs{flex:1 1 320px;margin:0;padding:0;border:0}
-/* 큰 화면: 출처 한 건 = 한 줄(원문 제목만 말줄임). 라이선스 이름은 줄 끝에 그대로 둔다 */
-@media (min-width:900px){.art-f .srcs li{flex-wrap:nowrap;white-space:nowrap}
-  .art-f .srcs a{flex:0 1 auto;overflow:hidden;display:block;line-height:44px;text-overflow:ellipsis}
-  .art-f .srcs li>span:last-child{flex:none}}
+/* 휴대폰: 기관·날짜 줄 아래 원문 링크 */
+.srcs .sw{font-weight:700}
+.srcs a .sw{display:none}
+/* 큰 화면: 출처 한 건 = 칩 하나(배지 + 기관·날짜 ↗). 원문 제목·라이선스는 링크 설명(title·aria-label)에 그대로 */
+@media (min-width:900px){.art-f{align-items:center;gap:6px;margin-top:8px;padding-top:6px}.after{margin-top:8px}.byl{padding-bottom:6px}.art-f .srcs{display:contents}
+  .art-f .srcs li{flex-wrap:nowrap;gap:6px;padding:0 10px 0 6px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+  .art-f .srcs li>.sw,.art-f .srcs .st,.art-f .srcs .sl{display:none}
+  .art-f .srcs a .sw{display:inline}
+  .art-f .srcs a{white-space:nowrap;padding:0 4px}}
 .pn{display:flex;gap:6px}
 .pn button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 14px;border:1px solid var(--line-2);border-radius:11px;background:var(--panel);font-size:13px;font-weight:800}
 .pn button[disabled]{opacity:.35;cursor:default}
