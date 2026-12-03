@@ -21,6 +21,12 @@
      다섯 곳(theory·parsons·dacum·grad·library)의 근거는 답이 이름을 불렀더라도 인용으로 확정하지 않는다.
      FTN-4 v18 은 이 더하기가 theory·dacum 을 끌어와 «빼야 할 자료 인용 0» 을 두 문항 깨뜨렸다(§9-5 ②).
      레코드에 `exclude` 칸이 있으면 그 목록이 이긴다(문항마다 다를 수 있으므로).
+  ③ **안내 답의 2번째 인용 채우기(FTN-4 v20)** — 지침 10번이 «빼는» 쪽으로만 학습되어 v19 답의 인용이
+     406 → 399건·두 개 이상 인용 128 → 111문으로 줄었다(§11-4). 안내 틀은 «추천 자료 2~3개»인데
+     학습 답은 92%가 인용 1개만 달았다(자료 안내 122건 중 102건) — 데이터가 «하나만 붙여라»를 가르친 셈이다.
+     그래서 **자료 안내 문답**은 답이 안내하는 기대 섹터(`expect_sectors`)의 근거를 2개까지 채운다(v20).
+     채우는 근거는 질문의 정답 섹터 안에서만 고르므로 «빼야 할 자료 인용 0» 을 건드리지 않는다.
+     다른 유형은 손대지 않는다 — 제도·계산·상담 답은 근거 하나로 서는 경우가 많다.
 
 지키는 선:
   · 근거 본문·질문·답 글자는 한 글자도 고치지 않는다(번호표와 순서만 다시 쓴다).
@@ -40,6 +46,8 @@ TITLE_CUT = re.compile(r"\s+[—–-]\s+")
 SCREEN = re.compile(r"\(화면:\s*(?:\.{0,2}/)+([a-z0-9-]+)")
 MAX_REFS = 3
 MIN_TITLE = 3            # 자료 이름이 2자 이하면 우연히 본문에 나온다(「공고」·「법전」)
+GUIDE_STYLE = "자료 안내"      # 안내 답 — 2번째 인용을 채우는 유형(§10-3·v20)
+GUIDE_REFS = 2               # 안내 답이 달 인용 수(지침 10번 «1~2개»)
 # 「빼야 할 섹터」 — 자료실 의도 정답표(assistant/test/witw-counseling-intents.jsonl)와 성적표 문항
 # (assistant/eval/items.jsonl)이 168문에서 같은 다섯 섹터를 쓴다. 답의 근거로 삼기보다 배경·원전·학습용인 곳이다.
 EXCLUDE_SECTORS = ("dacum", "grad", "library", "parsons", "theory")
@@ -90,6 +98,39 @@ def mentioned_refs(answer, blocks, skip=(), limit=MAX_REFS, exclude=()):
     return out
 
 
+def expected_sectors(record, blocks):
+    """근거 블록 하나하나의 섹터 — `record['evidence'][k]['s']` 가 블록 순서와 같으면 그 값을,
+    아니면 본문의 `(화면: ./섹터/…)` 주소를 쓴다(둘은 863조각에서 한 글자도 어긋나지 않았다)."""
+    listed = record.get("evidence") or []
+    if len(listed) == len(blocks):
+        return [str((listed[k] or {}).get("s") or "") for k in range(len(blocks))]
+    return [sector_of(body) for _n, body in blocks]
+
+
+def coverage_refs(record, blocks, refs, banned, target=GUIDE_REFS):
+    """자료 안내 답이 «추천한 자료»의 근거를 2개까지 달도록 채운다(FTN-4 v20, `apply()` ③).
+
+    대상은 `expect_sectors`(질문의 정답 섹터)에 드는 근거뿐이다 — 답이 안내하는 자료이고,
+    빼야 할 섹터(`banned`)는 애초에 들어오지 않는다. 순서는 근거 목록 순.
+    """
+    want = {str(s) for s in (record.get("expect_sectors") or [])}
+    if not want:
+        return []
+    sectors = expected_sectors(record, blocks)
+    have = list(refs)
+    added = []
+    for idx, (num, _body) in enumerate(blocks):
+        if len(have) + len(added) >= target or len(have) + len(added) >= MAX_REFS:
+            break
+        if num in have or num in added:
+            continue
+        sector = sectors[idx] if idx < len(sectors) else ""
+        if sector not in want or sector in banned:
+            continue
+        added.append(num)
+    return added
+
+
 def plan_order(ident, n, refs=()):
     """레코드마다 정해지는 근거 순서 — `order[i]` 는 새 i번째 자리에 올 **옛 0-based 자리**.
 
@@ -133,7 +174,7 @@ def apply(record, max_refs=MAX_REFS, exclude=None):
         banned = EXCLUDE_SECTORS
     banned = {str(s) for s in (banned or ())}
     info = {"permuted": False, "refs_before": list(record.get("refs") or []), "mentioned": [],
-            "skipped": [], "order": [], "exclude": sorted(banned)}
+            "coverage": [], "skipped": [], "order": [], "exclude": sorted(banned)}
     if len(blocks) < 2:
         return dict(record), info
 
@@ -151,6 +192,12 @@ def apply(record, max_refs=MAX_REFS, exclude=None):
     if len(refs) < max_refs:
         refs.extend(extra)
     info["mentioned"] = extra
+    # ③ 자료 안내 답 — 기대 섹터의 근거를 2개까지 채운다(v20). 초안이 단 인용은 그대로 둔다.
+    coverage = []
+    if record.get("style") == GUIDE_STYLE or record.get("qtype") == "guide":
+        coverage = coverage_refs(record, blocks, refs, banned)
+        refs.extend(coverage)
+    info["coverage"] = coverage
     info["skipped"] = [num for num, body in blocks if sector_of(body) in banned]
 
 

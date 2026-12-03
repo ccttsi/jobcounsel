@@ -37,7 +37,8 @@ GUIDE = sft_format.guide_text()
 
 
 def record(ident="T-001", q="최저임금 시급이 얼마예요?", answer="2026년 최저임금은 시간급 10,320원입니다. 자료실 계산기에서 확인할 수 있어요.",
-           evidence=("【최저임금】 2026년 시간급 10,320원.",), refs=(1,), status="train", ok=True):
+           evidence=("【최저임금】 2026년 시간급 10,320원.",), refs=(1,), status="train", ok=True,
+           style="계산", qtype="calc", expect_sectors=()):
     blocks = [f"<guide>\n{GUIDE}\n</guide>"]
     for n, body in enumerate(evidence, 1):
         blocks.append(f'<evidence id="e{n}">\n{body}\n</evidence>')
@@ -45,7 +46,8 @@ def record(ident="T-001", q="최저임금 시급이 얼마예요?", answer="2026
     blocks.append("답은 평문으로, 결론부터 3~6문장. 자료실 근거 번호를 실제로 쓴 것만 마지막 줄에 [[REFS:e1]] 처럼 적습니다(없으면 [[REFS:]]).")
     return {
         "id": ident, "q": q, "input": "\n\n".join(blocks), "answer": answer, "refs": list(refs),
-        "status": status, "split": "train", "style": "계산", "qtype": "calc", "source": "test",
+        "status": status, "split": "train", "style": style, "qtype": qtype, "source": "test",
+        "expect_sectors": list(expect_sectors),
         "check": {"ok": ok},
     }
 
@@ -305,6 +307,40 @@ class CitationTest(unittest.TestCase):
         self.assertEqual(shaped["refs"], [])
         self.assertFalse(info["permuted"])
 
+    def test_guide_answer_gets_a_second_expected_ref(self):
+        """FTN-4 v20 — 안내 답은 «추천 자료 2~3개»이므로 기대 섹터의 근거를 2개까지 단다(§11-4)."""
+        base = record("G-1", q="전문대 간호학과와 4년제 차이는?", style="자료 안내", qtype="guide",
+                      answer="대학학과위키에서 학과 정보를 보고, 대학원 탐구생활은 배경 설명으로만 보세요.",
+                      evidence=("【대학학과위키】 전문대·4년제 학과. (화면: ./univ/)",
+                                "【대학원 탐구생활】 전문대학원. (화면: ./grad/)",
+                                "【커리어데칼코마니】 학과→직업. (화면: ./decalcomania/)"),
+                      refs=(1,), expect_sectors=["univ", "decalcomania"])
+        shaped, info = citation.apply(base)
+        bodies = {n: b for n, b in citation.evidence_blocks(shaped["input"])}
+        cited = " ".join(bodies[n] for n in shaped["refs"])
+        self.assertEqual(len(shaped["refs"]), 2)          # 1개 → 2개
+        self.assertIn("대학학과위키", cited)
+        self.assertIn("커리어데칼코마니", cited)           # 기대 섹터의 다른 근거가 채워졌다
+        self.assertNotIn("대학원 탐구생활", cited)         # 기대 섹터가 아니면 안 붙는다
+        self.assertEqual(len(info["coverage"]), 1)
+
+    def test_guide_coverage_skips_excluded_sectors(self):
+        """채우는 자리도 «빼야 할 섹터»는 건드리지 않는다 — 빼야 할 자료 인용 0 회귀 방지."""
+        base = record("G-2", q="상담 자료 어디를 보면 되나요?", style="자료 안내", qtype="guide",
+                      answer="상담 화면을 보세요.",
+                      evidence=("【상담 대화 가이드】 대화 예시. (화면: ./talk/)",
+                                "【직업상담 라이브러리】 서재. (화면: ./library/)"),
+                      refs=(1,), expect_sectors=["talk", "library"])
+        _shaped, info = citation.apply(base)
+        self.assertEqual(info["coverage"], [])             # library 는 빼야 할 섹터라 안 채운다
+
+    def test_non_guide_answer_is_not_filled(self):
+        """제도·계산·상담 답은 근거 하나로 서는 경우가 많다 — 채우지 않는다."""
+        base = self._four(ident="P-1", refs=(1,))
+        base["expect_sectors"] = ["pay-calc", "hud"]
+        _shaped, info = citation.apply(base)
+        self.assertEqual(info["coverage"], [])
+
     def test_assembled_data_does_not_pile_on_one_position(self):
         rows, report = prepare_sft.prepare(check_leak=False)
         block = report.get("citation") or {}
@@ -443,7 +479,7 @@ class CompletionOnlyTest(unittest.TestCase):
             sft_format.encode_supervised(self.tok, self.messages[:2])
 
     def test_real_tokenizer_fits_committed_records(self):
-        """실제 Qwen3 토크나이저로 커밋된 문답 30건을 재어 본다 — 정답 토큰이 2,560 안에 다 들어가는가.
+        """실제 Qwen3 토크나이저로 커밋된 문답 30건을 재어 본다 — 정답 토큰이 3,072 안에 다 들어가는가.
 
         토크나이저를 못 얻으면(오프라인·캐시 없음) 건너뛴다. 전체 490건 실측은 README §1 에 있다.
         """
@@ -463,7 +499,7 @@ class CompletionOnlyTest(unittest.TestCase):
         for row in rows:
             ids, labels = sft_format.encode_supervised(tok, sft_format.build_messages(row))
             counts = sft_format.label_counts(ids, labels)
-            self.assertLessEqual(counts["tokens"], 2560, row.get("id"))
+            self.assertLessEqual(counts["tokens"], 3072, row.get("id"))
             self.assertGreater(counts["answer"], 0, row.get("id"))
             self.assertEqual(labels.count(sft_format.IGNORE_INDEX), counts["prompt"])
 

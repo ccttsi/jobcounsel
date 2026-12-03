@@ -51,6 +51,7 @@ python3 ops/ftn/eval/compare_ftn4.py --ftn ops/ftn/eval/ftn4_report_v17.json --a
 | v17 (2026-12-01) | `ftn4_inputs.jsonl` (같음) | `ccttsi/witw-ftn4-eval-v17` | `ccttsi/ftn-4-compare-v17` | `ftn4_answers_v17.jsonl` | `ftn4_report_v17.json` |
 | v18 (2026-12-01 학습 · 12-02 추론) | **`ftn4_inputs_v18.jsonl`** (`system` 만 바뀜) | `ccttsi/witw-ftn4-eval-v18` | `ccttsi/ftn-4-compare-v18` | `ftn4_answers_v18.jsonl` | `ftn4_report_v18.json` · 비교 `ftn4_compare_v18.json` · 추론 기록 `ftn4_run_v18.json` |
 | v19 (2026-12-02 학습 · 12-03 추론·채점) | **`ftn4_inputs_v19.jsonl`** (`system` 만 바뀜 · sha256_16 `576e693c194163a3`) | `ccttsi/witw-ftn4-eval-v19` | `ccttsi/ftn-4-compare-v19` | `ftn4_answers_v19.jsonl` | `ftn4_report_v19.json` · 비교 `ftn4_compare_v19.json` · 추론 기록 `ftn4_run_v19.json` · 완료(불합격 2항 — 인용 83.1 · 안내 90.1) |
+| v20 (2026-12-03 학습) | **`ftn4_inputs_v20.jsonl`** (`system` 만 바뀜 · sha256_16 `acae7efa85a1f544` · 지침 1,754자) | `ccttsi/witw-ftn4-eval-v20` | `ccttsi/ftn-4-compare-v20` | `ftn4_answers_v20.jsonl` | `ftn4_report_v20.json` · 비교 `ftn4_compare_v20.json` · 추론 기록 `ftn4_run_v20.json` |
 
 - **입력은 판이 달라도 같은 파일입니다**(`sha256_16 = 1ff0689e427fa801`). 검색·근거·번호가 같아야 두 판을 견줄 수 있으므로 덤프를 다시 만들지 않습니다.
   **예외 — v18·v19**: FTN 지침 요약(`guide_summary.md`)을 고칠 때마다 `system` 칸이 바뀝니다. v18 은 10번(refs 규칙)을 AUP `prompt.ts` 에 맞추면서
