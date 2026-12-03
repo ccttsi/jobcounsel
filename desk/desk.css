@@ -16,6 +16,8 @@
   --blue: #1f3cff;
   --blue-ink: #ffffff;
   --lime: #d6ff3c;
+  --logo-1: #12b76a;
+  --logo-2: #1f3cff;
   --warn: #8a3b00;
   --top: 60px;
   --pad: clamp(14px, 2vw, 28px);
@@ -35,6 +37,8 @@ html[data-theme="dark"] {
   --blue: #8e9cff;
   --blue-ink: #0c0d0b;
   --warn: #ffb27a;
+  --logo-1: #3ee08a;
+  --logo-2: #8e9cff;
   color-scheme: dark;
 }
 
@@ -66,10 +70,13 @@ p { text-wrap: pretty; }
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; min-width: 0; }
 .glyph { flex: none; overflow: visible; }
-.glyph path { fill: none; }
-.glyph .g-deck { stroke: var(--blue); stroke-width: 2.2; }
-.glyph .g-tow { stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: miter; }
-.glyph .g-cab { stroke: var(--ink); stroke-width: 1; opacity: .85; }
+/* 로고: 유선형 상판(초록→파랑) · 청바지 실루엣 주탑(= 걷는 두 다리) · 한 점에서 양쪽으로 잇는 곡선 케이블 */
+.glyph .g-s1 { stop-color: var(--logo-1); }
+.glyph .g-s2 { stop-color: var(--logo-2); }
+.glyph .g-cab { fill: none; stroke-width: .9; }
+.glyph .g-jeans { fill: var(--ink); }
+.glyph .g-belt { fill: none; stroke: var(--bg); stroke-width: .55; }
+.glyph .g-node { stroke: var(--bg); stroke-width: .5; }
 .word { white-space: nowrap; font-size: 23px; font-weight: 850; letter-spacing: -.06em; line-height: 1; }
 .tag { font-family: var(--mono); font-size: 11.5px; color: var(--dim); white-space: nowrap; padding-top: 3px; }
 .top-r { display: flex; align-items: center; gap: 0; }
