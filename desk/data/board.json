@@ -1,5 +1,5 @@
 {
-  "v": "desk-board/2.1.0",
+  "v": "desk-board/2.2.0",
   "about": "업무 데스크의 파트판. 메인에 띄우는 사업·내담자 유형 하나하나를 «파트»라 부른다. 도구 이름·주소는 assets/tools.js(JC_TOOLS)에서 읽고, 여기에는 파트 묶음·도구 순서·«이럴 때» 한 줄·도구 종류 표지(kinds: 계산·법령·판정·검사·서류·면접·탐색·제도·점검·접수·용어·통계 — 도구가 하는 일로 나눈 일다리 자체 분류)만 적는다. 한 도구가 여러 파트에 들어가도 된다(파트마다 «이럴 때»를 덮어쓸 수 있다). 파트·도구 개수는 화면이 배열에서 센다. 사업 이름은 자료실 원천(policy-match/data/policy.json·transit/data/transit.json)에 있는 이름만 쓴다.",
   "groups": [
     { "id": "program", "label": "사업", "lead": "지금 맡은 사업에서 바로 쓰는 도구" },
@@ -33,7 +33,8 @@
     "transit": "전직·재진입처럼 경로를 바꿀 때 인접 직무 노선을 보여 줄 때",
     "careernet": "커리어넷 직업·학과 정보를 공식 원천 그대로 확인할 때",
     "decalcomania": "학과와 직업을 서로 비춰 진로 선택지를 넓힐 때",
-    "univ": "희망 학과를 개설한 대학과 유사 학과를 찾을 때"
+    "univ": "희망 학과를 개설한 대학과 유사 학과를 찾을 때",
+    "outlook": "그 직무·산업의 수요가 늘어날 쪽·줄어들 쪽을 일자리 전망으로 볼 때"
   },
   "kinds": {
     "intake": "접수",
@@ -63,7 +64,8 @@
     "transit": "탐색",
     "careernet": "탐색",
     "decalcomania": "탐색",
-    "univ": "탐색"
+    "univ": "탐색",
+    "outlook": "탐색"
   },
   "parts": [
     {
@@ -97,7 +99,7 @@
     {
       "id": "transition", "group": "program", "label": "전직·재취업 지원", "short": "전직지원",
       "lead": "퇴직 뒤 경로 바꾸기 — 인접 직무와 서류",
-      "tools": ["transit", "work-filter", "layer-merge", "surgery", "trait-flip", "interview", "company"],
+      "tools": ["transit", "work-filter", "layer-merge", "surgery", "trait-flip", "interview", "company", "outlook"],
       "asks": ["퇴직한 50대 사무직, 경력을 살릴 인접 직무가 있을까요?", "중장년 경력지원제는 누가 받을 수 있나요?"]
     },
     {
@@ -115,13 +117,13 @@
     {
       "id": "teen", "group": "client", "label": "청소년", "short": "청소년",
       "lead": "흥미·가치에서 학과와 직업으로",
-      "tools": ["values", "typetalk", "decalcomania", "careernet", "univ", "cert"],
+      "tools": ["values", "typetalk", "decalcomania", "careernet", "univ", "outlook", "cert"],
       "asks": ["사람 돕는 걸 좋아하는 고등학생에게 맞는 학과는 뭐가 있을까요?", "진로를 정하지 못한 학생과 첫 상담은 어떻게 시작하죠?"]
     },
     {
       "id": "youth", "group": "client", "label": "청년", "short": "청년",
       "lead": "첫 취업 — 제도 연계와 서류·면접",
-      "tools": ["intake", "policy-match", "vpi", "surgery", "layer-merge", "interview", "company"],
+      "tools": ["intake", "policy-match", "vpi", "surgery", "layer-merge", "interview", "company", "reality"],
       "asks": ["졸업 후 1년째 구직 중인 청년, 받을 수 있는 제도가 뭐예요?", "공백기를 면접에서 어떻게 설명하면 좋을까요?"]
     },
     {
@@ -138,7 +140,7 @@
       "lead": "퇴직 뒤 재취업 — 현실 조건과 인접 직무",
       "tools": [
         { "id": "intake", "when": "퇴직 사유·경력·건강·생계 조건을 첫 상담에서 정리할 때" },
-        "policy-match", "transit", "work-filter", "kdt-calc", "cert", "surgery"
+        "policy-match", "transit", "work-filter", "kdt-calc", "cert", "surgery", "reality"
       ],
       "asks": ["중장년 경력지원제는 누가 받을 수 있나요?", "50대 재취업 상담에서 먼저 확인할 것은 뭐예요?"]
     }

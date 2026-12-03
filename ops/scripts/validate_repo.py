@@ -2907,7 +2907,19 @@ def run_graph_checks():
     for need in ("function cleanGraph", "cleanGraph(body.graph)", "■ 연관 제도·법령"):
         if need not in proxy:
             fail("graph", f"assistant-proxy/index.ts 에 «{need}» 배선이 없다")
-    note("지식 그래프 배선 — assets/assistant.js 가 모듈·데이터를 받아 query/merge 로 부르고, index.ts 가 cleanGraph 로 지침에 싣는다")
+    # 다리(일다리)도 같은 그래프·앞단을 타는가 — 2026-12-03 이식. 모듈만 두고 화면·서버가 안 부르면
+    # 사용자는 달라진 것을 느끼지 못한다(비서에 있던 것을 옮겼다는 착각).
+    desk = open(os.path.join(ROOT, "desk", "app.js"), encoding="utf-8").read()
+    for need in ("assistant/rewrite.js", "JCAssistRewrite", "assistant/graph.js", "assistant/data/graph.json",
+                 "window.JCGraph.merge(", "setQueryVector", "body.map", "body.route", "body.graph = "):
+        if need not in desk:
+            fail("graph", f"desk/app.js 에 «{need}» 배선이 없다")
+    desk_ask = open(os.path.join(ROOT, "functions", "api", "desk-ask.js"), encoding="utf-8").read()
+    for need in ("function cleanGraph", "cleanGraph(body.graph)", "■ 연관 제도·법령"):
+        if need not in desk_ask:
+            fail("graph", f"functions/api/desk-ask.js 에 «{need}» 배선이 없다")
+    note("지식 그래프 배선 — assets/assistant.js·desk/app.js 가 모듈·데이터를 받아 query/merge 로 부르고, "
+         "index.ts·functions/api/desk-ask.js 가 cleanGraph 로 지침에 싣는다")
 
 
 
