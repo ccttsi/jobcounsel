@@ -89,18 +89,14 @@ p { text-wrap: pretty; }
 .glyph .g-cab { fill: none; stroke-width: .9; }
 .glyph .g-jeans { fill: var(--logo-pant); }
 .glyph .g-belt { fill: none; stroke: var(--bg); stroke-width: .6; }
-.word { position: relative; isolation: isolate; display: inline-block; white-space: nowrap; font-family: "Ildari Song", var(--sans); font-size: 32px; font-weight: 400; letter-spacing: .01em; line-height: 1; }
+.word { position: relative; isolation: isolate; display: inline-block; white-space: nowrap; font-family: "Ildari Song", var(--sans); font-size: 32px; font-weight: 400; letter-spacing: .01em; line-height: 1; transform: translateY(-1.375px); }
 .word .wt { position: relative; }
-/* 로고를 가리키거나 누르면 붓 획이 «일다리» 뒤로 한 번 그어진다(transform·opacity만). */
+/* 글자 아래 붓 밑줄 — 상판과 같은 붓 획을 «일다리» 아래에 고정으로 깐다(움직임 없음, 로고 애니메이션은 나중에). */
 .sweep {
-  position: absolute; z-index: -1; left: -8px; right: -14px; top: 52%; height: 14px; pointer-events: none;
-  opacity: 0; transform: scaleX(0); transform-origin: 0 50%;
-  transition: opacity 220ms var(--ease), transform 0s linear 220ms;
+  position: absolute; z-index: -1; left: -6px; right: -12px; top: 74%; height: 11px; pointer-events: none; opacity: .7;
 }
 .sweep svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.brand.draw .sweep { opacity: .62; transform: scaleX(1); transition: opacity 90ms linear, transform 520ms cubic-bezier(.35, .75, .2, 1); }
-@media (hover: hover) { .brand:hover .sweep { opacity: .62; transform: scaleX(1); transition: opacity 90ms linear, transform 520ms cubic-bezier(.35, .75, .2, 1); } }
-html[data-theme="dark"] .brand.draw .sweep, html[data-theme="dark"] .brand:hover .sweep { opacity: .42; }
+html[data-theme="dark"] .sweep { opacity: .5; }
 .top-r { display: flex; align-items: center; gap: 0; }
 .navlnk {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
@@ -409,7 +405,6 @@ html[data-theme="dark"] .ab-body strong { background: linear-gradient(transparen
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sweep { display: none; }
   .press, .turn, .rows > *, .thread > *, .bar i, .cable i, .modes [role="tab"]::after { transition: none !important; }
   .turn.enter, .stagger > * { opacity: 1; transform: none; }
 }
