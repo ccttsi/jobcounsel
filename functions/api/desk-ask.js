@@ -20,6 +20,11 @@
 //
 // 무료 한도(ops/model-routing.json «desk»): Groq 모델마다 하루 1,000회·분당 30회 → 429면 다음 모델,
 // 다 막히면 Cloudflare Workers AI 바인딩(env.AI)이 있을 때 그 모델로 한 번 더, 그래도 안 되면 폴백.
+//
+// 사용량 상한(한 사람이 공용 무료 한도를 다 쓰지 않게): 모델을 부르는 질문만 센다(범위 밖·계산·거절은 0).
+//   접속 주소는 그날의 소금과 함께 SHA-256으로 바꾼 짧은 표지로만 세고, 질문·답은 세지 않는다.
+//   Upstash(env.UPSTASH_REDIS_REST_URL·UPSTASH_REDIS_REST_TOKEN)가 있으면 그 카운터(하루 뒤 자동 삭제),
+//   없으면 이 워커 안 메모리(최선 노력)로 센다. 넘으면 폴백 — 화면은 «찾은 자료»를 그대로 보여 준다.
 
 import '../../assets/pii-mask.js';
 import '../../assistant/scope.js';
@@ -44,7 +49,9 @@ const WORKERS_AI = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const TIMEOUT_MS = 20000;
 const MAX_Q = 600;
 const MAX_BODY = 12000;
-const MAX_OUT = 2200;          // gpt-oss 는 생각 토큰도 출력 한도에 센다(layer-merge.js 와 같은 교훈)
+const MAX_OUT = 2200;
+const PER_MIN = 6;             // 한 사람 1분에 모델 호출
+const PER_DAY = 60;            // 한 사람 하루(KST)에 모델 호출          // gpt-oss 는 생각 토큰도 출력 한도에 센다(layer-merge.js 와 같은 교훈)
 
 /* 데스크는 «실무자의 업무 비서»다 — 비서 지침(SYS) 위에 쓰는 사람과 화면만 덧댄다. */
 const DESK = [
@@ -84,6 +91,53 @@ function splitRefs(text) {
     return '';
   });
   return { answer: body.trim(), refs };
+}
+
+/* ── 사용량 상한 ─────────────────────────────────────────── */
+const MEM = new Map();          // 표지 → [1분 창 시작, 1분 수, 날짜, 하루 수]
+async function tagOf(request, day) {
+  const ip = request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for') || 'anon';
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('desk|' + day + '|' + ip));
+  return [...new Uint8Array(buf).slice(0, 8)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+async function upstash(env, cmds) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 1500);
+  try {
+    const res = await fetch(env.UPSTASH_REDIS_REST_URL.replace(/\/$/, '') + '/pipeline', {
+      method: 'POST',
+      signal: ctrl.signal,
+      headers: { authorization: `Bearer ${env.UPSTASH_REDIS_REST_TOKEN}`, 'content-type': 'application/json' },
+      body: JSON.stringify(cmds),
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+/* true면 이번 호출을 허락한다. 카운터 저장소가 실패하면 메모리로 센다(막지도, 무한히 열지도 않게). */
+async function allow(request, env, now = Date.now()) {
+  const day = new Date(now + 9 * 3600e3).toISOString().slice(0, 10);
+  const min = Math.floor(now / 60e3);
+  const tag = await tagOf(request, day);
+  if (env && env.UPSTASH_REDIS_REST_URL && env.UPSTASH_REDIS_REST_TOKEN) {
+    const kd = `desk:d:${day}:${tag}`;
+    const km = `desk:m:${min}:${tag}`;
+    const r = await upstash(env, [['INCR', kd], ['EXPIRE', kd, '90000'], ['INCR', km], ['EXPIRE', km, '120']]);
+    if (Array.isArray(r) && r[0] && r[2] && typeof r[0].result === 'number') {
+      return r[0].result <= PER_DAY && r[2].result <= PER_MIN;
+    }
+  }
+  if (MEM.size > 5000) MEM.clear();
+  const c = MEM.get(tag) || [min, 0, day, 0];
+  if (c[0] !== min) { c[0] = min; c[1] = 0; }
+  if (c[2] !== day) { c[2] = day; c[3] = 0; }
+  c[1] += 1; c[3] += 1;
+  MEM.set(tag, c);
+  return c[1] <= PER_MIN && c[3] <= PER_DAY;
 }
 
 async function callGroq(env, model, chat) {
@@ -160,6 +214,7 @@ export async function onRequestPost(context) {
   }
 
   if (!env || (!env.GROQ_API_KEY && !env.AI)) return fallback('no_model');
+  if (!(await allow(request, env))) return json({ ok: false, fallback: true, error: 'rate' }, 429);
 
   /* ⑤ 지침 조립 — 비서 서버와 같은 순서(지침 → 데스크 → 유형 틀 → 계산 맥락 → 범위·보안 → 형식) */
   const ev = cleanEvidence(body.evidence);
