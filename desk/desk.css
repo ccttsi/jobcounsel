@@ -235,8 +235,10 @@ html[data-desk-hf="off"] .sq.fold svg { transform: rotate(180deg); }
 .row:hover { background: var(--paper); }
 .row:hover .ar { color: var(--blue); }
 .guide { padding: 18px 0 6px; }
-.guide-t { margin: 0 0 6px; font-size: clamp(26px, 7vw, 44px); font-weight: 850; letter-spacing: -.06em; line-height: 1.12; }
-.guide-t em { font-style: normal; background: var(--lime); color: #0e0f0c; padding: 0 .12em; }
+.guide-t { margin: 0 0 6px; font-size: clamp(26px, 7vw, 44px); font-weight: 850; letter-spacing: -.06em; line-height: 1.24; }
+/* 칠은 글자 상자 전체가 아니라 줄 안쪽 띠만 — 윗줄 글자와 0px도 겹치지 않게(12-03 16인치 실기기 피드백) */
+.guide-t em { font-style: normal; color: #0e0f0c; padding: 0 .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: linear-gradient(transparent .16em, var(--lime) .16em, var(--lime) calc(100% - .04em), transparent calc(100% - .04em)); }
 .guide-s { margin: 0; color: var(--mute); font-size: 15px; }
 .guide-s.next { margin-top: 14px; font-size: 14px; }
 
