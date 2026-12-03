@@ -102,6 +102,26 @@
     }
   }
 
+  /* ── 머리말 접기·펼치기(상태는 이 기기의 desk-hf 하나, 첫 값은 index.html 머리 스크립트가 정한다) ── */
+  function initFold() {
+    var btn = $('foldBtn'), top = d.querySelector('.top');
+    if (!btn || !top) return;
+    function paint() {
+      var off = d.documentElement.getAttribute('data-desk-hf') === 'off';
+      btn.setAttribute('aria-expanded', off ? 'false' : 'true');
+      btn.setAttribute('aria-label', off ? '머리말 펼치기' : '머리말 접기');
+      btn.title = off ? '머리말 펼치기' : '머리말 접기';
+    }
+    btn.addEventListener('click', function () {
+      var off = d.documentElement.getAttribute('data-desk-hf') !== 'off';
+      if (off) d.documentElement.setAttribute('data-desk-hf', 'off'); else d.documentElement.removeAttribute('data-desk-hf');
+      try { localStorage.setItem('desk-hf', off ? 'off' : 'on'); } catch (e) {}
+      top.classList.remove('hf-in'); void top.offsetWidth; top.classList.add('hf-in');
+      paint();
+    });
+    paint();
+  }
+
   /* ── 상판 보기(도구 | 대화) ─────────────────────── */
   function showMode(which) {
     var chat = which === 'chat';
@@ -597,6 +617,7 @@
     initHub();
     initKeys();
     initTheme();
+    initFold();
     initModes();
     initComposer();
     load();
