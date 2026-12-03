@@ -280,6 +280,11 @@ html[data-desk-hf="off"] .sq.fold svg { transform: rotate(180deg); }
 .ab-body li { margin: 2px 0; }
 .ab-body strong { font-weight: 800; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--lime) 70%, transparent) 62%); }
 html[data-theme="dark"] .ab-body strong { background: linear-gradient(transparent 70%, rgba(142, 156, 255, .45) 70%); }
+/* 답 아래 «연관 제도·법령» 두 줄 — 지식 그래프가 가리킨 관계(누르는 곳 아님) */
+.rel { margin: 0; display: grid; gap: 4px; }
+.rel > div { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.rel dt { font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--dim); }
+.rel dd { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--dim); }
 .wait { color: var(--mute); font-size: 14.5px; }
 .bar { margin-top: 8px; height: 3px; background: var(--rule); overflow: hidden; }
 .bar i { display: block; height: 100%; background: var(--blue); transform-origin: 0 50%; transform: scaleX(.06); transition: transform 9s cubic-bezier(.1, .7, .2, 1); }

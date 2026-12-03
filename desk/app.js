@@ -5,9 +5,19 @@
  *     가운데 상판에 도구가 «양쪽 모두 / 사람 쪽 / 일 쪽» 줄로 모인다. 한쪽만 골라도 된다.
  *     desk/data/board.json(파트·도구 순서·«이럴 때» 한 줄) + assets/tools.js(JC_TOOLS: 도구 이름·주소).
  *     고른 짝은 주소(#c=…&w=…)에 남는다(옛 주소 #p= 도 받는다).
- *  2) 비서: 질문 → 자료실 검색 엔진(assistant/search.js)·근거 조각(assistant/chunks.js)으로 근거를 고르고
- *     → /api/desk-ask(키 없는 서버 대화)에 보낸다 → 답·근거·«이어서 쓸 도구» 단추를 그린다.
+ *  2) 비서: 질문 → 자료실 비서와 «같은» 앞단을 그대로 탄다.
+ *     · 이어지는 질문 다시 쓰기(assistant/rewrite.js) — «그럼 수습 기간엔요?»에 앞 질문의 주제어를 붙여
+ *       검색·근거 고르기에만 쓴다(비서에게 가는 질문은 사용자가 쓴 그대로).
+ *     · 제도·법령 지식 그래프(assistant/graph.js + data/graph.json) — 질문의 제도에서 예외·제한·근거 법령을
+ *       펼쳐 지침(body.graph)과 근거(섹터)에 함께 싣고, 답 아래에 두 줄까지 보인다. 다리에서는 그래프 문턱을
+ *       한 격자 좁혔다 — 제도·요건·예외·법령 노드에 3글자 이상으로 닿았을 때만·1칸 관계만(두 글자 흔한 말로
+ *       엉뚱한 제도가 섞이지 않게, graphOf·relRows 참고).
+ *     · 뜻 벡터(/api/embed → assistant/search.js setQueryVector) — 질문과 뜻이 가까운 섹터를 조금 민다.
+ *     · 선참조 지도(search.js map·route) — 지침이 후보 섹터를 먼저 보게 한다.
+ *     → 근거는 검색 엔진(assistant/search.js)·근거 조각(assistant/chunks.js)이 고르고,
+ *     → /api/desk-ask(키 없는 서버 대화)에 답을 부탁한다 → 답·근거·«이어서 쓸 도구» 단추를 그린다.
  *     서버가 답을 못 쓰면(한도·시간 초과) 찾은 자료만으로 같은 모양의 카드를 그린다(빈 화면 0).
+ *     그래프·벡터·색인이 아직 없거나 못 받아도 검색 근거만으로 그대로 돈다(무중단 폴백).
  *  3) 대화는 이 탭(sessionStorage)에만 둔다 — 도구를 열었다 돌아와도 이어지고, 탭을 닫으면 사라진다.
  *     질문의 이름·연락처는 보내기 전에 assets/pii-mask.js로 가린다(서버가 한 번 더 가린다).
  * 화면을 밖으로 내보내는 기능은 없다(헌법 제3조).
@@ -130,6 +140,8 @@
     $('modeTools').setAttribute('aria-selected', chat ? 'false' : 'true');
     $('chat').hidden = !chat;
     $('tools').hidden = chat;
+    /* 대화를 처음 열 때 지식 그래프를 받아 둔다 — 타자를 처기 전에 도착해야 첫 질문부터 예외·제한이 붙는다. */
+    if (chat) warmGraph();
   }
   function initModes() {
     $('modeTools').addEventListener('click', function () { showMode('tools'); });
@@ -326,7 +338,7 @@
     if (engine) return engine;
     engine = Promise.all([
       script('/assistant/search.js').then(function () {
-        return window.JCAssistSearch ? window.JCAssistSearch.load() : null;
+        return window.JCAssistSearch ? window.JCAssistSearch.load() : null;   // 색인·선참조 지도·뜻 벡터(없으면 검색만)
       }),
       script('/assistant/chunks.js').then(function () {
         if (!window.JCAssistChunks) return null;
@@ -335,17 +347,111 @@
           .then(function (j) { if (j) window.JCAssistChunks.use(j); })
           .catch(function () {});
       }),
+      /* 이어지는 질문 다시 쓰기 — 작은 규칙 파일이라 미리 받아 둔다(못 받으면 원문 그대로 검색). */
+      script('/assistant/rewrite.js'),
     ]).catch(function () {});
     return engine;
   }
-  function evidence(q, prev) {
+  /* 독자 트랙 2 — 제도·법령 지식 그래프(assistant/graph.js + data/graph.json, 약 155KB).
+     대화를 처음 열 때 받는다 — 도구만 쓰는 사람에게는 내려보내지 않는다. 못 받아도 답은 검색 근거만으로 돈다. */
+  var graphP = null;
+  function warmGraph() {
+    if (graphP) return graphP;
+    graphP = script('/assistant/graph.js').then(function () {
+      if (!window.JCGraph) return null;
+      return fetch('/assistant/data/graph.json', { cache: 'default' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (j) window.JCGraph.use(j); })
+        .catch(function () {});
+    }).catch(function () {});
+    return graphP;
+  }
+  /* 이어지는 질문이면 앞 질문의 주제어를 붙여 «혼자 읽어도 통하는» 검색 문장을 만든다(assistant/rewrite.js). */
+  function searchQ(q, prev) {
+    var R = window.JCAssistRewrite;
+    if (!R || !prev || !prev.length) return q;
+    try { return R.rewrite(q, prev).q || q; } catch (e) { return q; }
+  }
+  /* 질문에서 관계를 펼친다 — 그래프가 아직 없거나 앵커가 없으면 null.
+     다리(데스크)는 「청년」「경력」「직무」 같은 두 글자 흔한 말이 어느 제도에나 붙어 있어 그대로 펼치면
+     관계없는 제도 줄이 답에 섞인다. 그래서 **제도·요건·예외·법령 노드에 3글자 이상으로 닿았을 때만** 쓴다
+     (자료실 비서보다 한 격자 좁힌 문턱 — 여기서는 답의 정확도가 먼저다). */
+  var GRAPH_STRONG = { system: 1, condition: 1, exception: 1, law: 1 };
+  function graphOf(q) {
+    var G = window.JCGraph;
+    if (!G || !G.ready()) return null;
+    try {
+      var ctx = G.query(q);
+      var anchors = (ctx && ctx.anchors) || [];
+      if (!anchors.length) return null;
+      var solid = anchors.some(function (a) {
+        return GRAPH_STRONG[a.type] && String(a.hit || '').length >= 3;
+      });
+      return solid ? ctx : null;
+    } catch (e) { return null; }
+  }
+  /* 그래프가 가리킨 관계 → 지침·화면의 한 줄. 차례는 1칸 예외 → 1칸 제한 → 근거 법령.
+     두 칸(2-hop)은 멀리 돌아온 관계라 답에 섞이면 엉뚱한 제도를 끌어와 펴지 않는다(비서와 다른 점). */
+  function relRows(ctx) {
+    var out = [];
+    function pair(r) { return (r.fromLabel || '') + ' ↔ ' + (r.toLabel || ''); }
+    function add(list, label) {
+      (list || []).forEach(function (r) {
+        if ((r.level || 1) > 1) return;
+        out.push({ k: label, t: r.why || pair(r) });
+      });
+    }
+    add(ctx.exceptions, '예외');
+    add(ctx.exclusions, '제한');
+    (ctx.laws || []).slice(0, 2).forEach(function (l) {
+      var a = [];
+      (l.art ? [l.art] : []).concat(l.articles || []).forEach(function (x) { if (x && a.indexOf(x) < 0) a.push(x); });
+      out.push({ k: '근거', t: l.name + (a.length ? ' ' + a.slice(0, 3).join('·') : '') });
+    });
+    return out.filter(function (r) { return r.t; });
+  }
+  /* 지침에 붙일 줄 — 예외 두 줄 · 제한 세 줄 · 근거 법령 두 줄까지, 모두 여섯 줄.
+     (관계가 길어 토큰을 많이 먹는다 — Groq 무료 분당 한도 안에서 답을 잃지 않게 줄 수를 묶는다.) */
+  function graphBrief(ctx) {
+    var cap = { '예외': 2, '제한': 3, '근거': 2 }, seen = {};
+    return relRows(ctx).filter(function (r) {
+      seen[r.k] = (seen[r.k] || 0) + 1;
+      return seen[r.k] <= (cap[r.k] || 1);
+    }).slice(0, 6).map(function (r) { return r.k + ' · ' + r.t; });
+  }
+  /* 답 아래에 보일 줄 — 두 줄까지(답을 가리지 않게), 문장은 그래프가 가진 설명 그대로 96자까지. */
+  function graphSay(ctx) {
+    return relRows(ctx).slice(0, 2).map(function (r) {
+      return { k: r.k, t: r.t.length > 96 ? r.t.slice(0, 95) + '…' : r.t };
+    });
+  }
+  /* 뜻 벡터(AUP-7) — 질문 하나를 /api/embed 로 1024차원으로 바꿔 검색에 앉힌다.
+     경로가 꺼져 있거나(provider 없음) 1.4초 안에 답이 없으면 그냥 글자 검색으로 돈다. */
+  function queryVector(q) {
+    var S = window.JCAssistSearch;
+    if (!S || !S.provider || !S.provider()) return Promise.resolve(false);
+    var p = S.provider();
+    var url = p + (p.indexOf('?') < 0 ? '?' : '&') + 'q=' + encodeURIComponent(q);
+    var late = new Promise(function (ok) { setTimeout(function () { ok(null); }, 1400); });
+    return Promise.race([
+      fetch(url, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      late,
+    ]).then(function (j) {
+      var v = j && (j.vector || j.embedding);
+      var good = !!(v && S.setQueryVector(q, v, (j && j.model) || S.providerModel()));
+      return good;
+    }).catch(function () { try { S.setQueryVector(q, null); } catch (e) {} return false; });
+  }
+  /* 근거 고르기 — 근거 조각(법정 수치·법령 풀이·조문)을 앞에, 검색 결과를 뒤에, 그래프가 가리킨 섹터를 마지막에.
+     고르는 규칙은 자료실 비서와 같은 파일(assistant/search.js·chunks.js·graph.js) 하나뿐이다. */
+  function evidence(sq, prev, ctx) {
     var hits = [];
     var S = window.JCAssistSearch;
     if (S && S.ready()) {
       var opt = { limit: 6 };
       if (prev && prev.length) opt.ctx = prev;
       try {
-        hits = S.search(q, opt).map(function (x) {
+        hits = S.search(sq, opt).map(function (x) {
           return { title: x.title, sector: x.sectorTitle || x.sector, sid: x.sector, url: x.url, snippet: x.snippet || '' };
         });
       } catch (e) { hits = []; }
@@ -353,7 +459,10 @@
     var list = hits;
     var C = window.JCAssistChunks;
     if (C && C.ready && C.ready()) {
-      try { list = C.evidence(q, hits); } catch (e) { list = hits; }
+      try { list = C.evidence(sq, hits); } catch (e) { list = hits; }
+    }
+    if (ctx && window.JCGraph && window.JCGraph.merge) {
+      try { list = window.JCGraph.merge(list, ctx, 6); } catch (e) {}
     }
     return list.slice(0, 6).map(function (e) {
       return { title: e.title, sector: e.sector, url: e.url, snippet: e.snippet, sid: e.sid || sectorOf(e.url) };
@@ -424,6 +533,12 @@
     } else {
       h += '<div class="ab-h"><span class="badge">' + esc(PROVIDER[t.provider] || '답') + '</span></div>' +
         '<div class="ab-body">' + rich(t.a) + '</div>';
+    }
+    /* 지식 그래프가 가리킨 예외·제한·근거 법령 — 답이 빠뜨려도 확인할 수 있게 두 줄까지(누르는 곳 아님). */
+    if (t.graph && t.graph.length) {
+      h += '<div class="sub"><p class="sub-t">연관 제도·법령</p><dl class="rel">' + t.graph.map(function (g) {
+        return '<div><dt>' + esc(g.k) + '</dt><dd>' + esc(g.t) + '</dd></div>';
+      }).join('') + '</dl></div>';
     }
     var refs = t.refs || [];
     if (refs.length) {
@@ -498,8 +613,34 @@
     render(turn); scrollEnd();
 
     var prev = prevQs(turn);
-    warm().then(function () {
-      var ev = evidence(m.q, prev);
+    /* 앞단 — 색인·근거 조각·다시 쓰기(warm) → 지식 그래프 → 뜻 벡터 → 근거 고르기.
+       어느 하나가 늦거나 실패해도 그 단계만 건너뛰고 다음으로 간다(빈 화면 0). */
+    warm().then(function () { return warmGraph(); }).then(function () {
+      var sq = searchQ(m.q, prev);
+      var gctx = graphOf(sq);
+      return queryVector(sq).then(function () { return { sq: sq, gctx: gctx }; });
+    }).then(function (pre) {
+      var ev = evidence(pre.sq, prev, pre.gctx);
+      var S = window.JCAssistSearch;
+      var body = {
+        q: m.q, prev: prev,
+        evidence: ev.map(function (e) { return { title: e.title, sector: e.sector, url: e.url, snippet: e.snippet }; }),
+      };
+      /* 그래프가 펼친 예외·제한·근거 법령 — 지침에 «참고 데이터»로 붙이고, 답 아래에 두 줄까지 보인다. */
+      if (pre.gctx) {
+        var gl = graphBrief(pre.gctx);
+        if (gl.length) body.graph = gl;
+        turn.graph = graphSay(pre.gctx);
+      }
+      /* 선참조 지도 — 지침이 후보 섹터를 먼저 보고, 근거가 얇을 때만 전체 섹터 목록을 편다(토큰 절약). */
+      if (S && S.map && S.preface && S.preface()) {
+        body.map = S.map(30);
+        var rt = [];
+        try { rt = S.route ? S.route(pre.sq, { limit: 3 }) : []; } catch (e) { rt = []; }
+        if (rt.length) {
+          body.route = rt.map(function (r) { return { no: r.no || '', title: r.title, url: r.url, why: r.why || [] }; });
+        }
+      }
       turn.stage = '답 쓰는 중';
       var span = $('thread').querySelector('.turn:last-child .wait span');
       if (span) span.textContent = turn.stage;
@@ -508,7 +649,7 @@
       return fetch('/api/desk-ask', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ q: m.q, prev: prev, evidence: ev.map(function (e) { return { title: e.title, sector: e.sector, url: e.url, snippet: e.snippet }; }) }),
+        body: JSON.stringify(body),
         signal: ctrl ? ctrl.signal : undefined,
       })
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
