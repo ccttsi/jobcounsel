@@ -144,11 +144,15 @@
     });
     return out;
   }
+  var rowNo = 0;
   function rowHtml(r, side, cls) {
-    var t = toolById(r.id);
-    return '<a class="row press" href="' + esc(local(t.path)) + '">' +
+    var t = toolById(r.id), k = (st.board.kinds || {})[r.id] || '';
+    rowNo++;
+    return '<a class="row press" href="' + esc(local(t.path)) + '" data-n="' + rowNo + '">' +
+      '<span class="no" aria-hidden="true">' + (rowNo < 10 ? '0' : '') + rowNo + '</span>' +
       '<span class="side' + (cls ? ' ' + cls : '') + '">' + esc(side) + '</span>' +
-      '<b>' + esc(t.title) + '</b>' + (r.when ? '<span class="w">' + esc(r.when) + '</span>' : '') +
+      '<b>' + esc(t.title) + '</b>' + (k ? '<span class="kd">' + esc(k) + '</span>' : '') +
+      (r.when ? '<span class="w">' + esc(r.when) + '</span>' : '') +
       '<span class="ar" aria-hidden="true">→</span></a>';
   }
   function lane(lbl, sub, rows, side, cls) {
@@ -159,6 +163,7 @@
   }
   function renderTools() {
     var c = st.c, w = st.w, html = '', n = 0;
+    rowNo = 0;
     if (c && w) {
       var tc = partTools(c), tw = partTools(w), inW = {}, inC = {};
       tw.forEach(function (r) { inW[r.id] = r; });
@@ -215,6 +220,13 @@
       });
     });
     var eC = $('endC'), eW = $('endW'), cab = $('cable');
+    var code = function (p, L) {
+      if (!p) return L + '—';
+      var list = st.board.parts.filter(function (x) { return x.group === p.group; });
+      var i = list.indexOf(p) + 1;
+      return L + (i < 10 ? '0' : '') + i;
+    };
+    $('caseCode').textContent = 'CASE ' + code(st.c, 'A') + ' × ' + code(st.w, 'B');
     eC.textContent = st.c ? st.c.short : '사람';
     eW.textContent = st.w ? st.w.short : '일';
     eC.classList.toggle('on', !!st.c);
@@ -261,6 +273,7 @@
       .then(function (r) { return r.json(); })
       .then(function (j) {
         st.board = j;
+        try { window.dispatchEvent(new CustomEvent('desk-data')); } catch (e) {}
         renderPiers();
         renderAsks();
         fromHash();
@@ -528,7 +541,10 @@
     else { note.textContent = baseNote; note.classList.remove('mask'); }
   }
   function initComposer() {
-    baseNote = $('note').textContent;
+    baseNote = window.innerWidth >= 900 && window.matchMedia && matchMedia('(hover: hover)').matches
+      ? '↵ 보내기 · ⇧↵ 줄바꿈 · / 묻기 · 1–9 도구 열기 · 이름·연락처는 가려서 보냄'
+      : '이름·연락처는 가려서 보내요 · 질문은 저장하지 않아요';
+    $('note').textContent = baseNote;
     var ta = $('q');
     $('composer').addEventListener('submit', function (e) { e.preventDefault(); ask(ta.value); });
     ta.addEventListener('input', function () { sizeInput(); noteInput(); });
@@ -548,7 +564,38 @@
     });
   }
 
+  /* 관리 칸(account.js)이 읽는 데이터 — 공개 자료뿐이다. */
+  window.DeskData = function () {
+    var S = window.JCAssistSearch;
+    return { board: st.board, tools: tools(), engine: !!(S && S.ready && S.ready()) };
+  };
+
+  /* ── 단축키(키보드가 있는 화면): / 묻기 · 1~9 n번째 도구 열기 · Esc 입력칸에서 나가기 ── */
+  function typing(t) { return t && (t.tagName === 'TEXTAREA' || t.tagName === 'INPUT' || t.isContentEditable); }
+  function initKeys() {
+    d.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      var acct = $('acct');
+      if (acct && !acct.hidden) return;
+      if (typing(e.target)) {
+        if (e.key === 'Escape') e.target.blur();
+        return;
+      }
+      if (e.key === '/') { e.preventDefault(); $('q').focus(); return; }
+      if (/^[1-9]$/.test(e.key) && st.mode === 'tools') {
+        var a = $('tools').querySelector('.row[data-n="' + e.key + '"]');
+        if (a) { e.preventDefault(); location.href = a.getAttribute('href'); }
+      }
+    });
+  }
+  /* 자료실 주소 — witw 주소 안(/desk/)에서 열었으면 같은 곳, 일다리 주소에서는 witw. */
+  function initHub() {
+    if (!/^\/desk\//.test(location.pathname)) $('hubLnk').href = 'https://witw.pages.dev/';
+  }
+
   function boot() {
+    initHub();
+    initKeys();
     initTheme();
     initModes();
     initComposer();

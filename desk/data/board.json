@@ -1,6 +1,6 @@
 {
-  "v": "desk-board/2.0.0",
-  "about": "업무 데스크의 파트판. 메인에 띄우는 사업·내담자 유형 하나하나를 «파트»라 부른다. 도구 이름·주소는 assets/tools.js(JC_TOOLS)에서 읽고, 여기에는 파트 묶음·도구 순서·«이럴 때» 한 줄만 적는다. 한 도구가 여러 파트에 들어가도 된다(파트마다 «이럴 때»를 덮어쓸 수 있다). 파트·도구 개수는 화면이 배열에서 센다. 사업 이름은 자료실 원천(policy-match/data/policy.json·transit/data/transit.json)에 있는 이름만 쓴다.",
+  "v": "desk-board/2.1.0",
+  "about": "업무 데스크의 파트판. 메인에 띄우는 사업·내담자 유형 하나하나를 «파트»라 부른다. 도구 이름·주소는 assets/tools.js(JC_TOOLS)에서 읽고, 여기에는 파트 묶음·도구 순서·«이럴 때» 한 줄·도구 종류 표지(kinds: 계산·법령·판정·검사·서류·면접·탐색·제도·점검·접수·용어·통계 — 도구가 하는 일로 나눈 일다리 자체 분류)만 적는다. 한 도구가 여러 파트에 들어가도 된다(파트마다 «이럴 때»를 덮어쓸 수 있다). 파트·도구 개수는 화면이 배열에서 센다. 사업 이름은 자료실 원천(policy-match/data/policy.json·transit/data/transit.json)에 있는 이름만 쓴다.",
   "groups": [
     { "id": "program", "label": "사업", "lead": "지금 맡은 사업에서 바로 쓰는 도구" },
     { "id": "client", "label": "내담자", "lead": "만나는 사람에 맞춰 고르는 도구" }
@@ -34,6 +34,36 @@
     "careernet": "커리어넷 직업·학과 정보를 공식 원천 그대로 확인할 때",
     "decalcomania": "학과와 직업을 서로 비춰 진로 선택지를 넓힐 때",
     "univ": "희망 학과를 개설한 대학과 유사 학과를 찾을 때"
+  },
+  "kinds": {
+    "intake": "접수",
+    "triage": "판정",
+    "translator": "용어",
+    "policy-match": "제도",
+    "hud": "판정",
+    "manual": "법령",
+    "kdt-calc": "계산",
+    "pay-calc": "계산",
+    "first-year": "법령",
+    "posting": "점검",
+    "law": "법령",
+    "vpi": "검사",
+    "typetalk": "검사",
+    "values": "검사",
+    "work-filter": "점검",
+    "reality": "통계",
+    "surgery": "서류",
+    "layer-merge": "서류",
+    "trait-flip": "면접",
+    "interview": "면접",
+    "portfolio": "서류",
+    "company": "탐색",
+    "cert": "탐색",
+    "portals": "탐색",
+    "transit": "탐색",
+    "careernet": "탐색",
+    "decalcomania": "탐색",
+    "univ": "탐색"
   },
   "parts": [
     {

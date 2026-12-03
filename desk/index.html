@@ -17,17 +17,20 @@
 <meta name="description" content="일다리: 내담자와 사업을 골라 다리를 놓으면 그 상담에 쓰는 도구가 모입니다. 상황을 적으면 법령·제도 근거로 답하는 키 없는 비서가 함께 있습니다.">
 <meta name="theme-color" content="#f1f1ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0d0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/desk/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/desk/fonts/song-myung-ildari.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/desk/desk.css">
 </head>
 <body>
 <header class="top">
   <a class="brand" href="/desk/" aria-label="일다리 처음으로">
-    <svg class="glyph" viewBox="0 0 40 20" width="40" height="20" aria-hidden="true"><rect x="1" y="5" width="9" height="12"/><rect x="30" y="5" width="9" height="12"/><path d="M10 9 H30"/></svg>
-    <span class="word">일다리</span>
-    <span class="tag">ILDARI · 직업상담 실무 도구</span>
+    <svg class="glyph" viewBox="-5 0 59 24" width="89.7" height="36.5" aria-hidden="true"><defs><linearGradient id="ildariG" x1="-4" y1="0" x2="54" y2="0" gradientUnits="userSpaceOnUse"><stop class="g-s1" offset="0"/><stop class="g-s2" offset="1"/></linearGradient></defs><path class="g-cab" stroke="url(#ildariG)" d="M5 14Q14 4.2 24 3.2Q34 4.2 43 14M12.5 14Q17 6.8 24 5.4Q31 6.8 35.5 14"/><g fill="url(#ildariG)"><path class="g-deck" d="M-4.2 15.6C-4.5 14.2 -3 13.2 -0.8 13.3C6 13.6 15 13.7 24 13.8C32 13.9 39 14.1 44 14.4L52.4 14.8L44.6 15.05L50.4 15.4L44.4 15.7L48.6 16.05L44 16.25L46.2 16.6L42.6 16.4C36 16.5 28 16.5 20 16.5C11 16.5 3 16.8 -1.6 16.9C-3 16.9 -4 16.5 -4.2 15.6Z"/><circle cx="53.2" cy="15.2" r=".34"/><circle cx="51.6" cy="16.3" r=".3"/><circle cx="50.2" cy="14.05" r=".24"/><circle cx="48.6" cy="16.75" r=".2"/></g><path class="g-jeans" d="M20.4 1.6H27.6L31.2 22.6H27.3L24 8.6L20.7 22.6H16.8Z"/><path class="g-belt" d="M20.6 3.4H27.4"/></svg>
+    <span class="word"><span class="sweep" aria-hidden="true"><svg viewBox="-5 13 59 4.4" preserveAspectRatio="none"><defs><linearGradient id="ildariS" x1="-4" y1="0" x2="54" y2="0" gradientUnits="userSpaceOnUse"><stop class="g-s1" offset="0"/><stop class="g-s2" offset="1"/></linearGradient></defs><g fill="url(#ildariS)"><path d="M-4.2 15.6C-4.5 14.2 -3 13.2 -0.8 13.3C6 13.6 15 13.7 24 13.8C32 13.9 39 14.1 44 14.4L52.4 14.8L44.6 15.05L50.4 15.4L44.4 15.7L48.6 16.05L44 16.25L46.2 16.6L42.6 16.4C36 16.5 28 16.5 20 16.5C11 16.5 3 16.8 -1.6 16.9C-3 16.9 -4 16.5 -4.2 15.6Z"/><circle cx="53.2" cy="15.2" r=".34"/><circle cx="51.6" cy="16.3" r=".3"/><circle cx="50.2" cy="14.05" r=".24"/><circle cx="48.6" cy="16.75" r=".2"/></g></svg></span><span class="wt">일다리</span></span>
   </a>
   <nav class="top-r" aria-label="바로 가기">
-    <a class="navlnk" href="/">자료실</a>
+    <span class="adm-tag" id="admTag" hidden>ADMIN</span>
+    <button type="button" class="acct" id="acctBtn" aria-label="로그인 — 자료실과 같은 계정"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="7" r="3.4"/><path d="M3.5 17.5c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/></svg><span class="who">로그인</span></button>
+    <a class="navlnk" id="hubLnk" href="/">자료실</a>
     <button type="button" class="sq" id="themeBtn" aria-label="화면 밝기: 자동"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2 A8 8 0 0 1 10 18 Z" fill="currentColor"/></svg></button>
   </nav>
 </header>
@@ -42,6 +45,7 @@
   <!-- 가운데 상판: 다리 · 도구 · 대화 -->
   <section class="deck" id="deck" aria-label="다리">
     <div class="beam" id="beam">
+      <span class="code" id="caseCode" aria-hidden="true">CASE —</span>
       <span class="end" id="endC">사람</span>
       <span class="cable" aria-hidden="true"><i id="cable"></i></span>
       <span class="end r" id="endW">일</span>
@@ -78,9 +82,14 @@
   </section>
 </main>
 
+<div class="acct-ov" id="acct" hidden>
+  <div class="acct-box" id="acBox" role="dialog" aria-modal="true" aria-labelledby="acH"></div>
+</div>
+
 <script>window.JCA_BASE = '/';</script>
 <script src="/assets/tools.js" defer></script>
 <script src="/assets/pii-mask.js" defer></script>
 <script src="/desk/app.js" defer></script>
+<script src="/desk/account.js" defer></script>
 </body>
 </html>
