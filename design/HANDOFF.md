@@ -6,7 +6,8 @@
 - **원본**: 9개는 `src/*.tsv`에 줄이 남아 있어 `drop.txt`에서 빼는 것으로 복원했고, 「우선순위를 잘 잡는다」(`src/work.tsv`)·「신뢰를 준다」(`src/relation.tsv`)는 옛 `traits.json`에만 있어 새로 적었다(낱말·설명·비슷한 말은 옛 값 그대로, 기제·그늘·방법만 새로). 낱말마다 **2갈래**로 두었다 — 3갈래를 채우려고 어설픈 짝을 붙이면 PR #697 전의 «치료제 짝» 문제가 되살아난다(README §짝 짓기 1).
 - **바꾼 파일**: `trait-flip/data/traits.json` · `ops/scripts/build_trait_flip/{src/work.tsv, src/relation.tsv, shadows.tsv, drop.txt, README.md}` · `trait-flip/index.html`(숫자·작성일) · `README.md` · `DESIGN.md` · `ops/TODO.md` · `design/HANDOFF.md`. 다른 섹터·`assets/`·`assistant/`·`ops/ftn/`은 손대지 않았다.
 - **검사**: `build.py` 멱등(두 번 돌려 같은 결과) · `validate_repo.py --only json` — 장점↔단점 뒤집기 «단점 255 · 장점 251 · 전환 짝 753 · 카드 1,506», 2~5갈래 밖 0 · 빈 칸 0 · 중복 짝 0 · 낱말 이름 중복 0 · `smoke_test.py --pages /trait-flip/` 통과 · `audit.js trait-flip/` 「뒤집기」 상태 통과.
-- **라이브**: `https://witw.pages.dev/trait-flip/`에서 복원된 11개 낱말을 실제로 조회해 카드가 2장씩 나오는 것을 확인(아래 머지 기록).
+- **PR·CI**: **PR #701** — static-checks 51초 · smoke-tests 4분49초 · Cloudflare Pages witw·ildari 모두 초록. (로컬 `smoke_test.py`는 이 샌드박스의 프로세스 한도로 Chromium이 뜨지 못해 돌리지 못했고, 같은 화면 검사는 CI `smoke-tests`가 전 섹터 스위프에서 수행했다.)
+- **라이브**: `https://witw.pages.dev/trait-flip/`에서 복원된 11개 낱말을 실제로 조회해 카드가 2장씩 나오는 것을 확인.
 
 ## 2026-12-03 — 일다리 «Y2K 데스크톱» 전면 개편 + 자료실·일다리 로고 상호 연결 + «서버에 저장하지 않아요» (누가: 피클)
 
