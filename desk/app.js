@@ -18,6 +18,9 @@
  *     → /api/desk-ask(키 없는 서버 대화)에 답을 부탁한다 → 답·근거·«이어서 쓸 도구» 단추를 그린다.
  *     서버가 답을 못 쓰면(한도·시간 초과) 찾은 자료만으로 같은 모양의 카드를 그린다(빈 화면 0).
  *     그래프·벡터·색인이 아직 없거나 못 받아도 검색 근거만으로 그대로 돈다(무중단 폴백).
+ *     · 로그인했으면(자료실과 같은 jc-sync-session) 요청에 계정 토큰을 함께 싣는다 — 그 계정에 «내 Gemini 키»가
+ *       등록돼 있으면 서버가 공용 무료 한도(1분 6회·하루 60회) 대신 그 키로 답하고, 답 머리에 «내 Gemini 키 · 한도 없음»이 붙는다.
+ *       키가 없거나 틀렸거나 로그인이 만료됐으면 서버가 조용히 공용 무료로 내려간다(화면은 구분할 필요 없다).
  *  3) 대화는 이 탭(sessionStorage)에만 둔다 — 도구를 열었다 돌아와도 이어지고, 탭을 닫으면 사라진다.
  *     질문의 이름·연락처는 보내기 전에 assets/pii-mask.js로 가린다(서버가 한 번 더 가린다).
  * 화면을 밖으로 내보내는 기능은 없다(헌법 제3조).
@@ -539,7 +542,7 @@
   }
 
   /* ── 대화 그리기 ───────────────────────────────────── */
-  var PROVIDER = { calc: '법정 산식 계산', groq: '자료실 근거 답', 'workers-ai': '자료실 근거 답', scope: '범위 밖', guard: '안내', router: '안내' };
+  var PROVIDER = { calc: '법정 산식 계산', groq: '자료실 근거 답', 'workers-ai': '자료실 근거 답', byok: '내 Gemini 키 · 한도 없음', scope: '범위 밖', guard: '안내', router: '안내' };
   function turnHtml(t) {
     var h = '<div class="qb">' + esc(t.q) + '</div>';
     if (t.mask) h += '<div class="mask-tag">' + esc(t.mask) + '</div>';
@@ -619,6 +622,14 @@
     }
     return out;
   }
+  /* 자료실과 같은 로그인 표(jc-sync-session) — 있으면 서버가 그 계정의 «내 Gemini 키»로 답한다(공용 무료 한도 밖).
+     키가 없거나 만료됐으면 서버가 조용히 공용 무료로 내려가므로, 화면은 토큰만 실어 보내면 된다. */
+  function sessionToken() {
+    try {
+      var j = JSON.parse(localStorage.getItem('jc-sync-session') || 'null');
+      return j && j.token ? String(j.token) : '';
+    } catch (e) { return ''; }
+  }
   function ask(raw) {
     raw = String(raw || '').trim();
     if (raw.length < 2 || st.busy) return;
@@ -661,6 +672,9 @@
           body.route = rt.map(function (r) { return { no: r.no || '', title: r.title, url: r.url, why: r.why || [] }; });
         }
       }
+      /* 로그인했으면 계정 토큰도 함께 — 내 키가 있으면 서버가 공용 한도 없이 본인 키로 답한다. */
+      var tok = sessionToken();
+      if (tok) body.session = tok;
       turn.stage = '답 쓰는 중';
       var span = $('thread').querySelector('.turn:last-child .wait span');
       if (span) span.textContent = turn.stage;
@@ -686,6 +700,7 @@
     if (j && j.ok && j.answer) {
       turn.a = j.answer;
       turn.provider = j.provider || '';
+      turn.byok = !!j.byok;
       turn.refs = (j.references || []).map(function (r) { return { title: r.title, sector: r.sector, url: local(r.url) }; })
         .filter(function (r) { return r.url; });
       turn.tools = (turn.provider === 'scope' || turn.provider === 'guard') ? [] : nextTools(turn.refs, ev, j.tool);

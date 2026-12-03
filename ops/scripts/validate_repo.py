@@ -25,6 +25,7 @@
   router   — 앞단 라우터·결정론적 계산 툴(2026-11-30) — 서버 사본 동기·값 사본 원천 동기·시험 30문·계산 값이 법정 수치와 같은지·index.ts 배선
   gaup     — G-AUP 판정기(관문) — 자기시험·성적표 러너와의 칸 계약
   graph    — 제도·법령 지식 그래프 — 저장본=원천(--check)·복합 질문 회귀 케이스
+  ildari   — 위트 섹터 «desk 명찰» ↔ 일다리 파트판(desk/data/board.json) — sync_ildari.py --check
   preload  — 섹터 연관 지도(data/sector-affinity.json) — 저장본=원천·점수/이동 기록/선로딩 가드레일 시험·core.js 배선
   ftn4     — FTN-4 맞대기 — Kaggle 노트북=생성기 · 비교기 자기시험 · 결과 보고서가 성적표 러너의 칸을 지녔는지
   role     — PR 제목/라벨 기반 역할 분리 가드레일 ([data-only] PR이 화면 코드를 건드리면 실패)
@@ -3679,6 +3680,31 @@ def run_ftn4_checks():
     note("ftn4: 노트북=생성기 · 비교기 자기시험 · 결과 보고서 모양 통과")
 
 
+# ---------------------------------------------------------------- 일다리(desk) 자동 편입 (2026-12-04)
+#   위트 섹터 장부(assets/tools.js)의 «desk 명찰»이 일다리 파트판(desk/data/board.json)의
+#   tools·kinds·parts[].tools 와 같은지를 본다. 위트에 섹터를 새로 넣으면서 일다리 편입 여부를
+#   빠뜨리면(명찰 없음·desk:false 인데 파트판에 남음·명찰과 파트 구성원이 다름) 여기서 멈춘다.
+#   같은 검사를 손으로도 돌릴 수 있다 — python3 ops/scripts/sync_ildari.py --check
+ILDARI_SYNC = "ops/scripts/sync_ildari.py"
+
+
+def run_ildari_checks():
+    script = os.path.join(ROOT, ILDARI_SYNC)
+    if not os.path.exists(script):
+        fail("ildari", f"{ILDARI_SYNC} 이 없다 — 위트 섹터 → 일다리 자동 편입 동기화 한 벌이 빠졌다")
+        return
+    result = subprocess.run([sys.executable, script, "--check"], capture_output=True, text=True, cwd=ROOT)
+    if result.returncode != 0:
+        lines = [ln.strip() for ln in (result.stdout or "").strip().splitlines() if ln.strip()]
+        for ln in lines[:12]:
+            fail("ildari", ln.lstrip("✗✗ ")[:220])
+        if len(lines) > 12:
+            fail("ildari", f"… 그 밖 {len(lines) - 12}줄 — python3 {ILDARI_SYNC} --check")
+        return
+    last = (result.stdout or "").strip().splitlines()
+    note(last[-1].lstrip("✓ ")[:180] if last else "일다리 파트판 동기화 통과")
+
+
 # ---------------------------------------------------------------- 실행
 def main():
     parser = argparse.ArgumentParser(description="자료실 통합 검증(CI 게이트)")
@@ -3726,6 +3752,8 @@ def main():
         run_ftn4_checks()          # FTN-4 맞대기 — 노트북=생성기·비교기 자기시험·결과 보고서 모양
     if "json" in selected or "graph" in selected:
         run_graph_checks()         # 제도·법령 지식 그래프 — 원천 동기·회귀 케이스
+    if "json" in selected or "ildari" in selected:
+        run_ildari_checks()       # 위트 섹터 → 일다리(desk) 파트판 자동 편입 — 명찰·파트판이 어긋나면 멈춘다
     if "json" in selected or "preload" in selected:
         run_preload_checks()       # 섹터 연관 지도·미리 받기 — 원천 동기·점수/가드레일 시험·배선
     if "json" in selected or "immune" in selected:
@@ -3764,8 +3792,8 @@ def main():
         print(f"· {line}")
     print("-" * 72)
     if problems:
-        labels = {"json": "데이터·스키마", "license": "저작권 가드레일", "js": "JS·CSS 문법", "css": "CSS 문법", "numflow": "숫자 칸 줄바꿈", "ecg": "심전도 60분 표", "shell": "공통 셸(전 지면)", "motion": "금지 모션 속성", "anchor": "보조 액션 정렬 기준점", "presets": "상담 프리셋 장부", "gate": "수집 게이트·동기화 단위 검사", "sectors": "섹터 장부·색", "flow": "27번 플로우·마이덱", "text": "화면 문구(맞춤법·중복)", "count": "자료 개수 수치", "dates": "법령 시행일", "legal": "공용 법정 수치", "scope": "비서 질문 범위", "guard": "비서 주입·탈옥 분류기", "pii": "개인정보 마스킹", "eval": "AUP-2 성적표 문항", "answercheck": "AUP-5 답 검사기", "qtype": "AUP-6 질문 유형 판정기", "router": "앞단 라우터·계산 툴", "gaup": "G-AUP 판정기", "ftn": "FTN-1 문답집 후보", "graph": "제도·법령 지식 그래프", "preload": "섹터 연관 지도·미리 받기", "immune": "죽은 링크·마감 자가 면역", "role": "역할 가드레일", "expose": "내부 문서 노출 차단"}
-        for check in ("json", "license", "js", "css", "numflow", "ecg", "shell", "motion", "anchor", "presets", "gate", "sectors", "flow", "text", "count", "dates", "legal", "scope", "guard", "pii", "eval", "answercheck", "qtype", "router", "gaup", "ftn", "graph", "preload", "immune", "role", "expose"):
+        labels = {"json": "데이터·스키마", "license": "저작권 가드레일", "js": "JS·CSS 문법", "css": "CSS 문법", "numflow": "숫자 칸 줄바꿈", "ecg": "심전도 60분 표", "shell": "공통 셸(전 지면)", "motion": "금지 모션 속성", "anchor": "보조 액션 정렬 기준점", "presets": "상담 프리셋 장부", "gate": "수집 게이트·동기화 단위 검사", "sectors": "섹터 장부·색", "flow": "27번 플로우·마이덱", "text": "화면 문구(맞춤법·중복)", "count": "자료 개수 수치", "dates": "법령 시행일", "legal": "공용 법정 수치", "scope": "비서 질문 범위", "guard": "비서 주입·탈옥 분류기", "pii": "개인정보 마스킹", "eval": "AUP-2 성적표 문항", "answercheck": "AUP-5 답 검사기", "qtype": "AUP-6 질문 유형 판정기", "router": "앞단 라우터·계산 툴", "gaup": "G-AUP 판정기", "ftn": "FTN-1 문답집 후보", "graph": "제도·법령 지식 그래프", "preload": "섹터 연관 지도·미리 받기", "immune": "죽은 링크·마감 자가 면역", "ildari": "일다리 자동 편입", "role": "역할 가드레일", "expose": "내부 문서 노출 차단"}
+        for check in ("json", "license", "js", "css", "numflow", "ecg", "shell", "motion", "anchor", "presets", "gate", "sectors", "flow", "text", "count", "dates", "legal", "scope", "guard", "pii", "eval", "answercheck", "qtype", "router", "gaup", "ftn", "graph", "preload", "immune", "ildari", "role", "expose"):
             if check not in by_check:
                 continue
             print(f"✗ {labels[check]} — {len(by_check[check])}건")

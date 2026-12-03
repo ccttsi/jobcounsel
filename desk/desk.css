@@ -575,6 +575,23 @@ html[data-desk-hf="off"] .tbtn.fold { width: var(--rail); height: var(--rail); }
 .ac-t td { font: 600 var(--t12)/1.35 var(--mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .ac-t tr.bad td { color: var(--warn); font-weight: 700; }
 
+/* ── 내 Gemini 키(BYOK) — 계정 창 안 한 칸 ───────────────── */
+.ac-key { margin: 4px 0 10px; padding: 10px 0 2px; border-top: 1px solid var(--sh); }
+.ac-key h3 { margin: 0 0 6px; display: flex; align-items: baseline; gap: 6px; font: 800 var(--t12)/1.2 var(--mono); letter-spacing: .02em; }
+.ac-ks { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 0 0 8px; font-size: var(--t13); line-height: 1.5; }
+.ac-ks code { font: 600 var(--t12)/1 var(--mono); }
+.ac-kv { font-weight: 700; }
+.ac-kv.on { color: var(--ok); }
+.ac-kv.bad { color: var(--warn); }
+.ac-kw { font: 600 var(--t11)/1 var(--mono); color: var(--mute); }
+.ac-kg { margin: 0 0 10px; font-size: var(--t13); line-height: 1.5; color: var(--mute); }
+.ac-kg a { color: var(--link); }
+.ac-kf { display: grid; gap: 8px; }
+.ac-kf .ac-f { margin: 0; }
+.ac-kf .ac-row { margin-top: 0; }
+.ac-kf .ac-row .ac-go { flex: 1; }
+.ac-kf .ac-row .ac-ln { flex: none; }
+
 /* ── 태블릿: 왼쪽에 두 둑, 오른쪽 상판 ───────────────── */
 @media (min-width: 900px) {
   body { height: 100dvh; overflow: hidden; padding: 8px; }

@@ -1,3 +1,17 @@
+## 2026-12-04 — 일다리 로그인 BYOK(내 Gemini 키) + 위트 섹터 → 일다리 자동 편입 규칙·스크립트 (누가: 피클)
+
+- **지시**: 일다리(`desk/`)에서 자료실 계정으로 로그인한 사람이 본인 Gemini 키를 두었으면 공용 무료 한도(1분 6회·하루 60회)를 쓰지 않고 그 키로 답하게 하고, 계정 창에서 키 상태·입력·삭제를 다룰 수 있게 한다. 그리고 위트 섹터를 새로 만들 때 일다리 편입 여부를 명찰로 달게 하고 동기화 스크립트·CI 검사로 빠뜨리지 못하게 한다.
+- **BYOK 경로(핵심 판단)** — 키를 푸는 곳은 자료실 비서 서버(`assistant-proxy`) 하나뿐이다(AES-256-GCM, `JC_KEY_MASTER_SECRET`). 그 서버의 허용 출처(`JC_ALLOW_ORIGINS`)에 `ildari` 주소가 없어 브라우저가 곧바로 부르면 CORS로 막히고, 출처를 늘리는 일은 저장소 밖(환경변수)이다. 그래서 **`functions/api/desk-ask.js` 가 같은 출처에서 받아 그 서버의 `ask` 로 넘기는 다리**를 놓았다 — 키 원문은 일다리 함수를 지나가지 않고, 개인정보 가림·주입 분류기·범위 판정·계산 라우터·답 검사기·지침은 그 서버가 같은 파일로 다시 건다.
+- **한도** — BYOK로 답한 질문은 `allow()`(Supabase `jc_desk_hit`)를 **아예 지나지 않는다**(호출 전에 끝난다). 키가 없거나·틀렸거나·로그인이 만료됐거나·시간 초과면 조용히 공용 무료 갈래로 내려가 지금과 똑같이 동작한다. 그래서 키 없는 사람의 화면·한도·동작은 변하지 않는다.
+- **지침 한 벌** — «이 화면 — 업무 데스크» 5줄을 `functions/api/desk-ask.js` 에서 `prompt.ts` 의 `DESK` 로 옮겼다. 공용 갈래(`desk-ask.js`)와 내 키 갈래(`index.ts` + `body.desk === true`)가 같은 글을 쓴다(사본 0).
+- **계정 창** — `functions/api/desk-key.js`(신규)가 `list_keys`·`set_key`·`delete_key` 로 넘긴다. 화면(`desk/account.js`)은 등록됨(`****끝4자리`)·미등록·확인 실패·로그인 만료를 나눠 보이고, 키 입력은 `type=password`(보기 토글 없음), 등록·교체·삭제만 둔다. 키 원문은 화면·저장소·기록 어디에도 남기지 않는다.
+- **위트 섹터 명찰** — `assets/tools.js` 43섹터에 `desk:false`(읽는 자료 8: theory·casecon·parsons·dacum·taxonomy·library·briefing·grad) 또는 `desk:{kind,when,parts}`(실무 35)를 한 줄씩 달았다. 값은 기존 파트판에서 그대로 옮겨 **100% 일치**로 시작했고, `--check` 로 확인했다.
+- **동기화** — `ops/scripts/sync_ildari.py` — 명찰을 읽어 `desk/data/board.json` 의 `tools`·`kinds`·`parts[].tools` 만 맞춘다. 파트의 `label`·`lead`·`asks`·`band`·`group` 과 **도구 순서**(사람이 고른 값)는 건드리지 않고, 새 도구는 맨 뒤에 붙이며, 명찰에서 빠진 도구는 뺀다. `--check` 는 어긋난 자리만 알리고 종료 1 — 명찰이 없거나, `desk:false` 인데 파트판에 남았거나, `parts` 와 구성원이 다르면 실패한다. 돌려 보니 **기존 파트판의 `kinds` 에 `briefing`(통계)만 남은 자투리**가 있어 함께 지웠다(도구 35 · kinds 36 → 35).
+- **CI** — `validate_repo.py` 에 `ildari` 검사(기본 `json` 묶음에 포함 — 워크플로를 고치지 않아도 `static-checks` 가 돈다). 실패는 `sync_ildari.py --check` 의 줄을 그대로 옮겨 보여 준다.
+- **명문화** — 헌법 **제4조 4-5**(위트=WITW, 일다리=ILDARI 이름 · 명찰 · 파트판 동기화 · 게이트 · BYOK 경계)와 4-2 표의 «일다리 파트판» 줄 · `CLAUDE.md` 신규 섹터 체크리스트 3번 · `design/HANDOFF.md` 같은 체크리스트 3번 · `ops/ROLES.md` «두 사이트 — 위트와 일다리» · `README.md` 사이트 이름 줄과 `/desk/` 행.
+- **검증** — `validate_repo.py --only json,license,js` 전체 통과(일다리 파트판 43섹터=도구 35·파트 32, ildari 검사 포함). `sync_ildari.py` 동작 시험: 명찰을 빼면 실패·새 파트를 더하면 `넣을 도구` 로 알리고 쓰기 모드가 맨 뒤에 붙임·`--check` 재통과. `desk-key.js` 는 모의 서버로 op 4종·오류 3종 확인. 실제 화면은 로컬 정적 서버 + `/api/desk-*` 스텁으로 휴대폰(390)·큰 화면(1280) 실측 — 계정 창 «아직 없어요» → 키 등록 «등록됨 ****AB12 방금 등록» → 대화 배지 «내 Gemini 키 · 한도 없음», 콘솔 오류 0.
+- **남은 확인** — 라이브에서는 **실제 계정 세션 + 실제 Gemini 키**가 있어야 BYOK 갈래를 끝까지 볼 수 있다(태화님 계정으로 한 번). 프록시 재배포(`deploy-edge`)가 끝나야 `desk:true` 지침이 반영된다(머지 push 로 자동).
+
 ## 2026-12-04 — 자료실 다각화 공식 원천(제대군인·출소자·청년일자리도약장려금·사업주 지원금) + 일다리 파트·도구 3종 (누가: 피클)
 
 - **지시**: `ops/TODO.md` «다각화 다음 후보(원천부터 넣어야 함)» — 제대군인·출소자(자료실 원천이 분류표뿐) · 청년일자리도약장려금 · 고용유지·사업주 지원금 상세를 공식 원천으로 data에 들인 뒤 일다리 파트에 올리고, 빠져 있던 도구 `labor`(노동시장 산책)·`thermometer`(산업 온도계)·`valuechain`(공정 지도)을 파트판에 연결한다.
@@ -660,6 +674,11 @@
    - 현장 직결 = `TIER1`, 학습·연구 = `STUDY`(3티어), 상황 보강 = 기본 2티어. `STAGE`(→`ORDER`)·`GROUPS`에 id를 넣고,
      질문 한 마디로 나와야 하는 자료는 `RULES`(직행 패턴)에 `dom`·`act`·`not`을 넣는다.
    - 재생성: `python3 assistant/build_index.py` · `python3 ops/scripts/build_flow_graph.py` → `validate_repo.py`.
+3. **`desk` 명찰 — 일다리(ILDARI) 편입 여부도 같은 커밋에서 정한다(헌법 4-5).**
+   - `assets/tools.js` 그 섹터에 `desk:false`(읽는 자료 — 이론·원전·서재·브리핑…) 또는 `desk:{kind:'판정',when:'…',parts:['kuk']}`(현장 실무 도구)를 단다.
+   - `parts` 는 `desk/data/board.json` 의 파트 id다. `python3 ops/scripts/sync_ildari.py` 로 파트판을 맞추고 `--check` 를 통과시킨다
+     (파트의 이름·도구 순서는 사람이 고른 값이라 스크립트가 건드리지 않는다).
+   - `validate_repo.py --only json` 의 `ildari` 검사(CI `static-checks`)가 명찰·파트판 어그러짐을 잡는다 — 명찰이 없으면 머지할 수 없다.
 
 
 ## 2026-11-25 — Groq 모델 성능별 배정(태화님 결정) · AUP-3 실측

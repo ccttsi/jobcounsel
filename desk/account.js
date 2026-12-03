@@ -39,6 +39,88 @@
   }
 
   var sess = read(), busy = false, msg = null, lastFocus = null;
+  /* ── 내 Gemini 키(BYOK) — 자료실 비서와 «같은 계정·같은 저장» ─────────────────────────────────
+     키는 서버(assistant-proxy)가 AES-256-GCM 으로 암호화해 보관하고 끝 4자리만 돌려준다. 여기서는 상태·등록·삭제만
+     부탁한다(/api/desk-key — 같은 출처의 서버 함수가 그 서버로 넘긴다). 키 원문은 이 화면에 남기지 않는다.
+     키가 있으면 «대화»가 공용 무료 한도(1분 6회·하루 60회) 대신 내 키로 답한다. 없으면 지금처럼 공용 무료로 돈다. */
+  var key = { state: 'idle', masked: '', at: '', msg: null, busy: false };
+
+  function keyCall(op, extra) {
+    var body = { op: op, session: sess && sess.token };
+    Object.keys(extra || {}).forEach(function (k) { body[k] = extra[k]; });
+    return fetch('/api/desk-key', {
+      method: 'POST', cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok || j.ok === false) throw { error: (j && j.error) || 'server' };
+        return j;
+      });
+    });
+  }
+  /* 로그인한 계정의 키 상태 — 창을 열 때 한 번(그리고 등록·삭제 뒤)만 부른다. */
+  function keyLoad() {
+    if (!sess) { key.state = 'idle'; key.masked = ''; key.at = ''; return; }
+    key.state = 'load';
+    keyPaint();
+    keyCall('status').then(function (j) {
+      key.state = j.key ? 'has' : 'none';
+      key.masked = (j.key && j.key.masked) || '';
+      key.at = (j.key && j.key.updated_at) || '';
+      if (!(sess && $('acct') && !$('acct').hidden)) return;
+      render();
+    }).catch(function (e) {
+      key.state = (e && e.error === 'session') ? 'out' : 'err';
+      if ($('acct') && !$('acct').hidden) render();
+    });
+  }
+  function keyMsg(t, ok) { key.msg = { t: t, ok: !!ok }; render(); }
+  var KEY_ERR = {
+    bad_key: '키 형식을 확인해 주세요. AIza… 로 시작하는 키를 붙여 넣어 주세요.',
+    session: '로그인이 만료됐어요. 다시 로그인해 주세요.',
+    server: '서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.'
+  };
+  function keyAgo(t) {
+    var d0 = Date.parse(t || '');
+    if (!d0) return '';
+    var s = Math.round((Date.now() - d0) / 1000);
+    if (s < 60) return '방금';
+    if (s < 3600) return Math.floor(s / 60) + '분 전';
+    if (s < 86400) return Math.floor(s / 3600) + '시간 전';
+    return Math.floor(s / 86400) + '일 전';
+  }
+  function keyStatusHtml() {
+    if (key.state === 'load') return '<span class="ac-kv">확인 중…</span>';
+    if (key.state === 'out') return '<span class="ac-kv bad">로그인이 만료됐어요 — 다시 로그인해 주세요</span>';
+    if (key.state === 'err') return '<span class="ac-kv bad">상태를 확인하지 못했어요</span>';
+    if (key.state === 'has') {
+      return '<span class="ac-kv on">등록됨</span> <code>' + esc(key.masked) + '</code>' +
+        (keyAgo(key.at) ? ' <span class="ac-kw">' + esc(keyAgo(key.at)) + ' 등록</span>' : '');
+    }
+    return '<span class="ac-kv">아직 없어요 — 공용 무료 한도로 답합니다</span>';
+  }
+  function keySection() {
+    var ready = key.state === 'has' || key.state === 'none' || key.state === 'err';
+    return '<section class="ac-key" aria-labelledby="acKeyH">' +
+      '<h3 id="acKeyH">내 Gemini 키 <span class="ac-kw">선택</span></h3>' +
+      '<p class="ac-s">자료실(witw) 계정에 등록한 키를 그대로 씁니다. 키가 있으면 대화가 <b>공용 무료 한도(1분 6회·하루 60회)</b>를 쓰지 않고 내 키로 답합니다. 키는 서버에서 암호화해 보관하고 <b>끝 4자리만</b> 보여 줍니다 — 질문·답은 기록하지 않습니다.</p>' +
+      '<p class="ac-ks" id="acKeySt">' + keyStatusHtml() + '</p>' +
+      '<p class="ac-kg">무료 키 만들기: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> — 「Create API key」에서 만든 AIza… 키를 아래에 붙여 넣습니다.</p>' +
+      '<form id="acKeyF" class="ac-kf" autocomplete="off">' +
+      '<label class="ac-f">Gemini API 키<input name="k" type="password" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="AIza…" maxlength="400"' + (ready ? '' : ' disabled') + '></label>' +
+      '<div class="ac-row"><button class="ac-go" type="submit"' + (key.busy || !ready ? ' disabled' : '') + '>' + (key.busy ? '저장 중…' : key.state === 'has' ? '키 바꾸기' : '키 등록') + '</button>' +
+      (key.state === 'has' ? '<button class="ac-ln" type="button" data-act="keydel"' + (key.busy ? ' disabled' : '') + '>키 삭제</button>' : '') +
+      '</div>' +
+      '</form>' +
+      '<p class="ac-m' + (key.msg && key.msg.ok ? ' ok' : '') + '" role="status">' + esc(key.msg ? key.msg.t : '') + '</p>' +
+      '</section>';
+  }
+  /* 상태 줄만 다시 그린다 — 부르는 곳의 입력칸·초점을 지우지 않게. */
+  function keyPaint() {
+    var st = $('acKeySt');
+    if (st) st.innerHTML = keyStatusHtml();
+  }
 
   function paint() {
     var b = $('acctBtn');
@@ -104,6 +186,7 @@
     }
     var h = '<p class="ac-k">ACCOUNT' + (sess.admin ? ' · ADMIN' : '') + '</p><h2 class="ac-h" id="acH">' + esc(sess.username) + '</h2>' +
       '<p class="ac-s">자료실과 같은 계정으로 로그인했어요.' + (sess.admin ? ' 관리자 칸이 열려 있습니다.' : '') + '</p>';
+    h += keySection();
     if (sess.admin) {
       h += '<section class="ac-adm" aria-labelledby="acAdm"><h3 id="acAdm">관리 · 파트판 데이터 점검</h3>' + audit() +
         '<div class="ac-row"><a class="ac-go" href="/admin/">이용 통계 열기</a><a class="ac-ln" href="' + esc(hub()) + '">자료실로</a></div></section>';
@@ -125,6 +208,7 @@
     if (!ov) return;
     lastFocus = d.activeElement; msg = null;
     ov.hidden = false; render();
+    if (sess) keyLoad();          // 열 때마다 키 상태를 한 번 확인한다(창을 다시 그리지 않고 상태 줄만 맞춘다 — keyPaint)
     var f = ov.querySelector('input') || ov.querySelector('.ac-x');
     if (f) f.focus();
   }
@@ -133,6 +217,36 @@
     if (!ov || ov.hidden) return;
     ov.hidden = true;
     if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  /* ── 내 키: 등록·교체 · 삭제 ───────────────────────── */
+  function keySave(form) {
+    if (key.busy) return;
+    var inp = form.querySelector('[name="k"]');
+    var v = String((inp && inp.value) || '').trim();
+    if (v.length < 8) { keyMsg(KEY_ERR.bad_key); return; }
+    key.busy = true; key.msg = null; render();
+    keyCall('save', { key: v }).then(function (j) {
+      key.busy = false;
+      key.state = 'has';
+      key.masked = (j.key && j.key.masked) || '';
+      key.at = (j.key && j.key.updated_at) || '';
+      keyMsg('키를 등록했어요. 이제 대화는 내 키로 답합니다(공용 무료 한도 밖).', true);
+    }).catch(function (e) {
+      key.busy = false;
+      keyMsg(KEY_ERR[(e && e.error) || 'server'] || KEY_ERR.server);
+    });
+  }
+  function keyDelete() {
+    if (key.busy) return;
+    key.busy = true; key.msg = null; render();
+    keyCall('delete').then(function () {
+      key.busy = false; key.state = 'none'; key.masked = ''; key.at = '';
+      keyMsg('키를 지웠어요. 이제 대화는 공용 무료 한도로 답합니다.', true);
+    }).catch(function (e) {
+      key.busy = false;
+      keyMsg(KEY_ERR[(e && e.error) || 'server'] || KEY_ERR.server);
+    });
   }
 
   function init() {
@@ -146,10 +260,11 @@
       if (!a) return;
       var act = a.getAttribute('data-act');
       if (act === 'close') close();
+      else if (act === 'keydel') keyDelete();
       else if (act === 'out') {
         var tok = sess && sess.token;
         if (tok) rpc('jc_logout', { p_token: tok }).catch(function () {});
-        sess = null; write(null); paint();
+        sess = null; write(null); paint(); key.state = 'idle'; key.masked = ''; key.at = ''; key.msg = null;
         msg = { t: '로그아웃했어요.', ok: true }; render();
         var i = ov.querySelector('input'); if (i) i.focus();
       }
@@ -166,6 +281,7 @@
     });
     ov.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (e.target.id === 'acKeyF') { keySave(e.target); return; }
       if (busy) return;
       var f = e.target;
       var el = f.elements, id = String(el.namedItem('id').value || '').trim().toLowerCase(), pw = String(el.namedItem('pw').value || '');
@@ -176,11 +292,13 @@
         if (!r || r.error || !r.token) { msg = { t: ERR[(r && r.error) || 'net'] || ERR.bad_login }; render(); return; }
         sess = { token: r.token, username: r.username || id, admin: !!r.admin, last: 0 };
         write(sess); paint();
+        key.state = 'idle'; key.masked = ''; key.at = ''; key.msg = null;
         msg = { t: '로그인했어요.', ok: true }; render();
+        keyLoad();          // 로그인한 계정에 이미 키가 있는지 바로 보여 준다
       }).catch(function () { busy = false; msg = { t: ERR.net }; render(); });
     });
     /* 다른 탭(자료실)에서 로그인·로그아웃하면 따라간다. */
-    window.addEventListener('storage', function (e) { if (e.key === SESS) { sess = read(); paint(); if (!$('acct').hidden) render(); } });
+    window.addEventListener('storage', function (e) { if (e.key === SESS) { sess = read(); key.state = 'idle'; key.masked = ''; key.at = ''; key.msg = null; paint(); if (!$('acct').hidden) { render(); if (sess) keyLoad(); } } });
     /* 파트판을 다 읽으면 관리 칸 숫자를 다시 그린다. */
     window.addEventListener('desk-data', function () { if (!$('acct').hidden) render(); });
   }

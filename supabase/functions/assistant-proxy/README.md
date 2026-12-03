@@ -103,7 +103,7 @@ https://vzxwdfswlolhcluljkgi.supabase.co/functions/v1/assistant-proxy
 |---|---|
 | `list_keys` · `set_key` · `delete_key` | Gemini 키 목록(끝 4자리)·등록·삭제 |
 | `ping` | 연결 테스트(「안녕하세요」 한 번) — `skipped`(건너뛴 모델·사유·HTTP 코드), 타임아웃·5xx면 `google_status` 도 함께 |
-| `ask` | 자료실 근거로 답하기. `stream:true` 면 SSE `stage`(추론) → `delta`(글자) → `done` |
+| `ask` | 자료실 근거로 답하기. `stream:true` 면 SSE `stage`(추론) → `delta`(글자) → `done`. 일다리(업무 데스크)가 보낸 요청은 `desk:true` 를 함께 보내 «이 화면 — 업무 데스크» 한 단락(`prompt.ts` 의 `DESK`)을 지침에 덧대게 한다 — 지침·안전장치·답 검사기는 그대로다(헌법 4-5) |
 | `history_list` | 내 대화방 목록(최근 60개, 최근 순) |
 | `history_get` | 대화방 하나의 메시지(최대 40개) |
 | `history_save` | 대화방 저장(없으면 만들고, 있으면 그 자리에 다시 씀) — 상한 넘은 오래된 방은 정리 |
