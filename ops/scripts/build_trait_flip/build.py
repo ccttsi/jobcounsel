@@ -13,12 +13,15 @@ from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STEM_ADNOM = json.load(open(os.path.join(HERE, 'stems.json'), encoding='utf-8'))
-ROOT = os.environ.get('TFROOT', '/workspace/tf500')
+ROOT = os.environ.get('TFROOT') or os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 DATA = os.path.join(ROOT, 'trait-flip', 'data', 'traits.json')
 BASE = os.path.join(HERE, 'base', 'traits.json')
 SRC = os.path.join(HERE, 'src')
 SEEDS = os.path.join(HERE, 'seeds.txt')
 BANS = os.path.join(HERE, 'bans.txt')
+SHADOWS = os.path.join(HERE, 'shadows.tsv')
+BASE_GROUPS = os.path.join(HERE, 'base_groups.txt')
+DROPS = os.path.join(HERE, 'drop.txt')
 
 AXIS_ALIAS = {
     'check': 'detail', 'estimate': 'plan', 'chunk': 'plan', 'trust': 'honest',
@@ -96,6 +99,60 @@ def load_bans():
             continue
         wid, sid = [x.strip() for x in line.split('|')]
         out.add((wid, sid))
+    return out
+
+
+def load_shadows(weak, strong):
+    """검수로 확정한 «장점|그늘(단점)» 짝 — 2026-12-03 전수 재작성.
+
+    축이 겹치는지만 보던 규칙은 «단점의 치료제»를 짝으로 골랐다(성실 ↔ 일을 미룬다).
+    그래서 짝은 사람이 확정해 `shadows.tsv`에 적고, 빌드는 그 줄만 쓴다.
+    """
+    if not os.path.exists(SHADOWS):
+        return None
+    ok_w, ok_s = {w['id'] for w in weak}, {s['id'] for s in strong}
+    by_id_w = {w['id']: w for w in weak}
+    by_id_s = {s['id']: s for s in strong}
+    out, seen = [], set()
+    for no, line in enumerate(open(SHADOWS, encoding='utf-8'), 1):
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        sid, ws = line.split('|')
+        sid = sid.strip()
+        if sid not in ok_s:
+            sys.exit(f'shadows.tsv:{no}: 모르는 장점 {sid}')
+        for wid in (x.strip() for x in ws.split(',') if x.strip()):
+            if wid not in ok_w:
+                sys.exit(f'shadows.tsv:{no}: 모르는 단점 {wid}')
+            if (wid, sid) in seen:
+                continue
+            seen.add((wid, sid))
+            out.append((by_id_w[wid], by_id_s[sid]))
+    return out
+
+
+def load_base_groups():
+    """base.tsv 낱말의 묶음 — 원래 traits.json에 있던 분야를 그대로 쓴다."""
+    out = {}
+    if os.path.exists(BASE_GROUPS):
+        for line in open(BASE_GROUPS, encoding='utf-8'):
+            line = line.strip()
+            if line and not line.startswith('#'):
+                k, v = line.split('|')
+                out[k.strip()] = v.strip()
+    return out
+
+
+def load_drops():
+    """어휘에서 빼기로 한 낱말 — 정직한 그림자가 없는 낱말은 싣지 않는다."""
+    if not os.path.exists(DROPS):
+        return set()
+    out = set()
+    for line in open(DROPS, encoding='utf-8'):
+        line = line.strip()
+        if line and not line.startswith('#'):
+            out.add(line)
     return out
 
 
@@ -275,7 +332,7 @@ def make_text(w, s, idx):
     logic = [
         f'「{wl}」라는 말은 약점처럼 들리지만, 실제로는 {core} 그 점이 「{sl}」라는 강점으로 읽힙니다.',
         f'{cost}. 다만 {how} 습관이 붙으면 「{sl}」라는 강점으로 바뀝니다.',
-        f'겉으로는 「{wl}」 쪽으로 보입니다. 실제로는 {core} 그래서 {at} 「{sl}」라는 강점이 드러납니다.',
+        f'겉으로는 「{wl}」 쪽으로 보입니다. 실제로는 {core} 사람이라 {at} 「{sl}」라는 강점이 드러납니다.',
         f'「{wl}」라는 말은 그냥 약점으로 들립니다. 그런데 {how} 방식으로 쓰이면 「{sl}」라는 강점이 됩니다.',
         f'{cost}. 그 행동이 「{sl}」라는 강점으로 읽히는 이유는 {how} 방식으로 쓰이기 때문입니다.',
     ][h]
@@ -305,12 +362,17 @@ def make_text(w, s, idx):
 
 
 def main():
+    global BASE_G
     doc = json.load(open(DATA, encoding='utf-8'))
     weak, strong = parse()
+    drops = load_drops()
+    weak = [w for w in weak if w['id'] not in drops]
+    strong = [s for s in strong if s['id'] not in drops]
     # 다시 돌려도 같은 결과가 나오게, 이 원본(src)에서 만든 낱말·짝은 먼저 걷어 낸다.
     made = {n['id'] for n in weak + strong}
-    old_nodes = {k: v for k, v in doc['nodes'].items() if k not in made}
-    old_pairs = [p for p in doc['pairs'] if p['w'] not in made and p['s'] not in made]
+    old_nodes = {k: v for k, v in doc['nodes'].items() if k not in made and k not in drops}
+    old_pairs = [p for p in doc['pairs'] if p['w'] not in made and p['s'] not in made
+                 and p['w'] not in drops and p['s'] not in drops]
 
     ids = set(old_nodes)
     labels = {n['label'] for n in old_nodes.values()}
@@ -321,14 +383,27 @@ def main():
             sys.exit(f'{n["where"]}: 낱말 중복 {n["label"]}')
         ids.add(n['id'])
         labels.add(n['label'])
-        n['g'] = n.pop('g', None) or GROUP_OF[n['id']]
+        n['g'] = (n.pop('g', None) or GROUP_OF.get(n['id'])
+                  or BASE_G.get(n['id']) or doc['nodes'].get(n['id'], {}).get('g'))
 
-    # 축이 겹치는 상대가 없는 낱말을 알린다.
-    for w in weak:
-        if not any(set(w['axes']) & set(s['axes']) for s in strong):
-            sys.exit(f'{w["where"]}: 축이 겹치는 장점이 하나도 없다 {w["axes"]}')
-
-    pairs, _, _ = make_pairs(weak, strong)
+    curated = load_shadows(weak, strong)
+    if curated is None:
+        for w in weak:
+            if not any(set(w['axes']) & set(s['axes']) for s in strong):
+                sys.exit(f'{w["where"]}: 축이 겹치는 장점이 하나도 없다 {w["axes"]}')
+        pairs, _, _ = make_pairs(weak, strong)
+        pair_ids = [(w['id'], s['id']) for w, s in pairs]
+    else:
+        pairs = curated
+        pair_ids = [(w['id'], s['id']) for w, s in pairs]
+        missing = [n['id'] for n in weak + strong
+                   if sum(1 for a, b in pair_ids if n['id'] in (a, b)) < 2]
+        if missing:
+            sys.exit(f'shadows.tsv: 갈래가 2개보다 적은 낱말 {missing[:8]}')
+        over = [n['id'] for n in weak + strong
+                if sum(1 for a, b in pair_ids if n['id'] in (a, b)) > 5]
+        if over:
+            sys.exit(f'shadows.tsv: 갈래가 5개를 넘는 낱말 {over[:8]}')
 
     nodes = dict(old_nodes)
     for n in weak + strong:
@@ -346,7 +421,7 @@ def main():
     for p in new_pairs:
         dw[p['w']] += 1
         ds[p['s']] += 1
-    bad = [(k, v) for k, v in list(dw.items()) + list(ds.items()) if not 3 <= v <= 5 if k in {n['id'] for n in weak + strong}]
+    bad = [(k, v) for k, v in list(dw.items()) + list(ds.items()) if not 2 <= v <= 5 if k in {n['id'] for n in weak + strong}]
     if bad and not os.environ.get('TF_LOOSE'):
         sys.exit(f'갈래 수가 3~5 밖: {bad[:8]}')
 
@@ -366,7 +441,7 @@ GROUP_OF = {}
 def load_groups():
     """src 파일 이름 → 묶음 id. 파일 하나가 한 묶음이다."""
     for name in sorted(os.listdir(SRC)):
-        if name.endswith('.tsv'):
+        if name.endswith('.tsv') and name[:-4] in GROUP_ORDER:
             for line in open(os.path.join(SRC, name), encoding='utf-8'):
                 p = line.split('|')
                 if p[0] in ('W', 'S'):
@@ -375,4 +450,5 @@ def load_groups():
 
 if __name__ == '__main__':
     load_groups()
+    BASE_G = load_base_groups()
     main()

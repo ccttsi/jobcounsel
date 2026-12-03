@@ -604,7 +604,8 @@ def check_terms(document, path):
 def check_trait_flip(document, path):
     """traits.json — 장점 ↔ 단점 뒤집기(trait-flip)의 계약.
 
-    낱말 하나가 출발점이고 결과 카드가 3~5장 펼쳐져야 «1:N»이 성립한다. 카드 한 장이 빠지거나
+    낱말 하나가 출발점이고 결과 카드가 2~5장 펼쳐져야 «1:N»이 성립한다.
+    (2026-12-03: 3장을 채우려다 «치료제»가 짝으로 들어가 2장부터 허용한다.) 카드 한 장이 빠지거나
     한쪽으로 몰리면 화면은 그대로 뜨지만 뒤집기 동선이 끊기므로 배포 전에 여기서 센다.
     전환 카드의 문장 칸(논리·예시·주의 / 우려·질문·방어 3단)이 비면 카드가 빈 채로 나간다.
     """
@@ -666,10 +667,10 @@ def check_trait_flip(document, path):
         guard = pair.get("guard") or []
         if not isinstance(guard, list) or len(guard) != 3 or not all(str(x).strip() for x in guard):
             fail("json", f"{where} ({w}↔{s}): 방어 3단(guard)이 세 칸이 아니다")
-    stray = [k for k in list(deg) if not (3 <= deg[k] <= 5)]
+    stray = [k for k in list(deg) if not (2 <= deg[k] <= 5)]
     if stray:
-        fail("json", f"{label}: 전환 카드가 3~5장이 아닌 낱말 {len(stray)}개 — {stray[:6]}")
-    lonely = [k for k in list(weak) + list(strong) if deg.get(k, 0) < 3]
+        fail("json", f"{label}: 전환 카드가 2~5장이 아닌 낱말 {len(stray)}개 — {stray[:6]}")
+    lonely = [k for k in list(weak) + list(strong) if deg.get(k, 0) < 2]
     if lonely:
         fail("json", f"{label}: 전환 카드가 모자란 낱말 — {lonely[:6]}")
     note(f"장점↔단점 뒤집기 — 단점 {len(weak)} · 장점 {len(strong)}개 낱말 · 전환 짝 {len(seen)} · 카드 {len(seen) * 2}장")
