@@ -87,29 +87,10 @@
     } catch (e) {}
   }
 
-  /* ── 테마(밝게 → 어둡게 → 자동) ─────────────────────── */
-  var THEMES = ['light', 'dark', 'auto'];
-  var THEME_TXT = { light: '밝게', dark: '어둡게', auto: '자동' };
-  function applyTheme(t) {
-    var dark = t === 'dark' || (t === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
-    d.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-    d.documentElement.setAttribute('data-theme-pref', t);
-    $('themeBtn').setAttribute('aria-label', '화면 밝기: ' + THEME_TXT[t]);
-  }
-  function initTheme() {
-    var t = d.documentElement.getAttribute('data-theme-pref') || 'auto';
-    applyTheme(t);
-    $('themeBtn').addEventListener('click', function () {
-      var cur = d.documentElement.getAttribute('data-theme-pref') || 'auto';
-      var next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
-      try { localStorage.setItem('desk-theme', next); } catch (e) {}
-      applyTheme(next);
-    });
-    if (window.matchMedia) {
-      var mq = matchMedia('(prefers-color-scheme: dark)');
-      var on = function () { if ((d.documentElement.getAttribute('data-theme-pref') || 'auto') === 'auto') applyTheme('auto'); };
-      if (mq.addEventListener) mq.addEventListener('change', on);
-    }
+  /* ── 화면 설정(테마 4종·글자 크기)은 desk/settings.js 가 맡는다 — 자료실(witw)과 같은 키·같은 규칙.
+        첫 그림 전 적용은 index.html 머리 스크립트가 이미 했다(깜빡임 0). 여기서는 단추만 살린다. ── */
+  function initLook() {
+    if (window.DeskLook && !window.__deskLookReady) window.DeskLook.init();
   }
 
   /* ── 머리말 접기·펼치기(상태는 이 기기의 desk-hf 하나, 첫 값은 index.html 머리 스크립트가 정한다) ── */
@@ -253,6 +234,7 @@
     }
     $('tools').innerHTML = html;
     $('toolN').textContent = n ? String(n) : '';
+    if ($('stTools')) $('stTools').textContent = n ? '도구 ' + n + '종' : '도구 —';
     stagger($('tools'));
   }
   function stagger(root) {
@@ -289,6 +271,7 @@
       return L + (i < 10 ? '0' : '') + i;
     };
     $('caseCode').textContent = 'CASE ' + code(st.c, 'A') + ' × ' + code(st.w, 'B');
+    if ($('stCase')) $('stCase').textContent = $('caseCode').textContent;
     eC.textContent = st.c ? st.c.short : '사람';
     eW.textContent = st.w ? st.w.short : '일';
     eC.classList.toggle('on', !!st.c);
@@ -740,8 +723,8 @@
   }
   function initComposer() {
     baseNote = window.innerWidth >= 900 && window.matchMedia && matchMedia('(hover: hover)').matches
-      ? '↵ 보내기 · ⇧↵ 줄바꿈 · / 묻기 · 1–9 도구 열기 · 이름·연락처는 가려서 보냄'
-      : '이름·연락처는 가려서 보내요 · 질문은 저장하지 않아요';
+      ? 'Enter 보내기 · Shift+Enter 줄바꿈 · / 묻기 · 1–9 도구 열기 · 이름·연락처는 가려서 보냄'
+      : '이름·연락처는 가려서 보내요 · 서버에 저장하지 않아요';
     $('note').textContent = baseNote;
     var ta = $('q');
     $('composer').addEventListener('submit', function (e) { e.preventDefault(); ask(ta.value); });
@@ -786,18 +769,25 @@
       }
     });
   }
-  /* 자료실 주소 — witw 주소 안(/desk/)에서 열었으면 같은 곳, 일다리 주소에서는 witw. */
+  /* 자료실 주소 — witw 주소 안(/desk/)에서 열었으면 같은 곳, 일다리 주소(ildari.pages.dev)에서는 witw.
+     일다리 주소의 /desk/도 경로만 보면 witw 안과 같으므로 호스트를 함께 본다. */
   function initHub() {
-    if (!/^\/desk\//.test(location.pathname)) $('hubLnk').href = 'https://witw.pages.dev/';
+    /* ildari 사이트(J C_SITE=desk 프로젝트)는 미리보기 주소(<해시>.ildari.pages.dev)까지 포함해 알아본다 —
+       그 주소에서는 «/»가 다시 /desk/로 돌아오므로 자료실은 늘 witw 주소로 보낸다. */
+    var isIldari = /(^|\.)ildari\.pages\.dev$/i.test(location.hostname || '');
+    var inWitw = /^\/desk\//.test(location.pathname) && !isIldari;
+    if (!inWitw) $('hubLnk').href = 'https://witw.pages.dev/';
   }
 
   function boot() {
+    initLook();
     initHub();
     initKeys();
-    initTheme();
     initFold();
     initModes();
     initComposer();
+    /* 보기 설정에서 글자 크기를 바꾸면 입력칸 높이를 다시 잰다(글자가 칸에 가리지 않게) */
+    d.addEventListener('desk-font', function () { try { sizeInput(); } catch (e) {} });
     load();
     render();
     initBoard().catch(function () {

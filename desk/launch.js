@@ -24,9 +24,13 @@
   try { if (sessionStorage.getItem('jc-launch')) return; sessionStorage.setItem('jc-launch', '1'); } catch (e) {}
 
   var dark = root.getAttribute('data-theme') === 'dark';
-  var C = dark
-    ? { bg: '#0c0d0b', a: '#7ef0c0', b: '#a3afff', pant: '#a8b6ff', ink: '#eeeee8' }
-    : { bg: '#f1f1ec', a: '#7aab95', b: '#5b74c4', pant: '#4b5777', ink: '#0e0f0c' };
+  var sep = root.getAttribute('data-jc-tone') === 'sepia';
+  /* 막의 바탕은 그 테마의 창 색과 같게 — 걷힐 때 화면과 이어져 깜빡이지 않는다. */
+  var C = sep
+    ? { bg: '#e3d6bd', a: '#6f9a84', b: '#566bb0', pant: '#46506b', ink: '#2b1f0e' }
+    : dark
+      ? { bg: '#23272e', a: '#7ef0c0', b: '#a3afff', pant: '#a8b6ff', ink: '#e7f1ef' }
+      : { bg: '#c0c0c0', a: '#7aab95', b: '#5b74c4', pant: '#4b5777', ink: '#000000' };
   var still = mm('(prefers-reduced-motion: reduce)');
   var BUILD = 2500, MIN_MS = still ? 900 : BUILD + 500, MAX_MS = 6000;   // 다 지어진 뒤 0.5초는 완성된 모습으로 머문다
   var t0 = Date.now(), loaded = d.readyState === 'complete', gone = false;

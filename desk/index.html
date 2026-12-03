@@ -2,50 +2,90 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#008080">
 <script>
-/* 첫 그리기 전에 테마를 정한다(깜빡임 방지). 저장값은 이 기기의 화면 설정뿐이다. */
+/* 첫 그리기 전에 화면 설정을 정한다(깜빡임 방지) — 자료실(witw)과 같은 키·같은 규칙(desk/settings.js 주석 참고).
+   jc-theme(light|dark|auto) · jc-tone(sepia) · jc-font(0|1|2). 저장값은 이 기기의 화면 설정뿐이다. */
 (function () {
-  var t = 'auto';
-  try { t = localStorage.getItem('desk-theme') || 'auto'; } catch (e) {}
-  var dark = t === 'dark' || (t === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
-  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-  document.documentElement.setAttribute('data-theme-pref', t);
+  var d = document.documentElement;
+  function g(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  /* 옛 키(desk-theme)를 한 번만 새 키로 옮긴다. */
+  try {
+    if (g('jc-theme') === null) {
+      var o = g('desk-theme');
+      if (o === 'light' || o === 'dark' || o === 'auto') localStorage.setItem('jc-theme', o);
+    }
+    localStorage.removeItem('desk-theme');
+  } catch (e) {}
+  var m = g('jc-theme') || 'auto', tone = g('jc-tone') || '', h = new Date().getHours();
+  var t = m === 'dark' ? 'dark' : (m === 'auto' ? ((h >= 7 && h < 19) ? 'light' : 'dark') : 'light');
+  d.setAttribute('data-theme', t);
+  if (m === 'light' && tone === 'sepia') d.setAttribute('data-jc-tone', 'sepia'); else d.removeAttribute('data-jc-tone');
+  var f = +(g('jc-font') || 0);
+  d.setAttribute('data-jc-font', (f === 1 || f === 2) ? String(f) : '0');
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', m === 'light' && tone === 'sepia' ? '#7a6547' : (t === 'dark' ? '#05171c' : '#008080'));
   /* 머리말 접기: 이 기기에 남긴 값을 첫 그림 전에 적용한다. 남긴 값이 없으면 앱(홈 화면 설치)에서는 접어서, 브라우저에서는 펼쳐서 연다. */
   var hf = null; try { hf = localStorage.getItem('desk-hf'); } catch (e) {}
   var app = window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches);
-  if (hf === 'off' || (hf === null && app)) document.documentElement.setAttribute('data-desk-hf', 'off');
+  if (hf === 'off' || (hf === null && app)) d.setAttribute('data-desk-hf', 'off');
 })();
 </script>
 <script src="/desk/launch.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>일다리 — 사람과 일을 잇는 직업상담 실무 도구</title>
 <meta name="description" content="일다리: 내담자와 사업을 골라 다리를 놓으면 그 상담에 쓰는 도구가 모입니다. 상황을 적으면 법령·제도 근거로 답하는 키 없는 비서가 함께 있습니다.">
-<meta name="theme-color" content="#f1f1ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c0d0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/desk/mark.svg" type="image/svg+xml">
 <link rel="manifest" href="/desk/manifest.webmanifest">
-<link rel="preload" href="/desk/fonts/song-myung-ildari.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/desk/desk.css">
 </head>
 <body>
+<div class="win">
+
 <header class="top">
   <a class="brand" href="/desk/" aria-label="일다리 처음으로">
-    <svg class="glyph" viewBox="-5 0 59 24" width="89.7" height="36.5" aria-hidden="true"><defs><linearGradient id="ildariG" x1="-4" y1="0" x2="54" y2="0" gradientUnits="userSpaceOnUse"><stop class="g-s1" offset="0"/><stop class="g-s2" offset="1"/></linearGradient></defs><path class="g-cab" stroke="url(#ildariG)" d="M5 14Q14 4.2 24 3.2Q34 4.2 43 14M12.5 14Q17 6.8 24 5.4Q31 6.8 35.5 14"/><g fill="url(#ildariG)"><path class="g-deck" d="M-4.2 15.6C-4.5 14.2 -3 13.2 -0.8 13.3C6 13.6 15 13.7 24 13.8C32 13.9 39 14.1 44 14.4L52.4 14.8L44.6 15.05L50.4 15.4L44.4 15.7L48.6 16.05L44 16.25L46.2 16.6L42.6 16.4C36 16.5 28 16.5 20 16.5C11 16.5 3 16.8 -1.6 16.9C-3 16.9 -4 16.5 -4.2 15.6Z"/><circle cx="53.2" cy="15.2" r=".34"/><circle cx="51.6" cy="16.3" r=".3"/><circle cx="50.2" cy="14.05" r=".24"/><circle cx="48.6" cy="16.75" r=".2"/></g><path class="g-jeans" d="M20.4 1.6H27.6L31.2 22.6H27.3L24 8.6L20.7 22.6H16.8Z"/><path class="g-belt" d="M20.6 3.4H27.4"/></svg>
-    <span class="word"><span class="sweep" aria-hidden="true"><svg viewBox="-5 13 59 4.4" preserveAspectRatio="none"><defs><linearGradient id="ildariS" x1="-4" y1="0" x2="54" y2="0" gradientUnits="userSpaceOnUse"><stop class="g-s1" offset="0"/><stop class="g-s2" offset="1"/></linearGradient></defs><g fill="url(#ildariS)"><path d="M-4.2 15.6C-4.5 14.2 -3 13.2 -0.8 13.3C6 13.6 15 13.7 24 13.8C32 13.9 39 14.1 44 14.4L52.4 14.8L44.6 15.05L50.4 15.4L44.4 15.7L48.6 16.05L44 16.25L46.2 16.6L42.6 16.4C36 16.5 28 16.5 20 16.5C11 16.5 3 16.8 -1.6 16.9C-3 16.9 -4 16.5 -4.2 15.6Z"/><circle cx="53.2" cy="15.2" r=".34"/><circle cx="51.6" cy="16.3" r=".3"/><circle cx="50.2" cy="14.05" r=".24"/><circle cx="48.6" cy="16.75" r=".2"/></g></svg></span><span class="wt">일다리</span></span>
+    <svg class="px-mark" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="0" y="11" width="16" height="2"/><rect x="2" y="4" width="2" height="7"/><rect x="12" y="4" width="2" height="7"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="14" y="8" width="1" height="1"/></g></svg>
+    <span class="word">일다리</span>
+    <span class="brand-sub">사람과 일을 잇는 다리</span>
   </a>
   <nav class="top-r" aria-label="바로 가기">
     <span class="adm-tag" id="admTag" hidden>ADMIN</span>
-    <button type="button" class="acct" id="acctBtn" aria-label="로그인 — 자료실과 같은 계정"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="7" r="3.4"/><path d="M3.5 17.5c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/></svg><span class="who">로그인</span></button>
-    <a class="navlnk" id="hubLnk" href="/">자료실</a>
-    <button type="button" class="sq" id="themeBtn" aria-label="화면 밝기: 자동"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2 A8 8 0 0 1 10 18 Z" fill="currentColor"/></svg></button>
-    <button type="button" class="sq fold" id="foldBtn" aria-controls="main" aria-expanded="true" aria-label="머리말 접기"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 12.5l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <a class="tbtn hub" id="hubLnk" href="/" aria-label="자료실(Want Work)로 이동" title="자료실(Want Work) — 직업상담 통합 자료실"><svg class="hubmark" viewBox="0 0 274 274" width="22" height="22" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="15" stroke-linejoin="miter"><path d="M137 3.5L270.5 137L137 270.5L3.5 137Z"/><path d="M137 51.5L222.5 137L137 222.5L51.5 137Z"/><path d="M137 59.5L214.5 137L137 214.5L59.5 137Z" transform="rotate(-6.27 137 137)"/></g></svg></a>
+    <button type="button" class="tbtn" id="lookBtn" aria-haspopup="dialog" aria-controls="look" aria-expanded="false" aria-label="보기 설정 — 화면 테마와 글자 크기" title="보기 설정"><svg viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="1" y="3" width="14" height="1"/><rect x="4" y="2" width="2" height="3"/><rect x="1" y="8" width="14" height="1"/><rect x="10" y="7" width="2" height="3"/><rect x="1" y="13" width="14" height="1"/><rect x="6" y="12" width="2" height="3"/></g></svg></button>
+    <button type="button" class="tbtn acct" id="acctBtn" aria-label="로그인 — 자료실과 같은 계정"><svg viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="6" y="2" width="4" height="4"/><rect x="4" y="8" width="8" height="6"/><rect x="2" y="9" width="1" height="5"/><rect x="13" y="9" width="1" height="5"/></g></svg><span class="who">로그인</span></button>
+    <button type="button" class="tbtn fold" id="foldBtn" aria-controls="main" aria-expanded="true" aria-label="머리말 접기" title="머리말 접기"><svg viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="2" y="3" width="12" height="2"/><rect x="2" y="6" width="12" height="8"/></g></svg></button>
   </nav>
+
+  <!-- 보기 설정 — 화면 테마 네 가지(밝게·세피아·검정·자동)와 글자 크기 세 단계. 자료실과 같은 저장 키를 쓴다. -->
+  <div class="look" id="look" hidden role="dialog" aria-modal="false" aria-labelledby="lookH">
+    <div class="look-bar">
+      <span class="look-t" id="lookH"><svg viewBox="0 0 16 16" width="12" height="12" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="1" y="3" width="14" height="1"/><rect x="4" y="2" width="2" height="3"/><rect x="1" y="8" width="14" height="1"/><rect x="10" y="7" width="2" height="3"/><rect x="1" y="13" width="14" height="1"/><rect x="6" y="12" width="2" height="3"/></g></svg>보기 설정</span>
+      <button type="button" class="look-x" id="lookX" aria-label="보기 설정 닫기"><svg viewBox="0 0 16 16" width="12" height="12" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="3" y="3" width="2" height="2"/><rect x="5" y="5" width="2" height="2"/><rect x="7" y="7" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="11" y="11" width="2" height="2"/><rect x="11" y="3" width="2" height="2"/><rect x="9" y="5" width="2" height="2"/><rect x="5" y="9" width="2" height="2"/><rect x="3" y="11" width="2" height="2"/></g></svg></button>
+    </div>
+    <div class="look-body">
+      <p class="look-k" id="lookThemeK">화면 테마</p>
+      <div class="look-grid" id="lookThemes" role="group" aria-labelledby="lookThemeK">
+        <button type="button" class="look-o" data-mode="light" aria-pressed="false">밝게</button>
+        <button type="button" class="look-o" data-mode="sepia" aria-pressed="false">세피아</button>
+        <button type="button" class="look-o" data-mode="dark" aria-pressed="false">검정</button>
+        <button type="button" class="look-o" data-mode="auto" aria-pressed="false">자동</button>
+      </div>
+      <p class="look-s">자동은 오전 7시~오후 7시에 밝게, 그 밖에는 검정으로 바뀝니다.</p>
+      <p class="look-k" id="lookFontK">글자 크기</p>
+      <div class="look-grid" id="lookFonts" role="group" aria-labelledby="lookFontK">
+        <button type="button" class="look-o" data-level="0" aria-pressed="false">기본</button>
+        <button type="button" class="look-o" data-level="1" aria-pressed="false">크게</button>
+        <button type="button" class="look-o" data-level="2" aria-pressed="false">더 크게</button>
+      </div>
+      <p class="look-s">목록·대화·입력칸 글자가 함께 커집니다. 화면 폭은 그대로예요.</p>
+    </div>
+  </div>
 </header>
 
 <main class="span" id="main">
   <!-- 왼쪽 둑: 사람(내담자) -->
   <section class="bank" id="bankC" aria-labelledby="bankCH">
-    <h2 class="bank-h" id="bankCH"><span class="lbl">A · 사람</span><span class="bank-t">누구를 만나나요</span></h2>
+    <h2 class="bank-h" id="bankCH"><span class="lbl"><svg class="px-i" viewBox="0 0 16 16" width="14" height="14" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="6" y="2" width="4" height="4"/><rect x="4" y="8" width="8" height="6"/><rect x="2" y="9" width="1" height="5"/><rect x="13" y="9" width="1" height="5"/></g></svg>A · 사람</span><span class="bank-t">누구를 만나나요</span></h2>
     <button type="button" class="bank-more press" aria-controls="piersC" aria-expanded="false">모두 보기</button>
     <ul class="piers" id="piersC"></ul>
   </section>
@@ -59,8 +99,8 @@
       <span class="end r" id="endW">일</span>
     </div>
     <div class="modes" role="tablist" aria-label="상판 보기">
-      <button type="button" role="tab" id="modeTools" aria-selected="true" aria-controls="tools">도구 <b id="toolN"></b></button>
-      <button type="button" role="tab" id="modeChat" aria-selected="false" aria-controls="chat">대화 <b id="chatN"></b></button>
+      <button type="button" role="tab" id="modeTools" aria-selected="true" aria-controls="tools"><svg class="px-i" viewBox="0 0 16 16" width="14" height="14" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="2" y="6" width="12" height="1"/><rect x="2" y="13" width="12" height="1"/><rect x="2" y="6" width="1" height="8"/><rect x="13" y="6" width="1" height="8"/><rect x="5" y="4" width="6" height="1"/><rect x="5" y="4" width="1" height="2"/><rect x="10" y="4" width="1" height="2"/><rect x="7" y="9" width="2" height="2"/></g></svg>도구 <b id="toolN"></b></button>
+      <button type="button" role="tab" id="modeChat" aria-selected="false" aria-controls="chat"><svg class="px-i" viewBox="0 0 16 16" width="14" height="14" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="2" y="3" width="12" height="1"/><rect x="2" y="10" width="12" height="1"/><rect x="2" y="3" width="1" height="8"/><rect x="13" y="3" width="1" height="8"/><rect x="5" y="11" width="4" height="1"/><rect x="4" y="12" width="2" height="1"/></g></svg>대화 <b id="chatN"></b></button>
       <button type="button" class="clear" id="clearSel" hidden>다리 풀기</button>
     </div>
     <div class="pane" id="tools" role="tabpanel" aria-labelledby="modeTools"></div>
@@ -68,7 +108,7 @@
       <div class="thread" id="thread" aria-live="polite">
         <div class="hello" id="hello">
           <p class="hello-t">상담 중인 상황을 적어 주세요</p>
-          <p class="hello-s">법령·제도 근거로 답하고, 이어서 쓸 도구를 엽니다. 로그인·키 없이, 질문은 저장하지 않습니다.</p>
+          <p class="hello-s">법령·제도 근거로 답하고, 이어서 쓸 도구를 엽니다. 로그인·키 없이, 질문은 서버에 저장하지 않습니다.</p>
           <ul class="asks" id="asks" aria-label="자주 묻는 상황"></ul>
         </div>
       </div>
@@ -85,11 +125,20 @@
 
   <!-- 오른쪽 둑: 일(사업) -->
   <section class="bank" id="bankW" aria-labelledby="bankWH">
-    <h2 class="bank-h" id="bankWH"><span class="lbl">B · 일</span><span class="bank-t">어떤 사업인가요</span></h2>
+    <h2 class="bank-h" id="bankWH"><span class="lbl"><svg class="px-i" viewBox="0 0 16 16" width="14" height="14" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="1" y="5" width="14" height="9"/><rect x="5" y="3" width="6" height="2"/><rect x="7" y="8" width="2" height="2"/></g></svg>B · 일</span><span class="bank-t">어떤 사업인가요</span></h2>
     <button type="button" class="bank-more press" aria-controls="piersW" aria-expanded="false">모두 보기</button>
     <ul class="piers" id="piersW"></ul>
   </section>
 </main>
+
+<footer class="status" aria-label="상태 표시줄">
+  <span class="st-seg st-case" id="stCase">CASE —</span>
+  <span class="st-seg st-tools" id="stTools">도구 —</span>
+  <span class="st-seg st-on" title="이 기기에서 바로 쓰는 화면 — 서버 저장 없음"><i aria-hidden="true"></i>READY</span>
+  <span class="st-seg st-ver">ildari 2.0</span>
+  <time class="st-seg st-clock" id="stClock" aria-hidden="true">--:--</time>
+</footer>
+</div>
 
 <div class="acct-ov" id="acct" hidden>
   <div class="acct-box" id="acBox" role="dialog" aria-modal="true" aria-labelledby="acH"></div>
@@ -98,6 +147,7 @@
 <script>window.JCA_BASE = '/';</script>
 <script src="/assets/tools.js" defer></script>
 <script src="/assets/pii-mask.js" defer></script>
+<script src="/desk/settings.js" defer></script>
 <script src="/desk/app.js" defer></script>
 <script src="/desk/account.js" defer></script>
 </body>
