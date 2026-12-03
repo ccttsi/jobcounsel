@@ -1,9 +1,10 @@
-/* desk/app.js — 업무 데스크 화면.
+/* desk/app.js — 일다리 화면.
  *
  * 하는 일
- *  1) 파트판: 메인에 사업·내담자 유형(=파트)을 먼저 띄우고, 파트를 누르면 그 일의 핵심 도구만 모아 보인다.
+ *  1) 다리 놓기: 왼쪽 둑(A · 사람 = 내담자 파트)과 오른쪽 둑(B · 일 = 사업 파트)에서 한 칸씩 고르면
+ *     가운데 상판에 도구가 «양쪽 모두 / 사람 쪽 / 일 쪽» 줄로 모인다. 한쪽만 골라도 된다.
  *     desk/data/board.json(파트·도구 순서·«이럴 때» 한 줄) + assets/tools.js(JC_TOOLS: 도구 이름·주소).
- *     한 도구가 여러 파트에 들어간다. 연 파트는 주소(#p=…)에 남아 뒤로가기·공유 주소로 돌아온다.
+ *     고른 짝은 주소(#c=…&w=…)에 남는다(옛 주소 #p= 도 받는다).
  *  2) 비서: 질문 → 자료실 검색 엔진(assistant/search.js)·근거 조각(assistant/chunks.js)으로 근거를 고르고
  *     → /api/desk-ask(키 없는 서버 대화)에 보낸다 → 답·근거·«이어서 쓸 도구» 단추를 그린다.
  *     서버가 답을 못 쓰면(한도·시간 초과) 찾은 자료만으로 같은 모양의 카드를 그린다(빈 화면 0).
@@ -19,7 +20,7 @@
   var MAX_TURNS = 20;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var st = { board: null, part: null, thread: [], busy: false };
+  var st = { board: null, c: null, w: null, mode: 'tools', thread: [], busy: false };
 
   /* ── 공통 ─────────────────────────────────────────── */
   function esc(s) {
@@ -54,7 +55,8 @@
   function boardIds() {
     var out = {}, order = [];
     var ps = st.board ? st.board.parts.slice() : [];
-    if (st.part) ps.unshift(st.part);
+    if (st.w) ps.unshift(st.w);
+    if (st.c) ps.unshift(st.c);
     ps.forEach(function (p) {
       p.tools.forEach(function (x) { var id = toolRef(x).id; if (!out[id]) { out[id] = order.length + 1; order.push(id); } });
     });
@@ -100,113 +102,179 @@
     }
   }
 
-  /* ── 휴대폰 보기 바꾸기(비서 | 업무 도구) ───────────── */
-  function showTab(which) {
-    var ask = which === 'ask';
-    $('tabAsk').setAttribute('aria-selected', ask ? 'true' : 'false');
-    $('tabBoard').setAttribute('aria-selected', ask ? 'false' : 'true');
-    $('ask').hidden = !ask;
-    $('board').hidden = ask;
-    $('composer').hidden = !ask && window.innerWidth < 900;
+  /* ── 상판 보기(도구 | 대화) ─────────────────────── */
+  function showMode(which) {
+    var chat = which === 'chat';
+    st.mode = chat ? 'chat' : 'tools';
+    $('modeChat').setAttribute('aria-selected', chat ? 'true' : 'false');
+    $('modeTools').setAttribute('aria-selected', chat ? 'false' : 'true');
+    $('chat').hidden = !chat;
+    $('tools').hidden = chat;
   }
-  function initTabs() {
-    $('tabAsk').addEventListener('click', function () { showTab('ask'); });
-    $('tabBoard').addEventListener('click', function () { if (window.innerWidth < 900) window.scrollTo(0, 0); });
-    $('tabBoard').addEventListener('click', function () { showTab('board'); });
-    showTab('board');
-    window.addEventListener('resize', function () {
-      if (window.innerWidth >= 900) $('composer').hidden = false;
-      else $('composer').hidden = $('tabBoard').getAttribute('aria-selected') === 'true';
-    });
+  function initModes() {
+    $('modeTools').addEventListener('click', function () { showMode('tools'); });
+    $('modeChat').addEventListener('click', function () { showMode('chat'); });
+    $('clearSel').addEventListener('click', function () { st.c = null; st.w = null; bridge(true); });
+    showMode('tools');
   }
 
-  /* ── 파트판 ─────────────────────────────────────── */
+  /* ── 다리: 왼쪽 둑(사람) · 오른쪽 둑(일) ───────────── */
   function toolCount(p) {
     var n = 0;
     p.tools.forEach(function (x) { if (toolById(toolRef(x).id)) n++; });
     return n;
   }
-  function renderHome() {
-    var b = st.board;
-    $('groups').innerHTML = b.groups.map(function (g) {
-      var parts = b.parts.filter(function (p) { return p.group === g.id; });
-      if (!parts.length) return '';
-      return '<section class="grp" data-g="' + esc(g.id) + '"><div class="grp-h"><h2>' + esc(g.label) + '</h2><p>' + esc(g.lead) + '</p></div>' +
-        '<ul class="parts">' + parts.map(function (p) {
-          return '<li><button type="button" class="pcard press" data-p="' + esc(p.id) + '"><b>' + esc(p.label) + '</b>' +
-            '<span>' + esc(p.lead) + '</span><small>도구 ' + toolCount(p) + '</small></button></li>';
-        }).join('') + '</ul></section>';
-    }).join('');
+  function pierHtml(p, i) {
+    return '<li><button type="button" class="pier press" data-p="' + esc(p.id) + '" aria-pressed="false">' +
+      '<span class="ix">' + (i < 9 ? '0' : '') + (i + 1) + '</span><b><span class="pl">' + esc(p.label) + '</span><span class="ps">' + esc(p.short) + '</span></b>' +
+      '<span class="n" aria-label="도구 ' + toolCount(p) + '개">' + toolCount(p) + '</span>' +
+      '<span class="ld">' + esc(p.lead) + '</span></button></li>';
   }
-  function renderPart(p) {
-    var g = null;
-    st.board.groups.forEach(function (x) { if (x.id === p.group) g = x; });
-    $('partG').textContent = g ? g.label : '';
-    $('partT').textContent = p.label;
-    $('partS').textContent = p.lead;
-    var html = '';
-    p.tools.forEach(function (x) {
-      var r = toolRef(x), tool = toolById(r.id);
-      if (!tool) return;                         // 장부에 없는 도구는 그리지 않는다(빈 칸 0)
-      var when = r.when || st.board.tools[r.id] || '';
-      html += '<a class="tool press" href="' + esc(local(tool.path)) + '">' +
-        '<b>' + esc(tool.title) + '</b>' + (when ? '<span>' + esc(when) + '</span>' : '') + '<i aria-hidden="true">→</i></a>';
+  function renderPiers() {
+    var ps = st.board.parts;
+    $('piersC').innerHTML = ps.filter(function (p) { return p.group === 'client'; }).map(pierHtml).join('');
+    $('piersW').innerHTML = ps.filter(function (p) { return p.group === 'program'; }).map(pierHtml).join('');
+  }
+  /* 한 파트의 도구 → [{id, when}] (장부에 없는 도구는 뺀다 — 빈 칸 0) */
+  function partTools(p) {
+    var out = [];
+    (p ? p.tools : []).forEach(function (x) {
+      var r = toolRef(x);
+      if (toolById(r.id)) out.push({ id: r.id, when: r.when || st.board.tools[r.id] || '' });
     });
-    $('tools').innerHTML = html;
-    $('partAsks').innerHTML = (p.asks || []).map(function (q) {
-      return '<li><button type="button" class="press">' + esc(q) + '</button></li>';
-    }).join('');
-    $('partAsks').parentNode.hidden = !(p.asks && p.asks.length);
-    enter($('tools'));
+    return out;
   }
-  /* 파트 열기·닫기 — 주소의 #p= 와 함께 움직인다. */
-  function openPart(id, push) {
-    var p = id ? partById(id) : null;
-    st.part = p;
-    $('home').hidden = !!p;
-    $('part').hidden = !p;
-    $('askT').textContent = p ? '비서 · ' + p.short : '비서';
-    if (p) renderPart(p);
-    else enter($('groups'));
-    if (push) {
-      var url = location.pathname + location.search + (p ? '#p=' + p.id : '');
-      try { history[p ? 'pushState' : 'replaceState']({ p: p ? p.id : '' }, '', url); } catch (e) {}
+  function rowHtml(r, side, cls) {
+    var t = toolById(r.id);
+    return '<a class="row press" href="' + esc(local(t.path)) + '">' +
+      '<span class="side' + (cls ? ' ' + cls : '') + '">' + esc(side) + '</span>' +
+      '<b>' + esc(t.title) + '</b>' + (r.when ? '<span class="w">' + esc(r.when) + '</span>' : '') +
+      '<span class="ar" aria-hidden="true">→</span></a>';
+  }
+  function lane(lbl, sub, rows, side, cls) {
+    if (!rows.length) return '';
+    return '<div class="lane"><span class="lbl">' + esc(lbl) + '</span><span>' + esc(sub) + '</span></div>' +
+      '<div class="rows stagger' + (rows.length > 3 ? ' two' : '') + '">' +
+      rows.map(function (r) { return rowHtml(r, side, cls); }).join('') + '</div>';
+  }
+  function renderTools() {
+    var c = st.c, w = st.w, html = '', n = 0;
+    if (c && w) {
+      var tc = partTools(c), tw = partTools(w), inW = {}, inC = {};
+      tw.forEach(function (r) { inW[r.id] = r; });
+      tc.forEach(function (r) { inC[r.id] = 1; });
+      /* 양쪽 모두: 사업 쪽 «이럴 때»가 더 구체적이면 그걸, 아니면 사람 쪽 문장을 쓴다. */
+      var both = tc.filter(function (r) { return inW[r.id]; });
+      var onlyC = tc.filter(function (r) { return !inW[r.id]; });
+      var onlyW = tw.filter(function (r) { return !inC[r.id]; });
+      html = lane('A+B', '양쪽 모두에 걸치는 도구', both, 'A+B', 'both') +
+        lane('A', c.label + ' 쪽', onlyC, 'A') +
+        lane('B', w.label + ' 쪽', onlyW, 'B');
+      n = both.length + onlyC.length + onlyW.length;
+    } else if (c || w) {
+      var p = c || w, rows = partTools(p);
+      html = '<div class="lane"><span class="lbl">' + (c ? 'A' : 'B') + '</span><span>' + esc(p.lead) + '</span></div>' +
+        '<div class="rows stagger' + (rows.length > 3 ? ' two' : '') + '">' +
+        rows.map(function (r) { return rowHtml(r, c ? 'A' : 'B'); }).join('') + '</div>' +
+        '<p class="guide-s next">' + (c ? '오른쪽 B에서 사업을 고르면 두 쪽에 함께 걸리는 도구가 위로 모입니다.' : 'A에서 내담자를 고르면 두 쪽에 함께 걸리는 도구가 위로 모입니다.') + '</p>';
+      n = rows.length;
+    } else {
+      /* 아무것도 안 골랐을 때 — 안내 + 여러 파트에 걸치는 도구(많이 걸리는 순) */
+      var cnt = {}, order = [];
+      st.board.parts.forEach(function (p) {
+        partTools(p).forEach(function (r) { if (!cnt[r.id]) { cnt[r.id] = 0; order.push(r.id); } cnt[r.id]++; });
+      });
+      var top = order.slice().sort(function (a, b) { return cnt[b] - cnt[a] || order.indexOf(a) - order.indexOf(b); }).slice(0, 6)
+        .map(function (id) { return { id: id, when: st.board.tools[id] || '' }; });
+      html = '<div class="guide"><p class="guide-t">A에서 한 칸, B에서 한 칸.<br><em>다리를 놓으면</em> 그 상담에 쓸 도구가 모입니다.</p>' +
+        '<p class="guide-s">한쪽만 골라도 됩니다. 상황을 바로 묻고 싶으면 아래 «묻기»에 적어 주세요.</p></div>' +
+        '<div class="lane"><span class="lbl">자주 걸림</span><span>여러 파트에 함께 놓인 도구</span></div>' +
+        '<div class="rows stagger two">' + top.map(function (r) {
+          return rowHtml(r, '×' + cnt[r.id]);
+        }).join('') + '</div>';
+      n = 0;
     }
-    var board = $('board');
-    if (board.scrollTop) board.scrollTop = 0;
-    if (window.innerWidth < 900) window.scrollTo(0, 0);
-    if (p && push) { var bk = $('back'); if (bk) bk.focus({ preventScroll: true }); }
+    $('tools').innerHTML = html;
+    $('toolN').textContent = n ? String(n) : '';
+    stagger($('tools'));
   }
-  function partFromHash() {
-    var m = /[#&]p=([a-z0-9-]+)/.exec(location.hash || '');
-    return m ? m[1] : '';
+  function stagger(root) {
+    var groups = root.querySelectorAll('.stagger');
+    Array.prototype.forEach.call(groups, function (g) {
+      if (reduce) { g.classList.remove('stagger'); return; }
+      var kids = g.children;
+      Array.prototype.forEach.call(kids, function (k, i) { k.style.transitionDelay = Math.min(i * 28, 220) + 'ms'; });
+      requestAnimationFrame(function () { requestAnimationFrame(function () { g.classList.remove('stagger'); }); });
+    });
+  }
+  function bridge(push) {
+    ['piersC', 'piersW'].forEach(function (id) {
+      Array.prototype.forEach.call($(id).querySelectorAll('.pier'), function (b) {
+        var pid = b.getAttribute('data-p');
+        b.setAttribute('aria-pressed', ((st.c && st.c.id === pid) || (st.w && st.w.id === pid)) ? 'true' : 'false');
+      });
+    });
+    var eC = $('endC'), eW = $('endW'), cab = $('cable');
+    eC.textContent = st.c ? st.c.short : '사람';
+    eW.textContent = st.w ? st.w.short : '일';
+    eC.classList.toggle('on', !!st.c);
+    eW.classList.toggle('on', !!st.w);
+    cab.classList.toggle('from-r', !!st.w && !st.c);
+    cab.style.transform = st.c && st.w ? 'scaleX(1)' : (st.c || st.w) ? 'scaleX(.5)' : 'scaleX(0)';
+    $('clearSel').hidden = !(st.c || st.w);
+    renderTools();
+    renderAsks();
+    showMode('tools');
+    if (push) {
+      var h = [];
+      if (st.c) h.push('c=' + st.c.id);
+      if (st.w) h.push('w=' + st.w.id);
+      try { history.replaceState(null, '', location.pathname + location.search + (h.length ? '#' + h.join('&') : '')); } catch (e) {}
+    }
+  }
+  function fromHash() {
+    var h = location.hash || '';
+    var c = /[#&]c=([a-z0-9-]+)/.exec(h), w = /[#&]w=([a-z0-9-]+)/.exec(h), p = /[#&]p=([a-z0-9-]+)/.exec(h);
+    var pc = c ? partById(c[1]) : null, pw = w ? partById(w[1]) : null;
+    if (p) { var x = partById(p[1]); if (x && x.group === 'client') pc = pc || x; else if (x) pw = pw || x; }
+    st.c = pc && pc.group === 'client' ? pc : null;
+    st.w = pw && pw.group === 'program' ? pw : null;
+  }
+  function onPier(e) {
+    var b = e.target.closest('.pier');
+    if (!b) return;
+    var p = partById(b.getAttribute('data-p'));
+    if (!p) return;
+    if (p.group === 'client') st.c = st.c === p ? null : p;
+    else st.w = st.w === p ? null : p;
+    bridge(true);
+    if (window.innerWidth < 900 && st.c && st.w) {
+      var dk = $('deck');
+      window.scrollTo({ top: dk.getBoundingClientRect().top + window.scrollY - 60, behavior: reduce ? 'auto' : 'smooth' });
+    }
   }
   function initBoard() {
-    $('groups').addEventListener('click', function (e) {
-      var btn = e.target.closest('button[data-p]');
-      if (btn) openPart(btn.getAttribute('data-p'), true);
-    });
-    $('back').addEventListener('click', function () {
-      if (history.state && history.state.p) history.back();
-      else openPart('', true);
-    });
-    window.addEventListener('popstate', function () { openPart(partFromHash(), false); });
-    $('partAsks').addEventListener('click', function (e) {
-      var b = e.target.closest('button');
-      if (!b) return;
-      if (window.innerWidth < 900) showTab('ask');
-      ask(b.textContent);
-    });
+    $('piersC').addEventListener('click', onPier);
+    $('piersW').addEventListener('click', onPier);
+    window.addEventListener('hashchange', function () { fromHash(); bridge(false); });
     return fetch('/desk/data/board.json', { cache: 'default' })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         st.board = j;
-        renderHome();
-        $('asks').innerHTML = (j.asks || []).map(function (q) {
-          return '<li><button type="button" class="press">' + esc(q) + '</button></li>';
-        }).join('');
-        openPart(partFromHash(), false);
+        renderPiers();
+        renderAsks();
+        fromHash();
+        bridge(false);
       });
+  }
+  /* 대화 첫 화면의 예시 질문 — 고른 파트의 질문이 앞에 선다. */
+  function renderAsks() {
+    var qs = [], seen = {};
+    [st.c, st.w].forEach(function (p) { if (p) (p.asks || []).forEach(function (q) { if (!seen[q]) { seen[q] = 1; qs.push(q); } }); });
+    (st.board.asks || []).forEach(function (q) { if (!seen[q] && qs.length < 4) { seen[q] = 1; qs.push(q); } });
+    $('asks').innerHTML = qs.slice(0, 4).map(function (q) {
+      return '<li><button type="button" class="press">' + esc(q) + '</button></li>';
+    }).join('');
   }
 
   /* ── 검색·근거(브라우저 안 — 네트워크는 정적 색인 파일뿐) ── */
@@ -271,9 +339,9 @@
     }
     if (tool) add(tool, '');
     /* 지금 연 파트의 도구가 근거에 있으면 먼저 — 그다음 근거 순서대로. */
-    if (st.part) {
+    if (st.c || st.w) {
       var inPart = {};
-      st.part.tools.forEach(function (x) { inPart[toolRef(x).id] = 1; });
+      [st.c, st.w].forEach(function (p) { if (p) p.tools.forEach(function (x) { inPart[toolRef(x).id] = 1; }); });
       (refs || []).concat(ev || []).forEach(function (r) {
         var id = r.sid || sectorOf(r.url);
         if (inPart[id]) add(id, r.url);
@@ -286,6 +354,7 @@
 
   /* ── 답 글 — 평문 + 짧은 목록 + **굵게** 만 받는다(HTML은 모두 글자로) ── */
   function rich(text) {
+    text = String(text || '').replace(/\s*[(（\[]\s*e\d+(?:\s*[,·]\s*e\d+)*\s*[)）\]]/g, '');
     var lines = esc(text).replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>').split(/\n/);
     var html = '', list = null;
     function close() { if (list) { html += '</' + list + '>'; list = null; } }
@@ -343,6 +412,7 @@
     var hello = $('hello');
     hello.hidden = st.thread.length > 0;
     $('newChat').hidden = st.thread.length === 0;
+    $('chatN').textContent = st.thread.length ? String(st.thread.length) : '';
     Array.prototype.slice.call(th.querySelectorAll('.turn')).forEach(function (n) { n.remove(); });
     st.thread.forEach(function (t) {
       var el = d.createElement('div');
@@ -359,8 +429,8 @@
     });
   }
   function scrollEnd() {
-    var th = $('thread');
-    if (window.innerWidth >= 900) th.scrollTop = th.scrollHeight;
+    var pane = $('chat');
+    if (window.innerWidth >= 900) pane.scrollTop = pane.scrollHeight;
     else window.scrollTo(0, d.documentElement.scrollHeight);
   }
 
@@ -385,6 +455,7 @@
     raw = String(raw || '').trim();
     if (raw.length < 2 || st.busy) return;
     var m = maskInfo(raw);
+    showMode('chat');
     var turn = { q: m.q, mask: m.note, wait: true, stage: '자료 찾는 중' };
     st.thread.push(turn);
     st.busy = true;
@@ -439,7 +510,7 @@
     save();
     render();
     var last = $('thread').querySelector('.turn:last-child');
-    if (last && window.innerWidth >= 900) $('thread').scrollTop = last.offsetTop - 12;
+    if (last && window.innerWidth >= 900) $('chat').scrollTop = last.offsetTop - $('chat').offsetTop - 12;
     else if (last) last.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
   }
 
@@ -479,12 +550,12 @@
 
   function boot() {
     initTheme();
-    initTabs();
+    initModes();
     initComposer();
     load();
     render();
     initBoard().catch(function () {
-      $('tools').innerHTML = '<p class="tools-lead">업무 단계판을 불러오지 못했어요. 새로고침하면 다시 받아 옵니다.</p>';
+      $('tools').innerHTML = '<p class="guide-s">파트 목록을 불러오지 못했어요. 새로고침하면 다시 받아 옵니다.</p>';
     });
     /* 쉬는 시간에 검색 색인을 미리 받아 둔다 — 첫 질문이 빨라진다. 데이터 절약 모드에서는 입력칸을 누를 때 받는다. */
     var c = navigator.connection;
