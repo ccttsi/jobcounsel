@@ -8,6 +8,7 @@
 - **재발 방지**: `ops/scripts/validate_repo.py` 그래프 배선 검사에 `desk/app.js`(rewrite·graph·vector·map·route·body.graph)·`functions/api/desk-ask.js`(cleanGraph)를 넣었다 — 배선을 지우면 실패하는 것을 확인(고치기 전 파일로 실측).
 - **실측**: 390·768·1280·1600 × 밝게/어둡게(답·`/api/embed`는 가짜 응답 주입) — 콘솔 오류 0 · 가로 넘침 0 · 44px 미달 0 · 첫 화면 분량 1280 1.00 · 390 1.84(그대로). 요청 본문 실측 — graph 2줄 · map 30 · route 3 · evidence 6 · 두 번째 질문에 prev 전달 · `/api/embed` 호출 확인 · 검색에 간 질문이 «다시 쓴» 문장임을 확인. `validate_repo.py` 전체 통과 · 앞단 라우터 오답 3건(국취/자발적 퇴사/최저임금) → 모델 답으로 정정.
 - **남은 것**: ① `smoke_test.py` PAGES에 `/desk/`가 없어 CI 스모크가 다리를 재지 않는다 — 넣으면 0px 밀착(설계 언어)을 결함으로 잡으므로 예외 규칙을 함께 정해야 한다 ② 자료실 비서 `index.ts`의 같은 라우터-앞질문 결함 ③ 잡 아웃룩·노동시장 산책·산업 온도계·공정 지도를 파트에 더 올릴지(지금은 상담 중 도구만 올림).
+- **머지**: PR **#694** 스쿼시 머지 **`8fb81f80`** (CI 3종 초록: static-checks 46s · smoke-tests · Cloudflare Pages witw·ildari) · 원격 브랜치 삭제 · 라이브 `ildari.pages.dev`·`witw.pages.dev/desk/`에서 `board.json` 2.2.0과 실제 질문 답+«연관 제도·법령» 2줄 확인.
 - **다음 시작 파일**: `desk/app.js`(`graphOf`·`ask`) · `functions/api/desk-ask.js`(`prevCalc`) · `desk/data/board.json`.
 
 ## 2026-12-03 — 일다리 «앱으로 설치» + 다리 짓기 시작 막 (누가: 클로드)
