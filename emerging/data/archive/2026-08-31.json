@@ -1,0 +1,509 @@
+{
+ "schema_version": "1.2.0",
+ "sectors": [
+  {
+   "id": "s1",
+   "no": "1",
+   "name": "1차 산업",
+   "sub": "스마트농업 · 자원 · 식량",
+   "short": "1차"
+  },
+  {
+   "id": "s2",
+   "no": "2",
+   "name": "2차 산업",
+   "sub": "첨단제조 · 로보틱스 · 이차전지 · 반도체",
+   "short": "2차"
+  },
+  {
+   "id": "s3",
+   "no": "3",
+   "name": "3차 산업",
+   "sub": "핀테크 · 디지털헬스 · 물류 · 콘텐츠",
+   "short": "3차"
+  },
+  {
+   "id": "s4",
+   "no": "4",
+   "name": "4차 산업",
+   "sub": "AI · 양자 · 우주 · 클린테크",
+   "short": "4차"
+  }
+ ],
+ "categories": [
+  {
+   "id": "smartfarm",
+   "sector": "s1",
+   "name": "스마트팜"
+  },
+  {
+   "id": "agri-robot",
+   "sector": "s1",
+   "name": "농업 로봇"
+  },
+  {
+   "id": "resource",
+   "sector": "s1",
+   "name": "자원·식량"
+  },
+  {
+   "id": "robotics",
+   "sector": "s2",
+   "name": "로보틱스"
+  },
+  {
+   "id": "battery",
+   "sector": "s2",
+   "name": "이차전지"
+  },
+  {
+   "id": "semicon",
+   "sector": "s2",
+   "name": "반도체·패키징"
+  },
+  {
+   "id": "material",
+   "sector": "s2",
+   "name": "첨단소재"
+  },
+  {
+   "id": "bio-mfg",
+   "sector": "s2",
+   "name": "바이오 제조"
+  },
+  {
+   "id": "fintech",
+   "sector": "s3",
+   "name": "핀테크"
+  },
+  {
+   "id": "health",
+   "sector": "s3",
+   "name": "디지털헬스"
+  },
+  {
+   "id": "logistics",
+   "sector": "s3",
+   "name": "물류·모빌리티"
+  },
+  {
+   "id": "content",
+   "sector": "s3",
+   "name": "콘텐츠"
+  },
+  {
+   "id": "edu",
+   "sector": "s3",
+   "name": "교육·재교육"
+  },
+  {
+   "id": "ai",
+   "sector": "s4",
+   "name": "AI"
+  },
+  {
+   "id": "quantum",
+   "sector": "s4",
+   "name": "양자"
+  },
+  {
+   "id": "space",
+   "sector": "s4",
+   "name": "우주"
+  },
+  {
+   "id": "climate",
+   "sector": "s4",
+   "name": "클린테크"
+  },
+  {
+   "id": "energy",
+   "sector": "s4",
+   "name": "에너지"
+  },
+  {
+   "id": "security",
+   "sector": "s4",
+   "name": "보안"
+  },
+  {
+   "id": "telecom",
+   "sector": "s4",
+   "name": "통신·네트워크"
+  }
+ ],
+ "copyright_policy": {
+  "summary": "공공누리·퍼블릭 도메인·CC BY 등 재가공이 허락된 공식 자료만 인용하고, 그 밖은 사실·수치만 새로 써서 원문 링크를 답니다.",
+  "track_a_note": "재가공 허용(A): 공공누리·퍼블릭 도메인·CC BY 4.0 자료(IEA·BLS·KISTEP·부처 보도자료)의 수치를 표·도표로 다시 그렸습니다.",
+  "track_b_note": "사실·수치만 인용(B): OECD·WEF·IAEA는 원문 문장을 옮기지 않고 수치와 사실만 새로 써서 원문 링크를 답니다. 확인되지 않은 추정 시장규모는 싣지 않았습니다.",
+  "quote_limit_words": 15,
+  "contact": "자료 오류는 저장소 이슈로 알려 주세요."
+ },
+ "disclaimer": "투자·법률 조언이 아닙니다. 상담 준비를 돕는 산업 요약이며, 정확한 내용은 원문이 기준입니다.",
+ "updated_at": "2026-08-31T07:40:00+09:00",
+ "edition": {
+  "no": 84,
+  "date": "2026-08-31",
+  "weekday": "월",
+  "title": "첨단산업 대학원 6곳, 180억으로 5년",
+  "reading_minutes": 4,
+  "data_status": "ok"
+ },
+ "items": [
+  {
+   "id": "ei-20260831-1",
+   "order": 1,
+   "lead": true,
+   "sector": "s2",
+   "cat": "semicon",
+   "title": "비수도권 첨단산업 대학원 6곳, 180억으로 5년 키운다",
+   "subtitle": "반도체·바이오·로봇·항공방산 4개 분야, 22곳 신청에 6곳 선정",
+   "kicker": "산업통상부 · 2026.8.31",
+   "summary": "산업통상부가 8월 31일 2026년 첨단산업 특성화대학원 6곳을 지정 고시했다. 반도체 2곳(공주대·광주과학기술원), 로봇 2곳(경북대·전북대), 바이오 1곳(강원대), 항공방산 1곳(경상대)이다. 신규 6곳에 180억 원을 넣고 대학당 연 30억 원씩 최대 5년(3+2) 지원한다.",
+   "key_numbers": [
+    {
+     "label": "선정 대학원",
+     "value": "6곳",
+     "note": "22곳 신청, 4개 분야"
+    },
+    {
+     "label": "지원 규모",
+     "value": "180억원",
+     "note": "대학당 연 30억원"
+    },
+    {
+     "label": "지원 기간",
+     "value": "최대 5년",
+     "note": "3+2 구조"
+    }
+   ],
+   "market": {
+    "label": "분야별 선정 대학원",
+    "unit": "곳",
+    "basis": "산업통상부 2026년 8월",
+    "chart": "bar",
+    "labels": [
+     "반도체",
+     "로봇",
+     "바이오",
+     "항공방산"
+    ],
+    "series": [
+     {
+      "name": "대학원",
+      "values": [
+       2,
+       2,
+       1,
+       1
+      ],
+      "emphasis": true
+     }
+    ],
+    "cagr": null,
+    "note": "국가첨단전략산업법상 6대 분야 가운데 4개 분야에 배정된 6곳.",
+    "source_id": "src_motie_grad2026"
+   },
+   "players": {
+    "domestic": [
+     "산업통상부",
+     "공주대",
+     "광주과학기술원",
+     "경북대",
+     "전북대",
+     "강원대",
+     "경상대"
+    ],
+    "global": []
+   },
+   "jobs": {
+    "legacy": [
+     "j-elec"
+    ],
+    "new": [
+     "j-humanoid-sys"
+    ]
+   },
+   "source_id": "src_motie_grad2026",
+   "question": "비수도권 대학원이 키운 인재가 지역 기업 채용으로 이어지는지, 상담에서 무엇을 확인해야 할까.",
+   "date": "2026-08-31"
+  },
+  {
+   "id": "ei-20260831-2",
+   "order": 2,
+   "lead": false,
+   "sector": "s4",
+   "cat": "ai",
+   "title": "재난안전 펀드 1호 105억, AI·로봇 기업에 넣는다",
+   "subtitle": "정부 50억·민간 55억, 3개월 안에 결성해 기술·인증까지 지원",
+   "kicker": "행정안전부 · 2026.8.31",
+   "summary": "행정안전부가 8월 31일 국민안전산업펀드 1호 결성을 추진한다고 밝혔다. 모태펀드 국민안전계정으로 현대차증권을 운용사로 골라, 정부 출자 50억 원과 민간 출자 55억 원을 합친 105억 원 규모 펀드를 3개월 안에 결성한다. 투자 대상은 AI·로봇 등 첨단기술을 가진 재난안전 기업이다.",
+   "key_numbers": [
+    {
+     "label": "펀드 규모",
+     "value": "105억원",
+     "note": "정부 50억+민간 55억"
+    },
+    {
+     "label": "결성 시한",
+     "value": "3개월",
+     "note": "운용사 현대차증권"
+    },
+    {
+     "label": "투자 대상",
+     "value": "재난안전기업",
+     "note": "AI·로봇 등 첨단기술"
+    }
+   ],
+   "market": {
+    "label": "펀드 출자 구성",
+    "unit": "억원",
+    "basis": "행정안전부 2026년 8월",
+    "chart": "bar",
+    "labels": [
+     "정부 출자",
+     "민간 출자"
+    ],
+    "series": [
+     {
+      "name": "출자",
+      "values": [
+       50,
+       55
+      ],
+      "emphasis": true
+     }
+    ],
+    "cagr": null,
+    "note": "모태펀드 국민안전계정 출자 50억 원과 민간 모집 목표 55억 원.",
+    "source_id": "src_moiz_safetyfund2026"
+   },
+   "players": {
+    "domestic": [
+     "행정안전부",
+     "한국벤처투자",
+     "현대차증권"
+    ],
+    "global": []
+   },
+   "jobs": {
+    "legacy": [
+     "j-elec"
+    ],
+    "new": [
+     "j-disaster-ai-ops"
+    ]
+   },
+   "source_id": "src_moiz_safetyfund2026",
+   "question": "재난안전 기업에 가려는 사람에게 이 펀드가 어떤 자금 통로가 되는지 설명해 줄 수 있나.",
+   "date": "2026-08-31"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "j-elec",
+   "name": "전기·전자 엔지니어",
+   "en": "Electrical / Electronics Engineer",
+   "sector": "s2",
+   "role": "전력·제어·회로 시스템을 설계하고 시험한다. 배터리·로봇·충전설비처럼 전기를 다루는 모든 신산업의 아래쪽에서 작동한다.",
+   "ksa": {
+    "k": [
+     "회로이론·전력계통",
+     "전자부품 특성",
+     "전기 안전 규정"
+    ],
+    "s": [
+     "회로 설계·PCB",
+     "계측·디버깅",
+     "인증 시험 대응"
+    ],
+    "a": [
+     "감전·화재 위험을 먼저 보는 습관",
+     "측정값을 믿고 확인하는 태도"
+    ]
+   },
+   "study": [
+    "전기공학",
+    "전자공학",
+    "제어계측공학"
+   ],
+   "certs": [
+    "전기기사",
+    "전자기사",
+    "전기안전기사"
+   ],
+   "insight": "신산업의 화려한 부분은 아니지만, 전원이 꺼지면 모든 것이 멈춘다. 로봇·배터리·수소 설비 모두 이 직무 위에 서 있다.",
+   "companies": {
+    "domestic": [
+     "삼성전자",
+     "LG전자",
+     "현대모비스",
+     "효성중공업",
+     "LS일렉트릭"
+    ],
+    "global": [
+     "Texas Instruments",
+     "Infineon",
+     "ABB",
+     "Siemens"
+    ]
+   },
+   "kind": "old",
+   "next_roles": [
+    {
+     "n": "전력 데이터 계측 기사",
+     "w": "공장·건물의 전력 사용을 계측·진단"
+    }
+   ]
+  },
+  {
+   "id": "j-humanoid-sys",
+   "name": "휴머노이드 시스템 통합 엔지니어",
+   "en": "Humanoid Integration Engineer",
+   "sector": "s2",
+   "role": "액추에이터·감속기·센서·배터리·AI 보드를 한 몸으로 묶어 보행과 조작이 동시에 되게 만든다. 무게 60kg 이하, 자유도 50 이상 같은 사양을 만족시키며 현장 투입 전 안전 시험을 통과시킨다.",
+   "ksa": {
+    "k": [
+     "기구설계·구동기 선정",
+     "실시간 제어와 통신(CAN·EtherCAT)",
+     "기능안전 기준"
+    ],
+    "s": [
+     "CAD·CAE, 제어기 튜닝",
+     "고장 진단과 로그 분석",
+     "시험 계획서 작성"
+    ],
+    "a": [
+     "여러 부품사의 말을 하나로 정리하는 조율",
+     "안전 여유를 먼저 계산하는 신중함"
+    ]
+   },
+   "study": [
+    "기계공학",
+    "전기공학",
+    "메카트로닉스공학"
+   ],
+   "certs": [
+    "일반기계기사·기계설계기사",
+    "전기기사",
+    "산업안전기사"
+   ],
+   "insight": "휴머노이드는 부품이 아니라 ‘균형’의 문제다. 성능표를 한 줄 올리려면 무게·발열·안전 셋을 동시에 다시 계산해야 한다.",
+   "companies": {
+    "domestic": [
+     "현대차(보스턴다이내믹스)",
+     "삼성전자",
+     "두산로보틱스",
+     "HD현대로보틱스",
+     "에이로봇"
+    ],
+    "global": [
+     "Tesla(Optimus)",
+     "Boston Dynamics",
+     "Unitree",
+     "Agility Robotics"
+    ]
+   },
+   "kind": "new",
+   "next_roles": [
+    {
+     "n": "휴머노이드 안전 인증 심사원",
+     "w": "사람 옆에서 걷고 드는 로봇의 안전 기준을 심사"
+    }
+   ]
+  },
+  {
+   "id": "j-disaster-ai-ops",
+   "kind": "new",
+   "sector": "s4",
+   "name": "재난 AI 의사결정 지원 운영자",
+   "en": "Disaster AI Decision-Support Operator",
+   "role": "재난 상황에서 AI가 제시한 위험 판단과 대피·차단 권고를 검증해 현장 지휘에 넘긴다. 기상·수위·신고 데이터의 결측과 오류를 확인하고, 권고가 틀렸을 때의 대안을 준비한다.",
+   "ksa": {
+    "k": [
+     "재난 유형별 대응 절차",
+     "AI 판단의 신뢰도·오류 유형",
+     "지리·수문·기상 데이터 이해"
+    ],
+    "s": [
+     "데이터 오류 점검과 대체 판단",
+     "현장 지휘부와의 보고·조율",
+     "훈련 시나리오 운영"
+    ],
+    "a": [
+     "자동 판단을 그대로 믿지 않는 경계심",
+     "긴급 상황에서 절차를 지키는 침착함"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "행정안전부",
+     "지방정부 재난안전대책본부",
+     "한국지능정보사회진흥원"
+    ],
+    "global": [
+     "미국 FEMA",
+     "일본 내각부 방재정보"
+    ]
+   },
+   "study": [
+    "재난안전학",
+    "토목·환경공학",
+    "데이터과학"
+   ],
+   "certs": [
+    "국가자격 없음(재난안전 관련 경력이 대체)",
+    "재난관리사(민간)"
+   ],
+   "insight": "AI가 대피를 권고해도 책임은 사람에게 남는다. 권고를 검증할 사람을 따로 두는 조직만 이 기술을 실제로 쓴다."
+  }
+ ],
+ "sources": [
+  {
+   "id": "src_motie_grad2026",
+   "source_id": "src_motie_grad2026",
+   "name": "산업통상부",
+   "title": "권역별 성장엔진 육성을 위한 첨단산업 특성화 대학원 선정",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156776060",
+   "published": "2026-08-31",
+   "track": "A",
+   "license": {
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-05",
+    "evidence": "보도자료 상세 머리 2026.08.31 산업통상부, 하단 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 확인(2026-12-05)",
+    "attribution_text": "출처: 산업통상부 「권역별 성장엔진 육성을 위한 첨단산업 특성화 대학원 선정」(공공누리 제1유형)"
+   },
+   "usage": "선정 대학원 6곳·분야별 배분·지원 규모(180억원·연 30억원·최대 5년)만 새 문장으로 서술. 원문 문장 복제 없음."
+  },
+  {
+   "id": "src_moiz_safetyfund2026",
+   "source_id": "src_moiz_safetyfund2026",
+   "name": "행정안전부",
+   "title": "'국민안전산업펀드 1호' 펀드 결성 추진",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156776176",
+   "published": "2026-08-31",
+   "track": "A",
+   "license": {
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-05",
+    "evidence": "보도자료 상세 머리 2026.08.31 행정안전부, 하단 공공누리 제1유형 배지 확인(2026-12-05)",
+    "attribution_text": "출처: 행정안전부 「'국민안전산업펀드 1호' 펀드 결성 추진」(공공누리 제1유형)"
+   },
+   "usage": "펀드 규모(105억원)·출자 구성(정부 50억·민간 55억)·결성 시한(3개월)·투자 대상(재난안전 AI·로봇)만 서술."
+  }
+ ]
+}

@@ -1,0 +1,370 @@
+{
+ "schema_version": "1.2.0",
+ "sectors": [
+  {
+   "id": "s1",
+   "no": "1",
+   "name": "1차 산업",
+   "sub": "스마트농업 · 자원 · 식량",
+   "short": "1차"
+  },
+  {
+   "id": "s2",
+   "no": "2",
+   "name": "2차 산업",
+   "sub": "첨단제조 · 로보틱스 · 이차전지 · 반도체",
+   "short": "2차"
+  },
+  {
+   "id": "s3",
+   "no": "3",
+   "name": "3차 산업",
+   "sub": "핀테크 · 디지털헬스 · 물류 · 콘텐츠",
+   "short": "3차"
+  },
+  {
+   "id": "s4",
+   "no": "4",
+   "name": "4차 산업",
+   "sub": "AI · 양자 · 우주 · 클린테크",
+   "short": "4차"
+  }
+ ],
+ "categories": [
+  {
+   "id": "smartfarm",
+   "sector": "s1",
+   "name": "스마트팜"
+  },
+  {
+   "id": "agri-robot",
+   "sector": "s1",
+   "name": "농업 로봇"
+  },
+  {
+   "id": "resource",
+   "sector": "s1",
+   "name": "자원·식량"
+  },
+  {
+   "id": "robotics",
+   "sector": "s2",
+   "name": "로보틱스"
+  },
+  {
+   "id": "battery",
+   "sector": "s2",
+   "name": "이차전지"
+  },
+  {
+   "id": "semicon",
+   "sector": "s2",
+   "name": "반도체·패키징"
+  },
+  {
+   "id": "material",
+   "sector": "s2",
+   "name": "첨단소재"
+  },
+  {
+   "id": "bio-mfg",
+   "sector": "s2",
+   "name": "바이오 제조"
+  },
+  {
+   "id": "fintech",
+   "sector": "s3",
+   "name": "핀테크"
+  },
+  {
+   "id": "health",
+   "sector": "s3",
+   "name": "디지털헬스"
+  },
+  {
+   "id": "logistics",
+   "sector": "s3",
+   "name": "물류·모빌리티"
+  },
+  {
+   "id": "content",
+   "sector": "s3",
+   "name": "콘텐츠"
+  },
+  {
+   "id": "edu",
+   "sector": "s3",
+   "name": "교육·재교육"
+  },
+  {
+   "id": "ai",
+   "sector": "s4",
+   "name": "AI"
+  },
+  {
+   "id": "quantum",
+   "sector": "s4",
+   "name": "양자"
+  },
+  {
+   "id": "space",
+   "sector": "s4",
+   "name": "우주"
+  },
+  {
+   "id": "climate",
+   "sector": "s4",
+   "name": "클린테크"
+  },
+  {
+   "id": "energy",
+   "sector": "s4",
+   "name": "에너지"
+  },
+  {
+   "id": "security",
+   "sector": "s4",
+   "name": "보안"
+  },
+  {
+   "id": "telecom",
+   "sector": "s4",
+   "name": "통신·네트워크"
+  }
+ ],
+ "copyright_policy": {
+  "summary": "공공누리·퍼블릭 도메인·CC BY 등 재가공이 허락된 공식 자료만 인용하고, 그 밖은 사실·수치만 새로 써서 원문 링크를 답니다.",
+  "track_a_note": "재가공 허용(A): 공공누리·퍼블릭 도메인·CC BY 4.0 자료(IEA·BLS·KISTEP·부처 보도자료)의 수치를 표·도표로 다시 그렸습니다.",
+  "track_b_note": "사실·수치만 인용(B): OECD·WEF·IAEA는 원문 문장을 옮기지 않고 수치와 사실만 새로 써서 원문 링크를 답니다. 확인되지 않은 추정 시장규모는 싣지 않았습니다.",
+  "quote_limit_words": 15,
+  "contact": "자료 오류는 저장소 이슈로 알려 주세요."
+ },
+ "disclaimer": "투자·법률 조언이 아닙니다. 상담 준비를 돕는 산업 요약이며, 정확한 내용은 원문이 기준입니다.",
+ "updated_at": "2026-08-28T07:40:00+09:00",
+ "edition": {
+  "no": 83,
+  "date": "2026-08-28",
+  "weekday": "금",
+  "title": "드론 40kg, 로봇이 현관까지",
+  "reading_minutes": 4,
+  "data_status": "ok"
+ },
+ "items": [
+  {
+   "id": "ei-20260828-1",
+   "order": 1,
+   "lead": true,
+   "sector": "s3",
+   "cat": "logistics",
+   "title": "드론이 40kg 싣고 오면 로봇이 아파트 현관까지 — 진주 50회",
+   "subtitle": "우주항공청·ETRI 실증, 40kg급 드론·배송로봇 각 7대 개발",
+   "kicker": "우주항공청 · 2026.8.28",
+   "summary": "우주항공청과 한국전자통신연구원이 8월 24~29일 진주 혁신도시 아파트 단지에서 드론과 자율주행 로봇을 잇는 고중량 배송을 실증했다. 40kg급 장난감·도서를 드론이 배송 거점으로 옮기면 로봇이 아파트 현관 앞까지 나른다. 진주에서만 50회를 반복했다.",
+   "key_numbers": [
+    {
+     "label": "적재 중량",
+     "value": "40kg급",
+     "note": "드론→로봇 연계"
+    },
+    {
+     "label": "개발 장비",
+     "value": "각 7대",
+     "note": "드론·배송로봇"
+    },
+    {
+     "label": "사업 예산",
+     "value": "149.13억원",
+     "note": "2023.4~2026.12"
+    }
+   ],
+   "market": {
+    "label": "지역별 배송 실증",
+    "unit": "회",
+    "basis": "우주항공청 2025~2026년",
+    "chart": "bar",
+    "labels": [
+     "내포",
+     "제주",
+     "사천",
+     "진주"
+    ],
+    "series": [
+     {
+      "name": "실증",
+      "values": [
+       40,
+       89,
+       48,
+       50
+      ],
+      "emphasis": true
+     }
+    ],
+    "cagr": null,
+    "note": "내포 2025.12, 제주 2026.3~4, 사천·진주 2026.8 실증 횟수.",
+    "source_id": "src_kasa_dronerobot2026"
+   },
+   "players": {
+    "domestic": [
+     "우주항공청",
+     "한국전자통신연구원",
+     "현대자동차",
+     "진주시"
+    ],
+    "global": []
+   },
+   "jobs": {
+    "legacy": [
+     "j-logist"
+    ],
+    "new": [
+     "j-logistics-auto"
+    ]
+   },
+   "source_id": "src_kasa_dronerobot2026",
+   "question": "도심 배송 실증이 상용화되면 물류센터 안 직무와 아파트 단지 안 직무가 어떻게 갈릴까.",
+   "date": "2026-08-28"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "j-logist",
+   "name": "물류관리사",
+   "en": "Logistics Manager",
+   "sector": "s3",
+   "role": "보관·운송·재고를 계획해 비용과 납기를 맞춘다. 자동화 설비와 배송 데이터가 늘면서 수치로 흐름을 읽는 능력이 중요해졌다.",
+   "ksa": {
+    "k": [
+     "물류 시스템·운송 방식",
+     "재고·원가 관리",
+     "무역·통관 기초"
+    ],
+    "s": [
+     "수요 예측·배차",
+     "창고 운영 관리",
+     "데이터 분석"
+    ],
+    "a": [
+     "현장과 숫자를 함께 보는 감각",
+     "돌발 지연에 침착한 대응"
+    ]
+   },
+   "study": [
+    "물류학",
+    "산업공학",
+    "경영학",
+    "무역학"
+   ],
+   "certs": [
+    "물류관리사",
+    "유통관리사",
+    "국제무역사"
+   ],
+   "insight": "WEF는 2030년까지 배송·운전 직무가 절대 수에서 가장 크게 늘 것으로 본다. 자동화는 이 직무를 없애기보다 ‘자동화 사이의 예외’를 관리하는 쪽으로 옮긴다.",
+   "companies": {
+    "domestic": [
+     "CJ대한통운",
+     "한진",
+     "현대글로비스",
+     "쿠팡",
+     "롯데글로벌로지스"
+    ],
+    "global": [
+     "DHL",
+     "Maersk",
+     "Amazon Logistics",
+     "UPS"
+    ]
+   },
+   "kind": "old",
+   "next_roles": [
+    {
+     "n": "라스트마일 수요 예측 담당",
+     "w": "지역별 배송량을 예측해 배차를 최적화"
+    }
+   ]
+  },
+  {
+   "id": "j-logistics-auto",
+   "name": "스마트물류 자동화 설계자",
+   "en": "Smart Logistics Automation Designer",
+   "sector": "s3",
+   "role": "물류센터의 입고·보관·피킹·출고를 로봇과 소프트웨어로 재설계한다. 처리량과 정확도, 인력 배치를 함께 계산해 투자 회수를 맞춘다.",
+   "ksa": {
+    "k": [
+     "물류 프로세스·창고 설계",
+     "로봇·컨베이어 시스템",
+     "시뮬레이션"
+    ],
+    "s": [
+     "레이아웃 설계·처리량 계산",
+     "WMS 연동",
+     "투자비·운영비 분석"
+    ],
+    "a": [
+     "현장 작업자의 동선을 상상하는 힘",
+     "숫자와 현실의 차이를 확인하는 태도"
+    ]
+   },
+   "study": [
+    "산업공학",
+    "물류학",
+    "기계공학",
+    "경영학"
+   ],
+   "certs": [
+    "물류관리사",
+    "유통관리사",
+    "정보처리기사"
+   ],
+   "insight": "물류 자동화의 성패는 로봇 속도가 아니라 예외 처리에 있다. 파손·반품·돌발 주문을 처리하는 설계가 전체 효율을 결정한다.",
+   "companies": {
+    "domestic": [
+     "CJ대한통운",
+     "쿠팡",
+     "한진",
+     "현대글로비스",
+     "물류 자동화 설비사"
+    ],
+    "global": [
+     "Amazon Robotics",
+     "Ocado",
+     "Symbotic",
+     "Dematic"
+    ]
+   },
+   "kind": "new",
+   "next_roles": [
+    {
+     "n": "물류 예외 처리 설계자",
+     "w": "파손·반품·돌발 주문만 따로 처리하는 동선 설계"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "src_kasa_dronerobot2026",
+   "source_id": "src_kasa_dronerobot2026",
+   "name": "우주항공청",
+   "title": "이제는 아파트 현관 앞까지… 드론과 자율주행 로봇 연계 배송 실증",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156775876",
+   "published": "2026-08-28",
+   "track": "A",
+   "license": {
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-05",
+    "evidence": "보도자료 상세 머리 2026.08.28 우주항공청, 하단 공공누리 제1유형 배지 확인(2026-12-05)",
+    "attribution_text": "출처: 우주항공청 「이제는 아파트 현관 앞까지… 드론과 자율주행 로봇 연계 배송 실증」(공공누리 제1유형)"
+   },
+   "usage": "적재 중량(40kg급)·장비 대수(각 7대)·사업 예산(149.13억원)·지역별 실증 횟수(내포 40·제주 89·사천 48·진주 50회)만 서술."
+  }
+ ]
+}

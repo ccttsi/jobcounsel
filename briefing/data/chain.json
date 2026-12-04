@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T23:19:49+09:00",
+ "generated_at": "2026-12-05T02:12:46+09:00",
  "schema_version": "1.4.0",
  "note": "날짜별 카드에서 만든 파생 색인. 날짜 JSON을 고친 뒤 이 도구를 다시 돌린다.",
  "dates": [
@@ -113,6 +113,7 @@
   "2026-08-19",
   "2026-08-18",
   "2026-08-17",
+  "2026-08-16",
   "2026-08-15",
   "2026-08-14",
   "2026-08-13",
@@ -141,16 +142,21 @@
   "2026-07-21",
   "2026-07-20",
   "2026-07-19",
+  "2026-07-18",
   "2026-07-17",
   "2026-07-16",
   "2026-07-15",
   "2026-07-14",
   "2026-07-13",
+  "2026-07-12",
+  "2026-07-11",
   "2026-07-10",
   "2026-07-09",
   "2026-07-08",
   "2026-07-07",
   "2026-07-06",
+  "2026-07-05",
+  "2026-07-04",
   "2026-07-03",
   "2026-07-02",
   "2026-07-01",
@@ -1101,6 +1107,17 @@
      "published_at": "2026-07-01"
     },
     {
+     "date": "2026-07-04",
+     "card_id": "c01",
+     "title": "같은 사고 되풀이한 15개 제조사, 대표이사가 불려 왔다",
+     "kicker": "정비 작업 전원 차단 / 현대차 안전투자 연 10% 확대",
+     "category": "산업안전",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156769503",
+     "published_at": "2026-07-03"
+    },
+    {
      "date": "2026-07-07",
      "card_id": "c01",
      "title": "석유화학·철강 지역, 고용위기 선제대응지역으로 묶었다",
@@ -1121,6 +1138,28 @@
      "source_name": "고용노동부",
      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156769904",
      "published_at": "2026-07-07"
+    },
+    {
+     "date": "2026-07-18",
+     "card_id": "c02",
+     "title": "세브란스 주 4일제, 병동 6곳으로 늘었다",
+     "kicker": "주 32시간·6개월 순환 / 3년 미만 간호사 사직률 감소",
+     "category": "근로시간",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156771183",
+     "published_at": "2026-07-16"
+    },
+    {
+     "date": "2026-07-18",
+     "card_id": "c03",
+     "title": "외국인 35명 사업장, 이직률 20%에서 10%로",
+     "kicker": "본비반트 매출 8.9%↑ / 노바쎄미 매출 23%↑",
+     "category": "일자리 질",
+     "region": "kr",
+     "source_name": "노사발전재단",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156771126",
+     "published_at": "2026-07-16"
     },
     {
      "date": "2026-07-21",
@@ -1259,6 +1298,17 @@
      "card_id": "c01",
      "title": "고용허가제 송출국에 카자흐스탄, 17개국에서 18개국",
      "kicker": "2028년부터 도입 · 건설업 현장 간 이동 9월 14일부터",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156774475",
+     "published_at": "2026-08-14"
+    },
+    {
+     "date": "2026-08-16",
+     "card_id": "c01",
+     "title": "카자흐스탄, 18번째 고용허가제 송출국 된다",
+     "kicker": "2028년부터 도입 / 건설업 현장 간 이동 9.14 접수부터 완화",
      "category": "국내 고용행정",
      "region": "kr",
      "source_name": "고용노동부",
@@ -2217,6 +2267,17 @@
      "published_at": "2026-05-29"
     },
     {
+     "date": "2026-07-05",
+     "card_id": "c01",
+     "title": "외국인 선원 33,171명, 한국인보다 많아졌다",
+     "kicker": "한국인 27,372명 -1,359 / 월평균 임금 655만 원",
+     "category": "인력 구조",
+     "region": "kr",
+     "source_name": "해양수산부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156769554",
+     "published_at": "2026-07-05"
+    },
+    {
      "date": "2026-07-07",
      "card_id": "c02",
      "title": "2027년 최저임금, 12차 회의까지 노·사 격차 1,040원",
@@ -2684,6 +2745,17 @@
      "published_at": "2026-06-17"
     },
     {
+     "date": "2026-07-04",
+     "card_id": "c02",
+     "title": "계절근로자, 교육받은 자리에서 외국인등록까지",
+     "kicker": "7월 20일 시행 / 18개국 언어 / 근로기준법·인권 침해 신고 포함",
+     "category": "외국인·동포",
+     "region": "kr",
+     "source_name": "법무부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156769461",
+     "published_at": "2026-07-03"
+    },
+    {
      "date": "2026-07-06",
      "card_id": "c03",
      "title": "학적·성적·구직정보를 내가 원하는 곳으로 — 전송요구권 교육·고용까지",
@@ -2704,6 +2776,17 @@
      "source_name": "고용노동부",
      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156770041",
      "published_at": "2026-07-08"
+    },
+    {
+     "date": "2026-07-11",
+     "card_id": "c03",
+     "title": "사회통합프로그램 손본다, 외국인·동포 287만 시대",
+     "kicker": "운영기관 380개·200여 명 의견 수렴 / 체류유형별 맞춤·이수 의무화",
+     "category": "외국인·동포",
+     "region": "kr",
+     "source_name": "법무부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156770410",
+     "published_at": "2026-07-10"
     },
     {
      "date": "2026-07-25",
@@ -3849,6 +3932,17 @@
      "published_at": "2026-07-03"
     },
     {
+     "date": "2026-07-04",
+     "card_id": "c03",
+     "title": "여성창업경진대회 1,712팀, 39대 1 뚫고 44팀 수상",
+     "kicker": "대상 이너마음 2,000만 원 / 상위 13팀 도전 K-스타트업 본선",
+     "category": "창업",
+     "region": "kr",
+     "source_name": "중소벤처기업부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156769518",
+     "published_at": "2026-07-03"
+    },
+    {
      "date": "2026-07-07",
      "card_id": "c03",
      "title": "폴리텍-육군종합보급창, 장병에게 스마트물류 교육 — 전역 뒤 취업까지 잇는다",
@@ -3869,6 +3963,50 @@
      "source_name": "고용노동부·한국산업인력공단",
      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156770043",
      "published_at": "2026-07-08"
+    },
+    {
+     "date": "2026-07-11",
+     "card_id": "c01",
+     "title": "해외 한인 기술인재 20개 팀, K-테크 파이오니어즈 출발",
+     "kicker": "미 서부 10·동부 6·아시아 4 / 수요기업·VC 100여 명 참석",
+     "category": "산업 인재",
+     "region": "kr",
+     "source_name": "과학기술정보통신부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156770381",
+     "published_at": "2026-07-10"
+    },
+    {
+     "date": "2026-07-11",
+     "card_id": "c02",
+     "title": "개인정보 불법유통, 대학생 50명이 직접 찾는다",
+     "kicker": "7~12월 6개월 활동 / 멘토 5명, 최우수 5명 시상",
+     "category": "디지털·개인정보",
+     "region": "kr",
+     "source_name": "개인정보보호위원회",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156770385",
+     "published_at": "2026-07-10"
+    },
+    {
+     "date": "2026-07-12",
+     "card_id": "c01",
+     "title": "청년 박사후 13개 팀, 기업과 2년 연구한다",
+     "kicker": "65개 신청 5대 1 / 2년 최대 5.8억 원 / AI·이차전지·우주항공",
+     "category": "과학기술 인재",
+     "region": "kr",
+     "source_name": "과학기술정보통신부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156770472",
+     "published_at": "2026-07-12"
+    },
+    {
+     "date": "2026-07-12",
+     "card_id": "c02",
+     "title": "반도체 연구 125개 과제, 부산에 800명 모인다",
+     "kicker": "7월 13~14일 성과교류회 / 엔비디아코리아·SK하이닉스 참여",
+     "category": "산업 인재",
+     "region": "kr",
+     "source_name": "과학기술정보통신부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156770473",
+     "published_at": "2026-07-12"
     },
     {
      "date": "2026-07-13",
@@ -4001,6 +4139,28 @@
      "source_name": "고용노동부",
      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156774371",
      "published_at": "2026-08-13"
+    },
+    {
+     "date": "2026-08-16",
+     "card_id": "c02",
+     "title": "보세사 시험 560명 합격, 20·30대가 합격자 71%",
+     "kicker": "응시 2,705명 · 합격률 20.7% / 평균 67점, 최고 86.4점",
+     "category": "자격·채용",
+     "region": "kr",
+     "source_name": "관세청",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156774496",
+     "published_at": "2026-08-14"
+    },
+    {
+     "date": "2026-08-16",
+     "card_id": "c03",
+     "title": "청소년 해양영토 토론대회, 중·고 8팀이 본선에",
+     "kicker": "중등 23·고등 12팀 참가 / 본선 주제는 기후위기 수몰·해양쓰레기",
+     "category": "교육·진로",
+     "region": "kr",
+     "source_name": "해양수산부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156774550",
+     "published_at": "2026-08-16"
     },
     {
      "date": "2026-08-18",
@@ -4677,6 +4837,17 @@
      "source_name": "고용노동부",
      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156768873",
      "published_at": "2026-06-30"
+    },
+    {
+     "date": "2026-07-05",
+     "card_id": "c02",
+     "title": "상반기 K-푸드+ 70.5억 달러, 반기 기준 최고",
+     "kicker": "농식품 53.8억 +5.0% / 농산업 16.6억 +1.4% / 미국 10.4억 달러",
+     "category": "수출·산업",
+     "region": "kr",
+     "source_name": "농림축산식품부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156769550",
+     "published_at": "2026-07-05"
     },
     {
      "date": "2026-07-13",
@@ -5366,6 +5537,17 @@
      "published_at": "2026-07-16"
     },
     {
+     "date": "2026-07-18",
+     "card_id": "c01",
+     "title": "청년 일경험, 올해 4.5만 명으로 넓힌다",
+     "kicker": "3년 누적 14만 명 / 특화 1,500명 + 사회적가치형 2,000명",
+     "category": "청년 고용",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156771124",
+     "published_at": "2026-07-16"
+    },
+    {
      "date": "2026-07-26",
      "card_id": "c02",
      "title": "희망직업은 줄고 진로는 넓어졌다 — 고교 대학진학 희망 64.9%, 취업 15.6%",
@@ -5800,6 +5982,17 @@
      "published_at": "2026-07-03"
     },
     {
+     "date": "2026-07-05",
+     "card_id": "c03",
+     "title": "차세대중형위성 4호, 7일 오후 4시 발사",
+     "kicker": "고도 888km / 사흘마다 전국 촬영 / 2027년 상반기 본임무",
+     "category": "우주·관측",
+     "region": "kr",
+     "source_name": "우주항공청",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156769612",
+     "published_at": "2026-07-05"
+    },
+    {
      "date": "2026-07-06",
      "card_id": "c02",
      "title": "GovTech AI 실증 18개 — 공공이 창업기업의 첫 고객이 된다",
@@ -5809,6 +6002,17 @@
      "source_name": "과학기술정보통신부",
      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156769694",
      "published_at": "2026-07-06"
+    },
+    {
+     "date": "2026-07-12",
+     "card_id": "c03",
+     "title": "건설 AI 실증 10개, 강소기업은 12개사",
+     "kicker": "지원 최대 1,500만→2,500만 원 / 얼라이언스 380개사",
+     "category": "건설·기술실증",
+     "region": "kr",
+     "source_name": "국토교통부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156770468",
+     "published_at": "2026-07-12"
     },
     {
      "date": "2026-07-13",
