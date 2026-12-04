@@ -995,35 +995,45 @@
       '<p class="lf-item-desc" style="margin-top:0.65rem;color:var(--ink)"><strong>보완 전략:</strong> ' + esc(defenseTip) + '</p>';
   }
 
+  var MODEL_FAMILY_LABELS = {
+    Gemini: 'Gemini (Carbon·Neon·Hydrogen)',
+    GPT: 'GPT (~6.2 아스트라)',
+    Claude: 'Claude (Opus 5.5·Fable 5.2)'
+  };
+
   function analyzeAiWash(raw) {
     var text = String(raw || '');
     var hits = [];
     var catCounts = { translation: 0, connector: 0, cliche: 0, structure: 0 };
-    var modelScores = { GPT: 0, Claude: 0, Gemini: 0 };
+    var modelScores = { Gemini: 0, GPT: 0, Claude: 0 };
     var totalWeight = 0;
 
     AI_PATTERNS.forEach(function (p) {
       try {
-        var re = new RegExp(p.regex, 'g');
+        var re = new RegExp(p.regex, 'gm');
         var m;
         var matchedSamples = [];
         while ((m = re.exec(text)) !== null) {
           var frag = m[0].replace(/^[.?!\n\s]+/, '').trim();
           if (frag && matchedSamples.indexOf(frag) < 0) matchedSamples.push(frag);
           if (matchedSamples.length >= 3) break;
+          if (m[0].length === 0) re.lastIndex += 1;
         }
         if (matchedSamples.length) {
           hits.push({ p: p, matches: matchedSamples });
           catCounts[p.cat] = (catCounts[p.cat] || 0) + matchedSamples.length;
           totalWeight += (p.weight || 5) * matchedSamples.length;
-          (p.models || []).forEach(function (md) {
-            if (md in modelScores) modelScores[md] += (p.weight || 5) * matchedSamples.length;
+          var mlist = (p.models || []).filter(function (md) { return md in modelScores; });
+          // 단일 계열 고유 패턴에는 가중치를 1.35배 부여해 3사 판별 정확도를 높인다
+          var boost = mlist.length === 1 ? 1.35 : 1;
+          mlist.forEach(function (md) {
+            modelScores[md] += (p.weight || 5) * matchedSamples.length * boost;
           });
         }
       } catch (e) {}
     });
 
-    // 문체론(Stylometry) · 구조/리듬 진단 (KatFishNet ACL + 버스티니스)
+    // 문체론(Stylometry) · 구조/리듬 진단 (KatFishNet ACL + 버스티니스 + 3사 최신 계열 구조 지문)
     var sentences = text.split(/[.?!\n]+/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length >= 6; });
     var rhythmFlags = [];
     var rhythmWeight = 0;
@@ -1033,22 +1043,25 @@
       var mean = lens.reduce(function (a, b) { return a + b; }, 0) / lens.length;
       var variance = lens.reduce(function (a, b) { return a + Math.pow(b - mean, 2); }, 0) / lens.length;
       var cv = mean > 0 ? Math.sqrt(variance) / mean : 1;
-      if (cv < 0.24) {
+      if (cv < 0.28) {
         rhythmFlags.push('문장 길이 균일도 경고 (버스티니스 낮음 · 편차 ' + Math.round(cv * 100) + '%): AI처럼 문장 길이가 비슷하게 정렬돼 있습니다. 15~20자 짧은 단문과 긴 문장을 섞어 호흡을 깨세요.');
         rhythmWeight += 14;
+        modelScores.Gemini += 4;
+        modelScores.GPT += 4;
       }
       var commas = (text.match(/,/g) || []).length;
       var commaPerSent = commas / sentences.length;
-      if (commaPerSent >= 1.5) {
+      if (commaPerSent >= 1.4) {
         rhythmFlags.push('쉼표 밀도 과다 (문장당 ' + commaPerSent.toFixed(1) + '개 · KatFishNet 핵심 지표): 한국어 자연문 대비 쉼표가 많습니다. 쉼표로 잇지 말고 문장을 두 개로 끊어 보세요.');
         rhythmWeight += 12;
+        modelScores.Gemini += 3;
       }
     }
 
     var endingRun = 0;
     var maxEndingRun = 0;
     sentences.forEach(function (s) {
-      if (/(?:습니다|였습니다|했습니다|됩니다)$/.test(s)) {
+      if (/(?:습니다|였습니다|했습니다|됩니다|겠습니다)$/.test(s)) {
         endingRun += 1;
         if (endingRun > maxEndingRun) maxEndingRun = endingRun;
       } else {
@@ -1056,8 +1069,9 @@
       }
     });
     if (maxEndingRun >= 4) {
-      rhythmFlags.push('동일 종결어미 연속 반복 (' + maxEndingRun + '문장 연속 ~습니다): 단조로운 기계 리듬이 생깁니다. 중간에 명사형 요약이나 다른 서술어미로 리듬을 바꾸세요.');
+      rhythmFlags.push('동일 종결어미 연속 반복 (' + maxEndingRun + '문장 연속 ~습니다): 단조로운 기계 리듬이 생깁니다. 중간에 짧은 단문이나 다른 서술어미로 리듬을 바꾸세요.');
       rhythmWeight += 10;
+      modelScores.Gemini += 5;
     }
 
     var selfSubj = (text.match(/(?:^|[.?!\n]\s*)(?:저는|제가)/g) || []).length;
@@ -1066,19 +1080,36 @@
       rhythmWeight += 8;
     }
 
-    var aiScore = Math.min(100, Math.round(totalWeight * 1.45 + rhythmWeight));
-    var topModel = '균형(자연스러움)';
-    if (aiScore >= 25) {
-      var best = Object.keys(modelScores).sort(function (a, b) { return modelScores[b] - modelScores[a]; })[0];
-      topModel = modelScores[best] > 0 ? (best + ' 패턴 우세') : '3사 공통 AI 패턴';
+    // 추상 한자어 동사 밀도 (Gemini Carbon·Neon·Hydrogen & GPT Astra 공통 지문)
+    var absHits = (text.match(/(?:기여|창출|도출|극대화|최적화|구현|확보|달성|강화|제고|함양|배양|도모|이바지|고도화|내재화|선도)/g) || []).length;
+    if (absHits >= 4) {
+      rhythmFlags.push('추상 한자어 밀도 높음 (' + absHits + '회): «기여·극대화·도출·구현» 같은 보고서 명사 대신 실제 행동 동사(줄였다·고쳤다·설계했다)로 바꾸세요.');
+      rhythmWeight += Math.min(16, absHits * 2);
+      modelScores.Gemini += absHits * 1.5;
+      modelScores.GPT += absHits * 1.0;
     }
+
+    var aiScore = Math.min(100, Math.round(totalWeight * 1.35 + rhythmWeight));
+    var topModel = '균형(자연스러움)';
+    if (aiScore >= 22) {
+      var best = Object.keys(modelScores).sort(function (a, b) { return modelScores[b] - modelScores[a]; })[0];
+      topModel = modelScores[best] > 0 ? (MODEL_FAMILY_LABELS[best] || best) + ' 우세' : '3사 공통 AI 패턴';
+    }
+
+    var sumM = modelScores.Gemini + modelScores.GPT + modelScores.Claude;
+    var modelPct = {
+      Gemini: sumM > 0 ? Math.round((modelScores.Gemini / sumM) * 100) : 0,
+      GPT: sumM > 0 ? Math.round((modelScores.GPT / sumM) * 100) : 0,
+      Claude: sumM > 0 ? Math.round((modelScores.Claude / sumM) * 100) : 0
+    };
 
     return {
       hits: hits,
       catCounts: catCounts,
       rhythmFlags: rhythmFlags,
       aiScore: aiScore,
-      topModel: topModel
+      topModel: topModel,
+      modelPct: modelPct
     };
   }
 
@@ -1141,6 +1172,13 @@
           return '<div class="lf-bar-row"><span>' + b.k + '</span><div class="lf-bar-track"><div class="lf-bar-fill" style="transform:scaleX(' + (b.v / 100).toFixed(2) + ')"></div></div><span class="num">' + b.v + '%</span></div>';
         }).join('') +
       '</div>' +
+      (wash.aiScore >= 22 && wash.modelPct
+        ? '<div class="lf-iv-bar" style="margin:0.55rem 0 0.7rem;flex-wrap:wrap">' +
+            '<span class="lf-pill">Gemini(Carbon·Neon·Hydrogen) ' + wash.modelPct.Gemini + '%</span>' +
+            '<span class="lf-pill">GPT(~6.2 아스트라) ' + wash.modelPct.GPT + '%</span>' +
+            '<span class="lf-pill">Claude(Opus 5.5·Fable 5.2) ' + wash.modelPct.Claude + '%</span>' +
+          '</div>'
+        : '') +
       '<div class="lf-label">원문 AI 패턴 마킹 (주황 밑줄 부분을 아래 대안으로 직접 다듬어 보세요)</div>' +
       '<div class="lf-ai-hl">' + hlHtml + '</div>' +
       (wash.rhythmFlags.length
@@ -1672,7 +1710,7 @@
     Promise.all([
       fetch('/interview/data/deck.json').then(function (r) { return r.json(); }).catch(function () { return { encounters: [] }; }),
       fetch('/trait-flip/data/traits.json').then(function (r) { return r.json(); }).catch(function () { return { pairs: [], nodes: {} }; }),
-      fetch('/landofy/data/ai-patterns.json').then(function (r) { return r.json(); }).catch(function () { return { patterns: [] }; })
+      fetch('./data/ai-patterns.json').then(function (r) { return r.json(); }).catch(function () { return { patterns: [] }; })
     ]).then(function (res) {
       INTERVIEW_DECK = (res[0] && res[0].encounters) ? res[0].encounters : [];
       if (res[0] && res[0].rules && res[0].rules.pace_table) {
