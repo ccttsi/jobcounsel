@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-10-03T09:00:00+09:00",
+  "edition": {
+    "no": 97,
+    "date": "2026-10-03",
+    "weekday": "토",
+    "title": "세계식량가격지수 136.0, 곡물·설탕이 끌",
+    "reading_minutes": 3,
+    "data_status": "ok",
+    "empty_drivers": [
+      "d1",
+      "d2",
+      "d3",
+      "d6",
+      "d8",
+      "d9"
+    ]
+  },
+  "drivers": [
+    {
+      "id": "d1",
+      "no": "01",
+      "key": "demography",
+      "name": "인구구조",
+      "sub": "고령화 · 저출산",
+      "short": "인구"
+    },
+    {
+      "id": "d2",
+      "no": "02",
+      "key": "workforce",
+      "name": "노동인구",
+      "sub": "연령·성별·참가율",
+      "short": "노동력"
+    },
+    {
+      "id": "d3",
+      "no": "03",
+      "key": "lifestyle",
+      "name": "가치관·라이프 스타일",
+      "sub": "일하는 방식 · 소비 · 여가",
+      "short": "가치관"
+    },
+    {
+      "id": "d4",
+      "no": "04",
+      "key": "technology",
+      "name": "과학기술",
+      "sub": "AI · 자동화 · 디지털",
+      "short": "기술"
+    },
+    {
+      "id": "d5",
+      "no": "05",
+      "key": "economy",
+      "name": "국내외 경기",
+      "sub": "물가 · 고용 · 성장",
+      "short": "경기"
+    },
+    {
+      "id": "d6",
+      "no": "06",
+      "key": "strategy",
+      "name": "기업 경영전략",
+      "sub": "투자 · 채용 · 구조조정",
+      "short": "경영"
+    },
+    {
+      "id": "d7",
+      "no": "07",
+      "key": "industry",
+      "name": "산업구조",
+      "sub": "산업 특성 · 공급망 · 신산업",
+      "short": "산업"
+    },
+    {
+      "id": "d8",
+      "no": "08",
+      "key": "energy",
+      "name": "환경·에너지",
+      "sub": "탄소 · 기후 · 에너지 전환",
+      "short": "환경"
+    },
+    {
+      "id": "d9",
+      "no": "09",
+      "key": "policy",
+      "name": "법·제도·정책",
+      "sub": "법령 · 제도 · 정부 정책",
+      "short": "제도"
+    }
+  ],
+  "items": [
+    {
+      "id": "ol-20261003-1",
+      "date": "2026-10-03",
+      "order": 1,
+      "driver": "d4",
+      "title": "세계식량가격지수 136.0, 곡물·설탕이 끌어올렸다",
+      "subtitle": "전월 134.0→136.0(+1.5%), 곡물 +5.1%·설탕 +6.1%",
+      "kicker": "농림축산식품부 · 2026-10-03",
+      "body": [
+        "유엔 식량농업기구(FAO)의 2026년 9월 세계식량가격지수는 136.0포인트로 전월보다 1.5% 올랐다. 곡물과 유지류, 설탕이 오르고 육류와 유제품은 내렸다.",
+        "{'label': '9월 품목군별 식량가격지수', 'unit': '포인트', 'basis': '2014~2016년 평균=100', 'chart': 'bar', 'labels': ['곡물', '유지류', '육류', '유제품', '설탕'], 'series': [{'name': '지수', 'values': [122.8, 198.6, 127.9, 119.1, 114.0], 'emp",
+        "관련 직무(legacy, new) 중심으로 수요 변화와 필요 역량을 함께 점검할 필요가 있다(해석)."
+      ],
+      "key_numbers": [
+        {
+          "label": "전체 지수",
+          "value": "136.0",
+          "note": "전월 134.0(+1.5%)"
+        },
+        {
+          "label": "곡물",
+          "value": "122.8",
+          "note": "전월 +5.1%"
+        },
+        {
+          "label": "설탕",
+          "value": "114.0",
+          "note": "전월 +6.1%"
+        }
+      ],
+      "figure": null,
+      "outlook": {
+        "grow": [
+          "legacy",
+          "new"
+        ],
+        "shift": [
+          "반복 문서·입력 업무",
+          "단순 코딩·번역"
+        ]
+      },
+      "source_ids": [
+        "src_mafra_fao202609"
+      ],
+      "question": "식품 가격이 오르면 어떤 직무의 수요가 먼저 바뀔까."
+    },
+    {
+      "id": "ol-20261003-2",
+      "date": "2026-10-03",
+      "order": 2,
+      "driver": "d5",
+      "title": "예천서 구제역 또 확인… 올해 14건, 양성 10두 처분",
+      "subtitle": "98마리 농장서 항원 양성 10두, 10.4~10.10 전국 소독 주간",
+      "kicker": "농림축산식품부 · 2026-10-03",
+      "body": [
+        "경북 예천의 소 농장에서 구제역이 다시 확인됐다. 방역당국은 양성 10두를 처분하고 인접 6개 시군에 소독 자원 69대를 투입했다.",
+        "{'label': '2026년 구제역 발생', 'unit': '건', 'basis': '2026년 누적', 'chart': 'bar', 'labels': ['경북 예천', '인천 강화', '경기 고양'], 'series': [{'name': '발생 건수', 'values': [9, 3, 2], 'emphasis': True}], 'cagr': None, 'note': '20",
+        "관련 직무(legacy, new) 중심으로 수요 변화와 필요 역량을 함께 점검할 필요가 있다(해석)."
+      ],
+      "key_numbers": [
+        {
+          "label": "2026년 발생",
+          "value": "14건",
+          "note": "예천 9·고양 2·강화 3"
+        },
+        {
+          "label": "항원 양성",
+          "value": "10두",
+          "note": "98마리 사육 농장"
+        },
+        {
+          "label": "소독 자원",
+          "value": "69대",
+          "note": "인접 6개 시군"
+        }
+      ],
+      "figure": null,
+      "outlook": {
+        "grow": [
+          "legacy",
+          "new"
+        ],
+        "shift": [
+          "경기 민감 내수 판매",
+          "고비용 구조 사업부"
+        ]
+      },
+      "source_ids": [
+        "src_mafra_fmd2026"
+      ],
+      "question": "축산 현장 방역 인력은 어떤 경로로 채용되고 있을까."
+    },
+    {
+      "id": "ol-20261003-3",
+      "date": "2026-10-03",
+      "order": 3,
+      "driver": "d7",
+      "title": "미국 9월 고용 +2.9만, 실업률은 4.2%로 제자리",
+      "subtitle": "실업자 710만 · 장기실업 27.1%",
+      "kicker": "미국 노동통계국(BLS) · 2026-10-02",
+      "body": [
+        "미국 9월 비농업 고용이 2만9천명 늘고 실업률은 4.2%로 한 달 전과 비슷했다. 모든 주요 산업의 고용이 거의 변하지 않았다.",
+        "실업률은 3월 이후 4.1~4.3%의 좁은 범위에 머물렀다. 흑인 실업률만 7.0%로 올랐고 성인 남성 3.9%·성인 여성 3.6%·청소년 14.5%·백인 3.6%·아시아 2.9%·히스패닉 4.7%는 큰 변화가 없었다. 27주 넘게 쉰 장기실업자는 190만명으로 전체 실업자의 27.1%를 차지했고, 경제활동참가율 61.8%·고용인구비율 59.2%였다(2026년 10월 2일, BLS).",
+        "장기실업자에게는 실업률이 안정돼도 장기실업 비중은 27%대로 남는다는 점을 보여 주고, 6개월을 넘기기 전에 직무 전환·훈련을 시작하게 하라(해석)."
+      ],
+      "key_numbers": [
+        {
+          "label": "비농업 고용",
+          "value": "+2.9만명",
+          "note": "주요 산업 거의 변화 없음"
+        },
+        {
+          "label": "실업률",
+          "value": "4.2%",
+          "note": "3월 이후 4.1~4.3%"
+        },
+        {
+          "label": "장기실업자(27주+)",
+          "value": "190만명",
+          "note": "실업자의 27.1%"
+        }
+      ],
+      "figure": {
+        "label": "실업률",
+        "unit": "%",
+        "basis": "실업자 710만 · 장기실업 27.1%",
+        "labels": [
+          "성인 남성",
+          "성인 여성",
+          "백인",
+          "흑인",
+          "청소년"
+        ],
+        "values": [
+          3.9,
+          3.6,
+          3.6,
+          7.0,
+          14.5
+        ],
+        "note": "2026년 9월 집단별 실업률(계절조정). BLS The Employment Situation, 2026.10.2.",
+        "source_id": "src_bls_empsit_202609"
+      },
+      "outlook": {
+        "grow": [
+          "신산업 공정·품질관리",
+          "공급망·R&D 엔지니어"
+        ],
+        "shift": [
+          "전통 내수 제조 단순직",
+          "구형 설비 운영직"
+        ]
+      },
+      "source_ids": [
+        "src_bls_empsit_202609"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_mafra_fao202609",
+      "name": "농림축산식품부",
+      "title": "식량농업기구(FAO) 9월 세계식량가격지수 전월 대비 1.5% 상승",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156784259",
+      "published": "2026-10-03",
+      "track": "A",
+      "license": {
+        "type": "KOGL-1",
+        "name": "공공누리 제1유형(출처표시)",
+        "url": "https://www.kogl.or.kr/info/license.do",
+        "verified": true,
+        "verified_at": "2026-11-29",
+        "evidence": "정책브리핑 상세 페이지의 「공공누리 제1유형(출처표시)의 조건」 표기와 보도자료 전재 고지를 직접 확인(2026-11-29)"
+      },
+      "usage": "공표 수치·사실을 일자리 전망 칼럼으로 재구성했다."
+    },
+    {
+      "id": "src_mafra_fmd2026",
+      "name": "농림축산식품부",
+      "title": "경북 예천군 소재 소(牛) 농장 예찰 검사에서 구제역 확인",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156784340",
+      "published": "2026-10-03",
+      "track": "A",
+      "license": {
+        "type": "KOGL-1",
+        "name": "공공누리 제1유형(출처표시)",
+        "url": "https://www.kogl.or.kr/info/license.do",
+        "verified": true,
+        "verified_at": "2026-11-29",
+        "evidence": "정책브리핑 상세 페이지의 「공공누리 제1유형(출처표시)의 조건」 표기와 보도자료 전재 고지를 직접 확인(2026-11-29)"
+      },
+      "usage": "공표 수치·사실을 일자리 전망 칼럼으로 재구성했다."
+    },
+    {
+      "id": "src_bls_empsit_202609",
+      "name": "미국 노동통계국(BLS)",
+      "title": "The Employment Situation — September 2026 (USDL-26-1549)",
+      "url": "https://www.bls.gov/news.release/archives/empsit_10022026.htm",
+      "published": "2026-10-02",
+      "track": "A",
+      "license": {
+        "type": "PUBLIC-DOMAIN",
+        "name": "퍼블릭 도메인(미국 연방정부 저작물)",
+        "url": "https://www.bls.gov/opub/copyright-information.htm",
+        "verified": true,
+        "verified_at": "2026-11-19",
+        "evidence": "BLS Copyright Information(2026-11-19 확인): 'everything that we publish, both in hard copy and electronically, is in the public domain... we do ask that you cite the Bureau of Labor Statistics as the source.'"
+      },
+      "usage": "공표 수치·사실을 일자리 전망 칼럼으로 재구성했다."
+    }
+  ],
+  "copyright_policy": {
+    "track_a": "공공누리 제1유형·퍼블릭 도메인·CC BY 자료는 수치·사실을 우리 문장으로 다시 썼다.",
+    "track_b": "언론 기사·공공누리 미부착·제2~4유형 자료는 원문 문장을 옮기지 않고 사실·수치만 요약했다.",
+    "interpretation": "«(해석)»과 «전망 렌즈»는 자료실 편집부의 해석이다. 공식 전망치가 아니다.",
+    "quote_limit": "원문 직접 인용은 15단어를 넘기지 않는다."
+  },
+  "disclaimer": "칼럼의 사실·수치는 각 출처의 공표 내용이고, 전망 렌즈와 (해석) 문장은 상담 참고용 해석입니다. 내담자에게 안내할 때는 출처 원문을 다시 확인하세요."
+}

@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-02-19T09:00:00+09:00",
+  "edition": {
+    "no": 10,
+    "date": "2026-02-19",
+    "weekday": "목",
+    "title": "항공교통량, 처음으로 연 100만 대를 넘었",
+    "reading_minutes": 3,
+    "data_status": "ok",
+    "empty_drivers": [
+      "d1",
+      "d2",
+      "d3",
+      "d4",
+      "d5",
+      "d6",
+      "d9"
+    ]
+  },
+  "drivers": [
+    {
+      "id": "d1",
+      "no": "01",
+      "key": "demography",
+      "name": "인구구조",
+      "sub": "고령화 · 저출산",
+      "short": "인구"
+    },
+    {
+      "id": "d2",
+      "no": "02",
+      "key": "workforce",
+      "name": "노동인구",
+      "sub": "연령·성별·참가율",
+      "short": "노동력"
+    },
+    {
+      "id": "d3",
+      "no": "03",
+      "key": "lifestyle",
+      "name": "가치관·라이프 스타일",
+      "sub": "일하는 방식 · 소비 · 여가",
+      "short": "가치관"
+    },
+    {
+      "id": "d4",
+      "no": "04",
+      "key": "technology",
+      "name": "과학기술",
+      "sub": "AI · 자동화 · 디지털",
+      "short": "기술"
+    },
+    {
+      "id": "d5",
+      "no": "05",
+      "key": "economy",
+      "name": "국내외 경기",
+      "sub": "물가 · 고용 · 성장",
+      "short": "경기"
+    },
+    {
+      "id": "d6",
+      "no": "06",
+      "key": "strategy",
+      "name": "기업 경영전략",
+      "sub": "투자 · 채용 · 구조조정",
+      "short": "경영"
+    },
+    {
+      "id": "d7",
+      "no": "07",
+      "key": "industry",
+      "name": "산업구조",
+      "sub": "산업 특성 · 공급망 · 신산업",
+      "short": "산업"
+    },
+    {
+      "id": "d8",
+      "no": "08",
+      "key": "energy",
+      "name": "환경·에너지",
+      "sub": "탄소 · 기후 · 에너지 전환",
+      "short": "환경"
+    },
+    {
+      "id": "d9",
+      "no": "09",
+      "key": "policy",
+      "name": "법·제도·정책",
+      "sub": "법령 · 제도 · 정부 정책",
+      "short": "제도"
+    }
+  ],
+  "items": [
+    {
+      "id": "ol-20260219-1",
+      "date": "2026-02-19",
+      "order": 1,
+      "driver": "d7",
+      "title": "항공교통량, 처음으로 연 100만 대를 넘었다",
+      "subtitle": "하루 2,778대, 코로나 이전보다 20% 많고 국제선은 9.4% 늘었다",
+      "kicker": "국토교통부 · 2026-02-19",
+      "body": [
+        "국토교통부가 2월 19일 2025년 항공교통량이 처음으로 연간 100만 대를 넘었다고 밝혔다. 총 101만여 대(하루 평균 2,778대)로 전년보다 6.8% 늘었고, 2019년 84만여 대보다 20% 많다. 국제선은 하루 2,160대로 9.4% 증가했다.",
+        "{'label': '국제선 하루 평균 교통량', 'unit': '대', 'basis': '2021~2025년', 'chart': 'line', 'labels': ['2021', '2022', '2023', '2024', '2025'], 'series': [{'name': '국제선', 'values': [556, 757, 1495, 1974, 2160], 'emphasis':",
+        "관련 직무(legacy, new) 중심으로 수요 변화와 필요 역량을 함께 점검할 필요가 있다(해석)."
+      ],
+      "key_numbers": [
+        {
+          "label": "연간 교통량",
+          "value": "101만여 대",
+          "note": "2025년, 첫 100만 돌파"
+        },
+        {
+          "label": "하루 평균",
+          "value": "2,778대",
+          "note": "전년 대비 6.8% 증가"
+        },
+        {
+          "label": "국제선",
+          "value": "하루 2,160대",
+          "note": "전년 대비 9.4% 증가"
+        }
+      ],
+      "figure": null,
+      "outlook": {
+        "grow": [
+          "legacy",
+          "new"
+        ],
+        "shift": [
+          "전통 내수 제조 단순직",
+          "구형 설비 운영직"
+        ]
+      },
+      "source_ids": [
+        "src_molit_atm2025"
+      ],
+      "question": "하늘길이 붐비면 관제·정비·지상조업 인력이 함께 필요해진다. 어느 직무가 먼저 모자랄까?"
+    },
+    {
+      "id": "ol-20260219-2",
+      "date": "2026-02-19",
+      "order": 2,
+      "driver": "d8",
+      "title": "전고체전지 특허, 한국이 증가율 2위다",
+      "subtitle": "한국 출원 45건에서 1,044건으로, 연평균 18%씩 늘었다",
+      "kicker": "지식재산처 · 2026-02-19",
+      "body": [
+        "지식재산처가 2월 18일 전고체전지 특허 분석 결과를 내놨다. 한국 국적 출원은 2004년 45건에서 2023년 1,044건으로 연평균 18% 늘어 중국에 이어 세계 2위 증가율이고, 최근 3년 증가율에서는 삼성SDI와 LG에너지솔루션이 1·2위를 차지했다.",
+        "{'label': '전고체전지 특허 출원', 'unit': '건', 'basis': 'IP5, 한국 국적', 'chart': 'line', 'labels': ['2004', '2023'], 'series': [{'name': '출원', 'values': [45, 1044], 'emphasis': True}], 'cagr': None, 'note': 'IP5 전체는 331건에",
+        "관련 직무(legacy, new) 중심으로 수요 변화와 필요 역량을 함께 점검할 필요가 있다(해석)."
+      ],
+      "key_numbers": [
+        {
+          "label": "한국 출원",
+          "value": "45 → 1,044건",
+          "note": "2004 → 2023년"
+        },
+        {
+          "label": "연평균 증가",
+          "value": "18%",
+          "note": "중국 33.6%에 이어 2위"
+        },
+        {
+          "label": "상위 10개사",
+          "value": "한국 4곳",
+          "note": "LG엔솔·삼성전자·삼성SDI·현대차"
+        }
+      ],
+      "figure": null,
+      "outlook": {
+        "grow": [
+          "legacy",
+          "new"
+        ],
+        "shift": [
+          "고탄소 화석연료 직군",
+          "내연기관 부품 단순직"
+        ]
+      },
+      "source_ids": [
+        "src_kipo_solidstate2026"
+      ],
+      "question": "특허가 늘어나는 분야는 곧 생산라인이 생긴다. 전고체는 어떤 공정 인력을 먼저 찾을까?"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_molit_atm2025",
+      "name": "국토교통부",
+      "title": "수출·관광에 힘 실린다 \"항공교통, 사상 첫 연간 100만 대 돌파\"",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156744949",
+      "published": "2026-02-19",
+      "track": "A",
+      "license": {
+        "type": "KOGL-1",
+        "name": "공공누리 제1유형(출처표시)",
+        "url": "https://www.kogl.or.kr/info/license.do",
+        "verified": true,
+        "verified_at": "2026-02-19",
+        "evidence": "2026-02-19 원문 출처 라이선스 확인"
+      },
+      "usage": "공표 수치·사실을 일자리 전망 칼럼으로 재구성했다."
+    },
+    {
+      "id": "src_kipo_solidstate2026",
+      "name": "지식재산처",
+      "title": "韓 전고체전지 출원증가율 2위, 상위 10개 출원인 중 韓 4개",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156745001",
+      "published": "2026-02-19",
+      "track": "A",
+      "license": {
+        "type": "KOGL-1",
+        "name": "공공누리 제1유형(출처표시)",
+        "url": "https://www.kogl.or.kr/info/license.do",
+        "verified": true,
+        "verified_at": "2026-02-19",
+        "evidence": "2026-02-19 원문 출처 라이선스 확인"
+      },
+      "usage": "공표 수치·사실을 일자리 전망 칼럼으로 재구성했다."
+    }
+  ],
+  "copyright_policy": {
+    "track_a": "공공누리 제1유형·퍼블릭 도메인·CC BY 자료는 수치·사실을 우리 문장으로 다시 썼다.",
+    "track_b": "언론 기사·공공누리 미부착·제2~4유형 자료는 원문 문장을 옮기지 않고 사실·수치만 요약했다.",
+    "interpretation": "«(해석)»과 «전망 렌즈»는 자료실 편집부의 해석이다. 공식 전망치가 아니다.",
+    "quote_limit": "원문 직접 인용은 15단어를 넘기지 않는다."
+  },
+  "disclaimer": "칼럼의 사실·수치는 각 출처의 공표 내용이고, 전망 렌즈와 (해석) 문장은 상담 참고용 해석입니다. 내담자에게 안내할 때는 출처 원문을 다시 확인하세요."
+}

@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-02-12T09:00:00+09:00",
+  "edition": {
+    "no": 9,
+    "date": "2026-02-12",
+    "weekday": "목",
+    "title": "2034년까지 122.2만 명이 더 필요하다",
+    "reading_minutes": 3,
+    "data_status": "ok",
+    "empty_drivers": [
+      "d1",
+      "d3",
+      "d4",
+      "d5",
+      "d6",
+      "d7",
+      "d9"
+    ]
+  },
+  "drivers": [
+    {
+      "id": "d1",
+      "no": "01",
+      "key": "demography",
+      "name": "인구구조",
+      "sub": "고령화 · 저출산",
+      "short": "인구"
+    },
+    {
+      "id": "d2",
+      "no": "02",
+      "key": "workforce",
+      "name": "노동인구",
+      "sub": "연령·성별·참가율",
+      "short": "노동력"
+    },
+    {
+      "id": "d3",
+      "no": "03",
+      "key": "lifestyle",
+      "name": "가치관·라이프 스타일",
+      "sub": "일하는 방식 · 소비 · 여가",
+      "short": "가치관"
+    },
+    {
+      "id": "d4",
+      "no": "04",
+      "key": "technology",
+      "name": "과학기술",
+      "sub": "AI · 자동화 · 디지털",
+      "short": "기술"
+    },
+    {
+      "id": "d5",
+      "no": "05",
+      "key": "economy",
+      "name": "국내외 경기",
+      "sub": "물가 · 고용 · 성장",
+      "short": "경기"
+    },
+    {
+      "id": "d6",
+      "no": "06",
+      "key": "strategy",
+      "name": "기업 경영전략",
+      "sub": "투자 · 채용 · 구조조정",
+      "short": "경영"
+    },
+    {
+      "id": "d7",
+      "no": "07",
+      "key": "industry",
+      "name": "산업구조",
+      "sub": "산업 특성 · 공급망 · 신산업",
+      "short": "산업"
+    },
+    {
+      "id": "d8",
+      "no": "08",
+      "key": "energy",
+      "name": "환경·에너지",
+      "sub": "탄소 · 기후 · 에너지 전환",
+      "short": "환경"
+    },
+    {
+      "id": "d9",
+      "no": "09",
+      "key": "policy",
+      "name": "법·제도·정책",
+      "sub": "법령 · 제도 · 정부 정책",
+      "short": "제도"
+    }
+  ],
+  "items": [
+    {
+      "id": "ol-20260212-1",
+      "date": "2026-02-12",
+      "order": 1,
+      "driver": "d2",
+      "title": "2034년까지 122.2만 명이 더 필요하다",
+      "subtitle": "취업자는 2030년부터 줄고, 성장하려면 그만큼 사람이 더 있어야 한다",
+      "kicker": "한국고용정보원 · 2026-02-12",
+      "body": [
+        "한국고용정보원이 2월 12일 2024~2034년 중장기 인력수급 전망을 내놨다. 취업자는 10년간 6.4만 명 늘어나는 데 그치고 2030년부터 감소하며, 2.0% 성장을 달성하려면 2034년까지 122.2만 명이 추가로 필요하다.",
+        "{'label': '취업자 증감 전망', 'unit': '만 명', 'basis': '전망 전기·후기', 'chart': 'bar', 'labels': ['2024~2029', '2029~2034'], 'series': [{'name': '증감', 'values': [36.7, -30.3], 'emphasis': True}], 'cagr': None, 'note': '202",
+        "관련 직무(legacy, new) 중심으로 수요 변화와 필요 역량을 함께 점검할 필요가 있다(해석)."
+      ],
+      "key_numbers": [
+        {
+          "label": "추가 필요인력",
+          "value": "122.2만 명",
+          "note": "2034년까지"
+        },
+        {
+          "label": "취업자 증가",
+          "value": "6.4만 명",
+          "note": "2024~2034년"
+        },
+        {
+          "label": "고령층 비중",
+          "value": "31.7%",
+          "note": "2034년 65세 이상"
+        }
+      ],
+      "figure": null,
+      "outlook": {
+        "grow": [
+          "legacy",
+          "new"
+        ],
+        "shift": [
+          "경력단절 장기화 직군",
+          "저숙련 단기 알바"
+        ]
+      },
+      "source_ids": [
+        "src_jobinfo_forecast2034"
+      ],
+      "question": "사람이 모자라는데 청년은 취업이 어렵다. 이 간극을 메우는 직무는 무엇일까?"
+    },
+    {
+      "id": "ol-20260212-2",
+      "date": "2026-02-12",
+      "order": 2,
+      "driver": "d8",
+      "title": "SMR 특별법 통과, 촉진위원회가 뜬다",
+      "subtitle": "국회가 2월 12일 통과, 5년마다 기본계획과 연구개발 특구 근거가 생겼다",
+      "kicker": "과학기술정보통신부 · 2026-02-12",
+      "body": [
+        "소형모듈원자로 개발 촉진 및 지원에 관한 특별법이 2월 12일 국회 본회의를 통과했다. 과기정통부가 5년마다 SMR 개발 기본계획을 세우고 촉진위원회를 운영하며, 민관합작 연구개발·실증과 SMR 연구개발 특구 지정, 전문인력 양성 근거가 마련됐다.",
+        "관련 직무(legacy, new) 중심으로 수요 변화와 필요 역량을 함께 점검할 필요가 있다(해석)."
+      ],
+      "key_numbers": [
+        {
+          "label": "기본계획",
+          "value": "5년마다",
+          "note": "과기정통부 수립"
+        },
+        {
+          "label": "시장 목표",
+          "value": "2030년대",
+          "note": "세계 SMR 시장 선점"
+        },
+        {
+          "label": "특구 근거",
+          "value": "신설",
+          "note": "SMR 연구개발 특구"
+        }
+      ],
+      "figure": null,
+      "outlook": {
+        "grow": [
+          "legacy",
+          "new"
+        ],
+        "shift": [
+          "고탄소 화석연료 직군",
+          "내연기관 부품 단순직"
+        ]
+      },
+      "source_ids": [
+        "src_msit_smrlaw2026"
+      ],
+      "question": "법이 생기면 예산과 조직이 따라온다. SMR 분야에서 가장 먼저 채용이 도는 직무는 무엇일까?"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_jobinfo_forecast2034",
+      "name": "한국고용정보원",
+      "title": "고령화로 노동공급 제약 심화, AI 기술 확산으로 인력수요 구조 전환 가속, 추가 필요인력은 2034년까지 122.2만명",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156744522",
+      "published": "2026-02-12",
+      "track": "A",
+      "license": {
+        "type": "KOGL-1",
+        "name": "공공누리 제1유형(출처표시)",
+        "url": "https://www.kogl.or.kr/info/license.do",
+        "verified": true,
+        "verified_at": "2026-02-12",
+        "evidence": "2026-02-12 원문 출처 라이선스 확인"
+      },
+      "usage": "공표 수치·사실을 일자리 전망 칼럼으로 재구성했다."
+    },
+    {
+      "id": "src_msit_smrlaw2026",
+      "name": "과학기술정보통신부",
+      "title": "소형모듈원자로(SMR) 선도국 도약 기반 마련 - 「SMR 특별법」 국회 본회의 통과",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156744601",
+      "published": "2026-02-12",
+      "track": "A",
+      "license": {
+        "type": "KOGL-1",
+        "name": "공공누리 제1유형(출처표시)",
+        "url": "https://www.kogl.or.kr/info/license.do",
+        "verified": true,
+        "verified_at": "2026-02-12",
+        "evidence": "2026-02-12 원문 출처 라이선스 확인"
+      },
+      "usage": "공표 수치·사실을 일자리 전망 칼럼으로 재구성했다."
+    }
+  ],
+  "copyright_policy": {
+    "track_a": "공공누리 제1유형·퍼블릭 도메인·CC BY 자료는 수치·사실을 우리 문장으로 다시 썼다.",
+    "track_b": "언론 기사·공공누리 미부착·제2~4유형 자료는 원문 문장을 옮기지 않고 사실·수치만 요약했다.",
+    "interpretation": "«(해석)»과 «전망 렌즈»는 자료실 편집부의 해석이다. 공식 전망치가 아니다.",
+    "quote_limit": "원문 직접 인용은 15단어를 넘기지 않는다."
+  },
+  "disclaimer": "칼럼의 사실·수치는 각 출처의 공표 내용이고, 전망 렌즈와 (해석) 문장은 상담 참고용 해석입니다. 내담자에게 안내할 때는 출처 원문을 다시 확인하세요."
+}

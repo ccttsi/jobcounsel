@@ -1,0 +1,251 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-08-12T09:00:00+09:00",
+  "edition": {
+    "no": 57,
+    "date": "2026-08-12",
+    "weekday": "수",
+    "title": "미국 생산성 2.2% 올랐지만 노동시간은 0",
+    "reading_minutes": 3,
+    "data_status": "ok",
+    "empty_drivers": [
+      "d1",
+      "d2",
+      "d3",
+      "d4",
+      "d6",
+      "d7",
+      "d8"
+    ]
+  },
+  "drivers": [
+    {
+      "id": "d1",
+      "no": "01",
+      "key": "demography",
+      "name": "인구구조",
+      "sub": "고령화 · 저출산",
+      "short": "인구"
+    },
+    {
+      "id": "d2",
+      "no": "02",
+      "key": "workforce",
+      "name": "노동인구",
+      "sub": "연령·성별·참가율",
+      "short": "노동력"
+    },
+    {
+      "id": "d3",
+      "no": "03",
+      "key": "lifestyle",
+      "name": "가치관·라이프 스타일",
+      "sub": "일하는 방식 · 소비 · 여가",
+      "short": "가치관"
+    },
+    {
+      "id": "d4",
+      "no": "04",
+      "key": "technology",
+      "name": "과학기술",
+      "sub": "AI · 자동화 · 디지털",
+      "short": "기술"
+    },
+    {
+      "id": "d5",
+      "no": "05",
+      "key": "economy",
+      "name": "국내외 경기",
+      "sub": "물가 · 고용 · 성장",
+      "short": "경기"
+    },
+    {
+      "id": "d6",
+      "no": "06",
+      "key": "strategy",
+      "name": "기업 경영전략",
+      "sub": "투자 · 채용 · 구조조정",
+      "short": "경영"
+    },
+    {
+      "id": "d7",
+      "no": "07",
+      "key": "industry",
+      "name": "산업구조",
+      "sub": "산업 특성 · 공급망 · 신산업",
+      "short": "산업"
+    },
+    {
+      "id": "d8",
+      "no": "08",
+      "key": "energy",
+      "name": "환경·에너지",
+      "sub": "탄소 · 기후 · 에너지 전환",
+      "short": "환경"
+    },
+    {
+      "id": "d9",
+      "no": "09",
+      "key": "policy",
+      "name": "법·제도·정책",
+      "sub": "법령 · 제도 · 정부 정책",
+      "short": "제도"
+    }
+  ],
+  "items": [
+    {
+      "id": "ol-20260812-1",
+      "date": "2026-08-12",
+      "order": 1,
+      "driver": "d5",
+      "title": "미국 생산성 2.2% 올랐지만 노동시간은 0.2%만 늘었다",
+      "subtitle": "생산성 +2.2% · 산출 +2.5% · 노동시간 +0.2%",
+      "kicker": "미국 노동통계국(BLS) The Economics Daily · 2026-08-11",
+      "body": [
+        "미국 비농업 부문 노동생산성이 2026년 2분기 전년동기보다 2.2% 올랐다. 산출이 2.5% 늘 때 노동시간은 0.2%만 늘어, 성장의 대부분을 시간 투입이 아닌 생산성에서 만들어냈다.",
+        "단위노동비용은 1.4% 올랐고 시간당 보상은 3.7% 늘었다. 제조업 생산성은 0.9%로 낮았고, 내구재 2.2%·비내구재 -0.3%로 갈렸다. 제조업 단위노동비용은 3.5%로 전체의 두 배를 웃돌았다(2026년 8월 11일, BLS).",
+        "생산성은 오르는데 노동시간이 늘지 않는 흐름은, 같은 사람으로 더 많이 만드는 구조가 굳어졌다는 뜻이다. 제조업 구직자에게는 직무 전환과 다기능 훈련을 함께 권하라(해석)."
+      ],
+      "key_numbers": [
+        {
+          "label": "노동생산성",
+          "value": "+2.2%",
+          "note": "전년동기"
+        },
+        {
+          "label": "산출 / 노동시간",
+          "value": "+2.5% / +0.2%",
+          "note": "전년동기"
+        },
+        {
+          "label": "단위노동비용",
+          "value": "+1.4%",
+          "note": "제조업 +3.5%"
+        }
+      ],
+      "figure": {
+        "label": "전년동기 대비",
+        "unit": "%",
+        "basis": "생산성 +2.2% · 산출 +2.5% · 노동시간 +0.2%",
+        "labels": [
+          "생산성",
+          "산출",
+          "노동시간",
+          "단위노동비용",
+          "시간당 보상"
+        ],
+        "values": [
+          2.2,
+          2.5,
+          0.2,
+          1.4,
+          3.7
+        ],
+        "note": "비농업 부문, 2026년 2분기. BLS Productivity and Costs, 2026.8.11.",
+        "source_id": "src_bls_ted_prod_20260811"
+      },
+      "outlook": {
+        "grow": [
+          "수출·비용 최적화 직무",
+          "재무·리스크 관리"
+        ],
+        "shift": [
+          "경기 민감 내수 판매",
+          "고비용 구조 사업부"
+        ]
+      },
+      "source_ids": [
+        "src_bls_ted_prod_20260811"
+      ]
+    },
+    {
+      "id": "ol-20260812-2",
+      "date": "2026-08-12",
+      "order": 2,
+      "driver": "d9",
+      "title": "주 6일 45시간을 주 5일 40시간으로 — 노동시간 단축 현장",
+      "subtitle": "부산도시철도 45→40시간 · 이행점검단 8차",
+      "kicker": "고용노동부 · 2026-08-12",
+      "body": [
+        "실노동시간 단축 로드맵 이행점검단이 8월 12일 8차 회의를 열고 주 4.5일제 등 노동시간 단축 우수사례를 공유했다. 정부는 워라밸+4.5 프로젝트를 확대한다.",
+        "부산도시철도운영서비스는 중·고령 청소 노동자의 장시간·야간 노동으로 산재 발생률이 높아, 야간 기동반을 없애고 주 6일 45시간을 주 5일 40시간으로 줄이는 교대제 개편을 했다. 이행점검단은 2025년 12월 30일 발표한 로드맵의 현장 안착을 점검하는 노·사·정·전문가 기구다(2026년 8월 12일, 고용노동부).",
+        "장시간·야간 노동으로 건강 문제를 겪는 내담자에게 교대제 개편 사례를 보여 주고, 근로계약서상 소정근로시간과 실제 노동시간을 나눠 확인하게 하라(해석)."
+      ],
+      "key_numbers": [
+        {
+          "label": "부산도시철도",
+          "value": "주 6일 45시간 → 주 5일 40시간",
+          "note": "교대제 개편"
+        },
+        {
+          "label": "이행점검단",
+          "value": "8차 회의",
+          "note": "노·사·정·전문가"
+        },
+        {
+          "label": "로드맵",
+          "value": "2025년 12월 30일",
+          "note": "발표"
+        }
+      ],
+      "figure": null,
+      "outlook": {
+        "grow": [
+          "공공 고용·훈련 연계",
+          "노무·컴플라이언스"
+        ],
+        "shift": [
+          "법 위반 관행 사업장",
+          "미등록 비정형 계약"
+        ]
+      },
+      "source_ids": [
+        "src_moel_worktime_20260812"
+      ],
+      "question": "지금 일하는 시간이 실제로 계약서와 같나요?"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_bls_ted_prod_20260811",
+      "name": "미국 노동통계국(BLS) The Economics Daily",
+      "title": "Productivity up 2.2 percent from second quarter 2025 to second quarter 2026",
+      "url": "https://www.bls.gov/opub/ted/2026/productivity-up-2-2-percent-from-second-quarter-2025-to-second-quarter-2026.htm",
+      "published": "2026-08-11",
+      "track": "A",
+      "license": {
+        "type": "PUBLIC-DOMAIN",
+        "name": "퍼블릭 도메인(미국 연방정부 저작물)",
+        "url": "https://www.bls.gov/opub/copyright-information.htm",
+        "verified": true,
+        "verified_at": "2026-11-20",
+        "evidence": "BLS Copyright Information(2026-11-20 확인): 'everything that we publish, both in hard copy and electronically, is in the public domain... we do ask that you cite the Bureau of Labor Statistics as the source.'"
+      },
+      "usage": "공표 수치·사실을 일자리 전망 칼럼으로 재구성했다."
+    },
+    {
+      "id": "src_moel_worktime_20260812",
+      "name": "고용노동부",
+      "title": "실노동시간 단축, 이제는 '지속·확산' 현장의 경험을 통해 안착 방안 모색",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156774200",
+      "published": "2026-08-12",
+      "track": "A",
+      "license": {
+        "type": "KOGL-1",
+        "name": "공공누리 제1유형(출처표시)",
+        "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+        "verified": true,
+        "verified_at": "2026-11-20",
+        "evidence": "정책브리핑 해당 페이지 하단 고지 직접 확인(2026-11-20): 「이 자료는 고용노동부의 보도자료를 전재하여 제공함을 알려드립니다.」 + 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다.」"
+      },
+      "usage": "공표 수치·사실을 일자리 전망 칼럼으로 재구성했다."
+    }
+  ],
+  "copyright_policy": {
+    "track_a": "공공누리 제1유형·퍼블릭 도메인·CC BY 자료는 수치·사실을 우리 문장으로 다시 썼다.",
+    "track_b": "언론 기사·공공누리 미부착·제2~4유형 자료는 원문 문장을 옮기지 않고 사실·수치만 요약했다.",
+    "interpretation": "«(해석)»과 «전망 렌즈»는 자료실 편집부의 해석이다. 공식 전망치가 아니다.",
+    "quote_limit": "원문 직접 인용은 15단어를 넘기지 않는다."
+  },
+  "disclaimer": "칼럼의 사실·수치는 각 출처의 공표 내용이고, 전망 렌즈와 (해석) 문장은 상담 참고용 해석입니다. 내담자에게 안내할 때는 출처 원문을 다시 확인하세요."
+}

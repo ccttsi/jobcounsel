@@ -1,0 +1,245 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-10-22T09:00:00+09:00",
+  "edition": {
+    "no": 114,
+    "date": "2026-10-22",
+    "weekday": "목",
+    "title": "주간임금 +1.5%, 물가 +3.5% — 실",
+    "reading_minutes": 3,
+    "data_status": "ok",
+    "empty_drivers": [
+      "d1",
+      "d2",
+      "d3",
+      "d4",
+      "d6",
+      "d7",
+      "d9"
+    ]
+  },
+  "drivers": [
+    {
+      "id": "d1",
+      "no": "01",
+      "key": "demography",
+      "name": "인구구조",
+      "sub": "고령화 · 저출산",
+      "short": "인구"
+    },
+    {
+      "id": "d2",
+      "no": "02",
+      "key": "workforce",
+      "name": "노동인구",
+      "sub": "연령·성별·참가율",
+      "short": "노동력"
+    },
+    {
+      "id": "d3",
+      "no": "03",
+      "key": "lifestyle",
+      "name": "가치관·라이프 스타일",
+      "sub": "일하는 방식 · 소비 · 여가",
+      "short": "가치관"
+    },
+    {
+      "id": "d4",
+      "no": "04",
+      "key": "technology",
+      "name": "과학기술",
+      "sub": "AI · 자동화 · 디지털",
+      "short": "기술"
+    },
+    {
+      "id": "d5",
+      "no": "05",
+      "key": "economy",
+      "name": "국내외 경기",
+      "sub": "물가 · 고용 · 성장",
+      "short": "경기"
+    },
+    {
+      "id": "d6",
+      "no": "06",
+      "key": "strategy",
+      "name": "기업 경영전략",
+      "sub": "투자 · 채용 · 구조조정",
+      "short": "경영"
+    },
+    {
+      "id": "d7",
+      "no": "07",
+      "key": "industry",
+      "name": "산업구조",
+      "sub": "산업 특성 · 공급망 · 신산업",
+      "short": "산업"
+    },
+    {
+      "id": "d8",
+      "no": "08",
+      "key": "energy",
+      "name": "환경·에너지",
+      "sub": "탄소 · 기후 · 에너지 전환",
+      "short": "환경"
+    },
+    {
+      "id": "d9",
+      "no": "09",
+      "key": "policy",
+      "name": "법·제도·정책",
+      "sub": "법령 · 제도 · 정부 정책",
+      "short": "제도"
+    }
+  ],
+  "items": [
+    {
+      "id": "ol-20261022-1",
+      "date": "2026-10-22",
+      "order": 1,
+      "driver": "d5",
+      "title": "주간임금 +1.5%, 물가 +3.5% — 실질임금은 1.9% 뒤졌다",
+      "subtitle": "중위 주간임금 1,232달러 · 여성 83.4%",
+      "kicker": "미국 노동통계국(BLS) · 2026-10-21",
+      "body": [
+        "미국 3분기 전일제 임금근로자의 중위 주간임금이 1,232달러로 1년 전보다 1.5% 올랐다. 같은 기간 소비자물가가 3.5% 오르면서 명목임금 상승을 물가가 앞질렀다.",
+        "여성 중위 주간임금은 1,127달러로 남성(1,352달러)의 83.4%였다. 인종별로는 아시아 1,633달러, 백인 1,261달러, 흑인 1,012달러, 히스패닉 981달러 순이었다. 16~24세는 남성 813달러·여성 720달러로 가장 낮았고, 45~54세 남성이 1,563달러로 가장 높았다(2026년 10월 21일, BLS).",
+        "임금 협상이나 이직 상담에서 명목 인상률과 물가를 뺀 실질 인상률을 나눠 계산하게 하라 — 이번 분기처럼 임금 1.5%·물가 3.5%면 실질로는 약 -1.9%다(해석)."
+      ],
+      "key_numbers": [
+        {
+          "label": "중위 주간임금",
+          "value": "1,232달러",
+          "note": "+1.5%"
+        },
+        {
+          "label": "소비자물가 상승",
+          "value": "+3.5%",
+          "note": "2026년 3분기(전년동기비)"
+        },
+        {
+          "label": "여성/남성 임금비",
+          "value": "83.4%",
+          "note": "여성 1,127달러"
+        }
+      ],
+      "figure": {
+        "label": "전년동기비",
+        "unit": "%",
+        "basis": "중위 주간임금 1,232달러 · 여성 83.4%",
+        "labels": [
+          "주간임금 상승",
+          "소비자물가 상승"
+        ],
+        "values": [
+          1.5,
+          3.5
+        ],
+        "note": "2026년 3분기 전년동기비. BLS Usual Weekly Earnings, 2026.10.21.",
+        "source_id": "src_bls_wkyeng_2026q3"
+      },
+      "outlook": {
+        "grow": [
+          "수출·비용 최적화 직무",
+          "재무·리스크 관리"
+        ],
+        "shift": [
+          "경기 민감 내수 판매",
+          "고비용 구조 사업부"
+        ]
+      },
+      "source_ids": [
+        "src_bls_wkyeng_2026q3"
+      ],
+      "question": "지금 받는 임금이 1년 전보다 물가만큼 올랐는지, 통장에 남는 돈으로 따로 계산해 본 적 있나요?"
+    },
+    {
+      "id": "ol-20261022-2",
+      "date": "2026-10-22",
+      "order": 2,
+      "driver": "d8",
+      "title": "석탄발전 폐지 지역, 노동자 전환 대책을 먼저 짠다",
+      "subtitle": "특별법 2027년 9월 시행 · 특별지구 지정",
+      "kicker": "기후에너지환경부 · 2026-10-21",
+      "body": [
+        "기후에너지환경부가 10월 22일 국회의원회관에서 석탄발전 폐지에 따른 고용 안정과 일자리 전환을 다루는 노동정책 토론회를 연다. 노동계·정부·전문가가 한자리에 모여 발전소와 협력업체 노동자의 전환 지원책을 논의한다.",
+        "2027년 9월 16일 시행 예정인 석탄화력발전소 노동자·폐지 지역 지원 특별법의 이행 방안과 정의로운 전환 특별지구 지정 기준·절차가 핵심 의제다. 김주영 의원 등 14개 의원실이 함께 열고, 한국노동연구원 부원장이 좌장을 맡는 패널 6명이 참여한다. 정부는 2040년까지 석탄발전소를 단계적으로 폐지할 계획이다(2026년 10월 21일, 기후에너지환경부).",
+        "석탄발전 지역 내담자와 상담할 때는 특별지구 지정 여부와 특별법상 직업훈련·재원 지원 범위를 확인해 두고, 상담 기록에 전환 지원 대상 여부를 남겨라(해석)."
+      ],
+      "key_numbers": [
+        {
+          "label": "특별법 시행",
+          "value": "2027년 9월 16일",
+          "note": "예정"
+        },
+        {
+          "label": "석탄발전 폐지 완료",
+          "value": "2040년",
+          "note": "단계적 폐지"
+        },
+        {
+          "label": "토론회",
+          "value": "10월 22일",
+          "note": "국회의원회관"
+        }
+      ],
+      "figure": null,
+      "outlook": {
+        "grow": [
+          "탄소회계·ESG 심사",
+          "전력망·신재생 설비"
+        ],
+        "shift": [
+          "고탄소 화석연료 직군",
+          "내연기관 부품 단순직"
+        ]
+      },
+      "source_ids": [
+        "src_mcee_coal_transition_20261021"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_bls_wkyeng_2026q3",
+      "name": "미국 노동통계국(BLS)",
+      "title": "Usual Weekly Earnings of Wage and Salary Workers — Third Quarter 2026 (USDL-26-1604)",
+      "url": "https://www.bls.gov/news.release/archives/wkyeng_10212026.htm",
+      "published": "2026-10-21",
+      "track": "A",
+      "license": {
+        "type": "PUBLIC-DOMAIN",
+        "name": "퍼블릭 도메인(미국 연방정부 저작물)",
+        "url": "https://www.bls.gov/opub/copyright-information.htm",
+        "verified": true,
+        "verified_at": "2026-11-19",
+        "evidence": "BLS Copyright Information(2026-11-19 확인): 'The Bureau of Labor Statistics (BLS) is a Federal government agency and everything that we publish, both in hard copy and electronically, is in the public domain... we do ask that you cite the Bure"
+      },
+      "usage": "공표 수치·사실을 일자리 전망 칼럼으로 재구성했다."
+    },
+    {
+      "id": "src_mcee_coal_transition_20261021",
+      "name": "기후에너지환경부",
+      "title": "석탄발전 폐지에 대응한 고용 안정과 일자리 전환 방안 논의",
+      "url": "https://mcee.go.kr/m/mob/board/read.do?boardId=1901100&boardMasterId=939&maxIndexPages=5&maxPageItems=10&menuId=156&orgCd=&pagerOffset=0&searchKey=&searchValue=",
+      "published": "2026-10-21",
+      "track": "B",
+      "license": {
+        "type": "KOGL-NONE",
+        "name": "공공누리 미부착(사전 협의 필요)",
+        "url": "https://www.kogl.or.kr/info/license.do",
+        "verified": true,
+        "verified_at": "2026-11-19",
+        "evidence": "기후에너지환경부 보도자료 페이지(2026-10-21)에 공공누리 표시가 없고 부처 대표번호·저작권 안내만 있다(2026-11-19 확인). 본문을 옮기지 않고 사실·수치만 새로 서술."
+      },
+      "usage": "사실·수치를 바탕으로 일자리 전망 관점의 칼럼으로 새로 정리했다."
+    }
+  ],
+  "copyright_policy": {
+    "track_a": "공공누리 제1유형·퍼블릭 도메인·CC BY 자료는 수치·사실을 우리 문장으로 다시 썼다.",
+    "track_b": "언론 기사·공공누리 미부착·제2~4유형 자료는 원문 문장을 옮기지 않고 사실·수치만 요약했다.",
+    "interpretation": "«(해석)»과 «전망 렌즈»는 자료실 편집부의 해석이다. 공식 전망치가 아니다.",
+    "quote_limit": "원문 직접 인용은 15단어를 넘기지 않는다."
+  },
+  "disclaimer": "칼럼의 사실·수치는 각 출처의 공표 내용이고, 전망 렌즈와 (해석) 문장은 상담 참고용 해석입니다. 내담자에게 안내할 때는 출처 원문을 다시 확인하세요."
+}
