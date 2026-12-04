@@ -258,16 +258,83 @@ body.a-root{background:var(--bg);color:var(--ink);font-family:var(--sans);font-s
 .a-root .a-btn.a-pri{background:var(--pri-bg);color:var(--pri-ink);border-color:var(--pri-line)}
 .a-root .a-btn.a-pri:hover{filter:brightness(1.08)}
 .a-kbd{font-size:11px;color:var(--muted);border-width:1px;border-color:var(--line-2);border-radius:6px;padding:1px 6px}
-/* 일다리로 가는 단추(2026-12-03) — 일다리의 실제 로고(붓 상판·청바지 주탑·케이블)를 그대로 작게 앉힌다.
-   색은 일다리 로고의 세이지→데님·청바지 톤이고, 테마마다 일다리 쪽 색으로 바꾼다(검정은 민트·라벤더, 세피아는 차분한 톤). */
-.a-root .a-btn.a-ild{flex:0 0 auto}
+/* 자매 서비스 플로팅 스위처(일다리 · 두루모두 · 랜도파이) — 3개 로고가 떠 있고 클릭·좌우·스크롤·드래그로 전환한다. */
+.a-sis-wrap{position:relative;flex:0 0 auto}
+.a-root .a-btn.a-ild{flex:0 0 auto;gap:6px;padding:0 11px}
+.a-sis-trio{display:inline-flex;align-items:center;gap:6px}
+.a-sis-m{display:block;flex:none;overflow:visible;transition:transform .2s cubic-bezier(.2,.9,.3,1)}
 .a-ild-mark{display:block;flex:none;overflow:visible;--ild-1:#7aab95;--ild-2:#5b74c4;--ild-pant:#4b5777}
 :root[data-theme="dark"] .a-ild-mark{--ild-1:#7ef0c0;--ild-2:#a3afff;--ild-pant:#a8b6ff}
 :root[data-jc-tone="sepia"] .a-ild-mark{--ild-1:#6f9a84;--ild-2:#566bb0;--ild-pant:#46506b}
-.a-root .a-btn.a-ild:hover .a-ild-mark{filter:brightness(1.08) saturate(1.05)}
+.a-dm-mark{--dm-ink:#15253c;--dm-gold:#946822;--dm-seal:#b42318}
+:root[data-theme="dark"] .a-dm-mark{--dm-ink:#e6edf7;--dm-gold:#d4a64a;--dm-seal:#f05248}
+:root[data-jc-tone="sepia"] .a-dm-mark{--dm-ink:#2c241b;--dm-gold:#8c6322;--dm-seal:#a62b22}
+.a-lf-mark{--lf-wing:#1d4ed8;--lf-trail:#0ea5e9;--lf-body:#0f172a}
+:root[data-theme="dark"] .a-lf-mark{--lf-wing:#c8ff2e;--lf-trail:#38bdf8;--lf-body:#f5f7fb}
+:root[data-jc-tone="sepia"] .a-lf-mark{--lf-wing:#1e56a0;--lf-trail:#2b7a78;--lf-body:#2c241b}
+.a-sis-chev{width:13px;height:13px;flex:none;opacity:.65;transition:transform .2s ease}
+.a-root .a-btn.a-ild[aria-expanded="true"] .a-sis-chev{transform:rotate(180deg);opacity:1}
+@keyframes sisBob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-2.6px,0)}}
+.a-sis-m.m1{animation:sisBob 2.6s ease-in-out infinite}
+.a-sis-m.m2{animation:sisBob 2.6s ease-in-out .35s infinite}
+.a-sis-m.m3{animation:sisBob 2.6s ease-in-out .7s infinite}
+.a-sis-pop{
+  position:absolute;top:calc(100% + 8px);right:0;z-index:120;
+  width:min(336px,calc(100vw - 24px));padding:13px 14px 12px;
+  border-radius:16px;border:1.5px solid var(--line-2);background:var(--panel);
+  box-shadow:0 16px 38px rgba(0,0,0,.22);
+  opacity:0;pointer-events:none;transform:translate3d(0,-6px,0) scale(.97);
+  transition:opacity .18s ease,transform .22s cubic-bezier(.2,.9,.3,1);
+  touch-action:pan-y;user-select:none;
+}
+.a-sis-pop.open{opacity:1;pointer-events:auto;transform:translate3d(0,0,0) scale(1)}
+.a-sis-stage{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 0 10px;border-bottom:1px solid var(--line)}
+.a-sis-nav{
+  min-width:34px;min-height:44px;border-radius:10px;border:1px solid var(--line);
+  background:var(--panel-soft);color:var(--ink);font-size:16px;font-weight:800;
+  display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .14s ease,border-color .14s ease;
+}
+.a-sis-nav:hover{border-color:var(--a1)}
+.a-sis-nav:active{transform:scale(.94)}
+.a-sis-orbs{display:flex;align-items:center;justify-content:center;gap:10px;flex:1;min-width:0;cursor:grab}
+.a-sis-orbs:active{cursor:grabbing}
+.a-sis-orb{
+  min-width:54px;min-height:48px;padding:6px 8px;border-radius:14px;
+  border:1.5px solid var(--line);background:var(--panel-soft);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  opacity:.68;transform:translate3d(0,0,0) scale(.94);
+  transition:transform .22s cubic-bezier(.2,.9,.3,1),opacity .18s ease,border-color .18s ease;
+}
+.a-sis-orb[aria-selected="true"]{
+  opacity:1;border-color:var(--a1);background:var(--panel);
+  box-shadow:0 6px 16px rgba(0,0,0,.14);
+  transform:translate3d(0,-4px,0) scale(1.08);
+}
+.a-sis-card{padding-top:11px;transition:transform .16s ease,opacity .16s ease;cursor:grab}
+.a-sis-card:active{cursor:grabbing}
+.a-sis-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.a-sis-big{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--panel-soft);display:grid;place-items:center;flex:none}
+.a-sis-name{font-size:15px;font-weight:900;color:var(--ink);letter-spacing:-.02em}
+.a-sis-tag{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--soft1);color:var(--a1);margin-left:auto;white-space:nowrap}
+.a-sis-desc{margin:0 0 10px;font-size:12.8px;line-height:1.55;color:var(--muted);word-break:keep-all}
+.a-sis-go{
+  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;
+  border-radius:11px;background:var(--pri-bg);color:var(--pri-ink);border:1px solid var(--pri-line);
+  font-size:13.5px;font-weight:800;text-decoration:none;transition:transform .14s ease,opacity .14s ease;
+}
+.a-sis-go:active{transform:scale(.98)}
+.a-sis-foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--muted)}
+.a-sis-dots{display:inline-flex;gap:5px;align-items:center}
+.a-sis-dot{width:6px;height:6px;border-radius:999px;background:var(--line-2);transition:transform .18s ease,background-color .18s ease}
+.a-sis-dot[aria-current="true"]{background:var(--a1);transform:scale(1.35)}
 @media (max-width:599px){
-  .a-root .a-actions .a-btn.a-ild{flex:0 0 44px;width:44px;padding:0}
-  .a-ild .a-ild-lb{display:none}
+  .a-root .a-actions .a-btn.a-ild{padding:0 8px;gap:4px}
+  .a-sis-trio{gap:4px}
+  .a-sis-chev{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .a-sis-m.m1,.a-sis-m.m2,.a-sis-m.m3{animation:none}
+  .a-sis-pop,.a-sis-orb,.a-sis-card,.a-sis-chev{transition:none}
 }
 .a-ico{width:16px;height:16px;flex:none;display:inline-block}
 .a-root .a-ico svg,.a-root svg.a-ico{width:16px;height:16px;display:block}
@@ -1013,16 +1080,78 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
         <button class="a-btn a-tour-btn" id="tourBtn" aria-label="자료실 안내 보기" aria-haspopup="dialog" aria-controls="onb" title="자료실 안내 — 이 화면 쓰는 법 세 장">
           <i class="a-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.4 8.6 13.5 13.5 8.6 15.4 10.5 10.5Z" fill="currentColor"/></svg></i><span class="a-tour-lb">튜토리얼</span>
         </button>
-        <a class="a-btn a-ild" id="ildariLnk" href="desk/" aria-label="일다리 — 사람과 일을 잇는 상담 도구로 이동" title="일다리 — 사람과 일을 잇는 상담 도구">
-          <svg class="a-ild-mark" viewBox="-5 0 59 24" width="34" height="14" aria-hidden="true" focusable="false">
-            <defs><linearGradient id="ildMarkG" x1="-4" y1="0" x2="54" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="var(--ild-1)"/><stop offset="1" stop-color="var(--ild-2)"/></linearGradient></defs>
-            <path d="M5 14Q14 4.2 24 3.2Q34 4.2 43 14M12.5 14Q17 6.8 24 5.4Q31 6.8 35.5 14" fill="none" stroke="url(#ildMarkG)" stroke-width="1.5"/>
-            <g fill="url(#ildMarkG)"><path d="M-4.2 15.6C-4.5 14.2 -3 13.2 -0.8 13.3C6 13.6 15 13.7 24 13.8C32 13.9 39 14.1 44 14.4L52.4 14.8L44.6 15.05L50.4 15.4L44.4 15.7L48.6 16.05L44 16.25L46.2 16.6L42.6 16.4C36 16.5 28 16.5 20 16.5C11 16.5 3 16.8 -1.6 16.9C-3 16.9 -4 16.5 -4.2 15.6Z"/><circle cx="53.2" cy="15.2" r=".34"/><circle cx="51.6" cy="16.3" r=".3"/><circle cx="50.2" cy="14.05" r=".24"/><circle cx="48.6" cy="16.75" r=".2"/></g>
-            <path d="M20.4 1.6H27.6L31.2 22.6H27.3L24 8.6L20.7 22.6H16.8Z" fill="var(--ild-pant)"/>
-            <path d="M20.6 3.4H27.4" fill="none" stroke="var(--panel)" stroke-width=".7"/>
-          </svg>
-          <span class="a-ild-lb">일다리</span>
-        </a>
+        <div class="a-sis-wrap" id="sisterDock">
+          <button type="button" class="a-btn a-ild" id="ildariLnk" aria-haspopup="dialog" aria-expanded="false" aria-controls="sisterPop" aria-label="자매 서비스 선택 — 일다리 · 두루모두 · 랜도파이" title="일다리 · 두루모두 · 랜도파이 선택">
+            <span class="a-sis-trio" aria-hidden="true">
+              <svg class="a-sis-m m1 a-ild-mark" viewBox="-5 0 59 24" width="26" height="12" focusable="false">
+                <defs><linearGradient id="ildMarkG" x1="-4" y1="0" x2="54" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="var(--ild-1)"/><stop offset="1" stop-color="var(--ild-2)"/></linearGradient></defs>
+                <path d="M5 14Q14 4.2 24 3.2Q34 4.2 43 14M12.5 14Q17 6.8 24 5.4Q31 6.8 35.5 14" fill="none" stroke="url(#ildMarkG)" stroke-width="1.6"/>
+                <g fill="url(#ildMarkG)"><path d="M-4.2 15.6C-4.5 14.2 -3 13.2 -0.8 13.3C6 13.6 15 13.7 24 13.8C32 13.9 39 14.1 44 14.4L52.4 14.8L44.6 15.05L50.4 15.4L44.4 15.7L48.6 16.05L44 16.25L46.2 16.6L42.6 16.4C36 16.5 28 16.5 20 16.5C11 16.5 3 16.8 -1.6 16.9C-3 16.9 -4 16.5 -4.2 15.6Z"/></g>
+                <path d="M20.4 1.6H27.6L31.2 22.6H27.3L24 8.6L20.7 22.6H16.8Z" fill="var(--ild-pant)"/>
+              </svg>
+              <svg class="a-sis-m m2 a-dm-mark" viewBox="0 0 120 112" width="16" height="15" fill="none" focusable="false">
+                <path d="M12 41 C32 14, 88 14, 108 41 C86 24, 34 24, 12 41 Z" fill="var(--dm-ink)" stroke="var(--dm-gold)" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M30 47 H57 V57 H40 V92 H70 V84 H64 V75 H82 V57 H73 V63 H78 V70 H64 V47 H92 V84 H77 V102 H30 Z" fill="var(--dm-ink)"/>
+                <rect x="82" y="92" width="12" height="12" fill="var(--dm-seal)"/>
+              </svg>
+              <svg class="a-sis-m m3 a-lf-mark" viewBox="0 0 116 74" width="20" height="13" fill="none" focusable="false">
+                <path d="M6 68 C26 54, 46 40, 62 29" stroke="var(--lf-trail)" stroke-width="5" stroke-linecap="round"/>
+                <path d="M44 14 L108 11 L66 31 Z" fill="var(--lf-body)" stroke="var(--lf-wing)" stroke-width="3.2" stroke-linejoin="round"/>
+                <path d="M66 31 L108 11 L73 50 Z" fill="var(--lf-body)" stroke="var(--lf-wing)" stroke-width="3.2" stroke-linejoin="round"/>
+                <path d="M58 27 L106 12 L68 35 Z" fill="var(--lf-trail)"/>
+              </svg>
+            </span>
+            <svg class="a-sis-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+
+          <div class="a-sis-pop" id="sisterPop" role="dialog" aria-label="자매 서비스 바로가기" aria-hidden="true">
+            <div class="a-sis-stage">
+              <button type="button" class="a-sis-nav" id="sisPrev" aria-label="이전 서비스">‹</button>
+              <div class="a-sis-orbs" id="sisOrbs" role="tablist" aria-label="서비스 로고 선택">
+                <button type="button" class="a-sis-orb" role="tab" aria-selected="true" data-sis="0" aria-label="일다리">
+                  <svg class="a-ild-mark" viewBox="-5 0 59 24" width="32" height="14" aria-hidden="true" focusable="false">
+                    <path d="M5 14Q14 4.2 24 3.2Q34 4.2 43 14M12.5 14Q17 6.8 24 5.4Q31 6.8 35.5 14" fill="none" stroke="url(#ildMarkG)" stroke-width="1.6"/>
+                    <g fill="url(#ildMarkG)"><path d="M-4.2 15.6C-4.5 14.2 -3 13.2 -0.8 13.3C6 13.6 15 13.7 24 13.8C32 13.9 39 14.1 44 14.4L52.4 14.8L44.6 15.05L50.4 15.4L44.4 15.7L48.6 16.05L44 16.25L46.2 16.6L42.6 16.4C36 16.5 28 16.5 20 16.5C11 16.5 3 16.8 -1.6 16.9C-3 16.9 -4 16.5 -4.2 15.6Z"/></g>
+                    <path d="M20.4 1.6H27.6L31.2 22.6H27.3L24 8.6L20.7 22.6H16.8Z" fill="var(--ild-pant)"/>
+                  </svg>
+                </button>
+                <button type="button" class="a-sis-orb" role="tab" aria-selected="false" data-sis="1" aria-label="두루모두">
+                  <svg class="a-dm-mark" viewBox="0 0 120 112" width="22" height="21" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M12 41 C32 14, 88 14, 108 41 C86 24, 34 24, 12 41 Z" fill="var(--dm-ink)" stroke="var(--dm-gold)" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M30 47 H57 V57 H40 V92 H70 V84 H64 V75 H82 V57 H73 V63 H78 V70 H64 V47 H92 V84 H77 V102 H30 Z" fill="var(--dm-ink)"/>
+                    <rect x="82" y="92" width="12" height="12" fill="var(--dm-seal)"/>
+                  </svg>
+                </button>
+                <button type="button" class="a-sis-orb" role="tab" aria-selected="false" data-sis="2" aria-label="랜도파이">
+                  <svg class="a-lf-mark" viewBox="0 0 116 74" width="28" height="18" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M6 68 C26 54, 46 40, 62 29" stroke="var(--lf-trail)" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M44 14 L108 11 L66 31 Z" fill="var(--lf-body)" stroke="var(--lf-wing)" stroke-width="3.2" stroke-linejoin="round"/>
+                    <path d="M66 31 L108 11 L73 50 Z" fill="var(--lf-body)" stroke="var(--lf-wing)" stroke-width="3.2" stroke-linejoin="round"/>
+                    <path d="M58 27 L106 12 L68 35 Z" fill="var(--lf-trail)"/>
+                  </svg>
+                </button>
+              </div>
+              <button type="button" class="a-sis-nav" id="sisNext" aria-label="다음 서비스">›</button>
+            </div>
+            <div class="a-sis-card" id="sisCard">
+              <div class="a-sis-head">
+                <div class="a-sis-big" id="sisBigLogo" aria-hidden="true"></div>
+                <span class="a-sis-name" id="sisName">일다리</span>
+                <span class="a-sis-tag" id="sisTag">직업상담사</span>
+              </div>
+              <p class="a-sis-desc" id="sisDesc">내담자·사업을 골라 상담 도구와 법령 비서를 한 화면에 잇는 실무 데스크</p>
+              <a class="a-sis-go" id="sisGo" href="desk/">일다리로 이동 →</a>
+              <div class="a-sis-foot">
+                <span>좌우 · 스크롤 · 드래그로 전환</span>
+                <span class="a-sis-dots" aria-hidden="true">
+                  <i class="a-sis-dot" data-dot="0" aria-current="true"></i>
+                  <i class="a-sis-dot" data-dot="1"></i>
+                  <i class="a-sis-dot" data-dot="2"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="a-status" role="status" aria-label="사이트 상태와 한국 시간">
         <span class="a-dot" aria-hidden="true"></span>
@@ -3684,6 +3813,89 @@ window.addEventListener('jc-sync-change',function(){
 });
 
 /* 첫 방문 안내는 첫 화면 온보딩(assets/onboard.js)이 맡는다 — 여기서는 단추에 점을 찍지 않는다. */
+})();
+(function(){
+  'use strict';
+  var dock=document.getElementById('sisterDock'),btn=document.getElementById('ildariLnk'),pop=document.getElementById('sisterPop');
+  if(!dock||!btn||!pop)return;
+  var prod=location.hostname==='witw.pages.dev';
+  var ITEMS=[
+    {name:'일다리',tag:'직업상담사',desc:'내담자·사업을 골라 상담 도구와 법령 비서를 한 화면에 잇는 실무 데스크',href:prod?'https://ildari.pages.dev/':'desk/',cta:'일다리로 이동 →'},
+    {name:'두루모두',tag:'대표·인사팀',desc:'공고 위반 검수·4대보험 실부담·고용지원금·노무 SOS를 챙기는 결재 원장',href:prod?'https://durumodu.pages.dev/':'durumodu/',cta:'두루모두로 이동 →'},
+    {name:'랜도파이',tag:'20대 구직자',desc:'공고 해체·자소서 가이드·AI 말투 세척·면접 3D 카드로 준비하는 스튜디오',href:prod?'https://landofy.pages.dev/':'landofy/',cta:'랜도파이로 이동 →'}
+  ];
+  var orbs=pop.querySelectorAll('.a-sis-orb'),dots=pop.querySelectorAll('.a-sis-dot');
+  var big=document.getElementById('sisBigLogo'),nm=document.getElementById('sisName'),tg=document.getElementById('sisTag');
+  var ds=document.getElementById('sisDesc'),go=document.getElementById('sisGo'),card=document.getElementById('sisCard');
+  var idx=0,open=false,wheelLock=0;
+
+  function show(next){
+    idx=(next+ITEMS.length)%ITEMS.length;
+    var it=ITEMS[idx];
+    orbs.forEach(function(o,i){o.setAttribute('aria-selected',i===idx?'true':'false');});
+    dots.forEach(function(d,i){if(i===idx)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});
+    if(big&&orbs[idx])big.innerHTML=orbs[idx].innerHTML;
+    if(nm)nm.textContent=it.name;
+    if(tg)tg.textContent=it.tag;
+    if(ds)ds.textContent=it.desc;
+    if(go){go.href=it.href;go.textContent=it.cta;}
+  }
+  function setOpen(v){
+    open=!!v;
+    pop.classList.toggle('open',open);
+    pop.setAttribute('aria-hidden',open?'false':'true');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  }
+
+  show(0);
+  btn.addEventListener('click',function(e){e.stopPropagation();setOpen(!open);});
+  orbs.forEach(function(o){o.addEventListener('click',function(){show(Number(o.getAttribute('data-sis')||0));});});
+  var prev=document.getElementById('sisPrev'),next=document.getElementById('sisNext');
+  if(prev)prev.addEventListener('click',function(){show(idx-1);});
+  if(next)next.addEventListener('click',function(){show(idx+1);});
+
+  /* 마우스 휠 / 트랙패드 스크롤 전환 */
+  pop.addEventListener('wheel',function(e){
+    if(!open)return;
+    e.preventDefault();
+    var now=Date.now();
+    if(now-wheelLock<200)return;
+    var delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+    if(Math.abs(delta)<8)return;
+    wheelLock=now;
+    show(delta>0?idx+1:idx-1);
+  },{passive:false});
+
+  /* 드래그 & 스와이프 전환 (포인터 고무줄 피드백) */
+  var dragX=0,dragging=false;
+  function onDown(e){
+    if(e.target&&e.target.closest&&e.target.closest('a,button.a-sis-nav'))return;
+    dragging=true;dragX=e.clientX;
+  }
+  function onMove(e){
+    if(!dragging||!card)return;
+    var dx=Math.max(-42,Math.min(42,e.clientX-dragX));
+    card.style.transform='translate3d('+dx+'px,0,0)';
+  }
+  function onUp(e){
+    if(!dragging)return;
+    dragging=false;
+    var dx=e.clientX-dragX;
+    if(card)card.style.transform='';
+    if(Math.abs(dx)>=28)show(dx<0?idx+1:idx-1);
+  }
+  pop.addEventListener('pointerdown',onDown);
+  window.addEventListener('pointermove',onMove);
+  window.addEventListener('pointerup',onUp);
+  window.addEventListener('pointercancel',function(){dragging=false;if(card)card.style.transform='';});
+
+  document.addEventListener('click',function(e){if(open&&!dock.contains(e.target))setOpen(false);});
+  document.addEventListener('keydown',function(e){
+    if(!open)return;
+    if(e.key==='Escape'){setOpen(false);btn.focus();}
+    else if(e.key==='ArrowLeft'){e.preventDefault();show(idx-1);}
+    else if(e.key==='ArrowRight'){e.preventDefault();show(idx+1);}
+  });
 })();
 </script>
 </body>
