@@ -7,6 +7,8 @@
 > **최상위 규범: [`CONSTITUTION.md`](CONSTITUTION.md)** — 여섯 조항(저작권·지재권 / 사실·시행일 / 유출·개인정보 / 유기적 연결 / 심미성·성능 / 기록·자기검증)과 §7 자가검증 체크리스트. **이 문서와 어긋나면 헌법이 이긴다.** 착수 전에 헌법을 먼저 읽고, PR 전에 §7을 O/X로 채운다(X가 하나라도 있으면 머지 금지).
 >
 > **다음: 역할 분리 헌장 [`ops/ROLES.md`](ops/ROLES.md)** — 누가(태화님·클로드·피클·Make·예약 작업) 무엇을 하고, 연결 툴(Notion·Make·Drive/Sheets·Supabase·Playwright·GitHub)을 어떻게 쓰는지의 원본이다. ID·링크는 [`ops/CONNECTORS.md`](ops/CONNECTORS.md). 세션 시작 훅(`.claude/hooks/session-start.sh`)이 요약을 자동으로 보여 준다.
+>
+> **목차 지도: [`AGENTS.md`](AGENTS.md)** — 보안·테스팅·디자인·배포의 정본 문서로 가는 입구(1줄 + 경로만). 제미나이는 [`GEMINI.md`](GEMINI.md)에서 시작한다.
 
 직업상담 통합 자료실(정적 사이트, 빌드 없음, GitHub Pages). 두 사이트가 한 저장소에 있다 — 자료실 **위트(WITW**, `witw.pages.dev`)와 업무 데스크 **일다리(ILDARI**, `ildari.pages.dev`/`desk/`). 각 섹터는 `폴더/index.html` 한 파일(일부는 `app.js`·`data/` 분리)이고, 공용 층은 `assets/core.js`(언더시스템 — 모든 지면 머리의 첫 스크립트), `assets/prefs.js`(테마·글자 크기·집중 보기·디자인 층·접기), `assets/marker.js`(형광펜·포스트잇), `assets/sync.js`(선택 로그인·연동), `assets/assistant.js`(자료실 비서 — 모든 지면 공통. marker.js가 자동으로 넣는다)다.
 
@@ -116,6 +118,21 @@
 - 태화님은 비전공자다. 보고는 짧게, 무엇이 바뀌었고 무엇을 실기기로 확인해 주면 되는지만.
 - 노션 개발일지는 맨 아래에 시간순으로 덧붙이고, 개발 용어 대신 「무엇을 왜 고쳤는지 · 무엇이 좋아졌는지」로 쓴다.
 
+## 기록 — 네 영역의 정본 (PR 마감 전 의무)
+
+**보안·테스팅·디자인 규격·배포를 새로 만들거나 강화했으면, PR을 마감(머지)하기 전에 그 영역의 정본 문서에 기록한다.** 기록이 없는 PR은 끝난 것이 아니다 — 다음 세션이 같은 자리에서 다시 판단하게 된다.
+
+| 무엇을 새로 만들거나 강화했나 | 정본 문서 | 무엇을 적나 |
+|---|---|---|
+| 보안 — 내부 문서 차단·크롤러 비노출·인증·세션·RLS·키 암호화·개인정보 마스킹·한도·주입 차단·보안 헤더·시크릿 | [`docs/SECURITY.md`](docs/SECURITY.md) | 위협 → 장치 → 파일 자리 → 확인 명령과 실측 결과 |
+| 테스팅 — 정적 검사·스모크·회귀·시험 문항·프로브·게이트 | [`docs/TESTING.md`](docs/TESTING.md) | 무엇을 재는가 · 어디서 도는가(CI 자리) · 고의 위반으로 잡히는가 |
+| 디자인 규격 — 원칙·토큰·모션·기하·패턴 | [`DESIGN.md`](DESIGN.md) · 해당 [`design/patterns/*.md`](design/patterns/) | 바뀐 규칙과 적용 범위(본문은 늘리지 않는다) |
+| 배포·CI — Pages 프로젝트·`JC_SITE`·Pages Functions·Edge Function·워크플로·환경변수 | [`docs/DEPLOY.md`](docs/DEPLOY.md) | 바뀐 지형(주소·분기·변수 이름)과 배포 뒤 확인 결과 |
+
+- **값은 적지 않는다** — 키·토큰·Supabase 주소·프로젝트 참조·Drive URL·Make 번호는 이름만(헌법 3-2).
+- 어느 문서에 넣을지 애매하면 [`AGENTS.md`](AGENTS.md) 「의무 기록 규칙」을 본다. 두 곳의 표는 같아야 한다(한쪽만 고치지 않는다).
+- 공용 파일(`DESIGN.md`·`design/HANDOFF.md`·`ops/TODO.md`·`assets/`)을 건드리는 기록은 위 「피클과 병렬 작업」 규칙대로 대화실에 먼저 한 줄 남긴다.
+
 ## 작업 끝 — 반드시 남긴다
 
 1. 새로 정리한 노하우는 **그 유형의 `design/patterns/*.md`에 누적**한다(날짜, 어디에 썼는지, 왜). 이 저장소의 패턴은 유형별 모듈에 쌓고, `DESIGN.md`에는 §9 적중 이력·§10 도태 목록·§11 인덱스에 한 줄만 더한다. **`DESIGN.md` 본문을 늘리지 않는다.**
@@ -124,3 +141,4 @@
 4. 손맛을 건드렸으면 `design-lead` 스킬 ⑥의 **백지 프레임·프레임 간격·44px·연속 입력 지연**을 실측하고 숫자를 커밋 메시지나 HANDOFF에 적는다.
 5. 큰 작업은 단계마다 커밋하고 `design/HANDOFF.md`의 [완료된 단계 / 남은 작업 / 다음 시작 파일]을 갱신한다(중단 대비).
 6. README의 해당 섹터 설명이 바뀌었으면 함께 고친다.
+7. 보안·테스팅·디자인 규격·배포를 새로 만들거나 강화했으면 그 영역 정본 문서(`docs/SECURITY.md`·`docs/TESTING.md`·`DESIGN.md`·`docs/DEPLOY.md`)에 기록했다 — 위 「기록 — 네 영역의 정본」.
