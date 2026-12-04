@@ -47,7 +47,7 @@
 |---|---|---|
 | 라이선스 | 레코드마다 `license.type`·`license.name`의 **재가공 허용 여부** | 표기 없음·빈 칸, 판정할 수 없는 표기, All Rights Reserved·무단 복제 금지, 재가공 불허(공공누리 2~4유형·미부착·언론·CC BY-NC/ND·FACTS-ONLY)를 **Track A로** 실은 경우, Track B인데 원문 몸통(`body`·`body_original`)을 담은 경우 |
 | 시행일 | `efYd`·`effective`·`effective_date`·`enforced_at`·`시행일자` | 날짜 모양이 아님, **오늘(KST)보다 뒤**(아직 시행되지 않은 개정본) |
-| 형식·메타 | 출처 URL, 기준일, 문서 종류별 필수 항목 | URL 없음, 기준일 없음, `count` 불일치, 브리핑 `three_step` 빈 칸, 원문 뉴스의 Track A·`rights.full_text_allowed`·`body_original`, 법전 `law_url`·`effective`·`articles[].paras`, 신산업 `edition.date`·출처 id |
+| 형식·메타 | 출처 URL, 기준일, 문서 종류별 필수 항목 | URL 없음, 기준일 없음, `count` 불일치, 브리핑 `three_step` 빈 칸, 원문 뉴스의 Track A·`rights.full_text_allowed`·`body_original`, 법전 `law_url`·`effective`·`articles[].paras`, 신산업 `edition.date`·`items[].source_id`, 아웃룩 `edition.date`·`items[].source_ids`(배열의 id가 모두 `sources`에 있는지) |
 
 **허용 표기(A)** — 공공누리 제0·1유형, 퍼블릭 도메인, CC BY 3.0·4.0, 공공데이터포털 이용허락범위 제한 없음,
 OpenDART 공식 OpenAPI, 법령 원문(저작권법 제7조).
@@ -69,6 +69,7 @@ python3 ops/scripts/collect_gate.py briefing/data/*.json emerging/data/emerging.
 ```
 
 - 종료코드 **0 통과 · 1 차단 · 2 파일을 읽지 못함**. 차단 사유는 「어디(경로)」와 「무엇을 하면 되는지」를 함께 적는다.
+- 출처 참조는 섹터마다 계약이 다르다 — 신산업은 항목마다 `source_id`(단수), 아웃룩은 `source_ids`(배열). 게이트는 두 모양을 모두 읽어 가리킨 id가 `sources`에 있는지 본다(2026-12-05).
 - `--kind`를 주지 않으면 구조로 문서 종류(`openapi`·`briefing`·`news`·`emerging`·`law`·`thermometer`)를 알아낸다.
 - 새 라이선스 표기를 만나면 `LICENSE_PATTERNS`에 근거와 함께 한 줄 넣고, `A_TYPES`·`B_TYPES` 중 어디인지 정한다.
   판정할 수 없는 표기를 통과시키는 대신 **막고 정책표에 더하게** 만들었다(모르는 것을 허용하지 않는다).

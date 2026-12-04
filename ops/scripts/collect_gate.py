@@ -17,7 +17,8 @@
      **아직 시행되지 않은** 개정본이 현행 자료에 섞이는 것을 막는다. 날짜 모양이 아니어도 막는다.
   3) 형식·메타 — 출처 URL, 기준일(수집·확인 시각), 문서 종류별 필수 항목
      (openapi `count`·`source`, briefing `cards[].three_step`, news Track A·`rights`,
-     law `laws[].effective`·`articles[].paras`, emerging `edition.date`).
+     law `laws[].effective`·`articles[].paras`, emerging `edition.date`와
+     `items[].source_id`, outlook `items[].source_ids` — 가리킨 출처 id가 `sources`에 있는지).
 
 왜 CI와 따로 두나
 ----------------
@@ -185,6 +186,36 @@ def _walk(node, path: str = ""):
     elif isinstance(node, list):
         for index, value in enumerate(node):
             yield from _walk(value, f"{path}[{index}]" if path else f"[{index}]")
+
+
+def item_source_refs(item):
+    """항목이 가리키는 출처 id를 모은다 — 단수 `source_id`와 배열 `source_ids` 둘 다.
+
+    섹터마다 계약이 다르다. 신산업(`emerging/data/emerging.json`)은 항목마다 출처 하나를
+    `source_id`로 적고, 일자리 전망(`outlook/data/outlook.json`)은 `source_ids` 배열에 그날
+    칼럼이 쓴 출처를 모두 적는다(SCHEMA.md 4). 게이트는 어느 쪽이 와도 **가리킨 id가 모두
+    `sources`에 있는지** 본다 — 단수만 보면 아웃룩 항목은 늘 「None」을 가리키는 것으로
+    읽혀 정상 자료가 막힌다.
+
+    반환: `(refs, problems)`. refs는 `[(칸 이름, id), ...]`, problems는 모양이 틀린 칸 설명.
+    """
+    refs, problems = [], []
+    if not isinstance(item, dict):
+        return refs, problems
+    single = item.get("source_id")
+    if single is not None and str(single).strip():
+        refs.append(("source_id", str(single).strip()))
+    many = item.get("source_ids")
+    if many is not None:
+        if not isinstance(many, list):
+            problems.append(f"source_ids가 배열이 아니다({type(many).__name__})")
+        else:
+            for ref in many:
+                if not isinstance(ref, str) or not ref.strip():
+                    problems.append(f"source_ids에 출처 id가 아닌 값 「{ref}」이 있다")
+                else:
+                    refs.append(("source_ids", ref.strip()))
+    return refs, problems
 
 
 def kst_today() -> date:
@@ -527,8 +558,14 @@ def _check_meta(result: GateResult, doc, kind: str):
         sources = {source.get("id") for source in doc.get("sources") or [] if isinstance(source, dict)}
         for index, item in enumerate(doc.get("items") or []):
             where = f"items[{index}]"
-            if item.get("source_id") not in sources:
-                result.block(where, f"없는 출처 id 「{item.get('source_id')}」를 가리킨다")
+            refs, problems = item_source_refs(item)
+            for problem in problems:
+                result.block(where, problem)
+            if not refs and not problems:
+                result.block(where, "출처 id(source_id·source_ids)가 없다")
+            for field_name, ref in refs:
+                if ref not in sources:
+                    result.block(where, f"없는 출처 id 「{ref}」를 가리킨다({field_name})")
             if not re.match(r"^\d{4}-\d{2}-\d{2}$", str(item.get("date") or "")):
                 result.block(where, f"기사 날짜 「{item.get('date')}」가 YYYY-MM-DD가 아니다")
 
