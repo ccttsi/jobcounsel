@@ -611,7 +611,8 @@
     2: '02 · 공고 해체 & 위트 매칭',
     3: '03 · 자소서 논리 전략',
     4: '04 · 포트폴리오 목차 설계',
-    5: '05 · 면접 3D 플래시카드'
+    5: '05 · 면접 & 1분 프롬프터',
+    6: '06 · 전자서명 스튜디오'
   };
 
   var ROLE_SAMPLES = {
@@ -802,15 +803,16 @@
   }
 
   function syncDoneUI() {
+    var totalTracks = 6;
     var doneCount = Object.keys(doneSteps).filter(function (k) { return doneSteps[k]; }).length;
-    var pct = Math.round((doneCount / 5) * 100);
+    var pct = Math.round((doneCount / totalTracks) * 100);
     var doneEl = document.getElementById('lf-done-counter');
-    if (doneEl) doneEl.textContent = '준비도 ' + pct + '% (' + doneCount + ' / 5)';
+    if (doneEl) doneEl.textContent = '준비도 ' + pct + '% (' + doneCount + ' / ' + totalTracks + ')';
 
     var ring = document.getElementById('lf-ring-fg');
     if (ring) {
       var circ = 314.16;
-      ring.style.strokeDashoffset = (circ * (1 - doneCount / 5)).toFixed(2);
+      ring.style.strokeDashoffset = (circ * (1 - doneCount / totalTracks)).toFixed(2);
     }
 
     document.querySelectorAll('.lf-track-row').forEach(function (btn) {
@@ -831,7 +833,7 @@
 
   function goStep(step) {
     var prevStep = currentStep;
-    currentStep = Math.max(1, Math.min(5, step));
+    currentStep = Math.max(1, Math.min(6, step));
     document.querySelectorAll('.lf-track-row').forEach(function (btn) {
       var s = Number(btn.getAttribute('data-step'));
       btn.setAttribute('aria-selected', s === currentStep ? 'true' : 'false');
@@ -842,7 +844,7 @@
     var titleEl = document.getElementById('lf-now-title');
     if (titleEl) titleEl.textContent = TRACK_TITLES[currentStep] || '';
     var countEl = document.getElementById('lf-step-counter');
-    if (countEl) countEl.textContent = 'TRACK 0' + currentStep + ' / 05';
+    if (countEl) countEl.textContent = 'TRACK 0' + currentStep + ' / 06';
 
     if (prevStep !== currentStep) {
       spinDeg += 120;
@@ -858,8 +860,9 @@
     var prevBtn = document.getElementById('lf-prev');
     var nextBtn = document.getElementById('lf-next');
     if (prevBtn) prevBtn.disabled = currentStep === 1;
-    if (nextBtn) nextBtn.textContent = currentStep === 5 ? '처음으로 ↺' : '다음 ▶';
+    if (nextBtn) nextBtn.textContent = currentStep === 6 ? '처음으로 ↺' : '다음 ▶';
     syncDoneUI();
+    try { window.dispatchEvent(new CustomEvent('lf-step-change', { detail: { step: currentStep } })); } catch (e) {}
   }
 
   function parsePosting(rawText) {
@@ -1354,7 +1357,7 @@
     var prevBtn = document.getElementById('lf-prev');
     var nextBtn = document.getElementById('lf-next');
     if (prevBtn) prevBtn.addEventListener('click', function () { goStep(currentStep - 1); });
-    if (nextBtn) nextBtn.addEventListener('click', function () { goStep(currentStep === 5 ? 1 : currentStep + 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { goStep(currentStep === 6 ? 1 : currentStep + 1); });
 
     var roleSel = document.getElementById('lf-role');
     var postingTa = document.getElementById('lf-posting-text');
