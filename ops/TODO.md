@@ -11,6 +11,8 @@
 
 ## 1. 태화님 지시사항 (앞으로의 기준)
 
+- **2026-12-05 알바러시(albarush) 도메인 선점 뼈대 (누가: 피클)** — 다섯 번째 독립 사이트 «알바러시»(`albarush.pages.dev`)의 주소를 먼저 잡아 두려고 «준비 중» 한 장을 넣었다. `albarush/index.html`·`albarush/albarush.css`(제목 `ALBARUSH — 알바러시`·«알바러시는 준비 중입니다»·위트(witw)로 가는 길·바깥 CDN 없음·밝게/어둡게·48px) · `functions/_middleware.js` `albarushRoot()`(`JC_SITE=albarush`) · `validate_repo.py`(`SITE2_SHELL`·`SITE2_LABEL`·`EXPOSE_PUBLIC_DIRS`). **태화님 1회 클릭** — Cloudflare 대시보드에서 이 저장소로 Pages 프로젝트를 하나 더 만들고(빌드 명령 없음 · 출력 폴더 `/`) 환경변수 `JC_SITE=albarush`를 넣으면 `albarush.pages.dev`가 섭니다. 그전에는 `witw.pages.dev/albarush/`에서 봅니다.
+
 - **2026-12-04 본체 비서 라우터 앞 질문 고침 + 일다리 스모크 편입 (누가: 피클)** — 12-03 일다리에서 먼저 고친 라우터 앞 질문 결함이 자료실 본체(`assistant-proxy/index.ts`)에 남아 있었고, CI 스모크가 일다리(`/desk/`)를 재지 않았다.
   - [x] **라우터 앞 질문 고르기 한 곳으로** — `assistant/router-prev.js` 신설: 제 주제어가 아예 없는 짧은 물음(«얼마예요?»·«몇 퍼센트예요?»)에만 앞 턴을 라우터에 넘긴다. 자료실 서버(`index.ts`)·일다리 워커(`desk-ask.js`)가 **같은 파일**을 쓴다(사본은 `assistant-proxy/router-prev.js`). 일다리는 종전과 같은 동작(같은 식을 옮김).
   - [x] **고친 것** — 앞 턴 «월 300만원 벌고 35살, 5년 가입했어요. 실업급여 얼마예요?» 다음 «자발적으로 그만둬도 실업급여를 받을 수 있나요?»에서 라우터가 앞 턴 금액(13,870,080원)을 «결정론적 계산 결과»로 물려주던 것. 이제 라우터에 앞 턴을 안 넘겨 금액이 새지 않는다. 지침에 붙는 prev(맥락)는 그대로 둔다 — 이어지는 질문의 문장을 세우는 맥락이고, 성적표 러너(`aup_eval.mjs`)가 같은 자리에서 채점하므로 줄이면 채점이 라이브와 갈라진다.
