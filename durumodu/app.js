@@ -723,7 +723,11 @@
       }).then(function (r) { return r.json().catch(function () { return null; }); }).catch(function () { return null; }).then(function (data) {
         if (urlBtn) { urlBtn.disabled = false; urlBtn.textContent = 'URL 읽어 검수 ⚡'; }
         if (!data || !data.ok) {
-          if (urlStatus) urlStatus.textContent = (data && data.message) || '로그인·차단으로 페이지를 직접 읽지 못했습니다. 아래 칸에 공고 본문을 붙여 넣어 주세요.';
+          if (urlStatus) {
+            var bmsg = (data && data.message) || '해당 채용 사이트의 보안·접근 규정(robots.txt·봇 차단 등)상 URL 자동 읽기가 막혀 있습니다. 주요 채용 포털(잡코리아·사람인·고용24 등)은 자동 수집이 제한되므로, 아래 칸에 공고 내용을 직접 입력·붙여넣기 해 주세요.';
+            urlStatus.innerHTML =
+              '<span style="color:var(--danger,#b42318);font-weight:750">⛔ ' + esc(bmsg) + '</span>';
+          }
           return;
         }
         var lines = [];

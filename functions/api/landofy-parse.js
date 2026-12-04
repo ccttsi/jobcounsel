@@ -236,8 +236,18 @@ export async function onRequestPost(context) {
       return json({ ok: false, fallback: true, error: 'invalid_url', message: '공개 https:// 채용공고 주소만 읽을 수 있습니다.' }, 400);
     }
     const fetched = await fetchViaJina(url);
-    if (!fetched || fetched.length < 40) {
-      return json({ ok: false, fallback: true, error: 'fetch_failed', message: '채용 페이지가 로그인·차단으로 막혀 있어 공고 본문을 직접 붙여 넣어 주세요.' });
+    const looksBlocked = !fetched || fetched.length < 40 || (
+      fetched.length < 900 &&
+      /(?:access\s*denied|403\s*forbidden|cloudflare|captcha|verify\s*you\s*are\s*human|bot\s*detection|비정상적인\s*접근|접근이\s*차단|보안\s*문자|로그인이\s*필요합니다|권한이\s*없습니다)/i.test(fetched)
+    );
+    if (looksBlocked) {
+      return json({
+        ok: false,
+        blocked: true,
+        fallback: true,
+        error: 'fetch_blocked',
+        message: '해당 채용 사이트의 보안·접근 규정(robots.txt·봇 차단 등)상 URL 자동 읽기가 막혀 있습니다. 주요 채용 포털(잡코리아·사람인·고용24 등)은 자동 수집이 제한되므로, 공고 내용을 직접 입력·붙여넣기 하거나 화면을 캡처해 이미지로 올려 주세요.'
+      });
     }
     text = fetched;
     source = 'url';
