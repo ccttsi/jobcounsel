@@ -442,9 +442,9 @@ html[data-jc-tone="sepia"] .lf-brand{
 .lf-tool-card{
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 0.4rem;
-  padding: 0.85rem 0.95rem;
+  justify-content: flex-start;
+  gap: 0.45rem;
+  padding: 0.9rem 0.95rem;
   border-radius: 14px;
   border: 1.5px solid var(--border);
   background: var(--surface-2);

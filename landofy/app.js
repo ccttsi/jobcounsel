@@ -168,15 +168,19 @@
     var roleKey = (document.getElementById('lf-role') || {}).value || 'dev';
     var rawText = (document.getElementById('lf-posting-text') || {}).value || '';
     var companyUrl = ((document.getElementById('lf-company-url') || {}).value || '').trim();
-    var parsed = parsePosting(rawText);
+    var myExp = ((document.getElementById('lf-my-exp') || {}).value || '').trim();
+    var parsed = parsedOverride || parsePosting(rawText);
     var essayQuestions = essayItems.map(function (it) { return (it.question || '').trim(); }).filter(Boolean);
+    var mySkills = getUserSkills();
     return {
       roleKey: roleKey,
-      role: ROLE_LABELS[roleKey] || roleKey,
+      role: (parsedOverride && parsedOverride.jobTitle) || ROLE_LABELS[roleKey] || roleKey,
       companyUrl: companyUrl,
       must: parsed.must,
       nice: parsed.nice,
       keywords: parsed.keywords,
+      mySkills: mySkills,
+      myExp: myExp,
       essayQuestions: essayQuestions,
       parsed: parsed
     };
@@ -607,13 +611,14 @@
   }
 
   var TRACK_TITLES = {
-    1: '01 · 공고 & 기업 입력',
-    2: '02 · 공고 해체 & 위트 매칭',
+    1: '01 · 공고 입력 & 분석 시작',
+    2: '02 · 직무 해체 & 내 역량 입력',
     3: '03 · 자소서 논리 전략',
     4: '04 · 포트폴리오 목차 설계',
     5: '05 · 면접 & 1분 프롬프터',
     6: '06 · 전자서명 스튜디오'
   };
+  var parsedOverride = null;
 
   var ROLE_SAMPLES = {
     dev: {
@@ -893,21 +898,33 @@
     return { must: must, nice: nice, keywords: kws.slice(0, 10), text: safeText };
   }
 
-  function matchWitwTools(roleKey) {
-    var preferredIds = ['layer-merge', 'portfolio', 'interview', 'trait-flip', 'outlook', 'emerging'];
-    if (roleKey === 'counsel') preferredIds = ['intake', 'policy-match', 'law', 'cert', 'interview', 'layer-merge'];
-    if (roleKey === 'dev') preferredIds = ['emerging', 'outlook', 'portfolio', 'layer-merge', 'interview', 'trait-flip'];
+  function matchWitwTools(roleKey, parsed) {
+    // 구직자 전용 위트(WITW) 실전 도구 풀: KSA·직무분석 · 기업분석 · 자소서/서류 · 포폴 · 면접 · 직업/산업정보만 매칭 (상담사 전용 도구 제외)
+    var seekerPool = ['dacum', 'company', 'layer-merge', 'surgery', 'portfolio', 'interview', 'trait-flip', 'fin-lab', 'outlook', 'emerging', 'thermometer', 'careernet', 'cert', 'valuechain'];
+    var preferredIds = ['dacum', 'company', 'layer-merge', 'portfolio', 'interview', 'emerging'];
+    if (roleKey === 'pm') preferredIds = ['dacum', 'company', 'fin-lab', 'layer-merge', 'portfolio', 'interview'];
+    if (roleKey === 'design') preferredIds = ['dacum', 'portfolio', 'layer-merge', 'surgery', 'interview', 'trait-flip'];
+    if (roleKey === 'counsel') preferredIds = ['dacum', 'careernet', 'cert', 'layer-merge', 'surgery', 'interview'];
+
+    var txt = (parsed && parsed.text) ? parsed.text : '';
+    var boosted = [];
+    if (/자격|기사|면허|직업상담사/.test(txt)) boosted.push('cert');
+    if (/재무|매출|투자|상장|기업/.test(txt)) boosted.push('fin-lab');
+    if (/AI|로봇|반도체|신산업|클라우드/i.test(txt)) boosted.push('emerging');
+    if (/산업|전망|트렌드|밸류체인/.test(txt)) boosted.push('outlook');
+    if (/이력서|자소서|서류/.test(txt)) boosted.push('surgery');
+
+    var order = [];
+    boosted.concat(preferredIds).concat(seekerPool).forEach(function (id) {
+      if (seekerPool.indexOf(id) >= 0 && order.indexOf(id) < 0) order.push(id);
+    });
 
     var picked = [];
-    preferredIds.forEach(function (id) {
+    order.forEach(function (id) {
+      if (picked.length >= 6) return;
       var found = TOOLS.find(function (t) { return t.id === id; });
       if (found) picked.push(found);
     });
-    if (picked.length < 4 && TOOLS.length > 0) {
-      TOOLS.slice(0, 6).forEach(function (t) {
-        if (!picked.some(function (p) { return p.id === t.id; })) picked.push(t);
-      });
-    }
     return picked.slice(0, 6);
   }
 
@@ -1209,17 +1226,24 @@
     var roleKey = (document.getElementById('lf-role') || {}).value || 'dev';
     var rawText = (document.getElementById('lf-posting-text') || {}).value || '';
     var companyUrl = (document.getElementById('lf-company-url') || {}).value || '';
-    var parsed = parsePosting(rawText);
+    var myExp = ((document.getElementById('lf-my-exp') || {}).value || '').trim();
+    var parsed = parsedOverride || parsePosting(rawText);
     var sample = ROLE_SAMPLES[roleKey] || ROLE_SAMPLES.dev;
+    var summaryEl = document.getElementById('lf-parsed-summary');
+    if (summaryEl) {
+      summaryEl.textContent = (parsedOverride && parsedOverride.summary)
+        ? parsedOverride.summary
+        : ('지원 직무: ' + (ROLE_LABELS[roleKey] || roleKey) + ' · 필수 ' + parsed.must.length + '건 · 우대 ' + parsed.nice.length + '건');
+    }
 
-    // Track 2: 5축 시그널 바 + 해체
+    // Track 2: 4축 시그널 바 + 필수/우대 해체
     var breakdownEl = document.getElementById('lf-breakdown-out');
     if (breakdownEl) {
       var bars = [
         { k: '필수 요건', v: Math.min(100, parsed.must.length * 32) },
         { k: '우대 요건', v: Math.min(100, parsed.nice.length * 35) },
         { k: '핵심 키워드', v: Math.min(100, parsed.keywords.length * 18) },
-        { k: '협업·성과', v: /협업|지표|개선|상담|리서치/i.test(parsed.text) ? 88 : 35 }
+        { k: '협업·성과', v: /협업|지표|개선|상담|리서치/i.test(parsed.text || rawText) ? 88 : 35 }
       ];
       breakdownEl.innerHTML =
         '<div class="lf-bars">' +
@@ -1231,15 +1255,23 @@
           '<div class="lf-label">추출된 핵심 키워드</div>' +
           '<div class="lf-chip-row">' +
             (parsed.keywords.length
-              ? parsed.keywords.map(function (k) { return '<span class="lf-chip accent">' + k + '</span>'; }).join('')
-              : '<span class="lf-chip">공고 텍스트를 입력하면 키워드가 추출됩니다</span>') +
+              ? parsed.keywords.map(function (k) { return '<span class="lf-chip accent">' + esc(k) + '</span>'; }).join('')
+              : '<span class="lf-chip">Track 01에서 공고를 입력해 분석해 보세요</span>') +
           '</div>' +
         '</div>' +
         '<div class="lf-field">' +
           '<div class="lf-label">필수 자격 (Must-have · ' + parsed.must.length + '건)</div>' +
           '<ul class="lf-list">' +
-            (parsed.must.length ? parsed.must : ['공고의 필수 요건을 입력해 주세요.']).map(function (x) {
-              return '<li class="lf-item"><p class="lf-item-desc">• ' + x + '</p></li>';
+            (parsed.must.length ? parsed.must : ['Track 01에 공고 본문이나 URL을 입력해 주세요.']).map(function (x) {
+              return '<li class="lf-item"><p class="lf-item-desc">• ' + esc(x) + '</p></li>';
+            }).join('') +
+          '</ul>' +
+        '</div>' +
+        '<div class="lf-field">' +
+          '<div class="lf-label">우대 사항 (Nice-to-have · ' + parsed.nice.length + '건)</div>' +
+          '<ul class="lf-list">' +
+            (parsed.nice.length ? parsed.nice : ['우대 사항이 별도로 표시되지 않았습니다.']).map(function (x) {
+              return '<li class="lf-item"><p class="lf-item-desc">• ' + esc(x) + '</p></li>';
             }).join('') +
           '</ul>' +
         '</div>';
@@ -1247,13 +1279,15 @@
 
     var toolsEl = document.getElementById('lf-witw-tools-out');
     if (toolsEl) {
-      var matchedTools = matchWitwTools(roleKey);
+      var matchedTools = matchWitwTools(roleKey, parsed);
       toolsEl.innerHTML = '<div class="lf-tool-grid">' + matchedTools.map(function (t) {
         var href = t.href ? ('/' + t.href.replace(/^\.?\//, '')) : ('/' + t.id + '/');
+        var badge = t.badge ? ('<span class="lf-pill" style="align-self:flex-start;margin-bottom:0.15rem">' + esc(t.badge) + '</span>') : '';
         return (
           '<a class="lf-tool-card" href="' + href + '" target="_blank" rel="noopener noreferrer">' +
-            '<span class="lf-tool-name">' + (t.name || t.title || t.id) + '</span>' +
-            '<span class="lf-tool-desc">' + (t.desc || t.sub || '위트(WITW) 실전 도구 열기 →') + '</span>' +
+            badge +
+            '<span class="lf-tool-name">' + esc(t.name || t.title || t.id) + '</span>' +
+            '<span class="lf-tool-desc">' + esc(t.desc || t.sub || '위트(WITW) 구직자 실전 도구 열기 →') + '</span>' +
           '</a>'
         );
       }).join('') + '</div>';
@@ -1266,11 +1300,26 @@
     var essayEl = document.getElementById('lf-essay-out');
     if (essayEl) {
       var topKw = parsed.keywords.slice(0, 4).join(' · ') || '직무 핵심 역량';
+      var mySkList = getUserSkills().slice(0, 4).join(' · ');
+      var hasSession = false;
+      try { hasSession = /^[A-Za-z0-9._-]{20,}$/.test(localStorage.getItem('jc-sync-session') || ''); } catch (e) {}
+      var companyName = (parsedOverride && parsedOverride.company) ? parsedOverride.company : '';
+      var companyBrief = (parsedOverride && parsedOverride.companyBrief) ? parsedOverride.companyBrief : '';
+      var hostLabel = '';
+      if (companyUrl) {
+        try { hostLabel = new URL(companyUrl).hostname.replace(/^www\./, ''); } catch (e) { hostLabel = ''; }
+      }
+      var companyText = companyBrief
+        ? ((companyName ? ('<strong>' + esc(companyName) + '</strong> · ') : '') + esc(companyBrief) + (parsedOverride && parsedOverride.byok ? ' <span class="lf-pill">위트 비서(내 키) 연동</span>' : ' <span class="lf-pill">공고·무료 AI 분석</span>'))
+        : (companyUrl
+            ? ('채용공고 출처(<strong>' + esc(companyName || hostLabel || '입력 URL') + '</strong>)를 Track 01에서 <strong>공고 분석 시작</strong>으로 읽으면 기업 방향·인재상 연결 포인트를 자동으로 정리합니다. ' + (hasSession ? '<span class="lf-pill">위트 로그인(내 키) 활성</span>' : '<a href="/company/" target="_blank" rel="noopener noreferrer" style="color:var(--lime)">위트 기업 명함첩에서 찾기 →</a>'))
+            : 'Track 01에 채용공고 URL을 넣고 분석하면 기업 사업 방향·인재상 연결 포인트를 함께 정리합니다. (위트 로그인·내 Gemini 키 등록 시 실시간 심층 조회 자동 연동)');
+
       essayEl.innerHTML =
         '<ul class="lf-list">' +
-          '<li class="lf-item"><div class="lf-item-title">1. 지원동기 &amp; 직무 적합성 구조</div><p class="lf-item-desc">핵심 키워드(<strong>' + topKw + '</strong>) 중 본인이 직접 결과를 만든 경험 1건을 «문제 상황 → 선택한 기준 → 수치·산출물 → 회사 적용» 4단으로 배치하세요.</p></li>' +
-          '<li class="lf-item"><div class="lf-item-title">2. 필수 자격(Must-have) 증명 포인트</div><p class="lf-item-desc">필수 요건 첫 항목(<strong>' + (parsed.must[0] || '핵심 직무 요건') + '</strong>)을 실제로 수행한 증거(기간·역할·결과물)를 첫 두 문장에 꺼내세요.</p></li>' +
-          '<li class="lf-item"><div class="lf-item-title">3. 기업 맥락 연결 체크</div><p class="lf-item-desc">' + (companyUrl ? ('입력한 기업 URL(<code>' + companyUrl.replace(/</g, '&lt;') + '</code>)의 최근 방향·인재상과 내 경험 1가지를 연결해 마무리하세요.') : 'Track 01에 기업 URL을 넣으면 연결 포인트를 함께 정리합니다.') + '</p></li>' +
+          '<li class="lf-item"><div class="lf-item-title">1. 지원동기 &amp; 직무 적합성 구조</div><p class="lf-item-desc">핵심 키워드(<strong>' + esc(topKw) + '</strong>) 중 본인이 직접 결과를 만든 경험' + (myExp ? (' — 입력한 역량(<strong>' + esc(myExp.slice(0, 45)) + '</strong>) 중심') : '') + '을 «문제 상황 → 선택한 기준 → 수치·산출물 → 회사 적용» 4단으로 배치하세요.</p></li>' +
+          '<li class="lf-item"><div class="lf-item-title">2. 필수 자격(Must-have) 증명 포인트</div><p class="lf-item-desc">필수 요건 첫 항목(<strong>' + esc(parsed.must[0] || '핵심 직무 요건') + '</strong>)을' + (mySkList ? (' 보유 스킬(<strong>' + esc(mySkList) + '</strong>)과 연결해') : '') + ' 실제로 수행한 증거(기간·역할·결과물)를 첫 두 문장에 꺼내세요.</p></li>' +
+          '<li class="lf-item"><div class="lf-item-title">3. 기업 맥락 연결 체크</div><p class="lf-item-desc">' + companyText + '</p></li>' +
         '</ul>';
     }
 
@@ -1363,16 +1412,125 @@
     var postingTa = document.getElementById('lf-posting-text');
     var urlInput = document.getElementById('lf-company-url');
 
-    function loadSampleForRole(roleKey) {
+    function detectLocalRole(txt) {
+      if (/직업상담|고용24|국민취업|내일배움|고용서비스|상담사/.test(txt)) return 'counsel';
+      if (/UI\/UX|프로덕트\s*디자이너|Figma|UX\s*디자인|디자인\s*시스템/i.test(txt)) return 'design';
+      if (/서비스\s*기획|\bPM\b|\bPO\b|요구사항\s*정의|화면\s*설계|리텐션/i.test(txt)) return 'pm';
+      return 'dev';
+    }
+
+    function loadSampleForRole(roleKey, autoGo) {
       var s = ROLE_SAMPLES[roleKey] || ROLE_SAMPLES.dev;
+      parsedOverride = null;
+      if (roleSel) roleSel.value = roleKey;
       if (postingTa) postingTa.value = s.text;
-      if (urlInput) urlInput.value = s.url;
+      if (urlInput) urlInput.value = '';
       selectedSkills = {};
       var defaults = (ROLE_SKILLS[roleKey] || []).slice(0, 3);
       defaults.forEach(function (k) { selectedSkills[k] = true; });
       renderSkillChips(roleKey);
       renderAllTracks();
+      if (autoGo) goStep(2);
     }
+
+    function startAnalyze() {
+      var btn = document.getElementById('lf-start-analyze');
+      var stEl = document.getElementById('lf-parse-status');
+      var txt = (postingTa && postingTa.value || '').trim();
+      var url = (urlInput && urlInput.value || '').trim();
+      var hasImg = !!(previewImg && previewImg.src && previewImg.style.display === 'block');
+
+      if (!txt && !url && !hasImg) {
+        if (stEl) stEl.textContent = '공고 본문 붙여넣기, 채용공고 URL 넣기, 또는 공고 이미지 첨부 중 하나를 먼저 입력해 주세요.';
+        if (postingTa) postingTa.focus();
+        return;
+      }
+
+      if (btn) { btn.disabled = true; btn.textContent = url && !txt ? '채용공고 URL 읽는 중…' : '공고 분석 중…'; }
+      if (stEl) stEl.textContent = url && !txt ? '채용공고 페이지에서 직무·필수자격·우대사항을 읽어 오는 중입니다…' : '직무·필수자격·우대사항을 구조화하는 중입니다…';
+
+      var sessionToken = '';
+      try { sessionToken = localStorage.getItem('jc-sync-session') || ''; } catch (e) {}
+
+      fetch('/api/landofy-parse', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ url: url, text: txt, session: sessionToken })
+      }).then(function (r) { return r.json().catch(function () { return null; }); }).catch(function () { return null; }).then(function (data) {
+        if (data && data.ok) {
+          parsedOverride = {
+            role: data.role || 'dev',
+            jobTitle: data.jobTitle || ROLE_LABELS[data.role] || '지원 직무',
+            company: data.company || '',
+            companyBrief: data.companyBrief || '',
+            byok: !!data.byok,
+            must: data.must || [],
+            nice: data.nice || [],
+            keywords: data.keywords || [],
+            summary: (data.company ? (data.company + ' · ') : '') + (data.jobTitle || '') + ' — ' + (data.summary || ''),
+            text: data.extractedText || txt
+          };
+          if (data.extractedText && postingTa && !txt) postingTa.value = data.extractedText;
+          if (roleSel && data.role) roleSel.value = data.role;
+          renderSkillChips(data.role || 'dev');
+          if (stEl) stEl.textContent = '분석 완료! Track 02에서 필수자격·우대사항을 확인하고 내 역량을 입력해 보세요.';
+        } else {
+          parsedOverride = null;
+          var guessed = detectLocalRole(txt);
+          if (roleSel) roleSel.value = guessed;
+          renderSkillChips(guessed);
+          if (stEl) {
+            stEl.textContent = (data && data.message)
+              ? data.message
+              : (url && !txt ? 'URL 자동 읽기가 제한된 페이지이거나 로컬 미리보기입니다. 공고 본문을 붙여 넣으면 더 정확히 해체됩니다.' : '공고 본문 분석 완료! Track 02에서 내 역량을 입력해 보세요.');
+          }
+        }
+        if (btn) { btn.disabled = false; btn.textContent = '공고 분석 시작 →'; }
+        doneSteps[1] = true;
+        renderAllTracks();
+        goStep(2);
+      });
+    }
+
+    var startBtn = document.getElementById('lf-start-analyze');
+    if (startBtn) startBtn.addEventListener('click', startAnalyze);
+    if (urlInput) {
+      urlInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); startAnalyze(); }
+      });
+    }
+    if (postingTa) {
+      postingTa.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); startAnalyze(); }
+      });
+      postingTa.addEventListener('input', function () { parsedOverride = null; renderAllTracks(); });
+    }
+    document.querySelectorAll('#lf-sample-chips [data-sample]').forEach(function (sbtn) {
+      sbtn.addEventListener('click', function () { loadSampleForRole(sbtn.getAttribute('data-sample') || 'dev', false); });
+    });
+
+    var goEssayBtn = document.getElementById('lf-go-essay');
+    if (goEssayBtn) {
+      goEssayBtn.addEventListener('click', function () {
+        doneSteps[2] = true;
+        syncDoneUI();
+        goStep(3);
+      });
+    }
+
+    var myExpTa = document.getElementById('lf-my-exp');
+    if (myExpTa) myExpTa.addEventListener('input', renderAllTracks);
+
+    if (roleSel) {
+      roleSel.addEventListener('change', function () {
+        var rk = roleSel.value;
+        selectedSkills = {};
+        (ROLE_SKILLS[rk] || []).slice(0, 3).forEach(function (k) { selectedSkills[k] = true; });
+        renderSkillChips(rk);
+        renderAllTracks();
+      });
+    }
+    loadSampleForRole('dev', false);
 
     var skillChipsBox = document.getElementById('lf-skill-chips');
     if (skillChipsBox) {
@@ -1425,11 +1583,6 @@
     }
     updateTimerUI();
 
-    if (roleSel) {
-      roleSel.addEventListener('change', function () { loadSampleForRole(roleSel.value); });
-      loadSampleForRole(roleSel.value);
-    }
-    if (postingTa) postingTa.addEventListener('input', renderAllTracks);
     if (urlInput) urlInput.addEventListener('input', renderAllTracks);
 
     var fileInput = document.getElementById('lf-image-file');
