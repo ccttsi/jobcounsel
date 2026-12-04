@@ -36,10 +36,26 @@ function json(body, status = 200) {
   });
 }
 
+// 채용담당자 정보·연락처·이메일·개인정보·민감정보 줄을 원천 제거한다(읽지도·전달하지도 않음).
+const RECRUITER_LINE_RE = /(?:채용\s*담당자|인사\s*담당자|담당자\s*명|담당자\s*정보|담당자\s*연락처|담당자\s*이메일|문의처|전화번호|휴대폰|핸드폰|팩스|FAX|E-?mail|이메일|대표자\s*명|사업자\s*등록\s*번호|주민등록번호|계좌번호)/i;
+
+function stripRecruiterPii(raw) {
+  const lines = String(raw == null ? '' : raw)
+    .replace(/<[^>]*>/g, ' ')
+    .split(/\r?\n/)
+    .filter((line) => !RECRUITER_LINE_RE.test(line));
+  let s = lines.join('\n')
+    .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '')
+    .replace(/\b(?:01[016789]|02|0[3-9]\d|070|1[568]\d{2})[-.\s)]*\d{3,4}[-.\s]*\d{4}\b/g, '')
+    .replace(/\b\d{6}-?[1-4]\d{6}\b/g, '')
+    .replace(/\b\d{3}-\d{2}-\d{5}\b/g, '');
+  if (PII && typeof PII.mask === 'function') s = PII.mask(s).text;
+  return s;
+}
+
 function clean(v, max) {
-  const s = String(v == null ? '' : v).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-  const m = (PII && typeof PII.mask === 'function') ? PII.mask(s).text : s;
-  return m.slice(0, max);
+  const s = stripRecruiterPii(v).replace(/\s+/g, ' ').trim();
+  return s.slice(0, max);
 }
 
 function isPublicHttpsUrl(raw) {
@@ -133,8 +149,9 @@ const PARSE_SYSTEM = [
   '2. role은 반드시 "dev", "pm", "design", "counsel" 중 가장 가까운 하나를 고른다.',
   '3. must(필수 자격·주요 업무) 최대 5개, nice(우대 사항) 최대 4개, keywords(핵심 직무 키워드) 최대 8개.',
   '4. companyBrief에는 공고 본문에서 읽히는 기업의 사업 분야·팀 방향·원하는 인재상 연결 포인트를 2문장(130자 이내)으로 정리한다.',
-  '5. 각 항목은 한 줄(80자 이내)로 간결하게 다듬는다.',
-  '6. 출력은 JSON 객체 하나만 반환한다:',
+  '5. 채용담당자 성명·연락처·이메일·대표자명·개인정보·민감정보는 절대 읽거나 포함하지 않는다.',
+  '6. 각 항목은 한 줄(80자 이내)로 간결하게 다듬는다.',
+  '7. 출력은 JSON 객체 하나만 반환한다:',
   '{"role":"dev","jobTitle":"지원 직무명(30자 이내)","company":"기업명(없으면 빈 문자열)","companyBrief":"기업 사업·방향·인재상 연결 포인트(130자 이내)","must":["..."],"nice":["..."],"keywords":["..."],"summary":"공고 핵심 한 줄 요약(60자 이내)"}'
 ].join('\n');
 
