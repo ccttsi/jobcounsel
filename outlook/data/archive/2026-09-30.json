@@ -1,0 +1,251 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-09-30T09:00:00+09:00",
+  "edition": {
+    "no": 94,
+    "date": "2026-09-30",
+    "weekday": "수",
+    "title": "로봇·방산·이차전지 특화단지 3곳, 12조",
+    "reading_minutes": 3,
+    "data_status": "ok",
+    "empty_drivers": [
+      "d1",
+      "d2",
+      "d3",
+      "d6",
+      "d7",
+      "d8",
+      "d9"
+    ]
+  },
+  "drivers": [
+    {
+      "id": "d1",
+      "no": "01",
+      "key": "demography",
+      "name": "인구구조",
+      "sub": "고령화 · 저출산",
+      "short": "인구"
+    },
+    {
+      "id": "d2",
+      "no": "02",
+      "key": "workforce",
+      "name": "노동인구",
+      "sub": "연령·성별·참가율",
+      "short": "노동력"
+    },
+    {
+      "id": "d3",
+      "no": "03",
+      "key": "lifestyle",
+      "name": "가치관·라이프 스타일",
+      "sub": "일하는 방식 · 소비 · 여가",
+      "short": "가치관"
+    },
+    {
+      "id": "d4",
+      "no": "04",
+      "key": "technology",
+      "name": "과학기술",
+      "sub": "AI · 자동화 · 디지털",
+      "short": "기술"
+    },
+    {
+      "id": "d5",
+      "no": "05",
+      "key": "economy",
+      "name": "국내외 경기",
+      "sub": "물가 · 고용 · 성장",
+      "short": "경기"
+    },
+    {
+      "id": "d6",
+      "no": "06",
+      "key": "strategy",
+      "name": "기업 경영전략",
+      "sub": "투자 · 채용 · 구조조정",
+      "short": "경영"
+    },
+    {
+      "id": "d7",
+      "no": "07",
+      "key": "industry",
+      "name": "산업구조",
+      "sub": "산업 특성 · 공급망 · 신산업",
+      "short": "산업"
+    },
+    {
+      "id": "d8",
+      "no": "08",
+      "key": "energy",
+      "name": "환경·에너지",
+      "sub": "탄소 · 기후 · 에너지 전환",
+      "short": "환경"
+    },
+    {
+      "id": "d9",
+      "no": "09",
+      "key": "policy",
+      "name": "법·제도·정책",
+      "sub": "법령 · 제도 · 정부 정책",
+      "short": "제도"
+    }
+  ],
+  "items": [
+    {
+      "id": "ol-20260930-1",
+      "date": "2026-09-30",
+      "order": 1,
+      "driver": "d4",
+      "title": "로봇·방산·이차전지 특화단지 3곳, 12조 9,877억 민간투자",
+      "subtitle": "대구·경북 로봇, 경남 방산, 전남 이차전지 · 2042년까지",
+      "kicker": "산업통상부 · 2026-09-30",
+      "body": [
+        "정부가 9월 30일 제9차 국가첨단전략산업위원회에서 로봇·방산·이차전지 분야 특화단지 3곳을 새로 지정했다. 대구·경북(구미·포항)은 로봇, 경남(창원)은 방산, 전남(광양·여수·순천)은 이차전지 단지가 된다.",
+        "{'label': '특화단지 민간투자 계획', 'unit': '억원', 'basis': '2042년까지', 'chart': 'bar', 'labels': ['전체 민간투자', '로봇 분야'], 'series': [{'name': '투자액', 'values': [129877, 53839], 'emphasis': True}], 'cagr': None, 'note': '국가첨단전",
+        "관련 직무(legacy, new) 중심으로 수요 변화와 필요 역량을 함께 점검할 필요가 있다(해석)."
+      ],
+      "key_numbers": [
+        {
+          "label": "특화단지",
+          "value": "3곳",
+          "note": "로봇 대구·경북, 방산 경남, 이차전지 전남"
+        },
+        {
+          "label": "민간투자",
+          "value": "12조 9,877억 원",
+          "note": "2042년까지 선도기업 투자"
+        },
+        {
+          "label": "로봇 분야 투자",
+          "value": "5조 3,839억 원",
+          "note": "휴머노이드 생산거점 구축"
+        }
+      ],
+      "figure": null,
+      "outlook": {
+        "grow": [
+          "legacy",
+          "new"
+        ],
+        "shift": [
+          "반복 문서·입력 업무",
+          "단순 코딩·번역"
+        ]
+      },
+      "source_ids": [
+        "src_motie_cluster2026"
+      ],
+      "question": "지역 특화단지가 생기면 그 지역에서 어떤 직무가 먼저 늘어날까."
+    },
+    {
+      "id": "ol-20260930-2",
+      "date": "2026-09-30",
+      "order": 2,
+      "driver": "d5",
+      "title": "미국 구인 710만·자발적 퇴사 310만, 다 비슷한 채로 멈춰 있다",
+      "subtitle": "구인율 4.3% · 채용률 3.3%",
+      "kicker": "미국 노동통계국(BLS) · 2026-09-29",
+      "body": [
+        "미국 8월 구인 건수가 710만건으로 한 달 전과 비슷했다. 채용(520만)과 전체 이직(510만), 자발적 퇴사(310만), 해고·정리해고(160만)도 모두 큰 변화가 없었다.",
+        "구인율은 4.3%, 채용률은 3.3%였다. 모든 산업에서 구인과 채용이 거의 변하지 않았고, 자발적 퇴사율은 노동자가 스스로 일자리를 옮길 여지가 얼마나 되는지를 보여 주는 지표로 2%대 초반에 머물렀다(2026년 9월 29일, BLS).",
+        "구직자에게 미국 노동시장이 \"구인은 많은데 채용은 굳은\" 상태임을 보여 주고, 지원할 때 구인 건수보다 그 산업의 채용·퇴사 흐름을 함께 보게 하라(해석)."
+      ],
+      "key_numbers": [
+        {
+          "label": "구인",
+          "value": "710만건",
+          "note": "구인율 4.3%"
+        },
+        {
+          "label": "채용",
+          "value": "520만건",
+          "note": "채용률 3.3%"
+        },
+        {
+          "label": "자발적 퇴사",
+          "value": "310만건",
+          "note": "보합"
+        }
+      ],
+      "figure": {
+        "label": "2026년 8월",
+        "unit": "백만건",
+        "basis": "구인율 4.3% · 채용률 3.3%",
+        "labels": [
+          "구인",
+          "채용",
+          "전체 이직",
+          "자발적 퇴사",
+          "해고"
+        ],
+        "values": [
+          7.1,
+          5.2,
+          5.1,
+          3.1,
+          1.6
+        ],
+        "note": "2026년 8월 구인·채용·이직. BLS JOLTS, 2026.9.29.",
+        "source_id": "src_bls_jolts_202608"
+      },
+      "outlook": {
+        "grow": [
+          "수출·비용 최적화 직무",
+          "재무·리스크 관리"
+        ],
+        "shift": [
+          "경기 민감 내수 판매",
+          "고비용 구조 사업부"
+        ]
+      },
+      "source_ids": [
+        "src_bls_jolts_202608"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_motie_cluster2026",
+      "name": "산업통상부",
+      "title": "(참고자료)로봇(대구·경북), 방산(경남), 이차전지(전남) 첨단 특화단지를 지역 첨단산업의 신규 거점으로 육성",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156783767",
+      "published": "2026-09-30",
+      "track": "A",
+      "license": {
+        "type": "KOGL-1",
+        "name": "공공누리 제1유형(출처표시) — 상세 하단 '텍스트에 한하여 공공누리 제1유형(출처표시)' 표기 확인",
+        "url": "https://www.kogl.or.kr/info/license.do",
+        "verified": true,
+        "verified_at": "2026-12-01",
+        "evidence": "2026-09-30 원문 출처 라이선스 확인"
+      },
+      "usage": "공표 수치·사실을 일자리 전망 칼럼으로 재구성했다."
+    },
+    {
+      "id": "src_bls_jolts_202608",
+      "name": "미국 노동통계국(BLS)",
+      "title": "Job Openings and Labor Turnover — August 2026 (USDL-26-1547)",
+      "url": "https://www.bls.gov/news.release/archives/jolts_09292026.htm",
+      "published": "2026-09-29",
+      "track": "A",
+      "license": {
+        "type": "PUBLIC-DOMAIN",
+        "name": "퍼블릭 도메인(미국 연방정부 저작물)",
+        "url": "https://www.bls.gov/opub/copyright-information.htm",
+        "verified": true,
+        "verified_at": "2026-11-19",
+        "evidence": "BLS Copyright Information(2026-11-19 확인): 'everything that we publish, both in hard copy and electronically, is in the public domain... we do ask that you cite the Bureau of Labor Statistics as the source.'"
+      },
+      "usage": "공표 수치·사실을 일자리 전망 칼럼으로 재구성했다."
+    }
+  ],
+  "copyright_policy": {
+    "track_a": "공공누리 제1유형·퍼블릭 도메인·CC BY 자료는 수치·사실을 우리 문장으로 다시 썼다.",
+    "track_b": "언론 기사·공공누리 미부착·제2~4유형 자료는 원문 문장을 옮기지 않고 사실·수치만 요약했다.",
+    "interpretation": "«(해석)»과 «전망 렌즈»는 자료실 편집부의 해석이다. 공식 전망치가 아니다.",
+    "quote_limit": "원문 직접 인용은 15단어를 넘기지 않는다."
+  },
+  "disclaimer": "칼럼의 사실·수치는 각 출처의 공표 내용이고, 전망 렌즈와 (해석) 문장은 상담 참고용 해석입니다. 내담자에게 안내할 때는 출처 원문을 다시 확인하세요."
+}

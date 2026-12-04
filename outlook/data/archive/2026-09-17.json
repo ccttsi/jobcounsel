@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-09-17T09:00:00+09:00",
+  "edition": {
+    "no": 84,
+    "date": "2026-09-17",
+    "weekday": "목",
+    "title": "경남 제조 AI 센터, GPU 40장으로 문",
+    "reading_minutes": 3,
+    "data_status": "ok",
+    "empty_drivers": [
+      "d1",
+      "d2",
+      "d3",
+      "d5",
+      "d6",
+      "d7"
+    ]
+  },
+  "drivers": [
+    {
+      "id": "d1",
+      "no": "01",
+      "key": "demography",
+      "name": "인구구조",
+      "sub": "고령화 · 저출산",
+      "short": "인구"
+    },
+    {
+      "id": "d2",
+      "no": "02",
+      "key": "workforce",
+      "name": "노동인구",
+      "sub": "연령·성별·참가율",
+      "short": "노동력"
+    },
+    {
+      "id": "d3",
+      "no": "03",
+      "key": "lifestyle",
+      "name": "가치관·라이프 스타일",
+      "sub": "일하는 방식 · 소비 · 여가",
+      "short": "가치관"
+    },
+    {
+      "id": "d4",
+      "no": "04",
+      "key": "technology",
+      "name": "과학기술",
+      "sub": "AI · 자동화 · 디지털",
+      "short": "기술"
+    },
+    {
+      "id": "d5",
+      "no": "05",
+      "key": "economy",
+      "name": "국내외 경기",
+      "sub": "물가 · 고용 · 성장",
+      "short": "경기"
+    },
+    {
+      "id": "d6",
+      "no": "06",
+      "key": "strategy",
+      "name": "기업 경영전략",
+      "sub": "투자 · 채용 · 구조조정",
+      "short": "경영"
+    },
+    {
+      "id": "d7",
+      "no": "07",
+      "key": "industry",
+      "name": "산업구조",
+      "sub": "산업 특성 · 공급망 · 신산업",
+      "short": "산업"
+    },
+    {
+      "id": "d8",
+      "no": "08",
+      "key": "energy",
+      "name": "환경·에너지",
+      "sub": "탄소 · 기후 · 에너지 전환",
+      "short": "환경"
+    },
+    {
+      "id": "d9",
+      "no": "09",
+      "key": "policy",
+      "name": "법·제도·정책",
+      "sub": "법령 · 제도 · 정부 정책",
+      "short": "제도"
+    }
+  ],
+  "items": [
+    {
+      "id": "ol-20260917-1",
+      "date": "2026-09-17",
+      "order": 1,
+      "driver": "d4",
+      "title": "경남 제조 AI 센터, GPU 40장으로 문 열었다",
+      "subtitle": "워크스테이션 15대 · 연 300여 개 기업 지원 목표",
+      "kicker": "중소벤처기업부 · 2026-09-17",
+      "body": [
+        "중소벤처기업부가 9월 17일 경남 창원산학융합원에서 경남 제조 AI 센터 개소식을 열었다. 광역 지방정부가 기획하고 정부가 2년간 지원하는 지역 주도형 AI 대전환 사업으로 만든 경남 첫 공공형 제조 AI 센터다.",
+        "{'label': '경남 제조 AI 센터 장비', 'unit': '대', 'basis': '2026년 개소', 'chart': 'bar', 'labels': ['GPU', '워크스테이션'], 'series': [{'name': '보유 대수', 'values': [40, 15], 'emphasis': True}], 'cagr': None, 'note': '센터가 갖춘 컴퓨팅 ",
+        "관련 직무(legacy, new) 중심으로 수요 변화와 필요 역량을 함께 점검할 필요가 있다(해석)."
+      ],
+      "key_numbers": [
+        {
+          "label": "컴퓨팅 자원",
+          "value": "GPU 40장",
+          "note": "워크스테이션 15대 함께 보유"
+        },
+        {
+          "label": "지원 목표",
+          "value": "연 300여 개",
+          "note": "2027년부터 이용료 부과"
+        },
+        {
+          "label": "지원 기간",
+          "value": "2년",
+          "note": "지역 주도형 AI 대전환 사업"
+        }
+      ],
+      "figure": null,
+      "outlook": {
+        "grow": [
+          "legacy",
+          "new"
+        ],
+        "shift": [
+          "반복 문서·입력 업무",
+          "단순 코딩·번역"
+        ]
+      },
+      "source_ids": [
+        "src_mss_gnai2026"
+      ],
+      "question": "중소 제조기업이 AI를 도입할 때 가장 먼저 막히는 곳은 어디일까."
+    },
+    {
+      "id": "ol-20260917-2",
+      "date": "2026-09-17",
+      "order": 2,
+      "driver": "d8",
+      "title": "미국 생산자물가 5.4%, 운송·창고는 13.0% 올랐다",
+      "subtitle": "최종수요 +5.4% · 에너지 +24.4% · 운송·창고 +13.0%",
+      "kicker": "미국 노동통계국(BLS) The Economics Daily · 2026-09-16",
+      "body": [
+        "미국 생산자물가가 2026년 8월까지 1년 사이 5.4% 올랐다. 재화가 서비스보다, 그중에서도 에너지와 운송·창고가 크게 올라 물류비 부담이 두드러졌다.",
+        "최종수요 생산자물가는 12개월 +5.4%. 재화 +7.7%, 서비스 +4.5%였고, 재화 중 에너지가 +24.4%, 식료품은 +0.1%였다. 서비스에서는 운송·창고가 +13.0%로 전체를 끌어올렸다(2026년 9월 16일, BLS).",
+        "물류·운송 직무 구직자에게는 임금 협상 때 업종 물가(운송·창고 13.0%)를 근거로 제시하게 하라(해석)."
+      ],
+      "key_numbers": [
+        {
+          "label": "최종수요 PPI",
+          "value": "+5.4%",
+          "note": "12개월"
+        },
+        {
+          "label": "에너지",
+          "value": "+24.4%",
+          "note": "12개월"
+        },
+        {
+          "label": "운송·창고",
+          "value": "+13.0%",
+          "note": "12개월"
+        }
+      ],
+      "figure": {
+        "label": "12개월 상승률",
+        "unit": "%",
+        "basis": "최종수요 +5.4% · 에너지 +24.4% · 운송·창고 +13.0%",
+        "labels": [
+          "최종수요",
+          "재화",
+          "서비스",
+          "에너지",
+          "운송·창고"
+        ],
+        "values": [
+          5.4,
+          7.7,
+          4.5,
+          24.4,
+          13.0
+        ],
+        "note": "계절조정 안 함. BLS PPI, 2026.9.16.",
+        "source_id": "src_bls_ted_ppi_20260916"
+      },
+      "outlook": {
+        "grow": [
+          "탄소회계·ESG 심사",
+          "전력망·신재생 설비"
+        ],
+        "shift": [
+          "고탄소 화석연료 직군",
+          "내연기관 부품 단순직"
+        ]
+      },
+      "source_ids": [
+        "src_bls_ted_ppi_20260916"
+      ]
+    },
+    {
+      "id": "ol-20260917-3",
+      "date": "2026-09-17",
+      "order": 3,
+      "driver": "d9",
+      "title": "한화에어로 채용지침, 노동부가 감독에 들어갔다",
+      "subtitle": "9월 16일 감독 착수 · 80년대생 이하·11개 대학 제한 지침 보도",
+      "kicker": "고용노동부 · 2026-09-16",
+      "body": [
+        "고용노동부가 한화에어로스페이스의 연령·출신학교 제한 채용지침 의혹에 대해 9월 16일부터 감독에 착수했다. 채용공고·내부 기준·평가자료를 통해 실제 차별 기준이 적용됐는지 본다.",
+        "'80년대생 이하, 11개 대학 출신만'이라는 채용지침이 있었다는 언론 보도(2026년 9월 9일 KBS) 이후 사흘 만에 감독이 시작됐다. 위법 사항이 확인되면 과태료·시정명령 등으로 조치한다고 고용노동부는 밝혔다(2026년 9월 16일).",
+        "채용 공고에 나이·학교 조건이 보이면 지원 전에 근로기준법상 차별 금지 조항을 확인하게 하고, 내담자에게 탈락 사유를 기록해 두라고 안내하라(해석)."
+      ],
+      "key_numbers": [
+        {
+          "label": "감독 착수",
+          "value": "2026년 9월 16일",
+          "note": "보도 사흘 만"
+        },
+        {
+          "label": "보도된 제한",
+          "value": "80년대생 이하·11개 대학",
+          "note": "출신학교 제한"
+        },
+        {
+          "label": "조치",
+          "value": "과태료·시정명령",
+          "note": "위법 확인 시"
+        }
+      ],
+      "figure": null,
+      "outlook": {
+        "grow": [
+          "공공 고용·훈련 연계",
+          "노무·컴플라이언스"
+        ],
+        "shift": [
+          "법 위반 관행 사업장",
+          "미등록 비정형 계약"
+        ]
+      },
+      "source_ids": [
+        "src_moel_hanwha_20260916"
+      ],
+      "question": "지원했던 공고 가운데 나이·학교 조건이 걸렸던 적이 있으신가요?"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_mss_gnai2026",
+      "name": "중소벤처기업부",
+      "title": "경남 제조 AI 센터 개소, 지역 제조기업의 AI 전환 본격화",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156782332",
+      "published": "2026-09-17",
+      "track": "A",
+      "license": {
+        "type": "KOGL-1",
+        "name": "공공누리 제1유형(출처표시) — 상세 하단 '텍스트에 한하여 공공누리 제1유형(출처표시)' 표기 확인",
+        "url": "https://www.kogl.or.kr/info/license.do",
+        "verified": true,
+        "verified_at": "2026-12-02",
+        "evidence": "2026-09-17 원문 출처 라이선스 확인"
+      },
+      "usage": "공표 수치·사실을 일자리 전망 칼럼으로 재구성했다."
+    },
+    {
+      "id": "src_bls_ted_ppi_20260916",
+      "name": "미국 노동통계국(BLS) The Economics Daily",
+      "title": "Producer Price Index up 5.4 percent for the 12 months ended August 2026",
+      "url": "https://www.bls.gov/opub/ted/2026/producer-price-index-up-5-4-percent-for-the-12-months-ended-august-2026.htm",
+      "published": "2026-09-16",
+      "track": "A",
+      "license": {
+        "type": "PUBLIC-DOMAIN",
+        "name": "퍼블릭 도메인(미국 연방정부 저작물)",
+        "url": "https://www.bls.gov/opub/copyright-information.htm",
+        "verified": true,
+        "verified_at": "2026-11-20",
+        "evidence": "BLS Copyright Information(2026-11-20 확인): 'everything that we publish, both in hard copy and electronically, is in the public domain... we do ask that you cite the Bureau of Labor Statistics as the source.'"
+      },
+      "usage": "공표 수치·사실을 일자리 전망 칼럼으로 재구성했다."
+    },
+    {
+      "id": "src_moel_hanwha_20260916",
+      "name": "고용노동부",
+      "title": "고용노동부, \"연령 학력 제한 의혹\", 한화에어로스페이스에 감독 착수",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156781981",
+      "published": "2026-09-16",
+      "track": "A",
+      "license": {
+        "type": "KOGL-1",
+        "name": "공공누리 제1유형(출처표시)",
+        "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+        "verified": true,
+        "verified_at": "2026-11-20",
+        "evidence": "정책브리핑 해당 페이지 하단 고지 직접 확인(2026-11-20): 「이 자료는 고용노동부의 보도자료를 전재하여 제공함을 알려드립니다.」 + 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다.」"
+      },
+      "usage": "공표 수치·사실을 일자리 전망 칼럼으로 재구성했다."
+    }
+  ],
+  "copyright_policy": {
+    "track_a": "공공누리 제1유형·퍼블릭 도메인·CC BY 자료는 수치·사실을 우리 문장으로 다시 썼다.",
+    "track_b": "언론 기사·공공누리 미부착·제2~4유형 자료는 원문 문장을 옮기지 않고 사실·수치만 요약했다.",
+    "interpretation": "«(해석)»과 «전망 렌즈»는 자료실 편집부의 해석이다. 공식 전망치가 아니다.",
+    "quote_limit": "원문 직접 인용은 15단어를 넘기지 않는다."
+  },
+  "disclaimer": "칼럼의 사실·수치는 각 출처의 공표 내용이고, 전망 렌즈와 (해석) 문장은 상담 참고용 해석입니다. 내담자에게 안내할 때는 출처 원문을 다시 확인하세요."
+}

@@ -1,0 +1,246 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-10-01T09:00:00+09:00",
+  "edition": {
+    "no": 95,
+    "date": "2026-10-01",
+    "weekday": "목",
+    "title": "미국 대도시권 387곳 중 234곳, 1년",
+    "reading_minutes": 3,
+    "data_status": "ok",
+    "empty_drivers": [
+      "d1",
+      "d2",
+      "d3",
+      "d4",
+      "d6",
+      "d7",
+      "d9"
+    ]
+  },
+  "drivers": [
+    {
+      "id": "d1",
+      "no": "01",
+      "key": "demography",
+      "name": "인구구조",
+      "sub": "고령화 · 저출산",
+      "short": "인구"
+    },
+    {
+      "id": "d2",
+      "no": "02",
+      "key": "workforce",
+      "name": "노동인구",
+      "sub": "연령·성별·참가율",
+      "short": "노동력"
+    },
+    {
+      "id": "d3",
+      "no": "03",
+      "key": "lifestyle",
+      "name": "가치관·라이프 스타일",
+      "sub": "일하는 방식 · 소비 · 여가",
+      "short": "가치관"
+    },
+    {
+      "id": "d4",
+      "no": "04",
+      "key": "technology",
+      "name": "과학기술",
+      "sub": "AI · 자동화 · 디지털",
+      "short": "기술"
+    },
+    {
+      "id": "d5",
+      "no": "05",
+      "key": "economy",
+      "name": "국내외 경기",
+      "sub": "물가 · 고용 · 성장",
+      "short": "경기"
+    },
+    {
+      "id": "d6",
+      "no": "06",
+      "key": "strategy",
+      "name": "기업 경영전략",
+      "sub": "투자 · 채용 · 구조조정",
+      "short": "경영"
+    },
+    {
+      "id": "d7",
+      "no": "07",
+      "key": "industry",
+      "name": "산업구조",
+      "sub": "산업 특성 · 공급망 · 신산업",
+      "short": "산업"
+    },
+    {
+      "id": "d8",
+      "no": "08",
+      "key": "energy",
+      "name": "환경·에너지",
+      "sub": "탄소 · 기후 · 에너지 전환",
+      "short": "환경"
+    },
+    {
+      "id": "d9",
+      "no": "09",
+      "key": "policy",
+      "name": "법·제도·정책",
+      "sub": "법령 · 제도 · 정부 정책",
+      "short": "제도"
+    }
+  ],
+  "items": [
+    {
+      "id": "ol-20261001-1",
+      "date": "2026-10-01",
+      "order": 1,
+      "driver": "d5",
+      "title": "미국 대도시권 387곳 중 234곳, 1년 전보다 실업률 내렸다",
+      "subtitle": "실업률 3% 미만 27곳 · 8% 이상 6곳",
+      "kicker": "미국 노동통계국(BLS) · 2026-09-30",
+      "body": [
+        "미국 387개 대도시권 가운데 234곳이 1년 전보다 실업률이 낮아졌고, 126곳은 높아졌다. 27곳은 그대로였다.",
+        "실업률이 3.0% 미만인 곳이 27곳, 8.0% 이상인 곳이 6곳이었다. 비농업 고용은 9개 대도시권에서만 1년 전보다 늘었고 5곳에서 줄었으며 373곳은 거의 변하지 않았다. 8월 전국 실업률(계절조정 전)은 4.3%였다(2026년 9월 30일, BLS).",
+        "해외 취업·이주를 검토하는 내담자에게 전국 평균 4.3%보다 대도시권 격차(3% 미만 27곳~8% 이상 6곳)가 크다는 점을 보여 주고, 지원 도시의 산업 구성을 함께 확인하게 하라(해석)."
+      ],
+      "key_numbers": [
+        {
+          "label": "실업률 하락",
+          "value": "234곳",
+          "note": "전체 387곳 중"
+        },
+        {
+          "label": "실업률 상승",
+          "value": "126곳",
+          "note": "2026년 8월"
+        },
+        {
+          "label": "실업률 3% 미만",
+          "value": "27곳",
+          "note": "2026년 8월"
+        }
+      ],
+      "figure": {
+        "label": "대도시권 수(387곳)",
+        "unit": "곳",
+        "basis": "실업률 3% 미만 27곳 · 8% 이상 6곳",
+        "labels": [
+          "실업률 하락",
+          "상승",
+          "변화 없음"
+        ],
+        "values": [
+          234,
+          126,
+          27
+        ],
+        "note": "2026년 8월, 1년 전 대비. BLS Metropolitan Area Employment and Unemployment, 2026.9.30.",
+        "source_id": "src_bls_metro_202608"
+      },
+      "outlook": {
+        "grow": [
+          "수출·비용 최적화 직무",
+          "재무·리스크 관리"
+        ],
+        "shift": [
+          "경기 민감 내수 판매",
+          "고비용 구조 사업부"
+        ]
+      },
+      "source_ids": [
+        "src_bls_metro_202608"
+      ]
+    },
+    {
+      "id": "ol-20261001-2",
+      "date": "2026-10-01",
+      "order": 2,
+      "driver": "d8",
+      "title": "SMR은 바다로 간다, 10월에 민관협의체",
+      "subtitle": "2035년 경수형 상용화·2030년대 비경수형 착수, 조선 3사가 수요기업",
+      "kicker": "과학기술정보통신부 · 2026-10-01",
+      "body": [
+        "과기정통부가 10월 1일 SMR 수요·공급 기업 간담회를 열고 10월 안에 노형별 민관협의체를 구성하기로 했다. 7대 SEED 사업이 제시한 목표는 2035년 경수형 SMR 상용화와 2030년대 비경수형 건설 착수다.",
+        "관련 직무(legacy, new) 중심으로 수요 변화와 필요 역량을 함께 점검할 필요가 있다(해석)."
+      ],
+      "key_numbers": [
+        {
+          "label": "경수형 상용화",
+          "value": "2035년",
+          "note": "7대 SEED 사업 목표"
+        },
+        {
+          "label": "비경수형 착수",
+          "value": "2030년대",
+          "note": "건설 착수 기준"
+        },
+        {
+          "label": "민관협의체",
+          "value": "10월 내",
+          "note": "노형별 구성·킥오프 회의"
+        }
+      ],
+      "figure": null,
+      "outlook": {
+        "grow": [
+          "legacy",
+          "new"
+        ],
+        "shift": [
+          "고탄소 화석연료 직군",
+          "내연기관 부품 단순직"
+        ]
+      },
+      "source_ids": [
+        "src_msit_smr2026"
+      ],
+      "question": "배와 공장에 들어가는 SMR은 발전소 건설 인력보다 인허가·인증 인력을 먼저 찾는다. 어느 쪽 경력이 더 가까운가?"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_bls_metro_202608",
+      "name": "미국 노동통계국(BLS)",
+      "title": "Metropolitan Area Employment and Unemployment — August 2026 (USDL-26-1548)",
+      "url": "https://www.bls.gov/news.release/archives/metro_09302026.htm",
+      "published": "2026-09-30",
+      "track": "A",
+      "license": {
+        "type": "PUBLIC-DOMAIN",
+        "name": "퍼블릭 도메인(미국 연방정부 저작물)",
+        "url": "https://www.bls.gov/opub/copyright-information.htm",
+        "verified": true,
+        "verified_at": "2026-11-19",
+        "evidence": "BLS Copyright Information(2026-11-19 확인): 'everything that we publish, both in hard copy and electronically, is in the public domain... we do ask that you cite the Bureau of Labor Statistics as the source.'"
+      },
+      "usage": "공표 수치·사실을 일자리 전망 칼럼으로 재구성했다."
+    },
+    {
+      "id": "src_msit_smr2026",
+      "name": "과학기술정보통신부",
+      "title": "다목적 소형 모듈 원자로(SMR) 상용 가속화를 위해 민관이 뭉친다",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156783874",
+      "published": "2026-10-01",
+      "track": "A",
+      "license": {
+        "type": "KOGL-1",
+        "name": "공공누리 제1유형(출처표시)",
+        "url": "https://www.kogl.or.kr/info/license.do",
+        "verified": true,
+        "verified_at": "2026-10-01",
+        "evidence": "2026-10-01 원문 출처 라이선스 확인"
+      },
+      "usage": "공표 수치·사실을 일자리 전망 칼럼으로 재구성했다."
+    }
+  ],
+  "copyright_policy": {
+    "track_a": "공공누리 제1유형·퍼블릭 도메인·CC BY 자료는 수치·사실을 우리 문장으로 다시 썼다.",
+    "track_b": "언론 기사·공공누리 미부착·제2~4유형 자료는 원문 문장을 옮기지 않고 사실·수치만 요약했다.",
+    "interpretation": "«(해석)»과 «전망 렌즈»는 자료실 편집부의 해석이다. 공식 전망치가 아니다.",
+    "quote_limit": "원문 직접 인용은 15단어를 넘기지 않는다."
+  },
+  "disclaimer": "칼럼의 사실·수치는 각 출처의 공표 내용이고, 전망 렌즈와 (해석) 문장은 상담 참고용 해석입니다. 내담자에게 안내할 때는 출처 원문을 다시 확인하세요."
+}

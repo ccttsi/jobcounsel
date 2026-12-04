@@ -1,0 +1,271 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-09-25T09:00:00+09:00",
+  "edition": {
+    "no": 90,
+    "date": "2026-09-25",
+    "weekday": "금",
+    "title": "미국 임금근로자 57% 유연근무, 34%는",
+    "reading_minutes": 3,
+    "data_status": "ok",
+    "empty_drivers": [
+      "d1",
+      "d2",
+      "d4",
+      "d6",
+      "d7",
+      "d8",
+      "d9"
+    ]
+  },
+  "drivers": [
+    {
+      "id": "d1",
+      "no": "01",
+      "key": "demography",
+      "name": "인구구조",
+      "sub": "고령화 · 저출산",
+      "short": "인구"
+    },
+    {
+      "id": "d2",
+      "no": "02",
+      "key": "workforce",
+      "name": "노동인구",
+      "sub": "연령·성별·참가율",
+      "short": "노동력"
+    },
+    {
+      "id": "d3",
+      "no": "03",
+      "key": "lifestyle",
+      "name": "가치관·라이프 스타일",
+      "sub": "일하는 방식 · 소비 · 여가",
+      "short": "가치관"
+    },
+    {
+      "id": "d4",
+      "no": "04",
+      "key": "technology",
+      "name": "과학기술",
+      "sub": "AI · 자동화 · 디지털",
+      "short": "기술"
+    },
+    {
+      "id": "d5",
+      "no": "05",
+      "key": "economy",
+      "name": "국내외 경기",
+      "sub": "물가 · 고용 · 성장",
+      "short": "경기"
+    },
+    {
+      "id": "d6",
+      "no": "06",
+      "key": "strategy",
+      "name": "기업 경영전략",
+      "sub": "투자 · 채용 · 구조조정",
+      "short": "경영"
+    },
+    {
+      "id": "d7",
+      "no": "07",
+      "key": "industry",
+      "name": "산업구조",
+      "sub": "산업 특성 · 공급망 · 신산업",
+      "short": "산업"
+    },
+    {
+      "id": "d8",
+      "no": "08",
+      "key": "energy",
+      "name": "환경·에너지",
+      "sub": "탄소 · 기후 · 에너지 전환",
+      "short": "환경"
+    },
+    {
+      "id": "d9",
+      "no": "09",
+      "key": "policy",
+      "name": "법·제도·정책",
+      "sub": "법령 · 제도 · 정부 정책",
+      "short": "제도"
+    }
+  ],
+  "items": [
+    {
+      "id": "ol-20260925-1",
+      "date": "2026-09-25",
+      "order": 1,
+      "driver": "d3",
+      "title": "미국 임금근로자 57% 유연근무, 34%는 재택근무 경험",
+      "subtitle": "재택 가능 37% · 근무표 하루 전 통보 9%",
+      "kicker": "미국 노동통계국(BLS) · 2026-09-24",
+      "body": [
+        "2024~2025년 미국 임금근로자의 57%가 출퇴근 시각을 조정할 수 있는 유연근무제를 가졌고, 34%(5,100만 명)가 적어도 가끔 재택근무를 했다.",
+        "재택이 가능한 근로자는 37%(5,600만 명)였고, 재택근무자의 87%가 주 1일 이상, 3분의 1 이상이 주 5일 이상 재택했다. 근무 중 1~2시간을 떼기 어렵지 않다고 답한 비율은 69%, 근무표를 4주 전에 아는 사람은 59%, 하루 전에 아는 사람은 9%였다. 비주간 근무는 15%였다(2026년 9월 24일, BLS).",
+        "재택·유연근무를 직장 선택 기준으로 삼는 내담자에게 제도가 있는 비율(57%)과 실제 재택 경험(34%)이 다르다는 점을 알려 주고, 면접에서 근무표 통보 시점까지 확인하게 하라(해석)."
+      ],
+      "key_numbers": [
+        {
+          "label": "유연근무",
+          "value": "57%",
+          "note": "출퇴근 시각 조정"
+        },
+        {
+          "label": "재택 경험",
+          "value": "34%",
+          "note": "5,100만 명"
+        },
+        {
+          "label": "재택 가능",
+          "value": "37%",
+          "note": "5,600만 명"
+        }
+      ],
+      "figure": {
+        "label": "임금근로자 비율",
+        "unit": "%",
+        "basis": "재택 가능 37% · 근무표 하루 전 통보 9%",
+        "labels": [
+          "유연근무",
+          "재택 가능",
+          "재택 경험",
+          "1~2시간 이탈 쉬움",
+          "비주간 근무"
+        ],
+        "values": [
+          57,
+          37,
+          34,
+          69,
+          15
+        ],
+        "note": "2024~2025년 평균. BLS Job Flexibilities and Work Schedules, 2026.9.24.",
+        "source_id": "src_bls_flex_2024_25"
+      },
+      "outlook": {
+        "grow": [
+          "유연·원격 프로젝트직",
+          "1인 전문 컨설팅"
+        ],
+        "shift": [
+          "고정 출퇴근 단순사무",
+          "보호 사각지대 노무"
+        ]
+      },
+      "source_ids": [
+        "src_bls_flex_2024_25"
+      ]
+    },
+    {
+      "id": "ol-20260925-2",
+      "date": "2026-09-25",
+      "order": 2,
+      "driver": "d5",
+      "title": "미국 근속 중앙값 4.1년, 2024년 3.9년보다 길어졌다",
+      "subtitle": "여성 3.6→4.0년 · 숙박·음식 2.4년",
+      "kicker": "미국 노동통계국(BLS) · 2026-09-24",
+      "body": [
+        "미국 임금근로자가 한 직장에 머문 기간의 중앙값이 2026년 1월 4.1년으로, 2024년 1월 3.9년보다 0.2년 길어졌다.",
+        "남성 4.3년(2024년 4.2년), 여성 4.0년(3.6년)이었다. 55~64세가 9.6년으로 25~34세 3.0년의 세 배를 넘었고, 현 직장 근속 1년 이하 비율은 20.6%로 2024년 22.2%보다 줄었다. 공공부문 5.6년이 민간 3.9년보다 길었고, 업종별로는 금융 5.0년·제조 4.9년·정보 4.9년, 숙박·음식 2.4년이었다(2026년 9월 24일, BLS).",
+        "이직을 고민하는 내담자에게 근속이 짧은 업종(숙박·음식 2.4년)과 긴 업종(금융 5.0년·제조 4.9년)의 차이를 보여 주고, 잦은 이직을 개인 탓으로만 돌리지 않게 하라(해석)."
+      ],
+      "key_numbers": [
+        {
+          "label": "근속 중앙값",
+          "value": "4.1년",
+          "note": "2024년 3.9년"
+        },
+        {
+          "label": "여성 근속",
+          "value": "4.0년",
+          "note": "2024년 3.6년"
+        },
+        {
+          "label": "1년 이하 근속",
+          "value": "20.6%",
+          "note": "2024년 22.2%"
+        }
+      ],
+      "figure": {
+        "label": "근속 중앙값",
+        "unit": "년",
+        "basis": "여성 3.6→4.0년 · 숙박·음식 2.4년",
+        "labels": [
+          "전체",
+          "금융",
+          "제조",
+          "정보",
+          "숙박·음식"
+        ],
+        "values": [
+          4.1,
+          5.0,
+          4.9,
+          4.9,
+          2.4
+        ],
+        "note": "2026년 1월 기준. BLS Employee Tenure in 2026, 2026.9.24.",
+        "source_id": "src_bls_tenure_2026"
+      },
+      "outlook": {
+        "grow": [
+          "수출·비용 최적화 직무",
+          "재무·리스크 관리"
+        ],
+        "shift": [
+          "경기 민감 내수 판매",
+          "고비용 구조 사업부"
+        ]
+      },
+      "source_ids": [
+        "src_bls_tenure_2026"
+      ],
+      "question": "지금까지 한 직장에서 가장 오래 다닌 기간은 몇 년이었고, 그 이유는 무엇이었나요?"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_bls_flex_2024_25",
+      "name": "미국 노동통계국(BLS)",
+      "title": "Job Flexibilities and Work Schedules — 2024-2025 (USDL-26-1533)",
+      "url": "https://www.bls.gov/news.release/archives/flex2_09242026.htm",
+      "published": "2026-09-24",
+      "track": "A",
+      "license": {
+        "type": "PUBLIC-DOMAIN",
+        "name": "퍼블릭 도메인(미국 연방정부 저작물)",
+        "url": "https://www.bls.gov/opub/copyright-information.htm",
+        "verified": true,
+        "verified_at": "2026-11-19",
+        "evidence": "BLS Copyright Information(2026-11-19 확인): 'everything that we publish, both in hard copy and electronically, is in the public domain... we do ask that you cite the Bureau of Labor Statistics as the source.'"
+      },
+      "usage": "공표 수치·사실을 일자리 전망 칼럼으로 재구성했다."
+    },
+    {
+      "id": "src_bls_tenure_2026",
+      "name": "미국 노동통계국(BLS)",
+      "title": "Employee Tenure in 2026 (USDL-26-1532)",
+      "url": "https://www.bls.gov/news.release/archives/tenure_09242026.htm",
+      "published": "2026-09-24",
+      "track": "A",
+      "license": {
+        "type": "PUBLIC-DOMAIN",
+        "name": "퍼블릭 도메인(미국 연방정부 저작물)",
+        "url": "https://www.bls.gov/opub/copyright-information.htm",
+        "verified": true,
+        "verified_at": "2026-11-19",
+        "evidence": "BLS Copyright Information(2026-11-19 확인): 'everything that we publish, both in hard copy and electronically, is in the public domain... we do ask that you cite the Bureau of Labor Statistics as the source.'"
+      },
+      "usage": "공표 수치·사실을 일자리 전망 칼럼으로 재구성했다."
+    }
+  ],
+  "copyright_policy": {
+    "track_a": "공공누리 제1유형·퍼블릭 도메인·CC BY 자료는 수치·사실을 우리 문장으로 다시 썼다.",
+    "track_b": "언론 기사·공공누리 미부착·제2~4유형 자료는 원문 문장을 옮기지 않고 사실·수치만 요약했다.",
+    "interpretation": "«(해석)»과 «전망 렌즈»는 자료실 편집부의 해석이다. 공식 전망치가 아니다.",
+    "quote_limit": "원문 직접 인용은 15단어를 넘기지 않는다."
+  },
+  "disclaimer": "칼럼의 사실·수치는 각 출처의 공표 내용이고, 전망 렌즈와 (해석) 문장은 상담 참고용 해석입니다. 내담자에게 안내할 때는 출처 원문을 다시 확인하세요."
+}

@@ -1,0 +1,243 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-10-15T09:00:00+09:00",
+  "edition": {
+    "no": 108,
+    "date": "2026-10-15",
+    "weekday": "목",
+    "title": "미국 9월 물가 3.7%, 휘발유가 한 달에",
+    "reading_minutes": 3,
+    "data_status": "ok",
+    "empty_drivers": [
+      "d1",
+      "d2",
+      "d3",
+      "d4",
+      "d6",
+      "d7",
+      "d8"
+    ]
+  },
+  "drivers": [
+    {
+      "id": "d1",
+      "no": "01",
+      "key": "demography",
+      "name": "인구구조",
+      "sub": "고령화 · 저출산",
+      "short": "인구"
+    },
+    {
+      "id": "d2",
+      "no": "02",
+      "key": "workforce",
+      "name": "노동인구",
+      "sub": "연령·성별·참가율",
+      "short": "노동력"
+    },
+    {
+      "id": "d3",
+      "no": "03",
+      "key": "lifestyle",
+      "name": "가치관·라이프 스타일",
+      "sub": "일하는 방식 · 소비 · 여가",
+      "short": "가치관"
+    },
+    {
+      "id": "d4",
+      "no": "04",
+      "key": "technology",
+      "name": "과학기술",
+      "sub": "AI · 자동화 · 디지털",
+      "short": "기술"
+    },
+    {
+      "id": "d5",
+      "no": "05",
+      "key": "economy",
+      "name": "국내외 경기",
+      "sub": "물가 · 고용 · 성장",
+      "short": "경기"
+    },
+    {
+      "id": "d6",
+      "no": "06",
+      "key": "strategy",
+      "name": "기업 경영전략",
+      "sub": "투자 · 채용 · 구조조정",
+      "short": "경영"
+    },
+    {
+      "id": "d7",
+      "no": "07",
+      "key": "industry",
+      "name": "산업구조",
+      "sub": "산업 특성 · 공급망 · 신산업",
+      "short": "산업"
+    },
+    {
+      "id": "d8",
+      "no": "08",
+      "key": "energy",
+      "name": "환경·에너지",
+      "sub": "탄소 · 기후 · 에너지 전환",
+      "short": "환경"
+    },
+    {
+      "id": "d9",
+      "no": "09",
+      "key": "policy",
+      "name": "법·제도·정책",
+      "sub": "법령 · 제도 · 정부 정책",
+      "short": "제도"
+    }
+  ],
+  "items": [
+    {
+      "id": "ol-20261015-1",
+      "date": "2026-10-15",
+      "order": 1,
+      "driver": "d5",
+      "title": "미국 9월 물가 3.7%, 휘발유가 한 달에 9.1% 올랐다",
+      "subtitle": "전년비 +3.7% · 근원 2.6%",
+      "kicker": "미국 노동통계국(BLS) · 2026-10-14",
+      "body": [
+        "미국 9월 소비자물가(CPI-U)가 한 달에 0.6% 올랐다. 8월 0.4%보다 상승폭이 커졌고, 1년 전과 비교하면 3.7% 올랐다.",
+        "휘발유가 한 달에 9.1% 오르며 전체 상승분의 절반 이상을 차지했고 에너지가 5.2% 올랐다. 1년 기준으로는 에너지 20.4%, 식료품 2.5%다. 주거비는 0.4%, 식료품은 보합이었다. 식료품·에너지를 뺀 근원지수는 한 달 0.3%, 1년 2.6%다(2026년 10월 14일, BLS).",
+        "생활비 상담에서 물가 3.7%를 월세·교통·식비로 나눠 보게 하고, 1년 상승을 끌고 있는 에너지 20.4%가 내담자 통근·차량 비용에 어떻게 닿는지 확인하라(해석)."
+      ],
+      "key_numbers": [
+        {
+          "label": "소비자물가(1년)",
+          "value": "+3.7%",
+          "note": "8월 3.4%"
+        },
+        {
+          "label": "소비자물가(한 달)",
+          "value": "+0.6%",
+          "note": "8월 +0.4%"
+        },
+        {
+          "label": "근원물가(1년)",
+          "value": "+2.6%",
+          "note": "2026년 9월"
+        }
+      ],
+      "figure": {
+        "label": "전년동월비",
+        "unit": "%",
+        "basis": "전년비 +3.7% · 근원 2.6%",
+        "labels": [
+          "전체",
+          "근원",
+          "식료품",
+          "에너지"
+        ],
+        "values": [
+          3.7,
+          2.6,
+          2.5,
+          20.4
+        ],
+        "note": "2026년 9월 전년동월비. BLS Consumer Price Index, 2026.10.14.",
+        "source_id": "src_bls_cpi_202609"
+      },
+      "outlook": {
+        "grow": [
+          "수출·비용 최적화 직무",
+          "재무·리스크 관리"
+        ],
+        "shift": [
+          "경기 민감 내수 판매",
+          "고비용 구조 사업부"
+        ]
+      },
+      "source_ids": [
+        "src_bls_cpi_202609"
+      ]
+    },
+    {
+      "id": "ol-20261015-2",
+      "date": "2026-10-15",
+      "order": 2,
+      "driver": "d9",
+      "title": "우주 스타트업에 보증·공제 길 열렸다",
+      "subtitle": "10월 8일 시행 방위산업발전법으로 민간 우주기업 가입 가능, 보증료도 저렴",
+      "kicker": "우주항공청 · 2026-10-15",
+      "body": [
+        "방위산업발전법 개정으로 민간 우주항공기업이 방산공제조합에 가입할 수 있게 됐다. 사업 수행과 수출에 필요한 보증, 시설·장비·손해배상 공제, 이자·법률 지원까지 받을 수 있어 자금과 담보가 약한 기업의 계약 문턱이 낮아진다.",
+        "관련 직무(legacy, new) 중심으로 수요 변화와 필요 역량을 함께 점검할 필요가 있다(해석)."
+      ],
+      "key_numbers": [
+        {
+          "label": "법 시행",
+          "value": "2026.10.8",
+          "note": "방위산업발전법 개정"
+        },
+        {
+          "label": "제공 서비스",
+          "value": "보증·공제",
+          "note": "이자·법률지원 포함"
+        }
+      ],
+      "figure": null,
+      "outlook": {
+        "grow": [
+          "legacy",
+          "new"
+        ],
+        "shift": [
+          "법 위반 관행 사업장",
+          "미등록 비정형 계약"
+        ]
+      },
+      "source_ids": [
+        "src_kasa_space_insurance_20261015"
+      ],
+      "question": "보증이 붙으면 우주기업의 채용 계획은 어느 직무부터 늘어날까."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_bls_cpi_202609",
+      "name": "미국 노동통계국(BLS)",
+      "title": "Consumer Price Index — September 2026 (USDL-26-1574)",
+      "url": "https://www.bls.gov/news.release/archives/cpi_10142026.htm",
+      "published": "2026-10-14",
+      "track": "A",
+      "license": {
+        "type": "PUBLIC-DOMAIN",
+        "name": "퍼블릭 도메인(미국 연방정부 저작물)",
+        "url": "https://www.bls.gov/opub/copyright-information.htm",
+        "verified": true,
+        "verified_at": "2026-11-19",
+        "evidence": "BLS Copyright Information(2026-11-19 확인): 'everything that we publish, both in hard copy and electronically, is in the public domain... we do ask that you cite the Bureau of Labor Statistics as the source.'"
+      },
+      "usage": "공표 수치·사실을 일자리 전망 칼럼으로 재구성했다."
+    },
+    {
+      "id": "src_kasa_space_insurance_20261015",
+      "name": "우주항공청",
+      "title": "우주보험제도 개선으로 민간주도 우주경제시대 지원",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156785317",
+      "published": "2026-10-15",
+      "track": "B",
+      "license": {
+        "type": "KOGL-4",
+        "name": "공공누리 제4유형(상업적 이용금지·변경금지)",
+        "url": "https://www.kogl.or.kr/info/license.do",
+        "verified": true,
+        "verified_at": "2026-11-22",
+        "evidence": "원문 고지 확인(2026-11-22): us=no, location=no'); } //]]> 이 자료는 텍스트에 한하여 공공누리 제4유형(출처표시+상업적 이용금지+변경금지)의 조건 에 따라 이용할 수 있습니다. 단, 텍스트를 제외한 사진·이미지"
+      },
+      "usage": "사실·수치를 바탕으로 일자리 전망 관점의 칼럼으로 새로 정리했다."
+    }
+  ],
+  "copyright_policy": {
+    "track_a": "공공누리 제1유형·퍼블릭 도메인·CC BY 자료는 수치·사실을 우리 문장으로 다시 썼다.",
+    "track_b": "언론 기사·공공누리 미부착·제2~4유형 자료는 원문 문장을 옮기지 않고 사실·수치만 요약했다.",
+    "interpretation": "«(해석)»과 «전망 렌즈»는 자료실 편집부의 해석이다. 공식 전망치가 아니다.",
+    "quote_limit": "원문 직접 인용은 15단어를 넘기지 않는다."
+  },
+  "disclaimer": "칼럼의 사실·수치는 각 출처의 공표 내용이고, 전망 렌즈와 (해석) 문장은 상담 참고용 해석입니다. 내담자에게 안내할 때는 출처 원문을 다시 확인하세요."
+}

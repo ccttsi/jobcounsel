@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-11-03T09:00:00+09:00",
+  "edition": {
+    "no": 126,
+    "date": "2026-11-03",
+    "weekday": "화",
+    "title": "AI 팩토리 245곳, 생산성 30.1% 올",
+    "reading_minutes": 3,
+    "data_status": "ok",
+    "empty_drivers": [
+      "d1",
+      "d2",
+      "d3",
+      "d6",
+      "d7",
+      "d8",
+      "d9"
+    ]
+  },
+  "drivers": [
+    {
+      "id": "d1",
+      "no": "01",
+      "key": "demography",
+      "name": "인구구조",
+      "sub": "고령화 · 저출산",
+      "short": "인구"
+    },
+    {
+      "id": "d2",
+      "no": "02",
+      "key": "workforce",
+      "name": "노동인구",
+      "sub": "연령·성별·참가율",
+      "short": "노동력"
+    },
+    {
+      "id": "d3",
+      "no": "03",
+      "key": "lifestyle",
+      "name": "가치관·라이프 스타일",
+      "sub": "일하는 방식 · 소비 · 여가",
+      "short": "가치관"
+    },
+    {
+      "id": "d4",
+      "no": "04",
+      "key": "technology",
+      "name": "과학기술",
+      "sub": "AI · 자동화 · 디지털",
+      "short": "기술"
+    },
+    {
+      "id": "d5",
+      "no": "05",
+      "key": "economy",
+      "name": "국내외 경기",
+      "sub": "물가 · 고용 · 성장",
+      "short": "경기"
+    },
+    {
+      "id": "d6",
+      "no": "06",
+      "key": "strategy",
+      "name": "기업 경영전략",
+      "sub": "투자 · 채용 · 구조조정",
+      "short": "경영"
+    },
+    {
+      "id": "d7",
+      "no": "07",
+      "key": "industry",
+      "name": "산업구조",
+      "sub": "산업 특성 · 공급망 · 신산업",
+      "short": "산업"
+    },
+    {
+      "id": "d8",
+      "no": "08",
+      "key": "energy",
+      "name": "환경·에너지",
+      "sub": "탄소 · 기후 · 에너지 전환",
+      "short": "환경"
+    },
+    {
+      "id": "d9",
+      "no": "09",
+      "key": "policy",
+      "name": "법·제도·정책",
+      "sub": "법령 · 제도 · 정부 정책",
+      "short": "제도"
+    }
+  ],
+  "items": [
+    {
+      "id": "ol-20261103-1",
+      "date": "2026-11-03",
+      "order": 1,
+      "driver": "d4",
+      "title": "AI 팩토리 245곳, 생산성 30.1% 올랐다",
+      "subtitle": "우수사례 38건에서 생산성 30.1%↑·불량률 15.5%↓, 541개 모델 정밀 분석",
+      "kicker": "산업통상부 · 2026-11-03",
+      "body": [
+        "산업통상부가 AI 팩토리 확산전략을 발표하고 4단계 확산 체계를 가동한다. 그동안 245개 기업의 AI 팩토리 전환을 지원해 38개 우수사례에서 생산성 30.1% 향상, 불량률 15.5% 감소를 확인했지만, 공장마다 같은 기술을 다시 개발하는 중복 투자가 한계로 지적됐다.",
+        "{'label': 'AI 팩토리 전환 성과', 'unit': '개', 'basis': '2026년 11월 발표', 'chart': 'bar', 'labels': ['지원 기업', '우수사례', '분석 모델'], 'series': [{'name': '수', 'values': [245, 38, 541], 'emphasis': True}], 'cagr': None, 'note':",
+        "관련 직무(legacy, new) 중심으로 수요 변화와 필요 역량을 함께 점검할 필요가 있다(해석)."
+      ],
+      "key_numbers": [
+        {
+          "label": "AI 팩토리 지원",
+          "value": "245개 기업",
+          "note": ""
+        },
+        {
+          "label": "우수사례",
+          "value": "38건",
+          "note": "생산성 +30.1%"
+        },
+        {
+          "label": "불량률",
+          "value": "-15.5%",
+          "note": "우수사례 기준"
+        }
+      ],
+      "figure": null,
+      "outlook": {
+        "grow": [
+          "legacy",
+          "new"
+        ],
+        "shift": [
+          "반복 문서·입력 업무",
+          "단순 코딩·번역"
+        ]
+      },
+      "source_ids": [
+        "src_motie_aifactory_20261103"
+      ],
+      "question": "공장마다 따로 만든 AI 모델을 표준화하면 어떤 직무가 새로 생기나."
+    },
+    {
+      "id": "ol-20261103-2",
+      "date": "2026-11-03",
+      "order": 2,
+      "driver": "d5",
+      "title": "임금을 누르는 건 고용주의 교섭력, 10개국에서 확인",
+      "subtitle": "마크업 2010→2023 +0.150 · 도시 거주 -0.065",
+      "kicker": "국제노동기구(ILO) · 2026-11-02",
+      "body": [
+        "국제노동기구(ILO)가 10개국 노동력조사 자료를 같은 방식으로 다시 계산해, 고용주가 근로자 생산성과 임금 사이에서 남기는 몫(마크업)을 국가 간에 비교했다. 이 몫은 여성·청년·농촌·농업·비공식 부문에서 더 컸고, 2010년 이후 대부분 국가에서 커졌다.",
+        "미국을 뺀 9개국에서 2010년·남성·기초학력 미만·농업·15~24세를 기준 범주로 둔 마크업 지수는 0.161이었고, 2023년 계수는 +0.150이었다. 여성은 남성보다 0.036 높았고, 도시 거주는 농촌보다 0.065 낮았으며, 고학력은 기초학력보다 0.029 낮았다(2011~2023년, ILO 작업보고서 183 표1).",
+        "내담자가 임금 협상을 물으면 '더 잘하라'보다 '비교할 회사를 몇 곳이나 만들었는지'를 먼저 확인한다. 같은 직무를 뽑는 회사 3곳의 임금 범위를 함께 조사해 지원 목록에 넣게 한다(해석)."
+      ],
+      "key_numbers": [
+        {
+          "label": "마크업 지수(기준 범주)",
+          "value": "0.161",
+          "note": "2010년, 9개국"
+        },
+        {
+          "label": "2023년 마크업 상승분",
+          "value": "+0.150",
+          "note": "2010년 대비, 9개국"
+        },
+        {
+          "label": "여성 − 남성",
+          "value": "+0.036",
+          "note": "2011~2023년, 9개국"
+        }
+      ],
+      "figure": {
+        "label": "2010년 대비 마크업 상승분",
+        "unit": "μ포인트",
+        "basis": "마크업 2010→2023 +0.150 · 도시 거주 -0.065",
+        "labels": [
+          "2015",
+          "2019",
+          "2020",
+          "2023"
+        ],
+        "values": [
+          0.041,
+          0.124,
+          0.143,
+          0.15
+        ],
+        "note": "미국 제외 9개국, 2010년 기준 범주 대비 회귀계수. ILO Working Paper 183 표1.",
+        "source_id": "src_ilo_wp183"
+      },
+      "outlook": {
+        "grow": [
+          "수출·비용 최적화 직무",
+          "재무·리스크 관리"
+        ],
+        "shift": [
+          "경기 민감 내수 판매",
+          "고비용 구조 사업부"
+        ]
+      },
+      "source_ids": [
+        "src_ilo_wp183"
+      ],
+      "question": "지금 지원하려는 직무를, 같은 일을 하는 회사 세 곳의 임금과 함께 비교해 본 적이 있나요?"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_motie_aifactory_20261103",
+      "name": "산업통상부",
+      "title": "대한민국 제조업 판 바꾼다 — 산업부, 제조AI 4단계 확산전략 가동",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156787789",
+      "published": "2026-11-03",
+      "track": "A",
+      "license": {
+        "type": "KOGL-1",
+        "name": "공공누리 제1유형(출처표시)",
+        "url": "https://www.kogl.or.kr/info/license.do",
+        "verified": true,
+        "verified_at": "2026-11-22",
+        "evidence": "원문 고지 확인(2026-11-22): us=no, location=no'); } //]]> 이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건 에 따라 이용할 수 있습니다. 단, 텍스트를 제외한 사진·이미지·일러스트·동영상 등 자료"
+      },
+      "usage": "공표 수치·사실을 일자리 전망 칼럼으로 재구성했다."
+    },
+    {
+      "id": "src_ilo_wp183",
+      "name": "국제노동기구(ILO)",
+      "title": "Monopsonistic Power and Wage Dynamics: Insights from Cross-Country Labour Market Analysis (ILO Working Paper 183)",
+      "url": "https://www.ilo.org/publications/monopsonic-power-and-wage-dynamics-insights-cross-country-labour-market",
+      "published": "2026-11-02",
+      "track": "A",
+      "license": {
+        "type": "CC-BY-4.0",
+        "name": "CC BY 4.0 (Attribution 4.0 International)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "verified": true,
+        "verified_at": "2026-11-16",
+        "evidence": "ILO 웹 PDF 2쪽 저작권 고지 'Attribution 4.0 International (CC BY 4.0)'와 번역 시 고지 문구 요구 확인(2026-11-16)."
+      },
+      "usage": "공표 수치·사실을 일자리 전망 칼럼으로 재구성했다."
+    }
+  ],
+  "copyright_policy": {
+    "track_a": "공공누리 제1유형·퍼블릭 도메인·CC BY 자료는 수치·사실을 우리 문장으로 다시 썼다.",
+    "track_b": "언론 기사·공공누리 미부착·제2~4유형 자료는 원문 문장을 옮기지 않고 사실·수치만 요약했다.",
+    "interpretation": "«(해석)»과 «전망 렌즈»는 자료실 편집부의 해석이다. 공식 전망치가 아니다.",
+    "quote_limit": "원문 직접 인용은 15단어를 넘기지 않는다."
+  },
+  "disclaimer": "칼럼의 사실·수치는 각 출처의 공표 내용이고, 전망 렌즈와 (해석) 문장은 상담 참고용 해석입니다. 내담자에게 안내할 때는 출처 원문을 다시 확인하세요."
+}
