@@ -1356,7 +1356,7 @@
         ? ((companyName ? ('<strong>' + esc(companyName) + '</strong> · ') : '') + esc(companyBrief) + (parsedOverride && parsedOverride.byok ? ' <span class="lf-pill">위트 비서(내 키) 연동</span>' : ' <span class="lf-pill">공고·무료 AI 분석</span>'))
         : (companyUrl
             ? ('채용공고 출처(<strong>' + esc(companyName || hostLabel || '입력 URL') + '</strong>)를 Track 01에서 <strong>공고 분석 시작</strong>으로 읽으면 기업 방향·인재상 연결 포인트를 자동으로 정리합니다. ' + (hasSession ? '<span class="lf-pill">위트 로그인(내 키) 활성</span>' : '<a href="/company/" target="_blank" rel="noopener noreferrer" style="color:var(--lime)">위트 기업 명함첩에서 찾기 →</a>'))
-            : 'Track 01에 채용공고 URL을 넣고 분석하면 기업 사업 방향·인재상 연결 포인트를 함께 정리합니다. (위트 로그인·내 Gemini 키 등록 시 실시간 심층 조회 자동 연동)');
+            : 'Track 01에 채용공고 본문을 붙여 넣으면 기업 사업 방향·인재상 연결 포인트를 함께 정리합니다. (위트 로그인·내 Gemini 키 등록 시 심층 조회 자동 연동)');
 
       essayEl.innerHTML =
         '<ul class="lf-list">' +
@@ -1484,7 +1484,7 @@
       var hasImg = !!(previewImg && previewImg.src && previewImg.style.display === 'block');
 
       if (!txt && !url && !hasImg) {
-        if (stEl) stEl.textContent = '공고 본문 붙여넣기, 채용공고 URL 넣기, 또는 공고 이미지 첨부 중 하나를 먼저 입력해 주세요.';
+        if (stEl) stEl.textContent = '공고 본문 붙여넣기(직접 입력) 또는 공고 화면 캡처 이미지 첨부 중 하나를 먼저 입력해 주세요.';
         if (postingTa) postingTa.focus();
         return;
       }

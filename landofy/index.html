@@ -114,8 +114,8 @@
       <div class="lf-card" style="margin-bottom:0.95rem">
         <div class="lf-card-head" style="margin-bottom:0.45rem">
           <div>
-            <h2 class="lf-card-title">어떻게 시작할까요? (3가지 중 편한 방식 선택)</h2>
-            <p class="lf-item-desc" style="margin-top:0.2rem">공고 본문 붙여넣기 · 채용공고 URL 넣기 · 공고 이미지 첨부 중 하나를 넣고 <strong>Enter</strong> 또는 <strong>공고 분석 시작</strong>을 누르세요.</p>
+            <h2 class="lf-card-title">어떻게 시작할까요? (복사·붙여넣기 또는 이미지 첨부)</h2>
+            <p class="lf-item-desc" style="margin-top:0.2rem">대부분의 채용 사이트가 보안 규정상 URL 자동 읽기를 막고 있어, 번거로우시더라도 <strong>공고 본문을 복사·붙여넣기(직접 입력)</strong>하시거나 <strong>화면을 캡처해 공고 이미지로 첨부</strong>한 뒤 <strong>공고 분석 시작</strong>을 눌러 주세요.</p>
           </div>
           <div class="lf-iv-bar" id="lf-sample-chips" aria-label="예시 공고 빠르게 채우기">
             <button type="button" class="lf-preset-btn" data-sample="dev">예시: 웹개발</button>
@@ -129,29 +129,25 @@
       <div class="lf-bento">
         <div class="lf-card lf-tilt">
           <div class="lf-card-head">
-            <h2 class="lf-card-title">1. 공고 본문 붙여넣기</h2>
+            <h2 class="lf-card-title">1. 공고 본문 붙여넣기 · 직접 입력</h2>
             <span class="lf-pill">Ctrl+Enter 바로 분석</span>
           </div>
           <div class="lf-field">
-            <label class="lf-label" for="lf-posting-text">채용공고의 주요 업무·필수 자격·우대 사항을 붙여 넣으세요</label>
+            <label class="lf-label" for="lf-posting-text">채용공고의 주요 업무·필수 자격·우대 사항을 복사해 붙여 넣거나 직접 입력하세요</label>
             <textarea class="lf-textarea" id="lf-posting-text" placeholder="[필수 자격] ...&#10;[우대 사항] ..."></textarea>
           </div>
-          <p class="lf-item-desc">개인 식별 정보(이름·연락처·주소)는 넣지 마세요.</p>
+          <p class="lf-item-desc">채용담당자 연락처·이름·이메일 등 개인정보·민감정보는 넣지 마세요.</p>
         </div>
 
         <div class="lf-card lf-tilt">
           <div class="lf-card-head">
-            <h2 class="lf-card-title">2. 채용공고 URL 넣기 &amp; 3. 이미지 첨부</h2>
-            <span class="lf-pill">URL 자동 읽기</span>
-          </div>
-          <div class="lf-field">
-            <label class="lf-label" for="lf-company-url">채용공고 URL (입력 후 Enter로 바로 읽기)</label>
-            <input class="lf-input" id="lf-company-url" type="url" placeholder="https://example.com/careers/job-123">
+            <h2 class="lf-card-title">2. 공고 화면 캡처 이미지 첨부</h2>
+            <span class="lf-pill">로컬 전용 · 저장 없음</span>
           </div>
           <div class="lf-upload-zone">
             <div>
-              <div class="lf-item-title">3. 공고 이미지 첨부 (스크린샷)</div>
-              <p class="lf-item-desc" id="lf-image-name">브라우저 안에서만 미리보며 서버에 저장하지 않습니다.</p>
+              <div class="lf-item-title">공고 스크린샷 · 이미지 업로드</div>
+              <p class="lf-item-desc" id="lf-image-name">복사가 막힌 공고는 화면을 캡처해 올려 두고 보면서 분석하세요. 브라우저 안에서만 열리며 서버에 저장하지 않습니다.</p>
             </div>
             <label class="lf-btn" for="lf-image-file">이미지 선택</label>
             <input id="lf-image-file" type="file" accept="image/*" hidden>
