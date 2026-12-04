@@ -107,7 +107,7 @@ GitHub  ccttsi/jobcounsel  (Public · 기본 브랜치 main)
 | `ci-gate` | PR·`main` push·수동 | `static-checks` + `smoke-tests` (머지 게이트) |
 | `deploy-edge` | `supabase/functions/**` 바뀐 `main` push·수동(함수 이름 지정) | Edge Function 배포 |
 | `health-check` | 매일 06:30 KST·수동 | 라이브 200·오늘 자료 |
-| `openapi-daily` / `-weekly` / `-monthly` | 매일 06:00 / 일 05:00 / 28~31일 04:00 KST | 공공 Open API 수집·커밋 |
+| `openapi-daily` / `-weekly` / `-monthly` | 매일 06:00 KST / 매주 월요일 05:00 KST(일 20:00 UTC) / 매달 28~31일 19:00 UTC(다음 날 04:00 KST) | 공공 Open API 수집·커밋 |
 | `android-apk` | `android/**` PR·`main` push | 위젯 앱 APK |
 | `aup-eval` | 매주 수 15:17 KST·수동 | 비서 성적표 |
 | `feedback-weekly` | 매주 월 08:41 KST·수동 | 답 평가 집계 |
@@ -122,7 +122,7 @@ GitHub  ccttsi/jobcounsel  (Public · 기본 브랜치 main)
 2. PR을 올린다 → **CI 7칸**(`static-checks`·`smoke-tests`·Cloudflare Pages 5개)이 돈다. 다섯 Pages 체크는 **PR 미리보기**다.
 3. 초록이면 **스쿼시 머지** → `main`.
 4. 머지 직후 자동으로 —
-   - Cloudflare Pages 5개 프로젝트가 `main`을 다시 올린다(보통 1~3분).
+   - Cloudflare Pages 5개 프로젝트가 `main`을 다시 올린다(보통 몇 분).
    - `supabase/functions/**`가 바뀌었으면 `deploy-edge`가 그 함수만 올린다.
    - `android/**`가 바뀌었으면 `android-apk`가 릴리스를 교체한다.
 5. **라이브 확인**(§8) → 원격 브랜치 삭제 → 노션 대화실 상태 `0` + 머지 해시(추측하지 말고 `gh api …/pulls/<n>`의 `merge_commit_sha`) 기록.

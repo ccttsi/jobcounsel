@@ -60,7 +60,7 @@ python3 ops/scripts/health_check.py                     # 대문 + 장부의 지
 | **`Cloudflare Pages: witw·ildari·durumodu·landofy·albarush`** | PR마다(5개 프로젝트 각각) | 미리보기 배포가 서는지 | 빌드 로그를 본다 — 대개 잘못된 파일 경로·큰 파일·함수 문법 |
 | `health-check` | 매일 06:30 KST(21:30 UTC), 수동 | 라이브 대문·장부 지면 전부 200, `briefing.json`·`emerging.json`이 오늘 자인지 | Actions 요약 표에서 실패한 지면·자료를 본다(2일 이상 지난 자료는 실패) |
 | `deploy-edge` | `main` push 중 `supabase/functions/**`가 바뀔 때, 수동 | 바뀐 Edge Function을 Supabase에 올리고 잘못된 요청에 5xx가 아닌지 확인 | 함수 로그·`deno check` 경고를 본다(`docs/DEPLOY.md` §5) |
-| `openapi-daily` / `-weekly` / `-monthly` | 매일 06:00 / 일요일 05:00 / 28~31일 04:00 KST | 공공 Open API 수집·검증·커밋(부분 성공 허용) | 요약 표의 실패 소스만 `--only <소스>`로 다시 받는다 |
+| `openapi-daily` / `-weekly` / `-monthly` | 매일 06:00 KST / 매주 월요일 05:00 KST(일 20:00 UTC) / 매달 28~31일 19:00 UTC(다음 날 04:00 KST) | 공공 Open API 수집·검증·커밋(부분 성공 허용) | 요약 표의 실패 소스만 `--only <소스>`로 다시 받는다 |
 | `aup-eval` | 매주 수요일 15:17 KST, 수동 | 비서 성적표(문항을 라이브와 같은 거르개·검색·지침으로 풀게 하고 채점) | 성적표를 보고 규칙·검색·지침을 고친다(사실·수치 판정은 규칙 채점기 몫) |
 | `feedback-weekly` | 매주 월요일 08:41 KST | 답 평가(👍/👎) «유형 × 섹터» 묶음만 집계해 보강 후보를 남긴다 | 비밀값·DB 읽기 권한을 본다(질문·답 문장은 DB에도 없다) |
 | `android-apk` | `android/**`가 바뀐 PR·`main` push | 홈 위젯 앱 APK 빌드(PR은 산출물, `main`은 릴리스 교체) | 서명 키(`ANDROID_KEYSTORE_B64`·`ANDROID_KEYSTORE_PASS`)·Gradle 로그를 본다 |
