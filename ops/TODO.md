@@ -11,7 +11,9 @@
 
 ## 1. 태화님 지시사항 (앞으로의 기준)
 
-- **2026-12-05 알바러시(albarush) 도메인 선점 뼈대 (누가: 피클)** — 다섯 번째 독립 사이트 «알바러시»(`albarush.pages.dev`)의 주소를 먼저 잡아 두려고 «준비 중» 한 장을 넣었다. `albarush/index.html`·`albarush/albarush.css`(제목 `ALBARUSH — 알바러시`·«알바러시는 준비 중입니다»·위트(witw)로 가는 길·바깥 CDN 없음·밝게/어둡게·48px) · `functions/_middleware.js` `albarushRoot()`(`JC_SITE=albarush`) · `validate_repo.py`(`SITE2_SHELL`·`SITE2_LABEL`·`EXPOSE_PUBLIC_DIRS`). **태화님 1회 클릭** — Cloudflare 대시보드에서 이 저장소로 Pages 프로젝트를 하나 더 만들고(빌드 명령 없음 · 출력 폴더 `/`) 환경변수 `JC_SITE=albarush`를 넣으면 `albarush.pages.dev`가 섭니다. 그전에는 `witw.pages.dev/albarush/`에서 봅니다.
+- **2026-12-05 알바러시(albarush) 도메인 선점 뼈대 (누가: 피클)** — 다섯 번째 독립 사이트 «알바러시»(`albarush.pages.dev`)의 주소를 먼저 잡아 두려고 «준비 중» 한 장을 넣었다.
+  - [x] `albarush/index.html`·`albarush/albarush.css`(제목 `ALBARUSH — 알바러시`·«알바러시는 준비 중입니다»·위트(witw)로 가는 길·바깥 CDN 없음·밝게/어둡게·48px) · `functions/_middleware.js` `albarushRoot()`(`JC_SITE=albarush`) · `validate_repo.py`(`SITE2_SHELL`·`SITE2_LABEL`·`EXPOSE_PUBLIC_DIRS`) — **PR #732 스쿼시 머지 `2be424e2`** · 원격 브랜치 `feat/albarush-seed-1205` 삭제 · CI 3종 초록(static-checks 43초 · smoke-tests 4분51초 · Cloudflare Pages witw·ildari·durumodu·landofy·albarush) · `main` ci-gate(`abd665c8`) 7칸 **success** · 라이브 `https://witw.pages.dev/albarush/` **200**(`<title>ALBARUSH — 알바러시</title>` · CSS md5 `248a76e8…` 커밋본 일치 · robots noindex) · `/`·`/desk/`·`/durumodu/`·`/landofy/` **200** · `/ops/TODO.md` **404**.
+  - [x] **Cloudflare Pages `albarush` 프로젝트까지 끝남** — 이 저장소에 연결돼 환경변수 `JC_SITE=albarush`로 배포됐고, 2026-12-05 04:13 KST production 배포 완료. `https://albarush.pages.dev` **200**(첫 화면 `/`→`/albarush/` = `ALBARUSH — 알바러시`) · `https://albarush.pages.dev/albarush/` **200**. 다섯 사이트 모두 각자 주소에서 산다.
 
 - **2026-12-05 지식 그래프 신규 제도 점검·보강 — `policy.json support` 6제도 (누가: 피클)** — 지식 그래프(`assistant/data/graph.json`)가 `policy-match/data/policy.json`의 제도와 어긋난 곳이 있는지 전수 대조했다.
   - [x] **점검** — `systems` 8제도·`matrix` 21쌍은 그래프에 그대로 있었다(빌드 `--check` 통과). 빠진 것은 **2026-12-04 PR #702가 더한 `support` 6제도** — 제대군인 전직지원금·제대군인 직업교육훈련·법무보호 취업지원(허그일자리)·청년일자리도약장려금·고용유지지원금·고용촉진장려금. `build_graph.py`가 `support`를 아예 읽지 않아 6제도가 노드·엣지 없이 통째로 비어 있었다(추적: 12-04 열린 일 «witw 지식 그래프 신규 6제도 추가 여부»).
