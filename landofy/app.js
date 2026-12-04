@@ -8,6 +8,7 @@
   var TRAIT_PAIRS = [];
   var TRAIT_NODES = [];
   var AI_PATTERNS = [];
+  var draftHistory = [];
   var AI_SAMPLE_DRAFT = [
     '저는 다양한 팀 프로젝트를 통해 소통의 중요성을 깨달았습니다. 처음에는 일정 조율에 어려움을 겪었습니다. 하지만 이 과정에서 팀원들과 원활한 소통을 기반으로 문제를 다각도로 분석할 수 있었습니다.',
     '또한 단순히 기능을 구현하는 것을 넘어, 효율성, 안정성, 그리고 확장성을 함께 고민했습니다 — 즉, 사용자 중심의 최적의 솔루션을 지향했습니다. 이를 바탕으로 결과적으로 시너지를 창출할 수 있었습니다.',
@@ -1175,7 +1176,11 @@
         var from = btn.getAttribute('data-swap-from') || '';
         var to = btn.getAttribute('data-swap-to') || '';
         if (!from || !to) return;
+        draftHistory.push(ta.value);
+        if (draftHistory.length > 20) draftHistory.shift();
         ta.value = ta.value.replace(from, to);
+        var undoBtn = document.getElementById('lf-undo-draft');
+        if (undoBtn) undoBtn.disabled = draftHistory.length === 0;
         renderDraftDiagnosis();
       });
     });
@@ -1555,10 +1560,31 @@
     if (draftTa) draftTa.addEventListener('input', renderDraftDiagnosis);
     if (draftLim) draftLim.addEventListener('input', renderDraftDiagnosis);
     var aiSampleBtn = document.getElementById('lf-load-ai-sample');
+    var undoDraftBtn = document.getElementById('lf-undo-draft');
+    var clearDraftBtn = document.getElementById('lf-clear-draft');
     if (aiSampleBtn && draftTa) {
       aiSampleBtn.addEventListener('click', function () {
+        if (draftTa.value.trim()) draftHistory.push(draftTa.value);
         draftTa.value = AI_SAMPLE_DRAFT;
+        if (undoDraftBtn) undoDraftBtn.disabled = draftHistory.length === 0;
         renderDraftDiagnosis();
+      });
+    }
+    if (undoDraftBtn && draftTa) {
+      undoDraftBtn.addEventListener('click', function () {
+        if (!draftHistory.length) return;
+        draftTa.value = draftHistory.pop();
+        undoDraftBtn.disabled = draftHistory.length === 0;
+        renderDraftDiagnosis();
+      });
+    }
+    if (clearDraftBtn && draftTa) {
+      clearDraftBtn.addEventListener('click', function () {
+        if (draftTa.value.trim()) draftHistory.push(draftTa.value);
+        draftTa.value = '';
+        if (undoDraftBtn) undoDraftBtn.disabled = draftHistory.length === 0;
+        renderDraftDiagnosis();
+        draftTa.focus();
       });
     }
 
