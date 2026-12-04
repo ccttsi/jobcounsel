@@ -323,6 +323,90 @@ class CollectorHookTest(unittest.TestCase):
         self.assertTrue(any("2028-01-01" in line for line in caught.exception.problems))
 
 
+def outlook_edition(items, sources=None):
+    """일자리 전망(outlook) 모양 — 항목마다 `source_ids` 배열이 출처를 가리킨다(SCHEMA.md 3·4)."""
+    if sources is None:
+        sources = [
+            {"id": "src_a", "name": "국가데이터처", "title": "고용동향", "url": "https://www.kostat.go.kr/a",
+             "published": "2026-11-11", "track": "A",
+             "license": {"type": "KOGL-1", "name": "공공누리 제1유형(출처표시)", "verified": True}},
+            {"id": "src_b", "name": "고용노동부", "title": "보도자료", "url": "https://www.moel.go.kr/b",
+             "published": "2026-11-20", "track": "A",
+             "license": {"type": "KOGL-1", "name": "공공누리 제1유형(출처표시)", "verified": True}},
+        ]
+    return {
+        "schema_version": "1.0.0",
+        "updated_at": "2026-11-22T12:00:00+09:00",
+        "edition": {"no": 1, "date": "2026-11-22", "weekday": "일", "data_status": "ok", "empty_drivers": []},
+        "items": items,
+        "sources": sources,
+        "copyright_policy": {"track_a": "다시 썼다", "track_b": "사실만 요약했다"},
+    }
+
+
+def outlook_item(**overrides):
+    item = {"id": "ol-20261122-1", "date": "2026-11-22", "order": 1, "driver": "d1",
+            "title": "제목", "subtitle": "부제", "source_ids": ["src_a"]}
+    item.update(overrides)
+    return item
+
+
+def emerging_doc(items, sources=None):
+    """신산업(emerging) 모양 — 항목마다 `source_id` 하나를 가리킨다."""
+    doc = outlook_edition(items, sources)
+    doc["items"] = [
+        {"id": f"ei-20261122-{index}", "date": "2026-11-22", "source_id": item.get("source_id")}
+        for index, item in enumerate(items, 1)
+    ]
+    return doc
+
+
+class SourceReferenceTest(unittest.TestCase):
+    """출처 참조 — 섹터마다 계약이 다르다(아웃룩 `source_ids` 배열 · 신산업 `source_id` 단수).
+
+    게이트가 단수만 보면 아웃룩의 정상 지면이 전부 「없는 출처 id 「None」」으로 막힌다.
+    """
+
+    def test_outlook_source_ids_array_passes(self):
+        doc = outlook_edition([outlook_item(source_ids=["src_a", "src_b"])])
+        result = check_document(doc, today=TODAY)
+        self.assertTrue(result.ok, result.blocked)
+
+    def test_outlook_dangling_id_in_array_is_blocked(self):
+        doc = outlook_edition([outlook_item(source_ids=["src_a", "src_nope"])])
+        result = check_document(doc, today=TODAY)
+        self.assertFalse(result.ok)
+        self.assertTrue(any("src_nope" in line and "source_ids" in line for line in result.blocked),
+                        result.blocked)
+
+    def test_outlook_without_source_refs_is_blocked(self):
+        item = outlook_item()
+        item.pop("source_ids")
+        result = check_document(outlook_edition([item]), today=TODAY)
+        self.assertFalse(result.ok)
+        self.assertTrue(any("source_ids" in line and "없다" in line for line in result.blocked),
+                        result.blocked)
+
+    def test_outlook_empty_source_ids_is_blocked(self):
+        result = check_document(outlook_edition([outlook_item(source_ids=[])]), today=TODAY)
+        self.assertFalse(result.ok)
+        self.assertTrue(any("없다" in line for line in result.blocked), result.blocked)
+
+    def test_outlook_source_ids_must_be_array(self):
+        result = check_document(outlook_edition([outlook_item(source_ids="src_a")]), today=TODAY)
+        self.assertFalse(result.ok)
+        self.assertTrue(any("배열이 아니다" in line for line in result.blocked), result.blocked)
+
+    def test_emerging_singular_source_id_still_passes(self):
+        result = check_document(emerging_doc([{"source_id": "src_b"}]), today=TODAY)
+        self.assertTrue(result.ok, result.blocked)
+
+    def test_emerging_dangling_singular_source_id_is_blocked(self):
+        result = check_document(emerging_doc([{"source_id": "src_nope"}]), today=TODAY)
+        self.assertFalse(result.ok)
+        self.assertTrue(any("src_nope" in line for line in result.blocked), result.blocked)
+
+
 class CliTest(unittest.TestCase):
     def _run(self, path, *args):
         return subprocess.run(
@@ -365,6 +449,7 @@ class RealDataTest(unittest.TestCase):
             "briefing/data/chain.json",
             "briefing/data/labor-walk.json",
             "emerging/data/emerging.json",
+            "outlook/data/outlook.json",
             "law/data/laws.json",
         ):
             if os.path.exists(os.path.join(REPO, relative)):
@@ -376,6 +461,15 @@ class RealDataTest(unittest.TestCase):
     def test_briefing_archives_pass(self):
         paths = sorted(glob.glob(os.path.join(REPO, "briefing", "data", "archive", "*.json")))
         self.assertTrue(paths, "브리핑 보관본이 없다")
+        for path in paths[-20:]:   # 최근 20호만(전수는 CLI로 돌린다)
+            with open(path, encoding="utf-8") as handle:
+                result = check_document(json.load(handle))
+            self.assertTrue(result.ok, f"{os.path.basename(path)}: {result.blocked[:2]}")
+
+    def test_outlook_archives_pass(self):
+        """아웃룩 지난 지면도 `source_ids` 배열을 쓴다 — 한 호라도 어긋나면 매일 올리는 지면이 막힌다."""
+        paths = sorted(glob.glob(os.path.join(REPO, "outlook", "data", "archive", "*.json")))
+        self.assertTrue(paths, "아웃룩 보관본이 없다")
         for path in paths[-20:]:   # 최근 20호만(전수는 CLI로 돌린다)
             with open(path, encoding="utf-8") as handle:
                 result = check_document(json.load(handle))

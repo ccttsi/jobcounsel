@@ -1,3 +1,11 @@
+## 2026-12-05 — 수집 게이트가 아웃룩 `source_ids` 배열을 읽게 (누가: 피클)
+
+- **증상**: `python3 ops/scripts/collect_gate.py outlook/data/outlook.json` 이 `items[0]~[8]: 없는 출처 id 「None」를 가리킨다`로 차단 9건. 정상 지면인데도 매번 막혀 게이트를 끄거나 손으로 넘겨야 했다.
+- **원인**: 아웃룩 지면의 출처 참조는 `items[].source_ids`(**배열**, `outlook/data/SCHEMA.md` 3·4)인데, 게이트의 신산업(`emerging`) 가지가 `item.get("source_id")`(**단수**)만 읽었다. 아웃룩 문서는 `copyright_policy`+`items`를 들고 있어 `detect_kind()`가 `emerging`으로 알아보므로 같은 가지를 타고 — 칸 이름이 달라 늘 `None`을 가리킨 것으로 읽혔다.
+- **고침**: `item_source_refs(item)` — 단수 `source_id`와 배열 `source_ids`를 함께 모아 `(칸 이름, id)` 목록으로 돌려준다. 게이트는 그 목록을 돌며 가리킨 id가 모두 `sources`에 있는지 보고(`없는 출처 id 「…」를 가리킨다(source_ids)`), 칸이 아예 없거나 배열이 비면 `출처 id(source_id·source_ids)가 없다`, `source_ids`가 배열이 아니거나 문자열이 아닌 값이 들면 그 모양을 막는다. 단수 스키마(신산업)는 종전과 똑같이 통과·차단된다.
+- **검사**: `ops/tests/test_collect_gate.py` 에 `SourceReferenceTest` 7건(배열 통과 · 배열 안의 없는 id · 칸 누락 · 빈 배열 · 배열 아님 · 단수 통과 · 단수 오류)과 실제 자료 검사에 `outlook/data/outlook.json` · 아웃룩 지난 지면 20호를 추가. `validate_repo.py --only gate` 192건 실패 0 · `--only json,license,dates` 통과(이 환경에 node가 없어 비서·AUP 5건만 건너뜀 — main과 같은 상태). 게이트를 저장소 자료 전체에 손으로 돌려 아웃룩 158호(최신+지난 지면) 모두 통과.
+- **문서**: `ops/CI.md` §1-1 형식·메타 줄과 출처 참조 한 줄.
+
 ## 2026-12-04 — 일다리 로그인 BYOK(내 Gemini 키) + 위트 섹터 → 일다리 자동 편입 규칙·스크립트 (누가: 피클)
 
 - **지시**: 일다리(`desk/`)에서 자료실 계정으로 로그인한 사람이 본인 Gemini 키를 두었으면 공용 무료 한도(1분 6회·하루 60회)를 쓰지 않고 그 키로 답하게 하고, 계정 창에서 키 상태·입력·삭제를 다룰 수 있게 한다. 그리고 위트 섹터를 새로 만들 때 일다리 편입 여부를 명찰로 달게 하고 동기화 스크립트·CI 검사로 빠뜨리지 못하게 한다.
