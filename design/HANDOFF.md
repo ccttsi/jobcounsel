@@ -8,7 +8,7 @@
   - **§0을 이 절보다 앞세웠다.** 레퍼런스 10곳은 «원리만 추상화»(비례·타이포 위계·색 절제·모션 물리·팔레트)로 한정하고, 시그니처 화면·고유 일러스트·상표·코드 복제는 §0 그대로 금지. 기록 의무(§0-4)도 함께 걸었다.
   - **검수는 아직 게이트가 아니다.** §−2-6에 잴 값을 적어 두고(채도 25% 이상 픽셀 10% 이하 · 3열 균등 카드 0 · 알약 배지 3개 이하 · 물성 5종 대조), 반복되면 `validate_repo.py`에 `slop` 검사를 더하는 순서(§10-b)를 밝혔다.
 - **검증**: `python3 ops/scripts/validate_repo.py` 전 항목 통과(문서만 바뀌어 화면 검사 대상 0·기존 항목 그대로). 이 환경에 node가 없어 PATH에 저장소 밖 노드(`node-v22.14.0`)를 얹어 돌렸다.
-- **PR·CI·머지**: PR **#737** → CI 초록 → 스쿼시 머지(해시는 아래 «머지» 줄).
+- **PR·CI·머지**: PR **#737** → CI 초록(static-checks 46초 · smoke-tests 4분15초 · Cloudflare Pages **witw·ildari·durumodu·landofy·albarush**) → 스쿼시 머지 **`e32db9e8`** → 원격 브랜치 `docs/anti-ai-slop` 삭제. `main` ci-gate(`e32db9e8`) static-checks·smoke-tests **success**. 문서만 바뀌어 라이브 화면은 그대로다(`DESIGN.md`는 내부 문서라 배포되지 않는다).
 - **남은 것**: 실제 화면에 적용하는 것이 다음 일이다 — 특히 랜도파이(`landofy/landofy.css`: `--lime #c8ff2e`·`--cyan #38bdf8` 두 네온이 강조)와 알바러시(`albarush/albarush.css`: 아직 «준비 중» 한 장)가 이 절과 가장 멀다.
 
 ## 2026-12-05 — 수집 게이트가 아웃룩 `source_ids` 배열을 읽게 (누가: 피클)
