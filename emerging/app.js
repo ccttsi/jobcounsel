@@ -434,6 +434,15 @@
       '<div class="art-h"><span class="nx num">' + pad(UI.item + 1) + ' / ' + pad(items.length) + '</span>' +
         '<button type="button" class="cat" data-sector="' + esc(it.sector) + '" aria-haspopup="dialog" aria-label="' + esc(sec.no) + '차 산업 기사 모아 보기">' + esc(sec.no) + '차 산업</button>' +
         (cat.name ? '<button type="button" class="cat" data-cat="' + esc(it.cat) + '" aria-haspopup="dialog" aria-label="' + esc(cat.name) + ' 범주 기사 모아 보기">' + esc(cat.name) + '</button>' : '') +
+        (window.JCScrap ? window.JCScrap.btn({
+          id: 'emerging:' + UI.date + ':' + (it.id || (UI.item + 1)),
+          sec: 'emerging',
+          date: UI.date,
+          cat: (sec.no ? sec.no + '차 산업' : '') + (cat.name ? ' · ' + cat.name : ''),
+          title: it.title,
+          summary: [it.kicker, it.summary].filter(Boolean).join(' '),
+          url: '../emerging/?date=' + encodeURIComponent(UI.date) + '#i' + (UI.item + 1)
+        }) : '') +
         '</div>' +
       '<div class="pgs" role="group" aria-label="이 번호의 기사">' + items.map(function (x, i) {
         return '<button type="button" data-item="' + i + '" aria-current="' + (i === UI.item) + '" aria-label="' + (i + 1) + '번째 기사">' + pad(i + 1) + '</button>';

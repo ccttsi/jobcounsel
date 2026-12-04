@@ -1,0 +1,79 @@
+/* 모아보기(스크랩북) & AI 통합 인사이트 — Today's Briefing · Emerging Industry · Job Outlook 공통 */
+.jcs-hbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 12px;border:1px solid var(--line-2);border-radius:12px;background:var(--panel);color:var(--ink);font-size:13px;font-weight:800;white-space:nowrap;flex:none;transition:transform .16s ease,border-color .16s ease}
+.jcs-hbtn svg{width:17px;height:17px;color:var(--acc);flex:none}
+.jcs-hbtn .jcs-cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--acc-soft);color:var(--acc);font-size:11.5px;font-weight:850;font-variant-numeric:tabular-nums}
+.jcs-hbtn:active{transform:scale(.97)}
+@media (max-width:520px){.jcs-hbtn{width:44px;height:44px;padding:0}.jcs-hbtn .jcs-lbl,.jcs-hbtn .jcs-cnt{display:none}}
+
+/* 기사 상단 스크랩 토글 버튼 */
+.jcs-btn{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 11px;border-radius:10px;border:1px solid var(--line-2);background:var(--panel);color:var(--muted);font-size:12.5px;font-weight:800;white-space:nowrap;margin-left:auto;transition:transform .15s ease,background-color .15s ease,color .15s ease,border-color .15s ease}
+.jcs-btn svg{width:15px;height:15px;flex:none}
+.jcs-btn[aria-pressed="true"]{background:var(--acc-soft);border-color:var(--acc);color:var(--acc)}
+.jcs-btn:active{transform:scale(.96)}
+
+/* 모아보기 슬라이드 시트 */
+.jcs-ov{position:fixed;inset:0;z-index:2147483000;display:flex;justify-content:flex-end;background:rgba(20,16,12,.42);opacity:0;transition:opacity .2s ease}
+:root[data-theme="dark"] .jcs-ov{background:rgba(3,4,7,.72)}
+.jcs-ov.open{opacity:1}
+.jcs-pan{width:min(580px,100%);height:100%;background:var(--panel);color:var(--ink);border-left:1px solid var(--line-2);display:flex;flex-direction:column;transform:translateX(28px);transition:transform .24s cubic-bezier(.2,.9,.3,1);overflow:hidden}
+.jcs-ov.open .jcs-pan{transform:none}
+
+.jcs-top{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);flex:none}
+.jcs-top h2{margin:0;font-size:17px;font-weight:850;letter-spacing:-.03em;flex:1;min-width:0}
+.jcs-top .jcs-u{font-size:12px;font-weight:750;color:var(--acc);background:var(--acc-soft);padding:3px 9px;border-radius:99px;white-space:nowrap}
+.jcs-x{width:44px;height:44px;border-radius:12px;border:1px solid var(--line-2);display:grid;place-items:center;font-size:18px;font-weight:700;color:var(--muted);flex:none}
+
+.jcs-body{flex:1;overflow:auto;overscroll-behavior:contain;padding:14px 16px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+
+/* 필터 줄 */
+.jcs-flt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.jcs-flt button{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--soft);color:var(--muted);font-size:12.5px;font-weight:750}
+.jcs-flt button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+/* AI 통합 인사이트 박스 */
+.jcs-ai{border:1px solid var(--line-2);border-radius:14px;background:var(--soft);padding:13px 14px;display:flex;flex-direction:column;gap:10px}
+.jcs-ai-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.jcs-ai-h b{font-size:14.5px;font-weight:850;letter-spacing:-.02em}
+.jcs-ai-h span{font-size:11.5px;font-weight:750;color:var(--muted)}
+.jcs-lens{display:flex;flex-wrap:wrap;gap:6px}
+.jcs-lens button{min-height:44px;padding:0 11px;border-radius:10px;border:1px solid var(--line-2);background:var(--panel);color:var(--muted);font-size:12.5px;font-weight:750}
+.jcs-lens button[aria-pressed="true"]{border-color:var(--acc);background:var(--acc-soft);color:var(--acc)}
+.jcs-inp{width:100%;min-height:44px;padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--panel);color:var(--ink);font:inherit;font-size:13.5px}
+.jcs-run{min-height:46px;padding:10px 16px;border-radius:12px;background:var(--acc);color:#fff;font-size:14px;font-weight:850;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+:root[data-theme="dark"] .jcs-run{color:#0b1116}
+.jcs-run:disabled{opacity:.45;cursor:default}
+
+/* AI 결과 보드 */
+.jcs-res{border:1px solid var(--line-2);border-radius:14px;background:var(--panel);padding:14px 15px;display:flex;flex-direction:column;gap:12px}
+.jcs-res-hd{border-left:3px solid var(--acc);padding-left:11px}
+.jcs-res-hd .jcs-k{font-size:11px;font-weight:850;color:var(--acc);letter-spacing:.04em}
+.jcs-res-hd h3{margin:2px 0 4px;font-size:16.5px;font-weight:850;line-height:1.35;letter-spacing:-.03em}
+.jcs-res-hd p{margin:0;font-size:13.5px;line-height:1.65;color:var(--muted)}
+.jcs-sec h4{margin:0 0 6px;font-size:12.5px;font-weight:850;color:var(--dim);letter-spacing:.02em}
+.jcs-flow{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.jcs-flow li{padding:8px 11px;border-radius:10px;background:var(--soft);font-size:13px;line-height:1.55}
+.jcs-flow li b{display:block;font-size:13px;font-weight:800;color:var(--ink);margin-bottom:2px}
+.jcs-bul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:13px;line-height:1.6;color:var(--ink)}
+.jcs-meta{font-size:11.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:8px}
+
+/* 스크랩 목록 */
+.jcs-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted)}
+.jcs-bar button{min-height:44px;padding:0 10px;border-radius:8px;color:var(--acc);font-weight:800;font-size:12.5px}
+.jcs-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.jcs-item{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:11px 12px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start}
+.jcs-item input[type="checkbox"]{width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc);cursor:pointer}
+.jcs-it-m{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;font-size:11.5px;color:var(--dim);font-weight:750}
+.jcs-it-sec{color:var(--acc);background:var(--acc-soft);padding:2px 7px;border-radius:6px}
+.jcs-it-t{margin:4px 0 3px;font-size:14px;font-weight:800;line-height:1.4;letter-spacing:-.02em}
+.jcs-it-s{margin:0;font-size:12.5px;line-height:1.55;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.jcs-it-f{margin-top:6px;display:flex;align-items:center;gap:8px}
+.jcs-it-f a,.jcs-it-f button{min-height:44px;padding:0 10px;border-radius:8px;display:inline-flex;align-items:center;font-size:12px;font-weight:800;text-decoration:none}
+.jcs-it-f a{background:var(--soft);color:var(--ink)}
+.jcs-it-f button{color:var(--dim);margin-left:auto}
+
+.jcs-empty{padding:26px 14px;text-align:center;border:1px dashed var(--line-2);border-radius:14px;color:var(--muted);font-size:13.5px;line-height:1.65}
+.jcs-empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.jcs-empty button{margin-top:10px;min-height:44px;padding:0 16px;border-radius:10px;background:var(--acc);color:#fff;font-weight:800}
+
+@media (prefers-reduced-motion:reduce){.jcs-ov,.jcs-pan,.jcs-hbtn,.jcs-btn{transition:none}}
+html[data-jc-imm] .jcs-ov,html[data-jc-imm] .jcs-pan,html[data-jc-imm] .jcs-hbtn,html[data-jc-imm] .jcs-btn{transition:none}

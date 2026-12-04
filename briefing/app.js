@@ -449,7 +449,16 @@
       cards.map(function (c, i) {
         var t = c.three_step || {}, st = UI.step[c.id] || 0;
         return '<article class="card" id="' + esc(c.id) + '" data-step="' + st + '" aria-labelledby="t-' + esc(c.id) + '"' + (i === UI.card ? '' : ' hidden') + '>' +
-          '<div class="card-top"><div class="card-h"><div class="card-k"><span class="no">' + String(i + 1).padStart(2, '0') + ' / ' + String(cards.length).padStart(2, '0') + '</span>' + esc(c.category) + edBadges(c) + '</div>' +
+          '<div class="card-top"><div class="card-h"><div class="card-k"><span class="no">' + String(i + 1).padStart(2, '0') + ' / ' + String(cards.length).padStart(2, '0') + '</span>' + esc(c.category) + edBadges(c) +
+            (window.JCScrap ? window.JCScrap.btn({
+              id: 'briefing:' + E.date + ':' + c.id,
+              sec: 'briefing',
+              date: E.date,
+              cat: c.category || '',
+              title: c.title,
+              summary: [t.what, t.evidence, t.implication].filter(Boolean).join(' '),
+              url: '../briefing/?date=' + encodeURIComponent(E.date) + '#' + encodeURIComponent(c.id)
+            }) : '') + '</div>' +
           '<h3 id="t-' + esc(c.id) + '">' + esc(c.title) + '</h3>' + (c.kicker ? '<p class="kicker">' + esc(c.kicker) + '</p>' : '') +
           (arr(c.key_numbers).length ? '<ul class="kn">' + arr(c.key_numbers).slice(0, 4).map(function (k) {
             return '<li>' + esc(k.label) + ' <b>' + esc(k.value) + '</b>' + (k.delta ? '<i>' + esc(k.delta) + '</i>' : '') + '</li>';
