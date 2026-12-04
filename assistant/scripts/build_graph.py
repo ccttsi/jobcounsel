@@ -182,6 +182,35 @@ def add_systems(g):
                ("ui", "kuk1", "kuk2", "card", "exp", "youth", "mid", "saeil") else "kdt-calc/data/rules-2026.json#processes")
 
 
+# 신청·지원 6제도 — policy.json support(2026-12-04에 더한 제대군인·법무보호·청년도약·고용유지·고용촉진).
+# 지면·별칭·종류는 사람이 정한다. support 에 새 제도가 들어오면 이 표에 명찰을 넣어야 빌드가 지나간다.
+SUPPORT_META = {
+    # id: (sector, aliases, kind)
+    "vet-pay": ("transit", ["제대군인 전직지원금", "전직지원금", "제대군인지원금", "제대군인"], "고용서비스"),
+    "vet-train": ("kdt-calc", ["제대군인 직업교육", "제대군인 직업교육훈련", "제대군인지원센터 직업교육", "제대군인 교육비", "제대군인 위탁교육", "제대군인 직업능력개발"], "직업훈련"),
+    "hug": ("triage", ["법무보호 취업지원", "허그일자리", "법무보호대상자", "법무보호", "출소자 취업지원"], "고용서비스"),
+    "leap": ("transit", ["청년일자리도약장려금", "청년일자리도약", "도약장려금", "일자리도약장려금"], "고용서비스"),
+    "retain": ("labor", ["고용유지지원금", "고용유지지원", "고용유지"], "고용보험"),
+    "promote": ("posting", ["고용촉진장려금", "고용촉진", "촉진장려금"], "고용서비스"),
+}
+
+
+def add_support(g, policy):
+    """policy.json support — 2026-12-04에 더한 6제도. 표에 없는 제도가 오면 멈춘다(조용히 빠지지 않게)."""
+    items = policy.get("support", [])
+    for s in items:
+        if s["id"] not in SUPPORT_META:
+            raise SystemExit(
+                f"policy.json support 의 제도 {s['id']} 가 build_graph.py SUPPORT_META 에 없다 — 지면·별칭을 정해 넣는다")
+        sector, aliases, kind = SUPPORT_META[s["id"]]
+        g.node("sys:" + s["id"], "system", s["name"], short=s.get("short"), sector=sector,
+               kind=kind, aliases=aliases, note=s.get("one", ""),
+               src="policy-match/data/policy.json#support")
+    missing = sorted(set(SUPPORT_META) - {s["id"] for s in items})
+    if missing:
+        raise SystemExit(f"SUPPORT_META 에만 있고 policy.json support 에 없는 제도: {', '.join(missing)}")
+
+
 # 제도 요건·예외 — policy.json systems 의 age/who/caveat 에서 뽑은 사실을 한 줄로 새로 썼다.
 CONDITIONS = [
     # (id, type, label, sector, aliases, src)
@@ -306,6 +335,43 @@ CONDITIONS = [
      ["5년 제한", "소멸시효"], "manual/index.html#S(5,7)"),
     ("cond:binjari", "condition", "Ⅱ유형 청년이 1개월 이상 훈련을 수료하고 빈일자리 업종에 주 30시간 이상 6개월 근속", "manual",
      ["빈일자리 요건"], "manual/index.html#S(6,6)"),
+    # 2026-12-04 policy.json support 6제도의 요건·제외·예외 — support 의 age/who/give/caveat 문장에서 읽은 사실만.
+    ("cond:vet-pay-service", "condition", "5년 이상 19년 6개월 미만 복무(중·장기복무)이고 군인연금 대상이 아니다", "transit",
+     ["중·장기복무", "중장기복무", "19년 6개월", "군인연금"], "policy-match/data/policy.json#support[vet-pay].age"),
+    ("cond:vet-pay-apply6m", "condition", "전역 후 6개월 이내에 신청하고 매월 구직활동을 증명해야 한다", "transit",
+     ["전역 후 6개월", "구직활동 증명"], "policy-match/data/policy.json#support[vet-pay].caveat"),
+    ("exc:vet-pay-excluded", "exception", "입사가 확정됐거나 군인연금(퇴역연금 등)을 받는 사람은 전직지원금에서 빠진다", "transit",
+     ["입사 확정", "퇴역연금"], "policy-match/data/policy.json#support[vet-pay].who"),
+    ("exc:vet-pay-stop", "exception", "질병·부상·임신·출산·천재지변은 지급중단의 예외다", "transit",
+     ["지급중단 예외"], "policy-match/data/policy.json#support[vet-pay].caveat"),
+    ("cond:vet-train-who", "condition", "5년 이상 복무한 제대군인·전역예정자(직업능력개발 교육비는 전역 후 3년 이내)", "kdt-calc",
+     ["전역예정자", "전역 예정", "제대군인 교육"], "policy-match/data/policy.json#support[vet-train].age"),
+    ("cond:vet-train-refund", "condition", "교육비를 먼저 내고 수료한 뒤 90%·80%를 환급받는다(10%·20% 본인부담)", "kdt-calc",
+     ["교육비 환급", "수료 후 환급", "10% 본인부담"], "policy-match/data/policy.json#support[vet-train].give"),
+    ("cond:hug-who", "condition", "형사처분·보호처분을 받은 법무보호대상자(출소예정자·보호관찰 대상자 등)", "triage",
+     ["법무보호대상자", "출소예정자", "보호관찰"], "policy-match/data/policy.json#support[hug].age"),
+    ("exc:hug-excluded", "exception", "허그일자리는 실업급여 수급자·정부지원 일자리 참여자·취업자·사업자·학생·재참여자를 제외한다", "triage",
+     ["허그일자리 제외"], "policy-match/data/policy.json#support[hug].who"),
+    ("exc:hug-allowance", "exception", "생활관 거주자·출소예정자는 참여수당이, 실업급여 수급자는 훈련수당이 지급되지 않는다", "triage",
+     ["참여수당 미지급"], "policy-match/data/policy.json#support[hug].caveat"),
+    ("cond:leap-target", "condition", "만 15~34세 취업애로청년을 정규직으로 채용하고 6개월 이상 고용을 유지해야 한다", "transit",
+     ["취업애로청년", "4개월 이상 실업"], "policy-match/data/policy.json#support[leap].who"),
+    ("cond:leap-before", "condition", "청년을 채용하기 전에 참여 신청·승인을 받아야 한다(채용 뒤 신청은 안 된다)", "transit",
+     ["채용 전 신청", "사전 신청"], "policy-match/data/policy.json#support[leap].caveat"),
+    ("exc:leap-dup", "exception", "같은 청년에 중앙부처·지자체 인건비 지원을 받으면 중복 지원하지 않는다", "transit",
+     ["인건비 중복"], "policy-match/data/policy.json#support[leap].caveat"),
+    ("cond:retain-who", "condition", "매출 15% 이상 감소 등으로 소정근로시간을 20% 이상 줄이거나 30일 이상 무급휴업·휴직해야 한다", "labor",
+     ["소정근로시간 20", "무급휴업", "무급휴직", "매출 15"], "policy-match/data/policy.json#support[retain].who"),
+    ("cond:retain-limit", "condition", "1일 68,100원 한도, 유급은 보험연도 180일·무급은 근로계약기간 중 180일", "labor",
+     ["1일 68,100원", "보험연도 180일"], "policy-match/data/policy.json#support[retain].give"),
+    ("exc:retain-fire", "exception", "고용유지조치 기간과 그 뒤 1개월 안에 고용조정으로 이직시키면 지원받을 수 없다", "labor",
+     ["고용조정 이직", "1개월 안에 이직"], "policy-match/data/policy.json#support[retain].caveat"),
+    ("cond:promote-who", "condition", "구직등록한 취업취약계층을 기간의 정함이 없는 근로계약으로 고용해 6개월 이상 유지해야 한다", "posting",
+     ["취업취약계층", "기간의 정함이 없는"], "policy-match/data/policy.json#support[promote].who"),
+    ("cond:promote-cap", "condition", "우선지원대상기업·중견기업 연 720만원, 대규모기업 연 360만원, 인원 한도 30%", "posting",
+     ["연 720만원", "인원 한도 30"], "policy-match/data/policy.json#support[promote].give"),
+    ("exc:promote-paycap", "exception", "사업주가 그 근로자에게 부담한 보수를 넘는 금액은 지급하지 않는다", "posting",
+     ["보수 초과"], "policy-match/data/policy.json#support[promote].caveat"),
 ]
 
 
@@ -588,6 +654,90 @@ def add_condition_edges(g):
            "연계 직접일자리 사업을 마친 사람은 Ⅰ유형이 막혀도 Ⅱ유형으로 바로 참여할 수 있다.",
            "manual/index.html#S(2,7)")
 
+    # ---- policy.json support 6제도(2026-12-04) — support 의 age·who·give·caveat 문장에서 읽은 관계만.
+    SRC_SUPPORT = "policy-match/data/policy.json"
+    SUPPORT_REQUIRES = [
+        ("sys:vet-pay", "cond:vet-pay-service",
+         "중·장기복무(5년 이상 19년 6개월 미만)이고 군인연금 대상이 아닌 제대군인만 전직지원금을 받는다.",
+         "#support[vet-pay].age"),
+        ("sys:vet-pay", "cond:vet-pay-apply6m",
+         "전역 후 6개월이 지나면 신청할 수 없고, 매월 적극적 구직활동을 증명해야 지급이 이어진다.",
+         "#support[vet-pay].caveat"),
+        ("sys:vet-train", "cond:vet-train-who",
+         "제대군인 직업교육은 5년 이상 복무자·전역예정자가 대상이고, 직업능력개발 교육비는 전역 후 3년 이내에 쓴다.",
+         "#support[vet-train].age"),
+        ("sys:vet-train", "cond:vet-train-refund",
+         "위탁교육은 승인 금액의 90%, 직업능력개발 교육비는 수강료의 80%를 수료 뒤 환급한다(나머지는 본인부담).",
+         "#support[vet-train].give"),
+        ("sys:hug", "cond:hug-who",
+         "법무보호대상자(출소예정자·보호관찰 대상자 등)가 공단 지부·지소에 보호신청을 해야 취업지원이 시작된다.",
+         "#support[hug].age"),
+        ("sys:leap", "cond:leap-target",
+         "취업애로청년을 정규직으로 채용해 6개월 이상 고용을 유지해야 사업주가 도약장려금을 받는다.",
+         "#support[leap].who"),
+        ("sys:leap", "cond:leap-before",
+         "청년을 채용한 뒤에 신청하면 받을 수 없어, 채용 전 참여 신청·승인이 필요하다.",
+         "#support[leap].caveat"),
+        ("sys:retain", "cond:retain-who",
+         "휴업 시작 전달 매출이 직전 6개월 평균보다 15% 이상 줄어든 상태에서 소정근로시간을 20% 이상 줄이거나 30일 이상 무급휴업·휴직해야 한다.",
+         "#support[retain].who"),
+        ("sys:retain", "cond:retain-limit",
+         "고용유지지원금은 1일 68,100원을 한도로 유급은 보험연도 180일, 무급은 근로계약기간 중 180일까지다.",
+         "#support[retain].give"),
+        ("sys:promote", "cond:promote-who",
+         "구직등록한 취업취약계층을 기간의 정함이 없는 근로계약으로 고용해 6개월 이상 유지해야 장려금을 받는다.",
+         "#support[promote].who"),
+        ("sys:promote", "cond:promote-cap",
+         "우선지원대상기업·중견기업은 연 720만원, 대규모기업은 연 360만원이고 인원 한도(피보험자 10명 이상 30%)가 붙는다.",
+         "#support[promote].give"),
+    ]
+    for a, b, why, frag in SUPPORT_REQUIRES:
+        g.edge(a, "REQUIRES", b, why, SRC_SUPPORT + frag)
+
+    SUPPORT_EXCLUDES = [
+        ("sys:vet-pay", "exc:vet-pay-excluded",
+         "입사가 확정됐거나 군인연금(퇴역연금·퇴역연금일시금·퇴역연금공제일시금)을 받는 제대군인은 전직지원금에서 빠진다.",
+         "#support[vet-pay].who"),
+        ("sys:hug", "exc:hug-excluded",
+         "허그일자리는 실업급여 수급자·정부지원 일자리사업 참여자·취업자·사업자·학생·국적 미보유자·재참여자를 참여 대상에서 뺀다.",
+         "#support[hug].who"),
+        ("sys:hug", "exc:hug-allowance",
+         "생활관 거주자·출소예정자는 취업설계 참여수당이 지급되지 않는다.",
+         "#support[hug].caveat"),
+        ("sys:leap", "exc:leap-dup",
+         "같은 청년에 중앙부처·지자체 인건비 지원을 받으면 도약장려금은 중복 지원되지 않는다.",
+         "#support[leap].caveat"),
+        ("sys:retain", "exc:retain-fire",
+         "고용유지조치 기간과 그 뒤 1개월 안에 고용조정으로 근로자를 이직시키면 고용유지지원금을 받을 수 없다.",
+         "#support[retain].caveat"),
+        ("sys:promote", "exc:promote-paycap",
+         "사업주가 그 근로자에게 부담한 보수를 넘는 금액은 고용촉진장려금으로 지급되지 않는다.",
+         "#support[promote].caveat"),
+    ]
+    for a, b, why, frag in SUPPORT_EXCLUDES:
+        g.edge(a, "EXCLUDES", b, why, SRC_SUPPORT + frag)
+
+    g.edge("sys:vet-pay", "EXCEPTION", "exc:vet-pay-stop",
+           "적극적 구직활동을 증명하지 못해 지급이 중단돼도 질병·부상·임신·출산·천재지변은 그 예외다.",
+           SRC_SUPPORT + "#support[vet-pay].caveat")
+
+    SUPPORT_CONNECTS = [
+        ("sys:promote", "sys:vet-train",
+         "제대군인지원센터 프로그램을 이수한 사람은 고용촉진장려금 대상에 들어간다 — 사업주가 그 사람을 정규직으로 고용하면 장려금을 신청할 수 있다.",
+         "#support[promote].who"),
+        ("sys:promote", "sys:hug",
+         "한국법무보호복지공단 프로그램을 이수한 사람도 고용촉진장려금 대상이다.",
+         "#support[promote].who"),
+        ("sys:promote", "sys:kuk1",
+         "국민취업지원제도에 참여한 기초생활수급자는 고용촉진장려금을 최대 2년까지 받을 수 있다(다른 대상자는 1년).",
+         "#support[promote].give"),
+        ("sys:promote", "sys:kuk2",
+         "국민취업지원제도에 참여한 기초생활수급자는 고용촉진장려금을 최대 2년까지 받을 수 있다(다른 대상자는 1년).",
+         "#support[promote].give"),
+    ]
+    for a, b, why, frag in SUPPORT_CONNECTS:
+        g.edge(a, "CONNECTS_TO", b, why, SRC_SUPPORT + frag)
+
 
 def add_law_governs(g):
     """제도의 근거 법령 — policy.json matrix 의 law 문장과 systems 의 source_ids."""
@@ -634,6 +784,19 @@ SECTOR_EDGES_MANUAL = [
     ("sys:severance", "sector:pay-calc", "퇴직금과 미사용 연차수당을 함께 계산한다."),
     ("sys:insure", "sector:pay-calc", "4대보험·소득세를 빼 실수령액을 낸다."),
     ("sys:kdt", "sector:kdt-calc", "KDT 자부담과 특별훈련수당을 계산한다."),
+    # 2026-12-04 support 6제도 — support 의 links(고용 안내판·환승노선도·자부담 계산기·트리아지·노동 산책·공고 점검)를 따라.
+    ("sys:vet-pay", "sector:transit", "환승노선도에서 전직지원금 역을 지나 제대군인 직업교육·취업 역으로 넘어간다."),
+    ("sys:vet-pay", "sector:portals", "보훈(지)청·제대군인지원센터 신청 창구를 안내판에서 찾는다."),
+    ("sys:vet-train", "sector:kdt-calc", "위탁교육·직업능력개발 교육비의 환급률과 본인부담을 계산기에서 같이 본다."),
+    ("sys:vet-train", "sector:portals", "제대군인지원센터 위탁교육기관·신청 절차를 안내판에서 찾는다."),
+    ("sys:hug", "sector:triage", "출소·보호관찰 처지의 내담자를 트리아지에서 먼저 가른다."),
+    ("sys:hug", "sector:portals", "한국법무보호복지공단 지부·지소 창구를 안내판에서 찾는다."),
+    ("sys:leap", "sector:transit", "환승노선도에서 청년이 도약장려금 역까지 가는 순서를 본다."),
+    ("sys:leap", "sector:portals", "고용24 운영기관(사업장 소재지 관할)을 안내판에서 찾는다."),
+    ("sys:retain", "sector:labor", "노동시장 산책에서 고용조정·고용유지 조치의 배경 수치를 읽는다."),
+    ("sys:retain", "sector:posting", "고용유지 조치 뒤 새 공고가 나면 공고문 법령 점검대에서 같이 본다."),
+    ("sys:promote", "sector:posting", "공고문의 정규직·6개월 고용 조건을 법령 점검대에서 짚는다."),
+    ("sys:promote", "sector:portals", "고용24·고용센터 신청 창구를 안내판에서 찾는다."),
     ("situation:s-family", "sector:posting", "면접에서 가족·혼인을 묻는 공고 문구를 법령으로 점검한다."),
     ("situation:s-fee", "sector:law", "소개비 상한은 직업안정법과 고시가 정한다."),
     ("situation:s-alba", "sector:law", "실업급여 수급 중 알바는 취업 신고 의무와 연결된다."),
@@ -762,6 +925,7 @@ def build():
     sector_count = add_sectors(g, index)
     add_laws(g, lawdata, fylaws)
     add_systems(g)
+    add_support(g, policy)
     add_conditions(g)
     add_situations(g, lawdata)
     add_first_year(g, fy, fylaws)
@@ -782,6 +946,13 @@ def build():
         g.problems.append(f"지면이 {tools_n + 2}개(섹터 {tools_n}+프리셋·플로우)가 아니라 {sector_count}개다")
     if len(policy["systems"]) != 8:
         g.problems.append(f"policy.json 제도가 8개가 아니라 {len(policy['systems'])}개다")
+    # support 6제도(2026-12-04) — policy.json 에 있는데 그래프에 없으면 조용히 빠지지 않게 여기서 잡는다.
+    support_ids = [s["id"] for s in policy.get("support", [])]
+    for sid in support_ids:
+        if "sys:" + sid not in g.nodes:
+            g.problems.append(f"policy.json support 의 제도 {sid} 가 그래프에 없다")
+    if not support_ids:
+        g.problems.append("policy.json support 가 비었다 — 2026-12-04에 더한 6제도를 읽지 못했다")
     seen = set()
     for e in g.edges:
         a, rel, b = e["from"], e["rel"], e["to"]
@@ -808,6 +979,14 @@ def build():
     for nid, n in g.nodes.items():
         if n.get("src") and not os.path.exists(os.path.join(ROOT, n["src"].split("#")[0])):
             g.problems.append(f"노드 근거 파일이 없다: {nid} {n['src']}")
+    # 제도·요건·예외가 하나도 관계를 갖지 않으면 그 노드는 답에 쓸모가 없다 — 석터·이론은 지면이 있어 예외.
+    touched = set()
+    for e in g.edges:
+        touched.add(e["from"])
+        touched.add(e["to"])
+    for nid, n in g.nodes.items():
+        if n["type"] in ("system", "condition", "exception") and nid not in touched:
+            g.problems.append(f"관계가 하나도 없는 노드: {nid}")
 
     nodes = [g.nodes[k] for k in sorted(g.nodes)]
     edges = sorted(g.edges, key=lambda e: (e["from"], e["rel"], e["to"]))

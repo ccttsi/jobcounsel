@@ -252,6 +252,55 @@
       "anchors": [],
       "facts": [],
       "not_anchors": ["sys:ui", "sys:kuk1"]
+    },
+    {
+      "q": "제대군인 전직지원금 신청 기간이 지났는데 받을 수 있나요?",
+      "anchors": ["sys:vet-pay"],
+      "facts": [["sys:vet-pay", "REQUIRES", "cond:vet-pay-apply6m"], ["sys:vet-pay", "CONNECTS_TO", "sector:portals"]],
+      "sectors": ["transit"],
+      "why_any": ["전역 후 6개월"]
+    },
+    {
+      "q": "제대군인 직업교육훈련 교육비는 얼마나 환급되나요?",
+      "anchors": ["sys:vet-train"],
+      "facts": [["sys:vet-train", "REQUIRES", "cond:vet-train-refund"], ["sys:vet-train", "REQUIRES", "cond:vet-train-who"]],
+      "sectors": ["kdt-calc"],
+      "why_any": ["환급"]
+    },
+    {
+      "q": "출소자가 허그일자리 하려는데 실업급여 받으면 안 되나요?",
+      "anchors": ["sys:hug"],
+      "facts": [["sys:hug", "EXCLUDES", "exc:hug-excluded"], ["sys:hug", "REQUIRES", "cond:hug-who"]],
+      "sectors": ["triage"],
+      "why_any": ["실업급여 수급자"]
+    },
+    {
+      "q": "청년일자리도약장려금은 청년 채용한 다음에 신청해도 되나요?",
+      "anchors": ["sys:leap"],
+      "facts": [["sys:leap", "REQUIRES", "cond:leap-before"], ["sys:leap", "REQUIRES", "cond:leap-target"], ["sys:leap", "EXCLUDES", "exc:leap-dup"]],
+      "sectors": ["transit"],
+      "why_any": ["채용 전"]
+    },
+    {
+      "q": "고용유지지원금은 어떤 경우에 사업주가 받나요?",
+      "anchors": ["sys:retain"],
+      "facts": [["sys:retain", "REQUIRES", "cond:retain-who"], ["sys:retain", "REQUIRES", "cond:retain-limit"], ["sys:retain", "EXCLUDES", "exc:retain-fire"]],
+      "sectors": ["labor"],
+      "why_any": ["무급휴업"]
+    },
+    {
+      "q": "고용촉진장려금에 제대군인도 대상이 되나요?",
+      "anchors": ["sys:promote"],
+      "facts": [["sys:promote", "CONNECTS_TO", "sys:vet-train"], ["sys:promote", "REQUIRES", "cond:promote-who"]],
+      "sectors": ["posting"],
+      "why_any": ["제대군인지원센터"]
+    },
+    {
+      "q": "국민취업지원제도 참여한 기초생활수급자를 고용하면 고용촉진장려금을 2년 받을 수 있나요?",
+      "anchors": ["sys:promote", "sys:kuk1"],
+      "facts": [["sys:promote", "CONNECTS_TO", "sys:kuk1"], ["sys:promote", "REQUIRES", "cond:promote-cap"]],
+      "sectors": ["posting"],
+      "why_any": ["최대 2년"]
     }
   ]
 }

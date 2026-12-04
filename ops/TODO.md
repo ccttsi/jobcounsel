@@ -13,6 +13,14 @@
 
 - **2026-12-05 알바러시(albarush) 도메인 선점 뼈대 (누가: 피클)** — 다섯 번째 독립 사이트 «알바러시»(`albarush.pages.dev`)의 주소를 먼저 잡아 두려고 «준비 중» 한 장을 넣었다. `albarush/index.html`·`albarush/albarush.css`(제목 `ALBARUSH — 알바러시`·«알바러시는 준비 중입니다»·위트(witw)로 가는 길·바깥 CDN 없음·밝게/어둡게·48px) · `functions/_middleware.js` `albarushRoot()`(`JC_SITE=albarush`) · `validate_repo.py`(`SITE2_SHELL`·`SITE2_LABEL`·`EXPOSE_PUBLIC_DIRS`). **태화님 1회 클릭** — Cloudflare 대시보드에서 이 저장소로 Pages 프로젝트를 하나 더 만들고(빌드 명령 없음 · 출력 폴더 `/`) 환경변수 `JC_SITE=albarush`를 넣으면 `albarush.pages.dev`가 섭니다. 그전에는 `witw.pages.dev/albarush/`에서 봅니다.
 
+- **2026-12-05 지식 그래프 신규 제도 점검·보강 — `policy.json support` 6제도 (누가: 피클)** — 지식 그래프(`assistant/data/graph.json`)가 `policy-match/data/policy.json`의 제도와 어긋난 곳이 있는지 전수 대조했다.
+  - [x] **점검** — `systems` 8제도·`matrix` 21쌍은 그래프에 그대로 있었다(빌드 `--check` 통과). 빠진 것은 **2026-12-04 PR #702가 더한 `support` 6제도** — 제대군인 전직지원금·제대군인 직업교육훈련·법무보호 취업지원(허그일자리)·청년일자리도약장려금·고용유지지원금·고용촉진장려금. `build_graph.py`가 `support`를 아예 읽지 않아 6제도가 노드·엣지 없이 통째로 비어 있었다(추적: 12-04 열린 일 «witw 지식 그래프 신규 6제도 추가 여부»).
+  - [x] **보강** — `SUPPORT_META`(6제도 지면·별칭·종류) + `add_support()` 로 제도 노드 6개, 요건·제외·예외 노드 18개(전직지원금 4 · 직업교육 2 · 법무보호 3 · 도약장려금 3 · 고용유지 3 · 고용촉진 3), 관계 34개(`REQUIRES` 11 · `EXCLUDES` 6 · `EXCEPTION` 1 · `CONNECTS_TO` 16). 문장은 `support`의 age·who·give·caveat에서 읽은 사실만 새로 썼고 엣지마다 `src`(예: `policy-match/data/policy.json#support[leap].caveat`)를 달았다. 노드 171→**195** · 엣지 377→**411** · 제도 22→**28** · `graph.json` 171.7KB.
+  - [x] **재발 방지 세 겹** — ① `support`에 표에 없는 제도가 오면 빌드가 **멈춘다**(`SUPPORT_META` 누락 → `SystemExit`) ② `build()` 무결성에 «`support` 제도가 그래프에 없으면 문제»·«`support`가 비면 문제» 추가 ③ «제도·요건·예외 노드에 관계가 하나도 없으면 문제» 추가(지금 0건).
+  - [x] **시험** — `assistant/test/graph-cases.json` 36→**43건**(전직지원금 신청기한·직업교육 환급·허그일자리 실업급여·도약장려금 채용 전 신청·고용유지 요건·고용촉진 제대군인·국취 기초생활수급자 2년). `node assistant/scripts/graph_cases.cjs` 43/43 통과.
+  - [x] **파생물·문서** — `data/sector-affinity.json` 재생성(짝 331 · graph2 22) · `README` 그래프 줄(노드 195·엣지 411·168KB) · 이 장부 · `design/HANDOFF.md`.
+  - [x] **검증** — `python3 assistant/scripts/build_graph.py --check` 통과 · `python3 ops/scripts/validate_repo.py` 전체 통과(그래프 회귀 43건·섹터 연관 지도 대조 포함).
+
 - **2026-12-04 본체 비서 라우터 앞 질문 고침 + 일다리 스모크 편입 (누가: 피클)** — 12-03 일다리에서 먼저 고친 라우터 앞 질문 결함이 자료실 본체(`assistant-proxy/index.ts`)에 남아 있었고, CI 스모크가 일다리(`/desk/`)를 재지 않았다.
   - [x] **라우터 앞 질문 고르기 한 곳으로** — `assistant/router-prev.js` 신설: 제 주제어가 아예 없는 짧은 물음(«얼마예요?»·«몇 퍼센트예요?»)에만 앞 턴을 라우터에 넘긴다. 자료실 서버(`index.ts`)·일다리 워커(`desk-ask.js`)가 **같은 파일**을 쓴다(사본은 `assistant-proxy/router-prev.js`). 일다리는 종전과 같은 동작(같은 식을 옮김).
   - [x] **고친 것** — 앞 턴 «월 300만원 벌고 35살, 5년 가입했어요. 실업급여 얼마예요?» 다음 «자발적으로 그만둬도 실업급여를 받을 수 있나요?»에서 라우터가 앞 턴 금액(13,870,080원)을 «결정론적 계산 결과»로 물려주던 것. 이제 라우터에 앞 턴을 안 넘겨 금액이 새지 않는다. 지침에 붙는 prev(맥락)는 그대로 둔다 — 이어지는 질문의 문장을 세우는 맥락이고, 성적표 러너(`aup_eval.mjs`)가 같은 자리에서 채점하므로 줄이면 채점이 라이브와 갈라진다.
