@@ -1519,13 +1519,26 @@
           if (stEl) stEl.textContent = '분석 완료! Track 02에서 필수자격·우대사항을 확인하고 내 역량을 입력해 보세요.';
         } else {
           parsedOverride = null;
+          // URL 입력 모드에서 사이트 보안·접근 규정으로 막힌 경우: 다음 트랙으로 넘어가지 않고 현 화면에서 명확히 고지
+          if (url && !txt && !hasImg) {
+            if (btn) { btn.disabled = false; btn.textContent = '공고 분석 시작 →'; }
+            if (stEl) {
+              var msg = (data && data.message)
+                ? data.message
+                : '해당 채용 사이트의 보안·접근 규정(robots.txt·봇 차단 등)상 URL 자동 읽기가 막혀 있습니다. 주요 채용 포털(잡코리아·사람인·고용24 등)은 자동 수집이 제한되므로, 공고 내용을 직접 입력·붙여넣기 하거나 화면을 캡처해 공고 이미지로 올려 시작해 주세요.';
+              stEl.innerHTML =
+                '<span style="color:var(--warn,#b42318);font-weight:750">⛔ ' + esc(msg) + '</span>';
+            }
+            if (urlInput) urlInput.focus();
+            return;
+          }
           var guessed = detectLocalRole(txt);
           if (roleSel) roleSel.value = guessed;
           renderSkillChips(guessed);
           if (stEl) {
             stEl.textContent = (data && data.message)
               ? data.message
-              : (url && !txt ? 'URL 자동 읽기가 제한된 페이지이거나 로컬 미리보기입니다. 공고 본문을 붙여 넣으면 더 정확히 해체됩니다.' : '공고 본문 분석 완료! Track 02에서 내 역량을 입력해 보세요.');
+              : '공고 본문 분석 완료! Track 02에서 내 역량을 입력해 보세요.';
           }
         }
         if (btn) { btn.disabled = false; btn.textContent = '공고 분석 시작 →'; }
