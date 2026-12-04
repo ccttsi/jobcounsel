@@ -16,9 +16,67 @@
   };
   var TABS = [['ncs', 'NCS', '직무'], ['keco', 'KECO', '고용직업'], ['ksco', 'KSCO', '표준직업'], ['job', '직업명', '고용24'], ['src', '출처', '한계']];
   var T = null, LV = {};
-  var UI = { tab: 'ncs', path: { ncs: [], keco: [], ksco: [] }, sel: null, q: '', more: 50, jobMore: 100 };
+  var UI = { tab: 'ncs', path: { ncs: [], keco: [], ksco: [] }, sel: null, q: '', unit: null, more: 50, jobMore: 100 };
   try { var sv = JSON.parse(localStorage.getItem('jc-taxonomy') || 'null'); if (sv && sv.tab) { UI.tab = sv.tab; if (sv.path) UI.path = sv.path; if (sv.sel) UI.sel = sv.sel; } } catch (e) {}
   function save() { try { localStorage.setItem('jc-taxonomy', JSON.stringify({ tab: UI.tab, path: UI.path, sel: UI.sel })); } catch (e) {} }
+
+  /* ───── 브라우저 뒤로/앞으로 위계 탐색 이력(History API) ─────
+     대분류 → 중분류 → 소분류 → 세분류(·능력단위)로 타고 내려갈 때 브라우저의 뒤로/앞으로 버튼이
+     웹페이지 이탈이 아니라 분류 위계를 따라 한 단계씩 이동하도록 상태를 pushState로 기록한다. */
+  var histReplay = false, lastHistKey = '';
+  function histSnapshot() {
+    return {
+      _tax: 1,
+      tab: UI.tab,
+      path: {
+        ncs: (UI.path.ncs || []).slice(),
+        keco: (UI.path.keco || []).slice(),
+        ksco: (UI.path.ksco || []).slice()
+      },
+      sel: UI.sel ? { s: UI.sel.s, c: UI.sel.c } : null,
+      q: UI.q || '',
+      unit: UI.unit || null
+    };
+  }
+  function histKey(st) {
+    return JSON.stringify([st.tab, st.path.ncs, st.path.keco, st.path.ksco, st.sel, st.q, st.unit]);
+  }
+  function pushHist(replace) {
+    if (histReplay || !window.history || !history.pushState) return;
+    var st = histSnapshot(), k = histKey(st);
+    if (!replace && k === lastHistKey) return;
+    lastHistKey = k;
+    try {
+      if (replace) history.replaceState(st, '');
+      else history.pushState(st, '');
+    } catch (e) {}
+  }
+  window.addEventListener('popstate', function (e) {
+    var st = e.state;
+    if (!st || !st._tax || !T) return;
+    histReplay = true;
+    try {
+      UI.tab = st.tab || 'ncs';
+      UI.path = {
+        ncs: (st.path && st.path.ncs) ? st.path.ncs.slice() : [],
+        keco: (st.path && st.path.keco) ? st.path.keco.slice() : [],
+        ksco: (st.path && st.path.ksco) ? st.path.ksco.slice() : []
+      };
+      UI.sel = st.sel ? { s: st.sel.s, c: st.sel.c } : null;
+      UI.q = st.q || '';
+      UI.unit = st.unit || null;
+      lastHistKey = histKey(histSnapshot());
+      $('q').value = UI.q;
+      $('qx').hidden = !UI.q;
+      save();
+      renderTabs();
+      render();
+      if (UI.unit && UI.sel) openUnit(UI.unit, true);
+      else if (!UI.sel) closeSheet();
+    } finally {
+      histReplay = false;
+    }
+  });
 
   /* 이용 안내 펼치기 */
   $('pvT').addEventListener('click', function () { var o = $('pvB').hidden; $('pvB').hidden = !o; this.setAttribute('aria-expanded', String(o)); $('pvL').textContent = o ? '접기' : '펼치기'; });
@@ -26,9 +84,9 @@
   /* 처음으로: 검색·탭·경로·선택을 모두 비우고 첫 화면(NCS 전체)으로 */
   $('rst').addEventListener('click', function () {
     var b = this; b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin'); setTimeout(function () { b.classList.remove('spin'); }, 450);
-    closeSheet(); UI.tab = 'ncs'; UI.path = { ncs: [], keco: [], ksco: [] }; UI.sel = null; UI.q = ''; UI.more = 50; UI.jobMore = 100;
+    closeSheet(); UI.tab = 'ncs'; UI.path = { ncs: [], keco: [], ksco: [] }; UI.sel = null; UI.q = ''; UI.unit = null; UI.more = 50; UI.jobMore = 100;
     $('q').value = ''; $('qx').hidden = true; save();
-    if (T) { renderTabs(); render(); $('list').scrollTop = 0; $('det').scrollTop = 0; }
+    if (T) { renderTabs(); render(); $('list').scrollTop = 0; $('det').scrollTop = 0; pushHist(false); }
     window.scrollTo(0, 0);
   });
 
@@ -50,7 +108,7 @@
     j.mappings.ncs_training.forEach(function (m) { push(T.TR, m.ncs_code, m.training_name); });
     j.jobs.forEach(function (x) { x._n = nz(x.name); T.J[x.konet] = x; push(T.JK, x.keco_code, x.konet); if (x.ksco_code) push(T.JS, x.ksco_code, x.konet); });
     T.JOBS = j.jobs.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'ko'); });
-    renderTabs(); render(); urlQuery();
+    renderTabs(); render(); urlQuery(); pushHist(true);
   }).catch(function () { $('list').innerHTML = '<p class="empty">분류 자료를 불러오지 못했습니다. 잠시 뒤 새로 고쳐 주세요.</p>'; });
   /* 다른 섹터에서 ?q=로 들어오면 그 낱말로 바로 찾는다(직무·기업·학과에서 넘어오는 길). */
   function urlQuery() {
@@ -213,7 +271,7 @@
   function renderTabs() {
     $('tabs').innerHTML = TABS.map(function (t) { var c = SYS[t[0]] ? SYS[t[0]].c : 'var(--c-job)'; return '<button type="button" role="tab" data-tab="' + t[0] + '" aria-selected="' + (UI.tab === t[0] && !UI.q) + '" style="--c:' + c + '">' + t[1] + '<small>' + t[2] + '</small></button>'; }).join('');
   }
-  function setTab(t) { UI.tab = t; UI.q = ''; $('q').value = ''; $('qx').hidden = true; UI.more = 50; UI.jobMore = 100; save(); renderTabs(); render(); }
+  function setTab(t) { UI.tab = t; UI.q = ''; UI.unit = null; $('q').value = ''; $('qx').hidden = true; UI.more = 50; UI.jobMore = 100; save(); renderTabs(); render(); pushHist(false); }
   d.addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (b && T) setTab(b.getAttribute('data-tab')); });
 
   /* ───── 목록 ───── */
@@ -316,13 +374,30 @@
   /* ───── 목록 누르기 ───── */
   $('split').addEventListener('click', function (e) {
     var b;
-    if ((b = e.target.closest('[data-crumb]'))) { var i = +b.getAttribute('data-crumb'); UI.path[UI.tab] = UI.path[UI.tab].slice(0, i + 1); save(); renderTree(); return; }
+    if ((b = e.target.closest('[data-crumb]'))) {
+      var i = +b.getAttribute('data-crumb');
+      UI.path[UI.tab] = UI.path[UI.tab].slice(0, i + 1);
+      UI.unit = null;
+      var pArr = UI.path[UI.tab];
+      UI.sel = pArr.length ? { s: UI.tab, c: pArr[pArr.length - 1] } : null;
+      save(); renderTree();
+      if (UI.sel) renderDet(UI.sel, true); else $('det').innerHTML = pickHtml();
+      pushHist(false);
+      return;
+    }
     if ((b = e.target.closest('[data-more]'))) { UI.more += 50; var st = $('list').scrollTop; renderSearch(); $('list').scrollTop = st; return; }
     if ((b = e.target.closest('[data-open]'))) { var p = b.getAttribute('data-open').split('|'); select(p[0], p[1]); return; }
     if ((b = e.target.closest('[data-close]'))) { closeSheet(); return; }
     if ((b = e.target.closest('.row[data-s]'))) {
       var s = b.getAttribute('data-s'), c = b.getAttribute('data-c');
-      if (s !== 'job' && !UI.q && kids(s, c).length) { UI.path[s] = pathOf(node(s, c)).map(function (x) { return x.code; }); save(); renderTree(); if (mq.matches) select(s, c); return; }
+      if (s !== 'job' && !UI.q && kids(s, c).length) {
+        UI.path[s] = pathOf(node(s, c)).map(function (x) { return x.code; });
+        UI.unit = null;
+        if (mq.matches) { UI.sel = { s: s, c: c }; save(); renderTree(); renderDet(UI.sel); openSheet(); }
+        else { save(); renderTree(); }
+        pushHist(false);
+        return;
+      }
       if (UI.q && s !== 'job') { UI.tab = s; UI.path[s] = pathOf(node(s, c)).slice(0, -1).map(function (x) { return x.code; }); }
       select(s, c);
       $('list').querySelectorAll('.row[aria-current]').forEach(function (x) { x.removeAttribute('aria-current'); }); b.setAttribute('aria-current', 'true');
@@ -330,17 +405,18 @@
     }
     if ((b = e.target.closest('[data-go]'))) { var g = b.getAttribute('data-go').split('|'); goTo(g[0], g[1]); return; }
     if ((b = e.target.closest('[data-unit]'))) { openUnit(b.getAttribute('data-unit')); return; }
-    if ((b = e.target.closest('[data-back]'))) { var k = b.getAttribute('data-back').split('|'); renderDet({ s: k[0], c: k[1] }); return; }
+    if ((b = e.target.closest('[data-back]'))) { var k = b.getAttribute('data-back').split('|'); UI.unit = null; UI.sel = { s: k[0], c: k[1] }; save(); renderDet(UI.sel); pushHist(false); return; }
     if ((b = e.target.closest('[data-jl]'))) { var jl = b.parentNode; jl.querySelectorAll('[hidden]').forEach(function (x) { x.hidden = false; }); b.remove(); return; }
   });
   function goTo(s, c) {
     if (s === 'job') { select('job', c); return; }
     var x = node(s, c); if (!x) return;
-    UI.q = ''; $('q').value = ''; $('qx').hidden = true; UI.tab = s;
+    UI.q = ''; UI.unit = null; $('q').value = ''; $('qx').hidden = true; UI.tab = s;
     var p = pathOf(x).map(function (y) { return y.code; }); UI.path[s] = kids(s, c).length ? p : p.slice(0, -1);
-    save(); renderTabs(); renderTree(); select(s, c);
+    UI.sel = { s: s, c: c };
+    save(); renderTabs(); renderTree(); renderDet(UI.sel); openSheet(); pushHist(false);
   }
-  function select(s, c) { UI.sel = { s: s, c: c }; save(); renderDet(UI.sel); openSheet(); }
+  function select(s, c) { UI.sel = { s: s, c: c }; UI.unit = null; save(); renderDet(UI.sel); openSheet(); pushHist(false); }
 
   /* ───── 한눈에 인사이트(능력단위명·능력단위요소·KSA 원문만 세어 만든 요약) ─────
      자료: data/insights/ (taxonomy/data/build_insights.py가 만든다). 화면은 읽기만 한다. */
@@ -582,8 +658,10 @@
 
   /* ───── 능력단위 · KSA ───── */
   var KI = null, KS = {};
-  function openUnit(code) {
+  function openUnit(code, fromHist) {
     var u = T.UC[code]; if (!u) return; var back = UI.sel;
+    UI.unit = code;
+    if (!fromHist) pushHist(false);
     var head = X + '<button type="button" class="back" data-back="' + back.s + '|' + esc(back.c) + '">‹ ' + esc((back.s === 'job' ? T.J[back.c] : node(back.s, back.c) || {}).name || '') + '</button>' +
       '<div class="tags">' + badge('ncs') + '<span class="bd" style="--c:var(--dim)">능력단위</span>' + (u.in_notice ? '' : '<span class="bd lg">고시 별표 밖</span>') + (u.sub_link === 'code' ? '<span class="bd lg">분류번호로 이은 연결</span>' : '') + '</div>' +
       '<h2>' + esc(u.name) + '</h2><p class="path num">' + esc(u.code) + ' · 수준 ' + (u.level == null ? '—' : u.level) + ' · 표준 훈련시간 ' + (u.hours == null ? '—' : u.hours + '시간') + '</p>' +
