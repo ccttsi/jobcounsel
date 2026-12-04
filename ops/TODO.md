@@ -11,6 +11,11 @@
 
 ## 1. 태화님 지시사항 (앞으로의 기준)
 
+- **2026-12-05 AGENTS.md 인덱스 + 보안·테스팅·배포 정본 문서 체계 (누가: 피클)** — 에이전트가 «필요할 때 타고 들어가» 읽는 구조로, 루트 `AGENTS.md`(목차 지도)·`GEMINI.md`(포인터)와 `docs/SECURITY.md`·`docs/TESTING.md`·`docs/DEPLOY.md`를 세우고, **보안·테스팅·디자인·배포를 새로 만들거나 강화하면 PR 마감 전 해당 정본 문서에 기록**하는 규칙을 `AGENTS.md`·`CLAUDE.md` 두 곳에 못 박았다. `DESIGN.md`는 건드리지 않고 포인터만(열린 PR #741이 수정 중).
+  - [x] 새 파일 5개 + `CLAUDE.md` 한 절(「기록 — 네 영역의 정본」)·「작업 끝」 7번 — 내용은 저장소 실상만(차단 규칙·라이브 404 실측 막힘 46/46·AI 크롤러 11종·세션 SHA-256 180일·10회 잠금·RLS·BYOK AES-256-GCM·마스킹 일곱 종류·일다리 1분 6회·하루 60회·다섯 사이트 `JC_SITE`·Pages Functions 8개·Edge Function 2개·워크플로 8종).
+  - [x] `validate_repo.py` 전체 통과(새 루트 `.md` 2개·`docs/*.md` 3개가 `expose` 검사를 그대로 통과) · 문서 상대 링크 깨짐 0.
+  - [x] PR **#743** — CI 7칸(static-checks·smoke-tests·Cloudflare Pages witw·ildari·durumodu·landofy·albarush) 초록 확인 뒤 스쿼시 머지.
+
 - **2026-12-05 알바러시(albarush) 도메인 선점 뼈대 (누가: 피클)** — 다섯 번째 독립 사이트 «알바러시»(`albarush.pages.dev`)의 주소를 먼저 잡아 두려고 «준비 중» 한 장을 넣었다.
   - [x] `albarush/index.html`·`albarush/albarush.css`(제목 `ALBARUSH — 알바러시`·«알바러시는 준비 중입니다»·위트(witw)로 가는 길·바깥 CDN 없음·밝게/어둡게·48px) · `functions/_middleware.js` `albarushRoot()`(`JC_SITE=albarush`) · `validate_repo.py`(`SITE2_SHELL`·`SITE2_LABEL`·`EXPOSE_PUBLIC_DIRS`) — **PR #732 스쿼시 머지 `2be424e2`** · 원격 브랜치 `feat/albarush-seed-1205` 삭제 · CI 3종 초록(static-checks 43초 · smoke-tests 4분51초 · Cloudflare Pages witw·ildari·durumodu·landofy·albarush) · `main` ci-gate(`abd665c8`) 7칸 **success** · 라이브 `https://witw.pages.dev/albarush/` **200**(`<title>ALBARUSH — 알바러시</title>` · CSS md5 `248a76e8…` 커밋본 일치 · robots noindex) · `/`·`/desk/`·`/durumodu/`·`/landofy/` **200** · `/ops/TODO.md` **404**.
   - [x] **Cloudflare Pages `albarush` 프로젝트까지 끝남** — 이 저장소에 연결돼 환경변수 `JC_SITE=albarush`로 배포됐고, 2026-12-05 04:13 KST production 배포 완료. `https://albarush.pages.dev` **200**(첫 화면 `/`→`/albarush/` = `ALBARUSH — 알바러시`) · `https://albarush.pages.dev/albarush/` **200**. 다섯 사이트 모두 각자 주소에서 산다.
