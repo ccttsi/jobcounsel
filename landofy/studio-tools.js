@@ -284,7 +284,9 @@
     var doneBtn = document.getElementById('lf-sg-done');
     var outBox = document.getElementById('lf-sg-out');
     var imgEl = document.getElementById('lf-sg-img');
-    var fpBtn = document.getElementById('lf-sg-fp');
+    var brushesBox = document.getElementById('lf-sg-brushes');
+    var stabEl = document.getElementById('lf-sg-stab');
+    var stabValEl = document.getElementById('lf-sg-stab-val');
     var drawTab = document.getElementById('lf-sg-draw-tab');
     var typeTab = document.getElementById('lf-sg-type-tab');
     var sealTab = document.getElementById('lf-sg-seal-tab');
@@ -311,10 +313,11 @@
     var sealInvert = false;
     var fontStack = FONTS[0][0];
     var fontItalic = false;
-    var fpOn = true;
+    var brushType = 'fountain';
+    var stabLevel = 0.7;
     var strokes = [];
     var cur = null;
-    var NIB = -0.72;
+    var NIB = -0.66;
 
     var colorsEl = document.getElementById('lf-sg-colors');
     function syncColorUI(activeHex) {
@@ -358,72 +361,223 @@
       });
     }
 
-    /* 마우스 손떨림 제거 + Chaikin 곡선 스무딩 2회 → 자연스러운 손글씨 곡선 */
-    function smoothPoints(raw) {
-      if (raw.length < 3) return raw;
-      // 1) 거리 기반 리샘플링 (미세 떨림 컷)
-      var resampled = [raw[0]];
-      for (var i = 1; i < raw.length; i++) {
-        var prev = resampled[resampled.length - 1];
-        if (Math.hypot(raw[i].x - prev.x, raw[i].y - prev.y) >= 2.8 || i === raw.length - 1) {
-          resampled.push(raw[i]);
-        }
+    /* ── 수전증·마우스 떨림 강력 보정 엔진 (RDP 단순화 + 가우시안 스무딩 + Catmull-Rom 곡선 보간) ── */
+    function rdpSimplify(pts, eps) {
+      if (pts.length <= 2 || eps <= 0.1) return pts;
+      var a = pts[0], b = pts[pts.length - 1];
+      var dx = b.x - a.x, dy = b.y - a.y;
+      var len = Math.hypot(dx, dy);
+      var maxD = 0, idx = 0;
+      for (var i = 1; i < pts.length - 1; i++) {
+        var d = len > 0.001
+          ? Math.abs(dy * pts[i].x - dx * pts[i].y + b.x * a.y - b.y * a.x) / len
+          : Math.hypot(pts[i].x - a.x, pts[i].y - a.y);
+        if (d > maxD) { maxD = d; idx = i; }
       }
-      // 2) Chaikin 2-pass corner cutting
-      var pts = resampled;
-      for (var pass = 0; pass < 2; pass++) {
-        if (pts.length < 3) break;
-        var next = [pts[0]];
-        for (var j = 0; j < pts.length - 1; j++) {
-          var a = pts[j], b = pts[j + 1];
-          next.push({ x: a.x * 0.75 + b.x * 0.25, y: a.y * 0.75 + b.y * 0.25, t: a.t * 0.75 + b.t * 0.25 });
-          next.push({ x: a.x * 0.25 + b.x * 0.75, y: a.y * 0.25 + b.y * 0.75, t: a.t * 0.25 + b.t * 0.75 });
-        }
-        next.push(pts[pts.length - 1]);
-        pts = next;
+      if (maxD > eps) {
+        var left = rdpSimplify(pts.slice(0, idx + 1), eps);
+        var right = rdpSimplify(pts.slice(idx), eps);
+        return left.slice(0, -1).concat(right);
       }
-      return pts;
+      return [a, b];
     }
 
-    function drawPen(s) {
-      var p = smoothPoints(s.pts);
-      var n = p.length;
-      ctx.fillStyle = s.c; ctx.strokeStyle = s.c; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      ctx.beginPath(); ctx.arc(p[0].x, p[0].y, s.w * 0.48, 0, Math.PI * 2); ctx.fill();
-      if (n < 2) return;
-      var vf = 0, wf = s.w * 0.85;
-      for (var i = 1; i < n; i++) {
-        var a = p[i - 1], b = p[i], dx = b.x - a.x, dy = b.y - a.y;
-        var dist = Math.hypot(dx, dy), dt = Math.max(1, (b.t || 0) - (a.t || 0));
-        vf = vf * 0.78 + Math.min(dist / dt, 5.5) * 0.22;
-        var spd = Math.min(1.45, Math.max(0.42, 1.5 - vf * 0.48));
-        var dir = dist > 0.25 ? 0.56 + 0.44 * Math.abs(Math.sin(Math.atan2(dy, dx) - NIB)) : 1;
-        var startTaper = Math.min(1, 0.55 + (i / 6) * 0.45);
-        var endTaper = Math.max(0.28, Math.min(1, (n - i) / 9));
-        var targetW = s.w * 1.32 * spd * dir * startTaper * endTaper;
-        wf = wf * 0.68 + targetW * 0.32;
-        var m0 = i > 1 ? { x: (p[i - 2].x + a.x) / 2, y: (p[i - 2].y + a.y) / 2 } : a;
-        var m1 = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-        ctx.lineWidth = Math.max(0.55, wf);
-        ctx.beginPath(); ctx.moveTo(m0.x, m0.y); ctx.quadraticCurveTo(a.x, a.y, m1.x, m1.y); ctx.stroke();
+    function catmullRomSpline(pts, sub) {
+      if (pts.length < 2) return pts;
+      if (pts.length === 2) return pts;
+      var out = [];
+      for (var i = 0; i < pts.length - 1; i++) {
+        var p0 = pts[Math.max(0, i - 1)];
+        var p1 = pts[i];
+        var p2 = pts[i + 1];
+        var p3 = pts[Math.min(pts.length - 1, i + 2)];
+        var segDist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+        var steps = Math.max(2, Math.min(sub, Math.ceil(segDist / 2.2)));
+        for (var k = 0; k < steps; k++) {
+          var t = k / steps, t2 = t * t, t3 = t2 * t;
+          var x = 0.5 * ((2 * p1.x) + (-p0.x + p2.x) * t + (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2 + (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * t3);
+          var y = 0.5 * ((2 * p1.y) + (-p0.y + p2.y) * t + (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * t2 + (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * t3);
+          var tm = p1.t + (p2.t - p1.t) * t;
+          var pr = (p1.pr || 1) + ((p2.pr || 1) - (p1.pr || 1)) * t;
+          out.push({ x: x, y: y, t: tm, pr: pr });
+        }
       }
+      out.push(pts[pts.length - 1]);
+      return out;
+    }
+
+    function stabilizePoints(raw, level) {
+      if (!raw || raw.length < 3 || level <= 0.01) return raw || [];
+      // 1) 최소 거리 리샘플링 (마우스 미세 떨림 제거)
+      var minDist = 1.5 + level * 5.0;
+      var res = [raw[0]];
+      for (var i = 1; i < raw.length; i++) {
+        var prev = res[res.length - 1];
+        if (Math.hypot(raw[i].x - prev.x, raw[i].y - prev.y) >= minDist || i === raw.length - 1) {
+          res.push(raw[i]);
+        }
+      }
+      if (res.length < 3) return res;
+      // 2) Ramer-Douglas-Peucker로 고주파 지그재그(수전증) 제거
+      var eps = level * 4.2;
+      var pts = rdpSimplify(res, eps);
+      // 너무 많이 줄어든 짧은 곡선은 원래 리샘플링 점 유지
+      if (pts.length < 3 && res.length >= 3) pts = res;
+      // 3) 가우시안 이동평균 스무딩 (시작·끝점 고정, 중주파 흔들림 완화)
+      var passes = Math.max(1, Math.round(level * 4));
+      for (var pass = 0; pass < passes; pass++) {
+        if (pts.length < 3) break;
+        var sm = [pts[0]];
+        for (var j = 1; j < pts.length - 1; j++) {
+          var pL2 = pts[Math.max(0, j - 2)], pL1 = pts[j - 1], pC = pts[j], pR1 = pts[j + 1], pR2 = pts[Math.min(pts.length - 1, j + 2)];
+          sm.push({
+            x: (pL2.x + 4 * pL1.x + 6 * pC.x + 4 * pR1.x + pR2.x) / 16,
+            y: (pL2.y + 4 * pL1.y + 6 * pC.y + 4 * pR1.y + pR2.y) / 16,
+            t: pC.t,
+            pr: pC.pr
+          });
+        }
+        sm.push(pts[pts.length - 1]);
+        pts = sm;
+      }
+      // 4) Catmull-Rom 3차 스플라인으로 매끈한 손글씨 곡선 생성
+      return catmullRomSpline(pts, 10);
     }
 
     function drawStroke(s) {
-      if (s.fp) { drawPen(s); return; }
-      var p = s.pts;
-      ctx.strokeStyle = s.c; ctx.fillStyle = s.c; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      if (p.length < 3) {
-        ctx.beginPath(); ctx.arc(p[0].x, p[0].y, s.w / 2, 0, Math.PI * 2); ctx.fill();
-        if (p.length < 2) return;
+      var level = typeof s.stab === 'number' ? s.stab : stabLevel;
+      var bType = s.brush || brushType;
+      var p = stabilizePoints(s.pts, level);
+      var n = p.length;
+      if (!n) return;
+
+      ctx.save();
+      ctx.fillStyle = s.c;
+      ctx.strokeStyle = s.c;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      // 단일 점(찍기)
+      if (n < 2) {
+        ctx.globalAlpha = bType === 'pencil' ? 0.65 : 1;
+        ctx.beginPath();
+        ctx.arc(p[0].x, p[0].y, Math.max(0.8, s.w * (bType === 'brush' ? 0.72 : 0.45)), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        return;
       }
-      for (var i = 1; i < p.length; i++) {
-        var a = p[i - 1], b = p[i];
-        var m0 = i > 1 ? { x: (p[i - 2].x + a.x) / 2, y: (p[i - 2].y + a.y) / 2 } : a;
-        var m1 = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-        ctx.lineWidth = s.w * (b.pr || 1);
-        ctx.beginPath(); ctx.moveTo(m0.x, m0.y); ctx.quadraticCurveTo(a.x, a.y, m1.x, m1.y); ctx.stroke();
+
+      if (bType === 'ballpoint') {
+        // 볼펜: 균일하고 또렷한 선 + 미세한 시작/끝 정리
+        ctx.globalAlpha = 0.94;
+        for (var bi = 1; bi < n; bi++) {
+          var ba = p[bi - 1], bb = p[bi];
+          var bTaper = Math.min(1, 0.78 + (bi / 4) * 0.22) * Math.max(0.55, Math.min(1, (n - bi) / 5));
+          ctx.lineWidth = Math.max(0.7, s.w * 0.85 * bTaper * (bb.pr || 1));
+          ctx.beginPath();
+          ctx.moveTo(ba.x, ba.y);
+          ctx.lineTo(bb.x, bb.y);
+          ctx.stroke();
+        }
+        ctx.restore();
+        return;
       }
+
+      if (bType === 'pencil') {
+        // 연필(2B 흑연): 중심 심선 + 종이 결 질감 미세 입자
+        ctx.globalAlpha = 0.48;
+        ctx.lineWidth = Math.max(0.7, s.w * 0.78);
+        ctx.beginPath();
+        ctx.moveTo(p[0].x, p[0].y);
+        for (var pi = 1; pi < n; pi++) ctx.lineTo(p[pi].x, p[pi].y);
+        ctx.stroke();
+        for (var pj = 1; pj < n; pj++) {
+          var pa = p[pj - 1], pb = p[pj];
+          var pd = Math.hypot(pb.x - pa.x, pb.y - pa.y);
+          var dots = Math.max(2, Math.min(14, Math.ceil(pd * 1.4)));
+          var spread = Math.max(0.9, s.w * 0.62);
+          for (var dk = 0; dk < dots; dk++) {
+            var frac = dk / dots;
+            var seed = Math.sin((pj * 127.1 + dk * 311.7) * 1.37) * 43758.5453;
+            var r1 = seed - Math.floor(seed);
+            var seed2 = Math.sin((pj * 269.5 + dk * 183.3) * 1.91) * 43758.5453;
+            var r2 = seed2 - Math.floor(seed2);
+            var gx = pa.x + (pb.x - pa.x) * frac + (r1 - 0.5) * spread * 2;
+            var gy = pa.y + (pb.y - pa.y) * frac + (r2 - 0.5) * spread * 2;
+            ctx.globalAlpha = 0.22 + r1 * 0.45;
+            ctx.fillRect(gx, gy, Math.max(0.7, s.w * 0.24), Math.max(0.7, s.w * 0.24));
+          }
+        }
+        ctx.restore();
+        return;
+      }
+
+      if (bType === 'brush') {
+        // 붓(서예 붓): 기필(강한 첫 눌림) → 행필(속도 감응 굵기 변화) → 수필(긴 테이퍼 + 갈필 붓결)
+        var bvf = 0, bwf = s.w * 1.35;
+        ctx.globalAlpha = 0.96;
+        ctx.beginPath();
+        ctx.arc(p[0].x, p[0].y, s.w * 0.68, 0, Math.PI * 2);
+        ctx.fill();
+        for (var ki = 1; ki < n; ki++) {
+          var ka = p[ki - 1], kb = p[ki];
+          var kdx = kb.x - ka.x, kdy = kb.y - ka.y;
+          var kdist = Math.hypot(kdx, kdy), kdt = Math.max(1, (kb.t || 0) - (ka.t || 0));
+          bvf = bvf * 0.8 + Math.min(kdist / kdt, 6) * 0.2;
+          var kspd = Math.min(1.85, Math.max(0.32, 1.85 - bvf * 0.58));
+          var prog = ki / (n - 1);
+          var head = prog < 0.1 ? (0.85 + 0.45 * (1 - prog / 0.1)) : 1;
+          var tail = prog > 0.78 ? Math.max(0.14, 1 - ((prog - 0.78) / 0.22) * 0.86) : 1;
+          var kw = s.w * 1.38 * kspd * head * tail * (kb.pr || 1);
+          bwf = bwf * 0.65 + kw * 0.35;
+          ctx.lineWidth = Math.max(0.55, bwf);
+          ctx.globalAlpha = prog > 0.84 ? Math.max(0.45, 1 - (prog - 0.84) * 3.0) : 0.96;
+          ctx.beginPath();
+          ctx.moveTo(ka.x, ka.y);
+          ctx.lineTo(kb.x, kb.y);
+          ctx.stroke();
+          // 끝단 갈필(미세 붓결)
+          if (prog > 0.76 && bwf > 1.2) {
+            var nx = kdist > 0.1 ? -kdy / kdist : 0;
+            var ny = kdist > 0.1 ? kdx / kdist : 0;
+            ctx.globalAlpha = 0.28;
+            ctx.lineWidth = Math.max(0.4, bwf * 0.22);
+            ctx.beginPath();
+            ctx.moveTo(ka.x + nx * bwf * 0.36, ka.y + ny * bwf * 0.36);
+            ctx.lineTo(kb.x + nx * bwf * 0.36, kb.y + ny * bwf * 0.36);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+        return;
+      }
+
+      // 기본: 만년필(Fountain Pen) — 38° 사선 닙 각도 + 속도 감응 + 잉크 맺힘
+      var vf = 0, wf = s.w * 0.82;
+      ctx.globalAlpha = 0.95;
+      ctx.beginPath();
+      ctx.arc(p[0].x, p[0].y, s.w * 0.44, 0, Math.PI * 2);
+      ctx.fill();
+      for (var fi = 1; fi < n; fi++) {
+        var fa = p[fi - 1], fb = p[fi];
+        var fdx = fb.x - fa.x, fdy = fb.y - fa.y;
+        var fdist = Math.hypot(fdx, fdy), fdt = Math.max(1, (fb.t || 0) - (fa.t || 0));
+        vf = vf * 0.78 + Math.min(fdist / fdt, 5.5) * 0.22;
+        var fspd = Math.min(1.25, Math.max(0.45, 1.28 - vf * 0.36));
+        // 사선 닙: 내려긋기·우하향은 굵고, 올려긋기·우상향은 예리하게 가늘어짐
+        var fdir = fdist > 0.2 ? 0.36 + 0.64 * Math.abs(Math.sin(Math.atan2(fdy, fdx) - NIB)) : 0.85;
+        var fprog = fi / (n - 1);
+        var fstart = Math.min(1, 0.58 + fprog * 4.2);
+        var fend = fprog > 0.86 ? Math.max(0.26, 1 - ((fprog - 0.86) / 0.14) * 0.74) : 1;
+        var ftarget = s.w * 1.15 * fspd * fdir * fstart * fend * (fb.pr || 1);
+        wf = wf * 0.62 + ftarget * 0.38;
+        ctx.lineWidth = Math.max(0.55, wf);
+        ctx.beginPath();
+        ctx.moveTo(fa.x, fa.y);
+        ctx.lineTo(fb.x, fb.y);
+        ctx.stroke();
+      }
+      ctx.restore();
     }
 
     function drawTyped(c, w, h) {
@@ -564,7 +718,7 @@
     cv.addEventListener('pointerdown', function (e) {
       if (mode !== 'draw') return;
       if (cv.setPointerCapture) cv.setPointerCapture(e.pointerId);
-      cur = { c: color, w: Number((wEl && wEl.value) || 3), fp: fpOn, pts: [getPt(e)] };
+      cur = { c: color, w: Number((wEl && wEl.value) || 3), brush: brushType, stab: stabLevel, pts: [getPt(e)] };
       strokes.push(cur);
       render();
     });
@@ -636,12 +790,26 @@
         render();
       });
     }
-    if (fpBtn) {
-      fpBtn.addEventListener('click', function () {
-        fpOn = !fpOn;
-        fpBtn.setAttribute('aria-pressed', fpOn ? 'true' : 'false');
-        fpBtn.classList.toggle('active', fpOn);
-        strokes.forEach(function (s) { s.fp = fpOn; });
+    if (brushesBox) {
+      brushesBox.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-brush]');
+        if (!b) return;
+        brushType = b.getAttribute('data-brush') || 'fountain';
+        brushesBox.querySelectorAll('[data-brush]').forEach(function (x) {
+          var on = x === b;
+          x.classList.toggle('active', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        strokes.forEach(function (s) { s.brush = brushType; });
+        render();
+      });
+    }
+    if (stabEl) {
+      stabEl.addEventListener('input', function () {
+        var pct = Number(stabEl.value || 0);
+        stabLevel = pct / 100;
+        if (stabValEl) stabValEl.textContent = pct + '%';
+        strokes.forEach(function (s) { s.stab = stabLevel; });
         render();
       });
     }
