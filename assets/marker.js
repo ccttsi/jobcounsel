@@ -865,9 +865,12 @@
     for (var i = 0; i < els.length; i++) {
       var el = els[i]; if (el === uiHost || el === layerHost || el === d.body || el === root) continue;
       var cs = getComputedStyle(el);
-      if ((cs.position === 'fixed' || cs.position === 'sticky') && cs.visibility !== 'hidden') {
+      if ((cs.position === 'fixed' || cs.position === 'sticky') && cs.visibility !== 'hidden' && cs.display !== 'none' && cs.pointerEvents !== 'none' && cs.opacity !== '0') {
         var r = el.getBoundingClientRect();
-        if (r.height < innerHeight * 0.35 && r.bottom >= innerHeight - 2) { l = Math.max(l, innerHeight - r.top); }
+        var minW = innerWidth * (cs.position === 'sticky' ? 0.85 : 0.55);
+        if (r.height > 0 && r.height <= Math.min(120, innerHeight * 0.22) && r.width >= minW && r.bottom >= innerHeight - 2) {
+          l = Math.max(l, innerHeight - r.top);
+        }
       }
     }
     uiHost.style.setProperty('--lift', Math.round(l) + 'px');

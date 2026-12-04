@@ -1,8 +1,8 @@
-/* landofy/studio-tools.js — Track 05 무음 1분 자기소개 노래방 프롬프터 & Track 06 만년필 보정 전자서명 패드 */
+/* landofy/studio-tools.js — Track 05 스피치·발표·면접 무음 노래방 프롬프터 & Track 06 만년필 보정 전자서명·전자인감 스튜디오 */
 (function () {
   'use strict';
 
-  /* ── 1. 무음 1분 자기소개 노래방 프롬프터 (Track 05) ── */
+  /* ── 1. 스피치·발표·면접 무음 노래방 프롬프터 (Track 05) ── */
   function initKaraoke() {
     var wrap = document.getElementById('lf-karaoke-card');
     var stage = document.getElementById('lf-kr-stage');
