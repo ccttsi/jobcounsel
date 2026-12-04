@@ -129,19 +129,18 @@
   function syncDock() {
     var td = $('tdock'), h = 0, lift = 0;
     if (td && !td.hidden) {
-      var r = td.getBoundingClientRect(), fixed = getComputedStyle(td).position === 'fixed';
+      var fixed = getComputedStyle(td).position === 'fixed';
       h = td.offsetHeight;
-      /* 펼침 모션(translateY) 중에 재도 어긋나지 않게, 바닥 고정 판은 layout 높이로 위쪽 끝을 구한다 */
-      var top = fixed ? innerHeight - h : r.top;
-      /* 판이 바닥 도구(형광펜·비서, 아래 16px 띄우고 높이 52px)의 띠에 닿을 때만 그 높이만큼 비켜 준다 */
-      if (r.bottom > innerHeight - 68) lift = Math.max(0, Math.round(innerHeight - top) - 8);
+      /* 화면 바닥에 고정(fixed)된 모바일(<900px) 타이머 판일 때만 바닥 고정 도구(형광펜·비서·플로우)를 그 위로 비켜 앉힌다.
+         데스크톱(≥900px)에서는 판이 오른쪽 카드 상자(.pane) 안쪽에 있어 하단 모서리 단추를 가리지 않으므로 끌어올리지 않는다. */
+      if (fixed && h > 0) lift = Math.min(160, Math.max(0, Math.round(h) - 8));
     }
     var rt = d.documentElement;
     if (LIFT0 === null) LIFT0 = rt.style.getPropertyValue('--jca-lift') || '';
     rt.style.setProperty('--tdock-h', h + 'px');
     rt.style.setProperty('--tdock-lift', lift + 'px');
     rt.style.setProperty('--jca-lift', lift ? lift + 'px' : LIFT0);
-    d.body.classList.toggle('tdock-on', h > 0);
+    d.body.classList.toggle('tdock-on', lift > 0);
   }
   /* 창 크기가 바뀌면 형광펜 도구가 스스로 다시 앉는다 — 판이 열려 있으면 그 뒤에 한 번 더 맞춘다 */
   addEventListener('resize', function () { if (d.body.classList.contains('tdock-on')) setTimeout(syncDock, 60); });

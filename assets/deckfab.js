@@ -310,9 +310,10 @@
         var cs;
         try { cs = getComputedStyle(e); } catch (e2) { continue; }
         if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
-        if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+        if (cs.visibility === 'hidden' || cs.display === 'none' || cs.pointerEvents === 'none' || cs.opacity === '0') continue;
         var r = e.getBoundingClientRect();
-        if (!r.height || r.height > vh * 0.35) continue;
+        if (!r.height || r.height > Math.min(120, vh * 0.22)) continue;
+        if (r.width < vw * (cs.position === 'sticky' ? 0.85 : 0.55)) continue;
         if (r.bottom < vh - 2) continue;
         l = Math.max(l, vh - r.top);
       }
