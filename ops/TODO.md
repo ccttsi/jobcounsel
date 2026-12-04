@@ -20,6 +20,7 @@
   - [x] **시험** — `assistant/test/graph-cases.json` 36→**43건**(전직지원금 신청기한·직업교육 환급·허그일자리 실업급여·도약장려금 채용 전 신청·고용유지 요건·고용촉진 제대군인·국취 기초생활수급자 2년). `node assistant/scripts/graph_cases.cjs` 43/43 통과.
   - [x] **파생물·문서** — `data/sector-affinity.json` 재생성(짝 331 · graph2 22) · `README` 그래프 줄(노드 195·엣지 411·168KB) · 이 장부 · `design/HANDOFF.md`.
   - [x] **검증** — `python3 assistant/scripts/build_graph.py --check` 통과 · `python3 ops/scripts/validate_repo.py` 전체 통과(그래프 회귀 43건·섹터 연관 지도 대조 포함).
+  - [x] **PR #734 스쿼시 머지 `df58ce3a`** — CI 6종 초록(static-checks 51초 · smoke-tests 4분27초 · Cloudflare Pages witw·ildari·durumodu·landofy·albarush) · `main` ci-gate **success** · 라이브 `https://witw.pages.dev/assistant/data/graph.json` 이 **노드 195 · 엣지 411**(built 2026-12-05T04:04+09:00) 확인 · 원격 브랜치 `feat/graph-support-6-1205` 삭제.
 
 - **2026-12-04 본체 비서 라우터 앞 질문 고침 + 일다리 스모크 편입 (누가: 피클)** — 12-03 일다리에서 먼저 고친 라우터 앞 질문 결함이 자료실 본체(`assistant-proxy/index.ts`)에 남아 있었고, CI 스모크가 일다리(`/desk/`)를 재지 않았다.
   - [x] **라우터 앞 질문 고르기 한 곳으로** — `assistant/router-prev.js` 신설: 제 주제어가 아예 없는 짧은 물음(«얼마예요?»·«몇 퍼센트예요?»)에만 앞 턴을 라우터에 넘긴다. 자료실 서버(`index.ts`)·일다리 워커(`desk-ask.js`)가 **같은 파일**을 쓴다(사본은 `assistant-proxy/router-prev.js`). 일다리는 종전과 같은 동작(같은 식을 옮김).

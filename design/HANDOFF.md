@@ -18,6 +18,8 @@
 - **시험** — `assistant/test/graph-cases.json` 36→43건(신규 7건: 전직지원금 신청기한·직업교육 환급·허그일자리 실업급여 제외·도약장려금 채용 전 신청·고용유지 요건·고용촉진 제대군인·국취 기초생활수급자 2년). `node assistant/scripts/graph_cases.cjs` **43/43 통과**.
 - **파생물** — `data/sector-affinity.json` 재생성(짝 331 · graph2 22 — 새 제도가 두 지면을 함께 거느린 자리가 늘었다) · `README` 그래프 줄(노드 195·엣지 411·168KB).
 - **검증** — `build_graph.py --check` ✓ · `validate_repo.py` 전체 통과(그래프 회귀 43건 · 섹터 연관 지도 대조 포함) · 새 노드가 흔한 질문의 앵커를 가로채지 않는지 실측(「실업급여 받다가 알바하면?」·「국민취업지원제도 하면서 청년도전…」이 종전과 같은 관계 순서).
+- **PR·CI·머지** — **PR #734** 스쿼시 머지 **`df58ce3a`** → CI 6종 초록(static-checks 51초 · smoke-tests 4분27초 · Cloudflare Pages witw·ildari·durumodu·landofy·albarush) · `main` ci-gate **success** · 원격 브랜치 삭제.
+- **라이브 확인** — `https://witw.pages.dev/assistant/data/graph.json` 이 **노드 195 · 엣지 411**(built 2026-12-05T04:04+09:00) — 새 6제도 노드(`sys:vet-pay`·`sys:vet-train`·`sys:hug`·`sys:leap`·`sys:retain`·`sys:promote`)가 실제 배포본에 실렸다.
 
 ## 2026-12-04 — 일다리 로그인 BYOK(내 Gemini 키) + 위트 섹터 → 일다리 자동 편입 규칙·스크립트 (누가: 피클)
 
