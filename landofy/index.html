@@ -89,10 +89,10 @@
 
     <nav class="lf-playlist" role="tablist" aria-label="6트랙 합격 코스">
       <button type="button" class="lf-track-row" role="tab" aria-selected="true" data-step="1">
-        <span class="lf-track-no num">01</span><span class="lf-track-name">공고·기업 입력</span><span class="lf-track-state">▶</span>
+        <span class="lf-track-no num">01</span><span class="lf-track-name">공고 입력·분석</span><span class="lf-track-state">▶</span>
       </button>
       <button type="button" class="lf-track-row" role="tab" aria-selected="false" data-step="2">
-        <span class="lf-track-no num">02</span><span class="lf-track-name">해체 &amp; 위트 매칭</span><span class="lf-track-state">·</span>
+        <span class="lf-track-no num">02</span><span class="lf-track-name">직무해체 &amp; 내 역량</span><span class="lf-track-state">·</span>
       </button>
       <button type="button" class="lf-track-row" role="tab" aria-selected="false" data-step="3">
         <span class="lf-track-no num">03</span><span class="lf-track-name">자소서 전략</span><span class="lf-track-state">·</span>
@@ -111,51 +111,56 @@
 
   <main class="lf-workstage">
     <section class="lf-panel active" id="lf-step-1" role="tabpanel">
+      <div class="lf-card" style="margin-bottom:0.95rem">
+        <div class="lf-card-head" style="margin-bottom:0.45rem">
+          <div>
+            <h2 class="lf-card-title">어떻게 시작할까요? (3가지 중 편한 방식 선택)</h2>
+            <p class="lf-item-desc" style="margin-top:0.2rem">공고 본문 붙여넣기 · 채용공고 URL 넣기 · 공고 이미지 첨부 중 하나를 넣고 <strong>Enter</strong> 또는 <strong>공고 분석 시작</strong>을 누르세요.</p>
+          </div>
+          <div class="lf-iv-bar" id="lf-sample-chips" aria-label="예시 공고 빠르게 채우기">
+            <button type="button" class="lf-preset-btn" data-sample="dev">예시: 웹개발</button>
+            <button type="button" class="lf-preset-btn" data-sample="pm">예시: 기획·PM</button>
+            <button type="button" class="lf-preset-btn" data-sample="design">예시: 디자인</button>
+            <button type="button" class="lf-preset-btn" data-sample="counsel">예시: 직업상담</button>
+          </div>
+        </div>
+      </div>
+
       <div class="lf-bento">
         <div class="lf-card lf-tilt">
           <div class="lf-card-head">
-            <h2 class="lf-card-title">공고 본문 붙여넣기</h2>
-            <span class="lf-pill">실시간 해체</span>
+            <h2 class="lf-card-title">1. 공고 본문 붙여넣기</h2>
+            <span class="lf-pill">Ctrl+Enter 바로 분석</span>
           </div>
           <div class="lf-field">
-            <label class="lf-label" for="lf-posting-text">필수 자격과 우대 사항을 그대로 넣으세요</label>
-            <textarea class="lf-textarea" id="lf-posting-text" placeholder="[필수 자격] ... [우대 사항] ..."></textarea>
+            <label class="lf-label" for="lf-posting-text">채용공고의 주요 업무·필수 자격·우대 사항을 붙여 넣으세요</label>
+            <textarea class="lf-textarea" id="lf-posting-text" placeholder="[필수 자격] ...&#10;[우대 사항] ..."></textarea>
           </div>
-          <p class="lf-item-desc">개인 식별 정보(이름·연락처·주소)는 넣지 마세요. 입력 즉시 Track 02~05가 갱신됩니다.</p>
+          <p class="lf-item-desc">개인 식별 정보(이름·연락처·주소)는 넣지 마세요.</p>
         </div>
 
         <div class="lf-card lf-tilt">
           <div class="lf-card-head">
-            <h2 class="lf-card-title">직군 프리셋 &amp; 스크린샷</h2>
-            <span class="lf-pill">로컬 처리</span>
+            <h2 class="lf-card-title">2. 채용공고 URL 넣기 &amp; 3. 이미지 첨부</h2>
+            <span class="lf-pill">URL 자동 읽기</span>
           </div>
           <div class="lf-field">
-            <label class="lf-label" for="lf-role">지원 직군 선택</label>
-            <select class="lf-select" id="lf-role">
-              <option value="dev">프론트엔드·웹 개발자</option>
-              <option value="pm">서비스 기획·PM</option>
-              <option value="design">프로덕트·UI/UX 디자이너</option>
-              <option value="counsel">직업상담사·고용서비스</option>
-            </select>
-          </div>
-          <div class="lf-field">
-            <label class="lf-label" for="lf-company-url">기업 홈페이지·채용 URL (선택)</label>
-            <input class="lf-input" id="lf-company-url" type="url" placeholder="https://example.com/careers">
-          </div>
-          <div class="lf-field">
-            <label class="lf-label" for="lf-my-skills">내 보유 스킬·경험 (스킬 갭 진단용)</label>
-            <div class="lf-chip-row" id="lf-skill-chips" style="margin-bottom:0.45rem"></div>
-            <input class="lf-input" id="lf-my-skills" type="text" placeholder="직접 추가 (쉼표로 구분 · 예: React, Figma, SQL, 협업)">
+            <label class="lf-label" for="lf-company-url">채용공고 URL (입력 후 Enter로 바로 읽기)</label>
+            <input class="lf-input" id="lf-company-url" type="url" placeholder="https://example.com/careers/job-123">
           </div>
           <div class="lf-upload-zone">
             <div>
-              <div class="lf-item-title">공고 이미지 첨부 (선택)</div>
-              <p class="lf-item-desc" id="lf-image-name">브라우저 안에서만 미리보며 저장하지 않습니다.</p>
+              <div class="lf-item-title">3. 공고 이미지 첨부 (스크린샷)</div>
+              <p class="lf-item-desc" id="lf-image-name">브라우저 안에서만 미리보며 서버에 저장하지 않습니다.</p>
             </div>
-            <label class="lf-btn lime" for="lf-image-file">이미지 선택</label>
+            <label class="lf-btn" for="lf-image-file">이미지 선택</label>
             <input id="lf-image-file" type="file" accept="image/*" hidden>
             <img id="lf-image-preview" class="lf-preview-img" alt="첨부한 채용공고 미리보기">
           </div>
+          <div class="lf-action-row" style="margin-top:1rem;align-items:center">
+            <button type="button" class="lf-btn lime" id="lf-start-analyze" style="flex:1;min-height:48px;font-size:0.95rem">공고 분석 시작 →</button>
+          </div>
+          <p class="lf-item-desc" id="lf-parse-status" aria-live="polite" style="margin-top:0.5rem"></p>
         </div>
       </div>
     </section>
@@ -164,26 +169,47 @@
       <div class="lf-bento">
         <div class="lf-card lf-tilt">
           <div class="lf-card-head">
-            <h2 class="lf-card-title">공고 해체 &amp; 4축 시그널</h2>
-            <span class="lf-pill">K/S/A 자동 분리</span>
+            <div>
+              <h2 class="lf-card-title">분석된 지원 직무 · 필수자격 · 우대사항</h2>
+              <p class="lf-item-desc" id="lf-parsed-summary" style="margin-top:0.2rem">Track 01 공고에서 자동 분류된 결과입니다.</p>
+            </div>
+            <select class="lf-select" id="lf-role" aria-label="지원 직군 선택" style="width:auto;min-height:38px;padding:0.2rem 0.65rem;font-size:0.82rem">
+              <option value="dev">프론트엔드·웹 개발자</option>
+              <option value="pm">서비스 기획·PM</option>
+              <option value="design">프로덕트·UI/UX 디자이너</option>
+              <option value="counsel">직업상담사·고용서비스</option>
+            </select>
           </div>
           <div id="lf-breakdown-out"></div>
         </div>
+
         <div class="lf-card lf-tilt">
           <div class="lf-card-head">
-            <h2 class="lf-card-title">위트(WITW) 실전 도구 매칭</h2>
-            <span class="lf-pill">실데이터 연동</span>
+            <h2 class="lf-card-title">내 보유 스킬 · 경험 · 경력 · 지식</h2>
+            <span class="lf-pill" id="lf-gap-badge">스킬 갭 진단</span>
           </div>
-          <div id="lf-witw-tools-out"></div>
+          <div class="lf-field">
+            <label class="lf-label" for="lf-my-skills">보유 스킬 칩 선택 (클릭으로 토글)</label>
+            <div class="lf-chip-row" id="lf-skill-chips" style="margin-bottom:0.45rem"></div>
+            <input class="lf-input" id="lf-my-skills" type="text" placeholder="직접 추가 (쉼표로 구분 · 예: React, Figma, SQL, 협업)">
+          </div>
+          <div class="lf-field">
+            <label class="lf-label" for="lf-my-exp">내 경험 · 경력 · 프로젝트 · 지식 요약 (선택)</label>
+            <textarea class="lf-textarea" id="lf-my-exp" style="min-height:4.8rem" placeholder="예: 웹 프로젝트 2건(로딩 속도 35% 단축), 인턴 6개월, 직업상담사 2급 취득... (개인정보 제외)"></textarea>
+          </div>
+          <div id="lf-gap-out"></div>
+          <div class="lf-action-row" style="margin-top:0.85rem">
+            <button type="button" class="lf-btn lime" id="lf-go-essay" style="flex:1">이 역량으로 자소서 전략 짜기 →</button>
+          </div>
         </div>
       </div>
 
       <div class="lf-card" style="margin-top:0.95rem">
         <div class="lf-card-head">
-          <h2 class="lf-card-title">공고 vs 내 경험 스킬 갭 진단기</h2>
-          <span class="lf-pill" id="lf-gap-badge">매칭 분석 중</span>
+          <h2 class="lf-card-title">위트(WITW) 실전 도구 매칭</h2>
+          <span class="lf-pill">실데이터 연동</span>
         </div>
-        <div id="lf-gap-out"></div>
+        <div id="lf-witw-tools-out"></div>
       </div>
     </section>
 
@@ -223,6 +249,8 @@
           </div>
           <div class="lf-iv-bar">
             <button type="button" class="lf-preset-btn" id="lf-load-ai-sample">AI 초안 예시</button>
+            <button type="button" class="lf-preset-btn" id="lf-undo-draft" disabled>되돌리기 ↩</button>
+            <button type="button" class="lf-preset-btn" id="lf-clear-draft">초안 리셋 ↺</button>
             <label class="lf-draft-lim">
               <span>목표</span>
               <input type="number" class="lf-input num" id="lf-draft-limit" min="50" max="5000" step="50" value="700" style="width:5.6rem;min-height:36px;padding:0.2rem 0.45rem">
@@ -369,15 +397,16 @@
       <div class="lf-card">
         <div class="lf-card-head">
           <div>
-            <h2 class="lf-card-title">전자서명 만들기 · 만년필 보정 패드</h2>
-            <p class="lf-item-desc" style="margin-top:0.2rem">입사지원서·근로계약서용 서명을 손으로 그리거나 입력해 3배 해상도 투명 배경(누끼) 이미지로 만듭니다.</p>
+            <h2 class="lf-card-title">전자서명 &amp; 전자인감 스튜디오</h2>
+            <p class="lf-item-desc" style="margin-top:0.2rem">손글씨 보정 전자서명 또는 한글·한자 전자인감(원형·타원·정사각)을 3배 해상도 투명 배경(누끼)으로 만듭니다.</p>
           </div>
           <span class="lf-pill">100% 브라우저 로컬 · 서버 전송 없음</span>
         </div>
 
-        <div class="lf-sg-tabs" role="group" aria-label="서명 방식">
+        <div class="lf-sg-tabs lf-sg-tabs-3" role="group" aria-label="서명·인감 방식">
           <button type="button" class="lf-btn lime" id="lf-sg-draw-tab" aria-pressed="true">손으로 그리기</button>
           <button type="button" class="lf-btn" id="lf-sg-type-tab" aria-pressed="false">글씨 입력</button>
+          <button type="button" class="lf-btn" id="lf-sg-seal-tab" aria-pressed="false">전자 인감 (도장)</button>
         </div>
 
         <div id="lf-sg-type-box" hidden style="margin-bottom:0.8rem">
@@ -385,18 +414,34 @@
           <div class="lf-sg-fonts" id="lf-sg-fonts"></div>
         </div>
 
+        <div id="lf-sg-seal-box" hidden style="margin-bottom:0.8rem">
+          <div class="lf-sg-seal-row">
+            <input type="text" class="lf-input" id="lf-sg-seal-text" placeholder="한글 또는 한자 입력 (예: 홍길동 · 洪吉童 · 2~4자)" maxlength="4" value="홍길동">
+            <label class="lf-kr-opt" style="white-space:nowrap">
+              <input type="checkbox" id="lf-sg-seal-in" checked>
+              <span>3자일 때 ‘인/印’ 자동 붙이기</span>
+            </label>
+          </div>
+          <div class="lf-iv-bar" style="margin-top:0.55rem" id="lf-sg-seal-shapes">
+            <button type="button" class="lf-preset-btn active" data-shape="circle" aria-pressed="true">원형 인감</button>
+            <button type="button" class="lf-preset-btn" data-shape="oval" aria-pressed="false">타원 인감</button>
+            <button type="button" class="lf-preset-btn" data-shape="square" aria-pressed="false">정사각 낙관</button>
+            <button type="button" class="lf-preset-btn" id="lf-sg-seal-invert" aria-pressed="false">음각(붉은 바탕) 전환</button>
+          </div>
+        </div>
+
         <div class="lf-sg-pad" id="lf-sg-pad">
-          <span class="lf-sg-x" aria-hidden="true">✕</span>
-          <div class="lf-sg-base" aria-hidden="true"></div>
+          <span class="lf-sg-x" id="lf-sg-x" aria-hidden="true">✕</span>
+          <div class="lf-sg-base" id="lf-sg-base" aria-hidden="true"></div>
           <div class="lf-sg-hint" id="lf-sg-hint">여기에 서명하세요</div>
-          <canvas id="lf-sg-cv" aria-label="전자서명 패드"></canvas>
+          <canvas id="lf-sg-cv" aria-label="전자서명 및 전자인감 패드"></canvas>
         </div>
 
         <div class="lf-sg-tools">
           <div class="lf-iv-bar" id="lf-sg-colors"></div>
           <div class="lf-iv-bar" id="lf-sg-draw-tools">
-            <button type="button" class="lf-preset-btn active" id="lf-sg-fp" aria-pressed="true">만년필 보정</button>
-            <label class="lf-kr-opt">굵기 <input type="range" id="lf-sg-w" min="1" max="8" step="0.5" value="3"></label>
+            <button type="button" class="lf-preset-btn active" id="lf-sg-fp" aria-pressed="true">손글씨 자연 보정</button>
+            <label class="lf-kr-opt">굵기 <span class="num" id="lf-sg-w-val">3.0</span> <input type="range" id="lf-sg-w" min="1" max="9" step="0.5" value="3"></label>
           </div>
           <div class="lf-iv-bar" style="margin-left:auto">
             <button type="button" class="lf-btn" id="lf-sg-undo">되돌리기</button>
@@ -407,11 +452,11 @@
 
         <div class="lf-sg-out" id="lf-sg-out" hidden>
           <div class="lf-card-head" style="margin-bottom:0.5rem">
-            <h3 class="lf-card-title" style="font-size:0.95rem">완성된 투명 배경 서명 (3× 고해상도)</h3>
+            <h3 class="lf-card-title" style="font-size:0.95rem">완성된 투명 배경 서명 · 인감 (3× 고해상도)</h3>
             <span class="lf-pill">배경 자동 제거됨</span>
           </div>
-          <div class="lf-sg-preview"><img id="lf-sg-img" alt="완성된 전자서명 투명 배경 이미지"></div>
-          <p class="lf-item-desc" style="margin-top:0.55rem">서명 주변 여백만 남기고 자동 크롭했습니다. 위 이미지를 <strong>우클릭 → 이미지 저장(PC)</strong> 또는 <strong>길게 눌러 저장(모바일)</strong>하시면 입사 서류에 바로 붙일 수 있습니다.</p>
+          <div class="lf-sg-preview"><img id="lf-sg-img" alt="완성된 전자서명·전자인감 투명 배경 이미지"></div>
+          <p class="lf-item-desc" style="margin-top:0.55rem">주변 여백만 남기고 자동 크롭했습니다. 위 이미지를 <strong>우클릭 → 이미지 저장(PC)</strong> 또는 <strong>길게 눌러 저장(모바일)</strong>하시면 서류에 바로 붙일 수 있습니다.</p>
         </div>
       </div>
     </section>

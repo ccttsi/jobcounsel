@@ -697,6 +697,73 @@
     var clearBtn = document.getElementById('dm-clear-draft');
     if (clearBtn && draft) clearBtn.addEventListener('click', function () { draft.value = ''; runComplianceCheck(); });
 
+    var urlInput = document.getElementById('dm-url-input');
+    var urlBtn = document.getElementById('dm-url-fetch');
+    var urlStatus = document.getElementById('dm-url-status');
+    var urlKwBox = document.getElementById('dm-url-keywords');
+    function fetchPostingUrl() {
+      if (!urlInput || !draft) return;
+      var u = (urlInput.value || '').trim();
+      if (!/^https:\/\//i.test(u)) {
+        if (urlStatus) urlStatus.textContent = '공개 https:// 로 시작하는 채용공고 주소를 입력해 주세요.';
+        urlInput.focus();
+        return;
+      }
+      if (urlBtn) { urlBtn.disabled = true; urlBtn.textContent = '공고 읽는 중…'; }
+      if (urlStatus) urlStatus.textContent = '채용공고 페이지에서 핵심 근로조건·자격 문장을 추출해 노무 검수 중입니다…';
+      if (urlKwBox) urlKwBox.innerHTML = '';
+
+      var sessionToken = '';
+      try { sessionToken = localStorage.getItem('jc-sync-session') || ''; } catch (e) {}
+
+      fetch('/api/landofy-parse', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ url: u, text: '', session: sessionToken })
+      }).then(function (r) { return r.json().catch(function () { return null; }); }).catch(function () { return null; }).then(function (data) {
+        if (urlBtn) { urlBtn.disabled = false; urlBtn.textContent = 'URL 읽어 검수 ⚡'; }
+        if (!data || !data.ok) {
+          if (urlStatus) urlStatus.textContent = (data && data.message) || '로그인·차단으로 페이지를 직접 읽지 못했습니다. 아래 칸에 공고 본문을 붙여 넣어 주세요.';
+          return;
+        }
+        var lines = [];
+        if (data.company || data.jobTitle) lines.push('모집 직무: ' + [data.company, data.jobTitle].filter(Boolean).join(' · '));
+        if (data.summary) lines.push('핵심 요약: ' + data.summary);
+        if (data.must && data.must.length) {
+          lines.push('[필수 자격·근로조건]');
+          data.must.forEach(function (x) { lines.push('- ' + x); });
+        }
+        if (data.nice && data.nice.length) {
+          lines.push('[우대 사항]');
+          data.nice.forEach(function (x) { lines.push('- ' + x); });
+        }
+        if (data.extractedText) {
+          // 급여·수습·주휴·4대보험·성별·연령 등 법령 검수 핵심 문장도 함께 포함
+          var riskLines = data.extractedText.split(/(?:\r?\n|[.?!])+/).map(function (s) { return s.trim(); }).filter(function (s) {
+            return s.length >= 6 && s.length <= 120 && /급여|연봉|최저임금|수습|주휴|4대\s*보험|프리랜서|계약서|야근|포괄|우대|연령|성별|용모|세\s*이하/.test(s);
+          }).slice(0, 6);
+          if (riskLines.length) {
+            lines.push('[원문 주요 조건 문장]');
+            riskLines.forEach(function (rl) { lines.push('- ' + rl); });
+          }
+        }
+        draft.value = lines.join('\n');
+        if (urlKwBox && data.keywords && data.keywords.length) {
+          urlKwBox.innerHTML = data.keywords.map(function (k) {
+            return '<span class="dm-badge neutral">#' + esc(k) + '</span>';
+          }).join('');
+        }
+        if (urlStatus) urlStatus.textContent = '공고 핵심 문장을 불러와 즉시 노무 검수 및 위험 문구 하이라이트를 마쳤습니다.';
+        runComplianceCheck();
+      });
+    }
+    if (urlBtn) urlBtn.addEventListener('click', fetchPostingUrl);
+    if (urlInput) {
+      urlInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); fetchPostingUrl(); }
+      });
+    }
+
     document.querySelectorAll('#dm-sub-chips .dm-chip').forEach(function (chip) {
       chip.addEventListener('click', function () {
         var cur = chip.getAttribute('aria-pressed') === 'true';

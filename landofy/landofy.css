@@ -442,9 +442,9 @@ html[data-jc-tone="sepia"] .lf-brand{
 .lf-tool-card{
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 0.4rem;
-  padding: 0.85rem 0.95rem;
+  justify-content: flex-start;
+  gap: 0.45rem;
+  padding: 0.9rem 0.95rem;
   border-radius: 14px;
   border: 1.5px solid var(--border);
   background: var(--surface-2);
@@ -759,8 +759,14 @@ html[data-jc-tone="sepia"] .lf-brand{
 }
 .lf-k-char.active-char{ text-decoration: underline; text-decoration-color: var(--kr-fill); }
 
-/* Track 06: Fountain-Pen E-Signature Pad */
+/* Track 06: Fountain-Pen E-Signature & Seal Pad */
 .lf-sg-tabs{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 0.8rem; }
+.lf-sg-tabs.lf-sg-tabs-3{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lf-sg-seal-row{ display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.65rem; align-items: center; }
+@media (max-width: 600px){
+  .lf-sg-tabs.lf-sg-tabs-3{ grid-template-columns: 1fr; }
+  .lf-sg-seal-row{ grid-template-columns: 1fr; }
+}
 .lf-sg-pad{
   position: relative;
   height: clamp(210px, 38vw, 280px);
