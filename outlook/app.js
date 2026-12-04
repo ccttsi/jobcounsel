@@ -127,7 +127,16 @@
     var keys = arr(it.key_numbers).slice(0, 3), fig = figure(it.figure);
     el.innerHTML =
       '<div class="art-h"><button type="button" class="drv" data-driver="' + esc(it.driver) + '" aria-haspopup="dialog" aria-label="' + esc(d.name) + ' 칼럼 모아 보기"><i>' + esc(d.no) + '</i>' + esc(d.name) + '<span class="ar" aria-hidden="true">↗</span></button>' +
-        '<span class="nx num">' + pad(UI.item + 1) + ' / ' + pad(its.length) + '</span></div>' +
+        '<span class="nx num">' + pad(UI.item + 1) + ' / ' + pad(its.length) + '</span>' +
+        (window.JCScrap ? window.JCScrap.btn({
+          id: 'outlook:' + (it.date || UI.date) + ':' + (it.id || it.driver || (UI.item + 1)),
+          sec: 'outlook',
+          date: it.date || UI.date,
+          cat: d.name || '',
+          title: it.title,
+          summary: [it.kicker, it.lead, arr(it.body)[0]].filter(Boolean).join(' '),
+          url: '../outlook/?date=' + encodeURIComponent(it.date || UI.date) + '#i' + (UI.item + 1)
+        }) : '') + '</div>' +
       '<h2>' + esc(it.title) + '</h2>' +
       '<p class="byl"><b>칼럼</b><span>' + esc(it.kicker || '') + '</span><span class="num">' + esc(slash(it.date)) + '</span></p>' +
       body(it) +
