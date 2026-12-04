@@ -1,0 +1,183 @@
+/* albarush/albarush.css — 알바러시(albarush.pages.dev) 도메인 선점용 «준비 중» 한 장.
+   위트(witw)와 같은 저장소를 쓰지만 자료실 셸(카드덱·도구함·비서)을 싣지 않는 다섯 번째 사이트라
+   이 파일 하나로 끝낸다. 바깥 글꼴·CDN을 부르지 않고 기기 글꼴만 쓰며, 움직임은 opacity뿐이다. */
+:root{
+  color-scheme: light dark;
+  --bg:#f6f3ec;
+  --paper:#fffdf8;
+  --ink:#191b20;
+  --muted:#5a544b;
+  --line:#e4ddce;
+  --acc:#b23a22;
+  --acc-ink:#fffdf8;
+  --tape:#f0e3c2;
+  --tape-ink:#6a5220;
+  --shadow:0 24px 48px -32px rgba(28,20,10,.55);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1116;
+    --paper:#161a21;
+    --ink:#eef1f6;
+    --muted:#aab3c1;
+    --line:#2b3240;
+    --acc:#ff8f66;
+    --acc-ink:#26130b;
+    --tape:#2b2414;
+    --tape-ink:#e9cd93;
+    --shadow:0 24px 48px -28px rgba(0,0,0,.85);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px;
+  line-height:1.65;
+  -webkit-text-size-adjust:100%;
+}
+.slip{
+  width:100%;
+  max-width:500px;
+  padding:clamp(30px,8vw,52px) clamp(20px,6.5vw,44px) clamp(26px,7vw,38px);
+  border:1px solid var(--line);
+  border-top:4px solid var(--acc);
+  border-radius:18px;
+  background:var(--paper);
+  box-shadow:var(--shadow);
+  text-align:center;
+  word-break:keep-all;
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin:0 0 14px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.18em;
+  color:var(--acc);
+}
+.lamp{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--acc);
+  animation:albarushLamp 1.6s ease-in-out infinite;
+}
+.clock{
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:6px;
+  margin:0 0 6px;
+  font-variant-numeric:tabular-nums;
+}
+.clock .num{
+  font-size:clamp(34px,10vw,48px);
+  font-weight:800;
+  letter-spacing:-.02em;
+  line-height:1.05;
+}
+.clock .colon{
+  font-size:clamp(28px,8vw,40px);
+  font-weight:700;
+  color:var(--acc);
+  animation:albarushColon 1.6s steps(1,end) infinite;
+}
+.tape{
+  align-self:center;
+  margin-left:8px;
+  padding:2px 8px 3px;
+  border-radius:4px;
+  background:var(--tape);
+  color:var(--tape-ink);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.16em;
+  transform:rotate(-3deg);
+}
+h1{
+  margin:0 0 12px;
+  font-size:clamp(22px,6vw,29px);
+  font-weight:800;
+  line-height:1.36;
+  letter-spacing:-.02em;
+}
+.lead{
+  margin:0 0 22px;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.72;
+}
+.strip{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  margin:0 0 24px;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  background:var(--line);
+}
+.strip div{
+  padding:10px 4px 11px;
+  background:var(--paper);
+}
+.strip dt{
+  margin:0 0 2px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.06em;
+  color:var(--muted);
+}
+.strip dd{
+  margin:0;
+  font-size:13.5px;
+  font-weight:700;
+  line-height:1.4;
+}
+.go{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:48px;
+  padding:0 22px;
+  border-radius:12px;
+  background:var(--acc);
+  color:var(--acc-ink);
+  font-size:15px;
+  font-weight:700;
+  text-decoration:none;
+}
+.go:hover{filter:brightness(1.06)}
+.go:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.note{
+  margin:18px 0 0;
+  color:var(--muted);
+  font-size:12.5px;
+  line-height:1.6;
+}
+.nowrap{white-space:nowrap}
+@keyframes albarushLamp{
+  0%,100%{opacity:1}
+  50%{opacity:.25}
+}
+@keyframes albarushColon{
+  0%,55%{opacity:1}
+  56%,100%{opacity:.2}
+}
+@media (prefers-reduced-motion: reduce){
+  .lamp,.colon{animation:none}
+  .go:hover{filter:none}
+}
