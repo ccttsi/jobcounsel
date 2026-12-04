@@ -83,11 +83,11 @@
       <div>
         <div class="lf-deck-kicker">NOW PLAYING</div>
         <h1 class="lf-deck-title" id="lf-now-title">01 · 공고 &amp; 기업 입력</h1>
-        <div class="lf-deck-stat num" id="lf-done-counter">준비도 0% (0 / 5)</div>
+        <div class="lf-deck-stat num" id="lf-done-counter">준비도 0% (0 / 6)</div>
       </div>
     </div>
 
-    <nav class="lf-playlist" role="tablist" aria-label="5트랙 합격 코스">
+    <nav class="lf-playlist" role="tablist" aria-label="6트랙 합격 코스">
       <button type="button" class="lf-track-row" role="tab" aria-selected="true" data-step="1">
         <span class="lf-track-no num">01</span><span class="lf-track-name">공고·기업 입력</span><span class="lf-track-state">▶</span>
       </button>
@@ -101,7 +101,10 @@
         <span class="lf-track-no num">04</span><span class="lf-track-name">포트폴리오 설계</span><span class="lf-track-state">·</span>
       </button>
       <button type="button" class="lf-track-row" role="tab" aria-selected="false" data-step="5">
-        <span class="lf-track-no num">05</span><span class="lf-track-name">면접 3D 플래시카드</span><span class="lf-track-state">·</span>
+        <span class="lf-track-no num">05</span><span class="lf-track-name">면접·1분 프롬프터</span><span class="lf-track-state">·</span>
+      </button>
+      <button type="button" class="lf-track-row" role="tab" aria-selected="false" data-step="6">
+        <span class="lf-track-no num">06</span><span class="lf-track-name">전자서명 패드</span><span class="lf-track-state">·</span>
       </button>
     </nav>
   </aside>
@@ -279,6 +282,138 @@
         </div>
       </div>
       <div id="lf-interview-out"></div>
+
+      <!-- 무음 1분 자기소개 노래방 프롬프터 -->
+      <div class="lf-card lf-kr-wrap" id="lf-karaoke-card" style="margin-top:1rem">
+        <div class="lf-card-head">
+          <div>
+            <h2 class="lf-card-title">1분 자기소개 무음 노래방 프롬프터</h2>
+            <p class="lf-item-desc" style="margin-top:0.2rem">효과음 없이 글자별 색상 채우기로 말하기 속도를 맞춥니다. 원하는 글자를 누르면 그 위치부터 바로 연습합니다.</p>
+          </div>
+          <div class="lf-iv-bar">
+            <span class="lf-pill">🔇 100% 무음</span>
+            <button type="button" class="lf-btn" id="lf-kr-edit-btn">대본 편집</button>
+          </div>
+        </div>
+
+        <div class="lf-kr-top">
+          <div class="lf-kr-clock-row">
+            <span class="lf-kr-time num" id="lf-kr-time">00:00.0</span>
+            <span class="lf-kr-target num" id="lf-kr-target-lbl">/ 01:00</span>
+          </div>
+          <span class="lf-pill" id="lf-kr-status">준비 완료 · 시작을 누르세요</span>
+        </div>
+
+        <div class="lf-kr-track" id="lf-kr-track" title="클릭해 원하는 시점으로 이동">
+          <div class="lf-kr-fill" id="lf-kr-fill" style="transform:scaleX(0)"></div>
+        </div>
+
+        <div class="lf-kr-ctrls">
+          <div class="lf-iv-bar">
+            <button type="button" class="lf-btn lime" id="lf-kr-play">▶ 시작</button>
+            <button type="button" class="lf-btn" id="lf-kr-reset">↺ 처음부터</button>
+          </div>
+          <div class="lf-iv-bar">
+            <label class="lf-kr-opt">목표
+              <select class="lf-select lf-kr-sel" id="lf-kr-sec">
+                <option value="30">30초</option>
+                <option value="50">50초</option>
+                <option value="55">55초</option>
+                <option value="60" selected>60초 (1분)</option>
+                <option value="65">65초</option>
+                <option value="90">90초</option>
+              </select>
+            </label>
+            <label class="lf-kr-opt">속도 <span class="num" id="lf-kr-spd-val">1.00x</span>
+              <input type="range" id="lf-kr-spd" min="0.75" max="1.30" step="0.05" value="1.00">
+            </label>
+            <label class="lf-kr-opt">글자
+              <select class="lf-select lf-kr-sel" id="lf-kr-size">
+                <option value="size-sm">작게</option>
+                <option value="size-md" selected>보통</option>
+                <option value="size-lg">크게</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="lf-kr-editor" id="lf-kr-editor" hidden>
+          <div class="lf-card-head" style="margin-bottom:0.45rem">
+            <span class="lf-label" style="margin:0">대본 입력 · 수정 (줄바꿈으로 문단 호흡 반영)</span>
+            <span class="lf-item-desc num" id="lf-kr-stats">0자</span>
+          </div>
+          <textarea class="lf-textarea" id="lf-kr-input" style="min-height:8.5rem" placeholder="1분 자기소개 대본을 입력하세요 (개인정보 제외)"></textarea>
+          <div class="lf-action-row" style="justify-content:space-between">
+            <div class="lf-iv-bar">
+              <button type="button" class="lf-btn" id="lf-kr-restore">예시 대본</button>
+              <button type="button" class="lf-btn" id="lf-kr-clear">비우기</button>
+            </div>
+            <div class="lf-iv-bar">
+              <button type="button" class="lf-btn" id="lf-kr-close">닫기</button>
+              <button type="button" class="lf-btn lime" id="lf-kr-apply">✓ 대본 적용</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lf-kr-stage-box" id="lf-kr-stage-box">
+          <div class="lf-kr-meta">
+            <span>글자를 누르면 그 위치부터 바로 시작합니다 (단축키: Space 시작/정지 · R 초기화)</span>
+            <span class="num" id="lf-kr-meta"></span>
+          </div>
+          <div class="lf-kr-stage size-md" id="lf-kr-stage"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lf-panel" id="lf-step-6" role="tabpanel">
+      <div class="lf-card">
+        <div class="lf-card-head">
+          <div>
+            <h2 class="lf-card-title">전자서명 만들기 · 만년필 보정 패드</h2>
+            <p class="lf-item-desc" style="margin-top:0.2rem">입사지원서·근로계약서용 서명을 손으로 그리거나 입력해 3배 해상도 투명 배경(누끼) 이미지로 만듭니다.</p>
+          </div>
+          <span class="lf-pill">100% 브라우저 로컬 · 서버 전송 없음</span>
+        </div>
+
+        <div class="lf-sg-tabs" role="group" aria-label="서명 방식">
+          <button type="button" class="lf-btn lime" id="lf-sg-draw-tab" aria-pressed="true">손으로 그리기</button>
+          <button type="button" class="lf-btn" id="lf-sg-type-tab" aria-pressed="false">글씨 입력</button>
+        </div>
+
+        <div id="lf-sg-type-box" hidden style="margin-bottom:0.8rem">
+          <input type="text" class="lf-input" id="lf-sg-name" placeholder="서명할 이름이나 영문 이니셜 입력 (최대 24자)" maxlength="24">
+          <div class="lf-sg-fonts" id="lf-sg-fonts"></div>
+        </div>
+
+        <div class="lf-sg-pad" id="lf-sg-pad">
+          <span class="lf-sg-x" aria-hidden="true">✕</span>
+          <div class="lf-sg-base" aria-hidden="true"></div>
+          <div class="lf-sg-hint" id="lf-sg-hint">여기에 서명하세요</div>
+          <canvas id="lf-sg-cv" aria-label="전자서명 패드"></canvas>
+        </div>
+
+        <div class="lf-sg-tools">
+          <div class="lf-iv-bar" id="lf-sg-colors"></div>
+          <div class="lf-iv-bar" id="lf-sg-draw-tools">
+            <button type="button" class="lf-preset-btn active" id="lf-sg-fp" aria-pressed="true">만년필 보정</button>
+            <label class="lf-kr-opt">굵기 <input type="range" id="lf-sg-w" min="1" max="8" step="0.5" value="3"></label>
+          </div>
+          <div class="lf-iv-bar" style="margin-left:auto">
+            <button type="button" class="lf-btn" id="lf-sg-undo">되돌리기</button>
+            <button type="button" class="lf-btn" id="lf-sg-clear">지우기</button>
+            <button type="button" class="lf-btn lime" id="lf-sg-done">투명 누끼 완성 ✓</button>
+          </div>
+        </div>
+
+        <div class="lf-sg-out" id="lf-sg-out" hidden>
+          <div class="lf-card-head" style="margin-bottom:0.5rem">
+            <h3 class="lf-card-title" style="font-size:0.95rem">완성된 투명 배경 서명 (3× 고해상도)</h3>
+            <span class="lf-pill">배경 자동 제거됨</span>
+          </div>
+          <div class="lf-sg-preview"><img id="lf-sg-img" alt="완성된 전자서명 투명 배경 이미지"></div>
+          <p class="lf-item-desc" style="margin-top:0.55rem">서명 주변 여백만 남기고 자동 크롭했습니다. 위 이미지를 <strong>우클릭 → 이미지 저장(PC)</strong> 또는 <strong>길게 눌러 저장(모바일)</strong>하시면 입사 서류에 바로 붙일 수 있습니다.</p>
+        </div>
+      </div>
     </section>
 
     <footer class="lf-notice">
@@ -290,7 +425,7 @@
 <div class="lf-dock" role="region" aria-label="플레이리스트 트랙 이동">
   <button type="button" class="lf-btn" id="lf-prev">◀ 이전</button>
   <div class="lf-dock-mid">
-    <span class="lf-dock-label num" id="lf-step-counter">TRACK 01 / 05</span>
+    <span class="lf-dock-label num" id="lf-step-counter">TRACK 01 / 06</span>
     <button type="button" class="lf-btn" id="lf-mark-done">이 트랙 완료 ✓</button>
   </div>
   <button type="button" class="lf-btn lime" id="lf-next">다음 ▶</button>
@@ -300,5 +435,6 @@
 <script src="/assets/tools.js"></script>
 <script src="/assets/pii-mask.js"></script>
 <script src="/landofy/app.js"></script>
+<script src="/landofy/studio-tools.js"></script>
 </body>
 </html>
