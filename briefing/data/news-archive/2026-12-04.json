@@ -1,6 +1,6 @@
 {
  "schema_version": "1.2.0",
- "updated_at": "2026-12-04T07:13:41+09:00",
+ "updated_at": "2026-12-04T23:12:00+09:00",
  "date": "2026-12-04",
  "data_status": "ok",
  "data_status_note": null,
@@ -13,9 +13,9 @@
   },
   "global-2300": {
    "status": "ok",
-   "updated_at": "2026-12-03T23:16:00+09:00",
-   "last_ok": "2026-12-03",
-   "run_id": "br-20261203-2316"
+   "updated_at": "2026-12-04T23:12:00+09:00",
+   "last_ok": "2026-12-04",
+   "run_id": "br-20261204-2312"
   }
  },
  "main_themes": [
@@ -23,8 +23,25 @@
    "theme_id": "th-ai-job-restructuring",
    "title": "AI 직무 재편",
    "summary": "AI가 일을 없애는가보다 일을 다시 묶는 쪽으로 움직인다. 직무 단위가 흔들리면 상담에서 묻는 것도 직업명이 아니라 \"어떤 일 묶음을 할 수 있는가\"로 바뀐다.",
-   "updated_at": "2026-12-03T23:16:00+09:00",
+   "updated_at": "2026-12-04T23:12:00+09:00",
    "items": [
+    {
+     "issue_id": "iss-wef-future-of-jobs-2027",
+     "title": "WEF 「일자리의 미래 2027」 — 2032년 일자리 순증 8,900만 개, AI 순효과 +40만 개",
+     "source": {
+      "source_name": "세계경제포럼(WEF)",
+      "source_url": "https://www.weforum.org/publications/the-future-of-jobs-report-2027/"
+     },
+     "license": {
+      "type": "PRESS",
+      "name": "민간 기관 보고서(사실·수치 요약·원문 링크만)",
+      "verified": true,
+      "verified_at": "2026-12-04"
+     },
+     "first_seen": "2026-12-04",
+     "last_updated": "2026-12-04",
+     "track": "B"
+    },
     {
      "issue_id": "iss-us-challenger-ai-cuts-2026",
      "title": "미국 11월 감원 7만5,321건 — AI를 이유로 든 감원 2만992건(28%)",
@@ -129,30 +146,6 @@
       "name": "언론사 기사(사실·수치 요약·원문 링크만)",
       "verified": true,
       "verified_at": "2026-11-29"
-     },
-     "first_seen": "2026-11-29",
-     "last_updated": "2026-11-29",
-     "track": "B"
-    },
-    {
-     "issue_id": "iss-aidc-donghae-2026",
-     "title": "동해 1.2GW AI 데이터센터 착공 — 2029년 준공, 운영 인력 수백~1천여명 전망",
-     "source": {
-      "source_name": "과학기술정보통신부",
-      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791260"
-     },
-     "license": {
-      "name": "공공누리 미부착(사전 협의 필요)",
-      "type": "KOGL-NONE",
-      "url": null,
-      "scope": "보도자료 본문·첨부 이미지",
-      "attribution_required": true,
-      "commercial_use": "unknown",
-      "modification": "not_allowed",
-      "verified": true,
-      "verified_at": "2026-11-29",
-      "evidence": "정책브리핑 전재 페이지(newsId=156791260) 하단 '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다' 고지 확인(2026-11-29). 배포 첨부 .md 머리말에는 '이용조건: 공공누리 제1유형 - 출처표시' 표기가 함께 있어, 더 보수적인 페이지 고지를 따라 트랙 B로 두고 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
-      "attribution_text": "출처: 과학기술정보통신부 「초대형 사업 인공지능 데이터센터, 동해에서 떠오르다」(2026.11.28, 정책브리핑 전재) — 공공누리 미부착 자료로 본문을 옮기지 않고 사실·수치만 새로 썼습니다."
      },
      "first_seen": "2026-11-29",
      "last_updated": "2026-11-29",
@@ -482,7 +475,7 @@
  "keywords": [
   {
    "word": "미국",
-   "count": 5
+   "count": 21
   },
   {
    "word": "AI 인재",
@@ -510,6 +503,112 @@
   }
  ],
  "items": [
+  {
+   "id": "n20261204-04",
+   "issue_id": "iss-us-employment-2026m11",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-04T23:12:00+09:00",
+   "run_id": "br-20261204-2312",
+   "headline": true,
+   "published_at": "2026-12-04T08:30:00-05:00",
+   "source": {
+    "source_name": "미국 노동통계국(BLS)",
+    "source_url": "https://www.bls.gov/news.release/empsit.nr0.htm",
+    "country": "US",
+    "license": {
+     "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
+     "type": "PUBLIC-DOMAIN",
+     "url": "https://www.bls.gov/opub/copyright-information.htm",
+     "scope": "보도자료 텍스트와 표의 수치(사진·일러스트·BLS 엠블럼 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-04",
+     "evidence": "미국 노동통계국 저작권 안내(https://www.bls.gov/opub/copyright-information.htm, 2026-12-04 직접 확인): 'BLS가 발간하는 모든 자료는 퍼블릭 도메인이며 특별한 허가 없이 자유롭게 쓸 수 있고, 출처로 BLS를 밝혀 달라. BLS 엠블럼은 등록상표로 사용 금지.' 원문 재게시·AI 한국어 번역 허용으로 판정했습니다.",
+     "attribution_text": "Source: U.S. Bureau of Labor Statistics, “The Employment Situation — November 2026,” USDL-26-1747 (December 4, 2026)."
+    }
+   },
+   "title_original": "The Employment Situation — November 2026 (USDL-26-1747)",
+   "title_ko": "미국 11월 비농업 취업자 6,000명 감소 — 실업률 4.0%",
+   "body_original": "THE EMPLOYMENT SITUATION - NOVEMBER 2026\n\nTotal nonfarm payroll employment was essentially unchanged in November (-6,000), and the unemployment rate changed little at 4.0 percent, the U.S. Bureau of Labor Statistics reported today. Employment in all major industries showed little or no change over the month.\n\nThis news release presents statistics from two monthly surveys. The household survey measures labor force status, including unemployment, by demographic characteristics. The establishment survey measures nonfarm employment, hours, and earnings by industry. For more information about the concepts and statistical methodology used in these two surveys, see the Technical Note.\n\nHousehold Survey Data\n\nBoth the unemployment rate, at 4.0 percent, and the number of unemployed people, at 6.9 million, changed little in November. These measures are lower than a year earlier, when the jobless rate was 4.5 percent and the number of unemployed people was 7.8 million. (See table A-1.)\n\nAmong the major worker groups, the unemployment rate for people who are White (3.5 percent) edged down in November. The jobless rates for adult men (3.7 percent), adult women (3.6 percent), teenagers (13.5 percent), and people who are Black (6.4 percent), Asian (3.5 percent), or Hispanic (4.5 percent) showed little or no change over the month. (See tables A-1, A-2, and A-3.)\n\nThe number of people jobless less than 5 weeks declined by 253,000 to 1.9 million in November and is down by 623,000 over the year. The number of long-term unemployed (those jobless for 27 weeks or more) changed little over the month at 1.9 million and accounted for 28.0 percent of all unemployed people. (See table A-12.)\n\nIn November, the labor force participation rate changed little at 61.8 percent, and the employment-population ratio was unchanged at 59.3 percent. Both measures have shown little net change since January. (See table A-1.)\n\nThe number of people employed part time for economic reasons decreased by 384,000 to 4.5 million in November, more than offsetting an increase in the prior month. These individuals would have preferred full-time employment but were working part time because their hours had been reduced or they were unable to find full-time jobs. (See table A-8.)\n\nIn November, the number of people not in the labor force who currently want a job decreased by 547,000 to 5.5 million. These individuals were not counted as unemployed because they were not actively looking for work during the 4 weeks preceding the survey or were unavailable to take a job. (See table A-1.)\n\nAmong those not in the labor force who wanted a job, the number of people marginally attached to the labor force changed little at 1.5 million in November. These individuals wanted and were available for work and had looked for a job sometime in the prior 12 months but had not looked for work in the 4 weeks preceding the survey. The number of discouraged workers, a subset of the marginally attached who believed that no jobs were available for them, decreased by 120,000 in November to 328,000. (See Summary table A.)\n\nEstablishment Survey Data\n\nTotal nonfarm payroll employment was essentially unchanged in November (-6,000), following an average monthly gain of 67,000 over the prior 12 months. Employment in all major industries showed little or no change over the month. (See table B-1.)\n\nHealth care employment continued to trend up in November (+17,000) but at a slower pace than the average monthly gain over the prior 12 months (+30,000). Over the month, hospitals added 8,000 jobs.\n\nEmployment in manufacturing continued to trend up in November (+13,000) and has increased by 117,000 since a recent low in December 2025. Over the month, employment continued to trend up in semiconductor and other electronic component manufacturing (+3,000), primary metal manufacturing (+2,000), and machinery manufacturing (+2,000). Furniture and related product manufacturing lost 3,000 jobs.\n\nTransportation and warehousing employment was little changed in November (-13,000). Couriers and messengers lost 22,000 jobs, following an increase of 18,000 in October.\n\nIn November, employment in retail trade changed little (-6,000). A job loss in sporting goods, hobby, musical instrument, book, and miscellaneous retailers (-17,000) was mostly offset by job gains in general merchandise retailers (+10,000) and in electronics and appliance retailers (+5,000).\n\nEmployment in financial activities changed little in November (-5,000). Credit intermediation and related activities lost 6,000 jobs over the month. Employment in financial activities is down by 129,000 since reaching a peak in May 2025.\n\nEmployment also showed little or no change over the month in other major industries, including mining, quarrying, and oil and gas extraction; construction; wholesale trade; information; professional and business services; social assistance; leisure and hospitality; other services; and government.\n\nIn November, average hourly earnings for all employees on private nonfarm payrolls increased by 8 cents, or 0.2 percent, to $38.10. Over the past 12 months, average hourly earnings have increased by 3.0 percent. In November, average hourly earnings of private-sector production and nonsupervisory employees rose by 8 cents, or 0.2 percent, to $32.86. (See tables B-3 and B-8.)\n\nThe average workweek for all employees on private nonfarm payrolls remained at 34.4 hours in November. In manufacturing, the average workweek was unchanged at 40.5 hours, and overtime edged up by 0.1 hour to 3.2 hours. The average workweek for production and nonsupervisory employees on private nonfarm payrolls was unchanged at 33.8 hours. (See tables B-2 and B-7.)\n\nThe change in total nonfarm payroll employment for September was revised down by 57,000, from +60,000 to +3,000, and the change for October was revised down by 21,000, from +165,000 to +144,000. With these revisions, employment in September and October combined is 78,000 lower than previously reported. (Monthly revisions result from additional reports received from businesses and government agencies since the last published estimates and from the recalculation of seasonal factors.)",
+   "body_ko_ai": "2026년 11월 고용동향\n\n11월 비농업 취업자는 6,000명 줄어 사실상 변화가 없었고, 실업률은 4.0%로 거의 변동이 없었다고 미국 노동통계국이 오늘 발표했다. 모든 주요 산업의 고용은 이번 달 큰 변화가 없거나 거의 없었다.\n\n이 보도자료는 두 가지 월간 조사 통계를 담고 있다. 가구조사는 인구 특성별 실업을 포함한 경제활동 상태를 측정한다. 사업체조사는 산업별 비농업 고용·노동시간·임금을 측정한다. 두 조사에 쓰인 개념과 통계 방법은 기술설명서(Technical Note)을 참고하라.\n\n가구조사 자료\n\n11월 실업률 4.0%와 실업자 690만 명은 모두 큰 변화가 없었다. 두 수치는 1년 전(실업률 4.5%, 실업자 780만 명)보다 낮다. (표 A-1 참고)\n\n주요 노동자 집단 가운데 백인의 실업률(3.5%)은 11월에 소폭 하락했다. 성인 남성(3.7%), 성인 여성(3.6%), 청소년(13.5%), 흑인(6.4%), 아시아인(3.5%), 히스패닉(4.5%)의 실업률은 이번 달 큰 변화가 없거나 거의 없었다. (표 A-1, A-2, A-3 참고)\n\n실업 기간이 5주 미만인 사람은 11월에 25만3,000명 줄어 190만 명이 됐고, 1년 사이 62만3,000명 줄었다. 장기실업자(27주 이상 실업)는 이번 달 큰 변화 없이 190만 명이었고 전체 실업자의 28.0%를 차지했다. (표 A-12 참고)\n\n11월 경제활동참가율은 61.8%로 큰 변화가 없었고, 고용률(15세 이상 인구 대비 취업자)은 59.3%로 변동이 없었다. 두 지표 모두 1월 이후 순변화가 거의 없었다. (표 A-1 참고)\n\n경제적 이유로 시간제로 일하는 사람은 11월에 38만4,000명 줄어 450만 명이 됐다. 지난달 증가분을 충분히 상쇄한 규모다. 이들은 전일제 일자리를 원했지만 노동시간이 줄거나 전일제 일자리를 구하지 못해 시간제로 일하고 있다. (표 A-8 참고)\n\n11월에 현재 일자리를 원하는 비경제활동인구는 54만7,000명 줄어 550만 명이 됐다. 이들은 조사 전 4주 동안 적극적으로 구직하지 않았거나 일할 수 없는 상태여서 실업자로 집계되지 않았다. (표 A-1 참고)\n\n일자리를 원하는 비경제활동인구 가운데 노동력에 부분적으로 붙어 있는 사람(marginally attached)은 11월에 150만 명으로 큰 변화가 없었다. 이들은 일을 원하고 일할 수 있으며 지난 12개월 안에 구직한 적이 있지만 조사 전 4주 동안은 구직하지 않았다. 이들 중 '일자리가 없다고 생각해' 구직을 포기한 구직단념자는 11월에 12만 명 줄어 32만8,000명이 됐다. (요약표 A 참고)\n\n사업체조사 자료\n\n11월 비농업 취업자는 6,000명 감소해 사실상 변화가 없었으며, 직전 12개월 월평균 증가는 6만7,000명이었다. 모든 주요 산업의 고용은 이번 달 큰 변화가 없거나 거의 없었다. (표 B-1 참고)\n\n보건의료 고용은 11월에 1만7,000명 늘며 증가세를 이어갔지만, 직전 12개월 월평균 증가(3만 명)보다는 느린 속도였다. 이번 달 병원은 8,000명 늘었다.\n\n제조업 고용은 11월에 1만3,000명 늘며 증가세를 이어갔고, 2025년 12월 최근 저점 이후 11만7,000명 늘었다. 이번 달 반도체·기타 전자부품 제조업(+3,000), 1차 금속 제조업(+2,000), 기계 제조업(+2,000)이 증가세를 이어갔다. 가구·관련 제품 제조업은 3,000명 줄었다.\n\n운수·창고업 고용은 11월에 큰 변화가 없었다(-1만3,000). 택배·메신저는 10월 1만8,000명 늘었으나 11월에는 2만2,000명 줄었다.\n\n11월 소매업 고용은 큰 변화가 없었다(-6,000). 스포츠용품·취미·악기·도서·기타 소매업의 감소(-1만7,000)를 종합소매업(+1만)과 전자·가전 소매업(+5,000)의 증가가 대부분 상쇄했다.\n\n금융업 고용은 11월에 큰 변화가 없었다(-5,000). 여신 중개 및 관련 업무는 이번 달 6,000명 줄었다. 금융업 고용은 2025년 5월 정점 이후 12만9,000명 줄어 있다.\n\n광업·채석업·석유가스 채굴업, 건설업, 도매업, 정보업, 전문·사업서비스업, 사회복지서비스업, 숙박·음식점업, 기타 서비스업, 정부 부문 등 다른 주요 산업도 이번 달 큰 변화가 없거나 거의 없었다.\n\n11월 민간 비농업 부문 전 직원의 시간당 평균임금은 8센트(0.2%) 올라 38.10달러가 됐다. 지난 12개월 동안 시간당 평균임금은 3.0% 올랐다. 11월 민간 부문 생산직·비관리직의 시간당 평균임금은 8센트(0.2%) 올라 32.86달러였다. (표 B-3, B-8 참고)\n\n11월 민간 비농업 부문 전 직원의 주당 평균 노동시간은 34.4시간으로 유지됐다. 제조업의 주당 평균 노동시간은 40.5시간으로 변동이 없었고, 초과근로는 0.1시간 늘어 3.2시간이 됐다. 민간 비농업 부문 생산직·비관리직의 주당 평균 노동시간은 33.8시간으로 변동이 없었다. (표 B-2, B-7 참고)\n\n9월 비농업 취업자 변동은 5만7,000명 하향 수정돼 +6만 명에서 +3,000명이 됐고, 10월은 2만1,000명 하향 수정돼 +16만5,000명에서 +14만4,000명이 됐다. 이 수정으로 9월과 10월을 합치면 직전 발표보다 7만8,000명 적다. (월간 수정은 직전 발표 이후 사업체와 정부기관이 보내 온 추가 보고서와 계절조정 요인 재계산에서 비롯된다.)",
+   "translation": {
+    "mode": "ai",
+    "engine": "pickle-ai-translation",
+    "translated_at": "2026-12-04T23:12:00+09:00"
+   },
+   "topics": [
+    "고용·정책",
+    "글로벌"
+   ],
+   "keywords": [
+    "미국",
+    "고용동향"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261204-05",
+   "issue_id": "iss-oecd-economic-outlook-2026-2",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-04T23:12:00+09:00",
+   "run_id": "br-20261204-2312",
+   "headline": true,
+   "published_at": "2026-12-04T10:00:00+00:00",
+   "source": {
+    "source_name": "경제협력개발기구(OECD)",
+    "source_url": "https://www.oecd.org/en/about/news/press-releases/2026/12/oecd-economic-outlook-growth-holds-but-buffers-are-wearing-thin.html",
+    "country": "FR",
+    "license": {
+     "name": "CC BY 4.0 (Creative Commons Attribution 4.0)",
+     "type": "CC-BY-4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "2024-07-01 이후 발간 OECD 집필 콘텐츠(보도자료 텍스트)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-04",
+     "evidence": "OECD 이용약관(https://www.oecd.org/en/about/terms-conditions.html, 2026-12-04 직접 확인) §1.1: 2024-07-01 이후 발간된 OECD 집필 콘텐츠는 대부분 CC BY 4.0으로 복제·배포·번역이 허용된다. 출처는 [OECD (연도), 제목, URL]로 표기하고, 번역본에는 '원문과 번역이 다를 경우 원문만 유효하다'는 문구를 넣어야 한다. 2026-12-04 발간 보도자료라 CC BY 4.0 적용으로 판정했고, 번역문 끝에 해당 문구를 넣었습니다.",
+     "attribution_text": "OECD (2026), “OECD Economic Outlook: Growth holds, but buffers are wearing thin”, https://www.oecd.org/en/about/news/press-releases/2026/12/oecd-economic-outlook-growth-holds-but-buffers-are-wearing-thin.html — 원문과 번역이 다를 경우 원문(영어)만 유효합니다."
+    }
+   },
+   "title_original": "OECD Economic Outlook: Growth holds, but buffers are wearing thin",
+   "title_ko": "OECD 「경제전망」 — 세계 성장 3.2%, AI 투자가 버팀목이지만 완충은 얇아져",
+   "body_original": "OECD Economic Outlook: Growth holds, but buffers are wearing thin\n\nThe global economy has held up better than expected through the energy shock, supported by strong investment in AI, but the buffers that cushioned the impact are wearing thin and risks remain tilted to the downside, according to the OECD's latest Economic Outlook.\n\nIncreased alternative energy supply, inventory drawdowns, adaptation by firms and fiscal support have cushioned the energy shock from the conflict in the Middle East. High AI investment has lifted growth by boosting production and trade across international supply chains. However, higher energy prices have pushed up inflation, while rising longer-term interest rates have increased debt-servicing and borrowing costs.\n\nAgainst this backdrop, the OECD projects global growth at 3.2% in 2026 and 3.3% in both 2027 and 2028, after growth of 3.4% in 2025. This is an upward revision of 0.4 percentage points for 2026 and 0.2 percentage points for 2027 as compared to the June Economic Outlook. GDP growth in the United States is projected at 2.5% in 2026 before easing to 2.4% in 2027 and 2.2% in 2028. In the euro area, growth is projected at 1.0% in 2026, 1.1% in 2027 and 1.3% in 2028. China's growth is projected at 4.6% this year, 4.3% in 2027 and 4.1% in 2028.\n\nInflation is expected to rise in the near term, due to higher energy and food prices, but then ease gradually as these factors fade and restrictive monetary policy helps contain broader and more persistent price pressures. Annual consumer price inflation in the G20 countries is projected to rise to 3.9% in 2026, from 3.4% in 2025, before easing to 3.7% in 2027 and 2.8% in 2028.\n\n\"The global economy has held up through the energy shock, as energy markets have adapted and AI-related investment has provided powerful momentum,\" OECD Secretary-General Mathias Cormann said. \"But growth remains slower than last year, inflation has risen, and the buffers available to absorb the next shock are wearing thin. Governments need to rebuild fiscal buffers, strengthen energy security by diversifying supplies, keep markets open and competitive, and turn AI investment into broad productivity gains.\"\n\nFurther escalation of the ongoing conflict in the Middle East could intensify price pressures and increase the risk of energy supply shortfalls that weigh on growth.\n\nPerceived risks for AI firms have risen, including of a more extensive repricing in financial markets than seen so far, if the anticipated strong future returns on AI investment do not materialise as expected. Growing debt issuance to finance AI-related investment and increased use of complex financing arrangements could amplify a potential market correction and increase spillovers to the broader financial system.\n\nFiscal risks remain significant. High and rising public debt, elevated borrowing costs and growing spending pressures could lead to a sharper-than-anticipated increase in sovereign risk premiums in some countries. High debt levels also leave governments with less room to respond to further adverse shocks.\n\nThese risks could compound. Simulations show that persistently high energy prices combined with an additional correction in global equity prices and higher risk premiums could lower global growth by around 0.7 percentage points in 2027 and 0.6 percentage points in 2028. On the upside, Gulf energy supply could be restored faster than assumed.\n\nFaced with this outlook, central banks need to ensure inflationary pressures remain contained. Public debt is set to increase significantly without strong policy action, so more decisive efforts are needed to ensure fiscal sustainability. Governments can take further action to limit risks - including financial sector risks - from the ongoing rollout of AI, and more can be done to enable widespread and beneficial adoption.",
+   "body_ko_ai": "OECD 경제전망: 성장은 버티지만 완충은 얇아지고 있다\n\n세계 경제는 AI에 대한 강한 투자에 힘입어 에너지 충격을 예상보다 잘 견뎌 냈지만, 그 충격을 완화해 주던 완충 장치가 얇아지고 있고 위험은 여전히 하방에 치우쳐 있다고 OECD의 최신 「경제전망」이 밝혔다.\n\n대체 에너지 공급 확대, 재고 축소, 기업의 적응, 재정 지원이 중동 분쟁에서 비롯된 에너지 충격을 완화했다. 높은 AI 투자는 국제 공급망 전반의 생산과 교역을 늘려 성장을 끌어올렸다. 그러나 에너지 가격 상승이 물가를 밀어 올렸고, 장기 금리 상승은 부채 상환 부담과 차입 비용을 키웠다.\n\n이런 배경에서 OECD는 2025년 3.4% 성장에 이어 세계 성장률이 2026년 3.2%, 2027년과 2028년 각각 3.3%가 될 것으로 전망했다. 이는 6월 경제전망보다 2026년 0.4%포인트, 2027년 0.2%포인트 상향한 것이다. 미국 GDP 성장률은 2026년 2.5%에서 2027년 2.4%, 2028년 2.2%로 낮아질 전망이다. 유로지역 성장률은 2026년 1.0%, 2027년 1.1%, 2028년 1.3%로 전망된다. 중국 성장률은 올해 4.6%, 2027년 4.3%, 2028년 4.1%로 전망된다.\n\n물가는 에너지와 식품 가격 상승으로 단기적으로 오르겠지만, 이런 요인이 사라지고 제약적인 통화정책이 더 광범위하고 고질적인 물가 압력을 억제하면서 점차 낮아질 것으로 예상된다. G20 국가의 연간 소비자물가 상승률은 2025년 3.4%에서 2026년 3.9%로 높아졌다가 2027년 3.7%, 2028년 2.8%로 낮아질 전망이다.\n\n\"세계 경제는 에너지 시장이 적응하고 AI 관련 투자가 강력한 추진력을 제공하면서 에너지 충격을 견뎌 냈습니다\"라고 마티아스 코르만 OECD 사무총장은 말했다. \"그러나 성장은 지난해보다 여전히 느리고, 물가는 올랐으며, 다음 충격을 흡수할 완충 장치는 얇아지고 있습니다. 각국 정부는 재정 완충을 다시 쌓고, 공급원을 다변화해 에너지 안보를 강화하고, 시장을 개방적이고 경쟁적으로 유지하며, AI 투자를 폭넓은 생산성 향상으로 연결해야 합니다.\"\n\n중동 분쟁이 더 확대되면 물가 압력이 커지고 에너지 공급 부족 위험이 높아져 성장을 짓누를 수 있다.\n\nAI 투자에 대한 기대 수익이 예상대로 실현되지 않으면 지금까지보다 더 광범위한 금융시장 재평가가 일어날 수 있다는 등 AI 기업에 대한 위험 인식이 높아졌다. AI 관련 투자를 위해 늘어나는 채무 발행과 복잡한 금융기법 사용 확대는 잠재적 시장 조정을 증폭시키고 금융 시스템 전반으로 파급을 키울 수 있다.\n\n재정 위험도 여전히 크다. 공공부채가 높고 계속 늘어나는 데다 차입 비용과 지출 압력이 커지면서 일부 국가에서는 국채 위험 프리미엄이 예상보다 크게 오를 수 있다. 부채 수준이 높으면 정부가 추가 악재에 대응할 여력도 줄어든다.\n\n이런 위험은 겹칠 수 있다. 시뮬레이션에 따르면 에너지 가격이 높은 상태가 이어지면서 세계 주가가 추가로 조정되고 위험 프리미엄이 오르면 세계 성장률이 2027년 약 0.7%포인트, 2028년 0.6%포인트 낮아질 수 있다. 반대로 걸프 지역 에너지 공급이 예상보다 빨리 회복되면 상방 요인이 된다.\n\n이런 전망을 앞두고 중앙은행은 물가 압력이 억제된 상태로 유지되도록 해야 한다. 강한 정책 대응이 없으면 공공부채는 크게 늘어날 예정이므로 재정 지속가능성을 확보하려면 더 단호한 노력이 필요하다. 각국 정부는 AI 도입이 이어지면서 생기는 위험(금융 부문 위험 포함)을 줄이기 위한 추가 조치를 취할 수 있고, 폭넓고 유익한 활용을 가능하게 하기 위해 더 많은 일을 할 수 있다.\n\n[번역] 이 번역본은 원문과 다를 경우 원문(영어)만 유효합니다. 출처: OECD (2026), \"OECD Economic Outlook: Growth holds, but buffers are wearing thin\".",
+   "translation": {
+    "mode": "ai",
+    "engine": "pickle-ai-translation",
+    "translated_at": "2026-12-04T23:12:00+09:00"
+   },
+   "topics": [
+    "글로벌",
+    "고용·정책"
+   ],
+   "keywords": [
+    "세계경제",
+    "물가"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
   {
    "id": "n20261204-01",
    "issue_id": "iss-senior-jobs-2027-budget",
@@ -1874,112 +1973,6 @@
    "related_jobs": [
     "직업상담사",
     "노동시장 분석"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
-  },
-  {
-   "id": "n20261126-03",
-   "issue_id": "iss-fed-beige-20261125",
-   "theme_id": null,
-   "edition": "global-2300",
-   "updated_at": "2026-11-26T23:13:00+09:00",
-   "run_id": "br-20261126-2313",
-   "headline": true,
-   "published_at": "2026-11-25T14:00:00-05:00",
-   "source": {
-    "source_name": "미국 연방준비제도 이사회(Federal Reserve Board)",
-    "source_url": "https://www.federalreserve.gov/monetarypolicy/beigebook202611-summary.htm",
-    "country": "US",
-    "license": {
-     "name": "미국 연방준비제도 이사회 저작물 — 퍼블릭 도메인",
-     "type": "PUBLIC-DOMAIN",
-     "url": "https://www.federalreserve.gov/disclaimer.htm",
-     "scope": "베이지북 본문 텍스트(제3자 사진·그래픽 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-11-26",
-     "evidence": "연방준비제도 이사회 「Disclaimer」 저작권·상표 항목(https://www.federalreserve.gov/disclaimer.htm) 직접 확인(2026-11-26): '별도 표시가 없는 한 이사회 웹사이트의 정보는 퍼블릭 도메인이며 허가 없이 복사·배포할 수 있다. 출처를 이사회로 표기하라'. 베이지북은 이사회 발간물이라 본문 텍스트와 수치를 그대로 실었습니다.",
-     "attribution_text": "Source: Board of Governors of the Federal Reserve System, “Beige Book — November 2026” (November 25, 2026). AI 한국어 번역, 내용 변경 없음."
-    }
-   },
-   "title_original": "Beige Book — November 2026 (Summary)",
-   "title_ko": "베이지북(2026년 11월) — 8개 지역 완만한 성장, 채용은 퇴사 대체 위주",
-   "body_original": "Overall Economic Activity\n\nEight of the twelve Federal Reserve Districts reported growth in the slight to moderate range, while four Districts reported no change. Consumer spending was little changed, as households remained price sensitive and were increasingly selective in discretionary purchases. Tourism and travel activity was solid while entertainment and hospitality spending was mixed overall. Auto sales softened, which contacts attributed to elevated fuel prices and higher interest rates. Residential real estate activity weakened as affordability challenges suppressed demand, while commercial real estate activity was mixed. Construction activity declined amid higher borrowing costs and elevated construction costs. Manufacturing activity grew modestly overall, as robust demand in several industrial segments offset weakness in consumer-facing and housing-related goods. Overall transportation activity grew modestly despite uneven demand, persistent capacity and infrastructure constraints, and rising cost pressures. Port volumes were slightly lower due to weather-driven disruptions, even as data center-related imports rose. Energy activity grew modestly but investment in this sector remained restrained by elevated geopolitical, policy, and cost uncertainties. Banking conditions were little changed overall, as loan demand remained subdued, while nonfinancial services activity increased slightly. High costs for housing and other essentials strained household budgets, increased demand for social services, and stretched nonprofit capacity. Overall, the majority of Districts expected slight to moderate growth.\n\nLabor Markets\n\nEmployment levels rose slightly on balance, with many firms reporting stable head counts and hiring primarily to replace for attrition, while only a minority noted meaningful increases. Contacts across several sectors cited steady or rising labor demand, though many also described hesitancy to hire amid uncertainty and weakened consumer spending. Labor supply generally remained stable, and while it was often relatively easy to find workers, persistent hiring difficulties continued for skilled and technical roles. Employers focused on utilizing existing staff more efficiently, even as some added workers to support expansion. Wages and benefits rose moderately, an uptick from modest increases in the previous report, driven by upward pressure concentrated in hard-to-fill positions and influenced by cost-of-living adjustments and increases in benefit costs.\n\nPrices\n\nPrices increased moderately overall, as in the prior reporting period. Contacts across a range of sectors reported sustained cost pressure from energy, transportation, healthcare, insurance, and tariff-related expenses. Raw materials, metals, freight, and specialized imports also contributed to operating cost pressures. Input cost growth generally outpaced increases in selling prices, as competitive pressures and customer price sensitivity limited firms' ability to fully pass through higher costs. Contacts expected both expenses and prices to continue rising in the coming months.",
-   "body_ko_ai": "전체 경제 활동\n\n12개 연방준비제도 지역 가운데 8곳은 '약간에서 보통' 범위의 성장을, 4곳은 변화가 없다고 보고했다. 소비 지출은 거의 변동이 없었는데, 가계가 가격에 민감해지고 재량 지출에서 더 선별적으로 변했기 때문이다. 관광·여행 활동은 견조했고 엔터테인먼트·숙박 지출은 전반적으로 엇갈렸다. 자동차 판매는 둔화됐는데, 접촉 창구들은 연료비 상승과 높은 금리를 이유로 들었다. 주택 부동산 활동은 구매력 부담이 수요를 억눌러 약해졌고, 상업용 부동산은 혼조였다. 건설 활동은 차입 비용과 건설비 상승 속에 줄었다. 제조업 활동은 여러 산업 부문의 견조한 수요가 소비재·주택 관련 품목의 부진을 상쇄하며 전반적으로 완만히 성장했다. 운송 활동은 고르지 않은 수요, 지속된 운송능력·기반시설 제약, 비용 압력 상승에도 완만히 성장했다. 항만 물동량은 날씨로 인한 차질로 소폭 줄었지만 데이터센터 관련 수입은 늘었다. 에너지 활동은 완만히 성장했으나 이 부문 투자는 지정학·정책·비용 불확실성으로 억제됐다. 은행 여건은 대출 수요가 부진한 가운데 전반적으로 거의 변화가 없었고, 비금융 서비스 활동은 소폭 늘었다. 주거비와 기타 필수품의 높은 비용은 가계 예산을 압박하고 사회서비스 수요를 늘렸으며 비영리단체의 역량을 한계까지 밀어붙였다. 전반적으로 대부분 지역은 약간에서 보통의 성장을 예상했다.\n\n노동시장\n\n고용 수준은 전반적으로 소폭 늘었는데, 많은 기업이 인원을 안정적으로 유지하고 주로 퇴사자 대체를 위해 채용했다고 보고했으며, 의미 있는 증가를 언급한 곳은 소수였다. 여러 부문의 접촉 창구들은 노동 수요가 안정적이거나 늘고 있다고 했지만, 다수는 불확실성과 소비 지출 약화 속에 채용을 망설인다고도 했다. 노동 공급은 대체로 안정적이었고, 근로자를 찾는 일이 비교적 쉬운 경우가 많았지만 숙련·기술 직무에서는 구인난이 계속됐다. 기업은 일부 확장을 위해 인력을 더하면서도 기존 인력을 더 효율적으로 활용하는 데 초점을 맞췄다. 임금과 복리후생은 '보통' 수준으로 올랐는데, 이는 직전 보고서의 '완만한' 증가에서 한 단계 오른 것으로, 채우기 어려운 직무에 상승 압력이 집중되고 생활비 조정과 복리후생 비용 상승이 영향을 준 결과다.\n\n물가\n\n물가는 직전 보고 기간과 마찬가지로 전반적으로 '보통' 수준으로 올랐다. 여러 부문의 접촉 창구들은 에너지, 운송, 의료, 보험, 관세 관련 비용에서 비용 압력이 지속된다고 보고했다. 원자재, 금속, 화물, 특수 수입품도 운영비 압력을 키웠다. 경쟁 압력과 고객의 가격 민감성 때문에 높아진 비용을 판매가격에 완전히 전가하기 어려워, 투입비 상승이 대체로 판매가격 상승을 앞질렀다. 접촉 창구들은 앞으로 몇 달간 비용과 가격이 모두 계속 오를 것으로 예상했다.",
-   "translation": {
-    "mode": "ai",
-    "engine": "pickle-ai-translation",
-    "translated_at": "2026-11-26T23:13:00+09:00"
-   },
-   "topics": [
-    "고용·정책",
-    "글로벌"
-   ],
-   "keywords": [
-    "미국"
-   ],
-   "related_jobs": [
-    "직업상담사",
-    "노동시장 분석"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
-  },
-  {
-   "id": "n20261126-04",
-   "issue_id": "iss-ai-junior-task-complexity-2026",
-   "theme_id": "th-youth-employment-gap",
-   "edition": "global-2300",
-   "updated_at": "2026-11-26T23:13:00+09:00",
-   "run_id": "br-20261126-2313",
-   "headline": true,
-   "published_at": "2026-11-25T10:05:56+00:00",
-   "source": {
-    "source_name": "arXiv (ZEW 만하임·옥스퍼드 인터넷연구소)",
-    "source_url": "https://arxiv.org/abs/2611.34099",
-    "country": "DE",
-    "license": {
-     "name": "CC BY 4.0 (Attribution 4.0 International)",
-     "type": "CC-BY-4.0",
-     "url": "https://creativecommons.org/licenses/by/4.0/",
-     "scope": "논문 초록·본문 텍스트",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-11-26",
-     "evidence": "arXiv 초록 페이지(https://arxiv.org/abs/2611.34099)의 'view license' 링크가 creativecommons.org/licenses/by/4.0/로 열리는 것을 직접 확인(2026-11-26). arXiv 기본 라이선스(재배포 제한)·CC BY-NC 계열 논문은 수록에서 뺐습니다.",
-     "attribution_text": "Rost, V., & Stephany, F. (2026), Will AI Replace Juniors? How Task Complexity Reduces Automation Risk, arXiv:2611.34099, CC BY 4.0. AI 한국어 번역, 내용 변경 없음(초록)."
-    }
-   },
-   "title_original": "Will AI Replace Juniors? How Task Complexity Reduces Automation Risk",
-   "title_ko": "AI가 신입을 대체할까 — 과업 복잡성이 자동화 위험을 낮춘다",
-   "body_original": "How does task complexity shape firms' willingness to substitute entry-level labour with artificial intelligence (AI) tools? We study this question using a pre-registered survey experiment with managers from 1,435 German firms in the information economy and manufacturing industry. Managers are randomly assigned to consider a long lasting need for additional capacity involving either well-structured and standardised tasks, or more complex tasks that require professional judgement, contextual knowledge and independent problem-solving. Relative to standardised tasks, complex tasks reduce willingness to use AI rather than hire an entry-level employee by 0.54 points on a five-point scale and increase the importance attached to human oversight by 0.15 points. Further, pre-treatment responses indicate that managers expect the availability of AI applications to reduce hiring of both entry-level employees and experienced workers, but significantly more strongly for entry-level workers.",
-   "body_ko_ai": "과업의 복잡성은 기업이 신입(엔트리 레벨) 노동을 인공지능(AI) 도구로 대체하려는 의향을 어떻게 만드는가? 이 질문을 독일 정보경제·제조업 기업 관리자 1,435명을 대상으로 한 사전등록 설문실험으로 연구했다. 관리자들은 장기적인 추가 업무역량 필요 상황을 제시받는데, 한쪽은 잘 정돈되고 표준화된 과업이고 다른 쪽은 전문적 판단, 맥락 지식, 독립적 문제 해결이 필요한 더 복잡한 과업이다. 표준화된 과업에 비해 복잡한 과업은 신입 사원을 채용하는 대신 AI를 사용하려는 의향을 5점 척도에서 0.54점 낮추고, 사람의 감독에 부여하는 중요성을 0.15점 높인다. 또한 사전 응답에 따르면 관리자들은 AI 애플리케이션의 가용성이 신입 근로자와 경력 근로자 모두의 채용을 줄일 것으로 예상했지만, 신입 근로자에 대해서는 그 정도가 유의하게 더 컸다.",
-   "translation": {
-    "mode": "ai",
-    "engine": "pickle-ai-translation",
-    "translated_at": "2026-11-26T23:13:00+09:00"
-   },
-   "topics": [
-    "AI·직무",
-    "취업시장"
-   ],
-   "keywords": [
-    "미국"
-   ],
-   "related_jobs": [
-    "직업상담사",
-    "취업지원"
    ],
    "track": "A",
    "rights": {
