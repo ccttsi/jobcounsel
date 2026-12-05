@@ -18,7 +18,12 @@
 - **6개 매장별 고유 액티브 필살기 (`useRushSkill`, `[E]` 단축키 · 20초 쿨다운)**: 터보 렌치(바이크샵) · 크로노 슬로우(오락연구실) · 네온 플래시(굿즈샵) · 힐링 간식(북&펫라운지) · 골든 해머(경매샵) · 익스프레스 패스(만능창구).
 - **32×32 Hi-Bit 사장님 초상화 (`drawBossPortrait`)**: Resurrect 64 팔레트·셀아웃 외곽선·매장별 배경 비네트·눈/안경 반짝임·말하기 애니메이션 전면 고도화(`#bubbleBossCanvas` `64×64`, 튜토리얼 `96×96`).
 
+## Checkpoint 4 — 완료 (`NARRATIVE_BIBLE.md` 트레이드오프 & 대사 리라이트)
+- **트레이드오프 엔진 (`core/engine.js`)**: 선택지 `timeDeltaSec`(대기 시간 증감), `feverDelta`(피버 충전), `riskFailChance`/`riskPenalty`(실수 리스크) 실구현.
+- **대가 배지 UI (`app.js` · `albarush.css`)**: 튜토리얼·매장 선택지 버튼에 `.ar-tradeoff-tag`(`+고액팁 / -4초`, `+3초 / -실수위험` 등) 우측 정렬 배지 추가.
+- **튜토리얼 & 6개 매장 대사 전면 리라이트**: `data/tutorial-gen.json` 설문/MBTI 문항 폐기 → 출근 30초 전 현장 인수인계 딜레마 4컷 교체; `data/stores/store-1~6.json` 6인 사장님 말투·1~2줄 압축 대사·252개 선택지 Gain/Cost 트레이드오프 적용.
+
 ---
 
 ## 다음 업데이트 큐 (Follow-up Checkpoints)
-- **Checkpoint 4**: `NARRATIVE_BIBLE.md` 기준 워밍업·6개 매장 대사 1~2줄 압축 및 모든 선택지 Gain/Cost Trade-off 리라이트.
+- **Checkpoint 5**: 바닥 노란 사각형 제거 + 남/여캐 명확한 구분(남캐 눈빛·홍조 제거, 여캐 전용화) + 커스터마이징 대폭 확장 + 초고밀도 실사형 Hi-Bit 도트(`48×64` 스프라이트 · `48×48` 초상화 · `2px` 라커룸) 리뉴얼.

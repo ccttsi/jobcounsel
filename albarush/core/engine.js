@@ -571,7 +571,23 @@ export function createGameEngine(bus, options = {}) {
     if (!choice) return null;
 
     const reactionMs = Math.max(25, nowFn() - state.activeEventShownTs);
-    const wageDelta = awardComboAndWage(choice.wageDelta || ev.baseReward || 800, true);
+    const riskChance = Number(choice.riskFailChance || 0);
+    const slipped = riskChance > 0 && rng() < riskChance;
+    const wageDelta = slipped
+      ? awardComboAndWage(choice.riskPenalty || 450, false)
+      : awardComboAndWage(choice.wageDelta != null ? choice.wageDelta : (ev.baseReward || 800), true);
+    if (slipped) {
+      bus.emit(EVENTS.TOAST, { kind: 'nag', text: '리스크 발동! 급히 처리하다 실수가 났다!' });
+    } else if (Number(choice.feverDelta)) {
+      addFever(Number(choice.feverDelta));
+    }
+    if (Number(choice.timeDeltaSec)) {
+      const td = Number(choice.timeDeltaSec);
+      for (const q of state.activeQueue) {
+        q.remainingSec = Math.max(2, Math.min(q.maxSec + 6, q.remainingSec + td));
+        q.maxSec = Math.max(q.maxSec, q.remainingSec);
+      }
+    }
     const log = createActionLog({
       ts: nowFn(),
       eventId: ev.id,
@@ -584,7 +600,7 @@ export function createGameEngine(bus, options = {}) {
       evidence: choice.evidence,
       reactionMs,
       promptChars: (stepObj.prompt || ev.prompt || '').length,
-      success: true,
+      success: !slipped,
       wageDelta,
       comboAtAction: state.combo,
       timedOut: false,

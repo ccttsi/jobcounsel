@@ -475,6 +475,12 @@ function renderTutorialBeat() {
     labelSpan.textContent = opt.label;
     b.appendChild(numSpan);
     b.appendChild(labelSpan);
+    if (opt.tradeoffTag) {
+      const tagSpan = document.createElement('span');
+      tagSpan.className = 'ar-tradeoff-tag';
+      tagSpan.textContent = opt.tradeoffTag;
+      b.appendChild(tagSpan);
+    }
     b.addEventListener('click', () => {
       const res = engine.answerTutorial(opt.id);
       if (res && res.done) renderOpening();
@@ -939,8 +945,17 @@ function renderPlayDeck() {
   for (const ch of (stepObj && stepObj.choices) || []) {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'ar-choice-btn';
-    b.textContent = ch.label;
+    b.className = ch.tradeoffTag ? 'ar-choice-btn ar-choice-has-tag' : 'ar-choice-btn';
+    const lbl = document.createElement('span');
+    lbl.className = 'ar-choice-label';
+    lbl.textContent = ch.label;
+    b.appendChild(lbl);
+    if (ch.tradeoffTag) {
+      const tagSpan = document.createElement('span');
+      tagSpan.className = 'ar-tradeoff-tag';
+      tagSpan.textContent = ch.tradeoffTag;
+      b.appendChild(tagSpan);
+    }
     b.addEventListener('click', () => {
       engine.chooseOption(ch.id);
       renderPlayDeck();
