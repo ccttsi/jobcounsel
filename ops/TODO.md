@@ -16,7 +16,7 @@
   - [x] **글로벌** — BLS CES 11월(11계열) · SIA 10월 세계 반도체 판매 1,827억 달러(+149.9%) · WSTS 가을 전망(2026 +126.6%·1조 8,032억 달러) · 클락슨 11월(1~11월 누계 9,122만 CGT +58%, 신조선가지수 187.33) · FAO 11월 식량가격지수 132.0(+5.4%) · worldsteel·EIA는 새 발표 전이라 10월분·11월호 유지.
   - [x] **10월 기저효과 명시** — 2025년 추석(10월)이 2026년에는 9월이라 10월 생산 전년동월비가 산업 전반에서 커 보인다(광공업 +16.1%·전월비 -3.6%). 생산 근거 note마다 적었고, 그 결과 국내 온도가 24개 산업 모두 올랐다(조선 -0.1→37.0℃, 식품 11.6→33.0℃).
   - [x] **검증** — `build_thermometer.py`(산업 24 · 출처 17곳 A4/B13) · `validate_repo.py` 전체 통과 · 실화면 스모크 `/thermometer/` 390·1280 통과.
-  - [x] **PR #747** — CI 초록 확인 뒤 스쿼시 머지 예정. 화면 코드·다른 섹터 무변경(`thermometer/data/` 3파일).
+  - [x] **PR #747 스쿼시 머지 `3fc469ce`** — CI 7칸 초록(static-checks 39초 · smoke-tests 4분14초 · Cloudflare Pages witw·ildari·durumodu·landofy·albarush) · 라이브 `https://witw.pages.dev/thermometer/data/thermometer.json` HTTP 200 · SHA-256 `1fee2b07…` 저장소본 일치(generated_at 2026-12-05T09:11:15+09:00) · `/thermometer/` 200 · 원격 브랜치 `chore/thermometer-weekly-1205` 삭제. 화면 코드·다른 섹터 무변경(`thermometer/data/` 3파일).
 
 - **2026-12-05 AGENTS.md 인덱스 + 보안·테스팅·배포 정본 문서 체계 (누가: 피클)** — 에이전트가 «필요할 때 타고 들어가» 읽는 구조로, 루트 `AGENTS.md`(목차 지도)·`GEMINI.md`(포인터)와 `docs/SECURITY.md`·`docs/TESTING.md`·`docs/DEPLOY.md`를 세우고, **보안·테스팅·디자인·배포를 새로 만들거나 강화하면 PR 마감 전 해당 정본 문서에 기록**하는 규칙을 `AGENTS.md`·`CLAUDE.md` 두 곳에 못 박았다. `DESIGN.md`는 건드리지 않고 포인터만(열린 PR #741이 수정 중).
   - [x] 새 파일 5개 + `CLAUDE.md` 한 절(「기록 — 네 영역의 정본」)·「작업 끝」 7번 — 내용은 저장소 실상만(차단 규칙·라이브 404 실측 막힘 46/46·AI 크롤러 11종·세션 SHA-256 180일·10회 잠금·RLS·BYOK AES-256-GCM·마스킹 일곱 종류·일다리 1분 6회·하루 60회·다섯 사이트 `JC_SITE`·Pages Functions 8개·Edge Function 2개·워크플로 8종).
