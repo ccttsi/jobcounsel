@@ -1,15 +1,15 @@
 {
  "schema_version": "1.2.0",
- "updated_at": "2026-12-05T23:09:00+09:00",
- "date": "2026-12-05",
+ "updated_at": "2026-12-06T07:11:38+09:00",
+ "date": "2026-12-06",
  "data_status": "ok",
  "data_status_note": null,
  "runs": {
   "kr-0700": {
    "status": "ok",
-   "updated_at": "2026-12-05T07:13:00+09:00",
-   "last_ok": "2026-12-05",
-   "run_id": "br-20261205-0713"
+   "updated_at": "2026-12-06T07:11:38+09:00",
+   "last_ok": "2026-12-06",
+   "run_id": "br-20261206-0711"
   },
   "global-2300": {
    "status": "ok",
@@ -157,32 +157,8 @@
    "theme_id": "th-youth-employment-gap",
    "title": "청년 고용 사각지대",
    "summary": "취업자 총수는 늘어도 청년층만 빠지는 구조가 이어진다. 청년 고용률·구직단념·첫 일자리 정책을 한 묶음으로 보고, 상담에서는 \"몇 살이라서\"가 아니라 \"어느 업종·직무에서 빠졌는지\"를 먼저 확인한다.",
-   "updated_at": "2026-12-01T23:07:00+09:00",
+   "updated_at": "2026-12-06T07:11:38+09:00",
    "items": [
-    {
-     "issue_id": "iss-de-entry-level-2026",
-     "title": "독일 인사담당 29% \"신입 안 뽑는다\" — 이유는 AI가 아니라 비용·경력 선호",
-     "source": {
-      "source_name": "The Local (독일)",
-      "source_url": "https://www.thelocal.de/20261201/why-german-employers-say-theyre-not-hiring-beginners"
-     },
-     "license": {
-      "name": "언론사 기사(본문 재게시·번역 불가, 사실·수치만 인용)",
-      "type": "PRESS",
-      "url": null,
-      "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
-      "attribution_required": true,
-      "commercial_use": "unknown",
-      "modification": "not_allowed",
-      "verified": true,
-      "verified_at": "2026-12-01",
-      "evidence": "The Local 기사 페이지에 재사용 허락 표시 없음(2026-12-01 직접 확인) — 트랙 B로 내려 사실·수치만 새로 썼다. 원자료는 ifo연구소·스텝스톤(Stepstone) 조사 보도자료(2026-12-01).",
-      "attribution_text": "자료: The Local, \"Why German employers say they're not hiring beginners\"(2026-12-01), 원자료 ifo Institut·Stepstone"
-     },
-     "first_seen": "2026-12-01",
-     "last_updated": "2026-12-01",
-     "track": "B"
-    },
     {
      "issue_id": "iss-neet-youth-reservation-wage-2026",
      "title": "한국고용정보원 『고용이슈』 2026년 가을호 — '쉬었음' 청년 59.9만·유보임금 254.9만원",
@@ -202,6 +178,30 @@
       "verified_at": "2026-12-01",
       "evidence": "고용노동부 보도자료 페이지(news_seq=20327)에 공공누리 표시가 없고, 고용노동부 저작권정책(2026-12-01 직접 확인)이 '공공누리가 부착되지 않은 자료는 담당자와 사전 협의 후 이용'이라고 밝혀 트랙 B로 두고 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
       "attribution_text": "출처: 한국고용정보원 「고용이슈」 2026년 가을호(2026.11.30, 고용노동부 보도자료). 본문은 옮기지 않고 사실·수치만 정리했습니다."
+     },
+     "first_seen": "2026-12-01",
+     "last_updated": "2026-12-06",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-de-entry-level-2026",
+     "title": "독일 인사담당 29% \"신입 안 뽑는다\" — 이유는 AI가 아니라 비용·경력 선호",
+     "source": {
+      "source_name": "The Local (독일)",
+      "source_url": "https://www.thelocal.de/20261201/why-german-employers-say-theyre-not-hiring-beginners"
+     },
+     "license": {
+      "name": "언론사 기사(본문 재게시·번역 불가, 사실·수치만 인용)",
+      "type": "PRESS",
+      "url": null,
+      "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-01",
+      "evidence": "The Local 기사 페이지에 재사용 허락 표시 없음(2026-12-01 직접 확인) — 트랙 B로 내려 사실·수치만 새로 썼다. 원자료는 ifo연구소·스텝스톤(Stepstone) 조사 보도자료(2026-12-01).",
+      "attribution_text": "자료: The Local, \"Why German employers say they're not hiring beginners\"(2026-12-01), 원자료 ifo Institut·Stepstone"
      },
      "first_seen": "2026-12-01",
      "last_updated": "2026-12-01",
@@ -326,8 +326,32 @@
    "theme_id": "th-employment-indicators-ui",
    "title": "고용 지표·실업급여 변화",
    "summary": "구인·실업·고용보험·임금 지표와 실업급여 수급 조건이 함께 움직인다. 수치 하나가 아니라 지표 간 방향이 어긋나는 지점을 읽어야 상담에서 \"지금 지원해도 되는가\"를 판단할 수 있다.",
-   "updated_at": "2026-11-30T23:12:26+09:00",
+   "updated_at": "2026-12-06T07:11:38+09:00",
    "items": [
+    {
+     "issue_id": "iss-kr-retirement-rule-2026",
+     "title": "정년제 둔 사업장 23.1% — 30인 미만 20.8%, 300인 이상 95.1%(고용부 사업체노동력조사 부가조사)",
+     "source": {
+      "source_name": "연합뉴스",
+      "source_url": "https://www.yna.co.kr/view/AKR20261204138700530"
+     },
+     "license": {
+      "name": "언론사 기사(저작권자 보유)",
+      "type": "PRESS",
+      "url": null,
+      "scope": "본문 복제·번역 금지, 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-06",
+      "evidence": "연합뉴스 기사(송고 2026.12.6. 06:01) 하단 저작권 고지 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
+      "attribution_text": "출처: 연합뉴스 「정년연장 혜택도 양극화 우려…30인미만 사업장 79% 정년제 없어」(2026.12.6)"
+     },
+     "first_seen": "2026-12-06",
+     "last_updated": "2026-12-06",
+     "track": "B"
+    },
     {
      "issue_id": "iss-uk-hiring-freeze-2026",
      "title": "영국 채용·분리율 4.0→3.3·3.5 — ONS 'AI 확산이 초기 채용 누른다'",
@@ -444,26 +468,6 @@
       "verified": true,
       "verified_at": "2026-11-16",
       "evidence": "BLS 저작권 안내(2026-11-16 확인): BLS 발행물은 퍼블릭 도메인. 도표는 글자 표로만 옮기고 그림은 싣지 않음."
-     },
-     "first_seen": "2026-11-16",
-     "last_updated": "2026-11-16",
-     "track": "A"
-    },
-    {
-     "issue_id": "iss-us-ui-work-search-rule",
-     "title": "미 실업보험 수급자에 '매주 구직활동 5건' 최소기준 제정안(미국 노동부)",
-     "source": {
-      "source_name": "미국 노동부(U.S. DOL)",
-      "source_url": "https://www.dol.gov/newsroom/releases/eta/eta20261109"
-     },
-     "license": {
-      "type": "PUBLIC-DOMAIN",
-      "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
-      "url": null,
-      "attribution_text": "Source: U.S. Department of Labor, “US Department of Labor publishes proposed rule setting national minimum weekly work search requirement for unemployment insurance” (November 9, 2026)",
-      "verified": true,
-      "verified_at": "2026-11-16",
-      "evidence": "미국 노동부(연방 행정부) 보도자료로 17 U.S.C. §105에 따라 저작권 보호 대상이 아님. dol.gov 게시 보도자료(2026-11-16 확인)."
      },
      "first_seen": "2026-11-16",
      "last_updated": "2026-11-16",
@@ -1988,7 +1992,7 @@
   }
  ],
  "excluded": {
-  "count": 35,
+  "count": 41,
   "reasons": [
    {
     "reason": "공공누리 미부착 공공자료 5건(고용노동부 — 정년연장 보도참고·국가기술자격 시상식·퇴직연금사업자 평가·배달노동자 안전물품, 교육부 — 2026 국제 AI 인재양성 토론회) — 원문 재게시·번역 불가, 카드(트랙 B)로만 사실·수치 수록",
@@ -2049,10 +2053,23 @@
    {
     "reason": "12-05 해외판 — 언론 보도 3건(CompTIA·Fortune/골드만삭스·CNBC)·보도자료 1건: 원문 재게시·번역 불가로 카드(트랙 B)로만 사실·수치 수록",
     "count": 4
+   },
+   {
+    "reason": "12-06 한국판 — 언론사 기사 4건(연합뉴스 3·더파워 1): 원문 재게시·번역 불가로 카드(트랙 B)로만 사실·수치 수록",
+    "count": 4
+   },
+   {
+    "reason": "12-06 한국판 — 고용노동부 「리노공업 노사 상생협약」 보도참고(2026-12-05, 공공누리 미부착): 원문 재게시 불가, 상담 관련성이 낮고 카드 주제와 겹쳐 카드·원문 모두 미수록",
+    "count": 1
+   },
+   {
+    "reason": "12-06 한국판 — 한국경영자총협회 「2027년 기업 경영전망 조사」(2026-12-04 발표): 이번 호 기준(12-05·12-06 보도) 밖이라 카드로 싣지 않음",
+    "count": 1
    }
   ]
  },
  "archive_dates": [
+  "2026-12-06",
   "2026-12-05",
   "2026-12-04",
   "2026-12-03",
