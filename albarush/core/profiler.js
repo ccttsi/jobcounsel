@@ -432,11 +432,6 @@ export function computeLocalProfile(payload = {}, opts = {}) {
       },
       easterEgg: payload.easterUnlocked && storeMeta.easterEgg ? storeMeta.easterEgg : null,
       bossLine: (bossOutcome && bossOutcome.bossLine) || '',
-      witwLinks: [
-        { label: '흥미 유형 더 알아보기', url: 'https://witw.pages.dev/persona/' },
-        { label: '내 탐색 기록 모으기', url: 'https://witw.pages.dev/mydeck/' },
-        { label: '2026 근로기준·최저임금 확인', url: 'https://witw.pages.dev/law/' },
-      ],
     },
     adminTelemetry,
   };

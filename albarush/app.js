@@ -473,18 +473,6 @@ async function renderReceipt(payload) {
   $('rcBossLine').textContent = rc.bossLine ? `사장님 한마디: "${rc.bossLine}"` : '';
   $('rcDisclaimer').textContent = rc.disclaimer;
 
-  const linksWrap = $('rcWitwLinks');
-  linksWrap.innerHTML = '';
-  for (const lk of rc.witwLinks) {
-    const a = document.createElement('a');
-    a.className = 'ar-btn';
-    a.href = lk.url;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.textContent = lk.label;
-    linksWrap.appendChild(a);
-  }
-
   // Admin-only drawer strictly gated by jc-sync-session admin:true
   const adminDrawer = $('adminDrawer');
   if (isAdminSession()) {
