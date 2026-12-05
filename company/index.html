@@ -575,6 +575,24 @@ html[data-jc-imm] .gl-t{display:none}
 .btl li{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:var(--soft,rgba(0,0,0,.04));font-size:14px;line-height:1.55}
 .btl li b{font-size:15px}
 .btl li .nt{font-size:12.5px;opacity:.75}
+
+/* 고급화 1차(2026-12-05): 알약·서류철 상자·띄운 그림자를 걷고, 위계는 선 한 줄과 글자 무게로 (cert와 같은 규칙) */
+.hero h1{font-weight:720;letter-spacing:-.038em}
+.tabs{border-bottom:1px solid var(--line-2)}
+.tabs-in{gap:2px}
+.tabs a{border:0;border-radius:0;background:none;padding:8px 12px 9px;font-weight:650}
+.tabs a i{width:7px;height:7px;border-radius:50%}
+.tabs a[aria-current="page"]{background:none;color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.tabs a[aria-current="page"] small{opacity:1;color:var(--dim)}
+@media (max-width:520px){.tabs a{padding:8px 10px 9px}}
+.sb input{height:52px;border-radius:10px;box-shadow:none}
+.sb>svg{top:16px}
+.sb .clr{top:4px}
+.eg button{min-width:44px;border:0;padding:0 8px;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px}
+.eg button:hover{color:var(--acc);text-decoration-color:currentColor}
+.opts button{border-radius:8px;background:none}
+.cdef{border-radius:0;background:none;border-left:3px solid var(--c,var(--acc));padding:4px 0 4px 14px}
+.r-n{font-weight:680}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
