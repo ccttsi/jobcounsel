@@ -137,6 +137,32 @@ function updateHud(st) {
   $('hudTimer').textContent = `${Math.ceil(st.remainingSec)}초`;
   $('hudWage').textContent = `${st.wageTotal.toLocaleString()}원`;
   $('hudCombo').textContent = st.activeModifier === 'fever2x' ? `${st.combo} (2배!)` : `${st.combo}`;
+
+  // Sync Fever Gauge & Store Active Rush Skill HUD
+  const feverBox = $('feverBox');
+  const feverLabel = $('feverLabel');
+  const feverPct = $('feverPct');
+  const feverFill = $('feverFill');
+  if (feverBox && feverFill && feverPct) {
+    const pct = Math.max(0, Math.min(100, Number(st.feverGauge || 0)));
+    feverBox.classList.toggle('is-fever', Boolean(st.feverActive));
+    if (feverLabel) feverLabel.textContent = st.feverActive ? '🔥 FEVER ×2 RUSH!' : 'FEVER';
+    feverPct.textContent = `${pct}%`;
+    feverFill.style.width = `${pct}%`;
+    const track = feverBox.querySelector('.ar-fever-track');
+    if (track) track.setAttribute('aria-valuenow', String(pct));
+  }
+  const skillBtn = $('rushSkillBtn');
+  if (skillBtn && st.skill) {
+    const ready = Boolean(st.skill.ready);
+    skillBtn.classList.toggle('is-ready', ready);
+    skillBtn.disabled = !ready;
+    skillBtn.title = `${st.skill.name}: ${st.skill.desc} (단축키 E)`;
+    const nameEl = $('rushSkillName');
+    const cdEl = $('rushSkillCd');
+    if (nameEl) nameEl.textContent = st.skill.name;
+    if (cdEl) cdEl.textContent = ready ? 'READY' : `${st.skill.cooldownSec}s`;
+  }
 }
 
 function openStoreBubble(st) {
@@ -154,7 +180,7 @@ function openStoreBubble(st) {
     if (bctx) {
       bctx.imageSmoothingEnabled = false;
       bctx.clearRect(0, 0, bcv.width, bcv.height);
-      drawBossPortrait(bctx, 4, 4, 2, st.boss.spriteId, 0, true);
+      drawBossPortrait(bctx, 0, 0, 2, st.boss.spriteId, 0, true);
     }
   }
   bubble.classList.remove('hidden');
@@ -1251,6 +1277,27 @@ function bindEvents() {
     audio.playSfx('tap');
     engine.startShift();
     renderPlayDeck();
+  });
+  const rushSkillBtn = $('rushSkillBtn');
+  if (rushSkillBtn) {
+    rushSkillBtn.addEventListener('click', () => {
+      const res = engine.useRushSkill();
+      if (res && res.ok) renderPlayDeck();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'e' && e.key !== 'E') return;
+    const sec = $('secPlay');
+    if (!sec || sec.classList.contains('hidden')) return;
+    if (($('accountModal') && !$('accountModal').classList.contains('hidden'))
+      || ($('logoModal') && !$('logoModal').classList.contains('hidden'))) return;
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    const res = engine.useRushSkill();
+    if (res && res.ok) {
+      e.preventDefault();
+      renderPlayDeck();
+    }
   });
   $('openBackStreetBtn').addEventListener('click', () => engine.setState(STATES.STREET));
 

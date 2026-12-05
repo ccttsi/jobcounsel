@@ -146,7 +146,7 @@
       <!-- Pixel Speech Bubble Popup on Shop Click/Tap -->
       <div id="streetBubble" class="ar-speech-bubble hidden" role="dialog" aria-label="선택한 가게 안내">
         <div class="ar-bubble-head">
-          <canvas id="bubbleBossCanvas" class="ar-bubble-boss" width="56" height="56" aria-hidden="true"></canvas>
+          <canvas id="bubbleBossCanvas" class="ar-bubble-boss" width="64" height="64" aria-hidden="true"></canvas>
           <div class="ar-bubble-info">
             <strong id="bubbleStoreName" class="ar-bubble-title"></strong>
             <span id="bubbleBossName" class="ar-bubble-boss-name"></span>
@@ -280,7 +280,7 @@
           <div class="ar-open-specs">
             <div class="ar-open-spec"><span class="ar-spec-k">시프트</span><strong class="ar-spec-v">105초</strong></div>
             <div class="ar-open-spec"><span class="ar-spec-k">기준 시급</span><strong class="ar-spec-v">10,320원</strong></div>
-            <div class="ar-open-spec"><span class="ar-spec-k">피버 보너스</span><strong class="ar-spec-v">4콤보 ×2</strong></div>
+            <div class="ar-open-spec"><span class="ar-spec-k">피버 &amp; 필살기</span><strong class="ar-spec-v">×2 · [E]</strong></div>
           </div>
 
           <div class="ar-open-actions">
@@ -296,6 +296,22 @@
   <section id="secPlay" class="ar-play-grid hidden" aria-label="매장 근무 화면">
     <div class="ar-stage-wrap">
       <canvas id="stageCanvas" class="ar-stage-canvas" width="1280" height="800" aria-label="도트 매장 스테이지"></canvas>
+      <div class="ar-rush-bar" aria-label="피버 게이지 및 매장 필살기">
+        <div id="feverBox" class="ar-fever-box">
+          <div class="ar-fever-top">
+            <span id="feverLabel" class="ar-fever-label">FEVER</span>
+            <span id="feverPct" class="ar-fever-pct">0%</span>
+          </div>
+          <div class="ar-fever-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="feverFill" class="ar-fever-fill" style="width:0%"></div>
+          </div>
+        </div>
+        <button type="button" id="rushSkillBtn" class="ar-rush-btn is-ready" title="단축키 E">
+          <span class="ar-rush-kbd">E</span>
+          <span id="rushSkillName" class="ar-rush-name">매장 필살기</span>
+          <span id="rushSkillCd" class="ar-rush-cd">READY</span>
+        </button>
+      </div>
       <div id="queueStrip" class="ar-queue-strip" aria-label="대기 중인 위기 이벤트"></div>
     </div>
     <div id="deckPanel" class="ar-deck-panel" aria-live="polite">

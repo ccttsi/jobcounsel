@@ -75,6 +75,11 @@ export function createGameEngine(bus, options = {}) {
     activeModifier: null, // 'blackout' | 'fever2x' | 'shake' | null
     modifierTimerSec: 0,
 
+    // Commercial Gameplay: Fever Gauge (0..100) & Store-Unique Active Rush Skill
+    feverGauge: 0,
+    skillCooldownSec: 0,
+    skillMaxCooldownSec: 20,
+
     // Telemetry
     crisisQueueOrder: [],
     zonePath: ['counter'],
@@ -170,6 +175,99 @@ export function createGameEngine(bus, options = {}) {
     setState(STATES.OPENING);
   }
 
+  const RUSH_SKILLS = {
+    'store-1': { name: '터보 렌치', desc: '대기 타이머 +6초 · 보너스 +600원' },
+    'store-2': { name: '크로노 슬로우', desc: '대기 타이머 +7초 · 피버 +25%' },
+    'store-3': { name: '네온 플래시', desc: '방해 해제 · 피버 +35% · +500원' },
+    'store-4': { name: '힐링 간식', desc: '대기 타이머 +5초 · 차감 50% 복구' },
+    'store-5': { name: '골든 해머', desc: '콤보 +2 · 골든 팁 +1,200원' },
+    'store-6': { name: '익스프레스 패스', desc: '현재 업무 즉시 완료 · +900원' },
+  };
+
+  function getStoreSkillDef() {
+    const sid = state.store && state.store.id;
+    return RUSH_SKILLS[sid] || RUSH_SKILLS['store-1'];
+  }
+
+  function addFever(delta) {
+    if (state.activeModifier === 'fever2x') return;
+    state.feverGauge = Math.max(0, Math.min(100, state.feverGauge + delta));
+    if (state.feverGauge >= 100) {
+      state.feverGauge = 100;
+      setModifier('fever2x', 10);
+      bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'combo' });
+      bus.emit(EVENTS.TOAST, { kind: 'fever', text: '🔥 FEVER RUSH 발동! 10초간 보너스 2배!' });
+    }
+  }
+
+  function useRushSkill() {
+    if (state.fsmState !== STATES.PLAYING) return { ok: false, reason: 'not_playing' };
+    if (state.skillCooldownSec > 0) return { ok: false, reason: 'cooldown' };
+    const sid = (state.store && state.store.id) || 'store-1';
+    const def = getStoreSkillDef();
+    state.skillCooldownSec = state.skillMaxCooldownSec;
+    bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'clear' });
+    bus.emit('mini:feedback', { kind: 'hit' });
+
+    if (sid === 'store-1') {
+      for (const q of state.activeQueue) {
+        q.remainingSec = Math.min(q.maxSec + 6, q.remainingSec + 6);
+        q.maxSec = Math.max(q.maxSec, q.remainingSec);
+      }
+      state.wageBonus += 600;
+      bus.emit(EVENTS.TOAST, { kind: 'fever', text: `⚡ ${def.name}! 대기 시간 +6초 & +600원!` });
+    } else if (sid === 'store-2') {
+      for (const q of state.activeQueue) {
+        q.remainingSec = Math.min(q.maxSec + 7, q.remainingSec + 7);
+        q.maxSec = Math.max(q.maxSec, q.remainingSec);
+      }
+      addFever(25);
+      bus.emit(EVENTS.TOAST, { kind: 'fever', text: `⏱ ${def.name}! 타이머 +7초 & 피버 +25%!` });
+    } else if (sid === 'store-3') {
+      if (state.activeModifier === 'blackout' || state.activeModifier === 'shake') {
+        clearModifier();
+      }
+      state.wageBonus += 500;
+      addFever(35);
+      bus.emit(EVENTS.TOAST, { kind: 'fever', text: `✨ ${def.name}! 방해 해제 & 피버 +35%!` });
+    } else if (sid === 'store-4') {
+      for (const q of state.activeQueue) {
+        q.remainingSec = Math.min(q.maxSec + 5, q.remainingSec + 5);
+        q.maxSec = Math.max(q.maxSec, q.remainingSec);
+      }
+      if (state.wagePenalty > 0) {
+        const refund = Math.round(state.wagePenalty * 0.5);
+        state.wagePenalty = Math.max(0, state.wagePenalty - refund);
+        bus.emit(EVENTS.TOAST, { kind: 'fever', text: `🐾 ${def.name}! 차감 ${refund.toLocaleString()}원 복구 & +5초!` });
+      } else {
+        state.wageTips += 700;
+        bus.emit(EVENTS.TOAST, { kind: 'fever', text: `🐾 ${def.name}! 힐링 팁 +700원 & +5초!` });
+      }
+    } else if (sid === 'store-5') {
+      state.combo += 2;
+      state.maxCombo = Math.max(state.maxCombo, state.combo);
+      state.wageTips += 1200;
+      addFever(20);
+      bus.emit(EVENTS.TOAST, { kind: 'fever', text: `🔨 ${def.name}! 콤보 +2 & 골든 팁 +1,200원!` });
+    } else {
+      const entry = getActiveEntry();
+      state.wageBonus += 900;
+      if (entry && entry.event.type === 'minigame') {
+        completeMiniGame(true, 1.0);
+        bus.emit(EVENTS.TOAST, { kind: 'fever', text: `⚡ ${def.name}! 현재 업무 즉시 패스 (+900원)!` });
+      } else if (entry) {
+        finishQueueEntry(entry.id);
+        addFever(22);
+        bus.emit(EVENTS.TOAST, { kind: 'fever', text: `⚡ ${def.name}! 대기 업무 즉시 처리 (+900원)!` });
+      } else {
+        addFever(25);
+        bus.emit(EVENTS.TOAST, { kind: 'fever', text: `⚡ ${def.name}! 보너스 +900원!` });
+      }
+    }
+    bus.emit(EVENTS.SHIFT_TICK, getPublicState());
+    return { ok: true, skill: def };
+  }
+
   const SIGNATURE_BY_STORE = {
     'store-1': ['multi_gauge', 'reaction_catch', 'physics_balance'],
     'store-2': ['anomaly_spot', 'rhythm_combo', 'order_memory'],
@@ -241,6 +339,8 @@ export function createGameEngine(bus, options = {}) {
     state.miniState = null;
     state.activeModifier = null;
     state.modifierTimerSec = 0;
+    state.feverGauge = 0;
+    state.skillCooldownSec = 0;
     state.crisisQueueOrder = [];
     state.zonePath = ['counter'];
     state.actionLogs = [];
@@ -280,6 +380,8 @@ export function createGameEngine(bus, options = {}) {
     const prev = state.activeModifier;
     state.activeModifier = null;
     state.modifierTimerSec = 0;
+    state.feverGauge = 0;
+    state.skillCooldownSec = 0;
     bus.emit(EVENTS.MODIFIER_CHANGE, { modifier: null, prev });
     if (prev === 'fever2x' && state.fsmState === STATES.PLAYING) {
       bus.emit(EVENTS.AUDIO_EVENT, { type: 'bgm', name: 'work' });
@@ -438,16 +540,14 @@ export function createGameEngine(bus, options = {}) {
       if (state.combo >= 3) {
         state.wageTips += 300 * mult;
         bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'combo' });
-        if (state.combo === 4 && state.activeModifier !== 'fever2x') {
-          setModifier('fever2x', 8);
-          bus.emit(EVENTS.TOAST, { kind: 'fever', text: '4콤보 피버! 시급 보너스 2배!' });
-        }
       } else {
         bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'coin' });
       }
+      addFever(22 + Math.min(5, state.combo) * 4);
       return bonus;
     }
     state.combo = 0;
+    addFever(-15);
     const pen = Math.abs(Math.round(baseDelta));
     state.wagePenalty += pen;
     bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'penalty' });
@@ -888,10 +988,21 @@ export function createGameEngine(bus, options = {}) {
       state.elapsedSec += dt;
       state.remainingSec = Math.max(0, SHIFT_SECONDS - state.elapsedSec);
 
-      // Update active modifier timer
+      // Update active modifier timer & Fever gauge drain
       if (state.activeModifier) {
         state.modifierTimerSec -= dt;
-        if (state.modifierTimerSec <= 0) clearModifier();
+        if (state.activeModifier === 'fever2x') {
+          state.feverGauge = Math.max(0, (state.modifierTimerSec / 10) * 100);
+        }
+        if (state.modifierTimerSec <= 0) {
+          if (state.activeModifier === 'fever2x') state.feverGauge = 0;
+          clearModifier();
+        }
+      }
+
+      // Tick Rush Skill cooldown
+      if (state.skillCooldownSec > 0) {
+        state.skillCooldownSec = Math.max(0, state.skillCooldownSec - dt);
       }
 
       // Pacing tuned for ages 20s~50s: 0~20s calm single warmup; 20~58s steady 2-slot; 58~75s peak
@@ -1132,6 +1243,14 @@ export function createGameEngine(bus, options = {}) {
       activeStepIndex: state.activeStepIndex,
       miniState: state.miniState,
       activeModifier: state.activeModifier,
+      feverGauge: Math.round(state.feverGauge),
+      feverActive: state.activeModifier === 'fever2x',
+      skill: {
+        ...getStoreSkillDef(),
+        cooldownSec: Math.ceil(state.skillCooldownSec),
+        maxCooldownSec: state.skillMaxCooldownSec,
+        ready: state.skillCooldownSec <= 0 && state.fsmState === STATES.PLAYING,
+      },
       bossBranch: state.bossBranch,
       bossTurnIndex: state.bossTurnIndex,
       bossTurnsWon: state.bossTurnsWon,
@@ -1166,6 +1285,7 @@ export function createGameEngine(bus, options = {}) {
     interactMiniGame,
     handleZoneClick,
     chooseBossCard,
+    useRushSkill,
     step,
     setPaused,
     stopLoop,
