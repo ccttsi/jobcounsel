@@ -49,13 +49,18 @@
 
 <header class="top">
   <a class="brand" href="/desk/" aria-label="일다리 처음으로">
-    <svg class="brand-mark" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-      <path class="br-deck" d="M3 16h18"/>
-      <path class="br-pylon" d="M6 16V7"/>
-      <path class="br-pylon" d="M18 16V7"/>
-      <path class="br-cable" d="M6 8c3.2 3.8 8.8 3.8 12 0" stroke-dasharray="20" stroke-dashoffset="0"/>
-      <path class="br-cable" d="M3 13c1.2-.8 2.2-2.2 3-5" stroke-dasharray="12" stroke-dashoffset="0"/>
-      <path class="br-cable" d="M21 13c-1.2-.8-2.2-2.2-3-5" stroke-dasharray="12" stroke-dashoffset="0"/>
+    <svg class="brand-mark a-ild-mark" viewBox="-5 0 59 24" width="44" height="20" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="ildMarkG" x1="-4" y1="0" x2="54" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="var(--ild-1)"/>
+          <stop offset="1" stop-color="var(--ild-2)"/>
+        </linearGradient>
+      </defs>
+      <path class="br-cable" d="M5 14Q14 4.2 24 3.2Q34 4.2 43 14M12.5 14Q17 6.8 24 5.4Q31 6.8 35.5 14" fill="none" stroke="url(#ildMarkG)" stroke-width="1.6" stroke-dasharray="90" stroke-dashoffset="0"/>
+      <g class="br-deck" fill="url(#ildMarkG)">
+        <path d="M-4.2 15.6C-4.5 14.2 -3 13.2 -0.8 13.3C6 13.6 15 13.7 24 13.8C32 13.9 39 14.1 44 14.4L52.4 14.8L44.6 15.05L50.4 15.4L44.4 15.7L48.6 16.05L44 16.25L46.2 16.6L42.6 16.4C36 16.5 28 16.5 20 16.5C11 16.5 3 16.8 -1.6 16.9C-3 16.9 -4 16.5 -4.2 15.6Z"/>
+      </g>
+      <path class="br-pylon" d="M20.4 1.6H27.6L31.2 22.6H27.3L24 8.6L20.7 22.6H16.8Z" fill="var(--ild-pant)"/>
     </svg>
     <span class="word">일다리</span>
     <span class="brand-sub">직업상담 실무 데스크</span>
@@ -143,7 +148,10 @@
         </div>
       </div>
 
-      <h1 class="desk-title">지금 마주한 상담 상황을 바로 적어 주세요.</h1>
+      <h1 class="desk-title">
+        <span class="dt-ln"><span>지금 마주한 상담,</span></span>
+        <span class="dt-ln"><span>바로 <strong class="dt-accent">다리를</strong> 놓으세요.</span></span>
+      </h1>
 
       <form class="cmd" id="composer" autocomplete="off">
         <label class="sr" for="q">상담 상황 묻기</label>
