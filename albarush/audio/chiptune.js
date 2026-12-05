@@ -12,38 +12,38 @@ const NOTE_FREQ = {
 
 const BGM_TRACKS = {
   street: {
-    bpm: 118,
-    leadWave: 'square',
-    bassWave: 'triangle',
-    lead: ['C5', null, 'E5', 'G5', 'A5', null, 'G5', 'E5', 'F5', null, 'D5', 'B4', 'C5', null, 'G4', null],
-    bass: ['C3', 'G3', 'C3', 'G3', 'A3', 'E3', 'A3', 'E3', 'F3', 'C3', 'G3', 'D3', 'C3', 'G3', 'C3', 'G3'],
-  },
-  work: {
-    bpm: 138,
-    leadWave: 'square',
-    bassWave: 'triangle',
-    lead: ['E5', 'G5', 'A5', 'G5', 'E5', 'D5', 'C5', 'D5', 'E5', 'G5', 'B5', 'A5', 'G5', null, 'E5', 'D5'],
-    bass: ['C3', 'C3', 'G3', 'G3', 'A3', 'A3', 'F3', 'G3', 'C3', 'E3', 'G3', 'A3', 'F3', 'G3', 'C3', 'G3'],
-  },
-  fever: {
-    bpm: 164,
-    leadWave: 'sawtooth',
-    bassWave: 'square',
-    lead: ['G5', 'A5', 'B5', 'C6', 'B5', 'A5', 'G5', 'E5', 'F5', 'G5', 'A5', 'B5', 'C6', null, 'G5', 'C6'],
-    bass: ['C3', 'C4', 'G3', 'G4', 'A3', 'A4', 'F3', 'G3', 'D3', 'G3', 'E3', 'A3', 'F3', 'G3', 'C3', 'G3'],
-  },
-  boss: {
-    bpm: 152,
-    leadWave: 'sawtooth',
-    bassWave: 'square',
-    lead: ['D4', 'Eb4', 'D4', 'C4', 'D4', 'F4', 'G4', 'Ab4', 'G4', 'F4', 'Eb4', 'D4', 'C4', 'Bb3', 'D4', null],
-    bass: ['D3', 'D3', 'Eb3', 'D3', 'C3', 'D3', 'F3', 'G3', 'Ab3', 'G3', 'F3', 'Eb3', 'D3', 'C3', 'Bb3', 'A3'],
-  },
-  receipt: {
-    bpm: 106,
+    bpm: 88,
     leadWave: 'triangle',
     bassWave: 'triangle',
-    lead: ['C5', 'E5', 'G5', null, 'F5', 'A5', 'G5', null, 'E5', 'D5', 'C5', 'E5', 'D5', null, 'C5', null],
+    lead: ['C5', null, 'E5', null, 'G5', null, 'E5', null, 'F5', null, 'D5', null, 'C5', null, 'G4', null],
+    bass: ['C3', null, 'G3', null, 'A3', null, 'E3', null, 'F3', null, 'G3', null, 'C3', null, 'G3', null],
+  },
+  work: {
+    bpm: 98,
+    leadWave: 'triangle',
+    bassWave: 'triangle',
+    lead: ['E5', null, 'G5', 'A5', 'G5', null, 'E5', 'D5', 'C5', null, 'D5', 'E5', 'G5', null, 'E5', null],
+    bass: ['C3', null, 'G3', null, 'A3', null, 'F3', 'G3', 'C3', null, 'G3', null, 'F3', 'G3', 'C3', null],
+  },
+  fever: {
+    bpm: 114,
+    leadWave: 'square',
+    bassWave: 'triangle',
+    lead: ['G5', null, 'A5', 'B5', 'C6', null, 'A5', 'G5', 'F5', null, 'G5', 'A5', 'G5', null, 'E5', null],
+    bass: ['C3', 'G3', 'C3', 'G3', 'A3', 'E3', 'F3', 'G3', 'D3', 'G3', 'E3', 'A3', 'F3', 'G3', 'C3', 'G3'],
+  },
+  boss: {
+    bpm: 112,
+    leadWave: 'square',
+    bassWave: 'triangle',
+    lead: ['D4', null, 'Eb4', 'D4', 'C4', null, 'F4', 'G4', 'Ab4', null, 'G4', 'F4', 'Eb4', null, 'D4', null],
+    bass: ['D3', null, 'Eb3', 'D3', 'C3', null, 'F3', 'G3', 'Ab3', null, 'G3', 'F3', 'Eb3', null, 'A3', null],
+  },
+  receipt: {
+    bpm: 86,
+    leadWave: 'triangle',
+    bassWave: 'triangle',
+    lead: ['C5', null, 'E5', 'G5', null, 'F5', 'A5', 'G5', null, 'E5', 'D5', 'C5', null, 'D5', 'C5', null],
     bass: ['C3', null, 'G3', null, 'F3', null, 'C3', null, 'A3', null, 'F3', null, 'G3', null, 'C3', null],
   },
 };
@@ -56,8 +56,9 @@ export function createChiptuneSynth() {
   let analyser = null;
   let noiseBuffer = null;
 
-  let bgmVol = 0.28;
-  let sfxVol = 0.45;
+  let bgmVol = 0.20;
+  let sfxVol = 0.40;
+  let tempoScale = 1.0;
   let bgmMuted = false;
   let sfxMuted = false;
   let currentTrack = null;
@@ -145,7 +146,8 @@ export function createChiptuneSynth() {
       return;
     }
     const tr = BGM_TRACKS[currentTrack];
-    const stepDur = (60 / tr.bpm) / 2;
+    const effBpm = tr.bpm * tempoScale;
+    const stepDur = (60 / effBpm) / 2;
     const leadNote = tr.lead[stepIndex % tr.lead.length];
     const bassNote = tr.bass[stepIndex % tr.bass.length];
     if (leadNote && NOTE_FREQ[leadNote]) {
@@ -175,9 +177,18 @@ export function createChiptuneSynth() {
     currentTrack = name;
     stepIndex = 0;
     ensureContext();
-    const stepMs = Math.round(((60 / BGM_TRACKS[name].bpm) / 2) * 1000);
+    const stepMs = Math.round(((60 / (BGM_TRACKS[name].bpm * tempoScale)) / 2) * 1000);
     tickBgm();
     timerId = setInterval(tickBgm, stepMs);
+  }
+
+  function setTempoScale(scale) {
+    tempoScale = Math.max(0.75, Math.min(1.3, Number(scale) || 1.0));
+    if (currentTrack && timerId !== null) {
+      const tr = currentTrack;
+      stopBgm();
+      playBgm(tr);
+    }
   }
 
   function playSfx(name) {
@@ -271,6 +282,7 @@ export function createChiptuneSynth() {
     playBgm,
     stopBgm,
     playSfx,
+    setTempoScale,
     setBgmVol,
     setSfxVol,
     toggleBgmMute,

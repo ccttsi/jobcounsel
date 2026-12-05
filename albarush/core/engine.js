@@ -50,7 +50,9 @@ export function createGameEngine(bus, options = {}) {
     remainingSec: SHIFT_SECONDS,
     shiftStartTs: 0,
 
-    wageBase: Math.round(MIN_WAGE_2026 * 1.5), // 90s = 1.5 virtual hours = 15,480원 base
+    wageBase: Math.round(MIN_WAGE_2026 * (SHIFT_SECONDS / 60)), // 105s = 1.75 virtual hours = 18,060원 base
+    pace: 'normal', // 'relaxed' | 'normal' | 'rush'
+    paceHistory: [{ pace: 'normal', atSec: 0, phase: STATES.CUSTOMIZE }],
     wageBonus: 0,
     wageTips: 0,
     wagePenalty: 0,
@@ -102,6 +104,20 @@ export function createGameEngine(bus, options = {}) {
     state.profile = createPlayerProfile({ ...state.profile, ...patch });
     bus.emit(EVENTS.PROFILE_UPDATE, state.profile);
     return state.profile;
+  }
+
+  function setPace(nextPace) {
+    if (nextPace === 'relaxed' || nextPace === 'normal' || nextPace === 'rush') {
+      if (state.pace !== nextPace) {
+        state.pace = nextPace;
+        state.paceHistory.push({ pace: nextPace, atSec: Math.round(state.elapsedSec), phase: state.fsmState });
+      }
+    }
+    return state.pace;
+  }
+
+  function paceSpeed() {
+    return state.pace === 'relaxed' ? 0.72 : state.pace === 'rush' ? 1.32 : 1.0;
   }
 
   function selectStore(storeData) {
@@ -187,7 +203,7 @@ export function createGameEngine(bus, options = {}) {
     state.elapsedSec = 0;
     state.remainingSec = SHIFT_SECONDS;
     state.shiftStartTs = nowFn();
-    state.wageBase = Math.round(MIN_WAGE_2026 * 1.5);
+    state.wageBase = Math.round(MIN_WAGE_2026 * (SHIFT_SECONDS / 60));
     state.wageBonus = 0;
     state.wageTips = 0;
     state.wagePenalty = 0;
@@ -258,12 +274,17 @@ export function createGameEngine(bus, options = {}) {
     }
     if (!nextEv) return;
 
+    const baseLimit = Number(nextEv.timeLimitSec || 12);
+    const scaledLimit = nextEv.type === 'chain'
+      ? Math.max(32, Math.round(baseLimit * 2.2))
+      : Math.max(22, Math.round(baseLimit * 1.9));
+    const finalLimit = Math.round(scaledLimit / (state.pace === 'relaxed' ? 0.8 : state.pace === 'rush' ? 1.18 : 1.0));
     const entry = {
       id: `${nextEv.id}_${state.completedEventIds.length + state.activeQueue.length}`,
       baseId: nextEv.id,
       event: nextEv,
-      remainingSec: Math.max(7, Number(nextEv.timeLimitSec || 12)),
-      maxSec: Math.max(7, Number(nextEv.timeLimitSec || 12)),
+      remainingSec: finalLimit,
+      maxSec: finalLimit,
       spawnedAt: nowFn(),
     };
     state.activeQueue.push(entry);
@@ -278,20 +299,21 @@ export function createGameEngine(bus, options = {}) {
   function initMiniGameState(ev) {
     const cfg = ev.minigameConfig || {};
     const m = ev.mechanic;
+    const sp = paceSpeed();
     switch (m) {
       case 'reaction_catch':
-        return { mechanic: m, cursor: 0.1, dir: 1, speed: cfg.speed || 1.1, hits: 0, targetHits: cfg.targetHits || 3, misses: 0, zoneMin: 0.34, zoneMax: 0.66 };
+        return { mechanic: m, cursor: 0.12, dir: 1, speed: Math.min(0.65, (cfg.speed || 0.9) * 0.48) * sp, hits: 0, targetHits: 2, misses: 0, zoneMin: 0.28, zoneMax: 0.72 };
       case 'physics_balance':
-        return { mechanic: m, pos: 0.5, vel: 0, drift: cfg.drift || 0.85, holdSec: 0, targetHoldSec: cfg.holdSec || 2.3, safeMin: 0.3, safeMax: 0.7 };
+        return { mechanic: m, pos: 0.5, vel: 0, drift: 0.38 * sp, holdSec: 0, targetHoldSec: 1.8, safeMin: 0.24, safeMax: 0.76 };
       case 'rhythm_combo':
-        return { mechanic: m, cursor: 0, speed: 1.25, hits: 0, targetHits: cfg.targetHits || 3, misses: 0, hitMin: 0.36, hitMax: 0.64 };
+        return { mechanic: m, cursor: 0, speed: 0.52 * sp, hits: 0, targetHits: 2, misses: 0, hitMin: 0.30, hitMax: 0.70 };
       case 'anomaly_spot': {
         const size = cfg.gridSize || 9;
         const anomalyIndex = Math.floor(rng() * size);
         return { mechanic: m, gridSize: size, anomalyIndex, normalIcon: cfg.normalIcon || '⚙', anomalyIcon: cfg.anomalyIcon || '✖', wrongClicks: 0 };
       }
       case 'order_memory':
-        return { mechanic: m, sequence: (cfg.sequence || ['▲', '●', '■', '◆']).slice(), revealSec: 1.6, input: [], wrongClicks: 0 };
+        return { mechanic: m, sequence: (cfg.sequence || ['▲', '●', '■', '◆']).slice(), revealSec: state.pace === 'relaxed' ? 4.0 : 3.2, input: [], wrongClicks: 0 };
       case 'swipe_sort':
         return { mechanic: m, items: (cfg.items || []).slice(), index: 0, correct: 0, wrong: 0, leftLabel: cfg.leftLabel || '왼쪽', rightLabel: cfg.rightLabel || '오른쪽' };
       case 'emotion_cue':
@@ -299,7 +321,7 @@ export function createGameEngine(bus, options = {}) {
       case 'pos_math':
         return { mechanic: m, question: cfg.question || '', options: (cfg.options || []).slice(), answerIndex: cfg.answerIndex || 0 };
       case 'multi_gauge':
-        return { mechanic: m, labels: cfg.gauges || ['A', 'B'], vals: [0.35, 0.4], holdSec: 0, targetHoldSec: 1.4, min: 0.55, max: 0.85 };
+        return { mechanic: m, labels: cfg.gauges || ['A', 'B'], vals: [0.42, 0.45], holdSec: 0, targetHoldSec: 1.0, min: 0.45, max: 0.90 };
       case 'spatial_move':
         return { mechanic: m, route: (cfg.route || ['phone', 'work', 'counter']).slice(), step: 0, wrong: 0 };
       default:
@@ -426,7 +448,8 @@ export function createGameEngine(bus, options = {}) {
     if (ev.type === 'chain' && Array.isArray(ev.steps) && state.activeStepIndex + 1 < ev.steps.length) {
       state.activeStepIndex += 1;
       state.activeEventShownTs = nowFn();
-      entry.remainingSec = Math.max(entry.remainingSec, 9);
+      entry.remainingSec = Math.min(entry.maxSec, entry.remainingSec + 10);
+      entry.maxSec = Math.max(entry.maxSec, entry.remainingSec);
       bus.emit(EVENTS.EVENT_ACTIVATE, { entry, stepIndex: state.activeStepIndex, miniState: null });
       return { completed: false, nextStep: state.activeStepIndex, log };
     }
@@ -745,6 +768,9 @@ export function createGameEngine(bus, options = {}) {
       zonePath: state.zonePath.slice(),
       crisisQueueOrder: state.crisisQueueOrder.slice(),
       easterUnlocked: state.easterUnlocked,
+      pace: state.pace,
+      paceHistory: state.paceHistory.slice(),
+      commuteItem: state.profile.commuteItem,
     };
   }
 
@@ -766,9 +792,11 @@ export function createGameEngine(bus, options = {}) {
         if (state.modifierTimerSec <= 0) clearModifier();
       }
 
-      // Pacing: 0~10s single warmup; 10~52s wave multi-crisis; 52~72s peak rush
-      const maxConcurrent = state.elapsedSec < 10 ? 1 : state.elapsedSec < 52 ? 2 : 3;
-      const spawnInterval = state.elapsedSec < 10 ? 6.5 : state.elapsedSec < 52 ? 5.2 : 3.6;
+      // Pacing tuned for ages 20s~50s: 0~20s calm single warmup; 20~58s steady 2-slot; 58~75s peak
+      const sp = paceSpeed();
+      const maxConcurrent = state.elapsedSec < 20 ? 1 : (state.elapsedSec >= 58 && state.pace === 'rush') ? 3 : 2;
+      const baseInterval = state.elapsedSec < 20 ? 11.0 : state.elapsedSec < 58 ? 9.5 : 7.5;
+      const spawnInterval = baseInterval / sp;
 
       state.nextSpawnInSec -= dt;
       if (state.nextSpawnInSec <= 0 && state.activeQueue.length < maxConcurrent) {
@@ -786,7 +814,7 @@ export function createGameEngine(bus, options = {}) {
         } else if (ms.mechanic === 'rhythm_combo') {
           ms.cursor = (ms.cursor + ms.speed * dt) % 1;
         } else if (ms.mechanic === 'physics_balance') {
-          const wobble = Math.sin(state.elapsedSec * 3.8) * ms.drift * 0.42;
+          const wobble = Math.sin(state.elapsedSec * 2.0) * ms.drift * 0.40;
           ms.pos = Math.max(0.05, Math.min(0.95, ms.pos + wobble * dt));
           if (ms.pos >= ms.safeMin && ms.pos <= ms.safeMax) {
             ms.holdSec += dt;
@@ -797,8 +825,8 @@ export function createGameEngine(bus, options = {}) {
         } else if (ms.mechanic === 'order_memory' && ms.revealSec > 0) {
           ms.revealSec = Math.max(0, ms.revealSec - dt);
         } else if (ms.mechanic === 'multi_gauge') {
-          ms.vals[0] = Math.max(0.05, ms.vals[0] - 0.14 * dt);
-          ms.vals[1] = Math.max(0.05, ms.vals[1] - 0.11 * dt);
+          ms.vals[0] = Math.max(0.05, ms.vals[0] - 0.06 * sp * dt);
+          ms.vals[1] = Math.max(0.05, ms.vals[1] - 0.05 * sp * dt);
           if (ms.vals[0] >= ms.min && ms.vals[0] <= ms.max && ms.vals[1] >= ms.min && ms.vals[1] <= ms.max) {
             ms.holdSec += dt;
             if (ms.holdSec >= ms.targetHoldSec) {
@@ -808,9 +836,10 @@ export function createGameEngine(bus, options = {}) {
         }
       }
 
-      // Tick queue timers (never mid-game gameover: timeout deducts penalty + boss nag)
+      // Tick queue timers (background queued tasks drain gently at 0.35x so reading never feels unfair)
       for (const entry of state.activeQueue.slice()) {
-        entry.remainingSec -= dt;
+        const drainRate = entry.id === state.activeEventId ? 1.0 : 0.35;
+        entry.remainingSec -= dt * drainRate;
         if (entry.remainingSec <= 0) {
           handleEventTimeout(entry);
         }
@@ -992,6 +1021,7 @@ export function createGameEngine(bus, options = {}) {
       bossTurnsWon: state.bossTurnsWon,
       bossTimerSec: state.bossTimerSec,
       easterUnlocked: state.easterUnlocked,
+      pace: state.pace,
       actionCount: state.actionLogs.length,
     };
   }
@@ -1009,6 +1039,7 @@ export function createGameEngine(bus, options = {}) {
     setState,
     updateProfile,
     selectStore,
+    setPace,
     startTutorial,
     answerTutorial,
     skipTutorial,

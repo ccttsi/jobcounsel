@@ -306,6 +306,60 @@ input:focus-visible {
   box-shadow: var(--shadow);
 }
 
+.ar-pace-demo {
+  position: relative;
+  container-type: inline-size;
+  height: 18px;
+  margin-top: 6px;
+  background: #141210;
+  border: 2px solid var(--line);
+  overflow: hidden;
+}
+
+.ar-pace-zone {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 34%;
+  width: 32%;
+  background: rgba(77, 139, 85, 0.35);
+  border-left: 2px solid var(--ok);
+  border-right: 2px solid var(--ok);
+}
+
+.ar-pace-dot {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 14px;
+  height: 10px;
+  background: var(--gold);
+  border: 1px solid #141210;
+  will-change: transform;
+  animation: arPaceGlide 2.3s linear infinite alternate;
+}
+
+.ar-pace-demo[data-pace="relaxed"] .ar-pace-dot {
+  animation-duration: 3.4s;
+}
+
+.ar-pace-demo[data-pace="normal"] .ar-pace-dot {
+  animation-duration: 2.3s;
+}
+
+.ar-pace-demo[data-pace="rush"] .ar-pace-dot {
+  animation-duration: 1.35s;
+}
+
+@keyframes arPaceGlide {
+  from { transform: translate3d(2px, 0, 0); }
+  to { transform: translate3d(calc(100cqw - 18px), 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-pace-dot { animation: none; transform: translate3d(80px, 0, 0); }
+}
+
 .ar-cta-bar {
   display: flex;
   flex-wrap: wrap;
@@ -370,15 +424,22 @@ input:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 36px;
-  min-height: 36px;
-  padding: 0 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px;
   font-weight: 900;
   font-size: 14px;
   border: 2px solid #141210;
   background: var(--paper);
   color: var(--paper-ink);
   flex-shrink: 0;
+}
+
+.ar-axis-tag svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+  image-rendering: pixelated;
 }
 
 /* ==================== Screen 3: Tutorial & Opening ==================== */
@@ -453,14 +514,59 @@ input:focus-visible {
 }
 
 .ar-queue-btn {
-  min-height: 44px;
-  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+  min-height: 46px;
+  min-width: 148px;
+  padding: 7px 10px 6px;
   background: var(--panel);
   border: 2px solid var(--line);
   color: var(--ink);
   font-size: 12.5px;
   font-weight: 700;
+  text-align: left;
   cursor: pointer;
+}
+
+.ar-q-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ar-q-sec {
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.ar-q-bar {
+  display: block;
+  width: 100%;
+  height: 6px;
+  background: #141210;
+  border: 1px solid #352f29;
+  overflow: hidden;
+}
+
+.ar-q-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--ok);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+.ar-q-fill.is-warn {
+  background: var(--gold);
+}
+
+.ar-q-fill.is-danger {
+  background: var(--danger);
 }
 
 .ar-queue-btn.is-active {

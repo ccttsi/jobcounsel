@@ -140,7 +140,7 @@ function simulateOneRun({ store, seed, mode = 'random', biasAxis = null, snapsho
   let didSnapshot = false;
   let ticks = 0;
 
-  while (engine.getState().fsmState !== STATES.RECEIPT && ticks < 2500) {
+  while (engine.getState().fsmState !== STATES.RECEIPT && ticks < 3000) {
     ticks += 1;
     const dt = 0.05;
     virtualNow += mode === 'gaming' ? 40 : 50;
@@ -173,7 +173,7 @@ function simulateOneRun({ store, seed, mode = 'random', biasAxis = null, snapsho
         switch (ms.mechanic) {
           case 'reaction_catch':
           case 'rhythm_combo':
-            if (ms.cursor >= 0.36 && ms.cursor <= 0.64) engine.interactMiniGame('tap');
+            if (ms.cursor >= 0.30 && ms.cursor <= 0.70) engine.interactMiniGame('tap');
             break;
           case 'physics_balance':
             engine.interactMiniGame(ms.pos > 0.5 ? 'left' : 'right');
@@ -245,6 +245,8 @@ function simulateOneRun({ store, seed, mode = 'random', biasAxis = null, snapsho
   assert(Number.isFinite(profiled.userReceipt.wage.actualEarned), `seed ${seed}: NaN actualEarned`);
   assert(profiled.userReceipt.wage.minWage2026 === MIN_WAGE_2026, `seed ${seed}: minWage2026 mismatch`);
   assert(profiled.userReceipt.playEvidence.length >= 2, `seed ${seed}: < 2 play evidence lines`);
+  assert(typeof profiled.adminTelemetry.selected_pace === 'string', `seed ${seed}: missing selected_pace`);
+  assert(profiled.adminTelemetry.age_band_signals && typeof profiled.adminTelemetry.age_band_signals.pace === 'string', `seed ${seed}: missing age_band_signals.pace`);
 
   return { payload, profiled, state: engine.getState() };
 }

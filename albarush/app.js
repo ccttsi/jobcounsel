@@ -9,6 +9,20 @@ import { audio } from './audio/chiptune.js';
 import { createPixelStageRenderer, renderAvatarPreview } from './art/pixel-renderer.js';
 
 const STORE_IDS = ['store-1', 'store-2', 'store-3', 'store-4', 'store-5', 'store-6'];
+const STORE_ICONS = {
+  // 1. 번개 바이크 & 캠핑 기어샵 — 도트 번개 & 렌치 기어
+  'store-1': '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="1" width="4" height="2" fill="currentColor"/><rect x="5" y="3" width="4" height="2" fill="currentColor"/><rect x="4" y="5" width="7" height="2" fill="currentColor"/><rect x="7" y="7" width="5" height="2" fill="currentColor"/><rect x="6" y="9" width="4" height="2" fill="currentColor"/><rect x="4" y="11" width="4" height="2" fill="currentColor"/><rect x="3" y="13" width="3" height="2" fill="currentColor"/></svg>',
+  // 2. 심야 보드게임 & 고전 오락 연구실 — 도트 아케이드 조이스틱
+  'store-2': '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="1" width="4" height="4" fill="currentColor"/><rect x="7" y="5" width="2" height="4" fill="currentColor"/><rect x="2" y="9" width="12" height="5" fill="currentColor"/><rect x="4" y="11" width="2" height="1" fill="#141210"/><rect x="10" y="10" width="2" height="2" fill="#141210"/></svg>',
+  // 3. 네온 굿즈 & 커스텀 스튜디오 — 도트 스파크 별 & 브러시
+  'store-3': '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="1" width="2" height="14" fill="currentColor"/><rect x="1" y="7" width="14" height="2" fill="currentColor"/><rect x="5" y="5" width="6" height="6" fill="currentColor"/><rect x="7" y="7" width="2" height="2" fill="#141210"/><rect x="3" y="3" width="2" height="2" fill="currentColor"/><rect x="11" y="11" width="2" height="2" fill="currentColor"/></svg>',
+  // 4. 포근한 동네 북&펫 라운지 — 도트 강아지 발바닥
+  'store-4': '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="3" width="2" height="3" fill="currentColor"/><rect x="6" y="2" width="2" height="3" fill="currentColor"/><rect x="9" y="2" width="2" height="3" fill="currentColor"/><rect x="11" y="4" width="2" height="3" fill="currentColor"/><rect x="4" y="7" width="8" height="5" fill="currentColor"/><rect x="5" y="12" width="6" height="2" fill="currentColor"/></svg>',
+  // 5. 한정판 팝업 & 빈티지 경매샵 — 도트 가격표 태그
+  'store-5': '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="2" width="6" height="2" fill="currentColor"/><rect x="2" y="4" width="8" height="2" fill="currentColor"/><rect x="4" y="6" width="8" height="2" fill="currentColor"/><rect x="6" y="8" width="8" height="2" fill="currentColor"/><rect x="8" y="10" width="6" height="2" fill="currentColor"/><rect x="10" y="12" width="4" height="2" fill="currentColor"/><rect x="4" y="4" width="2" height="2" fill="#141210"/></svg>',
+  // 6. 24시 만능 편의·문서/복사 창구 — 도트 영수증 & 체크
+  'store-6': '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="1" width="10" height="13" fill="currentColor"/><rect x="5" y="3" width="6" height="1" fill="#141210"/><rect x="5" y="6" width="6" height="1" fill="#141210"/><rect x="5" y="9" width="4" height="1" fill="#141210"/><rect x="3" y="14" width="2" height="1" fill="currentColor"/><rect x="7" y="14" width="2" height="1" fill="currentColor"/><rect x="11" y="14" width="2" height="1" fill="currentColor"/></svg>',
+};
 const LOGO_MAP = {
   a: '/albarush/logo-mark.svg',
   b: '/albarush/logo-concept-b.svg',
@@ -86,7 +100,7 @@ function renderStoreList() {
         <p class="ar-store-title">${st.name}</p>
         <p class="ar-store-sub">${st.boss.name} (${st.boss.outfit}) · ${st.tagline}</p>
       </div>
-      <span class="ar-axis-tag" style="background:${st.accent};color:${st.accentInk};">${st.primaryAxis}</span>
+      <span class="ar-axis-tag" style="background:${st.accent};color:${st.accentInk};" aria-hidden="true">${STORE_ICONS[st.id] || ''}</span>
     `;
     btn.addEventListener('click', () => {
       audio.playSfx('tap');
@@ -141,16 +155,43 @@ function renderQueueStrip(st) {
   const wrap = $('queueStrip');
   wrap.innerHTML = '';
   for (const q of st.activeQueue) {
+    const ratio = Math.max(0, Math.min(1, q.remainingSec / Math.max(1, q.maxSec || 22)));
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'ar-queue-btn' + (st.activeEntry && st.activeEntry.id === q.id ? ' is-active' : '');
-    b.textContent = `${q.event.title} (${Math.ceil(q.remainingSec)}초)`;
+    b.dataset.qid = q.id;
+    const barCls = ratio <= 0.25 ? ' is-danger' : ratio <= 0.55 ? ' is-warn' : '';
+    b.innerHTML = `<span class="ar-q-top"><span>${q.event.title}</span><span class="ar-q-sec">${Math.ceil(q.remainingSec)}초</span></span><span class="ar-q-bar"><i class="ar-q-fill${barCls}" style="transform:scaleX(${ratio.toFixed(3)})"></i></span>`;
     b.addEventListener('click', () => {
       audio.playSfx('tap');
       engine.activateEvent(q.id);
       renderPlayDeck();
     });
     wrap.appendChild(b);
+  }
+}
+
+function updateQueueBars(st) {
+  const wrap = $('queueStrip');
+  if (!wrap) return;
+  const qMap = new Map((st.activeQueue || []).map((q) => [q.id, q]));
+  const btns = wrap.querySelectorAll('.ar-queue-btn');
+  if (btns.length !== qMap.size) {
+    renderQueueStrip(st);
+    return;
+  }
+  for (const b of btns) {
+    const q = qMap.get(b.dataset.qid);
+    if (!q) { renderQueueStrip(st); return; }
+    const ratio = Math.max(0, Math.min(1, q.remainingSec / Math.max(1, q.maxSec || 22)));
+    const secEl = b.querySelector('.ar-q-sec');
+    if (secEl) secEl.textContent = `${Math.ceil(q.remainingSec)}초`;
+    const fill = b.querySelector('.ar-q-fill');
+    if (fill) {
+      fill.style.transform = `scaleX(${ratio.toFixed(3)})`;
+      fill.classList.toggle('is-danger', ratio <= 0.25);
+      fill.classList.toggle('is-warn', ratio > 0.25 && ratio <= 0.55);
+    }
   }
 }
 
@@ -348,7 +389,7 @@ function renderBossDeck(st) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'ar-choice-btn';
-    b.textContent = `[${card.axis}] ${card.label}`;
+    b.textContent = card.label;
     b.addEventListener('click', () => {
       engine.chooseBossCard(card.id);
       if (renderer) renderer.triggerShake(0.25);
@@ -522,7 +563,10 @@ function bindEvents() {
 
   bus.on(EVENTS.TOAST, ({ text }) => showToast(text));
 
-  bus.on(EVENTS.SHIFT_TICK, (st) => updateHud(st));
+  bus.on(EVENTS.SHIFT_TICK, (st) => {
+    updateHud(st);
+    if (st.fsmState === STATES.PLAYING) updateQueueBars(st);
+  });
 
   bus.on(EVENTS.EVENT_SPAWN, () => renderPlayDeck());
   bus.on(EVENTS.EVENT_ACTIVATE, () => renderPlayDeck());
@@ -625,6 +669,44 @@ function bindEvents() {
       renderPlayDeck();
     }
   });
+
+  // Pace selector (synced between Customize screen, Live Preview Animation, Topbar In-Game HUD, Engine & BGM)
+  const PACE_ORDER = ['relaxed', 'normal', 'rush'];
+  const PACE_LABELS = { relaxed: '여유', normal: '보통', rush: '빠름' };
+  const PACE_TEMPO = { relaxed: 0.88, normal: 1.0, rush: 1.15 };
+
+  const applyPace = (nextPace, notify = false) => {
+    const p = PACE_ORDER.includes(nextPace) ? nextPace : 'normal';
+    engine.setPace(p);
+    if (audio.setTempoScale) audio.setTempoScale(PACE_TEMPO[p]);
+    const demo = $('paceDemo');
+    if (demo) demo.dataset.pace = p;
+    const hudBtn = $('hudPaceBtn');
+    if (hudBtn) hudBtn.textContent = `속도: ${PACE_LABELS[p]}`;
+    const pg = $('paceGroup');
+    if (pg) {
+      pg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pace === p)));
+    }
+    if (notify) showToast(`진행 속도를 '${PACE_LABELS[p]}'으로 바꿨습니다.`);
+  };
+
+  if ($('paceGroup')) {
+    $('paceGroup').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pace]');
+      if (!btn) return;
+      audio.playSfx('tap');
+      applyPace(btn.dataset.pace, false);
+    });
+  }
+
+  if ($('hudPaceBtn')) {
+    $('hudPaceBtn').addEventListener('click', () => {
+      audio.playSfx('tap');
+      const cur = engine.getState().pace || 'normal';
+      const next = PACE_ORDER[(PACE_ORDER.indexOf(cur) + 1) % PACE_ORDER.length];
+      applyPace(next, true);
+    });
+  }
 
   // Topbar audio / pause / save controls
   $('bgmBtn').addEventListener('click', () => {

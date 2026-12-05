@@ -257,10 +257,11 @@ export function createPixelStageRenderer(canvas) {
         : null;
 
     for (const z of zones) {
-      const zw = 112;
-      const zh = 58;
-      const zx = Math.round(z.x * W - zw / 2);
-      const zy = Math.round(z.y * H - zh / 2);
+      const zw = 118;
+      const zh = 62;
+      const minY = Math.round(H * 0.28) + 18;
+      const zx = Math.max(12, Math.min(W - zw - 12, Math.round(z.x * W - zw / 2)));
+      const zy = Math.max(minY, Math.min(H - zh - 12, Math.round(z.y * H - zh / 2)));
       zoneRects.push({ id: z.id, x: zx, y: zy, w: zw, h: zh });
 
       const queuedHere = activeQueue.find((q) => q.event.zone === z.id);
@@ -283,11 +284,23 @@ export function createPixelStageRenderer(canvas) {
       ctx.fillStyle = '#f4ecd8';
       ctx.font = 'bold 12px Pretendard, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(z.label, zx + zw / 2, zy + zh - 14);
+      ctx.fillText(z.label, zx + zw / 2, zy + zh - 20);
+
+      // Shrinking deadline progress bar directly inside the zone block
+      if (queuedHere) {
+        const ratio = Math.max(0, Math.min(1, queuedHere.remainingSec / Math.max(1, queuedHere.maxSec || 22)));
+        const barX = zx + 6;
+        const barY = zy + zh - 11;
+        const barW = zw - 12;
+        ctx.fillStyle = '#141210';
+        ctx.fillRect(barX, barY, barW, 6);
+        ctx.fillStyle = ratio > 0.55 ? '#4d8b55' : ratio > 0.25 ? '#f0b429' : '#d64545';
+        ctx.fillRect(barX, barY, Math.round(barW * ratio), 6);
+      }
 
       // Alert indicator if crisis waiting here
       if (queuedHere || isSpatialTarget) {
-        const pulse = Math.sin(animTime * 9) > 0;
+        const pulse = Math.sin(animTime * 6) > 0;
         ctx.fillStyle = isSpatialTarget ? '#4d8b55' : pulse ? '#f0b429' : accent;
         ctx.fillRect(zx + zw - 24, zy - 10, 20, 20);
         ctx.fillStyle = '#141210';

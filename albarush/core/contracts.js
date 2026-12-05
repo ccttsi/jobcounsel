@@ -28,10 +28,10 @@ export const RIASEC_LABELS = Object.freeze({
 /** 2026년 대한민국 법정 최저시급 (고용노동부 고시 기준, 원) */
 export const MIN_WAGE_2026 = 10320;
 
-/** 90초 시프트(게임 72초 본편 + 18초 정산 대결) = 가상 근무 1.5시간 환산 (1분 = 가상 근무 1시간) */
-export const SHIFT_SECONDS = 90;
-export const WORK_PHASE_SECONDS = 72;
-export const BOSS_PHASE_SECONDS = 18;
+/** 105초 시프트(게임 75초 본편 + 30초 정산 대결) = 가상 근무 1.75시간 환산 (1분 = 가상 근무 1시간) */
+export const SHIFT_SECONDS = 105;
+export const WORK_PHASE_SECONDS = 75;
+export const BOSS_PHASE_SECONDS = 30;
 export const VIRTUAL_HOURS_PER_MINUTE = 1;
 
 export const MECHANIC_TYPES = Object.freeze([
@@ -191,7 +191,12 @@ export function createAdminTelemetry(data = {}) {
     riasecScores: normalizeRiasecVector(data.riasecScores),
     riasecRanks: Array.isArray(data.riasecRanks) ? data.riasecRanks.slice(0, 6) : RIASEC_KEYS.slice(),
     fullKsa: Array.isArray(data.fullKsa) ? data.fullKsa.slice() : [],
+    selected_pace: String(data.selected_pace || 'normal'),
+    pace_history: Array.isArray(data.pace_history) ? data.pace_history.slice() : [],
     age_band_est: String(data.age_band_est || 'unknown'),
+    age_band_confidence: String(data.age_band_confidence || 'low'),
+    age_band_signals: data.age_band_signals && typeof data.age_band_signals === 'object' ? { ...data.age_band_signals } : {},
+    age_band_summary: String(data.age_band_summary || ''),
     crisis_queue_order: Array.isArray(data.crisis_queue_order) ? data.crisis_queue_order.slice() : [],
     path_efficiency_score: Number(data.path_efficiency_score || 0),
     decision_gap_ms: Array.isArray(data.decision_gap_ms) ? data.decision_gap_ms.slice() : [],

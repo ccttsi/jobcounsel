@@ -208,15 +208,34 @@ export function scorePayload(payload = {}) {
     grade = 'REPEAT';
   }
 
-  let ageBand = 'unknown';
+  const pace = String(payload.pace || 'normal');
+  const paceHistory = Array.isArray(payload.paceHistory) ? payload.paceHistory.slice(0, 20) : [];
+  const commuteItem = Number(payload.commuteItem ?? 0);
+  let tutSignal = null;
   if (tutorialResult && Array.isArray(tutorialResult.answers)) {
     const tally = {};
     for (const a of tutorialResult.answers) {
       if (a && a.ageHint) tally[a.ageHint] = (tally[a.ageHint] || 0) + 1;
     }
     const top = Object.entries(tally).sort((a, b) => b[1] - a[1])[0];
-    if (top) ageBand = top[0];
+    if (top) tutSignal = top[0];
   }
+  const validReact = reactionMs.filter((n) => n >= 200 && n <= 15000);
+  const avgReactClean = validReact.length ? Math.round(validReact.reduce((a, b) => a + b, 0) / validReact.length) : null;
+  const reactSignal = avgReactClean == null ? null : avgReactClean < 1150 ? '20s' : avgReactClean <= 2100 ? '30s' : '40s+';
+  const loweredMidShift = paceHistory.some((h) => h && h.pace === 'relaxed' && h.phase === 'PLAYING');
+  const paceSignal = pace === 'relaxed' || loweredMidShift ? '40s+' : pace === 'rush' ? '20s' : '30s';
+  const itemSignal = commuteItem === 1 ? '30s' : commuteItem === 3 ? '10s' : '20s';
+  const w = { '10s': 0, '20s': 0, '30s': 0, '40s+': 0 };
+  if (tutSignal && w[tutSignal] != null) w[tutSignal] += 0.40;
+  if (reactSignal && w[reactSignal] != null) w[reactSignal] += 0.25;
+  if (w[paceSignal] != null) w[paceSignal] += 0.20;
+  if (w[itemSignal] != null) w[itemSignal] += 0.15;
+  const rankedAge = Object.entries(w).sort((a, b) => b[1] - a[1]);
+  const ageBand = rankedAge[0][1] > 0 ? rankedAge[0][0] : 'unknown';
+  const ageConfidence = rankedAge[0][1] >= 0.60 ? 'high' : rankedAge[0][1] >= 0.35 ? 'medium' : 'low';
+  const paceKo = pace === 'relaxed' ? '여유' : pace === 'rush' ? '빠름' : '보통';
+  const ageSummary = `추정 ${ageBand} (신뢰도 ${ageConfidence}) · 진행속도 ${paceKo}${loweredMidShift ? '(중도 하향)' : ''} · 튜토리얼 ${tutSignal || '미응답'} · 평균 반응 ${avgReactClean != null ? avgReactClean + 'ms' : '-'} · 소지품 ${itemSignal}`;
 
   const topInfo = RIASEC_LABELS[ranks[0]] || RIASEC_LABELS.R;
   const secInfo = RIASEC_LABELS[ranks[1]] || RIASEC_LABELS.C;
@@ -249,7 +268,20 @@ export function scorePayload(payload = {}) {
       riasecScores: scores,
       riasecRanks: ranks,
       fullKsa,
+      selected_pace: pace,
+      pace_history: paceHistory,
       age_band_est: ageBand,
+      age_band_confidence: ageConfidence,
+      age_band_signals: {
+        tutorial: tutSignal || 'none',
+        reaction_ms: reactSignal || 'none',
+        avg_reaction_ms: avgReactClean,
+        pace: paceSignal,
+        selected_pace: pace,
+        lowered_mid_shift: loweredMidShift,
+        commute_item: itemSignal,
+      },
+      age_band_summary: ageSummary,
       crisis_queue_order: Array.isArray(payload.crisisQueueOrder) ? payload.crisisQueueOrder.slice(0, 40) : [],
       path_efficiency_score: pathEfficiency,
       decision_gap_ms: decisionGapMs,

@@ -120,18 +120,67 @@ export function computePathEfficiency(zonePath = [], zones = []) {
 }
 
 /**
- * Estimate age band strictly from tutorial cultural/digital hints (admin telemetry only).
+ * Combined 4-signal implicit age-band inference (admin telemetry only — never shown to users).
+ * Signals: tutorial tree (0.40) + reaction speed ms (0.25) + selected/adjusted pace (0.20) + commute item (0.15).
  */
-function estimateAgeBand(tutorialResult) {
-  if (!tutorialResult || !Array.isArray(tutorialResult.answers)) return 'unknown';
-  const tally = {};
-  for (const a of tutorialResult.answers) {
-    if (a && a.ageHint) {
-      tally[a.ageHint] = (tally[a.ageHint] || 0) + 1;
+function estimateCombinedAgeBand(payload, reactionMsList = []) {
+  const tutorialResult = payload.tutorialResult || null;
+  const pace = String(payload.pace || 'normal');
+  const paceHistory = Array.isArray(payload.paceHistory) ? payload.paceHistory : [];
+  const commuteItem = Number(payload.commuteItem ?? 0);
+
+  // 1) Tutorial signal
+  const tutTally = {};
+  if (tutorialResult && Array.isArray(tutorialResult.answers)) {
+    for (const a of tutorialResult.answers) {
+      if (a && a.ageHint) tutTally[a.ageHint] = (tutTally[a.ageHint] || 0) + 1;
     }
   }
-  const top = Object.entries(tally).sort((a, b) => b[1] - a[1])[0];
-  return top ? top[0] : 'unknown';
+  const tutTop = Object.entries(tutTally).sort((a, b) => b[1] - a[1])[0];
+  const tutSignal = tutTop ? tutTop[0] : null;
+
+  // 2) Reaction speed signal
+  const validReact = reactionMsList.filter((n) => n >= 200 && n <= 15000);
+  const avgReact = validReact.length
+    ? Math.round(validReact.reduce((a, b) => a + b, 0) / validReact.length)
+    : null;
+  const reactSignal = avgReact == null ? null : avgReact < 1150 ? '20s' : avgReact <= 2100 ? '30s' : '40s+';
+
+  // 3) Pace choice & mid-game pace shift signal
+  const loweredMidShift = paceHistory.some((h) => h && h.pace === 'relaxed' && h.phase === 'PLAYING');
+  const paceSignal = pace === 'relaxed' || loweredMidShift ? '40s+' : pace === 'rush' ? '20s' : '30s';
+
+  // 4) Commute item signal (0:가방, 1:텀블러, 2:헤드폰, 3:스케이트)
+  const itemSignal = commuteItem === 1 ? '30s' : commuteItem === 3 ? '10s' : '20s';
+
+  const weights = { '10s': 0, '20s': 0, '30s': 0, '40s+': 0 };
+  const addW = (band, w) => { if (band && weights[band] != null) weights[band] += w; };
+  addW(tutSignal, 0.40);
+  addW(reactSignal, 0.25);
+  addW(paceSignal, 0.20);
+  addW(itemSignal, 0.15);
+
+  const ranked = Object.entries(weights).sort((a, b) => b[1] - a[1]);
+  const bestBand = ranked[0][1] > 0 ? ranked[0][0] : 'unknown';
+  const topWeight = ranked[0][1];
+  const confidence = topWeight >= 0.60 ? 'high' : topWeight >= 0.35 ? 'medium' : 'low';
+  const paceKo = pace === 'relaxed' ? '여유' : pace === 'rush' ? '빠름' : '보통';
+  const summary = `추정 ${bestBand} (신뢰도 ${confidence}) · 진행속도 ${paceKo}${loweredMidShift ? '(중도 하향)' : ''} · 튜토리얼 ${tutSignal || '미응답'} · 평균 반응 ${avgReact != null ? avgReact + 'ms' : '-'} · 소지품 ${itemSignal}`;
+
+  return {
+    est: bestBand,
+    confidence,
+    summary,
+    signals: {
+      tutorial: tutSignal || 'none',
+      reaction_ms: reactSignal || 'none',
+      avg_reaction_ms: avgReact,
+      pace: paceSignal,
+      selected_pace: pace,
+      lowered_mid_shift: loweredMidShift,
+      commute_item: itemSignal,
+    },
+  };
 }
 
 /**
@@ -387,11 +436,17 @@ export function computeLocalProfile(payload = {}, opts = {}) {
   });
   if (!opts.skipStorage) saveScoreSnapshot(scores);
 
+  const ageCombined = estimateCombinedAgeBand(payload, auth.reaction_ms);
   const adminTelemetry = createAdminTelemetry({
     riasecScores: scores,
     riasecRanks: ranks,
     fullKsa,
-    age_band_est: estimateAgeBand(tutorialResult),
+    selected_pace: String(payload.pace || 'normal'),
+    pace_history: Array.isArray(payload.paceHistory) ? payload.paceHistory : [],
+    age_band_est: ageCombined.est,
+    age_band_confidence: ageCombined.confidence,
+    age_band_signals: ageCombined.signals,
+    age_band_summary: ageCombined.summary,
     crisis_queue_order: Array.isArray(payload.crisisQueueOrder) ? payload.crisisQueueOrder : [],
     path_efficiency_score: pathEfficiency,
     decision_gap_ms: auth.decision_gap_ms,
@@ -471,6 +526,9 @@ export async function profileShift(payload = {}, opts = {}) {
         zonePath: payload.zonePath,
         crisisQueueOrder: payload.crisisQueueOrder,
         easterUnlocked: payload.easterUnlocked,
+        pace: payload.pace || 'normal',
+        paceHistory: payload.paceHistory || [],
+        commuteItem: payload.commuteItem ?? 0,
         localPlaySeq: localResult.adminTelemetry.local_play_seq,
         deviceFpHash: localResult.adminTelemetry.device_fp_hash,
       }),

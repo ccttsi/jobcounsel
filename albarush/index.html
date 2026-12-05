@@ -21,12 +21,13 @@
   </button>
 
   <div id="hudMetrics" class="ar-hud-metrics hidden" aria-live="polite">
-    <span class="ar-hud-chip">남은 시간 <strong id="hudTimer" class="tabular">90초</strong></span>
-    <span class="ar-hud-chip">정산액 <strong id="hudWage" class="tabular">15,480원</strong></span>
+    <span class="ar-hud-chip">남은 시간 <strong id="hudTimer" class="tabular">105초</strong></span>
+    <span class="ar-hud-chip">정산액 <strong id="hudWage" class="tabular">18,060원</strong></span>
     <span class="ar-hud-chip">콤보 <strong id="hudCombo" class="tabular">0</strong></span>
   </div>
 
   <div class="ar-top-actions">
+    <button type="button" id="hudPaceBtn" class="ar-btn ar-btn-sm" aria-label="진행 속도 변경">속도: 보통</button>
     <button type="button" id="bgmBtn" class="ar-btn ar-btn-sm" aria-pressed="false">음악 켜짐</button>
     <button type="button" id="sfxBtn" class="ar-btn ar-btn-sm" aria-pressed="false">효과음</button>
     <button type="button" id="pauseBtn" class="ar-btn ar-btn-sm hidden">일시정지</button>
@@ -46,8 +47,8 @@
 
     <div class="ar-hero-panel">
       <div>
-        <h1 class="ar-h1">90초 대타 뛰고 2026 최저시급 정산 받자</h1>
-        <p class="ar-lead">여섯 가게 중 한 곳에 바로 출근합니다. 닉네임과 옷차림만 고르고 눌러 주세요.</p>
+        <h1 class="ar-h1">알바 대타 뛰고 2026 최저시급 정산 받자</h1>
+        <p class="ar-lead">여섯 가게 중 한 곳에 바로 출근합니다. 닉네임·옷차림·진행 속도를 고르고 눌러 주세요.</p>
       </div>
 
       <div class="ar-form-grid">
@@ -93,6 +94,19 @@
             <button type="button" class="ar-toggle" data-item="3" aria-pressed="false">스케이트</button>
           </div>
         </div>
+
+        <div class="ar-field">
+          <label>진행 속도</label>
+          <div class="ar-toggle-row" id="paceGroup">
+            <button type="button" class="ar-toggle" data-pace="relaxed" aria-pressed="false">여유</button>
+            <button type="button" class="ar-toggle" data-pace="normal" aria-pressed="true">보통</button>
+            <button type="button" class="ar-toggle" data-pace="rush" aria-pressed="false">빠름</button>
+          </div>
+          <div class="ar-pace-demo" id="paceDemo" data-pace="normal" aria-hidden="true">
+            <span class="ar-pace-zone"></span>
+            <i class="ar-pace-dot"></i>
+          </div>
+        </div>
       </div>
 
       <div class="ar-cta-bar">
@@ -107,7 +121,7 @@
     <div class="ar-street-head">
       <div>
         <h2 class="ar-h1">오늘 대타 뛸 가게를 고르세요</h2>
-        <p class="ar-lead">2026년 법정 최저시급 10,320원 기준 · 90초 시프트(가상 근무 1.5시간 환산)</p>
+        <p class="ar-lead">2026년 법정 최저시급 10,320원 기준 · 105초 시프트(가상 근무 1.75시간 환산)</p>
       </div>
       <button type="button" id="backCustomizeBtn" class="ar-btn">캐릭터 다시 꾸미기</button>
     </div>
