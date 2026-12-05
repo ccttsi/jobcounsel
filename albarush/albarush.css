@@ -1406,6 +1406,27 @@ input:focus-visible {
   transition: transform 0.1s steps(2, end);
 }
 
+.ar-choice-btn.ar-choice-has-tag {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ar-tradeoff-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 7px;
+  background: #2e222f;
+  border: 1px solid #f9c22b;
+  color: #f9c22b;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .ar-choice-btn:active {
   transform: translate3d(2px, 2px, 0);
 }
