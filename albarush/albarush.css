@@ -1437,6 +1437,138 @@ input:focus-visible {
   cursor: pointer;
 }
 
+/* Fever Gauge + Store Active Rush Skill Bar */
+.ar-rush-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: #2e222f;
+  border: 2px solid #625565;
+}
+
+.ar-fever-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ar-fever-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.ar-fever-label {
+  color: #e7d5b3;
+}
+
+.ar-fever-box.is-fever .ar-fever-label {
+  color: #fbff86;
+}
+
+.ar-fever-pct {
+  color: #f9c22b;
+  font-variant-numeric: tabular-nums;
+}
+
+.ar-fever-track {
+  height: 12px;
+  background: #181425;
+  border: 2px solid #625565;
+  overflow: hidden;
+  position: relative;
+}
+
+.ar-fever-fill {
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #f9c22b 0px,
+    #f9c22b 10px,
+    #fb6b1d 10px,
+    #fb6b1d 12px
+  );
+  transition: width 0.14s steps(4, end);
+}
+
+.ar-fever-box.is-fever .ar-fever-track {
+  border-color: #fbff86;
+}
+
+.ar-fever-box.is-fever .ar-fever-fill {
+  background: repeating-linear-gradient(
+    90deg,
+    #fbff86 0px,
+    #fbff86 10px,
+    #ea4f36 10px,
+    #ea4f36 14px
+  );
+}
+
+.ar-rush-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 12px;
+  background: #3e3546;
+  border: 2px solid #625565;
+  color: #9babbf;
+  font-size: 12.5px;
+  font-weight: 900;
+  white-space: nowrap;
+  cursor: not-allowed;
+  flex-shrink: 0;
+  transition: transform 0.08s steps(2, end), background 0.1s steps(2, end);
+}
+
+.ar-rush-btn.is-ready {
+  background: #f9c22b;
+  border-color: #fbff86;
+  color: #2e222f;
+  box-shadow: 2px 2px 0 #181425;
+  cursor: pointer;
+}
+
+.ar-rush-btn.is-ready:hover {
+  background: #fbff86;
+}
+
+.ar-rush-btn.is-ready:active {
+  transform: translate3d(2px, 2px, 0);
+}
+
+.ar-rush-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: #2e222f;
+  color: #f9c22b;
+  border: 1px solid #625565;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.ar-rush-btn.is-ready .ar-rush-kbd {
+  border-color: #2e222f;
+  color: #fbff86;
+}
+
+.ar-rush-cd {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 5px;
+  background: rgba(24, 20, 37, 0.25);
+}
+
 .ar-queue-strip {
   display: flex;
   flex-wrap: wrap;

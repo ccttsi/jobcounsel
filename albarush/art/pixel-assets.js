@@ -3,7 +3,7 @@
  * Zero third-party sprites, tiles, or copyrighted assets. Fully owned for commercial use.
  *
  * Includes:
- *  - drawBossPortrait: 24x24 detailed talking boss portraits for all 6 stores
+ *  - drawBossPortrait: 32x32 Hi-Bit detailed talking boss portraits for all 6 stores
  *  - drawLockerBackdrop: cozy staff dressing-room backdrop for Customize screen
  *  - drawStoreInterior: 6 genuinely distinct store architectures, floors & wall decor
  *  - drawZoneProp: 24 bespoke pixel furniture/props (6 stores x 4 zones)
@@ -17,167 +17,211 @@ function pxRect(ctx, ox, oy, px, gx, gy, w, h, col) {
 }
 
 /**
- * Draw a crisp 24x24 detailed talking boss portrait for dialogue sim & street speech bubble.
+ * Draw a crisp 32x32 Hi-Bit talking boss portrait (Resurrect 64 palette)
+ * for dialogue sim & street speech bubble. Total footprint: 32*px x 32*px.
  */
 export function drawBossPortrait(ctx, x, y, px, spriteId = 'boss_r', frame = 0, talking = false) {
   const r = (gx, gy, w, h, col) => pxRect(ctx, x, y, px, gx, gy, w, h, col);
-  const bob = talking && frame % 2 === 1 ? -0.5 : 0;
+  const bob = talking && frame % 2 === 1 ? -1 : 0;
   const mouthOpen = talking && frame % 2 === 1;
   const blink = !talking && frame % 16 === 0;
-  const skin = spriteId === 'boss_s' || spriteId === 'boss_a' ? '#f6d1ae' : '#ebb98f';
-  const skinSh = '#d49d72';
-  const ink = '#141210';
+  const skin = spriteId === 'boss_s' || spriteId === 'boss_a' ? '#f7cfa9' : '#e8b082';
+  const skinHi = '#fde4c6';
+  const skinSh = '#c78b62';
+  const ink = '#2e222f';
 
-  // Portrait framing aura
-  r(1, 1, 22, 22, '#1d1916');
-  r(2, 2, 20, 20, '#2b251f');
+  // Store-specific portrait backdrop & pixel vignette (Resurrect 64)
+  const bgMap = {
+    boss_r: ['#3e3546', '#4d2b32', '#ea4f36'],
+    boss_i: ['#2e222f', '#323353', '#8fd3ff'],
+    boss_a: ['#3e3546', '#6b3e75', '#f68181'],
+    boss_s: ['#3e3546', '#1e6f50', '#91db69'],
+    boss_e: ['#2e222f', '#4d2b32', '#f9c22b'],
+    boss_c: ['#323353', '#4d65b4', '#8fd3ff'],
+  };
+  const [bgOuter, bgInner, bgAcc] = bgMap[spriteId] || bgMap.boss_r;
+  r(0, 0, 32, 32, ink);
+  r(1, 1, 30, 30, bgOuter);
+  r(3, 3, 26, 26, bgInner);
+  // Subtle Bayer corner highlights
+  r(3, 3, 2, 1, bgAcc); r(3, 3, 1, 2, bgAcc);
+  r(27, 3, 2, 1, bgAcc); r(28, 3, 1, 2, bgAcc);
 
-  // Neck & shoulders base
-  r(9, 15 + bob, 6, 3, skinSh);
+  // Common head/neck silhouette (ears + jaw shading + sel-out)
+  r(12, 20 + bob, 8, 4, skinSh);
+  r(13, 20 + bob, 6, 3, skin);
+  // Ears
+  r(7, 13 + bob, 2, 4, skinSh);
+  r(23, 13 + bob, 2, 4, skinSh);
+  // Face outline & fill
+  r(8, 8 + bob, 16, 13, ink);
+  r(9, 9 + bob, 14, 11, skin);
+  r(10, 9 + bob, 12, 2, skinHi); // forehead highlight
+  r(9, 18 + bob, 14, 2, skinSh); // jaw shadow
 
   if (spriteId === 'boss_r') {
-    // 강철수: Welding goggles on forehead, bandana, rugged work jacket, wrench badge
-    r(4, 17 + bob, 16, 6, '#394654');
-    r(7, 17 + bob, 10, 6, '#d95b2b');
-    r(10, 18 + bob, 4, 5, '#25211d');
-    r(15, 19 + bob, 3, 2, '#f0b429'); // wrench pin
-    // Head
-    r(6, 6 + bob, 12, 10, skin);
-    r(6, 13 + bob, 12, 3, '#c89a74'); // stubble chin
-    // Hair & bandana
-    r(5, 4 + bob, 14, 3, '#2d2622');
-    r(5, 5 + bob, 14, 2, '#d95b2b');
+    // 강철수: Rugged mechanic jacket, orange bandana, brass welding goggles, stubble
+    r(4, 23 + bob, 24, 8, ink);
+    r(5, 24 + bob, 22, 7, '#484a77');
+    r(9, 24 + bob, 14, 7, '#ea4f36');
+    r(13, 25 + bob, 6, 6, '#3e3546');
+    r(14, 26 + bob, 4, 5, '#625565');
+    r(21, 26 + bob, 4, 2, '#f9c22b'); // wrench badge
+    r(22, 27 + bob, 2, 1, '#fbff86');
+    // Stubble jaw
+    r(9, 17 + bob, 14, 3, '#b8825c');
+    // Dark spiked hair + bandana
+    r(7, 5 + bob, 18, 4, ink);
+    r(8, 6 + bob, 16, 3, '#3e3546');
+    r(7, 8 + bob, 18, 3, '#ea4f36');
+    r(9, 8 + bob, 14, 1, '#fb6b1d');
     // Welding goggles on forehead
-    r(6, 4 + bob, 5, 3, '#595047');
-    r(13, 4 + bob, 5, 3, '#595047');
-    r(7, 5 + bob, 3, 1, '#f0b429');
-    r(14, 5 + bob, 3, 1, '#f0b429');
-    r(11, 5 + bob, 2, 1, ink);
-    // Eyes & eyebrows
-    r(7, 9 + bob, 3, 1, ink);
-    r(14, 9 + bob, 3, 1, ink);
-    r(8, 10 + bob, 2, blink ? 1 : 2, ink);
-    r(14, 10 + bob, 2, blink ? 1 : 2, ink);
-    // Mouth
-    r(10, 14 + bob, 4, mouthOpen ? 2 : 1, ink);
-    if (mouthOpen) r(11, 14 + bob, 2, 1, '#f4ecd8');
+    r(8, 6 + bob, 7, 4, '#625565');
+    r(17, 6 + bob, 7, 4, '#625565');
+    r(9, 7 + bob, 5, 2, '#f9c22b');
+    r(18, 7 + bob, 5, 2, '#f9c22b');
+    r(10, 7 + bob, 2, 1, '#fbff86');
+    r(19, 7 + bob, 2, 1, '#fbff86');
+    r(15, 7 + bob, 2, 2, ink);
+    // Thick brows & determined eyes
+    r(10, 12 + bob, 4, 1, ink);
+    r(18, 12 + bob, 4, 1, ink);
+    r(11, 13 + bob, 2, blink ? 1 : 2, ink);
+    r(19, 13 + bob, 2, blink ? 1 : 2, ink);
+    if (!blink) { r(11, 13 + bob, 1, 1, '#ffffff'); r(19, 13 + bob, 1, 1, '#ffffff'); }
+    // Grin / talking mouth
+    r(13, 17 + bob, 6, mouthOpen ? 2 : 1, ink);
+    if (mouthOpen) r(14, 17 + bob, 4, 1, '#ffffff');
   } else if (spriteId === 'boss_i') {
-    // 이박사: White lab coat, cyan tie, tousled dark hair, thick round reflective glasses
-    r(4, 17 + bob, 16, 6, '#e8e4da');
-    r(9, 17 + bob, 6, 6, '#2d7d9a');
-    r(11, 17 + bob, 2, 5, '#1b3a4b');
-    r(6, 19 + bob, 2, 3, '#d95b2b'); // pocket pen
-    // Head
-    r(6, 6 + bob, 12, 10, skin);
+    // 이박사: Lab coat, teal tie, tousled scientist hair, thick cyan-glint glasses
+    r(4, 23 + bob, 24, 8, ink);
+    r(5, 24 + bob, 22, 7, '#e7d5b3');
+    r(6, 24 + bob, 20, 6, '#ffffff');
+    r(12, 24 + bob, 8, 7, '#4d9be6');
+    r(15, 24 + bob, 2, 7, '#323353');
+    r(8, 26 + bob, 2, 4, '#ea4f36'); // pocket pen
+    r(10, 27 + bob, 1, 3, '#f9c22b');
     // Tousled hair
-    r(5, 3 + bob, 14, 4, '#242a34');
-    r(4, 5 + bob, 2, 4, '#242a34');
-    r(18, 5 + bob, 2, 4, '#242a34');
-    r(8, 2 + bob, 3, 2, '#242a34');
+    r(7, 4 + bob, 18, 5, ink);
+    r(8, 5 + bob, 16, 4, '#323353');
+    r(11, 3 + bob, 4, 2, '#323353');
+    r(16, 4 + bob, 3, 2, '#4d65b4'); // hair sheen
+    r(7, 8 + bob, 2, 5, '#323353');
+    r(23, 8 + bob, 2, 5, '#323353');
     // Thick round pixel glasses with cyan glint
-    r(6, 9 + bob, 5, 4, ink);
-    r(13, 9 + bob, 5, 4, ink);
-    r(11, 10 + bob, 2, 1, ink);
-    r(7, 10 + bob, 3, 2, '#89d4e8');
-    r(14, 10 + bob, 3, 2, '#89d4e8');
-    r(7, 10 + bob, 1, 1, '#ffffff');
-    r(14, 10 + bob, 1, 1, '#ffffff');
+    r(9, 12 + bob, 6, 5, ink);
+    r(17, 12 + bob, 6, 5, ink);
+    r(15, 13 + bob, 2, 1, ink);
+    r(10, 13 + bob, 4, 3, '#8fd3ff');
+    r(18, 13 + bob, 4, 3, '#8fd3ff');
+    r(10, 13 + bob, 2, 1, '#ffffff');
+    r(18, 13 + bob, 2, 1, '#ffffff');
+    r(12, 14 + bob, 1, blink ? 1 : 2, ink);
+    r(20, 14 + bob, 1, blink ? 1 : 2, ink);
     // Mouth
-    r(10, 14 + bob, 4, mouthOpen ? 2 : 1, '#5e3f32');
+    r(14, 18 + bob, 4, mouthOpen ? 2 : 1, '#7a4841');
   } else if (spriteId === 'boss_a') {
-    // 최아람: Tilted magenta artist beret, gold scarf, dark studio smock, bright expressive eyes
-    r(4, 17 + bob, 16, 6, '#2b2433');
-    r(6, 17 + bob, 12, 2, '#f0b429'); // gold scarf
-    r(13, 19 + bob, 3, 4, '#f0b429');
-    r(6, 20 + bob, 2, 2, '#c84b6b'); // paint dab
-    // Head & bob hair
-    r(5, 7 + bob, 14, 9, '#3a2a3d');
-    r(6, 7 + bob, 12, 9, skin);
-    r(5, 9 + bob, 2, 7, '#3a2a3d');
-    r(17, 9 + bob, 2, 7, '#3a2a3d');
-    // Tilted beret
-    r(4, 3 + bob, 15, 4, '#c84b6b');
-    r(6, 2 + bob, 10, 2, '#e86f8c');
-    r(10, 1 + bob, 2, 1, '#f0b429');
-    // Expressive eyes
-    r(8, 10 + bob, 2, blink ? 1 : 2, ink);
-    r(14, 10 + bob, 2, blink ? 1 : 2, ink);
+    // 최아람: Magenta artist beret, gold scarf, dark studio smock, bright anime-pixel eyes
+    r(4, 23 + bob, 24, 8, ink);
+    r(5, 24 + bob, 22, 7, '#3e3546');
+    r(8, 24 + bob, 16, 3, '#f9c22b'); // gold scarf
+    r(18, 26 + bob, 4, 5, '#f9c22b');
+    r(19, 27 + bob, 2, 4, '#fbff86');
+    r(8, 28 + bob, 3, 2, '#f68181'); // paint dab
+    // Bob hair
+    r(7, 8 + bob, 18, 12, '#4d2b32');
+    r(9, 9 + bob, 14, 11, skin);
+    r(7, 11 + bob, 2, 9, '#6b3e75');
+    r(23, 11 + bob, 2, 9, '#6b3e75');
+    // Tilted magenta beret
+    r(6, 4 + bob, 20, 5, '#b33831');
+    r(8, 3 + bob, 15, 3, '#f68181');
+    r(14, 2 + bob, 3, 1, '#f9c22b');
+    // Expressive eyes + blush
+    r(11, 13 + bob, 3, blink ? 1 : 3, ink);
+    r(18, 13 + bob, 3, blink ? 1 : 3, ink);
     if (!blink) {
-      r(8, 10 + bob, 1, 1, '#fffaf2');
-      r(14, 10 + bob, 1, 1, '#fffaf2');
+      r(11, 13 + bob, 1, 1, '#ffffff');
+      r(18, 13 + bob, 1, 1, '#ffffff');
+      r(13, 15 + bob, 1, 1, '#8fd3ff');
+      r(20, 15 + bob, 1, 1, '#8fd3ff');
     }
-    r(7, 12 + bob, 2, 1, '#f29cb0'); // blush
-    r(15, 12 + bob, 2, 1, '#f29cb0');
-    r(10, 14 + bob, 4, mouthOpen ? 2 : 1, '#b8425e');
+    r(9, 16 + bob, 2, 1, '#f68181');
+    r(21, 16 + bob, 2, 1, '#f68181');
+    r(14, 18 + bob, 4, mouthOpen ? 2 : 1, '#b33831');
   } else if (spriteId === 'boss_s') {
-    // 한소라: Warm hair bun, cream cafe apron with green paw badge, gentle smiling eyes
-    r(4, 17 + bob, 16, 6, '#4d8b55');
-    r(7, 17 + bob, 10, 6, '#f4ecd8'); // apron
-    r(10, 19 + bob, 4, 3, '#4d8b55'); // paw badge
-    r(11, 20 + bob, 2, 1, '#f4ecd8');
+    // 한소라: Warm hair bun, forest sweater + cream cafe apron with paw badge, gentle eyes
+    r(4, 23 + bob, 24, 8, ink);
+    r(5, 24 + bob, 22, 7, '#239063');
+    r(9, 24 + bob, 14, 7, '#e7d5b3');
+    r(10, 24 + bob, 12, 7, '#ffffff');
+    r(14, 26 + bob, 4, 3, '#239063'); // paw badge
+    r(15, 27 + bob, 2, 1, '#91db69');
     // Hair bun + warm brown hair
-    r(9, 1 + bob, 6, 3, '#5e4332');
-    r(5, 4 + bob, 14, 5, '#5e4332');
-    r(5, 8 + bob, 2, 7, '#5e4332');
-    r(17, 8 + bob, 2, 7, '#5e4332');
-    // Head
-    r(6, 6 + bob, 12, 10, skin);
-    // Warm smiling eyes
-    r(8, 10 + bob, 2, blink ? 1 : 2, '#3b291d');
-    r(14, 10 + bob, 2, blink ? 1 : 2, '#3b291d');
-    r(7, 12 + bob, 2, 1, '#e89d8b');
-    r(15, 12 + bob, 2, 1, '#e89d8b');
-    // Smile
-    r(10, 13 + bob, 4, mouthOpen ? 2 : 1, '#b85c48');
+    r(12, 2 + bob, 8, 4, '#7a4841');
+    r(13, 3 + bob, 6, 2, '#ad7757');
+    r(7, 6 + bob, 18, 5, '#7a4841');
+    r(7, 10 + bob, 2, 9, '#7a4841');
+    r(23, 10 + bob, 2, 9, '#7a4841');
+    r(9, 9 + bob, 14, 11, skin);
+    r(9, 8 + bob, 14, 2, '#7a4841');
+    // Gentle smiling eyes & rosy cheeks
+    r(11, 13 + bob, 2, blink ? 1 : 2, '#4d2b32');
+    r(19, 13 + bob, 2, blink ? 1 : 2, '#4d2b32');
+    if (!blink) { r(11, 13 + bob, 1, 1, '#ffffff'); r(19, 13 + bob, 1, 1, '#ffffff'); }
+    r(9, 15 + bob, 2, 1, '#f68181');
+    r(21, 15 + bob, 2, 1, '#f68181');
+    r(13, 17 + bob, 6, mouthOpen ? 2 : 1, '#b33831');
   } else if (spriteId === 'boss_e') {
-    // 박대표: Slicked hair, dark gold-rimmed sunglasses with gleam, sharp black blazer + gold lapel
-    r(4, 17 + bob, 16, 6, '#1f1c18');
-    r(9, 17 + bob, 6, 6, '#f4ecd8');
-    r(11, 17 + bob, 2, 6, '#c9851b'); // gold tie
-    r(6, 19 + bob, 2, 2, '#f0b429'); // lapel mic
-    // Head & slicked hair
-    r(6, 6 + bob, 12, 10, skin);
-    r(5, 3 + bob, 14, 4, '#181818');
-    r(6, 3 + bob, 8, 1, '#4a4540'); // hair sheen
+    // 박대표: Slicked black hair with silver sheen, gold-rimmed shades, luxury blazer + gold tie
+    r(4, 23 + bob, 24, 8, ink);
+    r(5, 24 + bob, 22, 7, '#2e222f');
+    r(12, 24 + bob, 8, 7, '#ffffff');
+    r(15, 24 + bob, 2, 7, '#f9c22b');
+    r(8, 26 + bob, 3, 2, '#f9c22b'); // gold lapel pin
+    // Slicked hair
+    r(7, 5 + bob, 18, 4, ink);
+    r(9, 5 + bob, 10, 1, '#625565'); // sheen
     // Gold-rimmed dark sunglasses
-    r(5, 9 + bob, 6, 3, '#f0b429');
-    r(13, 9 + bob, 6, 3, '#f0b429');
-    r(11, 10 + bob, 2, 1, '#f0b429');
-    r(6, 9 + bob, 4, 2, '#141210');
-    r(14, 9 + bob, 4, 2, '#141210');
+    r(8, 12 + bob, 7, 4, '#f9c22b');
+    r(17, 12 + bob, 7, 4, '#f9c22b');
+    r(15, 13 + bob, 2, 1, '#f9c22b');
+    r(9, 13 + bob, 5, 2, ink);
+    r(18, 13 + bob, 5, 2, ink);
     if (frame % 4 === 0) {
-      r(7, 9 + bob, 1, 1, '#fff6d6');
-      r(15, 9 + bob, 1, 1, '#fff6d6');
+      r(10, 13 + bob, 2, 1, '#fbff86');
+      r(19, 13 + bob, 2, 1, '#fbff86');
     }
     // Confident grin
-    r(9, 14 + bob, 6, mouthOpen ? 2 : 1, ink);
-    r(10, 14 + bob, 4, 1, '#fffaf2');
+    r(12, 18 + bob, 8, mouthOpen ? 2 : 1, ink);
+    r(13, 18 + bob, 6, 1, '#ffffff');
   } else {
-    // boss_c 정기준: Neat side-part hair, rectangular glasses, crisp shirt + blue tie + badge
-    r(4, 17 + bob, 16, 6, '#e8edf5');
-    r(11, 17 + bob, 2, 6, '#3b66b0'); // blue tie
-    r(15, 19 + bob, 3, 2, '#3b66b0'); // name badge
-    // Head
-    r(6, 6 + bob, 12, 10, skin);
+    // boss_c 정기준: Crisp side-part hair, rectangular glasses, white shirt + royal blue tie + badge
+    r(4, 23 + bob, 24, 8, ink);
+    r(5, 24 + bob, 22, 7, '#ffffff');
+    r(15, 24 + bob, 2, 7, '#4d65b4');
+    r(20, 26 + bob, 4, 2, '#4d65b4'); // staff badge
+    r(21, 26 + bob, 2, 1, '#8fd3ff');
     // Neat side-part hair
-    r(5, 3 + bob, 14, 4, '#242c38');
-    r(9, 4 + bob, 1, 2, '#64748b'); // crisp part
-    // Rectangular frames
-    r(6, 9 + bob, 5, 3, '#242c38');
-    r(13, 9 + bob, 5, 3, '#242c38');
-    r(11, 10 + bob, 2, 1, '#242c38');
-    r(7, 10 + bob, 3, 1, '#dbeafe');
-    r(14, 10 + bob, 3, 1, '#dbeafe');
-    r(8, 10 + bob, 1, 1, ink);
-    r(15, 10 + bob, 1, 1, ink);
-    // Straight composed mouth
-    r(10, 14 + bob, 4, mouthOpen ? 2 : 1, '#47362b');
+    r(7, 5 + bob, 18, 4, '#323353');
+    r(12, 6 + bob, 1, 3, '#8fd3ff');
+    // Rectangular glasses
+    r(9, 12 + bob, 6, 4, '#323353');
+    r(17, 12 + bob, 6, 4, '#323353');
+    r(15, 13 + bob, 2, 1, '#323353');
+    r(10, 13 + bob, 4, 2, '#8fd3ff');
+    r(18, 13 + bob, 4, 2, '#8fd3ff');
+    r(11, 13 + bob, 1, blink ? 1 : 2, ink);
+    r(19, 13 + bob, 1, blink ? 1 : 2, ink);
+    // Composed mouth
+    r(13, 18 + bob, 6, mouthOpen ? 2 : 1, '#7a4841');
   }
 
-  // Crisp inner pixel border
-  ctx.strokeStyle = '#574e45';
-  ctx.lineWidth = Math.max(1, Math.round(px * 0.7));
-  ctx.strokeRect(Math.round(x + px), Math.round(y + px), Math.round(22 * px), Math.round(22 * px));
+  // Crisp inner pixel frame
+  r(1, 1, 30, 1, '#625565');
+  r(1, 30, 30, 1, '#625565');
+  r(1, 1, 1, 30, '#625565');
+  r(30, 1, 1, 30, '#625565');
 }
 
 /**
@@ -1527,11 +1571,11 @@ export function drawTutorialScene(ctx, W, H, store, profile, animTime = 0, isTal
   fillP(79, 17, 14, 2, '#7a4841');
   fillP(77, 25, 18, 2, '#ad7757');
 
-  // 5) Left: Framed 24x24 Boss Portrait (96x96px) with pixel frame & corner rivets
+  // 5) Left: Framed 32x32 Hi-Bit Boss Portrait (96x96px @ 3px) with pixel frame & corner rivets
   const bossSprite = (store && store.boss && store.boss.spriteId) || 'boss_r';
   fillP(7, 19, 28, 28, '#2e222f');
   fillP(8, 20, 26, 26, '#e7d5b3');
-  drawBossPortrait(ctx, 9 * px, 21 * px, px, bossSprite, frame, isTalking);
+  drawBossPortrait(ctx, 9 * px, 21 * px, 3, bossSprite, frame, isTalking);
   // 4 corner pixel rivets
   fillP(8, 20, 1, 1, '#f9c22b');
   fillP(33, 20, 1, 1, '#f9c22b');
