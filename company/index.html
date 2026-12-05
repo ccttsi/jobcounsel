@@ -15,6 +15,8 @@ document.documentElement.setAttribute('data-theme',t);})();
 <meta name="description" content="공시대상기업집단 소속회사·중견기업 확인서 발급기업·강소기업·중앙 공공기관·지방 공공기관 10,166곳과 공시대상기업집단 102곳을 공정거래위원회·알리오·중견기업정보마당·국민연금공단·행정안전부·고용노동부·서울시의 공식 공개 사실 정보로만 찾아보는 참고용 기업 위키">
 <title>기업 명함첩 · 대기업·대기업 그룹·중견기업·강소기업·중앙·지방 공공기관 기업 위키</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" href="./data/companies.json" as="fetch" type="application/json" crossorigin>
 <link rel="preload" href="./data/local-public.json" as="fetch" type="application/json" crossorigin>
@@ -576,23 +578,126 @@ html[data-jc-imm] .gl-t{display:none}
 .btl li b{font-size:15px}
 .btl li .nt{font-size:12.5px;opacity:.75}
 
-/* 고급화 1차(2026-12-05): 알약·서류철 상자·띄운 그림자를 걷고, 위계는 선 한 줄과 글자 무게로 (cert와 같은 규칙) */
-.hero h1{font-weight:720;letter-spacing:-.038em}
-.tabs{border-bottom:1px solid var(--line-2)}
+/* ═══ 리뉴얼 A «도록»(2026-12-05 태화님 채택 · Figma 시안 A) ═══
+   종이빛 회백 + 먹 + 주홍 한 점 · 큰 명조 숫자 · 상자 대신 가는 선 · 움직임은 transform·opacity만.
+   테마: 밝게 / 세피아(종이) / 어둡게 — 세 벌 모두 같은 구조, 값만 다르다. */
+:root{
+  --bg:#f4f2ee;--panel:#f4f2ee;--soft:#ebe7e0;--line:#dcd6cc;--line-2:#c9c2b6;--rule:#161412;
+  --ink:#161412;--muted:#55504a;--dim:#6b665e;
+  --acc:#b5381a;--acc-soft:rgba(181,56,26,.07);--on-acc:#fff;
+  --card:#f8f6f2;--shadow:none;
+  --display:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",Georgia,serif;
+  --num:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+:root[data-jc-tone="sepia"]{--bg:#efe7d8;--panel:#efe7d8;--soft:#e6dccb;--line:#d6cab5;--line-2:#c4b69d;--rule:#2a2017;--ink:#2a2017;--muted:#5a4c3d;--dim:#6a5c4c;--acc:#a33317;--card:#f3ecdf}
+:root[data-theme="dark"]{--bg:#131211;--panel:#131211;--soft:#1c1b19;--line:#2b2926;--line-2:#3a3733;--rule:#ece8e1;--ink:#ece8e1;--muted:#aaa49a;--dim:#8f897f;--acc:#ee7b57;--acc-soft:rgba(238,123,87,.10);--on-acc:#1a0a04;--card:#1a1917}
+html,body{background:var(--bg)}
+.hd{background:var(--bg)}
+.ib{border:0;border-radius:0;background:none}
+.ib:hover{color:var(--acc)}
+.brand{font-weight:600}
+
+/* 첫머리 — 큰 명조 숫자 + 두 줄 문장, 오른쪽은 갈래 색인 */
+.hero{border-top:1px solid var(--rule);margin-top:6px;padding:44px 0 40px;align-items:start}
+@media (min-width:900px){.hero{grid-template-columns:minmax(0,1fr) 380px;gap:64px;padding:40px 0 34px}.hero p{max-width:46em}}
+.hero h1{font-family:var(--display);font-weight:400;letter-spacing:-.03em;line-height:1.45;font-size:clamp(20px,1vw + 14px,26px);text-wrap:balance}
+.hero h1 .big{display:block;margin-bottom:14px;font-weight:300;font-size:clamp(76px,7vw + 30px,120px);line-height:.92;letter-spacing:-.045em;font-variant-numeric:tabular-nums lining-nums}
+.hero h1 .t{display:block}
+.hero p{max-width:32em;margin-top:18px;font-size:15.5px;line-height:1.75;color:var(--muted)}
+.hero .jc-seal{display:none}
+/* 숫자 굴림(오도미터): 자리마다 0~9 띠가 올라가 제자리에 선다 */
+.od{display:inline-flex;align-items:flex-start;height:1em;overflow:hidden;line-height:1}
+.od-d{display:inline-block;height:1em;overflow:hidden}
+.od-s{display:flex;flex-direction:column;transform:translateY(0)}
+.od-s span,.od-c{display:block;height:1em;line-height:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 갈래 색인 — 카드 뭉치를 걷고 선 하나에 이름·숫자 */
+.album{position:static;width:100%;height:auto;margin:0;justify-self:stretch}
+.album::before{content:"갈래";display:block;padding-bottom:10px;font-size:13px;font-weight:500;color:var(--dim)}
+.album .bc:nth-child(n),.album .bc:nth-child(n):hover{transform:none}
+.album .bc{position:relative;top:auto!important;left:auto;width:auto;height:auto;padding:11px 0 10px!important;min-height:44px;align-items:center;display:grid;grid-template-columns:minmax(0,1fr) auto;padding:13px 0 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;overflow:visible}
+.album .bc::before{left:0;right:0;top:auto;bottom:-1px;width:auto;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--ease)}
+.album .bc::after{display:none}
+.album .bc .nm{display:contents}
+.album .bc .nm>span:first-child{font-size:16px;font-weight:500;letter-spacing:-.01em;transition:transform .35s var(--ease),color .2s}
+.album .bc .nm small{font-size:12.5px;font-weight:400}
+.album .bc .ct{font-family:var(--num);font-size:15px;font-weight:400;color:var(--ink);letter-spacing:0}
+.album .bc .ct small{display:none}
+.album .bc .ln{display:none}
+.album .bc:first-child .nm>span:first-child{color:var(--acc)}
+@media (hover:hover){.album .bc:hover::before{transform:scaleX(1)}.album .bc:hover .nm>span:first-child{transform:translateX(6px);color:var(--acc)}}
+.album .bc:active{opacity:.7}
+
+/* 탭 — 밑줄 한 줄, 지금 탭은 먹선이 미끄러져 들어온다 */
+.tabs{border-bottom:1px solid var(--rule)}
 .tabs-in{gap:2px}
-.tabs a{border:0;border-radius:0;background:none;padding:8px 12px 9px;font-weight:650}
-.tabs a i{width:7px;height:7px;border-radius:50%}
-.tabs a[aria-current="page"]{background:none;color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.tabs a{border:0;border-radius:0;background:none;padding:8px 12px 9px;font-weight:500;color:var(--muted)}
+.tabs a i{display:none}
+.tabs a small{font-family:var(--num);font-weight:400}
+.tabs a::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;background:var(--ink);transform:scaleX(0);transition:transform .35s var(--ease)}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current="page"]{background:none;color:var(--ink);font-weight:650}
+.tabs a[aria-current="page"]::after{transform:scaleX(1)}
 .tabs a[aria-current="page"] small{opacity:1;color:var(--dim)}
-@media (max-width:520px){.tabs a{padding:8px 10px 9px}}
-.sb input{height:52px;border-radius:10px;box-shadow:none}
-.sb>svg{top:16px}
-.sb .clr{top:4px}
-.eg button{min-width:44px;border:0;padding:0 8px;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px}
+@media (max-width:520px){.tabs a{padding:8px 10px 9px}.tabs a::after{left:10px;right:10px}}
+
+/* 찾기 — 상자 없이 밑줄 한 줄, 누르면 주홍 선이 왼쪽부터 차오른다 */
+.sb{margin:22px 0 14px}
+.sb input{height:60px;padding:0 44px 0 34px;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:none;box-shadow:none;font-family:var(--display);font-weight:300;font-size:clamp(19px,1vw + 14px,24px);letter-spacing:-.02em}
+.sb input::placeholder{color:var(--dim)}
+.sb::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}
+.sb:focus-within::after{transform:scaleX(1)}
+.sb>svg{left:2px;top:20px}
+.sb .clr{top:8px;right:0}
+.eg button{min-width:44px;border:0;padding:0 8px;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px;transition:color .2s}
 .eg button:hover{color:var(--acc);text-decoration-color:currentColor}
-.opts button{border-radius:8px;background:none}
-.cdef{border-radius:0;background:none;border-left:3px solid var(--c,var(--acc));padding:4px 0 4px 14px}
-.r-n{font-weight:680}
+
+/* 조건·목록 — 알약과 비껴 찍힌 그림자를 걷는다 */
+.wrap .jc-pop,.wrap .jc-pop:hover,.wrap .jc-pop:active{box-shadow:none}
+.opts button{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:4px 2px;margin-right:10px;transition:color .2s,border-color .2s}
+.opts button:hover{color:var(--acc);border-color:var(--acc)}
+.opts button[aria-pressed="true"]{background:none;color:var(--ink);border-color:var(--ink);font-weight:650;box-shadow:inset 0 -1px 0 var(--ink)}
+.opts button[aria-pressed="true"] small{opacity:1;color:var(--dim)}
+.cdef{border-radius:0;background:none;border-left:2px solid var(--acc);padding:4px 0 4px 14px}
+.rows{border-top:1px solid var(--rule)}
+.row::before{display:none}
+.row{padding-left:0;padding-top:10px;padding-bottom:10px;transition:background-color .2s}
+.r-n{font-family:var(--display);font-weight:400;font-size:18px;letter-spacing:-.02em;transition:transform .35s var(--ease),color .2s}
+@media (hover:hover){.row:hover .r-n{transform:translateX(6px);color:var(--acc)}}
+.row:active{background:var(--soft)}
+
+/* 목록 행 안 — 색칠 딱지·테두리 딱지·색 막대를 걷고 글자와 먹선으로 */
+.ty{padding:0;border-radius:0;background:none;color:var(--ink);font-weight:600;font-size:13px}
+.tg{padding:0 0 0 10px;border:0;border-left:1px solid var(--line-2);border-radius:0;color:var(--muted)}
+.r-m .lb{height:1px;border-radius:0;background:var(--line)}
+.r-m .lb s{background:var(--ink)}
+.row:hover .r-m .lb s{background:var(--acc)}
+.r-m em,.cnt b{font-family:var(--num);font-weight:500}
+.gl-t{border:0;border-bottom:1px solid var(--rule);border-radius:0;background:none;padding:6px 2px;font-weight:600;transition:color .2s}
+.gl-t:hover,.gl-t[aria-expanded="true"]{color:var(--acc)}
+.so select{border:0;border-bottom:1px solid var(--rule);border-radius:0;background-color:transparent}
+
+.fl-t{border:0;border-bottom:1px solid var(--rule);border-radius:0;background:none;padding:6px 2px;font-weight:600}
+.fl-t i{border-radius:0;min-width:18px;height:18px}
+@media (max-width:639px){.hero{padding:26px 0 22px;gap:22px}.hero h1 .big{margin-bottom:8px}}
+
+/* 처음 열릴 때 — 숫자 굴림과 함께 글줄이 아래에서 올라온다(한 번만, 상시 루프 없음) */
+@keyframes aRise{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-jc-imm]) .hero h1 .t,html:not([data-jc-imm]) .hero p{animation:aRise .8s var(--ease) both}
+  html:not([data-jc-imm]) .hero h1 .t{animation-delay:.35s}
+  html:not([data-jc-imm]) .hero p{animation-delay:.5s}
+  html:not([data-jc-imm]) .album .bc{animation:aRise .7s var(--ease) both}
+  html:not([data-jc-imm]) .album .bc:nth-child(1){animation-delay:.45s}
+  html:not([data-jc-imm]) .album .bc:nth-child(2){animation-delay:.52s}
+  html:not([data-jc-imm]) .album .bc:nth-child(3){animation-delay:.59s}
+  html:not([data-jc-imm]) .album .bc:nth-child(4){animation-delay:.66s}
+  html:not([data-jc-imm]) .album .bc:nth-child(5){animation-delay:.73s}
+  html:not([data-jc-imm]) .album .bc:nth-child(6){animation-delay:.80s}
+  html:not([data-jc-imm]) .od-s{transition:transform 1.3s cubic-bezier(.16,.84,.2,1)}
+}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
@@ -626,7 +731,7 @@ html[data-jc-imm] .gl-t{display:none}
 
   <section class="hero">
     <div>
-      <h1>기업·기관 <span id="heroN">10,166</span>곳의 공개된 사실을<br><em>명함 한 장씩</em> 꺼내 봅니다.</h1>
+      <h1><span class="big" aria-hidden="true"><span class="od" id="heroOd">10,166</span></span><span class="sr">기업·기관 </span><span class="sr" id="heroN">10,166</span><span class="t">곳의 기업·기관을, 공개된 사실만으로<br>명함 한 장씩 꺼내 봅니다.</span></h1>
       <p>공시대상기업집단 소속회사, 중견기업 확인서 발급기업, 강소기업(청년일자리·서울형), 중앙·지방 공공기관을 이름·기관 유형·업무 유형·지역으로 찾고 매출·직원 규모로 줄 세워 봅니다. 「대기업 그룹」 꼭지에서는 공정위가 지정한 기업집단 102곳을 자산 순위로 보고, 그룹 이름(SPC·삼성·SK…)으로 찾아 계열사까지 이어 볼 수 있습니다. 중앙 공공기관은 법이 정한 유형(시장형·준시장형·기금관리형·위탁집행형·기타)으로, 지방 공공기관은 직영기업·공사·공단·출자·출연기관으로 나눠 봅니다.</p>
     </div>
     <div class="album" id="album" aria-label="분류별 명함">
@@ -639,7 +744,16 @@ html[data-jc-imm] .gl-t{display:none}
 
   <p class="foot"><b>공정거래위원회·알리오(ALIO)·중견기업정보마당·국민연금공단·행정안전부·금융감독원 DART·고용노동부·서울특별시의 공식 공개 사실 정보를 정리한 참고용 자료입니다.</b> 대기업은 공정거래위원회 2026년 공시대상기업집단 지정 결과와 기업집단포털 소속회사 개요, 중앙 공공기관은 알리오 기관정보·정기공시(2026년 3분기)와 재정경제부 2026년도 공공기관 지정 고시, 지방 공공기관은 행정안전부 지방공기업·지방자치단체 출자출연기관 현황(2026-06-30), 중견기업은 중견기업정보마당의 확인서 발급정보(2026-11-16 기준 유효)와 국민연금 가입 사업장 내역(2026-09), 금융감독원 DART 전자공시(2026-11-21 조회 — 기업개황·사업보고서 「주요 제품 및 서비스」), 강소기업은 고용노동부 청년일자리 강소기업 선정 결과 공고(2024~2026년도)와 서울 열린데이터광장 서울형 강소기업 현황(2026-12-02)입니다. 명칭·설립일·인원·매출·업종·지역 같은 단순 사실만 옮겼고, 기업 로고·소개 문구·채용 정보는 싣지 않았습니다. 투자·취업 판단은 각 기관과 기업의 최신 공시로 확인하십시오. 자세한 출처는 <a href="#about">출처와 한계</a>에 있습니다.</p>
 </div>
-<script src="./app.js" defer></script>
+<script>
+/* 숫자 굴림(2026-12-05 리뉴얼 A): #heroN(화면 읽기용 실제 값)이 바뀌면 #heroOd를 자리마다 0~9 띠로 짜고 한 번 굴린다.
+   transform만 쓰고, 굴림이 끝나면 아무것도 돌지 않는다. 동작 줄이기·집중 보기에서는 바로 제자리. */
+(function(){var src=document.getElementById('heroN'),od=document.getElementById('heroOd');if(!src||!od)return;
+var D='';for(var k=0;k<10;k++)D+='<span>'+k+'</span>';
+function build(v){var h='',j=0;for(var i=0;i<v.length;i++){var c=v.charAt(i);if(c>='0'&&c<='9'){h+='<span class="od-d"><span class="od-s" data-n="'+c+'" style="transition-delay:'+(j++*70)+'ms">'+D+'</span></span>';}else h+='<span class="od-c">'+c+'</span>';}
+od.innerHTML=h;void od.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(function(){[].forEach.call(od.querySelectorAll('.od-s'),function(e){e.style.transform='translateY(-'+e.getAttribute('data-n')+'em)';});});});}
+var last='';function go(){var v=(src.textContent||'').trim();if(v&&v!==last){last=v;build(v);}}
+go();if(window.MutationObserver)new MutationObserver(go).observe(src,{childList:true,characterData:true,subtree:true});})();
+</script><script src="./app.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script>window.JC_FS_SKIP = ((window.JC_FS_SKIP ? window.JC_FS_SKIP + ',' : '') + '.bc, .bc-top, .card-top, .seal, .hist-a, .dn-c');</script>
 <script src="../assets/prefs.js" defer></script>
