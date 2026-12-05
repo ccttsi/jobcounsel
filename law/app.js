@@ -172,8 +172,7 @@
     return '<li><a class="row" href="#law=' + encodeURIComponent(l.id) + '">' +
       '<span class="r-no num" aria-hidden="true">' + esc(l.no || '') + '</span>' +
       '<span><span class="r-n">' + mark(l.name, q) + '</span><span class="r-s"><span class="r-b">' + tag + star + '</span>' +
-      mark((sub ? sub + ' · ' : '') + (l.one_line || ''), q) + esc(art) + '</span></span>' +
-      '<span class="r-go" aria-hidden="true">→</span></a></li>';
+      mark((sub ? sub + ' · ' : '') + (l.one_line || ''), q) + esc(art) + '</span></span></a></li>';
   }
 
   function renderList(q, opts) {

@@ -14,6 +14,8 @@ import {
   drawPlayerSprite,
   drawDowntownStreet,
   drawTutorialScene,
+  drawOpeningPreview,
+  drawStoreMiniGameArena,
 } from './art/pixel-renderer.js';
 
 const STORE_IDS = ['store-1', 'store-2', 'store-3', 'store-4', 'store-5', 'store-6'];
@@ -112,6 +114,9 @@ function switchSection(fsmState) {
 
   if (fsmState === STATES.TUTORIAL) startTutLoop();
   else stopTutLoop();
+
+  if (fsmState === STATES.OPENING) startOpenLoop();
+  else stopOpenLoop();
 }
 
 function updateHud(st) {
@@ -234,7 +239,10 @@ function startTutLoop() {
       const st = engine.getState();
       if (ctx) {
         const talking = tutPhase !== 'choices' || tutCharIdx < tutFullText.length;
-        drawTutorialScene(ctx, cv.width, cv.height, st.store, st.profile, ts / 1000, talking, drawPlayerSprite);
+        ctx.save();
+        ctx.scale(cv.width / 400, cv.height / 240);
+        drawTutorialScene(ctx, 400, 240, st.store, st.profile, ts / 1000, talking, drawPlayerSprite);
+        ctx.restore();
       }
       tutRafId = requestAnimationFrame(tick);
     } else {
@@ -255,6 +263,13 @@ function stopTutLoop() {
   }
 }
 
+function syncTutorialCursor() {
+  const cur = $('tutCursor');
+  if (!cur) return;
+  const show = tutPhase !== 'choices' && tutCharIdx >= tutFullText.length;
+  cur.classList.toggle('is-off', !show);
+}
+
 function typeDialogueText(text, onDone) {
   if (tutTypeTimer) {
     clearInterval(tutTypeTimer);
@@ -266,17 +281,20 @@ function typeDialogueText(text, onDone) {
   if (reduced || tutFullText.length <= 2) {
     tutCharIdx = tutFullText.length;
     if (el) el.textContent = tutFullText;
+    syncTutorialCursor();
     if (onDone) onDone();
     return;
   }
   tutCharIdx = 0;
   if (el) el.textContent = '';
+  syncTutorialCursor();
   tutTypeTimer = setInterval(() => {
     tutCharIdx = Math.min(tutFullText.length, tutCharIdx + 2);
     if (el) el.textContent = tutFullText.slice(0, tutCharIdx);
     if (tutCharIdx >= tutFullText.length) {
       clearInterval(tutTypeTimer);
       tutTypeTimer = null;
+      syncTutorialCursor();
       if (onDone) onDone();
     }
   }, 18);
@@ -290,6 +308,65 @@ function finishTypewriterNow() {
   tutCharIdx = tutFullText.length;
   const el = $('tutPrompt');
   if (el) el.textContent = tutFullText;
+  syncTutorialCursor();
+}
+
+const TUT_PACE_LABELS = { relaxed: '여유', normal: '보통', rush: '빠름' };
+const TUT_ITEM_LABELS = ['가방', '텀블러', '헤드폰', '스케이트'];
+
+function renderTutorialSidebar(st, store, nodes, nodeIdx) {
+  const paceLabel = TUT_PACE_LABELS[st.pace] || '보통';
+  if ($('tutStoreTag')) {
+    $('tutStoreTag').textContent = (store && (store.shortName || store.name)) || '출근 전 브리핑';
+  }
+  if ($('tutMemoMeta')) {
+    $('tutMemoMeta').textContent = `2026 시급 · ${paceLabel}`;
+  }
+
+  // Progress pips (1 intro pip + N warmup nodes)
+  const pipsWrap = $('tutProgressPips');
+  if (pipsWrap) {
+    const totalPips = nodes.length + 1;
+    const currentPip = tutPhase === 'intro' ? 0 : nodeIdx + 1;
+    pipsWrap.innerHTML = '';
+    for (let i = 0; i < totalPips; i++) {
+      const pip = document.createElement('span');
+      pip.className = 'ar-vn-pip' + (i < currentPip ? ' is-done' : i === currentPip ? ' is-now' : '');
+      pipsWrap.appendChild(pip);
+    }
+  }
+
+  // Checklist status
+  const list = $('tutChecklist');
+  if (list) {
+    const items = list.querySelectorAll('li[data-check]');
+    items.forEach((li) => {
+      const key = li.dataset.check;
+      const box = li.querySelector('.ar-chk-box');
+      let state = 'pending';
+      if (key === 'intro') state = tutPhase === 'intro' ? 'active' : 'done';
+      else if (key === 'warmup') state = tutPhase === 'intro' ? 'pending' : 'active';
+      else if (key === 'ready') state = 'pending';
+      li.classList.toggle('is-active', state === 'active');
+      li.classList.toggle('is-done', state === 'done');
+      if (box) box.textContent = state === 'done' ? '✓' : state === 'active' ? '▸' : '';
+    });
+  }
+
+  // Profile mini-chips
+  const chipsWrap = $('tutProfileChips');
+  if (chipsWrap && st.profile) {
+    const p = st.profile;
+    const itemLabel = TUT_ITEM_LABELS[p.commuteItem || 0] || '가방';
+    const labels = [`대타: ${p.nickname || '존'}`, `속도: ${paceLabel}`, `소품: ${itemLabel}`];
+    chipsWrap.innerHTML = '';
+    for (const txt of labels) {
+      const span = document.createElement('span');
+      span.className = 'ar-vn-chip';
+      span.textContent = txt;
+      chipsWrap.appendChild(span);
+    }
+  }
 }
 
 function renderTutorialBeat() {
@@ -308,16 +385,19 @@ function renderTutorialBeat() {
   ];
   const nodes = (tutorialData && tutorialData.nodes) || [];
   const nodeIdx = Math.max(0, nodes.findIndex((n) => n.id === node.id));
+  renderTutorialSidebar(st, store, nodes, nodeIdx);
 
   const advRow = $('tutAdvanceRow');
   const nextBtn = $('tutNextBtn');
   const optWrap = $('tutOptions');
+  const padHint = $('tutPadHint');
 
   if (tutPhase === 'intro') {
     $('tutStepBadge').textContent = `출근 인사 (${tutIntroIdx + 1}/${intros.length})`;
     optWrap.classList.add('hidden');
     advRow.classList.remove('hidden');
     nextBtn.textContent = tutIntroIdx + 1 < intros.length ? '▼ 다음' : '▼ 이야기 시작';
+    if (padHint) padHint.textContent = '사장님의 첫 인사를 듣고 시프트 호흡을 맞춰 보세요.';
     typeDialogueText(`"${intros[tutIntroIdx]}"`);
     return;
   }
@@ -327,6 +407,7 @@ function renderTutorialBeat() {
     optWrap.classList.add('hidden');
     advRow.classList.remove('hidden');
     nextBtn.textContent = '▼ 답지 보기';
+    if (padHint) padHint.textContent = '상황을 확인한 뒤 [답지 보기]를 눌러 선택하세요.';
     typeDialogueText(`"${node.storyLead}"`);
     return;
   }
@@ -340,11 +421,18 @@ function renderTutorialBeat() {
   if (typeof engine.markTutorialChoicesShown === 'function') engine.markTutorialChoicesShown();
   typeDialogueText(`"${node.prompt}"`);
 
-  for (const opt of node.options) {
+  node.options.forEach((opt, idx) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'ar-choice-btn';
-    b.textContent = opt.label;
+    const numSpan = document.createElement('span');
+    numSpan.className = 'ar-choice-num';
+    numSpan.textContent = String(idx + 1);
+    const labelSpan = document.createElement('span');
+    labelSpan.className = 'ar-choice-label';
+    labelSpan.textContent = opt.label;
+    b.appendChild(numSpan);
+    b.appendChild(labelSpan);
     b.addEventListener('click', () => {
       const res = engine.answerTutorial(opt.id);
       if (res && res.done) renderOpening();
@@ -354,7 +442,7 @@ function renderTutorialBeat() {
       }
     });
     optWrap.appendChild(b);
-  }
+  });
 }
 
 function advanceTutorialBeat() {
@@ -380,6 +468,45 @@ function advanceTutorialBeat() {
   }
 }
 
+let openRafId = null;
+
+function startOpenLoop() {
+  stopOpenLoop();
+  const tick = (ts) => {
+    const cv = $('openSceneCanvas');
+    if (cv && !$('secOpening').classList.contains('hidden')) {
+      const ctx = cv.getContext('2d');
+      const st = engine.getState();
+      if (ctx && st.store) {
+        ctx.save();
+        ctx.scale(cv.width / 416, cv.height / 260);
+        drawOpeningPreview(ctx, 416, 260, st.store, st.profile, ts / 1000, drawBossSprite);
+        ctx.restore();
+      }
+      openRafId = requestAnimationFrame(tick);
+    } else {
+      openRafId = null;
+    }
+  };
+  openRafId = requestAnimationFrame(tick);
+}
+
+function stopOpenLoop() {
+  if (openRafId !== null) {
+    cancelAnimationFrame(openRafId);
+    openRafId = null;
+  }
+}
+
+const AXIS_BADGE_MAP = {
+  R: 'R · 현장 정비형',
+  I: 'I · 분석 연구형',
+  A: 'A · 크리에이티브형',
+  S: 'S · 케어 소통형',
+  E: 'E · 세일즈 주도형',
+  C: 'C · 정밀 관리형',
+};
+
 function renderOpening() {
   const st = engine.getState();
   const store = st.store;
@@ -387,6 +514,35 @@ function renderOpening() {
   $('openStoreName').textContent = store.name;
   $('openBossName').textContent = `${store.boss.name} · ${store.boss.outfit}`;
   $('openHookLine').textContent = `"${store.openingHook}"`;
+  if ($('openAxisBadge')) {
+    $('openAxisBadge').textContent = AXIS_BADGE_MAP[store.primaryAxis] || 'SHIFT READY';
+  }
+  const zonesGrid = $('openZonesGrid');
+  if (zonesGrid) {
+    zonesGrid.innerHTML = '';
+    for (const z of store.zones || []) {
+      const chip = document.createElement('div');
+      chip.className = 'ar-open-zone-chip';
+      const dot = document.createElement('span');
+      dot.className = 'ar-open-zone-dot';
+      const txt = document.createElement('span');
+      txt.textContent = z.label;
+      chip.appendChild(dot);
+      chip.appendChild(txt);
+      zonesGrid.appendChild(chip);
+    }
+  }
+  const sigWrap = $('openSigList');
+  if (sigWrap) {
+    sigWrap.innerHTML = '';
+    for (const tag of store.signatureTags || ['현장 미니게임', '위기 대응', '정산 보스전']) {
+      const sp = document.createElement('span');
+      sp.className = 'ar-open-sig-chip';
+      sp.textContent = tag;
+      sigWrap.appendChild(sp);
+    }
+  }
+  startOpenLoop();
 }
 
 function renderQueueStrip(st) {
@@ -440,8 +596,8 @@ function renderMiniGameDeck(entry, ms) {
 
   if (ms.mechanic === 'reaction_catch') {
     body.innerHTML = `
-      <canvas id="mgCanvas" class="ar-mg-arena" width="340" height="200" aria-label="낙하 도형 직접 터치 영역"></canvas>
-      <p id="mgStatusText" style="margin:0;font-size:13px;color:var(--muted);">움직이는 도형을 직접 탭! (${ms.hits} / ${ms.targetHits})</p>
+      <canvas id="mgCanvas" class="ar-mg-arena" width="680" height="400" aria-label="낙하 도형 직접 터치 영역"></canvas>
+      <p id="mgStatusText" style="margin:0;font-size:13px;color:var(--muted);">움직이는 아이템을 직접 탭! (${ms.hits} / ${ms.targetHits})</p>
     `;
     const cv = $('mgCanvas');
     cv.addEventListener('pointerdown', (e) => {
@@ -453,8 +609,8 @@ function renderMiniGameDeck(entry, ms) {
     });
   } else if (ms.mechanic === 'rhythm_combo') {
     body.innerHTML = `
-      <canvas id="mgCanvas" class="ar-mg-arena" width="340" height="200" aria-label="원형 궤도 타이밍 링"></canvas>
-      <p id="mgStatusText" style="margin:0;font-size:13px;color:var(--muted);">구슬이 황금 원호를 지날 때 원을 탭! (${ms.hits} / ${ms.targetHits})</p>
+      <canvas id="mgCanvas" class="ar-mg-arena" width="680" height="400" aria-label="원형 궤도 타이밍 링"></canvas>
+      <p id="mgStatusText" style="margin:0;font-size:13px;color:var(--muted);">구슬이 초록 구간을 지날 때 탭! (${ms.hits} / ${ms.targetHits})</p>
     `;
     const cv = $('mgCanvas');
     cv.addEventListener('pointerdown', () => {
@@ -463,8 +619,8 @@ function renderMiniGameDeck(entry, ms) {
     });
   } else if (ms.mechanic === 'physics_balance') {
     body.innerHTML = `
-      <canvas id="mgCanvas" class="ar-mg-arena" width="340" height="200" aria-label="2D 상하좌우 균형 필드"></canvas>
-      <p id="mgHoldText" style="margin:0;font-size:13px;color:var(--muted);">중앙 원 안에 유지 ${ms.holdSec.toFixed(1)}초 / ${ms.targetHoldSec}초 (화면 터치 또는 방향 버튼)</p>
+      <canvas id="mgCanvas" class="ar-mg-arena" width="680" height="400" aria-label="2D 상하좌우 균형 필드"></canvas>
+      <p id="mgHoldText" style="margin:0;font-size:13px;color:var(--muted);">중앙 영역 안에 유지 ${ms.holdSec.toFixed(1)}초 / ${ms.targetHoldSec}초 (화면 터치 또는 방향 버튼)</p>
       <div class="ar-dpad">
         <button type="button" id="mgLeftBtn" class="ar-btn ar-btn-sm ar-btn-gold">왼쪽</button>
         <button type="button" id="mgUpBtn" class="ar-btn ar-btn-sm ar-btn-gold">위로</button>
@@ -487,8 +643,8 @@ function renderMiniGameDeck(entry, ms) {
     $('mgDownBtn').addEventListener('click', () => engine.interactMiniGame('down'));
   } else if (ms.mechanic === 'anomaly_spot') {
     body.innerHTML = `
-      <canvas id="mgCanvas" class="ar-mg-arena" width="340" height="200" aria-label="움직이는 도형 중 불량품 찾기"></canvas>
-      <p style="margin:0;font-size:13px;color:var(--muted);">상하로 흔들리는 9개 도형 중 모양이 다른 1개를 직접 탭!</p>
+      <canvas id="mgCanvas" class="ar-mg-arena" width="680" height="400" aria-label="움직이는 도형 중 불량품 찾기"></canvas>
+      <p style="margin:0;font-size:13px;color:var(--muted);">흔들리는 9개 중 불량품 1개를 직접 탭!</p>
     `;
     const cv = $('mgCanvas');
     cv.addEventListener('pointerdown', (e) => {
@@ -501,11 +657,23 @@ function renderMiniGameDeck(entry, ms) {
       renderPlayDeck();
     });
   } else if (ms.mechanic === 'order_memory') {
+    const storeId = (engine.getState().store && engine.getState().store.id) || 'store-1';
+    const themeSymMap = {
+      'store-1': { '▲': '렌치', '●': '기어', '■': '텐트', '◆': '체인' },
+      'store-2': { '▲': '스틱', '●': '코인', '■': '팩', '◆': '주사위' },
+      'store-3': { '▲': '스타', '●': '하트', '■': '리본', '◆': '팔레트' },
+      'store-4': { '▲': '라떼', '●': '발바닥', '■': '그림책', '◆': '간식' },
+      'store-5': { '▲': '망치', '●': 'VIP', '■': '트로피', '◆': '시계' },
+      'store-6': { '▲': '김밥', '●': '택배', '■': '복사', '◆': '영수증' },
+    };
+    const labelMap = themeSymMap[storeId] || {};
+    const fmtSeq = (arr) => arr.map((s) => `${s}${labelMap[s] ? ' ' + labelMap[s] : ''}`).join(' → ');
     const info = document.createElement('p');
     info.id = 'mgMemInfo';
     info.style.margin = '0';
     info.style.fontWeight = '800';
-    info.textContent = ms.revealSec > 0 ? `기억하세요: ${ms.sequence.join(' ')}` : `입력: ${ms.input.join(' ') || '차례대로 누르세요'}`;
+    info.style.color = '#f9c22b';
+    info.textContent = ms.revealSec > 0 ? `기억하세요: ${fmtSeq(ms.sequence)}` : `입력: ${ms.input.length ? fmtSeq(ms.input) : '차례대로 누르세요'}`;
     body.appendChild(info);
 
     const row = document.createElement('div');
@@ -515,7 +683,7 @@ function renderMiniGameDeck(entry, ms) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'ar-btn';
-      b.textContent = sym;
+      b.textContent = labelMap[sym] ? `${sym} ${labelMap[sym]}` : sym;
       b.addEventListener('click', () => {
         engine.interactMiniGame('symbol', { symbol: sym });
         renderPlayDeck();
@@ -524,14 +692,24 @@ function renderMiniGameDeck(entry, ms) {
     }
     body.appendChild(row);
   } else if (ms.mechanic === 'swipe_sort') {
-    const cur = ms.items[ms.index];
+    const cur = ms.items && ms.items[ms.index];
     body.innerHTML = `
-      <canvas id="mgCanvas" class="ar-mg-arena" width="340" height="170" aria-label="좌우 분류 아레나"></canvas>
+      <div class="ar-mg-sort-header">
+        <span id="mgSortLeftPill" class="ar-mg-chute-pill"></span>
+        <span id="mgSortRightPill" class="ar-mg-chute-pill is-right"></span>
+      </div>
+      <div id="mgSortItemText" class="ar-mg-sort-card"></div>
+      <canvas id="mgCanvas" class="ar-mg-arena is-sort" width="680" height="240" aria-label="좌우 분류 아레나"></canvas>
       <div class="ar-mg-row">
-        <button type="button" id="mgSortL" class="ar-btn ar-btn-primary">${ms.leftLabel}</button>
-        <button type="button" id="mgSortR" class="ar-btn ar-btn-gold">${ms.rightLabel}</button>
+        <button type="button" id="mgSortL" class="ar-btn ar-btn-primary"></button>
+        <button type="button" id="mgSortR" class="ar-btn ar-btn-gold"></button>
       </div>
     `;
+    $('mgSortLeftPill').textContent = `◀ ${ms.leftLabel}`;
+    $('mgSortRightPill').textContent = `${ms.rightLabel} ▶`;
+    $('mgSortItemText').textContent = cur ? (cur.text || cur.label || '') : '분류 완료';
+    $('mgSortL').textContent = `◀ ${ms.leftLabel}`;
+    $('mgSortR').textContent = `${ms.rightLabel} ▶`;
     const cv = $('mgCanvas');
     cv.addEventListener('pointerdown', (e) => {
       const r = cv.getBoundingClientRect();
@@ -588,7 +766,11 @@ function renderMiniGameDeck(entry, ms) {
     body.appendChild(grid);
   } else if (ms.mechanic === 'multi_gauge') {
     body.innerHTML = `
-      <canvas id="mgCanvas" class="ar-mg-arena" width="340" height="190" aria-label="수직 압력 실린더 게이지"></canvas>
+      <canvas id="mgCanvas" class="ar-mg-arena is-gauge" width="680" height="320" aria-label="수직 압력 실린더 게이지"></canvas>
+      <div class="ar-mg-gauge-readout">
+        <span id="mgGaugeVal0" class="ar-mg-gauge-chip"></span>
+        <span id="mgGaugeVal1" class="ar-mg-gauge-chip"></span>
+      </div>
       <p style="margin:0;font-size:12.5px;color:var(--muted);">기둥 위쪽 터치=상승 · 아래쪽 터치=방출 (초록 구간 유지)</p>
       <div class="ar-dpad">
         <button type="button" class="ar-btn ar-btn-sm" data-g-pump="0">${ms.labels[0]} ↑</button>
@@ -597,6 +779,8 @@ function renderMiniGameDeck(entry, ms) {
         <button type="button" class="ar-btn ar-btn-sm" data-g-vent="1">${ms.labels[1]} ↓</button>
       </div>
     `;
+    $('mgGaugeVal0').textContent = `${ms.labels[0]} ${Math.round((ms.vals[0] || 0) * 100)}%`;
+    $('mgGaugeVal1').textContent = `${ms.labels[1]} ${Math.round((ms.vals[1] || 0) * 100)}%`;
     const cv = $('mgCanvas');
     cv.addEventListener('pointerdown', (e) => {
       const r = cv.getBoundingClientRect();
@@ -670,12 +854,16 @@ function renderPlayDeck() {
   renderQueueStrip(st);
 
   if (st.fsmState === STATES.BOSS_FIGHT) {
+    if ($('deckZoneTag')) $('deckZoneTag').textContent = '정산 보스전';
+    if ($('deckKindTag')) $('deckKindTag').textContent = `TURN ${st.bossTurnIndex + 1} / 3`;
     renderBossDeck(st);
     return;
   }
 
   const entry = st.activeEntry;
   if (!entry) {
+    if ($('deckZoneTag')) $('deckZoneTag').textContent = '대기 중';
+    if ($('deckKindTag')) $('deckKindTag').textContent = 'STANDBY';
     $('deckTitle').textContent = '다음 손님 대기 중';
     $('deckPrompt').textContent = '잠시 숨을 고르세요. 곧 다음 러시가 들어옵니다.';
     $('deckBody').innerHTML = '';
@@ -685,7 +873,13 @@ function renderPlayDeck() {
   const ev = entry.event;
   if (renderer && st.store) {
     const z = st.store.zones.find((it) => it.id === ev.zone);
-    if (z) renderer.setPlayerZone(z);
+    if (z) {
+      renderer.setPlayerZone(z);
+      if ($('deckZoneTag')) $('deckZoneTag').textContent = z.label;
+    }
+  }
+  if ($('deckKindTag')) {
+    $('deckKindTag').textContent = ev.type === 'minigame' ? 'ACTION MINI-GAME' : 'FIELD CHOICE';
   }
 
   $('deckTitle').textContent = ev.title;
@@ -718,205 +912,14 @@ function renderMiniGameCanvas(ms, tSec) {
   if (!cv || !ms) return;
   const ctx = cv.getContext('2d');
   if (!ctx) return;
-  const W = cv.width;
-  const H = cv.height;
-  ctx.imageSmoothingEnabled = false;
-  ctx.fillStyle = '#141210';
-  ctx.fillRect(0, 0, W, H);
-
-  // Subtle pixel grid
-  ctx.fillStyle = 'rgba(255,255,255,0.035)';
-  for (let gx = 0; gx < W; gx += 20) ctx.fillRect(gx, 0, 1, H);
-  for (let gy = 0; gy < H; gy += 20) ctx.fillRect(0, gy, W, 1);
-
-  if (ms.mechanic === 'reaction_catch') {
-    const tx = Math.round(ms.targetX * W);
-    const ty = Math.round(ms.targetY * H);
-    // Drop guide trail
-    ctx.fillStyle = 'rgba(240, 180, 41, 0.16)';
-    ctx.fillRect(tx - 2, 0, 4, ty);
-    // Target shape (circle / diamond / box)
-    ctx.fillStyle = '#f0b429';
-    ctx.strokeStyle = '#fff6d6';
-    ctx.lineWidth = 3;
-    if (ms.shape === 'circle') {
-      ctx.beginPath();
-      ctx.arc(tx, ty, 22, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-    } else if (ms.shape === 'diamond') {
-      ctx.beginPath();
-      ctx.moveTo(tx, ty - 24);
-      ctx.lineTo(tx + 24, ty);
-      ctx.lineTo(tx, ty + 24);
-      ctx.lineTo(tx - 24, ty);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-    } else {
-      ctx.fillRect(tx - 20, ty - 20, 40, 40);
-      ctx.strokeRect(tx - 20, ty - 20, 40, 40);
-    }
-    ctx.fillStyle = '#141210';
-    ctx.font = 'bold 12px Pretendard, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('TAP', tx, ty);
-    if (ms.burst > 0) {
-      ctx.strokeStyle = '#4d8b55';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(tx, ty, 24 + (1 - ms.burst) * 32, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-  } else if (ms.mechanic === 'rhythm_combo') {
-    const cx = W / 2;
-    const cy = H / 2;
-    const rad = 68;
-    // Outer orbit ring
-    ctx.strokeStyle = '#474038';
-    ctx.lineWidth = 10;
-    ctx.beginPath();
-    ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-    ctx.stroke();
-    // Golden target arc
-    const startA = ms.hitMin * Math.PI * 2 - Math.PI / 2;
-    const endA = ms.hitMax * Math.PI * 2 - Math.PI / 2;
-    ctx.strokeStyle = '#4d8b55';
-    ctx.lineWidth = 14;
-    ctx.beginPath();
-    ctx.arc(cx, cy, rad, startA, endA);
-    ctx.stroke();
-    // Orbiting pixel orb
-    const ang = ms.cursor * Math.PI * 2 - Math.PI / 2;
-    const ox = cx + Math.cos(ang) * rad;
-    const oy = cy + Math.sin(ang) * rad;
-    ctx.fillStyle = '#f0b429';
-    ctx.beginPath();
-    ctx.arc(ox, oy, 11, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#141210';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    // Concentric ripple on hit
-    if (ms.ripple > 0) {
-      ctx.strokeStyle = '#f0b429';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(cx, cy, rad + (1 - ms.ripple) * 36, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-    ctx.fillStyle = '#f4ecd8';
-    ctx.font = 'bold 14px Pretendard, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(`${ms.hits} / ${ms.targetHits}`, cx, cy);
-  } else if (ms.mechanic === 'physics_balance') {
-    const cx = W / 2;
-    const cy = H / 2;
-    const safeR = (ms.safeRadius || 0.26) * Math.min(W, H);
-    // Safe circular zone
-    ctx.fillStyle = 'rgba(77, 139, 85, 0.22)';
-    ctx.beginPath();
-    ctx.arc(cx, cy, safeR, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#4d8b55';
-    ctx.lineWidth = 3;
-    ctx.stroke();
-    // Crosshair
-    ctx.strokeStyle = 'rgba(244, 236, 216, 0.2)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(cx - safeR, cy); ctx.lineTo(cx + safeR, cy);
-    ctx.moveTo(cx, cy - safeR); ctx.lineTo(cx, cy + safeR);
-    ctx.stroke();
-    // 2D hovering object
-    const px = Math.round(ms.pos * W);
-    const py = Math.round((ms.posY != null ? ms.posY : 0.5) * H);
-    const inside = Math.hypot(ms.pos - 0.5, (ms.posY != null ? ms.posY : 0.5) - 0.5) <= (ms.safeRadius || 0.26);
-    ctx.fillStyle = inside ? '#f0b429' : '#d64545';
-    ctx.fillRect(px - 14, py - 14, 28, 28);
-    ctx.strokeStyle = '#fff6d6';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(px - 14, py - 14, 28, 28);
-  } else if (ms.mechanic === 'multi_gauge') {
-    const colW = 72;
-    const colH = 140;
-    const topY = 20;
-    [0, 1].forEach((idx) => {
-      const cx = idx === 0 ? Math.round(W * 0.28) : Math.round(W * 0.72);
-      const x = cx - colW / 2;
-      ctx.fillStyle = '#231f1b';
-      ctx.fillRect(x, topY, colW, colH);
-      // Target band (vertical)
-      const bandTop = topY + Math.round((1 - ms.max) * colH);
-      const bandH = Math.round((ms.max - ms.min) * colH);
-      ctx.fillStyle = 'rgba(77, 139, 85, 0.35)';
-      ctx.fillRect(x, bandTop, colW, bandH);
-      // Current fluid fill rising from bottom
-      const v = ms.vals[idx] || 0;
-      const fh = Math.round(v * colH);
-      const inBand = v >= ms.min && v <= ms.max;
-      ctx.fillStyle = inBand ? '#4d8b55' : '#f0b429';
-      ctx.fillRect(x + 4, topY + colH - fh, colW - 8, fh);
-      ctx.strokeStyle = '#f4ecd8';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(x, topY, colW, colH);
-      ctx.fillStyle = '#f4ecd8';
-      ctx.font = 'bold 12px Pretendard, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(`${ms.labels[idx]} ${Math.round(v * 100)}%`, cx, topY + colH + 16);
-    });
-  } else if (ms.mechanic === 'anomaly_spot') {
-    const cellW = W / 3;
-    const cellH = H / 3;
-    for (let i = 0; i < ms.gridSize; i++) {
-      const col = i % 3;
-      const row = Math.floor(i / 3);
-      const cx = col * cellW + cellW / 2;
-      const bob = Math.sin(tSec * 4 + i * 0.9) * 7;
-      const cy = row * cellH + cellH / 2 + bob;
-      const isOdd = i === ms.anomalyIndex;
-      ctx.fillStyle = isOdd ? '#d95b2b' : '#4a8fe7';
-      ctx.strokeStyle = '#f4ecd8';
-      ctx.lineWidth = 2;
-      if (isOdd) {
-        // Distinct triangle anomaly
-        ctx.beginPath();
-        ctx.moveTo(cx, cy - 18);
-        ctx.lineTo(cx + 18, cy + 16);
-        ctx.lineTo(cx - 18, cy + 16);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-      } else {
-        // Normal circle
-        ctx.beginPath();
-        ctx.arc(cx, cy, 16, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-      }
-    }
-  } else if (ms.mechanic === 'swipe_sort') {
-    const cur = ms.items[ms.index];
-    // Left & Right chute zones
-    ctx.fillStyle = 'rgba(217, 91, 43, 0.16)';
-    ctx.fillRect(8, 12, W * 0.34, H - 24);
-    ctx.fillStyle = 'rgba(240, 180, 41, 0.16)';
-    ctx.fillRect(W * 0.66 - 8, 12, W * 0.34, H - 24);
-    // Center bobbing parcel
-    const bobY = H / 2 + Math.sin(tSec * 4.5) * 10;
-    ctx.fillStyle = '#f4ecd8';
-    ctx.fillRect(W / 2 - 58, bobY - 24, 116, 48);
-    ctx.strokeStyle = '#f0b429';
-    ctx.lineWidth = 3;
-    ctx.strokeRect(W / 2 - 58, bobY - 24, 116, 48);
-    ctx.fillStyle = '#141210';
-    ctx.font = 'bold 14px Pretendard, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(cur ? cur.text : '분류 완료', W / 2, bobY);
-  }
+  const st = engine.getState();
+  const storeId = (st.store && st.store.id) || 'store-1';
+  const lw = 340;
+  const lh = Math.round(cv.height / 2);
+  ctx.save();
+  ctx.scale(cv.width / lw, cv.height / lh);
+  drawStoreMiniGameArena(ctx, lw, lh, storeId, ms, tSec);
+  ctx.restore();
 }
 
 function updateLiveMiniGameDom(st) {
@@ -925,7 +928,12 @@ function updateLiveMiniGameDom(st) {
   renderMiniGameCanvas(ms, st.elapsedSec || performance.now() / 1000);
   if (ms.mechanic === 'physics_balance') {
     const hold = $('mgHoldText');
-    if (hold) hold.textContent = `중앙 원 안에 유지 ${ms.holdSec.toFixed(1)}초 / ${ms.targetHoldSec}초 (화면 터치 또는 방향 버튼)`;
+    if (hold) hold.textContent = `중앙 영역 안에 유지 ${ms.holdSec.toFixed(1)}초 / ${ms.targetHoldSec}초 (화면 터치 또는 방향 버튼)`;
+  } else if (ms.mechanic === 'multi_gauge') {
+    const g0 = $('mgGaugeVal0');
+    const g1 = $('mgGaugeVal1');
+    if (g0) g0.textContent = `${ms.labels[0]} ${Math.round((ms.vals[0] || 0) * 100)}%`;
+    if (g1) g1.textContent = `${ms.labels[1]} ${Math.round((ms.vals[1] || 0) * 100)}%`;
   } else if (ms.mechanic === 'order_memory') {
     const info = $('mgMemInfo');
     if (info && ms.revealSec <= 0 && info.textContent.startsWith('기억')) {
@@ -1034,18 +1042,43 @@ function bindEvents() {
 
   bus.on(EVENTS.ACTION_RESOLVED, ({ log }) => {
     if (renderer) {
-      const sign = log.wageDelta >= 0 ? '+' : '';
-      renderer.spawnPopup(0.5, 0.45, `${sign}${log.wageDelta.toLocaleString()}원`, log.wageDelta >= 0 ? '#f0b429' : '#d64545');
-      if (log.wageDelta >= 0) renderer.spawnBurst(0.5, 0.48, '#f0b429');
-      else renderer.triggerShake(0.3);
+      const ok = log.wageDelta >= 0;
+      const sign = ok ? '+' : '';
+      renderer.spawnPopup(0.5, 0.45, `${sign}${log.wageDelta.toLocaleString()}원`, ok ? '#f9c22b' : '#b33831');
+      renderer.triggerHitstop(0.06);
+      renderer.triggerFlash(0.08);
+      if (ok) {
+        renderer.spawnBurst(0.5, 0.48, '#f9c22b');
+        renderer.addTrauma(0.28);
+      } else {
+        renderer.addTrauma(0.62);
+      }
     }
   });
 
   bus.on(EVENTS.MINIGAME_DONE, ({ result }) => {
     if (renderer) {
       const sign = result.scoreDelta >= 0 ? '+' : '';
-      renderer.spawnPopup(0.5, 0.42, `${sign}${result.scoreDelta.toLocaleString()}원`, result.success ? '#4d8b55' : '#d64545');
-      if (!result.success) renderer.triggerShake(0.35);
+      renderer.spawnPopup(0.5, 0.42, `${sign}${result.scoreDelta.toLocaleString()}원`, result.success ? '#91db69' : '#b33831');
+      renderer.triggerHitstop(0.06);
+      renderer.triggerFlash(0.08);
+      if (result.success) {
+        renderer.spawnBurst(0.5, 0.44, '#91db69');
+        renderer.addTrauma(0.32);
+      } else {
+        renderer.addTrauma(0.65);
+      }
+    }
+  });
+
+  bus.on('mini:feedback', ({ kind }) => {
+    if (!renderer) return;
+    renderer.triggerHitstop(0.06);
+    if (kind === 'hit') {
+      renderer.addTrauma(0.24);
+    } else {
+      renderer.triggerFlash(0.08);
+      renderer.addTrauma(0.55);
     }
   });
 
@@ -1122,6 +1155,25 @@ function bindEvents() {
   $('tutPrompt').addEventListener('click', () => {
     if (tutCharIdx < tutFullText.length) finishTypewriterNow();
     else if (tutPhase !== 'choices') advanceTutorialBeat();
+  });
+  document.addEventListener('keydown', (e) => {
+    const sec = $('secTutorial');
+    if (!sec || sec.classList.contains('hidden')) return;
+    if (($('accountModal') && !$('accountModal').classList.contains('hidden'))
+      || ($('logoModal') && !$('logoModal').classList.contains('hidden'))) return;
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if ((e.key === ' ' || e.key === 'Enter') && tutPhase !== 'choices') {
+      e.preventDefault();
+      advanceTutorialBeat();
+    } else if (tutPhase === 'choices' && /^[1-4]$/.test(e.key)) {
+      const idx = Number(e.key) - 1;
+      const btns = $('tutOptions') ? $('tutOptions').querySelectorAll('.ar-choice-btn') : [];
+      if (btns[idx]) {
+        e.preventDefault();
+        btns[idx].click();
+      }
+    }
   });
 
   $('nicknameInput').addEventListener('input', (e) => {
@@ -1227,7 +1279,7 @@ function bindEvents() {
       avatarSparkles = avatarSparkles.filter((sp) => sp.life > 0);
       renderAvatarPreview($('avatarPreview'), engine.getState().profile, reduced ? 0 : ts / 1000, avatarJumpY, avatarSparkles);
 
-      // Render 2D geometric Pace Preview Canvas
+      // Render 2D geometric Pace Preview Canvas (Resurrect 64, integer pixels, strict floor collision)
       const cv = $('paceDemoCanvas');
       if (cv) {
         const ctx = cv.getContext('2d');
@@ -1235,41 +1287,54 @@ function bindEvents() {
           const W = cv.width;
           const H = cv.height;
           ctx.imageSmoothingEnabled = false;
-          ctx.fillStyle = '#141210';
+          ctx.fillStyle = '#2e222f';
           ctx.fillRect(0, 0, W, H);
-          // 1) Left: 360-deg circular orbit ring
+          // 1) Left: 12-dot crisp pixel orbit ring (NO anti-aliased arc!)
           const c1x = 36, c1y = 34, r1 = 18;
-          ctx.strokeStyle = '#3c352d';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(c1x, c1y, r1, 0, Math.PI * 2);
-          ctx.stroke();
-          const ox = c1x + Math.cos(paceDemoPhase) * r1;
-          const oy = c1y + Math.sin(paceDemoPhase) * r1;
-          ctx.fillStyle = '#f0b429';
-          ctx.fillRect(Math.round(ox - 4), Math.round(oy - 4), 8, 8);
-          // 2) Center: Vertical parabolic bounce square
+          ctx.fillStyle = '#625565';
+          for (let i = 0; i < 12; i++) {
+            const a = (Math.PI * 2 * i) / 12;
+            ctx.fillRect(Math.round(c1x + Math.cos(a) * r1) - 1, Math.round(c1y + Math.sin(a) * r1) - 1, 2, 2);
+          }
+          const ox = Math.round(c1x + Math.cos(paceDemoPhase) * r1);
+          const oy = Math.round(c1y + Math.sin(paceDemoPhase) * r1);
+          ctx.fillStyle = '#f9c22b';
+          ctx.fillRect(ox - 4, oy - 4, 8, 8);
+          ctx.fillStyle = '#fbff86';
+          ctx.fillRect(ox - 2, oy - 2, 4, 4);
+
+          // 2) Center: Parabolic pixel bounce pinned strictly ON top of floorY = 54 (never crosses floor!)
           const c2x = 105;
+          const floorY = 54;
           const bounce = Math.abs(Math.sin(paceDemoPhase * 1.35));
-          const by = Math.round(52 - bounce * 34);
-          ctx.fillStyle = '#2e2923';
-          ctx.fillRect(c2x - 14, 54, 28, 3);
-          ctx.fillStyle = '#4d8b55';
-          ctx.fillRect(c2x - 7, by - 7, 14, 14);
-          ctx.strokeStyle = '#f4ecd8';
+          const squash = bounce < 0.14;
+          const bw = squash ? 16 : 14;
+          const bh = squash ? 11 : 14;
+          const bottomY = Math.round(floorY - bounce * 30);
+          const topY = bottomY - bh; // at bounce=0 -> topY + bh === floorY (54) exactly!
+          // Floor platform line
+          ctx.fillStyle = '#625565';
+          ctx.fillRect(c2x - 16, floorY, 32, 3);
+          ctx.fillStyle = '#9babbf';
+          ctx.fillRect(c2x - 16, floorY, 32, 1);
+          // Bouncing pixel block
+          ctx.fillStyle = '#239063';
+          ctx.fillRect(Math.round(c2x - bw / 2), topY, bw, bh);
+          ctx.fillStyle = '#91db69';
+          ctx.fillRect(Math.round(c2x - bw / 2) + 2, topY + 2, bw - 4, 3);
+          ctx.strokeStyle = '#e7d5b3';
           ctx.lineWidth = 1;
-          ctx.strokeRect(c2x - 7, by - 7, 14, 14);
-          // 3) Right: 2D figure-8 diamond
-          const c3x = 172 + Math.sin(paceDemoPhase * 0.9) * 18;
-          const c3y = 34 + Math.sin(paceDemoPhase * 1.8) * 14;
-          ctx.fillStyle = '#d95b2b';
-          ctx.beginPath();
-          ctx.moveTo(c3x, c3y - 8);
-          ctx.lineTo(c3x + 8, c3y);
-          ctx.lineTo(c3x, c3y + 8);
-          ctx.lineTo(c3x - 8, c3y);
-          ctx.closePath();
-          ctx.fill();
+          ctx.strokeRect(Math.round(c2x - bw / 2) + 0.5, topY + 0.5, bw - 1, bh - 1);
+
+          // 3) Right: 2D figure-8 pixel diamond (stepped pixel blocks)
+          const c3x = Math.round(172 + Math.sin(paceDemoPhase * 0.9) * 18);
+          const c3y = Math.round(34 + Math.sin(paceDemoPhase * 1.8) * 14);
+          ctx.fillStyle = '#ea4f36';
+          ctx.fillRect(c3x - 2, c3y - 8, 4, 16);
+          ctx.fillRect(c3x - 6, c3y - 4, 12, 8);
+          ctx.fillRect(c3x - 8, c3y - 2, 16, 4);
+          ctx.fillStyle = '#fbff86';
+          ctx.fillRect(c3x - 2, c3y - 2, 4, 4);
         }
       }
     } else {

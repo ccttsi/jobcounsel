@@ -595,10 +595,10 @@
       arr(n.items).forEach(function (it) { if (it && it.track === 'A' && ((it.source || {}).license || {}).verified === true) { total++; if (it.issue_id) byIssue[it.issue_id] = (byIssue[it.issue_id] || 0) + 1; } });
       if (!total) return;
       var idx = main.querySelector('.idx');
-      if (idx && !main.querySelector('.news-all')) idx.insertAdjacentHTML('afterend', '<p class="news-all"><a href="news/">오늘의 원문 ' + total + '건 →</a></p>');
+      if (idx && !main.querySelector('.news-all')) idx.insertAdjacentHTML('afterend', '<p class="news-all"><a href="news/">오늘의 원문 ' + total + '건</a></p>');
       arr(d.cards).forEach(function (c) {
         var el = c.issue_id && byIssue[c.issue_id] && document.getElementById(c.id);
-        if (el && !el.querySelector('.news-more')) el.querySelector('.card-f').insertAdjacentHTML('beforebegin', '<a class="news-more" href="news/?issue=' + encodeURIComponent(c.issue_id) + '">오늘의 원문 더 보기 →</a>');
+        if (el && !el.querySelector('.news-more')) el.querySelector('.card-f').insertAdjacentHTML('beforebegin', '<a class="news-more" href="news/?issue=' + encodeURIComponent(c.issue_id) + '">오늘의 원문 더 보기</a>');
       });
     };
     if (news) { apply(news); return; }

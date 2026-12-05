@@ -3,10 +3,11 @@
   "name": "네온 굿즈 & 커스텀 스튜디오",
   "shortName": "네온 굿즈샵",
   "primaryAxis": "A",
-  "accent": "#c84b6b",
-  "accentInk": "#fff8fa",
-  "floorColor": "#241d26",
-  "wallColor": "#352938",
+  "accent": "#f04f78",
+  "accentInk": "#e7d5b3",
+  "floorColor": "#45293f",
+  "wallColor": "#2e222f",
+  "signatureTags": ["뱃지 프레스 리듬 스탬프", "색번짐 불량 굿즈 색출", "커스텀 리본 포장 분류"],
   "tagline": "배색 감각·커스텀 센스! 칙칙한 진열대는 못 참는 대타 환영!",
   "openingHook": "2026년 최저시급 10,320원 꿀알바! 감각 살려 굿즈 러시만 넘기면 커스텀 보너스까지 챙겨 줄게.",
   "boss": {
@@ -24,10 +25,10 @@
     ]
   },
   "zones": [
-    { "id": "counter", "label": "포장카운터", "x": 0.18, "y": 0.68 },
-    { "id": "work", "label": "프린트작업대", "x": 0.50, "y": 0.40 },
-    { "id": "hall", "label": "굿즈쇼룸", "x": 0.80, "y": 0.66 },
-    { "id": "phone", "label": "시안데스크", "x": 0.22, "y": 0.34 }
+    { "id": "counter", "label": "포장카운터", "x": 0.50, "y": 0.80 },
+    { "id": "work", "label": "프린트작업대", "x": 0.19, "y": 0.55 },
+    { "id": "hall", "label": "굿즈쇼룸", "x": 0.52, "y": 0.45 },
+    { "id": "phone", "label": "시안데스크", "x": 0.83, "y": 0.54 }
   ],
   "easterEgg": {
     "id": "egg_limited_palette",

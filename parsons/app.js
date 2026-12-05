@@ -218,7 +218,7 @@
             '<h2 class="cv-t">' + esc(BOOK.title) + '</h2><p class="cv-en">Choosing a Vocation · Frank Parsons</p>';
         } else {
           h = '<div class="cv-fig">' + icon(c.fig) + '</div><div class="cv-no">' + (numbered(ch) ? two(ch.no) : '+') + '</div>' +
-            '<p class="cv-k">' + (numbered(ch) ? 'CHAPTER ' + two(ch.no) : 'APPENDIX') + '</p><h2 class="cv-t">' + esc(ch.title) + '</h2><p class="cv-en">' + esc(ch.en) + '</p>' +
+            (numbered(ch) ? '' : '<p class="cv-k">부록</p>') + '<h2 class="cv-t">' + esc(ch.title) + '</h2><p class="cv-en">' + esc(ch.en) + '</p>' +
             (numbered(ch) ? '<p class="cv-o">' + origLabel(ch) + '</p>' : '');
         }
         h += '<p class="cv-l">' + rich(c.lead) + '</p><span class="stamp" aria-hidden="true">1909<small>PUBLIC DOMAIN</small></span>';
@@ -249,7 +249,7 @@
         break;
       case 'source':
         h = '<p class="badge">출처와 저작권</p><h3 class="tt">' + rich(c.title) + '</h3><p class="bd">' + rich(c.body) + '</p>' +
-          (c.link ? '<a class="src-a" href="' + esc(c.link) + '"' + (/^https?:/.test(c.link) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(c.linkText || c.link) + ' ›</a>' : '');
+          (c.link ? '<a class="src-a" href="' + esc(c.link) + '"' + (/^https?:/.test(c.link) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(c.linkText || c.link) + '</a>' : '');
         break;
       default:
         h = (c.title ? '<h3 class="tt">' + rich(c.title) + '</h3>' : '') + '<p class="bd">' + rich(c.body) + '</p>';

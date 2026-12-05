@@ -286,7 +286,7 @@ body.a-root{background:var(--bg);color:var(--ink);font-family:var(--sans);font-s
 .a-sis-m.m4{animation:sisBob 2.6s ease-in-out 1.05s infinite}
 .a-sis-pop{
   position:absolute;top:calc(100% + 8px);right:0;z-index:120;
-  width:min(380px,calc(100vw - 24px));padding:13px 14px 12px;
+  width:min(364px,calc(100vw - 24px));padding:13px 14px 12px;
   border-radius:16px;border:1.5px solid var(--line-2);background:var(--panel);
   box-shadow:0 16px 38px rgba(0,0,0,.22);
   opacity:0;visibility:hidden;pointer-events:none;transform:translate3d(0,-6px,0);
@@ -302,10 +302,10 @@ body.a-root{background:var(--bg);color:var(--ink);font-family:var(--sans);font-s
 }
 .a-sis-nav:hover{border-color:var(--a1)}
 .a-sis-nav:active{transform:scale(.94)}
-.a-sis-orbs{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;min-width:0;cursor:grab}
+.a-sis-orbs{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;min-width:0;cursor:grab}
 .a-sis-orbs:active{cursor:grabbing}
 .a-sis-orb{
-  min-width:48px;min-height:48px;padding:6px 7px;border-radius:14px;
+  min-width:48px;min-height:48px;padding:6px;border-radius:14px;
   border:1.5px solid var(--line);background:var(--panel-soft);
   display:flex;align-items:center;justify-content:center;cursor:pointer;
   opacity:.68;transform:translate3d(0,0,0) scale(.94);
@@ -1107,21 +1107,7 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
                 <path d="M58 27 L106 12 L68 35 Z" fill="var(--lf-trail)"/>
               </svg>
               <svg class="a-sis-m m4 a-ar-mark" viewBox="0 0 24 24" width="16" height="16" shape-rendering="crispEdges" focusable="false">
-                <rect x="4" y="18" width="18" height="4" fill="#141210"/>
-                <rect x="1" y="9" width="3" height="2" fill="#f0b429"/>
-                <rect x="2" y="12" width="2" height="2" fill="#d95b2b"/>
-                <rect x="1" y="15" width="3" height="2" fill="#f0b429"/>
-                <rect x="11" y="4" width="4" height="2" fill="#d95b2b"/>
-                <rect x="12" y="6" width="2" height="2" fill="#231f1b"/>
-                <rect x="8" y="8" width="10" height="2" fill="#231f1b"/>
-                <rect x="6" y="10" width="14" height="6" fill="#231f1b"/>
-                <rect x="8" y="9" width="10" height="7" fill="#f0b429"/>
-                <rect x="7" y="11" width="12" height="5" fill="#f0b429"/>
-                <rect x="9" y="10" width="3" height="2" fill="#fff6d6"/>
-                <rect x="12" y="11" width="2" height="3" fill="#231f1b"/>
-                <rect x="14" y="13" width="2" height="2" fill="#d95b2b"/>
-                <rect x="4" y="16" width="18" height="4" fill="#231f1b"/>
-                <rect x="5" y="17" width="16" height="2" fill="#f4ecd8"/>
+                <rect x="4" y="18" width="18" height="4" fill="#141210"/><rect x="1" y="9" width="3" height="2" fill="#f0b429"/><rect x="2" y="12" width="2" height="2" fill="#d95b2b"/><rect x="1" y="15" width="3" height="2" fill="#f0b429"/><rect x="11" y="4" width="4" height="2" fill="#d95b2b"/><rect x="12" y="6" width="2" height="2" fill="#231f1b"/><rect x="8" y="8" width="10" height="2" fill="#231f1b"/><rect x="6" y="10" width="14" height="6" fill="#231f1b"/><rect x="8" y="9" width="10" height="7" fill="#f0b429"/><rect x="7" y="11" width="12" height="5" fill="#f0b429"/><rect x="9" y="10" width="3" height="2" fill="#fff6d6"/><rect x="12" y="11" width="2" height="3" fill="#231f1b"/><rect x="14" y="13" width="2" height="2" fill="#d95b2b"/><rect x="4" y="16" width="18" height="4" fill="#231f1b"/><rect x="5" y="17" width="16" height="2" fill="#f4ecd8"/>
               </svg>
             </span>
             <svg class="a-sis-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1155,21 +1141,7 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
                 </button>
                 <button type="button" class="a-sis-orb" role="tab" aria-selected="false" data-sis="3" aria-label="알바러시">
                   <svg class="a-ar-mark" viewBox="0 0 24 24" width="22" height="22" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
-                    <rect x="4" y="18" width="18" height="4" fill="#141210"/>
-                    <rect x="1" y="9" width="3" height="2" fill="#f0b429"/>
-                    <rect x="2" y="12" width="2" height="2" fill="#d95b2b"/>
-                    <rect x="1" y="15" width="3" height="2" fill="#f0b429"/>
-                    <rect x="11" y="4" width="4" height="2" fill="#d95b2b"/>
-                    <rect x="12" y="6" width="2" height="2" fill="#231f1b"/>
-                    <rect x="8" y="8" width="10" height="2" fill="#231f1b"/>
-                    <rect x="6" y="10" width="14" height="6" fill="#231f1b"/>
-                    <rect x="8" y="9" width="10" height="7" fill="#f0b429"/>
-                    <rect x="7" y="11" width="12" height="5" fill="#f0b429"/>
-                    <rect x="9" y="10" width="3" height="2" fill="#fff6d6"/>
-                    <rect x="12" y="11" width="2" height="3" fill="#231f1b"/>
-                    <rect x="14" y="13" width="2" height="2" fill="#d95b2b"/>
-                    <rect x="4" y="16" width="18" height="4" fill="#231f1b"/>
-                    <rect x="5" y="17" width="16" height="2" fill="#f4ecd8"/>
+                    <rect x="4" y="18" width="18" height="4" fill="#141210"/><rect x="1" y="9" width="3" height="2" fill="#f0b429"/><rect x="2" y="12" width="2" height="2" fill="#d95b2b"/><rect x="1" y="15" width="3" height="2" fill="#f0b429"/><rect x="11" y="4" width="4" height="2" fill="#d95b2b"/><rect x="12" y="6" width="2" height="2" fill="#231f1b"/><rect x="8" y="8" width="10" height="2" fill="#231f1b"/><rect x="6" y="10" width="14" height="6" fill="#231f1b"/><rect x="8" y="9" width="10" height="7" fill="#f0b429"/><rect x="7" y="11" width="12" height="5" fill="#f0b429"/><rect x="9" y="10" width="3" height="2" fill="#fff6d6"/><rect x="12" y="11" width="2" height="3" fill="#231f1b"/><rect x="14" y="13" width="2" height="2" fill="#d95b2b"/><rect x="4" y="16" width="18" height="4" fill="#231f1b"/><rect x="5" y="17" width="16" height="2" fill="#f4ecd8"/>
                   </svg>
                 </button>
               </div>
@@ -1182,7 +1154,7 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
                 <span class="a-sis-tag" id="sisTag">직업상담사</span>
               </div>
               <p class="a-sis-desc" id="sisDesc">내담자·사업을 골라 상담 도구와 법령 비서를 한 화면에 잇는 실무 데스크</p>
-              <a class="a-sis-go" id="sisGo" href="desk/">일다리로 이동</a>
+              <a class="a-sis-go" id="sisGo" href="desk/">일다리로 이동 →</a>
               <div class="a-sis-foot">
                 <span>좌우 · 스크롤 · 드래그로 전환</span>
                 <span class="a-sis-dots" aria-hidden="true">
@@ -2665,8 +2637,10 @@ function sectorHits(q){
     var tg=tags.filter(function(x){return x.toLowerCase().indexOf(ql)>=0;});
     if(tg.length){score+=3;why='관련 주제: '+tg.slice(0,3).join(', ');}
     if(secDesc(t).toLowerCase().indexOf(ql)>=0)score+=1;
-    /* 색인을 아직 못 받았을 때도 «찾던 낱말»을 들고 섹터로 간다 — 도착한 화면이 검색창을 채우고 바로 거른다 */
-    if(score)out.push({path:t.path+(q?(t.path.indexOf('?')<0?'?q='+encodeURIComponent(q):''):''),id:t.id,title:t.title,no:t.no,kind:t.app?'app':'sector',badge:t.badge,why:why,s:score,sub:secSub(t)});
+    /* 색인을 아직 못 받았을 때도 «찾던 낱말»을 들고 섹터로 간다 — 도착한 화면이 검색창을 채우고 바로 거른다.
+       단, 섹터 이름·별칭에 걸린 낱말(«기업» → 기업 명함첩)은 그 섹터를 찾은 것이지 섹터 안에서 찾을 낱말이 아니므로 넘기지 않는다 */
+    var nameHit=t.title.toLowerCase().indexOf(ql)>=0||t.badge.toLowerCase().indexOf(ql)>=0;
+    if(score)out.push({path:t.path+(q&&!nameHit?(t.path.indexOf('?')<0?'?q='+encodeURIComponent(q):''):''),id:t.id,title:t.title,no:t.no,kind:t.app?'app':'sector',badge:t.badge,why:why,s:score,sub:secSub(t)});
   });
   out.sort(function(a,b){return b.s-a.s;});return out;
 }
@@ -3863,10 +3837,10 @@ window.addEventListener('jc-sync-change',function(){
   if(!dock||!btn||!pop)return;
   var prod=location.hostname==='witw.pages.dev';
   var ITEMS=[
-    {name:'일다리',tag:'직업상담사',desc:'내담자·사업을 골라 상담 도구와 법령 비서를 한 화면에 잇는 실무 데스크',href:prod?'https://ildari.pages.dev/':'desk/',cta:'일다리로 이동'},
-    {name:'두루모두',tag:'대표·인사팀',desc:'공고 위반 검수·4대보험 실부담·고용지원금·노무 SOS를 챙기는 결재 원장',href:prod?'https://durumodu.pages.dev/':'durumodu/',cta:'두루모두로 이동'},
-    {name:'랜도파이',tag:'20대 구직자',desc:'공고 해체·자소서 가이드·AI 말투 세척·면접 3D 카드로 준비하는 스튜디오',href:prod?'https://landofy.pages.dev/':'landofy/',cta:'랜도파이로 이동'},
-    {name:'알바러시',tag:'근로기준법 게임',desc:'알바 대타 6개 업종을 뛰며 주휴수당·최저임금·근로계약서 감각을 익히는 8-bit 도트 게임',href:prod?'https://albarush.pages.dev/':'albarush/',cta:'알바러시로 이동'}
+    {name:'일다리',tag:'직업상담사',desc:'내담자·사업을 골라 상담 도구와 법령 비서를 한 화면에 잇는 실무 데스크',href:prod?'https://ildari.pages.dev/':'desk/',cta:'일다리로 이동 →'},
+    {name:'두루모두',tag:'대표·인사팀',desc:'공고 위반 검수·4대보험 실부담·고용지원금·노무 SOS를 챙기는 결재 원장',href:prod?'https://durumodu.pages.dev/':'durumodu/',cta:'두루모두로 이동 →'},
+    {name:'랜도파이',tag:'20대 구직자',desc:'공고 해체·자소서 가이드·AI 말투 세척·면접 3D 카드로 준비하는 스튜디오',href:prod?'https://landofy.pages.dev/':'landofy/',cta:'랜도파이로 이동 →'},
+    {name:'알바러시',tag:'도트 웹게임',desc:'여섯 가게의 105초 러시를 버티고 2026 최저시급 10,320원 정산을 받는 16비트 도트 타이쿤',href:prod?'https://albarush.pages.dev/':'albarush/',cta:'알바러시로 이동 →'}
   ];
   var orbs=pop.querySelectorAll('.a-sis-orb'),dots=pop.querySelectorAll('.a-sis-dot');
   var big=document.getElementById('sisBigLogo'),nm=document.getElementById('sisName'),tg=document.getElementById('sisTag');

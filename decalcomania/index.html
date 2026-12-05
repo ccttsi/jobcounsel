@@ -156,8 +156,8 @@ a{color:inherit}
 .course:first-of-type{border-top:0}
 .course summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-weight:600}
 .course p{font-size:15px;color:var(--muted);margin:0 0 8px}
-.uni{display:block;padding:8px 24px 8px 0;border-top:1px dashed var(--line);color:inherit;text-decoration:none;position:relative}
-.uni::after{content:'›';position:absolute;right:4px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:20px}
+.uni{display:block;padding:8px 4px 8px 0;border-top:1px dashed var(--line);color:inherit;text-decoration:none;position:relative}
+
 .uni:hover b{color:var(--dept)}
 .sec .names a{text-decoration:none;color:inherit;display:block}
 .uni:first-child{border-top:0}
@@ -436,7 +436,7 @@ function list(k,tree,path,linked){
       nm=it.name;var n=0;it.kids.forEach(function(c){n+=typeof c==='string'?1:c.kids.length;if(typeof c==='string'){if(linked[c])lk=true;}else c.kids.forEach(function(x){if(linked[x])lk=true;});});
       ct=(lv===0?names[1]+' '+it.kids.length+' · ':'')+(k==='d'?'학과 ':'직업 ')+n;
     }
-    h+='<button class="item'+(lk?' lk':'')+'" data-'+k+'-open="'+esc(id)+'"><span class="dot"></span><span class="nm">'+esc(nm)+extra+'</span><span class="ct">'+esc(ct)+'</span><span class="ch">'+(k==='d'?'›':'‹')+'</span></button>';
+    h+='<button class="item'+(lk?' lk':'')+'" data-'+k+'-open="'+esc(id)+'"><span class="dot"></span><span class="nm">'+esc(nm)+extra+'</span><span class="ct">'+esc(ct)+'</span></button>';
   });
   return h;
 }
@@ -532,7 +532,7 @@ function uniSec(id){
   if(!view.length)h+='<p>조건에 맞는 학과가 없습니다.</p>';
   if(closed)h+='<button class="more" data-uf="closed">'+(f.closed?'폐지 표시 학과 숨기기':'2024 공시 폐지 표시 학과 '+num(closed)+'곳도 보기')+'</button>';
   h+='<p class="warn">대학을 누르면 대학학과위키에서 유사학과와 같은 계열 학과를 볼 수 있습니다. 실제 모집 여부는 지원 전에 그 대학 입학처에서 확인해 주세요.</p>';
-  return sec('개설 대학<button class="go" data-map-open="1">지도로 보기 ›</button>',h,num(rows.length-closed)+'곳 · 대학알리미 2024 공시·커리어넷 2025');
+  return sec('개설 대학<button class="go" data-map-open="1">지도로 보기</button>',h,num(rows.length-closed)+'곳 · 대학알리미 2024 공시·커리어넷 2025');
 }
 /* 지역 지도: 시도를 칸으로 단순화한 지도. 누르면 그 지역 대학 이름만 보여 준다. */
 var TILES={서울:[1,0],강원:[2,0],인천:[0,1],경기:[1,1],충북:[2,1],경북:[3,1],충남:[0,2],세종:[1,2],대전:[2,2],대구:[3,2],울산:[4,2],전북:[1,3],경남:[3,3],부산:[4,3],광주:[0,4],전남:[1,4],제주:[0,5]};

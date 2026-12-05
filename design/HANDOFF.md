@@ -1,3 +1,30 @@
+## 2026-12-05 — 위트 리뉴얼 A «도록» · 체크포인트 R1 — 기업 명함첩 (누가: 클로드)
+
+- **지시**(태화님): G1(탭 밑줄화 등 작은 다듬기)은 «너무 기존 유지·아직 클로드 냄새». 레퍼런스 원리를 적극 적용해 과감히 바꾸고, **큰 타이포에 움직임 + 호버·터치·클릭 반응 모션**을 적재적소에. Figma 시안 3방향(파일 `위트 고급화 시안 — 기업 명함첩 3방향`, 태화님 Drafts) 중 **A «도록»** 채택, 테마별 색 구성 요청.
+- **A의 규칙**(다음 섹터도 이대로): 종이빛 회백 `#f4f2ee` + 먹 `#161412` + 주홍 한 점 `#b5381a` · 세피아 `#efe7d8`/`#a33317` · 어둡게 `#131211`/`#ece8e1`/`#ee7b57` · 큰 숫자·제목은 Noto Serif KR 300/400, 숫자 칸은 IBM Plex Mono · 상자·알약·색칠 딱지·비껴 찍힌 그림자(`jc-pop`)·제목 옆 도장(`jc-seal`) 0 — 구획은 먹선(`--rule`) 1px와 회색선 · 강조는 주홍 한 점.
+- **모션**: ① 숫자 굴림(오도미터) — `#heroN`(화면 읽기용 실제 값)을 MutationObserver로 보고 `#heroOd`에 자리마다 0~9 띠를 짜서 `translateY` 한 번(자리마다 70ms 차) ② 글줄·갈래 행이 아래에서 올라오며 나타남(`aRise`, 한 번) ③ 호버: 행 이름이 6px 밀리며 주홍, 갈래 행 아래 주홍선이 왼쪽부터 `scaleX` ④ 찾기 칸 포커스: 주홍 밑줄이 차오름 ⑤ 탭: 지금 탭 먹선 `scaleX` ⑥ 눌림: 행 바탕 `--soft`, 갈래 행 투명도. 전부 transform·opacity만, 상시 루프 0, `prefers-reduced-motion`·`html[data-jc-imm]`에서 꺼짐.
+- **바꾼 파일**: `company/index.html`만(`<style>` 끝 «리뉴얼 A» 블록 + 첫머리 h1 구조 + 웹폰트 링크 + 숫자 굴림 인라인 스크립트). `company/app.js` 0줄(`#heroN`·`#album` 그대로 읽힘).
+- **실측**(`audit.js company/` 6폭×2테마): 오류 0 · 넘침 0 · 44px 미달 0 · **칩 정렬 12~13 → 0** · 화면 분량 휴대폰 3.7→3.6 · 360 4.2→4.0 · 820 2.3→2.2 · 1024 3.1→3.0 · 1280 2.7→2.8 · 1600 1.8→1.9(큰 숫자 첫머리 몫, 기준 초과는 main부터).
+- **다음(R2)**: 같은 A 규칙을 `cert/`(G1 상태) → `univ/`·`grad/`·`law/`·`translator/` 순으로. 공용 «손맛 층»(`assets/prefs.js`의 `jc-seal`·`jc-pop`)을 사이트 전체에서 끌지는 대화실 조율 뒤 결정(지금은 섹터에서만 끔). 대문·파생 사이트는 #750·#751 머지 뒤.
+
+## 2026-12-05 — 위트 섹터 고급화 · 체크포인트 G1 (누가: 클로드)
+
+- **지시**(태화님): 레퍼런스에서 원리만 가져와 «사람이 한 땀씩 만든» 고급스러운 화면으로 — 다섯 사이트 하나씩, 체크포인트마다 기록. Variant는 약관(AI 이용 금지 조항)상 연결 안 함 · Figma는 태화님이 claude.ai 커넥터로 연결(다음 세션부터 도구가 보임). 영상 분석문 필터: `design/studies/2026-12-05-contra-video-filter.md`.
+- **순서 사정**: `desk/`·`durumodu/`·`landofy/`·대문은 열린 #751, `albarush/`는 #750이 고치는 중 → 머지 뒤로. 지금은 겹치지 않는 위트 섹터부터.
+- **완료(G1)**: `cert/`·`company/` — 각 `<style>` 끝 «고급화 1차» 블록(덮어쓰기만, JS 0줄): 서류철 상자 탭 → 밑줄 한 줄 탭(1px 바닥선 + 현재 2px) · 찾기 칸 그림자 제거·모서리 16→10 · 예시 단어 점선 알약 → 밑줄 글자(최소 폭 44px) · 조건 알약 99→8px · 분류 정의 색 상자 → 왼쪽 선 · 제목 굵기 850→720 · 상세 탭 회색 통 → 밑줄.
+- **실측**: `audit.js cert/ company/` 6폭×2테마 — 오류 0 · 넘침 0 · 44px 미달 0. 칩 정렬(필터 단추 `jc-pop` 세로 1.6px)·화면 분량은 main과 같은 값(기존).
+- **다음(G2)**: 같은 «알약·상자 → 선·글자 무게» 규칙을 `grad/`·`univ/`·`theory/`·`library/`로 → 이어서 계산기 계열(`kdt-calc/`·`pay-calc/`·`fin-lab/`). 섹터마다 클래스 이름이 달라 일괄 치환 금지 — 스크린샷 보고 하나씩.
+
+## 2026-12-05 — 클로드위트마감 · 위트 전 지면 게슈탈트 5대 금기 2차 마감 — 체크포인트 1 (누가: 클로드)
+
+- **지시**(태화님 트리거 `클로드위트마감`, 노션 `for claude` §4): ① 위트 사이트 이동 영역에 알바러시 + 도트 로고 ② 위트 전 지면 AI Slop·게슈탈트 5대 금기(`DESIGN.md §−2`·`§−2-8`) ③ 단계마다 브랜치 푸시 + 이 파일에 체크포인트.
+- **브랜치**: `feat/witw-gestalt-claude-1205` (worktree `wt-witw-gestalt`) · 체크포인트 1 커밋 `aacb7b6c`.
+- **완료 범위(체크포인트 1 — 섹터 지면만)**: eyebrow(제목 위 영문 대문자 라벨·한글 라벨 넓힌 자간) · 목록 행/«… 보기» 링크 끝 습관적 `→`/`›` · grad 제목 앞 이탤릭 숫자 · transit 그라데이션 글자 · valuechain 단계 상세 테두리 상자와 큰 화면 산업 색인(→ 헤어라인). 바꾼 파일 27개(briefing·casecon·cert·company·dacum·decalcomania·emerging·grad·kdt-calc·law·library·outlook·parsons·pay-calc·talk·taxonomy·thermometer·transit·translator·univ·valuechain).
+- **판정 기준(남긴 것)**: 페이저·단계 진행 단추(«다음 →»·‹ ›) · 뜻을 가진 화살표(«단점 → 장점»·«출발 → 목표»·«닫힌 질문 → 열린 질문») · 자격증 «필기 › 면접» 공정 표기 · 사물 모형(자격증 `CERTIFICATE`·책등 `VOL`·명함 출처 약칭·parsons «1909 PUBLIC DOMAIN» 도장) · 신문 제호 아래 줄 · outlook «Job Outlook» 이탤릭 세리프(태화님 지정 로고 서체 계열) · 제목 `<em>`은 12곳 모두 `font-style:normal` + 한 점의 색이라 금기 ④ 아님.
+- **실측**: 세션 프로브(첫 화면 1280+390, 대문+섹터 44장) eyebrow **102→16** · 누를 것 안 화살표 **94→37** · 제목 기울임 **3→2** · 제목 앞 번호 **0** · 그라데이션 글자 **1→0**. 남은 수는 대문(아래) + 위 예외. `validate_repo.py` — 로컬(Windows) 실패 3건(수집 게이트 단위 검사 경로 키·개인정보 마스킹 desk/durumodu/landofy·sector-affinity)은 **clean main에서도 같은 3건**이고 main CI(`a678c07a` ci-gate)는 초록 → 경로 역슬래시·코드페이지 차이로 판단. **단 sector-affinity는 진짜 갱신 대상이었다** — 지면 글자를 바꾸면 크기값(`b`)이 바뀌므로 `build_sector_affinity.py`를 다시 돌려야 한다. Windows(autocrlf=true) 작업 폴더에서 돌리면 CRLF 바이트로 세어 CI와 어긋나니, `git -c core.autocrlf=false clone` 한 LF 사본에서 생성해 복사한다(80526583, 이후 #752 CI 초록). audit 실패(칩 정렬·화면 분량·44px)는 clean main 대조로 9개 섹터 모두 같은 값 확인.
+- **미완료 · 다음 체크포인트 2**: ① 대문 `index.html` — 알바러시(`https://albarush.pages.dev`) 사이트 이동 영역 + 도트 로고(`albarush/logo-mark.svg`는 **PR #750 머지 전이라 main에 없음**) · 대문 eyebrow(`a-orbit-n` 자간)·«이 자료 열기 →» ② `assets/`·`triage/` — **열린 PR #751(네온)이 `index.html`·`assets/core.js`·`assets/assistant.js`·`triage/index.html`을 고치는 중**(CI static-checks·smoke-tests 실패 상태)이라 두 PR 머지 뒤 최신 main 위에 붙인다 ③ 목록 행 끝 SVG `›`(translator·policy-match·values 등 공용 어포던스) 판정 ④ 사방 테두리 카드 2차(company·cert 명함첩, emerging·outlook 오른쪽 `.card`).
+- **바로 이어할 명령**: #750·#751 머지 확인 → `git -C wt-witw-gestalt fetch` → `git -C wt-witw-gestalt rebase origin/main` → `index.html` 사이트 이동 영역(`ildari`·`landofy`·`durumodu`가 나란히 있는 곳)에 알바러시 한 줄 + 도트 로고.
+
 ## 2026-12-05 — [FTN-4 v20] 다섯 번째 맞대기 — 인용 86.7% · 안내 93.8%(AUP 동률) · 답 모양 1.58, G-FTN 불합격 1항 (누가: 피클)
 
 - **무엇**: §12 의 세 고침(지침 10번을 «고르는 기준»으로 재작성 · `coverage_refs()` 자료 안내 2번째 인용 46건 · `max_seq_len` 3,072)을 넣고 재학습한 v20 을 §11 과 같은 러너·같은 248문으로 다섯 번째 맞댔다. 학습 **84/84 완주·173.1분**(지문 `44d3dad426b25484` · 길이 초과 **0건**, v19 의 12건 복구), 추론 `ccttsi/ftn-4-compare-v20` **113.4분·248/248·완주**·잘림 1(`INT-WG-002`).
