@@ -1,13 +1,40 @@
 {
-  "version": "1.0.0",
-  "title": "출근길 3초 스피드 워밍업",
-  "subtitle": "부담 없이 3초 안에 감으로 톡! 모르면 '모르겠다'를 눌러도 됩니다.",
+  "version": "1.1.0",
+  "title": "사장님과 출근길 3초 워밍업",
+  "subtitle": "사장님 이야기를 듣고 가장 나다운 답지를 골라 보세요!",
   "disclaimer": "이 워밍업 문항은 게임 진행 성향과 세대 문화 감각을 가볍게 살피기 위한 오리지널 문항이며, 공식 심리검사나 연령 인증이 아닙니다.",
+  "storeIntros": {
+    "store-1": [
+      "어이, 오늘 대타 왔구만! 난 강철수야. 공구 잡기 전에 손발 호흡부터 맞춰 보자고.",
+      "가게 문 열기 전 딱 1분! 내가 몇 가지 상황을 던질 테니 고민 말고 감으로 답해 봐."
+    ],
+    "store-2": [
+      "어서 와, 브레인 대타! 난 이박사야. 손님 오기 전에 너의 판단 패턴을 가볍게 스캔해 볼게.",
+      "정답은 없어. 평소 스타일 그대로 톡톡 골라 주면 오늘 시프트 호흡이 딱 맞을 거야!"
+    ],
+    "store-3": [
+      "반가워요! 스튜디오 사장 최아람이에요. 오늘 굿즈 러시 뛰기 전에 우리 감각 좀 맞춰 볼까요?",
+      "부담 갖지 말고 대화하듯 편하게 답해 줘요. 어떤 센스인지 궁금하거든요!"
+    ],
+    "store-4": [
+      "어서 와요! 북&펫 라운지 한소라 사장입니다. 댕냥이들 깨우기 전에 차 한 잔 마시며 잠깐 얘기해요.",
+      "가벼운 질문 몇 가지에 평소 생각대로 답해 주면, 오늘 손님 응대도 훨씬 편할 거예요!"
+    ],
+    "store-5": [
+      "오, 오늘 팝업 같이 터뜨릴 대타 도착했군! 박대표야. 무대 오르기 전 텐션 체크 가자고!",
+      "짧은 상황극 몇 개만 딱 맞춰 보고 바로 오픈할 거야. 준비됐지?"
+    ],
+    "store-6": [
+      "정시 출근 좋네요! 24시 만능창구 정기준 사장입니다. 교대 인수인계 전 간단히 성향 체크부터 하죠.",
+      "빠르게 몇 가지만 여쭤볼게요. 솔직하게 골라 주시면 오늘 업무 분배가 깔끔해집니다."
+    ]
+  },
   "nodes": [
     {
       "id": "t_open_1",
       "category": "digital_metaphor",
       "timeLimitSec": 3.5,
+      "storyLead": "첫 번째 이야기! 쉬는 시간에 새 장비나 기기를 뜯을 때 말이야.",
       "prompt": "새로 산 무선 이어폰을 열었다! 가장 먼저 하는 행동은?",
       "options": [
         { "id": "o1", "label": "설명서부터 펼쳐 버튼 조합을 정독한다", "riasec": { "C": 3, "I": 2 }, "ageHint": "30s_plus", "next": "t_frame_gain" },
@@ -22,6 +49,7 @@
       "framingPair": "bonus_risk",
       "framingPole": "gain",
       "timeLimitSec": 4,
+      "storyLead": "오호, 그런 스타일이구나! 그럼 오늘 매출 잘 나오면 내가 보너스 이벤트를 열 건데,",
       "prompt": "알바 보너스 뽑기! 어느 쪽을 고를래?",
       "options": [
         { "id": "g1", "label": "확실하게 +3,000원 챙기기", "riasec": { "C": 3, "S": 1 }, "riskChoice": "safe", "next": "t_culture_1" },
@@ -33,6 +61,7 @@
       "id": "t_culture_1",
       "category": "cheerful_culture",
       "timeLimitSec": 3.5,
+      "storyLead": "좋았어, 선택이 확실하네! 잠깐 쉬어가는 이야기 하나. 밖에 비가 추적추적 온다고 쳐 보자.",
       "prompt": "비 오는 날 하교·퇴근길에 가장 먼저 떠오르는 간식/추억은?",
       "options": [
         { "id": "c1", "label": "문방구 앞 100원짜리 뽑기와 컵떡볶이", "riasec": { "S": 2, "A": 1 }, "ageHint": "30s_40s", "next": "t_counter_probe" },
@@ -45,6 +74,7 @@
       "id": "t_counter_probe",
       "category": "counter_probe",
       "timeLimitSec": 3.5,
+      "storyLead": "하하, 나도 그거 좋아해! 마침 가게에 옛날 소품이랑 최신 폰이 같이 놓여 있는데,",
       "prompt": "만약 카세트테이프 연필 돌리기 vs 숏폼 2배속 재생 중 더 익숙한 손동작은?",
       "options": [
         { "id": "p1", "label": "연필로 테이프 감던 감각이 손에 남아 있다", "riasec": { "R": 2, "C": 1 }, "ageHint": "40s_plus", "next": "t_frame_loss" },
@@ -59,6 +89,7 @@
       "framingPair": "bonus_risk",
       "framingPole": "loss",
       "timeLimitSec": 4,
+      "storyLead": "재밌네! 이번엔 반대로 위기 상황이야. 실수로 정산에 작은 문제가 생겼다고 가정해 보자.",
       "prompt": "갑자기 5,000원 벌금 위기! 어떻게 막을까?",
       "options": [
         { "id": "l1", "label": "확실하게 2,000원만 내고 깔끔히 끝낸다", "riasec": { "C": 3, "S": 1 }, "riskChoice": "safe", "next": "t_consistency_1" },
@@ -72,6 +103,7 @@
       "trapPair": "team_style",
       "trapIndex": 1,
       "timeLimitSec": 3.5,
+      "storyLead": "거의 다 왔어! 이제 실제 팀 호흡을 맞춰 볼 차례야.",
       "prompt": "조별 과제나 팀 알바에서 내가 자연스럽게 맡는 자리는?",
       "options": [
         { "id": "s1", "label": "직접 손으로 만들고 정리하는 실무 실행", "riasec": { "R": 3, "C": 2 }, "trapCode": "hands_on", "next": "t_consistency_2" },
@@ -86,6 +118,7 @@
       "trapPair": "team_style",
       "trapIndex": 2,
       "timeLimitSec": 3.5,
+      "storyLead": "마지막 질문! 이거 듣고 바로 타임카드 찍으러 가자.",
       "prompt": "반대로, 알바할 때 가장 피하고 싶은 순간은?",
       "options": [
         { "id": "x1", "label": "아무 기준 없이 즉흥적으로 말만 길어질 때", "riasec": { "C": 2, "R": 2 }, "trapCode": "hands_on", "next": null },

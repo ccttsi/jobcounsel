@@ -8,9 +8,9 @@
 
   var SESS_KEY = 'albarush-launch';
   var VARIANTS = {
-    a: { src: '/albarush/logo-mark.svg', label: 'A안 · 번개 타임카드' },
-    b: { src: '/albarush/logo-concept-b.svg', label: 'B안 · 러시 호출벨' },
-    c: { src: '/albarush/logo-concept-c.svg', label: 'C안 · 번화가 간판' },
+    b: { src: '/albarush/logo-mark.svg', label: '대타 출근 준비' },
+    a: { src: '/albarush/logo-mark.svg', label: '대타 출근 준비' },
+    c: { src: '/albarush/logo-concept-c.svg', label: '대타 출근 준비' },
   };
 
   function injectStyle() {
@@ -60,7 +60,7 @@
     var existing = document.getElementById('ar-launch');
     if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
 
-    var v = VARIANTS[variantKey] || VARIANTS.a;
+    var v = VARIANTS[variantKey] || VARIANTS.b;
     var overlay = document.createElement('div');
     overlay.id = 'ar-launch';
     overlay.setAttribute('role', 'status');

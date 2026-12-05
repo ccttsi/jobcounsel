@@ -5,6 +5,17 @@
  * screen shake, blackout spotlight, and live 8-bit oscilloscope strip.
  */
 
+import {
+  drawBossPortrait,
+  drawLockerBackdrop,
+  drawStoreInterior,
+  drawZoneProp,
+  drawDowntownStreet,
+  drawTutorialScene,
+} from './pixel-assets.js';
+
+export { drawBossPortrait, drawDowntownStreet, drawTutorialScene };
+
 const HAIR_COLORS = ['#231b17', '#6c3b20', '#c88c2b', '#4d6590'];
 const OUTFIT_COLORS = ['#d95b2b', '#2d7d9a', '#4d8b55', '#9c4c6e'];
 const ITEM_COLORS = ['#f0b429', '#70c2b4', '#e87a5d', '#b8ae9c'];
@@ -207,44 +218,10 @@ export function createPixelStageRenderer(canvas) {
     }
 
     const store = gameState.store;
-    const floorCol = (store && store.floorColor) || '#24201c';
-    const wallCol = (store && store.wallColor) || '#352e27';
     const accent = (store && store.accent) || '#d95b2b';
 
-    // Wall & checkered pixel floor
-    ctx.fillStyle = wallCol;
-    ctx.fillRect(0, 0, W, Math.round(H * 0.28));
-    ctx.fillStyle = '#141210';
-    ctx.fillRect(0, Math.round(H * 0.28), W, 4);
-
-    ctx.fillStyle = floorCol;
-    ctx.fillRect(0, Math.round(H * 0.28) + 4, W, H);
-
-    // Subtle pixel tile grid on floor
-    ctx.fillStyle = 'rgba(255,255,255,0.03)';
-    const tile = 24;
-    for (let gx = 0; gx < W; gx += tile) {
-      for (let gy = Math.round(H * 0.28) + 4; gy < H; gy += tile) {
-        if (((gx / tile + gy / tile) | 0) % 2 === 0) {
-          ctx.fillRect(gx, gy, tile, tile);
-        }
-      }
-    }
-
-    // Store sign banner on wall
-    ctx.fillStyle = '#141210';
-    ctx.fillRect(Math.round(W * 0.24) + 3, 13, Math.round(W * 0.52), 34);
-    ctx.fillStyle = '#231f1b';
-    ctx.fillRect(Math.round(W * 0.24), 10, Math.round(W * 0.52), 34);
-    ctx.strokeStyle = accent;
-    ctx.lineWidth = 2;
-    ctx.strokeRect(Math.round(W * 0.24) + 1, 11, Math.round(W * 0.52) - 2, 32);
-
-    ctx.fillStyle = '#f4ecd8';
-    ctx.font = 'bold 14px Pretendard, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(store ? store.shortName : 'ALBARUSH 번화가', Math.round(W * 0.5), 27);
+    // Store-specific bespoke pixel interior (floor, wall decor, furniture & sign banner)
+    drawStoreInterior(ctx, W, H, store, animTime);
 
     // Draw 4 interactive store zones
     zoneRects = [];
@@ -276,15 +253,22 @@ export function createPixelStageRenderer(canvas) {
       ctx.fillStyle = isFocused || isSpatialTarget ? '#332b22' : '#25211d';
       ctx.fillRect(zx, zy, zw, zh);
 
+      // Bespoke store-specific pixel furniture/prop inside zone
+      if (store && store.id) {
+        drawZoneProp(ctx, store.id, z.id, zx, zy, zw, zh, animTime);
+      }
+
       ctx.strokeStyle = isFocused || isSpatialTarget ? accent : queuedHere ? '#f0b429' : '#574e45';
       ctx.lineWidth = isFocused || isSpatialTarget ? 3 : 2;
       ctx.strokeRect(zx + 1, zy + 1, zw - 2, zh - 2);
 
-      // Label
+      // Label pill for crisp readability over pixel props
+      ctx.fillStyle = 'rgba(20, 18, 16, 0.78)';
+      ctx.fillRect(zx + 6, zy + zh - 26, zw - 12, 14);
       ctx.fillStyle = '#f4ecd8';
-      ctx.font = 'bold 12px Pretendard, sans-serif';
+      ctx.font = 'bold 11.5px Pretendard, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(z.label, zx + zw / 2, zy + zh - 20);
+      ctx.fillText(z.label, zx + zw / 2, zy + zh - 19);
 
       // Shrinking deadline progress bar directly inside the zone block
       if (queuedHere) {
@@ -397,23 +381,30 @@ export function createPixelStageRenderer(canvas) {
   };
 }
 
-export function renderAvatarPreview(canvas, profile) {
+export function renderAvatarPreview(canvas, profile, animTime = 0, jumpOffset = 0, sparkles = []) {
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   ctx.imageSmoothingEnabled = false;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = '#25211d';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  // Subtle pixel grid
-  ctx.fillStyle = 'rgba(255,255,255,0.04)';
-  for (let x = 0; x < canvas.width; x += 12) {
-    for (let y = 0; y < canvas.height; y += 12) {
-      if (((x / 12 + y / 12) | 0) % 2 === 0) ctx.fillRect(x, y, 12, 12);
-    }
+  const W = canvas.width;
+  const H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  drawLockerBackdrop(ctx, W, H, animTime);
+
+  const px = Math.floor(Math.min(W, H) / 24);
+  const ox = Math.round((W - 16 * px) / 2);
+  const oy = Math.round(H * 0.76 - 14 * px - jumpOffset);
+  const frame = Math.floor(animTime * 2.5) % 2;
+  drawPlayerSprite(ctx, ox, oy, px, profile, frame);
+
+  // Pixel sparkles on outfit toggle or tap jump
+  for (const sp of sparkles) {
+    ctx.globalAlpha = Math.max(0, Math.min(1, sp.life));
+    ctx.fillStyle = sp.color || '#f0b429';
+    ctx.fillRect(Math.round(sp.x), Math.round(sp.y), 6, 6);
+    ctx.fillStyle = '#fffaf2';
+    ctx.fillRect(Math.round(sp.x + 2), Math.round(sp.y + 2), 2, 2);
   }
-  const px = Math.floor(Math.min(canvas.width, canvas.height) / 20);
-  const ox = Math.round((canvas.width - 16 * px) / 2);
-  const oy = Math.round((canvas.height - 16 * px) / 2);
-  drawPlayerSprite(ctx, ox, oy, px, profile, 0);
+  ctx.globalAlpha = 1;
 }

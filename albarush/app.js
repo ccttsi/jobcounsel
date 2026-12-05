@@ -6,7 +6,15 @@ import { STATES, EVENTS, createEventBus } from './core/contracts.js';
 import { createGameEngine } from './core/engine.js';
 import { profileShift, isAdminSession } from './core/profiler.js';
 import { audio } from './audio/chiptune.js';
-import { createPixelStageRenderer, renderAvatarPreview } from './art/pixel-renderer.js';
+import {
+  createPixelStageRenderer,
+  renderAvatarPreview,
+  drawBossSprite,
+  drawBossPortrait,
+  drawPlayerSprite,
+  drawDowntownStreet,
+  drawTutorialScene,
+} from './art/pixel-renderer.js';
 
 const STORE_IDS = ['store-1', 'store-2', 'store-3', 'store-4', 'store-5', 'store-6'];
 const STORE_ICONS = {
@@ -39,6 +47,25 @@ let stageRafId = null;
 let lastStageTs = 0;
 let toastTimer = null;
 let lastAdminTelemetry = null;
+
+// Interactive Customize locker-room state
+let avatarJumpVel = 0;
+let avatarJumpY = 0;
+let avatarSparkles = [];
+
+// Interactive Downtown Street Map state
+let streetShopRects = [];
+let selectedStreetStoreId = null;
+let hoveredStreetStoreId = null;
+let streetRafId = null;
+
+// Visual-Novel Boss Dialogue state
+let tutPhase = 'intro'; // 'intro' | 'story' | 'choices'
+let tutIntroIdx = 0;
+let tutFullText = '';
+let tutCharIdx = 0;
+let tutTypeTimer = null;
+let tutRafId = null;
 
 const $ = (id) => document.getElementById(id);
 
@@ -79,12 +106,99 @@ function switchSection(fsmState) {
 
   if (inShift) startStageLoop();
   else stopStageLoop();
+
+  if (fsmState === STATES.STREET) startStreetLoop();
+  else stopStreetLoop();
+
+  if (fsmState === STATES.TUTORIAL) startTutLoop();
+  else stopTutLoop();
 }
 
 function updateHud(st) {
   $('hudTimer').textContent = `${Math.ceil(st.remainingSec)}초`;
   $('hudWage').textContent = `${st.wageTotal.toLocaleString()}원`;
   $('hudCombo').textContent = st.activeModifier === 'fever2x' ? `${st.combo} (2배!)` : `${st.combo}`;
+}
+
+function openStoreBubble(st) {
+  if (!st) return;
+  selectedStreetStoreId = st.id;
+  setStoreTheme(st);
+  const bubble = $('streetBubble');
+  if (!bubble) return;
+  $('bubbleStoreName').textContent = st.name;
+  $('bubbleBossName').textContent = `${st.boss.name} · ${st.boss.outfit}`;
+  $('bubbleTagline').textContent = `"${st.tagline}"`;
+  const bcv = $('bubbleBossCanvas');
+  if (bcv) {
+    const bctx = bcv.getContext('2d');
+    if (bctx) {
+      bctx.imageSmoothingEnabled = false;
+      bctx.clearRect(0, 0, bcv.width, bcv.height);
+      drawBossPortrait(bctx, 4, 4, 2, st.boss.spriteId, 0, true);
+    }
+  }
+  bubble.classList.remove('hidden');
+  document.querySelectorAll('#storeList .ar-store-row').forEach((btn) => {
+    btn.classList.toggle('is-selected', btn.dataset.storeId === st.id);
+  });
+}
+
+function closeStoreBubble() {
+  const bubble = $('streetBubble');
+  if (bubble) bubble.classList.add('hidden');
+  selectedStreetStoreId = null;
+  document.querySelectorAll('#storeList .ar-store-row').forEach((btn) => btn.classList.remove('is-selected'));
+}
+
+function enterSelectedStore(st) {
+  if (!st) return;
+  audio.playSfx('tap');
+  closeStoreBubble();
+  setStoreTheme(st);
+  engine.selectStore(st);
+  if (tutorialData && engine.getState().actionCount === 0) {
+    tutPhase = 'intro';
+    tutIntroIdx = 0;
+    engine.startTutorial(tutorialData);
+    renderTutorialBeat();
+  } else {
+    engine.setState(STATES.OPENING);
+    renderOpening();
+  }
+}
+
+function startStreetLoop() {
+  stopStreetLoop();
+  const tick = (ts) => {
+    const cv = $('streetCanvas');
+    if (cv && !$('secStreet').classList.contains('hidden')) {
+      const ctx = cv.getContext('2d');
+      if (ctx) {
+        streetShopRects = drawDowntownStreet(
+          ctx,
+          cv.width,
+          cv.height,
+          stores,
+          selectedStreetStoreId,
+          hoveredStreetStoreId,
+          ts / 1000,
+          drawBossSprite
+        );
+      }
+      streetRafId = requestAnimationFrame(tick);
+    } else {
+      streetRafId = null;
+    }
+  };
+  streetRafId = requestAnimationFrame(tick);
+}
+
+function stopStreetLoop() {
+  if (streetRafId !== null) {
+    cancelAnimationFrame(streetRafId);
+    streetRafId = null;
+  }
 }
 
 function renderStoreList() {
@@ -96,38 +210,136 @@ function renderStoreList() {
     btn.className = 'ar-store-row';
     btn.dataset.storeId = st.id;
     btn.innerHTML = `
-      <div>
-        <p class="ar-store-title">${st.name}</p>
-        <p class="ar-store-sub">${st.boss.name} (${st.boss.outfit}) · ${st.tagline}</p>
-      </div>
       <span class="ar-axis-tag" style="background:${st.accent};color:${st.accentInk};" aria-hidden="true">${STORE_ICONS[st.id] || ''}</span>
+      <p class="ar-store-title">${st.shortName || st.name}</p>
     `;
     btn.addEventListener('click', () => {
       audio.playSfx('tap');
-      setStoreTheme(st);
-      engine.selectStore(st);
-      if (tutorialData && engine.getState().actionCount === 0) {
-        engine.startTutorial(tutorialData);
-        renderTutorialNode();
+      if (selectedStreetStoreId === st.id && !$('streetBubble').classList.contains('hidden')) {
+        enterSelectedStore(st);
       } else {
-        engine.setState(STATES.OPENING);
-        renderOpening();
+        openStoreBubble(st);
       }
     });
     list.appendChild(btn);
   }
 }
 
-function renderTutorialNode() {
+function startTutLoop() {
+  stopTutLoop();
+  const tick = (ts) => {
+    const cv = $('tutSceneCanvas');
+    if (cv && !$('secTutorial').classList.contains('hidden')) {
+      const ctx = cv.getContext('2d');
+      const st = engine.getState();
+      if (ctx) {
+        const talking = tutPhase !== 'choices' || tutCharIdx < tutFullText.length;
+        drawTutorialScene(ctx, cv.width, cv.height, st.store, st.profile, ts / 1000, talking, drawPlayerSprite);
+      }
+      tutRafId = requestAnimationFrame(tick);
+    } else {
+      tutRafId = null;
+    }
+  };
+  tutRafId = requestAnimationFrame(tick);
+}
+
+function stopTutLoop() {
+  if (tutRafId !== null) {
+    cancelAnimationFrame(tutRafId);
+    tutRafId = null;
+  }
+  if (tutTypeTimer) {
+    clearInterval(tutTypeTimer);
+    tutTypeTimer = null;
+  }
+}
+
+function typeDialogueText(text, onDone) {
+  if (tutTypeTimer) {
+    clearInterval(tutTypeTimer);
+    tutTypeTimer = null;
+  }
+  tutFullText = String(text || '');
+  const el = $('tutPrompt');
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || tutFullText.length <= 2) {
+    tutCharIdx = tutFullText.length;
+    if (el) el.textContent = tutFullText;
+    if (onDone) onDone();
+    return;
+  }
+  tutCharIdx = 0;
+  if (el) el.textContent = '';
+  tutTypeTimer = setInterval(() => {
+    tutCharIdx = Math.min(tutFullText.length, tutCharIdx + 2);
+    if (el) el.textContent = tutFullText.slice(0, tutCharIdx);
+    if (tutCharIdx >= tutFullText.length) {
+      clearInterval(tutTypeTimer);
+      tutTypeTimer = null;
+      if (onDone) onDone();
+    }
+  }, 18);
+}
+
+function finishTypewriterNow() {
+  if (tutTypeTimer) {
+    clearInterval(tutTypeTimer);
+    tutTypeTimer = null;
+  }
+  tutCharIdx = tutFullText.length;
+  const el = $('tutPrompt');
+  if (el) el.textContent = tutFullText;
+}
+
+function renderTutorialBeat() {
   const st = engine.getState();
+  const store = st.store;
   const node = st.tutorialNode;
   if (!node) {
     renderOpening();
     return;
   }
-  $('tutPrompt').textContent = node.prompt;
-  const wrap = $('tutOptions');
-  wrap.innerHTML = '';
+  const bossName = store && store.boss ? `${store.boss.name} · ${store.shortName}` : '사장님';
+  $('tutBossTag').textContent = bossName;
+
+  const intros = (tutorialData && tutorialData.storeIntros && store && tutorialData.storeIntros[store.id]) || [
+    '어서 와, 오늘 대타 왔구나! 시작하기 전에 가볍게 이야기 좀 나눠 보자.',
+  ];
+  const nodes = (tutorialData && tutorialData.nodes) || [];
+  const nodeIdx = Math.max(0, nodes.findIndex((n) => n.id === node.id));
+
+  const advRow = $('tutAdvanceRow');
+  const nextBtn = $('tutNextBtn');
+  const optWrap = $('tutOptions');
+
+  if (tutPhase === 'intro') {
+    $('tutStepBadge').textContent = `출근 인사 (${tutIntroIdx + 1}/${intros.length})`;
+    optWrap.classList.add('hidden');
+    advRow.classList.remove('hidden');
+    nextBtn.textContent = tutIntroIdx + 1 < intros.length ? '▼ 다음' : '▼ 이야기 시작';
+    typeDialogueText(`"${intros[tutIntroIdx]}"`);
+    return;
+  }
+
+  if (tutPhase === 'story' && node.storyLead) {
+    $('tutStepBadge').textContent = `대화 ${nodeIdx + 1} / ${nodes.length}`;
+    optWrap.classList.add('hidden');
+    advRow.classList.remove('hidden');
+    nextBtn.textContent = '▼ 답지 보기';
+    typeDialogueText(`"${node.storyLead}"`);
+    return;
+  }
+
+  // Choices phase
+  tutPhase = 'choices';
+  $('tutStepBadge').textContent = `대화 ${nodeIdx + 1} / ${nodes.length}`;
+  advRow.classList.add('hidden');
+  optWrap.classList.remove('hidden');
+  optWrap.innerHTML = '';
+  if (typeof engine.markTutorialChoicesShown === 'function') engine.markTutorialChoicesShown();
+  typeDialogueText(`"${node.prompt}"`);
+
   for (const opt of node.options) {
     const b = document.createElement('button');
     b.type = 'button';
@@ -136,9 +348,35 @@ function renderTutorialNode() {
     b.addEventListener('click', () => {
       const res = engine.answerTutorial(opt.id);
       if (res && res.done) renderOpening();
-      else renderTutorialNode();
+      else {
+        tutPhase = 'story';
+        renderTutorialBeat();
+      }
     });
-    wrap.appendChild(b);
+    optWrap.appendChild(b);
+  }
+}
+
+function advanceTutorialBeat() {
+  if (tutCharIdx < tutFullText.length) {
+    finishTypewriterNow();
+    return;
+  }
+  const st = engine.getState();
+  const store = st.store;
+  const intros = (tutorialData && tutorialData.storeIntros && store && tutorialData.storeIntros[store.id]) || [];
+  audio.playSfx('tap');
+  if (tutPhase === 'intro') {
+    if (tutIntroIdx + 1 < intros.length) {
+      tutIntroIdx += 1;
+      renderTutorialBeat();
+    } else {
+      tutPhase = 'story';
+      renderTutorialBeat();
+    }
+  } else if (tutPhase === 'story') {
+    tutPhase = 'choices';
+    renderTutorialBeat();
   }
 }
 
@@ -200,48 +438,68 @@ function renderMiniGameDeck(entry, ms) {
   body.innerHTML = '';
   if (!ms) return;
 
-  if (ms.mechanic === 'reaction_catch' || ms.mechanic === 'rhythm_combo') {
+  if (ms.mechanic === 'reaction_catch') {
     body.innerHTML = `
-      <div class="ar-mg-track">
-        <div class="ar-mg-zone"></div>
-        <div id="mgCursor" class="ar-mg-cursor"></div>
-      </div>
-      <p style="margin:0;font-size:13px;color:var(--muted);">성공 ${ms.hits} / ${ms.targetHits} (초록 구간에 올 때 탭!)</p>
-      <button type="button" id="mgTapBtn" class="ar-btn ar-btn-primary">지금 탭!</button>
+      <canvas id="mgCanvas" class="ar-mg-arena" width="340" height="200" aria-label="낙하 도형 직접 터치 영역"></canvas>
+      <p id="mgStatusText" style="margin:0;font-size:13px;color:var(--muted);">움직이는 도형을 직접 탭! (${ms.hits} / ${ms.targetHits})</p>
     `;
-    $('mgTapBtn').addEventListener('click', () => {
+    const cv = $('mgCanvas');
+    cv.addEventListener('pointerdown', (e) => {
+      const r = cv.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / Math.max(1, r.width);
+      const ny = (e.clientY - r.top) / Math.max(1, r.height);
+      engine.interactMiniGame('hit2d', { x: nx, y: ny });
+      renderPlayDeck();
+    });
+  } else if (ms.mechanic === 'rhythm_combo') {
+    body.innerHTML = `
+      <canvas id="mgCanvas" class="ar-mg-arena" width="340" height="200" aria-label="원형 궤도 타이밍 링"></canvas>
+      <p id="mgStatusText" style="margin:0;font-size:13px;color:var(--muted);">구슬이 황금 원호를 지날 때 원을 탭! (${ms.hits} / ${ms.targetHits})</p>
+    `;
+    const cv = $('mgCanvas');
+    cv.addEventListener('pointerdown', () => {
       engine.interactMiniGame('tap');
       renderPlayDeck();
     });
   } else if (ms.mechanic === 'physics_balance') {
     body.innerHTML = `
-      <div class="ar-mg-track">
-        <div class="ar-mg-zone"></div>
-        <div id="mgCursor" class="ar-mg-cursor"></div>
-      </div>
-      <p id="mgHoldText" style="margin:0;font-size:13px;color:var(--muted);">유지 ${ms.holdSec.toFixed(1)}초 / ${ms.targetHoldSec}초</p>
-      <div class="ar-mg-row">
-        <button type="button" id="mgLeftBtn" class="ar-btn ar-btn-gold">왼쪽 밀기</button>
-        <button type="button" id="mgRightBtn" class="ar-btn ar-btn-gold">오른쪽 밀기</button>
+      <canvas id="mgCanvas" class="ar-mg-arena" width="340" height="200" aria-label="2D 상하좌우 균형 필드"></canvas>
+      <p id="mgHoldText" style="margin:0;font-size:13px;color:var(--muted);">중앙 원 안에 유지 ${ms.holdSec.toFixed(1)}초 / ${ms.targetHoldSec}초 (화면 터치 또는 방향 버튼)</p>
+      <div class="ar-dpad">
+        <button type="button" id="mgLeftBtn" class="ar-btn ar-btn-sm ar-btn-gold">왼쪽</button>
+        <button type="button" id="mgUpBtn" class="ar-btn ar-btn-sm ar-btn-gold">위로</button>
+        <button type="button" id="mgDownBtn" class="ar-btn ar-btn-sm ar-btn-gold">아래</button>
+        <button type="button" id="mgRightBtn" class="ar-btn ar-btn-sm ar-btn-gold">오른쪽</button>
       </div>
     `;
+    const cv = $('mgCanvas');
+    const steerFromEvent = (e) => {
+      const r = cv.getBoundingClientRect();
+      engine.interactMiniGame('steer', {
+        x: (e.clientX - r.left) / Math.max(1, r.width),
+        y: (e.clientY - r.top) / Math.max(1, r.height),
+      });
+    };
+    cv.addEventListener('pointerdown', steerFromEvent);
     $('mgLeftBtn').addEventListener('click', () => engine.interactMiniGame('left'));
     $('mgRightBtn').addEventListener('click', () => engine.interactMiniGame('right'));
+    $('mgUpBtn').addEventListener('click', () => engine.interactMiniGame('up'));
+    $('mgDownBtn').addEventListener('click', () => engine.interactMiniGame('down'));
   } else if (ms.mechanic === 'anomaly_spot') {
-    const grid = document.createElement('div');
-    grid.className = 'ar-mg-grid';
-    for (let i = 0; i < ms.gridSize; i++) {
-      const cell = document.createElement('button');
-      cell.type = 'button';
-      cell.className = 'ar-mg-cell';
-      cell.textContent = i === ms.anomalyIndex ? ms.anomalyIcon : ms.normalIcon;
-      cell.addEventListener('click', () => {
-        engine.interactMiniGame('cell', { index: i });
-        renderPlayDeck();
-      });
-      grid.appendChild(cell);
-    }
-    body.appendChild(grid);
+    body.innerHTML = `
+      <canvas id="mgCanvas" class="ar-mg-arena" width="340" height="200" aria-label="움직이는 도형 중 불량품 찾기"></canvas>
+      <p style="margin:0;font-size:13px;color:var(--muted);">상하로 흔들리는 9개 도형 중 모양이 다른 1개를 직접 탭!</p>
+    `;
+    const cv = $('mgCanvas');
+    cv.addEventListener('pointerdown', (e) => {
+      const r = cv.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / Math.max(1, r.width);
+      const ny = (e.clientY - r.top) / Math.max(1, r.height);
+      const col = Math.max(0, Math.min(2, Math.floor(nx * 3)));
+      const row = Math.max(0, Math.min(2, Math.floor(ny * 3)));
+      engine.interactMiniGame('cell', { index: row * 3 + col });
+      renderPlayDeck();
+    });
   } else if (ms.mechanic === 'order_memory') {
     const info = document.createElement('p');
     info.id = 'mgMemInfo';
@@ -268,14 +526,19 @@ function renderMiniGameDeck(entry, ms) {
   } else if (ms.mechanic === 'swipe_sort') {
     const cur = ms.items[ms.index];
     body.innerHTML = `
-      <div style="padding:12px;background:#141210;border:2px solid var(--gold);text-align:center;font-weight:900;font-size:17px;">
-        ${cur ? cur.text : '분류 완료'}
-      </div>
+      <canvas id="mgCanvas" class="ar-mg-arena" width="340" height="170" aria-label="좌우 분류 아레나"></canvas>
       <div class="ar-mg-row">
         <button type="button" id="mgSortL" class="ar-btn ar-btn-primary">${ms.leftLabel}</button>
         <button type="button" id="mgSortR" class="ar-btn ar-btn-gold">${ms.rightLabel}</button>
       </div>
     `;
+    const cv = $('mgCanvas');
+    cv.addEventListener('pointerdown', (e) => {
+      const r = cv.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / Math.max(1, r.width);
+      engine.interactMiniGame(nx < 0.5 ? 'left' : 'right');
+      renderPlayDeck();
+    });
     $('mgSortL').addEventListener('click', () => {
       engine.interactMiniGame('left');
       renderPlayDeck();
@@ -324,21 +587,23 @@ function renderMiniGameDeck(entry, ms) {
     });
     body.appendChild(grid);
   } else if (ms.mechanic === 'multi_gauge') {
-    ms.labels.forEach((lbl, idx) => {
-      const box = document.createElement('div');
-      box.className = 'ar-gauge-box';
-      box.innerHTML = `
-        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
-          <span>${lbl} (목표 55~85%)</span>
-          <span id="mgVal${idx}" class="tabular">${Math.round(ms.vals[idx] * 100)}%</span>
-        </div>
-        <div class="ar-gauge-bar"><div id="mgBar${idx}" class="ar-gauge-fill" style="transform:scaleX(${ms.vals[idx]})"></div></div>
-        <div class="ar-mg-row">
-          <button type="button" class="ar-btn ar-btn-sm" data-g-pump="${idx}">올리기</button>
-          <button type="button" class="ar-btn ar-btn-sm" data-g-vent="${idx}">낮추기</button>
-        </div>
-      `;
-      body.appendChild(box);
+    body.innerHTML = `
+      <canvas id="mgCanvas" class="ar-mg-arena" width="340" height="190" aria-label="수직 압력 실린더 게이지"></canvas>
+      <p style="margin:0;font-size:12.5px;color:var(--muted);">기둥 위쪽 터치=상승 · 아래쪽 터치=방출 (초록 구간 유지)</p>
+      <div class="ar-dpad">
+        <button type="button" class="ar-btn ar-btn-sm" data-g-pump="0">${ms.labels[0]} ↑</button>
+        <button type="button" class="ar-btn ar-btn-sm" data-g-vent="0">${ms.labels[0]} ↓</button>
+        <button type="button" class="ar-btn ar-btn-sm" data-g-pump="1">${ms.labels[1]} ↑</button>
+        <button type="button" class="ar-btn ar-btn-sm" data-g-vent="1">${ms.labels[1]} ↓</button>
+      </div>
+    `;
+    const cv = $('mgCanvas');
+    cv.addEventListener('pointerdown', (e) => {
+      const r = cv.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / Math.max(1, r.width);
+      const ny = (e.clientY - r.top) / Math.max(1, r.height);
+      const gIdx = nx < 0.5 ? 0 : 1;
+      engine.interactMiniGame(ny < 0.5 ? 'pump' : 'vent', { gaugeIndex: gIdx });
     });
     body.querySelectorAll('[data-g-pump]').forEach((b) =>
       b.addEventListener('click', () => engine.interactMiniGame('pump', { gaugeIndex: Number(b.dataset.gPump) }))
@@ -448,30 +713,224 @@ function renderPlayDeck() {
   }
 }
 
+function renderMiniGameCanvas(ms, tSec) {
+  const cv = $('mgCanvas');
+  if (!cv || !ms) return;
+  const ctx = cv.getContext('2d');
+  if (!ctx) return;
+  const W = cv.width;
+  const H = cv.height;
+  ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = '#141210';
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle pixel grid
+  ctx.fillStyle = 'rgba(255,255,255,0.035)';
+  for (let gx = 0; gx < W; gx += 20) ctx.fillRect(gx, 0, 1, H);
+  for (let gy = 0; gy < H; gy += 20) ctx.fillRect(0, gy, W, 1);
+
+  if (ms.mechanic === 'reaction_catch') {
+    const tx = Math.round(ms.targetX * W);
+    const ty = Math.round(ms.targetY * H);
+    // Drop guide trail
+    ctx.fillStyle = 'rgba(240, 180, 41, 0.16)';
+    ctx.fillRect(tx - 2, 0, 4, ty);
+    // Target shape (circle / diamond / box)
+    ctx.fillStyle = '#f0b429';
+    ctx.strokeStyle = '#fff6d6';
+    ctx.lineWidth = 3;
+    if (ms.shape === 'circle') {
+      ctx.beginPath();
+      ctx.arc(tx, ty, 22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    } else if (ms.shape === 'diamond') {
+      ctx.beginPath();
+      ctx.moveTo(tx, ty - 24);
+      ctx.lineTo(tx + 24, ty);
+      ctx.lineTo(tx, ty + 24);
+      ctx.lineTo(tx - 24, ty);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    } else {
+      ctx.fillRect(tx - 20, ty - 20, 40, 40);
+      ctx.strokeRect(tx - 20, ty - 20, 40, 40);
+    }
+    ctx.fillStyle = '#141210';
+    ctx.font = 'bold 12px Pretendard, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('TAP', tx, ty);
+    if (ms.burst > 0) {
+      ctx.strokeStyle = '#4d8b55';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(tx, ty, 24 + (1 - ms.burst) * 32, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  } else if (ms.mechanic === 'rhythm_combo') {
+    const cx = W / 2;
+    const cy = H / 2;
+    const rad = 68;
+    // Outer orbit ring
+    ctx.strokeStyle = '#474038';
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+    ctx.stroke();
+    // Golden target arc
+    const startA = ms.hitMin * Math.PI * 2 - Math.PI / 2;
+    const endA = ms.hitMax * Math.PI * 2 - Math.PI / 2;
+    ctx.strokeStyle = '#4d8b55';
+    ctx.lineWidth = 14;
+    ctx.beginPath();
+    ctx.arc(cx, cy, rad, startA, endA);
+    ctx.stroke();
+    // Orbiting pixel orb
+    const ang = ms.cursor * Math.PI * 2 - Math.PI / 2;
+    const ox = cx + Math.cos(ang) * rad;
+    const oy = cy + Math.sin(ang) * rad;
+    ctx.fillStyle = '#f0b429';
+    ctx.beginPath();
+    ctx.arc(ox, oy, 11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#141210';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    // Concentric ripple on hit
+    if (ms.ripple > 0) {
+      ctx.strokeStyle = '#f0b429';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rad + (1 - ms.ripple) * 36, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#f4ecd8';
+    ctx.font = 'bold 14px Pretendard, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`${ms.hits} / ${ms.targetHits}`, cx, cy);
+  } else if (ms.mechanic === 'physics_balance') {
+    const cx = W / 2;
+    const cy = H / 2;
+    const safeR = (ms.safeRadius || 0.26) * Math.min(W, H);
+    // Safe circular zone
+    ctx.fillStyle = 'rgba(77, 139, 85, 0.22)';
+    ctx.beginPath();
+    ctx.arc(cx, cy, safeR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#4d8b55';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    // Crosshair
+    ctx.strokeStyle = 'rgba(244, 236, 216, 0.2)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(cx - safeR, cy); ctx.lineTo(cx + safeR, cy);
+    ctx.moveTo(cx, cy - safeR); ctx.lineTo(cx, cy + safeR);
+    ctx.stroke();
+    // 2D hovering object
+    const px = Math.round(ms.pos * W);
+    const py = Math.round((ms.posY != null ? ms.posY : 0.5) * H);
+    const inside = Math.hypot(ms.pos - 0.5, (ms.posY != null ? ms.posY : 0.5) - 0.5) <= (ms.safeRadius || 0.26);
+    ctx.fillStyle = inside ? '#f0b429' : '#d64545';
+    ctx.fillRect(px - 14, py - 14, 28, 28);
+    ctx.strokeStyle = '#fff6d6';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(px - 14, py - 14, 28, 28);
+  } else if (ms.mechanic === 'multi_gauge') {
+    const colW = 72;
+    const colH = 140;
+    const topY = 20;
+    [0, 1].forEach((idx) => {
+      const cx = idx === 0 ? Math.round(W * 0.28) : Math.round(W * 0.72);
+      const x = cx - colW / 2;
+      ctx.fillStyle = '#231f1b';
+      ctx.fillRect(x, topY, colW, colH);
+      // Target band (vertical)
+      const bandTop = topY + Math.round((1 - ms.max) * colH);
+      const bandH = Math.round((ms.max - ms.min) * colH);
+      ctx.fillStyle = 'rgba(77, 139, 85, 0.35)';
+      ctx.fillRect(x, bandTop, colW, bandH);
+      // Current fluid fill rising from bottom
+      const v = ms.vals[idx] || 0;
+      const fh = Math.round(v * colH);
+      const inBand = v >= ms.min && v <= ms.max;
+      ctx.fillStyle = inBand ? '#4d8b55' : '#f0b429';
+      ctx.fillRect(x + 4, topY + colH - fh, colW - 8, fh);
+      ctx.strokeStyle = '#f4ecd8';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x, topY, colW, colH);
+      ctx.fillStyle = '#f4ecd8';
+      ctx.font = 'bold 12px Pretendard, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${ms.labels[idx]} ${Math.round(v * 100)}%`, cx, topY + colH + 16);
+    });
+  } else if (ms.mechanic === 'anomaly_spot') {
+    const cellW = W / 3;
+    const cellH = H / 3;
+    for (let i = 0; i < ms.gridSize; i++) {
+      const col = i % 3;
+      const row = Math.floor(i / 3);
+      const cx = col * cellW + cellW / 2;
+      const bob = Math.sin(tSec * 4 + i * 0.9) * 7;
+      const cy = row * cellH + cellH / 2 + bob;
+      const isOdd = i === ms.anomalyIndex;
+      ctx.fillStyle = isOdd ? '#d95b2b' : '#4a8fe7';
+      ctx.strokeStyle = '#f4ecd8';
+      ctx.lineWidth = 2;
+      if (isOdd) {
+        // Distinct triangle anomaly
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 18);
+        ctx.lineTo(cx + 18, cy + 16);
+        ctx.lineTo(cx - 18, cy + 16);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        // Normal circle
+        ctx.beginPath();
+        ctx.arc(cx, cy, 16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+  } else if (ms.mechanic === 'swipe_sort') {
+    const cur = ms.items[ms.index];
+    // Left & Right chute zones
+    ctx.fillStyle = 'rgba(217, 91, 43, 0.16)';
+    ctx.fillRect(8, 12, W * 0.34, H - 24);
+    ctx.fillStyle = 'rgba(240, 180, 41, 0.16)';
+    ctx.fillRect(W * 0.66 - 8, 12, W * 0.34, H - 24);
+    // Center bobbing parcel
+    const bobY = H / 2 + Math.sin(tSec * 4.5) * 10;
+    ctx.fillStyle = '#f4ecd8';
+    ctx.fillRect(W / 2 - 58, bobY - 24, 116, 48);
+    ctx.strokeStyle = '#f0b429';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(W / 2 - 58, bobY - 24, 116, 48);
+    ctx.fillStyle = '#141210';
+    ctx.font = 'bold 14px Pretendard, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(cur ? cur.text : '분류 완료', W / 2, bobY);
+  }
+}
+
 function updateLiveMiniGameDom(st) {
   const ms = st.miniState;
   if (!ms) return;
-  if (ms.mechanic === 'reaction_catch' || ms.mechanic === 'rhythm_combo' || ms.mechanic === 'physics_balance') {
-    const cur = $('mgCursor');
-    const track = cur && cur.parentElement;
-    if (cur && track) {
-      const px = Math.round(ms.cursor != null ? ms.cursor * (track.clientWidth - 14) : ms.pos * (track.clientWidth - 14));
-      cur.style.transform = `translate3d(${px}px, 0, 0)`;
-    }
+  renderMiniGameCanvas(ms, st.elapsedSec || performance.now() / 1000);
+  if (ms.mechanic === 'physics_balance') {
     const hold = $('mgHoldText');
-    if (hold) hold.textContent = `유지 ${ms.holdSec.toFixed(1)}초 / ${ms.targetHoldSec}초`;
+    if (hold) hold.textContent = `중앙 원 안에 유지 ${ms.holdSec.toFixed(1)}초 / ${ms.targetHoldSec}초 (화면 터치 또는 방향 버튼)`;
   } else if (ms.mechanic === 'order_memory') {
     const info = $('mgMemInfo');
     if (info && ms.revealSec <= 0 && info.textContent.startsWith('기억')) {
       info.textContent = `입력: ${ms.input.join(' ') || '차례대로 누르세요'}`;
     }
-  } else if (ms.mechanic === 'multi_gauge') {
-    ms.vals.forEach((v, idx) => {
-      const bar = $(`mgBar${idx}`);
-      const val = $(`mgVal${idx}`);
-      if (bar) bar.style.transform = `scaleX(${v.toFixed(3)})`;
-      if (val) val.textContent = `${Math.round(v * 100)}%`;
-    });
   }
 }
 
@@ -594,12 +1053,76 @@ function bindEvents() {
     renderReceipt(payload);
   });
 
-  // Customize Controls
-  const refreshAvatar = () => {
+  // Customize Controls + Interactive Locker Stage Jump & Sparkles
+  const spawnAvatarSparkles = () => {
+    const colors = ['#f0b429', '#fff6d6', '#d95b2b', '#4d8b55'];
+    for (let i = 0; i < 8; i++) {
+      const ang = (Math.PI * 2 * i) / 8;
+      avatarSparkles.push({
+        x: 120 + Math.cos(ang) * 20,
+        y: 130 + Math.sin(ang) * 20,
+        vx: Math.cos(ang) * 55,
+        vy: Math.sin(ang) * 55 - 25,
+        life: 0.75,
+        color: colors[i % colors.length],
+      });
+    }
+    avatarJumpVel = 160;
+  };
+
+  const refreshAvatar = (celebrate = false) => {
     const p = engine.getState().profile;
-    renderAvatarPreview($('avatarPreview'), p);
+    if (celebrate) spawnAvatarSparkles();
+    renderAvatarPreview($('avatarPreview'), p, performance.now() / 1000, avatarJumpY, avatarSparkles);
     $('avatarNameTag').textContent = `${p.nickname} · 대타 준비 완료`;
   };
+
+  $('avatarPreview').addEventListener('click', () => {
+    audio.playSfx('tap');
+    spawnAvatarSparkles();
+  });
+
+  // Downtown Street Canvas pointer hit-test
+  const findShopAt = (clientX, clientY) => {
+    const cv = $('streetCanvas');
+    if (!cv) return null;
+    const r = cv.getBoundingClientRect();
+    const x = ((clientX - r.left) / Math.max(1, r.width)) * cv.width;
+    const y = ((clientY - r.top) / Math.max(1, r.height)) * cv.height;
+    for (const sr of streetShopRects) {
+      if (x >= sr.x && x <= sr.x + sr.w && y >= sr.y && y <= sr.y + sr.h) {
+        return stores.find((s) => s.id === sr.storeId) || null;
+      }
+    }
+    return null;
+  };
+  $('streetCanvas').addEventListener('pointermove', (e) => {
+    const hit = findShopAt(e.clientX, e.clientY);
+    hoveredStreetStoreId = hit ? hit.id : null;
+  });
+  $('streetCanvas').addEventListener('pointerleave', () => { hoveredStreetStoreId = null; });
+  $('streetCanvas').addEventListener('click', (e) => {
+    const hit = findShopAt(e.clientX, e.clientY);
+    if (hit) {
+      audio.playSfx('tap');
+      openStoreBubble(hit);
+    }
+  });
+  $('streetBubbleCloseBtn').addEventListener('click', () => {
+    audio.playSfx('tap');
+    closeStoreBubble();
+  });
+  $('streetEnterBtn').addEventListener('click', () => {
+    const target = stores.find((s) => s.id === selectedStreetStoreId);
+    if (target) enterSelectedStore(target);
+  });
+
+  // Boss Dialogue Simulation advance triggers
+  $('tutNextBtn').addEventListener('click', advanceTutorialBeat);
+  $('tutPrompt').addEventListener('click', () => {
+    if (tutCharIdx < tutFullText.length) finishTypewriterNow();
+    else if (tutPhase !== 'choices') advanceTutorialBeat();
+  });
 
   $('nicknameInput').addEventListener('input', (e) => {
     const raw = e.target.value;
@@ -620,7 +1143,7 @@ function bindEvents() {
     const nextName = curName === '존' || curName === '제인' || !curName ? (gender === 'female' ? '제인' : '존') : curName;
     $('nicknameInput').value = nextName;
     engine.updateProfile({ gender, nickname: nextName });
-    refreshAvatar();
+    refreshAvatar(true);
   });
 
   const bindToggle = (groupId, attr, key) => {
@@ -630,7 +1153,7 @@ function bindEvents() {
       audio.playSfx('tap');
       $(groupId).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       engine.updateProfile({ [key]: Number(btn.dataset[attr]) });
-      refreshAvatar();
+      refreshAvatar(true);
     });
   };
   bindToggle('hairGroup', 'hair', 'hair');
@@ -670,30 +1193,97 @@ function bindEvents() {
     }
   });
 
-  // Pace selector (synced between Customize screen, Live Preview Animation, Topbar In-Game HUD, Engine & BGM)
+  // Pace selector + 2D continuous geometric preview canvas (0.00px aligned with the 3 buttons above)
   const PACE_ORDER = ['relaxed', 'normal', 'rush'];
   const PACE_LABELS = { relaxed: '여유', normal: '보통', rush: '빠름' };
   const PACE_TEMPO = { relaxed: 0.88, normal: 1.0, rush: 1.15 };
-  const PACE_DEMO_RATE = { relaxed: 0.65, normal: 1.0, rush: 1.75 };
+  const PACE_DEMO_SPEED = { relaxed: 1.35, normal: 2.45, rush: 4.35 };
+  let paceDemoPhase = 0;
+  let paceDemoSpeed = PACE_DEMO_SPEED.normal;
+  let paceDemoLastTs = performance.now();
+
+  const drawPaceDemoFrame = (ts) => {
+    const customizeVisible = !$('secCustomize').classList.contains('hidden');
+    if (customizeVisible) {
+      const dt = Math.min(0.05, Math.max(0.001, (ts - paceDemoLastTs) / 1000));
+      paceDemoLastTs = ts;
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced) paceDemoPhase += dt * paceDemoSpeed;
+
+      // Update & render animated Locker Room Avatar Stage
+      if (avatarJumpY > 0 || avatarJumpVel !== 0) {
+        avatarJumpY += avatarJumpVel * dt;
+        avatarJumpVel -= 520 * dt;
+        if (avatarJumpY <= 0) {
+          avatarJumpY = 0;
+          avatarJumpVel = 0;
+        }
+      }
+      for (const sp of avatarSparkles) {
+        sp.x += sp.vx * dt;
+        sp.y += sp.vy * dt;
+        sp.life -= dt * 1.4;
+      }
+      avatarSparkles = avatarSparkles.filter((sp) => sp.life > 0);
+      renderAvatarPreview($('avatarPreview'), engine.getState().profile, reduced ? 0 : ts / 1000, avatarJumpY, avatarSparkles);
+
+      // Render 2D geometric Pace Preview Canvas
+      const cv = $('paceDemoCanvas');
+      if (cv) {
+        const ctx = cv.getContext('2d');
+        if (ctx) {
+          const W = cv.width;
+          const H = cv.height;
+          ctx.imageSmoothingEnabled = false;
+          ctx.fillStyle = '#141210';
+          ctx.fillRect(0, 0, W, H);
+          // 1) Left: 360-deg circular orbit ring
+          const c1x = 36, c1y = 34, r1 = 18;
+          ctx.strokeStyle = '#3c352d';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(c1x, c1y, r1, 0, Math.PI * 2);
+          ctx.stroke();
+          const ox = c1x + Math.cos(paceDemoPhase) * r1;
+          const oy = c1y + Math.sin(paceDemoPhase) * r1;
+          ctx.fillStyle = '#f0b429';
+          ctx.fillRect(Math.round(ox - 4), Math.round(oy - 4), 8, 8);
+          // 2) Center: Vertical parabolic bounce square
+          const c2x = 105;
+          const bounce = Math.abs(Math.sin(paceDemoPhase * 1.35));
+          const by = Math.round(52 - bounce * 34);
+          ctx.fillStyle = '#2e2923';
+          ctx.fillRect(c2x - 14, 54, 28, 3);
+          ctx.fillStyle = '#4d8b55';
+          ctx.fillRect(c2x - 7, by - 7, 14, 14);
+          ctx.strokeStyle = '#f4ecd8';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(c2x - 7, by - 7, 14, 14);
+          // 3) Right: 2D figure-8 diamond
+          const c3x = 172 + Math.sin(paceDemoPhase * 0.9) * 18;
+          const c3y = 34 + Math.sin(paceDemoPhase * 1.8) * 14;
+          ctx.fillStyle = '#d95b2b';
+          ctx.beginPath();
+          ctx.moveTo(c3x, c3y - 8);
+          ctx.lineTo(c3x + 8, c3y);
+          ctx.lineTo(c3x, c3y + 8);
+          ctx.lineTo(c3x - 8, c3y);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+    } else {
+      paceDemoLastTs = ts;
+    }
+    requestAnimationFrame(drawPaceDemoFrame);
+  };
+  requestAnimationFrame(drawPaceDemoFrame);
 
   const applyPace = (nextPace, notify = false) => {
     const p = PACE_ORDER.includes(nextPace) ? nextPace : 'normal';
     engine.setPace(p);
     if (audio.setTempoScale) audio.setTempoScale(PACE_TEMPO[p]);
-    const demo = $('paceDemo');
-    if (demo) {
-      demo.dataset.pace = p;
-      const dot = demo.querySelector('.ar-pace-dot');
-      if (dot && typeof dot.getAnimations === 'function') {
-        for (const anim of dot.getAnimations()) {
-          if (typeof anim.updatePlaybackRate === 'function') {
-            anim.updatePlaybackRate(PACE_DEMO_RATE[p]);
-          } else {
-            anim.playbackRate = PACE_DEMO_RATE[p];
-          }
-        }
-      }
-    }
+    paceDemoSpeed = PACE_DEMO_SPEED[p];
     const hudBtn = $('hudPaceBtn');
     if (hudBtn) hudBtn.textContent = `속도: ${PACE_LABELS[p]}`;
     const pg = $('paceGroup');
@@ -763,32 +1353,15 @@ function bindEvents() {
     document.body.classList.add('force-portrait');
   });
 
-  // Dot Logo Concepts Modal (A / B / C) + Splash Replay
-  const openLogoModal = () => $('logoModal').classList.remove('hidden');
-  const closeLogoModal = () => $('logoModal').classList.add('hidden');
-  $('logoMenuBtn').addEventListener('click', openLogoModal);
-  $('openLogoModalBtn').addEventListener('click', openLogoModal);
-  $('closeLogoModalBtn').addEventListener('click', closeLogoModal);
-
-  $('logoModal').querySelectorAll('[data-pick-logo]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const key = btn.dataset.pickLogo;
-      if (LOGO_MAP[key]) {
-        $('headerLogoImg').src = LOGO_MAP[key];
-        showToast(`도트 로고 ${key.toUpperCase()}안을 적용했습니다.`);
-      }
-    });
+  // Official B-Logo Splash Replay on Header Click
+  $('logoMenuBtn').addEventListener('click', () => {
+    if (window.ALBARUSH_LAUNCH && typeof window.ALBARUSH_LAUNCH.replay === 'function') {
+      window.ALBARUSH_LAUNCH.replay('b');
+    }
   });
-
-  $('logoModal').querySelectorAll('[data-replay-logo]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const key = btn.dataset.replayLogo;
-      closeLogoModal();
-      if (window.ALBARUSH_LAUNCH && typeof window.ALBARUSH_LAUNCH.replay === 'function') {
-        window.ALBARUSH_LAUNCH.replay(key);
-      }
-    });
-  });
+  if ($('closeLogoModalBtn')) {
+    $('closeLogoModalBtn').addEventListener('click', () => $('logoModal').classList.add('hidden'));
+  }
 
   // Optional Save Login Modal (jc-sync-session compatible, ID/PW only)
   $('accountBtn').addEventListener('click', () => $('accountModal').classList.remove('hidden'));
@@ -835,6 +1408,10 @@ function bindEvents() {
 
 async function init() {
   renderer = createPixelStageRenderer($('stageCanvas'));
+  // Bind events & start locker-room avatar + pace demo loops IMMEDIATELY (0ms blank canvas!)
+  bindEvents();
+  switchSection(STATES.CUSTOMIZE);
+
   const [tutRes, ...storeRes] = await Promise.all([
     fetch('/albarush/data/tutorial-gen.json').then((r) => r.json()).catch(() => null),
     ...STORE_IDS.map((id) => fetch(`/albarush/data/stores/${id}.json`).then((r) => r.json())),
@@ -844,8 +1421,6 @@ async function init() {
     if (s && s.id) stores.push(s);
   }
   renderStoreList();
-  bindEvents();
-  switchSection(STATES.CUSTOMIZE);
 
   // Clean QA hook
   window.ALBARUSH_APP = {

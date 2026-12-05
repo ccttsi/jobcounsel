@@ -134,6 +134,10 @@ export function createGameEngine(bus, options = {}) {
     setState(STATES.TUTORIAL);
   }
 
+  function markTutorialChoicesShown() {
+    state.tutorialNodeStartTs = nowFn();
+  }
+
   function answerTutorial(optionId) {
     if (state.fsmState !== STATES.TUTORIAL || !state.tutorialData) return null;
     const node = state.tutorialData.nodes.find((n) => n.id === state.tutorialNodeId);
@@ -302,11 +306,38 @@ export function createGameEngine(bus, options = {}) {
     const sp = paceSpeed();
     switch (m) {
       case 'reaction_catch':
-        return { mechanic: m, cursor: 0.12, dir: 1, speed: Math.min(0.65, (cfg.speed || 0.9) * 0.48) * sp, hits: 0, targetHits: 2, misses: 0, zoneMin: 0.28, zoneMax: 0.72 };
+        return {
+          mechanic: m,
+          cursor: 0.12,
+          dir: 1,
+          speed: Math.min(0.65, (cfg.speed || 0.9) * 0.48) * sp,
+          targetX: 0.25 + rng() * 0.5,
+          targetY: 0.14,
+          vx: (rng() > 0.5 ? 1 : -1) * 0.26 * sp,
+          vy: 0.34 * sp,
+          shape: ['circle', 'diamond', 'box'][Math.floor(rng() * 3)],
+          hits: 0,
+          targetHits: 2,
+          misses: 0,
+          zoneMin: 0.28,
+          zoneMax: 0.72,
+          burst: 0,
+        };
       case 'physics_balance':
-        return { mechanic: m, pos: 0.5, vel: 0, drift: 0.38 * sp, holdSec: 0, targetHoldSec: 1.8, safeMin: 0.24, safeMax: 0.76 };
+        return {
+          mechanic: m,
+          pos: 0.5,
+          posY: 0.5,
+          vel: 0,
+          drift: 0.38 * sp,
+          holdSec: 0,
+          targetHoldSec: 1.8,
+          safeMin: 0.24,
+          safeMax: 0.76,
+          safeRadius: 0.26,
+        };
       case 'rhythm_combo':
-        return { mechanic: m, cursor: 0, speed: 0.52 * sp, hits: 0, targetHits: 2, misses: 0, hitMin: 0.30, hitMax: 0.70 };
+        return { mechanic: m, cursor: 0, speed: 0.48 * sp, hits: 0, targetHits: 2, misses: 0, hitMin: 0.30, hitMax: 0.70, ripple: 0 };
       case 'anomaly_spot': {
         const size = cfg.gridSize || 9;
         const anomalyIndex = Math.floor(rng() * size);
@@ -514,15 +545,49 @@ export function createGameEngine(bus, options = {}) {
     bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'tap' });
 
     switch (ms.mechanic) {
-      case 'reaction_catch':
-      case 'rhythm_combo': {
-        const min = ms.zoneMin != null ? ms.zoneMin : ms.hitMin;
-        const max = ms.zoneMax != null ? ms.zoneMax : ms.hitMax;
+      case 'reaction_catch': {
+        if (action === 'hit2d') {
+          const dx = Number(payload.x) - ms.targetX;
+          const dy = Number(payload.y) - ms.targetY;
+          if (Math.hypot(dx, dy) <= 0.20) {
+            ms.hits += 1;
+            ms.burst = 1;
+            ms.targetX = 0.2 + rng() * 0.6;
+            ms.targetY = 0.14;
+            ms.vx = (rng() > 0.5 ? 1 : -1) * (0.22 + rng() * 0.14) * paceSpeed();
+            ms.shape = ['circle', 'diamond', 'box'][ms.hits % 3];
+            if (ms.hits >= ms.targetHits) {
+              return completeMiniGame(true, ms.hits / Math.max(1, ms.hits + ms.misses));
+            }
+          } else {
+            ms.misses += 1;
+            if (ms.misses >= 3) return completeMiniGame(false, ms.hits / (ms.hits + ms.misses));
+          }
+          return { done: false, miniState: ms };
+        }
+        const min = ms.zoneMin != null ? ms.zoneMin : 0.28;
+        const max = ms.zoneMax != null ? ms.zoneMax : 0.72;
         if (ms.cursor >= min && ms.cursor <= max) {
           ms.hits += 1;
+          ms.burst = 1;
           if (ms.hits >= ms.targetHits) {
-            const acc = ms.hits / Math.max(1, ms.hits + ms.misses);
-            return completeMiniGame(true, acc);
+            return completeMiniGame(true, ms.hits / Math.max(1, ms.hits + ms.misses));
+          }
+        } else {
+          ms.misses += 1;
+          if (ms.misses >= 3) return completeMiniGame(false, ms.hits / (ms.hits + ms.misses));
+        }
+        return { done: false, miniState: ms };
+      }
+
+      case 'rhythm_combo': {
+        const min = ms.hitMin != null ? ms.hitMin : 0.30;
+        const max = ms.hitMax != null ? ms.hitMax : 0.70;
+        if (ms.cursor >= min && ms.cursor <= max) {
+          ms.hits += 1;
+          ms.ripple = 1;
+          if (ms.hits >= ms.targetHits) {
+            return completeMiniGame(true, ms.hits / Math.max(1, ms.hits + ms.misses));
           }
         } else {
           ms.misses += 1;
@@ -534,8 +599,22 @@ export function createGameEngine(bus, options = {}) {
       }
 
       case 'physics_balance': {
-        const nudge = action === 'left' ? -0.14 : 0.14;
-        ms.pos = Math.max(0.05, Math.min(0.95, ms.pos + nudge));
+        if (action === 'steer') {
+          const tx = Number(payload.x);
+          const ty = Number(payload.y);
+          if (Number.isFinite(tx) && Number.isFinite(ty)) {
+            ms.pos = Math.max(0.08, Math.min(0.92, ms.pos + (tx - ms.pos) * 0.48));
+            ms.posY = Math.max(0.10, Math.min(0.90, ms.posY + (ty - ms.posY) * 0.48));
+          }
+        } else if (action === 'up') {
+          ms.posY = Math.max(0.10, ms.posY - 0.16);
+        } else if (action === 'down') {
+          ms.posY = Math.min(0.90, ms.posY + 0.16);
+        } else {
+          const nudge = action === 'left' ? -0.14 : 0.14;
+          ms.pos = Math.max(0.08, Math.min(0.92, ms.pos + nudge));
+          ms.posY = ms.posY + (0.5 - ms.posY) * 0.25;
+        }
         return { done: false, miniState: ms };
       }
 
@@ -811,12 +890,26 @@ export function createGameEngine(bus, options = {}) {
           ms.cursor += ms.dir * ms.speed * dt;
           if (ms.cursor >= 1) { ms.cursor = 1; ms.dir = -1; }
           if (ms.cursor <= 0) { ms.cursor = 0; ms.dir = 1; }
+          ms.targetX += ms.vx * dt;
+          ms.targetY += ms.vy * dt;
+          if (ms.targetX <= 0.12 || ms.targetX >= 0.88) {
+            ms.vx = -ms.vx;
+            ms.targetX = Math.max(0.12, Math.min(0.88, ms.targetX));
+          }
+          if (ms.targetY >= 0.88) {
+            ms.targetY = 0.12;
+            ms.targetX = 0.2 + rng() * 0.6;
+          }
+          if (ms.burst > 0) ms.burst = Math.max(0, ms.burst - dt * 3);
         } else if (ms.mechanic === 'rhythm_combo') {
           ms.cursor = (ms.cursor + ms.speed * dt) % 1;
+          if (ms.ripple > 0) ms.ripple = Math.max(0, ms.ripple - dt * 2.5);
         } else if (ms.mechanic === 'physics_balance') {
-          const wobble = Math.sin(state.elapsedSec * 2.0) * ms.drift * 0.40;
-          ms.pos = Math.max(0.05, Math.min(0.95, ms.pos + wobble * dt));
-          if (ms.pos >= ms.safeMin && ms.pos <= ms.safeMax) {
+          const wobbleX = Math.sin(state.elapsedSec * 2.0) * ms.drift * 0.36;
+          const wobbleY = (Math.cos(state.elapsedSec * 1.65) * 0.24 + 0.08) * ms.drift;
+          ms.pos = Math.max(0.08, Math.min(0.92, ms.pos + wobbleX * dt));
+          ms.posY = Math.max(0.10, Math.min(0.90, (ms.posY != null ? ms.posY : 0.5) + wobbleY * dt));
+          if (Math.hypot(ms.pos - 0.5, ms.posY - 0.5) <= (ms.safeRadius || 0.26)) {
             ms.holdSec += dt;
             if (ms.holdSec >= ms.targetHoldSec) {
               completeMiniGame(true, 1);
@@ -1041,6 +1134,7 @@ export function createGameEngine(bus, options = {}) {
     selectStore,
     setPace,
     startTutorial,
+    markTutorialChoicesShown,
     answerTutorial,
     skipTutorial,
     startShift,

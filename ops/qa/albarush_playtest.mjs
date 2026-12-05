@@ -56,20 +56,24 @@ async function run() {
       });
       if (smallBtns.length > 0) errors.push(`[${vp.name}] buttons < 44px: ${smallBtns.join(', ')}`);
 
-      // Open Logo A/B/C modal and test splash replay on desktop
+      // Test confirmed B-logo splash replay, Downtown Street Map bubble, and Boss Dialogue on desktop
       if (vp.name === 'desktop-1280x720') {
-        await page.locator('#openLogoModalBtn').click();
-        await page.locator('[data-pick-logo="b"]').click();
-        await page.locator('[data-replay-logo="b"]').click();
+        await page.locator('#logoMenuBtn').click();
         await page.locator('#ar-launch').click();
 
-        // Enter street and inspect all 6 stores
+        // Enter Downtown Street Map and inspect all 6 stores + speech bubble
         await page.locator('#goStreetBtn').click();
         const storeCount = await page.locator('.ar-store-row').count();
         if (storeCount !== 6) errors.push(`[${vp.name}] expected 6 stores, got ${storeCount}`);
 
-        // Start store-1 shift and verify stage & deck render with 0 overlap
+        // Click first store quick button -> speech bubble opens -> click 들어가기
         await page.locator('.ar-store-row').first().click();
+        const bubbleVisible = await page.locator('#streetBubble').isVisible();
+        if (!bubbleVisible) errors.push(`[${vp.name}] street speech bubble did not open`);
+        await page.locator('#streetEnterBtn').click();
+
+        // Advance 1 beat of Boss Dialogue Sim, then skip to shift start
+        await page.locator('#tutNextBtn').click();
         await page.locator('#skipTutBtn').click();
         await page.locator('#startShiftBtn').click();
         const overlap = await page.evaluate(() => {
