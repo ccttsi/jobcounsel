@@ -56,12 +56,15 @@ async function run() {
       });
       if (smallBtns.length > 0) errors.push(`[${vp.name}] buttons < 44px: ${smallBtns.join(', ')}`);
 
-      // Test confirmed B-logo splash replay, Downtown Street Map bubble, and Boss Dialogue on desktop
+      // Test Downtown Street Map bubble, top-left logo home navigation, and Boss Dialogue on desktop
       if (vp.name === 'desktop-1280x720') {
+        // Enter Downtown Street Map and verify top-left logo returns to home Customize screen
+        await page.locator('#goStreetBtn').click();
         await page.locator('#logoMenuBtn').click();
-        await page.locator('#ar-launch').click();
+        const homeVisible = await page.locator('#secCustomize').isVisible();
+        if (!homeVisible) errors.push(`[${vp.name}] top-left logo did not return to home screen`);
 
-        // Enter Downtown Street Map and inspect all 6 stores + speech bubble
+        // Re-enter Downtown Street Map and inspect all 6 stores + speech bubble
         await page.locator('#goStreetBtn').click();
         const storeCount = await page.locator('.ar-store-row').count();
         if (storeCount !== 6) errors.push(`[${vp.name}] expected 6 stores, got ${storeCount}`);

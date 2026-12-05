@@ -1353,11 +1353,16 @@ function bindEvents() {
     document.body.classList.add('force-portrait');
   });
 
-  // Official B-Logo Splash Replay on Header Click
+  // Top-left Logo Click -> Return to Home Screen (Customize Lobby)
   $('logoMenuBtn').addEventListener('click', () => {
-    if (window.ALBARUSH_LAUNCH && typeof window.ALBARUSH_LAUNCH.replay === 'function') {
-      window.ALBARUSH_LAUNCH.replay('b');
-    }
+    audio.playSfx('tap');
+    engine.stopLoop();
+    if (audio.stopBgm) audio.stopBgm();
+    closeStoreBubble();
+    if ($('accountModal')) $('accountModal').classList.add('hidden');
+    if ($('pauseBtn')) $('pauseBtn').textContent = '일시정지';
+    engine.setState(STATES.CUSTOMIZE);
+    switchSection(STATES.CUSTOMIZE);
   });
   if ($('closeLogoModalBtn')) {
     $('closeLogoModalBtn').addEventListener('click', () => $('logoModal').classList.add('hidden'));
