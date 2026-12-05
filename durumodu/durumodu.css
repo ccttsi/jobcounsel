@@ -111,8 +111,85 @@ body {
   color: var(--ink);
   min-height: 44px;
   min-width: 0;
+  border-radius: 8px;
 }
 .dm-logo-svg { flex-shrink: 0; display: block; }
+.dm-seal-mark { transform-origin: 87px 97px; }
+.dm-wm-stage {
+  position: relative;
+  display: inline-block;
+  height: 1.65rem;
+  flex-shrink: 0;
+}
+.dm-wm-base { height: 100%; width: auto; display: block; }
+.dm-wm-char {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.dm-brand.writing .dm-wm-base { opacity: 0; }
+.dm-brand.writing .dm-roof { animation: dmStrokeSweep 0.95s cubic-bezier(.22, .82, .32, 1) both; }
+.dm-brand.writing .dm-mono { animation: dmBrushCell 1.15s cubic-bezier(.22, .82, .32, 1) 0.1s both; }
+.dm-brand.writing .dm-seal-mark { animation: dmSealStamp 0.48s cubic-bezier(.2, 1.45, .4, 1) 1.18s both; }
+.dm-brand.writing .dm-wm-char.c1 { animation: dmDrawC1 1.2s cubic-bezier(.22, .82, .32, 1) 0.04s both; }
+.dm-brand.writing .dm-wm-char.c2 { animation: dmDrawC2 1.2s cubic-bezier(.22, .82, .32, 1) 0.1s both; }
+.dm-brand.writing .dm-wm-char.c3 { animation: dmDrawC3 1.2s cubic-bezier(.22, .82, .32, 1) 0.16s both; }
+.dm-brand.writing .dm-wm-char.c4 { animation: dmDrawC4 1.2s cubic-bezier(.22, .82, .32, 1) 0.22s both; }
+.dm-brand.writing .dm-wm-char.c5 { animation: dmDrawSeal 0.48s cubic-bezier(.2, 1.45, .4, 1) 1.18s both; }
+@keyframes dmStrokeSweep {
+  0% { opacity: 0.15; clip-path: inset(0 100% 0 0); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes dmBrushCell {
+  0% { opacity: 0.1; clip-path: inset(0 100% 100% 0); }
+  45% { opacity: 1; clip-path: inset(0 0 55% 0); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes dmSealStamp {
+  0% { opacity: 0; transform: scale(2.1) rotate(-14deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes dmDrawC1 {
+  0% { opacity: 0.2; clip-path: inset(0 100% 100% 0); }
+  48% { opacity: 1; clip-path: inset(0 76% 52% 0); }
+  100% { opacity: 1; clip-path: inset(0 76% 0 0); }
+}
+@keyframes dmDrawC2 {
+  0% { opacity: 0.2; clip-path: inset(0 76% 100% 24%); }
+  48% { opacity: 1; clip-path: inset(0 51% 52% 24%); }
+  100% { opacity: 1; clip-path: inset(0 51% 0 24%); }
+}
+@keyframes dmDrawC3 {
+  0% { opacity: 0.2; clip-path: inset(0 51% 100% 49%); }
+  48% { opacity: 1; clip-path: inset(0 28% 52% 49%); }
+  100% { opacity: 1; clip-path: inset(0 28% 0 49%); }
+}
+@keyframes dmDrawC4 {
+  0% { opacity: 0.2; clip-path: inset(0 28% 100% 72%); }
+  48% { opacity: 1; clip-path: inset(0 6% 52% 72%); }
+  100% { opacity: 1; clip-path: inset(0 6% 0 72%); }
+}
+@keyframes dmDrawSeal {
+  0% { opacity: 0; clip-path: inset(50% 0 0 94%); transform: scale(1.35) translate3d(2px, -2px, 0); }
+  100% { opacity: 1; clip-path: inset(50% 0 0 94%); transform: scale(1) translate3d(0, 0, 0); }
+}
+html[data-theme="dark"] .dm-brand {
+  background: #f6f1e6;
+  color: #15253c;
+  padding: 0.2rem 0.65rem;
+}
+html[data-theme="dark"] .dm-brand-sub {
+  color: #4a5568;
+  border-left-color: #cbd5e1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dm-brand.writing .dm-roof,
+  .dm-brand.writing .dm-mono,
+  .dm-brand.writing .dm-seal-mark,
+  .dm-brand.writing .dm-wm-char { animation: none; }
+}
 .dm-brand-name {
   font-family: var(--serif);
   font-size: 1.15rem;

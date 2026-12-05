@@ -590,10 +590,10 @@
     }
     h += '<div class="ab">';
     if (t.fallback) {
-      h += '<div class="ab-h"><span class="badge warn">찾은 자료</span><button type="button" class="memo-copy press" data-copy-turn="' + idx + '">IAP·상담일지 메모 복사</button></div>' +
+      h += '<div class="ab-h"><span class="badge warn">찾은 자료</span><div class="ab-acts"><button type="button" class="memo-copy press" data-copy-turn="' + idx + '">IAP·상담일지 메모 복사</button><button type="button" class="turn-del press" data-del-turn="' + idx + '" aria-label="이 대화 삭제">삭제</button></div></div>' +
         '<div class="ab-body"><p>지금은 답을 쓰지 못했어요. 아래 자료에서 바로 확인할 수 있어요.</p></div>';
     } else {
-      h += '<div class="ab-h"><span class="badge">' + esc(PROVIDER[t.provider] || '답') + '</span><button type="button" class="memo-copy press" data-copy-turn="' + idx + '">IAP·상담일지 메모 복사</button></div>' +
+      h += '<div class="ab-h"><span class="badge">' + esc(PROVIDER[t.provider] || '답') + '</span><div class="ab-acts"><button type="button" class="memo-copy press" data-copy-turn="' + idx + '">IAP·상담일지 메모 복사</button><button type="button" class="turn-del press" data-del-turn="' + idx + '" aria-label="이 대화 삭제">삭제</button></div></div>' +
         '<div class="ab-body">' + rich(t.a) + '</div>';
     }
     /* 지식 그래프가 가리킨 예외·제한·근거 법령 — 답이 빠뜨려도 확인할 수 있게 두 줄까지(누르는 곳 아님). */
@@ -622,6 +622,10 @@
     var hello = $('hello');
     hello.hidden = st.thread.length > 0;
     $('newChat').hidden = st.thread.length === 0;
+    if ($('chatBar')) {
+      $('chatBar').hidden = st.thread.length === 0;
+      if ($('chatBarCnt')) $('chatBarCnt').textContent = '대화 ' + st.thread.length + '건';
+    }
     $('chatN').textContent = st.thread.length ? String(st.thread.length) : '';
     Array.prototype.slice.call(th.querySelectorAll('.turn')).forEach(function (n) { n.remove(); });
     st.thread.forEach(function (t, idx) {
@@ -812,18 +816,44 @@
       copyText(url, sb, '사전 준비 링크 복사됨');
     });
     $('thread').addEventListener('click', function (e) {
+      var delBtn = e.target.closest('[data-del-turn]');
+      if (delBtn) {
+        if (st.busy) return;
+        var delIdx = +delBtn.getAttribute('data-del-turn');
+        if (delIdx >= 0 && delIdx < st.thread.length) {
+          st.thread.splice(delIdx, 1);
+          save(); render();
+        }
+        return;
+      }
       var btn = e.target.closest('[data-copy-turn]');
       if (!btn) return;
       var idx = +btn.getAttribute('data-copy-turn');
       var t = st.thread[idx];
       if (t) copyText(memoFromTurn(t), btn, '메모 복사됨');
     });
-    $('newChat').addEventListener('click', function () {
+    function clearAllTurns() {
       if (st.busy) return;
       st.thread = [];
+      try { sessionStorage.removeItem(KEY); } catch (e) {}
       save(); render();
       ta.focus();
-    });
+    }
+    $('newChat').addEventListener('click', clearAllTurns);
+    if ($('clearAllChat')) $('clearAllChat').addEventListener('click', clearAllTurns);
+
+    var brandEl = d.querySelector('.brand');
+    if (brandEl && !reduce) {
+      var brTimer = 0;
+      brandEl.addEventListener('pointerenter', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        clearTimeout(brTimer);
+        brandEl.classList.remove('bridging');
+        void brandEl.offsetWidth;
+        brandEl.classList.add('bridging');
+        brTimer = setTimeout(function () { brandEl.classList.remove('bridging'); }, 950);
+      });
+    }
   }
 
   /* 관리 칸(account.js)이 읽는 데이터 — 공개 자료뿐이다. */
