@@ -1,6 +1,6 @@
 {
  "schema_version": "1.4.0",
- "generated_at": "2026-12-05T07:14:31+09:00",
+ "generated_at": "2026-12-05T23:12:11+09:00",
  "note": "briefing.json·archive/*.json의 카드 중 labor_walk:true(고용·임금·직무·정책 등)를 모은 실기사 색인. 본문은 카드의 「무슨 일·수치·근거」를 그대로 옮긴 우리 말 요약이며 원문 문장이 아니다.",
  "dates": [
   "2026-12-05",
@@ -312,7 +312,7 @@
   "2025-05-15"
  ],
  "counts": {
-  "2026-12-05": 8,
+  "2026-12-05": 9,
   "2026-12-04": 8,
   "2026-12-03": 9,
   "2026-12-02": 8,
@@ -787,181 +787,226 @@
    "date": "2026-12-05",
    "card_id": "c05",
    "order": 5,
-   "title": "미국 11월 취업자 6,000명 줄어 — 9·10월도 7만8,000명 내렸다",
-   "kicker": "비농업 취업자 -6,000 · 실업률 4.0%",
+   "title": "캐나다 11월 취업자 2만4,000명 — 실업률 6.4%, 청년은 13.4%",
+   "kicker": "실업률 6.4%(-0.3%p) · 전일제 +4만7,000명",
    "category": "해외 노동시장",
    "topic": "해외 노동시장",
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
    "track": "A",
-   "source_name": "미국 노동통계국(BLS)",
-   "source_title": "The Employment Situation — November 2026 (USDL-26-1747)",
-   "source_url": "https://www.bls.gov/news.release/empsit.nr0.htm",
+   "source_name": "캐나다 통계청(Statistics Canada)",
+   "source_title": "The Daily — Labour Force Survey, November 2026",
+   "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm",
    "published_at": "2026-12-04",
-   "license_type": "PUBLIC-DOMAIN",
+   "license_type": "CC-BY-4.0",
    "key_numbers": [
     {
-     "label": "비농업 취업자 증감",
-     "value": "-6,000명",
-     "delta": "12개월 월평균 +67,000",
-     "period": "2026년 11월(잠정)"
-    },
-    {
      "label": "실업률",
-     "value": "4.0%",
-     "delta": "전년동월 4.5%",
+     "value": "6.4%",
+     "delta": "-0.3%p",
      "period": "2026년 11월"
     },
     {
-     "label": "시간당 평균임금",
-     "value": "38.10달러",
-     "delta": "+3.0% 전년동월",
+     "label": "취업자 증감",
+     "value": "+2만4,000명",
+     "delta": "+0.1% 전월비",
      "period": "2026년 11월"
     },
     {
-     "label": "9·10월 합계 수정",
-     "value": "-78,000명",
-     "delta": "직전 발표 대비",
-     "period": "2026년 9~10월"
+     "label": "청년(15~24세) 실업률",
+     "value": "13.4%",
+     "delta": "전년동월 보합",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "훈련 참여율",
+     "value": "27.9%",
+     "delta": "-4.4%p(2024년 11월)",
+     "period": "25~54세, 최근 12개월"
     }
    ],
-   "text": "미국 11월 비농업 취업자가 6,000명 줄어 사실상 제자리였다. 실업률은 4.0%로 10월과 비슷했고 주요 산업 모두 큰 변동이 없었다.\n\n미 노동통계국(BLS)이 2026-12-04 낸 11월 고용동향에서 비농업 취업자 증감은 -6,000명(잠정)이고 직전 12개월 월평균은 +67,000명이다. 9월은 +60,000→+3,000, 10월은 +165,000→+144,000으로 수정돼 두 달 합계가 78,000명 낮아졌다. 실업률 4.0%·실업자 690만 명, 경제활동참가율 61.8%, 시간당 평균임금 38.10달러(전년동월 +3.0%)다."
+   "text": "캐나다 고용이 11월에 2만4,000명(+0.1%) 늘며 10월의 보합(-4,700명)에서 반등했다. 실업률은 0.3%포인트 내린 6.4%였는데, 일자리가 크게 늘기보다 구직자가 5만7,000명 줄어든 영향이 컸다.\n\n캐나다 통계청이 2026-12-04 낸 11월 노동력조사에서 취업자는 2,112만4,000명, 고용률 60.5%, 경제활동참가율 64.7%(-0.1%p)다. 전일제 +4만7,000명, 시간제 -2만3,000명. 청년(15~24세) 실업률은 13.4%로 2023년 10월 이후 코로나 이전 평균(10.8%)을 웃돌고, 청년 고용은 전년 대비 9만1,000명(-3.3%) 줄었다. 27주 이상 장기실업 비중은 23.5%로 2017~2019년 평균(17.2%)보다 높다."
   },
   {
    "date": "2026-12-05",
    "card_id": "c06",
    "order": 6,
-   "title": "미국 장기실업 28% — 5주 미만 실업은 25만 명 줄었다",
-   "kicker": "장기실업 190만 명(28.0%) · 청소년 실업률 13.5%",
-   "category": "해외 노동시장",
-   "topic": "해외 노동시장",
-   "theme_key": "th-global-labor",
-   "theme_label": "해외 노동시장",
+   "title": "OECD \"AI로 감원한 기업 11%뿐 — 대신 신입 채용이 먼저 멈췄다\"",
+   "kicker": "AI 도입 기업 증원 39% vs 감원 11% · 초년생 타격 47%",
+   "category": "AI·직무",
+   "topic": "AI와 직무",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
    "region": "global",
    "track": "A",
-   "source_name": "미국 노동통계국(BLS)",
-   "source_title": "Employment Situation Summary Table A. Household data, seasonally adjusted",
-   "source_url": "https://www.bls.gov/news.release/empsit.a.htm",
+   "source_name": "경제협력개발기구(OECD)",
+   "source_title": "OECD Economic Outlook, Volume 2026 Issue 2 — 2. Adopting Artificial Intelligence: From technological promise to economic gains",
+   "source_url": "https://www.oecd.org/en/publications/oecd-economic-outlook-volume-2026-issue-2_7d1b78b8-en/full-report/adopting-artificial-intelligence-from-technological-promise-to-economic-gains_0eaa0e7c.html",
    "published_at": "2026-12-04",
-   "license_type": "PUBLIC-DOMAIN",
+   "license_type": "CC-BY-4.0",
    "key_numbers": [
     {
-     "label": "장기실업자(27주 이상)",
-     "value": "190만 명",
-     "delta": "실업자의 28.0%",
-     "period": "2026년 11월"
+     "label": "AI 도입 고용주 중 감원",
+     "value": "11%",
+     "delta": "증원 39%",
+     "period": "최근 1년, 14개국 설문"
     },
     {
-     "label": "5주 미만 실업자",
-     "value": "190만 명",
-     "delta": "-253,000명",
-     "period": "2026년 11월"
+     "label": "AI가 감원 주된 이유",
+     "value": "9%",
+     "delta": "부분적 24%",
+     "period": "감원한 고용주 중"
     },
     {
-     "label": "구직단념자",
-     "value": "328,000명",
-     "delta": "-120,000명",
-     "period": "2026년 11월"
+     "label": "초년생이 더 타격",
+     "value": "47%",
+     "delta": "반대 9%",
+     "period": "AI 관련 감원 고용주"
     },
     {
-     "label": "경제적 이유 시간제",
-     "value": "450만 명",
-     "delta": "-384,000명",
-     "period": "2026년 11월"
+     "label": "AI 감원 기업 비중",
+     "value": "1.7%",
+     "delta": "전체 AI 도입 고용주 대비",
+     "period": "2026년 설문"
     }
    ],
-   "text": "미국 실업자 690만 명 가운데 27주 넘게 일자리를 찾는 장기실업자가 190만 명으로 전체의 28.0%를 차지했다. 반대로 5주 미만 단기 실업자는 25만3,000명 줄어 190만 명이 됐다.\n\n일자리를 원하는 비경제활동인구는 54만7,000명 줄어 550만 명, 이 가운데 구직단념자는 12만 명 줄어 32만8,000명이다. 경제적 이유로 시간제로 일하는 사람은 38만4,000명 줄어 450만 명. 11월 실업률은 청소년 13.5%, 흑인 6.4%, 히스패닉 4.5%, 성인 남성 3.7%, 성인 여성 3.6%였다."
+   "text": "OECD가 「경제전망」 2장에서 14개국 고용주·근로자 설문과 새 AI 채용 지표를 정리했다. 총고용에서는 아직 AI의 뚜렷한 감소 효과가 보이지 않지만, AI 노출이 큰 업종의 신입 채용에서 먼저 신호가 나타난다고 봤다.\n\nAI를 도입한 고용주 가운데 지난 1년 감원한 곳은 11%이고, 그중 AI가 주된 이유라고 답한 곳은 9%(부분적 24%)다. 반대로 증원한 곳은 39%로 감원의 3배가 넘는다. AI 관련 감원이 초년생에게 더 영향을 줬다는 고용주는 47%, 반대는 9%였지만 이는 전체 AI 도입 고용주의 1.7%에 그친다. 근로자 16%가 1년 안에 AI로 일자리를 잃을까 '매우 또는 극히' 걱정하고 40%가 '다소' 걱정한다고 답했다."
   },
   {
    "date": "2026-12-05",
    "card_id": "c07",
    "order": 7,
-   "title": "WEF \"2032년 일자리 순증 8,900만 개\" — AI는 만든 만큼 없앤다",
-   "kicker": "창출 2억1,700만 · 소멸 1억2,800만 · AI 순효과 +40만",
+   "title": "미국 기술직 11월 10만 명 늘어 713만 — AI 역량 공고 87% 급증",
+   "kicker": "기술직 실업률 2.9% · AI 역량 요구 공고 34만4,924건",
+   "category": "채용시장",
+   "topic": "훈련·재취업",
+   "theme_key": "th-skills-training",
+   "theme_label": "재취업과 직업훈련",
+   "region": "global",
+   "track": "B",
+   "source_name": "컴프티아(CompTIA)",
+   "source_title": "Technology workforce grows outside the tech sector as hiring activity runs well ahead of last year, CompTIA analysis finds",
+   "source_url": "https://www.prnewswire.com/news-releases/technology-workforce-grows-outside-the-tech-sector-as-hiring-activity-runs-well-ahead-of-last-year-comptia-analysis-finds-302958075.html",
+   "published_at": "2026-12-04",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "기술직 취업자",
+     "value": "713만명",
+     "delta": "+10만명(11월)",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "기술직 실업률",
+     "value": "2.9%",
+     "delta": "전체 4.0%",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "AI 역량 요구 공고",
+     "value": "34만4,924건",
+     "delta": "+87% 전년동월",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "AI·ML 직함 공고",
+     "value": "1만4,851건",
+     "delta": "+50% 전년동월",
+     "period": "2026년 11월"
+    }
+   ],
+   "text": "미국 기술직 고용이 11월에 10만 명 늘어 713만 명이 됐다. 기술직 실업률은 2.9%로 전체 실업률(4.0%)보다 크게 낮았고, AI 역량을 요구하는 채용 공고는 1년 전보다 87% 늘었다.\n\n컴프티아가 미국 노동통계국 자료를 분석해 2026-12-04 발표했다. AI 역량을 요구한 활동 공고는 34만4,924건(+87%, 2024년 5월의 약 4배)이고, AI·머신러닝 직함 공고는 1만4,851건(+50%)이다. 1~11월 신규 기술직 공고는 290만 건(+16%), 11월 활동 공고는 57만1,899건(+14.6%)이었다. 기술 산업 자체 고용은 4,900명 늘어난 데 그쳐 전년 수준을 밑돈다."
+  },
+  {
+   "date": "2026-12-05",
+   "card_id": "c08",
+   "order": 8,
+   "title": "AI가 만든 일자리는 안전모 — 건설 +31.9만 vs AI 감원 20.8만",
+   "kicker": "AI 감원 20만8,000건 · 데이터센터 건설 +31만9,000명",
+   "category": "해외 노동시장",
+   "topic": "거시경제와 고용",
+   "theme_key": "th-macro-economy",
+   "theme_label": "거시경제와 고용",
+   "region": "global",
+   "track": "B",
+   "source_name": "포춘(Fortune)",
+   "source_title": "Goldman crunches the layoff math: 208,000 cuts blamed on AI versus 319,000 new construction jobs building data centers",
+   "source_url": "https://fortune.com/2026/12/04/goldman-sachs-ai-layoffs-data-center-construction-jobs-adoption-tracker/",
+   "published_at": "2026-12-04",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "AI를 이유로 한 감원",
+     "value": "20만8,000건",
+     "delta": "2023.5~2026.10 누적",
+     "period": "미국 기업 발표 기준"
+    },
+    {
+     "label": "데이터센터 건설 고용",
+     "value": "+31만9,000명",
+     "delta": "2022년 대비 추세 초과분",
+     "period": "2026년 10월까지"
+    },
+    {
+     "label": "AI 사용 사업체",
+     "value": "25.0%",
+     "delta": "+0.4%p",
+     "period": "2026년 11월 조사"
+    },
+    {
+     "label": "미국 AI 하드웨어 투자",
+     "value": "+6,970억 달러",
+     "delta": "2022년 대비, GDP 2.1%",
+     "period": "2026년"
+    }
+   ],
+   "text": "골드만삭스가 AI 도입 추적보고서에서 2023년 5월부터 2026년 10월까지 AI를 이유로 발표된 감원이 20만8,000건이라고 집계했다. 같은 기간 데이터센터 관련 건설 고용은 추세보다 31만9,000명 늘어, AI의 가장 큰 고용 효과는 현장에서 나타났다.\n\n미국 사업체의 25.0%가 AI를 사용한다고 답했고(직전 24.6%에서 +0.4%p) 28.2%가 6개월 안에 도입할 예정이다. 2026년 세계 AI 관련 설비투자는 1조 달러를 넘고, 미국 AI 하드웨어 투자는 2022년보다 6,970억 달러 늘어 GDP의 2.1%다. 11월 미국 비농업 취업자는 6,000명 줄었지만 비주거용 전문직종 건설은 8,800명 늘었다."
+  },
+  {
+   "date": "2026-12-05",
+   "card_id": "c09",
+   "order": 9,
+   "title": "AI 노출 큰 직무 -0.8%, 작은 직무 +0.3% — 신입에서 갈린다",
+   "kicker": "ADP·스탠퍼드 10월 기준 · AI 언급 공고 7%대",
    "category": "AI·직무",
    "topic": "AI와 직무",
    "theme_key": "th-ai-labor",
    "theme_label": "AI와 직무 재편",
    "region": "global",
    "track": "B",
-   "source_name": "세계경제포럼(WEF)",
-   "source_title": "The Future of Jobs Report 2027",
-   "source_url": "https://www.weforum.org/publications/the-future-of-jobs-report-2027/",
-   "published_at": "2026-12-03",
+   "source_name": "CNBC",
+   "source_title": "AI is changing the labor market — even if it's not killing jobs",
+   "source_url": "https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html",
+   "published_at": "2026-12-05",
    "license_type": "PRESS",
    "key_numbers": [
     {
-     "label": "2032년까지 창출",
-     "value": "2억1,700만 개",
-     "delta": "조사 고용주 전망",
-     "period": "2027~2032년"
+     "label": "AI 고노출 직무 고용",
+     "value": "-0.8%",
+     "delta": "전년동월비",
+     "period": "2026년 10월"
     },
     {
-     "label": "2032년까지 소멸",
-     "value": "1억2,800만 개",
-     "delta": "조사 고용주 전망",
-     "period": "2027~2032년"
+     "label": "AI 저노출 직무 고용",
+     "value": "+0.3%",
+     "delta": "전년동월비",
+     "period": "2026년 10월"
     },
     {
-     "label": "순증",
-     "value": "+8,900만 개",
-     "delta": "+6%",
-     "period": "2027~2032년"
+     "label": "AI 언급 채용공고 비중",
+     "value": "7%대",
+     "delta": "1년 새 2배",
+     "period": "2026년 9월, 인디드"
     },
     {
-     "label": "AI 순효과",
-     "value": "+40만 개",
-     "delta": "창출 1,900만·소멸 1,800만",
-     "period": "2027~2032년"
+     "label": "컴퓨터·정보과학 등록",
+     "value": "-12%",
+     "delta": "전년 대비",
+     "period": "2026년 가을(예비집계)"
     }
    ],
-   "text": "세계경제포럼(WEF)이 12월 3일 「일자리의 미래 2027」을 내고 55개 경제권 1,500여 개 대기업 고용주가 보는 2027~2032년 일자리 전망을 정리했다. 일자리는 2억1,700만 개 생기고 1억2,800만 개 사라져 순증 8,900만 개(6%)다.\n\nAI는 가장 큰 창출·소멸 요인으로 1,900만 개를 만들고 1,800만 개를 없애 순효과가 40만 개 수준이다. 응답 고용주의 60%가 2032년까지 AI가 자기 조직 성장에 영향을 준다고 봤고, 조사 대상 직무의 79%에서 어떤 형태로든 AI를 쓸 것으로 봤다. 계산원 -1,100만, 사무보조 -500만, 창고·재고 사무원 -500만 등 사무·판매직이 감소 상위 15개 직업의 3분의 2를 차지한다."
-  },
-  {
-   "date": "2026-12-05",
-   "card_id": "c08",
-   "order": 8,
-   "title": "OECD \"세계 성장 3.2%\" — AI 투자가 떠받치지만 완충은 얇아져",
-   "kicker": "2026년 3.2%(+0.4%p 상향) · G20 물가 3.9%",
-   "category": "해외 노동시장",
-   "topic": "거시경제와 고용",
-   "theme_key": "th-macro-economy",
-   "theme_label": "거시경제와 고용",
-   "region": "global",
-   "track": "A",
-   "source_name": "경제협력개발기구(OECD)",
-   "source_title": "OECD Economic Outlook: Growth holds, but buffers are wearing thin",
-   "source_url": "https://www.oecd.org/en/about/news/press-releases/2026/12/oecd-economic-outlook-growth-holds-but-buffers-are-wearing-thin.html",
-   "published_at": "2026-12-04",
-   "license_type": "CC-BY-4.0",
-   "key_numbers": [
-    {
-     "label": "세계 성장률",
-     "value": "3.2%",
-     "delta": "6월 전망보다 +0.4%p",
-     "period": "2026년"
-    },
-    {
-     "label": "세계 성장률",
-     "value": "3.3%",
-     "delta": "2027·2028년",
-     "period": "2027~2028년"
-    },
-    {
-     "label": "G20 소비자물가",
-     "value": "3.9%",
-     "delta": "2025년 3.4%",
-     "period": "2026년"
-    },
-    {
-     "label": "미국 성장률",
-     "value": "2.5%",
-     "delta": "2027년 2.4%",
-     "period": "2026년"
-    }
-   ],
-   "text": "OECD가 12월 4일 「경제전망」을 내고 세계 성장률을 2026년 3.2%, 2027·2028년 3.3%로 내다봤다. AI 투자가 생산과 교역을 늘려 성장을 떠받쳤지만 충격을 막아 주던 완충이 얇아졌다고 봤다.\n\n6월 전망보다 2026년 0.4%p, 2027년 0.2%p 올렸다. 미국은 2026년 2.5%, 유로지역 1.0%, 중국 4.6%다. G20 소비자물가는 2026년 3.9%로 2025년 3.4%보다 높아졌다가 2028년 2.8%로 낮아질 전망이다. 에너지 가격이 높은 채 주가 조정과 위험프리미엄 상승이 겹치면 2027년 성장이 0.7%p 낮아질 수 있다고 시뮬레이션했다."
+   "text": "CNBC가 챗GPT 이후 4년을 정리하며, AI 노출이 큰 직무의 고용은 10월 기준 전년 대비 0.8% 줄고 노출이 작은 직무는 0.3% 늘었다고 보도했다. 전체 고용은 무너지지 않았지만 직무·연령별 격차가 벌어지는 모습이다.\n\nADP·스탠퍼드대 분석(2026년 10월 기준)에서 AI 고노출 직무(소프트웨어 개발·고객상담 등) 고용은 -0.8%, 저노출 직무는 +0.3%다. 무디스는 2022년 말 이후 AI가 없앤 일자리보다 80만 개 이상 더 만들었다고 본다. 인디드에서 AI 관련 표현이 든 공고 비중은 9월에 7%대로 1년 새 두 배가 됐고, 4년제 컴퓨터·정보과학 등록은 전년 대비 12% 줄었다(2026년 10월 예비집계)."
   },
   {
    "date": "2026-12-04",
