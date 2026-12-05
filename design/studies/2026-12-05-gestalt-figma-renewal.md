@@ -10,8 +10,8 @@
    - 따뜻한 아카이브 종이(`#f6f3ec`) + 리넨 작업면(`#fcfbf7`) + 딥 파인(`#14534a`) 단일 강조.
    - `Noto Serif KR` 에디토리얼 헤드라인, `:focus-within` `scaleX` 언더라인 커맨드 시트, 알약 배지를 폐기한 `01~04` 헤어라인 빠른 상담 인덱스, 좌측 3px 파인 라인 트랜스크립트, `1.6fr : 1fr` 비대칭 분할.
 2. **두루모두 (`durumodu/`) — Executive Statutory Gazette & Ledger**:
-   - 관보 아이보리(`#f4f1ea`) + 더블 룰 마스트헤드(`2px`/`3px double`) + 딥 네이비(`#14233c`) 주 행동 버튼, 주홍(`#b42318`)은 위반 경고·`-4deg` 낙관 도장(`dmStampPop` GPU 모션)에만 제한.
-   - 건축적 폴더 인덱스 탭(`.dm-folder-tab`)과 백지 원장 시트(`.dm-folio`) 결합.
+   - 관보 에디션 띠(`제2026-1205호`), 2줄 대형 `Noto Serif KR` 900 헤드라인 베이스라인 리빌, 한국형 2칸 임원실 결재란(`적법성 지수` | `최종 결재` 이중 테두리 주홍 낙관 도장 + 충격파 링 `dmStampRing`).
+   - GPU `transform` 기반 스프링 슬라이딩 탭 잉크 레일(`#dm-tab-ink`), 데스크톱 세로 칼럼 룰 분할, 위반 항목 좌측 주홍 커튼(`scaleY`) 호버·터치 물리 분리.
 3. **랜도파이 (`landofy/`) — Tactile Studio Console**:
    - 아노다이징 차콜(`#101214`) + 밀드 패널(`#16191d`) + 리세스 입력 베이(`#0b0d0f`) + 시그널 라임(`#c6ff33`) 단일 포인트(네온 글로우 0).
    - `316px : 1fr` 하드웨어 트랙 덱, `Space Grotesk`·`JetBrains Mono` 수치 표기, GPU 합성 트랙 전환·호버 모션.

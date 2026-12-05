@@ -61,7 +61,8 @@
 <main class="dm-wrap">
   <section class="dm-dossier" id="dm-dossier-hero" aria-label="인사·노무 검수 요약">
     <div class="dm-doc-main">
-      <h1 class="dm-doc-h1">대표자 인사·노무 사전 검수 원장</h1>
+      <div class="dm-edition"><span class="dm-ed-no num">제2026-1205호</span><span>대표자 인사·노무 결재 원장</span></div>
+      <h1 class="dm-doc-h1"><span class="dm-h1-ln"><span>대표자 인사·노무</span></span><span class="dm-h1-ln"><span>사전 검수 원장</span></span></h1>
       <p class="dm-doc-lead">채용공고 법 위반 문구를 게시 전에 차단하고, 4대보험 포함 월 총 인건비와 정부 고용지원금을 한 자리에서 확인합니다.</p>
       <p class="dm-doc-meta">기준일 <span class="num">2026/12/05</span> · 2026 법정 최저임금 <span class="num">10,320원</span> (월 <span class="num">2,156,880원</span>)</p>
     </div>
@@ -78,7 +79,10 @@
           <div class="dm-gauge-meta num" id="kpi-risk">리스크 0건</div>
         </div>
       </div>
-      <div class="dm-stamp" id="dm-stamp">검수 대기</div>
+      <div class="dm-seal-box">
+        <span class="dm-seal-k">최종 결재</span>
+        <div class="dm-stamp" id="dm-stamp">검수 대기</div>
+      </div>
     </div>
   </section>
 
@@ -88,6 +92,7 @@
     <button type="button" class="dm-folder-tab" role="tab" aria-selected="false" data-tab="subsidy">고용지원금</button>
     <button type="button" class="dm-folder-tab" role="tab" aria-selected="false" data-tab="onboarding">입사노무</button>
     <button type="button" class="dm-folder-tab" role="tab" aria-selected="false" data-tab="sos">노무 SOS</button>
+    <span class="dm-tab-ink" id="dm-tab-ink" aria-hidden="true"></span>
   </nav>
 
   <div class="dm-folio">
