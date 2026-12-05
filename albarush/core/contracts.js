@@ -81,12 +81,17 @@ export function createPlayerProfile(overrides = {}) {
   const gender = overrides.gender === 'female' ? 'female' : 'male';
   const defaultName = gender === 'female' ? '제인' : '존';
   const rawName = typeof overrides.nickname === 'string' ? overrides.nickname.trim() : '';
+  const clampInt = (v, min, max, def) => (Number.isInteger(v) ? Math.max(min, Math.min(max, v)) : def);
   return {
     nickname: (rawName || defaultName).slice(0, 12),
     gender,
-    hair: Number.isInteger(overrides.hair) ? Math.max(0, Math.min(3, overrides.hair)) : 0,
-    outfit: Number.isInteger(overrides.outfit) ? Math.max(0, Math.min(3, overrides.outfit)) : 0,
-    commuteItem: Number.isInteger(overrides.commuteItem) ? Math.max(0, Math.min(3, overrides.commuteItem)) : 0,
+    skinTone: clampInt(overrides.skinTone, 0, 3, 1),
+    hairStyle: clampInt(overrides.hairStyle, 0, 3, 0),
+    hair: clampInt(overrides.hair, 0, 5, 0),
+    accessory: clampInt(overrides.accessory, 0, 3, 0),
+    outfit: clampInt(overrides.outfit, 0, 5, 0),
+    bottom: clampInt(overrides.bottom, 0, 3, 0),
+    commuteItem: clampInt(overrides.commuteItem, 0, 3, 0),
     accountId: typeof overrides.accountId === 'string' ? overrides.accountId.slice(0, 32) : '',
   };
 }

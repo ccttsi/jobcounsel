@@ -26,217 +26,460 @@ export {
   drawStoreMiniGameArena,
 };
 
+const SKIN_RAMPS = [
+  { base: '#f6d5b8', hi: '#ffebd8', sh: '#d9ad8b', deep: '#b38162' },
+  { base: '#e6ba91', hi: '#f5d2ae', sh: '#c4936c', deep: '#996a4a' },
+  { base: '#cf9668', hi: '#e3b084', sh: '#a8724a', deep: '#7a4e32' },
+  { base: '#a66b47', hi: '#bf835d', sh: '#804d30', deep: '#59331e' },
+];
 const HAIR_RAMPS = [
-  { base: '#2e222f', hi: '#625565', out: '#1b141d' },
-  { base: '#7a4841', hi: '#ad7757', out: '#4d2b32' },
-  { base: '#f79617', hi: '#fbff86', out: '#7a4841' },
-  { base: '#4d65b4', hi: '#8fd3ff', out: '#323353' },
+  { base: '#25212b', hi: '#4b4459', out: '#15121a' },
+  { base: '#6b3f32', hi: '#99614a', out: '#3f221c' },
+  { base: '#d99b38', hi: '#f7d06b', out: '#7a5320' },
+  { base: '#3e548a', hi: '#6f8ec9', out: '#232d4f' },
+  { base: '#8f2848', hi: '#c94d72', out: '#4a1528' },
+  { base: '#9aa5b8', hi: '#d8e1ed', out: '#4f586b' },
 ];
 const OUTFIT_RAMPS = [
   { base: '#ea4f36', sh: '#b33831', hi: '#fb6b1d' },
-  { base: '#0eaf9b', sh: '#165a4c', hi: '#8fd3ff' },
-  { base: '#239063', sh: '#165a4c', hi: '#91db69' },
-  { base: '#c32454', sh: '#45293f', hi: '#f04f78' },
+  { base: '#1b8787', sh: '#125459', hi: '#4ab8b8' },
+  { base: '#238057', sh: '#145239', hi: '#52b37c' },
+  { base: '#a8264f', sh: '#691632', hi: '#db537a' },
+  { base: '#444152', sh: '#292633', hi: '#6d6880' },
+  { base: '#314882', sh: '#1e2c54', hi: '#5b77bd' },
+];
+const BOTTOM_RAMPS = [
+  { base: '#2c3859', hi: '#465885', sh: '#1b2238' },
+  { base: '#b89c74', hi: '#d4ba92', sh: '#876e4d' },
+  { base: '#3c5442', hi: '#57785f', sh: '#243629' },
+  { base: '#34323d', hi: '#504d5c', sh: '#1f1d26' },
 ];
 const ITEM_COLORS = ['#f9c22b', '#8fd3ff', '#f04f78', '#c7dcd0'];
 
 const BOSS_PALETTES = {
-  boss_r: { hat: '#4d2b32', hatHi: '#7a4841', accent: '#ea4f36', coat: '#3e3546', coatHi: '#625565', visor: '#f9c22b' },
-  boss_i: { hat: '#323353', hatHi: '#484a77', accent: '#0eaf9b', coat: '#e7d5b3', coatHi: '#ffffff', visor: '#8fd3ff' },
-  boss_a: { hat: '#c32454', hatHi: '#f04f78', accent: '#f9c22b', coat: '#45293f', coatHi: '#625565', visor: '#e7d5b3' },
-  boss_s: { hat: '#7a4841', hatHi: '#ad7757', accent: '#239063', coat: '#e7d5b3', coatHi: '#ffffff', visor: '#239063' },
-  boss_e: { hat: '#2e222f', hatHi: '#625565', accent: '#f79617', coat: '#2e222f', coatHi: '#484a77', visor: '#f9c22b' },
-  boss_c: { hat: '#323353', hatHi: '#4d65b4', accent: '#4d65b4', coat: '#c7dcd0', coatHi: '#ffffff', visor: '#8fd3ff' },
+  boss_r: { hat: '#4d2b32', hatHi: '#7a4841', accent: '#ea4f36', coat: '#3e3546', coatHi: '#625565', visor: '#f9c22b', female: false },
+  boss_i: { hat: '#323353', hatHi: '#484a77', accent: '#0eaf9b', coat: '#e7d5b3', coatHi: '#ffffff', visor: '#8fd3ff', female: false },
+  boss_a: { hat: '#c32454', hatHi: '#f04f78', accent: '#f9c22b', coat: '#45293f', coatHi: '#625565', visor: '#e7d5b3', female: true },
+  boss_s: { hat: '#7a4841', hatHi: '#ad7757', accent: '#239063', coat: '#e7d5b3', coatHi: '#ffffff', visor: '#239063', female: true },
+  boss_e: { hat: '#2e222f', hatHi: '#625565', accent: '#f79617', coat: '#2e222f', coatHi: '#484a77', visor: '#f9c22b', female: false },
+  boss_c: { hat: '#323353', hatHi: '#4d65b4', accent: '#4d65b4', coat: '#c7dcd0', coatHi: '#ffffff', visor: '#8fd3ff', female: false },
 };
 
 /**
- * 2025-2027 Hi-Bit 24x32 customizable character sprite (John/Jane) with sel-out outlines,
- * layered hair highlights, eye glints, shaded apron & detailed commute props.
- * Keeps the exact (x, y, px) footprint compatible with all callers by using sub-unit u = px * 0.5!
+ * 2025-2027 Ultra-Dense Semi-Realistic Hi-Bit 48x64 customizable character sprite (John/Jane).
+ * Uses fine sub-pixel unit u = px * 0.25 (4x denser than 24x32!).
+ * Strict Male vs Female differentiation:
+ *  - Male: broader shoulders, sculpted jaw, sharp brows & realistic eyes (NO eye glint, NO blush), 4 male hairstyles.
+ *  - Female: narrower shoulders, softer chin, cinched waist, eyelashes + eye glint + soft blush, 4 female hairstyles + optional pleated skirt.
  */
 export function drawPlayerSprite(ctx, x, y, px, profile = {}, frame = 0) {
+  const skin = SKIN_RAMPS[profile.skinTone != null ? profile.skinTone : 1] || SKIN_RAMPS[1];
   const hair = HAIR_RAMPS[profile.hair || 0] || HAIR_RAMPS[0];
   const outfit = OUTFIT_RAMPS[profile.outfit || 0] || OUTFIT_RAMPS[0];
+  const bottom = BOTTOM_RAMPS[profile.bottom || 0] || BOTTOM_RAMPS[0];
   const itemCol = ITEM_COLORS[profile.commuteItem || 0] || ITEM_COLORS[0];
   const isFemale = profile.gender === 'female';
-  const skin = '#d7b594';
-  const skinSh = '#c09473';
-  const skinHi = '#e7d5b3';
-  const ink = '#2e222f';
+  const hairStyle = profile.hairStyle || 0;
+  const accessory = profile.accessory || 0;
+  const ink = '#1b141d';
 
-  // High-density sub-pixel unit (2x finer resolution inside same visual footprint!)
-  const u = Math.max(1, px * 0.5);
+  const u = Math.max(1, px * 0.25);
   const f4 = Math.abs(frame) % 4;
   const bob = f4 === 1 || f4 === 3 ? -1 : 0;
-  const ox = x - 2 * u; // center 24x32 nicely inside 16x16*px box
-  const oy = y - 1 * u;
+  // Center 48x64 cleanly inside the legacy 16*px x 16*px bounding box
+  const ox = x + 8 * px - 24 * u;
+  const oy = y + 16 * px - 62 * u;
 
   const r = (gx, gy, w, h, col) => {
     ctx.fillStyle = col;
     ctx.fillRect(Math.round(ox + gx * u), Math.round(oy + (gy + bob) * u), Math.max(1, Math.round(w * u)), Math.max(1, Math.round(h * u)));
   };
 
-  // Ground contact shadow (no bob)
-  ctx.fillStyle = 'rgba(46, 34, 47, 0.45)';
-  ctx.fillRect(Math.round(ox + 6 * u), Math.round(oy + 30 * u), Math.round(18 * u), Math.round(3 * u));
-  ctx.fillRect(Math.round(ox + 8 * u), Math.round(oy + 29 * u), Math.round(14 * u), Math.round(1 * u));
+  // 1) Grounded soft oval pixel shadow (no bob, no yellow mat)
+  ctx.fillStyle = 'rgba(24, 18, 28, 0.42)';
+  ctx.fillRect(Math.round(ox + 13 * u), Math.round(oy + 60 * u), Math.round(22 * u), Math.round(3 * u));
+  ctx.fillRect(Math.round(ox + 16 * u), Math.round(oy + 59 * u), Math.round(16 * u), Math.round(5 * u));
 
-  // Back hair for female
+  // 2) Female back hair layer (drawn behind shoulders/head)
   if (isFemale) {
-    r(7, 9, 16, 10, hair.out);
-    r(8, 10, 14, 8, hair.base);
+    if (hairStyle === 0) {
+      // 긴 생머리: long flowing hair down to mid-back
+      r(13, 14, 22, 26, hair.out);
+      r(14, 15, 20, 24, hair.base);
+      r(16, 18, 3, 19, hair.hi);
+      r(29, 18, 3, 19, hair.hi);
+    } else if (hairStyle === 1) {
+      // C컬 단발: chin-length bob with inward curve
+      r(13, 13, 22, 16, hair.out);
+      r(14, 14, 20, 14, hair.base);
+      r(15, 25, 4, 3, hair.hi);
+      r(29, 25, 4, 3, hair.hi);
+    } else if (hairStyle === 2) {
+      // 하이 포니테일: high ponytail behind crown + flowing tail
+      r(19, 3, 10, 6, hair.out);
+      r(20, 4, 8, 4, hair.base);
+      r(21, 5, 6, 2, '#f9c22b'); // hair tie ribbon
+      r(28, 7, 8, 22, hair.out);
+      r(29, 8, 6, 20, hair.base);
+      r(30, 10, 2, 15, hair.hi);
+    } else {
+      // 웨이브 반묶음: wavy half-up flowing hair
+      r(12, 14, 24, 22, hair.out);
+      r(13, 15, 22, 20, hair.base);
+      r(13, 21, 3, 4, hair.hi);
+      r(32, 21, 3, 4, hair.hi);
+      r(14, 28, 3, 4, hair.hi);
+      r(31, 28, 3, 4, hair.hi);
+    }
   }
 
-  // Head silhouette & layered hair crown
-  r(9, 2, 12, 2, hair.out);
-  r(8, 3, 14, 6, hair.base);
-  r(7, 5, 16, 5, hair.base);
-  r(10, 4, 9, 2, hair.hi); // hair shine band
-  r(12, 3, 5, 1, hair.hi);
+  // 3) Legs & Footwear (4-frame subtle walk cycle, realistic proportions)
+  const stepL = f4 === 1 ? -1 : 0;
+  const stepR = f4 === 3 ? -1 : 0;
+  const isSkirt = isFemale && profile.bottom === 2;
 
-  // Face with cheek blush, brow shadow & expressive glinting eyes
-  r(9, 8, 12, 8, skin);
-  r(9, 8, 12, 1, skinSh); // bang cast shadow
-  r(9, 15, 12, 1, skinSh); // chin shadow
-  r(10, 9, 10, 1, skinHi); // forehead highlight
-  // Bangs fringe
-  r(9, 7, 3, 2, hair.base);
-  r(13, 7, 4, 2, hair.base);
-  r(18, 7, 3, 2, hair.base);
-  // Sideburns / long side hair
-  r(8, 9, 1, isFemale ? 9 : 4, hair.out);
-  r(21, 9, 1, isFemale ? 9 : 4, hair.out);
-  if (isFemale) {
-    r(7, 10, 2, 7, hair.base);
-    r(21, 10, 2, 7, hair.base);
+  if (isSkirt) {
+    // Pleated skirt + bare legs + white crew socks + sleek loafers/sneakers
+    const skBase = '#34294a';
+    const skHi = '#4d3e6b';
+    const skSh = '#1e162e';
+    r(15, 43, 18, 9, ink);
+    r(16, 43, 16, 8, skBase);
+    for (let pxS = 18; pxS <= 30; pxS += 4) {
+      r(pxS, 44, 1, 7, skSh);
+      r(pxS + 1, 44, 1, 6, skHi);
+    }
+    r(16, 50, 16, 1, '#e7d5b3'); // skirt hem trim
+    // Legs
+    r(18, 52, 4, 4 + stepL, skin.base);
+    r(18, 52, 1, 4 + stepL, skin.sh);
+    r(26, 52, 4, 4 + stepR, skin.base);
+    r(29, 52, 1, 4 + stepR, skin.sh);
+    // White socks
+    r(18, 55 + stepL, 4, 3, '#e7d5b3');
+    r(26, 55 + stepR, 4, 3, '#e7d5b3');
+  } else {
+    // Realistic trousers (straight for male, slightly slimmer for female)
+    const legW = isFemale ? 5 : 6;
+    const lx = isFemale ? 17 : 16;
+    const rx = isFemale ? 26 : 26;
+    r(lx - 1, 44, legW + 2, 14 + stepL, ink);
+    r(lx, 44, legW, 13 + stepL, bottom.base);
+    r(lx + 1, 45, 2, 11 + stepL, bottom.hi);
+    r(lx + legW - 1, 45, 1, 12 + stepL, bottom.sh);
+
+    r(rx - 1, 44, legW + 2, 14 + stepR, ink);
+    r(rx, 44, legW, 13 + stepR, bottom.base);
+    r(rx + 1, 45, 2, 11 + stepR, bottom.hi);
+    r(rx + legW - 1, 45, 1, 12 + stepR, bottom.sh);
+
+    // Male cargo pocket detail when bottom === 2
+    if (!isFemale && profile.bottom === 2) {
+      r(lx, 49, 2, 3, bottom.hi);
+      r(rx + legW - 2, 49, 2, 3, bottom.hi);
+    }
+    // Waistband & belt
+    r(isFemale ? 16 : 15, 43, isFemale ? 16 : 18, 2, '#2e222f');
+    r(22, 43, 4, 2, '#f9c22b');
   }
-  // Eyes (2x3 with white sparkle)
-  r(11, 10, 2, 3, ink);
-  r(17, 10, 2, 3, ink);
-  r(11, 10, 1, 1, '#ffffff');
-  r(17, 10, 1, 1, '#ffffff');
-  // Soft blush & cheerful mouth
-  r(10, 13, 2, 1, '#f04f78');
-  r(18, 13, 2, 1, '#f04f78');
-  r(14, 14, 2, 1, '#7a4841');
 
-  // Neck
-  r(13, 16, 4, 2, skinSh);
+  // Sculpted sneakers with sole highlight
+  const shL = isFemale ? 17 : 15;
+  const shR = isFemale ? 25 : 26;
+  const shW = isFemale ? 6 : 7;
+  r(shL, 57 + stepL, shW, 4, ink);
+  r(shL + 1, 58 + stepL, shW - 2, 2, '#3e3546');
+  r(shL + 1, 60 + stepL, shW - 2, 1, '#e7d5b3'); // sneaker sole
+  r(shR, 57 + stepR, shW, 4, ink);
+  r(shR + 1, 58 + stepR, shW - 2, 2, '#3e3546');
+  r(shR + 1, 60 + stepR, shW - 2, 1, '#e7d5b3');
 
-  // Torso jacket / shirt with shaded sides & collar
-  r(8, 17, 14, 9, ink);
-  r(9, 18, 12, 7, outfit.base);
-  r(9, 18, 2, 7, outfit.sh); // left shade
-  r(19, 18, 2, 7, outfit.sh); // right shade
-  r(11, 18, 8, 1, outfit.hi); // shoulder rim
-  // Crisp white collar
-  r(12, 17, 2, 2, '#e7d5b3');
-  r(16, 17, 2, 2, '#e7d5b3');
-  // Work apron + straps + front pocket
-  r(11, 19, 8, 7, '#e7d5b3');
-  r(12, 20, 6, 5, '#ffffff');
-  r(11, 17, 1, 3, '#e7d5b3');
-  r(18, 17, 1, 3, '#e7d5b3');
-  r(13, 22, 4, 2, '#c7dcd0'); // apron pocket
+  // 4) Torso: Distinct Male (broader shoulders) vs Female (slimmer sloped shoulders + cinched waist)
+  const shLeft = isFemale ? 15 : 13;
+  const torW = isFemale ? 18 : 22;
+  r(shLeft, 28, torW, 16, ink);
+  r(shLeft + 1, 29, torW - 2, 14, outfit.base);
+  // 3D fabric side shading & top shoulder rim
+  r(shLeft + 1, 29, 3, 14, outfit.sh);
+  r(shLeft + torW - 4, 29, 3, 14, outfit.sh);
+  r(shLeft + 3, 29, torW - 6, 2, outfit.hi);
+  if (isFemale) {
+    // Subtle waist taper cut-in
+    r(15, 38, 1, 5, ink);
+    r(32, 38, 1, 5, ink);
+  }
+  // Crisp inner shirt & collar V
+  r(20, 28, 8, 4, '#e7d5b3');
+  r(22, 28, 4, 3, skin.sh);
+  // Tailored work apron with straps, shading & front pocket
+  const apX = isFemale ? 18 : 17;
+  const apW = isFemale ? 12 : 14;
+  r(apX, 32, apW, 12, '#d9c7a3');
+  r(apX + 1, 33, apW - 2, 10, '#f4ecd8');
+  r(apX + 1, 29, 2, 4, '#e7d5b3');
+  r(apX + apW - 3, 29, 2, 4, '#e7d5b3');
+  r(apX + 3, 37, apW - 6, 4, '#c7dcd0'); // pocket
+  r(apX + 3, 37, apW - 6, 1, '#9babbf'); // pocket lip
 
-  // Arms & hands (subtle swing)
+  // 5) Arms & Hands (swinging naturally)
   const armL = f4 === 1 ? -1 : f4 === 3 ? 1 : 0;
-  r(6, 18 + armL, 3, 5, outfit.sh);
-  r(7, 18 + armL, 2, 4, outfit.base);
-  r(7, 22 + armL, 2, 2, skin);
-  r(21, 18 - armL, 3, 5, outfit.sh);
-  r(21, 18 - armL, 2, 4, outfit.base);
-  r(21, 22 - armL, 2, 2, skin);
+  const armLX = isFemale ? 11 : 9;
+  const armRX = isFemale ? 33 : 35;
+  // Left arm
+  r(armLX, 29 + armL, 4, 11, ink);
+  r(armLX + 1, 30 + armL, 2, 9, outfit.base);
+  r(armLX + 1, 30 + armL, 1, 8, outfit.hi);
+  r(armLX + 1, 39 + armL, 2, 3, skin.base);
+  // Right arm
+  r(armRX, 29 - armL, 4, 11, ink);
+  r(armRX + 1, 30 - armL, 2, 9, outfit.base);
+  r(armRX + 2, 30 - armL, 1, 8, outfit.sh);
+  r(armRX + 1, 39 - armL, 2, 3, skin.base);
 
-  // Detailed commute item
+  // 6) Commute Item Props (fine detail)
   const cItem = profile.commuteItem || 0;
   if (cItem === 0) {
-    // Messenger bag
-    r(22, 22 - armL, 6, 6, ink);
-    r(23, 23 - armL, 4, 4, itemCol);
-    r(23, 23 - armL, 4, 2, '#fbff86');
-    r(24, 21 - armL, 2, 2, '#7a4841');
+    // Crossbody messenger bag
+    r(armRX + 1, 39 - armL, 7, 8, ink);
+    r(armRX + 2, 40 - armL, 5, 6, itemCol);
+    r(armRX + 2, 40 - armL, 5, 2, '#fbff86');
+    r(armRX + 4, 42 - armL, 1, 2, '#7a4841');
   } else if (cItem === 1) {
-    // Insulated tumbler
-    r(22, 20 - armL, 4, 6, ink);
-    r(23, 21 - armL, 2, 4, itemCol);
-    r(22, 19 - armL, 4, 2, '#e7d5b3');
-  } else if (cItem === 2) {
-    // Studio headphones
-    r(6, 8, 2, 5, itemCol);
-    r(22, 8, 2, 5, itemCol);
-    r(8, 2, 14, 2, itemCol);
-    r(9, 2, 12, 1, '#fbff86');
-  } else {
+    // Insulated steel tumbler
+    r(armRX + 2, 36 - armL, 5, 9, ink);
+    r(armRX + 3, 37 - armL, 3, 7, itemCol);
+    r(armRX + 3, 37 - armL, 1, 6, '#ffffff');
+    r(armRX + 2, 35 - armL, 5, 2, '#e7d5b3');
+  } else if (cItem === 3) {
     // Skateboard tucked under left arm
-    r(3, 20, 4, 9, ink);
-    r(4, 21, 2, 7, itemCol);
-    r(2, 22, 1, 2, '#f9c22b');
-    r(2, 26, 1, 2, '#f9c22b');
+    r(armLX - 4, 30, 5, 16, ink);
+    r(armLX - 3, 31, 3, 14, itemCol);
+    r(armLX - 2, 32, 1, 12, '#fbff86');
+    r(armLX - 5, 33, 1, 3, '#f9c22b');
+    r(armLX - 5, 41, 1, 3, '#f9c22b');
   }
 
-  // Legs & shaded sneakers (4-frame step)
-  const stepL = f4 === 1 ? 1 : 0;
-  const stepR = f4 === 3 ? 1 : 0;
-  r(10, 26, 4, 3 + stepL, '#323353');
-  r(16, 26, 4, 3 + stepR, '#323353');
-  r(9, 29 + stepL, 5, 2, ink);
-  r(10, 29 + stepL, 3, 1, '#e7d5b3');
-  r(16, 29 + stepR, 5, 2, ink);
-  r(17, 29 + stepR, 3, 1, '#e7d5b3');
+  // 7) Neck & Sculpted Head (semi-realistic oval face + ears + jaw shading)
+  r(21, 25, 6, 4, skin.sh);
+  r(22, 25, 4, 3, skin.base);
+
+  // Ears
+  r(15, 16, 2, 4, skin.sh);
+  r(31, 16, 2, 4, skin.sh);
+
+  // Face silhouette
+  r(16, 9, 16, 15, ink);
+  r(17, 10, 14, 13, skin.base);
+  if (isFemale) {
+    // Softer tapered chin for female
+    r(18, 23, 12, 2, ink);
+    r(19, 22, 10, 2, skin.base);
+    r(20, 23, 8, 1, skin.sh);
+  } else {
+    // Slightly more defined jaw for male
+    r(17, 23, 14, 2, ink);
+    r(18, 22, 12, 2, skin.base);
+    r(18, 23, 12, 1, skin.sh);
+  }
+  // Forehead highlight & subtle nose bridge shadow
+  r(19, 11, 10, 2, skin.hi);
+  r(23, 16, 1, 3, skin.sh);
+  r(23, 19, 2, 1, skin.deep);
+
+  // 8) Eyes, Eyebrows & Mouth — STRICT Male vs Female differentiation!
+  if (isFemale) {
+    // Female: soft thin brows, curved eyelashes, expressive eyes WITH white eye glint, soft rosy blush & rose lip
+    r(18, 14, 4, 1, hair.out);
+    r(26, 14, 4, 1, hair.out);
+    // Upper lash + eye
+    r(18, 15, 4, 1, ink);
+    r(26, 15, 4, 1, ink);
+    r(19, 16, 3, 3, ink);
+    r(26, 16, 3, 3, ink);
+    // Crisp white eye glint (FEMALE ONLY!)
+    r(19, 16, 1, 1, '#ffffff');
+    r(26, 16, 1, 1, '#ffffff');
+    // Soft rosy cheek blush (FEMALE ONLY!)
+    r(18, 19, 2, 1, '#f08a9a');
+    r(28, 19, 2, 1, '#f08a9a');
+    // Soft rose mouth
+    r(22, 21, 4, 1, '#c95d6b');
+  } else {
+    // Male: defined masculine brows, sharp realistic horizontal eyes (ZERO white eye glint, ZERO pink blush!)
+    r(18, 14, 4, 1, ink);
+    r(26, 14, 4, 1, ink);
+    // Realistic horizontal eyes: subtle sclera + dark iris, NO sparkle dot
+    r(18, 16, 4, 2, '#f4ecd8');
+    r(26, 16, 4, 2, '#f4ecd8');
+    r(19, 16, 2, 2, ink);
+    r(27, 16, 2, 2, ink);
+    // Upper eyelid line
+    r(18, 15, 4, 1, skin.deep);
+    r(26, 15, 4, 1, skin.deep);
+    // Composed masculine mouth (NO blush!)
+    r(21, 21, 6, 1, skin.deep);
+  }
+
+  // 9) Front Hair & Hairstyles (4 Male / 4 Female)
+  if (!isFemale) {
+    if (hairStyle === 0) {
+      // 투블럭 숏컷 (Two-block clean short cut)
+      r(15, 5, 18, 6, hair.out);
+      r(16, 6, 16, 5, hair.base);
+      r(18, 6, 11, 2, hair.hi);
+      r(16, 10, 4, 3, hair.base);
+      r(21, 10, 5, 2, hair.base);
+      r(27, 10, 5, 3, hair.base);
+      r(16, 11, 1, 4, hair.out); // tapered sideburn
+      r(31, 11, 1, 4, hair.out);
+    } else if (hairStyle === 1) {
+      // 쉼표 펌 (Comma bangs with volume)
+      r(14, 4, 20, 7, hair.out);
+      r(15, 5, 18, 6, hair.base);
+      r(17, 5, 12, 2, hair.hi);
+      r(16, 10, 6, 4, hair.base);
+      r(24, 10, 7, 3, hair.base);
+      r(21, 11, 2, 3, hair.out); // comma curve
+      r(15, 11, 2, 5, hair.base);
+      r(31, 11, 2, 5, hair.base);
+    } else if (hairStyle === 2) {
+      // 포마드 올백 (Slicked-back pomade)
+      r(16, 4, 16, 6, hair.out);
+      r(17, 5, 14, 5, hair.base);
+      r(19, 5, 10, 2, hair.hi);
+      r(20, 7, 8, 1, hair.hi);
+      r(16, 9, 1, 5, hair.out);
+      r(31, 9, 1, 5, hair.out);
+    } else {
+      // 볼캡 스트릿 (Street baseball cap + peeking hair)
+      r(15, 5, 18, 6, ink);
+      r(16, 6, 16, 5, outfit.base);
+      r(18, 6, 10, 2, outfit.hi);
+      r(14, 10, 22, 2, outfit.sh); // cap brim
+      r(16, 12, 2, 3, hair.base);
+      r(30, 12, 2, 3, hair.base);
+    }
+  } else {
+    // Female front bangs & side framing strands
+    r(15, 5, 18, 6, hair.out);
+    r(16, 6, 16, 5, hair.base);
+    r(18, 6, 12, 2, hair.hi);
+    if (hairStyle === 0 || hairStyle === 3) {
+      // Soft wispy bangs + long side framing locks
+      r(16, 10, 4, 3, hair.base);
+      r(21, 10, 4, 2, hair.base);
+      r(27, 10, 5, 3, hair.base);
+      r(15, 11, 2, 14, hair.base);
+      r(31, 11, 2, 14, hair.base);
+    } else if (hairStyle === 1) {
+      // Chic C-curl side bangs
+      r(16, 10, 5, 3, hair.base);
+      r(26, 10, 6, 3, hair.base);
+      r(15, 11, 2, 12, hair.base);
+      r(31, 11, 2, 12, hair.base);
+    } else {
+      // Sleek high ponytail bangs
+      r(16, 10, 3, 3, hair.base);
+      r(29, 10, 3, 3, hair.base);
+      r(15, 11, 2, 6, hair.base);
+      r(31, 11, 2, 6, hair.base);
+    }
+  }
+
+  // 10) Accessories (glasses, sunglasses, piercing/hairpin) + Headphones if commuteItem === 2
+  if (accessory === 1) {
+    // Horn-rimmed glasses
+    r(17, 15, 6, 4, ink);
+    r(25, 15, 6, 4, ink);
+    r(23, 16, 2, 1, ink);
+    ctx.fillStyle = 'rgba(143, 211, 255, 0.35)';
+    ctx.fillRect(Math.round(ox + 18 * u), Math.round(oy + (16 + bob) * u), Math.round(4 * u), Math.round(2 * u));
+    ctx.fillRect(Math.round(ox + 26 * u), Math.round(oy + (16 + bob) * u), Math.round(4 * u), Math.round(2 * u));
+  } else if (accessory === 2) {
+    // Sleek tinted sunglasses
+    r(17, 15, 6, 4, '#2e222f');
+    r(25, 15, 6, 4, '#2e222f');
+    r(23, 16, 2, 1, '#f9c22b');
+    r(18, 16, 4, 2, '#181425');
+    r(26, 16, 4, 2, '#181425');
+    r(18, 16, 2, 1, '#f9c22b');
+    r(26, 16, 2, 1, '#f9c22b');
+  } else if (accessory === 3) {
+    if (isFemale) {
+      // Gold & rose ribbon hairpin
+      r(27, 9, 5, 2, '#f04f78');
+      r(29, 9, 1, 2, '#fbff86');
+    } else {
+      // Silver ear stud on left ear
+      r(15, 19, 2, 2, '#d8e1ed');
+    }
+  }
+  if (cItem === 2) {
+    // Studio headphones over head
+    r(13, 14, 3, 6, itemCol);
+    r(32, 14, 3, 6, itemCol);
+    r(15, 4, 18, 2, itemCol);
+    r(17, 4, 14, 1, '#fbff86');
+  }
 }
 
 /**
- * 2025-2027 Hi-Bit 24x32 store boss sprite with distinctive outfits, eyewear & shading.
+ * 2025-2027 Ultra-Dense Semi-Realistic Hi-Bit 48x64 store boss sprite matching player density.
  */
 export function drawBossSprite(ctx, x, y, px, spriteId = 'boss_r', frame = 0) {
   const pal = BOSS_PALETTES[spriteId] || BOSS_PALETTES.boss_r;
-  const skin = '#d7b594';
-  const skinSh = '#c09473';
-  const ink = '#2e222f';
-  const u = Math.max(1, px * 0.5);
+  const skin = pal.female ? '#f5cba7' : '#e0ab82';
+  const skinSh = pal.female ? '#cf9a76' : '#ba825c';
+  const ink = '#1b141d';
+  const u = Math.max(1, px * 0.25);
   const bob = Math.abs(frame) % 2 === 0 ? 0 : -1;
-  const ox = x - 2 * u;
-  const oy = y - 1 * u;
+  const ox = x + 8 * px - 24 * u;
+  const oy = y + 16 * px - 62 * u;
 
   const r = (gx, gy, w, h, col) => {
     ctx.fillStyle = col;
     ctx.fillRect(Math.round(ox + gx * u), Math.round(oy + (gy + bob) * u), Math.max(1, Math.round(w * u)), Math.max(1, Math.round(h * u)));
   };
 
-  ctx.fillStyle = 'rgba(46, 34, 47, 0.45)';
-  ctx.fillRect(Math.round(ox + 6 * u), Math.round(oy + 30 * u), Math.round(18 * u), Math.round(3 * u));
+  // Contact shadow
+  ctx.fillStyle = 'rgba(24, 18, 28, 0.42)';
+  ctx.fillRect(Math.round(ox + 13 * u), Math.round(oy + 60 * u), Math.round(22 * u), Math.round(3 * u));
+
+  // Legs & boots
+  r(16, 46, 6, 12, '#2e222f');
+  r(26, 46, 6, 12, '#2e222f');
+  r(15, 57, 7, 4, ink);
+  r(26, 57, 7, 4, ink);
+  r(16, 59, 5, 1, '#625565');
+  r(27, 59, 5, 1, '#625565');
+
+  // Coat / Blazer + Accent tie/apron + badge
+  r(12, 28, 24, 19, ink);
+  r(13, 29, 22, 17, pal.coat);
+  r(14, 29, 20, 2, pal.coatHi);
+  r(21, 29, 6, 17, pal.accent);
+  r(30, 33, 4, 3, '#f9c22b');
+
+  // Neck & Head
+  r(21, 25, 6, 4, skinSh);
+  r(16, 10, 16, 15, ink);
+  r(17, 11, 14, 13, skin);
+  r(17, 22, 14, 2, skinSh);
 
   // Signature headwear / hair
-  r(8, 2, 14, 6, ink);
-  r(9, 3, 12, 4, pal.hat);
-  r(10, 3, 8, 2, pal.hatHi);
-  r(9, 6, 12, 2, pal.accent);
+  r(15, 5, 18, 7, ink);
+  r(16, 6, 16, 6, pal.hat);
+  r(18, 6, 11, 2, pal.hatHi);
+  r(16, 10, 16, 2, pal.accent);
 
-  // Face + shaded jaw
-  r(9, 8, 12, 8, skin);
-  r(9, 14, 12, 2, skinSh);
-  // Signature eyewear / goggles / glasses
-  r(10, 10, 4, 3, ink);
-  r(16, 10, 4, 3, ink);
-  r(14, 11, 2, 1, ink);
-  r(11, 11, 2, 1, pal.visor);
-  r(17, 11, 2, 1, pal.visor);
-  // Confident mouth / mustache
-  r(12, 14, 6, 1, '#4d2b32');
-
-  // Work coat / blazer + accent tie/apron + lapel detail
-  r(7, 17, 16, 10, ink);
-  r(8, 18, 14, 8, pal.coat);
-  r(9, 18, 12, 2, pal.coatHi);
-  r(13, 18, 4, 8, pal.accent);
-  r(18, 20, 3, 2, '#f9c22b'); // badge/pin
-
-  // Boots
-  r(9, 27, 5, 3, ink);
-  r(16, 27, 5, 3, ink);
-  r(10, 27, 3, 1, '#625565');
-  r(17, 27, 3, 1, '#625565');
+  // Signature eyewear / goggles / eyes
+  r(17, 15, 6, 4, ink);
+  r(25, 15, 6, 4, ink);
+  r(23, 16, 2, 1, ink);
+  r(18, 16, 4, 2, pal.visor);
+  r(26, 16, 4, 2, pal.visor);
+  // Mouth
+  r(21, 21, 6, 1, '#4d2b32');
 }
 
 export function createPixelStageRenderer(canvas) {
@@ -567,18 +810,19 @@ export function renderAvatarPreview(canvas, profile, animTime = 0, jumpOffset = 
 
   drawLockerBackdrop(ctx, W, H, animTime);
 
-  const px = Math.floor(Math.min(W, H) / 24);
+  // Ultra-dense 48x64 sprite at u = 3px (px = 12) -> 144x192px crisp figure grounded on wood planks!
+  const px = Math.max(8, Math.round(W / 30));
   const ox = Math.round((W - 16 * px) / 2);
-  const oy = Math.round(H * 0.76 - 14 * px - jumpOffset);
+  const oy = Math.round(H * 0.84 - 16 * px - jumpOffset * (W / 240));
   const frame = Math.floor(animTime * 2.5) % 2;
   drawPlayerSprite(ctx, ox, oy, px, profile, frame);
 
   // Pixel sparkles on outfit toggle or tap jump
   for (const sp of sparkles) {
     ctx.globalAlpha = Math.max(0, Math.min(1, sp.life));
-    ctx.fillStyle = sp.color || '#f0b429';
+    ctx.fillStyle = sp.color || '#f9c22b';
     ctx.fillRect(Math.round(sp.x), Math.round(sp.y), 6, 6);
-    ctx.fillStyle = '#fffaf2';
+    ctx.fillStyle = '#fbff86';
     ctx.fillRect(Math.round(sp.x + 2), Math.round(sp.y + 2), 2, 2);
   }
   ctx.globalAlpha = 1;
