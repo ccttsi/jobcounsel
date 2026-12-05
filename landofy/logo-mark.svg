@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0b0e16"/>
+  <defs>
+    <linearGradient id="lfTrail" x1="10" y1="54" x2="40" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c8ff2e" stop-opacity="0.2"/>
+      <stop offset="55%" stop-color="#c8ff2e"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="lfWing" x1="18" y1="14" x2="54" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c8ff2e"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <path d="M12 52 C21 44, 29 36, 36 30" stroke="url(#lfTrail)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M22 19 L54 14 L35 31 Z" fill="#f5f7fb" stroke="url(#lfWing)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M35 31 L54 14 L40 46 Z" fill="#dff2ff" stroke="url(#lfWing)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M31 28 L52 15 L36 34 Z" fill="#38bdf8"/>
+</svg>

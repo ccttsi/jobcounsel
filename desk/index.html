@@ -33,7 +33,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>일다리 · 직업상담 실무 데스크</title>
 <meta name="description" content="일다리: 내담자와 사업을 연결해 실무 도구를 모으고, 법령과 제도 근거로 바로 답하는 직업상담 실무 데스크입니다.">
-<link rel="icon" href="/desk/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="/desk/ildari-icon-48.png?v=2">
+<link rel="icon" type="image/png" sizes="96x96" href="/desk/ildari-icon-96.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="/desk/ildari-icon-192.png?v=2">
+<link rel="icon" href="/desk/mark.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="192x192" href="/desk/ildari-icon-192.png?v=2">
 <link rel="manifest" href="/desk/manifest.webmanifest">
 <link rel="stylesheet" href="/desk/desk.css">
 </head>
@@ -43,12 +47,12 @@
 <header class="top">
   <a class="brand" href="/desk/" aria-label="일다리 처음으로">
     <svg class="brand-mark" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-      <path d="M3 16h18"/>
-      <path d="M6 16V7"/>
-      <path d="M18 16V7"/>
-      <path d="M6 8c3.2 3.8 8.8 3.8 12 0"/>
-      <path d="M3 13c1.2-.8 2.2-2.2 3-5"/>
-      <path d="M21 13c-1.2-.8-2.2-2.2-3-5"/>
+      <path class="br-deck" d="M3 16h18"/>
+      <path class="br-pylon" d="M6 16V7"/>
+      <path class="br-pylon" d="M18 16V7"/>
+      <path class="br-cable" d="M6 8c3.2 3.8 8.8 3.8 12 0" stroke-dasharray="20" stroke-dashoffset="0"/>
+      <path class="br-cable" d="M3 13c1.2-.8 2.2-2.2 3-5" stroke-dasharray="12" stroke-dashoffset="0"/>
+      <path class="br-cable" d="M21 13c-1.2-.8-2.2-2.2-3-5" stroke-dasharray="12" stroke-dashoffset="0"/>
     </svg>
     <span class="word">일다리</span>
     <span class="brand-sub">직업상담 실무 데스크</span>
@@ -174,6 +178,10 @@
 
     <div class="pane" id="tools" role="tabpanel" aria-labelledby="modeTools"></div>
     <div class="pane" id="chat" role="tabpanel" aria-labelledby="modeChat" hidden>
+      <div class="chat-bar" id="chatBar" hidden>
+        <span class="chat-bar-cnt" id="chatBarCnt">대화 0건</span>
+        <button type="button" class="chat-clear press" id="clearAllChat">전체 삭제</button>
+      </div>
       <div class="thread" id="thread" aria-live="polite">
         <div class="hello" id="hello">
           <p class="hello-t">상담 상황을 적거나 예시를 눌러 바로 확인하세요</p>
@@ -181,7 +189,7 @@
           <ul class="asks" id="asks" aria-label="자주 묻는 상황"></ul>
         </div>
       </div>
-      <div class="chat-f"><button type="button" class="ghost press" id="newChat" hidden>새 대화</button></div>
+      <div class="chat-f"><button type="button" class="ghost press" id="newChat" hidden>대화 일괄 삭제</button></div>
     </div>
   </section>
 

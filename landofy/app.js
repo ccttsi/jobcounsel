@@ -1808,6 +1808,19 @@
       drawIvBtn.addEventListener('click', drawInterviewQuestions);
     }
 
+    var brandEl = document.querySelector('.lf-brand');
+    if (brandEl && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      var flyTimer = 0;
+      brandEl.addEventListener('pointerenter', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        clearTimeout(flyTimer);
+        brandEl.classList.remove('flying');
+        void brandEl.offsetWidth;
+        brandEl.classList.add('flying');
+        flyTimer = setTimeout(function () { brandEl.classList.remove('flying'); }, 2350);
+      });
+    }
+
     Promise.all([
       fetch('/interview/data/deck.json').then(function (r) { return r.json(); }).catch(function () { return { encounters: [] }; }),
       fetch('/trait-flip/data/traits.json').then(function (r) { return r.json(); }).catch(function () { return { pairs: [], nodes: {} }; }),

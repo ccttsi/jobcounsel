@@ -9,7 +9,11 @@
 <title>LANDOFY — 랜도파이</title>
 <meta name="description" content="랜도파이(LANDOFY)는 구직자를 위한 6트랙 합격 준비 스튜디오입니다.">
 <link rel="canonical" href="https://landofy.pages.dev/">
-<link rel="icon" href="/landofy/landofy-icon-192.png" type="image/png">
+<link rel="icon" type="image/png" sizes="48x48" href="/landofy/landofy-icon-48.png?v=2">
+<link rel="icon" type="image/png" sizes="96x96" href="/landofy/landofy-icon-96.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="/landofy/landofy-icon-192.png?v=2">
+<link rel="icon" type="image/svg+xml" href="/landofy/logo-mark.svg?v=2">
+<link rel="apple-touch-icon" sizes="192x192" href="/landofy/landofy-icon-192.png?v=2">
 <link rel="manifest" href="/landofy/manifest.webmanifest">
 <script src="/landofy/launch.js"></script>
 <link rel="stylesheet" href="/landofy/landofy.css">
@@ -17,12 +21,32 @@
 <body>
 <header class="lf-bar">
   <a class="lf-brand" href="/landofy/" aria-label="랜도파이 처음으로">
-    <svg class="lf-jet-svg" id="lf-brand-logo" viewBox="0 0 36 28" width="32" height="24" fill="none" aria-hidden="true" focusable="false">
-      <path d="M3 22L15 15" stroke="var(--lime)" stroke-width="2" stroke-linecap="round"/>
-      <path d="M12 7L33 5L19 16L12 7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M19 16L33 5L22 23L19 16Z" fill="var(--lime)" fill-opacity="0.22" stroke="var(--lime)" stroke-width="1.6" stroke-linejoin="round"/>
+    <svg class="lf-jet-svg" id="lf-brand-logo" viewBox="0 0 116 74" width="44" height="28" fill="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="lfTrailG" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stop-color="#c8ff2e" stop-opacity="0.15"/>
+          <stop offset="55%" stop-color="#c8ff2e"/>
+          <stop offset="100%" stop-color="#38bdf8"/>
+        </linearGradient>
+        <linearGradient id="lfWingG" x1="0" y1="0" x2="1" y2="0.4">
+          <stop offset="0%" stop-color="#c8ff2e"/>
+          <stop offset="100%" stop-color="#38bdf8"/>
+        </linearGradient>
+      </defs>
+      <path class="lf-jet-trail" d="M6 68 C26 54, 46 40, 62 29" stroke="url(#lfTrailG)" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="78" stroke-dashoffset="0"/>
+      <g class="lf-jet-body">
+        <path d="M44 14 L108 11 L66 31 Z" fill="#f5f7fb" stroke="url(#lfWingG)" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M66 31 L108 11 L73 50 Z" fill="#e6f4ff" stroke="url(#lfWingG)" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M58 27 L106 12 L68 35 Z" fill="#38bdf8"/>
+      </g>
     </svg>
-    <span class="lf-brand-name">LANDOFY</span>
+    <span class="lf-wm-stage" aria-hidden="true">
+      <img class="lf-wm-base" src="/landofy/wordmark.png" alt="Landofy" width="106" height="48">
+      <img class="lf-wm-seg s1" src="/landofy/wordmark.png" alt="">
+      <img class="lf-wm-seg s2" src="/landofy/wordmark.png" alt="">
+      <img class="lf-wm-seg s3" src="/landofy/wordmark.png" alt="">
+      <img class="lf-wm-seg s4" src="/landofy/wordmark.png" alt="">
+    </span>
     <span class="lf-brand-sub">합격 트랙 스튜디오</span>
   </a>
 

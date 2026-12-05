@@ -63,8 +63,13 @@ window.JC_FS_SKIP = ((window.JC_FS_SKIP ? window.JC_FS_SKIP + ',' : '') + '.bran
     if (d.querySelector('link[rel~="icon"]')) return;
     var cs = d.currentScript, base = cs && cs.src ? cs.src.replace(/core\.js(\?.*)?$/, '') : '';
     if (!base) return;
-    var l = d.createElement('link'); l.rel = 'icon'; l.type = 'image/svg+xml'; l.href = base + 'favicon.svg';
-    (d.head || root).appendChild(l);
+    var head = d.head || root;
+    [['48x48', 'app-icon-48.png?v=2'], ['96x96', 'app-icon-96.png?v=2'], ['192x192', 'app-icon-192.png?v=2']].forEach(function (pair) {
+      var p = d.createElement('link'); p.rel = 'icon'; p.type = 'image/png'; p.sizes = pair[0]; p.href = base + pair[1];
+      head.appendChild(p);
+    });
+    var l = d.createElement('link'); l.rel = 'icon'; l.type = 'image/svg+xml'; l.href = base + 'favicon.svg?v=2';
+    head.appendChild(l);
   })();
 
   /* ---------- 0-2) 휴대폰 «앱으로 설치» + 앱 시작 막 (2026-11-30 태화님 지시) ----------

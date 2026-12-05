@@ -110,8 +110,19 @@ a{color:inherit}
 .board{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px;align-items:start}
 @media (min-width:900px){.board{grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr);gap:14px}}
 .axes{display:grid;gap:6px;min-width:0}
-/* 큰 화면(≥1100): 다섯 축을 두 줄로 — 왼쪽만 788px 길게 내려가고 오른쪽 판정 아래가 비던 것(C2-12, 1280 화면 1.60 → 1.5 이하) */
-@media (min-width:1100px){.axes{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+/* 큰 화면(≥1100): 1|2 상단, 좌측 3+5 · 우측 4(2행 span)로 빈 공간 0 오밀조밀 배치 */
+@media (min-width:1100px){
+  .axes{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:8px}
+  .axes .ax{display:flex;flex-direction:column;justify-content:space-between}
+  .ax.ax1{grid-column:1;grid-row:1}
+  .ax.ax2{grid-column:2;grid-row:1}
+  .ax.ax3{grid-column:1;grid-row:2}
+  .ax.ax5{grid-column:1;grid-row:3}
+  .ax.ax4{grid-column:2;grid-row:2 / span 2}
+  .ax.ax4 .flds{gap:6px;margin-top:6px}
+  .ax.ax4 .chks{margin-top:6px}
+  .ax.ax4 .chk{min-height:46px;padding:0 9px}
+}
 .ax{margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:13px;background:var(--panel);min-width:0;border-left:3px solid var(--line-2)}
 .ax:focus-within{border-left-color:var(--acc)}
 .ax-h{display:flex;align-items:center;gap:7px;min-width:0}
@@ -284,7 +295,7 @@ html[data-jc-imm] .strip{display:none}
 
   <main class="board">
     <section class="axes" id="axes" aria-label="다섯 축 체크">
-      <fieldset class="ax">
+      <fieldset class="ax ax1">
         <legend class="sr">1. 생계·주거 위기</legend>
         <div class="ax-h"><span class="ax-n" aria-hidden="true">1</span><b>생계·주거</b><span class="ax-q">지금 생활이 무너졌나요?</span></div>
         <div class="seg">
@@ -295,7 +306,7 @@ html[data-jc-imm] .strip{display:none}
         <p class="ax-note"><b>위기:</b> 소득 단절·단전·단수·월세 체납 · <b>붕괴:</b> 퇴거·노숙·화재</p>
       </fieldset>
 
-      <fieldset class="ax">
+      <fieldset class="ax ax2">
         <legend class="sr">2. 심리·건강 위험</legend>
         <div class="ax-h"><span class="ax-n" aria-hidden="true">2</span><b>심리·건강</b><span class="ax-q">해칠 위험이 말해졌나요?</span></div>
         <div class="seg">
@@ -306,7 +317,7 @@ html[data-jc-imm] .strip{display:none}
         <p class="ax-note"><b>호소:</b> 우울·불안·수면 · <b>위험:</b> 자해·자살 생각·응급 치료</p>
       </fieldset>
 
-      <fieldset class="ax">
+      <fieldset class="ax ax3">
         <legend class="sr">3. 구직의지·즉시취업 가능성</legend>
         <div class="ax-h"><span class="ax-n" aria-hidden="true">3</span><b>구직의지</b><span class="ax-q">이번 달에 지원할 수 있나요?</span></div>
         <div class="seg">
@@ -317,7 +328,7 @@ html[data-jc-imm] .strip{display:none}
         <p class="ax-note"><b>바로 가능:</b> 즉시 지원 · <b>준비 필요:</b> 공백·전환 · <b>의지 낮음:</b> 구직단념</p>
       </fieldset>
 
-      <div class="ax" role="group" aria-labelledby="ax4t">
+      <div class="ax ax4" role="group" aria-labelledby="ax4t">
         <div class="ax-h"><span class="ax-n" aria-hidden="true">4</span><b id="ax4t">소득·재산</b><span class="ax-q">기준선과 견줍니다</span></div>
         <div class="seg" role="radiogroup" aria-labelledby="ageLb">
           <label><input type="radio" name="age" value="youth"><span>청년 15~34</span></label>
@@ -364,7 +375,7 @@ html[data-jc-imm] .strip{display:none}
         <p class="ax4-note" id="ageLb"><b>특정계층:</b> 여성가구주·한부모·영세 자영업자 등 · 70세+는 국취 대상 밖</p>
       </div>
 
-      <fieldset class="ax">
+      <fieldset class="ax ax5">
         <legend class="sr">5. 최근 2년 취업경험</legend>
         <div class="ax-h"><span class="ax-n" aria-hidden="true">5</span><b>최근 2년 취업경험</b><span class="ax-q">100일 또는 800시간?</span></div>
         <div class="seg">

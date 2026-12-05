@@ -1602,8 +1602,9 @@
   /* ---------- 대화 ---------- */
 
   function renderChat() {
-    var ready = loggedIn() && hasKey();
-    el.chatPane.classList.toggle('jca-off-mode', !ready);
+    var hasPersonalKey = loggedIn() && hasKey();
+    var ready = true;
+    el.chatPane.classList.toggle('jca-off-mode', false);
     el.chatPane.classList.toggle('jca-hist-on', !!st.histOpen);
 
     /* 대화 목록 줄 */
@@ -1616,12 +1617,12 @@
     el.histTitle.title = el.histTitle.textContent;
     renderHist();
 
-    el.chatSug.hidden = !ready || !!st.histOpen;
-    if (ready) renderSuggestion(el.chatSug);
+    el.chatSug.hidden = !!st.histOpen;
+    if (!st.histOpen) renderSuggestion(el.chatSug);
 
-    /* 웹 교차 확인 — Gemini 의 google_search 그라운딩 */
+    /* 웹 교차 확인 — Gemini 의 google_search 그라운딩(내 키 등록 시) */
     el.webBox.checked = st.webOn;
-    el.webNote.hidden = !ready;
+    el.webNote.hidden = !hasPersonalKey;
     el.webNote.textContent = st.webOn
       ? '웹 교차 확인이 켜졌어요. 자료실 기준과 구글 검색 결과를 나눠 드립니다.'
       : '웹 교차 확인을 켜면 자료실 기준과 구글 검색 결과를 나눠서 확인해 드려요.';
@@ -1662,31 +1663,29 @@
         : PH;
     }
 
-    if (ready) {
+    el.chatFoot.hidden = false;
+    el.send.disabled = st.busy;
+    el.send.textContent = st.busy ? '답하는 중…' : '묻기';
+
+    if (hasPersonalKey) {
       el.chatOff.hidden = true;
-      el.chatFoot.hidden = false;
-      el.send.disabled = st.busy;
-      el.send.textContent = st.busy ? '답하는 중…' : '묻기';
     } else {
-      el.chatFoot.hidden = true;
       el.chatOff.hidden = false;
       el.chatOff.innerHTML = '';
       var box = t('div', 'jca-note');
       if (!loggedIn()) {
-        box.innerHTML = '<b>AI 대화는 로그인과 내 키가 필요해요.</b> 지금은 「찾기」에서 자료실 전체를 바로 찾을 수 있어요.';
+        box.innerHTML = '<b>비로그인 무료 AI(Groq) 연결 중</b> · 로그인·키 없이 바로 질문할 수 있어요(분당 6회 · 하루 60회).';
       } else {
-        box.innerHTML = '<b>AI 대화를 켜려면 내 키가 필요해요.</b> Google Gemini 무료 키를 1순위로 권해 드려요.';
+        box.innerHTML = '<b>공용 무료 AI(Groq)로 답해요</b> · 내 Gemini 무료 키를 등록하면 한도 없이 쓸 수 있어요.';
       }
-      /* 안내문 아래 단추 줄 — 같은 높이·같은 폭으로 나란히 */
       var offRow = t('div', 'jca-note-act');
       if (!loggedIn()) {
-        offRow.appendChild(noteBtn('로그인하기', 'jca-primary', function () {
+        offRow.appendChild(noteBtn('로그인하기', '', function () {
           if (window.JCSync && window.JCSync.open) { close(); window.JCSync.open('login'); }
         }));
       } else {
-        offRow.appendChild(noteBtn('내 키 등록하기', 'jca-primary', function () { st.tab = 'key'; render(); }));
+        offRow.appendChild(noteBtn('내 키 등록하기', '', function () { st.tab = 'key'; render(); }));
       }
-      offRow.appendChild(noteBtn('찾기로 이동', '', function () { st.tab = 'find'; render(); }));
       box.appendChild(offRow);
       el.chatOff.appendChild(box);
     }
@@ -2118,8 +2117,7 @@
     if (q.length < 2) { el.chatInput.focus(); return; }
     /* 범위 밖 요청은 로그인·키가 없어도 바로 안내한다 — 모델을 부르지 않는다. */
     if (scopeBlock(q)) { el.chatInput.value = ''; updateMaskNote(); return; }
-    if (!loggedIn()) { st.tab = 'find'; render(); if (window.JCSync) window.JCSync.open('login'); return; }
-    if (!hasKey()) { st.tab = 'key'; render(); return; }
+    loadGraph();
     ask(q, true, mq.mask);
   }
 
@@ -2280,8 +2278,12 @@
       delete turn.live;
     }
 
-    /* onStage 는 단계 id 하나만 받는다 — 지금 대화(turn)에 붙인다. */
-    streamAsk(body, turn, paintLive, applyDone, function (id) { setStage(turn, id); }).then(function () {
+    /* 비로그인·키 미등록 상태면 공용 무료 Groq 경로(/api/desk-ask)로, 내 키가 있으면 assistant-proxy 스트리밍으로 답한다. */
+    var useFreeGroq = !(loggedIn() && hasKey());
+    var askPromise = useFreeGroq
+      ? guestDeskAsk(body, turn, applyDone, function (id) { setStage(turn, id); })
+      : streamAsk(body, turn, paintLive, applyDone, function (id) { setStage(turn, id); });
+    askPromise.then(function () {
       turn.wait = false;
       turn.stage = '';
     })['catch'](function (e) {
@@ -2305,6 +2307,45 @@
     var v = String(s == null ? '' : s);
     var i = v.indexOf('[[');
     return i < 0 ? v : v.replace(/\s+$/, '').slice(0, i).replace(/\s+$/, '');
+  }
+
+  /* 비로그인·무료 Groq API 경로(/api/desk-ask) — 키는 서버(Cloudflare Pages)에만 있으며 브라우저에는 노출되지 않는다. */
+  function guestDeskAsk(body, turn, onDone, onStage) {
+    if (onStage) onStage('think');
+    var payload = {
+      q: body.question,
+      prev: body.prev || [],
+      evidence: (body.evidence || []).map(function (e) {
+        return { title: e.title || '', sector: e.sector || '', url: e.url || '', snippet: e.snippet || '' };
+      }),
+    };
+    if (body.graph && body.graph.length) payload.graph = body.graph;
+    if (body.map) payload.map = body.map;
+    if (body.route) payload.route = body.route;
+    var endpoint = (BASE || '/') + 'api/desk-ask';
+    return fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }).then(function (r) {
+      return r.json().catch(function () { return { ok: false, fallback: true }; });
+    }).then(function (j) {
+      if (j && j.ok && j.answer) {
+        onDone(j);
+        return;
+      }
+      if (j && j.message) {
+        onDone({ answer: j.message, references: [], provider: 'router' });
+        return;
+      }
+      onDone({
+        answer: '지금 공용 무료 AI(Groq) 한도가 잠시 차서 관련 자료를 먼저 보여 드려요. 잠시 뒤 다시 묻거나 내 키를 등록해 보세요.',
+        references: (body.evidence || []).slice(0, 4).map(function (e) {
+          return { title: e.title, sector: e.sector, url: e.url };
+        }),
+        provider: 'groq',
+      });
+    });
   }
 
   /* SSE 로 답을 받아 글자마다 onDelta 로 넘긴다. SSE 가 아니면 일반 JSON 응답으로 처리한다. */
