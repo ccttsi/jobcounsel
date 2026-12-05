@@ -1,3 +1,12 @@
+## 2026-12-05 — 일다리 · 두루모두 · 랜도파이 Figma 연동 Gestalt 전면 재창조 · 체크포인트 1~3 (누가: 제미나이 네온)
+
+- **Figma 시안 파일**: `https://www.figma.com/design/fNmZ49tkgU9LFsIj8tLrvd` (3개 전용 페이지: 일다리 · 두루모두 · 랜도파이)
+- **연구 노트**: `design/studies/2026-12-05-gestalt-figma-renewal.md`
+- **체크포인트 1 (PR #754 · 머지 `e2741863`)**: 일다리(`desk/`) WITW 붓터치 브릿지 로고 복원 · `#caseCode`/`.status` 한글 폰트(`IBM Plex Sans KR`) 수정 · 대칭 고정 교각(`.beam-ends` `0.00px` 정렬 고정) · 2줄 대형 세리프 헤드라인 · 2×2 크로스-헤어라인 매트릭스 · `.beam-surge` 충격파 · GPU 마그네틱 CTA (위트 자매 독 알바러시는 #756 반영본 유지, `albarush/` 파일 미접촉).
+- **체크포인트 2 (PR #757 · 머지 `6e112544`)**: 두루모두(`durumodu/`) 관보 에디션 띠(`제2026-1205호`) · 2줄 대형 `Noto Serif KR` 900 헤드라인 · 한국형 2칸 결재란(`적법성 지수` | `최종 결재` 이중 테두리 주홍 낙관 도장 + `dmStampRing` 충격파) · GPU `transform` 슬라이딩 탭 잉크 레일(`#dm-tab-ink`) · 데스크톱 세로 칼럼 룰.
+- **체크포인트 3 (`feat/gestalt-cp3-landofy`)**: 랜도파이(`landofy/`) 상단 스튜디오 텔레메트리 + 3바 미니 GPU EQ(`.lf-eq`) · 클릭 임펄스 턴테이블 조그 휠(`.lf-vinyl-wrap.nudge`) · 리세스 트랙 베이 · 대형 헤드라인 · 메커니컬 키캡 샘플 스위치 · `.lf-tool-card` 3D 원근 틸트 호버.
+- **검증**: `validate_repo.py --only css,js,shell,motion,anchor,expose,text` 통과(모션 71곳 위반 0) · Playwright `1280×800` / `390×844` 가로 넘침 0 실측.
+
 ## 2026-12-05 — 위트 리뉴얼 A «도록» · 체크포인트 R1 — 기업 명함첩 (누가: 클로드)
 
 - **지시**(태화님): G1(탭 밑줄화 등 작은 다듬기)은 «너무 기존 유지·아직 클로드 냄새». 레퍼런스 원리를 적극 적용해 과감히 바꾸고, **큰 타이포에 움직임 + 호버·터치·클릭 반응 모션**을 적재적소에. Figma 시안 3방향(파일 `위트 고급화 시안 — 기업 명함첩 3방향`, 태화님 Drafts) 중 **A «도록»** 채택, 테마별 색 구성 요청.

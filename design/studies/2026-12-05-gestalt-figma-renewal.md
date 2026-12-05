@@ -12,9 +12,9 @@
 2. **두루모두 (`durumodu/`) — Executive Statutory Gazette & Ledger**:
    - 관보 에디션 띠(`제2026-1205호`), 2줄 대형 `Noto Serif KR` 900 헤드라인 베이스라인 리빌, 한국형 2칸 임원실 결재란(`적법성 지수` | `최종 결재` 이중 테두리 주홍 낙관 도장 + 충격파 링 `dmStampRing`).
    - GPU `transform` 기반 스프링 슬라이딩 탭 잉크 레일(`#dm-tab-ink`), 데스크톱 세로 칼럼 룰 분할, 위반 항목 좌측 주홍 커튼(`scaleY`) 호버·터치 물리 분리.
-3. **랜도파이 (`landofy/`) — Tactile Studio Console**:
+3. **랜도파이 (`landofy/`) — Kinetic Analog Studio Console**:
    - 아노다이징 차콜(`#101214`) + 밀드 패널(`#16191d`) + 리세스 입력 베이(`#0b0d0f`) + 시그널 라임(`#c6ff33`) 단일 포인트(네온 글로우 0).
-   - `316px : 1fr` 하드웨어 트랙 덱, `Space Grotesk`·`JetBrains Mono` 수치 표기, GPU 합성 트랙 전환·호버 모션.
+   - 상단 스튜디오 텔레메트리 + 3바 미니 GPU 이퀄라이저(`.lf-eq`), 클릭 임펄스 턴테이블 조그 휠(`.lf-vinyl-wrap.nudge`), 메커니컬 키캡 샘플 스위치(`.lf-preset-btn`), 3D 원근 틸트 호버(`.lf-tool-card`).
 
 ## 모션 안무 (GPU 합성 속성 전용 · `prefers-reduced-motion` 존중)
 - **대형 타이포그래피·시차 등장**: 일다리(`.desk-title` 베이스라인 마스크 리빌 + 잉크 룰 `scaleX` 드로우 + `01~04` 빠른 상담 4단 스태거), 두루모두(`.dm-masthead::after` 중앙 전개 룰 → `.dm-doc-h1` 베이스라인 리빌 → 리드/메타 시차 등장 → `.dm-stamp` 낙관 착지), 랜도파이(`.lf-entry-hero .lf-card-title` 마스크 리빌).
