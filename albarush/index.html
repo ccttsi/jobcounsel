@@ -4,34 +4,281 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noai, noimageai">
-<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1116" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1a1714">
 <title>ALBARUSH — 알바러시</title>
-<meta name="description" content="알바러시(ALBARUSH)는 여섯 가게의 러시를 버티는 아르바이트 한 판으로 나의 흥미와 역량을 은근히 읽어 내는 놀이터입니다. 지금 준비 중입니다.">
+<meta name="description" content="여섯 가게의 90초 러시를 버티는 8비트 도트 하이브리드 타이쿤 알바러시(ALBARUSH). 2026 최저시급 10,320원 기준 정산서와 흥미·역량 체험 리포트를 만나 보세요.">
 <link rel="canonical" href="https://albarush.pages.dev/">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/albarush/logo-mark.svg" type="image/svg+xml">
+<link rel="manifest" href="/albarush/manifest.webmanifest">
 <link rel="stylesheet" href="/albarush/albarush.css">
+<script src="/albarush/launch.js"></script>
 </head>
 <body>
-<main class="slip">
-  <p class="kicker"><span class="lamp" aria-hidden="true"></span>ALBARUSH · 알바러시</p>
+<header class="ar-topbar">
+  <button type="button" id="logoMenuBtn" class="ar-brand-btn" aria-label="도트 로고 시안 및 인트로 재생 열기">
+    <img id="headerLogoImg" class="ar-brand-logo" src="/albarush/logo-mark.svg" alt="알바러시 도트 로고">
+    <span class="ar-brand-title">알바러시</span>
+  </button>
 
-  <div class="clock" aria-hidden="true">
-    <span class="num">18</span><span class="colon">:</span><span class="num">00</span>
-    <span class="tape">RUSH</span>
+  <div id="hudMetrics" class="ar-hud-metrics hidden" aria-live="polite">
+    <span class="ar-hud-chip">남은 시간 <strong id="hudTimer" class="tabular">90초</strong></span>
+    <span class="ar-hud-chip">정산액 <strong id="hudWage" class="tabular">15,480원</strong></span>
+    <span class="ar-hud-chip">콤보 <strong id="hudCombo" class="tabular">0</strong></span>
   </div>
 
-  <h1>알바러시는<br>준비 중입니다</h1>
-  <p class="lead">여섯 가게의 러시를 버티는 아르바이트 한 판 — 그 안에서 나도 몰랐던 흥미와 역량을 은근히 읽어 내는 화면을 만들고 있습니다. 준비가 끝나면 이 주소에서 바로 열립니다.</p>
+  <div class="ar-top-actions">
+    <button type="button" id="bgmBtn" class="ar-btn ar-btn-sm" aria-pressed="false">음악 켜짐</button>
+    <button type="button" id="sfxBtn" class="ar-btn ar-btn-sm" aria-pressed="false">효과음</button>
+    <button type="button" id="pauseBtn" class="ar-btn ar-btn-sm hidden">일시정지</button>
+    <button type="button" id="saveBtn" class="ar-btn ar-btn-sm hidden">저장</button>
+    <button type="button" id="accountBtn" class="ar-btn ar-btn-sm">저장 계정</button>
+  </div>
+</header>
 
-  <dl class="strip">
-    <div><dt>근무지</dt><dd>가게 6곳</dd></div>
-    <div><dt>사장님</dt><dd>여섯 분</dd></div>
-    <div><dt>마무리</dt><dd>정산서 1장</dd></div>
-  </dl>
+<main id="appMain" class="ar-main">
+  <!-- 1) 3-Second Entry Customize Screen -->
+  <section id="secCustomize" class="ar-customize" aria-label="대타 캐릭터 준비">
+    <div class="ar-avatar-box">
+      <canvas id="avatarPreview" class="ar-avatar-canvas" width="160" height="160" aria-label="도트 캐릭터 미리보기"></canvas>
+      <strong id="avatarNameTag">존 · 대타 준비 완료</strong>
+      <button type="button" id="resumeBtn" class="ar-btn ar-btn-gold hidden">이어하기 (저장본 복구)</button>
+    </div>
 
-  <a class="go" href="https://witw.pages.dev/">위트(WITW) 열어 보기</a>
-  <p class="note">알바러시는 위트(WITW)의 <span class="nowrap">자매 서비스</span>입니다.</p>
+    <div class="ar-hero-panel">
+      <div>
+        <h1 class="ar-h1">90초 대타 뛰고 2026 최저시급 정산 받자</h1>
+        <p class="ar-lead">여섯 가게 중 한 곳에 바로 출근합니다. 닉네임과 옷차림만 고르고 눌러 주세요.</p>
+      </div>
+
+      <div class="ar-form-grid">
+        <div class="ar-field">
+          <label for="nicknameInput">게임 닉네임 (개인정보 입력 금지)</label>
+          <input id="nicknameInput" class="ar-input" type="text" maxlength="12" value="존" autocomplete="off" placeholder="존 또는 제인">
+        </div>
+
+        <div class="ar-field">
+          <label>캐릭터 타입</label>
+          <div class="ar-toggle-row" id="genderGroup">
+            <button type="button" class="ar-toggle" data-gender="male" aria-pressed="true">존</button>
+            <button type="button" class="ar-toggle" data-gender="female" aria-pressed="false">제인</button>
+          </div>
+        </div>
+
+        <div class="ar-field">
+          <label>헤어 색</label>
+          <div class="ar-toggle-row" id="hairGroup">
+            <button type="button" class="ar-toggle" data-hair="0" aria-pressed="true">먹색</button>
+            <button type="button" class="ar-toggle" data-hair="1" aria-pressed="false">밤색</button>
+            <button type="button" class="ar-toggle" data-hair="2" aria-pressed="false">금발</button>
+            <button type="button" class="ar-toggle" data-hair="3" aria-pressed="false">청회</button>
+          </div>
+        </div>
+
+        <div class="ar-field">
+          <label>작업복</label>
+          <div class="ar-toggle-row" id="outfitGroup">
+            <button type="button" class="ar-toggle" data-outfit="0" aria-pressed="true">주황</button>
+            <button type="button" class="ar-toggle" data-outfit="1" aria-pressed="false">청록</button>
+            <button type="button" class="ar-toggle" data-outfit="2" aria-pressed="false">초록</button>
+            <button type="button" class="ar-toggle" data-outfit="3" aria-pressed="false">자주</button>
+          </div>
+        </div>
+
+        <div class="ar-field">
+          <label>출근 아이템</label>
+          <div class="ar-toggle-row" id="itemGroup">
+            <button type="button" class="ar-toggle" data-item="0" aria-pressed="true">가방</button>
+            <button type="button" class="ar-toggle" data-item="1" aria-pressed="false">텀블러</button>
+            <button type="button" class="ar-toggle" data-item="2" aria-pressed="false">헤드폰</button>
+            <button type="button" class="ar-toggle" data-item="3" aria-pressed="false">스케이트</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ar-cta-bar">
+        <button type="button" id="goStreetBtn" class="ar-btn ar-btn-primary">대타 출근하기</button>
+        <button type="button" id="openLogoModalBtn" class="ar-btn">도트 로고 시안 (A/B/C)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2) Street Store Select Screen -->
+  <section id="secStreet" class="hidden" aria-label="번화가 가게 선택">
+    <div class="ar-street-head">
+      <div>
+        <h2 class="ar-h1">오늘 대타 뛸 가게를 고르세요</h2>
+        <p class="ar-lead">2026년 법정 최저시급 10,320원 기준 · 90초 시프트(가상 근무 1.5시간 환산)</p>
+      </div>
+      <button type="button" id="backCustomizeBtn" class="ar-btn">캐릭터 다시 꾸미기</button>
+    </div>
+    <div id="storeList" class="ar-store-list"></div>
+  </section>
+
+  <!-- 3) Adaptive 3-Second Tutorial Warmup -->
+  <section id="secTutorial" class="hidden" aria-label="출근길 3초 워밍업">
+    <div class="ar-dialog-card">
+      <h2 id="tutTitle" class="ar-deck-title">출근길 3초 스피드 워밍업</h2>
+      <p id="tutPrompt" class="ar-deck-prompt"></p>
+      <div id="tutOptions" class="ar-choice-list"></div>
+      <div class="ar-cta-bar">
+        <button type="button" id="skipTutBtn" class="ar-btn ar-btn-sm">워밍업 건너뛰기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4) Store Opening Hook -->
+  <section id="secOpening" class="hidden" aria-label="사장님 출근 안내">
+    <div class="ar-dialog-card">
+      <h2 id="openStoreName" class="ar-h1"></h2>
+      <p id="openBossName" class="ar-lead"></p>
+      <p id="openHookLine" class="ar-deck-prompt"></p>
+      <div class="ar-cta-bar">
+        <button type="button" id="startShiftBtn" class="ar-btn ar-btn-primary">타임카드 찍고 시작하기</button>
+        <button type="button" id="openBackStreetBtn" class="ar-btn">다른 가게 고르기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) Playing & Boss Fight 3-Zone Landscape Stage -->
+  <section id="secPlay" class="ar-play-grid hidden" aria-label="매장 근무 화면">
+    <div class="ar-stage-wrap">
+      <canvas id="stageCanvas" class="ar-stage-canvas" width="640" height="400" aria-label="도트 매장 스테이지"></canvas>
+      <div id="queueStrip" class="ar-queue-strip" aria-label="대기 중인 위기 이벤트"></div>
+    </div>
+    <div id="deckPanel" class="ar-deck-panel" aria-live="polite">
+      <h2 id="deckTitle" class="ar-deck-title">대기 중</h2>
+      <p id="deckPrompt" class="ar-deck-prompt"></p>
+      <div id="deckBody" class="ar-choice-list"></div>
+    </div>
+  </section>
+
+  <!-- 6) Final Pixel Receipt & Dual Output -->
+  <section id="secReceipt" class="hidden" aria-label="알바 정산 영수증">
+    <div class="ar-receipt-wrap">
+      <article class="ar-receipt">
+        <div>
+          <h2 id="rcTitle" class="ar-deck-title">ALBARUSH 알바 정산서</h2>
+          <p id="rcMeta" class="ar-disclaimer"></p>
+        </div>
+        <hr class="ar-receipt-hr">
+        <div>
+          <strong id="rcHolland" style="font-size:22px;"></strong>
+          <p id="rcHollandDesc" style="margin:4px 0 0;font-size:14px;"></p>
+        </div>
+        <div id="rcKsaLine" style="font-weight:800;font-size:14px;"></div>
+        <ul id="rcEvidenceList" style="margin:0;padding-left:18px;font-size:13.5px;"></ul>
+        <hr class="ar-receipt-hr">
+        <table class="ar-receipt-table">
+          <tbody>
+            <tr><td>2026 최저시급 기준 (10,320원 × <span id="rcHours">1.5</span>시간)</td><td id="rcBaseline">15,480원</td></tr>
+            <tr><td>기본급</td><td id="rcBase">15,480원</td></tr>
+            <tr><td>업무 보너스 · 정산 대결</td><td id="rcBonus">0원</td></tr>
+            <tr><td>콤보 팁 · 히든 보너스</td><td id="rcTips">0원</td></tr>
+            <tr><td>지연 · 실수 차감</td><td id="rcPenalty">0원</td></tr>
+            <tr style="border-top:2px solid #141210;font-size:16px;"><td><strong>실제 수령액</strong></td><td id="rcTotal"><strong>0원</strong></td></tr>
+          </tbody>
+        </table>
+        <div id="rcEasterBox" class="hidden">
+          <span id="rcEasterStamp" class="ar-stamp"></span>
+          <p id="rcEasterLine" style="margin:6px 0 0;font-size:13px;"></p>
+        </div>
+        <p id="rcBossLine" style="margin:0;font-size:13.5px;font-weight:700;"></p>
+        <hr class="ar-receipt-hr">
+        <p id="rcDisclaimer" class="ar-disclaimer"></p>
+      </article>
+
+      <div class="ar-next-panel">
+        <h3 class="ar-deck-title">다음 할 일</h3>
+        <div class="ar-cta-bar">
+          <button type="button" id="playAgainBtn" class="ar-btn ar-btn-primary">다른 가게 대타 뛰기</button>
+          <button type="button" id="retryStoreBtn" class="ar-btn">이 가게 다시 도전</button>
+        </div>
+        <h3 class="ar-deck-title" style="margin-top:8px;">위트(WITW)에서 더 살펴보기</h3>
+        <div id="rcWitwLinks" class="ar-choice-list"></div>
+
+        <!-- Admin-only Full Telemetry Drawer (rendered ONLY if jc-sync-session has admin:true) -->
+        <div id="adminDrawer" class="ar-admin-drawer hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong>관리자 전용 전체 텔레메트리</strong>
+            <button type="button" id="copyAdminJsonBtn" class="ar-btn ar-btn-sm ar-btn-gold">JSON 복사</button>
+          </div>
+          <pre id="adminJsonPre" class="ar-admin-pre"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="ar-footer">
+  <span>알바러시(ALBARUSH) · 위트(<a href="https://witw.pages.dev/" target="_blank" rel="noopener">witw.pages.dev</a>) 자매 서비스 · 2026 오리지널 도트 웹게임</span>
+  <span>무단 복제·크롤링·자동 수집 및 AI 학습 활용을 금합니다. 개인정보는 수집하지 않습니다.</span>
+</footer>
+
+<div id="toastBar" class="ar-toast hidden" role="status" aria-live="polite"></div>
+
+<!-- Portrait Guidance Overlay (with escape button so portrait users/tests are never dead-ended) -->
+<div id="portraitGuard" class="ar-portrait-guard" role="dialog" aria-label="가로 화면 권장 안내">
+  <img src="/albarush/logo-mark.svg" alt="알바러시" width="72" height="72">
+  <h2 class="ar-h1">가로 화면에서 가장 쾌적합니다</h2>
+  <p class="ar-lead">휴대폰을 가로로 돌리면 매장 스테이지와 선택지를 한눈에 볼 수 있습니다.</p>
+  <button type="button" id="forcePortraitBtn" class="ar-btn ar-btn-primary">세로로 계속하기</button>
+</div>
+
+<!-- Dot Logo Concepts Modal (A / B / C) + Splash Replay -->
+<div id="logoModal" class="ar-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="도트 로고 시안 A B C">
+  <div class="ar-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <h2 class="ar-deck-title">도트 로고 시안 (A/B/C)</h2>
+      <button type="button" id="closeLogoModalBtn" class="ar-btn ar-btn-sm">닫기</button>
+    </div>
+    <p class="ar-lead">세 가지 24×24 오리지널 픽셀 로고를 비교하고 헤더 적용 및 인트로 애니메이션을 재생할 수 있습니다.</p>
+    <div class="ar-logo-grid">
+      <div class="ar-logo-card">
+        <img src="/albarush/logo-mark.svg" alt="A안 번개 타임카드">
+        <strong>A안 · 번개 타임카드</strong>
+        <button type="button" class="ar-btn ar-btn-sm" data-pick-logo="a">적용</button>
+        <button type="button" class="ar-btn ar-btn-sm ar-btn-gold" data-replay-logo="a">인트로 재생</button>
+      </div>
+      <div class="ar-logo-card">
+        <img src="/albarush/logo-concept-b.svg" alt="B안 러시 호출벨">
+        <strong>B안 · 러시 호출벨</strong>
+        <button type="button" class="ar-btn ar-btn-sm" data-pick-logo="b">적용</button>
+        <button type="button" class="ar-btn ar-btn-sm ar-btn-gold" data-replay-logo="b">인트로 재생</button>
+      </div>
+      <div class="ar-logo-card">
+        <img src="/albarush/logo-concept-c.svg" alt="C안 번화가 간판">
+        <strong>C안 · 번화가 간판</strong>
+        <button type="button" class="ar-btn ar-btn-sm" data-pick-logo="c">적용</button>
+        <button type="button" class="ar-btn ar-btn-sm ar-btn-gold" data-replay-logo="c">인트로 재생</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Optional Low-Friction Save Login Modal (jc-sync-session compatible, ID/PW only) -->
+<div id="accountModal" class="ar-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="저장 계정 연결">
+  <div class="ar-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <h2 class="ar-deck-title">저장 계정 (선택)</h2>
+      <button type="button" id="closeAccountModalBtn" class="ar-btn ar-btn-sm">닫기</button>
+    </div>
+    <p class="ar-lead">이름·연락처는 받지 않습니다. 이어하기용 아이디와 비밀번호만 기기 세션에 연결합니다.</p>
+    <div class="ar-field">
+      <label for="accIdInput">아이디</label>
+      <input id="accIdInput" class="ar-input" type="text" maxlength="24" autocomplete="username" placeholder="영문/숫자 아이디">
+    </div>
+    <div class="ar-field">
+      <label for="accPwInput">비밀번호</label>
+      <input id="accPwInput" class="ar-input" type="password" maxlength="32" autocomplete="current-password" placeholder="비밀번호">
+    </div>
+    <div class="ar-cta-bar">
+      <button type="button" id="accConnectBtn" class="ar-btn ar-btn-primary">계정 연결</button>
+      <button type="button" id="accLogoutBtn" class="ar-btn">연결 해제</button>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/pii-mask.js"></script>
+<script type="module" src="/albarush/app.js"></script>
 </body>
 </html>

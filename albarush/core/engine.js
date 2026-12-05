@@ -1,0 +1,1035 @@
+/**
+ * ALBARUSH (알바러시) — Chunk 1: 60fps FSM Game Engine & 12 Arcade Mechanics
+ * Communicates strictly via contracts.js & EventBus.
+ * Supports both browser rAF loop and deterministic headless step(dt) for 1,000-run QA sim.
+ */
+
+import {
+  STATES,
+  EVENTS,
+  MIN_WAGE_2026,
+  SHIFT_SECONDS,
+  WORK_PHASE_SECONDS,
+  BOSS_PHASE_SECONDS,
+  createPlayerProfile,
+  createActionLog,
+  createMiniGameResult,
+  createBossOutcome,
+  createSaveSnapshot,
+} from './contracts.js';
+
+const SNAPSHOT_STORAGE_KEY = 'albarush-save-snapshot-v1';
+
+function createRng(seed) {
+  let s = (Number(seed) || 1337) >>> 0;
+  return () => {
+    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+
+export function createGameEngine(bus, options = {}) {
+  const rng = options.seed != null ? createRng(options.seed) : () => Math.random();
+  const nowFn = typeof options.nowFn === 'function' ? options.nowFn : () => Date.now();
+  const useStorage = options.useStorage !== false && typeof window !== 'undefined' && !!window.localStorage;
+
+  let rafId = null;
+  let lastFrameTs = 0;
+  let paused = false;
+
+  const state = {
+    fsmState: STATES.CUSTOMIZE,
+    profile: createPlayerProfile(options.profile || {}),
+    store: null,
+    tutorialData: null,
+    tutorialNodeId: null,
+    tutorialNodeStartTs: 0,
+    tutorialAnswers: [],
+
+    elapsedSec: 0,
+    remainingSec: SHIFT_SECONDS,
+    shiftStartTs: 0,
+
+    wageBase: Math.round(MIN_WAGE_2026 * 1.5), // 90s = 1.5 virtual hours = 15,480원 base
+    wageBonus: 0,
+    wageTips: 0,
+    wagePenalty: 0,
+    combo: 0,
+    maxCombo: 0,
+
+    // In-basket concurrent crisis queue (up to 3 simultaneous)
+    activeQueue: [],
+    activeEventId: null,
+    activeStepIndex: 0,
+    activeEventShownTs: 0,
+    completedEventIds: [],
+    eventDeck: [],
+    nextSpawnInSec: 1.0,
+
+    // Active mini-game runtime state
+    miniState: null,
+
+    // Modifiers
+    activeModifier: null, // 'blackout' | 'fever2x' | 'shake' | null
+    modifierTimerSec: 0,
+
+    // Telemetry
+    crisisQueueOrder: [],
+    zonePath: ['counter'],
+    actionLogs: [],
+    miniGameResults: [],
+    easterTags: {},
+    easterUnlocked: false,
+
+    // Boss Fight state
+    bossBranch: 'mid',
+    bossTurnIndex: 0,
+    bossTurnsWon: 0,
+    bossBonusWage: 0,
+    bossRebuttalAxes: [],
+    bossTimerSec: BOSS_PHASE_SECONDS,
+    bossOutcome: null,
+  };
+
+  function setState(next) {
+    if (state.fsmState === next) return;
+    const prev = state.fsmState;
+    state.fsmState = next;
+    bus.emit(EVENTS.STATE_CHANGE, { prev, next, snapshot: getPublicState() });
+  }
+
+  function updateProfile(patch) {
+    state.profile = createPlayerProfile({ ...state.profile, ...patch });
+    bus.emit(EVENTS.PROFILE_UPDATE, state.profile);
+    return state.profile;
+  }
+
+  function selectStore(storeData) {
+    state.store = storeData;
+    bus.emit(EVENTS.STORE_SELECT, { store: storeData });
+  }
+
+  function startTutorial(tutorialData) {
+    state.tutorialData = tutorialData;
+    state.tutorialAnswers = [];
+    const first = tutorialData && Array.isArray(tutorialData.nodes) && tutorialData.nodes[0];
+    state.tutorialNodeId = first ? first.id : null;
+    state.tutorialNodeStartTs = nowFn();
+    setState(STATES.TUTORIAL);
+  }
+
+  function answerTutorial(optionId) {
+    if (state.fsmState !== STATES.TUTORIAL || !state.tutorialData) return null;
+    const node = state.tutorialData.nodes.find((n) => n.id === state.tutorialNodeId);
+    if (!node) return null;
+    const opt = node.options.find((o) => o.id === optionId) || node.options[node.options.length - 1];
+    const reactionMs = Math.max(20, nowFn() - state.tutorialNodeStartTs);
+    state.tutorialAnswers.push({
+      nodeId: node.id,
+      optionId: opt.id,
+      riasec: opt.riasec || {},
+      ageHint: opt.ageHint || null,
+      riskChoice: opt.riskChoice || null,
+      trapCode: opt.trapCode || null,
+      unknown: Boolean(opt.unknown),
+      reactionMs,
+    });
+    if (opt.next) {
+      state.tutorialNodeId = opt.next;
+      state.tutorialNodeStartTs = nowFn();
+      bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'tap' });
+      return { done: false, nextNodeId: opt.next };
+    }
+    bus.emit(EVENTS.TUTORIAL_DONE, { answers: state.tutorialAnswers.slice() });
+    setState(STATES.OPENING);
+    return { done: true };
+  }
+
+  function skipTutorial() {
+    bus.emit(EVENTS.TUTORIAL_DONE, { answers: state.tutorialAnswers.slice(), skipped: true });
+    setState(STATES.OPENING);
+  }
+
+  function buildEventDeck(store) {
+    const events = Array.isArray(store.events) ? store.events.slice() : [];
+    const chains = events.filter((e) => e.type === 'chain');
+    const minis = events.filter((e) => e.type === 'minigame');
+    const quicks = events.filter((e) => e.type === 'quick');
+    const shuffle = (arr) => {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+    const sc = shuffle(chains);
+    const sm = shuffle(minis);
+    const sq = shuffle(quicks);
+    // Interleave so warmup starts with a quick/chain, then mixes chains, minis, quicks evenly
+    const deck = [];
+    const maxLen = Math.max(sc.length, sm.length, sq.length);
+    for (let i = 0; i < maxLen; i++) {
+      if (sq[i]) deck.push(sq[i]);
+      if (sc[i]) deck.push(sc[i]);
+      if (sm[i]) deck.push(sm[i]);
+      if (sm[i + maxLen]) deck.push(sm[i + maxLen]);
+    }
+    // Include any leftover minis
+    for (const m of sm) {
+      if (!deck.includes(m)) deck.push(m);
+    }
+    return deck;
+  }
+
+  function startShift() {
+    if (!state.store) throw new Error('No store selected');
+    state.elapsedSec = 0;
+    state.remainingSec = SHIFT_SECONDS;
+    state.shiftStartTs = nowFn();
+    state.wageBase = Math.round(MIN_WAGE_2026 * 1.5);
+    state.wageBonus = 0;
+    state.wageTips = 0;
+    state.wagePenalty = 0;
+    state.combo = 0;
+    state.maxCombo = 0;
+    state.activeQueue = [];
+    state.activeEventId = null;
+    state.activeStepIndex = 0;
+    state.completedEventIds = [];
+    state.eventDeck = buildEventDeck(state.store);
+    state.nextSpawnInSec = 0.2;
+    state.miniState = null;
+    state.activeModifier = null;
+    state.modifierTimerSec = 0;
+    state.crisisQueueOrder = [];
+    state.zonePath = ['counter'];
+    state.actionLogs = [];
+    state.miniGameResults = [];
+    state.easterTags = {};
+    state.easterUnlocked = false;
+    state.bossTurnIndex = 0;
+    state.bossTurnsWon = 0;
+    state.bossBonusWage = 0;
+    state.bossRebuttalAxes = [];
+    state.bossTimerSec = BOSS_PHASE_SECONDS;
+    state.bossOutcome = null;
+    paused = false;
+
+    setState(STATES.PLAYING);
+    spawnNextEvent();
+    if (state.activeQueue.length > 0) {
+      activateEvent(state.activeQueue[0].id);
+    }
+    bus.emit(EVENTS.SHIFT_START, { storeId: state.store.id, shiftSeconds: SHIFT_SECONDS });
+    bus.emit(EVENTS.AUDIO_EVENT, { type: 'bgm', name: 'work' });
+    startLoop();
+  }
+
+  function setModifier(mod, durationSec = 7) {
+    if (!mod) return;
+    state.activeModifier = mod;
+    state.modifierTimerSec = durationSec;
+    bus.emit(EVENTS.MODIFIER_CHANGE, { modifier: mod, durationSec });
+    if (mod === 'fever2x') {
+      bus.emit(EVENTS.AUDIO_EVENT, { type: 'bgm', name: 'fever' });
+    }
+  }
+
+  function clearModifier() {
+    if (!state.activeModifier) return;
+    const prev = state.activeModifier;
+    state.activeModifier = null;
+    state.modifierTimerSec = 0;
+    bus.emit(EVENTS.MODIFIER_CHANGE, { modifier: null, prev });
+    if (prev === 'fever2x' && state.fsmState === STATES.PLAYING) {
+      bus.emit(EVENTS.AUDIO_EVENT, { type: 'bgm', name: 'work' });
+    }
+  }
+
+  function spawnNextEvent() {
+    if (!state.store) return;
+    if (state.activeQueue.length >= 3) return;
+    let nextEv = state.eventDeck.shift();
+    if (!nextEv) {
+      // Recycle deck if player cleared all 15 events before 72s
+      state.eventDeck = buildEventDeck(state.store);
+      nextEv = state.eventDeck.shift();
+    }
+    if (!nextEv) return;
+
+    const entry = {
+      id: `${nextEv.id}_${state.completedEventIds.length + state.activeQueue.length}`,
+      baseId: nextEv.id,
+      event: nextEv,
+      remainingSec: Math.max(7, Number(nextEv.timeLimitSec || 12)),
+      maxSec: Math.max(7, Number(nextEv.timeLimitSec || 12)),
+      spawnedAt: nowFn(),
+    };
+    state.activeQueue.push(entry);
+    bus.emit(EVENTS.EVENT_SPAWN, { entry });
+    bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'alert' });
+
+    if (!state.activeEventId) {
+      activateEvent(entry.id);
+    }
+  }
+
+  function initMiniGameState(ev) {
+    const cfg = ev.minigameConfig || {};
+    const m = ev.mechanic;
+    switch (m) {
+      case 'reaction_catch':
+        return { mechanic: m, cursor: 0.1, dir: 1, speed: cfg.speed || 1.1, hits: 0, targetHits: cfg.targetHits || 3, misses: 0, zoneMin: 0.34, zoneMax: 0.66 };
+      case 'physics_balance':
+        return { mechanic: m, pos: 0.5, vel: 0, drift: cfg.drift || 0.85, holdSec: 0, targetHoldSec: cfg.holdSec || 2.3, safeMin: 0.3, safeMax: 0.7 };
+      case 'rhythm_combo':
+        return { mechanic: m, cursor: 0, speed: 1.25, hits: 0, targetHits: cfg.targetHits || 3, misses: 0, hitMin: 0.36, hitMax: 0.64 };
+      case 'anomaly_spot': {
+        const size = cfg.gridSize || 9;
+        const anomalyIndex = Math.floor(rng() * size);
+        return { mechanic: m, gridSize: size, anomalyIndex, normalIcon: cfg.normalIcon || '⚙', anomalyIcon: cfg.anomalyIcon || '✖', wrongClicks: 0 };
+      }
+      case 'order_memory':
+        return { mechanic: m, sequence: (cfg.sequence || ['▲', '●', '■', '◆']).slice(), revealSec: 1.6, input: [], wrongClicks: 0 };
+      case 'swipe_sort':
+        return { mechanic: m, items: (cfg.items || []).slice(), index: 0, correct: 0, wrong: 0, leftLabel: cfg.leftLabel || '왼쪽', rightLabel: cfg.rightLabel || '오른쪽' };
+      case 'emotion_cue':
+        return { mechanic: m, cue: cfg.cue || '', options: (cfg.options || []).slice() };
+      case 'pos_math':
+        return { mechanic: m, question: cfg.question || '', options: (cfg.options || []).slice(), answerIndex: cfg.answerIndex || 0 };
+      case 'multi_gauge':
+        return { mechanic: m, labels: cfg.gauges || ['A', 'B'], vals: [0.35, 0.4], holdSec: 0, targetHoldSec: 1.4, min: 0.55, max: 0.85 };
+      case 'spatial_move':
+        return { mechanic: m, route: (cfg.route || ['phone', 'work', 'counter']).slice(), step: 0, wrong: 0 };
+      default:
+        return null;
+    }
+  }
+
+  function activateEvent(queueEntryId) {
+    const entry = state.activeQueue.find((q) => q.id === queueEntryId);
+    if (!entry) return false;
+    state.activeEventId = entry.id;
+    state.activeStepIndex = 0;
+    state.activeEventShownTs = nowFn();
+    state.crisisQueueOrder.push(entry.baseId);
+    if (entry.event.zone && state.zonePath[state.zonePath.length - 1] !== entry.event.zone) {
+      state.zonePath.push(entry.event.zone);
+    }
+    if (entry.event.modifier) {
+      setModifier(entry.event.modifier, 7);
+    }
+    state.miniState = entry.event.type === 'minigame' ? initMiniGameState(entry.event) : null;
+    bus.emit(EVENTS.EVENT_ACTIVATE, { entry, miniState: state.miniState });
+    return true;
+  }
+
+  function getActiveEntry() {
+    return state.activeQueue.find((q) => q.id === state.activeEventId) || null;
+  }
+
+  function trackEasterTag(tag) {
+    if (!tag || !state.store || !state.store.easterEgg) return;
+    state.easterTags[tag] = (state.easterTags[tag] || 0) + 1;
+    const egg = state.store.easterEgg;
+    if (!state.easterUnlocked && tag === egg.triggerTag && state.easterTags[tag] >= (egg.requiredCount || 2)) {
+      state.easterUnlocked = true;
+      state.wageTips += 2000;
+      bus.emit(EVENTS.EASTER_EGG, { easterEgg: egg });
+      bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'easterEgg' });
+      bus.emit(EVENTS.TOAST, { kind: 'easter', text: `히든 업적 해금: ${egg.stampTitle}! (+2,000원)` });
+    }
+  }
+
+  function finishQueueEntry(entryId) {
+    state.activeQueue = state.activeQueue.filter((q) => q.id !== entryId);
+    state.completedEventIds.push(entryId);
+    state.activeEventId = null;
+    state.activeStepIndex = 0;
+    state.miniState = null;
+
+    if (state.activeQueue.length > 0) {
+      activateEvent(state.activeQueue[0].id);
+    } else if (state.fsmState === STATES.PLAYING && state.elapsedSec < WORK_PHASE_SECONDS - 2) {
+      spawnNextEvent();
+    }
+  }
+
+  function awardComboAndWage(baseDelta, isSuccess) {
+    const mult = state.activeModifier === 'fever2x' ? 2 : 1;
+    if (isSuccess) {
+      state.combo += 1;
+      state.maxCombo = Math.max(state.maxCombo, state.combo);
+      const bonus = Math.round(baseDelta * mult);
+      state.wageBonus += bonus;
+      if (state.combo >= 3) {
+        state.wageTips += 300 * mult;
+        bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'combo' });
+        if (state.combo === 4 && state.activeModifier !== 'fever2x') {
+          setModifier('fever2x', 8);
+          bus.emit(EVENTS.TOAST, { kind: 'fever', text: '4콤보 피버! 시급 보너스 2배!' });
+        }
+      } else {
+        bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'coin' });
+      }
+      return bonus;
+    }
+    state.combo = 0;
+    const pen = Math.abs(Math.round(baseDelta));
+    state.wagePenalty += pen;
+    bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'penalty' });
+    const nags = (state.store && state.store.boss && state.store.boss.nagLines) || ['서둘러!'];
+    const nag = nags[Math.floor(rng() * nags.length)];
+    bus.emit(EVENTS.TOAST, { kind: 'nag', text: `${state.store.boss.name}: "${nag}" (-${pen.toLocaleString()}원)` });
+    return -pen;
+  }
+
+  /**
+   * Resolve a story_chain or quick choice.
+   */
+  function chooseOption(choiceId) {
+    if (state.fsmState !== STATES.PLAYING) return null;
+    const entry = getActiveEntry();
+    if (!entry) return null;
+    const ev = entry.event;
+    const stepObj = ev.type === 'chain' && Array.isArray(ev.steps) ? ev.steps[state.activeStepIndex] : ev;
+    if (!stepObj || !Array.isArray(stepObj.choices)) return null;
+    const choice = stepObj.choices.find((c) => c.id === choiceId) || stepObj.choices[0];
+    if (!choice) return null;
+
+    const reactionMs = Math.max(25, nowFn() - state.activeEventShownTs);
+    const wageDelta = awardComboAndWage(choice.wageDelta || ev.baseReward || 800, true);
+    const log = createActionLog({
+      ts: nowFn(),
+      eventId: ev.id,
+      mechanic: ev.mechanic,
+      zone: ev.zone,
+      stepIndex: state.activeStepIndex,
+      choiceId: choice.id,
+      riasec: choice.riasec,
+      ksa: choice.ksa,
+      evidence: choice.evidence,
+      reactionMs,
+      promptChars: (stepObj.prompt || ev.prompt || '').length,
+      success: true,
+      wageDelta,
+      comboAtAction: state.combo,
+      timedOut: false,
+      easterTag: choice.easterTag || null,
+    });
+    state.actionLogs.push(log);
+    if (choice.easterTag) trackEasterTag(choice.easterTag);
+
+    bus.emit(EVENTS.ACTION_RESOLVED, { log, entry });
+
+    if (ev.type === 'chain' && Array.isArray(ev.steps) && state.activeStepIndex + 1 < ev.steps.length) {
+      state.activeStepIndex += 1;
+      state.activeEventShownTs = nowFn();
+      entry.remainingSec = Math.max(entry.remainingSec, 9);
+      bus.emit(EVENTS.EVENT_ACTIVATE, { entry, stepIndex: state.activeStepIndex, miniState: null });
+      return { completed: false, nextStep: state.activeStepIndex, log };
+    }
+
+    finishQueueEntry(entry.id);
+    return { completed: true, log };
+  }
+
+  /**
+   * Complete an active mini-game and record MiniGameResult.
+   */
+  function completeMiniGame(success, accuracy) {
+    const entry = getActiveEntry();
+    if (!entry) return null;
+    const ev = entry.event;
+    const cfg = ev.minigameConfig || {};
+    const reactionMs = Math.max(80, nowFn() - state.activeEventShownTs);
+    const scoreDelta = awardComboAndWage(success ? (ev.baseReward || 1350) : (ev.penalty || 500), success);
+
+    const res = createMiniGameResult({
+      eventId: ev.id,
+      mechanic: ev.mechanic,
+      success,
+      accuracy,
+      reactionMs,
+      scoreDelta,
+      riasec: cfg.riasec || {},
+      ksa: cfg.ksa || [],
+      evidence: cfg.evidence || '',
+      easterTag: cfg.easterTag || null,
+    });
+    state.miniGameResults.push(res);
+    state.actionLogs.push(
+      createActionLog({
+        ts: nowFn(),
+        eventId: ev.id,
+        mechanic: ev.mechanic,
+        zone: ev.zone,
+        choiceId: success ? 'mg_pass' : 'mg_fail',
+        riasec: res.riasec,
+        ksa: res.ksa,
+        evidence: res.evidence,
+        reactionMs,
+        promptChars: (ev.prompt || '').length,
+        success,
+        wageDelta: scoreDelta,
+        comboAtAction: state.combo,
+        timedOut: false,
+      })
+    );
+    bus.emit(EVENTS.MINIGAME_DONE, { result: res, entry });
+    finishQueueEntry(entry.id);
+    return res;
+  }
+
+  /**
+   * Unified input handler for all 10 interactive arcade mini-games.
+   */
+  function interactMiniGame(action, payload = {}) {
+    if (state.fsmState !== STATES.PLAYING || !state.miniState) return null;
+    const ms = state.miniState;
+    bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'tap' });
+
+    switch (ms.mechanic) {
+      case 'reaction_catch':
+      case 'rhythm_combo': {
+        const min = ms.zoneMin != null ? ms.zoneMin : ms.hitMin;
+        const max = ms.zoneMax != null ? ms.zoneMax : ms.hitMax;
+        if (ms.cursor >= min && ms.cursor <= max) {
+          ms.hits += 1;
+          if (ms.hits >= ms.targetHits) {
+            const acc = ms.hits / Math.max(1, ms.hits + ms.misses);
+            return completeMiniGame(true, acc);
+          }
+        } else {
+          ms.misses += 1;
+          if (ms.misses >= 3) {
+            return completeMiniGame(false, ms.hits / (ms.hits + ms.misses));
+          }
+        }
+        return { done: false, miniState: ms };
+      }
+
+      case 'physics_balance': {
+        const nudge = action === 'left' ? -0.14 : 0.14;
+        ms.pos = Math.max(0.05, Math.min(0.95, ms.pos + nudge));
+        return { done: false, miniState: ms };
+      }
+
+      case 'anomaly_spot': {
+        const idx = Number(payload.index);
+        if (idx === ms.anomalyIndex) {
+          return completeMiniGame(true, 1 / (1 + ms.wrongClicks));
+        }
+        ms.wrongClicks += 1;
+        if (ms.wrongClicks >= 2) return completeMiniGame(false, 0.2);
+        return { done: false, miniState: ms };
+      }
+
+      case 'order_memory': {
+        if (ms.revealSec > 0) return { done: false, miniState: ms };
+        const sym = payload.symbol;
+        const expected = ms.sequence[ms.input.length];
+        if (sym === expected) {
+          ms.input.push(sym);
+          if (ms.input.length >= ms.sequence.length) {
+            return completeMiniGame(true, 1 / (1 + ms.wrongClicks));
+          }
+        } else {
+          ms.wrongClicks += 1;
+          ms.input = [];
+          if (ms.wrongClicks >= 2) return completeMiniGame(false, 0.25);
+        }
+        return { done: false, miniState: ms };
+      }
+
+      case 'swipe_sort': {
+        const current = ms.items[ms.index];
+        if (!current) return completeMiniGame(true, 1);
+        if (action === current.side) ms.correct += 1;
+        else ms.wrong += 1;
+        ms.index += 1;
+        if (ms.index >= ms.items.length) {
+          const acc = ms.correct / Math.max(1, ms.items.length);
+          return completeMiniGame(acc >= 0.75, acc);
+        }
+        return { done: false, miniState: ms };
+      }
+
+      case 'emotion_cue': {
+        const idx = Number(payload.index);
+        const opt = ms.options[idx];
+        return completeMiniGame(Boolean(opt && opt.correct), opt && opt.correct ? 1 : 0.2);
+      }
+
+      case 'pos_math': {
+        const idx = Number(payload.index);
+        const ok = idx === ms.answerIndex;
+        return completeMiniGame(ok, ok ? 1 : 0.2);
+      }
+
+      case 'multi_gauge': {
+        const gIdx = Number(payload.gaugeIndex || 0);
+        const delta = action === 'vent' ? -0.14 : 0.16;
+        if (ms.vals[gIdx] != null) {
+          ms.vals[gIdx] = Math.max(0.05, Math.min(0.98, ms.vals[gIdx] + delta));
+        }
+        return { done: false, miniState: ms };
+      }
+
+      case 'spatial_move': {
+        const zoneId = payload.zoneId;
+        if (zoneId) state.zonePath.push(zoneId);
+        if (zoneId === ms.route[ms.step]) {
+          ms.step += 1;
+          if (ms.step >= ms.route.length) {
+            return completeMiniGame(true, 1 / (1 + ms.wrong));
+          }
+        } else {
+          ms.wrong += 1;
+          if (ms.wrong >= 2) return completeMiniGame(false, 0.3);
+        }
+        return { done: false, miniState: ms };
+      }
+
+      default:
+        return null;
+    }
+  }
+
+  function handleZoneClick(zoneId) {
+    if (state.fsmState !== STATES.PLAYING) return;
+    if (state.miniState && state.miniState.mechanic === 'spatial_move') {
+      interactMiniGame('zone', { zoneId });
+      return;
+    }
+    const matching = state.activeQueue.find((q) => q.event.zone === zoneId);
+    if (matching && matching.id !== state.activeEventId) {
+      activateEvent(matching.id);
+    } else if (state.zonePath[state.zonePath.length - 1] !== zoneId) {
+      state.zonePath.push(zoneId);
+    }
+  }
+
+  function handleEventTimeout(entry) {
+    const ev = entry.event;
+    const pen = awardComboAndWage(ev.penalty || 550, false);
+    state.actionLogs.push(
+      createActionLog({
+        ts: nowFn(),
+        eventId: ev.id,
+        mechanic: ev.mechanic,
+        zone: ev.zone,
+        choiceId: 'timeout',
+        riasec: {},
+        ksa: [],
+        evidence: '',
+        reactionMs: Math.round((ev.timeLimitSec || 10) * 1000),
+        promptChars: (ev.prompt || '').length,
+        success: false,
+        wageDelta: pen,
+        comboAtAction: 0,
+        timedOut: true,
+      })
+    );
+    finishQueueEntry(entry.id);
+  }
+
+  function startBossFight() {
+    clearModifier();
+    state.activeQueue = [];
+    state.activeEventId = null;
+    state.miniState = null;
+
+    // Determine opening boss branch from shift performance
+    const successCount = state.actionLogs.filter((l) => l.success).length;
+    const totalCount = Math.max(1, state.actionLogs.length);
+    const ratio = successCount / totalCount;
+    if (ratio >= 0.78 && state.wagePenalty <= 1200) state.bossBranch = 'high';
+    else if (ratio >= 0.45) state.bossBranch = 'mid';
+    else state.bossBranch = 'low';
+
+    state.bossTurnIndex = 0;
+    state.bossTurnsWon = 0;
+    state.bossBonusWage = 0;
+    state.bossRebuttalAxes = [];
+    state.bossTimerSec = BOSS_PHASE_SECONDS;
+
+    setState(STATES.BOSS_FIGHT);
+    bus.emit(EVENTS.BOSS_START, {
+      branch: state.bossBranch,
+      branchInfo: state.store.bossFight.branches[state.bossBranch],
+      turn: state.store.bossFight.turns[0],
+    });
+    bus.emit(EVENTS.AUDIO_EVENT, { type: 'bgm', name: 'boss' });
+  }
+
+  function chooseBossCard(cardId) {
+    if (state.fsmState !== STATES.BOSS_FIGHT || !state.store) return null;
+    const turns = state.store.bossFight.turns || [];
+    const turn = turns[state.bossTurnIndex];
+    if (!turn) return finishBossFight();
+    const card = turn.cards.find((c) => c.id === cardId) || turn.cards[0];
+
+    state.bossTurnsWon += 1;
+    state.bossBonusWage += Number(card.winBonus || 1800);
+    if (card.axis) state.bossRebuttalAxes.push(card.axis);
+
+    const log = createActionLog({
+      ts: nowFn(),
+      eventId: `boss_turn_${state.bossTurnIndex + 1}`,
+      mechanic: 'boss_rebuttal',
+      zone: 'counter',
+      choiceId: card.id,
+      riasec: card.riasec,
+      ksa: card.ksa,
+      evidence: card.evidence,
+      reactionMs: Math.max(250, Math.round((BOSS_PHASE_SECONDS - state.bossTimerSec) * 300)),
+      promptChars: (turn.bossPrompt || '').length,
+      success: true,
+      wageDelta: card.winBonus || 1800,
+      comboAtAction: state.bossTurnsWon,
+      timedOut: false,
+    });
+    state.actionLogs.push(log);
+
+    bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'bossHit' });
+    state.bossTurnIndex += 1;
+
+    if (state.bossTurnIndex >= turns.length) {
+      return finishBossFight();
+    }
+    bus.emit(EVENTS.BOSS_TURN, {
+      turnIndex: state.bossTurnIndex,
+      turn: turns[state.bossTurnIndex],
+      turnsWon: state.bossTurnsWon,
+    });
+    return { done: false, turnIndex: state.bossTurnIndex };
+  }
+
+  function finishBossFight() {
+    const praise = (state.store && state.store.boss && state.store.boss.praiseLines) || ['수고했어!'];
+    const bossLine = state.bossTurnsWon >= 2
+      ? praise[0]
+      : '알았어, 알았어! 2026 최저시급 맞춰서 깔끔하게 정산해 줄게!';
+    state.bossOutcome = createBossOutcome({
+      branch: state.bossBranch,
+      turnsWon: state.bossTurnsWon,
+      bonusWage: state.bossBonusWage,
+      rebuttalAxes: state.bossRebuttalAxes,
+      bossLine,
+    });
+    bus.emit(EVENTS.BOSS_DONE, { outcome: state.bossOutcome });
+    bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'clear' });
+    bus.emit(EVENTS.AUDIO_EVENT, { type: 'bgm', name: 'receipt' });
+    stopLoop();
+    clearSnapshot();
+    setState(STATES.RECEIPT);
+    bus.emit(EVENTS.SHIFT_COMPLETE, { payload: buildProfilerPayload() });
+    return { done: true, outcome: state.bossOutcome };
+  }
+
+  function buildProfilerPayload() {
+    return {
+      storeId: state.store ? state.store.id : '',
+      storeMeta: state.store || {},
+      elapsedSec: Math.max(SHIFT_SECONDS, Math.round(state.elapsedSec)),
+      wageBase: state.wageBase,
+      wageBonus: state.wageBonus,
+      wageTips: state.wageTips,
+      wagePenalty: state.wagePenalty,
+      actionLogs: state.actionLogs.slice(),
+      miniGameResults: state.miniGameResults.slice(),
+      tutorialResult: { answers: state.tutorialAnswers.slice() },
+      bossOutcome: state.bossOutcome,
+      zonePath: state.zonePath.slice(),
+      crisisQueueOrder: state.crisisQueueOrder.slice(),
+      easterUnlocked: state.easterUnlocked,
+    };
+  }
+
+  /**
+   * Core simulation tick (clamped dt <= 0.05s). Callable directly by headless simulator.
+   */
+  function step(rawDtSec) {
+    if (paused) return;
+    const dt = Math.min(Math.max(0, Number(rawDtSec) || 0), 0.05);
+    if (dt <= 0) return;
+
+    if (state.fsmState === STATES.PLAYING) {
+      state.elapsedSec += dt;
+      state.remainingSec = Math.max(0, SHIFT_SECONDS - state.elapsedSec);
+
+      // Update active modifier timer
+      if (state.activeModifier) {
+        state.modifierTimerSec -= dt;
+        if (state.modifierTimerSec <= 0) clearModifier();
+      }
+
+      // Pacing: 0~10s single warmup; 10~52s wave multi-crisis; 52~72s peak rush
+      const maxConcurrent = state.elapsedSec < 10 ? 1 : state.elapsedSec < 52 ? 2 : 3;
+      const spawnInterval = state.elapsedSec < 10 ? 6.5 : state.elapsedSec < 52 ? 5.2 : 3.6;
+
+      state.nextSpawnInSec -= dt;
+      if (state.nextSpawnInSec <= 0 && state.activeQueue.length < maxConcurrent) {
+        spawnNextEvent();
+        state.nextSpawnInSec = spawnInterval;
+      }
+
+      // Tick mini-game continuous physics
+      if (state.miniState) {
+        const ms = state.miniState;
+        if (ms.mechanic === 'reaction_catch') {
+          ms.cursor += ms.dir * ms.speed * dt;
+          if (ms.cursor >= 1) { ms.cursor = 1; ms.dir = -1; }
+          if (ms.cursor <= 0) { ms.cursor = 0; ms.dir = 1; }
+        } else if (ms.mechanic === 'rhythm_combo') {
+          ms.cursor = (ms.cursor + ms.speed * dt) % 1;
+        } else if (ms.mechanic === 'physics_balance') {
+          const wobble = Math.sin(state.elapsedSec * 3.8) * ms.drift * 0.42;
+          ms.pos = Math.max(0.05, Math.min(0.95, ms.pos + wobble * dt));
+          if (ms.pos >= ms.safeMin && ms.pos <= ms.safeMax) {
+            ms.holdSec += dt;
+            if (ms.holdSec >= ms.targetHoldSec) {
+              completeMiniGame(true, 1);
+            }
+          }
+        } else if (ms.mechanic === 'order_memory' && ms.revealSec > 0) {
+          ms.revealSec = Math.max(0, ms.revealSec - dt);
+        } else if (ms.mechanic === 'multi_gauge') {
+          ms.vals[0] = Math.max(0.05, ms.vals[0] - 0.14 * dt);
+          ms.vals[1] = Math.max(0.05, ms.vals[1] - 0.11 * dt);
+          if (ms.vals[0] >= ms.min && ms.vals[0] <= ms.max && ms.vals[1] >= ms.min && ms.vals[1] <= ms.max) {
+            ms.holdSec += dt;
+            if (ms.holdSec >= ms.targetHoldSec) {
+              completeMiniGame(true, 1);
+            }
+          }
+        }
+      }
+
+      // Tick queue timers (never mid-game gameover: timeout deducts penalty + boss nag)
+      for (const entry of state.activeQueue.slice()) {
+        entry.remainingSec -= dt;
+        if (entry.remainingSec <= 0) {
+          handleEventTimeout(entry);
+        }
+      }
+
+      // Transition to Boss Fight at 72s
+      if (state.elapsedSec >= WORK_PHASE_SECONDS) {
+        startBossFight();
+        return;
+      }
+
+      bus.emit(EVENTS.SHIFT_TICK, getPublicState());
+    } else if (state.fsmState === STATES.BOSS_FIGHT) {
+      state.elapsedSec += dt;
+      state.remainingSec = Math.max(0, SHIFT_SECONDS - state.elapsedSec);
+      state.bossTimerSec = Math.max(0, state.bossTimerSec - dt);
+      bus.emit(EVENTS.SHIFT_TICK, getPublicState());
+      if (state.bossTimerSec <= 0) {
+        finishBossFight();
+      }
+    }
+  }
+
+  function startLoop() {
+    if (typeof requestAnimationFrame !== 'function') return;
+    stopLoop();
+    lastFrameTs = performance.now();
+    const frame = (ts) => {
+      const rawDt = (ts - lastFrameTs) / 1000;
+      lastFrameTs = ts;
+      step(rawDt);
+      if (state.fsmState === STATES.PLAYING || state.fsmState === STATES.BOSS_FIGHT) {
+        rafId = requestAnimationFrame(frame);
+      } else {
+        rafId = null;
+      }
+    };
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function stopLoop() {
+    if (rafId !== null && typeof cancelAnimationFrame === 'function') {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  function setPaused(flag) {
+    paused = Boolean(flag);
+    if (!paused) lastFrameTs = typeof performance !== 'undefined' ? performance.now() : 0;
+  }
+
+  function saveSnapshot() {
+    const snap = createSaveSnapshot({
+      savedAt: nowFn(),
+      fsmState: state.fsmState,
+      profile: state.profile,
+      storeId: state.store ? state.store.id : '',
+      elapsedSec: state.elapsedSec,
+      remainingSec: state.remainingSec,
+      wageBase: state.wageBase,
+      wageBonus: state.wageBonus,
+      wageTips: state.wageTips,
+      wagePenalty: state.wagePenalty,
+      combo: state.combo,
+      maxCombo: state.maxCombo,
+      activeQueue: state.activeQueue.map((q) => ({ id: q.id, baseId: q.baseId, remainingSec: q.remainingSec, maxSec: q.maxSec })),
+      completedEventIds: state.completedEventIds,
+      crisisQueueOrder: state.crisisQueueOrder,
+      zonePath: state.zonePath,
+      actionLogs: state.actionLogs,
+      miniGameResults: state.miniGameResults,
+      tutorialResult: { answers: state.tutorialAnswers.slice() },
+      bossOutcome: state.bossOutcome,
+      easterUnlocked: state.easterUnlocked,
+    });
+    if (useStorage) {
+      try {
+        window.localStorage.setItem(SNAPSHOT_STORAGE_KEY, JSON.stringify(snap));
+      } catch {
+        /* ignore quota */
+      }
+    }
+    bus.emit(EVENTS.SNAPSHOT_SAVED, snap);
+    return snap;
+  }
+
+  function loadSnapshot() {
+    if (!useStorage) return null;
+    try {
+      const raw = window.localStorage.getItem(SNAPSHOT_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function clearSnapshot() {
+    if (!useStorage) return;
+    try {
+      window.localStorage.removeItem(SNAPSHOT_STORAGE_KEY);
+    } catch {
+      /* ignore */
+    }
+  }
+
+  function restoreSnapshot(snap, storeData) {
+    if (!snap || !storeData) return false;
+    state.profile = createPlayerProfile(snap.profile);
+    state.store = storeData;
+    state.elapsedSec = Number(snap.elapsedSec || 0);
+    state.remainingSec = Number(snap.remainingSec || SHIFT_SECONDS);
+    state.wageBase = Number(snap.wageBase || Math.round(MIN_WAGE_2026 * 1.5));
+    state.wageBonus = Number(snap.wageBonus || 0);
+    state.wageTips = Number(snap.wageTips || 0);
+    state.wagePenalty = Number(snap.wagePenalty || 0);
+    state.combo = Number(snap.combo || 0);
+    state.maxCombo = Number(snap.maxCombo || 0);
+    state.completedEventIds = Array.isArray(snap.completedEventIds) ? snap.completedEventIds.slice() : [];
+    state.crisisQueueOrder = Array.isArray(snap.crisisQueueOrder) ? snap.crisisQueueOrder.slice() : [];
+    state.zonePath = Array.isArray(snap.zonePath) && snap.zonePath.length ? snap.zonePath.slice() : ['counter'];
+    state.actionLogs = Array.isArray(snap.actionLogs) ? snap.actionLogs.slice() : [];
+    state.miniGameResults = Array.isArray(snap.miniGameResults) ? snap.miniGameResults.slice() : [];
+    state.tutorialAnswers = (snap.tutorialResult && Array.isArray(snap.tutorialResult.answers)) ? snap.tutorialResult.answers.slice() : [];
+    state.easterUnlocked = Boolean(snap.easterUnlocked);
+    state.eventDeck = buildEventDeck(storeData);
+
+    // Rebuild active queue entries referencing storeData.events
+    state.activeQueue = [];
+    for (const q of snap.activeQueue || []) {
+      const ev = (storeData.events || []).find((e) => e.id === q.baseId);
+      if (ev) {
+        state.activeQueue.push({
+          id: q.id,
+          baseId: ev.id,
+          event: ev,
+          remainingSec: Math.max(4, Number(q.remainingSec || 8)),
+          maxSec: Number(q.maxSec || ev.timeLimitSec || 12),
+          spawnedAt: nowFn(),
+        });
+      }
+    }
+    if (state.activeQueue.length === 0) spawnNextEvent();
+    state.activeEventId = null;
+    if (state.activeQueue[0]) activateEvent(state.activeQueue[0].id);
+
+    paused = false;
+    setState(snap.fsmState === STATES.BOSS_FIGHT ? STATES.BOSS_FIGHT : STATES.PLAYING);
+    startLoop();
+    return true;
+  }
+
+  function getPublicState() {
+    return {
+      fsmState: state.fsmState,
+      paused,
+      profile: state.profile,
+      store: state.store,
+      tutorialNode:
+        state.tutorialData && state.tutorialNodeId
+          ? state.tutorialData.nodes.find((n) => n.id === state.tutorialNodeId) || null
+          : null,
+      elapsedSec: state.elapsedSec,
+      remainingSec: state.remainingSec,
+      wageTotal: Math.max(0, state.wageBase + state.wageBonus + state.wageTips + state.bossBonusWage - state.wagePenalty),
+      wageBase: state.wageBase,
+      wageBonus: state.wageBonus,
+      wageTips: state.wageTips,
+      wagePenalty: state.wagePenalty,
+      combo: state.combo,
+      maxCombo: state.maxCombo,
+      activeQueue: state.activeQueue,
+      activeEntry: getActiveEntry(),
+      activeStepIndex: state.activeStepIndex,
+      miniState: state.miniState,
+      activeModifier: state.activeModifier,
+      bossBranch: state.bossBranch,
+      bossTurnIndex: state.bossTurnIndex,
+      bossTurnsWon: state.bossTurnsWon,
+      bossTimerSec: state.bossTimerSec,
+      easterUnlocked: state.easterUnlocked,
+      actionCount: state.actionLogs.length,
+    };
+  }
+
+  if (typeof document !== 'undefined' && options.autoVisibilityPause !== false) {
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && (state.fsmState === STATES.PLAYING || state.fsmState === STATES.BOSS_FIGHT)) {
+        setPaused(true);
+      }
+    });
+  }
+
+  return {
+    getState: getPublicState,
+    setState,
+    updateProfile,
+    selectStore,
+    startTutorial,
+    answerTutorial,
+    skipTutorial,
+    startShift,
+    activateEvent,
+    chooseOption,
+    interactMiniGame,
+    handleZoneClick,
+    chooseBossCard,
+    step,
+    setPaused,
+    stopLoop,
+    saveSnapshot,
+    loadSnapshot,
+    restoreSnapshot,
+    clearSnapshot,
+    buildProfilerPayload,
+  };
+}
+
+if (typeof window !== 'undefined') {
+  window.ALBARUSH_ENGINE_FACTORY = createGameEngine;
+}
+export default createGameEngine;

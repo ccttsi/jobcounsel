@@ -1,0 +1,397 @@
+{
+  "id": "store-4",
+  "name": "포근한 동네 북&펫 라운지",
+  "shortName": "동네 북&펫라운지",
+  "primaryAxis": "S",
+  "accent": "#4d8b55",
+  "accentInk": "#f7fff8",
+  "floorColor": "#27231e",
+  "wallColor": "#3a332b",
+  "tagline": "책 냄새랑 댕냥이 발소리! 사람 마음 잘 읽는 따뜻한 대타 구해요!",
+  "openingHook": "2026년 최저시급 10,320원 꿀알바라 적혀 있었죠? 손님도 강아지도 웃게 해 주면 정산 때 챙겨 드릴게요!",
+  "boss": {
+    "name": "한소라 사장님",
+    "spriteId": "boss_s",
+    "outfit": "앞치마 다정한 사장님",
+    "nagLines": [
+      "아이쿠, 강아지 물그릇이 비었네! 빨리 채워 줘요!",
+      "어르신 책 찾으시는데 눈높이 맞춰 도와드려야지!",
+      "라운지 분위기가 제일 중요해요, 서둘러요!"
+    ],
+    "praiseLines": [
+      "어머, 손님 표정이 확 풀렸네요! 고마워요!",
+      "우리 라운지 댕냥이들이 벌써 따르는데요?"
+    ]
+  },
+  "zones": [
+    { "id": "counter", "label": "음료카운터", "x": 0.18, "y": 0.68 },
+    { "id": "work", "label": "펫케어존", "x": 0.50, "y": 0.40 },
+    { "id": "hall", "label": "독서라운지", "x": 0.80, "y": 0.66 },
+    { "id": "phone", "label": "서재코너", "x": 0.22, "y": 0.34 }
+  ],
+  "easterEgg": {
+    "id": "egg_paw_bookmark",
+    "triggerTag": "paw_stamp",
+    "requiredCount": 2,
+    "stampTitle": "동네 댕냥이 명예 집사",
+    "bossSecretLine": "사실 여기 단골 어르신들이랑 강아지들이 외롭지 않게 만든 공간이에요. 오늘 따뜻한 마음씨 덕분에 가게가 환해졌어요."
+  },
+  "bossFight": {
+    "branches": {
+      "high": {
+        "title": "말로 떼우기 시전",
+        "line": "오늘 진짜 가족처럼 잘해 줬어요! 우리 사이에 시급 대신 무제한 독서권이랑 간식 쿠폰 어때요?"
+      },
+      "mid": {
+        "title": "정으로 후려치기",
+        "line": "강아지랑 놀던 시간은 힐링이었잖아요~ 그만큼 시급에서 조금만 깎고 정산해도 이해해 주죠?"
+      },
+      "low": {
+        "title": "부당 배상 요구",
+        "line": "아까 강아지 간식 봉지 하나가 찢어졌던데, 그 값만큼 오늘 알바비에서 빼야겠어요."
+      }
+    },
+    "turns": [
+      {
+        "bossPrompt": "사장님이 다정하게 웃으며 정산 금액을 슬쩍 줄인다. 첫 반격!",
+        "cards": [
+          { "id": "b1_s", "axis": "S", "label": "가게를 아끼는 마음만큼 일한 대가도 서로 존중해야 오래 함께한다고 말한다", "riasec": { "S": 9, "E": 4 }, "ksa": ["건강한경계", "존중소통"], "evidence": "따뜻한 관계를 해치지 않으면서 정당한 보상의 경계를 지켰다", "winBonus": 1900 },
+          { "id": "b1_c", "axis": "C", "label": "2026 최저시급 10,320원은 쿠폰 대체 불가, 전액 통화 지급 기준임을 짚는다", "riasec": { "C": 9, "I": 3 }, "ksa": ["급여원칙", "기준확인"], "evidence": "쿠폰 대체 불가와 최저임금 기준을 명확히 짚었다", "winBonus": 1950 },
+          { "id": "b1_i", "axis": "I", "label": "반려동물 케어 시간도 핵심 직무에 포함됨을 업무 내역으로 설명한다", "riasec": { "I": 9, "C": 4 }, "ksa": ["직무정의", "논리설명"], "evidence": "반려동물 돌봄이 정식 업무임을 명확히 입증했다", "winBonus": 1900 }
+        ]
+      },
+      {
+        "bossPrompt": "사장님이 앞치마 주머니를 만지작거린다. 두 번째 반격!",
+        "cards": [
+          { "id": "b2_e", "axis": "E", "label": "오늘 새로 가입한 멤버십 손님 4명 성과를 짚으며 보너스까지 당당히 요청한다", "riasec": { "E": 9, "S": 3 }, "ksa": ["성과협상", "가치어필"], "evidence": "신규 멤버십 성과를 근거로 정당한 대우를 이끌었다", "winBonus": 2050 },
+          { "id": "b2_a", "axis": "A", "label": "손님 추천 도서 코너를 예쁘게 꾸며 둔 가치를 전하며 깔끔한 정산을 제안한다", "riasec": { "A": 8, "S": 4 }, "ksa": ["공간기여", "감성설득"], "evidence": "라운지 분위기를 살린 기여를 부드럽게 어필했다", "winBonus": 1850 },
+          { "id": "b2_r", "axis": "R", "label": "펫 펜스 잠금장치와 책장 흔들림까지 고쳐 둔 점을 직접 보여 준다", "riasec": { "R": 8, "C": 4 }, "ksa": ["시설개선", "실물증명"], "evidence": "안전 시설까지 정비한 실질 기여를 입증했다", "winBonus": 1850 }
+        ]
+      },
+      {
+        "bossPrompt": "마지막 한 수! 사장님이 고개를 끄덕이며 지갑을 연다.",
+        "cards": [
+          { "id": "b3_s", "axis": "S", "label": "깔끔히 정산해 주시면 다음 주말 대타도 기꺼이 도우러 오겠다고 웃는다", "riasec": { "S": 9, "E": 3 }, "ksa": ["신뢰마무리", "재협업제안"], "evidence": "상호 신뢰를 지키는 마무리를 끌어냈다", "winBonus": 2000 },
+          { "id": "b3_c", "axis": "C", "label": "근무 시간과 정산 영수증 금액을 함께 확인해 깔끔히 마친다", "riasec": { "C": 9, "I": 3 }, "ksa": ["정산완결", "증빙확인"], "evidence": "정산 명세를 빠짐없이 확인하고 깔끔히 마무리했다", "winBonus": 1950 },
+          { "id": "b3_i", "axis": "I", "label": "경미한 소모품 파손은 임금에서 임의 공제할 수 없음을 차분히 마무리한다", "riasec": { "I": 9, "C": 4 }, "ksa": ["원칙수호", "차분설득"], "evidence": "임의 공제 불가 원칙을 차분히 관철했다", "winBonus": 2050 }
+        ]
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": "s4_chain_1",
+      "type": "chain",
+      "mechanic": "story_chain",
+      "zone": "work",
+      "title": "낯가림 심한 첫 방문 강아지 달래기",
+      "prompt": "처음 온 소형견이 낯선 공간에 놀라 구석에서 떨고 있고, 보호자도 미안해한다.",
+      "urgency": 3,
+      "timeLimitSec": 18,
+      "baseReward": 1800,
+      "penalty": 650,
+      "steps": [
+        {
+          "prompt": "1단계: 강아지가 경계심을 풀지 못한다. 어떻게 다가갈까?",
+          "choices": [
+            { "id": "p1a", "label": "자세를 낮춰 시선을 피한 채 보호자와 먼저 차분히 인사하며 안심시킨다", "riasec": { "S": 9, "I": 3 }, "ksa": ["공감케어", "동물교감"], "evidence": "긴장한 반려견과 보호자의 불안을 차분한 태도로 낮췄다", "wageDelta": 650, "easterTag": "paw_stamp" },
+            { "id": "p1b", "label": "강아지 귀 위치와 꼬리 신호를 관찰해 스트레스 원인이 소음인지 파악한다", "riasec": { "I": 9, "S": 3 }, "ksa": ["행동관찰", "원인파악"], "evidence": "반려견의 비언어 신호를 분석해 긴장 원인을 정확히 찾았다", "wageDelta": 650 },
+            { "id": "p1c", "label": "조용한 창가 칸막이 좌석으로 안전 펜스를 바로 옮겨 공간을 만든다", "riasec": { "R": 8, "S": 4 }, "ksa": ["공간설치", "안전조치"], "evidence": "칸막이 펜스를 즉시 설치해 안전한 적응 구역을 마련했다", "wageDelta": 650 }
+          ]
+        },
+        {
+          "prompt": "2단계: 강아지가 조금 진정됐다. 보호자가 책을 편히 읽으려면?",
+          "choices": [
+            { "id": "p2a", "label": "알레르기 여부를 먼저 확인하고 저자극 수제 간식 체험을 권한다", "riasec": { "C": 8, "S": 5 }, "ksa": ["안전확인", "세심배려"], "evidence": "알레르기 체크를 선행해 안전한 케어 기준을 지켰다", "wageDelta": 650 },
+            { "id": "p2b", "label": "반려동물과 함께 읽기 좋은 에세이와 따뜻한 허브티 세트를 추천한다", "riasec": { "A": 8, "S": 4 }, "ksa": ["감성큐레이션", "분위기조성"], "evidence": "상황에 어울리는 책과 음료로 휴식 경험을 완성했다", "wageDelta": 650 },
+            { "id": "p2c", "label": "주말 펫 적응 모임 멤버십 혜택을 소개해 단골 등록을 제안한다", "riasec": { "E": 9, "S": 3 }, "ksa": ["멤버십유도", "단골확보"], "evidence": "보호자의 니즈에 맞는 모임 멤버십을 제안해 가입을 이끌었다", "wageDelta": 750 }
+          ]
+        },
+        {
+          "prompt": "3단계: 나갈 때 보호자가 너무 고맙다고 인사한다.",
+          "choices": [
+            { "id": "p3a", "label": "강아지 이름과 좋아한 자리를 단골 수첩에 적어 다음 방문을 챙긴다", "riasec": { "C": 8, "S": 5 }, "ksa": ["고객기록", "맞춤기억"], "evidence": "반려견 선호 정보를 기록해 다음 방문 서비스 품질을 높였다", "wageDelta": 650 },
+            { "id": "p3b", "label": "발바닥 도장 찍은 미니 책갈피를 즉석에서 만들어 선물한다", "riasec": { "A": 9, "S": 3 }, "ksa": ["감동선물", "창의연출"], "evidence": "즉석 책갈피 선물로 잊지 못할 추억을 남겼다", "wageDelta": 700, "easterTag": "paw_stamp" },
+            { "id": "p3c", "label": "다음엔 친구 견주분과 함께 오시면 1인 음료 할인된다고 안내한다", "riasec": { "E": 8, "S": 4 }, "ksa": ["소개유도", "구전마케팅"], "evidence": "만족한 고객을 통해 자연스러운 동네 입소문을 열었다", "wageDelta": 750 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_chain_2",
+      "type": "chain",
+      "mechanic": "story_chain",
+      "zone": "hall",
+      "title": "동네 어르신의 옛날 책 찾기 부탁",
+      "prompt": "제목은 가물가물하고 '파란 표지에 기차가 나오던 책'을 찾으시는 어르신이 오셨다.",
+      "urgency": 2,
+      "timeLimitSec": 18,
+      "baseReward": 1750,
+      "penalty": 650,
+      "steps": [
+        {
+          "prompt": "1단계: 단서가 적다. 어떻게 찾아드릴까?",
+          "choices": [
+            { "id": "b1a", "label": "편안히 앉으시게 자리를 권하고 기억나는 장면 이야기를 천천히 듣는다", "riasec": { "S": 9, "I": 2 }, "ksa": ["경청응대", "어르신배려"], "evidence": "서두르지 않고 어르신의 기억을 경청해 핵심 단서를 끌어냈다", "wageDelta": 650 },
+            { "id": "b1b", "label": "출간 시대·장르·기차 키워드로 도서 색인 DB를 교차 검색한다", "riasec": { "I": 9, "C": 4 }, "ksa": ["정보탐색", "키워드조합"], "evidence": "단편 단서를 조합해 도서 색인에서 후보군을 좁혀 냈다", "wageDelta": 650 },
+            { "id": "b1c", "label": "파란 표지 문학 서가 3칸을 직접 훑어 실물 후보 3권을 가져온다", "riasec": { "R": 8, "C": 3 }, "ksa": ["현장탐색", "발빠른실행"], "evidence": "서가를 직접 훑어 실물 후보 책을 신속히 확보했다", "wageDelta": 650 }
+          ]
+        },
+        {
+          "prompt": "2단계: 딱 맞는 책을 찾았는데 글씨가 작아 읽기 힘드실 것 같다.",
+          "choices": [
+            { "id": "b2a", "label": "돋보기 자와 독서대를 챙겨 드리고 조명 밝은 창가로 안내한다", "riasec": { "S": 9, "R": 3 }, "ksa": ["세심지원", "환경배려"], "evidence": "시력 편의를 고려해 독서대와 조명을 세심하게 챙겼다", "wageDelta": 650 },
+            { "id": "b2b", "label": "같은 작가의 큰글자판 도서 재고와 도서관 상호대차 정보를 찾아 적어 준다", "riasec": { "C": 8, "I": 5 }, "ksa": ["대안조사", "정보안내"], "evidence": "큰글자판 대안과 대출 경로까지 꼼꼼히 안내했다", "wageDelta": 650 },
+            { "id": "b2c", "label": "기차 여행 테마의 그림책과 잔잔한 배경음악으로 추억 분위기를 띄운다", "riasec": { "A": 9, "S": 3 }, "ksa": ["감성연출", "추억공감"], "evidence": "기억 속 테마에 맞는 그림책과 분위기로 감동을 더했다", "wageDelta": 650 }
+          ]
+        },
+        {
+          "prompt": "3단계: 어르신이 매주 오고 싶다며 감사해하신다.",
+          "choices": [
+            { "id": "b3a", "label": "동네 어르신 독서 모임 안내지를 큰 글씨로 정리해 건네드린다", "riasec": { "E": 8, "S": 5 }, "ksa": ["커뮤니티연결", "모임활성화"], "evidence": "단독 방문객을 동네 독서 모임으로 자연스럽게 연결했다", "wageDelta": 700 },
+            { "id": "b3b", "label": "다음에 읽으실 추천 목록 3권을 북마크 카드에 또박또박 적어 드린다", "riasec": { "C": 8, "S": 4 }, "ksa": ["맞춤목록", "지속관리"], "evidence": "다음 방문을 위한 맞춤 도서 목록을 정성껏 정리했다", "wageDelta": 650 },
+            { "id": "b3c", "label": "책 읽는 동안 옆에 앉아 조용히 동반하는 순한 강아지를 소개해 드린다", "riasec": { "S": 9, "A": 3 }, "ksa": ["정서교류", "공간매력"], "evidence": "북&펫 라운지만의 따뜻한 교감 경험을 선사했다", "wageDelta": 650 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_chain_3",
+      "type": "chain",
+      "mechanic": "story_chain",
+      "zone": "counter",
+      "title": "주말 독서모임 다과 주문 폭주",
+      "prompt": "갑자기 8인 독서모임이 도착해 음료 8잔과 펫 간식 3개를 동시에 주문했다!",
+      "urgency": 3,
+      "timeLimitSec": 18,
+      "baseReward": 1850,
+      "penalty": 700,
+      "steps": [
+        {
+          "prompt": "1단계: 주문이 한꺼번에 쏟아진다. 어떻게 정리할까?",
+          "choices": [
+            { "id": "k1a", "label": "핫/아이스·디카페인·알레르기 옵션을 표로 묶어 제조 순서를 짠다", "riasec": { "C": 9, "I": 3 }, "ksa": ["주문구조화", "오류방지"], "evidence": "복잡한 단체 주문을 조건별로 묶어 실수 없이 제조했다", "wageDelta": 650 },
+            { "id": "k1b", "label": "먼저 웰컴 워터와 펫 간식을 내드려 대화 시작이 늦어지지 않게 한다", "riasec": { "S": 9, "E": 3 }, "ksa": ["대기케어", "우선순위배려"], "evidence": "모임 흐름이 끊기지 않게 선제 응대로 만족도를 지켰다", "wageDelta": 650 },
+            { "id": "k1c", "label": "단체 8인 세트 할인과 스콘 추가 구성을 제안해 주문도 단순화하고 매출도 올린다", "riasec": { "E": 9, "C": 3 }, "ksa": ["세트제안", "운영효율"], "evidence": "단체 세트 제안으로 제조 효율과 객단가를 동시에 높였다", "wageDelta": 750 }
+          ]
+        },
+        {
+          "prompt": "2단계: 에스프레소 머신 스팀 노즐이 잠깐 막혔다!",
+          "choices": [
+            { "id": "k2a", "label": "스팀 팁을 즉시 분리해 핀으로 뚫고 퍼징 테스트를 마친다", "riasec": { "R": 9, "C": 2 }, "ksa": ["기기처치", "신속복구"], "evidence": "막힌 스팀 노즐을 즉각 정비해 음료 지연을 막았다", "wageDelta": 650 },
+            { "id": "k2b", "label": "우유 온도계와 압력 게이지를 확인해 보일러 이상 여부를 진단한다", "riasec": { "I": 9, "R": 3 }, "ksa": ["원인진단", "안전점검"], "evidence": "압력 수치를 확인해 대형 고장으로 번지는 걸 예방했다", "wageDelta": 650 },
+            { "id": "k2c", "label": "라떼 주문 손님께 직접 우려낸 시그니처 콜드브루 시음을 권한다", "riasec": { "A": 8, "S": 4 }, "ksa": ["메뉴제안", "유연대응"], "evidence": "돌발 상황에서도 매력적인 대안 메뉴로 만족을 이끌었다", "wageDelta": 650 }
+          ]
+        },
+        {
+          "prompt": "3단계: 모임이 끝나고 다음 달 정기 대관을 묻는다.",
+          "choices": [
+            { "id": "k3a", "label": "정기 대관 캘린더를 펼쳐 바로 다음 달 일정을 확정하고 계약 메모를 남긴다", "riasec": { "E": 9, "C": 4 }, "ksa": ["정기계약", "일정확보"], "evidence": "일회성 방문을 월간 정기 대관으로 전환했다", "wageDelta": 750 },
+            { "id": "k3b", "label": "오늘 모임 책 주제에 맞는 다음 달 추천 도서 2권을 곁들여 건넨다", "riasec": { "A": 8, "S": 5 }, "ksa": ["콘텐츠연결", "재방문감동"], "evidence": "모임 주제와 이어지는 추천으로 깊은 인상을 남겼다", "wageDelta": 700 },
+            { "id": "k3c", "label": "인원·음료 구성·예산 기준을 정산표에 기록해 사장님께 인수인계한다", "riasec": { "C": 9, "S": 2 }, "ksa": ["인수인계", "기록완결"], "evidence": "대관 조건을 깔끔히 문서화해 운영 연속성을 확보했다", "wageDelta": 650 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4_mg_1",
+      "type": "minigame",
+      "mechanic": "emotion_cue",
+      "zone": "work",
+      "title": "강아지 꼬리 신호 읽기",
+      "prompt": "강아지의 행동 신호를 보고 가장 알맞은 케어 행동을 골라라!",
+      "urgency": 2,
+      "timeLimitSec": 10,
+      "baseReward": 1400,
+      "penalty": 500,
+      "minigameConfig": {
+        "cue": "물그릇 앞을 서성이며 입술을 자꾸 핥는다",
+        "options": [
+          { "label": "시원한 정수 물을 새로 채워 주고 조용히 물러난다", "correct": true },
+          { "label": "큰 소리로 박수를 치며 장난감을 던진다", "correct": false },
+          { "label": "간식 봉지를 흔들며 묘기를 시킨다", "correct": false }
+        ],
+        "riasec": { "S": 9, "I": 4 },
+        "ksa": ["감정읽기", "반려동물케어"],
+        "evidence": "반려견의 목마름 신호를 즉시 알아채고 적절히 돌봤다"
+      }
+    },
+    {
+      "id": "s4_mg_2",
+      "type": "minigame",
+      "mechanic": "physics_balance",
+      "zone": "counter",
+      "title": "따뜻한 라떼 트레이 밸런스",
+      "prompt": "강아지가 뛰어다니는 홀을 지나 라떼 잔 균형을 유지하라!",
+      "urgency": 2,
+      "timeLimitSec": 10,
+      "baseReward": 1400,
+      "penalty": 550,
+      "modifier": "shake",
+      "minigameConfig": { "holdSec": 2.3, "drift": 0.85, "riasec": { "R": 7, "S": 5 }, "ksa": ["안정서빙", "균형조절"], "evidence": "혼잡한 라운지에서도 음료를 한 방울도 흘리지 않고 서빙했다" }
+    },
+    {
+      "id": "s4_mg_3",
+      "type": "minigame",
+      "mechanic": "swipe_sort",
+      "zone": "phone",
+      "title": "반납 도서 서가 분류",
+      "prompt": "문학·에세이는 왼쪽, 펫·실용서는 오른쪽으로 분류하라!",
+      "urgency": 2,
+      "timeLimitSec": 10,
+      "baseReward": 1350,
+      "penalty": 500,
+      "minigameConfig": {
+        "leftLabel": "문학·에세이",
+        "rightLabel": "펫·실용서",
+        "items": [
+          { "text": "골목 서점의 오후", "side": "left" },
+          { "text": "강아지 언어 사전", "side": "right" },
+          { "text": "창가에서 쓴 편지", "side": "left" },
+          { "text": "고양이 행동 도감", "side": "right" }
+        ],
+        "riasec": { "C": 8, "S": 4 },
+        "ksa": ["도서분류", "서가정돈"],
+        "evidence": "반납 도서를 주제별 서가에 빠르고 정확히 되돌려 놓았다"
+      }
+    },
+    {
+      "id": "s4_mg_4",
+      "type": "minigame",
+      "mechanic": "order_memory",
+      "zone": "counter",
+      "title": "4인 테이블 음료 순서 기억",
+      "prompt": "아메리카노·캐모마일·라떼·펫우유 순서를 기억해 눌러라!",
+      "urgency": 2,
+      "timeLimitSec": 11,
+      "baseReward": 1400,
+      "penalty": 550,
+      "modifier": "fever2x",
+      "minigameConfig": { "sequence": ["●", "▲", "◆", "■"], "riasec": { "S": 7, "C": 6 }, "ksa": ["주문기억", "정확전달"], "evidence": "네 가지 맞춤 음료 순서를 헷갈리지 않고 정확히 서빙했다" }
+    },
+    {
+      "id": "s4_mg_5",
+      "type": "minigame",
+      "mechanic": "reaction_catch",
+      "zone": "hall",
+      "title": "떨어지는 책갈피 캐치!",
+      "prompt": "책장 위에서 미끄러지는 책과 책갈피를 타이밍 맞춰 잡아라!",
+      "urgency": 2,
+      "timeLimitSec": 10,
+      "baseReward": 1350,
+      "penalty": 500,
+      "minigameConfig": { "targetHits": 3, "speed": 1.05, "riasec": { "R": 7, "S": 5 }, "ksa": ["순발보호", "안전대처"], "evidence": "책장에서 미끄러진 도서를 재빠르게 받아 파손을 막았다" }
+    },
+    {
+      "id": "s4_mg_6",
+      "type": "minigame",
+      "mechanic": "pos_math",
+      "zone": "counter",
+      "title": "북&펫 세트 할인 정산",
+      "prompt": "책 14,000원 + 음료 5,500원 - 세트할인 2,000원 = 총액은?",
+      "urgency": 2,
+      "timeLimitSec": 10,
+      "baseReward": 1350,
+      "penalty": 500,
+      "minigameConfig": { "question": "14,000 + 5,500 - 2,000 = ?", "options": ["17,500원", "18,500원", "16,500원", "19,500원"], "answerIndex": 0, "riasec": { "C": 8, "I": 4 }, "ksa": ["할인정산", "정확계산"], "evidence": "세트 할인을 적용한 합계 금액을 오차 없이 계산했다" }
+    },
+    {
+      "id": "s4_mg_7",
+      "type": "minigame",
+      "mechanic": "spatial_move",
+      "zone": "work",
+      "title": "라운지 순회 케어 루트",
+      "prompt": "음료카운터 → 펫케어존 → 독서라운지 순서로 순회하라!",
+      "urgency": 2,
+      "timeLimitSec": 11,
+      "baseReward": 1350,
+      "penalty": 500,
+      "minigameConfig": { "route": ["counter", "work", "hall"], "riasec": { "S": 7, "R": 5 }, "ksa": ["홀순회", "동선관리"], "evidence": "라운지 전 구역을 매끄럽게 순회하며 세심하게 살폈다" }
+    },
+    {
+      "id": "s4_q_1",
+      "type": "quick",
+      "mechanic": "story_chain",
+      "zone": "hall",
+      "title": "혼자 온 손님의 조용한 자리 요청",
+      "prompt": "지친 표정의 손님이 조용히 쉬고 싶다고 한다.",
+      "urgency": 1,
+      "timeLimitSec": 9,
+      "baseReward": 1100,
+      "penalty": 400,
+      "choices": [
+        { "id": "q1a", "label": "구석 창가 1인석과 담요를 챙겨 드리고 편히 계시라고 인사한다", "riasec": { "S": 9, "A": 2 }, "ksa": ["정서배려"], "evidence": "손님의 피로도를 읽고 조용한 휴식 자리를 세심하게 챙겼다", "wageDelta": 1150 },
+        { "id": "q1b", "label": "잔잔한 자연 소리 플레이리스트 볼륨을 살짝 맞춰 분위기를 정돈한다", "riasec": { "A": 8, "S": 4 }, "ksa": ["분위기조율"], "evidence": "공간 음향을 섬세하게 조절해 편안한 독서 환경을 만들었다", "wageDelta": 1100 },
+        { "id": "q1c", "label": "집중존 좌석 이용 안내와 무료 와이파이 카드를 깔끔히 건넨다", "riasec": { "C": 8, "S": 3 }, "ksa": ["이용안내"], "evidence": "필요한 이용 정보를 간결하게 전달해 불편을 없앴다", "wageDelta": 1050 }
+      ]
+    },
+    {
+      "id": "s4_q_2",
+      "type": "quick",
+      "mechanic": "story_chain",
+      "zone": "work",
+      "title": "고양이 캣타워 나사 풀림",
+      "prompt": "캣타워 상단 발판이 살짝 흔들린다!",
+      "urgency": 2,
+      "timeLimitSec": 9,
+      "baseReward": 1150,
+      "penalty": 450,
+      "choices": [
+        { "id": "q2a", "label": "고양이를 안전하게 내려놓고 드라이버로 나사를 단단히 조인다", "riasec": { "R": 9, "S": 3 }, "ksa": ["안전정비"], "evidence": "흔들린 캣타워를 즉시 보수해 반려동물 낙상 사고를 막았다", "wageDelta": 1150 },
+        { "id": "q2b", "label": "임시 출입 금지 표지를 세우고 전체 캣타워 점검 목록을 작성한다", "riasec": { "C": 9, "I": 3 }, "ksa": ["안전점검"], "evidence": "위험 구역을 즉시 격리하고 전수 점검 계획을 세웠다", "wageDelta": 1100 },
+        { "id": "q2c", "label": "놀란 고양이에게 좋아하는 깃털 장난감으로 시선을 돌려 진정시킨다", "riasec": { "S": 9, "A": 2 }, "ksa": ["동물진정"], "evidence": "고양이의 스트레스를 놀이로 부드럽게 풀어 줬다", "wageDelta": 1100 }
+      ]
+    },
+    {
+      "id": "s4_q_3",
+      "type": "quick",
+      "mechanic": "story_chain",
+      "zone": "phone",
+      "title": "어린이 그림책 추천 문의",
+      "prompt": "초등학생 조카 생일 선물을 고르는 삼촌이 도움을 청했다.",
+      "urgency": 1,
+      "timeLimitSec": 9,
+      "baseReward": 1100,
+      "penalty": 400,
+      "choices": [
+        { "id": "q3a", "label": "조카의 평소 관심사(공룡·우주·동물)를 물어 맞춤 그림책을 고른다", "riasec": { "S": 8, "I": 4 }, "ksa": ["니즈파악"], "evidence": "아이 관심사를 질문해 선물 실패 없는 도서를 추천했다", "wageDelta": 1150 },
+        { "id": "q3b", "label": "일러스트가 풍성한 팝업북과 귀여운 미니 뱃지 선물 세트를 제안한다", "riasec": { "A": 8, "E": 4 }, "ksa": ["선물연출"], "evidence": "시각적 매력이 큰 팝업북 세트 제안으로 만족도를 높였다", "wageDelta": 1200 },
+        { "id": "q3c", "label": "연령별 베스트셀러 표와 교환 영수증 규정을 친절히 안내한다", "riasec": { "C": 8, "S": 4 }, "ksa": ["규정안내"], "evidence": "연령 기준과 교환 안내까지 챙겨 안심 구매를 도왔다", "wageDelta": 1100 }
+      ]
+    },
+    {
+      "id": "s4_q_4",
+      "type": "quick",
+      "mechanic": "story_chain",
+      "zone": "counter",
+      "title": "분실물 우산 주인 찾기",
+      "prompt": "어제 두고 간 노란 우산을 찾는 전화가 왔다.",
+      "urgency": 1,
+      "timeLimitSec": 9,
+      "baseReward": 1050,
+      "penalty": 400,
+      "choices": [
+        { "id": "q4a", "label": "분실물 대장에서 날짜·색상·손잡이 특징을 대조해 정확히 보관한다", "riasec": { "C": 9, "S": 2 }, "ksa": ["분실물관리"], "evidence": "분실물 대장 대조로 정확한 본인 확인과 보관을 마쳤다", "wageDelta": 1100 },
+        { "id": "q4b", "label": "우산 잘 보관해 두었으니 비 오는 날 편히 들르시라고 따뜻이 답한다", "riasec": { "S": 9, "E": 2 }, "ksa": ["친절응대"], "evidence": "따뜻한 안내로 매장 호감도와 재방문 의사를 높였다", "wageDelta": 1100 },
+        { "id": "q4c", "label": "찾으러 오실 때 신간 에세이 코너도 구경하시라고 자연스럽게 귀띔한다", "riasec": { "E": 8, "S": 4 }, "ksa": ["재방문연결"], "evidence": "분실물 수령 방문을 신간 탐색 기회로 부드럽게 연결했다", "wageDelta": 1150 }
+      ]
+    },
+    {
+      "id": "s4_q_5",
+      "type": "quick",
+      "mechanic": "story_chain",
+      "zone": "hall",
+      "title": "유기견 입양 홍보 게시판 정리",
+      "prompt": "동네 보호소 입양 공고 전단이 겹쳐 붙어 잘 안 보인다.",
+      "urgency": 1,
+      "timeLimitSec": 9,
+      "baseReward": 1100,
+      "penalty": 400,
+      "choices": [
+        { "id": "q5a", "label": "마감 임박 아이들이 잘 보이게 예쁜 색지 테두리로 게시판을 재구성한다", "riasec": { "A": 8, "S": 5 }, "ksa": ["공익연출"], "evidence": "입양 공고의 가독성과 주목도를 감각적으로 높였다", "wageDelta": 1150 },
+        { "id": "q5b", "label": "공고 날짜 순으로 정리하고 기간 지난 전단은 깔끔히 회수한다", "riasec": { "C": 9, "S": 3 }, "ksa": ["게시판관리"], "evidence": "기한 지난 공고를 정리해 최신 정보 신뢰도를 유지했다", "wageDelta": 1100 },
+        { "id": "q5c", "label": "관심 보이는 손님께 보호소 봉사 경험을 나누며 입양 절차를 설명한다", "riasec": { "S": 9, "E": 3 }, "ksa": ["공익소통"], "evidence": "진정성 있는 안내로 지역 공익 활동 참여를 도왔다", "wageDelta": 1150 }
+      ]
+    }
+  ]
+}
