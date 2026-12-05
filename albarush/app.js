@@ -674,13 +674,26 @@ function bindEvents() {
   const PACE_ORDER = ['relaxed', 'normal', 'rush'];
   const PACE_LABELS = { relaxed: '여유', normal: '보통', rush: '빠름' };
   const PACE_TEMPO = { relaxed: 0.88, normal: 1.0, rush: 1.15 };
+  const PACE_DEMO_RATE = { relaxed: 0.65, normal: 1.0, rush: 1.75 };
 
   const applyPace = (nextPace, notify = false) => {
     const p = PACE_ORDER.includes(nextPace) ? nextPace : 'normal';
     engine.setPace(p);
     if (audio.setTempoScale) audio.setTempoScale(PACE_TEMPO[p]);
     const demo = $('paceDemo');
-    if (demo) demo.dataset.pace = p;
+    if (demo) {
+      demo.dataset.pace = p;
+      const dot = demo.querySelector('.ar-pace-dot');
+      if (dot && typeof dot.getAnimations === 'function') {
+        for (const anim of dot.getAnimations()) {
+          if (typeof anim.updatePlaybackRate === 'function') {
+            anim.updatePlaybackRate(PACE_DEMO_RATE[p]);
+          } else {
+            anim.playbackRate = PACE_DEMO_RATE[p];
+          }
+        }
+      }
+    }
     const hudBtn = $('hudPaceBtn');
     if (hudBtn) hudBtn.textContent = `속도: ${PACE_LABELS[p]}`;
     const pg = $('paceGroup');

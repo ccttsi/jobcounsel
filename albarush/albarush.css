@@ -339,18 +339,6 @@ input:focus-visible {
   animation: arPaceGlide 2.3s linear infinite alternate;
 }
 
-.ar-pace-demo[data-pace="relaxed"] .ar-pace-dot {
-  animation-duration: 3.4s;
-}
-
-.ar-pace-demo[data-pace="normal"] .ar-pace-dot {
-  animation-duration: 2.3s;
-}
-
-.ar-pace-demo[data-pace="rush"] .ar-pace-dot {
-  animation-duration: 1.35s;
-}
-
 @keyframes arPaceGlide {
   from { transform: translate3d(2px, 0, 0); }
   to { transform: translate3d(calc(100cqw - 18px), 0, 0); }
