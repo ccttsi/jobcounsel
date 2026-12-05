@@ -13,6 +13,7 @@ import {
   drawBossPortrait,
   drawPlayerSprite,
   drawDowntownStreet,
+  getSkyPhase,
   drawTutorialScene,
   drawOpeningPreview,
   drawStoreMiniGameArena,
@@ -60,6 +61,19 @@ let streetShopRects = [];
 let selectedStreetStoreId = null;
 let hoveredStreetStoreId = null;
 let streetRafId = null;
+let streetSkyMode = 'auto';
+const SKY_CYCLE = ['auto', 'dawn', 'day', 'sunset', 'night'];
+const SKY_LABELS = { dawn: '새벽', day: '낮', sunset: '노을', night: '심야' };
+
+function updateSkyBtnLabel() {
+  const btn = $('skyModeBtn');
+  if (!btn) return;
+  if (streetSkyMode === 'auto') {
+    btn.textContent = `🕒 실시간 · ${SKY_LABELS[getSkyPhase('auto')] || '심야'}`;
+  } else {
+    btn.textContent = `🕒 미리보기 · ${SKY_LABELS[streetSkyMode] || streetSkyMode}`;
+  }
+}
 
 // Visual-Novel Boss Dialogue state
 let tutPhase = 'intro'; // 'intro' | 'story' | 'choices'
@@ -175,6 +189,7 @@ function enterSelectedStore(st) {
 
 function startStreetLoop() {
   stopStreetLoop();
+  updateSkyBtnLabel();
   const tick = (ts) => {
     const cv = $('streetCanvas');
     if (cv && !$('secStreet').classList.contains('hidden')) {
@@ -188,7 +203,8 @@ function startStreetLoop() {
           selectedStreetStoreId,
           hoveredStreetStoreId,
           ts / 1000,
-          drawBossSprite
+          drawBossSprite,
+          streetSkyMode
         );
       }
       streetRafId = requestAnimationFrame(tick);
@@ -1217,6 +1233,16 @@ function bindEvents() {
     engine.setState(STATES.STREET);
   });
   $('backCustomizeBtn').addEventListener('click', () => engine.setState(STATES.CUSTOMIZE));
+  const skyModeBtn = $('skyModeBtn');
+  if (skyModeBtn) {
+    updateSkyBtnLabel();
+    skyModeBtn.addEventListener('click', () => {
+      audio.playSfx('tap');
+      const idx = SKY_CYCLE.indexOf(streetSkyMode);
+      streetSkyMode = SKY_CYCLE[(idx + 1) % SKY_CYCLE.length];
+      updateSkyBtnLabel();
+    });
+  }
   $('skipTutBtn').addEventListener('click', () => {
     engine.skipTutorial();
     renderOpening();

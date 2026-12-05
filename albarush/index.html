@@ -134,11 +134,14 @@
         <h2 class="ar-h1">오늘 대타 뛸 가게를 골라 보세요</h2>
         <p class="ar-lead">번화가 가게를 터치·클릭하면 말풍선이 열립니다 · 2026 최저시급 10,320원 기준 (105초 시프트)</p>
       </div>
-      <button type="button" id="backCustomizeBtn" class="ar-btn">캐릭터 다시 꾸미기</button>
+      <div class="ar-street-actions">
+        <button type="button" id="skyModeBtn" class="ar-btn ar-btn-sm" aria-label="번화가 시간대 하늘 전환">🕒 실시간</button>
+        <button type="button" id="backCustomizeBtn" class="ar-btn">캐릭터 다시 꾸미기</button>
+      </div>
     </div>
 
     <div class="ar-street-stage" id="streetStage">
-      <canvas id="streetCanvas" class="ar-street-canvas" width="960" height="440" aria-label="여섯 가게가 있는 도트 번화가 지도"></canvas>
+      <canvas id="streetCanvas" class="ar-street-canvas" width="960" height="480" aria-label="여섯 가게가 있는 도트 번화가 지도"></canvas>
 
       <!-- Pixel Speech Bubble Popup on Shop Click/Tap -->
       <div id="streetBubble" class="ar-speech-bubble hidden" role="dialog" aria-label="선택한 가게 안내">

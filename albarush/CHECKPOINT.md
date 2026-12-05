@@ -9,9 +9,12 @@
 - **16비트 WAV 오디오 전면 교체**: `16bits-audio` MCP로 BGM 5종 + SFX 10종 16비트 PCM WAV 생성(`assets/audio/`) 및 Web Audio `AudioBufferSourceNode` + ±10% 피치 랜덤화 엔진 교체.
 - **`witw` 대문 연결**: `index.html` `#sisterDock` 4번째 자매 서비스로 알바러시(`https://albarush.pages.dev/`) 연결.
 
+## Checkpoint 2 — 완료 (2025–2027 Hi-Bit 실시간 번화가 & 스카이 토글)
+- **실시간 시계 연동 4단계 하늘 (`getSkyPhase`)**: 새벽(`dawn`, 05~08시) · 낮(`day`, 08~17시) · 노을(`sunset`, 17~20시) · 심야(`night`, 20~05시) Bayer 디더링 스카이 + 구름/별/달 + `#skyModeBtn` 실시간/미리보기 전환 버튼.
+- **리얼 한국 번화가 파노라마 (`drawDowntownStreet`, `960×480` @ `2px` 도트 그리드)**: 서울 스카이라인 & 남산타워, 전봇대·늘어진 전선, 골목·자판기·가로수·자전거 거치대·가로등으로 분리된 6개 한국 상점 입면, 점자블록 인도, 횡단보도 & 보행신호등, 주행 배달 스쿠터·택시(야간 헤드라이트), 보행자 4명, 노을/심야 물웅덩이 네온 반사광, 호버/선택 골든 레티클.
+
 ---
 
 ## 다음 업데이트 큐 (Follow-up Checkpoints)
-- **Checkpoint 2**: 실시간 시계 연동 4단계 하늘(새벽/낮/노을/심야) + 리얼 한국 번화가(`drawDowntownStreet` 2px Hi-Bit, 골목·가로수·자판기·차량·행인·야간 네온 반사광) + `32×32` 초상화 고도화.
-- **Checkpoint 3**: 시프트 피버 게이지(0~100%) + 6개 가게별 고유 필살기(Rush Skill, `[E]`).
+- **Checkpoint 3**: 시프트 피버 게이지(0~100%) + 6개 가게별 고유 필살기(Rush Skill, `[E]`) + `32×32` Hi-Bit 사장님 초상화 고도화.
 - **Checkpoint 4**: `NARRATIVE_BIBLE.md` 기준 워밍업·6개 매장 대사 1~2줄 압축 및 모든 선택지 Gain/Cost Trade-off 리라이트.

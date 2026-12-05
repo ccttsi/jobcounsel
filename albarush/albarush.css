@@ -577,6 +577,13 @@ input:focus-visible {
   margin-bottom: 10px;
 }
 
+.ar-street-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .ar-street-stage {
   position: relative;
   width: 100%;
@@ -590,7 +597,7 @@ input:focus-visible {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 960 / 440;
+  aspect-ratio: 960 / 480;
   cursor: pointer;
   image-rendering: pixelated;
 }
