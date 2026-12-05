@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noai, noimageai">
-<meta name="theme-color" content="#efeae0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c1118" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f2eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141a" media="(prefers-color-scheme: dark)">
 <title>DURUMODU — 두루모두</title>
-<meta name="description" content="두루모두(DURUMODU)는 중소기업·스타트업 대표를 위한 임원실 결재 원장형 가상 인사·노무팀입니다.">
+<meta name="description" content="두루모두(DURUMODU)는 중소기업과 스타트업 대표를 위한 인사·노무 사전 검수 및 인건비 원장 도구입니다.">
 <link rel="canonical" href="https://durumodu.pages.dev/">
 <link rel="icon" href="/durumodu/logo-mark.svg" type="image/svg+xml">
 <link rel="manifest" href="/durumodu/manifest.webmanifest">
@@ -18,22 +18,16 @@
 <header class="dm-masthead">
   <div class="dm-mast-inner">
     <a class="dm-brand" href="/durumodu/" aria-label="두루모두 처음으로">
-      <svg class="dm-logo-svg" viewBox="0 0 120 112" fill="none" aria-hidden="true" focusable="false">
-        <path class="dm-roof" d="M12 41 C32 14, 88 14, 108 41 C86 24, 34 24, 12 41 Z" fill="#15253c" stroke="#946822" stroke-width="2" stroke-linejoin="round"/>
-        <path class="dm-mono" d="M30 47 H57 V57 H40 V92 H70 V84 H64 V75 H82 V57 H73 V63 H78 V70 H64 V47 H92 V84 H77 V102 H30 Z" fill="#15253c"/>
-        <rect class="dm-seal-mark" x="82" y="92" width="10" height="10" fill="#b42318"/>
+      <svg class="dm-logo-svg" viewBox="0 0 36 36" width="28" height="28" fill="none" aria-hidden="true" focusable="false">
+        <path d="M5 13C11 6 25 6 31 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <rect x="8" y="15" width="20" height="15" stroke="currentColor" stroke-width="1.8"/>
+        <line x1="18" y1="15" x2="18" y2="30" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="24" y="25" width="6" height="6" fill="var(--seal)"/>
       </svg>
-      <span class="dm-wm-stage" aria-hidden="true">
-        <img class="dm-wm-base" src="/durumodu/wordmark.png" alt="두루모두" width="118" height="27">
-        <img class="dm-wm-char c1" src="/durumodu/wordmark.png" alt="">
-        <img class="dm-wm-char c2" src="/durumodu/wordmark.png" alt="">
-        <img class="dm-wm-char c3" src="/durumodu/wordmark.png" alt="">
-        <img class="dm-wm-char c4" src="/durumodu/wordmark.png" alt="">
-        <img class="dm-wm-char c5" src="/durumodu/wordmark.png" alt="">
-      </span>
+      <span class="dm-brand-name">두루모두</span>
+      <span class="dm-brand-sub">대표자 인사·노무 서류철</span>
     </a>
 
-    <!-- WITW 공용 버튼 규격: 테마 · 가/a · WITW 마름모 로고 · 우측 화살표 헤드 접기 -->
     <div class="dm-toolbar">
       <button type="button" class="jc-ibtn t" id="dm-theme-btn" aria-label="화면 테마 변경"></button>
       <button type="button" class="jc-ibtn f" id="dm-font-btn" data-l="0" aria-label="글자 크기 변경"><span>가<small>/a</small></span></button>
@@ -44,7 +38,7 @@
           <path d="M137 59.5L214.5 137L137 214.5L59.5 137Z" transform="rotate(-6.27 137 137)"/>
         </svg>
       </a>
-      <button type="button" class="jc-ibtn fold" id="dm-head-toggle" aria-expanded="true" aria-controls="dm-dossier-hero" aria-label="헤드 접기" title="헤드 접기">
+      <button type="button" class="jc-ibtn fold" id="dm-head-toggle" aria-expanded="true" aria-controls="dm-dossier-hero" aria-label="요약 접기" title="요약 접기">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
       </button>
     </div>
@@ -52,51 +46,35 @@
 </header>
 
 <main class="dm-wrap">
-  <section class="dm-dossier" id="dm-dossier-hero" aria-label="임원 결재 브리핑 요약">
-    <div>
-      <div class="dm-doc-kicker">제 <span class="num">DM-2026-HR</span> 호 · 기준일 <span class="num">2026/12/04</span> · 2026 최저임금 <span class="num">10,320원</span></div>
-      <h1 class="dm-doc-h1">대표자 인사·노무 결재 원장</h1>
-      <p class="dm-doc-lead">채용공고 법 위반 사전 차단, 4대보험 포함 월 총 인건비, 정부 고용지원금을 임원 결재 형식으로 정리합니다.</p>
+  <section class="dm-dossier" id="dm-dossier-hero" aria-label="인사·노무 검수 요약">
+    <div class="dm-doc-main">
+      <h1 class="dm-doc-h1">대표자 인사·노무 사전 검수 원장</h1>
+      <p class="dm-doc-lead">채용공고 법 위반 문구를 게시 전에 차단하고, 4대보험 포함 월 총 인건비와 정부 고용지원금을 한 자리에서 확인합니다.</p>
+      <p class="dm-doc-meta">기준일 <span class="num">2026/12/05</span> · 2026 법정 최저임금 <span class="num">10,320원</span> (월 <span class="num">2,156,880원</span>)</p>
     </div>
 
-    <div class="dm-gauge-box" aria-label="노무 적법성 점수">
-      <svg class="dm-gauge-svg" viewBox="0 0 80 80" aria-hidden="true">
-        <circle class="dm-gauge-bg" cx="40" cy="40" r="32"/>
-        <circle class="dm-gauge-arc" id="dm-gauge-arc" cx="40" cy="40" r="32" stroke-dasharray="201.06" stroke-dashoffset="0"/>
-      </svg>
-      <div>
-        <div class="dm-gauge-meta">적법성 지수</div>
-        <div class="dm-gauge-score num" id="dm-gauge-score">100점</div>
-        <div class="dm-gauge-meta num" id="kpi-risk">리스크 0건</div>
-      </div>
-    </div>
-
-    <div class="dm-stamp-col">
-      <div class="dm-sign-grid" aria-hidden="true">
-        <div class="dm-sign-cell"><div class="dm-sign-h">기안</div><div class="dm-sign-b">노무</div></div>
-        <div class="dm-sign-cell"><div class="dm-sign-h">검토</div><div class="dm-sign-b">전략</div></div>
-        <div class="dm-sign-cell"><div class="dm-sign-h">결재</div><div class="dm-sign-b">대표</div></div>
+    <div class="dm-dossier-status">
+      <div class="dm-gauge-box" aria-label="노무 적법성 점수">
+        <svg class="dm-gauge-svg" viewBox="0 0 80 80" aria-hidden="true">
+          <circle class="dm-gauge-bg" cx="40" cy="40" r="32"/>
+          <circle class="dm-gauge-arc" id="dm-gauge-arc" cx="40" cy="40" r="32" stroke-dasharray="201.06" stroke-dashoffset="0"/>
+        </svg>
+        <div>
+          <div class="dm-gauge-meta">적법성 지수</div>
+          <div class="dm-gauge-score num" id="dm-gauge-score">100점</div>
+          <div class="dm-gauge-meta num" id="kpi-risk">리스크 0건</div>
+        </div>
       </div>
       <div class="dm-stamp" id="dm-stamp">검수 대기</div>
     </div>
   </section>
 
-  <nav class="dm-folder-bar" role="tablist" aria-label="결재 서류철 탭">
-    <button type="button" class="dm-folder-tab" role="tab" aria-selected="true" data-tab="compliance">
-      <span class="dm-folder-num num">01</span><span>노무검수</span>
-    </button>
-    <button type="button" class="dm-folder-tab" role="tab" aria-selected="false" data-tab="strategy">
-      <span class="dm-folder-num num">02</span><span>채용·인건비</span>
-    </button>
-    <button type="button" class="dm-folder-tab" role="tab" aria-selected="false" data-tab="subsidy">
-      <span class="dm-folder-num num">03</span><span>고용지원금</span>
-    </button>
-    <button type="button" class="dm-folder-tab" role="tab" aria-selected="false" data-tab="onboarding">
-      <span class="dm-folder-num num">04</span><span>입사노무</span>
-    </button>
-    <button type="button" class="dm-folder-tab" role="tab" aria-selected="false" data-tab="sos">
-      <span class="dm-folder-num num">05</span><span>노무 SOS</span>
-    </button>
+  <nav class="dm-folder-bar" role="tablist" aria-label="서류철 탭">
+    <button type="button" class="dm-folder-tab" role="tab" aria-selected="true" data-tab="compliance">노무검수</button>
+    <button type="button" class="dm-folder-tab" role="tab" aria-selected="false" data-tab="strategy">채용·인건비</button>
+    <button type="button" class="dm-folder-tab" role="tab" aria-selected="false" data-tab="subsidy">고용지원금</button>
+    <button type="button" class="dm-folder-tab" role="tab" aria-selected="false" data-tab="onboarding">입사노무</button>
+    <button type="button" class="dm-folder-tab" role="tab" aria-selected="false" data-tab="sos">노무 SOS</button>
   </nav>
 
   <div class="dm-folio">
@@ -104,28 +82,27 @@
       <div class="dm-split">
         <div>
           <div class="dm-sec-head">
-            <h2 class="dm-sec-title">채용공고 · 근로조건 초안</h2>
+            <h2 class="dm-sec-title">공고문 · 근로조건 초안 붙여넣기</h2>
             <div class="dm-row">
               <button type="button" class="dm-btn primary" id="dm-fix-all">일괄 적법 교체</button>
-              <button type="button" class="dm-btn brass" id="dm-load-sample">위험 예시</button>
+              <button type="button" class="dm-btn" id="dm-load-sample">샘플 공고 1건 바로 점검</button>
               <button type="button" class="dm-btn" id="dm-clear-draft">비우기</button>
             </div>
           </div>
           <div class="dm-field">
-            <label class="dm-label" for="dm-draft">게시 전 공고문 또는 계약 조건을 붙여 넣으세요</label>
-            <p class="dm-issue-desc" style="margin:0 0 0.45rem">채용 사이트들이 보안·접근 규정상 URL 자동 읽기를 막고 있어, 번거로우시더라도 공고 본문을 복사·붙여넣기하거나 직접 입력해 주세요.</p>
+            <label class="dm-label" for="dm-draft">게시 전 채용공고 본문이나 근로조건 초안을 붙여 넣으세요</label>
             <textarea class="dm-textarea" id="dm-draft" placeholder="예: 급여 최저임금 협의, 수습 6개월 80%, 주휴수당 없음..."></textarea>
           </div>
           <div class="dm-field">
-            <div class="dm-label">위반 의심 문구 실시간 하이라이트</div>
+            <div class="dm-label">위반 의심 문구 실시간 표시</div>
             <div class="dm-hl-box" id="dm-highlight-preview"></div>
           </div>
-          <p class="dm-issue-desc">개인 식별 정보(이름·연락처·주민번호)는 받지 않으며 모든 검수는 이 브라우저 안에서만 처리됩니다.</p>
+          <p class="dm-issue-desc">개인 식별 정보(이름·연락처·주민번호)는 입력하지 마세요. 모든 검수는 이 브라우저 안에서만 처리됩니다.</p>
         </div>
 
         <div>
           <div class="dm-sec-head">
-            <h2 class="dm-sec-title">위반 검출 &amp; 적법 대체안</h2>
+            <h2 class="dm-sec-title">위반 검출 및 적법 대체안</h2>
             <span class="dm-badge neutral" id="dm-compliance-badge">검수 대기</span>
           </div>
           <div id="dm-compliance-out"></div>
@@ -178,7 +155,7 @@
           <div class="dm-field">
             <label class="dm-label" for="dm-budget">예정 월 급여 (만 원, 세전)</label>
             <input class="dm-input num" id="dm-budget" type="number" min="50" max="2000" step="5" value="300">
-            <div class="dm-row" style="margin-top:0.45rem" id="dm-wage-presets">
+            <div class="dm-row" style="margin-top:0.5rem" id="dm-wage-presets">
               <button type="button" class="dm-mini-btn" data-wage="216">최저 216만</button>
               <button type="button" class="dm-mini-btn" data-wage="250">연 3,000만</button>
               <button type="button" class="dm-mini-btn" data-wage="300">연 3,600만</button>
@@ -189,7 +166,7 @@
 
         <div>
           <div class="dm-sec-head">
-            <h2 class="dm-sec-title">월 인건비 원장 &amp; 직무 기준안</h2>
+            <h2 class="dm-sec-title">월 인건비 원장 및 직무 기준안</h2>
             <span class="dm-badge ok" id="dm-wage-status">적정</span>
           </div>
           <div id="dm-strategy-out"></div>
@@ -199,7 +176,7 @@
 
     <section class="dm-panel" id="panel-subsidy" role="tabpanel">
       <div class="dm-sec-head">
-        <h2 class="dm-sec-title">채용 조건별 공식 고용지원 제도 &amp; 신청 기한</h2>
+        <h2 class="dm-sec-title">채용 조건별 공식 고용지원 제도 및 신청 기한</h2>
         <span class="dm-badge neutral" id="kpi-sub">확인 중</span>
       </div>
       <div class="dm-field dm-sub-ctrl">
@@ -211,7 +188,7 @@
         </div>
         <label class="dm-sub-cnt">
           <span>채용 예정</span>
-          <select class="dm-select" id="dm-sub-headcount" style="width:auto;min-height:40px;padding:0.25rem 0.65rem">
+          <select class="dm-select" id="dm-sub-headcount" style="width:auto">
             <option value="1" selected>1명</option>
             <option value="2">2명</option>
             <option value="3">3명</option>
@@ -219,25 +196,25 @@
           </select>
         </label>
       </div>
-      <div id="dm-sub-summary" style="margin-bottom:0.9rem"></div>
+      <div id="dm-sub-summary" style="margin-bottom:1rem"></div>
       <div id="dm-subsidy-out"></div>
     </section>
 
     <section class="dm-panel" id="panel-onboarding" role="tabpanel">
       <div class="dm-sec-head">
         <h2 class="dm-sec-title">채용 확정 전후 필수 노무 체크리스트</h2>
-        <span class="dm-badge neutral">임시 저장</span>
+        <span class="dm-badge neutral">브라우저 임시 저장</span>
       </div>
       <div id="dm-onboarding-out"></div>
     </section>
 
     <section class="dm-panel" id="panel-sos" role="tabpanel">
       <div class="dm-sec-head">
-        <h2 class="dm-sec-title">노무 리스크 SOS 브리핑 Q&amp;A</h2>
+        <h2 class="dm-sec-title">노무 리스크 SOS 브리핑</h2>
         <span class="dm-badge neutral">위트 법령 근거 연동 · 저장 없음</span>
       </div>
-      <p class="dm-issue-desc" style="margin-top:0">채용·수습·주휴수당·연차·퇴직금 등 실무 질문을 넣으면 현재 선택한 사업장 규모와 위트(WITW) 법령 자료를 결합해 사전 점검 기준을 정리합니다.</p>
-      <div class="dm-row" style="margin-bottom:0.75rem" id="dm-sos-presets">
+      <p class="dm-issue-desc" style="margin-top:0">채용·수습·주휴수당·연차·퇴직금 등 실무 질문을 넣으면 선택한 사업장 규모와 위트 법령 자료를 결합해 사전 점검 기준을 정리합니다.</p>
+      <div class="dm-row" style="margin-bottom:0.85rem" id="dm-sos-presets">
         <button type="button" class="dm-mini-btn" data-sos="수습 2개월 차 직원을 본채용 거절할 때 해고예고수당을 줘야 하나요?">수습 2개월 해고예고수당</button>
         <button type="button" class="dm-mini-btn" data-sos="주 14시간 단시간 근로자에게도 주휴수당과 퇴직금을 줘야 하나요?">주 14시간 주휴·퇴직금</button>
         <button type="button" class="dm-mini-btn" data-sos="상시 5인 미만 사업장도 연차유급휴가와 연장근로 가산수당이 의무인가요?">5인 미만 연차·가산수당</button>
@@ -245,13 +222,13 @@
       </div>
       <div class="dm-sos-form">
         <input type="text" class="dm-input" id="dm-sos-input" placeholder="예: 수습 기간 급여 90% 감액은 어떤 조건에서 가능한가요? (개인정보 제외)">
-        <button type="button" class="dm-btn primary" id="dm-sos-ask">노무 근거 확인 ⚡</button>
+        <button type="button" class="dm-btn primary" id="dm-sos-ask">노무 근거 확인</button>
       </div>
-      <div id="dm-sos-out" style="margin-top:0.9rem"></div>
+      <div id="dm-sos-out" style="margin-top:1rem"></div>
     </section>
 
     <footer class="dm-foot">
-      모든 법정 수치는 위트(WITW) 공용 법정 수치 원천(2026년 고용노동부 고시·4대사회보험 정보연계센터)을 그대로 불러옵니다. 최종 행정 판단은 관할 고용센터·공인노무사 및 <a href="https://www.work24.go.kr/" target="_blank" rel="noopener noreferrer">고용24</a> 공식 안내를 확인하세요.
+      모든 법정 수치는 위트(WITW) 공용 법정 수치 원천(2026년 고용노동부 고시·4대사회보험 정보연계센터)을 불러옵니다. 최종 행정 판단은 관할 고용센터·공인노무사 및 <a href="https://www.work24.go.kr/" target="_blank" rel="noopener noreferrer">고용24</a> 공식 안내를 확인하세요.
     </footer>
   </div>
 </main>

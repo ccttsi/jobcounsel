@@ -2,14 +2,13 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#008080">
+<meta name="theme-color" content="#f7f5f0">
 <script>
-/* 첫 그리기 전에 화면 설정을 정한다(깜빡임 방지) — 자료실(witw)과 같은 키·같은 규칙(desk/settings.js 주석 참고).
+/* 첫 그리기 전에 화면 설정을 정한다(깜빡임 방지) — 자료실(witw)과 같은 키·같은 규칙(desk/settings.js 참고).
    jc-theme(light|dark|auto) · jc-tone(sepia) · jc-font(0|1|2). 저장값은 이 기기의 화면 설정뿐이다. */
 (function () {
   var d = document.documentElement;
   function g(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  /* 옛 키(desk-theme)를 한 번만 새 키로 옮긴다. */
   try {
     if (g('jc-theme') === null) {
       var o = g('desk-theme');
@@ -24,8 +23,7 @@
   var f = +(g('jc-font') || 0);
   d.setAttribute('data-jc-font', (f === 1 || f === 2) ? String(f) : '0');
   var meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', m === 'light' && tone === 'sepia' ? '#7a6547' : (t === 'dark' ? '#05171c' : '#008080'));
-  /* 머리말 접기: 이 기기에 남긴 값을 첫 그림 전에 적용한다. 남긴 값이 없으면 앱(홈 화면 설치)에서는 접어서, 브라우저에서는 펼쳐서 연다. */
+  if (meta) meta.setAttribute('content', m === 'light' && tone === 'sepia' ? '#f4ecd8' : (t === 'dark' ? '#0d1014' : '#f7f5f0'));
   var hf = null; try { hf = localStorage.getItem('desk-hf'); } catch (e) {}
   var app = window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches);
   if (hf === 'off' || (hf === null && app)) d.setAttribute('data-desk-hf', 'off');
@@ -33,8 +31,8 @@
 </script>
 <script src="/desk/launch.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>일다리 — 사람과 일을 잇는 직업상담 실무 도구</title>
-<meta name="description" content="일다리: 내담자와 사업을 골라 다리를 놓으면 그 상담에 쓰는 도구가 모입니다. 상황을 적으면 법령·제도 근거로 답하는 키 없는 비서가 함께 있습니다.">
+<title>일다리 · 직업상담 실무 데스크</title>
+<meta name="description" content="일다리: 내담자와 사업을 연결해 실무 도구를 모으고, 법령과 제도 근거로 바로 답하는 직업상담 실무 데스크입니다.">
 <link rel="icon" href="/desk/mark.svg" type="image/svg+xml">
 <link rel="manifest" href="/desk/manifest.webmanifest">
 <link rel="stylesheet" href="/desk/desk.css">
@@ -44,23 +42,60 @@
 
 <header class="top">
   <a class="brand" href="/desk/" aria-label="일다리 처음으로">
-    <svg class="px-mark" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="0" y="11" width="16" height="2"/><rect x="2" y="4" width="2" height="7"/><rect x="12" y="4" width="2" height="7"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="14" y="8" width="1" height="1"/></g></svg>
+    <svg class="brand-mark" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M3 16h18"/>
+      <path d="M6 16V7"/>
+      <path d="M18 16V7"/>
+      <path d="M6 8c3.2 3.8 8.8 3.8 12 0"/>
+      <path d="M3 13c1.2-.8 2.2-2.2 3-5"/>
+      <path d="M21 13c-1.2-.8-2.2-2.2-3-5"/>
+    </svg>
     <span class="word">일다리</span>
-    <span class="brand-sub">사람과 일을 잇는 다리</span>
+    <span class="brand-sub">직업상담 실무 데스크</span>
   </a>
   <nav class="top-r" aria-label="바로 가기">
-    <span class="adm-tag" id="admTag" hidden>ADMIN</span>
-    <a class="tbtn hub" id="hubLnk" href="/" aria-label="자료실(Want Work)로 이동" title="자료실(Want Work) — 직업상담 통합 자료실"><svg class="hubmark" viewBox="0 0 274 274" width="22" height="22" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="15" stroke-linejoin="miter"><path d="M137 3.5L270.5 137L137 270.5L3.5 137Z"/><path d="M137 51.5L222.5 137L137 222.5L51.5 137Z"/><path d="M137 59.5L214.5 137L137 214.5L59.5 137Z" transform="rotate(-6.27 137 137)"/></g></svg></a>
-    <button type="button" class="tbtn" id="lookBtn" aria-haspopup="dialog" aria-controls="look" aria-expanded="false" aria-label="보기 설정 — 화면 테마와 글자 크기" title="보기 설정"><svg viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="1" y="3" width="14" height="1"/><rect x="4" y="2" width="2" height="3"/><rect x="1" y="8" width="14" height="1"/><rect x="10" y="7" width="2" height="3"/><rect x="1" y="13" width="14" height="1"/><rect x="6" y="12" width="2" height="3"/></g></svg></button>
-    <button type="button" class="tbtn acct" id="acctBtn" aria-label="로그인 — 자료실과 같은 계정"><svg viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="6" y="2" width="4" height="4"/><rect x="4" y="8" width="8" height="6"/><rect x="2" y="9" width="1" height="5"/><rect x="13" y="9" width="1" height="5"/></g></svg><span class="who">로그인</span></button>
-    <button type="button" class="tbtn fold" id="foldBtn" aria-controls="main" aria-expanded="true" aria-label="머리말 접기" title="머리말 접기"><svg viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="2" y="3" width="12" height="2"/><rect x="2" y="6" width="12" height="8"/></g></svg></button>
+    <span class="adm-tag" id="admTag" hidden>관리자</span>
+    <a class="tbtn hub" id="hubLnk" href="/" aria-label="자료실(Want Work)로 이동" title="자료실(Want Work) 직업상담 통합 자료실">
+      <svg class="hubmark" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M12 3l9 9-9 9-9-9 9-9z"/>
+        <path d="M12 7.5L16.5 12 12 16.5 7.5 12 12 7.5z"/>
+      </svg>
+    </a>
+    <button type="button" class="tbtn" id="lookBtn" aria-haspopup="dialog" aria-controls="look" aria-expanded="false" aria-label="보기 설정 화면 테마와 글자 크기" title="보기 설정">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <line x1="4" y1="6" x2="20" y2="6"/>
+        <circle cx="9" cy="6" r="2"/>
+        <line x1="4" y1="12" x2="20" y2="12"/>
+        <circle cx="15" cy="12" r="2"/>
+        <line x1="4" y1="18" x2="20" y2="18"/>
+        <circle cx="11" cy="18" r="2"/>
+      </svg>
+    </button>
+    <button type="button" class="tbtn acct" id="acctBtn" aria-label="로그인 자료실과 같은 계정">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="8" r="3.5"/>
+        <path d="M5 19c1.5-3.2 4.1-4.5 7-4.5s5.5 1.3 7 4.5"/>
+      </svg>
+      <span class="who">로그인</span>
+    </button>
+    <button type="button" class="tbtn fold" id="foldBtn" aria-controls="main" aria-expanded="true" aria-label="머리말 접기" title="머리말 접기">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <rect x="4" y="5" width="16" height="14" rx="2"/>
+        <line x1="4" y1="10" x2="20" y2="10"/>
+      </svg>
+    </button>
   </nav>
 
-  <!-- 보기 설정 — 화면 테마 네 가지(밝게·세피아·검정·자동)와 글자 크기 세 단계. 자료실과 같은 저장 키를 쓴다. -->
+  <!-- 보기 설정: 화면 테마 네 가지(밝게·세피아·검정·자동)와 글자 크기 세 단계 -->
   <div class="look" id="look" hidden role="dialog" aria-modal="false" aria-labelledby="lookH">
     <div class="look-bar">
-      <span class="look-t" id="lookH"><svg viewBox="0 0 16 16" width="12" height="12" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="1" y="3" width="14" height="1"/><rect x="4" y="2" width="2" height="3"/><rect x="1" y="8" width="14" height="1"/><rect x="10" y="7" width="2" height="3"/><rect x="1" y="13" width="14" height="1"/><rect x="6" y="12" width="2" height="3"/></g></svg>보기 설정</span>
-      <button type="button" class="look-x" id="lookX" aria-label="보기 설정 닫기"><svg viewBox="0 0 16 16" width="12" height="12" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="3" y="3" width="2" height="2"/><rect x="5" y="5" width="2" height="2"/><rect x="7" y="7" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="11" y="11" width="2" height="2"/><rect x="11" y="3" width="2" height="2"/><rect x="9" y="5" width="2" height="2"/><rect x="5" y="9" width="2" height="2"/><rect x="3" y="11" width="2" height="2"/></g></svg></button>
+      <span class="look-t" id="lookH">보기 설정</span>
+      <button type="button" class="look-x" id="lookX" aria-label="보기 설정 닫기">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
     </div>
     <div class="look-body">
       <p class="look-k" id="lookThemeK">화면 테마</p>
@@ -77,65 +112,116 @@
         <button type="button" class="look-o" data-level="1" aria-pressed="false">크게</button>
         <button type="button" class="look-o" data-level="2" aria-pressed="false">더 크게</button>
       </div>
-      <p class="look-s">목록·대화·입력칸 글자가 함께 커집니다. 화면 폭은 그대로예요.</p>
+      <p class="look-s">목록과 대화, 입력칸 글자가 함께 커집니다.</p>
     </div>
   </div>
 </header>
 
 <main class="span" id="main">
-  <!-- 왼쪽 둑: 사람(내담자) -->
-  <section class="bank" id="bankC" aria-labelledby="bankCH">
-    <h2 class="bank-h" id="bankCH"><span class="lbl"><svg class="px-i" viewBox="0 0 16 16" width="14" height="14" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="6" y="2" width="4" height="4"/><rect x="4" y="8" width="8" height="6"/><rect x="2" y="9" width="1" height="5"/><rect x="13" y="9" width="1" height="5"/></g></svg>A · 사람</span><span class="bank-t">누구를 만나나요</span></h2>
-    <button type="button" class="bank-more press" aria-controls="piersC" aria-expanded="false">모두 보기</button>
-    <ul class="piers" id="piersC"></ul>
-  </section>
+  <!-- 주 작업 공간(1.45fr): 대화 우선 입력 + 현장 빠른 칩 + 도구·대화 패널 -->
+  <section class="deck" id="deck" aria-label="상담 작업 데스크">
+    <div class="desk-hero">
+      <div class="beam" id="beam">
+        <div class="beam-ends">
+          <span class="end" id="endC">사람</span>
+          <span class="cable" aria-hidden="true"><i id="cable"></i></span>
+          <span class="end r" id="endW">일</span>
+        </div>
+        <div class="beam-meta">
+          <span class="code" id="caseCode" aria-hidden="true">선택 없음</span>
+          <div class="beam-actions">
+            <button type="button" class="share-btn press" id="shareBridge" title="현재 선택한 내담자·사업 조합 링크 복사">내담자 사전 준비 링크 복사</button>
+            <button type="button" class="clear press" id="clearSel" hidden>다리 풀기</button>
+          </div>
+        </div>
+      </div>
 
-  <!-- 가운데 상판: 다리 · 도구 · 대화 -->
-  <section class="deck" id="deck" aria-label="다리">
-    <div class="beam" id="beam">
-      <span class="code" id="caseCode" aria-hidden="true">CASE —</span>
-      <span class="end" id="endC">사람</span>
-      <span class="cable" aria-hidden="true"><i id="cable"></i></span>
-      <span class="end r" id="endW">일</span>
+      <form class="cmd" id="composer" autocomplete="off">
+        <label class="sr" for="q">상담 상황 묻기</label>
+        <div class="cmd-row">
+          <textarea id="q" rows="2" maxlength="600" placeholder="상담 중인 상황을 바로 적어 주세요 (예: 중위소득 60% 이하 청년의 국취제 1유형 판정 기준)" enterkeyhint="send"></textarea>
+          <button type="submit" class="go press" id="send" aria-label="질문 보내기">묻기</button>
+        </div>
+        <p class="note" id="note" aria-live="polite"></p>
+      </form>
+
+      <div class="quick-bar" aria-label="빠른 상담 시작">
+        <div class="quick-chips" id="quickChips">
+          <button type="button" class="qchip press" data-q="가구 소득이 중위소득 60% 이하인 28세 청년이 최근 2년 내 취업경험 120일이 있을 때 국민취업지원제도 1유형 판정 기준과 구직촉진수당 금액을 알려 주세요.">국취제 1유형 판정</button>
+          <button type="button" class="qchip press" data-q="자발적 퇴사라도 실업급여 수급자격이 인정되는 정당한 이직 사유와 필수 증빙서류를 정리해 주세요.">실업급여 수급자격</button>
+          <button type="button" class="qchip press" data-q="경력단절 여성이 직업훈련 후 사무직 재취업을 희망할 때 초기 상담 IAP(취업활동계획) 3단계 초안 구조를 잡아 주세요.">IAP 초기 초안</button>
+          <button type="button" class="qchip press" data-q="초기 상담 직후 상담일지에 반드시 남겨야 할 핵심 항목과 개인정보 비식별 기록 요령을 요약해 주세요.">상담일지 요약</button>
+        </div>
+        <button type="button" class="sample-run press" id="sampleRun">예시 1건 바로 돌려보기</button>
+      </div>
     </div>
-    <div class="modes" role="tablist" aria-label="상판 보기">
-      <button type="button" role="tab" id="modeTools" aria-selected="true" aria-controls="tools"><svg class="px-i" viewBox="0 0 16 16" width="14" height="14" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="2" y="6" width="12" height="1"/><rect x="2" y="13" width="12" height="1"/><rect x="2" y="6" width="1" height="8"/><rect x="13" y="6" width="1" height="8"/><rect x="5" y="4" width="6" height="1"/><rect x="5" y="4" width="1" height="2"/><rect x="10" y="4" width="1" height="2"/><rect x="7" y="9" width="2" height="2"/></g></svg>도구 <b id="toolN"></b></button>
-      <button type="button" role="tab" id="modeChat" aria-selected="false" aria-controls="chat"><svg class="px-i" viewBox="0 0 16 16" width="14" height="14" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="2" y="3" width="12" height="1"/><rect x="2" y="10" width="12" height="1"/><rect x="2" y="3" width="1" height="8"/><rect x="13" y="3" width="1" height="8"/><rect x="5" y="11" width="4" height="1"/><rect x="4" y="12" width="2" height="1"/></g></svg>대화 <b id="chatN"></b></button>
-      <button type="button" class="clear" id="clearSel" hidden>다리 풀기</button>
+
+    <div class="modes" role="tablist" aria-label="작업 보기">
+      <button type="button" role="tab" id="modeTools" aria-selected="true" aria-controls="tools">
+        <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <rect x="3" y="7" width="18" height="13" rx="2"/>
+          <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+        </svg>
+        도구 <b id="toolN"></b>
+      </button>
+      <button type="button" role="tab" id="modeChat" aria-selected="false" aria-controls="chat">
+        <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4V6z"/>
+        </svg>
+        대화 <b id="chatN"></b>
+      </button>
     </div>
+
     <div class="pane" id="tools" role="tabpanel" aria-labelledby="modeTools"></div>
     <div class="pane" id="chat" role="tabpanel" aria-labelledby="modeChat" hidden>
       <div class="thread" id="thread" aria-live="polite">
         <div class="hello" id="hello">
-          <p class="hello-t">상담 중인 상황을 적어 주세요</p>
-          <p class="hello-s">법령·제도 근거로 답하고, 이어서 쓸 도구를 엽니다. 로그인·키 없이, 질문은 서버에 저장하지 않습니다.</p>
+          <p class="hello-t">상담 상황을 적거나 예시를 눌러 바로 확인하세요</p>
+          <p class="hello-s">법령과 제도 근거로 답하고 이어서 쓸 실무 도구를 연결합니다. 로그인이나 키 없이 바로 쓰며 질문은 서버에 저장하지 않습니다.</p>
           <ul class="asks" id="asks" aria-label="자주 묻는 상황"></ul>
         </div>
       </div>
-      <div class="chat-f"><button type="button" class="ghost" id="newChat" hidden>새 대화</button></div>
+      <div class="chat-f"><button type="button" class="ghost press" id="newChat" hidden>새 대화</button></div>
     </div>
-    <form class="cmd" id="composer" autocomplete="off">
-      <label class="sr" for="q">일다리에게 묻기</label>
-      <span class="cmd-l" aria-hidden="true">묻기</span>
-      <textarea id="q" rows="1" maxlength="600" placeholder="상황을 적어 주세요" enterkeyhint="send"></textarea>
-      <button type="submit" class="go" id="send" aria-label="보내기">→</button>
-      <p class="note" id="note" aria-live="polite"></p>
-    </form>
   </section>
 
-  <!-- 오른쪽 둑: 일(사업) -->
-  <section class="bank" id="bankW" aria-labelledby="bankWH">
-    <h2 class="bank-h" id="bankWH"><span class="lbl"><svg class="px-i" viewBox="0 0 16 16" width="14" height="14" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="1" y="5" width="14" height="9"/><rect x="5" y="3" width="6" height="2"/><rect x="7" y="8" width="2" height="2"/></g></svg>B · 일</span><span class="bank-t">어떤 사업인가요</span></h2>
-    <button type="button" class="bank-more press" aria-controls="piersW" aria-expanded="false">모두 보기</button>
-    <ul class="piers" id="piersW"></ul>
-  </section>
+  <!-- 보조 선택 패널(1fr): 사람(내담자) + 일(사업) 다리 선택 -->
+  <aside class="banks" aria-label="사람과 일 선택">
+    <section class="bank" id="bankC" aria-labelledby="bankCH">
+      <div class="bank-head">
+        <h2 class="bank-h" id="bankCH">
+          <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="8" r="3.5"/>
+            <path d="M5 19c1.5-3.2 4.1-4.5 7-4.5s5.5 1.3 7 4.5"/>
+          </svg>
+          <span class="bank-t">사람 · 누구를 만나나요</span>
+        </h2>
+        <button type="button" class="bank-more press" aria-controls="piersC" aria-expanded="false">모두 보기</button>
+      </div>
+      <ul class="piers" id="piersC"></ul>
+    </section>
+
+    <section class="bank" id="bankW" aria-labelledby="bankWH">
+      <div class="bank-head">
+        <h2 class="bank-h" id="bankWH">
+          <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="3" y="7" width="18" height="13" rx="2"/>
+            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+          </svg>
+          <span class="bank-t">일 · 어떤 사업인가요</span>
+        </h2>
+        <button type="button" class="bank-more press" aria-controls="piersW" aria-expanded="false">모두 보기</button>
+      </div>
+      <ul class="piers" id="piersW"></ul>
+    </section>
+  </aside>
 </main>
 
 <footer class="status" aria-label="상태 표시줄">
-  <span class="st-seg st-case" id="stCase">CASE —</span>
-  <span class="st-seg st-tools" id="stTools">도구 —</span>
-  <span class="st-seg st-on" title="이 기기에서 바로 쓰는 화면 — 서버 저장 없음"><i aria-hidden="true"></i>READY</span>
-  <span class="st-seg st-ver">ildari 2.0</span>
+  <span class="st-seg st-case" id="stCase">선택 없음</span>
+  <span class="st-seg st-tools" id="stTools">도구 대기</span>
+  <span class="st-seg st-on" title="이 기기에서 바로 쓰는 화면, 서버 저장 없음"><i aria-hidden="true"></i>서버 미저장</span>
+  <span class="st-seg st-ver">일다리 3.0</span>
   <time class="st-seg st-clock" id="stClock" aria-hidden="true">--:--</time>
 </footer>
 </div>

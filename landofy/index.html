@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noai, noimageai">
-<meta name="theme-color" content="#07090f" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f3f5fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111316" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)">
 <title>LANDOFY — 랜도파이</title>
-<meta name="description" content="랜도파이(LANDOFY)는 20대 구직자를 위한 5트랙 합격 플레이리스트 스튜디오입니다.">
+<meta name="description" content="랜도파이(LANDOFY)는 구직자를 위한 6트랙 합격 준비 스튜디오입니다.">
 <link rel="canonical" href="https://landofy.pages.dev/">
 <link rel="icon" href="/landofy/landofy-icon-192.png" type="image/png">
 <link rel="manifest" href="/landofy/manifest.webmanifest">
@@ -17,36 +17,15 @@
 <body>
 <header class="lf-bar">
   <a class="lf-brand" href="/landofy/" aria-label="랜도파이 처음으로">
-    <!-- 랜도파이 시그니처 B (비행기 본체 + 비행 중 동적으로 생성되는 꼬리 궤적 분리 SVG) -->
-    <svg class="lf-jet-svg" id="lf-brand-logo" viewBox="0 0 116 74" fill="none" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="lfTrailG" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0%" stop-color="#c8ff2e" stop-opacity="0.15"/>
-          <stop offset="55%" stop-color="#c8ff2e"/>
-          <stop offset="100%" stop-color="#38bdf8"/>
-        </linearGradient>
-        <linearGradient id="lfWingG" x1="0" y1="0" x2="1" y2="0.4">
-          <stop offset="0%" stop-color="#c8ff2e"/>
-          <stop offset="100%" stop-color="#38bdf8"/>
-        </linearGradient>
-      </defs>
-      <path class="lf-jet-trail" d="M6 68 C26 54, 46 40, 62 29" stroke="url(#lfTrailG)" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="78" stroke-dashoffset="0"/>
-      <g class="lf-jet-body">
-        <path d="M44 14 L108 11 L66 31 Z" fill="#f5f7fb" stroke="url(#lfWingG)" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="M66 31 L108 11 L73 50 Z" fill="#e6f4ff" stroke="url(#lfWingG)" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="M58 27 L106 12 L68 35 Z" fill="#38bdf8"/>
-      </g>
+    <svg class="lf-jet-svg" id="lf-brand-logo" viewBox="0 0 36 28" width="32" height="24" fill="none" aria-hidden="true" focusable="false">
+      <path d="M3 22L15 15" stroke="var(--lime)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M12 7L33 5L19 16L12 7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M19 16L33 5L22 23L19 16Z" fill="var(--lime)" fill-opacity="0.22" stroke="var(--lime)" stroke-width="1.6" stroke-linejoin="round"/>
     </svg>
-    <span class="lf-wm-stage" aria-hidden="true">
-      <img class="lf-wm-base" src="/landofy/wordmark.png" alt="Landofy" width="106" height="48">
-      <img class="lf-wm-seg s1" src="/landofy/wordmark.png" alt="">
-      <img class="lf-wm-seg s2" src="/landofy/wordmark.png" alt="">
-      <img class="lf-wm-seg s3" src="/landofy/wordmark.png" alt="">
-      <img class="lf-wm-seg s4" src="/landofy/wordmark.png" alt="">
-    </span>
+    <span class="lf-brand-name">LANDOFY</span>
+    <span class="lf-brand-sub">합격 트랙 스튜디오</span>
   </a>
 
-  <!-- WITW 공용 버튼 규격: 테마 · 가/a · WITW 마름모 로고 · 우측 화살표 헤드 접기 -->
   <div class="lf-controls">
     <button type="button" class="jc-ibtn t" id="lf-theme-btn" aria-label="화면 테마 변경"></button>
     <button type="button" class="jc-ibtn f" id="lf-font-btn" data-l="0" aria-label="글자 크기 변경"><span>가<small>/a</small></span></button>
@@ -57,23 +36,23 @@
         <path d="M137 59.5L214.5 137L137 214.5L59.5 137Z" transform="rotate(-6.27 137 137)"/>
       </svg>
     </a>
-    <button type="button" class="jc-ibtn fold" id="lf-head-toggle" aria-expanded="true" aria-controls="lf-deck" aria-label="헤드 접기" title="헤드 접기">
+    <button type="button" class="jc-ibtn fold" id="lf-head-toggle" aria-expanded="true" aria-controls="lf-deck" aria-label="트랙 목록 접기" title="트랙 목록 접기">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
     </button>
   </div>
 </header>
 
 <div class="lf-console" id="lf-console">
-  <aside class="lf-deck" id="lf-deck" aria-label="합격 플레이리스트 데크">
+  <aside class="lf-deck" id="lf-deck" aria-label="합격 트랙 목록">
     <div class="lf-turntable">
       <div class="lf-vinyl-wrap">
         <svg class="lf-vinyl" id="lf-vinyl" viewBox="0 0 100 100" aria-hidden="true">
-          <circle cx="50" cy="50" r="46" fill="#0b0f19" stroke="var(--border)" stroke-width="2"/>
-          <circle cx="50" cy="50" r="36" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1.5"/>
-          <circle cx="50" cy="50" r="27" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1.5"/>
-          <path d="M50 10 A40 40 0 0 1 88 40" fill="none" stroke="var(--lime)" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="50" cy="50" r="15" fill="var(--lime)"/>
-          <polygon points="46,43 58,50 46,57" fill="var(--lime-ink)"/>
+          <circle cx="50" cy="50" r="46" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5"/>
+          <circle cx="50" cy="50" r="35" fill="none" stroke="var(--border)" stroke-width="1"/>
+          <circle cx="50" cy="50" r="24" fill="none" stroke="var(--border)" stroke-width="1"/>
+          <path d="M50 10 A40 40 0 0 1 88 40" fill="none" stroke="var(--lime)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="50" cy="50" r="13" fill="var(--lime)"/>
+          <polygon points="46,44 57,50 46,56" fill="var(--lime-ink)"/>
         </svg>
         <svg class="lf-ring-svg" viewBox="0 0 110 110" aria-hidden="true">
           <circle class="lf-ring-bg" cx="55" cy="55" r="50"/>
@@ -81,95 +60,98 @@
         </svg>
       </div>
       <div>
-        <div class="lf-deck-kicker">NOW PLAYING</div>
-        <h1 class="lf-deck-title" id="lf-now-title">01 · 공고 &amp; 기업 입력</h1>
+        <h1 class="lf-deck-title" id="lf-now-title">공고 입력 및 분석</h1>
         <div class="lf-deck-stat num" id="lf-done-counter">준비도 0% (0 / 6)</div>
       </div>
     </div>
 
     <nav class="lf-playlist" role="tablist" aria-label="6트랙 합격 코스">
       <button type="button" class="lf-track-row" role="tab" aria-selected="true" data-step="1">
-        <span class="lf-track-no num">01</span><span class="lf-track-name">공고 입력·분석</span><span class="lf-track-state">▶</span>
+        <span class="lf-track-no num">1</span><span class="lf-track-name">공고 입력 · 분석</span><span class="lf-track-state">▶</span>
       </button>
       <button type="button" class="lf-track-row" role="tab" aria-selected="false" data-step="2">
-        <span class="lf-track-no num">02</span><span class="lf-track-name">직무해체 &amp; 내 역량</span><span class="lf-track-state">·</span>
+        <span class="lf-track-no num">2</span><span class="lf-track-name">직무 해체 · 내 역량</span><span class="lf-track-state">·</span>
       </button>
       <button type="button" class="lf-track-row" role="tab" aria-selected="false" data-step="3">
-        <span class="lf-track-no num">03</span><span class="lf-track-name">자소서 전략</span><span class="lf-track-state">·</span>
+        <span class="lf-track-no num">3</span><span class="lf-track-name">자소서 전략 · AI 세척</span><span class="lf-track-state">·</span>
       </button>
       <button type="button" class="lf-track-row" role="tab" aria-selected="false" data-step="4">
-        <span class="lf-track-no num">04</span><span class="lf-track-name">포트폴리오 설계</span><span class="lf-track-state">·</span>
+        <span class="lf-track-no num">4</span><span class="lf-track-name">포트폴리오 설계</span><span class="lf-track-state">·</span>
       </button>
       <button type="button" class="lf-track-row" role="tab" aria-selected="false" data-step="5">
-        <span class="lf-track-no num">05</span><span class="lf-track-name">면접·1분 프롬프터</span><span class="lf-track-state">·</span>
+        <span class="lf-track-no num">5</span><span class="lf-track-name">면접 · 1분 프롬프터</span><span class="lf-track-state">·</span>
       </button>
       <button type="button" class="lf-track-row" role="tab" aria-selected="false" data-step="6">
-        <span class="lf-track-no num">06</span><span class="lf-track-name">전자서명 패드</span><span class="lf-track-state">·</span>
+        <span class="lf-track-no num">6</span><span class="lf-track-name">전자서명 · 전자인감</span><span class="lf-track-state">·</span>
       </button>
     </nav>
+
+    <!-- 이스터에그 해금 구역: 트랙 1~3 완료 시 면접관 시선 힌트, 전 트랙 완료 시 보너스 30초 클로징 스크립트 -->
+    <div class="lf-egg-zone" aria-live="polite">
+      <div class="lf-egg-hint" id="lf-egg-lock">트랙 1~3을 완료하면 숨은 면접관 시선 힌트가 열립니다.</div>
+      <section class="lf-egg-card" id="lf-egg-mid" hidden>
+        <h2 class="lf-egg-title">해금됨 · 숨은 면접관 시선 힌트</h2>
+        <div id="lf-egg-mid-body" class="lf-egg-body"></div>
+      </section>
+      <section class="lf-egg-card bonus" id="lf-egg-all" hidden>
+        <h2 class="lf-egg-title">보너스 트랙 · 30초 최종 클로징 스크립트</h2>
+        <div id="lf-egg-all-body" class="lf-egg-body"></div>
+        <button type="button" class="lf-btn lime" id="lf-egg-send-kr" style="margin-top:0.65rem;width:100%">프롬프터에 바로 올리기</button>
+      </section>
+    </div>
   </aside>
 
   <main class="lf-workstage">
     <section class="lf-panel active" id="lf-step-1" role="tabpanel">
-      <div class="lf-card" style="margin-bottom:0.95rem">
-        <div class="lf-card-head" style="margin-bottom:0.45rem">
+      <div class="lf-entry-hero">
+        <div class="lf-entry-top">
           <div>
-            <h2 class="lf-card-title">어떻게 시작할까요? (복사·붙여넣기 또는 이미지 첨부)</h2>
-            <p class="lf-item-desc" style="margin-top:0.2rem">대부분의 채용 사이트가 보안 규정상 URL 자동 읽기를 막고 있어, 번거로우시더라도 <strong>공고 본문을 복사·붙여넣기(직접 입력)</strong>하시거나 <strong>화면을 캡처해 공고 이미지로 첨부</strong>한 뒤 <strong>공고 분석 시작</strong>을 눌러 주세요.</p>
+            <h2 class="lf-card-title">채용공고 붙여넣고 바로 분해하기</h2>
+            <p class="lf-item-desc">공고 본문을 붙여 넣거나 샘플 공고로 먼저 흐름을 체험하세요. 입력 내용은 브라우저 안에서 처리되며 서버에 저장하지 않습니다.</p>
           </div>
-          <div class="lf-iv-bar" id="lf-sample-chips" aria-label="예시 공고 빠르게 채우기">
-            <button type="button" class="lf-preset-btn" data-sample="dev">예시: 웹개발</button>
-            <button type="button" class="lf-preset-btn" data-sample="pm">예시: 기획·PM</button>
-            <button type="button" class="lf-preset-btn" data-sample="design">예시: 디자인</button>
-            <button type="button" class="lf-preset-btn" data-sample="counsel">예시: 직업상담</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="lf-bento">
-        <div class="lf-card lf-tilt">
-          <div class="lf-card-head">
-            <h2 class="lf-card-title">1. 공고 본문 붙여넣기 · 직접 입력</h2>
-            <span class="lf-pill">Ctrl+Enter 바로 분석</span>
-          </div>
-          <div class="lf-field">
-            <label class="lf-label" for="lf-posting-text">채용공고의 주요 업무·필수 자격·우대 사항을 복사해 붙여 넣거나 직접 입력하세요</label>
-            <textarea class="lf-textarea" id="lf-posting-text" placeholder="[필수 자격] ...&#10;[우대 사항] ..."></textarea>
-          </div>
-          <p class="lf-item-desc">채용담당자 연락처·이름·이메일 등 개인정보·민감정보는 넣지 마세요.</p>
+          <button type="button" class="lf-btn lime" id="lf-oneclick-sample">샘플 공고 1클릭 체험</button>
         </div>
 
-        <div class="lf-card lf-tilt">
-          <div class="lf-card-head">
-            <h2 class="lf-card-title">2. 공고 화면 캡처 이미지 첨부</h2>
-            <span class="lf-pill">로컬 전용 · 저장 없음</span>
-          </div>
-          <div class="lf-upload-zone">
-            <div>
-              <div class="lf-item-title">공고 스크린샷 · 이미지 업로드</div>
-              <p class="lf-item-desc" id="lf-image-name">복사가 막힌 공고는 화면을 캡처해 올려 두고 보면서 분석하세요. 브라우저 안에서만 열리며 서버에 저장하지 않습니다.</p>
-            </div>
-            <label class="lf-btn" for="lf-image-file">이미지 선택</label>
-            <input id="lf-image-file" type="file" accept="image/*" hidden>
-            <img id="lf-image-preview" class="lf-preview-img" alt="첨부한 채용공고 미리보기">
-          </div>
-          <div class="lf-action-row" style="margin-top:1rem;align-items:center">
-            <button type="button" class="lf-btn lime" id="lf-start-analyze" style="flex:1;min-height:48px;font-size:0.95rem">공고 분석 시작 →</button>
-          </div>
-          <p class="lf-item-desc" id="lf-parse-status" aria-live="polite" style="margin-top:0.5rem"></p>
+        <div class="lf-field" style="margin-top:0.9rem">
+          <label class="lf-label" for="lf-posting-text">채용공고 주요 업무 · 필수 자격 · 우대 사항 (Ctrl+Enter 바로 분석)</label>
+          <textarea class="lf-textarea" id="lf-posting-text" placeholder="[필수 자격]&#10;- ...&#10;[우대 사항]&#10;- ..."></textarea>
         </div>
+
+        <div class="lf-action-row" style="align-items:center;justify-content:space-between">
+          <div class="lf-iv-bar" id="lf-sample-chips" aria-label="직군별 샘플 공고">
+            <button type="button" class="lf-preset-btn" data-sample="dev">샘플: 웹개발</button>
+            <button type="button" class="lf-preset-btn" data-sample="pm">샘플: 기획·PM</button>
+            <button type="button" class="lf-preset-btn" data-sample="design">샘플: 디자인</button>
+            <button type="button" class="lf-preset-btn" data-sample="counsel">샘플: 직업상담</button>
+          </div>
+          <button type="button" class="lf-btn lime" id="lf-start-analyze" style="min-width:176px">공고 분석 시작</button>
+        </div>
+        <p class="lf-item-desc" id="lf-parse-status" aria-live="polite" style="margin-top:0.6rem">채용담당자 연락처·이름·이메일 등 개인정보는 넣지 마세요.</p>
       </div>
+
+      <details class="lf-disclosure">
+        <summary>복사가 막힌 공고인가요? 화면 캡처 이미지로 올려 보기 (로컬 전용)</summary>
+        <div class="lf-upload-zone" style="margin-top:0.75rem">
+          <div>
+            <div class="lf-item-title">공고 스크린샷 첨부</div>
+            <p class="lf-item-desc" id="lf-image-name">브라우저 안에서만 열리며 서버로 전송하지 않습니다.</p>
+          </div>
+          <label class="lf-btn" for="lf-image-file">이미지 선택</label>
+          <input id="lf-image-file" type="file" accept="image/*" hidden>
+          <img id="lf-image-preview" class="lf-preview-img" alt="첨부한 채용공고 미리보기">
+        </div>
+      </details>
     </section>
 
     <section class="lf-panel" id="lf-step-2" role="tabpanel">
       <div class="lf-bento">
-        <div class="lf-card lf-tilt">
+        <div class="lf-card">
           <div class="lf-card-head">
             <div>
               <h2 class="lf-card-title">분석된 지원 직무 · 필수자격 · 우대사항</h2>
-              <p class="lf-item-desc" id="lf-parsed-summary" style="margin-top:0.2rem">Track 01 공고에서 자동 분류된 결과입니다.</p>
+              <p class="lf-item-desc" id="lf-parsed-summary" style="margin-top:0.2rem">트랙 1 공고에서 자동 분류된 결과입니다.</p>
             </div>
-            <select class="lf-select" id="lf-role" aria-label="지원 직군 선택" style="width:auto;min-height:38px;padding:0.2rem 0.65rem;font-size:0.82rem">
+            <select class="lf-select" id="lf-role" aria-label="지원 직군 선택" style="width:auto">
               <option value="dev">프론트엔드·웹 개발자</option>
               <option value="pm">서비스 기획·PM</option>
               <option value="design">프로덕트·UI/UX 디자이너</option>
@@ -179,28 +161,28 @@
           <div id="lf-breakdown-out"></div>
         </div>
 
-        <div class="lf-card lf-tilt">
+        <div class="lf-card">
           <div class="lf-card-head">
-            <h2 class="lf-card-title">내 보유 스킬 · 경험 · 경력 · 지식</h2>
+            <h2 class="lf-card-title">내 보유 스킬 · 경험 · 경력</h2>
             <span class="lf-pill" id="lf-gap-badge">스킬 갭 진단</span>
           </div>
           <div class="lf-field">
             <label class="lf-label" for="lf-my-skills">보유 스킬 칩 선택 (클릭으로 토글)</label>
-            <div class="lf-chip-row" id="lf-skill-chips" style="margin-bottom:0.45rem"></div>
-            <input class="lf-input" id="lf-my-skills" type="text" placeholder="직접 추가 (쉼표로 구분 · 예: React, Figma, SQL, 협업)">
+            <div class="lf-chip-row" id="lf-skill-chips" style="margin-bottom:0.55rem"></div>
+            <input class="lf-input" id="lf-my-skills" type="text" placeholder="직접 추가 (쉼표 구분 · 예: React, Figma, SQL, 협업)">
           </div>
           <div class="lf-field">
-            <label class="lf-label" for="lf-my-exp">내 경험 · 경력 · 프로젝트 · 지식 요약 (선택)</label>
-            <textarea class="lf-textarea" id="lf-my-exp" style="min-height:4.8rem" placeholder="예: 웹 프로젝트 2건(로딩 속도 35% 단축), 인턴 6개월, 직업상담사 2급 취득... (개인정보 제외)"></textarea>
+            <label class="lf-label" for="lf-my-exp">내 경험 · 경력 · 프로젝트 요약 (선택)</label>
+            <textarea class="lf-textarea" id="lf-my-exp" style="min-height:4.8rem" placeholder="예: 웹 프로젝트 2건(로딩 속도 35% 단축), 인턴 6개월, 직업상담사 2급 취득 (개인정보 제외)"></textarea>
           </div>
           <div id="lf-gap-out"></div>
-          <div class="lf-action-row" style="margin-top:0.85rem">
-            <button type="button" class="lf-btn lime" id="lf-go-essay" style="flex:1">이 역량으로 자소서 전략 짜기 →</button>
+          <div class="lf-action-row" style="margin-top:0.9rem">
+            <button type="button" class="lf-btn lime" id="lf-go-essay" style="flex:1">이 역량으로 자소서 전략 짜기</button>
           </div>
         </div>
       </div>
 
-      <div class="lf-card" style="margin-top:0.95rem">
+      <div class="lf-card" style="margin-top:1.1rem">
         <div class="lf-card-head">
           <h2 class="lf-card-title">위트(WITW) 실전 도구 매칭</h2>
           <span class="lf-pill">실데이터 연동</span>
@@ -210,22 +192,22 @@
     </section>
 
     <section class="lf-panel" id="lf-step-3" role="tabpanel">
-      <div class="lf-card lf-tilt">
+      <div class="lf-card">
         <div class="lf-card-head">
           <h2 class="lf-card-title">자기소개서 전략 플레이북</h2>
           <span class="lf-pill warn">대필 금지 · 구조 설계 전용</span>
         </div>
         <div id="lf-essay-out"></div>
         <div class="lf-action-row">
-          <a class="lf-btn" href="/layer-merge/" target="_blank" rel="noopener noreferrer">위트 경험×공고 레이어 열기 →</a>
+          <a class="lf-btn" href="/layer-merge/" target="_blank" rel="noopener noreferrer">위트 경험×공고 레이어 열기</a>
         </div>
       </div>
 
-      <div class="lf-card" id="lf-essay-custom-card" style="margin-top:0.95rem">
+      <div class="lf-card" id="lf-essay-custom-card" style="margin-top:1.1rem">
         <div class="lf-card-head">
           <div>
             <h2 class="lf-card-title">자소서 양식 문항별 가이드라인</h2>
-            <p class="lf-item-desc" style="margin-top:0.2rem">양식에 있는 질문을 추가하면 입력한 공고·직군 정보와 위트(WITW) 자료를 결합해 작성 구조를 설계합니다.</p>
+            <p class="lf-item-desc" style="margin-top:0.2rem">양식 질문을 추가하면 입력한 공고·직군 정보와 위트 자료를 결합해 작성 구조를 설계합니다.</p>
           </div>
           <button type="button" class="lf-btn lime" id="lf-add-essay-q">+ 질문 추가</button>
         </div>
@@ -237,51 +219,51 @@
         <div class="lf-q-stack" id="lf-essay-q-list"></div>
       </div>
 
-      <div class="lf-card" id="lf-draft-check-card" style="margin-top:0.95rem">
+      <div class="lf-card" id="lf-draft-check-card" style="margin-top:1.1rem">
         <div class="lf-card-head">
           <div>
-            <h2 class="lf-card-title">자소서 초안 셀프 진단 &amp; AI 말투 세척기</h2>
-            <p class="lf-item-desc" style="margin-top:0.2rem">GPT·Claude·Gemini 한국어 패턴과 문장 리듬(버스티니스·쉼표 밀도)을 마킹하고 사람 말투 대안을 제시합니다. (대필 금지)</p>
+            <h2 class="lf-card-title">자소서 초안 셀프 진단 · AI 말투 세척기 2.0</h2>
+            <p class="lf-item-desc" style="margin-top:0.2rem">번역투·접속사·클리셰와 문장 리듬을 점검하고 자연스러운 표현 대안을 제시합니다.</p>
           </div>
           <div class="lf-iv-bar">
             <button type="button" class="lf-preset-btn" id="lf-load-ai-sample">AI 초안 예시</button>
-            <button type="button" class="lf-preset-btn" id="lf-undo-draft" disabled>되돌리기 ↩</button>
-            <button type="button" class="lf-preset-btn" id="lf-clear-draft">초안 리셋 ↺</button>
+            <button type="button" class="lf-preset-btn" id="lf-undo-draft" disabled>되돌리기</button>
+            <button type="button" class="lf-preset-btn" id="lf-clear-draft">초안 리셋</button>
             <label class="lf-draft-lim">
               <span>목표</span>
-              <input type="number" class="lf-input num" id="lf-draft-limit" min="50" max="5000" step="50" value="700" style="width:5.6rem;min-height:36px;padding:0.2rem 0.45rem">
+              <input type="number" class="lf-input num" id="lf-draft-limit" min="50" max="5000" step="50" value="700" style="width:5.6rem">
               <span>자</span>
             </label>
           </div>
         </div>
-        <textarea class="lf-textarea" id="lf-draft-text" style="min-height:8.5rem" placeholder="직접 작성하거나 다듬을 자소서 초안을 붙여 넣으세요. AI 특유의 번역투·접속사·클리셰·리듬 반복을 찾아 사람 말투 대안을 보여 드립니다."></textarea>
+        <textarea class="lf-textarea" id="lf-draft-text" style="min-height:8.5rem" placeholder="직접 작성하거나 다듬을 자소서 초안을 붙여 넣으세요."></textarea>
         <div id="lf-draft-stats" style="margin-top:0.75rem"></div>
       </div>
     </section>
 
     <section class="lf-panel" id="lf-step-4" role="tabpanel">
-      <div class="lf-card lf-tilt">
+      <div class="lf-card">
         <div class="lf-card-head">
           <h2 class="lf-card-title">직무별 포트폴리오 목차 설계</h2>
           <span class="lf-pill">문제해결 프레임</span>
         </div>
         <div id="lf-portfolio-out"></div>
         <div style="margin-top:1rem">
-          <a class="lf-btn lime" href="/portfolio/" target="_blank" rel="noopener noreferrer">위트 포트폴리오 편집실 열기 →</a>
+          <a class="lf-btn lime" href="/portfolio/" target="_blank" rel="noopener noreferrer">위트 포트폴리오 편집실 열기</a>
         </div>
       </div>
     </section>
 
     <section class="lf-panel" id="lf-step-5" role="tabpanel">
-      <div class="lf-card" style="margin-bottom:0.9rem">
-        <div class="lf-card-head" style="margin-bottom:0.35rem">
+      <div class="lf-card" style="margin-bottom:1.1rem">
+        <div class="lf-card-head" style="margin-bottom:0.45rem">
           <div>
-            <h2 class="lf-card-title">면접 맞춤 예상질문 3D 플래시카드</h2>
-            <p class="lf-item-desc" id="lf-interview-meta" style="margin-top:0.2rem">지금까지 입력한 공고·직군·자소서 문항과 위트 자료를 결합해 예상질문을 뽑습니다.</p>
+            <h2 class="lf-card-title">면접 맞춤 예상질문 카드</h2>
+            <p class="lf-item-desc" id="lf-interview-meta" style="margin-top:0.2rem">입력한 공고·직군·자소서 문항과 위트 자료를 결합해 예상질문을 뽑습니다.</p>
           </div>
           <div class="lf-iv-bar">
-            <span class="lf-pill">카드 눌러 뒤집기 ↻</span>
-            <button type="button" class="lf-btn lime" id="lf-draw-interview">예상질문 뽑기 ⚡</button>
+            <span class="lf-pill">카드 눌러 뒤집기</span>
+            <button type="button" class="lf-btn lime" id="lf-draw-interview">예상질문 뽑기</button>
           </div>
         </div>
 
@@ -294,28 +276,27 @@
               <button type="button" class="lf-preset-btn" data-pace="90">90초</button>
             </div>
             <div class="lf-iv-bar">
-              <span class="lf-pill" id="lf-timer-phase">대기 중 · 도입 → 사례 → 연결</span>
+              <span class="lf-pill" id="lf-timer-phase">대기 중 · 도입 · 사례 · 연결</span>
               <strong class="lf-timer-clock num" id="lf-timer-clock">30.0s</strong>
-              <button type="button" class="lf-btn lime" id="lf-timer-start" style="min-height:36px;padding:0 0.8rem">시작 ▶</button>
-              <button type="button" class="lf-btn" id="lf-timer-reset" style="min-height:36px;padding:0 0.7rem">↺</button>
+              <button type="button" class="lf-btn lime" id="lf-timer-start">시작</button>
+              <button type="button" class="lf-btn" id="lf-timer-reset">초기화</button>
             </div>
           </div>
-          <div class="lf-bar-track" style="height:10px;margin-top:0.55rem">
+          <div class="lf-bar-track" style="height:8px;margin-top:0.65rem">
             <div class="lf-bar-fill" id="lf-timer-bar" style="transform:scaleX(1)"></div>
           </div>
         </div>
       </div>
       <div id="lf-interview-out"></div>
 
-      <!-- 무음 스피치·발표·면접 노래방 프롬프터 -->
-      <div class="lf-card lf-kr-wrap" id="lf-karaoke-card" style="margin-top:1rem">
+      <div class="lf-card lf-kr-wrap" id="lf-karaoke-card" style="margin-top:1.1rem">
         <div class="lf-card-head">
           <div>
             <h2 class="lf-card-title">스피치·발표·면접 무음 노래방 프롬프터</h2>
-            <p class="lf-item-desc" style="margin-top:0.2rem">1분 자기소개뿐 아니라 발표·PT·면접 답변·스피치 등 어떤 대본이든 효과음 없이 글자별 색상 채우기로 말하기 속도를 맞춥니다. 원하는 글자를 누르면 그 위치부터 바로 연습합니다.</p>
+            <p class="lf-item-desc" style="margin-top:0.2rem">효과음 없이 글자별 색상 채우기로 말하기 속도를 맞춥니다. 원하는 글자를 누르면 그 위치부터 바로 연습합니다.</p>
           </div>
           <div class="lf-iv-bar">
-            <span class="lf-pill">🔇 100% 무음</span>
+            <span class="lf-pill">무음 전용</span>
             <button type="button" class="lf-btn" id="lf-kr-edit-btn">대본 편집</button>
           </div>
         </div>
@@ -335,7 +316,7 @@
         <div class="lf-kr-ctrls">
           <div class="lf-iv-bar">
             <button type="button" class="lf-btn lime" id="lf-kr-play">▶ 시작</button>
-            <button type="button" class="lf-btn" id="lf-kr-reset">↺ 처음부터</button>
+            <button type="button" class="lf-btn" id="lf-kr-reset">처음부터</button>
           </div>
           <div class="lf-iv-bar">
             <label class="lf-kr-opt">목표
@@ -369,7 +350,7 @@
             <span class="lf-label" style="margin:0">대본 입력 · 수정 (줄바꿈으로 문단 호흡 반영)</span>
             <span class="lf-item-desc num" id="lf-kr-stats">0자</span>
           </div>
-          <textarea class="lf-textarea" id="lf-kr-input" style="min-height:8.5rem" placeholder="자기소개·발표·PT·면접 답변 등 연습할 대본을 자유롭게 입력하세요 (개인정보 제외)"></textarea>
+          <textarea class="lf-textarea" id="lf-kr-input" style="min-height:8.5rem" placeholder="자기소개·발표·면접 답변 등 연습할 대본을 입력하세요 (개인정보 제외)"></textarea>
           <div class="lf-action-row" style="justify-content:space-between">
             <div class="lf-iv-bar">
               <button type="button" class="lf-btn" id="lf-kr-restore">예시 대본</button>
@@ -377,14 +358,14 @@
             </div>
             <div class="lf-iv-bar">
               <button type="button" class="lf-btn" id="lf-kr-close">닫기</button>
-              <button type="button" class="lf-btn lime" id="lf-kr-apply">✓ 대본 적용</button>
+              <button type="button" class="lf-btn lime" id="lf-kr-apply">대본 적용</button>
             </div>
           </div>
         </div>
 
         <div class="lf-kr-stage-box" id="lf-kr-stage-box">
           <div class="lf-kr-meta">
-            <span>글자를 누르면 그 위치부터 바로 시작합니다 (단축키: Space 시작/정지 · R 초기화)</span>
+            <span>글자를 누르면 그 위치부터 시작합니다 (Space 시작/정지 · R 초기화)</span>
             <span class="num" id="lf-kr-meta"></span>
           </div>
           <div class="lf-kr-stage size-md" id="lf-kr-stage"></div>
@@ -396,10 +377,10 @@
       <div class="lf-card">
         <div class="lf-card-head">
           <div>
-            <h2 class="lf-card-title">전자서명 &amp; 전자인감 스튜디오</h2>
-            <p class="lf-item-desc" style="margin-top:0.2rem">손글씨 보정 전자서명 또는 한글·한자 전자인감(원형·타원·정사각)을 3배 해상도 투명 배경(누끼)으로 만듭니다.</p>
+            <h2 class="lf-card-title">전자서명 · 전자인감 스튜디오</h2>
+            <p class="lf-item-desc" style="margin-top:0.2rem">손글씨 보정 전자서명 또는 한글·한자 전자인감을 3배 해상도 투명 배경으로 만듭니다.</p>
           </div>
-          <span class="lf-pill">100% 브라우저 로컬 · 서버 전송 없음</span>
+          <span class="lf-pill">브라우저 로컬 · 서버 전송 없음</span>
         </div>
 
         <div class="lf-sg-tabs lf-sg-tabs-3" role="group" aria-label="서명·인감 방식">
@@ -445,13 +426,13 @@
               <button type="button" class="lf-preset-btn" data-brush="pencil" aria-pressed="false">연필</button>
               <button type="button" class="lf-preset-btn" data-brush="brush" aria-pressed="false">붓</button>
             </div>
-            <label class="lf-kr-opt" title="수전증·마우스 떨림을 줄여 부드러운 손글씨 곡선으로 보정합니다">떨림 보정 <span class="num" id="lf-sg-stab-val">70%</span> <input type="range" id="lf-sg-stab" min="0" max="100" step="5" value="70"></label>
+            <label class="lf-kr-opt" title="마우스 떨림을 줄여 부드러운 손글씨 곡선으로 보정합니다">떨림 보정 <span class="num" id="lf-sg-stab-val">70%</span> <input type="range" id="lf-sg-stab" min="0" max="100" step="5" value="70"></label>
             <label class="lf-kr-opt">굵기 <span class="num" id="lf-sg-w-val">3.0</span> <input type="range" id="lf-sg-w" min="1" max="9" step="0.5" value="3"></label>
           </div>
           <div class="lf-iv-bar" style="margin-left:auto">
             <button type="button" class="lf-btn" id="lf-sg-undo">되돌리기</button>
             <button type="button" class="lf-btn" id="lf-sg-clear">지우기</button>
-            <button type="button" class="lf-btn lime" id="lf-sg-done">투명 누끼 완성 ✓</button>
+            <button type="button" class="lf-btn lime" id="lf-sg-done">투명 누끼 완성</button>
           </div>
         </div>
 
@@ -461,24 +442,24 @@
             <span class="lf-pill">배경 자동 제거됨</span>
           </div>
           <div class="lf-sg-preview"><img id="lf-sg-img" alt="완성된 전자서명·전자인감 투명 배경 이미지"></div>
-          <p class="lf-item-desc" style="margin-top:0.55rem">주변 여백만 남기고 자동 크롭했습니다. 위 이미지를 <strong>우클릭 → 이미지 저장(PC)</strong> 또는 <strong>길게 눌러 저장(모바일)</strong>하시면 서류에 바로 붙일 수 있습니다.</p>
+          <p class="lf-item-desc" style="margin-top:0.55rem">위 이미지를 <strong>우클릭 후 이미지 저장(PC)</strong> 또는 <strong>길게 눌러 저장(모바일)</strong>하면 서류에 바로 붙일 수 있습니다.</p>
         </div>
       </div>
     </section>
 
     <footer class="lf-notice">
-      랜도파이(LANDOFY)는 위트(WITW)의 자매 서비스입니다. 공고 원문을 서버에 저장·재배포하지 않으며, 모든 해체·전략·면접 매칭은 위트 정본 데이터와 브라우저 안에서 처리됩니다.
+      랜도파이(LANDOFY)는 위트(WITW)의 자매 서비스입니다. 공고 원문을 서버에 저장·재배포하지 않으며 모든 분석은 위트 정본 데이터와 브라우저 안에서 처리됩니다.
     </footer>
   </main>
 </div>
 
-<div class="lf-dock" role="region" aria-label="플레이리스트 트랙 이동">
-  <button type="button" class="lf-btn" id="lf-prev">◀ 이전</button>
+<div class="lf-dock" role="region" aria-label="트랙 이동">
+  <button type="button" class="lf-btn" id="lf-prev">이전</button>
   <div class="lf-dock-mid">
-    <span class="lf-dock-label num" id="lf-step-counter">TRACK 01 / 06</span>
-    <button type="button" class="lf-btn" id="lf-mark-done">이 트랙 완료 ✓</button>
+    <span class="lf-dock-label num" id="lf-step-counter">1 / 6</span>
+    <button type="button" class="lf-btn" id="lf-mark-done">이 트랙 완료</button>
   </div>
-  <button type="button" class="lf-btn lime" id="lf-next">다음 ▶</button>
+  <button type="button" class="lf-btn lime" id="lf-next">다음</button>
 </div>
 
 <script>window.JCA_BASE = '/';</script>
