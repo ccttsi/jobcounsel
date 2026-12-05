@@ -309,6 +309,8 @@ input:focus-visible {
 .ar-pace-demo {
   position: relative;
   container-type: inline-size;
+  width: 100%;
+  max-width: 196px;
   height: 18px;
   margin-top: 6px;
   background: #141210;
