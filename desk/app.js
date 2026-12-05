@@ -276,6 +276,16 @@
     eW.textContent = st.w ? st.w.short : '일';
     eC.classList.toggle('on', !!st.c);
     eW.classList.toggle('on', !!st.w);
+    var bm = $('beam');
+    if (bm) {
+      bm.classList.toggle('half', !!(st.c || st.w) && !(st.c && st.w));
+      bm.classList.toggle('connected', !!(st.c && st.w));
+      if (!reduce && (st.c || st.w)) {
+        bm.classList.remove('beam-surge');
+        void bm.offsetWidth;
+        bm.classList.add('beam-surge');
+      }
+    }
     cab.classList.toggle('from-r', !!st.w && !st.c);
     cab.style.transform = st.c && st.w ? 'scaleX(1)' : (st.c || st.w) ? 'scaleX(.5)' : 'scaleX(0)';
     $('clearSel').hidden = !(st.c || st.w);
@@ -890,6 +900,28 @@
     if (!inWitw) $('hubLnk').href = 'https://witw.pages.dev/';
   }
 
+  /* 데스크톱 호버 시 주요 실행 단추의 미세 마그네틱 추종(GPU translate3d 전용) */
+  function initMagnetic() {
+    if (reduce || !(window.matchMedia && matchMedia('(hover: hover)').matches)) return;
+    d.querySelectorAll('.cmd .go, .sample-run').forEach(function (el) {
+      var raf = 0, tx = 0, ty = 0;
+      el.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse' || el.disabled) return;
+        var r = el.getBoundingClientRect();
+        tx = Math.max(-4, Math.min(4, ((e.clientX - r.left) / r.width - 0.5) * 7));
+        ty = Math.max(-3, Math.min(3, ((e.clientY - r.top) / r.height - 0.5) * 5));
+        if (!raf) raf = requestAnimationFrame(function () {
+          raf = 0;
+          el.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0)';
+        });
+      });
+      el.addEventListener('pointerleave', function () {
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        el.style.transform = '';
+      });
+    });
+  }
+
   function boot() {
     initLook();
     initHub();
@@ -897,6 +929,7 @@
     initFold();
     initModes();
     initComposer();
+    initMagnetic();
     /* 보기 설정에서 글자 크기를 바꾸면 입력칸 높이를 다시 잰다(글자가 칸에 가리지 않게) */
     d.addEventListener('desk-font', function () { try { sizeInput(); } catch (e) {} });
     load();
