@@ -15,6 +15,8 @@ document.documentElement.setAttribute('data-theme',t);})();
 <meta name="description" content="전국 대학·전문대학의 개설 학과를 찾아보고, 유사학과와 같은 계열 학과를 묶어 보는 직업상담 참고·실습 도구">
 <title>대학학과위키 · 전국 대학과 개설 학과</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
@@ -128,6 +130,147 @@ h2{font-size:clamp(23px,4.6vw,30px);line-height:1.3;letter-spacing:-.03em;margin
 .per button,.filt .fb,nav.pg button{min-height:44px}.per button,nav.pg button{min-width:44px}
 /* 휴대폰 360px 미만: 띄어쓰기 없는 제목(대학학과위키)이 잘리지 않게 개념 아이콘을 접는다(2026-11-30) */
 @media (max-width:359px){.hd .brand .jc-hic,header .brand .jc-hic{display:none}}
+
+/* ═══ 리뉴얼 A «도록» · 대학학과위키(2026-12-05, R3) ═══
+   가족 규칙(종이·먹·한 점의 색·명조·먹선)은 명함첩·자격증 도감과 같고, 이 섹터의 개성은 셋이다:
+   ① 강조색은 남색(학적부 잉크) ② 상징 사물은 «열주» — 지역마다 학교 수만큼 선 기둥, 누르면 그 지역을 고른다
+   ③ 큰 숫자는 숫자 한 자씩 바닥에서 기둥처럼 «세워 올린다»(scaleY, 아래 기준). 명함첩 숫자 굴림·도감 가림막 공개와 겹치지 않는다. */
+:root{
+  --bg:#f1f1ee;--panel:#f1f1ee;--soft:#e6e6e0;--line:#d6d6cf;--line-2:#bdbdb4;--rule:#16171c;
+  --ink:#16171c;--muted:#4c4e57;--dim:#5f616a;--acc:#2c3f9e;--acc-soft:rgba(44,63,158,.08);
+  --display:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",Georgia,serif;
+  --num:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);--shadow:none;
+}
+:root[data-jc-tone="sepia"]{--bg:#ede5d5;--panel:#ede5d5;--soft:#e3d8c5;--line:#d3c7b0;--line-2:#bfb197;--rule:#241f1a;--ink:#241f1a;--muted:#54493c;--dim:#66594a;--acc:#2f3d86}
+:root[data-theme="dark"]{--bg:#0f1015;--panel:#0f1015;--soft:#191a21;--line:#25272f;--line-2:#363944;--rule:#e5e7ee;--ink:#e5e7ee;--muted:#a3a7b4;--dim:#8a8e9b;--acc:#a3b2ff;--acc-soft:rgba(163,178,255,.09)}
+.ib{border:0;border-radius:0;background:none;transition:color .2s}
+.ib:hover{color:var(--acc)}
+.brand{font-weight:600}
+.note{font-size:13px;color:var(--dim)}
+.wrap .jc-pop,.wrap .jc-pop:hover,.wrap .jc-pop:active{box-shadow:none}
+.wrap .jc-seal{display:none}
+
+/* 첫머리 — 작은 명조 한 줄, 큰 숫자, 그 옆에 한 줄 */
+.uhw{margin:6px 0 0;padding:24px 0 0;border-top:1px solid var(--rule)}
+.uh{margin:0;font-family:var(--display);font-weight:400;letter-spacing:-.03em}
+.uh .k{display:block;font-size:clamp(16px,.6vw + 13px,19px);color:var(--muted);letter-spacing:-.01em}
+.uh .big{display:flex;font-weight:300;font-size:clamp(76px,7.4vw + 30px,136px);line-height:1;letter-spacing:-.055em;font-variant-numeric:tabular-nums lining-nums}
+.uh .dg{display:inline-block;transform-origin:50% 92%}
+.uh .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.uhw .t{margin:8px 0 0;font-family:var(--display);font-size:clamp(18px,.9vw + 13px,23px);line-height:1.5;letter-spacing:-.03em;max-width:21em}
+.uhw .t b{font-family:var(--num);font-weight:400;font-size:.92em;color:var(--acc)}
+.lead{margin:14px 0 4px;max-width:44em;font-size:15.5px;line-height:1.75}
+
+/* 찾기 — 밑줄 한 줄, 누르면 남색 선이 차오른다 */
+.srch{margin:20px 0 6px}
+.srch input{height:58px;padding:0 8px 0 34px;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:none;box-shadow:none;font-family:var(--display);font-weight:300;font-size:clamp(19px,1vw + 14px,23px);letter-spacing:-.02em}
+.srch input::placeholder{color:var(--dim)}
+.srch svg{left:2px;top:19px}
+.srch::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}
+.srch:focus-within::after{transform:scaleX(1)}
+
+/* 열주 — 지역마다 학교 수만큼 선 기둥. 기둥 하나가 곧 지역 고르기 단추다 */
+.cols{display:flex;align-items:flex-end;gap:0;margin:18px 0 6px;padding-top:6px;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none}
+.cols::-webkit-scrollbar{display:none}
+.col{flex:1 0 44px;min-width:44px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 0 8px;color:var(--dim)}
+.col i{display:block;width:34%;max-width:16px;height:96px;background:var(--line-2);transform:scaleY(var(--h,1));transform-origin:50% 100%;transition:background-color .25s}
+.col b{font-family:var(--num);font-weight:400;font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+.col span{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;transition:color .2s,transform .3s var(--ease)}
+.col.all{flex:0 0 64px;align-items:flex-start;padding-left:2px}
+.col.all i{width:1px;background:var(--rule)}
+.col[aria-pressed="true"] i{background:var(--acc)}
+.col[aria-pressed="true"] span{color:var(--acc)}
+.col[aria-pressed="true"] b{color:var(--ink)}
+@media (hover:hover){.col:hover i{background:var(--ink)}.col[aria-pressed="true"]:hover i{background:var(--acc)}.col:hover span{color:var(--ink);transform:translateY(-2px)}}
+.col:active i{opacity:.7}
+:root[data-theme="dark"] .col i{background:#4b4f5e}
+:root[data-theme="dark"] .col[aria-pressed="true"] i{background:var(--acc)}
+@media (hover:hover){:root[data-theme="dark"] .col:not([aria-pressed="true"]):hover i{background:var(--ink)}}
+@media (max-width:899px){.col i{height:64px}}
+.cols+.sec,.scope+.sec{border-top:0;margin-top:6px}
+.cta+.sec{border-top:0;margin-top:0}
+/* 유형 고르기는 묶음 제목 줄에 함께 앉힌다(제목 · 유형 · 보기 개수 한 줄) */
+.sec h3 .filt.in-h{margin:0 0 0 22px;font-family:var(--sans);font-size:15px;letter-spacing:-.01em;line-height:1.3}
+@media (max-width:899px){.sec h3 .filt.in-h{order:3;flex:1 0 100%;margin:4px 0 0}}
+@media (max-width:420px){.sec h3{font-size:19px}.per>span{display:none}.lead{display:none}}
+.sec{margin:16px 0 12px}
+.row{padding:9px 6px}
+@media (max-width:899px){.uhw{padding-top:18px}.uh .big{font-size:clamp(72px,20vw,96px)}.lead{margin:8px 0 0;font-size:15px;line-height:1.65}.srch{margin-top:12px}.cols{margin-top:12px}.col i{height:56px}}
+/* 큰 화면: 첫머리를 «큰 숫자 | 설명·찾기» 두 칸으로 — 화면 한 장 안에 기둥까지 들어오게 */
+@media (min-width:900px){
+  .uhw{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:56px;align-items:end;padding-top:20px}
+  .uhw .uh .big{font-size:clamp(96px,5vw + 52px,132px)}
+  .uhw .uh-r{padding-bottom:.9em}
+  .uhw .t{margin:0}
+  .uhw .lead{margin:8px 0 0}
+  #view>.srch{margin-top:10px}
+  .col i{height:76px}
+  .cols{margin-top:14px}
+}
+
+/* 범위 한 줄(골랐을 때만) */
+.scope{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+.scope b{font-family:var(--num);font-weight:500;color:var(--ink)}
+
+/* 묶음 — 상자를 걷고 먹선 한 줄로 */
+.sec{background:none;border:0;border-top:1px solid var(--rule);border-radius:0;box-shadow:none;padding:16px 0 0;margin:22px 0 18px}
+.sec h3{font-family:var(--display);font-weight:400;font-size:21px;letter-spacing:-.025em}
+.sec h3 small{font-family:var(--num);font-size:12.5px;color:var(--dim)}
+.per button{border-radius:0;font-family:var(--num);font-weight:400}
+.per button[aria-pressed="true"]{text-decoration:none;color:var(--ink);box-shadow:inset 0 -2px 0 var(--acc)}
+.filt{gap:0;margin:4px 0 10px}
+.fb{height:auto;min-width:44px;padding:0 12px;border:0;border-radius:0;background:none;font-weight:500;color:var(--muted);transition:color .2s}
+.fb+.fb{border-left:1px solid var(--line-2)}
+.fb:first-child{padding-left:0}
+.fb:hover{color:var(--ink)}
+.fb[aria-pressed="true"]{background:none;color:var(--acc);font-weight:700}
+
+/* 줄 — 이름은 명조, 누르면 바닥에서 옅은 남색이 차오른다 */
+.row{position:relative;isolation:isolate;padding:11px 6px;border-top:1px solid var(--line)}
+.sec>a.row{border-bottom:1px solid var(--line)}
+.row::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--acc-soft);transform:scaleY(0);transform-origin:50% 100%;transition:transform .35s var(--ease)}
+.row .nm{font-family:var(--display);font-weight:400;font-size:18px;letter-spacing:-.02em;transition:color .2s}
+.row .nm small{font-family:var(--sans);font-size:13px;letter-spacing:-.01em;margin-top:1px}
+@media (hover:hover){.row:hover::before{transform:scaleY(1)}}
+.row:active::before{transform:scaleY(1)}
+.badge{border:0;border-radius:0;padding:0;font-family:var(--num);font-weight:400;font-size:11.5px;color:var(--dim)}
+.pg button{border-radius:0;font-family:var(--num);font-weight:400}
+.pg button[aria-current="true"]{border-color:transparent;background:none;color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.pg-info{font-family:var(--num)}
+.more,.inline{border:0;border-bottom:1px solid var(--rule);border-radius:0;background:none}
+.more{font-weight:500;transition:color .2s}
+.more:hover{color:var(--acc)}
+
+/* 대학·학과 화면 */
+h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,2.2vw + 18px,44px);letter-spacing:-.035em;margin:10px 0 6px}
+.back{color:var(--dim);transition:color .2s}
+.back:hover{color:var(--acc)}
+.meta{gap:0}
+.meta span{padding:0 10px;border-radius:0;background:none;font-size:14px}
+.meta span:first-child{padding-left:0}
+.meta span+span{border-left:1px solid var(--line-2)}
+.path{font-size:14px}
+.cta{justify-content:space-between;min-height:56px;padding:0 4px;border-radius:0;background:none;color:var(--ink);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-family:var(--display);font-weight:400;font-size:18px;position:relative;isolation:isolate}
+:root[data-theme="dark"] .cta{background:none;color:var(--ink);border:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.cta::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--acc);transform:scaleY(0);transform-origin:50% 100%;transition:transform .4s var(--ease)}
+.cta{transition:color .3s}
+@media (hover:hover){.cta:hover{color:var(--bg)}.cta:hover::before{transform:scaleY(1)}}
+.chips{gap:0 2px}
+.chip{min-height:44px;padding:0 12px 0 0;margin-right:10px;border:0;border-radius:0;background:none;font-weight:500;border-bottom:1px solid var(--line);transition:color .2s,border-color .2s}
+.chip small{font-family:var(--num);font-weight:400}
+.chip:hover{color:var(--acc);border-color:var(--acc)}
+.warn{border-left:2px solid var(--acc)}
+.foot{border-top:1px solid var(--line)}
+
+/* 처음 열릴 때 한 번 — 큰 숫자와 기둥이 바닥에서 선다(상시 루프 없음) */
+@keyframes uRaise{from{transform:scaleY(0)}}
+@keyframes uFade{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-jc-imm]) .uhw.rise .dg{animation:uRaise .8s var(--ease) both;animation-delay:calc(var(--i) * 70ms)}
+  html:not([data-jc-imm]) .uhw.rise .k,html:not([data-jc-imm]) .uhw.rise .uh-r{animation:uFade .7s var(--ease) .25s both}
+  html:not([data-jc-imm]) .cols.rise .col i{animation:uRaise .9s var(--ease) both;animation-delay:calc(var(--i) * 40ms + 200ms)}
+}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
@@ -230,7 +373,7 @@ function pager(key,total,size){
   var last=-1;Object.keys(want).map(Number).sort(function(a,b){return a-b;}).forEach(function(i){if(last>=0&&i-last>1)b.push('<span class="gap">…</span>');b.push('<button data-pg="'+key+'" data-v="'+i+'" aria-current="'+(i===c)+'" aria-label="'+(i+1)+'쪽">'+(i+1)+'</button>');last=i;});
   return '<nav class="pg" aria-label="쪽 넘기기" data-pgbox="'+key+'"><button data-pg="'+key+'" data-v="'+(c-1)+'" aria-label="이전 쪽"'+(c===0?' disabled':'')+'>‹</button>'+b.join('')+'<button data-pg="'+key+'" data-v="'+(c+1)+'" aria-label="다음 쪽"'+(c===n-1?' disabled':'')+'>›</button></nav><p class="pg-info">'+num(c*size+1)+'–'+num(Math.min(total,(c+1)*size))+' / '+num(total)+'</p>';
 }
-function sec(title,body,small,attr,perKey){return '<section class="sec"'+(attr||'')+'><h3'+(perKey?' class="has-per"':'')+'>'+title+(small?'<small>'+small+'</small>':'')+(perKey?perSel(perKey):'')+'</h3>'+body+'</section>';}
+function sec(title,body,small,attr,perKey,tools){return '<section class="sec"'+(attr||'')+'><h3'+(perKey?' class="has-per"':'')+'>'+title+(small?'<small>'+small+'</small>':'')+(tools||'')+(perKey?perSel(perKey):'')+'</h3>'+body+'</section>';}
 var AR='';
 
 function deptRow(r,showUni){var u=U[r.university_id];
@@ -241,8 +384,12 @@ function decalLink(std,label){return '../decalcomania/#'+encodeURIComponent(std)
 
 /* ───────── 화면: 처음 ───────── */
 var st={q:'',reg:'',kind:''};
+/* 큰 숫자·기둥이 서는 움직임은 이 화면을 처음 그릴 때 한 번만(조건을 바꿔 다시 그릴 때는 그대로 둔다) */
+var played=false;
 function homeView(){
-  var h='<h1>전국 대학과 개설 학과</h1><p class="lead">대학이나 학과 이름으로 찾아보세요. 학과를 누르면 유사학과와 같은 계열 학과를 묶어 보여 주고, 커리어데칼코마니로 이어집니다.</p>';
+  var tot=0;UL.forEach(function(u){tot+=u.open;});var T=num(tot),dg='';
+  for(var i=0;i<T.length;i++)dg+='<span class="dg" style="--i:'+i+'">'+T.charAt(i)+'</span>';
+  var h='<div class="uhw'+(played?'':' rise')+'"><h1 class="uh"><span class="k">전국 대학과 개설 학과</span><span class="big" aria-hidden="true">'+dg+'</span><span class="sr">'+T+'개</span></h1><div class="uh-r"><p class="t">개 학과가 <b>'+num(UL.length)+'</b>곳 학교에 열려 있습니다. 표준학과로는 <b>'+num(Object.keys(majors).length)+'</b>개입니다.</p><p class="lead">대학이나 학과 이름으로 찾아보세요. 학과를 누르면 유사학과와 같은 계열 학과를 묶어 보여 주고, 커리어데칼코마니로 이어집니다.</p></div></div>';
   h+='<div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="예: 기계공학, 간호, 부경대, ㄱㄱ" value="'+esc(st.q)+'" aria-label="대학이나 학과 이름 검색"></div>';
   h+='<div id="results">'+resultsHTML()+'</div>';
   return h+FOOT;
@@ -255,9 +402,13 @@ function resultsHTML(){
   if(!q){
     var L=UL.filter(fr);
     var nd=0;L.forEach(function(u){nd+=u.open;});
-    h+='<div class="sumbar"><div class="stat"><div><b>'+num(L.length)+'</b><span>학교</span></div><div><b>'+num(nd)+'</b><span>개설 학과</span></div></div>'
-      +'<div class="stat-fixed" title="자료 전체 기준 — 지역·유형을 골라도 바뀌지 않습니다"><span class="sf-k">표준학과</span><b>'+num(Object.keys(majors).length)+'</b><span class="sf-n">전체 기준</span></div></div>';
-    h+=sec('학교 둘러보기',regBar+kindBar+page('u',L,PER).map(uniRow).join('')+pager('u',L.length,PER)+(L.length?'':'<p>조건에 맞는 학교가 없습니다.</p>'),num(L.length)+'곳',' data-sec="u"','u');
+    /* 열주: 유형 조건 안에서 지역별 학교 수 — 가장 많은 지역이 기둥 끝까지 */
+    var cnt={},all=0,mx=1;UL.forEach(function(u){if(st.kind&&u.k!==st.kind)return;cnt[u.reg]=(cnt[u.reg]||0)+1;all++;});
+    REGS.forEach(function(r){if((cnt[r]||0)>mx)mx=cnt[r];});
+    h+='<div class="cols'+(played?'':' rise')+'" role="group" aria-label="지역 고르기 — 기둥 높이는 학교 수"><button type="button" class="col all" data-reg="" aria-pressed="'+(!st.reg)+'"><i></i><b>'+num(all)+'</b><span>전국</span></button>'
+      +REGS.map(function(r,i){var n=cnt[r]||0;return '<button type="button" class="col" data-reg="'+r+'" aria-pressed="'+(st.reg===r)+'" aria-label="'+r+' 학교 '+n+'곳" style="--h:'+Math.max(.02,n/mx).toFixed(3)+';--i:'+i+'"><i></i><b>'+num(n)+'</b><span>'+r+'</span></button>';}).join('')+'</div>';
+    if(st.reg||st.kind)h+='<p class="scope">'+esc([st.reg,st.kind].filter(Boolean).join(' · '))+' — 학교 <b>'+num(L.length)+'</b>곳 · 개설 학과 <b>'+num(nd)+'</b>개</p>';
+    h+=sec('학교 둘러보기',page('u',L,PER).map(uniRow).join('')+pager('u',L.length,PER)+(L.length?'':'<p>조건에 맞는 학교가 없습니다.</p>'),num(L.length)+'곳',' data-sec="u"','u',kindBar.replace('class="filt"','class="filt in-h"'));
     return h;
   }
   var ch=isCho(st.q.replace(/\s/g,''));
@@ -337,7 +488,7 @@ function route(){
     if(h){st.q=h;pg.u=pg.su=pg.sd=0;}
     html=homeView();
   }
-  v.innerHTML=html;
+  v.innerHTML=html;if(!U[h]&&!R[h])played=true;
   var title=U[h]?uName(U[h]):R[h]?uName(U[R[h].university_id])+' '+R[h].department_name:'';
   d.title=(title?title+' · ':'')+'대학학과위키';
   if(!keepScroll)window.scrollTo(0,0);keepScroll=false;
