@@ -18,6 +18,9 @@
 
 ## 모션 안무 (GPU 합성 속성 전용 · `prefers-reduced-motion` 존중)
 - **대형 타이포그래피·시차 등장**: 일다리(`.desk-title` 베이스라인 마스크 리빌 + 잉크 룰 `scaleX` 드로우 + `01~04` 빠른 상담 4단 스태거), 두루모두(`.dm-masthead::after` 중앙 전개 룰 → `.dm-doc-h1` 베이스라인 리빌 → 리드/메타 시차 등장 → `.dm-stamp` 낙관 착지), 랜도파이(`.lf-entry-hero .lf-card-title` 마스크 리빌).
-- **절제된 앰비언트 호흡(싸구려 슬라이딩 바 배제)**: 두루모두 적법성 게이지(`.dm-gauge-arc` 저대비 호흡), 일다리 상태 점(`.st-on i` 미세 맥동), 랜도파이 턴테이블 바이닐(`.lf-vinyl` 24s 저속 아날로그 회전 + 플레이헤드 맥동).
+- **절제된 앰비언트 호흡(페이지 고유 물성 시그니처 · GPU 전용)**:
+  - **일다리 (`desk/`)**: 상단 미니 현수교 텔레메트리(`.desk-telemetry` · 연결 상태 연동 + `.desk-span-dot` 4.8s 글라이드) + 히어로 우측 회전 브릿지 나침반 엠블럼(`#deskEmblem` · 외곽 눈금 38s 저속 회전 + 내부 아치 4.6s 호흡 + 클릭 정렬 임펄스 `.align`).
+  - **두루모두 (`durumodu/`)**: 상단 법령 천칭 텔레메트리(`.dm-telemetry` · `.dm-balance-beam` 4.8s 저울추 스웨이) + 결재란 적법성 원형 게이지 메달리온(`#dm-medallion` · 외곽 기요셰 눈금 32s 저속 회전 + 중앙 천칭 5.4s 스웨이 + 클릭 검수 임펄스 `.inspect`).
+  - **랜도파이 (`landofy/`)**: 상단 3바 미니 GPU EQ(`.lf-eq`) + 턴테이블 바이닐(`.lf-vinyl` 24s 저속 회전 + 클릭 너지).
 - **호버 vs 클릭/터치 물리 분리**: `@media (hover: hover)`에서는 상단/좌측 헤어라인 드로우(`.dm-folder-tab::before`, `.dm-issue::before`, `.qchip::after`)·부유(`translate3d(0, -1.5px/-2px, 0)`)·글라이드(`translate3d(4~5px, 0, 0)`), `:active`에서는 즉각적 물리 눌림(`translate3d(0, 1.5~2px, 0) scale(0.96~0.98)`, 75ms) 후 탄력 복귀.
 

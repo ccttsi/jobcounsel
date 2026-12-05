@@ -65,6 +65,15 @@
     <span class="word">일다리</span>
     <span class="brand-sub">직업상담 실무 데스크</span>
   </a>
+  <div class="desk-telemetry" aria-hidden="true">
+    <svg class="desk-mini-span" viewBox="0 0 32 14" width="32" height="14" fill="none">
+      <path d="M5 12V3M27 12V3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M2 10h28" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+      <path d="M5 4.5 Q16 11 27 4.5" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+      <circle class="desk-span-dot" cx="16" cy="7.6" r="2" fill="var(--acc)"/>
+    </svg>
+    <span class="desk-tele-t" id="deskTeleT">상담 데스크 · 연결 대기</span>
+  </div>
   <nav class="top-r" aria-label="바로 가기">
     <span class="adm-tag" id="admTag" hidden>관리자</span>
     <a class="tbtn hub" id="hubLnk" href="/" aria-label="자료실(Want Work)로 이동" title="자료실(Want Work) 직업상담 통합 자료실">
@@ -148,10 +157,25 @@
         </div>
       </div>
 
-      <h1 class="desk-title">
-        <span class="dt-ln"><span>지금 마주한 상담,</span></span>
-        <span class="dt-ln"><span>바로 <strong class="dt-accent">다리를</strong> 놓으세요.</span></span>
-      </h1>
+      <div class="desk-title-row">
+        <h1 class="desk-title">
+          <span class="dt-ln"><span>지금 마주한 상담,</span></span>
+          <span class="dt-ln"><span>바로 <strong class="dt-accent">다리를</strong> 놓으세요.</span></span>
+        </h1>
+        <button type="button" class="desk-emblem" id="deskEmblem" aria-label="일다리 브릿지 나침반 모션 재생" title="브릿지 나침반">
+          <svg class="desk-compass-ring" viewBox="0 0 84 84" aria-hidden="true">
+            <circle cx="42" cy="42" r="38" fill="none" stroke="var(--rule-strong)" stroke-width="1" stroke-dasharray="2 5" opacity="0.55"/>
+            <circle cx="42" cy="42" r="32" fill="none" stroke="var(--rule)" stroke-width="1"/>
+            <path d="M42 4v5M42 75v5M4 42h5M75 42h5" stroke="var(--acc)" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <svg class="desk-compass-core" viewBox="0 0 84 84" aria-hidden="true">
+            <path class="desk-arch-sway" d="M20 50 Q42 26 64 50" fill="none" stroke="var(--acc)" stroke-width="1.8" stroke-linecap="round"/>
+            <path class="desk-arch-sway" d="M27 50 Q42 33 57 50" fill="none" stroke="var(--acc)" stroke-width="1.1" opacity="0.55" stroke-linecap="round"/>
+            <line x1="18" y1="50" x2="66" y2="50" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round"/>
+            <circle class="desk-core-dot" cx="42" cy="39" r="3" fill="var(--acc)"/>
+          </svg>
+        </button>
+      </div>
 
       <form class="cmd" id="composer" autocomplete="off">
         <label class="sr" for="q">상담 상황 묻기</label>

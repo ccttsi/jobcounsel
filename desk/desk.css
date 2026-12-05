@@ -193,6 +193,25 @@ p { text-wrap: pretty; }
 }
 @media (max-width: 659px) { .brand-sub { display: none; } }
 
+/* 상단 브릿지 텔레메트리 (미니 현수교 + 잔잔한 펄스 글라이드) */
+.desk-telemetry {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 10px; margin-left: 8px;
+  border: 1px solid var(--rule); border-radius: 3px;
+  background: var(--surface);
+  font: 500 var(--t12)/1 var(--sans); color: var(--mute);
+  white-space: nowrap;
+}
+.desk-mini-span { display: block; flex: none; color: var(--ink); }
+.desk-span-dot { animation: deskSpanGlide 4.8s ease-in-out infinite; }
+@keyframes deskSpanGlide {
+  0%, 100% { transform: translate3d(-9px, 0, 0); opacity: 0.55; }
+  50% { transform: translate3d(9px, 0, 0); opacity: 1; }
+}
+@media (max-width: 979px) { .desk-tele-t { display: none; } }
+@media (max-width: 719px) { .desk-telemetry { display: none; } }
+html[data-desk-hf="off"] .desk-telemetry { display: none; }
+
 .top-r { display: flex; align-items: center; gap: 6px; margin-left: auto; min-width: 0; }
 .tbtn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -352,11 +371,56 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
 .share-btn.copied { background: var(--acc-soft); color: var(--acc); border-color: var(--acc); }
 .clear[hidden] { display: none; }
 
-/* 에디토리얼 2줄 대형 헤드라인 (마스크 베이스라인 리빌 + 잉크 언더라인) */
-.desk-title {
+/* 에디토리얼 2줄 대형 헤드라인 + 회전 브릿지 나침반 엠블럼 */
+.desk-title-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
   margin: 0 0 22px;
-  font: 700 clamp(calc(26px * var(--fz)), 3.5vw, calc(42px * var(--fz)))/1.24 var(--serif);
+}
+.desk-title {
+  margin: 0;
+  font: 700 clamp(calc(24px * var(--fz)), 3.4vw, calc(42px * var(--fz)))/1.24 var(--serif);
   letter-spacing: -.03em; color: var(--ink);
+}
+.desk-emblem {
+  position: relative;
+  width: 76px; height: 76px;
+  min-width: 44px; min-height: 44px;
+  padding: 0; border: 1px solid var(--rule); border-radius: 50%;
+  background: var(--surface); cursor: pointer;
+  display: grid; place-items: center; flex: none;
+  touch-action: manipulation;
+  transition: transform 240ms cubic-bezier(.2, 1.35, .4, 1);
+}
+.desk-compass-ring, .desk-compass-core {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+}
+.desk-compass-ring { animation: deskCompassSpin 38s linear infinite; }
+.desk-arch-sway { animation: deskArchBreath 4.6s ease-in-out infinite; }
+.desk-core-dot { transform-origin: 42px 39px; animation: deskCoreBreath 3.4s ease-in-out infinite; }
+@keyframes deskCompassSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes deskArchBreath {
+  0%, 100% { transform: translate3d(0, 1px, 0); }
+  50% { transform: translate3d(0, -1.5px, 0); }
+}
+@keyframes deskCoreBreath {
+  0%, 100% { transform: scale(0.92); opacity: 0.7; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+@media (hover: hover) {
+  .desk-emblem:hover { transform: scale(1.07); }
+}
+.desk-emblem:active { transform: scale(0.95); }
+.desk-emblem.align { animation: deskEmblemAlign 480ms cubic-bezier(.2, 1.4, .35, 1) both; }
+@keyframes deskEmblemAlign {
+  0% { transform: scale(0.95) rotate(0deg); }
+  50% { transform: scale(1.08) rotate(28deg); }
+  100% { transform: scale(1) rotate(0deg); }
 }
 .dt-ln { display: block; overflow: hidden; padding-bottom: 4px; }
 .dt-ln > span {
@@ -728,6 +792,8 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
 @media (max-width: 599px) {
   .beam-ends { grid-template-columns: 108px minmax(28px, 1fr) 108px; gap: 8px; }
   .end { padding: 0 8px; font-size: var(--t13); }
+  .desk-title-row { gap: 10px; margin-bottom: 18px; }
+  .desk-emblem { width: 58px; height: 58px; }
   .pier .pl { display: none; }
   .pier .ps { display: inline; }
   .piers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -850,8 +916,9 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .press, .turn, .rows > *, .thread > *, .bar i, .cable i, .cmd-row::after, .cmd .go::after, .end, .pier::before, .qchip, .qchip::after, .row, .row .ar, .tbtn { transition: none !important; }
+  .press, .turn, .rows > *, .thread > *, .bar i, .cable i, .cmd-row::after, .cmd .go::after, .end, .pier::before, .qchip, .qchip::after, .row, .row .ar, .tbtn, .desk-emblem { transition: none !important; }
   .desk-hero, .dt-ln > span, .dt-accent::after, .beam.beam-surge .cable::after, .beam.beam-surge .end.on, .qchip, .st-on i, .top.hf-in .brand, .top.hf-in .top-r,
+  .desk-span-dot, .desk-compass-ring, .desk-arch-sway, .desk-core-dot, .desk-emblem.align,
   .brand.bridging .brand-mark, .brand.bridging .br-cable, .brand.bridging .br-deck, .brand.bridging .word { animation: none !important; }
   .turn.enter, .stagger > * { opacity: 1; transform: none; }
 }

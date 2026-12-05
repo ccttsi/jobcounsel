@@ -272,6 +272,11 @@
       : '선택 없음';
     $('caseCode').textContent = labelText;
     if ($('stCase')) $('stCase').textContent = labelText;
+    if ($('deskTeleT')) {
+      $('deskTeleT').textContent = st.c && st.w
+        ? '사람 · 일 다리 연결됨'
+        : (st.c || st.w) ? '다리 연결 진행 중' : '상담 데스크 · 연결 대기';
+    }
     eC.textContent = st.c ? st.c.short : '사람';
     eW.textContent = st.w ? st.w.short : '일';
     eC.classList.toggle('on', !!st.c);
@@ -930,6 +935,14 @@
     initModes();
     initComposer();
     initMagnetic();
+    var emb = $('deskEmblem');
+    if (emb && !reduce) {
+      emb.addEventListener('click', function () {
+        emb.classList.remove('align');
+        void emb.offsetWidth;
+        emb.classList.add('align');
+      });
+    }
     /* 보기 설정에서 글자 크기를 바꾸면 입력칸 높이를 다시 잰다(글자가 칸에 가리지 않게) */
     d.addEventListener('desk-font', function () { try { sizeInput(); } catch (e) {} });
     load();
