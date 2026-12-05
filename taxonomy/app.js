@@ -288,7 +288,7 @@
     opt = opt || {};
     var n = x.sys ? kids(x.sys, x.code).length : 0, cur = UI.sel && UI.sel.s === x.sys && UI.sel.c === x.code;
     var meta = n ? n0(n) : (x.sys === 'ncs' && x.lv === 'sub' ? '능력단위 ' + (T.U[x.code] || []).length : '');
-    return '<button type="button" class="row" data-s="' + x.sys + '" data-c="' + esc(x.code) + '"' + (cur ? ' aria-current="true"' : '') + '><span class="cd">' + esc(x.code) + '</span><span class="nm">' + esc(x.name) + (opt.sub ? '<small>' + opt.sub + '</small>' : '') + '</span>' + (x.legacy ? '<span class="bd lg">현행 고시에 없음</span>' : '') + (opt.badge ? badge(x.sys) : '') + '<span class="ct">' + meta + '</span>' + (n ? '<span class="ar" aria-hidden="true">›</span>' : '') + '</button>';
+    return '<button type="button" class="row" data-s="' + x.sys + '" data-c="' + esc(x.code) + '"' + (cur ? ' aria-current="true"' : '') + '><span class="cd">' + esc(x.code) + '</span><span class="nm">' + esc(x.name) + (opt.sub ? '<small>' + opt.sub + '</small>' : '') + '</span>' + (x.legacy ? '<span class="bd lg">현행 고시에 없음</span>' : '') + (opt.badge ? badge(x.sys) : '') + '<span class="ct">' + meta + '</span>' + '</button>';
   }
   function renderTree() {
     var s = UI.tab, p = UI.path[s] || [], par = p.length ? node(s, p[p.length - 1]) : null;

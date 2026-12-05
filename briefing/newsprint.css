@@ -40,7 +40,7 @@ body[data-jc-tool] .top .mast h1.nameplate.bl small{font-family:var(--sans);lett
 @media (min-width:900px){.mast-lead{font-size:clamp(26px,2.5vw,36px)}}
 .mast-deck{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}
 .mast-kick{
-  display:inline-block;margin:0;font-size:11.5px;font-weight:850;letter-spacing:.16em;color:var(--news-acc);
+  display:inline-block;margin:0;font-size:12.5px;font-weight:850;letter-spacing:0;color:var(--news-acc);
 }
 .mast-kick::before{content:"";display:inline-block;width:18px;height:1px;background:currentColor;vertical-align:.32em;margin-right:7px}
 
@@ -127,13 +127,13 @@ body[data-jc-tool] .top .mast h1.nameplate.bl small{font-family:var(--sans);lett
 .card h3{font-family:var(--serif);font-weight:700;font-size:clamp(20px,4.6vw,23px);line-height:1.38;letter-spacing:-.015em}
 @media (min-width:900px){.card h3{font-size:25px}}
 .card .kicker{font-size:13.5px;color:var(--muted);padding-bottom:6px}
-.card-k{font-size:11.5px;letter-spacing:.08em;font-weight:850;color:var(--news-acc)}
-.card-k .no{color:var(--dim);letter-spacing:.06em}
+.card-k{font-size:12px;letter-spacing:0;font-weight:850;color:var(--news-acc)}
+.card-k .no{color:var(--dim);letter-spacing:0;font-variant-numeric:tabular-nums}
 .card-top{border-bottom:1px solid var(--rule-soft);padding-bottom:10px}
 figure.ch{border:0;border-top:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft);border-radius:0;padding:6px 0 2px;background:transparent}
 .kn li{border-radius:3px}
 .q{border-left-width:2px;border-radius:0;background:transparent;padding:8px 12px}
-.q b{letter-spacing:.08em}
+.q b{letter-spacing:0}
 .card-f{border-top:1px solid var(--rule-soft);margin-top:10px;padding-top:6px}
 
 /* 3단: 인쇄 지면처럼 칼럼 구분선 */
@@ -146,7 +146,7 @@ ol.st{gap:0;border-top:1px solid var(--rule-soft)}
   ol.st b{top:14px}
 }
 ol.st li{font-size:15px;line-height:1.78}
-ol.st b{letter-spacing:.08em;color:var(--dim)}
+ol.st b{letter-spacing:0;color:var(--dim)}
 ol.st li:last-child b{color:var(--news-acc)}
 ol.st li:last-child{font-weight:500}
 
