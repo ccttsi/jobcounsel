@@ -42,10 +42,10 @@
   },
   {
    "label": "클락슨 신조선가지수",
-   "value": "187.20",
-   "period": "2026-10 말",
-   "source_id": "src_clarksons_2610",
-   "note": "전월 말 186.59에서 0.61포인트 상승."
+   "value": "187.33",
+   "period": "2026-11 말",
+   "source_id": "src_clarksons_2611",
+   "note": "전월 말 187.20에서 0.13포인트 상승."
   }
  ],
  "industries": {
@@ -64,11 +64,11 @@
     "prod": [
      {
       "label": "반도체 생산지수",
-      "yoy": 10.3,
-      "value": "240.2 (2020=100)",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609",
-      "note": "전년동월비. 광공업 업종별 생산"
+      "yoy": 30.0,
+      "value": "전년동월비",
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "전년동월비. 2025년 10월에 있던 추석이 2026년에는 9월로 옮겨 기저효과가 크다(전월비와 함께 본다). 전월비 -7.4%."
      }
     ],
     "rev": [
@@ -84,11 +84,11 @@
     "trend": [
      {
       "label": "반도체 수출",
-      "yoy": 259.4,
-      "value": "564.4억 달러",
-      "period": "2026-10",
-      "source_id": "src_motie_export_2610",
-      "note": "전체 수출 1,152.8억 달러의 49%"
+      "yoy": 264.9,
+      "value": "629.8억 달러",
+      "period": "2026-11",
+      "source_id": "src_motie_export_2611",
+      "note": "전체 수출 1,216.4억 달러의 51.8%. 3개월 연속 500억 달러 이상."
      }
     ]
    },
@@ -96,48 +96,49 @@
     "emp": [
      {
       "label": "미국 컴퓨터·전자부품 제조업 고용",
-      "yoy": 1.78,
-      "value": "1,008.3천명",
-      "period": "2026-10",
-      "source_id": "src_bls_ces_2610",
+      "yoy": 2.17,
+      "value": "1,010.8천명",
+      "period": "2026-11",
+      "source_id": "src_bls_ces_2611",
       "note": "BLS 계열 CES3133400001"
      }
     ],
     "prod": [
      {
       "label": "세계 반도체 판매액",
-      "yoy": 146.8,
-      "value": "1,726억 달러",
-      "period": "2026-09",
-      "source_id": "src_sia_2609",
-      "note": "3개월 이동평균"
+      "yoy": 149.9,
+      "value": "1,827억 달러",
+      "period": "2026-10",
+      "source_id": "src_sia_2610",
+      "note": "3개월 이동평균. 전월 대비 +5.9%."
      }
     ],
     "rev": [],
     "trend": [
      {
       "label": "세계 반도체 시장 성장률 전망",
-      "yoy": 108.0,
-      "value": "1조 6,550억 달러",
+      "yoy": 126.6,
+      "value": "1조 8,032억 달러",
       "period": "2026 전망",
-      "source_id": "src_wsts_2609",
-      "note": "2분기 실적 반영 재계산"
+      "source_id": "src_wsts_2611",
+      "note": "WSTS 가을 전망(12-01). 2027년 +44.1% · 2조 5,986억 달러."
      }
     ]
    },
    "info": [
     {
      "label": "메모리 시장",
-     "value": "2026년 302% 성장 전망",
+     "value": "2026년 344.8% 성장 전망",
      "period": "2026 전망",
-     "source_id": "src_wsts_2609"
+     "source_id": "src_wsts_2611",
+     "note": "WSTS 가을 전망 — 메모리 1조 233억 달러로 사상 첫 1조 달러 돌파."
     },
     {
      "label": "DDR5 16Gb 고정가",
-     "value": "50.0달러",
-     "period": "2026-10",
-     "source_id": "src_motie_export_2610",
-     "note": "6월 40.0달러 → 10월 50.0달러"
+     "value": "51.0달러",
+     "period": "2026-11",
+     "source_id": "src_motie_export_2611",
+     "note": "7월 45.0달러 → 11월 51.0달러. NAND 128Gb는 28.2달러."
     }
    ]
   },
@@ -156,11 +157,11 @@
     "prod": [
      {
       "label": "전자부품 생산지수",
-      "yoy": -4.9,
+      "yoy": 7.0,
       "value": "전년동월비",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609",
-      "note": "전년동월비"
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "전년동월비. 2025년 10월에 있던 추석이 2026년에는 9월로 옮겨 기저효과가 크다(전월비와 함께 본다). 전월비 +6.5%."
      }
     ],
     "rev": [
@@ -176,10 +177,11 @@
     "trend": [
      {
       "label": "디스플레이 수출",
-      "yoy": 29.0,
-      "value": "19억 달러",
-      "period": "2026-10",
-      "source_id": "src_motie_export_2610"
+      "yoy": 25.7,
+      "value": "18.1억 달러",
+      "period": "2026-11",
+      "source_id": "src_motie_export_2611",
+      "note": "2개월 연속 IT 전 품목 플러스."
      }
     ]
    },
@@ -187,10 +189,10 @@
     "emp": [
      {
       "label": "미국 컴퓨터·전자부품 제조업 고용",
-      "yoy": 1.78,
-      "value": "1,008.3천명",
-      "period": "2026-10",
-      "source_id": "src_bls_ces_2610",
+      "yoy": 2.17,
+      "value": "1,010.8천명",
+      "period": "2026-11",
+      "source_id": "src_bls_ces_2611",
       "note": "BLS 계열 CES3133400001"
      }
     ],
@@ -215,11 +217,11 @@
     "prod": [
      {
       "label": "전기장비 생산지수",
-      "yoy": -0.8,
+      "yoy": 24.2,
       "value": "전년동월비",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609",
-      "note": "전년동월비. 이차전지는 전기장비에 포함"
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "전년동월비. 2025년 10월에 있던 추석이 2026년에는 9월로 옮겨 기저효과가 크다(전월비와 함께 본다). 전월비 +3.9%."
      }
     ],
     "rev": [
@@ -234,10 +236,11 @@
     "trend": [
      {
       "label": "이차전지 수출",
-      "yoy": 38.0,
-      "value": "7억 달러",
-      "period": "2026-10",
-      "source_id": "src_motie_export_2610"
+      "yoy": 22.7,
+      "value": "8.2억 달러",
+      "period": "2026-11",
+      "source_id": "src_motie_export_2611",
+      "note": "전기차용 물량 회복으로 두 자릿수 증가."
      }
     ]
    },
@@ -245,10 +248,10 @@
     "emp": [
      {
       "label": "미국 제조업 고용",
-      "yoy": 0.62,
-      "value": "12,681천명",
-      "period": "2026-10",
-      "source_id": "src_bls_ces_2610",
+      "yoy": 0.83,
+      "value": "12,697천명",
+      "period": "2026-11",
+      "source_id": "src_bls_ces_2611",
       "note": "BLS 계열 CES3000000001"
      }
     ],
@@ -289,11 +292,11 @@
     "prod": [
      {
       "label": "자동차 생산지수",
-      "yoy": -0.2,
-      "value": "127.6 (2020=100)",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609",
-      "note": "전년동월비(원계열)"
+      "yoy": 23.4,
+      "value": "전년동월비",
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "전년동월비. 2025년 10월에 있던 추석이 2026년에는 9월로 옮겨 기저효과가 크다(전월비와 함께 본다). 전월비 -5.3%."
      }
     ],
     "rev": [
@@ -312,7 +315,7 @@
       "value": "65.5억 달러",
       "period": "2026-10",
       "source_id": "src_motie_auto_2610",
-      "note": "역대 10월 최대"
+      "note": "전년동월비. 2026년 10월 자동차산업 동향(신차 기준). 11월분은 12월 중순 발표 — 같은 달 수출입 동향의 자동차(중고차 포함)와 기준이 달라 섞지 않는다."
      }
     ]
    },
@@ -320,10 +323,10 @@
     "emp": [
      {
       "label": "미국 운송장비 제조업 고용",
-      "yoy": 2.22,
-      "value": "1,769.5천명",
-      "period": "2026-10",
-      "source_id": "src_bls_ces_2610",
+      "yoy": 2.3,
+      "value": "1,775.0천명",
+      "period": "2026-11",
+      "source_id": "src_bls_ces_2611",
       "note": "BLS 계열 CES3133600001"
      }
     ],
@@ -380,11 +383,11 @@
     "prod": [
      {
       "label": "기타운송장비 생산지수",
-      "yoy": -6.8,
+      "yoy": 7.4,
       "value": "전년동월비",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609",
-      "note": "전년동월비. 조선은 기타운송장비에 포함"
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "전년동월비. 2025년 10월에 있던 추석이 2026년에는 9월로 옮겨 기저효과가 크다(전월비와 함께 본다). 전월비 +0.7%."
      }
     ],
     "rev": [
@@ -399,11 +402,11 @@
     "trend": [
      {
       "label": "선박 수출",
-      "yoy": -43.6,
-      "value": "26.4억 달러",
-      "period": "2026-10",
-      "source_id": "src_motie_export_2610",
-      "note": "지난해 해양플랜트 수출 기저효과"
+      "yoy": 34.8,
+      "value": "25.0억 달러",
+      "period": "2026-11",
+      "source_id": "src_motie_export_2611",
+      "note": "탱커·가스운반선 물량 증가."
      }
     ]
    },
@@ -411,21 +414,21 @@
     "emp": [
      {
       "label": "미국 운송장비 제조업 고용",
-      "yoy": 2.22,
-      "value": "1,769.5천명",
-      "period": "2026-10",
-      "source_id": "src_bls_ces_2610",
+      "yoy": 2.3,
+      "value": "1,775.0천명",
+      "period": "2026-11",
+      "source_id": "src_bls_ces_2611",
       "note": "BLS 계열 CES3133600001"
      }
     ],
     "prod": [
      {
       "label": "세계 선박 발주량",
-      "yoy": 61.0,
-      "value": "7,969만 CGT",
-      "period": "2026-10 누계",
-      "source_id": "src_clarksons_2610",
-      "note": "1~10월 누계, 전년동기 대비. 한국 점유율 15%"
+      "yoy": 58.0,
+      "value": "9,122만 CGT",
+      "period": "2026-11 누계",
+      "source_id": "src_clarksons_2611",
+      "note": "1~11월 누계(전년동기 5,761만 CGT). 11월 한 달 602만 CGT로 전년동월비 -22%."
      }
     ],
     "rev": [],
@@ -434,16 +437,17 @@
    "info": [
     {
      "label": "클락슨 신조선가지수",
-     "value": "187.20",
-     "period": "2026-10 말",
-     "source_id": "src_clarksons_2610",
-     "note": "전월 말 대비 0.61포인트 상승"
+     "value": "187.33",
+     "period": "2026-11 말",
+     "source_id": "src_clarksons_2611",
+     "note": "전월 말 187.20에서 0.13포인트 상승. 2021년 11월(152.44)보다 23% 높다."
     },
     {
      "label": "세계 수주잔량",
-     "value": "2억 2,950만 CGT",
-     "period": "2026-10 말",
-     "source_id": "src_clarksons_2610"
+     "value": "2억 3,507만 CGT",
+     "period": "2026-11 말",
+     "source_id": "src_clarksons_2611",
+     "note": "전월 말 대비 193만 CGT 증가. 한국 3,856만 CGT(16%)."
     }
    ]
   },
@@ -462,11 +466,11 @@
     "prod": [
      {
       "label": "1차금속 생산지수",
-      "yoy": -4.5,
+      "yoy": 8.2,
       "value": "전년동월비",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609",
-      "note": "전년동월비"
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "전년동월비. 2025년 10월에 있던 추석이 2026년에는 9월로 옮겨 기저효과가 크다(전월비와 함께 본다). 전월비 +0.8%."
      }
     ],
     "rev": [
@@ -481,10 +485,11 @@
     "trend": [
      {
       "label": "철강 수출",
-      "yoy": 22.0,
-      "value": "23억 달러",
-      "period": "2026-10",
-      "source_id": "src_motie_export_2610"
+      "yoy": 22.8,
+      "value": "22.4억 달러",
+      "period": "2026-11",
+      "source_id": "src_motie_export_2611",
+      "note": "6개월 연속 플러스. AI데이터센터향 철근 확대."
      }
     ]
    },
@@ -492,10 +497,10 @@
     "emp": [
      {
       "label": "미국 제조업 고용",
-      "yoy": 0.62,
-      "value": "12,681천명",
-      "period": "2026-10",
-      "source_id": "src_bls_ces_2610",
+      "yoy": 0.83,
+      "value": "12,697천명",
+      "period": "2026-11",
+      "source_id": "src_bls_ces_2611",
       "note": "BLS 계열 CES3000000001"
      }
     ],
@@ -535,19 +540,19 @@
     "prod": [
      {
       "label": "석유정제 생산지수",
-      "yoy": -1.4,
+      "yoy": 0.1,
       "value": "전년동월비",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609",
-      "note": "전년동월비"
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "전년동월비. 2025년 10월에 있던 추석이 2026년에는 9월로 옮겨 기저효과가 크다(전월비와 함께 본다). 전월비 -1.0%."
      },
      {
       "label": "화학제품 생산지수",
-      "yoy": -1.0,
+      "yoy": 11.4,
       "value": "전년동월비",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609",
-      "note": "전년동월비"
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "전년동월비. 2025년 10월에 있던 추석이 2026년에는 9월로 옮겨 기저효과가 크다(전월비와 함께 본다). 전월비 +1.7%."
      }
     ],
     "rev": [
@@ -569,17 +574,19 @@
     "trend": [
      {
       "label": "석유화학 수출",
-      "yoy": 28.0,
-      "value": "40억 달러",
-      "period": "2026-10",
-      "source_id": "src_motie_export_2610"
+      "yoy": 36.8,
+      "value": "42.6억 달러",
+      "period": "2026-11",
+      "source_id": "src_motie_export_2611",
+      "note": "고유가로 단가 +42.1%."
      },
      {
       "label": "석유제품 수출",
-      "yoy": 80.0,
-      "value": "69억 달러",
-      "period": "2026-10",
-      "source_id": "src_motie_export_2610"
+      "yoy": 86.7,
+      "value": "61.2억 달러",
+      "period": "2026-11",
+      "source_id": "src_motie_export_2611",
+      "note": "고유가로 단가 +72.8%."
      }
     ]
    },
@@ -587,10 +594,10 @@
     "emp": [
      {
       "label": "미국 제조업 고용",
-      "yoy": 0.62,
-      "value": "12,681천명",
-      "period": "2026-10",
-      "source_id": "src_bls_ces_2610",
+      "yoy": 0.83,
+      "value": "12,697천명",
+      "period": "2026-11",
+      "source_id": "src_bls_ces_2611",
       "note": "BLS 계열 CES3000000001"
      }
     ],
@@ -639,21 +646,22 @@
     "prod": [
      {
       "label": "의약품 생산지수",
-      "yoy": 18.3,
+      "yoy": 20.7,
       "value": "전년동월비",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609",
-      "note": "전년동월비"
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "전년동월비. 2025년 10월에 있던 추석이 2026년에는 9월로 옮겨 기저효과가 크다(전월비와 함께 본다). 전월비 -1.1%."
      }
     ],
     "rev": [],
     "trend": [
      {
       "label": "바이오헬스 수출",
-      "yoy": 30.0,
-      "value": "15억 달러",
-      "period": "2026-10",
-      "source_id": "src_motie_export_2610"
+      "yoy": -9.0,
+      "value": "13억 달러",
+      "period": "2026-11",
+      "source_id": "src_motie_export_2611",
+      "note": "20대 품목 가운데 감소한 3개 중 하나."
      }
     ]
    },
@@ -661,10 +669,10 @@
     "emp": [
      {
       "label": "미국 제조업 고용",
-      "yoy": 0.62,
-      "value": "12,681천명",
-      "period": "2026-10",
-      "source_id": "src_bls_ces_2610",
+      "yoy": 0.83,
+      "value": "12,697천명",
+      "period": "2026-11",
+      "source_id": "src_bls_ces_2611",
       "note": "BLS 계열 CES3000000001"
      }
     ],
@@ -695,11 +703,11 @@
     "prod": [
      {
       "label": "기계장비 생산지수",
-      "yoy": 17.9,
+      "yoy": 25.7,
       "value": "전년동월비",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609",
-      "note": "전년동월비"
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "전년동월비. 2025년 10월에 있던 추석이 2026년에는 9월로 옮겨 기저효과가 크다(전월비와 함께 본다). 전월비 -7.2%."
      }
     ],
     "rev": [
@@ -714,10 +722,11 @@
     "trend": [
      {
       "label": "일반기계 수출",
-      "yoy": 24.0,
-      "value": "41억 달러",
-      "period": "2026-10",
-      "source_id": "src_motie_export_2610"
+      "yoy": 10.1,
+      "value": "42.1억 달러",
+      "period": "2026-11",
+      "source_id": "src_motie_export_2611",
+      "note": "AI데이터센터용 칠러 등 에너지기계가 견인."
      }
     ]
    },
@@ -725,10 +734,10 @@
     "emp": [
      {
       "label": "미국 제조업 고용",
-      "yoy": 0.62,
-      "value": "12,681천명",
-      "period": "2026-10",
-      "source_id": "src_bls_ces_2610",
+      "yoy": 0.83,
+      "value": "12,697천명",
+      "period": "2026-11",
+      "source_id": "src_bls_ces_2611",
       "note": "BLS 계열 CES3000000001"
      }
     ],
@@ -758,10 +767,10 @@
     "emp": [
      {
       "label": "미국 제조업 고용",
-      "yoy": 0.62,
-      "value": "12,681천명",
-      "period": "2026-10",
-      "source_id": "src_bls_ces_2610",
+      "yoy": 0.83,
+      "value": "12,697천명",
+      "period": "2026-11",
+      "source_id": "src_bls_ces_2611",
       "note": "BLS 계열 CES3000000001"
      }
     ],
@@ -815,11 +824,11 @@
     "prod": [
      {
       "label": "식료품 생산지수",
-      "yoy": -6.2,
+      "yoy": 6.7,
       "value": "전년동월비",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609",
-      "note": "전년동월비"
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "전년동월비. 2025년 10월에 있던 추석이 2026년에는 9월로 옮겨 기저효과가 크다(전월비와 함께 본다). 전월비 -5.8%."
      }
     ],
     "rev": [
@@ -834,10 +843,11 @@
     "trend": [
      {
       "label": "농수산식품 수출",
-      "yoy": 12.0,
-      "value": "11억 달러",
-      "period": "2026-10",
-      "source_id": "src_motie_export_2610"
+      "yoy": 15.2,
+      "value": "11.9억 달러",
+      "period": "2026-11",
+      "source_id": "src_motie_export_2611",
+      "note": "역대 11월 중 최대."
      }
     ]
    },
@@ -845,10 +855,10 @@
     "emp": [
      {
       "label": "미국 제조업 고용",
-      "yoy": 0.62,
-      "value": "12,681천명",
-      "period": "2026-10",
-      "source_id": "src_bls_ces_2610",
+      "yoy": 0.83,
+      "value": "12,697천명",
+      "period": "2026-11",
+      "source_id": "src_bls_ces_2611",
       "note": "BLS 계열 CES3000000001"
      }
     ],
@@ -856,11 +866,11 @@
     "rev": [
      {
       "label": "세계식량가격지수",
-      "yoy": 5.9,
-      "value": "133.9",
-      "period": "2026-10",
-      "source_id": "src_fao_fpi_2610",
-      "note": "2022년 3월 고점보다 16.4% 낮음"
+      "yoy": 5.4,
+      "value": "132.0",
+      "period": "2026-11",
+      "source_id": "src_fao_fpi_2611",
+      "note": "전월 대비 -1.3%(132.0). 2022년 3월 고점보다 17.6% 낮다."
      }
     ],
     "trend": []
@@ -882,11 +892,11 @@
     "prod": [
      {
       "label": "화학제품 생산지수",
-      "yoy": -1.0,
-      "value": "99.4 (2020=100)",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609",
-      "note": "전년동월비"
+      "yoy": 11.4,
+      "value": "전년동월비",
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "전년동월비. 2025년 10월에 있던 추석이 2026년에는 9월로 옮겨 기저효과가 크다(전월비와 함께 본다). 전월비 +1.7%."
      }
     ],
     "rev": [
@@ -902,10 +912,11 @@
     "trend": [
      {
       "label": "화장품 수출",
-      "yoy": 58.0,
-      "value": "14억 달러",
-      "period": "2026-10",
-      "source_id": "src_motie_export_2610"
+      "yoy": 52.8,
+      "value": "14.5억 달러",
+      "period": "2026-11",
+      "source_id": "src_motie_export_2611",
+      "note": "역대 11월 중 최대."
      }
     ]
    },
@@ -913,10 +924,10 @@
     "emp": [
      {
       "label": "미국 제조업 고용",
-      "yoy": 0.62,
-      "value": "12,681천명",
-      "period": "2026-10",
-      "source_id": "src_bls_ces_2610",
+      "yoy": 0.83,
+      "value": "12,697천명",
+      "period": "2026-11",
+      "source_id": "src_bls_ces_2611",
       "note": "BLS 계열 CES3000000001"
      }
     ],
@@ -941,11 +952,11 @@
     "prod": [
      {
       "label": "정보통신업 생산지수",
-      "yoy": 3.0,
+      "yoy": 3.1,
       "value": "전년동월비",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609",
-      "note": "전년동월비"
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "전년동월비(불변지수). 전월비 -1.9%."
      }
     ],
     "rev": [
@@ -960,11 +971,11 @@
     "trend": [
      {
       "label": "컴퓨터 수출(AI 서버·SSD)",
-      "yoy": 496.6,
-      "value": "58.5억 달러",
-      "period": "2026-10",
-      "source_id": "src_motie_export_2610",
-      "note": "AI 서비스 확산에 따른 서버 인프라 투자"
+      "yoy": 410.3,
+      "value": "71.3억 달러",
+      "period": "2026-11",
+      "source_id": "src_motie_export_2611",
+      "note": "AI 인프라 투자로 기업용 SSD 수요 강세."
      }
     ]
    },
@@ -972,10 +983,10 @@
     "emp": [
      {
       "label": "미국 정보업 고용",
-      "yoy": -4.17,
-      "value": "2,734천명",
-      "period": "2026-10",
-      "source_id": "src_bls_ces_2610",
+      "yoy": -3.83,
+      "value": "2,739천명",
+      "period": "2026-11",
+      "source_id": "src_bls_ces_2611",
       "note": "BLS 계열 CES5000000001"
      }
     ],
@@ -984,11 +995,11 @@
     "trend": [
      {
       "label": "세계 로직 반도체 시장",
-      "yoy": 45.0,
-      "value": "상반기 성장",
-      "period": "2026 상반기",
-      "source_id": "src_wsts_2609",
-      "note": "AI 인프라·HPC 투자가 견인"
+      "yoy": 55.1,
+      "value": "4,645억 달러",
+      "period": "2026 전망",
+      "source_id": "src_wsts_2611",
+      "note": "WSTS 가을 전망. 2027년 +48.7%."
      }
     ]
    },
@@ -1015,11 +1026,11 @@
     "prod": [
      {
       "label": "정보통신업 생산지수",
-      "yoy": 3.0,
+      "yoy": 3.1,
       "value": "전년동월비",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609",
-      "note": "전년동월비"
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "전년동월비(불변지수). 전월비 -1.9%."
      }
     ],
     "rev": [
@@ -1037,10 +1048,10 @@
     "emp": [
      {
       "label": "미국 정보업 고용",
-      "yoy": -4.17,
-      "value": "2,734천명",
-      "period": "2026-10",
-      "source_id": "src_bls_ces_2610",
+      "yoy": -3.83,
+      "value": "2,739천명",
+      "period": "2026-11",
+      "source_id": "src_bls_ces_2611",
       "note": "BLS 계열 CES5000000001"
      }
     ],
@@ -1071,11 +1082,11 @@
     "prod": [
      {
       "label": "정보통신업 생산지수",
-      "yoy": 3.0,
+      "yoy": 3.1,
       "value": "전년동월비",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609",
-      "note": "전년동월비"
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "전년동월비(불변지수). 전월비 -1.9%."
      }
     ],
     "rev": [
@@ -1090,11 +1101,11 @@
     "trend": [
      {
       "label": "무선통신기기 수출",
-      "yoy": 6.7,
-      "value": "19.5억 달러",
-      "period": "2026-10",
-      "source_id": "src_motie_export_2610",
-      "note": "12개월 연속 증가"
+      "yoy": 2.4,
+      "value": "17.6억 달러",
+      "period": "2026-11",
+      "source_id": "src_motie_export_2611",
+      "note": ""
      }
     ]
    },
@@ -1102,10 +1113,10 @@
     "emp": [
      {
       "label": "미국 정보업 고용",
-      "yoy": -4.17,
-      "value": "2,734천명",
-      "period": "2026-10",
-      "source_id": "src_bls_ces_2610",
+      "yoy": -3.83,
+      "value": "2,739천명",
+      "period": "2026-11",
+      "source_id": "src_bls_ces_2611",
       "note": "BLS 계열 CES5000000001"
      }
     ],
@@ -1120,21 +1131,21 @@
     "emp": [
      {
       "label": "금융 및 보험업 종사자",
-      "yoy": 3.2,
-      "value": "898천명",
-      "period": "2026-09",
-      "source_id": "src_moel_lfs_2609",
-      "note": "보험업 +21천명이 절반 이상"
+      "yoy": 3.4,
+      "value": "901천명",
+      "period": "2026-10",
+      "source_id": "src_moel_lfs_2610",
+      "note": "보험업 +20천명이 이끌었다."
      }
     ],
     "prod": [
      {
       "label": "금융·보험업 생산지수",
-      "yoy": 6.4,
+      "yoy": 8.3,
       "value": "전년동월비",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609",
-      "note": "전년동월비"
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "전년동월비(불변지수). 보험업 +20.0%가 이끌었다."
      }
     ],
     "rev": [],
@@ -1144,10 +1155,10 @@
     "emp": [
      {
       "label": "미국 금융활동업 고용",
-      "yoy": -1.08,
-      "value": "9,085천명",
-      "period": "2026-10",
-      "source_id": "src_bls_ces_2610",
+      "yoy": -1.12,
+      "value": "9,082천명",
+      "period": "2026-11",
+      "source_id": "src_bls_ces_2611",
       "note": "BLS 계열 CES5500000001"
      }
     ],
@@ -1170,21 +1181,21 @@
     "emp": [
      {
       "label": "도매 및 소매업 종사자",
-      "yoy": -1.0,
-      "value": "2,216천명",
-      "period": "2026-09",
-      "source_id": "src_moel_lfs_2609",
-      "note": "소매업 -31천명"
+      "yoy": -0.6,
+      "value": "2,220천명",
+      "period": "2026-10",
+      "source_id": "src_moel_lfs_2610",
+      "note": "31개월 연속 감소. 대형마트 휴·폐업 영향."
      }
     ],
     "prod": [
      {
       "label": "도소매업 생산지수",
-      "yoy": -2.7,
+      "yoy": 0.4,
       "value": "전년동월비",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609",
-      "note": "전년동월비"
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "전년동월비(불변지수). 도매 +1.9%, 소매 -4.8%."
      }
     ],
     "rev": [
@@ -1199,11 +1210,11 @@
     "trend": [
      {
       "label": "소매판매액지수",
-      "yoy": -0.4,
+      "yoy": -2.7,
       "value": "전년동월비",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609",
-      "note": "승용차 등 내구재 판매 감소"
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "전년동월비. 내구재 -2.1%, 준내구재 -6.6%, 비내구재 -1.4%."
      }
     ]
    },
@@ -1211,10 +1222,10 @@
     "emp": [
      {
       "label": "미국 소매업 고용",
-      "yoy": 0.41,
-      "value": "15,501.3천명",
-      "period": "2026-10",
-      "source_id": "src_bls_ces_2610",
+      "yoy": 0.25,
+      "value": "15,475.1천명",
+      "period": "2026-11",
+      "source_id": "src_bls_ces_2611",
       "note": "BLS 계열 CES4200000001"
      }
     ],
@@ -1229,20 +1240,21 @@
     "emp": [
      {
       "label": "운수 및 창고업 종사자",
-      "yoy": 1.0,
-      "value": "807천명",
-      "period": "2026-09",
-      "source_id": "src_moel_lfs_2609"
+      "yoy": 0.9,
+      "value": "805천명",
+      "period": "2026-10",
+      "source_id": "src_moel_lfs_2610",
+      "note": ""
      }
     ],
     "prod": [
      {
       "label": "운수·창고업 생산지수",
-      "yoy": 4.8,
+      "yoy": 11.7,
       "value": "전년동월비",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609",
-      "note": "전년동월비"
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "전년동월비(불변지수). 수상·항공운송이 끌었다."
      }
     ],
     "rev": [
@@ -1261,10 +1273,10 @@
     "emp": [
      {
       "label": "미국 운수·창고업 고용",
-      "yoy": 0.26,
-      "value": "6,636.1천명",
-      "period": "2026-10",
-      "source_id": "src_bls_ces_2610",
+      "yoy": 0.91,
+      "value": "6,619.6천명",
+      "period": "2026-11",
+      "source_id": "src_bls_ces_2611",
       "note": "BLS 계열 CES4300000001"
      }
     ],
@@ -1279,21 +1291,21 @@
     "emp": [
      {
       "label": "건설업 종사자",
-      "yoy": -1.0,
-      "value": "1,384천명",
-      "period": "2026-09",
-      "source_id": "src_moel_lfs_2609",
-      "note": "종합 건설업 -25천명"
+      "yoy": 0.0,
+      "value": "1,388천명",
+      "period": "2026-10",
+      "source_id": "src_moel_lfs_2610",
+      "note": "전년동월과 같은 수준(-0.0%). 종합 건설업 -20천명."
      }
     ],
     "prod": [
      {
       "label": "건설업 생산지수(건설기성)",
-      "yoy": -1.6,
+      "yoy": 15.3,
       "value": "전년동월비",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609",
-      "note": "원계열 기준"
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "건설기성(불변) 전년동월비. 건축 +11.5%, 토목 +26.4%."
      }
     ],
     "rev": [
@@ -1309,11 +1321,11 @@
     "trend": [
      {
       "label": "건설수주(경상)",
-      "yoy": 49.8,
+      "yoy": 72.4,
       "value": "전년동월비",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609",
-      "note": "건축 +41.4%, 토목 +84.5%"
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "건설수주(경상) 전년동월비. 건축 +110.5%, 토목 -2.5%."
      }
     ]
    },
@@ -1321,10 +1333,10 @@
     "emp": [
      {
       "label": "미국 건설업 고용",
-      "yoy": 1.5,
-      "value": "8,367천명",
-      "period": "2026-10",
-      "source_id": "src_bls_ces_2610",
+      "yoy": 1.12,
+      "value": "8,372천명",
+      "period": "2026-11",
+      "source_id": "src_bls_ces_2611",
       "note": "BLS 계열 CES2000000001"
      }
     ],
@@ -1340,18 +1352,20 @@
      {
       "label": "부동산업 종사자",
       "yoy": 3.8,
-      "value": "477천명",
-      "period": "2026-09",
-      "source_id": "src_moel_lfs_2609"
+      "value": "476천명",
+      "period": "2026-10",
+      "source_id": "src_moel_lfs_2610",
+      "note": ""
      }
     ],
     "prod": [
      {
       "label": "부동산업 생산지수",
-      "yoy": -3.9,
+      "yoy": 0.0,
       "value": "전년동월비",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609"
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "전년동월비(불변지수). 전년 같은 달 수준."
      }
     ],
     "rev": [
@@ -1369,10 +1383,10 @@
     "emp": [
      {
       "label": "미국 금융활동업 고용(부동산 포함)",
-      "yoy": -1.08,
-      "value": "9,085천명",
-      "period": "2026-10",
-      "source_id": "src_bls_ces_2610",
+      "yoy": -1.12,
+      "value": "9,082천명",
+      "period": "2026-11",
+      "source_id": "src_bls_ces_2611",
       "note": "BLS 계열 CES5500000001"
      }
     ],
@@ -1387,20 +1401,21 @@
     "emp": [
      {
       "label": "보건업 및 사회복지 서비스업 종사자",
-      "yoy": 4.3,
-      "value": "2,748천명",
-      "period": "2026-09",
-      "source_id": "src_moel_lfs_2609",
-      "note": "사회복지 +79천명, 보건업 +34천명"
+      "yoy": 4.2,
+      "value": "2,757천명",
+      "period": "2026-10",
+      "source_id": "src_moel_lfs_2610",
+      "note": "사회복지 서비스업 +79천명."
      }
     ],
     "prod": [
      {
       "label": "보건·사회복지 서비스업 생산지수",
-      "yoy": 4.6,
+      "yoy": 4.0,
       "value": "전년동월비",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609"
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "전년동월비(불변지수)."
      }
     ],
     "rev": [],
@@ -1410,10 +1425,10 @@
     "emp": [
      {
       "label": "미국 교육·보건 서비스업 고용",
-      "yoy": 1.91,
-      "value": "28,058천명",
-      "period": "2026-10",
-      "source_id": "src_bls_ces_2610",
+      "yoy": 1.75,
+      "value": "28,071천명",
+      "period": "2026-11",
+      "source_id": "src_bls_ces_2611",
       "note": "BLS 계열 CES6500000001"
      }
     ],
@@ -1436,18 +1451,20 @@
      {
       "label": "교육서비스업 종사자",
       "yoy": 0.6,
-      "value": "1,639천명",
-      "period": "2026-09",
-      "source_id": "src_moel_lfs_2609"
+      "value": "1,640천명",
+      "period": "2026-10",
+      "source_id": "src_moel_lfs_2610",
+      "note": ""
      }
     ],
     "prod": [
      {
       "label": "교육 서비스업 생산지수",
-      "yoy": -1.3,
+      "yoy": 1.1,
       "value": "전년동월비",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609"
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "전년동월비(불변지수)."
      }
     ],
     "rev": [],
@@ -1457,10 +1474,10 @@
     "emp": [
      {
       "label": "미국 교육·보건 서비스업 고용",
-      "yoy": 1.91,
-      "value": "28,058천명",
-      "period": "2026-10",
-      "source_id": "src_bls_ces_2610",
+      "yoy": 1.75,
+      "value": "28,071천명",
+      "period": "2026-11",
+      "source_id": "src_bls_ces_2611",
       "note": "BLS 계열 CES6500000001"
      }
     ],
@@ -1482,19 +1499,21 @@
     "emp": [
      {
       "label": "숙박 및 음식점업 종사자",
-      "yoy": 0.9,
-      "value": "1,251천명",
-      "period": "2026-09",
-      "source_id": "src_moel_lfs_2609"
+      "yoy": 0.7,
+      "value": "1,246천명",
+      "period": "2026-10",
+      "source_id": "src_moel_lfs_2610",
+      "note": ""
      }
     ],
     "prod": [
      {
       "label": "숙박·음식점업 생산지수",
-      "yoy": -2.9,
+      "yoy": -0.5,
       "value": "전년동월비",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609"
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "전년동월비(불변지수). 숙박 +1.0%, 음식점 -0.9%."
      }
     ],
     "rev": [],
@@ -1504,10 +1523,10 @@
     "emp": [
      {
       "label": "미국 여가·숙박업 고용",
-      "yoy": 0.09,
-      "value": "16,964천명",
-      "period": "2026-10",
-      "source_id": "src_bls_ces_2610",
+      "yoy": -0.08,
+      "value": "16,922천명",
+      "period": "2026-11",
+      "source_id": "src_bls_ces_2611",
       "note": "BLS 계열 CES7000000001"
      }
     ],
@@ -1531,19 +1550,21 @@
     "emp": [
      {
       "label": "전기·가스·증기 공급업 종사자",
-      "yoy": 1.7,
+      "yoy": 1.6,
       "value": "68천명",
-      "period": "2026-09",
-      "source_id": "src_moel_lfs_2609"
+      "period": "2026-10",
+      "source_id": "src_moel_lfs_2610",
+      "note": ""
      }
     ],
     "prod": [
      {
       "label": "전기·가스업 생산지수",
-      "yoy": -4.4,
+      "yoy": 3.4,
       "value": "전년동월비",
-      "period": "2026-09",
-      "source_id": "src_kostat_ia_2609"
+      "period": "2026-10",
+      "source_id": "src_kostat_ia_2610",
+      "note": "전년동월비(광공업 업종별)."
      }
     ],
     "rev": [
@@ -1558,11 +1579,11 @@
     "trend": [
      {
       "label": "에너지 수입액",
-      "yoy": 63.1,
-      "value": "164.9억 달러",
-      "period": "2026-10",
-      "source_id": "src_motie_export_2610",
-      "note": "원유 단가 상승 — 원가 부담 요인이라 방향을 반대로 본다",
+      "yoy": 69.0,
+      "value": "147.2억 달러",
+      "period": "2026-11",
+      "source_id": "src_motie_export_2611",
+      "note": "원유 수입 96억 달러(+72.3%) — 물량 -0.4%, 단가 +73.0%.",
       "dir": -1
      }
     ]
@@ -1571,10 +1592,10 @@
     "emp": [
      {
       "label": "미국 전기·가스업 고용",
-      "yoy": 1.59,
-      "value": "611.5천명",
-      "period": "2026-10",
-      "source_id": "src_bls_ces_2610",
+      "yoy": 1.03,
+      "value": "610.0천명",
+      "period": "2026-11",
+      "source_id": "src_bls_ces_2611",
       "note": "BLS 계열 CES4422000001"
      }
     ],

@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0.0",
- "generated_at": "2026-11-28T09:05:35+09:00",
+ "generated_at": "2026-12-05T09:11:15+09:00",
  "industry_count": 24,
  "method": {
   "baseline": {
@@ -103,28 +103,13 @@
   },
   {
    "label": "클락슨 신조선가지수",
-   "value": "187.20",
-   "period": "2026-10 말",
-   "source_id": "src_clarksons_2610",
-   "note": "전월 말 186.59에서 0.61포인트 상승."
+   "value": "187.33",
+   "period": "2026-11 말",
+   "source_id": "src_clarksons_2611",
+   "note": "전월 말 187.20에서 0.13포인트 상승."
   }
  ],
  "sources": [
-  {
-   "source_id": "src_kostat_ia_2609",
-   "name": "국가데이터처(구 통계청)",
-   "title": "2026년 9월 산업활동동향",
-   "url": "https://mods.go.kr/board.es?act=view&bid=216&list_no=447747&mid=a10301050100",
-   "published": "2026-10-30",
-   "license": {
-    "type": "KOGL-2",
-    "name": "공공누리 제2유형(출처표시+상업적 이용금지)",
-    "verified": true,
-    "verified_at": "2026-11-19"
-   },
-   "track": "B",
-   "usage": "광공업 업종별 생산지수 전년동월비, 서비스업 생산지수 업종별 전년동월비, 건설기성·건설수주·소매판매 증감률. 사실·수치만 인용하고 원문 표·그림·문장은 옮기지 않는다(상업적 이용 금지 조건 — 재가공하지 않는다)."
-  },
   {
    "source_id": "src_moel_lfs_2609",
    "name": "고용노동부",
@@ -156,21 +141,6 @@
    "usage": "업종별 매출액증가율·매출액영업이익률(2025년, 비금융 영리법인기업). 표는 옮기지 않고 업종별 수치만 인용."
   },
   {
-   "source_id": "src_motie_export_2610",
-   "name": "산업통상부",
-   "title": "2026년 10월 수출입 동향",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156787411",
-   "published": "2026-11-01",
-   "license": {
-    "type": "KOGL-1",
-    "name": "공공누리 제1유형(출처표시)",
-    "verified": true,
-    "verified_at": "2026-11-19"
-   },
-   "track": "A",
-   "usage": "20대 주요 품목별 수출액과 전년동월비(2026-10). 품목 표는 수치만 인용."
-  },
-  {
    "source_id": "src_motie_auto_2610",
    "name": "산업통상부",
    "title": "2026년 10월 자동차산업 동향",
@@ -186,36 +156,6 @@
    "usage": "자동차 생산·내수·수출 증감률(2026-10)."
   },
   {
-   "source_id": "src_sia_2609",
-   "name": "미국반도체산업협회(SIA)·세계반도체무역통계기구(WSTS)",
-   "title": "Global Semiconductor Sales Increase 24.1% from Q2 2026 to Q3 2026",
-   "url": "https://www.semiconductors.org/global-semiconductor-sales-increase-24-1-from-q2-2026-to-q3-2026/",
-   "published": "2026-11-03",
-   "license": {
-    "type": "FACTS-ONLY",
-    "name": "보도자료 — 사실·수치만 인용",
-    "verified": true,
-    "verified_at": "2026-11-19"
-   },
-   "track": "B",
-   "usage": "2026년 9월 세계 반도체 판매액과 전년동월비. 문장은 인용하지 않는다."
-  },
-  {
-   "source_id": "src_wsts_2609",
-   "name": "세계반도체무역통계기구(WSTS)",
-   "title": "Global Semiconductor Market records exceptional growth in Q2 2026",
-   "url": "https://www.wsts.org/esraCMS/extension/media/f/WST/7745/WSTS-Q2-Release-2026-08-06.pdf",
-   "published": "2026-09-01",
-   "license": {
-    "type": "FACTS-ONLY",
-    "name": "보도자료 — 사실·수치만 인용",
-    "verified": true,
-    "verified_at": "2026-11-19"
-   },
-   "track": "B",
-   "usage": "2026년 세계 반도체 시장 성장률 전망과 제품군별(메모리·로직) 성장률."
-  },
-  {
    "source_id": "src_worldsteel_2610",
    "name": "세계철강협회(worldsteel)",
    "title": "October 2026 crude steel production",
@@ -229,21 +169,6 @@
    },
    "track": "B",
    "usage": "세계 70개국 조강 생산량과 전년동월비(2026-10)."
-  },
-  {
-   "source_id": "src_clarksons_2610",
-   "name": "클락슨리서치(Clarksons Research)",
-   "title": "2026년 10월 세계 선박 발주·수주잔량·신조선가지수 (언론 보도로 확인)",
-   "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1730387",
-   "published": "2026-11-04",
-   "license": {
-    "type": "FACTS-ONLY",
-    "name": "민간 조사기관 집계 — 사실·수치만 인용",
-    "verified": true,
-    "verified_at": "2026-11-19"
-   },
-   "track": "B",
-   "usage": "세계 선박 발주량(1~10월 누계 전년동기비), 신조선가지수(2026-10 말). 기사 문장은 인용하지 않는다."
   },
   {
    "source_id": "src_iea_ev_2607",
@@ -274,21 +199,6 @@
    },
    "track": "B",
    "usage": "2025년 세계 자동차 생산·판매 대수와 증감률."
-  },
-  {
-   "source_id": "src_fao_fpi_2610",
-   "name": "유엔 식량농업기구(FAO)",
-   "title": "FAO Food Price Index, October 2026",
-   "url": "https://www.fao.org/newsroom/detail/fao-food-price-index-edges-down-in-october-amid-subdued-demand/en",
-   "published": "2026-11-06",
-   "license": {
-    "type": "FACTS-ONLY",
-    "name": "보도자료 — 사실·수치만 인용",
-    "verified": true,
-    "verified_at": "2026-11-19"
-   },
-   "track": "B",
-   "usage": "세계식량가격지수와 전년동월비(2026-10)."
   },
   {
    "source_id": "src_unwto_2609",
@@ -336,19 +246,124 @@
    "usage": "브렌트유 연평균 가격(2024~2027), 세계 액체연료 생산·소비, 세계 GDP 성장률 전망."
   },
   {
-   "source_id": "src_bls_ces_2610",
+   "source_id": "src_kostat_ia_2610",
+   "name": "국가데이터처(구 통계청)",
+   "title": "2026년 10월 산업활동동향",
+   "url": "https://mods.go.kr/board.es?act=view&bid=216&list_no=448159&mainXml=Y&mid=a10301010000",
+   "published": "2026-11-30",
+   "license": {
+    "type": "KOGL-2",
+    "name": "공공누리 제2유형(출처표시+상업적 이용금지)",
+    "verified": true,
+    "verified_at": "2026-12-05"
+   },
+   "track": "B",
+   "usage": "광공업 업종별 생산지수 전년동월비, 서비스업 생산지수 업종별 전년동월비, 건설기성·건설수주·소매판매 증감률(2026-10). 사실·수치만 인용하고 원문 표·그림·문장은 옮기지 않는다(상업적 이용 금지 조건 — 재가공하지 않는다)."
+  },
+  {
+   "source_id": "src_moel_lfs_2610",
+   "name": "고용노동부",
+   "title": "2026년 10월 사업체노동력조사 결과",
+   "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20328",
+   "published": "2026-11-30",
+   "license": {
+    "type": "FACTS-ONLY",
+    "name": "공공누리 표시 미확인 — 사실·수치만 인용",
+    "verified": true,
+    "verified_at": "2026-12-05"
+   },
+   "track": "B",
+   "usage": "산업 대분류별 종사자 수와 전년동월비(2026-10 말). 보도자료 문장은 옮기지 않고 수치만 쓴다."
+  },
+  {
+   "source_id": "src_motie_export_2611",
+   "name": "산업통상부",
+   "title": "2026년 11월 수출입 동향",
+   "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view",
+   "published": "2026-12-01",
+   "license": {
+    "type": "KOGL-1",
+    "name": "공공누리 제1유형(출처표시)",
+    "verified": true,
+    "verified_at": "2026-12-05"
+   },
+   "track": "A",
+   "usage": "20대 주요 품목별 수출액과 전년동월비, 에너지 수입액·두바이유, 메모리 고정가격(2026-11). 품목 표는 수치만 인용."
+  },
+  {
+   "source_id": "src_sia_2610",
+   "name": "미국반도체산업협회(SIA)·세계반도체무역통계기구(WSTS)",
+   "title": "Global Semiconductor Sales Increase 5.9% Month-to-Month in October",
+   "url": "https://www.semiconductors.org/global-semiconductor-sales-increase-5-9-month-to-month-in-october/",
+   "published": "2026-12-04",
+   "license": {
+    "type": "FACTS-ONLY",
+    "name": "보도자료 — 사실·수치만 인용",
+    "verified": true,
+    "verified_at": "2026-12-05"
+   },
+   "track": "B",
+   "usage": "2026년 10월 세계 반도체 판매액과 전년동월비. 문장은 인용하지 않는다."
+  },
+  {
+   "source_id": "src_wsts_2611",
+   "name": "세계반도체무역통계기구(WSTS)",
+   "title": "WSTS Autumn 2026 forecast",
+   "url": "https://www.wsts.org/esraCMS/extension/media/f/WST/7884/WSTS-Autumn-FC-Release-2026-12-01-draft.pdf",
+   "published": "2026-12-01",
+   "license": {
+    "type": "FACTS-ONLY",
+    "name": "보도자료 — 사실·수치만 인용",
+    "verified": true,
+    "verified_at": "2026-12-05"
+   },
+   "track": "B",
+   "usage": "2026·2027년 세계 반도체 시장 전망과 제품군별(메모리·로직) 성장률(12-01 07:00 UTC 공표)."
+  },
+  {
+   "source_id": "src_clarksons_2611",
+   "name": "클락슨리서치(Clarksons Research)",
+   "title": "2026년 11월 세계 선박 발주·수주잔량·신조선가지수 (언론 보도로 확인)",
+   "url": "https://www.yna.co.kr/view/AKR20261204147700003",
+   "published": "2026-12-04",
+   "license": {
+    "type": "FACTS-ONLY",
+    "name": "민간 조사기관 집계 — 사실·수치만 인용",
+    "verified": true,
+    "verified_at": "2026-12-05"
+   },
+   "track": "B",
+   "usage": "세계 선박 발주량(1~11월 누계·11월 단월), 수주잔량, 신조선가지수(2026-11 말). 기사 문장은 인용하지 않는다."
+  },
+  {
+   "source_id": "src_fao_fpi_2611",
+   "name": "유엔 식량농업기구(FAO)",
+   "title": "FAO Food Price Index, November 2026",
+   "url": "https://www.fao.org/worldfoodsituation/FoodPricesIndex",
+   "published": "2026-12-04",
+   "license": {
+    "type": "FACTS-ONLY",
+    "name": "보도자료 — 사실·수치만 인용",
+    "verified": true,
+    "verified_at": "2026-12-05"
+   },
+   "track": "B",
+   "usage": "세계식량가격지수와 전년동월비(2026-11)."
+  },
+  {
+   "source_id": "src_bls_ces_2611",
    "name": "미국 노동통계국(BLS)",
-   "title": "Current Employment Statistics — 산업별 고용(2026년 10월)",
+   "title": "Current Employment Statistics — 산업별 고용(2026년 11월)",
    "url": "https://www.bls.gov/ces/",
-   "published": "2026-11-06",
+   "published": "2026-12-04",
    "license": {
     "type": "PD",
     "name": "미국 연방정부 저작물(퍼블릭 도메인)",
     "verified": true,
-    "verified_at": "2026-11-19"
+    "verified_at": "2026-12-05"
    },
    "track": "A",
-   "usage": "BLS 공개 API(api.bls.gov)로 받은 산업별 고용 계열의 전년동월비. 계열 코드를 데이터에 함께 남긴다."
+   "usage": "BLS 공개 API(api.bls.gov)로 받은 산업별 고용 계열의 전년동월비(2026-11). 계열 코드를 데이터에 함께 남긴다."
   }
  ],
  "industries": [
@@ -407,18 +422,18 @@
       ]
      },
      "prod": {
-      "score": 0.968,
+      "score": 1.0,
       "items": [
        {
         "label": "반도체 생산지수",
-        "yoy": 10.3,
-        "value": "240.2 (2020=100)",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "전년동월비. 광공업 업종별 생산",
+        "yoy": 30.0,
+        "value": "전년동월비",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "전년동월비. 2025년 10월에 있던 추석이 2026년에는 9월로 옮겨 기저효과가 크다(전월비와 함께 본다). 전월비 -7.4%.",
         "dir": 1,
-        "ratio": 2.06,
-        "score": 0.968
+        "ratio": 6.0,
+        "score": 1.0
        }
       ]
      },
@@ -443,42 +458,42 @@
       "items": [
        {
         "label": "반도체 수출",
-        "yoy": 259.4,
-        "value": "564.4억 달러",
-        "period": "2026-10",
-        "source_id": "src_motie_export_2610",
-        "note": "전체 수출 1,152.8억 달러의 49%",
+        "yoy": 264.9,
+        "value": "629.8억 달러",
+        "period": "2026-11",
+        "source_id": "src_motie_export_2611",
+        "note": "전체 수출 1,216.4억 달러의 51.8%. 3개월 연속 500억 달러 이상.",
         "dir": 1,
-        "ratio": 17.29,
+        "ratio": 17.66,
         "score": 1.0
        }
       ]
      }
     },
-    "composite": 0.864,
-    "temperature": 34.6,
+    "composite": 0.873,
+    "temperature": 34.9,
     "band": "폭염",
     "band_raw": "폭염",
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 1
+    "rank": 2
    },
    "global": {
     "axes": {
      "emp": {
-      "score": 0.532,
+      "score": 0.619,
       "items": [
        {
         "label": "미국 컴퓨터·전자부품 제조업 고용",
-        "yoy": 1.78,
-        "value": "1,008.3천명",
-        "period": "2026-10",
-        "source_id": "src_bls_ces_2610",
+        "yoy": 2.17,
+        "value": "1,010.8천명",
+        "period": "2026-11",
+        "source_id": "src_bls_ces_2611",
         "note": "BLS 계열 CES3133400001",
         "dir": 1,
-        "ratio": 0.59,
-        "score": 0.532
+        "ratio": 0.72,
+        "score": 0.619
        }
       ]
      },
@@ -487,13 +502,13 @@
       "items": [
        {
         "label": "세계 반도체 판매액",
-        "yoy": 146.8,
-        "value": "1,726억 달러",
-        "period": "2026-09",
-        "source_id": "src_sia_2609",
-        "note": "3개월 이동평균",
+        "yoy": 149.9,
+        "value": "1,827억 달러",
+        "period": "2026-10",
+        "source_id": "src_sia_2610",
+        "note": "3개월 이동평균. 전월 대비 +5.9%.",
         "dir": 1,
-        "ratio": 29.36,
+        "ratio": 29.98,
         "score": 1.0
        }
       ]
@@ -507,40 +522,41 @@
       "items": [
        {
         "label": "세계 반도체 시장 성장률 전망",
-        "yoy": 108.0,
-        "value": "1조 6,550억 달러",
+        "yoy": 126.6,
+        "value": "1조 8,032억 달러",
         "period": "2026 전망",
-        "source_id": "src_wsts_2609",
-        "note": "2분기 실적 반영 재계산",
+        "source_id": "src_wsts_2611",
+        "note": "WSTS 가을 전망(12-01). 2027년 +44.1% · 2조 5,986억 달러.",
         "dir": 1,
-        "ratio": 7.2,
+        "ratio": 8.44,
         "score": 1.0
        }
       ]
      }
     },
-    "composite": 0.737,
-    "temperature": 29.5,
+    "composite": 0.767,
+    "temperature": 30.7,
     "band": "폭염",
     "band_raw": "폭염",
     "axes_used": 3,
     "axes_total": 4,
     "weight_covered": 0.8
    },
-   "gap": 5.1,
+   "gap": 4.2,
    "info": [
     {
      "label": "메모리 시장",
-     "value": "2026년 302% 성장 전망",
+     "value": "2026년 344.8% 성장 전망",
      "period": "2026 전망",
-     "source_id": "src_wsts_2609"
+     "source_id": "src_wsts_2611",
+     "note": "WSTS 가을 전망 — 메모리 1조 233억 달러로 사상 첫 1조 달러 돌파."
     },
     {
      "label": "DDR5 16Gb 고정가",
-     "value": "50.0달러",
-     "period": "2026-10",
-     "source_id": "src_motie_export_2610",
-     "note": "6월 40.0달러 → 10월 50.0달러"
+     "value": "51.0달러",
+     "period": "2026-11",
+     "source_id": "src_motie_export_2611",
+     "note": "7월 45.0달러 → 11월 51.0달러. NAND 128Gb는 28.2달러."
     }
    ]
   },
@@ -596,18 +612,18 @@
       ]
      },
      "prod": {
-      "score": -0.753,
+      "score": 0.885,
       "items": [
        {
         "label": "전자부품 생산지수",
-        "yoy": -4.9,
+        "yoy": 7.0,
         "value": "전년동월비",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "전년동월비",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "전년동월비. 2025년 10월에 있던 추석이 2026년에는 9월로 옮겨 기저효과가 크다(전월비와 함께 본다). 전월비 +6.5%.",
         "dir": 1,
-        "ratio": -0.98,
-        "score": -0.753
+        "ratio": 1.4,
+        "score": 0.885
        }
       ]
      },
@@ -628,46 +644,46 @@
       ]
      },
      "trend": {
-      "score": 0.959,
+      "score": 0.937,
       "items": [
        {
         "label": "디스플레이 수출",
-        "yoy": 29.0,
-        "value": "19억 달러",
-        "period": "2026-10",
-        "source_id": "src_motie_export_2610",
-        "note": "",
+        "yoy": 25.7,
+        "value": "18.1억 달러",
+        "period": "2026-11",
+        "source_id": "src_motie_export_2611",
+        "note": "2개월 연속 IT 전 품목 플러스.",
         "dir": 1,
-        "ratio": 1.93,
-        "score": 0.959
+        "ratio": 1.71,
+        "score": 0.937
        }
       ]
      }
     },
-    "composite": 0.287,
-    "temperature": 11.5,
-    "band": "더움",
-    "band_raw": "더움",
+    "composite": 0.774,
+    "temperature": 31.0,
+    "band": "폭염",
+    "band_raw": "폭염",
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 12
+    "rank": 4
    },
    "global": {
     "axes": {
      "emp": {
-      "score": 0.532,
+      "score": 0.619,
       "items": [
        {
         "label": "미국 컴퓨터·전자부품 제조업 고용",
-        "yoy": 1.78,
-        "value": "1,008.3천명",
-        "period": "2026-10",
-        "source_id": "src_bls_ces_2610",
+        "yoy": 2.17,
+        "value": "1,010.8천명",
+        "period": "2026-11",
+        "source_id": "src_bls_ces_2611",
         "note": "BLS 계열 CES3133400001",
         "dir": 1,
-        "ratio": 0.59,
-        "score": 0.532
+        "ratio": 0.72,
+        "score": 0.619
        }
       ]
      },
@@ -684,15 +700,15 @@
       "items": []
      }
     },
-    "composite": 0.291,
-    "temperature": 11.7,
+    "composite": 0.339,
+    "temperature": 13.6,
     "band": "근거 1축",
     "band_raw": "더움",
     "axes_used": 1,
     "axes_total": 4,
     "weight_covered": 0.3
    },
-   "gap": -0.2,
+   "gap": 17.4,
    "info": []
   },
   {
@@ -749,18 +765,18 @@
       ]
      },
      "prod": {
-      "score": -0.159,
+      "score": 1.0,
       "items": [
        {
         "label": "전기장비 생산지수",
-        "yoy": -0.8,
+        "yoy": 24.2,
         "value": "전년동월비",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "전년동월비. 이차전지는 전기장비에 포함",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "전년동월비. 2025년 10월에 있던 추석이 2026년에는 9월로 옮겨 기저효과가 크다(전월비와 함께 본다). 전월비 +3.9%.",
         "dir": 1,
-        "ratio": -0.16,
-        "score": -0.159
+        "ratio": 4.84,
+        "score": 1.0
        }
       ]
      },
@@ -781,46 +797,46 @@
       ]
      },
      "trend": {
-      "score": 0.987,
+      "score": 0.908,
       "items": [
        {
         "label": "이차전지 수출",
-        "yoy": 38.0,
-        "value": "7억 달러",
-        "period": "2026-10",
-        "source_id": "src_motie_export_2610",
-        "note": "",
+        "yoy": 22.7,
+        "value": "8.2억 달러",
+        "period": "2026-11",
+        "source_id": "src_motie_export_2611",
+        "note": "전기차용 물량 회복으로 두 자릿수 증가.",
         "dir": 1,
-        "ratio": 2.53,
-        "score": 0.987
+        "ratio": 1.51,
+        "score": 0.908
        }
       ]
      }
     },
-    "composite": 0.3,
-    "temperature": 12.0,
-    "band": "더움",
-    "band_raw": "더움",
+    "composite": 0.632,
+    "temperature": 25.3,
+    "band": "폭염",
+    "band_raw": "폭염",
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 10
+    "rank": 8
    },
    "global": {
     "axes": {
      "emp": {
-      "score": 0.204,
+      "score": 0.27,
       "items": [
        {
         "label": "미국 제조업 고용",
-        "yoy": 0.62,
-        "value": "12,681천명",
-        "period": "2026-10",
-        "source_id": "src_bls_ces_2610",
+        "yoy": 0.83,
+        "value": "12,697천명",
+        "period": "2026-11",
+        "source_id": "src_bls_ces_2611",
         "note": "BLS 계열 CES3000000001",
         "dir": 1,
-        "ratio": 0.21,
-        "score": 0.204
+        "ratio": 0.28,
+        "score": 0.27
        }
       ]
      },
@@ -849,15 +865,15 @@
       ]
      }
     },
-    "composite": 0.251,
-    "temperature": 10.1,
+    "composite": 0.279,
+    "temperature": 11.2,
     "band": "더움",
     "band_raw": "더움",
     "axes_used": 2,
     "axes_total": 4,
     "weight_covered": 0.5
    },
-   "gap": 1.9,
+   "gap": 14.1,
    "info": [
     {
      "label": "세계 전기차 판매",
@@ -921,18 +937,18 @@
       ]
      },
      "prod": {
-      "score": -0.04,
+      "score": 1.0,
       "items": [
        {
         "label": "자동차 생산지수",
-        "yoy": -0.2,
-        "value": "127.6 (2020=100)",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "전년동월비(원계열)",
+        "yoy": 23.4,
+        "value": "전년동월비",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "전년동월비. 2025년 10월에 있던 추석이 2026년에는 9월로 옮겨 기저효과가 크다(전월비와 함께 본다). 전월비 -5.3%.",
         "dir": 1,
-        "ratio": -0.04,
-        "score": -0.04
+        "ratio": 4.68,
+        "score": 1.0
        }
       ]
      },
@@ -961,7 +977,7 @@
         "value": "65.5억 달러",
         "period": "2026-10",
         "source_id": "src_motie_auto_2610",
-        "note": "역대 10월 최대",
+        "note": "전년동월비. 2026년 10월 자동차산업 동향(신차 기준). 11월분은 12월 중순 발표 — 같은 달 수출입 동향의 자동차(중고차 포함)와 기준이 달라 섞지 않는다.",
         "dir": 1,
         "ratio": 1.21,
         "score": 0.836
@@ -969,30 +985,30 @@
       ]
      }
     },
-    "composite": -0.012,
-    "temperature": -0.2,
-    "band": "평년",
-    "band_raw": "평년",
+    "composite": 0.3,
+    "temperature": 12.0,
+    "band": "더움",
+    "band_raw": "더움",
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 17
+    "rank": 18
    },
    "global": {
     "axes": {
      "emp": {
-      "score": 0.629,
+      "score": 0.645,
       "items": [
        {
         "label": "미국 운송장비 제조업 고용",
-        "yoy": 2.22,
-        "value": "1,769.5천명",
-        "period": "2026-10",
-        "source_id": "src_bls_ces_2610",
+        "yoy": 2.3,
+        "value": "1,775.0천명",
+        "period": "2026-11",
+        "source_id": "src_bls_ces_2611",
         "note": "BLS 계열 CES3133600001",
         "dir": 1,
-        "ratio": 0.74,
-        "score": 0.629
+        "ratio": 0.77,
+        "score": 0.645
        }
       ]
      },
@@ -1033,15 +1049,15 @@
       ]
      }
     },
-    "composite": 0.086,
-    "temperature": 3.4,
+    "composite": 0.091,
+    "temperature": 3.6,
     "band": "따뜻함",
     "band_raw": "따뜻함",
     "axes_used": 3,
     "axes_total": 4,
     "weight_covered": 0.8
    },
-   "gap": -3.6,
+   "gap": 8.4,
    "info": [
     {
      "label": "세계 자동차 판매",
@@ -1111,18 +1127,18 @@
       ]
      },
      "prod": {
-      "score": -0.876,
+      "score": 0.901,
       "items": [
        {
         "label": "기타운송장비 생산지수",
-        "yoy": -6.8,
+        "yoy": 7.4,
         "value": "전년동월비",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "전년동월비. 조선은 기타운송장비에 포함",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "전년동월비. 2025년 10월에 있던 추석이 2026년에는 9월로 옮겨 기저효과가 크다(전월비와 함께 본다). 전월비 +0.7%.",
         "dir": 1,
-        "ratio": -1.36,
-        "score": -0.876
+        "ratio": 1.48,
+        "score": 0.901
        }
       ]
      },
@@ -1143,46 +1159,46 @@
       ]
      },
      "trend": {
-      "score": -0.994,
+      "score": 0.981,
       "items": [
        {
         "label": "선박 수출",
-        "yoy": -43.6,
-        "value": "26.4억 달러",
-        "period": "2026-10",
-        "source_id": "src_motie_export_2610",
-        "note": "지난해 해양플랜트 수출 기저효과",
+        "yoy": 34.8,
+        "value": "25.0억 달러",
+        "period": "2026-11",
+        "source_id": "src_motie_export_2611",
+        "note": "탱커·가스운반선 물량 증가.",
         "dir": 1,
-        "ratio": -2.91,
-        "score": -0.994
+        "ratio": 2.32,
+        "score": 0.981
        }
       ]
      }
     },
-    "composite": -0.003,
-    "temperature": -0.1,
-    "band": "평년",
-    "band_raw": "평년",
+    "composite": 0.925,
+    "temperature": 37.0,
+    "band": "폭염",
+    "band_raw": "폭염",
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 16
+    "rank": 1
    },
    "global": {
     "axes": {
      "emp": {
-      "score": 0.629,
+      "score": 0.645,
       "items": [
        {
         "label": "미국 운송장비 제조업 고용",
-        "yoy": 2.22,
-        "value": "1,769.5천명",
-        "period": "2026-10",
-        "source_id": "src_bls_ces_2610",
+        "yoy": 2.3,
+        "value": "1,775.0천명",
+        "period": "2026-11",
+        "source_id": "src_bls_ces_2611",
         "note": "BLS 계열 CES3133600001",
         "dir": 1,
-        "ratio": 0.74,
-        "score": 0.629
+        "ratio": 0.77,
+        "score": 0.645
        }
       ]
      },
@@ -1191,13 +1207,13 @@
       "items": [
        {
         "label": "세계 선박 발주량",
-        "yoy": 61.0,
-        "value": "7,969만 CGT",
-        "period": "2026-10 누계",
-        "source_id": "src_clarksons_2610",
-        "note": "1~10월 누계, 전년동기 대비. 한국 점유율 15%",
+        "yoy": 58.0,
+        "value": "9,122만 CGT",
+        "period": "2026-11 누계",
+        "source_id": "src_clarksons_2611",
+        "note": "1~11월 누계(전년동기 5,761만 CGT). 11월 한 달 602만 CGT로 전년동월비 -22%.",
         "dir": 1,
-        "ratio": 12.2,
+        "ratio": 11.6,
         "score": 1.0
        }
       ]
@@ -1211,28 +1227,29 @@
       "items": []
      }
     },
-    "composite": 0.631,
-    "temperature": 25.2,
+    "composite": 0.637,
+    "temperature": 25.5,
     "band": "폭염",
     "band_raw": "폭염",
     "axes_used": 2,
     "axes_total": 4,
     "weight_covered": 0.6
    },
-   "gap": -25.3,
+   "gap": 11.5,
    "info": [
     {
      "label": "클락슨 신조선가지수",
-     "value": "187.20",
-     "period": "2026-10 말",
-     "source_id": "src_clarksons_2610",
-     "note": "전월 말 대비 0.61포인트 상승"
+     "value": "187.33",
+     "period": "2026-11 말",
+     "source_id": "src_clarksons_2611",
+     "note": "전월 말 187.20에서 0.13포인트 상승. 2021년 11월(152.44)보다 23% 높다."
     },
     {
      "label": "세계 수주잔량",
-     "value": "2억 2,950만 CGT",
-     "period": "2026-10 말",
-     "source_id": "src_clarksons_2610"
+     "value": "2억 3,507만 CGT",
+     "period": "2026-11 말",
+     "source_id": "src_clarksons_2611",
+     "note": "전월 말 대비 193만 CGT 증가. 한국 3,856만 CGT(16%)."
     }
    ]
   },
@@ -1288,18 +1305,18 @@
       ]
      },
      "prod": {
-      "score": -0.716,
+      "score": 0.927,
       "items": [
        {
         "label": "1차금속 생산지수",
-        "yoy": -4.5,
+        "yoy": 8.2,
         "value": "전년동월비",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "전년동월비",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "전년동월비. 2025년 10월에 있던 추석이 2026년에는 9월로 옮겨 기저효과가 크다(전월비와 함께 본다). 전월비 +0.8%.",
         "dir": 1,
-        "ratio": -0.9,
-        "score": -0.716
+        "ratio": 1.64,
+        "score": 0.927
        }
       ]
      },
@@ -1320,46 +1337,46 @@
       ]
      },
      "trend": {
-      "score": 0.899,
+      "score": 0.909,
       "items": [
        {
         "label": "철강 수출",
-        "yoy": 22.0,
-        "value": "23억 달러",
-        "period": "2026-10",
-        "source_id": "src_motie_export_2610",
-        "note": "",
+        "yoy": 22.8,
+        "value": "22.4억 달러",
+        "period": "2026-11",
+        "source_id": "src_motie_export_2611",
+        "note": "6개월 연속 플러스. AI데이터센터향 철근 확대.",
         "dir": 1,
-        "ratio": 1.47,
-        "score": 0.899
+        "ratio": 1.52,
+        "score": 0.909
        }
       ]
      }
     },
-    "composite": 0.014,
-    "temperature": 0.6,
-    "band": "평년",
-    "band_raw": "평년",
+    "composite": 0.509,
+    "temperature": 20.4,
+    "band": "폭염",
+    "band_raw": "폭염",
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 15
+    "rank": 13
    },
    "global": {
     "axes": {
      "emp": {
-      "score": 0.204,
+      "score": 0.27,
       "items": [
        {
         "label": "미국 제조업 고용",
-        "yoy": 0.62,
-        "value": "12,681천명",
-        "period": "2026-10",
-        "source_id": "src_bls_ces_2610",
+        "yoy": 0.83,
+        "value": "12,697천명",
+        "period": "2026-11",
+        "source_id": "src_bls_ces_2611",
         "note": "BLS 계열 CES3000000001",
         "dir": 1,
-        "ratio": 0.21,
-        "score": 0.204
+        "ratio": 0.28,
+        "score": 0.27
        }
       ]
      },
@@ -1388,15 +1405,15 @@
       "items": []
      }
     },
-    "composite": -0.005,
-    "temperature": -0.1,
+    "composite": 0.021,
+    "temperature": 0.8,
     "band": "평년",
     "band_raw": "평년",
     "axes_used": 2,
     "axes_total": 4,
     "weight_covered": 0.6
    },
-   "gap": 0.7,
+   "gap": 19.6,
    "info": []
   },
   {
@@ -1463,29 +1480,29 @@
       ]
      },
      "prod": {
-      "score": -0.235,
+      "score": 0.5,
       "items": [
        {
         "label": "석유정제 생산지수",
-        "yoy": -1.4,
+        "yoy": 0.1,
         "value": "전년동월비",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "전년동월비",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "전년동월비. 2025년 10월에 있던 추석이 2026년에는 9월로 옮겨 기저효과가 크다(전월비와 함께 본다). 전월비 -1.0%.",
         "dir": 1,
-        "ratio": -0.28,
-        "score": -0.273
+        "ratio": 0.02,
+        "score": 0.02
        },
        {
         "label": "화학제품 생산지수",
-        "yoy": -1.0,
+        "yoy": 11.4,
         "value": "전년동월비",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "전년동월비",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "전년동월비. 2025년 10월에 있던 추석이 2026년에는 9월로 옮겨 기저효과가 크다(전월비와 함께 본다). 전월비 +1.7%.",
         "dir": 1,
-        "ratio": -0.2,
-        "score": -0.197
+        "ratio": 2.28,
+        "score": 0.979
        }
       ]
      },
@@ -1517,57 +1534,57 @@
       ]
      },
      "trend": {
-      "score": 0.977,
+      "score": 0.993,
       "items": [
        {
         "label": "석유화학 수출",
-        "yoy": 28.0,
-        "value": "40억 달러",
-        "period": "2026-10",
-        "source_id": "src_motie_export_2610",
-        "note": "",
+        "yoy": 36.8,
+        "value": "42.6억 달러",
+        "period": "2026-11",
+        "source_id": "src_motie_export_2611",
+        "note": "고유가로 단가 +42.1%.",
         "dir": 1,
-        "ratio": 1.87,
-        "score": 0.953
+        "ratio": 2.45,
+        "score": 0.985
        },
        {
         "label": "석유제품 수출",
-        "yoy": 80.0,
-        "value": "69억 달러",
-        "period": "2026-10",
-        "source_id": "src_motie_export_2610",
-        "note": "",
+        "yoy": 86.7,
+        "value": "61.2억 달러",
+        "period": "2026-11",
+        "source_id": "src_motie_export_2611",
+        "note": "고유가로 단가 +72.8%.",
         "dir": 1,
-        "ratio": 5.33,
+        "ratio": 5.78,
         "score": 1.0
        }
       ]
      }
     },
-    "composite": 0.092,
-    "temperature": 3.7,
-    "band": "따뜻함",
-    "band_raw": "따뜻함",
+    "composite": 0.316,
+    "temperature": 12.6,
+    "band": "더움",
+    "band_raw": "더움",
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 14
+    "rank": 17
    },
    "global": {
     "axes": {
      "emp": {
-      "score": 0.204,
+      "score": 0.27,
       "items": [
        {
         "label": "미국 제조업 고용",
-        "yoy": 0.62,
-        "value": "12,681천명",
-        "period": "2026-10",
-        "source_id": "src_bls_ces_2610",
+        "yoy": 0.83,
+        "value": "12,697천명",
+        "period": "2026-11",
+        "source_id": "src_bls_ces_2611",
         "note": "BLS 계열 CES3000000001",
         "dir": 1,
-        "ratio": 0.21,
-        "score": 0.204
+        "ratio": 0.28,
+        "score": 0.27
        }
       ]
      },
@@ -1596,15 +1613,15 @@
       "items": []
      }
     },
-    "composite": -0.196,
-    "temperature": -3.9,
+    "composite": -0.168,
+    "temperature": -3.4,
     "band": "서늘",
     "band_raw": "서늘",
     "axes_used": 2,
     "axes_total": 4,
     "weight_covered": 0.5
    },
-   "gap": 7.6,
+   "gap": 16.0,
    "info": [
     {
      "label": "브렌트유",
@@ -1683,13 +1700,13 @@
       "items": [
        {
         "label": "의약품 생산지수",
-        "yoy": 18.3,
+        "yoy": 20.7,
         "value": "전년동월비",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "전년동월비",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "전년동월비. 2025년 10월에 있던 추석이 2026년에는 9월로 옮겨 기저효과가 크다(전월비와 함께 본다). 전월비 -1.1%.",
         "dir": 1,
-        "ratio": 3.66,
+        "ratio": 4.14,
         "score": 0.999
        }
       ]
@@ -1699,46 +1716,46 @@
       "items": []
      },
      "trend": {
-      "score": 0.964,
+      "score": -0.537,
       "items": [
        {
         "label": "바이오헬스 수출",
-        "yoy": 30.0,
-        "value": "15억 달러",
-        "period": "2026-10",
-        "source_id": "src_motie_export_2610",
-        "note": "",
+        "yoy": -9.0,
+        "value": "13억 달러",
+        "period": "2026-11",
+        "source_id": "src_motie_export_2611",
+        "note": "20대 품목 가운데 감소한 3개 중 하나.",
         "dir": 1,
-        "ratio": 2.0,
-        "score": 0.964
+        "ratio": -0.6,
+        "score": -0.537
        }
       ]
      }
     },
-    "composite": 0.74,
-    "temperature": 29.6,
-    "band": "폭염",
-    "band_raw": "폭염",
+    "composite": 0.405,
+    "temperature": 16.2,
+    "band": "더움",
+    "band_raw": "더움",
     "axes_used": 3,
     "axes_total": 4,
     "weight_covered": 0.8,
-    "rank": 3
+    "rank": 15
    },
    "global": {
     "axes": {
      "emp": {
-      "score": 0.204,
+      "score": 0.27,
       "items": [
        {
         "label": "미국 제조업 고용",
-        "yoy": 0.62,
-        "value": "12,681천명",
-        "period": "2026-10",
-        "source_id": "src_bls_ces_2610",
+        "yoy": 0.83,
+        "value": "12,697천명",
+        "period": "2026-11",
+        "source_id": "src_bls_ces_2611",
         "note": "BLS 계열 CES3000000001",
         "dir": 1,
-        "ratio": 0.21,
-        "score": 0.204
+        "ratio": 0.28,
+        "score": 0.27
        }
       ]
      },
@@ -1755,15 +1772,15 @@
       "items": []
      }
     },
-    "composite": 0.112,
-    "temperature": 4.5,
+    "composite": 0.148,
+    "temperature": 5.9,
     "band": "근거 1축",
     "band_raw": "따뜻함",
     "axes_used": 1,
     "axes_total": 4,
     "weight_covered": 0.3
    },
-   "gap": 25.1,
+   "gap": 10.3,
    "info": []
   },
   {
@@ -1828,18 +1845,18 @@
       ]
      },
      "prod": {
-      "score": 0.998,
+      "score": 1.0,
       "items": [
        {
         "label": "기계장비 생산지수",
-        "yoy": 17.9,
+        "yoy": 25.7,
         "value": "전년동월비",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "전년동월비",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "전년동월비. 2025년 10월에 있던 추석이 2026년에는 9월로 옮겨 기저효과가 크다(전월비와 함께 본다). 전월비 -7.2%.",
         "dir": 1,
-        "ratio": 3.58,
-        "score": 0.998
+        "ratio": 5.14,
+        "score": 1.0
        }
       ]
      },
@@ -1860,46 +1877,46 @@
       ]
      },
      "trend": {
-      "score": 0.922,
+      "score": 0.587,
       "items": [
        {
         "label": "일반기계 수출",
-        "yoy": 24.0,
-        "value": "41억 달러",
-        "period": "2026-10",
-        "source_id": "src_motie_export_2610",
-        "note": "",
+        "yoy": 10.1,
+        "value": "42.1억 달러",
+        "period": "2026-11",
+        "source_id": "src_motie_export_2611",
+        "note": "AI데이터센터용 칠러 등 에너지기계가 견인.",
         "dir": 1,
-        "ratio": 1.6,
-        "score": 0.922
+        "ratio": 0.67,
+        "score": 0.587
        }
       ]
      }
     },
-    "composite": 0.608,
-    "temperature": 24.3,
+    "composite": 0.542,
+    "temperature": 21.7,
     "band": "폭염",
     "band_raw": "폭염",
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 7
+    "rank": 11
    },
    "global": {
     "axes": {
      "emp": {
-      "score": 0.204,
+      "score": 0.27,
       "items": [
        {
         "label": "미국 제조업 고용",
-        "yoy": 0.62,
-        "value": "12,681천명",
-        "period": "2026-10",
-        "source_id": "src_bls_ces_2610",
+        "yoy": 0.83,
+        "value": "12,697천명",
+        "period": "2026-11",
+        "source_id": "src_bls_ces_2611",
         "note": "BLS 계열 CES3000000001",
         "dir": 1,
-        "ratio": 0.21,
-        "score": 0.204
+        "ratio": 0.28,
+        "score": 0.27
        }
       ]
      },
@@ -1916,15 +1933,15 @@
       "items": []
      }
     },
-    "composite": 0.112,
-    "temperature": 4.5,
+    "composite": 0.148,
+    "temperature": 5.9,
     "band": "근거 1축",
     "band_raw": "따뜻함",
     "axes_used": 1,
     "axes_total": 4,
     "weight_covered": 0.3
    },
-   "gap": 19.8,
+   "gap": 15.8,
    "info": []
   },
   {
@@ -2002,18 +2019,18 @@
    "global": {
     "axes": {
      "emp": {
-      "score": 0.204,
+      "score": 0.27,
       "items": [
        {
         "label": "미국 제조업 고용",
-        "yoy": 0.62,
-        "value": "12,681천명",
-        "period": "2026-10",
-        "source_id": "src_bls_ces_2610",
+        "yoy": 0.83,
+        "value": "12,697천명",
+        "period": "2026-11",
+        "source_id": "src_bls_ces_2611",
         "note": "BLS 계열 CES3000000001",
         "dir": 1,
-        "ratio": 0.21,
-        "score": 0.204
+        "ratio": 0.28,
+        "score": 0.27
        }
       ]
      },
@@ -2042,15 +2059,15 @@
       ]
      }
     },
-    "composite": 0.141,
-    "temperature": 5.6,
+    "composite": 0.169,
+    "temperature": 6.7,
     "band": "따뜻함",
     "band_raw": "따뜻함",
     "axes_used": 2,
     "axes_total": 4,
     "weight_covered": 0.5
    },
-   "gap": 16.2,
+   "gap": 15.1,
    "info": [
     {
      "label": "세계 군사비 지출",
@@ -2129,18 +2146,18 @@
       ]
      },
      "prod": {
-      "score": -0.845,
+      "score": 0.872,
       "items": [
        {
         "label": "식료품 생산지수",
-        "yoy": -6.2,
+        "yoy": 6.7,
         "value": "전년동월비",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "전년동월비",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "전년동월비. 2025년 10월에 있던 추석이 2026년에는 9월로 옮겨 기저효과가 크다(전월비와 함께 본다). 전월비 -5.8%.",
         "dir": 1,
-        "ratio": -1.24,
-        "score": -0.845
+        "ratio": 1.34,
+        "score": 0.872
        }
       ]
      },
@@ -2161,46 +2178,46 @@
       ]
      },
      "trend": {
-      "score": 0.664,
+      "score": 0.767,
       "items": [
        {
         "label": "농수산식품 수출",
-        "yoy": 12.0,
-        "value": "11억 달러",
-        "period": "2026-10",
-        "source_id": "src_motie_export_2610",
-        "note": "",
+        "yoy": 15.2,
+        "value": "11.9억 달러",
+        "period": "2026-11",
+        "source_id": "src_motie_export_2611",
+        "note": "역대 11월 중 최대.",
         "dir": 1,
-        "ratio": 0.8,
-        "score": 0.664
+        "ratio": 1.01,
+        "score": 0.767
        }
       ]
      }
     },
-    "composite": 0.289,
-    "temperature": 11.6,
-    "band": "더움",
-    "band_raw": "더움",
+    "composite": 0.825,
+    "temperature": 33.0,
+    "band": "폭염",
+    "band_raw": "폭염",
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 11
+    "rank": 3
    },
    "global": {
     "axes": {
      "emp": {
-      "score": 0.204,
+      "score": 0.27,
       "items": [
        {
         "label": "미국 제조업 고용",
-        "yoy": 0.62,
-        "value": "12,681천명",
-        "period": "2026-10",
-        "source_id": "src_bls_ces_2610",
+        "yoy": 0.83,
+        "value": "12,697천명",
+        "period": "2026-11",
+        "source_id": "src_bls_ces_2611",
         "note": "BLS 계열 CES3000000001",
         "dir": 1,
-        "ratio": 0.21,
-        "score": 0.204
+        "ratio": 0.28,
+        "score": 0.27
        }
       ]
      },
@@ -2209,18 +2226,18 @@
       "items": []
      },
      "rev": {
-      "score": 0.827,
+      "score": 0.793,
       "items": [
        {
         "label": "세계식량가격지수",
-        "yoy": 5.9,
-        "value": "133.9",
-        "period": "2026-10",
-        "source_id": "src_fao_fpi_2610",
-        "note": "2022년 3월 고점보다 16.4% 낮음",
+        "yoy": 5.4,
+        "value": "132.0",
+        "period": "2026-11",
+        "source_id": "src_fao_fpi_2611",
+        "note": "전월 대비 -1.3%(132.0). 2022년 3월 고점보다 17.6% 낮다.",
         "dir": 1,
-        "ratio": 1.18,
-        "score": 0.827
+        "ratio": 1.08,
+        "score": 0.793
        }
       ]
      },
@@ -2229,15 +2246,15 @@
       "items": []
      }
     },
-    "composite": 0.32,
-    "temperature": 12.8,
+    "composite": 0.339,
+    "temperature": 13.6,
     "band": "더움",
     "band_raw": "더움",
     "axes_used": 2,
     "axes_total": 4,
     "weight_covered": 0.5
    },
-   "gap": -1.2,
+   "gap": 19.4,
    "info": []
   },
   {
@@ -2291,18 +2308,18 @@
       ]
      },
      "prod": {
-      "score": -0.197,
+      "score": 0.979,
       "items": [
        {
         "label": "화학제품 생산지수",
-        "yoy": -1.0,
-        "value": "99.4 (2020=100)",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "전년동월비",
+        "yoy": 11.4,
+        "value": "전년동월비",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "전년동월비. 2025년 10월에 있던 추석이 2026년에는 9월로 옮겨 기저효과가 크다(전월비와 함께 본다). 전월비 +1.7%.",
         "dir": 1,
-        "ratio": -0.2,
-        "score": -0.197
+        "ratio": 2.28,
+        "score": 0.979
        }
       ]
      },
@@ -2323,46 +2340,46 @@
       ]
      },
      "trend": {
-      "score": 0.999,
+      "score": 0.998,
       "items": [
        {
         "label": "화장품 수출",
-        "yoy": 58.0,
-        "value": "14억 달러",
-        "period": "2026-10",
-        "source_id": "src_motie_export_2610",
-        "note": "",
+        "yoy": 52.8,
+        "value": "14.5억 달러",
+        "period": "2026-11",
+        "source_id": "src_motie_export_2611",
+        "note": "역대 11월 중 최대.",
         "dir": 1,
-        "ratio": 3.87,
-        "score": 0.999
+        "ratio": 3.52,
+        "score": 0.998
        }
       ]
      }
     },
-    "composite": 0.253,
-    "temperature": 10.1,
-    "band": "더움",
-    "band_raw": "더움",
+    "composite": 0.605,
+    "temperature": 24.2,
+    "band": "폭염",
+    "band_raw": "폭염",
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 13
+    "rank": 9
    },
    "global": {
     "axes": {
      "emp": {
-      "score": 0.204,
+      "score": 0.27,
       "items": [
        {
         "label": "미국 제조업 고용",
-        "yoy": 0.62,
-        "value": "12,681천명",
-        "period": "2026-10",
-        "source_id": "src_bls_ces_2610",
+        "yoy": 0.83,
+        "value": "12,697천명",
+        "period": "2026-11",
+        "source_id": "src_bls_ces_2611",
         "note": "BLS 계열 CES3000000001",
         "dir": 1,
-        "ratio": 0.21,
-        "score": 0.204
+        "ratio": 0.28,
+        "score": 0.27
        }
       ]
      },
@@ -2379,15 +2396,15 @@
       "items": []
      }
     },
-    "composite": 0.112,
-    "temperature": 4.5,
+    "composite": 0.148,
+    "temperature": 5.9,
     "band": "근거 1축",
     "band_raw": "따뜻함",
     "axes_used": 1,
     "axes_total": 4,
     "weight_covered": 0.3
    },
-   "gap": 5.6,
+   "gap": 18.3,
    "info": []
   },
   {
@@ -2444,18 +2461,18 @@
       ]
      },
      "prod": {
-      "score": 0.537,
+      "score": 0.551,
       "items": [
        {
         "label": "정보통신업 생산지수",
-        "yoy": 3.0,
+        "yoy": 3.1,
         "value": "전년동월비",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "전년동월비",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "전년동월비(불변지수). 전월비 -1.9%.",
         "dir": 1,
-        "ratio": 0.6,
-        "score": 0.537
+        "ratio": 0.62,
+        "score": 0.551
        }
       ]
      },
@@ -2480,42 +2497,42 @@
       "items": [
        {
         "label": "컴퓨터 수출(AI 서버·SSD)",
-        "yoy": 496.6,
-        "value": "58.5억 달러",
-        "period": "2026-10",
-        "source_id": "src_motie_export_2610",
-        "note": "AI 서비스 확산에 따른 서버 인프라 투자",
+        "yoy": 410.3,
+        "value": "71.3억 달러",
+        "period": "2026-11",
+        "source_id": "src_motie_export_2611",
+        "note": "AI 인프라 투자로 기업용 SSD 수요 강세.",
         "dir": 1,
-        "ratio": 33.11,
+        "ratio": 27.35,
         "score": 1.0
        }
       ]
      }
     },
-    "composite": 0.759,
-    "temperature": 30.4,
+    "composite": 0.763,
+    "temperature": 30.5,
     "band": "폭염",
     "band_raw": "폭염",
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 2
+    "rank": 5
    },
    "global": {
     "axes": {
      "emp": {
-      "score": -0.883,
+      "score": -0.856,
       "items": [
        {
         "label": "미국 정보업 고용",
-        "yoy": -4.17,
-        "value": "2,734천명",
-        "period": "2026-10",
-        "source_id": "src_bls_ces_2610",
+        "yoy": -3.83,
+        "value": "2,739천명",
+        "period": "2026-11",
+        "source_id": "src_bls_ces_2611",
         "note": "BLS 계열 CES5000000001",
         "dir": 1,
-        "ratio": -1.39,
-        "score": -0.883
+        "ratio": -1.28,
+        "score": -0.856
        }
       ]
      },
@@ -2528,31 +2545,31 @@
       "items": []
      },
      "trend": {
-      "score": 0.995,
+      "score": 0.999,
       "items": [
        {
         "label": "세계 로직 반도체 시장",
-        "yoy": 45.0,
-        "value": "상반기 성장",
-        "period": "2026 상반기",
-        "source_id": "src_wsts_2609",
-        "note": "AI 인프라·HPC 투자가 견인",
+        "yoy": 55.1,
+        "value": "4,645억 달러",
+        "period": "2026 전망",
+        "source_id": "src_wsts_2611",
+        "note": "WSTS 가을 전망. 2027년 +48.7%.",
         "dir": 1,
-        "ratio": 3.0,
-        "score": 0.995
+        "ratio": 3.67,
+        "score": 0.999
        }
       ]
      }
     },
-    "composite": -0.093,
-    "temperature": -1.9,
+    "composite": -0.081,
+    "temperature": -1.6,
     "band": "평년",
     "band_raw": "평년",
     "axes_used": 2,
     "axes_total": 4,
     "weight_covered": 0.5
    },
-   "gap": 32.3,
+   "gap": 32.1,
    "info": []
   },
   {
@@ -2619,18 +2636,18 @@
       ]
      },
      "prod": {
-      "score": 0.537,
+      "score": 0.551,
       "items": [
        {
         "label": "정보통신업 생산지수",
-        "yoy": 3.0,
+        "yoy": 3.1,
         "value": "전년동월비",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "전년동월비",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "전년동월비(불변지수). 전월비 -1.9%.",
         "dir": 1,
-        "ratio": 0.6,
-        "score": 0.537
+        "ratio": 0.62,
+        "score": 0.551
        }
       ]
      },
@@ -2655,30 +2672,30 @@
       "items": []
      }
     },
-    "composite": 0.653,
-    "temperature": 26.1,
+    "composite": 0.658,
+    "temperature": 26.3,
     "band": "폭염",
     "band_raw": "폭염",
     "axes_used": 3,
     "axes_total": 4,
     "weight_covered": 0.8,
-    "rank": 4
+    "rank": 7
    },
    "global": {
     "axes": {
      "emp": {
-      "score": -0.883,
+      "score": -0.856,
       "items": [
        {
         "label": "미국 정보업 고용",
-        "yoy": -4.17,
-        "value": "2,734천명",
-        "period": "2026-10",
-        "source_id": "src_bls_ces_2610",
+        "yoy": -3.83,
+        "value": "2,739천명",
+        "period": "2026-11",
+        "source_id": "src_bls_ces_2611",
         "note": "BLS 계열 CES5000000001",
         "dir": 1,
-        "ratio": -1.39,
-        "score": -0.883
+        "ratio": -1.28,
+        "score": -0.856
        }
       ]
      },
@@ -2695,15 +2712,15 @@
       "items": []
      }
     },
-    "composite": -0.484,
-    "temperature": -9.7,
+    "composite": -0.469,
+    "temperature": -9.4,
     "band": "근거 1축",
     "band_raw": "추움",
     "axes_used": 1,
     "axes_total": 4,
     "weight_covered": 0.3
    },
-   "gap": 35.8,
+   "gap": 35.7,
    "info": []
   },
   {
@@ -2769,18 +2786,18 @@
       ]
      },
      "prod": {
-      "score": 0.537,
+      "score": 0.551,
       "items": [
        {
         "label": "정보통신업 생산지수",
-        "yoy": 3.0,
+        "yoy": 3.1,
         "value": "전년동월비",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "전년동월비",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "전년동월비(불변지수). 전월비 -1.9%.",
         "dir": 1,
-        "ratio": 0.6,
-        "score": 0.537
+        "ratio": 0.62,
+        "score": 0.551
        }
       ]
      },
@@ -2801,46 +2818,46 @@
       ]
      },
      "trend": {
-      "score": 0.419,
+      "score": 0.159,
       "items": [
        {
         "label": "무선통신기기 수출",
-        "yoy": 6.7,
-        "value": "19.5억 달러",
-        "period": "2026-10",
-        "source_id": "src_motie_export_2610",
-        "note": "12개월 연속 증가",
+        "yoy": 2.4,
+        "value": "17.6억 달러",
+        "period": "2026-11",
+        "source_id": "src_motie_export_2611",
+        "note": "",
         "dir": 1,
-        "ratio": 0.45,
-        "score": 0.419
+        "ratio": 0.16,
+        "score": 0.159
        }
       ]
      }
     },
-    "composite": 0.522,
-    "temperature": 20.9,
-    "band": "폭염",
-    "band_raw": "폭염",
+    "composite": 0.475,
+    "temperature": 19.0,
+    "band": "더움",
+    "band_raw": "더움",
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 8
+    "rank": 14
    },
    "global": {
     "axes": {
      "emp": {
-      "score": -0.883,
+      "score": -0.856,
       "items": [
        {
         "label": "미국 정보업 고용",
-        "yoy": -4.17,
-        "value": "2,734천명",
-        "period": "2026-10",
-        "source_id": "src_bls_ces_2610",
+        "yoy": -3.83,
+        "value": "2,739천명",
+        "period": "2026-11",
+        "source_id": "src_bls_ces_2611",
         "note": "BLS 계열 CES5000000001",
         "dir": 1,
-        "ratio": -1.39,
-        "score": -0.883
+        "ratio": -1.28,
+        "score": -0.856
        }
       ]
      },
@@ -2857,15 +2874,15 @@
       "items": []
      }
     },
-    "composite": -0.484,
-    "temperature": -9.7,
+    "composite": -0.469,
+    "temperature": -9.4,
     "band": "근거 1축",
     "band_raw": "추움",
     "axes_used": 1,
     "axes_total": 4,
     "weight_covered": 0.3
    },
-   "gap": 30.6,
+   "gap": 28.4,
    "info": []
   },
   {
@@ -2905,34 +2922,34 @@
    "domestic": {
     "axes": {
      "emp": {
-      "score": 0.788,
+      "score": 0.812,
       "items": [
        {
         "label": "금융 및 보험업 종사자",
-        "yoy": 3.2,
-        "value": "898천명",
-        "period": "2026-09",
-        "source_id": "src_moel_lfs_2609",
-        "note": "보험업 +21천명이 절반 이상",
+        "yoy": 3.4,
+        "value": "901천명",
+        "period": "2026-10",
+        "source_id": "src_moel_lfs_2610",
+        "note": "보험업 +20천명이 이끌었다.",
         "dir": 1,
-        "ratio": 1.07,
-        "score": 0.788
+        "ratio": 1.13,
+        "score": 0.812
        }
       ]
      },
      "prod": {
-      "score": 0.856,
+      "score": 0.93,
       "items": [
        {
         "label": "금융·보험업 생산지수",
-        "yoy": 6.4,
+        "yoy": 8.3,
         "value": "전년동월비",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "전년동월비",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "전년동월비(불변지수). 보험업 +20.0%가 이끌었다.",
         "dir": 1,
-        "ratio": 1.28,
-        "score": 0.856
+        "ratio": 1.66,
+        "score": 0.93
        }
       ]
      },
@@ -2945,30 +2962,30 @@
       "items": []
      }
     },
-    "composite": 0.637,
-    "temperature": 25.5,
+    "composite": 0.675,
+    "temperature": 27.0,
     "band": "폭염",
     "band_raw": "폭염",
     "axes_used": 2,
     "axes_total": 4,
     "weight_covered": 0.6,
-    "rank": 5
+    "rank": 6
    },
    "global": {
     "axes": {
      "emp": {
-      "score": -0.345,
+      "score": -0.357,
       "items": [
        {
         "label": "미국 금융활동업 고용",
-        "yoy": -1.08,
-        "value": "9,085천명",
-        "period": "2026-10",
-        "source_id": "src_bls_ces_2610",
+        "yoy": -1.12,
+        "value": "9,082천명",
+        "period": "2026-11",
+        "source_id": "src_bls_ces_2611",
         "note": "BLS 계열 CES5500000001",
         "dir": 1,
-        "ratio": -0.36,
-        "score": -0.345
+        "ratio": -0.37,
+        "score": -0.357
        }
       ]
      },
@@ -2985,15 +3002,15 @@
       "items": []
      }
     },
-    "composite": -0.189,
-    "temperature": -3.8,
+    "composite": -0.196,
+    "temperature": -3.9,
     "band": "근거 1축",
     "band_raw": "서늘",
     "axes_used": 1,
     "axes_total": 4,
     "weight_covered": 0.3
    },
-   "gap": 29.3,
+   "gap": 30.9,
    "info": [
     {
      "label": "한국은행 기업경영분석",
@@ -3040,34 +3057,34 @@
    "domestic": {
     "axes": {
      "emp": {
-      "score": -0.322,
+      "score": -0.197,
       "items": [
        {
         "label": "도매 및 소매업 종사자",
-        "yoy": -1.0,
-        "value": "2,216천명",
-        "period": "2026-09",
-        "source_id": "src_moel_lfs_2609",
-        "note": "소매업 -31천명",
+        "yoy": -0.6,
+        "value": "2,220천명",
+        "period": "2026-10",
+        "source_id": "src_moel_lfs_2610",
+        "note": "31개월 연속 감소. 대형마트 휴·폐업 영향.",
         "dir": 1,
-        "ratio": -0.33,
-        "score": -0.322
+        "ratio": -0.2,
+        "score": -0.197
        }
       ]
      },
      "prod": {
-      "score": -0.493,
+      "score": 0.08,
       "items": [
        {
         "label": "도소매업 생산지수",
-        "yoy": -2.7,
+        "yoy": 0.4,
         "value": "전년동월비",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "전년동월비",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "전년동월비(불변지수). 도매 +1.9%, 소매 -4.8%.",
         "dir": 1,
-        "ratio": -0.54,
-        "score": -0.493
+        "ratio": 0.08,
+        "score": 0.08
        }
       ]
      },
@@ -3088,46 +3105,46 @@
       ]
      },
      "trend": {
-      "score": -0.027,
+      "score": -0.178,
       "items": [
        {
         "label": "소매판매액지수",
-        "yoy": -0.4,
+        "yoy": -2.7,
         "value": "전년동월비",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "승용차 등 내구재 판매 감소",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "전년동월비. 내구재 -2.1%, 준내구재 -6.6%, 비내구재 -1.4%.",
         "dir": 1,
-        "ratio": -0.03,
-        "score": -0.027
+        "ratio": -0.18,
+        "score": -0.178
        }
       ]
      }
     },
-    "composite": -0.091,
-    "temperature": -1.8,
-    "band": "평년",
-    "band_raw": "평년",
+    "composite": 0.088,
+    "temperature": 3.5,
+    "band": "따뜻함",
+    "band_raw": "따뜻함",
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 20
+    "rank": 22
    },
    "global": {
     "axes": {
      "emp": {
-      "score": 0.136,
+      "score": 0.083,
       "items": [
        {
         "label": "미국 소매업 고용",
-        "yoy": 0.41,
-        "value": "15,501.3천명",
-        "period": "2026-10",
-        "source_id": "src_bls_ces_2610",
+        "yoy": 0.25,
+        "value": "15,475.1천명",
+        "period": "2026-11",
+        "source_id": "src_bls_ces_2611",
         "note": "BLS 계열 CES4200000001",
         "dir": 1,
-        "ratio": 0.14,
-        "score": 0.136
+        "ratio": 0.08,
+        "score": 0.083
        }
       ]
      },
@@ -3144,15 +3161,15 @@
       "items": []
      }
     },
-    "composite": 0.074,
-    "temperature": 3.0,
+    "composite": 0.045,
+    "temperature": 1.8,
     "band": "근거 1축",
-    "band_raw": "따뜻함",
+    "band_raw": "평년",
     "axes_used": 1,
     "axes_total": 4,
     "weight_covered": 0.3
    },
-   "gap": -4.8,
+   "gap": 1.7,
    "info": []
   },
   {
@@ -3191,34 +3208,34 @@
    "domestic": {
     "axes": {
      "emp": {
-      "score": 0.322,
+      "score": 0.291,
       "items": [
        {
         "label": "운수 및 창고업 종사자",
-        "yoy": 1.0,
-        "value": "807천명",
-        "period": "2026-09",
-        "source_id": "src_moel_lfs_2609",
+        "yoy": 0.9,
+        "value": "805천명",
+        "period": "2026-10",
+        "source_id": "src_moel_lfs_2610",
         "note": "",
         "dir": 1,
-        "ratio": 0.33,
-        "score": 0.322
+        "ratio": 0.3,
+        "score": 0.291
        }
       ]
      },
      "prod": {
-      "score": 0.744,
+      "score": 0.982,
       "items": [
        {
         "label": "운수·창고업 생산지수",
-        "yoy": 4.8,
+        "yoy": 11.7,
         "value": "전년동월비",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "전년동월비",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "전년동월비(불변지수). 수상·항공운송이 끌었다.",
         "dir": 1,
-        "ratio": 0.96,
-        "score": 0.744
+        "ratio": 2.34,
+        "score": 0.982
        }
       ]
      },
@@ -3243,30 +3260,30 @@
       "items": []
      }
     },
-    "composite": 0.464,
-    "temperature": 18.6,
-    "band": "더움",
-    "band_raw": "더움",
+    "composite": 0.534,
+    "temperature": 21.4,
+    "band": "폭염",
+    "band_raw": "폭염",
     "axes_used": 3,
     "axes_total": 4,
     "weight_covered": 0.8,
-    "rank": 9
+    "rank": 12
    },
    "global": {
     "axes": {
      "emp": {
-      "score": 0.086,
+      "score": 0.294,
       "items": [
        {
         "label": "미국 운수·창고업 고용",
-        "yoy": 0.26,
-        "value": "6,636.1천명",
-        "period": "2026-10",
-        "source_id": "src_bls_ces_2610",
+        "yoy": 0.91,
+        "value": "6,619.6천명",
+        "period": "2026-11",
+        "source_id": "src_bls_ces_2611",
         "note": "BLS 계열 CES4300000001",
         "dir": 1,
-        "ratio": 0.09,
-        "score": 0.086
+        "ratio": 0.3,
+        "score": 0.294
        }
       ]
      },
@@ -3283,15 +3300,15 @@
       "items": []
      }
     },
-    "composite": 0.047,
-    "temperature": 1.9,
+    "composite": 0.161,
+    "temperature": 6.4,
     "band": "근거 1축",
-    "band_raw": "평년",
+    "band_raw": "따뜻함",
     "axes_used": 1,
     "axes_total": 4,
     "weight_covered": 0.3
    },
-   "gap": 16.7,
+   "gap": 15.0,
    "info": []
   },
   {
@@ -3330,34 +3347,34 @@
    "domestic": {
     "axes": {
      "emp": {
-      "score": -0.322,
+      "score": 0.0,
       "items": [
        {
         "label": "건설업 종사자",
-        "yoy": -1.0,
-        "value": "1,384천명",
-        "period": "2026-09",
-        "source_id": "src_moel_lfs_2609",
-        "note": "종합 건설업 -25천명",
+        "yoy": 0.0,
+        "value": "1,388천명",
+        "period": "2026-10",
+        "source_id": "src_moel_lfs_2610",
+        "note": "전년동월과 같은 수준(-0.0%). 종합 건설업 -20천명.",
         "dir": 1,
-        "ratio": -0.33,
-        "score": -0.322
+        "ratio": 0.0,
+        "score": 0.0
        }
       ]
      },
      "prod": {
-      "score": -0.31,
+      "score": 0.996,
       "items": [
        {
         "label": "건설업 생산지수(건설기성)",
-        "yoy": -1.6,
+        "yoy": 15.3,
         "value": "전년동월비",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "원계열 기준",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "건설기성(불변) 전년동월비. 건축 +11.5%, 토목 +26.4%.",
         "dir": 1,
-        "ratio": -0.32,
-        "score": -0.31
+        "ratio": 3.06,
+        "score": 0.996
        }
       ]
      },
@@ -3378,46 +3395,46 @@
       ]
      },
      "trend": {
-      "score": 0.997,
+      "score": 1.0,
       "items": [
        {
         "label": "건설수주(경상)",
-        "yoy": 49.8,
+        "yoy": 72.4,
         "value": "전년동월비",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "건축 +41.4%, 토목 +84.5%",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "건설수주(경상) 전년동월비. 건축 +110.5%, 토목 -2.5%.",
         "dir": 1,
-        "ratio": 3.32,
-        "score": 0.997
+        "ratio": 4.83,
+        "score": 1.0
        }
       ]
      }
     },
-    "composite": -0.172,
-    "temperature": -3.4,
-    "band": "서늘",
-    "band_raw": "서늘",
+    "composite": 0.317,
+    "temperature": 12.7,
+    "band": "더움",
+    "band_raw": "더움",
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 22
+    "rank": 16
    },
    "global": {
     "axes": {
      "emp": {
-      "score": 0.462,
+      "score": 0.357,
       "items": [
        {
         "label": "미국 건설업 고용",
-        "yoy": 1.5,
-        "value": "8,367천명",
-        "period": "2026-10",
-        "source_id": "src_bls_ces_2610",
+        "yoy": 1.12,
+        "value": "8,372천명",
+        "period": "2026-11",
+        "source_id": "src_bls_ces_2611",
         "note": "BLS 계열 CES2000000001",
         "dir": 1,
-        "ratio": 0.5,
-        "score": 0.462
+        "ratio": 0.37,
+        "score": 0.357
        }
       ]
      },
@@ -3434,15 +3451,15 @@
       "items": []
      }
     },
-    "composite": 0.253,
-    "temperature": 10.1,
+    "composite": 0.196,
+    "temperature": 7.8,
     "band": "근거 1축",
-    "band_raw": "더움",
+    "band_raw": "따뜻함",
     "axes_used": 1,
     "axes_total": 4,
     "weight_covered": 0.3
    },
-   "gap": -13.5,
+   "gap": 4.9,
    "info": []
   },
   {
@@ -3484,9 +3501,9 @@
        {
         "label": "부동산업 종사자",
         "yoy": 3.8,
-        "value": "477천명",
-        "period": "2026-09",
-        "source_id": "src_moel_lfs_2609",
+        "value": "476천명",
+        "period": "2026-10",
+        "source_id": "src_moel_lfs_2610",
         "note": "",
         "dir": 1,
         "ratio": 1.27,
@@ -3495,18 +3512,18 @@
       ]
      },
      "prod": {
-      "score": -0.653,
+      "score": 0.0,
       "items": [
        {
         "label": "부동산업 생산지수",
-        "yoy": -3.9,
+        "yoy": 0.0,
         "value": "전년동월비",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "전년동월비(불변지수). 전년 같은 달 수준.",
         "dir": 1,
-        "ratio": -0.78,
-        "score": -0.653
+        "ratio": 0.0,
+        "score": 0.0
        }
       ]
      },
@@ -3531,10 +3548,10 @@
       "items": []
      }
     },
-    "composite": -0.04,
-    "temperature": -0.8,
-    "band": "평년",
-    "band_raw": "평년",
+    "composite": 0.179,
+    "temperature": 7.2,
+    "band": "따뜻함",
+    "band_raw": "따뜻함",
     "axes_used": 3,
     "axes_total": 4,
     "weight_covered": 0.8,
@@ -3543,18 +3560,18 @@
    "global": {
     "axes": {
      "emp": {
-      "score": -0.345,
+      "score": -0.357,
       "items": [
        {
         "label": "미국 금융활동업 고용(부동산 포함)",
-        "yoy": -1.08,
-        "value": "9,085천명",
-        "period": "2026-10",
-        "source_id": "src_bls_ces_2610",
+        "yoy": -1.12,
+        "value": "9,082천명",
+        "period": "2026-11",
+        "source_id": "src_bls_ces_2611",
         "note": "BLS 계열 CES5500000001",
         "dir": 1,
-        "ratio": -0.36,
-        "score": -0.345
+        "ratio": -0.37,
+        "score": -0.357
        }
       ]
      },
@@ -3571,15 +3588,15 @@
       "items": []
      }
     },
-    "composite": -0.189,
-    "temperature": -3.8,
+    "composite": -0.196,
+    "temperature": -3.9,
     "band": "근거 1축",
     "band_raw": "서늘",
     "axes_used": 1,
     "axes_total": 4,
     "weight_covered": 0.3
    },
-   "gap": 3.0,
+   "gap": 11.1,
    "info": []
   },
   {
@@ -3619,34 +3636,34 @@
    "domestic": {
     "axes": {
      "emp": {
-      "score": 0.892,
+      "score": 0.885,
       "items": [
        {
         "label": "보건업 및 사회복지 서비스업 종사자",
-        "yoy": 4.3,
-        "value": "2,748천명",
-        "period": "2026-09",
-        "source_id": "src_moel_lfs_2609",
-        "note": "사회복지 +79천명, 보건업 +34천명",
+        "yoy": 4.2,
+        "value": "2,757천명",
+        "period": "2026-10",
+        "source_id": "src_moel_lfs_2610",
+        "note": "사회복지 서비스업 +79천명.",
         "dir": 1,
-        "ratio": 1.43,
-        "score": 0.892
+        "ratio": 1.4,
+        "score": 0.885
        }
       ]
      },
      "prod": {
-      "score": 0.726,
+      "score": 0.664,
       "items": [
        {
         "label": "보건·사회복지 서비스업 생산지수",
-        "yoy": 4.6,
+        "yoy": 4.0,
         "value": "전년동월비",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "전년동월비(불변지수).",
         "dir": 1,
-        "ratio": 0.92,
-        "score": 0.726
+        "ratio": 0.8,
+        "score": 0.664
        }
       ]
      },
@@ -3659,30 +3676,30 @@
       "items": []
      }
     },
-    "composite": 0.627,
-    "temperature": 25.1,
+    "composite": 0.6,
+    "temperature": 24.0,
     "band": "폭염",
     "band_raw": "폭염",
     "axes_used": 2,
     "axes_total": 4,
     "weight_covered": 0.6,
-    "rank": 6
+    "rank": 10
    },
    "global": {
     "axes": {
      "emp": {
-      "score": 0.563,
+      "score": 0.525,
       "items": [
        {
         "label": "미국 교육·보건 서비스업 고용",
-        "yoy": 1.91,
-        "value": "28,058천명",
-        "period": "2026-10",
-        "source_id": "src_bls_ces_2610",
+        "yoy": 1.75,
+        "value": "28,071천명",
+        "period": "2026-11",
+        "source_id": "src_bls_ces_2611",
         "note": "BLS 계열 CES6500000001",
         "dir": 1,
-        "ratio": 0.64,
-        "score": 0.563
+        "ratio": 0.58,
+        "score": 0.525
        }
       ]
      },
@@ -3699,15 +3716,15 @@
       "items": []
      }
     },
-    "composite": 0.308,
-    "temperature": 12.3,
+    "composite": 0.288,
+    "temperature": 11.5,
     "band": "근거 1축",
     "band_raw": "더움",
     "axes_used": 1,
     "axes_total": 4,
     "weight_covered": 0.3
    },
-   "gap": 12.8,
+   "gap": 12.5,
    "info": [
     {
      "label": "한국은행 기업경영분석",
@@ -3757,9 +3774,9 @@
        {
         "label": "교육서비스업 종사자",
         "yoy": 0.6,
-        "value": "1,639천명",
-        "period": "2026-09",
-        "source_id": "src_moel_lfs_2609",
+        "value": "1,640천명",
+        "period": "2026-10",
+        "source_id": "src_moel_lfs_2610",
         "note": "",
         "dir": 1,
         "ratio": 0.2,
@@ -3768,18 +3785,18 @@
       ]
      },
      "prod": {
-      "score": -0.254,
+      "score": 0.217,
       "items": [
        {
         "label": "교육 서비스업 생산지수",
-        "yoy": -1.3,
+        "yoy": 1.1,
         "value": "전년동월비",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "전년동월비(불변지수).",
         "dir": 1,
-        "ratio": -0.26,
-        "score": -0.254
+        "ratio": 0.22,
+        "score": 0.217
        }
       ]
      },
@@ -3792,30 +3809,30 @@
       "items": []
      }
     },
-    "composite": -0.022,
-    "temperature": -0.4,
-    "band": "평년",
-    "band_raw": "평년",
+    "composite": 0.16,
+    "temperature": 6.4,
+    "band": "따뜻함",
+    "band_raw": "따뜻함",
     "axes_used": 2,
     "axes_total": 4,
     "weight_covered": 0.6,
-    "rank": 18
+    "rank": 20
    },
    "global": {
     "axes": {
      "emp": {
-      "score": 0.563,
+      "score": 0.525,
       "items": [
        {
         "label": "미국 교육·보건 서비스업 고용",
-        "yoy": 1.91,
-        "value": "28,058천명",
-        "period": "2026-10",
-        "source_id": "src_bls_ces_2610",
+        "yoy": 1.75,
+        "value": "28,071천명",
+        "period": "2026-11",
+        "source_id": "src_bls_ces_2611",
         "note": "BLS 계열 CES6500000001",
         "dir": 1,
-        "ratio": 0.64,
-        "score": 0.563
+        "ratio": 0.58,
+        "score": 0.525
        }
       ]
      },
@@ -3832,15 +3849,15 @@
       "items": []
      }
     },
-    "composite": 0.308,
-    "temperature": 12.3,
+    "composite": 0.288,
+    "temperature": 11.5,
     "band": "근거 1축",
     "band_raw": "더움",
     "axes_used": 1,
     "axes_total": 4,
     "weight_covered": 0.3
    },
-   "gap": -12.7,
+   "gap": -5.1,
    "info": [
     {
      "label": "한국은행 기업경영분석",
@@ -3887,34 +3904,34 @@
    "domestic": {
     "axes": {
      "emp": {
-      "score": 0.291,
+      "score": 0.229,
       "items": [
        {
         "label": "숙박 및 음식점업 종사자",
-        "yoy": 0.9,
-        "value": "1,251천명",
-        "period": "2026-09",
-        "source_id": "src_moel_lfs_2609",
+        "yoy": 0.7,
+        "value": "1,246천명",
+        "period": "2026-10",
+        "source_id": "src_moel_lfs_2610",
         "note": "",
         "dir": 1,
-        "ratio": 0.3,
-        "score": 0.291
+        "ratio": 0.23,
+        "score": 0.229
        }
       ]
      },
      "prod": {
-      "score": -0.523,
+      "score": -0.1,
       "items": [
        {
         "label": "숙박·음식점업 생산지수",
-        "yoy": -2.9,
+        "yoy": -0.5,
         "value": "전년동월비",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "전년동월비(불변지수). 숙박 +1.0%, 음식점 -0.9%.",
         "dir": 1,
-        "ratio": -0.58,
-        "score": -0.523
+        "ratio": -0.1,
+        "score": -0.1
        }
       ]
      },
@@ -3927,30 +3944,30 @@
       "items": []
      }
     },
-    "composite": -0.09,
-    "temperature": -1.8,
+    "composite": 0.05,
+    "temperature": 2.0,
     "band": "평년",
     "band_raw": "평년",
     "axes_used": 2,
     "axes_total": 4,
     "weight_covered": 0.6,
-    "rank": 21
+    "rank": 23
    },
    "global": {
     "axes": {
      "emp": {
-      "score": 0.03,
+      "score": -0.027,
       "items": [
        {
         "label": "미국 여가·숙박업 고용",
-        "yoy": 0.09,
-        "value": "16,964천명",
-        "period": "2026-10",
-        "source_id": "src_bls_ces_2610",
+        "yoy": -0.08,
+        "value": "16,922천명",
+        "period": "2026-11",
+        "source_id": "src_bls_ces_2611",
         "note": "BLS 계열 CES7000000001",
         "dir": 1,
-        "ratio": 0.03,
-        "score": 0.03
+        "ratio": -0.03,
+        "score": -0.027
        }
       ]
      },
@@ -3979,15 +3996,15 @@
       ]
      }
     },
-    "composite": 0.02,
-    "temperature": 0.8,
+    "composite": -0.004,
+    "temperature": -0.1,
     "band": "평년",
     "band_raw": "평년",
     "axes_used": 2,
     "axes_total": 4,
     "weight_covered": 0.5
    },
-   "gap": -2.6,
+   "gap": 2.1,
    "info": []
   },
   {
@@ -4027,34 +4044,34 @@
    "domestic": {
     "axes": {
      "emp": {
-      "score": 0.513,
+      "score": 0.488,
       "items": [
        {
         "label": "전기·가스·증기 공급업 종사자",
-        "yoy": 1.7,
+        "yoy": 1.6,
         "value": "68천명",
-        "period": "2026-09",
-        "source_id": "src_moel_lfs_2609",
+        "period": "2026-10",
+        "source_id": "src_moel_lfs_2610",
         "note": "",
         "dir": 1,
-        "ratio": 0.57,
-        "score": 0.513
+        "ratio": 0.53,
+        "score": 0.488
        }
       ]
      },
      "prod": {
-      "score": -0.706,
+      "score": 0.592,
       "items": [
        {
         "label": "전기·가스업 생산지수",
-        "yoy": -4.4,
+        "yoy": 3.4,
         "value": "전년동월비",
-        "period": "2026-09",
-        "source_id": "src_kostat_ia_2609",
-        "note": "",
+        "period": "2026-10",
+        "source_id": "src_kostat_ia_2610",
+        "note": "전년동월비(광공업 업종별).",
         "dir": 1,
-        "ratio": -0.88,
-        "score": -0.706
+        "ratio": 0.68,
+        "score": 0.592
        }
       ]
      },
@@ -4079,42 +4096,42 @@
       "items": [
        {
         "label": "에너지 수입액",
-        "yoy": 63.1,
-        "value": "164.9억 달러",
-        "period": "2026-10",
-        "source_id": "src_motie_export_2610",
-        "note": "원유 단가 상승 — 원가 부담 요인이라 방향을 반대로 본다",
+        "yoy": 69.0,
+        "value": "147.2억 달러",
+        "period": "2026-11",
+        "source_id": "src_motie_export_2611",
+        "note": "원유 수입 96억 달러(+72.3%) — 물량 -0.4%, 단가 +73.0%.",
         "dir": -1,
-        "ratio": 4.21,
+        "ratio": 4.6,
         "score": -1.0
        }
       ]
      }
     },
-    "composite": -0.238,
-    "temperature": -4.8,
-    "band": "서늘",
-    "band_raw": "서늘",
+    "composite": 0.144,
+    "temperature": 5.8,
+    "band": "따뜻함",
+    "band_raw": "따뜻함",
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 23
+    "rank": 21
    },
    "global": {
     "axes": {
      "emp": {
-      "score": 0.485,
+      "score": 0.33,
       "items": [
        {
         "label": "미국 전기·가스업 고용",
-        "yoy": 1.59,
-        "value": "611.5천명",
-        "period": "2026-10",
-        "source_id": "src_bls_ces_2610",
+        "yoy": 1.03,
+        "value": "610.0천명",
+        "period": "2026-11",
+        "source_id": "src_bls_ces_2611",
         "note": "BLS 계열 CES4422000001",
         "dir": 1,
-        "ratio": 0.53,
-        "score": 0.485
+        "ratio": 0.34,
+        "score": 0.33
        }
       ]
      },
@@ -4155,15 +4172,15 @@
       "items": []
      }
     },
-    "composite": 0.153,
-    "temperature": 6.1,
+    "composite": 0.101,
+    "temperature": 4.0,
     "band": "따뜻함",
     "band_raw": "따뜻함",
     "axes_used": 3,
     "axes_total": 4,
     "weight_covered": 0.8
    },
-   "gap": -10.9,
+   "gap": 1.8,
    "info": [
     {
      "label": "브렌트유",
