@@ -1,0 +1,388 @@
+{
+  "id": "store-6",
+  "name": "24시 만능 편의·문서/복사 창구",
+  "shortName": "24시 만능창구",
+  "primaryAxis": "C",
+  "accent": "#3b66b0",
+  "accentInk": "#f7faff",
+  "floorColor": "#1f2329",
+  "wallColor": "#2e3540",
+  "tagline": "시재 오차 0원, 택배·복사·도시락 진열까지 칼각 대타 환영!",
+  "openingHook": "2026년 최저시급 10,320원 꿀알바! 시재랑 선입선출만 칼같이 맞추면 정산 때 보너스 딱 맞춰 줄게!",
+  "boss": {
+    "name": "정기준 사장님",
+    "spriteId": "boss_c",
+    "outfit": "각 잡힌 셔츠 완벽주의",
+    "nagLines": [
+      "선입선출! 유통기한 빠른 게 맨 앞으로 와야지!",
+      "시재 100원이라도 틀리면 마감 못 해!",
+      "복사기 용지 걸림 10초 안에 빼고 영수증 챙겨!"
+    ],
+    "praiseLines": [
+      "오, 시재 오차 0원! 완벽한 마감이야!",
+      "송장 번호 정리된 거 봐라, 교과서 수준이네!"
+    ]
+  },
+  "zones": [
+    { "id": "counter", "label": "POS카운터", "x": 0.18, "y": 0.68 },
+    { "id": "work", "label": "복사·제본존", "x": 0.50, "y": 0.40 },
+    { "id": "hall", "label": "신선진열대", "x": 0.80, "y": 0.66 },
+    { "id": "phone", "label": "택배접수대", "x": 0.22, "y": 0.34 }
+  ],
+  "easterEgg": {
+    "id": "egg_zero_variance",
+    "triggerTag": "zero_diff",
+    "requiredCount": 2,
+    "stampTitle": "전설의 시재 오차 0원 마스터",
+    "bossSecretLine": "사실 나도 10년 전엔 영수증 한 장 잃어버려서 밤새 찾던 초보였어. 네 꼼꼼함 보니까 어떤 일 맡겨도 든든하겠네."
+  },
+  "bossFight": {
+    "branches": {
+      "high": {
+        "title": "말로 떼우기 시전",
+        "line": "오늘 시재도 0원 오차로 완벽했어! 그 기념으로 시급은 다음 달에 편의점 포인트로 넉넉히 넣어 줄게!"
+      },
+      "mid": {
+        "title": "분 단위 반올림 후려치기",
+        "line": "근무 시간 10분 단위 미만은 시스템상 절사하는 게 우리 가게 규정이라서 조금 빠질 거야."
+      },
+      "low": {
+        "title": "부당 배상 요구",
+        "line": "유통기한 지난 삼각김밥 2개 폐기 떴잖아! 그 폐기 손실금은 오늘 알바비에서 차감할게."
+      }
+    },
+    "turns": [
+      {
+        "bossPrompt": "사장님이 각 잡힌 클립보드를 두드리며 정산을 깎으려 한다!",
+        "cards": [
+          { "id": "b1_c", "axis": "C", "label": "근로시간은 1분 단위까지 전액 산정하며 포인트 대체는 불가임을 규정대로 짚는다", "riasec": { "C": 9, "I": 4 }, "ksa": ["규정정확", "임금전액원칙"], "evidence": "분 단위 절사와 포인트 대체의 부당함을 정확히 짚었다", "winBonus": 2000 },
+          { "id": "b1_i", "axis": "I", "label": "2026 최저시급 10,320원 기준과 POS 출퇴근 로그 타임스탬프를 대조해 입증한다", "riasec": { "I": 9, "C": 4 }, "ksa": ["로그증빙", "수치검증"], "evidence": "POS 로그를 근거로 정확한 근무 시간과 급여를 산출했다", "winBonus": 1950 },
+          { "id": "b1_e", "axis": "E", "label": "오늘 내가 막은 오배송·복사 지연 손실 예방 가치를 짚으며 정산을 요구한다", "riasec": { "E": 9, "C": 3 }, "ksa": ["가치협상", "당당한요구"], "evidence": "손실 예방 기여를 근거로 정당한 대가를 요구했다", "winBonus": 2000 }
+        ]
+      },
+      {
+        "bossPrompt": "사장님이 셔츠 소매를 걷으며 두 번째 논리를 꺼낸다!",
+        "cards": [
+          { "id": "b2_i", "axis": "I", "label": "유통기한 도래 폐기는 정상 영업 리스크이므로 근로자 임금 공제 불가임을 밝힌다", "riasec": { "I": 9, "C": 4 }, "ksa": ["리스크구분", "논리반박"], "evidence": "정상 폐기 손실과 개인 과실을 명확히 구분해 반박했다", "winBonus": 2000 },
+          { "id": "b2_s", "axis": "S", "label": "사장님이 원칙을 중요하게 여기시는 만큼 급여 정산도 원칙대로 가자고 공감한다", "riasec": { "S": 9, "C": 3 }, "ksa": ["원칙공감", "품격소통"], "evidence": "상대의 가치관에 공감하며 자연스럽게 원칙 정산을 이끌었다", "winBonus": 1850 },
+          { "id": "b2_r", "axis": "R", "label": "막힌 복사기 롤러와 냉장고 온도 센서까지 정비해 둔 실적을 보여 준다", "riasec": { "R": 8, "C": 4 }, "ksa": ["설비기여", "실물증빙"], "evidence": "매장 설비 정비 실적까지 입증해 감액 명분을 없앴다", "winBonus": 1850 }
+        ]
+      },
+      {
+        "bossPrompt": "마지막 확인! 사장님이 정산 버튼을 누르기 직전이다.",
+        "cards": [
+          { "id": "b3_c", "axis": "C", "label": "기본급·보너스·팁 합계와 영수증 일련번호까지 1원 오차 없이 확인 마감한다", "riasec": { "C": 9, "I": 3 }, "ksa": ["무오차마감", "정산완결"], "evidence": "1원 오차 없는 완벽한 정산 확인으로 마무리를 지었다", "winBonus": 2100 },
+          { "id": "b3_a", "axis": "A", "label": "복사기 안내 픽토그램을 깔끔히 그려 붙여 둔 센스로 훈훈하게 마무리한다", "riasec": { "A": 8, "C": 4 }, "ksa": ["시각개선", "센스마감"], "evidence": "직관적인 안내 개선으로 매장 가치를 높이며 정산을 마쳤다", "winBonus": 1900 },
+          { "id": "b3_e", "axis": "E", "label": "깔끔한 정산이 최고의 운영 매뉴얼이라며 당당히 전액 수령한다", "riasec": { "E": 9, "C": 3 }, "ksa": ["원칙클로징", "주도마감"], "evidence": "명쾌한 원칙 마무리로 전액 정산을 깔끔히 받아 냈다", "winBonus": 2050 }
+        ]
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": "s6_chain_1",
+      "type": "chain",
+      "mechanic": "story_chain",
+      "zone": "counter",
+      "title": "교대 직전 시재 3,500원 불일치 미스터리",
+      "prompt": "중간 점검을 눌렀더니 현금 시재가 장부보다 딱 3,500원 비어 있다!",
+      "urgency": 3,
+      "timeLimitSec": 18,
+      "baseReward": 1900,
+      "penalty": 700,
+      "steps": [
+        {
+          "prompt": "1단계: 줄 선 손님은 3명, 시재는 안 맞는다. 무엇부터 할까?",
+          "choices": [
+            { "id": "c1a", "label": "직전 10건 영수증 거래 로그에서 3,500원 현금/카드 오입력 건을 역추적한다", "riasec": { "C": 9, "I": 4 }, "ksa": ["거래감사", "오차추적"], "evidence": "직전 거래 로그를 역추적해 시재 불일치 원인을 정확히 찾아냈다", "wageDelta": 700, "easterTag": "zero_diff" },
+            { "id": "c1b", "label": "먼저 대기 손님 3명을 웃으며 신속 결제하고 30초 틈에 시재를 점검한다", "riasec": { "S": 8, "C": 4 }, "ksa": ["우선순위조율", "고객배려"], "evidence": "고객 대기를 먼저 해소한 뒤 침착하게 시재 점검을 이어 갔다", "wageDelta": 650 },
+            { "id": "c1c", "label": "현금함 하단 틈새와 영수증 롤 밑에 지폐가 끼지 않았는지 물리적으로 살핀다", "riasec": { "R": 8, "C": 4 }, "ksa": ["현장확인", "물리점검"], "evidence": "금고 틈새까지 꼼꼼히 확인해 물리적 분실 가능성을 점검했다", "wageDelta": 650 }
+          ]
+        },
+        {
+          "prompt": "2단계: 찾았다! 교통카드 충전 취소 건이 현금으로 잘못 눌려 있었다.",
+          "choices": [
+            { "id": "c2a", "label": "정정 전표를 매뉴얼 절차대로 발행하고 증빙 영수증을 묶어 둔다", "riasec": { "C": 9, "I": 3 }, "ksa": ["전표정정", "증빙보관"], "evidence": "정정 전표와 증빙을 절차대로 남겨 시재 오차 0원을 달성했다", "wageDelta": 700, "easterTag": "zero_diff" },
+            { "id": "c2b", "label": "왜 버튼이 헷갈렸는지 POS 화면 배치를 분석해 주의 메모를 만든다", "riasec": { "I": 9, "C": 3 }, "ksa": ["오류원인분석", "재발방지"], "evidence": "입력 오류 유발 지점을 분석해 재발 방지 팁을 정리했다", "wageDelta": 650 },
+            { "id": "c2c", "label": "다음 교대 알바생이 당황하지 않게 색깔 포스트잇으로 1줄 팁을 붙여 둔다", "riasec": { "S": 8, "A": 4 }, "ksa": ["동료배려", "시각가이드"], "evidence": "다음 근무자를 배려한 직관적 메모로 팀 실수를 줄였다", "wageDelta": 650 }
+          ]
+        },
+        {
+          "prompt": "3단계: 마감 보고서를 어떻게 올릴까?",
+          "choices": [
+            { "id": "c3a", "label": "시재 0원 오차 확인표와 정정 사유 2줄을 표로 깔끔히 보고한다", "riasec": { "C": 9, "I": 2 }, "ksa": ["명확보고", "정확마감"], "evidence": "원인과 조치를 2줄 표로 요약해 투명하게 보고했다", "wageDelta": 700 },
+            { "id": "c3b", "label": "교통카드 충전 시 1+1 음료 연계 행사도 같이 안내해 추가 매출을 챙긴다", "riasec": { "E": 9, "C": 2 }, "ksa": ["연계판매", "매출기여"], "evidence": "충전 고객 대상 연계 행사 안내로 추가 매출을 이끌었다", "wageDelta": 750 },
+            { "id": "c3c", "label": "영수증 용지 잔량과 바코드 스캐너 감도까지 사전 점검해 둔다", "riasec": { "R": 8, "C": 4 }, "ksa": ["예방정비", "장비체크"], "evidence": "결제 주변 기기까지 사전 점검해 다음 교대 장애를 막았다", "wageDelta": 650 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_chain_2",
+      "type": "chain",
+      "mechanic": "story_chain",
+      "zone": "work",
+      "title": "마감 10분 전 취업 서류 제본 긴급 러시",
+      "prompt": "면접장 출발 직전인 취준생이 포트폴리오 3부 컬러 인쇄·제본을 급히 요청했다!",
+      "urgency": 3,
+      "timeLimitSec": 18,
+      "baseReward": 1850,
+      "penalty": 700,
+      "steps": [
+        {
+          "prompt": "1단계: PDF 페이지 여백이 살짝 잘릴 것 같다. 어떻게 할까?",
+          "choices": [
+            { "id": "f1a", "label": "인쇄 미리보기에서 여백·양면 방향·쪽 번호를 10초 만에 사전 검수한다", "riasec": { "C": 9, "I": 3 }, "ksa": ["출력검수", "오류차단"], "evidence": "인쇄 전 레이아웃 잘림을 잡아 시간과 비용 낭비를 막았다", "wageDelta": 650 },
+            { "id": "f1b", "label": "표지가 깔끔하게 살아나도록 반광택 용지와 여백 비율을 맞춤 조정한다", "riasec": { "A": 9, "C": 3 }, "ksa": ["편집감각", "품질향상"], "evidence": "용지와 여백 비율을 정교하게 맞춰 문서 완성도를 끌어올렸다", "wageDelta": 700 },
+            { "id": "f1c", "label": "긴장한 취준생에게 '충분히 시간 맞출 수 있어요'라며 안심부터 시킨다", "riasec": { "S": 9, "E": 2 }, "ksa": ["긴장완화", "응원응대"], "evidence": "면접 직전 긴장한 고객을 따뜻하게 안심시켰다", "wageDelta": 650 }
+          ]
+        },
+        {
+          "prompt": "2단계: 출력 도중 복사기 용지가 걸렸다!",
+          "choices": [
+            { "id": "f2a", "label": "측면 도어를 열고 걸린 종이를 찢어지지 않게 롤러 방향으로 빼낸다", "riasec": { "R": 9, "C": 2 }, "ksa": ["기기복구", "신속조치"], "evidence": "복사기 용지 걸림을 10초 만에 복구해 출력 지연을 막았다", "wageDelta": 650 },
+            { "id": "f2b", "label": "걸린 페이지 번호를 정확히 확인해 중복·누락 없이 이어서 출력한다", "riasec": { "C": 9, "I": 3 }, "ksa": ["페이지대조", "누락방지"], "evidence": "중단 지점부터 정확히 이어 출력해 페이지 누락을 방지했다", "wageDelta": 700 },
+            { "id": "f2c", "label": "2번 예비 출력기로 나머지 2부를 동시 분산해 마감 시간을 절반으로 줄인다", "riasec": { "I": 8, "E": 4 }, "ksa": ["병렬처리", "시간단축"], "evidence": "예비 기기로 병렬 출력해 면접 시간에 여유 있게 맞췄다", "wageDelta": 700 }
+          ]
+        },
+        {
+          "prompt": "3단계: 제본 완료! 취준생이 뛰어 나가기 직전이다.",
+          "choices": [
+            { "id": "f3a", "label": "면접 잘 보시라고 응원 한마디와 함께 비에 젖지 않게 투명 파일에 넣어 준다", "riasec": { "S": 9, "C": 3 }, "ksa": ["배려마무리", "고객감동"], "evidence": "문서 보호 파일과 진심 어린 응원으로 큰 힘을 보탰다", "wageDelta": 650 },
+            { "id": "f3b", "label": "혹시 몰라 여분 표지 1장과 수정 가능한 USB 반환 여부를 마지막으로 확인한다", "riasec": { "C": 9, "S": 3 }, "ksa": ["분실방지", "최종확인"], "evidence": "USB 반환까지 챙겨 면접장 분실 사고를 막았다", "wageDelta": 700 },
+            { "id": "f3c", "label": "다음 문서 출력 할인 쿠폰을 챙겨 주며 단골 방문을 유도한다", "riasec": { "E": 8, "C": 4 }, "ksa": ["재방문유도", "고객확보"], "evidence": "할인 쿠폰 안내로 자연스러운 재방문 동기를 만들었다", "wageDelta": 700 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_chain_3",
+      "type": "chain",
+      "mechanic": "story_chain",
+      "zone": "phone",
+      "title": "택배 송장 라벨 뒤바뀜 위기",
+      "prompt": "택배 기사님 수거 3분 전, 상자 2개의 운송장 스티커가 서로 바뀌어 붙은 걸 발견했다!",
+      "urgency": 3,
+      "timeLimitSec": 18,
+      "baseReward": 1850,
+      "penalty": 700,
+      "steps": [
+        {
+          "prompt": "1단계: 어느 상자가 누구 것인지 확인해야 한다!",
+          "choices": [
+            { "id": "d1a", "label": "접수 대장의 무게(g)·품목·접수 시각을 저울 실측값과 대조해 100% 특정한다", "riasec": { "I": 9, "C": 4 }, "ksa": ["데이터대조", "정밀검증"], "evidence": "무게 실측과 접수 기록을 대조해 오부착 상자를 정확히 가려냈다", "wageDelta": 700 },
+            { "id": "d1b", "label": "발송인 두 분께 즉시 확인 전화를 걸어 안전하게 재확인한다", "riasec": { "S": 8, "C": 5 }, "ksa": ["신속확인", "투명소통"], "evidence": "발송인 교차 확인으로 오배송 위험을 원천 차단했다", "wageDelta": 650 },
+            { "id": "d1c", "label": "기사님께 2분만 양해를 구해 수거 마감 시간을 확보한다", "riasec": { "E": 8, "S": 4 }, "ksa": ["일정협상", "현장조율"], "evidence": "수거 기사님과 침착하게 조율해 당일 발송을 지켜 냈다", "wageDelta": 700 }
+          ]
+        },
+        {
+          "prompt": "2단계: 새 운송장을 재출력해 붙일 차례다.",
+          "choices": [
+            { "id": "d2a", "label": "기존 잘못된 바코드를 완전히 제거하고 새 송장을 정면 수평으로 부착한다", "riasec": { "R": 8, "C": 5 }, "ksa": ["정확부착", "오스캔방지"], "evidence": "구 바코드를 완전히 제거해 물류센터 오분류를 막았다", "wageDelta": 650 },
+            { "id": "d2b", "label": "재출력 이력과 바코드 스캔 정상 인식 여부를 단말기로 최종 확인한다", "riasec": { "C": 9, "I": 3 }, "ksa": ["스캔검증", "이력관리"], "evidence": "바코드 스캔 테스트까지 마쳐 출고 무결성을 확보했다", "wageDelta": 700 },
+            { "id": "d2c", "label": "취급주의 깨짐 표시 아이콘 스티커를 눈에 띄게 붙여 파손을 예방한다", "riasec": { "A": 7, "S": 5 }, "ksa": ["시각표시", "물품보호"], "evidence": "눈에 띄는 취급주의 표식으로 배송 중 파손을 예방했다", "wageDelta": 650 }
+          ]
+        },
+        {
+          "prompt": "3단계: 앞으로 택배 송장 혼동을 막으려면?",
+          "choices": [
+            { "id": "d3a", "label": "'1건 출력 → 1건 부착 → 1건 스캔' 3단계 표준 절차를 접수대에 붙인다", "riasec": { "C": 9, "I": 3 }, "ksa": ["표준화", "오류예방"], "evidence": "원피스 플로우 표준 절차를 도입해 송장 혼동을 근절했다", "wageDelta": 700 },
+            { "id": "d3b", "label": "접수대 왼쪽은 미부착, 오른쪽은 부착 완료로 색깔 구역 테이프를 붙인다", "riasec": { "A": 8, "R": 4 }, "ksa": ["시각구획", "작업동선"], "evidence": "색상 구역 분리로 실수할 수 없는 작업대를 설계했다", "wageDelta": 650 },
+            { "id": "d3c", "label": "단골 셀러분들께 대량 접수 예약제를 제안해 피크 혼잡을 분산한다", "riasec": { "E": 9, "C": 3 }, "ksa": ["수요분산", "단골제안"], "evidence": "대량 발송 예약제 제안으로 혼잡 완화 및 단골 고정화를 이끌었다", "wageDelta": 750 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_mg_1",
+      "type": "minigame",
+      "mechanic": "pos_math",
+      "zone": "counter",
+      "title": "도시락 2+1 & 통신사 할인 정산",
+      "prompt": "도시락 2개(개당 4,800원) + 음료 1,500원 - 할인 1,100원 = ?",
+      "urgency": 2,
+      "timeLimitSec": 10,
+      "baseReward": 1400,
+      "penalty": 500,
+      "minigameConfig": { "question": "4,800×2 + 1,500 - 1,100 = ?", "options": ["10,000원", "10,500원", "9,500원", "11,000원"], "answerIndex": 0, "riasec": { "C": 9, "I": 4 }, "ksa": ["정확암산", "복합정산"], "evidence": "복합 할인 계산을 1원 오차 없이 즉각 처리했다" }
+    },
+    {
+      "id": "s6_mg_2",
+      "type": "minigame",
+      "mechanic": "swipe_sort",
+      "zone": "hall",
+      "title": "유통기한 선입선출 분류",
+      "prompt": "오늘 마감(앞열)은 왼쪽, 넉넉한 재고(뒷열)는 오른쪽으로!",
+      "urgency": 2,
+      "timeLimitSec": 10,
+      "baseReward": 1400,
+      "penalty": 500,
+      "modifier": "fever2x",
+      "minigameConfig": {
+        "leftLabel": "앞열 (오늘 마감)",
+        "rightLabel": "뒷열 (여유 재고)",
+        "items": [
+          { "text": "삼각김밥 (오늘 22시)", "side": "left" },
+          { "text": "생수 500ml (내년 8월)", "side": "right" },
+          { "text": "샌드위치 (오늘 23시)", "side": "left" },
+          { "text": "컵라면 (내년 3월)", "side": "right" }
+        ],
+        "riasec": { "C": 9, "R": 4 },
+        "ksa": ["선입선출", "재고정확"],
+        "evidence": "유통기한 기준으로 신선식품을 칼같이 선입선출 분류했다"
+      }
+    },
+    {
+      "id": "s6_mg_3",
+      "type": "minigame",
+      "mechanic": "anomaly_spot",
+      "zone": "counter",
+      "title": "위조·훼손 지폐 & 오바코드 색출",
+      "prompt": "9개 바코드 중 스캔 오류가 나는 불량 라벨 1개를 찍어 내라!",
+      "urgency": 2,
+      "timeLimitSec": 9,
+      "baseReward": 1350,
+      "penalty": 500,
+      "minigameConfig": { "gridSize": 9, "normalIcon": "▮", "anomalyIcon": "▯", "riasec": { "C": 8, "I": 5 }, "ksa": ["정밀검수", "오류탐지"], "evidence": "바코드 라벨 배열에서 불량 1건을 순식간에 가려냈다" }
+    },
+    {
+      "id": "s6_mg_4",
+      "type": "minigame",
+      "mechanic": "order_memory",
+      "zone": "work",
+      "title": "4단계 문서 제본 순서",
+      "prompt": "출력 → 정돈 → 천공 → 링제본 순서를 기억해 눌러라!",
+      "urgency": 2,
+      "timeLimitSec": 11,
+      "baseReward": 1400,
+      "penalty": 550,
+      "minigameConfig": { "sequence": ["■", "●", "▲", "◆"], "riasec": { "C": 8, "R": 5 }, "ksa": ["절차기억", "문서제작"], "evidence": "문서 제본 4단계 공정을 순서대로 실수 없이 완료했다" }
+    },
+    {
+      "id": "s6_mg_5",
+      "type": "minigame",
+      "mechanic": "multi_gauge",
+      "zone": "hall",
+      "title": "냉장·온장고 적정 온도 유지",
+      "prompt": "신선 냉장고와 온장고 두 게이지를 동시에 적정 구간에 맞춰라!",
+      "urgency": 3,
+      "timeLimitSec": 11,
+      "baseReward": 1450,
+      "penalty": 550,
+      "modifier": "blackout",
+      "minigameConfig": { "gauges": ["냉장고 ℃", "온장고 ℃"], "riasec": { "C": 8, "R": 5 }, "ksa": ["온도관리", "위기대응"], "evidence": "정전 경보 속에서도 냉장·온장 온도를 적정 범위로 복구했다" }
+    },
+    {
+      "id": "s6_mg_6",
+      "type": "minigame",
+      "mechanic": "reaction_catch",
+      "zone": "phone",
+      "title": "쏟아지는 택배 송장 캐치!",
+      "prompt": "프린터에서 쏟아지는 송장 용지를 타이밍 맞춰 잡아라!",
+      "urgency": 2,
+      "timeLimitSec": 10,
+      "baseReward": 1350,
+      "penalty": 500,
+      "modifier": "shake",
+      "minigameConfig": { "targetHits": 3, "speed": 1.1, "riasec": { "R": 7, "C": 5 }, "ksa": ["신속회수", "손눈협응"], "evidence": "연속 출력되는 택배 송장을 순서 흐트러짐 없이 회수했다" }
+    },
+    {
+      "id": "s6_mg_7",
+      "type": "minigame",
+      "mechanic": "spatial_move",
+      "zone": "counter",
+      "title": "택배→복사→POS 3점 순찰",
+      "prompt": "택배접수대 → 복사·제본존 → POS카운터 순서로 이동하라!",
+      "urgency": 2,
+      "timeLimitSec": 11,
+      "baseReward": 1350,
+      "penalty": 500,
+      "minigameConfig": { "route": ["phone", "work", "counter"], "riasec": { "C": 7, "R": 5 }, "ksa": ["동선준수", "멀티업무"], "evidence": "만능 창구 3개 구역을 최단 동선으로 주파했다" }
+    },
+    {
+      "id": "s6_q_1",
+      "type": "quick",
+      "mechanic": "story_chain",
+      "zone": "hall",
+      "title": "전자레인지 2대 동시 대기",
+      "prompt": "점심시간 도시락 데우려는 손님 4명이 줄을 섰다.",
+      "urgency": 2,
+      "timeLimitSec": 9,
+      "baseReward": 1100,
+      "penalty": 450,
+      "choices": [
+        { "id": "q1a", "label": "조리 시간 짧은 삼각김밥부터 먼저 돌리게 순서를 정돈한다", "riasec": { "I": 8, "C": 5 }, "ksa": ["대기최적화"], "evidence": "조리 시간순 스케줄링으로 전체 대기 시간을 크게 줄였다", "wageDelta": 1150 },
+        { "id": "q1b", "label": "젓가락·냅킨을 미리 챙겨 드리며 웃는 얼굴로 안내한다", "riasec": { "S": 9, "C": 2 }, "ksa": ["세심응대"], "evidence": "대기 중 필요한 식기를 미리 챙겨 고객 편의를 높였다", "wageDelta": 1100 },
+        { "id": "q1c", "label": "옆 온장고에서 바로 먹을 수 있는 따뜻한 찐빵·음료를 추천한다", "riasec": { "E": 8, "S": 3 }, "ksa": ["대안제안"], "evidence": "대기 분산과 즉석 온장 식품 판매를 동시에 챙겼다", "wageDelta": 1200 }
+      ]
+    },
+    {
+      "id": "s6_q_2",
+      "type": "quick",
+      "mechanic": "story_chain",
+      "zone": "work",
+      "title": "주민등록등본 무인발급 문의",
+      "prompt": "처음 써 보는 어르신이 복사기 앞에서 막막해하신다.",
+      "urgency": 2,
+      "timeLimitSec": 9,
+      "baseReward": 1100,
+      "penalty": 450,
+      "choices": [
+        { "id": "q2a", "label": "개인정보 화면은 보지 않게 한 걸음 물러서서 버튼 순서만 친절히 안내한다", "riasec": { "S": 8, "C": 5 }, "ksa": ["개인정보배려"], "evidence": "개인정보를 보호하면서도 어르신이 직접 발급하도록 도왔다", "wageDelta": 1150 },
+        { "id": "q2b", "label": "자주 묻는 3단계 순서를 큰 그림 아이콘으로 붙여 두자고 메모한다", "riasec": { "A": 8, "C": 4 }, "ksa": ["시각안내"], "evidence": "누구나 따라 할 수 있는 시각 가이드 개선안을 도출했다", "wageDelta": 1100 },
+        { "id": "q2c", "label": "복사기 용지함과 토너 잔량을 먼저 확인해 중간 끊김을 막는다", "riasec": { "R": 8, "C": 4 }, "ksa": ["장비점검"], "evidence": "출력 전 소모품 상태를 확인해 원활한 발급을 지원했다", "wageDelta": 1100 }
+      ]
+    },
+    {
+      "id": "s6_q_3",
+      "type": "quick",
+      "mechanic": "story_chain",
+      "zone": "counter",
+      "title": "1+1 증정품 깜빡한 손님",
+      "prompt": "결제하고 나가려는 손님이 행사 증정 음료를 안 챙기셨다!",
+      "urgency": 1,
+      "timeLimitSec": 9,
+      "baseReward": 1100,
+      "penalty": 400,
+      "choices": [
+        { "id": "q3a", "label": "바로 불러 세워 1+1 증정품을 챙겨 드리고 보관 쿠폰도 안내한다", "riasec": { "S": 9, "C": 3 }, "ksa": ["정직배려"], "evidence": "놓친 행사 혜택을 끝까지 챙겨 고객 신뢰를 얻었다", "wageDelta": 1150 },
+        { "id": "q3b", "label": "POS 행사 재고 수량이 어긋나지 않게 증정 스캔을 정확히 찍는다", "riasec": { "C": 9, "I": 2 }, "ksa": ["재고일치"], "evidence": "증정품 스캔을 누락하지 않아 전산 재고를 정확히 맞췄다", "wageDelta": 1100 },
+        { "id": "q3c", "label": "어울리는 1+1 간식 행사까지 함께 귀띔해 추가 구매를 유도한다", "riasec": { "E": 8, "S": 3 }, "ksa": ["행사안내"], "evidence": "친절한 혜택 안내를 추가 구매 기회로 자연스럽게 이었다", "wageDelta": 1200 }
+      ]
+    },
+    {
+      "id": "s6_q_4",
+      "type": "quick",
+      "mechanic": "story_chain",
+      "zone": "phone",
+      "title": "규격 초과 대형 택배 접수",
+      "prompt": "세 변의 합이 규정 치수를 살짝 넘는 상자를 가져오셨다.",
+      "urgency": 2,
+      "timeLimitSec": 9,
+      "baseReward": 1100,
+      "penalty": 450,
+      "choices": [
+        { "id": "q4a", "label": "줄자로 정확히 재고 규정 초과 시 반송 위험과 대안 택배사를 안내한다", "riasec": { "C": 9, "I": 3 }, "ksa": ["규정안내"], "evidence": "정확한 치수 측정으로 반송 피해를 사전에 막았다", "wageDelta": 1150 },
+        { "id": "q4b", "label": "상자 빈 공간을 칼로 깔끔히 줄여 규정 규격 안에 들어가게 재포장을 돕는다", "riasec": { "R": 9, "S": 3 }, "ksa": ["재포장지원"], "evidence": "상자 크기를 현장에서 깔끔히 조정해 발송을 성사시켰다", "wageDelta": 1200 },
+        { "id": "q4c", "label": "곤란해하는 손님께 두 상자 분할 발송 요금을 비교해 최적안을 권한다", "riasec": { "I": 8, "S": 4 }, "ksa": ["비용비교"], "evidence": "분할 발송 비용을 비교해 가장 합리적인 대안을 찾았다", "wageDelta": 1150 }
+      ]
+    },
+    {
+      "id": "s6_q_5",
+      "type": "quick",
+      "mechanic": "story_chain",
+      "zone": "hall",
+      "title": "진열대 가격표 100원 오기 발견",
+      "prompt": "과자 진열대 가격표가 POS 실제 가격보다 100원 낮게 붙어 있다!",
+      "urgency": 2,
+      "timeLimitSec": 9,
+      "baseReward": 1150,
+      "penalty": 450,
+      "choices": [
+        { "id": "q5a", "label": "즉시 가격표를 최신 단가로 교체하고 같은 행사 품목 5종도 일괄 점검한다", "riasec": { "C": 9, "I": 4 }, "ksa": ["가격정확성"], "evidence": "가격표 오류를 즉시 수정하고 연관 품목까지 전수 점검했다", "wageDelta": 1150 },
+        { "id": "q5b", "label": "방금 집어 든 손님께는 표기 오류를 솔직히 사과하고 원만히 안내한다", "riasec": { "S": 9, "C": 3 }, "ksa": ["신뢰응대"], "evidence": "가격 차이를 투명하게 안내해 고객 불만을 사전에 예방했다", "wageDelta": 1150 },
+        { "id": "q5c", "label": "가격표 디자인이 잘 보이도록 행사 강조 태그를 깔끔히 정리한다", "riasec": { "A": 8, "C": 4 }, "ksa": ["시각정돈"], "evidence": "가격표 가독성을 높여 오인 구매를 줄였다", "wageDelta": 1100 }
+      ]
+    }
+  ]
+}

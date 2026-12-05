@@ -42,6 +42,8 @@ python3 ops/qa/linkload_probe.py                        # 다음 자료 미리 �
 python3 ops/qa/deeplink_probe.py                        # 딥링크·뒤로가기 상태
 python3 ops/qa/main_search_probe.py                     # 대문 빠른 검색
 python3 ops/scripts/synonym_eval.py                     # 상담 은어·동의어 사전 채점(손으로 돌리고 숫자를 기록)
+node ops/qa/albarush_sim.mjs                            # 알바러시 6개 매장 1,000회 헤드리스 시뮬·어뷰징 필터·서버 채점 검증
+node ops/qa/albarush_playtest.mjs --base http://127.0.0.1:8788  # 알바러시 3뷰포트(1280×720·844×390·390×844) 실화면 검증
 
 # ③ 라이브
 python3 ops/scripts/health_check.py                     # 대문 + 장부의 지면 전부 200, 오늘 자료 여부

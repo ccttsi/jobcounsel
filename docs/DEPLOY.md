@@ -16,7 +16,7 @@ GitHub  ccttsi/jobcounsel  (Public · 기본 브랜치 main)
 │    ildari    → https://ildari.pages.dev      일다리(ILDARI) 업무 데스크
 │    durumodu  → https://durumodu.pages.dev    두루모두 — «준비 중» 한 장
 │    landofy   → https://landofy.pages.dev     랜도파이 — «준비 중» 한 장
-│    albarush  → https://albarush.pages.dev    알바러시 — «준비 중» 한 장
+│    albarush  → https://albarush.pages.dev    알바러시 — 8비트 도트 하이브리드 타이쿤 웹게임 v1
 │      └ Pages Functions: functions/_middleware.js(모든 요청) + functions/api/*.js
 │
 ├─ Supabase (Postgres + Edge Functions)
@@ -78,6 +78,7 @@ GitHub  ccttsi/jobcounsel  (Public · 기본 브랜치 main)
 | `/api/landofy-coach` | 자소서 문항 가이드·예상 면접 질문 | `GROQ_API_KEY` · `AI` | 없음 |
 | `/api/durumodu-sos` | 두루모두 노무 리스크 SOS | `GROQ_API_KEY` · `AI` | 없음 |
 | `/api/scrap-insight` | 모아보기 AI 통합 인사이트 | `GROQ_API_KEY` · `AI` | 로그인 세션 토큰 |
+| `/api/albarush-score` | 알바러시(ALBARUSH) 서버 측 RIASEC/KSA 가중 채점 및 선택적 비식별 집계(`albarush_plays`) | `SUPABASE_URL` · `SUPABASE_SERVICE_ROLE_KEY`(선택, 미설정 시 채점 JSON만 정상 반환) | 없음(`cache-control: no-store`, 개인정보 0) |
 
 - 모델을 부르는 함수는 **키가 없거나 실패하면 `{ ok:false, fallback:true }`** 로 조용히 내려가고 화면은 «찾은 자료»를 보여 준다. 그래서 키 누락은 «오류»가 아니라 «기능 저하»로 나타난다 — 배포 뒤 기능이 안 되면 **환경변수부터** 본다.
 - `AI`는 Workers AI **바인딩 이름**이다(대시보드 → 프로젝트 → Settings → Bindings). 2026-12-05 현재 witw는 `AI`가 있고, **일다리는 아직 바인딩 전**이라 그 갈래는 «찾은 자료»로 내려간다.

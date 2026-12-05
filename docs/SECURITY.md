@@ -22,6 +22,7 @@
 | 비밀값 | 키가 저장소·문서·화면에 남지 않게 | GitHub Secrets · Cloudflare Secrets · 저장소 밖 `/workspace/.secrets/` 세 곳만 | `ops/CONNECTORS.md` · `.github/workflows/` |
 | 저작권 | 라이선스가 확인되지 않은 자료가 실리지 않게 | Track A/B 정책표 + 적재 직전 관문 + 사후 검사 | `ops/scripts/collect_gate.py` · `ops/scripts/validate_repo.py` |
 | 화면 밖 유출 | 자료가 파일·인쇄물·기기 보관소로 나가지 않게 | 내보내기·인쇄·PDF·복사·서비스 워커·Cache Storage를 만들지 않음 | 헌법 3-1 (규칙) |
+| 알바러시 채점·어뷰징 | 개인정보 수집 차단·클라이언트 가중치 노출 및 반복 조작 방지 | 게임 닉네임·선택형 ID/PW만 허용 + 서버 채점(`/api/albarush-score`, `no-store`) + 4층 반복·어뷰징 필터 + 관리자 텔레메트리(`jc-sync-session` `admin:true` 전용) | `albarush/core/profiler.js` · `functions/api/albarush-score.js` |
 
 ## 1. 지금 서 있는 장치 (위협 → 장치 → 확인)
 
