@@ -1,3 +1,13 @@
+## 2026-12-05 — 클로드위트마감 · 위트 전 지면 게슈탈트 5대 금기 2차 마감 — 체크포인트 1 (누가: 클로드)
+
+- **지시**(태화님 트리거 `클로드위트마감`, 노션 `for claude` §4): ① 위트 사이트 이동 영역에 알바러시 + 도트 로고 ② 위트 전 지면 AI Slop·게슈탈트 5대 금기(`DESIGN.md §−2`·`§−2-8`) ③ 단계마다 브랜치 푸시 + 이 파일에 체크포인트.
+- **브랜치**: `feat/witw-gestalt-claude-1205` (worktree `wt-witw-gestalt`) · 체크포인트 1 커밋 `aacb7b6c`.
+- **완료 범위(체크포인트 1 — 섹터 지면만)**: eyebrow(제목 위 영문 대문자 라벨·한글 라벨 넓힌 자간) · 목록 행/«… 보기» 링크 끝 습관적 `→`/`›` · grad 제목 앞 이탤릭 숫자 · transit 그라데이션 글자 · valuechain 단계 상세 테두리 상자와 큰 화면 산업 색인(→ 헤어라인). 바꾼 파일 27개(briefing·casecon·cert·company·dacum·decalcomania·emerging·grad·kdt-calc·law·library·outlook·parsons·pay-calc·talk·taxonomy·thermometer·transit·translator·univ·valuechain).
+- **판정 기준(남긴 것)**: 페이저·단계 진행 단추(«다음 →»·‹ ›) · 뜻을 가진 화살표(«단점 → 장점»·«출발 → 목표»·«닫힌 질문 → 열린 질문») · 자격증 «필기 › 면접» 공정 표기 · 사물 모형(자격증 `CERTIFICATE`·책등 `VOL`·명함 출처 약칭·parsons «1909 PUBLIC DOMAIN» 도장) · 신문 제호 아래 줄 · outlook «Job Outlook» 이탤릭 세리프(태화님 지정 로고 서체 계열) · 제목 `<em>`은 12곳 모두 `font-style:normal` + 한 점의 색이라 금기 ④ 아님.
+- **실측**: 세션 프로브(첫 화면 1280+390, 대문+섹터 44장) eyebrow **102→16** · 누를 것 안 화살표 **94→37** · 제목 기울임 **3→2** · 제목 앞 번호 **0** · 그라데이션 글자 **1→0**. 남은 수는 대문(아래) + 위 예외. `validate_repo.py` — 로컬(Windows) 실패 3건(수집 게이트 단위 검사 경로 키·개인정보 마스킹 desk/durumodu/landofy·sector-affinity)은 **clean main에서도 같은 3건**이고 main CI(`a678c07a` ci-gate)는 초록 → 경로 역슬래시·코드페이지 차이로 판단.
+- **미완료 · 다음 체크포인트 2**: ① 대문 `index.html` — 알바러시(`https://albarush.pages.dev`) 사이트 이동 영역 + 도트 로고(`albarush/logo-mark.svg`는 **PR #750 머지 전이라 main에 없음**) · 대문 eyebrow(`a-orbit-n` 자간)·«이 자료 열기 →» ② `assets/`·`triage/` — **열린 PR #751(네온)이 `index.html`·`assets/core.js`·`assets/assistant.js`·`triage/index.html`을 고치는 중**(CI static-checks·smoke-tests 실패 상태)이라 두 PR 머지 뒤 최신 main 위에 붙인다 ③ 목록 행 끝 SVG `›`(translator·policy-match·values 등 공용 어포던스) 판정 ④ 사방 테두리 카드 2차(company·cert 명함첩, emerging·outlook 오른쪽 `.card`).
+- **바로 이어할 명령**: #750·#751 머지 확인 → `git -C wt-witw-gestalt fetch` → `git -C wt-witw-gestalt rebase origin/main` → `index.html` 사이트 이동 영역(`ildari`·`landofy`·`durumodu`가 나란히 있는 곳)에 알바러시 한 줄 + 도트 로고.
+
 ## 2026-12-05 — DESIGN.md §−2-8 «게슈탈트 5대 금기» + 일다리 Y2K 폐기 · 물성 재정의 (누가: 피클)
 
 - **지시**(태화님, §−2-7 머지 뒤 추가): ① Contra Labs «Frontier Design Benchmark»의 **게슈탈트(Gestalt) 갤러리를 다섯 사이트 공통 레퍼런스**로 ② 실측된 **AI 티 5대 금기** 명시 ③ **일다리 Win95·Y2K 전면 폐기** — 현장 상담사가 매일 쓰는 신뢰·눈 편안한 실무 도구로 재설계(알바러시·일다리 투톱 선점 최우선).
