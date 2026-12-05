@@ -792,6 +792,24 @@
       });
     });
 
+    var brandEl = document.querySelector('.dm-brand');
+    if (brandEl && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      var brushTimer = 0;
+      var triggerBrush = function () {
+        clearTimeout(brushTimer);
+        brandEl.classList.remove('writing');
+        void brandEl.offsetWidth;
+        brandEl.classList.add('writing');
+        brushTimer = setTimeout(function () { brandEl.classList.remove('writing'); }, 1850);
+      };
+      brandEl.addEventListener('pointerenter', function (e) {
+        if (e.pointerType === 'mouse') triggerBrush();
+      });
+      brandEl.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse') triggerBrush();
+      });
+    }
+
     Promise.all([
       fetch('/posting/data/signals.json').then(function (r) { return r.json(); }).catch(function () { return { types: [] }; }),
       fetch('/policy-match/data/policy.json').then(function (r) { return r.json(); }).catch(function () { return { systems: [] }; })
