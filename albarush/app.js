@@ -1242,6 +1242,25 @@ function bindEvents() {
     refreshAvatar();
   });
 
+  const syncGenderLabels = (gender) => {
+    const isF = gender === 'female';
+    const hsLabels = isF ? ['긴생머리', 'C컬단발', '포니테일', '반묶음'] : ['투블럭', '쉼표펌', '올백', '볼캡'];
+    const hsGroup = $('hairStyleGroup');
+    if (hsGroup) {
+      hsGroup.querySelectorAll('button').forEach((b, i) => {
+        if (hsLabels[i]) b.textContent = hsLabels[i];
+      });
+    }
+    const accBtn3 = document.querySelector('#accGroup [data-acc="3"]');
+    if (accBtn3) accBtn3.textContent = isF ? '리본핀' : '피어싱';
+    const botBtn2 = document.querySelector('#bottomGroup [data-bottom="2"]');
+    if (botBtn2) {
+      botBtn2.innerHTML = isF
+        ? '<span class="ar-sw" style="background:#34294a;"></span>플리츠'
+        : '<span class="ar-sw" style="background:#3c5442;"></span>카고';
+    }
+  };
+
   $('genderGroup').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-gender]');
     if (!btn) return;
@@ -1251,23 +1270,60 @@ function bindEvents() {
     const curName = $('nicknameInput').value.trim();
     const nextName = curName === '존' || curName === '제인' || !curName ? (gender === 'female' ? '제인' : '존') : curName;
     $('nicknameInput').value = nextName;
+    syncGenderLabels(gender);
     engine.updateProfile({ gender, nickname: nextName });
     refreshAvatar(true);
   });
 
   const bindToggle = (groupId, attr, key) => {
-    $(groupId).addEventListener('click', (e) => {
+    const grp = $(groupId);
+    if (!grp) return;
+    grp.addEventListener('click', (e) => {
       const btn = e.target.closest(`[data-${attr}]`);
       if (!btn) return;
       audio.playSfx('tap');
-      $(groupId).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      grp.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       engine.updateProfile({ [key]: Number(btn.dataset[attr]) });
       refreshAvatar(true);
     });
   };
+  bindToggle('skinGroup', 'skin', 'skinTone');
+  bindToggle('hairStyleGroup', 'hairstyle', 'hairStyle');
   bindToggle('hairGroup', 'hair', 'hair');
+  bindToggle('accGroup', 'acc', 'accessory');
   bindToggle('outfitGroup', 'outfit', 'outfit');
+  bindToggle('bottomGroup', 'bottom', 'bottom');
   bindToggle('itemGroup', 'item', 'commuteItem');
+
+  const randomLookBtn = $('randomLookBtn');
+  if (randomLookBtn) {
+    randomLookBtn.addEventListener('click', () => {
+      audio.playSfx('combo');
+      const rInt = (n) => Math.floor(Math.random() * n);
+      const patch = {
+        skinTone: rInt(4),
+        hairStyle: rInt(4),
+        hair: rInt(6),
+        accessory: rInt(4),
+        outfit: rInt(6),
+        bottom: rInt(4),
+        commuteItem: rInt(4),
+      };
+      engine.updateProfile(patch);
+      const syncGroup = (id, attr, val) => {
+        const g = $(id);
+        if (g) g.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset[attr]) === val)));
+      };
+      syncGroup('skinGroup', 'skin', patch.skinTone);
+      syncGroup('hairStyleGroup', 'hairstyle', patch.hairStyle);
+      syncGroup('hairGroup', 'hair', patch.hair);
+      syncGroup('accGroup', 'acc', patch.accessory);
+      syncGroup('outfitGroup', 'outfit', patch.outfit);
+      syncGroup('bottomGroup', 'bottom', patch.bottom);
+      syncGroup('itemGroup', 'item', patch.commuteItem);
+      refreshAvatar(true);
+    });
+  }
 
   $('goStreetBtn').addEventListener('click', () => {
     audio.playSfx('tap');
