@@ -317,13 +317,14 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
   border-bottom: 1px solid var(--rule);
 }
 .modes [role="tab"] {
-  position: relative; display: inline-flex; align-items: center; gap: 7px;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   min-height: 46px; padding: 0 14px; cursor: pointer;
-  border: 0; border-bottom: 2px solid transparent;
+  border: 0; border-top: 2px solid transparent; border-bottom: 2px solid transparent;
   background: transparent; color: var(--mute);
   font: 600 var(--t14)/1 var(--sans);
 }
 .modes [role="tab"] b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.modes [role="tab"] b:empty { display: none; }
 .modes [role="tab"]:hover { color: var(--ink); }
 .modes [aria-selected="true"] {
   color: var(--acc); border-bottom-color: var(--acc); font-weight: 700;
