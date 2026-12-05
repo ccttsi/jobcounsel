@@ -3,10 +3,11 @@
   "name": "심야 보드게임 & 고전 오락 연구실",
   "shortName": "심야 오락연구실",
   "primaryAxis": "I",
-  "accent": "#2d7d9a",
-  "accentInk": "#f7fcff",
-  "floorColor": "#1e242b",
-  "wallColor": "#2c3540",
+  "accent": "#0eaf9b",
+  "accentInk": "#e7d5b3",
+  "floorColor": "#323353",
+  "wallColor": "#2e222f",
+  "signatureTags": ["CRT 아케이드 리듬 비트", "기판 버그 칩 색출", "커맨드·주사위 패턴 암기"],
   "tagline": "룰북 3초 스캔, 고전 기판 에러까지 잡는 브레인 대타 구함!",
   "openingHook": "2026년 최저시급 10,320원 꿀알바! 머리 회전 빠른 대타면 야간 수당 느낌으로 보너스 얹어 줄게.",
   "boss": {
@@ -24,10 +25,10 @@
     ]
   },
   "zones": [
-    { "id": "counter", "label": "대여데스크", "x": 0.18, "y": 0.68 },
-    { "id": "work", "label": "오락기판실", "x": 0.50, "y": 0.40 },
-    { "id": "hall", "label": "보드테이블", "x": 0.80, "y": 0.66 },
-    { "id": "phone", "label": "룰북서고", "x": 0.22, "y": 0.34 }
+    { "id": "counter", "label": "대여데스크", "x": 0.79, "y": 0.79 },
+    { "id": "work", "label": "오락기판실", "x": 0.78, "y": 0.47 },
+    { "id": "hall", "label": "보드테이블", "x": 0.45, "y": 0.65 },
+    { "id": "phone", "label": "룰북서고", "x": 0.17, "y": 0.50 }
   ],
   "easterEgg": {
     "id": "egg_secret_cartridge",

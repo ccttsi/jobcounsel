@@ -170,6 +170,15 @@ export function createGameEngine(bus, options = {}) {
     setState(STATES.OPENING);
   }
 
+  const SIGNATURE_BY_STORE = {
+    'store-1': ['multi_gauge', 'reaction_catch', 'physics_balance'],
+    'store-2': ['anomaly_spot', 'rhythm_combo', 'order_memory'],
+    'store-3': ['rhythm_combo', 'swipe_sort', 'anomaly_spot'],
+    'store-4': ['physics_balance', 'reaction_catch', 'emotion_cue'],
+    'store-5': ['rhythm_combo', 'multi_gauge', 'swipe_sort'],
+    'store-6': ['swipe_sort', 'anomaly_spot', 'multi_gauge'],
+  };
+
   function buildEventDeck(store) {
     const events = Array.isArray(store.events) ? store.events.slice() : [];
     const chains = events.filter((e) => e.type === 'chain');
@@ -183,21 +192,31 @@ export function createGameEngine(bus, options = {}) {
       }
       return a;
     };
+    const sigPrefs = SIGNATURE_BY_STORE[store && store.id] || [];
+    const sigMinis = minis.filter((m) => sigPrefs.includes(m.mechanic));
+    const otherMinis = shuffle(minis.filter((m) => !sigPrefs.includes(m.mechanic)));
+    // Put store's signature interactive mini-games FIRST so every store feels distinct immediately!
+    const orderedMinis = [
+      ...sigPrefs.map((mech) => sigMinis.find((m) => m.mechanic === mech)).filter(Boolean),
+      ...shuffle(sigMinis).filter((m) => !sigPrefs.some((mech) => sigMinis.find((x) => x.mechanic === mech) === m)),
+      ...otherMinis,
+    ];
     const sc = shuffle(chains);
-    const sm = shuffle(minis);
     const sq = shuffle(quicks);
-    // Interleave so warmup starts with a quick/chain, then mixes chains, minis, quicks evenly
-    const deck = [];
-    const maxLen = Math.max(sc.length, sm.length, sq.length);
-    for (let i = 0; i < maxLen; i++) {
-      if (sq[i]) deck.push(sq[i]);
-      if (sc[i]) deck.push(sc[i]);
-      if (sm[i]) deck.push(sm[i]);
-      if (sm[i + maxLen]) deck.push(sm[i + maxLen]);
+    const storyPool = [];
+    const smMax = Math.max(sc.length, sq.length);
+    for (let i = 0; i < smMax; i++) {
+      if (sq[i]) storyPool.push(sq[i]);
+      if (sc[i]) storyPool.push(sc[i]);
     }
-    // Include any leftover minis
-    for (const m of sm) {
-      if (!deck.includes(m)) deck.push(m);
+    // Interleave: Signature Mini-Game -> Mini-Game -> Story/Quick -> Mini-Game...
+    const deck = [];
+    let mi = 0;
+    let si = 0;
+    while (mi < orderedMinis.length || si < storyPool.length) {
+      if (mi < orderedMinis.length) deck.push(orderedMinis[mi++]);
+      if (mi < orderedMinis.length) deck.push(orderedMinis[mi++]);
+      if (si < storyPool.length) deck.push(storyPool[si++]);
     }
     return deck;
   }
@@ -552,6 +571,7 @@ export function createGameEngine(bus, options = {}) {
           if (Math.hypot(dx, dy) <= 0.20) {
             ms.hits += 1;
             ms.burst = 1;
+            bus.emit('mini:feedback', { kind: 'hit' });
             ms.targetX = 0.2 + rng() * 0.6;
             ms.targetY = 0.14;
             ms.vx = (rng() > 0.5 ? 1 : -1) * (0.22 + rng() * 0.14) * paceSpeed();
@@ -561,6 +581,7 @@ export function createGameEngine(bus, options = {}) {
             }
           } else {
             ms.misses += 1;
+            bus.emit('mini:feedback', { kind: 'miss' });
             if (ms.misses >= 3) return completeMiniGame(false, ms.hits / (ms.hits + ms.misses));
           }
           return { done: false, miniState: ms };
@@ -586,11 +607,13 @@ export function createGameEngine(bus, options = {}) {
         if (ms.cursor >= min && ms.cursor <= max) {
           ms.hits += 1;
           ms.ripple = 1;
+          bus.emit('mini:feedback', { kind: 'hit' });
           if (ms.hits >= ms.targetHits) {
             return completeMiniGame(true, ms.hits / Math.max(1, ms.hits + ms.misses));
           }
         } else {
           ms.misses += 1;
+          bus.emit('mini:feedback', { kind: 'miss' });
           if (ms.misses >= 3) {
             return completeMiniGame(false, ms.hits / (ms.hits + ms.misses));
           }

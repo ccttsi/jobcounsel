@@ -3,10 +3,11 @@
   "name": "번개 바이크 & 캠핑 기어샵",
   "shortName": "번개 바이크샵",
   "primaryAxis": "R",
-  "accent": "#d95b2b",
-  "accentInk": "#fffaf2",
-  "floorColor": "#2a2520",
-  "wallColor": "#3c342d",
+  "accent": "#ea4f36",
+  "accentInk": "#e7d5b3",
+  "floorColor": "#3e3546",
+  "wallColor": "#2e222f",
+  "signatureTags": ["타이어 PSI 공기압 조절", "공구·기어 캐치 & 정비", "바이크 휠 밸런스"],
   "tagline": "체인 소리랑 텐트 폴대 챙겨라, 손 빠른 대타만 살아남는다!",
   "openingHook": "2026년 최저시급 10,320원 꿀알바라 적혀 있었지? 90초 러시만 버티면 팁까지 두둑이 챙겨 줄게!",
   "boss": {
@@ -24,10 +25,10 @@
     ]
   },
   "zones": [
-    { "id": "counter", "label": "계산대", "x": 0.18, "y": 0.68 },
-    { "id": "work", "label": "정비대", "x": 0.50, "y": 0.42 },
-    { "id": "hall", "label": "캠핑존", "x": 0.80, "y": 0.66 },
-    { "id": "phone", "label": "부품창고", "x": 0.22, "y": 0.34 }
+    { "id": "counter", "label": "계산대", "x": 0.22, "y": 0.79 },
+    { "id": "work", "label": "정비대", "x": 0.49, "y": 0.50 },
+    { "id": "hall", "label": "캠핑존", "x": 0.81, "y": 0.58 },
+    { "id": "phone", "label": "부품창고", "x": 0.18, "y": 0.48 }
   ],
   "easterEgg": {
     "id": "egg_golden_wrench",

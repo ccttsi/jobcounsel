@@ -3,10 +3,11 @@
   "name": "한정판 팝업 & 빈티지 경매샵",
   "shortName": "한정판 경매샵",
   "primaryAxis": "E",
-  "accent": "#c9851b",
-  "accentInk": "#1c1408",
-  "floorColor": "#231e18",
-  "wallColor": "#362e24",
+  "accent": "#f79617",
+  "accentInk": "#2e222f",
+  "floorColor": "#2e222f",
+  "wallColor": "#3e3546",
+  "signatureTags": ["경매 망치 낙찰 타이밍", "VIP 호가·입찰 열기 조절", "진품·빈티지 즉시 감별"],
   "tagline": "입담·협상·현장 텐션! 90초 만에 완판 기록 세울 대타 모여라!",
   "openingHook": "2026년 최저시급 10,320원 꿀알바에 판매 인센티브까지! 오늘 팝업 완판시키면 두둑이 쏜다!",
   "boss": {
@@ -24,10 +25,10 @@
     ]
   },
   "zones": [
-    { "id": "counter", "label": "경매카운터", "x": 0.18, "y": 0.68 },
-    { "id": "work", "label": "라이브부스", "x": 0.50, "y": 0.40 },
-    { "id": "hall", "label": "팝업무대", "x": 0.80, "y": 0.66 },
-    { "id": "phone", "label": "VIP핫라인", "x": 0.22, "y": 0.34 }
+    { "id": "counter", "label": "경매카운터", "x": 0.50, "y": 0.80 },
+    { "id": "work", "label": "라이브부스", "x": 0.18, "y": 0.55 },
+    { "id": "hall", "label": "팝업무대", "x": 0.50, "y": 0.45 },
+    { "id": "phone", "label": "VIP핫라인", "x": 0.82, "y": 0.55 }
   ],
   "easterEgg": {
     "id": "egg_soldout_gavel",

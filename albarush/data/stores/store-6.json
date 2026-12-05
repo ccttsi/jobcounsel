@@ -3,10 +3,11 @@
   "name": "24시 만능 편의·문서/복사 창구",
   "shortName": "24시 만능창구",
   "primaryAxis": "C",
-  "accent": "#3b66b0",
-  "accentInk": "#f7faff",
-  "floorColor": "#1f2329",
-  "wallColor": "#2e3540",
+  "accent": "#4d65b4",
+  "accentInk": "#e7d5b3",
+  "floorColor": "#323353",
+  "wallColor": "#3e3546",
+  "signatureTags": ["선입선출·택배 컨베이어 분류", "복사기 토너·온도 게이지", "유통기한·시재 정밀 스캔"],
   "tagline": "시재 오차 0원, 택배·복사·도시락 진열까지 칼각 대타 환영!",
   "openingHook": "2026년 최저시급 10,320원 꿀알바! 시재랑 선입선출만 칼같이 맞추면 정산 때 보너스 딱 맞춰 줄게!",
   "boss": {
@@ -24,10 +25,10 @@
     ]
   },
   "zones": [
-    { "id": "counter", "label": "POS카운터", "x": 0.18, "y": 0.68 },
-    { "id": "work", "label": "복사·제본존", "x": 0.50, "y": 0.40 },
-    { "id": "hall", "label": "신선진열대", "x": 0.80, "y": 0.66 },
-    { "id": "phone", "label": "택배접수대", "x": 0.22, "y": 0.34 }
+    { "id": "counter", "label": "POS카운터", "x": 0.21, "y": 0.74 },
+    { "id": "work", "label": "복사·제본존", "x": 0.81, "y": 0.50 },
+    { "id": "hall", "label": "신선진열대", "x": 0.48, "y": 0.44 },
+    { "id": "phone", "label": "택배접수대", "x": 0.78, "y": 0.80 }
   ],
   "easterEgg": {
     "id": "egg_zero_variance",
