@@ -122,17 +122,18 @@ html:not([data-jc-imm]) .jchm .rule{opacity:1}
 /* ── 관측 요약 띠 ── */
 /* 칸은 minmax(0,1fr) — 1fr만 쓰면 긴 이름표가 최소 폭을 밀어 올려 오른쪽 카드가 화면 밖으로 잘린다.
    두 카드는 같은 격자 줄에 앉으므로 높이가 같고, 안쪽 두 줄(이름표 / 이름·값)도 같은 활자를 써서 높이가 같다. */
-.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px 0 0}
+.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:8px;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line)}
 @media (max-width:599px){.deck .dk:nth-child(n+3){display:none}}
-@media (min-width:900px){.deck{grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 0 0}}
-.dk{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:baseline;column-gap:8px;row-gap:0;min-width:0;min-height:48px;padding:4px 11px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:3px 3px 0 var(--dk-edge);text-align:left}
-.dk .lb{grid-column:1/-1;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--dim);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:900px){.deck{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px}}
+.dk{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:baseline;column-gap:8px;row-gap:0;min-width:0;min-height:52px;padding:6px 12px;border:0;border-radius:0;background:none;text-align:left}
+.dk+.dk{border-left:1px solid var(--line)}
+.dk .lb{grid-column:1/-1;font-size:11.5px;font-weight:750;letter-spacing:-.01em;color:var(--dim);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dk .nmw{display:flex;align-items:baseline;gap:4px;min-width:0}
 .dk .nm{min-width:0;font-size:13.5px;font-weight:750;line-height:1.35;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dk em{flex:none;font-style:normal;font-size:11px;font-weight:800;line-height:1;color:var(--dim);white-space:nowrap}
 .dk .t{justify-self:end;font-size:15px;font-weight:850;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
 .dk.cold .t{color:var(--cold)}.dk.hot .t{color:var(--hot)}
-@media (hover:hover){.dk:hover{border-color:var(--line-2)}}
+@media (hover:hover){.dk:hover{background:var(--soft,rgba(0,0,0,.03))}}
 
 /* ── 본문 ── */
 .grid{display:block;padding-top:8px}
