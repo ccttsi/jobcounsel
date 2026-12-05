@@ -3,10 +3,11 @@
   "name": "포근한 동네 북&펫 라운지",
   "shortName": "동네 북&펫라운지",
   "primaryAxis": "S",
-  "accent": "#4d8b55",
-  "accentInk": "#f7fff8",
-  "floorColor": "#27231e",
-  "wallColor": "#3a332b",
+  "accent": "#239063",
+  "accentInk": "#e7d5b3",
+  "floorColor": "#4d2b32",
+  "wallColor": "#3e3546",
+  "signatureTags": ["라떼 쟁반 흔들림 균형", "댕냥이·손님 표정 읽기", "그림책·간식 캐치 & 분류"],
   "tagline": "책 냄새랑 댕냥이 발소리! 사람 마음 잘 읽는 따뜻한 대타 구해요!",
   "openingHook": "2026년 최저시급 10,320원 꿀알바라 적혀 있었죠? 손님도 강아지도 웃게 해 주면 정산 때 챙겨 드릴게요!",
   "boss": {
@@ -24,10 +25,10 @@
     ]
   },
   "zones": [
-    { "id": "counter", "label": "음료카운터", "x": 0.18, "y": 0.68 },
-    { "id": "work", "label": "펫케어존", "x": 0.50, "y": 0.40 },
-    { "id": "hall", "label": "독서라운지", "x": 0.80, "y": 0.66 },
-    { "id": "phone", "label": "서재코너", "x": 0.22, "y": 0.34 }
+    { "id": "counter", "label": "음료카운터", "x": 0.19, "y": 0.76 },
+    { "id": "work", "label": "펫케어존", "x": 0.47, "y": 0.50 },
+    { "id": "hall", "label": "독서라운지", "x": 0.78, "y": 0.78 },
+    { "id": "phone", "label": "서재코너", "x": 0.80, "y": 0.46 }
   ],
   "easterEgg": {
     "id": "egg_paw_bookmark",
