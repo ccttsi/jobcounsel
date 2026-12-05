@@ -2627,8 +2627,10 @@ function sectorHits(q){
     var tg=tags.filter(function(x){return x.toLowerCase().indexOf(ql)>=0;});
     if(tg.length){score+=3;why='관련 주제: '+tg.slice(0,3).join(', ');}
     if(secDesc(t).toLowerCase().indexOf(ql)>=0)score+=1;
-    /* 색인을 아직 못 받았을 때도 «찾던 낱말»을 들고 섹터로 간다 — 도착한 화면이 검색창을 채우고 바로 거른다 */
-    if(score)out.push({path:t.path+(q?(t.path.indexOf('?')<0?'?q='+encodeURIComponent(q):''):''),id:t.id,title:t.title,no:t.no,kind:t.app?'app':'sector',badge:t.badge,why:why,s:score,sub:secSub(t)});
+    /* 색인을 아직 못 받았을 때도 «찾던 낱말»을 들고 섹터로 간다 — 도착한 화면이 검색창을 채우고 바로 거른다.
+       단, 섹터 이름·별칭에 걸린 낱말(«기업» → 기업 명함첩)은 그 섹터를 찾은 것이지 섹터 안에서 찾을 낱말이 아니므로 넘기지 않는다 */
+    var nameHit=t.title.toLowerCase().indexOf(ql)>=0||t.badge.toLowerCase().indexOf(ql)>=0;
+    if(score)out.push({path:t.path+(q&&!nameHit?(t.path.indexOf('?')<0?'?q='+encodeURIComponent(q):''):''),id:t.id,title:t.title,no:t.no,kind:t.app?'app':'sector',badge:t.badge,why:why,s:score,sub:secSub(t)});
   });
   out.sort(function(a,b){return b.s-a.s;});return out;
 }

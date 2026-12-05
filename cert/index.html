@@ -598,6 +598,32 @@ a.tile{text-decoration:none;color:inherit}
 .tabs a.pl-tab[aria-current="page"]{border-color:var(--acc);background:var(--acc);color:var(--on-acc)}
 .tabs a.pl-tab i{background:currentColor;border-radius:2px}
 @media (max-width:520px){.tabs a.pl-tab{font-size:14.5px;padding:8px 11px 7px}}
+
+/* 고급화 1차(2026-12-05): 알약·서류철 상자·띄운 그림자를 걷고, 위계는 선 한 줄과 글자 무게로 */
+.hero h1{font-weight:720;letter-spacing:-.038em}
+.tabs{border-bottom:1px solid var(--line-2)}
+.tabs-in{gap:2px}
+.tabs a,.tabs a.pl-tab{border:0;border-radius:0;background:none;padding:8px 12px 9px;font-weight:650}
+.tabs a i{width:7px;height:7px;border-radius:50%}
+.tabs a[aria-current="page"]{background:none;color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.tabs a[aria-current="page"] small{opacity:1;color:var(--dim)}
+.tabs a.pl-tab{color:var(--acc)}
+.tabs a.pl-tab[aria-current="page"]{background:none;color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+@media (max-width:520px){.tabs a,.tabs a.pl-tab{padding:8px 10px 9px}}
+.sb input{height:52px;border-radius:10px;box-shadow:none}
+.sb>svg{top:16px}
+.sb .clr{top:6px}
+.eg button{min-width:44px;border:0;padding:3px 6px;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px}
+.eg button:hover{color:var(--acc);text-decoration-color:currentColor}
+.chips a,.opts button,.fl-t{border-radius:8px}
+.opts button{background:none}
+.fg>summary em,.act button{border-radius:4px}
+.cdef{border-radius:0;background:none;border-left:3px solid var(--c,var(--acc));padding:4px 0 4px 14px}
+.tile{border-radius:10px}
+.ptabs{padding:0;gap:0;border-radius:0;background:none;border-bottom:1px solid var(--line-2)}
+.ptabs button{border-radius:0}
+.ptabs button[aria-selected="true"]{background:none;box-shadow:inset 0 -2px 0 var(--ink)}
+.r-n{font-weight:680}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
@@ -630,7 +656,7 @@ a.tile{text-decoration:none;color:inherit}
     <div>
       <h1>나라가 정한 자격 <span id="heroN">830</span>건,<br><em>무엇을 어떻게 보는지</em> 한 장씩 펼칩니다.</h1>
       <p>국가기술자격부터 면허, 국가공인 민간자격, 능력검정까지 네 갈래로 나누어 시행처·소관부처·시험과목·시험방식·합격기준·시행 패턴을 찾습니다. 과목 이름이나 관련 직업으로 찾아도 됩니다.</p>
-      <a class="hero-plan" href="#plan">2027년 일정으로 역산하기 →</a>
+      <a class="hero-plan" href="#plan">2027년 일정으로 역산하기</a>
     </div>
     <div class="deck">
       <div class="lic" aria-label="수록 자료 집계">

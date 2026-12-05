@@ -81,7 +81,7 @@ a{color:inherit}
 /* 첫머리 */
 .hero{padding:16px 0 8px}
 .hero h1{margin:0;font-size:clamp(28px,1.9vw + 20.5px,42px);line-height:1.25;font-weight:850;letter-spacing:-.045em;text-wrap:balance}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--t1),var(--t2) 55%,var(--t3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 em{font-style:normal;color:var(--t1)}
 .hero p{margin:8px 0 0;color:var(--muted);font-size:16px;max-width:44em}
 
 /* 여정 레일: 4개 역 */
@@ -811,7 +811,7 @@ function stationCard(s){
   h+='<p class="who"><b>대상</b>'+esc(s.who)+'</p><ul class="core">'+s.core.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>';
   if(s.widget==='ui')h+=uiWidget();
   h+='<div class="tip"><p><b>실무 팁</b>'+esc(s.tip)+'</p><p class="ask"><b>상담에서 물어볼 질문</b>'+esc(s.ask)+'</p></div>';
-  h+='<p class="where"><span>창구 · '+esc(s.where)+'</span>'+(s.url?'<a href="'+esc(s.url)+'"'+(/^https?:/.test(s.url)?' target="_blank" rel="noopener"':'')+'>'+(/^https?:/.test(s.url)?'공식 안내 열기 ↗':'자료실에서 보기 →')+'</a>':'')+'</p>';
+  h+='<p class="where"><span>창구 · '+esc(s.where)+'</span>'+(s.url?'<a href="'+esc(s.url)+'"'+(/^https?:/.test(s.url)?' target="_blank" rel="noopener"':'')+'>'+(/^https?:/.test(s.url)?'공식 안내 열기 ↗':'자료실에서 보기')+'</a>':'')+'</p>';
   h+='<p class="basis">근거 · '+esc(s.basis)+'</p>';
   h+='<button type="button" class="board" data-board="'+s.id+'" aria-pressed="'+on+'">'+TICKET+'<span class="off">이 역에 탑승</span><span class="on">탑승 완료 · 다시 누르면 내림</span></button></article>';
   return h;
@@ -1257,11 +1257,11 @@ function sigSlide(t){
     +'<span class="a"><span class="v"><b class="num">'+esc(t.value)+'</b><span>'+esc(t.label)+'</span></span>'
     +((t.period||t.delta)?'<span class="mt">'+esc([t.period,t.delta].filter(Boolean).join(' · '))+'</span>':'')+'</span>'
     +'<span class="b">'+(t.summary?'<span class="sm">'+esc(t.summary)+'</span>':'')
-    +'<span class="rd">'+esc(sigDate(t.date))+' 브리핑에서 보기 →</span></span></a>';}
+    +'<span class="rd">'+esc(sigDate(t.date))+' 브리핑에서 보기</span></span></a>';}
 function aiToday(){
   var list=(SIG&&SIG.items)||[];
   if(!list.length){var t=AI.headline;
-    return '<a class="ai-today" data-jc-ignore href="'+esc(t.briefing)+'" title="'+esc(t.title)+'"><span class="k">오늘의 신호 · '+esc(sigDate(t.date))+' <span>브리핑 1면 →</span></span><span class="v"><b class="num">'+esc(t.value)+'</b><span>'+esc(t.label)+' · '+esc(t.period)+' · '+esc(t.delta)+'</span></span></a>';}
+    return '<a class="ai-today" data-jc-ignore href="'+esc(t.briefing)+'" title="'+esc(t.title)+'"><span class="k">오늘의 신호 · '+esc(sigDate(t.date))+' <span>브리핑 1면</span></span><span class="v"><b class="num">'+esc(t.value)+'</b><span>'+esc(t.label)+' · '+esc(t.period)+' · '+esc(t.delta)+'</span></span></a>';}
   var h='<div class="ai-today" data-jc-still><div class="k"><span>오늘의 신호 <b class="num" id="sigPos">1 / '+list.length+'</b> · <span class="d" id="sigDate">'+esc(sigDate(list[0].date))+'</span></span>'
     +'<span class="sgn"><button type="button" data-sig="prev" aria-controls="sigTrk" aria-label="이전 날짜 AI 소식" disabled>‹</button><button type="button" data-sig="next" aria-controls="sigTrk" aria-label="다음 날짜 AI 소식">›</button></span></div>'
     +'<div class="trk" id="sigTrk" role="group" aria-label="날짜별 AI 소식">'+list.map(sigSlide).join('')+'</div></div>';

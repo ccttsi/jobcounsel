@@ -1134,9 +1134,12 @@
     var door = it.id && it.id.indexOf('sector:') === 0;
     /* 주소에 이미 ?q=나 #…(색인이 만든 정확한 자리)가 있으면 그대로 둔다.
        없으면 «찾은 낱말»을 실어 보낸다 — 섹터 첫 화면으로만 떨어져 다시 찾게 되는 일을 막는다.
-       섹터 문(door)에서 들어갈 때도 찾던 낱말을 들고 간다(그 섹터가 검색창을 채우고 바로 거른다). */
+       섹터 문(door)에서 들어갈 때도 찾던 낱말을 들고 간다(그 섹터가 검색창을 채우고 바로 거른다).
+       단, 낱말이 섹터 이름에 걸린 것(«기업» → 기업 명함첩)이면 그 섹터를 찾은 것이라 싣지 않는다 —
+       도착한 화면 검색창에 «기업»이 남아 다시 지워야 하던 문제(2026-12-05 태화님 제보). */
     if (url && url.indexOf('?') < 0 && url.indexOf('#') < 0) {
-      var w = door ? CURQ : ((mw && compact(it.title).indexOf(compact(mw)) >= 0) ? mw : (it.title || mw));
+      var nameHit = door && CURQ && compact(it.title).indexOf(compact(CURQ)) >= 0;
+      var w = nameHit ? '' : door ? CURQ : ((mw && compact(it.title).indexOf(compact(mw)) >= 0) ? mw : (it.title || mw));
       if (w) url += '?q=' + encodeQ(w);
     }
     return { kind: 'doc', type: door ? 'sector' : 'doc', title: it.title, sector: it.sector, sectorTitle: sec.title,

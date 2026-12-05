@@ -745,7 +745,7 @@
     if (!c || c.entries.length < 2) return '';
     return '<button type="button" class="cnrow" data-chain="' + esc(c.key) + '" aria-haspopup="dialog">' +
       '<span class="k">연결고리</span> <b>' + esc(c.label) + '</b><span class="n">로 이어진 지면 <b class="num">' + c.entries.length + '</b>건</span>' +
-      '<span class="ar" aria-hidden="true">→</span></button>';
+      '</button>';
   }
   function openChain(key) {
     var p = String(key || '').split(':'), kind = p[0], id = p[1];

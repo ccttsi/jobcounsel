@@ -151,7 +151,7 @@
       + ticks
       + '</svg></div>'
       + '<div class="th-x">'
-      + '<div class="th-h"><b>' + (side === 'domestic' ? '국내' : '글로벌') + '</b><span>' + (side === 'domestic' ? 'KR' : 'World') + '</span></div>'
+      + '<div class="th-h"><b>' + (side === 'domestic' ? '국내' : '글로벌') + '</b></div>'
       + '<div class="th-v" style="color:' + tempVar(t) + '">' + (t == null ? '—' : sign(t.toFixed(1))) + '<span class="u">℃</span></div>'
       + '<div class="th-b">' + esc(band) + '</div>'
       + '<div class="th-c"><i aria-hidden="true">' + dots + '</i><span>근거 ' + used + '/' + total + '축</span></div>'

@@ -231,7 +231,7 @@ function pager(key,total,size){
   return '<nav class="pg" aria-label="쪽 넘기기" data-pgbox="'+key+'"><button data-pg="'+key+'" data-v="'+(c-1)+'" aria-label="이전 쪽"'+(c===0?' disabled':'')+'>‹</button>'+b.join('')+'<button data-pg="'+key+'" data-v="'+(c+1)+'" aria-label="다음 쪽"'+(c===n-1?' disabled':'')+'>›</button></nav><p class="pg-info">'+num(c*size+1)+'–'+num(Math.min(total,(c+1)*size))+' / '+num(total)+'</p>';
 }
 function sec(title,body,small,attr,perKey){return '<section class="sec"'+(attr||'')+'><h3'+(perKey?' class="has-per"':'')+'>'+title+(small?'<small>'+small+'</small>':'')+(perKey?perSel(perKey):'')+'</h3>'+body+'</section>';}
-var AR='<span class="ar" aria-hidden="true">›</span>';
+var AR='';
 
 function deptRow(r,showUni){var u=U[r.university_id];
   var sub=showUni?[u.reg,typeOf(u)].filter(Boolean).join(' · '):[dot(r.college&&r.college!=='단과대구분없음'?r.college:''),r.degree,r.duration,r.shift].filter(Boolean).join(' · ');
@@ -304,7 +304,7 @@ function deptView(id){
   if(meta.length)h+='<div class="meta">'+meta.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div>';
   var cls=[r.standard_class_major,r.standard_class_middle,r.standard_class_minor].filter(function(x){return x&&x.indexOf('N.C.E')<0;}).map(dot);
   if(m){
-    h+='<a class="cta" href="'+decalLink(std)+'">커리어데칼코마니에서 「'+esc(m.name)+'」 보기 →</a>';
+    h+='<a class="cta" href="'+decalLink(std)+'">커리어데칼코마니에서 「'+esc(m.name)+'」 보기</a>';
   }
   h+=sec('분류',(cls.length?'<p>'+esc(cls.join(' › '))+'</p>':'')+(m?'<p>표준학과: <b>'+esc(m.name)+'</b>'+(r.est?' <span class="badge">추정</span>':'')+'</p>':'<p>표준학과와 연결되지 않은 학과입니다.</p>')+(r.est?'<p class="warn">대학알리미 분류(소계열)가 같은 학과들이 가장 많이 속한 표준학과로 추정했습니다.</p>':''));
   if(m){
