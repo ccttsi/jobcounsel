@@ -428,7 +428,7 @@
               ? '<div class="lf-guide-refs"><span class="lf-label" style="margin:0;font-size:0.74rem">결합된 위트 자료:</span>' +
                   it.evidence.slice(0, 3).map(function (ev) {
                     var href = ev.url ? ('/' + ev.url.replace(/^\.?\//, '')) : '/';
-                    return '<a class="lf-guide-ref" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(ev.title) + ' →</a>';
+                    return '<a class="lf-guide-ref" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(ev.title) + '</a>';
                   }).join('') +
                 '</div>'
               : '') +
@@ -612,12 +612,12 @@
   }
 
   var TRACK_TITLES = {
-    1: '01 · 공고 입력 & 분석 시작',
-    2: '02 · 직무 해체 & 내 역량 입력',
-    3: '03 · 자소서 논리 전략',
-    4: '04 · 포트폴리오 목차 설계',
-    5: '05 · 면접 & 1분 프롬프터',
-    6: '06 · 전자서명 스튜디오'
+    1: '공고 입력 및 분석',
+    2: '직무 해체 및 내 역량',
+    3: '자소서 논리 전략',
+    4: '포트폴리오 목차 설계',
+    5: '면접 및 1분 프롬프터',
+    6: '전자서명 스튜디오'
   };
   var parsedOverride = null;
 
@@ -832,8 +832,70 @@
     var markBtn = document.getElementById('lf-mark-done');
     if (markBtn) {
       var curDone = !!doneSteps[currentStep];
-      markBtn.textContent = curDone ? '완료됨 ✓' : '이 트랙 완료 ✓';
+      markBtn.textContent = curDone ? '완료됨' : '이 트랙 완료';
       markBtn.classList.toggle('done', curDone);
+    }
+
+    updateEasterEggs(doneCount);
+  }
+
+  var EGG_HINTS = {
+    dev: [
+      '코드 양보다 "왜 이 구조를 택했는가"의 트레이드오프 한 문장을 먼저 봅니다.',
+      '팀 프로젝트에서 본인 기여 지분과 직접 고친 병목 수치를 분리해 적으세요.',
+      '배포 후 장애나 예외를 어떻게 발견·수정했는지가 신입 변별력 1순위입니다.'
+    ],
+    pm: [
+      '기능 나열보다 "이번 범위에서 과감히 뺀 기능과 이유"에 실무 감각이 드러납니다.',
+      '지표가 안 나왔던 실패 가설과 다음 수정안을 솔직히 적으면 신뢰가 올라갑니다.',
+      '개발·디자인과 의견이 부딪혔을 때 사용한 객관적 판단 기준을 한 줄로 준비하세요.'
+    ],
+    design: [
+      '최종 시안만 보여주기보다 버린 시안 1개와 비교해 선택 근거를 설명하세요.',
+      '빈 화면·오류·긴 텍스트 같은 엣지케이스 처리가 실무 완성도를 가릅니다.',
+      '개발 핸드오프 과정에서 달라진 구현을 어떻게 조율했는지 사례를 꼭 챙기세요.'
+    ],
+    counsel: [
+      '상담 사례는 실명·연락처 등 개인정보를 100% 비식별 처리했는지부터 봅니다.',
+      '제도 요건이 안 맞는 내담자에게 대안 경로를 제시한 경험이 핵심 강점입니다.',
+      '최신 고용정책·노동법 변경점을 본인만의 체크리스트로 정리하는 루틴을 강조하세요.'
+    ]
+  };
+
+  function buildBonusClosingScript() {
+    var ctx = getUserContext();
+    var kw = (ctx.keywords && ctx.keywords.length) ? ctx.keywords.slice(0, 2).join('과 ') : '핵심 직무 역량';
+    var must0 = (ctx.must && ctx.must[0]) ? ctx.must[0].slice(0, 32) : (ctx.role + ' 실무');
+    return '마지막으로 한 말씀 드리겠습니다.\n오늘 면접에서 ' + ctx.role + ' 팀이 지금 가장 중요하게 보는 과제가 ' + must0 + '이라는 점을 다시 확인했습니다.\n저는 ' + kw + '을 바탕으로 입사 후 첫 30일은 기존 흐름을 빠르게 익히고, 60일 안에 측정 가능한 작은 개선을 만들어 내겠습니다.\n기회를 주신다면 바로 현장에 보탬이 되는 동료로 증명하겠습니다. 감사합니다.';
+  }
+
+  function updateEasterEggs(doneCount) {
+    var midUnlocked = !!(doneSteps[1] && doneSteps[2] && doneSteps[3]);
+    var allUnlocked = doneCount >= 6;
+    var lockEl = document.getElementById('lf-egg-lock');
+    var midEl = document.getElementById('lf-egg-mid');
+    var midBody = document.getElementById('lf-egg-mid-body');
+    var allEl = document.getElementById('lf-egg-all');
+    var allBody = document.getElementById('lf-egg-all-body');
+    var roleKey = (document.getElementById('lf-role') || {}).value || 'dev';
+
+    if (lockEl) {
+      if (allUnlocked) lockEl.hidden = true;
+      else if (midUnlocked) { lockEl.hidden = false; lockEl.textContent = '남은 트랙을 모두 완료하면 보너스 30초 클로징 스크립트가 열립니다.'; }
+      else { lockEl.hidden = false; lockEl.textContent = '트랙 1~3을 완료하면 숨은 면접관 시선 힌트가 열립니다.'; }
+    }
+    if (midEl && midBody) {
+      midEl.hidden = !midUnlocked;
+      if (midUnlocked) {
+        var hints = EGG_HINTS[roleKey] || EGG_HINTS.dev;
+        midBody.innerHTML = '<ul class="lf-egg-list">' + hints.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    if (allEl && allBody) {
+      allEl.hidden = !allUnlocked;
+      if (allUnlocked) {
+        allBody.textContent = buildBonusClosingScript();
+      }
     }
   }
 
@@ -850,7 +912,7 @@
     var titleEl = document.getElementById('lf-now-title');
     if (titleEl) titleEl.textContent = TRACK_TITLES[currentStep] || '';
     var countEl = document.getElementById('lf-step-counter');
-    if (countEl) countEl.textContent = 'TRACK 0' + currentStep + ' / 06';
+    if (countEl) countEl.textContent = currentStep + ' / 6';
 
     if (prevStep !== currentStep) {
       spinDeg += 120;
@@ -866,7 +928,7 @@
     var prevBtn = document.getElementById('lf-prev');
     var nextBtn = document.getElementById('lf-next');
     if (prevBtn) prevBtn.disabled = currentStep === 1;
-    if (nextBtn) nextBtn.textContent = currentStep === 6 ? '처음으로 ↺' : '다음 ▶';
+    if (nextBtn) nextBtn.textContent = currentStep === 6 ? '처음으로' : '다음';
     syncDoneUI();
     try { window.dispatchEvent(new CustomEvent('lf-step-change', { detail: { step: currentStep } })); } catch (e) {}
   }
@@ -1355,7 +1417,7 @@
       var companyText = companyBrief
         ? ((companyName ? ('<strong>' + esc(companyName) + '</strong> · ') : '') + esc(companyBrief) + (parsedOverride && parsedOverride.byok ? ' <span class="lf-pill">위트 비서(내 키) 연동</span>' : ' <span class="lf-pill">공고·무료 AI 분석</span>'))
         : (companyUrl
-            ? ('채용공고 출처(<strong>' + esc(companyName || hostLabel || '입력 URL') + '</strong>)를 Track 01에서 <strong>공고 분석 시작</strong>으로 읽으면 기업 방향·인재상 연결 포인트를 자동으로 정리합니다. ' + (hasSession ? '<span class="lf-pill">위트 로그인(내 키) 활성</span>' : '<a href="/company/" target="_blank" rel="noopener noreferrer" style="color:var(--lime)">위트 기업 명함첩에서 찾기 →</a>'))
+            ? ('채용공고 출처(<strong>' + esc(companyName || hostLabel || '입력 URL') + '</strong>)를 트랙 1에서 <strong>공고 분석 시작</strong>으로 읽으면 기업 방향·인재상 연결 포인트를 자동으로 정리합니다. ' + (hasSession ? '<span class="lf-pill">위트 로그인(내 키) 활성</span>' : '<a href="/company/" target="_blank" rel="noopener noreferrer" style="color:var(--lime)">위트 기업 명함첩에서 찾기</a>'))
             : 'Track 01에 채용공고 본문을 붙여 넣으면 기업 사업 방향·인재상 연결 포인트를 함께 정리합니다. (위트 로그인·내 Gemini 키 등록 시 심층 조회 자동 연동)');
 
       essayEl.innerHTML =
@@ -1521,7 +1583,7 @@
           parsedOverride = null;
           // URL 입력 모드에서 사이트 보안·접근 규정으로 막힌 경우: 다음 트랙으로 넘어가지 않고 현 화면에서 명확히 고지
           if (url && !txt && !hasImg) {
-            if (btn) { btn.disabled = false; btn.textContent = '공고 분석 시작 →'; }
+            if (btn) { btn.disabled = false; btn.textContent = '공고 분석 시작'; }
             if (stEl) {
               var msg = (data && data.message)
                 ? data.message
@@ -1541,7 +1603,7 @@
               : '공고 본문 분석 완료! Track 02에서 내 역량을 입력해 보세요.';
           }
         }
-        if (btn) { btn.disabled = false; btn.textContent = '공고 분석 시작 →'; }
+        if (btn) { btn.disabled = false; btn.textContent = '공고 분석 시작'; }
         doneSteps[1] = true;
         renderAllTracks();
         goStep(2);
@@ -1564,6 +1626,32 @@
     document.querySelectorAll('#lf-sample-chips [data-sample]').forEach(function (sbtn) {
       sbtn.addEventListener('click', function () { loadSampleForRole(sbtn.getAttribute('data-sample') || 'dev', false); });
     });
+
+    var oneClickSample = document.getElementById('lf-oneclick-sample');
+    if (oneClickSample) {
+      oneClickSample.addEventListener('click', function () {
+        var rk = (roleSel && roleSel.value) || 'dev';
+        doneSteps[1] = true;
+        loadSampleForRole(rk, true);
+        syncDoneUI();
+      });
+    }
+
+    var eggSendKr = document.getElementById('lf-egg-send-kr');
+    if (eggSendKr) {
+      eggSendKr.addEventListener('click', function () {
+        var script = buildBonusClosingScript();
+        var krInput = document.getElementById('lf-kr-input');
+        var krSec = document.getElementById('lf-kr-sec');
+        var krApply = document.getElementById('lf-kr-apply');
+        if (krInput) krInput.value = script;
+        if (krSec) { krSec.value = '30'; krSec.dispatchEvent(new Event('change')); }
+        if (krApply) krApply.click();
+        goStep(5);
+        var card = document.getElementById('lf-karaoke-card');
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
 
     var goEssayBtn = document.getElementById('lf-go-essay');
     if (goEssayBtn) {

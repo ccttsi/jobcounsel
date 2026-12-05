@@ -141,8 +141,8 @@
     return n;
   }
   function pierHtml(p, i) {
-    return '<li><button type="button" class="pier press" data-p="' + esc(p.id) + '" aria-pressed="false" title="' + esc(p.label + ' — ' + p.lead) + '">' +
-      '<span class="ix">' + (i < 9 ? '0' : '') + (i + 1) + '</span><b><span class="pl">' + esc(p.label) + '</span><span class="ps">' + esc(p.short) + '</span></b>' +
+    return '<li><button type="button" class="pier press" data-p="' + esc(p.id) + '" aria-pressed="false" title="' + esc(p.label + ' · ' + p.lead) + '">' +
+      '<b><span class="pl">' + esc(p.label) + '</span><span class="ps">' + esc(p.short) + '</span></b>' +
       '<span class="n" aria-label="도구 ' + toolCount(p) + '개">' + toolCount(p) + '</span>' +
       '<span class="ld">' + esc(p.lead) + '</span></button></li>';
   }
@@ -189,7 +189,7 @@
       '<span class="side' + (cls ? ' ' + cls : '') + '">' + esc(side) + '</span>' +
       '<b>' + esc(t.title) + '</b>' + (k ? '<span class="kd">' + esc(k) + '</span>' : '') +
       (r.when ? '<span class="w">' + esc(r.when) + '</span>' : '') +
-      '<span class="ar" aria-hidden="true">→</span></a>';
+      '<span class="ar" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg></span></a>';
   }
   function lane(lbl, sub, rows, side, cls) {
     if (!rows.length) return '';
@@ -227,9 +227,9 @@
       });
       var top = order.slice().sort(function (a, b) { return cnt[b] - cnt[a] || order.indexOf(a) - order.indexOf(b); }).slice(0, 6)
         .map(function (id) { return { id: id, when: st.board.tools[id] || '' }; });
-      html = '<div class="guide"><p class="guide-t">A에서 한 칸, B에서 한 칸.<br><em>다리를 놓으면</em> 그 상담에 쓸 도구가 모입니다.</p>' +
-        '<p class="guide-s">한쪽만 골라도 됩니다. 상황을 바로 묻고 싶으면 아래 «묻기»에 적어 주세요.</p></div>' +
-        '<div class="lane"><span class="lbl">자주 걸림</span><span>여러 파트에 함께 놓인 도구</span></div>' +
+      html = '<div class="guide"><p class="guide-t">사람과 일을 연결하면 그 상담에 쓸 도구가 모입니다</p>' +
+        '<p class="guide-s">오른쪽 패널에서 내담자와 사업을 고르거나, 위 입력칸에 상황을 바로 적어 질문하세요.</p></div>' +
+        '<div class="lane"><span class="lbl">자주 쓰는 도구</span><span>여러 상담 영역에 공통으로 쓰이는 실무 도구</span></div>' +
         '<div class="rows stagger two freq">' + top.map(function (r) {
           return rowHtml(r, '×' + cnt[r.id]);
         }).join('') + '</div>';
@@ -237,7 +237,7 @@
     }
     $('tools').innerHTML = html;
     $('toolN').textContent = n ? String(n) : '';
-    if ($('stTools')) $('stTools').textContent = n ? '도구 ' + n + '종' : '도구 —';
+    if ($('stTools')) $('stTools').textContent = n ? '도구 ' + n + '종' : '도구 대기';
     stagger($('tools'));
   }
   function stagger(root) {
@@ -267,14 +267,11 @@
       if (t) t.setAttribute('aria-expanded', bank.classList.contains('open') ? 'true' : 'false');
     });
     var eC = $('endC'), eW = $('endW'), cab = $('cable');
-    var code = function (p, L) {
-      if (!p) return L + '—';
-      var list = st.board.parts.filter(function (x) { return x.group === p.group; });
-      var i = list.indexOf(p) + 1;
-      return L + (i < 10 ? '0' : '') + i;
-    };
-    $('caseCode').textContent = 'CASE ' + code(st.c, 'A') + ' × ' + code(st.w, 'B');
-    if ($('stCase')) $('stCase').textContent = $('caseCode').textContent;
+    var labelText = (st.c || st.w)
+      ? (st.c ? st.c.short : '사람 미선택') + ' × ' + (st.w ? st.w.short : '사업 미선택')
+      : '선택 없음';
+    $('caseCode').textContent = labelText;
+    if ($('stCase')) $('stCase').textContent = labelText;
     eC.textContent = st.c ? st.c.short : '사람';
     eW.textContent = st.w ? st.w.short : '일';
     eC.classList.toggle('on', !!st.c);
@@ -286,15 +283,17 @@
     renderAsks();
     showMode('tools');
     if (push) {
-      var h = [];
-      if (st.c) h.push('c=' + st.c.id);
-      if (st.w) h.push('w=' + st.w.id);
-      try { history.replaceState(null, '', location.pathname + location.search + (h.length ? '#' + h.join('&') : '')); } catch (e) {}
+      var q = [];
+      if (st.c) q.push('c=' + encodeURIComponent(st.c.id));
+      if (st.w) q.push('w=' + encodeURIComponent(st.w.id));
+      try { history.replaceState(null, '', location.pathname + (q.length ? '?' + q.join('&') : '')); } catch (e) {}
     }
   }
   function fromHash() {
+    var qs = location.search || '';
     var h = location.hash || '';
-    var c = /[#&]c=([a-z0-9-]+)/.exec(h), w = /[#&]w=([a-z0-9-]+)/.exec(h), p = /[#&]p=([a-z0-9-]+)/.exec(h);
+    var src = qs + '&' + h;
+    var c = /[?#&]c=([a-z0-9-]+)/.exec(src), w = /[?#&]w=([a-z0-9-]+)/.exec(src), p = /[?#&]p=([a-z0-9-]+)/.exec(src);
     var pc = c ? partById(c[1]) : null, pw = w ? partById(w[1]) : null;
     if (p) { var x = partById(p[1]); if (x && x.group === 'client') pc = pc || x; else if (x) pw = pw || x; }
     st.c = pc && pc.group === 'client' ? pc : null;
@@ -543,7 +542,47 @@
 
   /* ── 대화 그리기 ───────────────────────────────────── */
   var PROVIDER = { calc: '법정 산식 계산', groq: '자료실 근거 답', 'workers-ai': '자료실 근거 답', byok: '내 Gemini 키 · 한도 없음', scope: '범위 밖', guard: '안내', router: '안내' };
-  function turnHtml(t) {
+  function copyText(txt, btn, doneLabel) {
+    var orig = btn.getAttribute('data-orig') || btn.textContent;
+    btn.setAttribute('data-orig', orig);
+    function done() {
+      btn.textContent = doneLabel || '복사됨';
+      btn.classList.add('copied');
+      setTimeout(function () { btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done).catch(function () { fallbackCopy(txt, done); });
+    } else {
+      fallbackCopy(txt, done);
+    }
+  }
+  function fallbackCopy(txt, cb) {
+    try {
+      var ta = d.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      d.body.appendChild(ta); ta.select(); d.execCommand('copy'); d.body.removeChild(ta);
+      cb();
+    } catch (e) {}
+  }
+  function memoFromTurn(t) {
+    var now = new Date();
+    var yyyy = now.getFullYear(), mm = String(now.getMonth() + 1).padStart(2, '0'), dd = String(now.getDate()).padStart(2, '0');
+    var lines = ['[IAP·상담일지 메모] ' + yyyy + '/' + mm + '/' + dd];
+    if (st.c || st.w) lines.push('상담 조합: ' + (st.c ? st.c.label : '미선택') + ' × ' + (st.w ? st.w.label : '미선택'));
+    lines.push('질문: ' + (t.q || ''));
+    if (t.a) lines.push('', '답변 요약:', String(t.a).replace(/\*\*([^*\n]+)\*\*/g, '$1'));
+    if (t.graph && t.graph.length) {
+      lines.push('', '연관 제도·법령:');
+      t.graph.forEach(function (g) { lines.push('- [' + g.k + '] ' + g.t); });
+    }
+    if (t.refs && t.refs.length) {
+      lines.push('', '확인한 근거:');
+      t.refs.forEach(function (r, i) { lines.push((i + 1) + '. ' + r.title + (r.sector ? ' (' + r.sector + ')' : '')); });
+    }
+    return lines.join('\n');
+  }
+  function turnHtml(t, idx) {
     var h = '<div class="qb">' + esc(t.q) + '</div>';
     if (t.mask) h += '<div class="mask-tag">' + esc(t.mask) + '</div>';
     if (t.wait) {
@@ -551,10 +590,10 @@
     }
     h += '<div class="ab">';
     if (t.fallback) {
-      h += '<div class="ab-h"><span class="badge warn">찾은 자료</span></div>' +
+      h += '<div class="ab-h"><span class="badge warn">찾은 자료</span><button type="button" class="memo-copy press" data-copy-turn="' + idx + '">IAP·상담일지 메모 복사</button></div>' +
         '<div class="ab-body"><p>지금은 답을 쓰지 못했어요. 아래 자료에서 바로 확인할 수 있어요.</p></div>';
     } else {
-      h += '<div class="ab-h"><span class="badge">' + esc(PROVIDER[t.provider] || '답') + '</span></div>' +
+      h += '<div class="ab-h"><span class="badge">' + esc(PROVIDER[t.provider] || '답') + '</span><button type="button" class="memo-copy press" data-copy-turn="' + idx + '">IAP·상담일지 메모 복사</button></div>' +
         '<div class="ab-body">' + rich(t.a) + '</div>';
     }
     /* 지식 그래프가 가리킨 예외·제한·근거 법령 — 답이 빠뜨려도 확인할 수 있게 두 줄까지(누르는 곳 아님). */
@@ -585,10 +624,10 @@
     $('newChat').hidden = st.thread.length === 0;
     $('chatN').textContent = st.thread.length ? String(st.thread.length) : '';
     Array.prototype.slice.call(th.querySelectorAll('.turn')).forEach(function (n) { n.remove(); });
-    st.thread.forEach(function (t) {
+    st.thread.forEach(function (t, idx) {
       var el = d.createElement('div');
       el.className = 'turn';
-      el.innerHTML = turnHtml(t);
+      el.innerHTML = turnHtml(t, idx);
       th.appendChild(el);
       if (t === newTurn) enter(el);
       if (t.wait && !t.go) {
@@ -751,6 +790,33 @@
     $('asks').addEventListener('click', function (e) {
       var b = e.target.closest('button');
       if (b) ask(b.textContent);
+    });
+    var qc = $('quickChips');
+    if (qc) qc.addEventListener('click', function (e) {
+      var b = e.target.closest('.qchip');
+      if (b) ask(b.getAttribute('data-q') || b.textContent);
+    });
+    var sr = $('sampleRun');
+    if (sr) sr.addEventListener('click', function () {
+      var firstAsk = $('asks').querySelector('button');
+      var firstChip = qc && qc.querySelector('.qchip');
+      if (firstAsk) ask(firstAsk.textContent);
+      else if (firstChip) ask(firstChip.getAttribute('data-q') || firstChip.textContent);
+    });
+    var sb = $('shareBridge');
+    if (sb) sb.addEventListener('click', function () {
+      var q = [];
+      if (st.c) q.push('c=' + encodeURIComponent(st.c.id));
+      if (st.w) q.push('w=' + encodeURIComponent(st.w.id));
+      var url = location.origin + location.pathname + (q.length ? '?' + q.join('&') : '');
+      copyText(url, sb, '사전 준비 링크 복사됨');
+    });
+    $('thread').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-copy-turn]');
+      if (!btn) return;
+      var idx = +btn.getAttribute('data-copy-turn');
+      var t = st.thread[idx];
+      if (t) copyText(memoFromTurn(t), btn, '메모 복사됨');
     });
     $('newChat').addEventListener('click', function () {
       if (st.busy) return;

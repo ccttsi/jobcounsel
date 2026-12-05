@@ -488,7 +488,7 @@
             '<span class="dm-issue-title">' + h.sig.label + '</span>' +
             '<span class="dm-badge ' + lvlClass + '">' + h.sig.level + '</span>' +
           '</div>' +
-          '<p class="dm-issue-desc">검출: <span class="dm-strike">「' + h.matched + '」</span> — ' + (h.sig.why || '') + '</p>' +
+          '<p class="dm-issue-desc">검출: <span class="dm-strike">「' + h.matched + '」</span> · ' + (h.sig.why || '') + '</p>' +
           (fix
             ? '<div class="dm-fix-box"><span>적법 대체안: <strong>' + fix.replace + '</strong></span>' +
               '<button type="button" class="dm-btn primary" data-fix-id="' + h.sig.id + '">원클릭 적법 교체</button></div>'
@@ -579,7 +579,7 @@
           '</div>' +
           '<p class="dm-issue-desc">' + esc(s.summary || s.oneLine || s.who || '고용24 공식 안내에서 최신 지원 요건을 확인하세요.') + '</p>' +
           '<p class="dm-issue-desc"><strong>예상 지원 규모(' + cnt + '명):</strong> 최대 <span class="num">' + fmtWon(meta.annualWon * cnt) + '</span> · ' + meta.note + '</p>' +
-          '<a class="dm-btn" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">고용24 공식 안내 →</a>' +
+          '<a class="dm-btn" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">고용24 공식 안내 열기</a>' +
         '</li>'
       );
     }).join('') + '</ul>';
@@ -625,11 +625,11 @@
               (ans.lawRefs || []).map(function (l) { return '<span class="dm-badge neutral">' + esc(l) + '</span>'; }).join('') +
               ev.slice(0, 3).map(function (e) {
                 var href = e.url ? ('/' + e.url.replace(/^\.?\//, '')) : '/';
-                return '<a class="dm-mini-btn" style="text-decoration:none" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(e.title) + ' →</a>';
+                return '<a class="dm-mini-btn" style="text-decoration:none" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(e.title) + '</a>';
               }).join('') +
             '</div>' +
           '</div>';
-        if (btn) { btn.disabled = false; btn.textContent = '노무 근거 확인 ⚡'; }
+        if (btn) { btn.disabled = false; btn.textContent = '노무 근거 확인'; }
       });
     });
   }
