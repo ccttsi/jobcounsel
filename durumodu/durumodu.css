@@ -232,6 +232,32 @@ html[data-theme="dark"] .dm-brand-sub {
 }
 @media (max-width: 599px) { .dm-brand-sub { display: none; } }
 
+/* 상단 법령 천칭 텔레메트리 (잔잔히 흔들리는 저울추) */
+.dm-telemetry {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.34rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--paper);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.dm-balance-svg { display: block; flex: none; color: var(--ink); }
+.dm-balance-beam {
+  transform-origin: 13px 6px;
+  animation: dmScaleSway 4.8s cubic-bezier(.45, 0, .55, 1) infinite;
+}
+@keyframes dmScaleSway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+@media (max-width: 919px) { .dm-tele-t { display: none; } }
+@media (max-width: 659px) { .dm-telemetry { display: none; } }
+
 .dm-toolbar {
   display: inline-flex;
   align-items: center;
@@ -426,7 +452,51 @@ html[data-theme="dark"] .dm-btn.primary {
   color: var(--muted);
   letter-spacing: .04em;
 }
-.dm-gauge-svg { width: 3.5rem; height: 3.5rem; flex-shrink: 0; transform: rotate(-90deg); }
+.dm-gauge-wrap {
+  position: relative;
+  width: 4.35rem;
+  height: 4.35rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  touch-action: manipulation;
+  transition: transform 240ms cubic-bezier(.2, 1.35, .4, 1);
+}
+@media (hover: hover) {
+  .dm-gauge-wrap:hover { transform: scale(1.07); }
+}
+.dm-gauge-wrap:active { transform: scale(0.95); }
+.dm-gauge-wrap.inspect { animation: dmMedallionInspect 460ms cubic-bezier(.2, 1.4, .35, 1) both; }
+@keyframes dmMedallionInspect {
+  0% { transform: scale(0.95) rotate(0deg); }
+  50% { transform: scale(1.08) rotate(24deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+.dm-gauge-orbit {
+  position: absolute;
+  inset: -3px;
+  width: calc(100% + 6px);
+  height: calc(100% + 6px);
+  animation: dmOrbitSpin 32s linear infinite;
+  pointer-events: none;
+}
+@keyframes dmOrbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.dm-gauge-svg { position: relative; width: 100%; height: 100%; flex-shrink: 0; transform: rotate(-90deg); }
+.dm-gauge-crest { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.dm-crest-beam {
+  transform-origin: 40px 36px;
+  animation: dmScaleSway 5.4s cubic-bezier(.45, 0, .55, 1) infinite;
+}
 .dm-gauge-bg { fill: none; stroke: var(--line); stroke-width: 6; }
 .dm-gauge-arc { fill: none; stroke: var(--ok); stroke-width: 6; stroke-linecap: butt; transition: stroke-dashoffset 420ms cubic-bezier(.2, .9, .3, 1); animation: dmDialBreath 4.2s ease-in-out infinite; }
 .dm-gauge-arc.bad { stroke: var(--seal); }
@@ -812,10 +882,11 @@ html[data-theme="dark"] .dm-btn.primary {
 @media (max-width: 599px) {
   .dm-wrap { padding: 0.9rem 0.85rem 2.5rem; }
   .dm-folio { padding: 1rem 0.85rem; }
+  .dm-gauge-wrap { width: 3.7rem; height: 3.7rem; }
   .dm-folder-bar { gap: 0.15rem; }
   .dm-folder-tab { padding: 0.5rem 0.7rem; font-size: 0.86rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .jc-ibtn, .jc-ibtn.fold svg, .dm-btn, .dm-folder-tab, .dm-folder-tab::before, .dm-tab-ink, .dm-chip, .dm-ratio-fill, .dm-gauge-arc, .dm-doc-h1, .dm-stamp, .dm-issue, .dm-issue::before { transition: none; }
-  .dm-masthead::after, .dm-dossier, .dm-h1-ln > span, .dm-doc-lead, .dm-doc-meta, .dm-gauge-arc, .jc-ibtn.t.sw svg, .dm-panel.active, .dm-issue, .dm-stamp.pop, .dm-stamp.pop::after { animation: none; }
+  .jc-ibtn, .jc-ibtn.fold svg, .dm-btn, .dm-folder-tab, .dm-folder-tab::before, .dm-tab-ink, .dm-chip, .dm-ratio-fill, .dm-gauge-arc, .dm-gauge-wrap, .dm-doc-h1, .dm-stamp, .dm-issue, .dm-issue::before { transition: none; }
+  .dm-masthead::after, .dm-dossier, .dm-h1-ln > span, .dm-doc-lead, .dm-doc-meta, .dm-gauge-arc, .dm-balance-beam, .dm-gauge-orbit, .dm-crest-beam, .dm-gauge-wrap.inspect, .jc-ibtn.t.sw svg, .dm-panel.active, .dm-issue, .dm-stamp.pop, .dm-stamp.pop::after { animation: none; }
 }

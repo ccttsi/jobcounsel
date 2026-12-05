@@ -357,6 +357,15 @@
         stamp.classList.add('pop');
       });
     }
+
+    var medallion = document.getElementById('dm-medallion');
+    if (medallion && !reduce) {
+      medallion.addEventListener('click', function () {
+        medallion.classList.remove('inspect');
+        void medallion.offsetWidth;
+        medallion.classList.add('inspect');
+      });
+    }
   }
 
   function renderStrategy() {
