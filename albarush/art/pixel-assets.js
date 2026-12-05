@@ -1019,251 +1019,446 @@ export function drawStoreMiniGameArena(ctx, W, H, storeId, ms, tSec = 0) {
 }
 
 /**
- * Interactive Pixel-Art Downtown Street Map (960x440) with 6 unique storefronts arranged
- * symmetrically in 2 balanced rows x 3 shops. Returns clickable bounding boxes.
+ * Resolve current real-time sky phase (dawn / day / sunset / night) from local clock or preview override.
  */
-export function drawDowntownStreet(ctx, W, H, stores, selectedStoreId, hoveredStoreId, animTime = 0, drawBossFn = null) {
+export function getSkyPhase(skyMode = 'auto') {
+  if (skyMode === 'dawn' || skyMode === 'day' || skyMode === 'sunset' || skyMode === 'night') {
+    return skyMode;
+  }
+  const h = new Date().getHours();
+  if (h >= 5 && h < 8) return 'dawn';
+  if (h >= 8 && h < 17) return 'day';
+  if (h >= 17 && h < 20) return 'sunset';
+  return 'night';
+}
+
+/**
+ * 2025-2027 Commercial Hi-Bit Panoramic Korean Downtown Street Map (960x480 @ 2px fine dot grid = 480x240 art pixels).
+ * Features: real-time clock-synced 4-phase Bayer-dithered sky, Seoul skyline & N-tower, utility poles & wires,
+ * staggered realistic 6 Korean storefronts separated by cozy alleys/trees/vending machine/bike rack,
+ * animated passing scooters/cars & strolling pedestrians, crosswalk signal, and dusk/night neon asphalt reflections!
+ */
+export function drawDowntownStreet(ctx, W, H, stores, selectedStoreId, hoveredStoreId, animTime = 0, drawBossFn = null, skyMode = 'auto') {
   ctx.imageSmoothingEnabled = false;
+  const u = 2; // Fine 2px Hi-Bit dot unit (480x240 logical pixel canvas!)
+  const GW = Math.floor(W / u);
+  const GH = Math.floor(H / u);
+  const phase = getSkyPhase(skyMode);
+  const isLit = phase === 'night' || phase === 'sunset';
+  const frame = Math.floor(animTime * 4);
 
-  // 1) Twilight pixel sky gradient bands
-  const skyBands = ['#141626', '#1c2038', '#262b47', '#323552'];
-  skyBands.forEach((c, i) => {
-    ctx.fillStyle = c;
-    ctx.fillRect(0, i * 16, W, 16);
+  const p = (gx, gy, gw, gh, col) => {
+    ctx.fillStyle = col;
+    ctx.fillRect(Math.round(gx) * u, Math.round(gy) * u, Math.round(gw) * u, Math.round(gh) * u);
+  };
+
+  // Bayer 2x2 dithered horizontal band blend
+  const ditherBand = (gy, colTop, colBot) => {
+    for (let x = 0; x < GW; x += 2) {
+      p(x, gy, 1, 1, colTop);
+      p(x + 1, gy, 1, 1, colBot);
+      p(x, gy + 1, 1, 1, colBot);
+      p(x + 1, gy + 1, 1, 1, colTop);
+    }
+  };
+
+  // 1) REAL-TIME 4-PHASE HI-BIT SKY (gy: 0..60)
+  const SKY_PALETTES = {
+    dawn:   ['#323353', '#484a77', '#905ea9', '#f04f78', '#f79617', '#e7d5b3'],
+    day:    ['#4d65b4', '#4d65b4', '#8fd3ff', '#8fd3ff', '#c7dcd0', '#e7d5b3'],
+    sunset: ['#323353', '#45293f', '#c32454', '#ea4f36', '#f79617', '#f9c22b'],
+    night:  ['#1b1626', '#2e222f', '#323353', '#323353', '#484a77', '#3e3546'],
+  };
+  const bands = SKY_PALETTES[phase] || SKY_PALETTES.day;
+  const bandH = 10;
+  bands.forEach((col, i) => {
+    p(0, i * bandH, GW, bandH, col);
+    if (i < bands.length - 1) ditherBand((i + 1) * bandH - 2, col, bands[i + 1]);
   });
 
-  // Twinkling pixel stars
-  for (let i = 0; i < 28; i++) {
-    const sx = (i * 73 + 19) % (W - 16) + 8;
-    const sy = 5 + ((i * 17) % 44);
-    const bright = Math.sin(animTime * 3 + i * 1.4) > 0.2;
-    ctx.fillStyle = bright ? '#fff6d6' : 'rgba(244,236,216,0.35)';
-    ctx.fillRect(sx, sy, bright ? 3 : 2, bright ? 3 : 2);
+  // Celestial body (Sun / Setting Sun / Crescent Moon & Twinkling Stars)
+  if (phase === 'night' || phase === 'dawn') {
+    const starCount = phase === 'night' ? 32 : 10;
+    for (let i = 0; i < starCount; i++) {
+      const sx = (i * 59 + 13) % (GW - 8) + 4;
+      const sy = 3 + ((i * 19) % 34);
+      const tw = (frame + i) % 5 === 0;
+      p(sx, sy, tw ? 2 : 1, tw ? 2 : 1, tw ? '#fbff86' : '#c7dcd0');
+    }
+    if (phase === 'night') {
+      p(418, 10, 10, 10, '#fbff86');
+      p(416, 12, 14, 6, '#fbff86');
+      p(421, 9, 9, 9, bands[1]);
+    } else {
+      p(228, 38, 24, 12, '#fbff86');
+      p(232, 34, 16, 4, '#f9c22b');
+    }
+  } else if (phase === 'sunset') {
+    p(222, 34, 36, 16, '#fbff86');
+    p(226, 30, 28, 4, '#f9c22b');
+    p(218, 42, 44, 8, '#f9c22b');
+  } else {
+    p(412, 9, 14, 14, '#fbff86');
+    p(414, 7, 10, 18, '#fbff86');
+    p(410, 11, 18, 10, '#fbff86');
+    p(415, 12, 8, 8, '#ffffff');
   }
 
-  // Pixel pavement & main boulevard
-  ctx.fillStyle = '#252220';
-  ctx.fillRect(0, 64, W, H - 64);
+  // Drifting multi-tone pixel clouds
+  const cloudBase = phase === 'night' ? '#3e3546' : phase === 'sunset' ? '#ea4f36' : phase === 'dawn' ? '#f04f78' : '#ffffff';
+  const cloudHi = phase === 'night' ? '#484a77' : phase === 'sunset' ? '#fbff86' : phase === 'dawn' ? '#e7d5b3' : '#ffffff';
+  const cloudSh = phase === 'night' ? '#2e222f' : phase === 'sunset' ? '#6e2727' : phase === 'dawn' ? '#625565' : '#c7dcd0';
+  const clouds = [
+    { x0: 36, y: 12, w: 46, sp: 1.8 },
+    { x0: 170, y: 8, w: 54, sp: 1.3 },
+    { x0: 310, y: 16, w: 40, sp: 2.1 },
+  ];
+  clouds.forEach((c) => {
+    const cx = Math.floor((c.x0 + animTime * c.sp) % (GW + 60)) - 30;
+    p(cx + 6, c.y, c.w - 12, 3, cloudHi);
+    p(cx + 2, c.y + 3, c.w - 4, 4, cloudBase);
+    p(cx, c.y + 7, c.w, 3, cloudSh);
+  });
 
-  // Upper promenade sidewalk
-  ctx.fillStyle = '#342f2a';
-  ctx.fillRect(0, 198, W, 24);
-  ctx.fillStyle = '#181513';
-  ctx.fillRect(0, 222, W, 3);
+  // 2) FAR SEOUL CITY SKYLINE & N-TOWER SILHOUETTE (gy: 28..60)
+  const farCol = phase === 'day' ? '#625565' : phase === 'sunset' ? '#45293f' : '#2e222f';
+  const midCol = phase === 'day' ? '#484a77' : '#2e222f';
+  const skyline = [
+    [0, 36, 28], [26, 30, 34], [58, 40, 26], [82, 26, 30], [110, 34, 38],
+    [146, 38, 28], [174, 28, 34], [268, 32, 30], [296, 24, 36], [330, 36, 30],
+    [358, 28, 34], [390, 34, 36], [424, 26, 30], [452, 38, 30],
+  ];
+  skyline.forEach(([bx, by, bw], idx) => {
+    p(bx, by, bw, 60 - by, idx % 2 === 0 ? farCol : midCol);
+    if (isLit) {
+      for (let wy = by + 4; wy < 54; wy += 6) {
+        for (let wx = bx + 4; wx < bx + bw - 5; wx += 6) {
+          if ((wx * 7 + wy * 3 + idx) % 5 < 2) {
+            p(wx, wy, 3, 3, (wx + wy) % 3 === 0 ? '#8fd3ff' : '#f9c22b');
+          }
+        }
+      }
+    }
+  });
+  // Iconic N-Seoul Tower silhouette at center-horizon (gx=238)
+  p(238, 14, 2, 46, midCol);
+  p(233, 24, 12, 5, midCol);
+  p(235, 22, 8, 2, farCol);
+  p(238, 12, 2, 2, frame % 4 === 0 ? '#ea4f36' : '#f9c22b');
 
-  // Boulevard road with dashed center lane & crosswalk
-  ctx.fillStyle = '#1d1c20';
-  ctx.fillRect(0, 225, W, 34);
-  ctx.fillStyle = '#f0b429';
-  for (let rx = 20; rx < W; rx += 64) {
-    ctx.fillRect(rx, 240, 32, 4);
+  // 3) OVERHEAD KOREAN UTILITY POLES & SAGGING POWER LINES
+  [156, 318].forEach((px) => {
+    p(px, 34, 3, 88, '#625565');
+    p(px + 2, 34, 1, 88, '#3e3546');
+    p(px - 6, 40, 15, 2, '#3e3546');
+    p(px - 4, 46, 11, 2, '#3e3546');
+  });
+  for (let wx = 0; wx < GW; wx += 4) {
+    const sag = Math.round(Math.sin(((wx % 162) / 162) * Math.PI) * 5);
+    p(wx, 41 + sag, 4, 1, '#2e222f');
   }
-  // Crosswalk stripes in center
-  ctx.fillStyle = '#d6cfc2';
-  for (let cy = 228; cy < 256; cy += 7) {
-    ctx.fillRect(Math.round(W / 2) - 24, cy, 48, 4);
+
+  // 4) GROUND, SIDEWALKS & LIVING CENTRAL AVENUE (gy: 58..240)
+  const sideCol = phase === 'night' ? '#3e3546' : '#625565';
+  const sideTile = phase === 'night' ? '#323353' : '#484a77';
+  const roadCol = phase === 'night' ? '#2e222f' : '#3e3546';
+
+  p(0, 58, GW, 66, sideCol);
+  for (let tx = 0; tx < GW; tx += 12) p(tx, 114, 1, 10, sideTile);
+  p(0, 120, GW, 2, '#f9c22b'); // Tactile Braille strip
+  p(0, 122, GW, 2, '#2e222f');
+
+  // Central Asphalt Boulevard (gy: 124..160)
+  p(0, 124, GW, 36, roadCol);
+  for (let rx = 6; rx < GW; rx += 18) {
+    p(rx, 130 + (rx % 7), 2, 1, '#2e222f');
+    p(rx + 8, 148 + (rx % 5), 2, 1, '#2e222f');
   }
+  for (let rx = 8; rx < GW; rx += 26) {
+    if (rx > 210 && rx < 268) continue;
+    p(rx, 141, 14, 2, '#f9c22b');
+  }
+  // White Zebra Crosswalk + Animated Pedestrian Traffic Light
+  for (let cy = 126; cy < 158; cy += 5) {
+    p(220, cy, 40, 3, '#e7d5b3');
+  }
+  const walkGreen = Math.floor(animTime / 4) % 2 === 0;
+  p(212, 108, 3, 16, '#3e3546');
+  p(210, 103, 7, 10, '#2e222f');
+  p(212, 105, 3, 3, walkGreen ? '#4d2b32' : '#ea4f36');
+  p(212, 109, 3, 3, walkGreen ? '#1ebc73' : '#165a4c');
 
-  // Lower main sidewalk
-  ctx.fillStyle = '#342f2a';
-  ctx.fillRect(0, 259, W, H - 259);
-  ctx.fillStyle = '#181513';
-  ctx.fillRect(0, 259, W, 3);
+  // Lower sidewalk backdrop for South shops (gy: 160..240)
+  p(0, 160, GW, 2, '#2e222f');
+  p(0, 162, GW, GH - 162, sideCol);
+  p(0, 163, GW, 2, '#f9c22b');
+  for (let tx = 0; tx < GW; tx += 12) p(tx, 165, 1, 10, sideTile);
 
-  // Glowing pixel streetlamps between buildings
-  const lampXs = [322, 638];
-  lampXs.forEach((lx) => {
-    [194, 412].forEach((ly) => {
-      ctx.fillStyle = '#475569';
-      ctx.fillRect(lx - 2, ly - 32, 4, 32);
-      ctx.fillStyle = '#f0b429';
-      ctx.fillRect(lx - 6, ly - 38, 12, 8);
-      ctx.fillStyle = 'rgba(240, 180, 41, 0.14)';
-      ctx.fillRect(lx - 18, ly - 44, 36, 24);
+  // Night/Sunset Neon Asphalt Puddle Reflections
+  if (isLit) {
+    const refls = [
+      { x: 56, col: '#ea4f36' }, { x: 224, col: '#0eaf9b' }, { x: 386, col: '#f04f78' },
+      { x: 66, col: '#91db69' }, { x: 230, col: '#f9c22b' }, { x: 392, col: '#8fd3ff' },
+    ];
+    refls.forEach((rf, i) => {
+      const shimmer = ((frame + i) % 3) * 2;
+      const ry = i < 3 ? 127 : 151;
+      p(rf.x + shimmer, ry, 28, 2, rf.col);
+      p(rf.x + 6 - shimmer, ry + 3, 18, 1, rf.col);
     });
-  });
+  }
 
-  // 2) Draw 6 distinct pixel storefronts in 2 balanced rows x 3 columns
+  const drawTree = (tx, ty) => {
+    const sway = Math.floor(animTime * 2 + tx) % 2;
+    p(tx + 5, ty + 14, 4, 12, '#7a4841');
+    p(tx + 6, ty + 14, 1, 12, '#ad7757');
+    p(tx + 2, ty + 24, 10, 3, '#3e3546');
+    p(tx + sway, ty + 4, 14, 10, '#165a4c');
+    p(tx + 2 + sway, ty + 2, 10, 10, '#239063');
+    p(tx + 4 + sway, ty, 6, 6, '#91db69');
+  };
+
+  const drawLamp = (lx, ly) => {
+    p(lx, ly - 22, 2, 22, '#3e3546');
+    p(lx - 2, ly - 24, 6, 3, '#2e222f');
+    p(lx - 1, ly - 22, 4, 2, isLit ? '#fbff86' : '#c7dcd0');
+    if (isLit) {
+      for (let dx = -8; dx <= 8; dx += 4) {
+        for (let dy = 0; dy < 12; dy += 4) {
+          if ((dx + dy) % 8 === 0) p(lx + dx, ly - 18 + dy, 2, 2, '#f9c22b');
+        }
+      }
+    }
+  };
+
+  // North Alley Props: Korean Drink Vending Machine, Swaying Trees, Bike Rack & Streetlamp
+  p(144, 96, 11, 20, '#2e222f');
+  p(145, 97, 9, 18, '#ea4f36');
+  p(146, 99, 7, 8, isLit ? '#fbff86' : '#8fd3ff');
+  p(147, 101, 2, 2, '#239063'); p(150, 101, 2, 2, '#4d65b4');
+  p(146, 110, 7, 3, '#2e222f');
+  drawTree(159, 92);
+
+  drawTree(305, 92);
+  drawLamp(325, 116);
+  p(328, 112, 8, 4, '#9babbf');
+
+  // 5) REALISTIC 6 KOREAN STOREFRONTS (Staggered with breathing alley space)
+  const layout = [
+    { gx: 12,  gy: 54, gw: 126, gh: 64 },
+    { gx: 176, gy: 52, gw: 124, gh: 66 },
+    { gx: 338, gy: 54, gw: 128, gh: 64 },
+    { gx: 14,  gy: 168, gw: 128, gh: 64 },
+    { gx: 178, gy: 166, gw: 126, gh: 66 },
+    { gx: 338, gy: 168, gw: 128, gh: 64 },
+  ];
+
   const shopRects = [];
-  const colW = 276;
-  const shopH = 148;
-  const gapX = 28;
-  const startX = Math.round((W - (colW * 3 + gapX * 2)) / 2);
-  const rowYs = [52, 274];
-
   const list = (stores || []).slice(0, 6);
-  const frame = Math.floor(animTime * 3);
 
   list.forEach((st, idx) => {
-    const col = idx % 3;
-    const row = Math.floor(idx / 3);
-    const sx = startX + col * (colW + gapX);
-    const sy = rowYs[row];
+    const box = layout[idx];
+    if (!box) return;
+    const { gx, gy, gw, gh } = box;
     const isSelected = st.id === selectedStoreId;
     const isHovered = st.id === hoveredStoreId;
 
     shopRects.push({
       storeId: st.id,
-      x: sx,
-      y: sy,
-      w: colW,
-      h: shopH,
-      anchorX: (sx + colW / 2) / W,
-      anchorY: sy / H,
+      x: gx * u,
+      y: gy * u,
+      w: gw * u,
+      h: gh * u,
+      anchorX: ((gx + gw / 2) * u) / W,
+      anchorY: (gy * u) / H,
     });
 
-    // Drop shadow
-    ctx.fillStyle = '#0e0c0b';
-    ctx.fillRect(sx + 6, sy + 6, colW, shopH);
+    p(gx + 3, gy + 4, gw, gh, '#2e222f');
 
-    // Building facade base
-    ctx.fillStyle = st.wallColor || '#332d27';
-    ctx.fillRect(sx, sy + 18, colW, shopH - 18);
-
-    // Unique storefront roof, awning & window styling per store!
     if (st.id === 'store-1') {
-      // Garage corrugated roof + orange/white striped awning + pixel bike icon
-      ctx.fillStyle = '#25211d';
-      ctx.fillRect(sx - 4, sy + 4, colW + 8, 22);
-      for (let ax = 0; ax < colW; ax += 23) {
-        ctx.fillStyle = (ax / 23) % 2 === 0 ? '#d95b2b' : '#f4ecd8';
-        ctx.fillRect(sx + ax, sy + 50, 23, 14);
+      p(gx, gy, gw, gh, '#7a4841');
+      for (let by = gy + 4; by < gy + gh; by += 4) {
+        p(gx, by, gw, 1, '#4d2b32');
+        for (let bx = gx + ((by % 8) === 0 ? 0 : 4); bx < gx + gw; bx += 8) p(bx, by - 3, 1, 3, '#4d2b32');
       }
-      // Garage shutter door left
-      ctx.fillStyle = '#475569';
-      ctx.fillRect(sx + 16, sy + 72, 110, 68);
-      ctx.fillStyle = '#334155';
-      for (let gy = 78; gy < 136; gy += 10) ctx.fillRect(sx + 20, sy + gy, 102, 4);
-      // Display window right
-      ctx.fillStyle = '#1e293b';
-      ctx.fillRect(sx + 142, sy + 74, 116, 48);
-      ctx.fillStyle = '#f0b429';
-      ctx.fillRect(sx + 166, sy + 88, 28, 20); // tent icon
+      p(gx - 2, gy, gw + 4, 4, '#3e3546');
+      p(gx - 2, gy + 4, gw + 4, 2, '#ea4f36');
+      p(gx + 6, gy + 24, 58, 38, '#2e222f');
+      for (let sy = 25; sy < 35; sy += 3) p(gx + 8, gy + sy, 54, 1, '#625565');
+      p(gx + 14, gy + 44, 12, 12, '#9babbf'); p(gx + 17, gy + 47, 6, 6, '#2e222f');
+      p(gx + 40, gy + 44, 12, 12, '#9babbf'); p(gx + 43, gy + 47, 6, 6, '#2e222f');
+      p(gx + 20, gy + 46, 26, 3, '#ea4f36'); p(gx + 30, gy + 38, 3, 10, '#f9c22b');
+      p(gx + 70, gy + 24, 50, 38, isLit ? '#484a77' : '#323353');
+      p(gx + 72, gy + 26, 46, 34, isLit ? '#f79617' : '#3e3546');
+      p(gx + 74, gy + 28, 42, 30, '#323353');
+      p(gx - 4, gy + 54, 6, 8, '#ea4f36'); p(gx - 3, gy + 57, 4, 2, '#ffffff');
     } else if (st.id === 'store-2') {
-      // Retro arcade marquee + neon cyan tube + glowing CRT window
-      ctx.fillStyle = '#111827';
-      ctx.fillRect(sx - 4, sy + 4, colW + 8, 24);
-      ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(sx + 6, sy + 26, colW - 12, 24);
-      // Glowing arcade window
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(sx + 16, sy + 66, 130, 56);
-      const crtCol = Math.floor(animTime * 4) % 2 === 0 ? '#38bdf8' : '#7dd3fc';
-      ctx.fillStyle = crtCol;
-      ctx.fillRect(sx + 28, sy + 78, 32, 28);
-      ctx.fillStyle = '#c084fc';
-      ctx.fillRect(sx + 74, sy + 78, 32, 28);
-      // Door right
-      ctx.fillStyle = '#1e293b';
-      ctx.fillRect(sx + 166, sy + 68, 90, 74);
+      p(gx, gy, gw, gh, '#323353');
+      for (let tx = gx + 8; tx < gx + gw; tx += 8) p(tx, gy + 6, 1, gh - 6, '#2e222f');
+      p(gx - 2, gy, gw + 4, 5, '#484a77');
+      p(gx + gw - 18, gy + 7, 14, 10, '#9babbf');
+      p(gx + gw - 15, gy + 9, 6, 6, frame % 2 === 0 ? '#3e3546' : '#625565');
+      p(gx - 8, gy + 10, 8, 28, '#2e222f');
+      p(gx - 7, gy + 11, 6, 26, '#0eaf9b');
+      p(gx - 5, gy + 14, 2, 4, '#fbff86'); p(gx - 5, gy + 21, 2, 4, '#fbff86'); p(gx - 5, gy + 28, 2, 4, '#fbff86');
+      p(gx + 6, gy + 24, 66, 32, '#2e222f');
+      p(gx + 8, gy + 26, 62, 28, '#1b1626');
+      [12, 32, 52].forEach((cx, i) => {
+        p(gx + cx, gy + 32, 14, 20, '#3e3546');
+        p(gx + cx + 2, gy + 34, 10, 8, (frame + i) % 2 === 0 ? '#8fd3ff' : '#f04f78');
+        p(gx + cx + 4, gy + 44, 6, 3, '#f9c22b');
+      });
+      p(gx + 76, gy + 24, 42, 40, '#2e222f');
+      p(gx + 78, gy + 26, 38, 36, '#3e3546');
     } else if (st.id === 'store-3') {
-      // Boutique scalloped awning + glowing neon pink/gold studio showcase
-      ctx.fillStyle = '#2b2030';
-      ctx.fillRect(sx - 4, sy + 6, colW + 8, 20);
-      for (let ax = 0; ax < colW; ax += 23) {
-        ctx.fillStyle = (ax / 23) % 2 === 0 ? '#c84b6b' : '#f0b429';
-        ctx.fillRect(sx + ax, sy + 50, 23, 14);
+      p(gx, gy, gw, gh, '#e7d5b3');
+      p(gx, gy + 44, gw, 20, '#c32454');
+      for (let fx = gx + 6; fx < gx + gw - 6; fx += 10) {
+        p(fx, gy + 2, 3, 3, (fx + frame) % 2 === 0 ? '#fbff86' : '#f04f78');
       }
-      // Colorful showcase window
-      ctx.fillStyle = '#1f1724';
-      ctx.fillRect(sx + 16, sy + 72, 134, 52);
-      ctx.fillStyle = '#ff8fb1'; ctx.fillRect(sx + 28, sy + 84, 24, 28);
-      ctx.fillStyle = '#f0b429'; ctx.fillRect(sx + 62, sy + 84, 24, 28);
-      ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 96, sy + 84, 24, 28);
-      ctx.fillStyle = '#3d2c44';
-      ctx.fillRect(sx + 166, sy + 72, 90, 70);
+      for (let ax = 0; ax < gw; ax += 8) {
+        p(gx + ax, gy + 21, 8, 6, (ax / 8) % 2 === 0 ? '#f04f78' : '#e7d5b3');
+      }
+      p(gx + 8, gy + 30, 64, 28, '#2e222f');
+      p(gx + 10, gy + 32, 60, 24, '#3e3546');
+      p(gx + 16, gy + 42, 10, 12, '#f04f78');
+      p(gx + 32, gy + 40, 10, 14, '#f9c22b');
+      p(gx + 48, gy + 42, 10, 12, '#8fd3ff');
+      p(gx + 34, gy + 34, 6, 4, frame % 2 === 0 ? '#fbff86' : '#f04f78');
+      p(gx + 78, gy + 28, 42, 34, '#45293f');
+      p(gx + gw + 2, gy + 50, 8, 12, '#ad7757');
+      p(gx + gw + 3, gy + 52, 6, 6, '#2e222f');
     } else if (st.id === 'store-4') {
-      // Warm timber gable roof + green cafe canopy + glowing cozy window
-      ctx.fillStyle = '#5c432d';
-      ctx.fillRect(sx - 6, sy + 4, colW + 12, 22);
-      for (let ax = 0; ax < colW; ax += 23) {
-        ctx.fillStyle = (ax / 23) % 2 === 0 ? '#4d8b55' : '#f4ecd8';
-        ctx.fillRect(sx + ax, sy + 50, 23, 14);
+      p(gx - 3, gy, gw + 6, 5, '#4d2b32');
+      p(gx - 1, gy + 5, gw + 2, 4, '#7a4841');
+      p(gx, gy + 9, gw, gh - 9, '#ad7757');
+      for (let wx = gx + 4; wx < gx + gw; wx += 6) p(wx, gy + 9, 1, gh - 9, '#7a4841');
+      for (let ax = 0; ax < gw; ax += 8) {
+        p(gx + ax, gy + 22, 8, 6, (ax / 8) % 2 === 0 ? '#239063' : '#e7d5b3');
       }
-      // Warm lit window with books & paw sign
-      ctx.fillStyle = '#f8dfa0';
-      ctx.fillRect(sx + 16, sy + 72, 130, 50);
-      ctx.fillStyle = '#5c432d';
-      ctx.fillRect(sx + 78, sy + 72, 4, 50);
-      ctx.fillStyle = '#4d8b55';
-      ctx.fillRect(sx + 30, sy + 96, 18, 20); // potted plant inside
-      ctx.fillStyle = '#6c4d32';
-      ctx.fillRect(sx + 166, sy + 72, 90, 70);
+      p(gx + 8, gy + 30, 64, 26, '#4d2b32');
+      p(gx + 10, gy + 32, 60, 22, isLit ? '#f9c22b' : '#fbff86');
+      p(gx + 14, gy + 36, 5, 14, '#ea4f36'); p(gx + 20, gy + 36, 5, 14, '#239063'); p(gx + 26, gy + 36, 5, 14, '#4d65b4');
+      p(gx + 39, gy + 32, 2, 22, '#4d2b32');
+      p(gx + 52, gy + 44, 8, 8, '#2e222f'); p(gx + 52, gy + 42, 2, 2, '#2e222f'); p(gx + 58, gy + 42, 2, 2, '#2e222f');
+      p(gx + 78, gy + 30, 42, 32, '#4d2b32');
+      p(gx + 80, gy + 32, 38, 28, '#7a4841');
+      p(gx - 6, gy + 52, 6, 10, '#239063'); p(gx - 5, gy + 58, 4, 4, '#ad7757');
     } else if (st.id === 'store-5') {
-      // Black & gold VIP auction marquee + spotlight beams + red carpet door
-      ctx.fillStyle = '#141210';
-      ctx.fillRect(sx - 4, sy + 4, colW + 8, 24);
-      ctx.fillStyle = '#f0b429';
-      ctx.fillRect(sx, sy + 24, colW, 4);
-      // Show window with golden trophy
-      ctx.fillStyle = '#1b1610';
-      ctx.fillRect(sx + 16, sy + 68, 126, 54);
-      ctx.fillStyle = '#f0b429';
-      ctx.fillRect(sx + 64, sy + 82, 26, 26);
-      // Red carpet doorway
-      ctx.fillStyle = '#7f1d1d';
-      ctx.fillRect(sx + 164, sy + 68, 92, 76);
-      ctx.fillStyle = '#f0b429';
-      ctx.fillRect(sx + 164, sy + 68, 4, 76);
-      ctx.fillRect(sx + 252, sy + 68, 4, 76);
+      p(gx, gy, gw, gh, '#2e222f');
+      p(gx, gy, gw, 5, '#f9c22b');
+      p(gx + 2, gy + 5, 4, gh - 5, '#3e3546');
+      p(gx + gw - 6, gy + 5, 4, gh - 5, '#3e3546');
+      p(gx + 10, gy + 24, 62, 34, '#f9c22b');
+      p(gx + 12, gy + 26, 58, 30, '#1b1626');
+      p(gx + 28, gy + 46, 26, 8, '#b33831');
+      p(gx + 35, gy + 34, 12, 10, frame % 2 === 0 ? '#f9c22b' : '#fbff86');
+      p(gx + 32, gy + 36, 18, 4, '#f79617');
+      p(gx + 78, gy + 24, 40, 40, '#6e2727');
+      p(gx + 80, gy + 26, 36, 38, '#b33831');
+      p(gx + 76, gy + 56, 3, 8, '#f9c22b');
+      p(gx + 117, gy + 56, 3, 8, '#f9c22b');
     } else {
-      // 24H bright convenience store tri-color band + glass sliding doors
-      ctx.fillStyle = '#1e293b';
-      ctx.fillRect(sx - 4, sy + 4, colW + 8, 22);
-      ctx.fillStyle = '#3b66b0'; ctx.fillRect(sx, sy + 48, colW, 7);
-      ctx.fillStyle = '#4d8b55'; ctx.fillRect(sx, sy + 55, colW, 5);
-      ctx.fillStyle = '#f0b429'; ctx.fillRect(sx, sy + 60, colW, 4);
-      // Bright glass display + sliding door
-      ctx.fillStyle = '#dbeafe';
-      ctx.fillRect(sx + 16, sy + 72, 134, 54);
-      ctx.fillStyle = '#3b66b0'; ctx.fillRect(sx + 26, sy + 94, 30, 22);
-      ctx.fillStyle = '#f0b429'; ctx.fillRect(sx + 64, sy + 94, 30, 22);
-      ctx.fillStyle = '#4d8b55'; ctx.fillRect(sx + 102, sy + 94, 30, 22);
-      ctx.fillStyle = '#93c5fd';
-      ctx.fillRect(sx + 168, sy + 72, 88, 70);
-      ctx.fillStyle = '#1e293b';
-      ctx.fillRect(sx + 210, sy + 72, 3, 70);
+      p(gx, gy, gw, gh, '#c7dcd0');
+      p(gx - 2, gy + 2, gw + 4, 6, '#4d65b4');
+      p(gx - 2, gy + 8, gw + 4, 4, '#239063');
+      p(gx - 2, gy + 12, gw + 4, 3, '#f9c22b');
+      p(gx + 6, gy + 26, 68, 32, '#323353');
+      p(gx + 8, gy + 28, 64, 28, isLit ? '#fbff86' : '#8fd3ff');
+      const dCols = ['#ea4f36', '#239063', '#f9c22b', '#4d65b4', '#f04f78'];
+      for (let r = 0; r < 2; r++) {
+        p(gx + 10, gy + 38 + r * 10, 60, 2, '#3e3546');
+        for (let c = 0; c < 6; c++) p(gx + 12 + c * 9, gy + 32 + r * 10, 6, 6, dCols[(c + r) % dCols.length]);
+      }
+      p(gx + 78, gy + 26, 44, 36, '#8fd3ff');
+      p(gx + 99, gy + 26, 2, 36, '#323353');
+      p(gx - 7, gy + 48, 6, 14, '#b33831');
+      p(gx - 6, gy + 50, 4, 2, '#e7d5b3');
     }
 
-    // Store signboard plate (crisp & legible!)
-    ctx.fillStyle = '#141210';
-    ctx.fillRect(sx + 12, sy + 20, colW - 24, 26);
-    ctx.strokeStyle = st.accent || '#f0b429';
+    // Crisp Signboard Plate (maxWidth clamped)
+    const sbX = (gx + 6) * u;
+    const sbY = (gy + 7) * u;
+    const sbW = (gw - 12) * u;
+    const sbH = 24;
+    ctx.fillStyle = '#2e222f';
+    ctx.fillRect(sbX, sbY, sbW, sbH);
+    ctx.strokeStyle = st.accent || '#f9c22b';
     ctx.lineWidth = 2;
-    ctx.strokeRect(sx + 12, sy + 20, colW - 24, 26);
-    ctx.fillStyle = '#fffaf2';
-    ctx.font = 'bold 14px Pretendard, sans-serif';
+    ctx.strokeRect(sbX + 1, sbY + 1, sbW - 2, sbH - 2);
+    ctx.fillStyle = '#e7d5b3';
+    ctx.font = 'bold 13px Pretendard, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(st.shortName || st.name, sx + colW / 2, sy + 33);
+    ctx.fillText(st.shortName || st.name, sbX + sbW / 2, sbY + sbH / 2, sbW - 12);
 
-    // Boss sprite peeking/waving at doorway
+    // Hi-Bit Boss sprite welcoming at doorway
     if (drawBossFn && st.boss) {
-      drawBossFn(ctx, sx + 188, sy + 88, 3, st.boss.spriteId, (frame + idx) % 2);
+      drawBossFn(ctx, (gx + 86) * u, (gy + 32) * u, 3, st.boss.spriteId, (frame + idx) % 2);
     }
 
-    // Crisp building outline + active/hover gold highlight
-    ctx.strokeStyle = isSelected ? '#f0b429' : isHovered ? '#fff6d6' : '#141210';
-    ctx.lineWidth = isSelected ? 4 : isHovered ? 3 : 2;
-    ctx.strokeRect(sx, sy + 18, colW, shopH - 18);
-
-    // Bouncing golden pixel pointer arrow above selected/hovered shop
+    // Refined Golden Corner Reticle on Hover / Selection
     if (isSelected || isHovered) {
-      const bounce = Math.round(Math.sin(animTime * 7) * 4);
-      const ax = Math.round(sx + colW / 2);
-      const ay = sy - 6 + bounce;
-      ctx.fillStyle = '#f0b429';
-      ctx.beginPath();
-      ctx.moveTo(ax, ay + 12);
-      ctx.lineTo(ax - 10, ay);
-      ctx.lineTo(ax + 10, ay);
-      ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = '#141210';
-      ctx.lineWidth = 2;
-      ctx.stroke();
+      const col = isSelected ? '#f9c22b' : '#fbff86';
+      const pad = 2;
+      const len = 10;
+      p(gx - pad, gy - pad, len, 2, col); p(gx - pad, gy - pad, 2, len, col);
+      p(gx + gw + pad - len, gy - pad, len, 2, col); p(gx + gw + pad - 2, gy - pad, 2, len, col);
+      p(gx - pad, gy + gh + pad - 2, len, 2, col); p(gx - pad, gy + gh + pad - len, 2, len, col);
+      p(gx + gw + pad - len, gy + gh + pad - 2, len, 2, col); p(gx + gw + pad - 2, gy + gh + pad - len, 2, len, col);
     }
+  });
+
+  // South alley streetlamps & trees
+  drawTree(152, 198);
+  drawLamp(170, 224);
+  drawTree(312, 198);
+  drawLamp(330, 224);
+
+  // 6) LIVING ANIMATED TRAFFIC & STROLLING PEDESTRIANS ON AVENUE
+  const scX = Math.floor((animTime * 46) % (GW + 80)) - 40;
+  const scY = 146;
+  p(scX + 2, scY + 7, 4, 4, '#2e222f');
+  p(scX + 14, scY + 7, 4, 4, '#2e222f');
+  p(scX, scY + 1, 8, 6, '#ea4f36');
+  p(scX + 8, scY + 4, 10, 4, '#e7d5b3');
+  p(scX + 14, scY, 4, 5, '#0eaf9b');
+  p(scX + 18, scY + 4, 2, 2, '#fbff86');
+  if (isLit) {
+    for (let hx = 20; hx < 38; hx += 4) p(scX + hx, scY + 3, 2, 4, '#fbff86');
+  }
+
+  const carX = GW - (Math.floor((animTime * 34 + 140) % (GW + 100)) - 50);
+  const carY = 128;
+  p(carX, carY + 3, 28, 8, '#f79617');
+  p(carX + 5, carY, 16, 4, '#f9c22b');
+  p(carX + 7, carY + 1, 5, 3, '#8fd3ff');
+  p(carX + 14, carY + 1, 5, 3, '#8fd3ff');
+  p(carX + 11, carY - 2, 4, 2, '#fbff86');
+  p(carX + 4, carY + 9, 5, 4, '#2e222f');
+  p(carX + 19, carY + 9, 5, 4, '#2e222f');
+  p(carX - 2, carY + 5, 2, 2, '#fbff86');
+  p(carX + 28, carY + 5, 2, 2, '#ea4f36');
+  if (isLit) {
+    for (let hx = -18; hx < -2; hx += 4) p(carX + hx, carY + 4, 2, 4, '#fbff86');
+  }
+
+  const peds = [
+    { base: 40,  dir: 1,  y: 112, sp: 9,  col: '#f04f78' },
+    { base: 290, dir: -1, y: 112, sp: 11, col: '#8fd3ff' },
+    { base: 140, dir: 1,  y: 158, sp: 8,  col: '#91db69' },
+    { base: 410, dir: -1, y: 158, sp: 10, col: '#f9c22b' },
+  ];
+  peds.forEach((pd, i) => {
+    const px = pd.dir > 0
+      ? Math.floor((pd.base + animTime * pd.sp) % GW)
+      : GW - Math.floor((pd.base + animTime * pd.sp) % GW);
+    const step = (frame + i) % 2;
+    p(px, pd.y, 4, 3, '#2e222f');
+    p(px + 1, pd.y + 3, 2, 2, '#d7b594');
+    p(px, pd.y + 5, 4, 4, pd.col);
+    p(px + (step ? 0 : 1), pd.y + 9, 1, 2, '#2e222f');
+    p(px + (step ? 3 : 2), pd.y + 9, 1, 2, '#2e222f');
   });
 
   return shopRects;

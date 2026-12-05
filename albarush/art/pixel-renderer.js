@@ -11,6 +11,7 @@ import {
   drawStoreInterior,
   drawZoneStation,
   drawDowntownStreet,
+  getSkyPhase,
   drawTutorialScene,
   drawOpeningPreview,
   drawStoreMiniGameArena,
@@ -19,6 +20,7 @@ import {
 export {
   drawBossPortrait,
   drawDowntownStreet,
+  getSkyPhase,
   drawTutorialScene,
   drawOpeningPreview,
   drawStoreMiniGameArena,
