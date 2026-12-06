@@ -275,8 +275,10 @@
       "id": "calc-24",
       "q": "국취 Ⅱ유형 구직촉진수당 얼마예요?",
       "expect": "calc",
-      "tool": "kukchwi-allowance",
-      "complete": false
+      "tool": "kukchwi-participation",
+      "complete": true,
+      "values": { "minTotal": 250000, "maxTotal": 350000, "encourage": 100000 },
+      "answerHas": ["250,000원~350,000원", "Ⅰ유형에만"]
     },
     {
       "id": "consult-01",
@@ -306,7 +308,11 @@
     {
       "id": "consult-06",
       "q": "월급 300만원 실수령액 얼마예요?",
-      "expect": "consult"
+      "expect": "calc",
+      "tool": "net-pay",
+      "complete": true,
+      "values": { "insuranceSum": 291520, "incomeTax": 74350, "localTax": 7430, "net": 2626700 },
+      "answerHas": ["2,626,700원", "/pay-calc/"]
     },
     {
       "id": "consult-07",
@@ -316,6 +322,149 @@
     {
       "id": "consult-08",
       "q": "채용공고에 주 15시간 미만 단시간이라고 적혀 있는데 상담에서 뭘 확인해야 해?",
+      "expect": "consult"
+    },
+    {
+      "id": "calc-25",
+      "q": "세전 400만원인데 세후 실수령 얼마? 부양가족 2명",
+      "expect": "calc",
+      "tool": "net-pay",
+      "complete": true,
+      "values": { "familyCount": 3, "incomeTax": 109590, "localTax": 10950, "net": 3490770 }
+    },
+    {
+      "id": "calc-26",
+      "q": "월급 300만원이고 자녀 2명이면 실수령 얼마",
+      "expect": "calc",
+      "tool": "net-pay",
+      "complete": true,
+      "values": { "familyCount": 3, "children": 2, "taxTable": 31940, "childCut": 45830, "incomeTax": 0, "net": 2708480 }
+    },
+    {
+      "id": "calc-27",
+      "q": "월급 1,200만원 실수령액 얼마",
+      "expect": "calc",
+      "tool": "net-pay",
+      "complete": true,
+      "values": { "incomeTax": 0, "taxKnown": false, "net": 11090900 },
+      "answerHas": ["표 범위 밖"]
+    },
+    {
+      "id": "calc-28",
+      "q": "4대보험 떼고 실수령 얼마예요? 월급 350만원",
+      "expect": "calc",
+      "tool": "net-pay",
+      "complete": true,
+      "values": { "pension": 166250, "health": 125820, "insuranceSum": 340100, "incomeTax": 127220, "net": 3019960 },
+      "answerHas": ["3,019,960원"]
+    },
+    {
+      "id": "calc-29",
+      "q": "KDT 훈련장려금 얼마예요?",
+      "expect": "calc",
+      "tool": "training-allowance",
+      "complete": true,
+      "values": { "dayRate": 10000, "cap": 200000, "monthly": 200000, "specialMetro": 100000, "specialNonmetro": 200000, "specialDeclining": 300000 },
+      "answerHas": ["200,000원", "/kdt-calc/", "350시간"]
+    },
+    {
+      "id": "calc-30",
+      "q": "KDT 다니는데 한 달 출석 18일이면 훈련장려금 얼마? 수도권",
+      "expect": "calc",
+      "tool": "training-allowance",
+      "complete": true,
+      "values": { "days": 18, "monthly": 180000, "special": 90000, "total": 270000 },
+      "answerHas": ["180,000원", "270,000원"]
+    },
+    {
+      "id": "calc-31",
+      "q": "국기훈련 훈련장려금 비수도권 출석 20일",
+      "expect": "calc",
+      "tool": "training-allowance",
+      "complete": true,
+      "values": { "days": 20, "monthly": 200000, "special": 200000, "total": 400000 }
+    },
+    {
+      "id": "calc-32",
+      "q": "훈련장려금 출석 20일인데 총 훈련시간 100시간이면",
+      "expect": "calc",
+      "tool": "training-allowance",
+      "complete": true,
+      "values": { "monthly": 0, "total": 0 },
+      "answerHas": ["140시간 미만"]
+    },
+    {
+      "id": "calc-33",
+      "q": "실업급여 받으면서 KDT 훈련장려금 받을 수 있어요? 얼마예요",
+      "expect": "calc",
+      "tool": "training-allowance",
+      "complete": true,
+      "values": { "monthly": 0, "onUi": true },
+      "answerHas": ["지급되지 않습니다"]
+    },
+    {
+      "id": "calc-34",
+      "q": "KDT 단기 과정 훈련장려금 얼마예요?",
+      "expect": "calc",
+      "tool": "training-allowance",
+      "complete": true,
+      "values": { "monthly": 200000, "specialEligible": false, "total": 200000 }
+    },
+    {
+      "id": "calc-35",
+      "q": "자영업자 KDT 훈련장려금 얼마예요? 20일 출석",
+      "expect": "calc",
+      "tool": "training-allowance",
+      "complete": true,
+      "values": { "dayRate": 18000, "cap": 360000, "monthly": 360000, "specialEligible": false }
+    },
+    {
+      "id": "calc-36",
+      "q": "산대특 350시간 20일 출석 인구감소지역 훈련장려금 얼마",
+      "expect": "calc",
+      "tool": "training-allowance",
+      "complete": true,
+      "values": { "days": 20, "monthly": 200000, "special": 300000, "total": 500000 }
+    },
+    {
+      "id": "calc-37",
+      "q": "국취 2유형 참여수당 얼마예요?",
+      "expect": "calc",
+      "tool": "kukchwi-participation",
+      "complete": true,
+      "values": { "minTotal": 250000, "maxTotal": 350000, "encourageCount": 5, "encourage": 100000 }
+    },
+    {
+      "id": "calc-38",
+      "q": "국취 Ⅱ유형 참여수당 20만원 받았는데 참여장려까지 얼마예요",
+      "expect": "calc",
+      "tool": "kukchwi-participation",
+      "complete": true,
+      "values": { "participation": 200000, "encourage": 100000, "total": 300000 }
+    },
+    {
+      "id": "consult-09",
+      "q": "훈련장려금은 어떤 제도예요?",
+      "expect": "consult"
+    },
+    {
+      "id": "consult-10",
+      "q": "실수령액이 뭐예요?",
+      "expect": "consult"
+    },
+    {
+      "id": "consult-11",
+      "q": "참여수당 제도 설명해 주세요",
+      "expect": "consult"
+    },
+    {
+      "id": "consult-12",
+      "q": "KDT 자부담 얼마예요? 900만원 과정",
+      "expect": "consult"
+    },
+    {
+      "id": "consult-13",
+      "q": "연말정산 하면 실수령 얼마예요? 월급 300만원",
       "expect": "consult"
     }
   ]
