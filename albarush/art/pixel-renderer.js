@@ -1022,24 +1022,24 @@ export function createPixelStageRenderer(canvas) {
         : null;
 
     const mobileSlots = [
-      { x: 14, y: 58 },
-      { x: W - 172 - 14, y: 58 },
-      { x: 14, y: 150 },
-      { x: W - 172 - 14, y: 150 },
+      { x: 10, y: 44 },
+      { x: W - 176 - 10, y: 44 },
+      { x: 10, y: 142 },
+      { x: W - 176 - 10, y: 142 },
     ];
     let focusedMobileCenter = null;
 
     for (let zi = 0; zi < zones.length; zi++) {
       const z = zones[zi];
-      const zw = isMobileStage ? 172 : 128;
-      const zh = isMobileStage ? 78 : 68;
-      const minY = Math.round(H * 0.27) + 14;
+      const zw = isMobileStage ? 176 : 162;
+      const zh = isMobileStage ? 84 : 98;
+      const minY = Math.round(H * 0.27) + 10;
       const zx = isMobileStage
         ? mobileSlots[zi % 4].x
-        : Math.max(12, Math.min(W - zw - 12, Math.round(z.x * W - zw / 2)));
+        : Math.max(10, Math.min(W - zw - 10, Math.round(z.x * W - zw / 2)));
       const zy = isMobileStage
         ? mobileSlots[zi % 4].y
-        : Math.max(minY, Math.min(H - zh - 10, Math.round(z.y * H - zh / 2)));
+        : Math.max(minY, Math.min(H - zh - 16, Math.round(z.y * H - zh / 2)));
       zoneRects.push({ id: z.id, x: zx, y: zy, w: zw, h: zh });
 
       const queuedHere = activeQueue.find((q) => q.event.zone === z.id);
@@ -1049,28 +1049,28 @@ export function createPixelStageRenderer(canvas) {
         focusedMobileCenter = { x: zx + Math.round(zw / 2), y: zy + Math.round(zh / 2) };
       }
 
-      // Bespoke store-specific integrated 2.5D pixel workstation (NO rectangular card box!)
+      // Bespoke store-specific integrated 2.5D pixel workstation (scaled ~1.45x on desktop!)
       if (store && store.id) {
         drawZoneStation(ctx, store.id, z.id, zx, zy, zw, zh, animTime, isFocused || isSpatialTarget, Boolean(queuedHere));
       }
 
-      // Compact floating pixel nameplate pill tucked cleanly under the 2.5D furniture
-      const pillH = isMobileStage ? 21 : 17;
-      const pillW = isMobileStage ? zw - 12 : Math.min(zw - 8, 104);
+      // Bold, crisp 16px floating pixel nameplate pill tucked cleanly under the enlarged 2.5D furniture
+      const pillH = isMobileStage ? 23 : 25;
+      const pillW = isMobileStage ? zw - 8 : Math.min(zw - 4, 148);
       const pillX = Math.round(zx + (zw - pillW) / 2);
-      const pillY = zy + zh - (isMobileStage ? 30 : 25);
-      ctx.fillStyle = 'rgba(29, 49, 58, 0.20)';
+      const pillY = zy + zh - 28;
+      ctx.fillStyle = 'rgba(29, 49, 58, 0.24)';
       ctx.fillRect(pillX + 2, pillY + 2, pillW, pillH);
       ctx.fillStyle = isFocused ? '#fff1b8' : '#fffdf7';
       ctx.fillRect(pillX, pillY, pillW, pillH);
       ctx.strokeStyle = isFocused ? accent : (queuedHere || isSpatialTarget) ? '#18a999' : '#29404b';
-      ctx.lineWidth = isFocused ? 2 : 1.5;
-      ctx.strokeRect(pillX + 0.5, pillY + 0.5, pillW - 1, pillH - 1);
+      ctx.lineWidth = 2;
+      ctx.strokeRect(pillX + 1, pillY + 1, pillW - 2, pillH - 2);
       ctx.fillStyle = '#1d313a';
-      ctx.font = isMobileStage ? '14px "DungGeunMo", "Galmuri14", "Galmuri11", monospace' : '12.5px "DungGeunMo", "Galmuri14", "Galmuri11", monospace';
+      ctx.font = isMobileStage ? 'bold 15px "DungGeunMo", "Galmuri14", "Galmuri11", monospace' : 'bold 16px "DungGeunMo", "Galmuri14", "Galmuri11", monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(z.label, zx + zw / 2, pillY + Math.round(pillH / 2), pillW - 8);
+      ctx.fillText(z.label, zx + zw / 2, pillY + Math.round(pillH / 2) + 1, pillW - 8);
 
       // Shrinking deadline progress bar directly beneath the nameplate
       if (queuedHere) {
@@ -1090,7 +1090,7 @@ export function createPixelStageRenderer(canvas) {
       // Alert indicator if crisis waiting here
       if (queuedHere || isSpatialTarget) {
         const pulse = Math.floor(animTime * 6) % 2 === 0;
-        const ay = zy - 8 + (pulse ? -2 : 0);
+        const ay = Math.max(Math.round(H * 0.27) + 4, zy - 6) + (pulse ? -2 : 0);
         ctx.fillStyle = isSpatialTarget ? '#18a999' : pulse ? '#f9c22b' : accent;
         ctx.fillRect(zx + zw - 24, ay, 20, 20);
         ctx.strokeStyle = '#1d313a';
@@ -1121,8 +1121,8 @@ export function createPixelStageRenderer(canvas) {
     for (const q of activeQueue) {
       if (!npcCustomers.some((c) => c.qid === q.id)) {
         const zr = zoneRects.find((r) => r.id === q.event.zone) || zoneRects[0];
-        const tx = zr ? (zr.x + zr.w * 0.72) / W : 0.5;
-        const ty = zr ? Math.min(0.90, (zr.y + zr.h * 0.55) / H) : 0.6;
+        const tx = zr ? (zr.x + zr.w * 0.80) / W : 0.5;
+        const ty = zr ? Math.min(0.88, (zr.y + zr.h * 0.44) / H) : 0.6;
         npcCustomers.push({
           qid: q.id,
           variant: (q.regular && q.regular.variant != null) ? q.regular.variant : nextCustVariant++,

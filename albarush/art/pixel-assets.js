@@ -449,10 +449,31 @@ export function drawStoreInterior(ctx, W, H, store, animTime = 0, skyMode = 'aut
     // Bright lush emerald camping turf mat under right camping bay
     fr(Math.round(W * 0.67), Math.round(H * 0.36), Math.round(W * 0.28), Math.round(H * 0.42), '#2e9960');
     fr(Math.round(W * 0.68), Math.round(H * 0.38), Math.round(W * 0.26), Math.round(H * 0.38), '#5fd18d');
+    // Workshop anti-slip center rubber runner connecting entrance to repair bay
+    const runX = Math.round(W * 0.41);
+    const runW = Math.round(W * 0.18);
+    fr(runX, Math.round(H * 0.62), runW, H - Math.round(H * 0.62) - 14, '#c7d3da');
+    fr(runX + 4, Math.round(H * 0.62) + 4, runW - 8, H - Math.round(H * 0.62) - 22, '#d5e0e6');
+    for (let ry = Math.round(H * 0.65); ry < H - 22; ry += 12) {
+      fr(runX + 10, ry, runW - 20, 2, '#b3c3cc');
+    }
   } else if (sid === 'store-2') {
-    // 2. 심야 보드게임 & 고전 오락 연구실 — Principle #9: calm matte honey-maple center floor
+    // 2. 심야 보드게임 & 고전 오락 연구실 — Cozy honey-maple floor + grounded retro lounge carpet
     for (let gx = 0; gx < W; gx += 64) fr(gx, wallH + 4, 2, H - wallH, PALETTE.floorGridSubtle);
     for (let gy = wallH + 4; gy < H; gy += 64) fr(0, gy, W, 2, PALETTE.floorGridSubtle);
+    // Calm matte seafoam-sage arcade & board-game lounge center carpet
+    const rx = Math.round(W * 0.22), ry = Math.round(H * 0.36), rw = Math.round(W * 0.56), rh = Math.round(H * 0.50);
+    fr(rx - 4, ry - 4, rw + 8, rh + 8, '#2c6b74');
+    fr(rx, ry, rw, rh, '#d6ece5');
+    fr(rx + 6, ry + 6, rw - 12, rh - 12, '#e3f3ee');
+    fr(rx + 6, ry + 6, 8, 8, '#9ec9be');
+    fr(rx + rw - 14, ry + 6, 8, 8, '#9ec9be');
+    fr(rx + 6, ry + rh - 14, 8, 8, '#9ec9be');
+    fr(rx + rw - 14, ry + rh - 14, 8, 8, '#9ec9be');
+    // Entrance pathway runner connecting bottom door to lounge carpet
+    const ex = Math.round(W * 0.44), ew = Math.round(W * 0.12);
+    fr(ex - 2, ry + rh + 4, ew + 4, H - (ry + rh + 4) - 14, '#2c6b74');
+    fr(ex, ry + rh + 4, ew, H - (ry + rh + 4) - 14, '#d6ece5');
     // Soft vertical mint-cream wall paneling
     for (let wx = 0; wx < W; wx += 24) fr(wx, 0, 2, wallH, '#c9eae8');
     // 3 Colorful Retro-Pastel Animated CRT Arcade Cabinets along back wall (cleanly spaced from right window)
@@ -486,6 +507,10 @@ export function drawStoreInterior(ctx, W, H, store, animTime = 0, skyMode = 'aut
         fr(x, y, Math.min(rt, rx + rw - x), Math.min(rt, ry + rh - y), even ? '#ffd6e5' : '#e8ddff');
       }
     }
+    // Ivory-rose entrance runner connecting bottom door to center atelier rug
+    const ex3 = Math.round(W * 0.44), ew3 = Math.round(W * 0.12);
+    fr(ex3 - 2, ry + rh + 4, ew3 + 4, H - (ry + rh + 4) - 14, '#f04f78');
+    fr(ex3, ry + rh + 4, ew3, H - (ry + rh + 4) - 14, '#fff4f8');
     // Wall framed pop-art print gallery (left)
     const pCols = ['#f04f78', '#f9c22b', '#5ec4ff', '#5fd18d'];
     pCols.forEach((col, i) => {
@@ -515,6 +540,10 @@ export function drawStoreInterior(ctx, W, H, store, animTime = 0, skyMode = 'aut
     fr(rx - 4, ry - 4, rw + 8, rh + 8, '#fffdf7');
     fr(rx, ry, rw, rh, '#4fb887');
     fr(rx + 8, ry + 8, rw - 16, rh - 16, '#8de0b6');
+    // Warm woven entryway runner from entrance door up to reading rug
+    const ex4 = Math.round(W * 0.44), ew4 = Math.round(W * 0.12);
+    fr(ex4 - 2, ry + rh + 4, ew4 + 4, H - (ry + rh + 4) - 14, '#fffdf7');
+    fr(ex4, ry + rh + 4, ew4, H - (ry + rh + 4) - 14, '#6fc99e');
     // Left large real-time synced bay window + dithered golden sunbeam patch
     drawSkyWindow(ctx, 20, 12, 84, wallH - 20, skyMode, frame, '#a66d46');
     const lightCol = getSkyPhase(skyMode) === 'night' ? '#bae6ff' : '#fff3b0';
@@ -578,6 +607,11 @@ export function drawStoreInterior(ctx, W, H, store, animTime = 0, skyMode = 'aut
         fr(gx, gy, t, t, (((gx / t + gy / t) | 0) % 2 === 0) ? '#f7fbfe' : '#e4f0fa');
       }
     }
+    // Crisp 24H convenience-store aisle runner guiding from entrance to POS & shelves
+    const ax6 = Math.round(W * 0.36), aw6 = Math.round(W * 0.28);
+    fr(ax6 - 2, Math.round(H * 0.42), aw6 + 4, H - Math.round(H * 0.42) - 14, '#a8c7de');
+    fr(ax6, Math.round(H * 0.42) + 2, aw6, H - Math.round(H * 0.42) - 18, '#d4e9f7');
+    fr(ax6 + 8, Math.round(H * 0.42) + 8, aw6 - 16, H - Math.round(H * 0.42) - 30, '#e6f3fc');
     // Iconic vibrant 24H tri-color fascia band across top wall
     fr(0, 4, W, 8, '#4d65b4');
     fr(0, 12, W, 6, '#18a999');
@@ -632,16 +666,16 @@ export function drawStoreInterior(ctx, W, H, store, animTime = 0, skyMode = 'aut
 
   // Top-center bright ivory store sign banner (skip on zoomed mobile stage <= 440px)
   if (W > 440) {
-    const sw = Math.round(W * 0.36);
+    const sw = Math.round(W * 0.38);
     const sx = Math.round((W - sw) / 2);
-    fr(sx + 3, 15, sw, 30, 'rgba(29, 49, 58, 0.22)');
-    fr(sx, 12, sw, 30, '#fffdf7');
-    fr(sx, 12, sw, 3, accent);
-    fr(sx, 39, sw, 3, accent);
-    fr(sx, 12, 3, 30, accent);
-    fr(sx + sw - 3, 12, 3, 30, accent);
+    fr(sx + 3, 13, sw, 34, 'rgba(29, 49, 58, 0.22)');
+    fr(sx, 10, sw, 34, '#fffdf7');
+    fr(sx, 10, sw, 3, accent);
+    fr(sx, 41, sw, 3, accent);
+    fr(sx, 10, 3, 34, accent);
+    fr(sx + sw - 3, 10, 3, 34, accent);
     ctx.fillStyle = '#1d313a';
-    ctx.font = '14px "DungGeunMo", "Galmuri14", "Galmuri11", monospace';
+    ctx.font = 'bold 16px "DungGeunMo", "Galmuri14", "Galmuri11", monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(store ? store.shortName : 'ALBARUSH', Math.round(W * 0.5), 27, sw - 16);
@@ -666,24 +700,39 @@ export function drawZoneStation(ctx, storeId, zoneId, zx, zy, zw, zh, animTime =
   const cx = Math.round(zx + zw / 2);
   const topY = zy + 4;
   const frame = Math.floor(animTime * 4);
+  const artScale = zw >= 150 ? 1.45 : (zw >= 130 ? 1.25 : 1.12);
   const fr = (x, y, w, h, col) => {
     ctx.fillStyle = col;
     ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
   };
 
-  // Box-free 2.5D grounded floor contact shadow + pulsing floor corner brackets (ZERO white card box!)
-  fr(cx - 46, topY + 26, 92, 16, 'rgba(24, 38, 48, 0.18)');
-  fr(cx - 42, topY + 30, 84, 14, 'rgba(24, 38, 48, 0.10)');
+  // Grounded 2.5D architectural floor bay mat + soft contact shadow
+  const bayH = Math.max(44, zh - 30);
+  fr(zx + 6, zy + 6, zw - 12, bayH, 'rgba(24, 38, 48, 0.12)');
+  fr(zx + 4, zy + 4, zw - 8, bayH - 2, 'rgba(255, 253, 247, 0.42)');
+  ctx.strokeStyle = isFocused ? 'rgba(234, 79, 54, 0.45)' : 'rgba(41, 64, 75, 0.22)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(Math.round(zx + 5), Math.round(zy + 5), Math.round(zw - 10), Math.round(bayH - 4));
+
   if (isFocused || isQueued) {
     const pulse = Math.floor(animTime * 6) % 2 === 0;
     const brCol = isFocused ? (pulse ? '#f4b829' : '#ea4f36') : '#18a999';
-    const bl = 10;
-    // Pulsing floor corner brackets around the 2.5D furniture footprint
+    const bl = 12;
+    // Pulsing floor corner brackets around the 2.5D furniture bay
     fr(zx + 2, zy + 2, bl, 3, brCol); fr(zx + 2, zy + 2, 3, bl, brCol);
     fr(zx + zw - bl - 2, zy + 2, bl, 3, brCol); fr(zx + zw - 5, zy + 2, 3, bl, brCol);
-    fr(zx + 2, zy + zh - 26, bl, 3, brCol); fr(zx + 2, zy + zh - 26 - bl + 3, 3, bl, brCol);
-    fr(zx + zw - bl - 2, zy + zh - 26, bl, 3, brCol); fr(zx + zw - 5, zy + zh - 26 - bl + 3, 3, bl, brCol);
+    fr(zx + 2, zy + bayH + 1, bl, 3, brCol); fr(zx + 2, zy + bayH + 4 - bl, 3, bl, brCol);
+    fr(zx + zw - bl - 2, zy + bayH + 1, bl, 3, brCol); fr(zx + zw - 5, zy + bayH + 4 - bl, 3, bl, brCol);
   }
+
+  // Scale all 24 bespoke 16-bit workstations cleanly (~1.45x on desktop = 2.1x area!)
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  ctx.translate(cx, zy + 10);
+  ctx.scale(artScale, artScale);
+  ctx.translate(-cx, -topY);
+  // Crisp grounded furniture shadow inside scaled frame
+  fr(cx - 46, topY + 26, 92, 12, 'rgba(24, 38, 48, 0.20)');
 
   if (storeId === 'store-1') {
     if (zoneId === 'work') {
@@ -883,6 +932,7 @@ export function drawZoneStation(ctx, storeId, zoneId, zx, zy, zw, zh, animTime =
       fr(cx + 16, topY + 8, 16, 8, '#f9c22b');
     }
   }
+  ctx.restore();
 }
 
 export const drawZoneProp = drawZoneStation;
@@ -1368,36 +1418,37 @@ export function drawOpeningPreview(
   drawStoreInterior(ctx, W, H, store, animTime, skyMode);
 
   const zones = (store && store.zones) || [];
-  const zw = 136;
-  const zh = 76;
-  const minY = Math.round(H * 0.27) + 14;
+  const zw = 162;
+  const zh = 98;
+  const minY = Math.round(H * 0.27) + 10;
   const rects = [];
 
   for (let zi = 0; zi < zones.length; zi++) {
     const z = zones[zi];
-    const zx = Math.max(14, Math.min(W - zw - 14, Math.round(z.x * W - zw / 2)));
-    const zy = Math.max(minY, Math.min(H - zh - 12, Math.round(z.y * H - zh / 2)));
+    const zx = Math.max(10, Math.min(W - zw - 10, Math.round(z.x * W - zw / 2)));
+    const zy = Math.max(minY, Math.min(H - zh - 16, Math.round(z.y * H - zh / 2)));
     const isSel = zi === activeZoneIdx;
     rects.push({ id: z.id, idx: zi, x: zx, y: zy, w: zw, h: zh, cx: zx + zw / 2, cy: zy + zh / 2 });
 
     drawZoneStation(ctx, store.id, z.id, zx, zy, zw, zh, animTime, isSel, isSel);
 
-    // Compact floating pixel nameplate pill tucked cleanly under the 2.5D furniture (NO outer card box!)
-    const pillW = Math.min(zw - 8, 108);
+    // Bold, crisp 16px floating pixel nameplate pill tucked cleanly under the enlarged 2.5D furniture
+    const pillH = 26;
+    const pillW = Math.min(zw - 4, 148);
     const pillX = Math.round(zx + (zw - pillW) / 2);
-    const pillY = zy + zh - 22;
-    ctx.fillStyle = 'rgba(29, 49, 58, 0.20)';
-    ctx.fillRect(pillX + 2, pillY + 2, pillW, 19);
+    const pillY = zy + zh - pillH;
+    ctx.fillStyle = 'rgba(29, 49, 58, 0.24)';
+    ctx.fillRect(pillX + 2, pillY + 2, pillW, pillH);
     ctx.fillStyle = isSel ? '#fff1b8' : '#fffdf7';
-    ctx.fillRect(pillX, pillY, pillW, 19);
+    ctx.fillRect(pillX, pillY, pillW, pillH);
     ctx.strokeStyle = isSel ? accent : '#29404b';
-    ctx.lineWidth = isSel ? 2 : 1.5;
-    ctx.strokeRect(pillX + 0.5, pillY + 0.5, pillW - 1, 18);
+    ctx.lineWidth = 2;
+    ctx.strokeRect(pillX + 1, pillY + 1, pillW - 2, pillH - 2);
     ctx.fillStyle = '#1d313a';
-    ctx.font = '13px "DungGeunMo", "Galmuri14", "Galmuri11", monospace';
+    ctx.font = 'bold 16px "DungGeunMo", "Galmuri14", "Galmuri11", monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(z.label, zx + zw / 2, pillY + 10, pillW - 10);
+    ctx.fillText(z.label, zx + zw / 2, pillY + Math.round(pillH / 2) + 1, pillW - 10);
   }
 
   // Per-store unobstructed Boss position (store-2 left of right-corner window!)
@@ -1407,12 +1458,12 @@ export function drawOpeningPreview(
     drawBossFn(ctx, bossX, bossY, 3, store.boss.spriteId, frame % 2);
   }
 
-  // Player smoothly moves to clicked zone at 1:1 Boss scale
+  // Player smoothly moves to clicked zone at 1:1 Boss scale (standing above the 16px nameplate!)
   if (drawPlayerFn) {
     const targetRect = rects[activeZoneIdx] || rects[0] || { cx: W / 2, cy: H * 0.62 };
     const pxPos = playerPos ? playerPos.x : targetRect.cx;
     const pyPos = playerPos ? playerPos.y : targetRect.cy;
-    drawPlayerFn(ctx, Math.round(pxPos - 24), Math.round(pyPos - 44), 3, profile || {}, Math.floor(animTime * 4) % 4);
+    drawPlayerFn(ctx, Math.round(pxPos - 24), Math.round(pyPos - 56), 3, profile || {}, Math.floor(animTime * 4) % 4);
   }
 
   // Bright sunlit OPEN badge neatly placed beside top-center signboard (zero wall overlap!)
