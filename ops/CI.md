@@ -181,6 +181,55 @@ python3 ops/qa/shared_ui_probe.py --base https://witw.pages.dev/   # 배포본�
 - **실화면** — `python3 ops/qa/linkload_probe.py`(390·1280·데이터 절약 모드·2g). CI `smoke-tests`는 콘솔 오류 0만 본다 — 「실제로 요청했는가」는 이 프로브가 본다.
 - 상세 설명·실측 숫자는 [`docs/sector-preload.md`](sector-preload.md).
 
+## 1-7. PR에 `ci-gate`가 아예 안 뜰 때 — **충돌 중인 PR은 워크플로를 만들지 않는다**
+
+PR을 올렸는데 체크 칸에 `static-checks`·`smoke-tests`가 **하나도 없고 Actions 목록에도 run이 없는** 경우가 있다(빨간불이 아니라 «아무것도 없음»). 고장이 아니라 GitHub의 규칙이다.
+
+> GitHub 공식 문서 「Events that trigger workflows」 `pull_request` 절: **“Workflows will not run on `pull_request` activity if the pull request has a merge conflict. The merge conflict must be resolved first.”**
+> (`pull_request_target`은 충돌 중에도 돌지만 base 쪽 맥락에서 시크릿을 들고 도는 트리거라 **이 저장소에서는 쓰지 않는다** — 아래 「쓰지 않는 것」.)
+
+즉 `opened`·`synchronize`·`reopened` 같은 사건이 와도 **그 순간 PR이 충돌 상태면 run 자체가 만들어지지 않는다.** 그래서 「열 때는 됐는데 나중에 왜 안 뜨지」가 아니라, **열린 그 순간 이미 충돌이었으면 처음부터 안 뜬다.**
+
+### 2026-12-07 진단 — 같은 묶음 4건을 초 단위로 대조
+
+12-06 밤 병렬 작업이 `design/HANDOFF.md`·`design/studies/2026-12-06-sector-identity-ledger.md`·`data/sector-affinity.json`을 함께 고친 PR 4건을 거의 같은 시각에 올렸다. 그중 2건만 ci-gate가 없었다.
+
+| PR | 열린 시각(KST) | 그때 `main` 머리 | 브랜치가 갈라진 자리 | 충돌? | ci-gate run |
+|---|---|---|---|---|---|
+| #806 | 23:20:40 | `4365102` #800 (HANDOFF·affinity 수정) | `5c7ee64` #796 | **있음** | **0건** |
+| #808 | 23:26:29 | `b4e6725` #803 (briefing만) | `4365102` #800 | 없음 | 2건(열림·동기화) |
+| #811 | 23:31:29 | `2de20c1` #797 | `2de20c1` #797 (같음) | 없음 | 2건 |
+| #812 | 23:35:27 | `7c5df61` #807 (HANDOFF·affinity 수정) | `2de20c1` #797 | **있음** | **0건** |
+
+- run이 없는 두 건은 **머리 커밋 두 개 모두** `GET /repos/<owner>/<repo>/actions/runs?head_sha=<sha>` 가 빈 배열이다(사건이 왔는데 run을 만들지 않은 것).
+- 최근 PR 80건을 훑으면 ci-gate가 아예 없는 PR은 **#806·#812 둘뿐**이고, 둘 다 지금도 `mergeable_state=dirty`(충돌)다. 나머지 78건은 모두 run이 있다.
+- 원인 후보였던 «GitHub App/`GITHUB_TOKEN` 권한»은 이 경우가 아니다 — 이 저장소의 PR은 `gh`(사용자 토큰)로 올라가고, 같은 시각 다른 PR은 정상으로 돌았다. 다만 아래 「쓰지 않는 것」의 `GITHUB_TOKEN` 규칙은 워크플로가 PR을 만들기 시작하면 실제로 걸린다.
+
+### 확인하는 명령
+
+```bash
+gh pr view <번호> -R ccttsi/jobcounsel --json mergeable,mergeStateStatus   # CONFLICTING / DIRTY 면 이 경우다
+gh run list -R ccttsi/jobcounsel --branch <브랜치> --limit 5               # 비어 있으면 run이 안 만들어진 것
+gh api "repos/ccttsi/jobcounsel/actions/runs?head_sha=<커밋>" --jq '.total_count'
+```
+
+`mergeable`은 GitHub이 비동기로 계산하므로 처음에 `UNKNOWN`이 나올 수 있다 — 몇 초 뒤 다시 부르면 `CONFLICTING`/`MERGEABLE`로 확정된다.
+
+### 해결·복구 순서
+
+1. **PR을 올리기 전에 최신 `main` 위로 올린다** — `git fetch origin && git rebase origin/main`(병렬 작업이 많은 날은 PR 직전에 반드시). 그러면 충돌이 생길 상태로 열리지 않는다.
+2. **이미 충돌로 열렸으면 충돌을 푼다** — rebase(또는 `main` 병합)로 해소한 뒤 push. 그 push가 `synchronize`가 되어 ci-gate가 그때 만들어진다(문서의 «The merge conflict must be resolved first»).
+3. **어떻게 해도 자동으로 안 뜨면 수동** — `gh workflow run ci-gate.yml --ref <브랜치>`. 워크플로에 `workflow_dispatch`가 있어 돌릴 수 있지만, PR 사건이 아니라 `github.event.pull_request`가 없다 → `static-checks`는 `--only json,license,js`로 돌고 **역할 가드레일(`role`) 검사만 빠진다** · `smoke-tests`는 그대로 전부 잰다. 수동 실행은 마지막 수단이고, 끝나면 PR 코멘트에 «수동 실행이라 역할 검사는 빠졌다»를 적는다.
+4. **공용 파일이 겹치는 날은 순서를 정한다** — `design/HANDOFF.md`·`design/studies/*`·`data/sector-affinity.json`·`assets/tools.js`처럼 여러 작업이 함께 고치는 파일은 한 번에 한 PR만 머지하고, 나머지는 그 뒤 rebase한다.
+
+### 쓰지 않는 것 — `pull_request_target`
+
+충돌 중에도 도는 대신 **base 브랜치 맥락에서 시크릿(`GH_TOKEN`·Deploy 키)을 들고** PR의 코드를 실행할 수 있게 된다(fork PR이면 곧 원격 코드 실행). 이 저장소는 공개 저장소이고 검사가 저장소 안 스크립트를 직접 부르므로, 충돌 하나 피하려고 그 위험을 지는 대신 **rebase + 재push**로 푼다.
+
+### 곁들여 알아 둘 것 — `GITHUB_TOKEN`이 만든 PR·push
+
+워크플로가 `GITHUB_TOKEN`으로 PR을 만들거나 갱신하면 `opened`·`synchronize`·`reopened` run은 **승인 대기**로 서고, 그 밖의 사건(예: `push`)은 **run을 아예 만들지 않는다**(재귀 방지). 지금은 PR·머지를 `gh`(사용자 토큰)로 하므로 걸리지 않지만, 나중에 Actions가 스스로 PR을 올리게 만들면 이 규칙을 먼저 본다.
+
 ## 2. 로컬에서 먼저 돌리기
 
 ```bash

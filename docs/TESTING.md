@@ -68,6 +68,8 @@ python3 ops/scripts/health_check.py                     # 대문 + 장부의 지
 | `android-apk` | `android/**`가 바뀐 PR·`main` push | 홈 위젯 앱 APK 빌드(PR은 산출물, `main`은 릴리스 교체) | 서명 키(`ANDROID_KEYSTORE_B64`·`ANDROID_KEYSTORE_PASS`)·Gradle 로그를 본다 |
 | `immune-weekly` | **아직 등록 전** — 최종본은 `docs/immune-workflows/` | URL 생존·마감·기준연도 주간 점검(`--live --apply`) | 등록 전까지는 손으로 `python3 ops/scripts/immune_check.py --live --apply` |
 
+- **PR에 `ci-gate`가 아예 안 뜨면**(빨간불이 아니라 체크 칸이 비어 있음) 고장이 아니라 **충돌 중인 PR**이다 — GitHub은 충돌이 있는 PR에는 `pull_request` 워크플로 run을 만들지 않는다. `gh pr view <번호> --json mergeable,mergeStateStatus`로 확인하고 rebase 후 push하면 그때 돈다. 원인·복구 순서·수동 실행(`gh workflow run ci-gate.yml --ref <브랜치>`)은 `ops/CI.md` §1-7.
+
 ## 3. 머지 조건 — 하나라도 빨간불이면 머지하지 않는다
 
 | # | 확인 | 통과 기준 |
