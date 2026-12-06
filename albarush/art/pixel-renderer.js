@@ -90,6 +90,7 @@ export function drawPlayerSprite(ctx, x, y, px, profile = {}, frame = 0) {
   const hairStyle = profile.hairStyle || 0;
   const outfitIdx = profile.outfit || 0;
   const accessory = profile.accessory || 0;
+
   const ink = '#2a1f36';
   const faceOut = skin.deep;
 

@@ -1,5 +1,5 @@
-/* ALBARUSH (알바러시) — Scoped Offline PWA Service Worker (Checkpoint 21) */
-const SHELL_CACHE = 'albarush-shell-v21';
+/* ALBARUSH (알바러시) — Scoped Offline PWA Service Worker (Checkpoint 22) */
+const SHELL_CACHE = 'albarush-shell-v22';
 const AUDIO_CACHE = 'albarush-audio-v17';
 
 const PRECACHE_URLS = [
@@ -12,6 +12,9 @@ const PRECACHE_URLS = [
   '/albarush/logo-mark.svg',
   '/albarush/audio/chiptune.js',
   '/albarush/art/palette.js',
+  '/albarush/art/sprite-loader.js',
+  '/albarush/assets/kenney/rpg_urban.png',
+  '/albarush/assets/kenney/tiny_town.png',
   '/albarush/art/pixel-assets.js',
   '/albarush/art/pixel-renderer.js',
   '/albarush/core/contracts.js',
