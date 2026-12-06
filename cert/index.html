@@ -624,9 +624,9 @@ a.tile{text-decoration:none;color:inherit}
   box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 -2px 0 rgba(0,0,0,.06) inset,0 22px 40px -26px rgba(15,40,30,.45)}
 :root[data-theme="dark"] .lic{background:linear-gradient(135deg,rgba(255,255,255,.05),transparent 42%),repeating-radial-gradient(circle at 108% 118%,transparent 0 9px,var(--guil) 9px 10px),var(--card);box-shadow:0 0 0 1px rgba(255,255,255,.04)}
 .lic .nm{font-weight:850;letter-spacing:-.04em}
-.lic-top{border-bottom-style:solid;border-bottom-width:1px}
+.lic-top{border-bottom-style:solid;border-bottom-width:1px;font-family:var(--sans);letter-spacing:0;text-transform:none;font-size:13px}.lic-top b{letter-spacing:0}.lic-top span:last-child{font-family:var(--mono)}
 .holo::after{transform:translateX(var(--hx,-70%))}
-.tally a{border-radius:8px}
+.tally a{border-radius:8px;min-height:44px}
 @media (prefers-reduced-motion:no-preference) and (hover:hover){
   .deck .lic{transition:transform .5s var(--ease)}
   .deck.tilt .lic{transition:transform .08s linear}
@@ -650,9 +650,9 @@ a.tile{text-decoration:none;color:inherit}
 .sb input:focus{border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-soft)}
 .eg button{min-width:44px;border:0;border-radius:6px;padding:3px 8px;background:var(--soft);color:var(--muted);transition:background-color .2s,color .2s}
 .eg button:hover{background:var(--acc-soft);color:var(--acc)}
-.opts button{border-radius:8px;background:var(--panel)}
+.opts button{border-radius:8px;background:var(--panel);display:inline-flex;align-items:center;line-height:1.2}.opts button small{line-height:1}
 .opts button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
-.fl-t{border-radius:10px}
+.fl-t{border-radius:10px}#flOpen{justify-content:center}
 .fg>summary em,.act button{border-radius:6px}
 .cdef{border-radius:10px;background:var(--panel);border:1px solid var(--line);padding:10px 14px}
 
@@ -675,6 +675,15 @@ a.tile{text-decoration:none;color:inherit}
   html:not([data-jc-imm]) body[data-home] .deck{animation:certIssue .8s var(--ease) .2s both}
 }
 html[data-jc-imm] .deck .lic{transform:none}
+/* 큰 화면 화면 분량: 첫머리·행 여백을 줄인다(2026-12-06 보정) */
+@media (min-width:900px){
+  .hero{padding:6px 0 0;gap:36px}
+  .hero h1{font-size:clamp(32px,1.4vw + 24px,46px)}
+  .hero p{margin-top:8px}
+  .deck{margin:8px 10px 10px 0}
+  .tally{margin-top:8px}
+  .row{padding-top:8px;padding-bottom:8px}
+}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
@@ -711,7 +720,7 @@ html[data-jc-imm] .deck .lic{transform:none}
     </div>
     <div class="deck">
       <div class="lic" aria-label="수록 자료 집계">
-        <p class="lic-top"><b>CERTIFICATE</b><span>4대 분류</span><span>2026·11</span></p>
+        <p class="lic-top"><b>국가·공인 자격</b><span>4대 분류</span><span>2026·11</span></p>
         <span class="holo" aria-hidden="true"></span>
         <p class="nm">자격증 도감</p>
         <p class="gr">분류를 누르면 그 갈래만 모아 봅니다.</p>
