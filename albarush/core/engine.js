@@ -80,6 +80,7 @@ export function createGameEngine(bus, options = {}) {
     feverGauge: 0,
     skillCooldownSec: 0,
     skillMaxCooldownSec: 20,
+    hurryCued: false,
 
     // Telemetry
     crisisQueueOrder: [],
@@ -327,6 +328,7 @@ export function createGameEngine(bus, options = {}) {
     state.modifierTimerSec = 0;
     state.feverGauge = 0;
     state.skillCooldownSec = 0;
+    state.hurryCued = false;
     state.crisisQueueOrder = [];
     state.zonePath = ['counter'];
     state.actionLogs = [];
@@ -347,7 +349,7 @@ export function createGameEngine(bus, options = {}) {
       activateEvent(state.activeQueue[0].id);
     }
     bus.emit(EVENTS.SHIFT_START, { storeId: state.store.id, shiftSeconds: SHIFT_SECONDS });
-    bus.emit(EVENTS.AUDIO_EVENT, { type: 'bgm', name: 'work' });
+    bus.emit(EVENTS.AUDIO_EVENT, { type: 'bgm', name: (state.store && state.store.id) || 'work' });
     startLoop();
   }
 
@@ -357,6 +359,7 @@ export function createGameEngine(bus, options = {}) {
     state.modifierTimerSec = durationSec;
     bus.emit(EVENTS.MODIFIER_CHANGE, { modifier: mod, durationSec });
     if (mod === 'fever2x') {
+      bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'feverStart' });
       bus.emit(EVENTS.AUDIO_EVENT, { type: 'bgm', name: 'fever' });
     }
   }
@@ -368,9 +371,10 @@ export function createGameEngine(bus, options = {}) {
     state.modifierTimerSec = 0;
     state.feverGauge = 0;
     state.skillCooldownSec = 0;
+    state.hurryCued = false;
     bus.emit(EVENTS.MODIFIER_CHANGE, { modifier: null, prev });
     if (prev === 'fever2x' && state.fsmState === STATES.PLAYING) {
-      bus.emit(EVENTS.AUDIO_EVENT, { type: 'bgm', name: 'work' });
+      bus.emit(EVENTS.AUDIO_EVENT, { type: 'bgm', name: (state.store && state.store.id) || 'work' });
     }
   }
 
@@ -1101,6 +1105,7 @@ export function createGameEngine(bus, options = {}) {
       branchInfo: state.store.bossFight.branches[state.bossBranch],
       turn: state.store.bossFight.turns[0],
     });
+    bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'bossIntro' });
     bus.emit(EVENTS.AUDIO_EVENT, { type: 'bgm', name: 'boss' });
   }
 
@@ -1305,6 +1310,13 @@ export function createGameEngine(bus, options = {}) {
         if (entry.remainingSec <= 0) {
           handleEventTimeout(entry);
         }
+      }
+
+      // Hurry-up audio cue during final 18s of work shift
+      const workRemSec = Math.max(0, WORK_PHASE_SECONDS - state.elapsedSec);
+      if (!state.hurryCued && workRemSec <= 18 && workRemSec > 0) {
+        state.hurryCued = true;
+        bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'hurry' });
       }
 
       // Transition to Boss Fight at 72s

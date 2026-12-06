@@ -6999,3 +6999,25 @@ body {
 .ar-modal.hidden {
   display: none !important;
 }
+
+/* Checkpoint 17: App-Grade Low-Latency Touch & Mobile Polish */
+button,
+.ar-btn,
+.ar-choice-btn,
+.ar-toggle,
+.ar-wtab,
+.ar-queue-btn,
+.ar-store-row,
+.ar-rush-btn,
+canvas {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}

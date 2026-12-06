@@ -622,6 +622,10 @@ function typeDialogueText(text, onDone) {
   tutTypeTimer = setInterval(() => {
     tutCharIdx = Math.min(tutFullText.length, tutCharIdx + 2);
     if (el) el.textContent = tutFullText.slice(0, tutCharIdx);
+    if (tutCharIdx < tutFullText.length && audio.playVoiceBlip) {
+      const stNow = engine.getState();
+      audio.playVoiceBlip((stNow && stNow.store && stNow.store.id) || 'default');
+    }
     if (tutCharIdx >= tutFullText.length) {
       clearInterval(tutTypeTimer);
       tutTypeTimer = null;
@@ -1857,6 +1861,7 @@ async function renderReceipt(payload) {
     gainBar.classList.remove('hidden');
   }
   if (audio && audio.playStampSlam) audio.playStampSlam();
+  if (audio && audio.haptic) audio.haptic('stamp');
 
   // Render Holland RIASEC Hexagon Radar Chart + 6-Axis Strength Bars
   const hexCode = $('rcHexCode');
@@ -1939,14 +1944,34 @@ function bindEvents() {
   bus.on(EVENTS.STATE_CHANGE, ({ next }) => {
     switchSection(next);
     if (next === STATES.STREET) audio.playBgm('street');
+    if (next === STATES.STREET || next === STATES.CUSTOMIZE || next === STATES.RECEIPT) {
+      if (audio.setShiftIntensity) {
+        audio.setShiftIntensity({ combo: 0, fever: false, hurry: false, boss: false });
+      }
+    }
   });
 
   bus.on(EVENTS.AUDIO_EVENT, ({ type, name, combo }) => {
     if (type === 'bgm') audio.playBgm(name);
     else if (type === 'sfx') {
-      if (name === 'combo' && audio.playComboCoin) audio.playComboCoin(combo || 3);
-      else if (name === 'alert' && audio.playDoorbell) audio.playDoorbell();
-      else audio.playSfx(name);
+      if (name === 'feverStart') {
+        if (audio.playFeverFanfare) audio.playFeverFanfare();
+        if (audio.haptic) audio.haptic('fever');
+      } else if (name === 'hurry') {
+        if (audio.playHurryCue) audio.playHurryCue();
+        if (audio.haptic) audio.haptic('tap');
+      } else if (name === 'bossIntro') {
+        if (audio.playBossIntro) audio.playBossIntro();
+        if (audio.haptic) audio.haptic('stamp');
+      } else if (name === 'combo' && audio.playComboCoin) {
+        audio.playComboCoin(combo || 3);
+        if (audio.haptic) audio.haptic('combo');
+      } else if (name === 'alert' && audio.playDoorbell) {
+        audio.playDoorbell();
+      } else {
+        audio.playSfx(name);
+        if (audio.haptic && (name === 'penalty' || name === 'tap')) audio.haptic(name);
+      }
     }
   });
 
@@ -1955,6 +1980,15 @@ function bindEvents() {
   bus.on(EVENTS.SHIFT_TICK, (st) => {
     updateHud(st);
     if (st.fsmState === STATES.PLAYING) updateQueueBars(st);
+    if (audio.setShiftIntensity) {
+      const workRem = Math.max(0, 72 - (st.elapsedSec || 0));
+      audio.setShiftIntensity({
+        combo: st.combo || 0,
+        fever: st.activeModifier === 'fever2x',
+        hurry: st.fsmState === STATES.PLAYING && (workRem <= 18 || st.remainingSec <= 18),
+        boss: st.fsmState === STATES.BOSS_FIGHT,
+      });
+    }
   });
 
   bus.on(EVENTS.EVENT_SPAWN, () => renderPlayDeck());
@@ -1963,6 +1997,7 @@ function bindEvents() {
   bus.on(EVENTS.BOSS_TURN, () => renderPlayDeck());
 
   bus.on(EVENTS.ACTION_RESOLVED, ({ log }) => {
+    if (audio && audio.haptic) audio.haptic(log.wageDelta >= 0 ? 'perfect' : 'penalty');
     if (renderer) {
       const ok = log.wageDelta >= 0;
       const sign = ok ? '+' : '';
@@ -2870,6 +2905,29 @@ async function init() {
     if (s && s.id) stores.push(s);
   }
   renderStoreList();
+
+  // Offline PWA Service Worker + deferred install prompt hook
+  if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+    const isSecureOrigin =
+      window.location.protocol === 'https:' ||
+      window.location.hostname === '127.0.0.1' ||
+      window.location.hostname === 'localhost';
+    if (isSecureOrigin) {
+      navigator.serviceWorker.register('/albarush/sw.js', { scope: '/albarush/' }).catch(() => {});
+    }
+  }
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    window.__AR_INSTALL_PROMPT = e;
+  });
+  window.ALBARUSH_INSTALL = async () => {
+    const promptEv = window.__AR_INSTALL_PROMPT;
+    if (!promptEv) return false;
+    promptEv.prompt();
+    const res = await promptEv.userChoice.catch(() => null);
+    window.__AR_INSTALL_PROMPT = null;
+    return Boolean(res && res.outcome === 'accepted');
+  };
 
   // Clean QA hook
   window.ALBARUSH_APP = {
