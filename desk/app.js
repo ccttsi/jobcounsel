@@ -938,7 +938,7 @@
     var fol = $('deskFolio');
     if (!fol || reduce) return;
     folioStep = (folioStep + 1) % 4;
-    fol.style.setProperty('--df-shift', (-folioStep * 4) + 's');
+    fol.style.setProperty('--df-shift', (-folioStep * 4.5) + 's');
     fol.classList.add('df-reset');
     void fol.offsetWidth;
     fol.classList.remove('df-reset');
