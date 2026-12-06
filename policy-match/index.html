@@ -16,6 +16,8 @@ document.documentElement.setAttribute('data-theme',t);})();
 <title>지원제도 중복·우선순위 매칭기</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
 <style>
 :root{
   --bg:#faf6ef;--panel:#fffdf8;--soft:#f5efe4;--line:#e9e0d2;--line-2:#d8ccb9;
@@ -301,6 +303,104 @@ table.mx thead th:first-child{left:0;z-index:3}
   .seg span,.ps,.ts-n,.tabs button svg,.seg label:active span{transition:none;transform:none}
 }
 html[data-jc-imm] .strip{display:none}
+
+/* =========================================================================
+   개성 복구 CP9 — «리소 2도 인쇄»(2026-12-06, 클로드)
+   · 재료: 미색 갱지에 보라·형광 주황 두 판을 찍은 리소 인쇄물 — 판끼리 살짝 어긋나고, 겹친 곳은 진해진다.
+   · 조건 네 판은 번호 머리·왼쪽 막대 없이 판 모서리 재단 표시로만 가른다.
+   · 고른 칸 = 보라 판 위에 주황 판이 어긋나 찍힘(정적 오프셋). 순위 행에 올리면 주황 판이 제자리로 맞춰진다.
+   · 큰 글씨: 1순위 숫자가 두 판이 어긋났다가 맞춰진다(처음·1순위가 바뀔 때만).
+   ========================================================================= */
+:root{
+  --bg:#f4f0e6;--panel:#fbf8f1;--soft:#efe9dc;--line:#e2dacb;--line-2:#cbbfab;
+  --acc:#4b3a8c;--acc-soft:rgba(75,58,140,.08);--on-acc:#fbf8f1;
+  --rz-o:#ff6a3d;--rz-o-soft:rgba(255,106,61,.16);--rz-o-ink:#b83c12;--rz-grain:rgba(60,40,20,.05);
+}
+:root[data-theme="dark"]{
+  --bg:#12101a;--panel:#1a1724;--soft:#211d2e;--line:#2b2638;--line-2:#3d3650;
+  --acc:#b7a6ff;--acc-soft:rgba(183,166,255,.12);--on-acc:#14111f;
+  --rz-o:#ff7a50;--rz-o-soft:rgba(255,122,80,.18);--rz-o-ink:#ff9b78;--rz-grain:rgba(255,255,255,.025);
+}
+:root[data-jc-tone="sepia"]{--acc:#45357f}
+body[data-jc-tool="policy-match"]{background-image:radial-gradient(var(--rz-grain) 1px,transparent 1.2px);background-size:5px 5px}
+/* 사례 단추 — 오려 낸 견본 쪽지 */
+.ps{border:0;border-radius:4px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line-2)}
+.ps-reset{box-shadow:inset 0 0 0 1px var(--line-2);border:0}
+/* 판정 띠 — 왼쪽 막대 대신 주황 판 위 보라 글자 */
+.strip{border:0;border-radius:4px;background:var(--rz-o-soft);padding:8px 12px}
+.strip .st-n{position:relative;width:38px;height:38px;border-radius:4px;font-size:22px;font-weight:900;background:transparent;color:var(--acc);isolation:isolate}
+.strip .st-n::after{content:attr(data-n);position:absolute;inset:0;display:grid;place-items:center;color:var(--rz-o);z-index:-1;transform:translate(3px,2px)}
+/* 조건 네 판 — 번호 머리·왼쪽 막대 없음, 모서리 재단 표시 */
+.st{position:relative;border:0;border-radius:2px;background:var(--panel);padding:10px 12px;
+  background-image:linear-gradient(var(--line-2),var(--line-2)),linear-gradient(var(--line-2),var(--line-2)),linear-gradient(var(--line-2),var(--line-2)),linear-gradient(var(--line-2),var(--line-2));
+  background-size:10px 1px,1px 10px,10px 1px,1px 10px;background-position:0 0,0 0,100% 100%,100% 100%;background-repeat:no-repeat}
+.st-h .st-n{display:none}
+.st-h b{font-size:15px;font-weight:800}
+.st:focus-within .st-h b{color:var(--acc)}
+/* 고른 칸 — 보라 판 + 어긋난 주황 판 */
+.seg span{border:0;border-radius:3px;background:var(--soft);color:var(--ink);transition:background-color .14s,color .14s}
+.seg input:checked+span{background:var(--acc);color:var(--on-acc);box-shadow:3px 3px 0 var(--rz-o)}
+.chk{border:0;border-radius:3px;background:var(--soft);color:var(--ink)}
+.chk:has(input:checked){background:var(--acc-soft);box-shadow:3px 3px 0 var(--rz-o-soft)}
+.sel{border:0;border-radius:3px;background:var(--soft)}
+/* 결과 — 인쇄된 한 장 */
+.res{border:0;border-radius:2px;box-shadow:6px 6px 0 var(--rz-o-soft);background:var(--panel)}
+.rtabs button,.stp button,.tabs button{border:0;border-radius:3px;background:var(--soft);color:var(--ink)}
+.rtabs button[aria-selected="true"],.stp button[aria-pressed="true"],.tabs button[aria-expanded="true"]{background:var(--acc);color:var(--on-acc);box-shadow:3px 3px 0 var(--rz-o)}
+.tabs button{position:relative}
+.tabs button svg{position:absolute;right:9px;top:50%;margin-top:-6px}
+.pl-k{border-radius:3px;background:var(--rz-o-soft);color:var(--rz-o-ink)}
+:root[data-theme="dark"] .pl-k{color:var(--rz-o)}
+/* 순위 줄 — 테두리 카드 대신 판 겹침 */
+.tl::before{background:repeating-linear-gradient(var(--line-2) 0 4px,transparent 4px 8px)}
+.ts-n{border-radius:3px;background:var(--soft);color:var(--ink);font-size:14px;font-weight:900}
+.ts[data-rank="1"] .ts-n{background:var(--acc);color:var(--on-acc);box-shadow:2px 2px 0 var(--rz-o)}
+.ts-b{position:relative;border:0;border-radius:3px;background:var(--soft);isolation:isolate}
+.ts-b::after{content:"";position:absolute;inset:0;border-radius:3px;background:var(--rz-o-soft);z-index:-1;
+  transform:translate(4px,4px);opacity:0;transition:transform .24s cubic-bezier(.2,.9,.3,1),opacity .24s}
+.ts[data-rank="1"] .ts-b{background:var(--acc-soft);border:0}
+.ts[data-rank="1"] .ts-b::after{opacity:1}
+@media (hover:hover){.ts:hover .ts-b::after{opacity:1;transform:none}}
+.ts-when{border:0;background:var(--panel)}
+.ts-when[data-w="now"]{background:var(--rz-o);color:#1d0a02}
+.cross{border:0;border-radius:3px;background:var(--rz-o-soft)}
+.cross-b{border:0;border-radius:3px;background:var(--panel)}
+.blk{border-top:1px dashed var(--line-2)}
+/* 매트릭스·기준 보기 */
+.mxwrap,.mxd,.panel{border:0;border-radius:3px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.lg{border:0;border-radius:3px;background:var(--soft)}
+.lg[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px currentColor}
+.mc[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--acc),3px 3px 0 var(--rz-o-soft)}
+/* 판 맞춤 — 1순위 숫자 */
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-jc-imm]) .strip .st-n.rz::after{animation:rzReg .7s cubic-bezier(.2,.9,.3,1) both}
+  @keyframes rzReg{from{transform:translate(14px,-9px);opacity:0}60%{opacity:1}to{transform:translate(3px,2px);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce){.ts-b::after{transition:none}}
+/* 리소 포스터 글꼴(Bagel Fat One, SIL OFL) — 판 이름·순위 숫자·판정 이름에만. 본문은 Pretendard */
+:root{--rz-disp:"Bagel Fat One","Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}
+.st-h b,.strip .st-n,.strip #stName,.ts-n,.refhead h2{font-family:var(--rz-disp);font-weight:400;letter-spacing:0}
+.st-h b{font-size:15.5px;line-height:1.25}
+.strip #stName{font-size:15px;line-height:1.3}
+.ts-n{font-size:15px}
+/* 상호작용 — 견본 쪽지는 올리면 주황 판이 비치며 들리고, 누르면 판에 눌린다 */
+@media (hover:hover){
+  .ps{transition:transform .18s cubic-bezier(.2,.9,.3,1)}
+  .ps:hover{transform:translate(-2px,-2px);box-shadow:inset 0 0 0 1px var(--line-2),3px 3px 0 var(--rz-o-soft)}
+}
+.ps:active,.seg label:active span{transform:translate(2px,2px)}
+/* 멍때림(assets/idle.js 박자, 매 분 00초 5초) — 주황 판이 어긋났다 다시 맞춰진다. n마다 어긋나는 방향이 다르다 */
+@media (prefers-reduced-motion:no-preference){
+  html[data-jc-idle] .strip .st-n::after{animation:rzDrift 4.6s cubic-bezier(.45,0,.2,1) both}
+  html[data-jc-idle] .ts[data-rank="1"] .ts-b::after{animation:rzDrift 4.6s cubic-bezier(.45,0,.2,1) .3s both}
+  html[data-jc-idle] .seg input:checked+span{animation:rzInk 4.6s ease-in-out both}
+  html[data-jc-idle][data-jc-idle-n="2"] .strip .st-n::after,html[data-jc-idle][data-jc-idle-n="2"] .ts[data-rank="1"] .ts-b::after{animation-name:rzDrift2}
+  html[data-jc-idle][data-jc-idle-n="3"] .strip .st-n::after,html[data-jc-idle][data-jc-idle-n="3"] .ts[data-rank="1"] .ts-b::after{animation-name:rzDrift3}
+  @keyframes rzDrift{0%,100%{transform:translate(3px,2px)}45%{transform:translate(-6px,5px)}}
+  @keyframes rzDrift2{0%,100%{transform:translate(3px,2px)}45%{transform:translate(8px,-5px)}}
+  @keyframes rzDrift3{0%,100%{transform:translate(3px,2px)}30%{transform:translate(-4px,-4px)}65%{transform:translate(7px,6px)}}
+  @keyframes rzInk{0%,100%{opacity:1}50%{opacity:.82}}
+}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
@@ -342,10 +442,10 @@ html[data-jc-imm] .strip{display:none}
 
   <main class="board">
     <div class="stp" id="stp" role="group" aria-label="조건 단계">
-      <button type="button" data-step="0" aria-pressed="true" aria-controls="s0">① 상태</button>
-      <button type="button" data-step="1" aria-pressed="false" aria-controls="s1">② 대상</button>
-      <button type="button" data-step="2" aria-pressed="false" aria-controls="s2">③ 소득</button>
-      <button type="button" data-step="3" aria-pressed="false" aria-controls="s3">④ 목표</button>
+      <button type="button" data-step="0" aria-pressed="true" aria-controls="s0">상태</button>
+      <button type="button" data-step="1" aria-pressed="false" aria-controls="s1">대상</button>
+      <button type="button" data-step="2" aria-pressed="false" aria-controls="s2">소득</button>
+      <button type="button" data-step="3" aria-pressed="false" aria-controls="s3">목표</button>
     </div>
     <section class="steps" id="steps" aria-label="빠른 조건 체크 네 단계">
       <fieldset class="st on" id="s0" data-i="0">
@@ -429,13 +529,13 @@ html[data-jc-imm] .strip{display:none}
     <aside class="res" id="res" data-jc-still aria-label="추천 신청 순서와 중복 매트릭스">
       <p class="sr" id="live" role="status" aria-live="polite"></p>
       <div class="rtabs" role="tablist" aria-label="결과 보기">
-        <button type="button" id="tabPlan" data-v="plan" role="tab" aria-selected="true" aria-controls="vPlan">① 신청 순서</button>
-        <button type="button" id="tabMx" data-v="mx" role="tab" aria-selected="false" aria-controls="vMx">② 중복 매트릭스</button>
+        <button type="button" id="tabPlan" data-v="plan" role="tab" aria-selected="true" aria-controls="vPlan">신청 순서</button>
+        <button type="button" id="tabMx" data-v="mx" role="tab" aria-selected="false" aria-controls="vMx">중복 매트릭스</button>
       </div>
 
       <div class="rv" id="vPlan" role="tabpanel" aria-labelledby="tabPlan">
         <div class="pl-top"><span class="pl-k">추천 순서</span><p class="pl-h" id="plHead">네 단계를 고르면 순서가 나옵니다.</p></div>
-        <p class="empty" id="planEmpty">①~④ 가운데 하나만 골라도 초안이 나옵니다. <b>현재 상태</b>와 <b>목표</b>만 정해도 1순위는 바뀝니다.</p>
+        <p class="empty" id="planEmpty">네 조건 가운데 하나만 골라도 초안이 나옵니다. <b>현재 상태</b>와 <b>목표</b>만 정해도 1순위는 바뀝니다.</p>
         <ol class="tl" id="tl" hidden></ol>
         <div class="cross" id="cross" hidden>
           <span class="cross-k">이 조합에서 겹치는 것</span>
@@ -465,8 +565,8 @@ html[data-jc-imm] .strip{display:none}
     <div class="refhead"><h2>기준 보기</h2><span>제도 요약 · 순서 규칙 · 기준값과 출처</span></div>
     <div class="tabs" id="refTabs">
       <button type="button" data-panel="0" aria-expanded="false" aria-controls="pnl-0"><span id="sysCount">제도 8</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <button type="button" data-panel="1" aria-expanded="false" aria-controls="pnl-1">순서 규칙<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <button type="button" data-panel="2" aria-expanded="false" aria-controls="pnl-2">기준값·출처<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button type="button" data-panel="1" aria-expanded="false" aria-controls="pnl-1"><span>순서 규칙</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button type="button" data-panel="2" aria-expanded="false" aria-controls="pnl-2"><span>기준값·출처</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <button type="button" data-panel="3" aria-expanded="false" aria-controls="pnl-3"><span id="moreCount">그 밖의 지원</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     </div>
     <div class="panel" id="pnl-0" hidden><ul class="sys" id="sysList"></ul></div>
@@ -488,7 +588,16 @@ html[data-jc-imm] .strip{display:none}
   </p>
 </div>
 
+<script>
+/* CP9 «리소 2도 인쇄» — 판정 숫자의 주황 판(::after)에 같은 숫자를 싣고, 1순위가 바뀔 때만 판 맞춤을 한 번 돌린다 */
+(function(){var n=document.getElementById('stN');if(!n||!window.MutationObserver)return;var last=n.textContent;
+  n.setAttribute('data-n',last);
+  new MutationObserver(function(){var v=n.textContent;n.setAttribute('data-n',v);if(v===last)return;last=v;
+    n.classList.remove('rz');void n.offsetWidth;n.classList.add('rz');}).observe(n,{childList:true,characterData:true,subtree:true});
+})();
+</script>
 <script src="./app.js" defer></script>
+<script src="../assets/idle.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script src="../assets/prefs.js" defer></script>
 </body>
