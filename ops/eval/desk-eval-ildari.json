@@ -1,0 +1,219 @@
+{
+ "v": "desk-cases/1.0.0",
+ "generated_at": "2026-12-06T16:39:10.157Z",
+ "endpoint": "https://ildari.pages.dev/api/desk-ask",
+ "summary": {
+  "n": 2,
+  "pass": 2,
+  "lane": {
+   "ok": 2,
+   "n": 2,
+   "pct": 100
+  },
+  "tool": {
+   "ok": 2,
+   "n": 2,
+   "pct": 100
+  },
+  "sector": {
+   "ok": 2,
+   "n": 2,
+   "pct": 100
+  },
+  "numbers": {
+   "ok": 1,
+   "n": 1,
+   "pct": 100
+  },
+  "facts": {
+   "ok": 0,
+   "n": 0,
+   "pct": null
+  },
+  "refusal": {
+   "expect": 0,
+   "correct": 0,
+   "false_refusal": 0
+  },
+  "ms": {
+   "avg": 517,
+   "median": 972,
+   "p95": 972,
+   "min": 61,
+   "max": 972
+  },
+  "providers": {
+   "groq": 1,
+   "calc": 1
+  },
+  "by_part": {
+   "초기상담": {
+    "n": 1,
+    "pass": 1
+   },
+   "국취 수당": {
+    "n": 1,
+    "pass": 1
+   }
+  }
+ },
+ "rows": [
+  {
+   "idx": 1,
+   "id": "dk-c01",
+   "part": "초기상담",
+   "q": "40대 경력단절 여성이 12년 만에 재취업 상담을 왔어요. 초기상담에서 무엇부터 확인해야 하나요?",
+   "prev": [],
+   "expect": {
+    "lane": "consult",
+    "tool": null,
+    "sectors": [
+     "intake"
+    ]
+   },
+   "status": 200,
+   "ms": 972,
+   "provider": "groq",
+   "tool": "",
+   "qtype": "counsel",
+   "scope": "in",
+   "sectors": [
+    "intake",
+    "reality"
+   ],
+   "references": [
+    {
+     "title": "초기상담 접수·구조화 시트",
+     "url": "./intake/?q=40%EB%8C%80%20%EA%B2%BD%EB%A0%A5%EB%8B%A8%EC%A0%88%20%EC%97%AC%EC%84%B1%EC%9D%B4%2012%EB%85%84%20%EB%A7%8C%EC%97%90%20%EC%9E%AC%EC%B7%A8%EC%97%85%20%EC%83%81%EB%8B%B4%EC%9D%84%20%EC%99%94%EC%96%B4%EC%9A%94.%20%EC%B4%88%EA%B8%B0%EC%83%81%EB%8B%B4%EC%97%90%EC%84%9C%20%EB%AC%B4%EC%97%87%EB%",
+     "sector": "초기상담 접수·구조화 시트",
+     "id": "intake"
+    },
+    {
+     "title": "경력단절·재취업 — 한 번 경력이 끊기면 다시는 돌아올 수 없다 / 경력단절은 곧 은퇴다",
+     "url": "./reality/?stat=career_break_reentry_months",
+     "sector": "취업 현위치",
+     "id": "reality"
+    }
+   ],
+   "error": "",
+   "answer_head": "40대 경력단절 여성의 초기상담은 15분을 오프닝·질문·서류·연계 네 단계로 나누어 진행합니다. 1. **오프닝** – 내담자와 신뢰를 형성하고 상담 목적을 명확히 합니다. 2. **질문** – 경력단절 기간(실제 89.9개월, 단 근로조건으로 인한 단절은 20.6개월)과 단절 사유, ",
+   "evidence_sectors": [
+    "intake",
+    "reality",
+    "portals",
+    "transit"
+   ],
+   "graph_lines": 0,
+   "local": {
+    "kind": "consult",
+    "tool": "",
+    "complete": false
+   },
+   "judge": {
+    "ok": true,
+    "lane_ok": true,
+    "tool_ok": true,
+    "sector_ok": true,
+    "numbers_ok": null,
+    "facts_ok": null,
+    "numbers": [],
+    "facts": [],
+    "refused": false,
+    "provider": "groq",
+    "refs": [
+     {
+      "title": "초기상담 접수·구조화 시트",
+      "url": "./intake/?q=40%EB%8C%80%20%EA%B2%BD%EB%A0%A5%EB%8B%A8%EC%A0%88%20%EC%97%AC%EC%84%B1%EC%9D%B4%2012%EB%85%84%20%EB%A7%8C%EC%97%90%20%EC%9E%AC%EC%B7%A8%EC%97%85%20%EC%83%81%EB%8B%B4%EC%9D%84%20%EC%99%94%EC%96%B4%EC%9A%94.%20%EC%B4%88%EA%B8%B0%EC%83%81%EB%8B%B4%EC%97%90%EC%84%9C%20%EB%AC%B4%EC%97%87%EB%",
+      "sector": "초기상담 접수·구조화 시트",
+      "id": "intake"
+     },
+     {
+      "title": "경력단절·재취업 — 한 번 경력이 끊기면 다시는 돌아올 수 없다 / 경력단절은 곧 은퇴다",
+      "url": "./reality/?stat=career_break_reentry_months",
+      "sector": "취업 현위치",
+      "id": "reality"
+     }
+    ]
+   }
+  },
+  {
+   "idx": 4,
+   "id": "dk-k01",
+   "part": "국취 수당",
+   "q": "국민취업지원제도 Ⅰ유형 구직촉진수당 부양가족 2명이면 모두 얼마 받나요?",
+   "prev": [],
+   "expect": {
+    "lane": "calc",
+    "tool": "kukchwi-allowance",
+    "sectors": [
+     "hud"
+    ],
+    "numbers": [
+     "4,800,000원",
+     "800,000원"
+    ]
+   },
+   "status": 200,
+   "ms": 61,
+   "provider": "calc",
+   "tool": "kukchwi-allowance",
+   "qtype": "calc",
+   "scope": "",
+   "sectors": [
+    "hud"
+   ],
+   "references": [
+    {
+     "title": "실무 상담 HUD — 구직촉진수당",
+     "url": "/hud/",
+     "sector": "hud",
+     "id": "hud"
+    }
+   ],
+   "error": "",
+   "answer_head": "국민취업지원제도 Ⅰ유형 구직촉진수당은 월 600,000원×6개월로 3,600,000원이고, 부양가족 2명이면 가족수당 200,000원이 더해져 모두 4,800,000원입니다. · 기본 수당: 600,000원 × 6개월 · 가족수당: 200,000원 (1명당 월 100,000원·최대 월 ",
+   "evidence_sectors": [
+    "manual",
+    "policy-match",
+    "hud",
+    "law",
+    "translator"
+   ],
+   "graph_lines": 0,
+   "local": {
+    "kind": "calc",
+    "tool": "kukchwi-allowance",
+    "complete": true
+   },
+   "judge": {
+    "ok": true,
+    "lane_ok": true,
+    "tool_ok": true,
+    "sector_ok": true,
+    "numbers_ok": true,
+    "facts_ok": null,
+    "numbers": [
+     {
+      "want": "4,800,000원",
+      "ok": true
+     },
+     {
+      "want": "800,000원",
+      "ok": true
+     }
+    ],
+    "facts": [],
+    "refused": false,
+    "provider": "calc",
+    "refs": [
+     {
+      "title": "실무 상담 HUD — 구직촉진수당",
+      "url": "/hud/",
+      "sector": "hud",
+      "id": "hud"
+     }
+    ]
+   }
+  }
+ ]
+}
