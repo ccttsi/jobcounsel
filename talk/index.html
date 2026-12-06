@@ -16,6 +16,9 @@ document.documentElement.setAttribute('data-theme',t);})();
 <title>상담 대화 연습장</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
 :root{
   --bg:#faf6ef;--panel:#fffdf8;--soft:#f5efe4;--line:#e9e0d2;--line-2:#d8ccb9;
@@ -529,6 +532,25 @@ h1.brand>a{min-height:44px;display:inline-flex;align-items:center}.filt .fb,.dri
     background:radial-gradient(circle,var(--acc) 3.5px,transparent 4.5px) 16px 50%/12px 12px no-repeat,radial-gradient(circle,var(--acc) 3.5px,transparent 4.5px) 26px 50%/12px 12px no-repeat,radial-gradient(circle,var(--acc) 3.5px,transparent 4.5px) 36px 50%/12px 12px no-repeat,var(--bub-c);
     animation:tkDots .8s linear both}
 }
+
+/* 보강(2026-12-06): 글꼴 = 주아(Jua — 제목 풍선·답풍선 머리·장면 번호·장면 이름), 본문은 Pretendard */
+.intro h2,.find-l,.hp-no,.hp-tx b{font-family:"Jua",var(--sans);font-weight:400}
+.intro h2{letter-spacing:-.02em}
+/* 장면 풍선에 올리면 번호 동그라미가 통통 */
+.hp-no{transition:transform .28s cubic-bezier(.2,1.3,.4,1)}
+@media (hover:hover){.home-picks a:hover .hp-no{transform:scale(1.1)}}
+/* 멍때림(assets/idle.js): n1 제목 풍선이 꼬리에서 한 번 숨 쉼 · n2 장면 풍선이 차례로 들림 · n3 보기 답풍선이 차례로 상담자 쪽으로 */
+.home-picks li:nth-child(2),.ops>:nth-child(2){--kd:.12s}.home-picks li:nth-child(3),.ops>:nth-child(3){--kd:.24s}.home-picks li:nth-child(4),.ops>:nth-child(4){--kd:.36s}.home-picks li:nth-child(5),.ops>:nth-child(5){--kd:.48s}.home-picks li:nth-child(n+6),.ops>:nth-child(n+6){--kd:.6s}
+@keyframes tkIdleBreath{0%,100%{transform:scale(1)}40%{transform:scale(1.025)}}
+@keyframes tkIdleLift{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-5px) rotate(-.6deg)}}
+@keyframes tkIdleLiftR{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-5px) rotate(.6deg)}}
+@keyframes tkIdleNudge{0%,100%{transform:translateX(0)}45%{transform:translateX(-6px)}}
+@media (prefers-reduced-motion:no-preference){
+  html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) body[data-view="home"] .intro{transform-origin:0 100%;animation:tkIdleBreath 1.6s ease-in-out both}
+  html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .home-picks a{animation:tkIdleLift 1.2s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--kd,0s)}
+  html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .home-picks li:nth-child(even) a{animation-name:tkIdleLiftR}
+  html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .op{animation:tkIdleNudge 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--kd,0s)}
+}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
@@ -576,6 +598,7 @@ a();setInterval(a,60000);window.addEventListener('storage',function(e){if(e.key=
 <script src="./data.js"></script>
 <script src="./finder.js"></script>
 <script src="./app.js"></script>
+<script src="../assets/idle.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script>window.JC_FS_SKIP = ((window.JC_FS_SKIP ? window.JC_FS_SKIP + ',' : '') + '.cw, .hp-no, .pk-no');
 /* 휴대폰에서는 요점·표현·피할 말·연습 문제를 접어 두고 누르면 펼친다(연습 도구는 그대로 보인다) */
