@@ -1630,14 +1630,22 @@ function renderPlayDeck() {
 function renderMiniGameCanvas(ms, tSec) {
   const cv = $('mgCanvas');
   if (!cv || !ms) return;
+  const rect = cv.getBoundingClientRect();
+  const rw = Math.max(240, Math.round(rect.width));
+  const rh = Math.max(84, Math.round(rect.height));
+  if (cv.width !== rw || cv.height !== rh) {
+    cv.width = rw;
+    cv.height = rh;
+  }
   const ctx = cv.getContext('2d');
   if (!ctx) return;
   const st = engine.getState();
   const storeId = (st.store && st.store.id) || 'store-1';
-  const lw = 340;
-  const lh = Math.round(cv.height / 2);
+  const s = rh / 115;
+  const lw = Math.round(rw / s);
+  const lh = 115;
   ctx.save();
-  ctx.scale(cv.width / lw, cv.height / lh);
+  ctx.scale(s, s);
   drawStoreMiniGameArena(ctx, lw, lh, storeId, ms, tSec);
   ctx.restore();
 }
@@ -1898,6 +1906,13 @@ function startStageLoop() {
     const toyCv = $('deckToyCanvas');
     if (toyWrap && toyCv && !toyWrap.classList.contains('hidden') && toyWrap.offsetParent !== null) {
       if (deckToyReactTimer > 0) deckToyReactTimer = Math.max(0, deckToyReactTimer - dt);
+      const rect = toyCv.getBoundingClientRect();
+      const rw = Math.max(240, Math.round(rect.width));
+      const rh = Math.max(96, Math.round(rect.height));
+      if (toyCv.width !== rw || toyCv.height !== rh) {
+        toyCv.width = rw;
+        toyCv.height = rh;
+      }
       const tctx = toyCv.getContext('2d');
       if (tctx) {
         drawDeckStoreDiorama(tctx, toyCv.width, toyCv.height, st.store, ts / 1000, deckToyReactTimer, deckToyReactText, streetSkyMode);
