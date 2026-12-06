@@ -1,0 +1,498 @@
+{
+ "schema_version": "1.2.0",
+ "updated_at": "2025-01-06T07:30:00+09:00",
+ "edition": {
+  "no": 6,
+  "date": "2025-01-06",
+  "weekday": "월",
+  "title": "CES의 800개 한국 기업, 유럽 연구비의 문도 열렸다",
+  "reading_minutes": 4,
+  "data_status": "ok"
+ },
+ "sectors": [
+  {
+   "id": "s1",
+   "no": "1",
+   "name": "1차 산업",
+   "sub": "스마트농업 · 자원 · 식량",
+   "short": "1차"
+  },
+  {
+   "id": "s2",
+   "no": "2",
+   "name": "2차 산업",
+   "sub": "첨단제조 · 로보틱스 · 이차전지 · 반도체",
+   "short": "2차"
+  },
+  {
+   "id": "s3",
+   "no": "3",
+   "name": "3차 산업",
+   "sub": "핀테크 · 디지털헬스 · 물류 · 콘텐츠",
+   "short": "3차"
+  },
+  {
+   "id": "s4",
+   "no": "4",
+   "name": "4차 산업",
+   "sub": "AI · 양자 · 우주 · 클린테크",
+   "short": "4차"
+  }
+ ],
+ "categories": [
+  {
+   "id": "smartfarm",
+   "sector": "s1",
+   "name": "스마트팜"
+  },
+  {
+   "id": "agri-robot",
+   "sector": "s1",
+   "name": "농업로봇"
+  },
+  {
+   "id": "resource",
+   "sector": "s1",
+   "name": "자원·식량"
+  },
+  {
+   "id": "robotics",
+   "sector": "s2",
+   "name": "로보틱스"
+  },
+  {
+   "id": "battery",
+   "sector": "s2",
+   "name": "이차전지"
+  },
+  {
+   "id": "semicon",
+   "sector": "s2",
+   "name": "반도체"
+  },
+  {
+   "id": "material",
+   "sector": "s2",
+   "name": "소재·부품"
+  },
+  {
+   "id": "bio-mfg",
+   "sector": "s2",
+   "name": "바이오 제조"
+  },
+  {
+   "id": "fintech",
+   "sector": "s3",
+   "name": "핀테크"
+  },
+  {
+   "id": "health",
+   "sector": "s3",
+   "name": "디지털헬스"
+  },
+  {
+   "id": "logistics",
+   "sector": "s3",
+   "name": "물류"
+  },
+  {
+   "id": "content",
+   "sector": "s3",
+   "name": "콘텐츠"
+  },
+  {
+   "id": "edu",
+   "sector": "s3",
+   "name": "교육·인재"
+  },
+  {
+   "id": "ai",
+   "sector": "s4",
+   "name": "인공지능"
+  },
+  {
+   "id": "quantum",
+   "sector": "s4",
+   "name": "양자"
+  },
+  {
+   "id": "space",
+   "sector": "s4",
+   "name": "우주"
+  },
+  {
+   "id": "climate",
+   "sector": "s4",
+   "name": "기후테크"
+  },
+  {
+   "id": "energy",
+   "sector": "s4",
+   "name": "에너지"
+  },
+  {
+   "id": "security",
+   "sector": "s4",
+   "name": "보안"
+  },
+  {
+   "id": "telecom",
+   "sector": "s4",
+   "name": "통신·네트워크"
+  }
+ ],
+ "items": [
+  {
+   "id": "ei-20250106-1",
+   "order": 1,
+   "lead": true,
+   "sector": "s4",
+   "cat": "ai",
+   "title": "CES에 K-디지털 800개사 — 4,500개 기업이 AI를 걸었다",
+   "subtitle": "과기정통부 정책조사단 파견, 혁신상 수상기업과 사업화 간담회",
+   "kicker": "과학기술정보통신부 · 2025.1.6",
+   "summary": "과기정통부가 1월 7일부터 10일까지 열리는 CES 2025에 정책조사단을 보내 국내 디지털 기업의 해외 사업화를 지원한다. 올해 전시는 AI가 산업 전반을 바꾸는 가능성에 초점을 맞췄다.",
+   "key_numbers": [
+    {
+     "label": "한국 참가",
+     "value": "약 800개사",
+     "note": "대기업+중소·벤처"
+    },
+    {
+     "label": "전체 참가",
+     "value": "약 4,500개사",
+     "note": "58주년"
+    },
+    {
+     "label": "개최 기간",
+     "value": "1.7~1.10",
+     "note": "라스베이거스"
+    }
+   ],
+   "market": null,
+   "players": {
+    "domestic": [
+     "삼성전자",
+     "LG전자",
+     "현대모비스",
+     "SK텔레콤"
+    ],
+    "global": [
+     "Google",
+     "Amazon",
+     "NVIDIA"
+    ]
+   },
+   "jobs": {
+    "legacy": [
+     "j-prod"
+    ],
+    "new": [
+     "j-global-biz"
+    ]
+   },
+   "source_id": "src_msit_ces2025",
+   "question": "전시장에서 사진 찍고 돌아오는 팀과 계약서를 들고 오는 팀은 무엇이 다를까.",
+   "date": "2025-01-06"
+  },
+  {
+   "id": "ei-20250106-2",
+   "order": 2,
+   "lead": false,
+   "sector": "s3",
+   "cat": "edu",
+   "title": "호라이즌 유럽 준회원국 — 955억 유로 연구판에 이름을 올렸다",
+   "subtitle": "2025년 1월 1일부터 EU 연구자와 동등 자격, 아시아 최초",
+   "kicker": "과학기술정보통신부 · 2025.1.6",
+   "summary": "한국이 2025년 1월 1일부터 세계 최대 다국적 연구혁신 프로그램인 호라이즌 유럽에 준회원국으로 참여한다. 뉴질랜드·캐나다에 이어 세 번째이자 아시아에서는 처음이다.",
+   "key_numbers": [
+    {
+     "label": "프로그램 규모",
+     "value": "955억 유로",
+     "note": "2021~2027, 약 140조원"
+    },
+    {
+     "label": "참여 개시",
+     "value": "2025.1.1",
+     "note": "아시아 최초"
+    },
+    {
+     "label": "참여 순서",
+     "value": "3번째",
+     "note": "뉴질랜드·캐나다 이어"
+    }
+   ],
+   "market": null,
+   "players": {
+    "domestic": [
+     "한국연구재단",
+     "한국과학기술기획평가원"
+    ],
+    "global": [
+     "European Commission",
+     "Fraunhofer"
+    ]
+   },
+   "jobs": {
+    "legacy": [
+     "j-researcher"
+    ],
+    "new": [
+     "j-research-pm"
+    ]
+   },
+   "source_id": "src_msit_horizon2025",
+   "date": "2025-01-06"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "j-prod",
+   "kind": "old",
+   "name": "생산관리원",
+   "en": "Production Planner / Controller",
+   "sector": "s2",
+   "role": "생산 계획에 맞춰 자재·인력·설비 일정을 짜고 현장 진행을 관리한다. 공정별 수량과 불량을 확인해 다음 날 계획을 조정한다.",
+   "ksa": {
+    "k": [
+     "생산관리·공정 흐름",
+     "자재 소요 계획",
+     "품질 기준"
+    ],
+    "s": [
+     "생산계획 수립",
+     "공정 데이터 확인",
+     "현장·협력사 조율"
+    ],
+    "a": [
+     "납기와 품질을 함께 보는 판단",
+     "현장과 말이 통하는 설명"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "삼성전자",
+     "현대자동차",
+     "LG전자",
+     "POSCO",
+     "한화"
+    ],
+    "global": [
+     "Toyota",
+     "Siemens",
+     "Bosch"
+    ]
+   },
+   "study": [
+    "산업공학",
+    "기계공학",
+    "경영학"
+   ],
+   "certs": [
+    "생산관리사",
+    "품질경영기사",
+    "물류관리사"
+   ],
+   "insight": "AI가 계획을 대신 짜도, 현장의 예외를 처리하는 사람은 남는다. 데이터를 읽고 현장을 아는 관리자가 먼저 대접받는다.",
+   "next_roles": [
+    {
+     "n": "스마트팩토리 운영 관리자",
+     "w": "MES·설비 데이터를 보며 생산 계획을 실시간 조정"
+    }
+   ]
+  },
+  {
+   "id": "j-global-biz",
+   "kind": "new",
+   "name": "글로벌 사업개발자",
+   "en": "Global Business Development Manager",
+   "sector": "s3",
+   "role": "해외 전시·파트너·투자자를 만나 기술을 계약과 매출로 연결한다. 현지 규제와 채널을 이해해야 한다.",
+   "ksa": {
+    "k": [
+     "해외 시장·규제",
+     "계약·협상",
+     "기술 제품 이해"
+    ],
+    "s": [
+     "파트너 발굴",
+     "전시·피칭",
+     "계약 협상"
+    ],
+    "a": [
+     "거절을 오래 견디는 회복력",
+     "현지 문화를 존중하는 태도"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "창업진흥원",
+     "KOTRA",
+     "코스맥스",
+     "루닛"
+    ],
+    "global": [
+     "Plug and Play",
+     "Techstars",
+     "Amazon Global Selling"
+    ]
+   },
+   "study": [
+    "경영학",
+    "무역학",
+    "어학+이공계"
+   ],
+   "certs": [
+    "국제무역사",
+    "무역영어"
+   ],
+   "insight": "CES 같은 전시회는 기술 자랑이 아니라 계약의 장이다. 통역이 아니라 협상을 하는 사람이 필요하다."
+  },
+  {
+   "id": "j-researcher",
+   "kind": "old",
+   "name": "연구원",
+   "en": "Research Scientist / Engineer",
+   "sector": "s4",
+   "role": "정해진 과제의 실험·해석·보고를 수행한다. 논문과 특허, 시제품으로 결과를 남긴다.",
+   "ksa": {
+    "k": [
+     "전공 이론",
+     "실험 설계·통계",
+     "연구윤리"
+    ],
+    "s": [
+     "실험·시뮬레이션",
+     "데이터 해석",
+     "논문·보고서 작성"
+    ],
+    "a": [
+     "실패를 기록으로 남기는 성실성",
+     "긴 과제를 견디는 집중력"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "한국과학기술연구원",
+     "한국원자력연구원",
+     "삼성종합기술원",
+     "KAIST"
+    ],
+    "global": [
+     "Fraunhofer",
+     "CNRS",
+     "MIT Lincoln Lab"
+    ]
+   },
+   "study": [
+    "이공계 전공(분야별)",
+    "대학원 진학(권장)"
+   ],
+   "certs": [
+    "분야별 기술사·기사",
+    "연구노트 관리"
+   ],
+   "insight": "정부 R&D 과제가 늘면 연구원 수요도 늘지만, 이제는 '국제 공동과제를 굴릴 줄 아는 연구자'가 더 비싸다."
+  },
+  {
+   "id": "j-research-pm",
+   "kind": "new",
+   "name": "국제 공동연구 과제 코디네이터",
+   "en": "International Research Programme Manager",
+   "sector": "s4",
+   "role": "여러 나라 연구기관의 공동과제를 묶어 일정·예산·보고를 관리한다. 연구 내용과 행정 언어를 동시에 다룬다.",
+   "ksa": {
+    "k": [
+     "국제 R&D 사업 구조",
+     "연구비 규정",
+     "영어 계약·보고"
+    ],
+    "s": [
+     "컨소시엄 조율",
+     "일정·예산 관리",
+     "성과 보고서 작성"
+    ],
+    "a": [
+     "서로 다른 이해관계를 맞추는 협상력",
+     "문서와 마감을 지키는 꼼꼼함"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "한국연구재단",
+     "KIAT",
+     "한국과학기술기획평가원"
+    ],
+    "global": [
+     "European Commission",
+     "Fraunhofer",
+     "CNRS"
+    ]
+   },
+   "study": [
+    "과학기술정책",
+    "경영학",
+    "이공계+영어"
+   ],
+   "certs": [
+    "PMP(민간)",
+    "연구관리 전문인력 양성과정"
+   ],
+   "insight": "호라이즌 유럽 같은 다국적 과제에 한국 연구자가 총괄로 들어가려면, 연구보다 조율을 맡는 사람이 필요하다."
+  }
+ ],
+ "sources": [
+  {
+   "id": "src_msit_ces2025",
+   "source_id": "src_msit_ces2025",
+   "name": "과학기술정보통신부",
+   "title": "과기정통부, 미국 소비자 가전 전시회(CES) 2025 현장에서 국내 디지털 기술의 국제적 사업화 방안 모색",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156669091",
+   "published": "2025-01-06",
+   "track": "A",
+   "license": {
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-06",
+    "evidence": "정책브리핑 상세 하단 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다.」 표기를 2026-12-06 직접 확인"
+   },
+   "usage": "참가 규모·주제를 사실만 정리"
+  },
+  {
+   "id": "src_msit_horizon2025",
+   "source_id": "src_msit_horizon2025",
+   "name": "과학기술정보통신부",
+   "title": "우리나라, 「호라이즌 유럽」 준회원국 참여 개시",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156669138",
+   "published": "2025-01-06",
+   "track": "A",
+   "license": {
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-06",
+    "evidence": "정책브리핑 상세 하단 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다.」 표기를 2026-12-06 직접 확인"
+   },
+   "usage": "프로그램 규모·참여 조건을 재서술"
+  }
+ ],
+ "copyright_policy": {
+  "summary": "모든 기사는 공공누리 제1유형 자료의 사실·수치를 우리 말로 새로 써서 정리했고, 원문 문장을 옮기지 않았습니다.",
+  "track_a_note": "출처·라이선스를 기사마다 표시합니다.",
+  "track_b_note": "원문 링크만 제공하며 본문·번역문을 싣지 않습니다.",
+  "quote_limit_words": 15,
+  "contact": "원문 권리자의 요청이 있으면 해당 기사를 즉시 내립니다."
+ },
+ "disclaimer": "신산업·직무 동향을 정리한 참고 자료이며 투자·법률 조언이 아닙니다. 수치와 조건은 원문과 담당 기관 안내를 확인해야 합니다."
+}

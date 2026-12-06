@@ -1,0 +1,530 @@
+{
+ "schema_version": "1.2.0",
+ "updated_at": "2025-01-02T07:30:00+09:00",
+ "edition": {
+  "no": 4,
+  "date": "2025-01-02",
+  "weekday": "목",
+  "title": "국방 부품은 찍어 낸다, 수출엔 360조 푼다",
+  "reading_minutes": 4,
+  "data_status": "ok"
+ },
+ "sectors": [
+  {
+   "id": "s1",
+   "no": "1",
+   "name": "1차 산업",
+   "sub": "스마트농업 · 자원 · 식량",
+   "short": "1차"
+  },
+  {
+   "id": "s2",
+   "no": "2",
+   "name": "2차 산업",
+   "sub": "첨단제조 · 로보틱스 · 이차전지 · 반도체",
+   "short": "2차"
+  },
+  {
+   "id": "s3",
+   "no": "3",
+   "name": "3차 산업",
+   "sub": "핀테크 · 디지털헬스 · 물류 · 콘텐츠",
+   "short": "3차"
+  },
+  {
+   "id": "s4",
+   "no": "4",
+   "name": "4차 산업",
+   "sub": "AI · 양자 · 우주 · 클린테크",
+   "short": "4차"
+  }
+ ],
+ "categories": [
+  {
+   "id": "smartfarm",
+   "sector": "s1",
+   "name": "스마트팜"
+  },
+  {
+   "id": "agri-robot",
+   "sector": "s1",
+   "name": "농업로봇"
+  },
+  {
+   "id": "resource",
+   "sector": "s1",
+   "name": "자원·식량"
+  },
+  {
+   "id": "robotics",
+   "sector": "s2",
+   "name": "로보틱스"
+  },
+  {
+   "id": "battery",
+   "sector": "s2",
+   "name": "이차전지"
+  },
+  {
+   "id": "semicon",
+   "sector": "s2",
+   "name": "반도체"
+  },
+  {
+   "id": "material",
+   "sector": "s2",
+   "name": "소재·부품"
+  },
+  {
+   "id": "bio-mfg",
+   "sector": "s2",
+   "name": "바이오 제조"
+  },
+  {
+   "id": "fintech",
+   "sector": "s3",
+   "name": "핀테크"
+  },
+  {
+   "id": "health",
+   "sector": "s3",
+   "name": "디지털헬스"
+  },
+  {
+   "id": "logistics",
+   "sector": "s3",
+   "name": "물류"
+  },
+  {
+   "id": "content",
+   "sector": "s3",
+   "name": "콘텐츠"
+  },
+  {
+   "id": "edu",
+   "sector": "s3",
+   "name": "교육·인재"
+  },
+  {
+   "id": "ai",
+   "sector": "s4",
+   "name": "인공지능"
+  },
+  {
+   "id": "quantum",
+   "sector": "s4",
+   "name": "양자"
+  },
+  {
+   "id": "space",
+   "sector": "s4",
+   "name": "우주"
+  },
+  {
+   "id": "climate",
+   "sector": "s4",
+   "name": "기후테크"
+  },
+  {
+   "id": "energy",
+   "sector": "s4",
+   "name": "에너지"
+  },
+  {
+   "id": "security",
+   "sector": "s4",
+   "name": "보안"
+  },
+  {
+   "id": "telecom",
+   "sector": "s4",
+   "name": "통신·네트워크"
+  }
+ ],
+ "items": [
+  {
+   "id": "ei-20250102-1",
+   "order": 1,
+   "lead": true,
+   "sector": "s2",
+   "cat": "material",
+   "title": "단종 부품을 다시 찍는다 — 국방·산업부 3D프린팅 재협약",
+   "subtitle": "부품 수요 발굴·실증부터 통합지원센터까지, 8년 만의 재협약",
+   "kicker": "국방부·산업통상자원부 · 2025.1.2",
+   "summary": "국방부와 산업통상자원부가 1월 2일 국방 분야 3D프린팅 기술협력 업무협약을 다시 맺었다. 2017년 협약의 유효기간이 끝나면서 후속 협약으로 만든 자리다.",
+   "key_numbers": [
+    {
+     "label": "재협약",
+     "value": "2025.1.2",
+     "note": "2017년 이후 8년 만"
+    },
+    {
+     "label": "협력 범위",
+     "value": "3개 축",
+     "note": "부품 실증·기술개발·인력양성"
+    },
+    {
+     "label": "지원 조직",
+     "value": "통합지원센터",
+     "note": "군 자체 제작 부품 품질평가"
+    }
+   ],
+   "market": null,
+   "players": {
+    "domestic": [
+     "국방부",
+     "산업통상자원부",
+     "국방기술진흥연구소"
+    ],
+    "global": []
+   },
+   "jobs": {
+    "legacy": [
+     "j-prod"
+    ],
+    "new": [
+     "j-additive"
+    ]
+   },
+   "source_id": "src_mnd_motie_3dp2025",
+   "question": "군 정비창에서 단종 부품을 기다리는 병사와, 그 부품을 찍을 기술자를 같이 생각해 볼까.",
+   "date": "2025-01-02"
+  },
+  {
+   "id": "ei-20250102-2",
+   "order": 2,
+   "lead": false,
+   "sector": "s3",
+   "cat": "logistics",
+   "title": "반도체 1,400억 달러 첫 돌파 — 수출에 무역금융 360조",
+   "subtitle": "자동차 700억 달러 2년 연속, K-푸드 90억·전자상거래 10억 달러",
+   "kicker": "산업통상자원부 · 2025.1.2",
+   "summary": "산업통상자원부 장관이 새해 첫 행보로 인천신항을 찾아 수출 물류를 점검했다. 2024년 수출은 반도체·자동차가 끌었고, 정부는 2025년 무역금융을 역대 최대인 360조원까지 공급하겠다고 밝혔다.",
+   "key_numbers": [
+    {
+     "label": "무역금융",
+     "value": "360조원",
+     "note": "2025년, 역대 최대"
+    },
+    {
+     "label": "수출지원",
+     "value": "2.9조원",
+     "note": "2024년 2.1조원"
+    },
+    {
+     "label": "반도체 수출",
+     "value": "1,400억 달러",
+     "note": "2024년 첫 돌파"
+    }
+   ],
+   "market": {
+    "label": "2024년 품목별 수출",
+    "unit": "억 달러",
+    "basis": "2024년 실적",
+    "chart": "bar",
+    "labels": [
+     "반도체",
+     "자동차",
+     "K-푸드",
+     "전자상거래"
+    ],
+    "series": [
+     {
+      "name": "수출액",
+      "values": [
+       1400,
+       700,
+       90,
+       10
+      ],
+      "emphasis": true
+     }
+    ],
+    "cagr": null,
+    "note": "반도체는 첫 1,400억 달러, 자동차는 2년 연속 700억 달러 이상. 산업통상자원부 2025.1.2.",
+    "source_id": "src_motie_export2025"
+   },
+   "players": {
+    "domestic": [
+     "인천항만공사",
+     "선광",
+     "KOTRA"
+    ],
+    "global": [
+     "DHL",
+     "Maersk"
+    ]
+   },
+   "jobs": {
+    "legacy": [
+     "j-logistics"
+    ],
+    "new": [
+     "j-supply"
+    ]
+   },
+   "source_id": "src_motie_export2025",
+   "date": "2025-01-02"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "j-prod",
+   "kind": "old",
+   "name": "생산관리원",
+   "en": "Production Planner / Controller",
+   "sector": "s2",
+   "role": "생산 계획에 맞춰 자재·인력·설비 일정을 짜고 현장 진행을 관리한다. 공정별 수량과 불량을 확인해 다음 날 계획을 조정한다.",
+   "ksa": {
+    "k": [
+     "생산관리·공정 흐름",
+     "자재 소요 계획",
+     "품질 기준"
+    ],
+    "s": [
+     "생산계획 수립",
+     "공정 데이터 확인",
+     "현장·협력사 조율"
+    ],
+    "a": [
+     "납기와 품질을 함께 보는 판단",
+     "현장과 말이 통하는 설명"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "삼성전자",
+     "현대자동차",
+     "LG전자",
+     "POSCO",
+     "한화"
+    ],
+    "global": [
+     "Toyota",
+     "Siemens",
+     "Bosch"
+    ]
+   },
+   "study": [
+    "산업공학",
+    "기계공학",
+    "경영학"
+   ],
+   "certs": [
+    "생산관리사",
+    "품질경영기사",
+    "물류관리사"
+   ],
+   "insight": "AI가 계획을 대신 짜도, 현장의 예외를 처리하는 사람은 남는다. 데이터를 읽고 현장을 아는 관리자가 먼저 대접받는다.",
+   "next_roles": [
+    {
+     "n": "스마트팩토리 운영 관리자",
+     "w": "MES·설비 데이터를 보며 생산 계획을 실시간 조정"
+    }
+   ]
+  },
+  {
+   "id": "j-additive",
+   "kind": "new",
+   "name": "적층제조(3D프린팅) 기술자",
+   "en": "Additive Manufacturing Engineer",
+   "sector": "s2",
+   "role": "금속·플라스틱 분말로 부품을 적층 성형하고, 열처리·후가공·품질검사까지 맞춘다. 단종 부품을 다시 만들 수 있게 한다.",
+   "ksa": {
+    "k": [
+     "금속 분말·용융 특성",
+     "적층 공정 파라미터",
+     "부품 품질 기준"
+    ],
+    "s": [
+     "3D 모델링·슬라이싱",
+     "장비 운용·후처리",
+     "비파괴 검사 판독"
+    ],
+    "a": [
+     "변수 하나를 바꿔 가며 실험하는 인내",
+     "안전한 분말 취급 습관"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "국방기술진흥연구소",
+     "한국생산기술연구원",
+     "스맥",
+     "인스텍"
+    ],
+    "global": [
+     "GE Additive",
+     "EOS",
+     "Stratasys"
+    ]
+   },
+   "study": [
+    "기계공학",
+    "재료공학",
+    "메카트로닉스"
+   ],
+   "certs": [
+    "3D프린터운용기능사",
+    "금속재료기사",
+    "기계가공기능장(선택)"
+   ],
+   "insight": "군·항공·의료는 단종 부품을 다시 찍어 쓴다. 설계와 소재를 함께 이해하는 기술자는 아직 드물다.",
+   "next_roles": [
+    {
+     "n": "적층제조 공정 품질 엔지니어",
+     "w": "분말·레이저 변수와 검사 데이터를 관리"
+    }
+   ]
+  },
+  {
+   "id": "j-logistics",
+   "kind": "old",
+   "name": "물류관리사",
+   "en": "Logistics Manager",
+   "sector": "s3",
+   "role": "수출입 화물의 통관·보관·운송 일정을 관리하고, 창고와 운송사 사이의 인수인계를 맞춘다. 지연·파손 같은 예외를 처리한다.",
+   "ksa": {
+    "k": [
+     "수출입 절차·통관",
+     "창고·운송 운영",
+     "콜드체인 기준"
+    ],
+    "s": [
+     "운송 일정 계획",
+     "화물 추적·서류 처리",
+     "거래처 협의"
+    ],
+    "a": [
+     "지연을 빨리 알아채는 감각",
+     "서류와 현장을 대조하는 꼼꼼함"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "CJ대한통운",
+     "한진",
+     "LX판토스",
+     "현대글로비스"
+    ],
+    "global": [
+     "DHL",
+     "Maersk",
+     "FedEx"
+    ]
+   },
+   "study": [
+    "물류관리",
+    "무역학",
+    "산업공학"
+   ],
+   "certs": [
+    "물류관리사",
+    "국제무역사",
+    "관세사(선택)"
+   ],
+   "insight": "물동량이 늘어도 사람은 줄지 않는 자리다. 전자상거래·콜드체인처럼 까다로운 화물일수록 경력이 값이 된다."
+  },
+  {
+   "id": "j-supply",
+   "kind": "new",
+   "name": "공급망 분석가",
+   "en": "Supply Chain Analyst",
+   "sector": "s3",
+   "role": "부품·원자재의 조달처와 재고·운송 리스크를 데이터로 분석한다. 공급이 끊길 지점을 미리 찾아 대안을 만든다.",
+   "ksa": {
+    "k": [
+     "공급망 구조",
+     "재고·조달 이론",
+     "통계 분석"
+    ],
+    "s": [
+     "데이터 분석·시각화",
+     "리스크 시나리오",
+     "협력사 조사"
+    ],
+    "a": [
+     "숫자와 현장을 함께 확인하는 태도",
+     "최악의 경우를 먼저 생각하는 습관"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "KOTRA",
+     "대한무역투자진흥공사",
+     "삼성전자",
+     "현대자동차"
+    ],
+    "global": [
+     "McKinsey",
+     "Flexport",
+     "Apple"
+    ]
+   },
+   "study": [
+    "산업공학",
+    "무역학",
+    "데이터과학"
+   ],
+   "certs": [
+    "물류관리사",
+    "SCM 관련 민간 자격"
+   ],
+   "insight": "공급망이 무기로 쓰이는 시대, 부품 하나의 출처를 아는 사람이 협상력을 갖는다. 투자 유치도 같은 지도 위에서 이뤄진다."
+  }
+ ],
+ "sources": [
+  {
+   "id": "src_mnd_motie_3dp2025",
+   "source_id": "src_mnd_motie_3dp2025",
+   "name": "국방부·산업통상자원부",
+   "title": "국방부-산업통상자원부, 국방분야 3D프린팅 기술협력을 위한 업무협약 체결",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156668734",
+   "published": "2025-01-02",
+   "track": "A",
+   "license": {
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-06",
+    "evidence": "정책브리핑 상세 하단 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다.」 표기를 2026-12-06 직접 확인"
+   },
+   "usage": "재협약 배경·협력 분야를 사실만 새 문장으로 정리"
+  },
+  {
+   "id": "src_motie_export2025",
+   "source_id": "src_motie_export2025",
+   "name": "산업통상자원부",
+   "title": "장관, 신년 첫 행보 인천신항 방문 … 올해도 수출부터 챙긴다",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156668740",
+   "published": "2025-01-02",
+   "track": "A",
+   "license": {
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-06",
+    "evidence": "정책브리핑 상세 하단 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다.」 표기를 2026-12-06 직접 확인"
+   },
+   "usage": "2024년 수출 실적과 2025년 지원 규모를 재서술"
+  }
+ ],
+ "copyright_policy": {
+  "summary": "모든 기사는 공공누리 제1유형 자료의 사실·수치를 우리 말로 새로 써서 정리했고, 원문 문장을 옮기지 않았습니다.",
+  "track_a_note": "출처·라이선스를 기사마다 표시합니다.",
+  "track_b_note": "원문 링크만 제공하며 본문·번역문을 싣지 않습니다.",
+  "quote_limit_words": 15,
+  "contact": "원문 권리자의 요청이 있으면 해당 기사를 즉시 내립니다."
+ },
+ "disclaimer": "신산업·직무 동향을 정리한 참고 자료이며 투자·법률 조언이 아닙니다. 수치와 조건은 원문과 담당 기관 안내를 확인해야 합니다."
+}

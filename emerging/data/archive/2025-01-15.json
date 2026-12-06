@@ -1,0 +1,324 @@
+{
+ "schema_version": "1.2.0",
+ "updated_at": "2025-01-15T07:30:00+09:00",
+ "edition": {
+  "no": 13,
+  "date": "2025-01-15",
+  "weekday": "수",
+  "title": "바이오펀드 0.4조, 후보물질에서 신약까지",
+  "reading_minutes": 4,
+  "data_status": "ok"
+ },
+ "sectors": [
+  {
+   "id": "s1",
+   "no": "1",
+   "name": "1차 산업",
+   "sub": "스마트농업 · 자원 · 식량",
+   "short": "1차"
+  },
+  {
+   "id": "s2",
+   "no": "2",
+   "name": "2차 산업",
+   "sub": "첨단제조 · 로보틱스 · 이차전지 · 반도체",
+   "short": "2차"
+  },
+  {
+   "id": "s3",
+   "no": "3",
+   "name": "3차 산업",
+   "sub": "핀테크 · 디지털헬스 · 물류 · 콘텐츠",
+   "short": "3차"
+  },
+  {
+   "id": "s4",
+   "no": "4",
+   "name": "4차 산업",
+   "sub": "AI · 양자 · 우주 · 클린테크",
+   "short": "4차"
+  }
+ ],
+ "categories": [
+  {
+   "id": "smartfarm",
+   "sector": "s1",
+   "name": "스마트팜"
+  },
+  {
+   "id": "agri-robot",
+   "sector": "s1",
+   "name": "농업로봇"
+  },
+  {
+   "id": "resource",
+   "sector": "s1",
+   "name": "자원·식량"
+  },
+  {
+   "id": "robotics",
+   "sector": "s2",
+   "name": "로보틱스"
+  },
+  {
+   "id": "battery",
+   "sector": "s2",
+   "name": "이차전지"
+  },
+  {
+   "id": "semicon",
+   "sector": "s2",
+   "name": "반도체"
+  },
+  {
+   "id": "material",
+   "sector": "s2",
+   "name": "소재·부품"
+  },
+  {
+   "id": "bio-mfg",
+   "sector": "s2",
+   "name": "바이오 제조"
+  },
+  {
+   "id": "fintech",
+   "sector": "s3",
+   "name": "핀테크"
+  },
+  {
+   "id": "health",
+   "sector": "s3",
+   "name": "디지털헬스"
+  },
+  {
+   "id": "logistics",
+   "sector": "s3",
+   "name": "물류"
+  },
+  {
+   "id": "content",
+   "sector": "s3",
+   "name": "콘텐츠"
+  },
+  {
+   "id": "edu",
+   "sector": "s3",
+   "name": "교육·인재"
+  },
+  {
+   "id": "ai",
+   "sector": "s4",
+   "name": "인공지능"
+  },
+  {
+   "id": "quantum",
+   "sector": "s4",
+   "name": "양자"
+  },
+  {
+   "id": "space",
+   "sector": "s4",
+   "name": "우주"
+  },
+  {
+   "id": "climate",
+   "sector": "s4",
+   "name": "기후테크"
+  },
+  {
+   "id": "energy",
+   "sector": "s4",
+   "name": "에너지"
+  },
+  {
+   "id": "security",
+   "sector": "s4",
+   "name": "보안"
+  },
+  {
+   "id": "telecom",
+   "sector": "s4",
+   "name": "통신·네트워크"
+  }
+ ],
+ "items": [
+  {
+   "id": "ei-20250115-1",
+   "order": 1,
+   "lead": true,
+   "sector": "s2",
+   "cat": "bio-mfg",
+   "title": "바이오펀드 0.4조 — 후보물질부터 신약까지 잇는다",
+   "subtitle": "중기부 4대 전략, 기술이전에서 신약개발로 가는 선순환",
+   "kicker": "중소벤처기업부 · 2025.1.15",
+   "summary": "중소벤처기업부가 1월 15일 제약바이오벤처 혁신생태계 조성방안을 발표했다. 후보물질 발굴부터 신약개발까지 지원하는 0.4조원 규모 바이오펀드를 올해 새로 만든다.",
+   "key_numbers": [
+    {
+     "label": "바이오펀드",
+     "value": "0.4조원",
+     "note": "2025년 신규 조성"
+    },
+    {
+     "label": "전략",
+     "value": "4대",
+     "note": "사업화·투자·오픈이노베이션·기반"
+    },
+    {
+     "label": "발표",
+     "value": "2025.1.15",
+     "note": "관계장관회의"
+    }
+   ],
+   "market": null,
+   "players": {
+    "domestic": [
+     "삼성바이오로직스",
+     "셀트리온",
+     "에스티팜"
+    ],
+    "global": [
+     "Lonza",
+     "Catalent"
+    ]
+   },
+   "jobs": {
+    "legacy": [
+     "j-bio-mfg"
+    ],
+    "new": [
+     "j-bio-cmc"
+    ]
+   },
+   "source_id": "src_msss_bioventure2025",
+   "question": "후보물질을 가진 연구자와 공장을 가진 생산자가 만나려면 무엇이 필요할까.",
+   "date": "2025-01-15"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "j-bio-mfg",
+   "kind": "new",
+   "name": "바이오의약품 생산원",
+   "en": "Biopharmaceutical Manufacturing Operator",
+   "sector": "s2",
+   "role": "세포배양·정제 설비를 무균 상태로 운전하고, 공정 기록을 남긴다. 작은 오염이 제품 전체를 폐기시키는 현장이다.",
+   "ksa": {
+    "k": [
+     "무균 공정·GMP",
+     "세포배양·정제",
+     "품질 기록"
+    ],
+    "s": [
+     "설비 운전·세척",
+     "환경 모니터링",
+     "일탈 보고"
+    ],
+    "a": [
+     "절차를 생략하지 않는 성실성",
+     "이상 징후를 바로 알리는 용기"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "삼성바이오로직스",
+     "셀트리온",
+     "SK바이오사이언스",
+     "롯데바이오로직스"
+    ],
+    "global": [
+     "Lonza",
+     "Thermo Fisher",
+     "Boehringer Ingelheim"
+    ]
+   },
+   "study": [
+    "생명공학",
+    "화학공학",
+    "바이오공학"
+   ],
+   "certs": [
+    "바이오화학제품제조기사",
+    "품질관리기사"
+   ],
+   "insight": "바이오펀드가 후보물질을 사도, 마지막에 약을 만드는 사람은 생산원이다. GMP 경력은 어디서나 통한다."
+  },
+  {
+   "id": "j-bio-cmc",
+   "kind": "new",
+   "name": "바이오 공정·CMC 개발자",
+   "en": "Biologics CMC Development Scientist",
+   "sector": "s2",
+   "role": "후보물질을 제조 가능한 공정으로 바꾸고, 품질 기준(CMC)을 설계한다. 실험실 공정을 공장 규모로 옮기는 일이다.",
+   "ksa": {
+    "k": [
+     "공정 개발·스케일업",
+     "품질 기준·규제",
+     "분석법 개발"
+    ],
+    "s": [
+     "공정 최적화 실험",
+     "분석법 검증",
+     "규제 문서 작성"
+    ],
+    "a": [
+     "작은 수율 차이를 끝까지 보는 집요함",
+     "규제 문서를 정확히 쓰는 꼼꼼함"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "삼성바이오로직스",
+     "셀트리온",
+     "에스티팜",
+     "GC녹십자"
+    ],
+    "global": [
+     "Lonza",
+     "Catalent",
+     "Samsung Biologics"
+    ]
+   },
+   "study": [
+    "생명공학",
+    "화학공학",
+    "약학"
+   ],
+   "certs": [
+    "바이오의약품 품질관리 관련 민간 자격"
+   ],
+   "insight": "기술이전이 활발해질수록 공정을 문서로 설명할 수 있는 사람이 협상의 열쇠를 쥔다. 후보물질보다 공정이 값을 만든다."
+  }
+ ],
+ "sources": [
+  {
+   "id": "src_msss_bioventure2025",
+   "source_id": "src_msss_bioventure2025",
+   "name": "중소벤처기업부",
+   "title": "중기부, ‘제약바이오벤처 혁신생태계 조성방안’ 발표",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156670435",
+   "published": "2025-01-15",
+   "track": "A",
+   "license": {
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-06",
+    "evidence": "정책브리핑 상세 하단 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다.」 표기를 2026-12-06 직접 확인"
+   },
+   "usage": "펀드 규모·4대 전략을 재서술"
+  }
+ ],
+ "copyright_policy": {
+  "summary": "모든 기사는 공공누리 제1유형 자료의 사실·수치를 우리 말로 새로 써서 정리했고, 원문 문장을 옮기지 않았습니다.",
+  "track_a_note": "출처·라이선스를 기사마다 표시합니다.",
+  "track_b_note": "원문 링크만 제공하며 본문·번역문을 싣지 않습니다.",
+  "quote_limit_words": 15,
+  "contact": "원문 권리자의 요청이 있으면 해당 기사를 즉시 내립니다."
+ },
+ "disclaimer": "신산업·직무 동향을 정리한 참고 자료이며 투자·법률 조언이 아닙니다. 수치와 조건은 원문과 담당 기관 안내를 확인해야 합니다."
+}

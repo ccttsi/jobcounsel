@@ -1,0 +1,326 @@
+{
+ "schema_version": "1.2.0",
+ "updated_at": "2025-01-17T07:30:00+09:00",
+ "edition": {
+  "no": 15,
+  "date": "2025-01-17",
+  "weekday": "금",
+  "title": "시스코와 9주 보안 실습, 청년 5.7만명 양성의 다음",
+  "reading_minutes": 4,
+  "data_status": "ok"
+ },
+ "sectors": [
+  {
+   "id": "s1",
+   "no": "1",
+   "name": "1차 산업",
+   "sub": "스마트농업 · 자원 · 식량",
+   "short": "1차"
+  },
+  {
+   "id": "s2",
+   "no": "2",
+   "name": "2차 산업",
+   "sub": "첨단제조 · 로보틱스 · 이차전지 · 반도체",
+   "short": "2차"
+  },
+  {
+   "id": "s3",
+   "no": "3",
+   "name": "3차 산업",
+   "sub": "핀테크 · 디지털헬스 · 물류 · 콘텐츠",
+   "short": "3차"
+  },
+  {
+   "id": "s4",
+   "no": "4",
+   "name": "4차 산업",
+   "sub": "AI · 양자 · 우주 · 클린테크",
+   "short": "4차"
+  }
+ ],
+ "categories": [
+  {
+   "id": "smartfarm",
+   "sector": "s1",
+   "name": "스마트팜"
+  },
+  {
+   "id": "agri-robot",
+   "sector": "s1",
+   "name": "농업로봇"
+  },
+  {
+   "id": "resource",
+   "sector": "s1",
+   "name": "자원·식량"
+  },
+  {
+   "id": "robotics",
+   "sector": "s2",
+   "name": "로보틱스"
+  },
+  {
+   "id": "battery",
+   "sector": "s2",
+   "name": "이차전지"
+  },
+  {
+   "id": "semicon",
+   "sector": "s2",
+   "name": "반도체"
+  },
+  {
+   "id": "material",
+   "sector": "s2",
+   "name": "소재·부품"
+  },
+  {
+   "id": "bio-mfg",
+   "sector": "s2",
+   "name": "바이오 제조"
+  },
+  {
+   "id": "fintech",
+   "sector": "s3",
+   "name": "핀테크"
+  },
+  {
+   "id": "health",
+   "sector": "s3",
+   "name": "디지털헬스"
+  },
+  {
+   "id": "logistics",
+   "sector": "s3",
+   "name": "물류"
+  },
+  {
+   "id": "content",
+   "sector": "s3",
+   "name": "콘텐츠"
+  },
+  {
+   "id": "edu",
+   "sector": "s3",
+   "name": "교육·인재"
+  },
+  {
+   "id": "ai",
+   "sector": "s4",
+   "name": "인공지능"
+  },
+  {
+   "id": "quantum",
+   "sector": "s4",
+   "name": "양자"
+  },
+  {
+   "id": "space",
+   "sector": "s4",
+   "name": "우주"
+  },
+  {
+   "id": "climate",
+   "sector": "s4",
+   "name": "기후테크"
+  },
+  {
+   "id": "energy",
+   "sector": "s4",
+   "name": "에너지"
+  },
+  {
+   "id": "security",
+   "sector": "s4",
+   "name": "보안"
+  },
+  {
+   "id": "telecom",
+   "sector": "s4",
+   "name": "통신·네트워크"
+  }
+ ],
+ "items": [
+  {
+   "id": "ei-20250117-1",
+   "order": 1,
+   "lead": true,
+   "sector": "s4",
+   "cat": "security",
+   "title": "시스코와 손잡은 청년 보안교육 — 1월 13일 시작",
+   "subtitle": "가상 직무실습 9주, 2022~24년 보안인재 5만7천명 양성",
+   "kicker": "과학기술정보통신부 · 2025.1.17",
+   "summary": "과기정통부가 세계적 보안기업 시스코와 함께 청년 대상 가상 직무실습 프로그램(VIP)을 시작하고 1월 17일 발대식을 열었다. 교육은 1월 13일부터 3월 14일까지 온라인으로 진행된다.",
+   "key_numbers": [
+    {
+     "label": "교육 기간",
+     "value": "1.13~3.14",
+     "note": "9주"
+    },
+    {
+     "label": "양성 인재",
+     "value": "약 5만7천명",
+     "note": "2022~2024년"
+    },
+    {
+     "label": "시스코 교육",
+     "value": "연 470만명",
+     "note": "190개국"
+    }
+   ],
+   "market": null,
+   "players": {
+    "domestic": [
+     "한국인터넷진흥원",
+     "시스코코리아"
+    ],
+    "global": [
+     "Cisco",
+     "Palo Alto Networks"
+    ]
+   },
+   "jobs": {
+    "legacy": [
+     "j-it"
+    ],
+    "new": [
+     "j-sec"
+    ]
+   },
+   "source_id": "src_msit_cisco2025",
+   "question": "보안 교육을 들은 청년이 첫 직장에서 무엇을 할 수 있어야 채용될까.",
+   "date": "2025-01-17"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "j-it",
+   "kind": "old",
+   "name": "IT 운영관리자",
+   "en": "IT Operations Administrator",
+   "sector": "s4",
+   "role": "서버·네트워크·업무 시스템을 안정적으로 돌리고, 장애를 감지해 복구한다. 보안 패치와 계정 관리도 맡는다.",
+   "ksa": {
+    "k": [
+     "운영체제·네트워크",
+     "장애 대응 절차",
+     "정보보호 기본"
+    ],
+    "s": [
+     "시스템 모니터링",
+     "장애 복구",
+     "스크립트 자동화"
+    ],
+    "a": [
+     "새벽 호출에도 원인을 끝까지 보는 집요함",
+     "변경 전 기록하는 습관"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "삼성SDS",
+     "LG CNS",
+     "KT",
+     "네이버클라우드"
+    ],
+    "global": [
+     "AWS",
+     "Microsoft",
+     "Google Cloud"
+    ]
+   },
+   "study": [
+    "컴퓨터공학",
+    "정보통신공학",
+    "정보보안"
+   ],
+   "certs": [
+    "정보처리기사",
+    "리눅스마스터",
+    "정보보안기사"
+   ],
+   "insight": "클라우드로 옮겨가도 운영은 사라지지 않는다. 자동화를 만들 줄 아는 운영자가 다음 자리로 간다."
+  },
+  {
+   "id": "j-sec",
+   "kind": "new",
+   "name": "산업 보안 관제 분석가",
+   "en": "OT / Industrial Security Analyst",
+   "sector": "s4",
+   "role": "공장·인프라의 제어망과 기업망에서 발생하는 이상 접근을 24시간 감시하고 대응한다. 멈추면 안 되는 설비를 지킨다.",
+   "ksa": {
+    "k": [
+     "네트워크·시스템 보안",
+     "산업제어(OT) 구조",
+     "침해 대응 절차"
+    ],
+    "s": [
+     "로그 분석·탐지",
+     "침해 사고 대응",
+     "보안 정책 점검"
+    ],
+    "a": [
+     "정상과 비정상을 가르는 관찰력",
+     "새벽에도 절차대로 움직이는 침착함"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "한국인터넷진흥원",
+     "SK쉴더스",
+     "안랩",
+     "NSHC"
+    ],
+    "global": [
+     "Cisco",
+     "Palo Alto Networks",
+     "Dragos"
+    ]
+   },
+   "study": [
+    "정보보안",
+    "컴퓨터공학",
+    "제어공학"
+   ],
+   "certs": [
+    "정보보안기사",
+    "정보처리기사",
+    "CISSP(선택)"
+   ],
+   "insight": "보안 인재 10만 명을 키우겠다는 계획에도 산업제어망을 아는 사람은 드물다. 자격보다 실습 경험이 먼저다."
+  }
+ ],
+ "sources": [
+  {
+   "id": "src_msit_cisco2025",
+   "source_id": "src_msit_cisco2025",
+   "name": "과학기술정보통신부",
+   "title": "과기정통부, 미(美) 시스코와 협력하여 청년들에게 사이버보안 교육과정 제공",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156670737",
+   "published": "2025-01-17",
+   "track": "A",
+   "license": {
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-06",
+    "evidence": "정책브리핑 상세 하단 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다.」 표기를 2026-12-06 직접 확인"
+   },
+   "usage": "교육 기간·인재 양성 수치를 재서술"
+  }
+ ],
+ "copyright_policy": {
+  "summary": "모든 기사는 공공누리 제1유형 자료의 사실·수치를 우리 말로 새로 써서 정리했고, 원문 문장을 옮기지 않았습니다.",
+  "track_a_note": "출처·라이선스를 기사마다 표시합니다.",
+  "track_b_note": "원문 링크만 제공하며 본문·번역문을 싣지 않습니다.",
+  "quote_limit_words": 15,
+  "contact": "원문 권리자의 요청이 있으면 해당 기사를 즉시 내립니다."
+ },
+ "disclaimer": "신산업·직무 동향을 정리한 참고 자료이며 투자·법률 조언이 아닙니다. 수치와 조건은 원문과 담당 기관 안내를 확인해야 합니다."
+}
