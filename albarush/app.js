@@ -418,6 +418,63 @@ function switchSection(fsmState) {
   else stopOpenLoop();
 }
 
+// Principle #10: Tactile Rolling Wage Counter (zero width shift)
+let displayedWage = 0;
+let targetWage = 0;
+let wageRollRaf = null;
+function setRollingWage(nextVal) {
+  const el = $('hudWage');
+  if (!el) return;
+  const target = Math.max(0, Math.round(Number(nextVal) || 0));
+  if (displayedWage === 0 || Math.abs(target - displayedWage) < 40) {
+    displayedWage = target;
+    targetWage = target;
+    el.textContent = `${target.toLocaleString()}원`;
+    return;
+  }
+  if (target === targetWage) return;
+  targetWage = target;
+  el.classList.remove('is-wage-pop');
+  void el.offsetWidth;
+  el.classList.add('is-wage-pop');
+  if (wageRollRaf) cancelAnimationFrame(wageRollRaf);
+  const startVal = displayedWage;
+  const startTs = performance.now();
+  const durMs = 200;
+  const stepRoll = (now) => {
+    const p = Math.min(1, (now - startTs) / durMs);
+    const ease = 1 - Math.pow(1 - p, 3);
+    displayedWage = Math.round(startVal + (targetWage - startVal) * ease);
+    el.textContent = `${displayedWage.toLocaleString()}원`;
+    if (p < 1) {
+      wageRollRaf = requestAnimationFrame(stepRoll);
+    } else {
+      displayedWage = targetWage;
+      wageRollRaf = null;
+      el.classList.remove('is-wage-pop');
+    }
+  };
+  wageRollRaf = requestAnimationFrame(stepRoll);
+}
+
+// Principle #15: Lightweight 0.28s 4-band GPU Pixel Shutter Transition
+function playPixelTransition() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let el = document.getElementById('pixelShutter');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'pixelShutter';
+    el.className = 'ar-pixel-shutter';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<span></span><span></span><span></span><span></span>';
+    document.body.appendChild(el);
+  }
+  el.classList.remove('is-go');
+  void el.offsetWidth;
+  el.classList.add('is-go');
+}
+
 function updateHud(st) {
   const secLeft = Math.ceil(st.remainingSec);
   const timerEl = $('hudTimer');
@@ -426,7 +483,7 @@ function updateHud(st) {
     const timerChip = timerEl.closest('.ar-hud-chip');
     if (timerChip) timerChip.classList.toggle('is-urgent', secLeft <= 15);
   }
-  $('hudWage').textContent = `${st.wageTotal.toLocaleString()}원`;
+  setRollingWage(st.wageTotal);
   $('hudCombo').textContent = st.activeModifier === 'fever2x' ? `${st.combo} ×2` : `${st.combo}`;
 
   // Sync Fever Gauge & Store Active Rush Skill HUD
@@ -1967,6 +2024,8 @@ function stopStageLoop() {
 function bindEvents() {
   // EventBus subscriptions
   bus.on(EVENTS.STATE_CHANGE, ({ next }) => {
+    if (next === STATES.PLAYING || next === STATES.RECEIPT) playPixelTransition();
+    if (next === STATES.PLAYING) bossPokeCount = 0;
     switchSection(next);
     if (next === STATES.STREET) audio.playBgm('street');
     if (next === STATES.STREET || next === STATES.CUSTOMIZE || next === STATES.RECEIPT) {
@@ -2481,8 +2540,21 @@ function bindEvents() {
     });
   }
 
+  let bossPokeCount = 0;
   $('stageCanvas').addEventListener('click', (e) => {
     if (!renderer) return;
+    if (renderer.hitTestBoss && renderer.hitTestBoss(e.clientX, e.clientY)) {
+      bossPokeCount += 1;
+      audio.playSfx('tap');
+      renderer.spawnPopup(0.84, 0.16, bossPokeCount < 5 ? '?' : '♥ +300원!', '#ffe14d', 'perfect');
+      if (bossPokeCount === 5 && engine.triggerBossPokeSecret) {
+        if (engine.triggerBossPokeSecret()) {
+          if (renderer.spawnCoinFlight) renderer.spawnCoinFlight(0.84, 0.22, 5);
+          updateHud(engine.getState());
+        }
+      }
+      return;
+    }
     const zid = renderer.hitTestZone(e.clientX, e.clientY);
     if (zid) {
       audio.playSfx('tap');

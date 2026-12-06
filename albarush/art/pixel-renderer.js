@@ -746,6 +746,38 @@ export function createPixelStageRenderer(canvas) {
   const coins = Array.from({ length: MAX_COINS }, () => ({
     active: false, sx: 0.5, sy: 0.5, cx: 0.5, cy: 0.25, tx: 0.5, ty: 0.04, t: 0, dur: 0.6, spinOffset: 0,
   }));
+  // Principle #18: Footstep dust puffs on dash launch & landing
+  const dust = Array.from({ length: 12 }, () => ({
+    active: false, x: 0, y: 0, vx: 0, vy: 0, life: 0, maxLife: 0.32,
+  }));
+  const reducedMotionQuery =
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)')
+      : null;
+  let prefersReducedMotion = Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+  if (reducedMotionQuery && typeof reducedMotionQuery.addEventListener === 'function') {
+    reducedMotionQuery.addEventListener('change', (ev) => {
+      prefersReducedMotion = Boolean(ev.matches);
+    });
+  }
+  let bossRect = null;
+  let landedDustFired = true;
+
+  function spawnFootstepDust(nx, ny) {
+    let n = 0;
+    for (const d of dust) {
+      if (!d.active && n < 3) {
+        d.active = true;
+        d.x = nx + (Math.random() - 0.5) * 0.03;
+        d.y = ny + 0.03;
+        d.vx = (Math.random() - 0.5) * 0.06;
+        d.vy = -0.05 - Math.random() * 0.04;
+        d.life = 0.28 + Math.random() * 0.1;
+        d.maxLife = d.life;
+        n += 1;
+      }
+    }
+  }
   const cutIn = {
     active: false,
     timer: 0,
@@ -859,9 +891,11 @@ export function createPixelStageRenderer(canvas) {
   function setPlayerZone(zoneObj) {
     if (!zoneObj) return;
     if (Math.abs(targetPos.x - zoneObj.x) < 0.005 && Math.abs(targetPos.y - zoneObj.y) < 0.005) return;
+    spawnFootstepDust(playerPos.x, playerPos.y);
     startPos = { x: playerPos.x, y: playerPos.y };
     targetPos = { x: zoneObj.x, y: zoneObj.y };
     moveT = 0;
+    landedDustFired = false;
   }
 
   const LOGICAL_W = 640;
@@ -881,6 +915,16 @@ export function createPixelStageRenderer(canvas) {
       }
     }
     return null;
+  }
+
+  function hitTestBoss(clientX, clientY) {
+    if (!bossRect) return false;
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = curW / Math.max(1, rect.width);
+    const scaleY = curH / Math.max(1, rect.height);
+    const cx = (clientX - rect.left) * scaleX;
+    const cy = (clientY - rect.top) * scaleY;
+    return cx >= bossRect.x && cx <= bossRect.x + bossRect.w && cy >= bossRect.y && cy <= bossRect.y + bossRect.h;
   }
 
   function render(gameState, dt = 0.016, analyser = null, skyMode = 'auto') {
@@ -912,6 +956,10 @@ export function createPixelStageRenderer(canvas) {
         scaleX = 1.16;
         scaleY = 0.84;
       }
+      if (moveT >= 0.96 && !landedDustFired) {
+        landedDustFired = true;
+        spawnFootstepDust(targetPos.x, targetPos.y);
+      }
     }
 
     const isMobileStage = canvas.clientWidth > 0 && canvas.clientWidth <= 520;
@@ -923,8 +971,10 @@ export function createPixelStageRenderer(canvas) {
     ctx.save();
     ctx.scale(canvas.width / W, canvas.height / H);
 
-    // Trauma-based integer pixel screen shake
-    const shakeMag = trauma > 0 ? trauma * trauma * 7 : gameState.activeModifier === 'shake' ? 2 : 0;
+    // Trauma-based integer pixel screen shake (respects prefers-reduced-motion: reduce)
+    const shakeMag = prefersReducedMotion
+      ? 0
+      : (trauma > 0 ? trauma * trauma * 7 : gameState.activeModifier === 'shake' ? 2 : 0);
     if (shakeMag > 0) {
       ctx.translate(
         Math.round((Math.random() - 0.5) * shakeMag * 2),
@@ -1111,11 +1161,15 @@ export function createPixelStageRenderer(canvas) {
 
     if (store && store.boss) {
       const desktopBossX = store.id === 'store-2' ? Math.round(W * 0.72) - 24 : Math.round(W * 0.84) - 24;
+      const bossX = isMobileStage ? W - 64 : desktopBossX;
       const bossY = isMobileStage ? 6 : Math.round(H * 0.14);
+      bossRect = { x: bossX, y: bossY, w: 48, h: 52 };
       drawables.push({
         y: bossY + 48,
-        draw: () => drawBossSprite(ctx, isMobileStage ? W - 64 : desktopBossX, bossY, 3, store.boss.spriteId, frame),
+        draw: () => drawBossSprite(ctx, bossX, bossY, 3, store.boss.spriteId, frame),
       });
+    } else {
+      bossRect = null;
     }
 
     const rawServe =
@@ -1209,6 +1263,21 @@ export function createPixelStageRenderer(canvas) {
       ctx.strokeStyle = '#f9c22b';
       ctx.lineWidth = 2;
       ctx.strokeRect(lx, ly, rx - lx, ry - ly);
+    }
+
+    // Principle #18: Crisp 3x3 pixel footstep dust puffs
+    for (const d of dust) {
+      if (!d.active) continue;
+      if (simDt > 0) {
+        d.life -= simDt;
+        if (d.life <= 0) { d.active = false; continue; }
+        d.x += d.vx * simDt;
+        d.y += d.vy * simDt;
+      }
+      ctx.globalAlpha = Math.max(0, Math.min(0.75, d.life / d.maxLife));
+      ctx.fillStyle = '#d8d2c5';
+      ctx.fillRect(Math.round(d.x * W), Math.round(d.y * H), 4, 4);
+      ctx.globalAlpha = 1;
     }
 
     // Update & render parabolic flying 16-bit gold coins toward top-center HUD
@@ -1355,6 +1424,8 @@ export function createPixelStageRenderer(canvas) {
     triggerFlash,
     setPlayerZone,
     hitTestZone,
+    hitTestBoss,
+    isReducedMotion: () => prefersReducedMotion,
   };
 }
 

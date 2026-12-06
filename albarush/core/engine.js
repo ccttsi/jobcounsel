@@ -404,6 +404,7 @@ export function createGameEngine(bus, options = {}) {
     state.regularsSpawnedCount = 0;
     state.totalEventsSpawned = 0;
     state.regularVisitsThisShift = [];
+    bossPokeTriggered = false;
     state.crisisQueueOrder = [];
     state.zonePath = ['counter'];
     state.actionLogs = [];
@@ -455,8 +456,11 @@ export function createGameEngine(bus, options = {}) {
     state.regularsSpawnedCount = 0;
     state.totalEventsSpawned = 0;
     state.regularVisitsThisShift = [];
+    bossPokeTriggered = false;
     bus.emit(EVENTS.MODIFIER_CHANGE, { modifier: null, prev });
     if (prev === 'fever2x' && state.fsmState === STATES.PLAYING) {
+      // Principle #16: Brief 2.4s breathing room after Fever peak
+      state.nextSpawnInSec = Math.max(state.nextSpawnInSec, 2.4);
       bus.emit(EVENTS.AUDIO_EVENT, { type: 'bgm', name: (state.store && state.store.id) || 'work' });
     }
   }
@@ -1345,6 +1349,8 @@ export function createGameEngine(bus, options = {}) {
       }
     }
     if (m.resetSkill) state.skillCooldownSec = 0;
+    // Principle #16: Brief 2.4s rhythmic breather after Mid-Shift Draft
+    state.nextSpawnInSec = Math.max(state.nextSpawnInSec, 2.4);
     lastFrameTs = typeof performance !== 'undefined' ? performance.now() : 0;
     bus.emit(EVENTS.DRAFT_PICKED, { card });
     bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'combo', combo: 5 });
@@ -1505,10 +1511,19 @@ export function createGameEngine(bus, options = {}) {
     if (typeof requestAnimationFrame !== 'function') return;
     stopLoop();
     lastFrameTs = performance.now();
+    let accumulator = 0;
+    const FIXED_DT = 1 / 60;
+    const MAX_STEPS = 4;
     const frame = (ts) => {
-      const rawDt = (ts - lastFrameTs) / 1000;
+      const rawDt = Math.min(Math.max(0, (ts - lastFrameTs) / 1000), 0.05);
       lastFrameTs = ts;
-      step(rawDt);
+      accumulator += rawDt;
+      let steps = 0;
+      while (accumulator >= FIXED_DT && steps < MAX_STEPS) {
+        step(FIXED_DT);
+        accumulator -= FIXED_DT;
+        steps += 1;
+      }
       if (state.fsmState === STATES.PLAYING || state.fsmState === STATES.BOSS_FIGHT) {
         rafId = requestAnimationFrame(frame);
       } else {
@@ -1516,6 +1531,18 @@ export function createGameEngine(bus, options = {}) {
       }
     };
     rafId = requestAnimationFrame(frame);
+  }
+
+  let bossPokeTriggered = false;
+  function triggerBossPokeSecret() {
+    if (bossPokeTriggered || !state.store) return false;
+    bossPokeTriggered = true;
+    state.wageTips += 300;
+    state.easterUnlocked = true;
+    const bossName = (state.store.boss && state.store.boss.name) || '사장님';
+    bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'easterEgg' });
+    bus.emit(EVENTS.TOAST, { kind: 'easter', text: `${bossName}: "어? 사장님은 일 안 시켜도 돼! (+300원 비밀 팁)"` });
+    return true;
   }
 
   function stopLoop() {
@@ -1706,6 +1733,7 @@ export function createGameEngine(bus, options = {}) {
     handleZoneClick,
     chooseBossCard,
     useRushSkill,
+    triggerBossPokeSecret,
     step,
     setPaused,
     stopLoop,

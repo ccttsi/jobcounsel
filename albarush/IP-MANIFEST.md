@@ -38,3 +38,20 @@
 ## 최종 로고 확정 및 상업적 오리지널 도트 에셋 선언 (2026-12-05)
 - **공식 확정 로고**: **B안 «러시 호출벨 (Rush Bell)»** (`albarush/logo-mark.svg`, `24×24` 오리지널 도트 SVG + 정수배 최근접 이웃 렌더링 PNG `albarush-icon-48/96/192/512.png`). 로딩 스플래시(`albarush/launch.js`)와 헤더 호버 애니메이션(`arBellRing`)의 기본 자산으로 확정.
 - **상업적 수익창출 가능 100% 오리지널 도트 에셋 라이브러리 (`albarush/art/pixel-assets.js`)**: 외부 이미지·스프라이트·타일셋·유료/CC-BY 에셋 0건. 6인 사장님 `24×24` 대화 초상화, 탈의실 대기실 배경, 6개 매장별 고유 인테리어 및 24종 구역별 픽셀 가구/소품, `960×440` 도트 번화가 6개 상점 외관, 비주얼 노벨 대화 스테이지를 모두 순수 Canvas 2D 절차적 코드로 창작하여 저작권·지적재산권 침해 없이 추후 자유로운 상업화·수익창출이 가능하다.
+
+---
+
+## 4. 외부 레퍼런스 · 폰트 · 팔레트 라이선스 원장 (도트마스터 기준, 2026-12-07 검증)
+
+| 에셋/폰트/라이브러리 | 버전·파일 | 원본 URL | 라이선스 | 가공 여부 |
+|---|---|---|---|---|
+| **Resurrect 64 (팔레트)** | 28색 부분집합 (`albarush/art/palette.json`, `palette.js`) | https://lospec.com/palette-list/resurrect-64 | 저자 Kerrie Lake 상업 사용 명시 허용 | 28색 부분집합 선별 · 70/30 채도 규칙 적용 |
+| **Galmuri11 / Galmuri14** | `galmuri.css` (jsDelivr CDN) | https://github.com/quiple/galmuri | SIL OFL 1.1 (`albarush/fonts/OFL-NOTICE.txt`) | 미수정 (정수 px 렌더) |
+| **Press Start 2P** | Google Fonts CDN | https://fonts.google.com/specimen/Press+Start+2P | SIL OFL 1.1 (`albarush/fonts/OFL-NOTICE.txt`) | 미수정 (예약 폰트명 보존) |
+| **Silkscreen** | Google Fonts CDN | https://fonts.google.com/specimen/Silkscreen | SIL OFL 1.1 (`albarush/fonts/OFL-NOTICE.txt`) | 미수정 |
+| **자체 오디오 엔진** | `albarush/audio/chiptune.js` + `assets/audio/bgm/*.wav` | 순수 Web Audio API + 16-bit 절차적 합성 | 100% 자체 창작 (외부 원음 0건) | 6매장 라이트모티프·크로스페이드·보이스 블립 자체 제작 |
+
+### 제외 항목 확인 (0건 사용)
+- ⚠️ 라이선스 미표기 Lospec 팔레트(`Endesga 32`, `Sweetie 16`, `PICO-8` 상표): **사용 0건**
+- ⛔ `easings.net` 소스코드(GPL-3.0): **복사 0건** (표준 수학 이징 수식 직접 작성)
+- ⛔ Liberated Pixel Cup(CC BY-SA 3.0 + GPL 3.0) 및 Freesound NC 음원: **사용 0건**

@@ -1,3 +1,5 @@
+import { PALETTE } from './palette.js';
+
 /**
  * ALBARUSH (알바러시) — 100% Original Commercial-Safe Procedural Pixel-Art Asset Library
  * Zero third-party sprites, tiles, or copyrighted assets. Fully owned for commercial use.
@@ -419,14 +421,9 @@ export function drawStoreInterior(ctx, W, H, store, animTime = 0, skyMode = 'aut
   fr(0, wallH + 4, W, H - wallH - 4, (store && store.floorColor) || defaultFloors[sid] || '#e3e8eb');
 
   if (sid === 'store-1') {
-    // 1. 번개 바이크 & 캠핑 기어샵 — Sunlit Garage Workshop & Outdoor Gear Bay
-    // Clean sunlit concrete slab grid + light tire tracks
-    for (let gx = 0; gx < W; gx += 48) fr(gx, wallH + 4, 2, H - wallH, '#c4d1d8');
-    for (let gy = wallH + 4; gy < H; gy += 48) fr(0, gy, W, 2, '#c4d1d8');
-    for (let tx = 40; tx < W - 40; tx += 16) {
-      fr(tx, Math.round(H * 0.68), 8, 4, '#b3c2ca');
-      fr(tx + 4, Math.round(H * 0.72), 8, 4, '#b3c2ca');
-    }
+    // 1. 번개 바이크 & 캠핑 기어샵 — Principle #9: 70% quiet matte floor, 30% focal detail
+    for (let gx = 0; gx < W; gx += 64) fr(gx, wallH + 4, 2, H - wallH, PALETTE.floorGridSubtle);
+    for (let gy = wallH + 4; gy < H; gy += 64) fr(0, gy, W, 2, PALETTE.floorGridSubtle);
     // Left bright silver-sky corrugated rolling shutter door
     fr(16, 12, 88, wallH - 16, '#c7d9e3');
     for (let sy = 16; sy < wallH - 8; sy += 8) fr(18, sy, 84, 3, '#9eb6c4');
@@ -452,16 +449,9 @@ export function drawStoreInterior(ctx, W, H, store, animTime = 0, skyMode = 'aut
     fr(Math.round(W * 0.67), Math.round(H * 0.36), Math.round(W * 0.28), Math.round(H * 0.42), '#2e9960');
     fr(Math.round(W * 0.68), Math.round(H * 0.38), Math.round(W * 0.26), Math.round(H * 0.38), '#5fd18d');
   } else if (sid === 'store-2') {
-    // 2. 심야 보드게임 & 고전 오락 연구실 — Lively Sunlit Mint & Honey-Maple Game Lounge
-    // Warm honey-maple parquet board grid + playful pastel pixel motifs
-    for (let gx = 0; gx < W; gx += 32) fr(gx, wallH + 4, 2, H - wallH, '#dfc088');
-    for (let gy = wallH + 4; gy < H; gy += 32) fr(0, gy, W, 2, '#dfc088');
-    const starCols = ['#0eaf9b', '#f04f78', '#f9c22b', '#4d9be6'];
-    for (let i = 0; i < 16; i++) {
-      const sx = ((i * 89 + 24) % (W - 40)) + 20;
-      const sy = wallH + 20 + ((i * 53) % Math.max(40, H - wallH - 40));
-      fr(sx, sy, 4, 4, starCols[i % starCols.length]);
-    }
+    // 2. 심야 보드게임 & 고전 오락 연구실 — Principle #9: calm matte honey-maple center floor
+    for (let gx = 0; gx < W; gx += 64) fr(gx, wallH + 4, 2, H - wallH, PALETTE.floorGridSubtle);
+    for (let gy = wallH + 4; gy < H; gy += 64) fr(0, gy, W, 2, PALETTE.floorGridSubtle);
     // Soft vertical mint-cream wall paneling
     for (let wx = 0; wx < W; wx += 24) fr(wx, 0, 2, wallH, '#c9eae8');
     // 3 Colorful Retro-Pastel Animated CRT Arcade Cabinets along back wall (cleanly spaced from right window)
@@ -1264,6 +1254,13 @@ export function drawStoreAtmosphere(ctx, W, H, store, animTime = 0, shiftProgres
     ctx.fillRect(W - 16, 4, 12, 3); ctx.fillRect(W - 7, 4, 3, 12);
     ctx.fillRect(4, H - 7, 12, 3); ctx.fillRect(4, H - 16, 3, 12);
     ctx.fillRect(W - 16, H - 7, 12, 3); ctx.fillRect(W - 7, H - 16, 3, 12);
+    // Principle #19: Text-Free Environmental Feedback (signboard warm star twinkles at combo >= 4)
+    if (combo >= 4) {
+      const tw = Math.floor(animTime * 6) % 2;
+      ctx.fillStyle = tw === 0 ? PALETTE.gold : PALETTE.goldHi;
+      ctx.fillRect(Math.round(W * 0.30), 14, 4, 4);
+      ctx.fillRect(Math.round(W * 0.70), 14, 4, 4);
+    }
   }
   ctx.restore();
 }

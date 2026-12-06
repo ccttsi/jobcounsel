@@ -7609,6 +7609,81 @@ textarea {
   }
 }
 
+/* ============================================================================
+   Checkpoint 21 (도트마스터): Integer Pixel Font Steps (11/14/16/22px),
+   1px Hard HUD Text Shadow, Rolling Wage Pop & 0.28s GPU Pixel Shutter
+   ============================================================================ */
+#hudTimer,
+#hudWage,
+#hudCombo {
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.45);
+}
+
+#hudWage.is-wage-pop {
+  transform: scale(1.08);
+  transition: transform 0.12s steps(2, end);
+}
+
+/* Principle #15: 0.28s 4-band GPU-only Pixel Shutter Transition */
+.ar-pixel-shutter {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  pointer-events: none;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+}
+.ar-pixel-shutter > span {
+  background: #1d313a;
+  transform: scaleY(0);
+  transform-origin: top center;
+}
+.ar-pixel-shutter.is-go > span {
+  animation: arPixelBlind 0.28s steps(4, end) forwards;
+}
+@keyframes arPixelBlind {
+  0%   { transform: scaleY(0); }
+  45%  { transform: scaleY(1); }
+  100% { transform: scaleY(0); transform-origin: bottom center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ar-pixel-shutter { display: none !important; }
+  #hudWage.is-wage-pop { transform: none !important; }
+}
+
+/* Checklist #5 & Principle #13: Strict Integer Pixel Font Sizes (11 / 14 / 16px) */
+.ar-deck-title {
+  font-size: 16px !important;
+}
+.ar-deck-bubble .ar-deck-prompt {
+  font-size: 14px !important;
+}
+.ar-mg-cust-bubble {
+  font-size: 11px !important;
+}
+.ar-forecast-pill {
+  font-size: 11px !important;
+}
+.ar-regular-badge {
+  font-size: 11px !important;
+}
+.ar-draft-title {
+  font-size: 16px !important;
+}
+.ar-draft-name,
+.ar-draft-desc {
+  font-size: 14px !important;
+}
+@media (max-width: 767px) and (min-height: 521px), (max-width: 560px) {
+  #deckBody .ar-choice-btn,
+  #deckBody .ar-choice-label,
+  #deckBody .ar-btn,
+  .ar-deck-panel .ar-btn,
+  .ar-cta-bar .ar-btn {
+    font-size: 14px !important;
+  }
+}
+
 /* Global final safeguard: .hidden MUST ALWAYS win over every responsive rule */
 .hidden,
 .ar-main > section.hidden,
