@@ -15,6 +15,7 @@ import {
   drawTutorialScene,
   drawOpeningPreview,
   drawStoreMiniGameArena,
+  drawDeckStoreDiorama,
 } from './pixel-assets.js';
 
 export {
@@ -24,6 +25,7 @@ export {
   drawTutorialScene,
   drawOpeningPreview,
   drawStoreMiniGameArena,
+  drawDeckStoreDiorama,
 };
 
 const SKIN_RAMPS = [
@@ -33,20 +35,24 @@ const SKIN_RAMPS = [
   { base: '#a66b47', hi: '#bf835d', sh: '#804d30', deep: '#59331e' },
 ];
 const HAIR_RAMPS = [
-  { base: '#25212b', hi: '#4b4459', out: '#15121a' },
-  { base: '#6b3f32', hi: '#99614a', out: '#3f221c' },
-  { base: '#d99b38', hi: '#f7d06b', out: '#7a5320' },
-  { base: '#3e548a', hi: '#6f8ec9', out: '#232d4f' },
-  { base: '#8f2848', hi: '#c94d72', out: '#4a1528' },
-  { base: '#9aa5b8', hi: '#d8e1ed', out: '#4f586b' },
+  { base: '#25212b', hi: '#4b4459', out: '#15121a' }, // 0 먹색
+  { base: '#6b3f32', hi: '#99614a', out: '#3f221c' }, // 1 코코아
+  { base: '#d6b287', hi: '#f2d9b8', out: '#8c6943' }, // 2 밀크티
+  { base: '#546c9e', hi: '#84a2d9', out: '#2a3759' }, // 3 애쉬블루
+  { base: '#e58aa8', hi: '#ffb8cf', out: '#994362' }, // 4 로즈핑크
+  { base: '#a28cd4', hi: '#cabaf2', out: '#5a458c' }, // 5 라벤더
+  { base: '#a4bcc4', hi: '#d6e8ed', out: '#526870' }, // 6 민트실버
+  { base: '#8f2848', hi: '#c94d72', out: '#4a1528' }, // 7 체리와인
 ];
 const OUTFIT_RAMPS = [
-  { base: '#ea4f36', sh: '#b33831', hi: '#fb6b1d' },
-  { base: '#1b8787', sh: '#125459', hi: '#4ab8b8' },
-  { base: '#238057', sh: '#145239', hi: '#52b37c' },
-  { base: '#a8264f', sh: '#691632', hi: '#db537a' },
-  { base: '#444152', sh: '#292633', hi: '#6d6880' },
-  { base: '#314882', sh: '#1e2c54', hi: '#5b77bd' },
+  { base: '#ea4f36', sh: '#b33831', hi: '#fb6b1d' }, // 0 코랄워크
+  { base: '#18a999', sh: '#0f6e64', hi: '#4fd1c2' }, // 1 민트앞치마
+  { base: '#3e8c67', sh: '#245940', hi: '#66b891' }, // 2 세이지자켓
+  { base: '#c43b66', sh: '#7d1e3e', hi: '#e86890' }, // 3 체리니트
+  { base: '#444152', sh: '#292633', hi: '#6d6880' }, // 4 차콜셋업
+  { base: '#314882', sh: '#1e2c54', hi: '#5b77bd' }, // 5 네이비셔츠
+  { base: '#f2e6cf', sh: '#c7b597', hi: '#fffdf7' }, // 6 크림가디건
+  { base: '#9d87d4', sh: '#68529e', hi: '#c7b8f0' }, // 7 라벤더후드
 ];
 const BOTTOM_RAMPS = [
   { base: '#2c3859', hi: '#465885', sh: '#1b2238' },
@@ -350,12 +356,19 @@ export function drawPlayerSprite(ctx, x, y, px, profile = {}, frame = 0) {
       r(20, 7, 8, 1, hair.hi);
       r(16, 9, 1, 5, hair.out);
       r(31, 9, 1, 5, hair.out);
-    } else {
+    } else if (hairStyle === 3 || hairStyle === 4) {
       // 볼캡 스트릿 (Street baseball cap + peeking hair)
       r(15, 5, 18, 6, ink);
       r(16, 6, 16, 5, outfit.base);
       r(18, 6, 10, 2, outfit.hi);
       r(14, 10, 22, 2, outfit.sh); // cap brim
+      r(16, 12, 2, 3, hair.base);
+      r(30, 12, 2, 3, hair.base);
+    } else if (hairStyle === 5) {
+      // Male knit beanie
+      r(15, 3, 18, 8, outfit.base);
+      r(17, 4, 14, 2, outfit.hi);
+      r(14, 9, 20, 3, outfit.sh);
       r(16, 12, 2, 3, hair.base);
       r(30, 12, 2, 3, hair.base);
     }
@@ -372,11 +385,29 @@ export function drawPlayerSprite(ctx, x, y, px, profile = {}, frame = 0) {
       r(15, 11, 2, 14, hair.base);
       r(31, 11, 2, 14, hair.base);
     } else if (hairStyle === 1) {
-      // Chic C-curl side bangs
+      // Chic layered / hime cut side bangs
       r(16, 10, 5, 3, hair.base);
       r(26, 10, 6, 3, hair.base);
-      r(15, 11, 2, 12, hair.base);
-      r(31, 11, 2, 12, hair.base);
+      r(15, 11, 3, 13, hair.base);
+      r(30, 11, 3, 13, hair.base);
+    } else if (hairStyle === 4) {
+      // Romantic wave perm
+      r(15, 10, 4, 3, hair.base);
+      r(28, 10, 5, 3, hair.base);
+      r(13, 12, 4, 18, hair.base);
+      r(31, 12, 4, 18, hair.base);
+      r(14, 15, 2, 12, hair.hi);
+      r(32, 15, 2, 12, hair.hi);
+    } else if (hairStyle === 5) {
+      // Cute double twin buns
+      r(10, 4, 6, 6, hair.out);
+      r(11, 5, 4, 4, hair.base);
+      r(12, 5, 2, 2, hair.hi);
+      r(32, 4, 6, 6, hair.out);
+      r(33, 5, 4, 4, hair.base);
+      r(34, 5, 2, 2, hair.hi);
+      r(16, 10, 4, 3, hair.base);
+      r(28, 10, 4, 3, hair.base);
     } else {
       // Sleek high ponytail bangs
       r(16, 10, 3, 3, hair.base);
@@ -386,7 +417,7 @@ export function drawPlayerSprite(ctx, x, y, px, profile = {}, frame = 0) {
     }
   }
 
-  // 10) Accessories (glasses, sunglasses, piercing/hairpin) + Headphones if commuteItem === 2
+  // 10) Accessories (glasses, sunglasses, piercing/hairpin, pearl/chain, beret/headband) + Headphones if commuteItem === 2
   if (accessory === 1) {
     // Horn-rimmed glasses
     r(17, 15, 6, 4, ink);
@@ -412,6 +443,27 @@ export function drawPlayerSprite(ctx, x, y, px, profile = {}, frame = 0) {
     } else {
       // Silver ear stud on left ear
       r(15, 19, 2, 2, '#d8e1ed');
+    }
+  } else if (accessory === 4) {
+    if (isFemale) {
+      // Pearl drop earrings
+      r(14, 19, 2, 3, '#fffdf7');
+      r(32, 19, 2, 3, '#fffdf7');
+    } else {
+      // Silver necklace chain
+      r(20, 29, 8, 2, '#d8e1ed');
+      r(23, 31, 2, 2, '#fbff86');
+    }
+  } else if (accessory === 5) {
+    if (isFemale) {
+      // Chic cream/berry beret
+      r(14, 3, 20, 5, '#c43b66');
+      r(16, 2, 15, 3, '#e86890');
+      r(23, 1, 2, 2, '#7d1e3e');
+    } else {
+      // Sporty pixel headband
+      r(15, 9, 18, 2, '#18a999');
+      r(17, 9, 6, 1, '#7ef7c8');
     }
   }
   if (cItem === 2) {
@@ -736,7 +788,7 @@ export function createPixelStageRenderer(canvas) {
     return null;
   }
 
-  function render(gameState, dt = 0.016, analyser = null) {
+  function render(gameState, dt = 0.016, analyser = null, skyMode = 'auto') {
     if (!ctx) return;
 
     // Hitstop (0.06s): pause world motion while keeping shake & white hit-flash active
@@ -788,8 +840,8 @@ export function createPixelStageRenderer(canvas) {
     const store = gameState.store;
     const accent = (store && store.accent) || '#ea4f36';
 
-    // Store-specific bespoke pixel interior (Resurrect 64, 6 unique architectures)
-    drawStoreInterior(ctx, W, H, store, animTime);
+    // Store-specific bespoke pixel interior (Resurrect 64, 6 unique architectures, synced real-time sky/clock)
+    drawStoreInterior(ctx, W, H, store, animTime, skyMode);
 
     // Draw 4 room-integrated store workstations
     zoneRects = [];
@@ -848,7 +900,7 @@ export function createPixelStageRenderer(canvas) {
       ctx.lineWidth = 1;
       ctx.strokeRect(zx + 2.5, pillY + 0.5, zw - 5, pillH - 1);
       ctx.fillStyle = isFocused ? '#fbff86' : '#ffffff';
-      ctx.font = isMobileStage ? 'bold 15px "Galmuri11", "DungGeunMo", monospace' : 'bold 13px "Galmuri11", "DungGeunMo", monospace';
+      ctx.font = isMobileStage ? '15px "DungGeunMo", "Galmuri14", "Galmuri11", monospace' : '13px "DungGeunMo", "Galmuri14", "Galmuri11", monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(z.label, zx + zw / 2, pillY + Math.round(pillH / 2), zw - 8);
@@ -888,7 +940,7 @@ export function createPixelStageRenderer(canvas) {
       ctx.lineWidth = 2;
       ctx.strokeRect(109, 9, 182, 22);
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 14px "Galmuri11", "DungGeunMo", monospace';
+      ctx.font = '14px "DungGeunMo", "Galmuri14", "Galmuri11", monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(store.shortName || store.name, 200, 20, 172);
