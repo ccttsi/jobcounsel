@@ -1,0 +1,326 @@
+{
+ "schema_version": "1.2.0",
+ "updated_at": "2025-01-16T07:30:00+09:00",
+ "edition": {
+  "no": 14,
+  "date": "2025-01-16",
+  "weekday": "목",
+  "title": "전파융합 기업 400곳, 기술지원 2,700건",
+  "reading_minutes": 4,
+  "data_status": "ok"
+ },
+ "sectors": [
+  {
+   "id": "s1",
+   "no": "1",
+   "name": "1차 산업",
+   "sub": "스마트농업 · 자원 · 식량",
+   "short": "1차"
+  },
+  {
+   "id": "s2",
+   "no": "2",
+   "name": "2차 산업",
+   "sub": "첨단제조 · 로보틱스 · 이차전지 · 반도체",
+   "short": "2차"
+  },
+  {
+   "id": "s3",
+   "no": "3",
+   "name": "3차 산업",
+   "sub": "핀테크 · 디지털헬스 · 물류 · 콘텐츠",
+   "short": "3차"
+  },
+  {
+   "id": "s4",
+   "no": "4",
+   "name": "4차 산업",
+   "sub": "AI · 양자 · 우주 · 클린테크",
+   "short": "4차"
+  }
+ ],
+ "categories": [
+  {
+   "id": "smartfarm",
+   "sector": "s1",
+   "name": "스마트팜"
+  },
+  {
+   "id": "agri-robot",
+   "sector": "s1",
+   "name": "농업로봇"
+  },
+  {
+   "id": "resource",
+   "sector": "s1",
+   "name": "자원·식량"
+  },
+  {
+   "id": "robotics",
+   "sector": "s2",
+   "name": "로보틱스"
+  },
+  {
+   "id": "battery",
+   "sector": "s2",
+   "name": "이차전지"
+  },
+  {
+   "id": "semicon",
+   "sector": "s2",
+   "name": "반도체"
+  },
+  {
+   "id": "material",
+   "sector": "s2",
+   "name": "소재·부품"
+  },
+  {
+   "id": "bio-mfg",
+   "sector": "s2",
+   "name": "바이오 제조"
+  },
+  {
+   "id": "fintech",
+   "sector": "s3",
+   "name": "핀테크"
+  },
+  {
+   "id": "health",
+   "sector": "s3",
+   "name": "디지털헬스"
+  },
+  {
+   "id": "logistics",
+   "sector": "s3",
+   "name": "물류"
+  },
+  {
+   "id": "content",
+   "sector": "s3",
+   "name": "콘텐츠"
+  },
+  {
+   "id": "edu",
+   "sector": "s3",
+   "name": "교육·인재"
+  },
+  {
+   "id": "ai",
+   "sector": "s4",
+   "name": "인공지능"
+  },
+  {
+   "id": "quantum",
+   "sector": "s4",
+   "name": "양자"
+  },
+  {
+   "id": "space",
+   "sector": "s4",
+   "name": "우주"
+  },
+  {
+   "id": "climate",
+   "sector": "s4",
+   "name": "기후테크"
+  },
+  {
+   "id": "energy",
+   "sector": "s4",
+   "name": "에너지"
+  },
+  {
+   "id": "security",
+   "sector": "s4",
+   "name": "보안"
+  },
+  {
+   "id": "telecom",
+   "sector": "s4",
+   "name": "통신·네트워크"
+  }
+ ],
+ "items": [
+  {
+   "id": "ei-20250116-1",
+   "order": 1,
+   "lead": true,
+   "sector": "s4",
+   "cat": "telecom",
+   "title": "전파융합 기업 400곳에 기술지원 2,700건",
+   "subtitle": "5G·6G·무선전력·UAM 지원, CES 혁신상 수상 사례로",
+   "kicker": "과학기술정보통신부 · 2025.1.16",
+   "summary": "과학기술정보통신부와 한국전파진흥협회가 2024년 전파산업 육성과 인재 양성 성과를 공개했다. 5G·6G, 무선전력전송, 자율주행, 사물인터넷, 도심항공교통 분야 기업을 전주기로 지원했다.",
+   "key_numbers": [
+    {
+     "label": "지원 기업",
+     "value": "400여곳",
+     "note": "2024년"
+    },
+    {
+     "label": "기술지원",
+     "value": "2,700건 이상",
+     "note": "전주기"
+    },
+    {
+     "label": "분야",
+     "value": "5개",
+     "note": "5G·6G·무선전력·자율주행·UAM"
+    }
+   ],
+   "market": null,
+   "players": {
+    "domestic": [
+     "한국전파진흥협회",
+     "케이앤에스아이엔씨",
+     "이랑텍",
+     "텐마인즈"
+    ],
+    "global": [
+     "Qualcomm",
+     "Ericsson"
+    ]
+   },
+   "jobs": {
+    "legacy": [
+     "j-rf"
+    ],
+    "new": [
+     "j-uas"
+    ]
+   },
+   "source_id": "src_msit_rf2025",
+   "date": "2025-01-16"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "j-rf",
+   "kind": "old",
+   "name": "전파·통신 엔지니어",
+   "en": "RF / Telecom Engineer",
+   "sector": "s4",
+   "role": "무선 신호가 설계대로 나가고 들어오는지 시험하고, 간섭과 인증 문제를 해결한다. 5G·6G·위성·UAM의 아래쪽을 받친다.",
+   "ksa": {
+    "k": [
+     "전파 이론·안테나",
+     "무선 인증 기준",
+     "계측 장비"
+    ],
+    "s": [
+     "RF 시험·측정",
+     "안테나 설계",
+     "전파 환경 분석"
+    ],
+    "a": [
+     "측정값을 신뢰하되 반복 확인하는 태도",
+     "현장 간섭을 끝까지 추적하는 집요함"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "한국전파진흥협회",
+     "KT",
+     "삼성전자",
+     "LIG넥스원"
+    ],
+    "global": [
+     "Qualcomm",
+     "Ericsson",
+     "Rohde & Schwarz"
+    ]
+   },
+   "study": [
+    "전파공학",
+    "전자공학",
+    "정보통신공학"
+   ],
+   "certs": [
+    "전파전자통신기사",
+    "무선설비기사",
+    "정보통신기사"
+   ],
+   "insight": "하늘에 쌓이는 신호가 늘수록 간섭을 다루는 사람이 필요하다. UAM·위성통신은 전파 엔지니어의 새 일자리다."
+  },
+  {
+   "id": "j-uas",
+   "kind": "new",
+   "name": "UAM·드론 통신 엔지니어",
+   "en": "UAM / Drone Communication Engineer",
+   "sector": "s4",
+   "role": "도심 항공과 드론의 통신 링크·관제 신호를 설계하고 시험한다. 끊기면 안 되는 비행체의 연결을 책임진다.",
+   "ksa": {
+    "k": [
+     "항공 통신·관제",
+     "무선 링크 설계",
+     "비행 안전 기준"
+    ],
+    "s": [
+     "링크 예산 계산",
+     "비행 시험 계측",
+     "장애 분석"
+    ],
+    "a": [
+     "하늘의 예외를 지상에서 미리 계산하는 태도",
+     "안전 기준을 지키는 책임감"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "한국항공우주연구원",
+     "현대자동차(UAM)",
+     "한화시스템",
+     "KT"
+    ],
+    "global": [
+     "Joby Aviation",
+     "Archer",
+     "Nokia"
+    ]
+   },
+   "study": [
+    "항공우주공학",
+    "전자공학",
+    "정보통신공학"
+   ],
+   "certs": [
+    "전파전자통신기사",
+    "항공통신 관련 민간 자격"
+   ],
+   "insight": "UAM이 뜨려면 통신이 먼저 서야 한다. 전파와 항공을 함께 아는 사람은 아직 소수다."
+  }
+ ],
+ "sources": [
+  {
+   "id": "src_msit_rf2025",
+   "source_id": "src_msit_rf2025",
+   "name": "과학기술정보통신부",
+   "title": "대한민국 디지털 혁신을 주도할 전파산업 육성과 인재 양성의 성과를 공개합니다.",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156670592",
+   "published": "2025-01-16",
+   "track": "A",
+   "license": {
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-06",
+    "evidence": "정책브리핑 상세 하단 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다.」 표기를 2026-12-06 직접 확인"
+   },
+   "usage": "기업 지원·인재 양성 성과 수치를 재서술"
+  }
+ ],
+ "copyright_policy": {
+  "summary": "모든 기사는 공공누리 제1유형 자료의 사실·수치를 우리 말로 새로 써서 정리했고, 원문 문장을 옮기지 않았습니다.",
+  "track_a_note": "출처·라이선스를 기사마다 표시합니다.",
+  "track_b_note": "원문 링크만 제공하며 본문·번역문을 싣지 않습니다.",
+  "quote_limit_words": 15,
+  "contact": "원문 권리자의 요청이 있으면 해당 기사를 즉시 내립니다."
+ },
+ "disclaimer": "신산업·직무 동향을 정리한 참고 자료이며 투자·법률 조언이 아닙니다. 수치와 조건은 원문과 담당 기관 안내를 확인해야 합니다."
+}

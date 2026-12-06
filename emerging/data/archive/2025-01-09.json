@@ -1,0 +1,322 @@
+{
+ "schema_version": "1.2.0",
+ "updated_at": "2025-01-09T07:30:00+09:00",
+ "edition": {
+  "no": 9,
+  "date": "2025-01-09",
+  "weekday": "목",
+  "title": "원자력안전 R&D 558억, i-SMR 규제기술부터",
+  "reading_minutes": 4,
+  "data_status": "ok"
+ },
+ "sectors": [
+  {
+   "id": "s1",
+   "no": "1",
+   "name": "1차 산업",
+   "sub": "스마트농업 · 자원 · 식량",
+   "short": "1차"
+  },
+  {
+   "id": "s2",
+   "no": "2",
+   "name": "2차 산업",
+   "sub": "첨단제조 · 로보틱스 · 이차전지 · 반도체",
+   "short": "2차"
+  },
+  {
+   "id": "s3",
+   "no": "3",
+   "name": "3차 산업",
+   "sub": "핀테크 · 디지털헬스 · 물류 · 콘텐츠",
+   "short": "3차"
+  },
+  {
+   "id": "s4",
+   "no": "4",
+   "name": "4차 산업",
+   "sub": "AI · 양자 · 우주 · 클린테크",
+   "short": "4차"
+  }
+ ],
+ "categories": [
+  {
+   "id": "smartfarm",
+   "sector": "s1",
+   "name": "스마트팜"
+  },
+  {
+   "id": "agri-robot",
+   "sector": "s1",
+   "name": "농업로봇"
+  },
+  {
+   "id": "resource",
+   "sector": "s1",
+   "name": "자원·식량"
+  },
+  {
+   "id": "robotics",
+   "sector": "s2",
+   "name": "로보틱스"
+  },
+  {
+   "id": "battery",
+   "sector": "s2",
+   "name": "이차전지"
+  },
+  {
+   "id": "semicon",
+   "sector": "s2",
+   "name": "반도체"
+  },
+  {
+   "id": "material",
+   "sector": "s2",
+   "name": "소재·부품"
+  },
+  {
+   "id": "bio-mfg",
+   "sector": "s2",
+   "name": "바이오 제조"
+  },
+  {
+   "id": "fintech",
+   "sector": "s3",
+   "name": "핀테크"
+  },
+  {
+   "id": "health",
+   "sector": "s3",
+   "name": "디지털헬스"
+  },
+  {
+   "id": "logistics",
+   "sector": "s3",
+   "name": "물류"
+  },
+  {
+   "id": "content",
+   "sector": "s3",
+   "name": "콘텐츠"
+  },
+  {
+   "id": "edu",
+   "sector": "s3",
+   "name": "교육·인재"
+  },
+  {
+   "id": "ai",
+   "sector": "s4",
+   "name": "인공지능"
+  },
+  {
+   "id": "quantum",
+   "sector": "s4",
+   "name": "양자"
+  },
+  {
+   "id": "space",
+   "sector": "s4",
+   "name": "우주"
+  },
+  {
+   "id": "climate",
+   "sector": "s4",
+   "name": "기후테크"
+  },
+  {
+   "id": "energy",
+   "sector": "s4",
+   "name": "에너지"
+  },
+  {
+   "id": "security",
+   "sector": "s4",
+   "name": "보안"
+  },
+  {
+   "id": "telecom",
+   "sector": "s4",
+   "name": "통신·네트워크"
+  }
+ ],
+ "items": [
+  {
+   "id": "ei-20250109-1",
+   "order": 1,
+   "lead": true,
+   "sector": "s4",
+   "cat": "energy",
+   "title": "원자력안전 R&D 558억 — i-SMR 규제기술을 먼저 판다",
+   "subtitle": "신규 2개 사업에 62억, i-SMR 전주기 규제검증 33억",
+   "kicker": "원자력안전위원회 · 2025.1.9",
+   "summary": "원자력안전위원회가 2025년 원자력안전 연구개발 사업계획을 확정했다. 혁신형 소형모듈원자로(i-SMR)의 건설·운영·해체·방재를 검증하는 규제 기술을 신규 과제로 먼저 확보한다.",
+   "key_numbers": [
+    {
+     "label": "총 투자",
+     "value": "558억7,800만원",
+     "note": "2025년"
+    },
+    {
+     "label": "i-SMR 규제검증",
+     "value": "33억원",
+     "note": "신규"
+    },
+    {
+     "label": "기초·기반기술",
+     "value": "29억2,500만원",
+     "note": "신규"
+    }
+   ],
+   "market": null,
+   "players": {
+    "domestic": [
+     "한국원자력안전기술원",
+     "원자력안전위원회",
+     "한국원자력연구원"
+    ],
+    "global": [
+     "IAEA",
+     "NRC"
+    ]
+   },
+   "jobs": {
+    "legacy": [
+     "j-researcher"
+    ],
+    "new": [
+     "j-smr-reg"
+    ]
+   },
+   "source_id": "src_nssc_rnd2025",
+   "date": "2025-01-09"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "j-researcher",
+   "kind": "old",
+   "name": "연구원",
+   "en": "Research Scientist / Engineer",
+   "sector": "s4",
+   "role": "정해진 과제의 실험·해석·보고를 수행한다. 논문과 특허, 시제품으로 결과를 남긴다.",
+   "ksa": {
+    "k": [
+     "전공 이론",
+     "실험 설계·통계",
+     "연구윤리"
+    ],
+    "s": [
+     "실험·시뮬레이션",
+     "데이터 해석",
+     "논문·보고서 작성"
+    ],
+    "a": [
+     "실패를 기록으로 남기는 성실성",
+     "긴 과제를 견디는 집중력"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "한국과학기술연구원",
+     "한국원자력연구원",
+     "삼성종합기술원",
+     "KAIST"
+    ],
+    "global": [
+     "Fraunhofer",
+     "CNRS",
+     "MIT Lincoln Lab"
+    ]
+   },
+   "study": [
+    "이공계 전공(분야별)",
+    "대학원 진학(권장)"
+   ],
+   "certs": [
+    "분야별 기술사·기사",
+    "연구노트 관리"
+   ],
+   "insight": "정부 R&D 과제가 늘면 연구원 수요도 늘지만, 이제는 '국제 공동과제를 굴릴 줄 아는 연구자'가 더 비싸다."
+  },
+  {
+   "id": "j-smr-reg",
+   "kind": "new",
+   "name": "소형모듈원자로 규제검증 전문가",
+   "en": "SMR Regulatory Verification Specialist",
+   "sector": "s4",
+   "role": "i-SMR의 설계·건설·운영·해체 단계별 안전성을 규제 관점에서 검증한다. 사고 시나리오와 방재·방호까지 본다.",
+   "ksa": {
+    "k": [
+     "원자로 물리·열수력",
+     "원자력 안전 규제",
+     "확률론적 안전성평가"
+    ],
+    "s": [
+     "규제 기준 해석",
+     "안전성 분석",
+     "심사 보고서 작성"
+    ],
+    "a": [
+     "안전을 타협하지 않는 책임감",
+     "복잡한 계통을 끝까지 추적하는 집요함"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "한국원자력안전기술원",
+     "원자력안전위원회",
+     "한국원자력연구원"
+    ],
+    "global": [
+     "IAEA",
+     "NRC",
+     "EDF"
+    ]
+   },
+   "study": [
+    "원자력공학",
+    "기계공학",
+    "안전공학"
+   ],
+   "certs": [
+    "원자력기사",
+    "원자로운전면허(선택)"
+   ],
+   "insight": "i-SMR은 규제 기준이 아직 만들어지는 중이다. 기준을 함께 쓰는 사람이 이 분야의 초기 경력자가 된다."
+  }
+ ],
+ "sources": [
+  {
+   "id": "src_nssc_rnd2025",
+   "source_id": "src_nssc_rnd2025",
+   "name": "원자력안전위원회",
+   "title": "원안위, 2025년 원자력안전 연구개발(R&D)에 558억여 원 투자",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156669656",
+   "published": "2025-01-09",
+   "track": "A",
+   "license": {
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-06",
+    "evidence": "정책브리핑 상세 하단 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다.」 표기를 2026-12-06 직접 확인"
+   },
+   "usage": "사업 규모·신규 과제 예산을 재서술"
+  }
+ ],
+ "copyright_policy": {
+  "summary": "모든 기사는 공공누리 제1유형 자료의 사실·수치를 우리 말로 새로 써서 정리했고, 원문 문장을 옮기지 않았습니다.",
+  "track_a_note": "출처·라이선스를 기사마다 표시합니다.",
+  "track_b_note": "원문 링크만 제공하며 본문·번역문을 싣지 않습니다.",
+  "quote_limit_words": 15,
+  "contact": "원문 권리자의 요청이 있으면 해당 기사를 즉시 내립니다."
+ },
+ "disclaimer": "신산업·직무 동향을 정리한 참고 자료이며 투자·법률 조언이 아닙니다. 수치와 조건은 원문과 담당 기관 안내를 확인해야 합니다."
+}

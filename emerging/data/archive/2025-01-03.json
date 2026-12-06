@@ -1,0 +1,503 @@
+{
+ "schema_version": "1.2.0",
+ "updated_at": "2025-01-03T07:30:00+09:00",
+ "edition": {
+  "no": 5,
+  "date": "2025-01-03",
+  "weekday": "금",
+  "title": "GOP에 AI 눈이 달리고, 발사체는 민간이 설계한다",
+  "reading_minutes": 4,
+  "data_status": "ok"
+ },
+ "sectors": [
+  {
+   "id": "s1",
+   "no": "1",
+   "name": "1차 산업",
+   "sub": "스마트농업 · 자원 · 식량",
+   "short": "1차"
+  },
+  {
+   "id": "s2",
+   "no": "2",
+   "name": "2차 산업",
+   "sub": "첨단제조 · 로보틱스 · 이차전지 · 반도체",
+   "short": "2차"
+  },
+  {
+   "id": "s3",
+   "no": "3",
+   "name": "3차 산업",
+   "sub": "핀테크 · 디지털헬스 · 물류 · 콘텐츠",
+   "short": "3차"
+  },
+  {
+   "id": "s4",
+   "no": "4",
+   "name": "4차 산업",
+   "sub": "AI · 양자 · 우주 · 클린테크",
+   "short": "4차"
+  }
+ ],
+ "categories": [
+  {
+   "id": "smartfarm",
+   "sector": "s1",
+   "name": "스마트팜"
+  },
+  {
+   "id": "agri-robot",
+   "sector": "s1",
+   "name": "농업로봇"
+  },
+  {
+   "id": "resource",
+   "sector": "s1",
+   "name": "자원·식량"
+  },
+  {
+   "id": "robotics",
+   "sector": "s2",
+   "name": "로보틱스"
+  },
+  {
+   "id": "battery",
+   "sector": "s2",
+   "name": "이차전지"
+  },
+  {
+   "id": "semicon",
+   "sector": "s2",
+   "name": "반도체"
+  },
+  {
+   "id": "material",
+   "sector": "s2",
+   "name": "소재·부품"
+  },
+  {
+   "id": "bio-mfg",
+   "sector": "s2",
+   "name": "바이오 제조"
+  },
+  {
+   "id": "fintech",
+   "sector": "s3",
+   "name": "핀테크"
+  },
+  {
+   "id": "health",
+   "sector": "s3",
+   "name": "디지털헬스"
+  },
+  {
+   "id": "logistics",
+   "sector": "s3",
+   "name": "물류"
+  },
+  {
+   "id": "content",
+   "sector": "s3",
+   "name": "콘텐츠"
+  },
+  {
+   "id": "edu",
+   "sector": "s3",
+   "name": "교육·인재"
+  },
+  {
+   "id": "ai",
+   "sector": "s4",
+   "name": "인공지능"
+  },
+  {
+   "id": "quantum",
+   "sector": "s4",
+   "name": "양자"
+  },
+  {
+   "id": "space",
+   "sector": "s4",
+   "name": "우주"
+  },
+  {
+   "id": "climate",
+   "sector": "s4",
+   "name": "기후테크"
+  },
+  {
+   "id": "energy",
+   "sector": "s4",
+   "name": "에너지"
+  },
+  {
+   "id": "security",
+   "sector": "s4",
+   "name": "보안"
+  },
+  {
+   "id": "telecom",
+   "sector": "s4",
+   "name": "통신·네트워크"
+  }
+ ],
+ "items": [
+  {
+   "id": "ei-20250103-1",
+   "order": 1,
+   "lead": true,
+   "sector": "s4",
+   "cat": "ai",
+   "title": "GOP 감시에 AI 영상분석 첫 도입 — 오경보 줄인다",
+   "subtitle": "22사단 감시카메라·통제시스템 2024년 12월 전력화, 악천후 탐지 보완",
+   "kicker": "방위사업청 · 2025.1.3",
+   "summary": "방위사업청이 GOP 과학화경계시스템 경미한 성능개량 사업을 마치고 1월 3일 22사단에서 전력화 행사를 열었다. 군 경계시스템에 AI 영상분석이 들어간 것은 처음이다.",
+   "key_numbers": [
+    {
+     "label": "전력화",
+     "value": "2024년 12월",
+     "note": "22사단·해안부대"
+    },
+    {
+     "label": "사업 착수",
+     "value": "2022년",
+     "note": "구매시험평가 거쳐"
+    },
+    {
+     "label": "행사",
+     "value": "2025.1.3",
+     "note": "22사단"
+    }
+   ],
+   "market": null,
+   "players": {
+    "domestic": [
+     "방위사업청",
+     "㈜에스원"
+    ],
+    "global": [
+     "Anduril",
+     "Palantir"
+    ]
+   },
+   "jobs": {
+    "legacy": [
+     "j-maint"
+    ],
+    "new": [
+     "j-cv"
+    ]
+   },
+   "source_id": "src_dapa_ai_gop2025",
+   "question": "야간 경계를 서는 인력이 줄면, 남은 사람에게 어떤 판단이 맡겨질까.",
+   "date": "2025-01-03"
+  },
+  {
+   "id": "ei-20250103-2",
+   "order": 2,
+   "lead": false,
+   "sector": "s4",
+   "cat": "space",
+   "title": "재사용발사체 원년 — 민간 사업모델로 체계를 고른다",
+   "subtitle": "우주청 기획과제 착수, 전문가 7명이 공공·민간 협력 방안 논의",
+   "kicker": "우주항공청 · 2025.1.3",
+   "summary": "우주항공청이 2025년을 민간 주도 재사용발사체 개발의 원년으로 정하고 1월 3일 첫 기획과제 착수 회의를 열었다. 발사 비용을 낮추기 위한 체계 모델을 민간 사업모델 기준으로 고르는 작업이다.",
+   "key_numbers": [
+    {
+     "label": "착수 회의",
+     "value": "2025.1.3",
+     "note": "대전"
+    },
+    {
+     "label": "참석 전문가",
+     "value": "7명",
+     "note": "정부·연구기관·대학"
+    },
+    {
+     "label": "정책 방침",
+     "value": "2024.5.30",
+     "note": "제1차 국가우주위원회"
+    }
+   ],
+   "market": null,
+   "players": {
+    "domestic": [
+     "우주항공청",
+     "한국항공우주연구원",
+     "한국우주기술진흥협회"
+    ],
+    "global": [
+     "SpaceX",
+     "Rocket Lab"
+    ]
+   },
+   "jobs": {
+    "legacy": [
+     "j-researcher"
+    ],
+    "new": [
+     "j-space"
+    ]
+   },
+   "source_id": "src_kasa_reusable2025",
+   "date": "2025-01-03"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "j-maint",
+   "kind": "old",
+   "name": "설비보전원",
+   "en": "Maintenance Technician",
+   "sector": "s2",
+   "role": "생산 설비의 진동·온도·소음을 점검하고 고장 전에 부품을 교체한다. 멈춘 설비를 가장 빨리 다시 돌리는 사람이다.",
+   "ksa": {
+    "k": [
+     "기계·전기 원리",
+     "윤활·정비 기준",
+     "안전 작업 절차"
+    ],
+    "s": [
+     "예방 점검",
+     "고장 진단",
+     "정비 이력 기록"
+    ],
+    "a": [
+     "이상음을 구분하는 청각적 주의",
+     "위험 작업 전 확인 습관"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "삼성전자",
+     "SK하이닉스",
+     "현대자동차",
+     "LG디스플레이"
+    ],
+    "global": [
+     "Siemens",
+     "ABB",
+     "Fanuc"
+    ]
+   },
+   "study": [
+    "기계공학",
+    "전기공학",
+    "설비공학"
+   ],
+   "certs": [
+    "설비보전기사",
+    "기계정비산업기사",
+    "전기기능사"
+   ],
+   "insight": "자동화가 늘수록 설비는 더 자주 아프고, 고칠 사람은 더 귀해진다. AI 예지보전은 이 직무의 도구가 될 뿐 대체가 아니다."
+  },
+  {
+   "id": "j-cv",
+   "kind": "new",
+   "name": "컴퓨터비전 엔지니어",
+   "en": "Computer Vision Engineer",
+   "sector": "s4",
+   "role": "카메라·센서 영상을 학습시켜 사람·물체·이상을 찾아내는 모델을 만든다. 현장 환경에 맞춰 오경보를 줄이는 일이 핵심이다.",
+   "ksa": {
+    "k": [
+     "딥러닝·영상처리",
+     "데이터 라벨링 기준",
+     "평가 지표"
+    ],
+    "s": [
+     "모델 학습·경량화",
+     "데이터 파이프라인",
+     "현장 튜닝"
+    ],
+    "a": [
+     "오경보의 원인을 끝까지 파는 집요함",
+     "현장 조건을 데이터로 확인하는 태도"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "한화시스템",
+     "LIG넥스원",
+     "솔트룩스",
+     "코그넥스코리아"
+    ],
+    "global": [
+     "NVIDIA",
+     "Cognex",
+     "Palantir"
+    ]
+   },
+   "study": [
+    "컴퓨터공학",
+    "인공지능학",
+    "전자공학"
+   ],
+   "certs": [
+    "정보처리기사",
+    "AI 관련 민간 자격"
+   ],
+   "insight": "군 경계·공장 검사·의료 영상까지, 카메라가 있는 곳마다 이 직무가 필요하다. 정확도보다 '현장에서 믿을 만한가'가 값이다.",
+   "next_roles": [
+    {
+     "n": "영상 AI 현장 적용 엔지니어",
+     "w": "카메라 설치 환경과 모델을 함께 조정"
+    }
+   ]
+  },
+  {
+   "id": "j-researcher",
+   "kind": "old",
+   "name": "연구원",
+   "en": "Research Scientist / Engineer",
+   "sector": "s4",
+   "role": "정해진 과제의 실험·해석·보고를 수행한다. 논문과 특허, 시제품으로 결과를 남긴다.",
+   "ksa": {
+    "k": [
+     "전공 이론",
+     "실험 설계·통계",
+     "연구윤리"
+    ],
+    "s": [
+     "실험·시뮬레이션",
+     "데이터 해석",
+     "논문·보고서 작성"
+    ],
+    "a": [
+     "실패를 기록으로 남기는 성실성",
+     "긴 과제를 견디는 집중력"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "한국과학기술연구원",
+     "한국원자력연구원",
+     "삼성종합기술원",
+     "KAIST"
+    ],
+    "global": [
+     "Fraunhofer",
+     "CNRS",
+     "MIT Lincoln Lab"
+    ]
+   },
+   "study": [
+    "이공계 전공(분야별)",
+    "대학원 진학(권장)"
+   ],
+   "certs": [
+    "분야별 기술사·기사",
+    "연구노트 관리"
+   ],
+   "insight": "정부 R&D 과제가 늘면 연구원 수요도 늘지만, 이제는 '국제 공동과제를 굴릴 줄 아는 연구자'가 더 비싸다."
+  },
+  {
+   "id": "j-space",
+   "kind": "new",
+   "name": "발사체 시험평가원",
+   "en": "Launch Vehicle Test & Evaluation Engineer",
+   "sector": "s4",
+   "role": "엔진·구조·항전 장비의 지상 시험을 설계하고 결과를 판정한다. 발사 전 위험을 지상에서 걸러 내는 마지막 관문이다.",
+   "ksa": {
+    "k": [
+     "추진·구조 역학",
+     "시험 설비 안전",
+     "인증 기준"
+    ],
+    "s": [
+     "시험 계획·계측",
+     "데이터 분석",
+     "이상 판정·보고"
+    ],
+    "a": [
+     "작은 이상도 발사 전에 세우는 책임감",
+     "위험 작업을 멈출 수 있는 용기"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "한국항공우주연구원",
+     "한화에어로스페이스",
+     "이노스페이스",
+     "우주항공청"
+    ],
+    "global": [
+     "SpaceX",
+     "Rocket Lab",
+     "ArianeGroup"
+    ]
+   },
+   "study": [
+    "항공우주공학",
+    "기계공학",
+    "전기공학"
+   ],
+   "certs": [
+    "항공산업기사",
+    "기계기사",
+    "품질경영기사"
+   ],
+   "insight": "민간이 발사체를 만들수록 '찍어 보고 판정하는' 시험 인력이 병목이 된다. 발사체 경험은 민간에서도 그대로 통한다.",
+   "next_roles": [
+    {
+     "n": "재사용 발사체 정비 엔지니어",
+     "w": "회수된 엔진·구조를 점검해 재발사 판정"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "src_dapa_ai_gop2025",
+   "source_id": "src_dapa_ai_gop2025",
+   "name": "방위사업청",
+   "title": "인공지능 영상분석 기능 군 최초 도입으로 경계작전 효율성과 신뢰성 향상",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156668890",
+   "published": "2025-01-03",
+   "track": "A",
+   "license": {
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-06",
+    "evidence": "정책브리핑 상세 하단 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다.」 표기를 2026-12-06 직접 확인"
+   },
+   "usage": "도입 시점·대상 부대를 사실대로 정리"
+  },
+  {
+   "id": "src_kasa_reusable2025",
+   "source_id": "src_kasa_reusable2025",
+   "name": "우주항공청",
+   "title": "우주항공청, 민간주도 재사용발사체 체계모델 연구 추진",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156738455",
+   "published": "2025-01-03",
+   "track": "A",
+   "license": {
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-06",
+    "evidence": "정책브리핑 상세 하단 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다.」 표기를 2026-12-06 직접 확인"
+   },
+   "usage": "기획과제 착수·논의 내용을 재서술"
+  }
+ ],
+ "copyright_policy": {
+  "summary": "모든 기사는 공공누리 제1유형 자료의 사실·수치를 우리 말로 새로 써서 정리했고, 원문 문장을 옮기지 않았습니다.",
+  "track_a_note": "출처·라이선스를 기사마다 표시합니다.",
+  "track_b_note": "원문 링크만 제공하며 본문·번역문을 싣지 않습니다.",
+  "quote_limit_words": 15,
+  "contact": "원문 권리자의 요청이 있으면 해당 기사를 즉시 내립니다."
+ },
+ "disclaimer": "신산업·직무 동향을 정리한 참고 자료이며 투자·법률 조언이 아닙니다. 수치와 조건은 원문과 담당 기관 안내를 확인해야 합니다."
+}

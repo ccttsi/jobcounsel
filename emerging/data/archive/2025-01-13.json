@@ -1,0 +1,347 @@
+{
+ "schema_version": "1.2.0",
+ "updated_at": "2025-01-13T07:30:00+09:00",
+ "edition": {
+  "no": 11,
+  "date": "2025-01-13",
+  "weekday": "월",
+  "title": "AI 기금 8,100억, 기초연구 2.93조",
+  "reading_minutes": 4,
+  "data_status": "ok"
+ },
+ "sectors": [
+  {
+   "id": "s1",
+   "no": "1",
+   "name": "1차 산업",
+   "sub": "스마트농업 · 자원 · 식량",
+   "short": "1차"
+  },
+  {
+   "id": "s2",
+   "no": "2",
+   "name": "2차 산업",
+   "sub": "첨단제조 · 로보틱스 · 이차전지 · 반도체",
+   "short": "2차"
+  },
+  {
+   "id": "s3",
+   "no": "3",
+   "name": "3차 산업",
+   "sub": "핀테크 · 디지털헬스 · 물류 · 콘텐츠",
+   "short": "3차"
+  },
+  {
+   "id": "s4",
+   "no": "4",
+   "name": "4차 산업",
+   "sub": "AI · 양자 · 우주 · 클린테크",
+   "short": "4차"
+  }
+ ],
+ "categories": [
+  {
+   "id": "smartfarm",
+   "sector": "s1",
+   "name": "스마트팜"
+  },
+  {
+   "id": "agri-robot",
+   "sector": "s1",
+   "name": "농업로봇"
+  },
+  {
+   "id": "resource",
+   "sector": "s1",
+   "name": "자원·식량"
+  },
+  {
+   "id": "robotics",
+   "sector": "s2",
+   "name": "로보틱스"
+  },
+  {
+   "id": "battery",
+   "sector": "s2",
+   "name": "이차전지"
+  },
+  {
+   "id": "semicon",
+   "sector": "s2",
+   "name": "반도체"
+  },
+  {
+   "id": "material",
+   "sector": "s2",
+   "name": "소재·부품"
+  },
+  {
+   "id": "bio-mfg",
+   "sector": "s2",
+   "name": "바이오 제조"
+  },
+  {
+   "id": "fintech",
+   "sector": "s3",
+   "name": "핀테크"
+  },
+  {
+   "id": "health",
+   "sector": "s3",
+   "name": "디지털헬스"
+  },
+  {
+   "id": "logistics",
+   "sector": "s3",
+   "name": "물류"
+  },
+  {
+   "id": "content",
+   "sector": "s3",
+   "name": "콘텐츠"
+  },
+  {
+   "id": "edu",
+   "sector": "s3",
+   "name": "교육·인재"
+  },
+  {
+   "id": "ai",
+   "sector": "s4",
+   "name": "인공지능"
+  },
+  {
+   "id": "quantum",
+   "sector": "s4",
+   "name": "양자"
+  },
+  {
+   "id": "space",
+   "sector": "s4",
+   "name": "우주"
+  },
+  {
+   "id": "climate",
+   "sector": "s4",
+   "name": "기후테크"
+  },
+  {
+   "id": "energy",
+   "sector": "s4",
+   "name": "에너지"
+  },
+  {
+   "id": "security",
+   "sector": "s4",
+   "name": "보안"
+  },
+  {
+   "id": "telecom",
+   "sector": "s4",
+   "name": "통신·네트워크"
+  }
+ ],
+ "items": [
+  {
+   "id": "ei-20250113-1",
+   "order": 1,
+   "lead": true,
+   "sector": "s4",
+   "cat": "ai",
+   "title": "AI 대전환 기금 8,100억 — 기초연구는 2.93조로 역대 최대",
+   "subtitle": "1,000큐비트 양자컴 착수, 선도형 R&D 비중 29.7→35%",
+   "kicker": "과학기술정보통신부 · 2025.1.13",
+   "summary": "과학기술정보통신부가 2025년 업무계획을 발표하고 AI 대전환과 미래 연구개발, 인재양성을 9개 핵심과제로 묶었다. 상반기에 예산 76.3%를 앞당겨 집행한다.",
+   "key_numbers": [
+    {
+     "label": "AI 정책기금",
+     "value": "8,100억원",
+     "note": "AI 대전환·신산업"
+    },
+    {
+     "label": "기초연구",
+     "value": "2.93조원",
+     "note": "역대 최대"
+    },
+    {
+     "label": "상반기 집행",
+     "value": "76.3%",
+     "note": "예산 신속집행"
+    }
+   ],
+   "market": {
+    "label": "선도형 연구개발 투자 비중",
+    "unit": "%",
+    "basis": "2025·2027년 목표",
+    "chart": "bar",
+    "labels": [
+     "2025년",
+     "2027년"
+    ],
+    "series": [
+     {
+      "name": "비중",
+      "values": [
+       29.7,
+       35
+      ],
+      "emphasis": true
+     }
+    ],
+    "cagr": null,
+    "note": "12대 전략기술 등 선도형 R&D 투자 비중. 과학기술정보통신부 2025.1.13.",
+    "source_id": "src_msit_plan2025"
+   },
+   "players": {
+    "domestic": [
+     "한국과학기술기획평가원",
+     "한국연구재단",
+     "한국지능정보사회진흥원"
+    ],
+    "global": [
+     "OpenAI",
+     "Google DeepMind"
+    ]
+   },
+   "jobs": {
+    "legacy": [
+     "j-it"
+    ],
+    "new": [
+     "j-quantum"
+    ]
+   },
+   "source_id": "src_msit_plan2025",
+   "date": "2025-01-13"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "j-it",
+   "kind": "old",
+   "name": "IT 운영관리자",
+   "en": "IT Operations Administrator",
+   "sector": "s4",
+   "role": "서버·네트워크·업무 시스템을 안정적으로 돌리고, 장애를 감지해 복구한다. 보안 패치와 계정 관리도 맡는다.",
+   "ksa": {
+    "k": [
+     "운영체제·네트워크",
+     "장애 대응 절차",
+     "정보보호 기본"
+    ],
+    "s": [
+     "시스템 모니터링",
+     "장애 복구",
+     "스크립트 자동화"
+    ],
+    "a": [
+     "새벽 호출에도 원인을 끝까지 보는 집요함",
+     "변경 전 기록하는 습관"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "삼성SDS",
+     "LG CNS",
+     "KT",
+     "네이버클라우드"
+    ],
+    "global": [
+     "AWS",
+     "Microsoft",
+     "Google Cloud"
+    ]
+   },
+   "study": [
+    "컴퓨터공학",
+    "정보통신공학",
+    "정보보안"
+   ],
+   "certs": [
+    "정보처리기사",
+    "리눅스마스터",
+    "정보보안기사"
+   ],
+   "insight": "클라우드로 옮겨가도 운영은 사라지지 않는다. 자동화를 만들 줄 아는 운영자가 다음 자리로 간다."
+  },
+  {
+   "id": "j-quantum",
+   "kind": "new",
+   "name": "양자컴퓨팅 엔지니어",
+   "en": "Quantum Computing Engineer",
+   "sector": "s4",
+   "role": "큐비트 소자와 제어 장비를 설계·시험하고, 양자 알고리즘을 실제 하드웨어에서 검증한다. 극저온·정밀 계측이 일상이다.",
+   "ksa": {
+    "k": [
+     "양자역학·큐비트 원리",
+     "극저온·RF 계측",
+     "오류 보정"
+    ],
+    "s": [
+     "소자 설계·시험",
+     "제어 장비 운용",
+     "알고리즘 구현"
+    ],
+    "a": [
+     "노이즈 속에서 신호를 찾는 인내",
+     "실험실 안전·정밀 습관"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "한국표준과학연구원",
+     "한국과학기술연구원",
+     "SK텔레콤",
+     "IQM코리아"
+    ],
+    "global": [
+     "IBM Quantum",
+     "Google Quantum AI",
+     "IQM"
+    ]
+   },
+   "study": [
+    "물리학",
+    "전자공학",
+    "양자정보공학"
+   ],
+   "certs": [
+    "정보처리기사",
+    "물리 관련 기사"
+   ],
+   "insight": "1,000큐비트 개발이 시작되면 장비와 소자를 다룰 엔지니어가 먼저 부족해진다. 물리와 공학을 함께 하는 사람의 자리다."
+  }
+ ],
+ "sources": [
+  {
+   "id": "src_msit_plan2025",
+   "source_id": "src_msit_plan2025",
+   "name": "과학기술정보통신부",
+   "title": "「2025년 과기정통부 업무계획」발표 - 인공지능으로 디지털 대전환, 과학기술로 미래선도 -",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156670027",
+   "published": "2025-01-13",
+   "track": "A",
+   "license": {
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-06",
+    "evidence": "정책브리핑 상세 하단 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다.」 표기를 2026-12-06 직접 확인"
+   },
+   "usage": "핵심 과제·예산 수치를 재서술"
+  }
+ ],
+ "copyright_policy": {
+  "summary": "모든 기사는 공공누리 제1유형 자료의 사실·수치를 우리 말로 새로 써서 정리했고, 원문 문장을 옮기지 않았습니다.",
+  "track_a_note": "출처·라이선스를 기사마다 표시합니다.",
+  "track_b_note": "원문 링크만 제공하며 본문·번역문을 싣지 않습니다.",
+  "quote_limit_words": 15,
+  "contact": "원문 권리자의 요청이 있으면 해당 기사를 즉시 내립니다."
+ },
+ "disclaimer": "신산업·직무 동향을 정리한 참고 자료이며 투자·법률 조언이 아닙니다. 수치와 조건은 원문과 담당 기관 안내를 확인해야 합니다."
+}

@@ -1,0 +1,355 @@
+{
+ "schema_version": "1.2.0",
+ "updated_at": "2025-01-08T07:30:00+09:00",
+ "edition": {
+  "no": 8,
+  "date": "2025-01-08",
+  "weekday": "수",
+  "title": "K-스타트업 127개사, CES 역대 최대 통합관",
+  "reading_minutes": 4,
+  "data_status": "ok"
+ },
+ "sectors": [
+  {
+   "id": "s1",
+   "no": "1",
+   "name": "1차 산업",
+   "sub": "스마트농업 · 자원 · 식량",
+   "short": "1차"
+  },
+  {
+   "id": "s2",
+   "no": "2",
+   "name": "2차 산업",
+   "sub": "첨단제조 · 로보틱스 · 이차전지 · 반도체",
+   "short": "2차"
+  },
+  {
+   "id": "s3",
+   "no": "3",
+   "name": "3차 산업",
+   "sub": "핀테크 · 디지털헬스 · 물류 · 콘텐츠",
+   "short": "3차"
+  },
+  {
+   "id": "s4",
+   "no": "4",
+   "name": "4차 산업",
+   "sub": "AI · 양자 · 우주 · 클린테크",
+   "short": "4차"
+  }
+ ],
+ "categories": [
+  {
+   "id": "smartfarm",
+   "sector": "s1",
+   "name": "스마트팜"
+  },
+  {
+   "id": "agri-robot",
+   "sector": "s1",
+   "name": "농업로봇"
+  },
+  {
+   "id": "resource",
+   "sector": "s1",
+   "name": "자원·식량"
+  },
+  {
+   "id": "robotics",
+   "sector": "s2",
+   "name": "로보틱스"
+  },
+  {
+   "id": "battery",
+   "sector": "s2",
+   "name": "이차전지"
+  },
+  {
+   "id": "semicon",
+   "sector": "s2",
+   "name": "반도체"
+  },
+  {
+   "id": "material",
+   "sector": "s2",
+   "name": "소재·부품"
+  },
+  {
+   "id": "bio-mfg",
+   "sector": "s2",
+   "name": "바이오 제조"
+  },
+  {
+   "id": "fintech",
+   "sector": "s3",
+   "name": "핀테크"
+  },
+  {
+   "id": "health",
+   "sector": "s3",
+   "name": "디지털헬스"
+  },
+  {
+   "id": "logistics",
+   "sector": "s3",
+   "name": "물류"
+  },
+  {
+   "id": "content",
+   "sector": "s3",
+   "name": "콘텐츠"
+  },
+  {
+   "id": "edu",
+   "sector": "s3",
+   "name": "교육·인재"
+  },
+  {
+   "id": "ai",
+   "sector": "s4",
+   "name": "인공지능"
+  },
+  {
+   "id": "quantum",
+   "sector": "s4",
+   "name": "양자"
+  },
+  {
+   "id": "space",
+   "sector": "s4",
+   "name": "우주"
+  },
+  {
+   "id": "climate",
+   "sector": "s4",
+   "name": "기후테크"
+  },
+  {
+   "id": "energy",
+   "sector": "s4",
+   "name": "에너지"
+  },
+  {
+   "id": "security",
+   "sector": "s4",
+   "name": "보안"
+  },
+  {
+   "id": "telecom",
+   "sector": "s4",
+   "name": "통신·네트워크"
+  }
+ ],
+ "items": [
+  {
+   "id": "ei-20250108-1",
+   "order": 1,
+   "lead": true,
+   "sector": "s4",
+   "cat": "ai",
+   "title": "CES K-스타트업 127개사 — 역대 최대 통합관",
+   "subtitle": "30개 기관 협업, 한국 중소기업 혁신상 130개 수상",
+   "kicker": "중소벤처기업부 · 2025.1.8",
+   "summary": "중소벤처기업부가 CES 2025 유레카파크에 K-스타트업 통합관을 열었다. 30개 기관이 함께 운영하는 통합관에 스타트업 127개사가 참여해 역대 최대 규모를 기록했다.",
+   "key_numbers": [
+    {
+     "label": "참여 스타트업",
+     "value": "127개사",
+     "note": "2024년 91개사"
+    },
+    {
+     "label": "협업 기관",
+     "value": "30개",
+     "note": "2024년 26개"
+    },
+    {
+     "label": "혁신상",
+     "value": "130개",
+     "note": "참여기업 13개 포함"
+    }
+   ],
+   "market": {
+    "label": "CES K-스타트업 통합관 참여",
+    "unit": "개사",
+    "basis": "2024·2025년",
+    "chart": "bar",
+    "labels": [
+     "2024년",
+     "2025년"
+    ],
+    "series": [
+     {
+      "name": "참여 스타트업",
+      "values": [
+       91,
+       127
+      ],
+      "emphasis": true
+     }
+    ],
+    "cagr": null,
+    "note": "2024년 26개 기관 91개사 → 2025년 30개 기관 127개사. 중소벤처기업부 2025.1.8.",
+    "source_id": "src_msss_cesstartup2025"
+   },
+   "players": {
+    "domestic": [
+     "창업진흥원",
+     "경상북도",
+     "세종시"
+    ],
+    "global": [
+     "CTA",
+     "Plug and Play"
+    ]
+   },
+   "jobs": {
+    "legacy": [
+     "j-prod"
+    ],
+    "new": [
+     "j-global-biz"
+    ]
+   },
+   "source_id": "src_msss_cesstartup2025",
+   "question": "스타트업이 CES에서 가져와야 할 것은 상장이 아니라 무엇일까.",
+   "date": "2025-01-08"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "j-prod",
+   "kind": "old",
+   "name": "생산관리원",
+   "en": "Production Planner / Controller",
+   "sector": "s2",
+   "role": "생산 계획에 맞춰 자재·인력·설비 일정을 짜고 현장 진행을 관리한다. 공정별 수량과 불량을 확인해 다음 날 계획을 조정한다.",
+   "ksa": {
+    "k": [
+     "생산관리·공정 흐름",
+     "자재 소요 계획",
+     "품질 기준"
+    ],
+    "s": [
+     "생산계획 수립",
+     "공정 데이터 확인",
+     "현장·협력사 조율"
+    ],
+    "a": [
+     "납기와 품질을 함께 보는 판단",
+     "현장과 말이 통하는 설명"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "삼성전자",
+     "현대자동차",
+     "LG전자",
+     "POSCO",
+     "한화"
+    ],
+    "global": [
+     "Toyota",
+     "Siemens",
+     "Bosch"
+    ]
+   },
+   "study": [
+    "산업공학",
+    "기계공학",
+    "경영학"
+   ],
+   "certs": [
+    "생산관리사",
+    "품질경영기사",
+    "물류관리사"
+   ],
+   "insight": "AI가 계획을 대신 짜도, 현장의 예외를 처리하는 사람은 남는다. 데이터를 읽고 현장을 아는 관리자가 먼저 대접받는다.",
+   "next_roles": [
+    {
+     "n": "스마트팩토리 운영 관리자",
+     "w": "MES·설비 데이터를 보며 생산 계획을 실시간 조정"
+    }
+   ]
+  },
+  {
+   "id": "j-global-biz",
+   "kind": "new",
+   "name": "글로벌 사업개발자",
+   "en": "Global Business Development Manager",
+   "sector": "s3",
+   "role": "해외 전시·파트너·투자자를 만나 기술을 계약과 매출로 연결한다. 현지 규제와 채널을 이해해야 한다.",
+   "ksa": {
+    "k": [
+     "해외 시장·규제",
+     "계약·협상",
+     "기술 제품 이해"
+    ],
+    "s": [
+     "파트너 발굴",
+     "전시·피칭",
+     "계약 협상"
+    ],
+    "a": [
+     "거절을 오래 견디는 회복력",
+     "현지 문화를 존중하는 태도"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "창업진흥원",
+     "KOTRA",
+     "코스맥스",
+     "루닛"
+    ],
+    "global": [
+     "Plug and Play",
+     "Techstars",
+     "Amazon Global Selling"
+    ]
+   },
+   "study": [
+    "경영학",
+    "무역학",
+    "어학+이공계"
+   ],
+   "certs": [
+    "국제무역사",
+    "무역영어"
+   ],
+   "insight": "CES 같은 전시회는 기술 자랑이 아니라 계약의 장이다. 통역이 아니라 협상을 하는 사람이 필요하다."
+  }
+ ],
+ "sources": [
+  {
+   "id": "src_msss_cesstartup2025",
+   "source_id": "src_msss_cesstartup2025",
+   "name": "중소벤처기업부",
+   "title": "CES 2025 ‘K-스타트업 통합관’ 개관",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156669497",
+   "published": "2025-01-08",
+   "track": "A",
+   "license": {
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-06",
+    "evidence": "정책브리핑 상세 하단 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다.」 표기를 2026-12-06 직접 확인"
+   },
+   "usage": "참가 규모·수상 수치를 재서술"
+  }
+ ],
+ "copyright_policy": {
+  "summary": "모든 기사는 공공누리 제1유형 자료의 사실·수치를 우리 말로 새로 써서 정리했고, 원문 문장을 옮기지 않았습니다.",
+  "track_a_note": "출처·라이선스를 기사마다 표시합니다.",
+  "track_b_note": "원문 링크만 제공하며 본문·번역문을 싣지 않습니다.",
+  "quote_limit_words": 15,
+  "contact": "원문 권리자의 요청이 있으면 해당 기사를 즉시 내립니다."
+ },
+ "disclaimer": "신산업·직무 동향을 정리한 참고 자료이며 투자·법률 조언이 아닙니다. 수치와 조건은 원문과 담당 기관 안내를 확인해야 합니다."
+}

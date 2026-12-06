@@ -1,0 +1,326 @@
+{
+ "schema_version": "1.2.0",
+ "updated_at": "2025-01-10T07:30:00+09:00",
+ "edition": {
+  "no": 10,
+  "date": "2025-01-10",
+  "weekday": "금",
+  "title": "녹색투자 3.5조, 환경 수출 22.7조",
+  "reading_minutes": 4,
+  "data_status": "ok"
+ },
+ "sectors": [
+  {
+   "id": "s1",
+   "no": "1",
+   "name": "1차 산업",
+   "sub": "스마트농업 · 자원 · 식량",
+   "short": "1차"
+  },
+  {
+   "id": "s2",
+   "no": "2",
+   "name": "2차 산업",
+   "sub": "첨단제조 · 로보틱스 · 이차전지 · 반도체",
+   "short": "2차"
+  },
+  {
+   "id": "s3",
+   "no": "3",
+   "name": "3차 산업",
+   "sub": "핀테크 · 디지털헬스 · 물류 · 콘텐츠",
+   "short": "3차"
+  },
+  {
+   "id": "s4",
+   "no": "4",
+   "name": "4차 산업",
+   "sub": "AI · 양자 · 우주 · 클린테크",
+   "short": "4차"
+  }
+ ],
+ "categories": [
+  {
+   "id": "smartfarm",
+   "sector": "s1",
+   "name": "스마트팜"
+  },
+  {
+   "id": "agri-robot",
+   "sector": "s1",
+   "name": "농업로봇"
+  },
+  {
+   "id": "resource",
+   "sector": "s1",
+   "name": "자원·식량"
+  },
+  {
+   "id": "robotics",
+   "sector": "s2",
+   "name": "로보틱스"
+  },
+  {
+   "id": "battery",
+   "sector": "s2",
+   "name": "이차전지"
+  },
+  {
+   "id": "semicon",
+   "sector": "s2",
+   "name": "반도체"
+  },
+  {
+   "id": "material",
+   "sector": "s2",
+   "name": "소재·부품"
+  },
+  {
+   "id": "bio-mfg",
+   "sector": "s2",
+   "name": "바이오 제조"
+  },
+  {
+   "id": "fintech",
+   "sector": "s3",
+   "name": "핀테크"
+  },
+  {
+   "id": "health",
+   "sector": "s3",
+   "name": "디지털헬스"
+  },
+  {
+   "id": "logistics",
+   "sector": "s3",
+   "name": "물류"
+  },
+  {
+   "id": "content",
+   "sector": "s3",
+   "name": "콘텐츠"
+  },
+  {
+   "id": "edu",
+   "sector": "s3",
+   "name": "교육·인재"
+  },
+  {
+   "id": "ai",
+   "sector": "s4",
+   "name": "인공지능"
+  },
+  {
+   "id": "quantum",
+   "sector": "s4",
+   "name": "양자"
+  },
+  {
+   "id": "space",
+   "sector": "s4",
+   "name": "우주"
+  },
+  {
+   "id": "climate",
+   "sector": "s4",
+   "name": "기후테크"
+  },
+  {
+   "id": "energy",
+   "sector": "s4",
+   "name": "에너지"
+  },
+  {
+   "id": "security",
+   "sector": "s4",
+   "name": "보안"
+  },
+  {
+   "id": "telecom",
+   "sector": "s4",
+   "name": "통신·네트워크"
+  }
+ ],
+ "items": [
+  {
+   "id": "ei-20250110-1",
+   "order": 1,
+   "lead": true,
+   "sector": "s4",
+   "cat": "climate",
+   "title": "중소기업 녹색투자 3.5조 — 환경부가 올해 미는 숫자",
+   "subtitle": "녹색산업 수출 22.7조로 2년 연속 20조 돌파, AI 홍수예보 확대",
+   "kicker": "기후에너지환경부 · 2025.1.10",
+   "summary": "환경부가 1월 10일 2025년 주요정책 추진계획을 발표했다. 기후위기 대응과 탄소중립, 환경복지를 세 축으로 잡고 중소기업 녹색투자와 녹색산업 수출을 함께 밀기로 했다.",
+   "key_numbers": [
+    {
+     "label": "중소기업 녹색투자",
+     "value": "3.5조원",
+     "note": "2025년"
+    },
+    {
+     "label": "녹색산업 수출",
+     "value": "22.7조원",
+     "note": "2년 연속 20조 돌파"
+    },
+    {
+     "label": "국립공원",
+     "value": "24번째",
+     "note": "금정산 추진"
+    }
+   ],
+   "market": null,
+   "players": {
+    "domestic": [
+     "한국환경공단",
+     "한국환경산업기술원",
+     "한국수자원공사"
+    ],
+    "global": [
+     "Veolia",
+     "SUEZ"
+    ]
+   },
+   "jobs": {
+    "legacy": [
+     "j-env"
+    ],
+    "new": [
+     "j-carbon-data"
+    ]
+   },
+   "source_id": "src_mecee_plan2025",
+   "question": "환경 규제를 비용으로만 보는 사업장에, 수출 요건이 바뀌고 있다는 말을 어떻게 전할까.",
+   "date": "2025-01-10"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "j-env",
+   "kind": "old",
+   "name": "환경기술자",
+   "en": "Environmental Engineer",
+   "sector": "s4",
+   "role": "대기·수질·폐기물 처리 설비를 설계·운영하고, 배출 기준 준수를 확인한다. 환경 규제와 공정을 함께 이해해야 한다.",
+   "ksa": {
+    "k": [
+     "환경 법규·배출 기준",
+     "수처리·대기 공정",
+     "측정·분석"
+    ],
+    "s": [
+     "시설 설계·운영",
+     "오염도 측정",
+     "규제 대응 보고"
+    ],
+    "a": [
+     "기준을 타협하지 않는 태도",
+     "현장 측정값을 믿는 습관"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "한국환경공단",
+     "한국수자원공사",
+     "SK에코플랜트",
+     "GS건설"
+    ],
+    "global": [
+     "Veolia",
+     "SUEZ",
+     "Jacobs"
+    ]
+   },
+   "study": [
+    "환경공학",
+    "화학공학",
+    "토목공학"
+   ],
+   "certs": [
+    "환경기사",
+    "수질환경기사",
+    "대기환경기사"
+   ],
+   "insight": "탄소·물·폐기물 규제가 산업의 언어가 되면서 환경 기술자는 비용 담당이 아니라 사업 허가를 여는 사람이 됐다."
+  },
+  {
+   "id": "j-carbon-data",
+   "kind": "new",
+   "name": "탄소·환경 데이터 분석가",
+   "en": "Carbon & Environmental Data Analyst",
+   "sector": "s4",
+   "role": "기업·시설의 배출량과 환경 데이터를 모아 검증하고, 감축 계획의 효과를 계산한다. 공시 기준을 데이터로 맞춘다.",
+   "ksa": {
+    "k": [
+     "배출계수·산정 기준",
+     "환경 통계",
+     "데이터 품질 관리"
+    ],
+    "s": [
+     "배출량 산정",
+     "데이터 검증",
+     "리포트 자동화"
+    ],
+    "a": [
+     "숫자를 의심하고 원자료를 보는 태도",
+     "기준 변경을 놓치지 않는 꼼꼼함"
+    ]
+   },
+   "companies": {
+    "domestic": [
+     "한국환경공단",
+     "한국생산기술연구원",
+     "삼일PwC",
+     "SK에코플랜트"
+    ],
+    "global": [
+     "SAP",
+     "Deloitte",
+     "Watershed"
+    ]
+   },
+   "study": [
+    "환경공학",
+    "통계학",
+    "데이터과학"
+   ],
+   "certs": [
+    "온실가스관리기사",
+    "환경영향평가사(선택)"
+   ],
+   "insight": "탄소 공시가 의무가 되면 '믿을 수 있는 숫자'를 만드는 사람이 필요하다. 회계와 환경 사이의 빈자리다."
+  }
+ ],
+ "sources": [
+  {
+   "id": "src_mecee_plan2025",
+   "source_id": "src_mecee_plan2025",
+   "name": "기후에너지환경부",
+   "title": "2025년 환경부 주요정책 추진계획",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156669792",
+   "published": "2025-01-10",
+   "track": "A",
+   "license": {
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-06",
+    "evidence": "정책브리핑 상세 하단 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다.」 표기를 2026-12-06 직접 확인"
+   },
+   "usage": "정책 목표 수치를 재서술"
+  }
+ ],
+ "copyright_policy": {
+  "summary": "모든 기사는 공공누리 제1유형 자료의 사실·수치를 우리 말로 새로 써서 정리했고, 원문 문장을 옮기지 않았습니다.",
+  "track_a_note": "출처·라이선스를 기사마다 표시합니다.",
+  "track_b_note": "원문 링크만 제공하며 본문·번역문을 싣지 않습니다.",
+  "quote_limit_words": 15,
+  "contact": "원문 권리자의 요청이 있으면 해당 기사를 즉시 내립니다."
+ },
+ "disclaimer": "신산업·직무 동향을 정리한 참고 자료이며 투자·법률 조언이 아닙니다. 수치와 조건은 원문과 담당 기관 안내를 확인해야 합니다."
+}
