@@ -2,7 +2,7 @@
 
    서버(assistant-proxy)가 LLM 을 부르기 **전에** 질문 하나를 세 갈래로 나눈다.
      refusal  범위 밖·투자·의료·정치·탈옥·지침 유출 → LLM 을 부르지 않고 규격화된 정중한 거절(키 한도 0)
-     calc     정형 계산(최저임금·주휴·구직급여·퇴직금·연차·구직촉진수당·4대보험) → 계산 툴(calc-tools.js)이
+     calc     정형 계산(최저임금·주휴·구직급여·퇴직금·연차·구직촉진수당·4대보험·실수령액·훈련장려금·Ⅱ유형 참여수당) → 계산 툴(calc-tools.js)이
               법정 산식으로 바로 답한다. 입력이 모자라거나 예외 조건(이직 사유·특수고용 등)이 얽히면
               계산 결과를 «계산 보조 맥락»으로 붙여 LLM 에 넘긴다.
      consult  복합 상담·제도 안내·자료 안내 → 지금처럼 검색 근거와 함께 LLM 이 답한다.
@@ -57,8 +57,30 @@
     { tool: 'annual-leave', w: 4, re: /(연차\s*수당|미사용\s*연차|남은\s*연차|연차\s*휴가)/ },
     { tool: 'annual-leave', w: 3, re: /연차/ },
     { tool: 'kukchwi-allowance', w: 4, re: /(구직촉진수당|국민취업지원제도|국취제|국취)/ },
-    { tool: 'four-insurance', w: 3, re: /(4대\s*보험|사대보험|국민연금|건강보험료|장기요양|고용보험료)/ }
+    { tool: 'four-insurance', w: 3, re: /(4대\s*보험|사대보험|국민연금|건강보험료|장기요양|고용보험료)/ },
+    /* 실수령액 — 4대보험에 간이세액표 소득세·지방소득세까지 빼는 다른 계산. */
+    { tool: 'net-pay', w: 4, re: /(실수령|세후\s*(?:월급|급여|실수령액?)|원천징수|간이세액)/ },
+    { tool: 'net-pay', w: 3, re: /(?:월급|급여)[^?。\n]{0,12}(?:실수령|세금|소득세|떼고|공제하고|떼면)/ },
+    { tool: 'net-pay', w: 3, re: /소득세[^?。\n]{0,10}(?:얼마|떼|공제|나오)/ },
+    /* 훈련장려금·특별훈련수당 — 국민내일배움카드·KDT 과정의 월 수당. */
+    { tool: 'training-allowance', w: 4, re: /(훈련\s*장려금|특별\s*훈련\s*수당)/ },
+    { tool: 'training-allowance', w: 3, re: /(?:국민내일배움카드|내일배움카드|케이디\s*트레이닝|K-?\s*디지털|\bKDT\b)[^?。\n]{0,20}(?:장려금|수당|얼마)/i },
+    { tool: 'kukchwi-participation', w: 4, re: /(참여\s*수당|참여\s*장려\s*수당)/ },
+    { tool: 'kukchwi-participation', w: 3, re: /(?:Ⅱ|II|2)\s*유형[^?。\n]{0,16}(?:수당|얼마|비용)/i }
   ];
+
+  /* 함께 걸리면 한쪽만 남기는 짝 — 같은 돈을 두 번 세지 않게. */
+  var DROP = {
+    'net-pay': ['four-insurance'],                    /* 실수령액이 4대보험을 이미 품고 있다 */
+    'kukchwi-participation': ['kukchwi-allowance']    /* Ⅱ유형 참여수당은 Ⅰ유형 구직촉진수당과 다른 돈이다 */
+  };
+
+  /* 이 낱말이 있으면 그 툴은 고르지 않는다 — 같은 낱말을 쓰지만 다른 계산(자부담·연말정산)을 묻는 질문이라. */
+  var SKIP = {
+    'training-allowance': /(자부담|훈련비|수강료|계좌\s*한도|카드\s*한도)/,
+    'net-pay': /(연말정산|환급|경정|종합소득세|사업소득|프리랜서|3\.3\s*%)/,
+    'kukchwi-participation': /(청년\s*빈일자리|특화\s*프로그램)/
+  };
 
   /* 계산을 묻는 말 — 이것이 없고 숫자도 없으면 «계산»이 아니라 «제도» 질문으로 본다. */
   var ASK_CALC = /(얼마|몇\s*(원|만원|일|시간|개월|년|퍼센트|프로)|계산|환산|산출|받나|받을\s*수\s*있|나오나|나오나요|나와|어느\s*정도)/;
@@ -70,7 +92,10 @@
     'four-insurance': /(실수령|세후|소득세)/,
     'kukchwi-allowance': /((Ⅱ|II|2)\s*유형|참여수당|참여장려)/i,
     'weekly-holiday': /(교대|불규칙|탄력)/,
-    'annual-leave': /(회계\s*연도|소멸|연차\s*촉진)/
+    'annual-leave': /(회계\s*연도|소멸|연차\s*촉진)/,
+    'net-pay': /(연말정산|환급|경정|종합소득세|사업소득|프리랜서|3\.3\s*%|비과세|식대|상여|성과급|중도\s*(?:입사|퇴사)|퇴직\s*정산)/,
+    'training-allowance': /(자부담|훈련비|수강료|계좌\s*한도|카드\s*한도|기숙사|급식|중도\s*탈락|아르바이트|알바|재직|주\s*15\s*시간|같이\s*받|함께\s*받|동시\s*수급|중복)/,
+    'kukchwi-participation': /(청년\s*빈일자리|특화\s*프로그램|경과\s*조치|2025\s*년\s*신청|같이\s*받|함께\s*받|중복)/
   };
 
   /* ── 파라미터 읽기 ───────────────────────────────────────────── */
@@ -196,9 +221,36 @@
 
     /* 가족 수·미사용 연차 */
     p.family = firstInt(/(?:가족|부양가족|자녀|부양)\s*(\d)\s*명/, text);
+    p.children = firstInt(/(?:8\s*세\s*이상\s*20\s*세\s*이하\s*)?자녀\s*(\d)\s*(?:명|아이)/, text);
+    if (p.children == null) p.children = firstInt(/(\d)\s*명\s*(?:이\s*)?자녀/, text);
     p.unusedDays = firstInt(/(?:남은|미사용|못\s*쓴)\s*(?:연차|휴가)[^?。\n]{0,6}(\d{1,2})\s*일/, text);
     if (p.unusedDays == null) p.unusedDays = firstInt(/(?:연차|휴가)[^?。\n]{0,6}(\d{1,2})\s*일[^?。\n]{0,4}(?:남|미사용|못\s*썼)/, text);
     p.totalQuarterPay = p.quarterTotal;
+
+    /* 훈련장려금 — 출석일수·총 훈련시간·출석률·과정·지역·자영업자·실업급여 수급. */
+    p.trainingDays = firstInt(/(?:출석|수업|나간|나가는)\s*(?:한\s*)?(\d{1,2})\s*일/, text);
+    if (p.trainingDays == null) p.trainingDays = firstInt(/(\d{1,2})\s*일\s*(?:출석|수강|나가)/, text);
+    /* 「20일 인구감소지역」처럼 출석이라는 말 없이 적은 날수 — 5일 이상만 본다(「1일 5시간」을 날수로 읽지 않게). */
+    if (p.trainingDays == null && /출석|수업|수강|참석/.test(text)) p.trainingDays = firstInt(/(?:^|[^0-9])([5-9]|[12]\d)\s*일/, text);
+    p.trainingHours = firstInt(/(?:총\s*)?(?:훈련\s*)?시간[^0-9]{0,6}(\d{2,4})\s*시간/, text);
+    if (p.trainingHours == null) p.trainingHours = firstInt(/(\d{2,4})\s*시간\s*(?:과정|훈련)/, text);
+    if (p.trainingHours == null) p.trainingHours = firstInt(/(\d{3,4})\s*시간/, text);   /* 「350시간 과정」 같은 총 훈련시간 */
+    p.attendRate = firstInt(/출석률[^0-9]{0,6}(\d{1,3})\s*(?:%|퍼센트|프로)/, text);
+    if (p.attendRate == null) p.attendRate = firstInt(/(\d{1,3})\s*(?:%|퍼센트|프로)\s*(?:출석|나가)/, text);
+    if (/(KDT|케이디\s*트레이닝|K-?\s*디지털)/i.test(text)) p.program = 'kdt';
+    else if (/(국기훈련|국가기간|전략산업직종)/.test(text)) p.program = 'national';
+    else if (/(산대특|산업구조변화)/.test(text)) p.program = 'sandae';
+    else if (/(일반\s*계좌제|과정평가형|일반\s*과정)/.test(text)) p.program = 'general';
+    if (p.program === 'kdt' && /단기\s*(?:과정|훈련)/.test(text)) p.program = 'kdtShort';
+    if (/인구감소지역|인구감소/.test(text)) p.region = 'declining';
+    else if (/비수도권/.test(text)) p.region = 'nonmetro';
+    else if (/수도권|서울|경기|인천/.test(text)) p.region = 'metro';
+    if (/자영업자|자영업|개인사업자|사업자등록/.test(text)) p.selfEmployed = true;
+    if (/(?:실업급여|구직급여)[^?。\n]{0,8}(?:받|수급)/.test(text)) p.onUi = true;
+    if (/(?:5|다섯)\s*시간\s*미만|4\s*시간\s*(?:수업|훈련)|하루\s*4\s*시간/.test(text)) p.day5 = false;
+
+    /* 국취 Ⅱ유형 참여수당 — 말한 금액·횟수 */
+    p.participation = amountAfter(text, '참여\\s*수당');
     return p;
   }
 
@@ -261,6 +313,7 @@
     var scores = {};
     for (var t = 0; t < TOOL_WORDS.length; t++) {
       var tw = TOOL_WORDS[t];
+      if (SKIP[tw.tool] && SKIP[tw.tool].test(text)) continue;
       if (!tw.re.test(scan)) continue;
       scores[tw.tool] = (scores[tw.tool] || 0) + tw.w;
     }
@@ -277,7 +330,8 @@
       }
       /* 숫자는 «셈에 쓰는 숫자»만 센다 — 「180일 요건」 같은 기간 언급이 계산 질문을 부르지 않게. */
       var hasNumbers = moneyTokens(text).length > 0 || p.weeklyHours != null || p.dailyHours != null ||
-        p.years != null || p.age != null || p.monthsAll != null;
+        p.years != null || p.age != null || p.monthsAll != null ||
+        p.trainingDays != null || p.trainingHours != null || p.attendRate != null || p.participation != null;
       var asks = ASK_CALC.test(text);
       /* 최저임금은 «값 자체»를 묻는 질문이 흔하다 — 계산을 묻는 말이 없어도 시급·일급·월급을 말하면 계산으로 본다. */
       var constantAsk = picked[0] === 'minimum-wage' && scores['minimum-wage'] >= 4 &&
@@ -289,12 +343,20 @@
           if (idx === 0) return true;
           return scores[tool] >= scores[picked[0]] - 1 && (asks || hasNumbers);
         }).slice(0, 3);
+        /* 짝이 함께 걸렸으면 한쪽만 — 실수령액과 4대보험, Ⅱ유형 참여수당과 Ⅰ유형 구직촉진수당. */
+        var dropped = {};
+        use.forEach(function (tool) { (DROP[tool] || []).forEach(function (gone) { dropped[gone] = true; }); });
+        if (Object.keys(dropped).length) use = use.filter(function (tool) { return !dropped[tool]; });
         var params = {
           monthly: p.monthly, hourly: p.hourly, weeklyHours: p.weeklyHours, dailyHours: p.dailyHours,
           monthHours: p.monthHours, years: p.years, months: p.monthsAll, age: p.age, ageGroup: p.ageGroup,
           disabled: p.disabled, insuredYears: p.insuredYears, serviceDays: serviceDays(p.start, p.end),
           start: p.start, end: p.end, family: p.family, unusedDays: p.unusedDays,
-          quarterTotal: p.totalQuarterPay
+          quarterTotal: p.totalQuarterPay,
+          dependents: p.family, children: p.children,
+          days: p.trainingDays, hours: p.trainingHours, attend: p.attendRate, program: p.program,
+          region: p.region, selfEmployed: p.selfEmployed, onUi: p.onUi, day5: p.day5,
+          participation: p.participation
         };
         var results = use.map(function (tool) { return C.run(tool, params); });
         var blocked = use.filter(function (tool) { return BLOCKERS[tool] && BLOCKERS[tool].test(text); });

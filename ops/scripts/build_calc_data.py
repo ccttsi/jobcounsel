@@ -12,11 +12,14 @@
 
   · 금액·요율·상한·하한 → `data/legal-constants.json` (AUP-5 답 검사기와 같은 원천)
   · 표·산식 상수        → `data/calc-tables.json` (소정급여일수 표·주휴·연차·퇴직금·국취 수당)
+  · 간이세액표          → `pay-calc/data/taxtable.js` (소득세법 시행령 별표 2 — 계산기와 같은 정본)
+  · 훈련장려금 단가     → `kdt-calc/data/rules-2026.json` (국민내일배움카드 운영규정 — 계산기와 같은 정본)
   · 자료실 주소         → `assets/tools.js` 의 섹터 id 로 확인한 뒤 링크로 넣는다
 
 원칙
 ----
-- 값을 지어내지 않는다. 두 원천에 있는 숫자만 옮긴다.
+- 값을 지어내지 않는다. 원천에 있는 숫자만 옮긴다.
+- 정본 파일(간이세액표·훈련장려금)은 숫자를 다시 적지 않고 그 파일을 그대로 읽어 싣는다 — 사본이 둘이 되지 않게.
 - 원천에 값이 늘었는데 이 사본에 빠지면 --check 가 어긋남으로 잡는다(전부 옮긴다).
 - 만든 파일은 손으로 고치지 않는다. 고치면 --check 가 잡는다.
 """
@@ -32,11 +35,15 @@ ROOT = Path(__file__).resolve().parents[2]
 LEGAL = ROOT / "data" / "legal-constants.json"
 TABLES = ROOT / "data" / "calc-tables.json"
 TOOLS = ROOT / "assets" / "tools.js"
+TAXTABLE = ROOT / "pay-calc" / "data" / "taxtable.js"
+KDT_RULES = ROOT / "kdt-calc" / "data" / "rules-2026.json"
 # 생성물은 서버 폴더 한 곳에만 둔다 — Edge Function 번들은 자기 폴더 파일만 읽는다(check-data.js 와 같은 방식).
 TARGET = ROOT / "supabase" / "functions" / "assistant-proxy" / "calc-data.js"
 
 HEADER = """/* 자동 생성 — 손으로 고치지 않는다.
    원천: data/legal-constants.json (금액·요율) + data/calc-tables.json (표·산식 상수) + assets/tools.js (섹터 주소)
+         + pay-calc/data/taxtable.js (근로소득 간이세액표 — 소득세법 시행령 별표 2)
+         + kdt-calc/data/rules-2026.json (훈련장려금·특별훈련수당 단가 — 국민내일배움카드 운영규정)
    다시 만들기: python3 ops/scripts/build_calc_data.py
    원천과 같은지: python3 ops/scripts/build_calc_data.py --check
    앞단 라우터(assistant/router.js)·계산 툴(assistant/calc-tools.js)이 이 값만 읽는다. 값은 원천에 있는 그대로다. */
@@ -51,6 +58,9 @@ LINKS = {
     "annualLeave": {"url": "/pay-calc/#leave", "title": "실업급여·근로조건 계산기 — 미사용 연차수당"},
     "socialInsurance": {"url": "/pay-calc/#net", "title": "실업급여·근로조건 계산기 — 4대보험"},
     "kukchwi": {"url": "/hud/", "title": "실무 상담 HUD — 구직촉진수당"},
+    "netPay": {"url": "/pay-calc/#net", "title": "실업급여·근로조건 계산기 — 실수령액"},
+    "training": {"url": "/kdt-calc/", "title": "국비지원 자부담 계산기 — 훈련장려금·특별훈련수당"},
+    "kukchwiParticipation": {"url": "/hud/", "title": "실무 상담 HUD — Ⅱ유형 참여수당"},
 }
 
 
@@ -68,6 +78,62 @@ def sector_ids() -> list[str]:
             seen.add(one)
             out.append(one)
     return out
+
+
+def tax_rows() -> list[list[int]]:
+    """간이세액표 — pay-calc 계산기가 쓰는 정본(pay-calc/data/taxtable.js)을 그대로 읽는다."""
+    if not TAXTABLE.exists():
+        raise SystemExit(f"✗ 간이세액표 정본이 없다: {TAXTABLE.relative_to(ROOT)}")
+    text = TAXTABLE.read_text(encoding="utf-8")
+    found = re.search(r"PAY_TAX_ROWS\s*=\s*(\[.*?\])\s*;", text, re.S)
+    if not found:
+        raise SystemExit("✗ taxtable.js 에서 PAY_TAX_ROWS 를 찾지 못했다")
+    try:
+        rows = json.loads(found.group(1))
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"✗ 간이세액표를 읽지 못했다: {exc.msg}")
+    if not isinstance(rows, list) or not rows:
+        raise SystemExit("✗ 간이세액표가 비었다")
+    for row in rows:
+        if not isinstance(row, list) or len(row) != 12 or not all(isinstance(v, int) for v in row):
+            raise SystemExit("✗ 간이세액표 한 행이 [월급여 하한, 가족 1~11명] 12칸이 아니다")
+    lows = [row[0] for row in rows]
+    if any(b <= a for a, b in zip(lows, lows[1:])):
+        raise SystemExit("✗ 간이세액표의 월급여 하한이 오름차순이 아니다")
+    return rows
+
+
+def training_rates() -> dict:
+    """훈련장려금·특별훈련수당 — kdt-calc 계산기가 쓰는 정본(kdt-calc/data/rules-2026.json)에서 단가만 옮긴다."""
+    if not KDT_RULES.exists():
+        raise SystemExit(f"✗ 훈련장려금 정본이 없다: {KDT_RULES.relative_to(ROOT)}")
+    rules = load(KDT_RULES)
+    allowance = rules.get("allowance") or {}
+    special = rules.get("specialAllowance") or {}
+    processes = rules.get("processes") or []
+    for key in ("special", "general", "selfEmployed"):
+        conf = allowance.get(key) or {}
+        for field in ("day5", "dayShort", "cap5", "capShort"):
+            if not isinstance(conf.get(field), int):
+                raise SystemExit(f"✗ 훈련장려금 단가 {key}.{field} 가 숫자가 아니다")
+    if not isinstance(allowance.get("minHours"), int) or not isinstance(allowance.get("attendance"), (int, float)):
+        raise SystemExit("✗ 훈련장려금의 훈련시간·출석률 기준이 없다")
+    return {
+        "minHours": allowance["minHours"],
+        "attendance": allowance["attendance"],
+        "specialMinHours": special.get("minHours"),
+        "rates": {
+            "special": allowance["special"],
+            "general": allowance["general"],
+            "selfEmployed": allowance["selfEmployed"],
+            "specialAllowance": {"base": special.get("base") or {}, "boosted": special.get("boosted") or {}},
+            "processes": [
+                {"id": one.get("id"), "label": one.get("label"), "kind": one.get("kind"),
+                 "specialAllowance": bool(one.get("specialAllowance"))}
+                for one in processes if isinstance(one, dict) and one.get("id")
+            ],
+        },
+    }
 
 
 def build() -> dict:
@@ -105,8 +171,37 @@ def build() -> dict:
         if src and src != "—" and src not in (tables.get("sources") or {}):
             raise SystemExit(f"✗ 표 {key} 의 출처 '{src}' 가 sources 에 없다")
 
+    # 정본 파일에서 옮겨 싣는 표 두 가지 — 간이세액표(실수령액)·훈련장려금 단가.
+    built_tables = dict(tables.get("tables") or {})
+    net_meta = built_tables.get("netPay") or {}
+    rows = tax_rows()
+    if net_meta:
+        in_text = float(net_meta.get("taxFreeBelow", 0)) / 1000
+        over_text = float(net_meta.get("tableOver", 0)) / 1000
+        if rows[0][0] != int(in_text) or rows[-1][0] > int(over_text):
+            raise SystemExit("✗ calc-tables.json 의 간이세액표 범위(taxFreeBelow·tableOver)가 정본 표와 어긋난다")
+    built_tables["taxTable"] = {
+        "label": "근로소득 간이세액표(2026년 귀속) — 월급여액 천원 단위 하한 · 공제대상가족 1~11명 세액",
+        "law": "소득세법 시행령 별표 2(2026. 2. 27. 개정, 2026. 3. 1. 이후 원천징수분부터 적용)",
+        "source": (net_meta.get("source") or "nts-simplified-2026"),
+        "rowsSource": (net_meta.get("rowsSource") or "pay-calc/data/taxtable.js"),
+        "rows": rows,
+    }
+    training = training_rates()
+    training_meta = built_tables.get("training") or {}
+    if training_meta:
+        training_meta = dict(training_meta)
+        for field in ("minHours", "attendance"):
+            if training_meta.get(field) != training[field]:
+                raise SystemExit(f"✗ calc-tables.json 의 훈련장려금 {field} 가 정본(kdt-calc rules-2026.json)과 어긋난다")
+        training_meta["specialMinHours"] = training["specialMinHours"]
+        training_meta["rates"] = training["rates"]
+        built_tables["training"] = training_meta
+    else:
+        built_tables["training"] = training
+
     return {
-        "v": "witw-assist-calc-data/1.0.0",
+        "v": "witw-assist-calc-data/1.1.0",
         "updatedAt": tables.get("updated_at"),
         "baseYear": (legal.get("groups") or {}).get("baseYear", {}).get("values", {}).get("year", {}).get("value"),
         "legalUpdatedAt": legal.get("updated_at"),
@@ -114,7 +209,7 @@ def build() -> dict:
         "units": units,
         "labels": labels,
         "groups": groups,
-        "tables": tables.get("tables") or {},
+        "tables": built_tables,
         "sources": tables.get("sources") or {},
         "links": links,
     }
