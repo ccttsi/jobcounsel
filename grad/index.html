@@ -397,6 +397,143 @@ html[data-jc-imm] .fl{position:static;max-height:none}
 
 /* 2026-11-22(C3-25): 누르는 칸 44px — 이 화면에서 44px에 못 미치던 단추·칩·쪽 번호·입력칸 */
 #swAbout{min-width:44px;justify-content:center}#pvT.pv-t{min-height:44px}
+
+/* ═══ 개성 복구(2026-12-06) · 대학원 탐구생활 = «카드 목록함» ═══
+   재료: 마닐라 색인 카드(붉은 머리줄·푸른 괘선·펀치 구멍) + 목록함 서랍 앞판(꼬리표 틀·당김 손잡이)
+   글자: 고딕 800 제목 + 타자기 고정폭 숫자·카드 글씨(명조 없음) / 색: 마닐라 + 버건디 + 붉은 머리줄·푸른 괘선
+   구조: 대분류 = 서랍, 전공 = 꼬리 탭이 엇갈린 색인 카드 / 서명: 카드가 서랍에서 들려 올라온다 / 큰 글씨: 타자 치듯 한 글자씩 */
+:root{
+  --bg:#ebe1ca;--panel:#f7f0de;--soft:#e2d6bb;--line:#d6c8a8;--line-2:#b9a57f;
+  --ink:#2a1c13;--muted:#594838;--dim:#655443;
+  --acc:#7a2338;--acc-soft:rgba(122,35,56,.09);
+  --card:#fbf6e8;--card-line:rgba(64,104,168,.24);--card-ink:#2a1c13;--stamp:#a8322c;--tape:rgba(206,186,140,.85);
+  --red:#c4473f;--drawer:#5a3a27;--drawer-2:#6b4630;--drawer-ink:#f4e8cf;--brass:#b58c45;
+  --serif:var(--sans);--type:"Courier New",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --shadow:0 1px 0 rgba(60,40,20,.08),0 10px 22px -16px rgba(60,40,20,.45);
+}
+:root[data-jc-tone="sepia"]{--bg:#e8dcc3;--panel:#f3ead6;--card:#f8f1df}
+:root[data-theme="dark"]{
+  --bg:#15100c;--panel:#1f1813;--soft:#2a2019;--line:#33281f;--line-2:#4d3d2f;
+  --ink:#f0e5d0;--muted:#c2b29b;--dim:#a8977f;
+  --acc:#e89aac;--acc-soft:rgba(232,154,172,.1);
+  --card:#241c16;--card-line:rgba(143,176,235,.16);--card-ink:#f0e5d0;--stamp:#f08a80;--tape:rgba(120,100,66,.7);
+  --red:#e07a72;--drawer:#3a281c;--drawer-2:#47321f;--drawer-ink:#f0e2c6;--brass:#c9a45c;
+  --shadow:0 0 0 1px var(--line-2);
+}
+body{background-image:radial-gradient(rgba(90,58,39,.05) 1px,transparent 1.2px);background-size:7px 7px}
+:root[data-theme="dark"] body{background-image:none}
+.hd{background:var(--bg)}
+.ib{border-radius:4px;border-color:var(--line-2)}
+
+/* 큰 제목: 고딕 800 · 타자 치듯 한 글자씩(처음 한 번) */
+.hero h1{font-weight:800;letter-spacing:-.04em}
+.hero h1 em{color:var(--acc);box-shadow:inset 0 -.14em 0 color-mix(in srgb,var(--red) 30%,transparent)}
+@keyframes gType{from{opacity:0}}
+@keyframes gCard{from{opacity:0;transform:translateY(34px) rotate(1.5deg)}}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-jc-imm]) .hero.tw .ch{animation:gType 1ms steps(1) both;animation-delay:calc(var(--i) * 42ms + 150ms)}
+  html:not([data-jc-imm]) .hero.tw .cat{animation:gCard .8s cubic-bezier(.2,.8,.2,1) .2s both}
+}
+
+/* 목록 카드(첫머리 집계표): 붉은 머리줄 + 푸른 괘선 + 펀치 구멍 */
+.cat{border-radius:2px;background:linear-gradient(var(--red),var(--red)) 0 52px/100% 2px no-repeat,
+  repeating-linear-gradient(180deg,transparent 0 31px,var(--card-line) 31px 32px) 0 58px/100% calc(100% - 58px) no-repeat,var(--card)}
+.cat-k{font-family:var(--type);letter-spacing:0;font-size:12.5px;font-weight:700}
+.cat-t{font-family:var(--sans);font-weight:800}
+.cat dd{font-family:var(--type)}
+
+/* 찾기 칸: 카드 한 장(붉은 머리줄) + 타자 글씨 */
+.sb input{border-radius:2px;border:1px solid var(--line-2);border-top:3px solid var(--red);background:var(--card);font-family:var(--type);font-size:16.5px;box-shadow:var(--shadow)}
+.sb input::placeholder{font-family:var(--sans);color:var(--dim)}
+.sb input:focus{border-color:var(--acc);border-top-color:var(--red);outline:2px solid var(--acc-soft);outline-offset:2px}
+.sug{border-radius:2px;background:var(--card);border-color:var(--line-2)}
+.sug a{border-radius:2px}
+.sug a i{font-family:var(--type)}
+
+/* 화면 고르기: 사다리꼴 색인 탭 */
+.swap{border-bottom:3px solid var(--drawer);gap:2px}
+.swap a{border:0;border-radius:0;clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 100%,0 100%);padding:8px 22px 7px;background:var(--soft);color:var(--muted)}
+.swap a small{font-family:var(--type)}
+.swap a[aria-current="page"]{background:var(--drawer);color:var(--drawer-ink)}
+.swap .sm{clip-path:none;background:none}
+.swap .sm[aria-current="page"]{background:none;color:var(--acc);text-decoration:underline;text-decoration-thickness:2px}
+.ctx{border-radius:2px;background:var(--card);box-shadow:var(--shadow)}
+.ctx .code{font-family:var(--type)}
+
+/* 대분류 = 목록함 서랍(앞판·꼬리표 틀·손잡이). 번호 구획은 쓰지 않는다 */
+.pn-t>i,.pn-h i{display:none}
+.pn-t{gap:0}
+.pn-t b small,.pn-h small{font-family:var(--type)}
+.pn-t u{border-radius:2px;background:var(--card);font-family:var(--sans)}
+@media (min-width:900px){
+  .pn-t{margin-bottom:5px;padding:12px 14px 12px 16px;border-radius:3px;background:var(--drawer-2);color:var(--drawer-ink);border:0;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+  .pn-t>span{flex:1;min-width:0;padding:6px 10px;border:2px solid var(--brass);border-radius:2px;background:var(--card);color:var(--ink)}
+  .pn-t::before{content:"";display:block;flex:none;order:2;align-self:center;width:30px;height:10px;margin-left:12px;border:2px solid var(--brass);border-top:0;border-radius:0 0 12px 12px}
+  .pn-t:hover{background:var(--drawer)}
+  .pn-t.cur{background:var(--acc);border:0;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+  :root[data-theme="dark"] .pn-t.cur{background:#6a2a39}
+  .pn-t u{background:var(--soft)}
+}
+
+/* 전공 = 색인 카드: 위 꼬리 탭이 왼·가운데·오른쪽으로 엇갈리고, 올리면 서랍에서 들려 올라온다 */
+.jg{gap:22px 14px;padding-top:12px}
+.jc{position:relative;border:0;border-radius:2px;padding:14px 16px 12px;
+  background:linear-gradient(var(--red),var(--red)) 0 44px/100% 1.5px no-repeat,var(--card);box-shadow:var(--shadow);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.jc::before{content:"";position:absolute;top:-12px;left:var(--tx,10%);width:34%;height:12px;border-radius:4px 4px 0 0;background:var(--card);box-shadow:0 -1px 0 rgba(60,40,20,.08);transition:background-color .2s}
+.jc:nth-child(3n+2){--tx:33%}.jc:nth-child(3n){--tx:56%}
+.jc-t{min-height:30px}
+.jc-t i{font-family:var(--type);color:var(--acc)}
+.jc li{border-radius:2px;background:var(--soft)}
+.jc:hover{box-shadow:var(--shadow)}
+@media (hover:hover){.jc:hover{transform:translateY(-7px)}.jc:hover::before{background:var(--acc)}}
+.jc:active{transform:translateY(-3px)}
+.mix{border-radius:0;height:4px}
+
+/* 글: 숫자 칸·버튼·메모 */
+.ah .one,.art-h .one{font-family:var(--sans);font-weight:500}
+.figs{border-radius:2px;border-color:var(--line-2);background:var(--line-2)}
+.figs div{background:var(--card)}
+.figs b{font-family:var(--type)}
+.go{border-radius:3px;background:var(--acc)}
+.go.line{border-radius:3px;background:var(--card)}
+.memo{border-left:0;border-radius:2px;background:var(--card);border-top:2px solid var(--red);box-shadow:var(--shadow)}
+.memo b{font-family:var(--type);letter-spacing:0}
+.more{border-radius:2px;background:var(--card);border-color:var(--line-2)}
+.chips li,.chips a{border-radius:2px;background:var(--card);border-color:var(--line-2)}
+.chips a i{font-family:var(--type)}
+.subs a{border-radius:2px;background:var(--card);border-color:var(--line-2)}
+.subs a i,.tops i,.bar i,.tl em,.cnt b,.trk h3 small{font-family:var(--type)}
+.box{border-radius:2px;background:var(--card);border-color:var(--line-2)}
+.trk article{border-radius:2px;background:var(--card)}
+.trk p{font-family:var(--sans)}
+.fund article{border-radius:2px;background:var(--card)}
+.bar div,.bar div b{border-radius:0}
+
+/* 대학원 찾기: 꼬리표(펀치 구멍) 거름 · 대출 기록 줄 */
+.opts{gap:6px}
+.opts button{position:relative;min-height:40px;padding:4px 12px 4px 26px;border-radius:2px 10px 10px 2px;background:var(--card);border-color:var(--line-2)}
+.opts button::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 1px rgba(0,0,0,.25)}
+.opts button small{font-family:var(--type)}
+.opts button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+:root[data-theme="dark"] .opts button[aria-pressed="true"]{color:#1b0f13}
+.fg select{border-radius:2px;background:var(--card)}
+.fl-t{border-radius:2px;background:var(--card)}
+.vw .seg{border-radius:2px;background:var(--soft)}
+.vw .seg button{border-radius:2px}
+.hint{border-radius:2px}
+.rows{border-top:3px solid var(--drawer)}
+.row{border-bottom:1px solid var(--card-line)}
+.row>button,.row>a{transition:background-color .2s}
+@media (hover:hover){.row>button:hover,.row>a:hover{background:var(--card)}}
+.det dl{border-radius:2px;background:var(--card);border-top:2px solid var(--red)}
+.pg button{font-family:var(--type);border-radius:2px}
+.ty,.tg{border-radius:2px}
+.grp h3{border-bottom-color:var(--drawer)}
+.mail{border-radius:2px}
+.mail li::before{font-family:var(--type)}
+.foot{border-top-color:var(--line-2)}
+@media (prefers-reduced-motion:reduce){.jc,.jc::before{transition:none}}
+html[data-jc-imm] .jc{transition:none}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
@@ -430,11 +567,21 @@ html[data-jc-imm] .fl{position:static;max-height:none}
     </div>
     <div class="cat" id="cat" aria-label="수록 자료 집계">
       <span class="stamp">2024.10.07<br>공시 기준</span>
-      <p class="cat-k">GRADUATE · INDEX</p>
+      <p class="cat-k">목록 카드 · 대학원</p>
       <p class="cat-t">전국 대학원 개설 학과</p>
       <dl id="catDl"><dt>대학</dt><dd class="n">–</dd><dt>대학원</dt><dd class="n">–</dd><dt>개설 학과</dt><dd class="n">–</dd><dt>표준분류</dt><dd class="n">–</dd></dl>
     </div>
   </section>
+  <script>
+  /* 큰 제목을 타자 치듯 한 글자씩(처음 한 번). 읽는 소리는 aria-label 한 줄로. 줄인 움직임·집중 보기에서는 나누지 않는다 */
+  (function(){var hero=document.querySelector('.hero'),h1=hero&&hero.querySelector('h1');if(!h1||!window.matchMedia)return;
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.hasAttribute('data-jc-imm'))return;
+    h1.setAttribute('aria-label',h1.textContent.replace(/\s+/g,' ').trim());var n=0;
+    (function walk(el){Array.prototype.slice.call(el.childNodes).forEach(function(c){
+      if(c.nodeType===3){var f=document.createDocumentFragment();Array.prototype.forEach.call(c.textContent,function(ch){var s=document.createElement('span');s.className='ch';s.setAttribute('aria-hidden','true');s.style.setProperty('--i',n++);s.textContent=ch;f.appendChild(s);});el.replaceChild(f,c);}
+      else if(c.nodeType===1&&c.tagName!=='BR')walk(c);});})(h1);
+    hero.classList.add('tw');setTimeout(function(){hero.classList.remove('tw');},n*42+1400);})();
+  </script>
 
   <nav class="swap" id="swap" aria-label="화면 고르기">
     <a href="#wiki" id="swWiki">전공 위키 <small id="nW"></small></a>
