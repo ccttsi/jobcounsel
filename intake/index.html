@@ -228,7 +228,97 @@ a{color:inherit}
 html[data-jc-imm] .types,html[data-jc-imm] .steps{display:none}
 html[data-jc-imm] .panel{box-shadow:none}
 @media (max-width:899px){html[data-jc-imm] .side{position:static}}
+
+/* =========================================================================
+   개성 복구 CP11 — «방송 큐시트·프롬프터»(2026-12-06, 클로드)
+   · 재료: 스튜디오 진행 큐시트(흰 종이) + 검은 유리 프롬프터 띠(첫 마디 대사) + 빨간 온에어 램프 + 호박색 타임코드.
+   · 단계 탭 = 15분 진행표 자 — 구간 너비가 실제 분량에 비례(큰 화면), 아래 1분 눈금, 빨간 재생선이 지금 구간으로 미끄러진다.
+   · 내담자 유형 = 출연 큐카드(①~④ 숫자 머리 숨김), 고른 카드는 프롬프터 색 + 온에어 램프.
+   · 진행 막대는 LED 레벨 미터. 표시 글꼴 Share Tech Mono(SIL OFL) — 타임코드·쪽수·글자 수에만.
+   · 멍때림(assets/idle.js): 온에어 램프 두 번 깜빡 / 프롬프터 대사가 한 줄 흘렀다 돌아옴 / 재생선이 구간 안을 훑음(n 1·2·3).
+   ========================================================================= */
+:root{
+  --bg:#eceef0;--panel:#ffffff;--soft:#f1f3f4;--line:#dde1e5;--line-2:#c3cad1;
+  --acc:#1b2631;--acc-soft:rgba(27,38,49,.07);--on-acc:#f4f1e8;
+  --ih-pr:#111a22;--ih-pr-ink:#f4f1e8;--ih-air:#d8261c;--ih-amber:#d98a12;
+  --ih-mono:"Share Tech Mono",ui-monospace,Consolas,"Pretendard Variable",Pretendard,monospace;
+}
+:root[data-theme="dark"]{
+  --bg:#0b0d10;--panel:#13171c;--soft:#191e24;--line:#232a31;--line-2:#333c45;
+  --acc:#e9edf1;--acc-soft:rgba(233,237,241,.08);--on-acc:#0b0f13;
+  --ih-pr:#030507;--ih-pr-ink:#ffcf7a;--ih-air:#ff5a4e;--ih-amber:#ffb84a;
+}
+:root[data-jc-tone="sepia"]{--acc:#1b2631}
+/* 출연 큐카드 */
+.type{position:relative;border-radius:5px;border-color:var(--line-2);background:var(--panel)}
+.type .t-n{display:none}
+.type[aria-pressed="true"]{background:var(--ih-pr);border-color:var(--ih-pr)}
+.type[aria-pressed="true"] .t-t,.type[aria-pressed="true"] .t-s{color:var(--ih-pr-ink)}
+.type[aria-pressed="true"]::after{content:"";position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--ih-air);box-shadow:0 0 0 3px rgba(216,38,28,.22)}
+/* 15분 진행표 자 */
+.steps{position:relative;gap:4px;padding-bottom:12px}
+.steps::before{content:"";position:absolute;left:0;right:0;bottom:2px;height:6px;
+  background:repeating-linear-gradient(90deg,var(--line-2) 0 1px,transparent 1px calc(100% / 15));opacity:.9}
+.step{border-radius:4px;border-color:var(--line-2);background:var(--panel)}
+.step[aria-selected="true"]{background:var(--ih-pr);border-color:var(--ih-pr);color:var(--ih-pr-ink)}
+.step[aria-selected="true"] .s-m{color:var(--ih-amber);opacity:1}
+.step .s-m,.p-n,.pg-n,.cnt,.q-n{font-family:var(--ih-mono);letter-spacing:0}
+.step .s-m{font-size:12px}
+@media (min-width:900px){.steps{grid-template-columns:var(--ih-cols,repeat(4,minmax(0,1fr)))}}
+.ih-head{position:absolute;left:0;top:-5px;bottom:0;width:2px;background:var(--ih-air);pointer-events:none;z-index:2;
+  transform:translateX(var(--ih-x,0px));transition:transform .5s cubic-bezier(.3,1.25,.4,1)}
+.ih-head::before{content:"";position:absolute;left:-5px;top:-2px;border:6px solid transparent;border-top:7px solid var(--ih-air);border-bottom:0}
+/* 큐시트 한 장 */
+.panel{border-radius:6px;border-color:var(--line)}
+.p-head h2{font-size:16px}
+.p-n{border:0;border-radius:3px;background:var(--ih-pr);color:var(--ih-amber);font-size:12px}
+/* 프롬프터 띠 — 왼쪽 막대 대신 검은 유리 */
+.say{border-left:0;border-radius:6px;background:var(--ih-pr);color:var(--ih-pr-ink);font-size:16px;font-weight:600;line-height:1.7;
+  padding:16px 18px;text-align:center;overflow:hidden;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.06),transparent 30%,transparent 70%,rgba(255,255,255,.04))}
+.say::before{content:"";display:block;width:8px;height:8px;margin:0 auto 8px;border-radius:50%;background:var(--ih-air)}
+.bnd{border-radius:4px;border-style:dashed}
+.bnd b,.why b,.q-do .d-k,.note h3,.sum h3{color:var(--ih-air)}
+:root[data-theme="dark"] .bnd b,:root[data-theme="dark"] .why b,:root[data-theme="dark"] .q-do .d-k,:root[data-theme="dark"] .note h3,:root[data-theme="dark"] .sum h3{color:var(--ih-amber)}
+.tips li::before{border-radius:0;background:var(--ih-amber);opacity:1}
+.q-n{border-radius:3px}
+.q-h[aria-expanded="true"] .q-n{background:var(--ih-pr);color:var(--ih-amber)}
+.opt{border-radius:4px}
+.opt[aria-pressed="true"]{border-color:var(--ih-pr);background:var(--acc-soft)}
+.opt[aria-pressed="true"] .o-c{color:var(--ih-air)}
+.q-do,.sum,.note{border-radius:4px}
+.go-i{border-radius:4px}
+.go-i b{color:var(--ink)}
+.chip{border-radius:4px}
+/* 진행자 노트 — 줄 친 메모장 */
+.card{border-radius:6px}
+#memo{background-image:repeating-linear-gradient(transparent 0 25px,var(--line) 25px 26px);background-attachment:local;line-height:26px}
+/* LED 레벨 미터 */
+.pg-b{height:8px;border-radius:2px;background:var(--soft)}
+.pg-b i{border-radius:0;background:linear-gradient(90deg,#2f9e5b 0 60%,var(--ih-amber) 60% 85%,var(--ih-air) 85%);
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px);mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px)}
+@media (hover:hover){
+  .type:hover:not([aria-pressed="true"]){border-color:var(--ih-pr);transform:translateY(-2px)}
+  .type{transition:transform .18s cubic-bezier(.2,.9,.3,1)}
+  .type:hover:not([aria-pressed="true"]) .t-t{color:var(--ink)}
+  .step:hover:not([aria-selected="true"]),.opt:hover:not([aria-pressed="true"]),.go-i:hover,.chip:hover{border-color:var(--ih-pr)}
+}
+/* 구간을 바꾸면 프롬프터 대사가 아래에서 흘러 올라온다 */
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-jc-imm]) .panel.in .say{animation:ihRoll .55s cubic-bezier(.2,.9,.3,1) both}
+  @keyframes ihRoll{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+  html[data-jc-idle] .type[aria-pressed="true"]::after{animation:ihBlink 1.6s steps(1,end) 2}
+  html[data-jc-idle][data-jc-idle-n="2"] .say{animation:ihScroll 4.6s cubic-bezier(.45,0,.3,1) both}
+  html[data-jc-idle][data-jc-idle-n="3"] .ih-head{animation:ihSweep 4.4s cubic-bezier(.45,0,.3,1) both}
+  @keyframes ihBlink{0%{opacity:1}25%{opacity:.15}50%{opacity:1}75%{opacity:.15}}
+  @keyframes ihScroll{0%,100%{transform:none}40%,60%{transform:translateY(-6px)}}
+  @keyframes ihSweep{0%,100%{transform:translateX(var(--ih-x,0px))}50%{transform:translateX(calc(var(--ih-x,0px) + var(--ih-w,40px) - 8px))}}
+}
+@media (prefers-reduced-motion:reduce){.ih-head{transition:none}}
+html[data-jc-imm] .ih-head{display:none}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap">
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
 </head>
@@ -696,13 +786,13 @@ html[data-jc-imm] .panel{box-shadow:none}
   function renderPanel(move){
     var tp=cur(), step=state.s, html='';
     if(step===0){
-      html=head(0,'① 오프닝 — 라포와 경계',tp.who+' · 오늘 15분의 목적과 기록 범위를 먼저 말합니다.')
+      html=head(0,'오프닝 — 라포와 경계',tp.who+' · 오늘 15분의 목적과 기록 범위를 먼저 말합니다.')
         +'<div class="p-body"><blockquote class="say">'+esc(tp.open.say)+'</blockquote>'
         +'<div class="bnd"><b>경계 설정</b><p>'+esc(tp.open.bnd)+'</p></div>'
         +'<ul class="tips">'+tp.open.tips.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>';
     } else if(step===1){
       var sel=selOf(tp.id);
-      html=head(1,'② 질문 — '+tp.qs.length+'개', '한 번에 하나씩 펼칩니다. 답변 신호를 고르면 다음 행동과 자료가 나옵니다.')
+      html=head(1,'질문 — '+tp.qs.length+'개', '한 번에 하나씩 펼칩니다. 답변 신호를 고르면 다음 행동과 자료가 나옵니다.')
         +'<div class="p-body" id="qlist">';
       tp.qs.forEach(function(item,qi){
         var open=qi===0;
@@ -721,7 +811,7 @@ html[data-jc-imm] .panel{box-shadow:none}
     } else if(step===2){
       var docs=docsOf(tp.id);
       var groups=[['지참','지참 서류'],['확인','확인할 것']];
-      html=head(2,'③ 서류 — 지참과 확인', '체크는 이 유형에만 저장됩니다. 공식 제출 서류는 기관 안내를 따릅니다.')
+      html=head(2,'서류 — 지참과 확인', '체크는 이 유형에만 저장됩니다. 공식 제출 서류는 기관 안내를 따릅니다.')
         +'<div class="p-body">';
       groups.forEach(function(g){
         var items=tp.docs.filter(function(x){return x[0]===g[0];});
@@ -738,7 +828,7 @@ html[data-jc-imm] .panel{box-shadow:none}
         +'<li><a href="https://www.work24.go.kr" target="_blank" rel="noopener">고용24 제도안내 열기</a></li>'
         +'</ul></div></div>';
     } else {
-      html=head(3,'④ 정리·연계', '합의할 것과 다음 상담까지 할 일을 정하고, 바로 이어질 자료로 넘깁니다.')
+      html=head(3,'정리·연계', '합의할 것과 다음 상담까지 할 일을 정하고, 바로 이어질 자료로 넘깁니다.')
         +'<div class="p-body"><div class="sum"><h3>오늘 합의할 것</h3><div id="sumBox"></div></div>'
         +'<h3 class="goh">바로 이어서</h3><div class="go">'
         +tp.go.map(function(g){var s=SEC[g[0]];var n=nameOf(g[0]);return '<a class="go-i" href="'+s+'"><b>'+esc(n)+'</b><span>'+esc(g[1])+'</span></a>';}).join('')
@@ -882,6 +972,31 @@ html[data-jc-imm] .panel{box-shadow:none}
   paintTabs(); renderPanel(false); paintMemo(); paintProgress();
 })();
 </script>
+<script>
+/* CP11 «방송 큐시트» — 단계 탭을 실제 분량(예: 0–2분·2–8분…)에 비례한 진행표로 펴고,
+   빨간 재생선을 지금 구간 첫머리로 옮긴다(transform 전환만). 유형을 바꾸면 분량을 다시 읽는다. */
+(function(){
+  var st=document.getElementById('steps');if(!st||!window.MutationObserver)return;
+  var hd=document.createElement('i');hd.className='ih-head';hd.setAttribute('aria-hidden','true');st.appendChild(hd);
+  var mq=window.matchMedia?matchMedia('(min-width:900px)'):{matches:false};
+  function sync(){
+    var bs=st.querySelectorAll('.step');if(!bs.length)return;
+    var cols=[];
+    bs.forEach(function(b){var m=(b.querySelector('.s-m')||{}).textContent||'';var a=m.match(/(\d+)\D+(\d+)/);var w=a?Math.max(1,(+a[2])-(+a[1])):1;cols.push('minmax(84px,'+w+'fr)');});
+    st.style.setProperty('--ih-cols',cols.join(' '));
+    var sel=st.querySelector('.step[aria-selected="true"]')||bs[0];
+    requestAnimationFrame(function(){
+      st.style.setProperty('--ih-x',(sel.offsetLeft+6)+'px');
+      st.style.setProperty('--ih-w',sel.offsetWidth+'px');
+    });
+  }
+  new MutationObserver(sync).observe(st,{subtree:true,characterData:true,childList:true,attributes:true,attributeFilter:['aria-selected']});
+  window.addEventListener('resize',sync);
+  if(mq.addEventListener)mq.addEventListener('change',sync);
+  sync();
+})();
+</script>
+<script src="../assets/idle.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script src="../assets/prefs.js" defer></script>
 </body>
