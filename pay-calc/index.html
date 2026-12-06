@@ -16,6 +16,9 @@ document.documentElement.setAttribute('data-theme',t);})();
 <title>실업급여·근로조건 계산기 · Walk into Work</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Do+Hyeon&display=swap">
 <style>
 /* =========================================================================
    실업급여·근로조건 계산기 — 「급여 명세 창구」
@@ -387,6 +390,25 @@ html:not([data-jc-imm]) .slip{box-shadow:none}
   .panel{padding:14px 12px 6px}
   .slip{padding:14px 13px 24px}
 }
+/* 보강(2026-12-06): 글꼴 = VT323(테이프·액정 숫자) + 도현(Do Hyeon — 제목·키·모드 스위치), 본문은 Pretendard */
+:root{--pc-num:"VT323",var(--pc-mono);--pc-key-f:"Do Hyeon",var(--sans)}
+/* VT323은 글자 키가 작아 «원»(Pretendard로 대체)과 키가 어긋난다 → 대문자 높이를 맞춘다 */
+.slip .big b,.slip .row dd,.gl output,.tab .n{font-family:var(--pc-num);font-weight:400;letter-spacing:0;font-size-adjust:cap-height .72}
+.jc-title,.panel-h h2,.tab,.chip{font-family:var(--pc-key-f);font-weight:400}
+.chip[aria-pressed="true"]{font-weight:400}
+/* 모드 스위치도 키처럼 눌림 */
+.tab{transition:transform .12s cubic-bezier(.2,.9,.3,1)}
+.tab:active{transform:translateY(1px)}
+/* 멍때림(assets/idle.js): n1 합계가 인쇄 구멍에서 다시 밀려 나옴 · n2 테이프 줄이 차례로 다시 인쇄 · n3 키가 차례로 눌렸다 올라옴 */
+.chips>:nth-child(2){--pk:.08s}.chips>:nth-child(3){--pk:.16s}.chips>:nth-child(4){--pk:.24s}.chips>:nth-child(5){--pk:.32s}.chips>:nth-child(6){--pk:.4s}.chips>:nth-child(n+7){--pk:.48s}
+@keyframes pcIdlePrint{0%,100%{transform:none;opacity:1}35%{transform:translateY(105%);opacity:.2}}
+@keyframes pcIdleFeed{0%,100%{transform:none;opacity:1}30%{transform:translateY(-7px);opacity:0}}
+@keyframes pcIdleKey{0%,100%{transform:none}35%{transform:translateY(2px)}}
+@media (prefers-reduced-motion:no-preference){
+  html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) .slip .big b{animation:pcIdlePrint 1.1s cubic-bezier(.2,.9,.3,1) both}
+  html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .slip .row{animation:pcIdleFeed .9s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--r,0) * 60ms)}
+  html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .chip{animation:pcIdleKey .5s cubic-bezier(.2,.9,.3,1) both;animation-delay:var(--pk,0s)}
+}
 </style>
 </head>
 <body data-jc-tool="pay-calc">
@@ -676,6 +698,7 @@ html:not([data-jc-imm]) .slip{box-shadow:none}
 <script src="./data/taxtable.js" defer></script>
 <script src="../assets/legal-constants.js" defer></script>
 <script src="./app.js" defer></script>
+<script src="../assets/idle.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script src="../assets/prefs.js" defer></script>
 </body>
