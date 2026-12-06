@@ -300,6 +300,91 @@ html.law-view .pv{display:none}
 html.book-mode .foot,html.book-mode .jc-next{display:none}
 .pg-body{scrollbar-width:thin}
 
+/* ═══ 개성 복구(2026-12-06) · 직업상담 법전 = «포켓 법전» ═══
+   재료: 가지색 천 장정 표지 + 금박 이중 테두리 · 성경지 판면(가는 이중 판면선) · 반달 엄지 색인
+   글자: 고딕 900 표지 제목(금박색) + 조문 번호 고정폭 / 색: 성경지 회백 + 가지색 + 금박
+   구조: 표지(찾기·상황 꼬리표·책등 단추) → 판면(엄지 색인 달린 법령 목록) / 서명: 행에 올리면 엄지 색인이 가지색으로 차오름
+   큰 글씨: 첫 화면에서 표지가 책처럼 열린다(처음 한 번). 두루모두 «관보»(Hahmlet·주홍)와 겹치지 않게 명조·주홍을 쓰지 않는다. */
+:root{
+  --bg:#eeebe3;--panel:#faf8f2;--soft:#e6e1d5;--line:#dcd5c5;--line-2:#c2b8a2;
+  --ink:#231c26;--muted:#544a58;--dim:#5f5563;
+  --acc:#4a2a57;--acc-soft:rgba(74,42,87,.09);--on-acc:#f6efe0;
+  --cover:#3d2248;--cover-2:#2f1938;--gold:#c9a556;--gold-2:#e3c682;--cover-ink:#eadfcd;
+  --seal:#4a2a57;--hl:rgba(201,165,86,.38);
+}
+:root[data-jc-tone="sepia"]{--bg:#ebe4d4;--panel:#f6f1e4}
+:root[data-theme="dark"]{
+  --bg:#0f0c11;--panel:#18141b;--soft:#201a24;--line:#2a2230;--line-2:#3d3245;
+  --ink:#ece4ef;--muted:#b7aabd;--dim:#a194a8;
+  --acc:#d2b0e3;--acc-soft:rgba(210,176,227,.11);--on-acc:#1a1020;
+  --cover:#2a1532;--cover-2:#1f0f26;--gold:#c9a556;--gold-2:#e3c682;--cover-ink:#e6dccb;
+  --seal:#d2b0e3;--hl:rgba(201,165,86,.30);
+}
+.ib{border-radius:4px}
+
+/* 표지 */
+.hero{position:relative;margin-top:14px;padding:26px 22px 22px;border-radius:4px 14px 14px 4px;color:var(--cover-ink);
+  background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,0) 22px,rgba(255,255,255,.05) 24px,rgba(0,0,0,0) 30px),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 5px),var(--cover);
+  box-shadow:inset 0 0 0 9px var(--cover),inset 0 0 0 10px var(--gold),inset 0 0 0 13px var(--cover),inset 0 0 0 14px rgba(201,165,86,.55),0 18px 30px -22px rgba(30,10,40,.7);
+  transform-origin:0 50%}
+@media (min-width:900px){.hero{padding:34px 36px 28px 40px;align-items:center}}
+.hero h1{color:var(--gold-2);font-weight:900;letter-spacing:-.05em}
+.hero h1 em{color:var(--gold)}
+.hero .lead{color:var(--cover-ink);opacity:.86}
+.qbar{border:1px solid var(--gold);border-radius:3px;background:var(--panel);color:var(--ink);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.qbar:focus-within{border-color:var(--gold-2);outline:3px solid rgba(227,198,130,.45);outline-offset:1px}
+.qbar .q-go{border-radius:2px;background:var(--cover);color:var(--gold-2)}
+.chips button{border-radius:2px;border-color:rgba(201,165,86,.6);background:transparent;color:var(--cover-ink)}
+.chips button::before{content:none}
+.chips button:hover{border-color:var(--gold-2);color:var(--gold-2)}
+.chips button[aria-pressed="true"]{border-color:var(--gold);background:var(--gold);color:var(--cover-2)}
+.bookBtn{border-radius:3px 8px 8px 3px;background:linear-gradient(90deg,var(--gold) 0 6px,var(--gold-2) 6px);color:var(--cover-2)}
+.bookBtn small{opacity:.8}
+/* 상세 화면 상황 꼬리표는 판면 위에 있으니 판면 색으로 */
+.chips-law button{border-color:var(--line-2);color:var(--muted);background:var(--panel)}
+.chips-law button:hover{border-color:var(--acc);color:var(--acc)}
+
+/* 판면: 가는 이중 판면선 + 반달 엄지 색인 */
+.res{margin-top:16px;padding:4px 16px 10px;background:var(--panel);border:1px solid var(--line-2);outline:1px solid var(--line);outline-offset:-5px}
+.res-h b i{font-family:var(--mono)}
+.rows{border-top:1.5px solid var(--ink)}
+.row{position:relative;grid-template-columns:auto minmax(0,1fr);column-gap:14px}
+.r-no{display:grid;place-items:center;width:40px;height:40px;margin-left:-16px;border-radius:0 999px 999px 0;background:var(--soft);color:var(--acc);font-size:12px;
+  transform-origin:0 50%;transition:transform .3s cubic-bezier(.2,.8,.2,1),background-color .2s,color .2s}
+@media (hover:hover){.row:hover .r-no{transform:scale(1.12);background:var(--cover);color:var(--gold-2)}}
+.row:focus-visible .r-no,.row:active .r-no{background:var(--cover);color:var(--gold-2)}
+.row:hover .r-n{color:var(--acc)}
+.tag{border-radius:2px}
+.tag.star{color:var(--cover);background:var(--hl)}
+:root[data-theme="dark"] .tag.star{color:var(--gold-2);background:rgba(201,165,86,.16)}
+
+/* 법령 상세: 번호 구획(①②) 대신 글자 무게로 · 왼쪽 색 막대 대신 가는 윗줄 */
+.b-h b{display:none}
+.b-h{font-size:13.5px;color:var(--acc);letter-spacing:0}
+.easy .e{border-left:0;padding:8px 0 0;border-top:1px solid var(--line)}
+.tabs{border-radius:3px}
+.tabs button{border-radius:2px}
+.tabs button[aria-selected="true"]{background:var(--cover);color:var(--gold-2);box-shadow:none}
+.tabs button[aria-selected="true"] .cnt{color:var(--gold)}
+.ex,.vis,.artwrap{border-radius:3px;border-color:var(--line-2)}
+.ex .scene{color:var(--acc)}
+.artchips button{border-radius:0 999px 999px 0;border-left-width:0}
+.artchips button[aria-pressed="true"]{background:var(--cover);border-color:var(--cover);color:var(--gold-2)}
+.artchips button[aria-pressed="true"] small{color:var(--gold-2)}
+.cmp .c{border-radius:3px}
+.empty .acts button,.empty .acts a,.bk-btn,.bk-nav button{border-radius:3px}
+.paper{border-radius:2px 10px 10px 2px;outline:1px solid var(--line);outline-offset:-7px}
+.pg-foot .stamp{border-color:var(--gold);color:var(--acc)}
+.bk-toc .ch[aria-current="true"],.bk-toc .li[aria-current="page"]{background:var(--cover);color:var(--gold-2)}
+.bk-toc .ch[aria-current="true"] i{color:var(--gold)}
+
+/* 큰 글씨 움직임: 표지가 책처럼 열린다(처음 한 번) */
+@keyframes lawOpen{from{opacity:0;transform:perspective(1400px) rotateY(-58deg)}to{transform:perspective(1400px) rotateY(0)}}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-jc-imm]):not(.law-view):not(.book-mode) .hero.open1{animation:lawOpen .9s cubic-bezier(.2,.8,.2,1) .1s both}
+}
+
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
@@ -330,7 +415,7 @@ html.book-mode .foot,html.book-mode .jc-next{display:none}
 
   <main id="main" data-jc-still>
     <div id="view-home" class="view">
-      <section class="hero">
+      <section class="hero open1">
         <div class="h-l">
           <h1>직업상담 <em>법전</em></h1>
           <p class="lead">상담에서 자주 찾는 법령·조례를 상담 상황 키워드로 찾아, 쉬운 풀이와 조문 전문을 한 화면에서 봅니다.</p>
@@ -374,6 +459,7 @@ html.book-mode .foot,html.book-mode .jc-next{display:none}
   </div>
 </div>
 
+<script>/* 표지 열림은 처음 한 번만 — 상세에서 돌아와도 다시 돌지 않게 */(function(){var h=document.querySelector('.hero.open1');if(h)h.addEventListener('animationend',function(){h.classList.remove('open1');});})();</script>
 <script src="./app.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script src="../assets/prefs.js" defer></script>
