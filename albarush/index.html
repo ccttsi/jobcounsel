@@ -76,9 +76,10 @@
       </div>
 
       <div id="wardrobeTabs" class="ar-wtab-bar" role="tablist" aria-label="캐릭터 꾸미기 분류">
-        <button type="button" class="ar-wtab is-active" data-wtab="face" role="tab" aria-selected="true">1. 얼굴·헤어</button>
-        <button type="button" class="ar-wtab" data-wtab="outfit" role="tab" aria-selected="false">2. 의상·소품</button>
-        <button type="button" class="ar-wtab" data-wtab="pace" role="tab" aria-selected="false">3. 속도</button>
+        <button type="button" class="ar-wtab ar-wtab-desk is-active" data-wtab="look" role="tab" aria-selected="true">1. 캐릭터 꾸미기</button>
+        <button type="button" class="ar-wtab ar-wtab-mob is-active" data-wtab="face" role="tab" aria-selected="true">1. 얼굴·헤어</button>
+        <button type="button" class="ar-wtab ar-wtab-mob" data-wtab="outfit" role="tab" aria-selected="false">2. 의상·소품</button>
+        <button type="button" class="ar-wtab ar-wtab-both" data-wtab="pace" role="tab" aria-selected="false">진행 속도 · 미리보기</button>
       </div>
 
       <div class="ar-wardrobe-body">
@@ -174,15 +175,17 @@
 
         <!-- Tab 3 / Module 3: Shift Pace -->
         <div class="ar-wtab-pane ar-wtab-pace hidden" data-wtab-pane="pace" role="tabpanel">
-          <div class="ar-pane-title"><span class="ar-pane-pip" aria-hidden="true"></span>진행 속도 · 템포</div>
+          <div class="ar-pane-title"><span class="ar-pane-pip" aria-hidden="true"></span>진행 속도 · 라이브 플레이 미리보기</div>
           <div class="ar-pace-inline">
             <div class="ar-pace-row" id="paceGroup">
-              <button type="button" class="ar-toggle" data-pace="relaxed" aria-pressed="false">여유</button>
+              <button type="button" class="ar-toggle" data-pace="very_slow" aria-pressed="false">매우느림</button>
+              <button type="button" class="ar-toggle" data-pace="slow" aria-pressed="false">느림</button>
               <button type="button" class="ar-toggle" data-pace="normal" aria-pressed="true">보통</button>
-              <button type="button" class="ar-toggle" data-pace="rush" aria-pressed="false">빠름</button>
+              <button type="button" class="ar-toggle" data-pace="fast" aria-pressed="false">빠르게</button>
+              <button type="button" class="ar-toggle" data-pace="very_fast" aria-pressed="false">매우빠르게</button>
             </div>
             <div class="ar-crt-wrap">
-              <canvas id="paceDemoCanvas" class="ar-pace-canvas" width="210" height="68" aria-hidden="true"></canvas>
+              <canvas id="paceDemoCanvas" class="ar-pace-canvas" width="480" height="160" aria-label="선택한 속도의 실제 게임플레이 미리보기"></canvas>
             </div>
           </div>
         </div>
@@ -385,7 +388,12 @@
         <span id="deckKindTag" class="ar-vn-step">SHIFT</span>
       </div>
       <h2 id="deckTitle" class="ar-deck-title">대기 중</h2>
-      <p id="deckPrompt" class="ar-deck-prompt"></p>
+      <div class="ar-deck-scene">
+        <canvas id="deckNpcCanvas" class="ar-deck-npc-cv" width="96" height="96" aria-hidden="true"></canvas>
+        <div class="ar-deck-bubble">
+          <p id="deckPrompt" class="ar-deck-prompt"></p>
+        </div>
+      </div>
       <div id="deckBody" class="ar-choice-list"></div>
     </div>
   </section>
@@ -426,10 +434,11 @@
       </article>
 
       <div class="ar-next-panel">
-        <h3 class="ar-deck-title">다음 할 일</h3>
-        <div class="ar-cta-bar">
-          <button type="button" id="playAgainBtn" class="ar-btn ar-btn-primary">다른 가게 대타 뛰기</button>
-          <button type="button" id="retryStoreBtn" class="ar-btn">이 가게 다시 도전</button>
+        <div class="ar-pane-title"><span class="ar-pane-pip" aria-hidden="true"></span>다음 시프트 선택</div>
+        <p class="ar-next-desc">다른 매장에서 새 미니게임과 고유 필살기에 도전하거나, 같은 매장에서 최고 정산액을 경신해 보세요.</p>
+        <div class="ar-cta-bar ar-receipt-actions">
+          <button type="button" id="playAgainBtn" class="ar-btn ar-rc-btn ar-rc-btn-coral">▶ 다른 가게 대타</button>
+          <button type="button" id="retryStoreBtn" class="ar-btn ar-rc-btn ar-rc-btn-teal">↻ 이 가게 재도전</button>
         </div>
 
         <!-- Admin-only Full Telemetry Drawer (rendered ONLY if jc-sync-session has admin:true) -->
