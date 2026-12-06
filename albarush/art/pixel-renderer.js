@@ -948,6 +948,17 @@ export function createPixelStageRenderer(canvas) {
       gameState.activeModifier === 'fever2x',
       gameState.combo || 0
     );
+    // Subtle diagonal silver-blue rain streaks when Rainstorm forecast is active
+    if (gameState.forecast && gameState.forecast.mods && gameState.forecast.mods.weather === 'rain') {
+      ctx.save();
+      ctx.fillStyle = 'rgba(130, 198, 245, 0.42)';
+      for (let i = 0; i < 14; i++) {
+        const rx = Math.round(((i * 53 + animTime * 120) % (W + 20)) - 10);
+        const ry = Math.round(((i * 37 + animTime * 220) % (Math.round(H * 0.32))));
+        ctx.fillRect(rx, ry, 2, 8);
+      }
+      ctx.restore();
+    }
 
     // Draw 4 room-integrated store workstations
     zoneRects = [];
@@ -1063,7 +1074,7 @@ export function createPixelStageRenderer(canvas) {
         const ty = zr ? Math.min(0.90, (zr.y + zr.h * 0.55) / H) : 0.6;
         npcCustomers.push({
           qid: q.id,
-          variant: nextCustVariant++,
+          variant: (q.regular && q.regular.variant != null) ? q.regular.variant : nextCustVariant++,
           x: 0.50,
           y: 0.94,
           tx,

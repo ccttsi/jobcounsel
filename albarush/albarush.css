@@ -7021,3 +7021,426 @@ textarea {
   user-select: text;
   -webkit-user-select: text;
 }
+
+/* ============================================================================
+   Checkpoint 19: Axis 2 Roguelite UI (Forecast Pill, Regular Badge, 3-Pick Draft)
+   + Sub-Tablet (< 768px) Foldable & Mobile Minimal / Readability / Touch Overhaul
+   ============================================================================ */
+.ar-forecast-pill {
+  margin-top: 6px;
+  padding: 5px 8px;
+  background: #fff4c2;
+  border: 2px solid #1d313a;
+  color: #102027;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.ar-regular-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  margin-right: 4px;
+  background: #ffe08a;
+  border: 1.5px solid #1d313a;
+  color: #102027;
+  font-size: 11.5px;
+  vertical-align: baseline;
+}
+
+.ar-regular-task {
+  display: inline;
+  color: #2c4a54;
+}
+
+.ar-draft-modal {
+  max-width: 680px;
+  width: calc(100% - 20px);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ar-draft-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ar-draft-title {
+  font-size: 16px;
+  color: #102027;
+}
+
+.ar-draft-sub {
+  font-size: 12px;
+  color: #187a6e;
+}
+
+.ar-draft-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ar-draft-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px;
+  background: #fffdf7;
+  border: 2px solid #1d313a;
+  border-bottom-width: 4px;
+  color: #102027;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.08s ease, background-color 0.08s ease;
+}
+
+.ar-draft-card:hover {
+  background: #fff4c2;
+  transform: translateY(-2px);
+}
+
+.ar-draft-card:active {
+  transform: translateY(2px) scale(0.985);
+  background: #dff3ec;
+}
+
+.ar-draft-card-top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.ar-draft-ico {
+  font-size: 16px;
+}
+
+.ar-draft-name {
+  font-size: 14px;
+  color: #102027;
+}
+
+.ar-draft-tag {
+  margin-left: auto;
+  padding: 1px 5px;
+  background: #1d313a;
+  color: #ffe14d;
+  font-size: 10.5px;
+}
+
+.ar-draft-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.38;
+  color: #1d313a;
+}
+
+.ar-draft-kbd {
+  font-size: 11px;
+  color: #0f766e;
+}
+
+/* ==================== Sub-Tablet (< 768px) & Short Landscape: Strip Decorative Chrome, Boost Readability & Touch ==================== */
+@media (max-width: 767px), (max-height: 520px) {
+  /* Strip heavy 3px beveled double-insets, corner rivets & thick drop shadows */
+  .ar-avatar-box,
+  .ar-hero-panel,
+  .ar-street-stage,
+  .ar-vn-card,
+  .ar-open-card,
+  .ar-stage-wrap,
+  .ar-deck-panel,
+  .ar-next-panel,
+  .ar-modal-card,
+  .ar-modal {
+    border: 1.5px solid #1d313a !important;
+    box-shadow: 0 2px 0 rgba(29, 49, 58, 0.2) !important;
+    background-image: none !important;
+    background-color: #ffffff !important;
+  }
+
+  .ar-wtab-pane,
+  .ar-rush-bar,
+  .ar-deck-scene,
+  .ar-vn-box,
+  .ar-vn-memo,
+  .ar-open-right,
+  .ar-open-zones-box {
+    border: 1.5px solid #2c444f !important;
+    box-shadow: none !important;
+  }
+
+  .ar-btn,
+  .ar-toggle,
+  .ar-wtab,
+  .ar-choice-btn,
+  .ar-rc-btn,
+  .ar-store-row,
+  .ar-rush-btn,
+  .ar-queue-btn,
+  .ar-draft-card {
+    border-width: 1.5px !important;
+    border-bottom-width: 3px !important;
+    box-shadow: none !important;
+  }
+
+  /* Snappy native-app tactile press feedback */
+  .ar-btn:active,
+  .ar-toggle:active,
+  .ar-choice-btn:active,
+  .ar-draft-card:active,
+  .ar-store-row:active,
+  .ar-rush-btn:active,
+  .ar-queue-btn:active {
+    transform: translateY(2px) scale(0.985) !important;
+    background-color: #dff3ec !important;
+  }
+
+  /* Hide decorative non-essentials to maximize readable text & thumb hit targets */
+  .ar-deck-toy-wrap,
+  .ar-footer,
+  .ar-deck-npc-cv,
+  .ar-deck-head .ar-vn-step,
+  .ar-pane-title,
+  .ar-wage-ticker,
+  .ar-nametag-top,
+  .ar-nametag-sub,
+  .ar-hero-head,
+  .ar-vn-pad-hint,
+  .ar-vn-foot-hint,
+  #rcEvidenceList,
+  .ar-disclaimer {
+    display: none !important;
+  }
+}
+
+/* ==================== Mobile Portrait & Foldable Cover (<= 560px: Z Fold Cover 344x882, iPhone XS 375x812/667) ==================== */
+@media (max-width: 560px) {
+  /* Compact live stage strip -> 65%+ viewport height dedicated to legible text & big thumb buttons */
+  .ar-stage-canvas {
+    height: 112px !important;
+    min-height: 98px !important;
+    max-height: 18dvh !important;
+  }
+
+  .ar-deck-panel {
+    padding: 8px 10px !important;
+    gap: 6px !important;
+  }
+
+  .ar-deck-head {
+    height: auto !important;
+    flex: 0 0 auto !important;
+  }
+
+  .ar-deck-title {
+    height: auto !important;
+    flex: 0 0 auto !important;
+    font-size: 15px !important;
+    line-height: 1.3 !important;
+    white-space: normal !important;
+  }
+
+  .ar-deck-scene {
+    height: auto !important;
+    min-height: 44px !important;
+    flex: 0 0 auto !important;
+    padding: 6px 8px !important;
+    background: #f5faf7 !important;
+  }
+
+  .ar-deck-bubble {
+    padding: 2px 4px !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .ar-deck-bubble .ar-deck-prompt {
+    font-size: 13.5px !important;
+    line-height: 1.42 !important;
+    color: #102027 !important;
+    -webkit-line-clamp: 3 !important;
+  }
+
+  .ar-mg-cust-bubble {
+    font-size: 11.5px !important;
+    line-height: 1.3 !important;
+    min-height: 30px !important;
+  }
+
+  /* Big tactile touch targets (>= 46px Apple HIG / Material standard) */
+  #deckBody .ar-choice-btn,
+  .ar-deck-panel .ar-btn,
+  .ar-cta-bar .ar-btn,
+  .ar-btn-arcade {
+    min-height: 46px !important;
+    height: auto !important;
+    max-height: none !important;
+    flex: 0 0 auto !important;
+    padding: 8px 12px !important;
+    font-size: 13.5px !important;
+  }
+
+  #deckBody .ar-choice-label {
+    font-size: 13.5px !important;
+    line-height: 1.32 !important;
+  }
+
+  .ar-toggle {
+    min-height: 34px !important;
+    padding: 4px 8px !important;
+    font-size: 12px !important;
+  }
+
+  /* Draft Modal: clean vertical 3-card stack with big touchable cards */
+  .ar-draft-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  .ar-draft-card {
+    min-height: 62px !important;
+    padding: 10px 12px !important;
+    gap: 4px !important;
+  }
+
+  .ar-draft-kbd {
+    display: none !important;
+  }
+}
+
+/* ==================== Ultra-Narrow Foldable Cover (<= 360px: Galaxy Z Fold Cover 344x882) ==================== */
+@media (max-width: 360px) {
+  .ar-topbar {
+    padding: 3px 4px !important;
+    gap: 2px !important;
+  }
+  .ar-brand-btn {
+    width: 28px !important;
+    padding: 2px !important;
+  }
+  .ar-top-actions {
+    gap: 2px !important;
+  }
+  .ar-top-actions > .ar-btn {
+    font-size: 10px !important;
+    padding: 0 1px !important;
+  }
+  #hudPaceBtn { width: 35px !important; }
+  #bgmBtn     { width: 35px !important; }
+  #sfxBtn     { width: 33px !important; }
+  #pauseBtn   { width: 24px !important; }
+  #saveBtn    { width: 30px !important; }
+  #careerBtn  { width: 36px !important; }
+  #accountBtn { width: 32px !important; }
+
+  .ar-hud-chip {
+    font-size: 9px !important;
+    padding: 0 3px !important;
+  }
+  #hudTimer { width: 34px !important; }
+  #hudWage  { width: 56px !important; }
+  #hudCombo { width: 20px !important; }
+}
+
+/* ==================== Foldable Unfolded / Sub-Tablet (561px..767px: Z Fold Inner 674x841) ==================== */
+@media (min-width: 561px) and (max-width: 767px) and (min-height: 521px) {
+  .ar-topbar {
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    row-gap: 3px !important;
+  }
+  .ar-hud-metrics {
+    order: 3 !important;
+    width: 100% !important;
+    justify-content: center !important;
+  }
+  .ar-play-grid:not(.hidden) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    height: 100% !important;
+  }
+  .ar-stage-wrap {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    padding: 6px !important;
+    gap: 5px !important;
+  }
+  .ar-stage-canvas {
+    width: 100% !important;
+    height: 168px !important;
+    max-height: 24dvh !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+  }
+  .ar-deck-panel {
+    flex: 1 1 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 10px 12px !important;
+    gap: 8px !important;
+    overflow: hidden !important;
+  }
+  .ar-deck-title {
+    font-size: 16px !important;
+    height: auto !important;
+    line-height: 1.3 !important;
+  }
+  .ar-deck-scene {
+    height: auto !important;
+    min-height: 48px !important;
+    flex: 0 0 auto !important;
+    padding: 8px 10px !important;
+  }
+  .ar-deck-bubble .ar-deck-prompt {
+    font-size: 14.5px !important;
+    line-height: 1.45 !important;
+    color: #102027 !important;
+  }
+  #deckBody .ar-choice-btn,
+  .ar-deck-panel .ar-btn,
+  .ar-cta-bar .ar-btn {
+    min-height: 48px !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 10px 14px !important;
+    font-size: 14.5px !important;
+  }
+  #deckBody .ar-choice-label {
+    font-size: 14.5px !important;
+  }
+}
+
+/* ==================== Short Landscape Draft Modal Polish (812x375) ==================== */
+@media (max-height: 520px) and (min-width: 560px) {
+  .ar-draft-modal {
+    padding: 8px 10px !important;
+    gap: 6px !important;
+  }
+  .ar-draft-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  .ar-draft-card {
+    padding: 7px 8px !important;
+    min-height: 92px !important;
+  }
+  .ar-deck-panel .ar-btn,
+  .ar-choice-btn {
+    min-height: 36px !important;
+    font-size: 12.5px !important;
+  }
+  .ar-deck-prompt {
+    font-size: 12.5px !important;
+    color: #102027 !important;
+  }
+}

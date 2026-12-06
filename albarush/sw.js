@@ -1,5 +1,5 @@
-/* ALBARUSH (알바러시) — Scoped Offline PWA Service Worker (Checkpoint 17) */
-const SHELL_CACHE = 'albarush-shell-v17';
+/* ALBARUSH (알바러시) — Scoped Offline PWA Service Worker (Checkpoint 19) */
+const SHELL_CACHE = 'albarush-shell-v19';
 const AUDIO_CACHE = 'albarush-audio-v17';
 
 const PRECACHE_URLS = [
@@ -18,6 +18,7 @@ const PRECACHE_URLS = [
   '/albarush/core/career.js',
   '/albarush/core/profiler.js',
   '/albarush/core/minigame-factory.js',
+  '/albarush/core/shift-systems.js',
 ];
 
 self.addEventListener('install', (event) => {

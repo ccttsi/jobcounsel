@@ -68,6 +68,8 @@ export const EVENTS = Object.freeze({
   BOSS_DONE: 'boss:done',
   EASTER_EGG: 'easter:egg',
   SHIFT_COMPLETE: 'shift:complete',
+  DRAFT_OFFER: 'shift:draft_offer',
+  DRAFT_PICKED: 'shift:draft_picked',
   TOAST: 'ui:toast',
   AUDIO_EVENT: 'audio:event',
   SNAPSHOT_SAVED: 'save:snapshot',
