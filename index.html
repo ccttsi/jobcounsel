@@ -1061,6 +1061,112 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
 <link rel="stylesheet" href="./assets/deck.css">
 <link rel="stylesheet" href="./assets/brand.css">
 <link rel="stylesheet" href="./assets/onboard.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/600.css">
+<style id="hub-polish">
+/* =========================================================================
+   대문 손질(2026-12-06, 클로드 · 태화님 지시 «롤링·목록·슬롯 레버·심장박동 트리거 업그레이드,
+   디자인 전문가의 손길처럼, 글꼴 타이포그래피·애니메이션 적극»)
+   · 글꼴: 문장 틀(«오늘은 / 보고 싶어요.»)·숫자·목록 번호는 Noto Serif KR(OFL) 가는 획 —
+     가운데 굴러가는 문구만 Pretendard 굵게 두어 «고정된 틀 + 움직이는 말»의 대비를 만든다.
+   · 다이얼 점 → 계기 눈금, 레버 → 금속 판 + 광택 손잡이, 심전도 → 어두운 모니터 창(눈금 격자),
+     목록 → 카드 더미 대신 색인 행(가는 줄·세리프 번호·올리면 화살표가 미끄러져 나옴).
+   · 크기·자리(0.00px 고정 규칙이 걸린 높이·폭)는 그대로 두고 재료·글자·색만 바꾼다.
+   · 멍때림: 매 분 00초 방치 유도(modes.js) 동안 문장 틀이 한 번 숨 쉬고 눈금이 물결친다.
+   ========================================================================= */
+.a-root{--hp-serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif}
+/* 문장 틀 — 가는 세리프, 굴러가는 문구만 굵은 고딕 */
+.a-say .a-say-l{font-family:var(--hp-serif);font-weight:300;letter-spacing:-.04em;color:color-mix(in srgb,var(--ink) 88%,var(--bg))}
+.a-nav .a-eyebrow{font-weight:600;letter-spacing:-.01em}
+.a-nav .a-eyebrow b,.a-list-h b{font-family:var(--hp-serif);font-weight:600}
+.a-say-sub b{letter-spacing:-.025em}
+.a-list-h{font-family:var(--hp-serif);font-weight:600;letter-spacing:-.04em}
+.a-card.a-insight h2{font-family:var(--hp-serif);font-weight:600;letter-spacing:-.04em}
+/* 이 자료 열기 — 화살표가 앞으로 걸어 나간다 */
+.a-root .a-btn.a-open span[aria-hidden]{display:inline-block;transition:transform .28s cubic-bezier(.2,.9,.3,1)}
+@media (hover:hover){.a-root .a-btn.a-open:hover span[aria-hidden]{transform:translateX(5px)}}
+/* 다이얼 점 → 계기 눈금 */
+.a-orbit i{width:2px;height:11px;border-radius:2px;background:color-mix(in srgb,var(--ink) 26%,transparent);
+  transition:background-color .18s,transform .28s cubic-bezier(.2,.9,.3,1)}
+.a-orbit button.a-seen i{background:color-mix(in srgb,var(--a2) 60%,transparent)}
+.a-orbit button[aria-current="true"] i{background:var(--acc);transform:scaleY(1.9)}
+@media (hover:hover){.a-root .a-orbit button:not([aria-current="true"]):hover i{transform:scaleY(1.45);background:var(--ink)}}
+.a-orbit-n{font-family:var(--hp-serif);font-weight:300;letter-spacing:.06em}
+.a-orbit-n b{font-family:var(--hp-serif);font-weight:600;font-size:14px}
+/* 슬롯 레버 — 솔질한 금속 판 + 광택 손잡이 */
+.a-root .a-lever-plate{border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);
+  background:linear-gradient(90deg,#d9d4ca,#f7f5f0 38%,#fdfcf9 52%,#e2ddd3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(60,50,35,.12),0 2px 0 color-mix(in srgb,var(--ink) 14%,transparent),0 8px 14px -10px rgba(40,30,20,.5)}
+.a-root .a-lever-plate::before{border-color:color-mix(in srgb,var(--ink) 10%,transparent)}
+:root[data-theme="dark"] .a-root .a-lever-plate{border-color:#3a4658;
+  background:linear-gradient(90deg,#1a222e,#2b3646 42%,#323e50 52%,#1c2532);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.4),0 2px 0 #000}
+.a-root .a-lever-shaft{background:linear-gradient(90deg,#5a554e,#d8d3cb 45%,#6b655d)}
+:root[data-theme="dark"] .a-root .a-lever-shaft{background:linear-gradient(90deg,#4b5566,#c9d2de 45%,#56606f)}
+.a-root .a-lever-cap{border:0;
+  background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.85) 0 1.6px,transparent 4.5px),
+    radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--acc) 78%,#fff) 0,var(--acc) 48%,color-mix(in srgb,var(--acc) 62%,#000) 100%);
+  box-shadow:0 1.5px 2px rgba(0,0,0,.3)}
+.a-root .a-lever-cap i{display:none}
+.a-root .a-lever-hub{background:radial-gradient(circle at 40% 35%,#eee,#5d574f 70%);border-color:transparent}
+/* 심장박동 트리거 — 어두운 모니터 창 + 눈금 격자(정적) */
+:root:root{--ecg-a:#3fe0a5;--ecg-b:#ffc14d;--ecg-c:#ff6b57}
+.a-root .a-ecg-btn{background:
+    repeating-linear-gradient(90deg,rgba(63,224,165,.07) 0 1px,transparent 1px 12px),
+    repeating-linear-gradient(0deg,rgba(63,224,165,.07) 0 1px,transparent 1px 11px),
+    radial-gradient(120% 140% at 50% 0,#14231f,#08100e 70%);
+  box-shadow:inset 0 0 0 1px #1f3a32,inset 0 2px 8px rgba(0,0,0,.6),0 1px 0 color-mix(in srgb,var(--ink) 10%,transparent)}
+.a-root .a-ecg-btn::after{content:"";position:absolute;left:9px;top:8px;width:5px;height:5px;border-radius:50%;
+  background:var(--ecg-a);opacity:.8}
+.a-root .a-ecg-base{background:rgba(63,224,165,.28)}
+.a-ecg-num{text-shadow:0 0 6px color-mix(in srgb,currentColor 50%,transparent)}
+/* 전체 목록 — 카드 더미 대신 색인 행 */
+.a-root .a-list li a,.a-root .a-list li[data-m] a{background:transparent;border-radius:0;border-top:1px solid var(--line);
+  box-shadow:none;padding-right:34px;position:relative;transition:background-color .18s ease}
+.a-root .a-list li:first-child a{border-top:1px solid color-mix(in srgb,var(--ink) 55%,transparent)}
+.a-root .a-list li a.jc-pop,.a-root .a-list li a.jc-pop:hover,.a-root .a-list li a.jc-pop:active{box-shadow:none;transform:none}
+.a-list .a-no{border:0!important;background:none!important;box-shadow:none!important;padding:0;margin-block:0;font-family:var(--hp-serif);font-weight:300;font-size:22px;letter-spacing:-.02em;
+  min-width:1.7em;font-variant-numeric:tabular-nums lining-nums}
+.a-list li b{transition:transform .26s cubic-bezier(.2,.9,.3,1)}
+.a-root .a-list li a::after{content:"→";position:absolute;right:8px;top:50%;margin-top:-.7em;font-size:17px;line-height:1.4;color:var(--muted);
+  opacity:0;transform:translateX(-8px);transition:opacity .2s ease,transform .26s cubic-bezier(.2,.9,.3,1)}
+@media (hover:hover){
+  .a-root .a-list li[data-m="seed"] a:hover{background:color-mix(in srgb,var(--jc-seed) 6%,transparent)}
+  .a-root .a-list li[data-m="match"] a:hover{background:color-mix(in srgb,var(--jc-match) 6%,transparent)}
+  .a-root .a-list li a:hover b{transform:translateX(4px)}
+  .a-root .a-list li a:hover::after{opacity:1;transform:none}
+}
+.a-pg-n{font-family:var(--hp-serif);font-weight:600}
+/* HUB-2 — 머리 띠 두 줄을 알약 무더기 대신 가는 줄 편집 행으로 */
+.a-pv-kw{gap:0}
+.a-pv-kw span,.a-pv-kw span:first-child{border:0;background:none;border-radius:0;padding:4px 10px;font-weight:600}
+.a-pv-kw span+span{box-shadow:inset 1px 0 0 var(--line-2)}
+.a-pv-kw span:first-child{color:var(--a1)}
+.a-root .a-vf-btn{border:0;border-radius:0;background:transparent;box-shadow:none;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+@media (hover:hover){.a-root .a-vf-btn:hover{background:color-mix(in srgb,var(--a1) 4%,transparent)}}
+.a-vf-tx b{font-family:var(--hp-serif);font-weight:600;font-size:15px}
+.a-vf-kw{gap:0}
+.a-vf-kw span,.a-vf-kw span:nth-child(2){border:0;background:none;border-radius:0;padding:3px 9px;font-size:12px}
+.a-vf-kw span+span{box-shadow:inset 1px 0 0 var(--line-2)}
+.a-vf-seal{transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+@media (hover:hover){.a-root .a-vf-btn:hover .a-vf-seal{transform:rotate(-14deg) scale(1.06)}}
+.a-vf-go svg{transition:transform .26s cubic-bezier(.2,.9,.3,1)}
+@media (hover:hover){.a-root .a-vf-btn:hover .a-vf-go svg{transform:translateX(3px)}}
+/* 통찰 카드의 질문 — 왼쪽 색 막대(금기) 대신 큰 세리프 따옴표 */
+.a-root .a-q{position:relative;border-left:0;border-radius:12px;padding:12px 16px 12px 46px}
+.a-root .a-q::before{content:"\201C";position:absolute;left:12px;top:2px;font-family:var(--hp-serif);font-weight:600;
+  font-size:46px;line-height:1;color:color-mix(in srgb,var(--acc) 55%,transparent)}
+/* 멍때림 — 매 분 00초 방치 유도 동안 문장 틀이 한 번 숨 쉬고 눈금이 물결친다 */
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-jc-imm]) .a-nav:has(.a-slot[data-st="hint"]) .a-say-l{animation:hpBreath 4.6s cubic-bezier(.4,0,.2,1) both}
+  html:not([data-jc-imm]) .a-nav:has(.a-slot[data-st="hint"]) .a-say-l+.a-dial+.a-say-l{animation-delay:.25s}
+  html:not([data-jc-imm]) .a-nav:has(.a-slot[data-st="hint"]) .a-orbit button:not([aria-current="true"]) i{animation:hpTick 1.2s ease-in-out 2}
+  html:not([data-jc-imm]) .a-nav:has(.a-ecgrow[data-st="hint"]) .a-list-h{animation:hpBreath 4.6s cubic-bezier(.4,0,.2,1) both}
+  @keyframes hpBreath{0%,100%{transform:none;opacity:1}40%{transform:translateY(-3px);opacity:.82}}
+  @keyframes hpTick{0%,100%{transform:none}50%{transform:scaleY(1.7)}}
+}
+</style>
 </head>
 <body class="a-root">
 <div class="a-backdrop" aria-hidden="true"></div>

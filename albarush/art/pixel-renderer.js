@@ -87,14 +87,15 @@ export function drawPlayerSprite(ctx, x, y, px, profile = {}, frame = 0) {
   const itemCol = ITEM_COLORS[profile.commuteItem || 0] || ITEM_COLORS[0];
   const isFemale = profile.gender === 'female';
   const hairStyle = profile.hairStyle || 0;
+  const outfitIdx = profile.outfit || 0;
   const accessory = profile.accessory || 0;
-  // Soft selective outline palette (warm espresso-plum instead of harsh pure black)
-  const ink = '#2d2233';
+  const ink = '#2a1f36';
   const faceOut = skin.deep;
 
   const u = Math.max(1, px * 0.25);
   const f4 = Math.abs(frame) % 4;
   const bob = f4 === 1 || f4 === 3 ? -1 : 0;
+  const sway = f4 === 1 ? -1 : f4 === 3 ? 1 : 0;
   const ox = x + 8 * px - 24 * u;
   const oy = y + 16 * px - 62 * u;
 
@@ -104,199 +105,231 @@ export function drawPlayerSprite(ctx, x, y, px, profile = {}, frame = 0) {
   };
 
   // 1) Soft layered oval ground contact shadow (grounded, no bob)
-  ctx.fillStyle = 'rgba(38, 28, 46, 0.26)';
-  ctx.fillRect(Math.round(ox + 14 * u), Math.round(oy + 60 * u), Math.round(20 * u), Math.round(3 * u));
-  ctx.fillRect(Math.round(ox + 17 * u), Math.round(oy + 59 * u), Math.round(14 * u), Math.round(5 * u));
+  ctx.fillStyle = 'rgba(42, 31, 54, 0.24)';
+  ctx.fillRect(Math.round(ox + 13 * u), Math.round(oy + 60 * u), Math.round(22 * u), Math.round(3 * u));
+  ctx.fillRect(Math.round(ox + 16 * u), Math.round(oy + 59 * u), Math.round(16 * u), Math.round(5 * u));
 
-  // 2) Female back hair silhouette (graceful tapered locks behind shoulders)
+  // 2) Female back hair silhouette (lush organic tapered locks with subtle walk sway)
   if (isFemale) {
     if (hairStyle === 0) {
-      // 0 긴생머리: silky long straight hair with tapered ends
-      r(13, 13, 22, 24, hair.out);
-      r(14, 14, 20, 23, hair.base);
-      r(15, 36, 18, 4, hair.out);
-      r(16, 36, 16, 3, hair.base);
-      r(16, 18, 2, 18, hair.hi);
-      r(30, 18, 2, 18, hair.hi);
+      // 0 긴생머리: silky waist-length straight hair tapering cleanly
+      r(11, 12, 26, 20, hair.out);
+      r(12, 13, 24, 19, hair.base);
+      r(12 + sway, 31, 24, 10, hair.out);
+      r(13 + sway, 31, 22, 9, hair.base);
+      r(14 + sway, 40, 20, 4, hair.out);
+      r(15 + sway, 40, 18, 3, hair.base);
+      r(14, 18, 2, 20, hair.hi);
+      r(32, 18, 2, 20, hair.hi);
     } else if (hairStyle === 1) {
-      // 1 레이어드: chic layered shoulder bob with flicked ends
-      r(13, 13, 22, 16, hair.out);
-      r(14, 14, 20, 14, hair.base);
-      r(12, 25, 4, 4, hair.out);
-      r(13, 25, 3, 3, hair.base);
-      r(32, 25, 4, 4, hair.out);
-      r(32, 25, 3, 3, hair.base);
-      r(15, 24, 3, 2, hair.hi);
-      r(30, 24, 3, 2, hair.hi);
+      // 1 레이어드: trendy Seongsu layered wolf-bob with outward-flicked ends
+      r(11, 12, 26, 17, hair.out);
+      r(12, 13, 24, 15, hair.base);
+      r(9, 25, 5, 5, hair.out); r(10, 25, 4, 4, hair.base);
+      r(34, 25, 5, 5, hair.out); r(34, 25, 4, 4, hair.base);
+      r(13, 24, 3, 2, hair.hi); r(32, 24, 3, 2, hair.hi);
     } else if (hairStyle === 2) {
-      // 2 포니테일: bouncy high ponytail with satin ribbon scrunchie
-      r(27, 6, 9, 5, hair.out);
-      r(28, 7, 7, 4, hair.base);
-      r(30, 10, 7, 17, hair.out);
-      r(31, 10, 5, 16, hair.base);
-      r(32, 25, 4, 4, hair.out);
-      r(33, 25, 2, 3, hair.base);
-      r(32, 12, 2, 12, hair.hi);
-      // Satin ribbon scrunchie
-      r(25, 5, 5, 3, '#ea4f6d');
-      r(26, 6, 3, 1, '#ffc2cf');
+      // 2 포니테일: lively side-swept high ponytail + flowing satin ribbon tails
+      r(28, 5, 10, 6, hair.out);
+      r(29, 6, 8, 4, hair.base);
+      r(31 + sway, 10, 9, 18, hair.out);
+      r(32 + sway, 10, 7, 17, hair.base);
+      r(33 + sway, 27, 6, 5, hair.out);
+      r(34 + sway, 27, 4, 4, hair.base);
+      r(33 + sway, 12, 2, 14, hair.hi);
+      // Twin satin ribbon bow & dangling tails
+      r(26, 4, 6, 3, '#f04f78');
+      r(27, 5, 4, 1, '#ffd1df');
+      r(28, 7, 2, 6, '#f04f78');
+      r(31, 7, 2, 5, '#c43b66');
     } else if (hairStyle === 3) {
-      // 3 반묶음: graceful half-up with bow & cascading soft back locks
-      r(13, 14, 22, 21, hair.out);
-      r(14, 15, 20, 19, hair.base);
-      r(15, 33, 18, 3, hair.out);
-      r(16, 33, 16, 2, hair.base);
-      r(16, 19, 2, 13, hair.hi);
-      r(30, 19, 2, 13, hair.hi);
-      // Half-up satin bow peeking at crown
-      r(19, 4, 10, 3, '#f06285');
-      r(23, 4, 2, 3, '#ffe299');
+      // 3 반묶음: elegant half-up pearl bow + soft cascading back waves
+      r(11, 13, 26, 22, hair.out);
+      r(12, 14, 24, 20, hair.base);
+      r(13 + sway, 34, 22, 5, hair.out);
+      r(14 + sway, 34, 20, 4, hair.base);
+      r(14, 19, 2, 14, hair.hi); r(32, 19, 2, 14, hair.hi);
+      r(18, 3, 12, 3, '#f06285');
+      r(23, 3, 2, 3, '#fffdf7'); // pearl center
     } else if (hairStyle === 4) {
-      // 4 웨이브펌: romantic scalloped S-waves down both sides
-      r(12, 14, 24, 23, hair.out);
-      r(13, 15, 22, 21, hair.base);
-      r(11, 19, 2, 5, hair.out);
-      r(12, 20, 2, 4, hair.base);
-      r(35, 19, 2, 5, hair.out);
-      r(34, 20, 2, 4, hair.base);
-      r(12, 28, 3, 6, hair.out);
-      r(13, 29, 2, 5, hair.base);
-      r(33, 28, 3, 6, hair.out);
-      r(33, 29, 2, 5, hair.base);
-      r(14, 21, 2, 4, hair.hi);
-      r(32, 21, 2, 4, hair.hi);
-      r(15, 30, 2, 4, hair.hi);
-      r(31, 30, 2, 4, hair.hi);
+      // 4 웨이브펌: romantic scalloped S-curl waves cascading past shoulders
+      r(10, 13, 28, 25, hair.out);
+      r(11, 14, 26, 23, hair.base);
+      r(9, 18, 3, 6, hair.out); r(10, 19, 2, 5, hair.base);
+      r(36, 18, 3, 6, hair.out); r(36, 19, 2, 5, hair.base);
+      r(10 + sway, 28, 4, 7, hair.out); r(11 + sway, 29, 3, 6, hair.base);
+      r(34 + sway, 28, 4, 7, hair.out); r(34 + sway, 29, 3, 6, hair.base);
+      r(12, 21, 2, 4, hair.hi); r(34, 21, 2, 4, hair.hi);
+      r(13 + sway, 31, 2, 4, hair.hi); r(33 + sway, 31, 2, 4, hair.hi);
     } else {
-      // 5 양갈래번: cute high twin buns with satin ribbon accents
-      r(10, 4, 7, 7, hair.out);
-      r(11, 5, 5, 5, hair.base);
-      r(12, 5, 2, 2, hair.hi);
-      r(31, 4, 7, 7, hair.out);
-      r(32, 5, 5, 5, hair.base);
-      r(34, 5, 2, 2, hair.hi);
-      r(14, 9, 3, 2, '#f06285');
-      r(31, 9, 3, 2, '#f06285');
+      // 5 양갈래번: adorable high space-buns with dangling satin ribbons
+      r(8, 3, 8, 8, hair.out); r(9, 4, 6, 6, hair.base); r(10, 4, 3, 2, hair.hi);
+      r(32, 3, 8, 8, hair.out); r(33, 4, 6, 6, hair.base); r(35, 4, 3, 2, hair.hi);
+      r(12, 10, 4, 2, '#f06285'); r(11, 12, 2, 4, '#f06285');
+      r(32, 10, 4, 2, '#f06285'); r(35, 12, 2, 4, '#f06285');
     }
   }
 
-  // 3) Legs & Stylized Footwear (4-frame walk cycle)
+  // 3) Legs & Stylized Footwear (dynamic stance + walk cycle)
   const stepL = f4 === 1 ? -1 : 0;
   const stepR = f4 === 3 ? -1 : 0;
   const isSkirt = isFemale && profile.bottom === 2;
 
   if (isSkirt) {
-    const skBase = '#3b2e54';
-    const skHi = '#564578';
-    const skSh = '#241b36';
-    r(16, 43, 16, 9, skSh);
-    r(15, 45, 18, 7, skSh);
-    r(16, 44, 16, 7, skBase);
-    for (let pxS = 18; pxS <= 30; pxS += 4) {
-      r(pxS, 44, 1, 7, skSh);
-      r(pxS + 1, 44, 1, 6, skHi);
+    // Pleated tartan mini-skirt + crisp crew socks + Mary-Jane loafers
+    const skBase = '#3b2e58';
+    const skHi = '#5a4882';
+    const skSh = '#221936';
+    r(15, 44, 18, 8, skSh);
+    r(14, 46, 20, 6, skSh);
+    r(15, 45, 18, 6, skBase);
+    for (let pxS = 17; pxS <= 31; pxS += 4) {
+      r(pxS, 45, 1, 6, skSh);
+      r(pxS + 1, 45, 1, 5, skHi);
     }
-    r(16, 50, 16, 1, '#fff3db');
-    // Slender legs + crisp white crew socks
-    r(18, 52, 4, 4 + stepL, skin.base);
-    r(18, 52, 1, 4 + stepL, skin.sh);
-    r(26, 52, 4, 4 + stepR, skin.base);
-    r(29, 52, 1, 4 + stepR, skin.sh);
-    r(18, 55 + stepL, 4, 3, '#fffdf7');
-    r(26, 55 + stepR, 4, 3, '#fffdf7');
-    r(18, 55 + stepL, 4, 1, '#d5e2dc');
-    r(26, 55 + stepR, 4, 1, '#d5e2dc');
+    r(15, 49, 18, 1, '#f4b829'); // tartan accent stripe
+    r(18, 52, 4, 4 + stepL, skin.base); r(18, 52, 1, 4 + stepL, skin.sh);
+    r(26, 52, 4, 4 + stepR, skin.base); r(29, 52, 1, 4 + stepR, skin.sh);
+    r(18, 55 + stepL, 4, 3, '#fffdf7'); r(18, 55 + stepL, 4, 1, '#e36b88');
+    r(26, 55 + stepR, 4, 3, '#fffdf7'); r(26, 55 + stepR, 4, 1, '#e36b88');
   } else {
     const legW = isFemale ? 5 : 6;
     const lx = isFemale ? 17 : 16;
     const rx = 26;
-    r(lx - 1, 44, legW + 2, 14 + stepL, bottom.sh);
-    r(lx, 44, legW, 13 + stepL, bottom.base);
-    r(lx + 1, 45, 2, 11 + stepL, bottom.hi);
-    r(lx + legW - 1, 45, 1, 12 + stepL, bottom.sh);
-
-    r(rx - 1, 44, legW + 2, 14 + stepR, bottom.sh);
-    r(rx, 44, legW, 13 + stepR, bottom.base);
-    r(rx + 1, 45, 2, 11 + stepR, bottom.hi);
-    r(rx + legW - 1, 45, 1, 12 + stepR, bottom.sh);
-
+    r(lx - 1, 45, legW + 2, 13 + stepL, bottom.sh);
+    r(lx, 45, legW, 12 + stepL, bottom.base);
+    r(lx + 1, 46, 2, 10 + stepL, bottom.hi);
+    r(lx, 55 + stepL, legW, 2, bottom.hi); // selvedge cuff
+    r(rx - 1, 45, legW + 2, 13 + stepR, bottom.sh);
+    r(rx, 45, legW, 12 + stepR, bottom.base);
+    r(rx + 1, 46, 2, 10 + stepR, bottom.hi);
+    r(rx, 55 + stepR, legW, 2, bottom.hi);
     if (!isFemale && profile.bottom === 2) {
       r(lx, 49, 2, 3, bottom.hi);
       r(rx + legW - 2, 49, 2, 3, bottom.hi);
     }
-    r(isFemale ? 16 : 15, 43, isFemale ? 16 : 18, 2, '#2d2233');
-    r(22, 43, 4, 2, '#f4b829');
+    r(isFemale ? 16 : 15, 44, isFemale ? 16 : 18, 2, ink);
+    r(22, 44, 4, 2, '#f4b829');
   }
 
-  // Modern canvas sneakers / loafers with crisp white midsole & toe-cap
+  // Chunky retro sneakers / loafers with crisp midsole & accent stripe
   const shL = isFemale ? 17 : 15;
   const shR = isFemale ? 25 : 26;
   const shW = isFemale ? 6 : 7;
-  const shoeCol = isSkirt ? '#4d2b3a' : '#3a4254';
-  const shoeHi = isSkirt ? '#704256' : '#5b6680';
+  const shoeMain = isSkirt ? '#4f263c' : '#353e54';
+  const shoeStripe = isSkirt ? '#f4b829' : outfit.hi;
   r(shL, 57 + stepL, shW, 4, ink);
-  r(shL + 1, 58 + stepL, shW - 2, 2, shoeCol);
-  r(shL + 1, 58 + stepL, 2, 1, shoeHi);
+  r(shL + 1, 58 + stepL, shW - 2, 2, shoeMain);
+  r(shL + 2, 58 + stepL, 2, 1, shoeStripe);
   r(shL + 1, 60 + stepL, shW - 2, 1, '#fffdf7');
   r(shR, 57 + stepR, shW, 4, ink);
-  r(shR + 1, 58 + stepR, shW - 2, 2, shoeCol);
-  r(shR + 1, 58 + stepR, 2, 1, shoeHi);
+  r(shR + 1, 58 + stepR, shW - 2, 2, shoeMain);
+  r(shR + 2, 58 + stepR, 2, 1, shoeStripe);
   r(shR + 1, 60 + stepR, shW - 2, 1, '#fffdf7');
 
-  // 4) Torso: Sloped beveled shoulders (NO boxy brick!), subtle waist taper, crisp work apron
+  // 4) 8 COMPLETELY DISTINCT FASHION OUTFITS (gy = 29..45, ZERO generic apron covering everything!)
   const shLeft = isFemale ? 16 : 14;
   const torW = isFemale ? 16 : 20;
-  // Sloped upper shoulder bevel
-  r(shLeft + 1, 28, torW - 2, 2, outfit.sh);
-  r(shLeft, 30, torW, 14, outfit.sh);
-  r(shLeft + 1, 29, torW - 2, 14, outfit.base);
-  // 3D cloth rim & side shading
-  r(shLeft + 2, 29, torW - 4, 2, outfit.hi);
-  r(shLeft + 1, 31, 2, 12, outfit.sh);
-  r(shLeft + torW - 3, 31, 2, 12, outfit.sh);
-  if (isFemale) {
-    // Graceful cinched waist
-    r(16, 38, 1, 5, outfit.sh);
-    r(31, 38, 1, 5, outfit.sh);
-  }
-  // Crisp shirt collar & V-neck
-  r(20, 28, 8, 3, '#fffdf7');
-  r(21, 29, 6, 2, '#e3ece8');
-  r(22, 28, 4, 2, skin.sh);
-  // Tailored work apron with straps, brass clips & front pocket
-  const apX = isFemale ? 19 : 18;
-  const apW = isFemale ? 10 : 12;
-  r(apX, 32, apW, 12, '#cbb896');
-  r(apX + 1, 33, apW - 2, 10, '#fffaf0');
-  r(apX + 1, 29, 2, 4, '#ede0c7');
-  r(apX + apW - 3, 29, 2, 4, '#ede0c7');
-  r(apX + 1, 32, 2, 1, '#f4b829'); // brass strap clip
-  r(apX + apW - 3, 32, 2, 1, '#f4b829');
-  r(apX + 2, 37, apW - 4, 4, '#d9ebe4');
-  r(apX + 2, 37, apW - 4, 1, '#a6c4ba');
-
-  // 5) Naturally Tucked Arms & Hands
   const armL = f4 === 1 ? -1 : f4 === 3 ? 1 : 0;
   const armLX = isFemale ? 12 : 10;
   const armRX = isFemale ? 32 : 34;
-  // Left arm
-  r(armLX + 1, 29 + armL, 3, 2, outfit.sh);
-  r(armLX, 30 + armL, 4, 10, outfit.sh);
-  r(armLX + 1, 30 + armL, 2, 9, outfit.base);
-  r(armLX + 1, 30 + armL, 1, 8, outfit.hi);
+
+  // Base sculpted torso silhouette with sloped shoulders
+  r(shLeft + 1, 29, torW - 2, 2, outfit.sh);
+  r(shLeft, 31, torW, 14, outfit.sh);
+  r(shLeft + 1, 30, torW - 2, 14, outfit.base);
+  r(shLeft + 2, 30, torW - 4, 2, outfit.hi);
+
+  // Bespoke fashion details per outfit index (0..7)
+  let sleeveBase = outfit.base;
+  let sleeveHi = outfit.hi;
+  let sleeveSh = outfit.sh;
+
+  if (outfitIdx === 0) {
+    // 0 코랄워크: Cropped utility workwear jacket + dark collar + silver zip + chest flap pockets
+    r(18, 29, 12, 3, '#2d2233');
+    r(21, 30, 6, 14, '#fffdf7'); // inner white tee
+    r(20, 30, 1, 14, '#cbd5e1'); // silver zip left
+    r(27, 30, 1, 14, '#cbd5e1'); // silver zip right
+    r(shLeft + 2, 35, 4, 4, outfit.sh); r(shLeft + 2, 35, 4, 1, '#f4b829'); // left flap pocket
+    r(shLeft + torW - 6, 35, 4, 4, outfit.sh); r(shLeft + torW - 6, 35, 4, 1, '#f4b829');
+  } else if (outfitIdx === 1) {
+    // 1 민트앞치마: Crisp white rolled-sleeve café shirt + coral bandana + Seongsu mint waist-apron
+    r(shLeft + 1, 30, torW - 2, 14, '#fffdf7');
+    r(shLeft + 1, 30, 2, 14, '#dce8e4');
+    r(shLeft + torW - 3, 30, 2, 14, '#dce8e4');
+    sleeveBase = '#fffdf7'; sleeveHi = '#ffffff'; sleeveSh = '#c9dbd5';
+    r(20, 30, 8, 3, '#ea4f36'); r(22, 33, 4, 2, '#f4b829'); // stylish neck bandana
+    r(shLeft + 2, 35, torW - 4, 10, '#0f766e');
+    r(shLeft + 3, 36, torW - 6, 9, '#18a999');
+    r(shLeft + 3, 35, 2, 1, '#f4b829'); r(shLeft + torW - 5, 35, 2, 1, '#f4b829'); // brass rings
+    r(21, 39, 6, 4, '#0f766e'); r(22, 40, 4, 2, '#7ef7c8');
+  } else if (outfitIdx === 2) {
+    // 2 세이지자켓: Oversized varsity bomber jacket with cream contrast sleeves & striped knit trim!
+    sleeveBase = '#f7efe0'; sleeveHi = '#fffdf7'; sleeveSh = '#c9bca3';
+    r(19, 29, 10, 3, '#1d313a'); r(20, 30, 8, 1, '#fffdf7'); // varsity rib collar
+    r(23, 31, 2, 13, '#fffdf7'); // snap placket
+    r(23, 33, 2, 1, '#f4b829'); r(23, 37, 2, 1, '#f4b829'); r(23, 41, 2, 1, '#f4b829');
+    r(shLeft + 2, 34, 4, 4, '#f4b829'); r(shLeft + 3, 35, 2, 2, '#1d313a'); // varsity letter patch
+    r(shLeft + 1, 42, torW - 2, 2, '#1d313a'); r(shLeft + 1, 43, torW - 2, 1, '#fffdf7');
+  } else if (outfitIdx === 3) {
+    // 3 체리니트: Cozy berry cable-knit cardigan + crisp white Peter-Pan collar + pearl buttons
+    r(18, 29, 12, 3, '#fffdf7'); r(19, 31, 4, 2, '#fffdf7'); r(25, 31, 4, 2, '#fffdf7');
+    r(23, 32, 2, 12, outfit.sh);
+    r(23, 34, 2, 1, '#fffdf7'); r(23, 38, 2, 1, '#fffdf7'); r(23, 42, 2, 1, '#fffdf7'); // pearls
+    r(shLeft + 3, 34, 1, 8, outfit.hi); r(shLeft + torW - 4, 34, 1, 8, outfit.hi); // knit cables
+  } else if (outfitIdx === 4) {
+    // 4 차콜셋업: Chic tailored cropped blazer + cream turtleneck + gold lapel pin
+    r(20, 29, 8, 15, '#fff8eb'); // cream turtleneck
+    r(21, 29, 6, 3, '#f0e2c8');
+    r(18, 30, 3, 8, '#5b566e'); r(27, 30, 3, 8, '#5b566e'); // notched lapels
+    r(shLeft + 3, 34, 2, 2, '#f4b829'); // gold lapel pin
+    r(22, 40, 4, 2, '#2d2233'); // blazer button closure
+  } else if (outfitIdx === 5) {
+    // 5 네이비셔츠: Crisp navy Oxford overshirt worn open over white graphic tee
+    r(20, 29, 8, 15, '#fffdf7');
+    r(22, 35, 4, 4, '#ea4f36'); r(23, 36, 2, 2, '#f4b829'); // cute chest tee print
+    r(18, 29, 3, 4, outfit.hi); r(27, 29, 3, 4, outfit.hi); // open shirt collar
+    r(shLeft + 2, 34, 3, 4, outfit.hi); // breast pocket
+  } else if (outfitIdx === 6) {
+    // 6 크림가디건: Preppy butter-cream V-neck cardigan with navy/gold stripe trim & ribbon tie
+    r(20, 29, 8, 5, '#fffdf7');
+    r(22, 30, 4, 4, '#ea4f6d'); r(23, 31, 2, 2, '#f4b829'); // preppy ribbon/tie
+    r(19, 30, 2, 14, '#2c3d6e'); r(27, 30, 2, 14, '#2c3d6e'); // navy V-trim
+    r(shLeft + 1, 42, torW - 2, 2, '#2c3d6e');
+    r(shLeft + 1, 43, torW - 2, 1, '#f4b829');
+  } else {
+    // 7 라벤더후드: Oversized pastel-lavender streetwear hoodie + white drawstrings + kangaroo pocket
+    r(18, 29, 12, 4, outfit.hi); // cozy hood collar
+    r(21, 31, 1, 6, '#fffdf7'); r(26, 31, 1, 6, '#fffdf7'); // hood drawstrings
+    r(19, 38, 10, 5, outfit.sh); r(20, 39, 8, 3, outfit.hi); // kangaroo pocket
+    r(shLeft + 1, 43, torW - 2, 2, outfit.sh);
+  }
+  if (isFemale) {
+    r(16, 39, 1, 5, outfit.sh);
+    r(31, 39, 1, 5, outfit.sh);
+  }
+
+  // 5) Lively Relaxed Arms (slight hip-resting / energetic swing posture)
+  r(armLX + 1, 30 + armL, 3, 2, sleeveSh);
+  r(armLX, 31 + armL, 4, 9, sleeveSh);
+  r(armLX + 1, 31 + armL, 2, 8, sleeveBase);
+  r(armLX + 1, 31 + armL, 1, 7, sleeveHi);
   r(armLX + 1, 39 + armL, 2, 3, skin.base);
   r(armLX + 1, 41 + armL, 2, 1, skin.sh);
-  // Right arm
-  r(armRX, 29 - armL, 3, 2, outfit.sh);
-  r(armRX, 30 - armL, 4, 10, outfit.sh);
-  r(armRX + 1, 30 - armL, 2, 9, outfit.base);
-  r(armRX + 2, 30 - armL, 1, 8, outfit.sh);
+
+  r(armRX, 30 - armL, 3, 2, sleeveSh);
+  r(armRX, 31 - armL, 4, 9, sleeveSh);
+  r(armRX + 1, 31 - armL, 2, 8, sleeveBase);
+  r(armRX + 2, 31 - armL, 1, 7, sleeveSh);
   r(armRX + 1, 39 - armL, 2, 3, skin.base);
   r(armRX + 1, 41 - armL, 2, 1, skin.sh);
 
-  // 6) Commute Item Props
+  // 6) Commute Item Props (crossbody strap / insulated tumbler / headphones)
   const cItem = profile.commuteItem || 0;
   if (cItem === 0) {
+    // Diagonal crossbody strap + trendy messenger bag
+    r(19, 31, 2, 2, '#2d2233'); r(21, 33, 2, 2, '#2d2233'); r(24, 36, 2, 2, '#2d2233'); r(27, 39, 2, 2, '#2d2233');
     r(armRX + 1, 39 - armL, 7, 8, ink);
     r(armRX + 2, 40 - armL, 5, 6, itemCol);
     r(armRX + 2, 40 - armL, 5, 2, '#fff3b8');
@@ -307,248 +340,199 @@ export function drawPlayerSprite(ctx, x, y, px, profile = {}, frame = 0) {
     r(armRX + 3, 37 - armL, 1, 6, '#ffffff');
     r(armRX + 2, 35 - armL, 5, 2, '#fffdf7');
   } else if (cItem === 3) {
-    r(armLX - 4, 30, 5, 16, ink);
-    r(armLX - 3, 31, 3, 14, itemCol);
-    r(armLX - 2, 32, 1, 12, '#fff3b8');
-    r(armLX - 5, 33, 1, 3, '#f4b829');
-    r(armLX - 5, 41, 1, 3, '#f4b829');
+    r(armLX - 4, 31, 5, 16, ink);
+    r(armLX - 3, 32, 3, 14, itemCol);
+    r(armLX - 2, 33, 1, 12, '#fff3b8');
+    r(armLX - 5, 34, 1, 3, '#f4b829'); r(armLX - 5, 42, 1, 3, '#f4b829');
   }
 
-  // 7) Neck & Sculpted Rounded Oval Head (Stepped Corners — ZERO boxy rectangle!)
-  r(21, 25, 6, 4, skin.sh);
-  r(22, 25, 4, 3, skin.base);
+  // 7) Neck & Expressive Larger Sculpted Head (gy = 6..28, true stepped pixel curves!)
+  r(21, 26, 6, 4, skin.sh);
+  r(22, 26, 4, 3, skin.base);
   // Ears
-  r(15, 16, 2, 4, skin.sh);
-  r(15, 17, 1, 2, skin.base);
-  r(31, 16, 2, 4, skin.sh);
-  r(32, 17, 1, 2, skin.base);
+  r(13, 17, 2, 4, skin.sh); r(14, 18, 1, 2, skin.base);
+  r(33, 17, 2, 4, skin.sh); r(33, 18, 1, 2, skin.base);
 
-  // Sculpted rounded face with soft skin.deep selective outline
-  r(18, 8, 12, 1, faceOut);
-  r(16, 9, 16, 14, faceOut);
-  r(17, 9, 14, 14, skin.base);
+  // Curved oval head contour (wider expressive indie chibi proportions)
+  r(17, 7, 14, 1, faceOut);
+  r(15, 8, 18, 1, faceOut);
+  r(14, 9, 20, 15, faceOut);
+  r(15, 8, 18, 16, skin.base);
   if (isFemale) {
-    // Soft dainty tapered chin
-    r(17, 22, 14, 2, faceOut);
-    r(19, 24, 10, 1, faceOut);
-    r(18, 22, 12, 2, skin.base);
-    r(20, 23, 8, 1, skin.sh);
+    r(15, 23, 18, 2, faceOut);
+    r(17, 25, 14, 2, faceOut);
+    r(20, 27, 8, 1, faceOut);
+    r(16, 23, 16, 2, skin.base);
+    r(18, 25, 12, 1, skin.base);
+    r(20, 26, 8, 1, skin.sh);
   } else {
-    // Clean handsome tapered jawline
-    r(17, 22, 14, 2, faceOut);
-    r(18, 24, 12, 1, faceOut);
-    r(18, 22, 12, 2, skin.base);
-    r(19, 23, 10, 1, skin.sh);
+    r(15, 23, 18, 2, faceOut);
+    r(17, 25, 14, 2, faceOut);
+    r(19, 27, 10, 1, faceOut);
+    r(16, 23, 16, 2, skin.base);
+    r(18, 25, 12, 1, skin.base);
+    r(19, 26, 10, 1, skin.sh);
   }
-  // Warm forehead & cheek light
-  r(19, 10, 10, 2, skin.hi);
-  r(18, 18, 2, 2, skin.hi);
-  r(28, 18, 2, 2, skin.hi);
-  // Delicate minimal nose shadow
-  r(23, 18, 2, 1, skin.sh);
+  // Soft forehead & cheekbone glow
+  r(18, 10, 12, 2, skin.hi);
+  r(16, 20, 2, 2, skin.hi);
+  r(30, 20, 2, 2, skin.hi);
+  r(23, 20, 2, 1, skin.sh);
 
-  // 8) Pretty, Expressive, Clean Indie Eyes & Expressions
+  // 8) High-Charm Expressive Indie Eyes & Expressions
   if (isFemale) {
-    // Soft slim brows
-    r(18, 13, 4, 1, hair.out);
-    r(26, 13, 4, 1, hair.out);
-    // Curved upper lash with subtle outer flick
-    r(17, 15, 5, 1, ink);
-    r(26, 15, 5, 1, ink);
-    // Luminous 2-tone indie eyes
-    r(18, 16, 4, 3, '#312642');
-    r(26, 16, 4, 3, '#312642');
-    r(19, 18, 2, 1, '#6f5c96'); // lower iris glow
-    r(27, 18, 2, 1, '#6f5c96');
-    // Crisp single white upper-left catchlight
-    r(18, 16, 1, 1, '#ffffff');
-    r(26, 16, 1, 1, '#ffffff');
-    // Subtle soft peach-rose cheek blush
-    r(17, 19, 2, 1, '#f498a8');
-    r(29, 19, 2, 1, '#f498a8');
-    // Gentle warm smile
-    r(22, 21, 4, 1, '#d66e7d');
+    // Delicate arched brows
+    r(17, 14, 4, 1, hair.out); r(27, 14, 4, 1, hair.out);
+    // Winged dark-plum upper lash line
+    r(16, 16, 6, 1, ink); r(26, 16, 6, 1, ink);
+    r(16, 17, 1, 1, ink); r(31, 17, 1, 1, ink); // outer wing flick
+    // Large luminous 3-tone indie eyes (4x4)
+    r(17, 17, 4, 4, '#2b1e3d'); r(27, 17, 4, 4, '#2b1e3d');
+    r(17, 19, 4, 2, '#5c4785'); r(27, 19, 4, 2, '#5c4785');
+    r(18, 20, 2, 1, '#9b85c9'); r(28, 20, 2, 1, '#9b85c9');
+    // Crisp 2-pixel sparkle catchlights
+    r(17, 17, 1, 2, '#ffffff'); r(27, 17, 1, 2, '#ffffff');
+    r(20, 20, 1, 1, '#ffe6f2'); r(30, 20, 1, 1, '#ffe6f2');
+    // Soft peach-rose cheek blush
+    r(15, 21, 3, 1, '#f79eb0'); r(30, 21, 3, 1, '#f79eb0');
+    // Sweet warm smile
+    r(22, 23, 4, 1, '#d66678');
+    r(23, 24, 2, 1, '#f294a2');
   } else {
-    // Crisp masculine brows
-    r(18, 13, 4, 1, hair.out);
-    r(26, 13, 4, 1, hair.out);
-    // Sleek handsome eyes (upper lid + crisp sclera edge + 2-tone dark iris, NO blush)
-    r(18, 15, 4, 1, ink);
-    r(26, 15, 4, 1, ink);
-    r(18, 16, 4, 2, '#fffdf7');
-    r(26, 16, 4, 2, '#fffdf7');
-    r(19, 16, 2, 2, '#282236');
-    r(27, 16, 2, 2, '#282236');
-    r(19, 17, 2, 1, '#4c5775');
-    r(27, 17, 2, 1, '#4c5775');
-    // Composed relaxed smirk
-    r(22, 21, 4, 1, skin.deep);
-    r(26, 20, 1, 1, skin.sh);
+    // Confident crisp brows
+    r(16, 14, 5, 1, hair.out); r(27, 14, 5, 1, hair.out);
+    // Handsome expressive cool eyes (4x3 with subtle glint so he looks ALIVE!)
+    r(16, 16, 5, 1, ink); r(27, 16, 5, 1, ink);
+    r(16, 17, 5, 3, '#fffdf7'); r(27, 17, 5, 3, '#fffdf7');
+    r(17, 17, 3, 3, '#222038'); r(28, 17, 3, 3, '#222038');
+    r(17, 19, 3, 1, '#4d6091'); r(28, 19, 3, 1, '#4d6091');
+    r(17, 17, 1, 1, '#e6f2ff'); r(28, 17, 1, 1, '#e6f2ff'); // subtle living glint
+    // Relaxed charismatic smirk
+    r(21, 23, 5, 1, skin.deep);
+    r(26, 22, 1, 1, skin.sh);
   }
 
-  // 9) Stylish Layered Hairstyles (All 6 Male / All 6 Female — Broken-Arc Crown Shine!)
+  // 9) Sculpted Organic Hairstyles (All 6 Male / All 6 Female with Curved Sheen Arcs!)
   if (!isFemale) {
     if (hairStyle === 0) {
-      // 0 투블럭: feathered bangs + neat tapered two-block sides
-      r(17, 4, 14, 1, hair.out);
-      r(15, 5, 18, 6, hair.out);
-      r(16, 5, 16, 6, hair.base);
-      r(18, 6, 5, 1, hair.hi); r(25, 6, 4, 1, hair.hi); // broken-arc shine
-      r(16, 10, 3, 3, hair.base);
-      r(20, 10, 4, 2, hair.base);
-      r(25, 10, 3, 3, hair.base);
-      r(29, 10, 3, 2, hair.base);
-      r(15, 10, 2, 5, hair.out);
-      r(31, 10, 2, 5, hair.out);
+      // 0 투블럭: layered feathered bangs + stray crown tuft + clean faded sides
+      r(22, 2, 3, 2, hair.out); r(23, 3, 2, 2, hair.base); // lively crown tuft
+      r(16, 3, 16, 2, hair.out);
+      r(13, 5, 22, 7, hair.out);
+      r(14, 4, 20, 7, hair.base);
+      r(17, 5, 5, 1, hair.hi); r(25, 5, 5, 1, hair.hi); r(20, 6, 3, 1, hair.hi);
+      // Feathered jagged bangs
+      r(15, 10, 3, 4, hair.base); r(19, 10, 4, 3, hair.base);
+      r(24, 10, 3, 4, hair.base); r(28, 10, 5, 3, hair.base);
+      r(13, 11, 2, 6, hair.out); r(33, 11, 2, 6, hair.out);
     } else if (hairStyle === 1) {
-      // 1 쉼표펌: airy volume crown + curved comma bang
-      r(16, 3, 16, 2, hair.out);
-      r(14, 5, 20, 6, hair.out);
-      r(15, 4, 18, 7, hair.base);
-      r(17, 5, 5, 1, hair.hi); r(25, 5, 5, 1, hair.hi);
-      r(16, 10, 5, 3, hair.base);
-      r(20, 11, 2, 3, hair.out); // comma hook
-      r(25, 10, 6, 3, hair.base);
-      r(15, 11, 2, 5, hair.base);
-      r(31, 11, 2, 5, hair.base);
+      // 1 쉼표펌: fluffy crown + iconic curved comma bang sweeping over forehead
+      r(15, 2, 18, 2, hair.out);
+      r(12, 4, 24, 8, hair.out);
+      r(13, 3, 22, 8, hair.base);
+      r(16, 5, 6, 1, hair.hi); r(25, 5, 6, 1, hair.hi);
+      r(14, 10, 6, 4, hair.base);
+      r(19, 12, 3, 3, hair.base); r(21, 13, 2, 2, hair.out); // comma hook!
+      r(26, 10, 7, 4, hair.base);
+      r(13, 11, 2, 6, hair.base); r(33, 11, 2, 6, hair.base);
     } else if (hairStyle === 2) {
-      // 2 애즈펌: stylish center-parted curtain bangs exposing forehead arch
-      r(16, 3, 16, 2, hair.out);
-      r(14, 5, 20, 6, hair.out);
-      r(15, 4, 18, 6, hair.base);
-      r(17, 5, 4, 1, hair.hi); r(27, 5, 4, 1, hair.hi);
-      // Left & right curtain arches leaving clean forehead V-part
-      r(15, 9, 7, 4, hair.base);
-      r(16, 12, 4, 2, hair.out);
-      r(26, 9, 7, 4, hair.base);
-      r(28, 12, 4, 2, hair.out);
-      r(15, 11, 2, 5, hair.base);
-      r(31, 11, 2, 5, hair.base);
+      // 2 애즈펌: airy center-parted curtain bangs with clean forehead V-arch
+      r(15, 2, 18, 2, hair.out);
+      r(12, 4, 24, 7, hair.out);
+      r(13, 3, 22, 7, hair.base);
+      r(16, 5, 5, 1, hair.hi); r(27, 5, 5, 1, hair.hi);
+      r(13, 9, 9, 5, hair.base); r(14, 13, 5, 2, hair.out);
+      r(26, 9, 9, 5, hair.base); r(29, 13, 5, 2, hair.out);
+      r(13, 11, 2, 6, hair.base); r(33, 11, 2, 6, hair.base);
     } else if (hairStyle === 3) {
-      // 3 올백: sleek swept-back pomade with temple fade
-      r(17, 3, 14, 2, hair.out);
-      r(16, 4, 16, 6, hair.out);
-      r(17, 4, 14, 5, hair.base);
-      r(19, 5, 5, 1, hair.hi); r(26, 5, 3, 1, hair.hi);
-      r(20, 7, 8, 1, hair.hi);
-      r(16, 9, 1, 5, hair.out);
-      r(31, 9, 1, 5, hair.out);
+      // 3 올백: sharp swept-back pomade with sheen + charismatic stray strand
+      r(16, 2, 16, 2, hair.out);
+      r(14, 4, 20, 6, hair.out);
+      r(15, 3, 18, 6, hair.base);
+      r(18, 4, 6, 1, hair.hi); r(26, 4, 4, 1, hair.hi);
+      r(19, 6, 10, 1, hair.hi);
+      r(16, 9, 2, 4, hair.base); // charismatic stray lock
+      r(14, 9, 1, 6, hair.out); r(33, 9, 1, 6, hair.out);
     } else if (hairStyle === 4) {
-      // 4 볼캡: curved-brim street cap + embroidered badge + peeking hair
-      r(17, 4, 14, 1, ink);
-      r(15, 5, 18, 6, ink);
-      r(16, 5, 16, 5, outfit.base);
-      r(18, 6, 10, 1, outfit.hi);
-      r(22, 7, 4, 2, '#fffdf7'); // front cap patch
-      r(14, 10, 21, 2, outfit.sh); // curved brim
-      r(15, 11, 19, 1, ink);
-      r(16, 12, 2, 3, hair.base);
-      r(30, 12, 2, 3, hair.base);
+      // 4 볼캡: cool street baseball cap with contrast panel & pixel patch + peeking hair
+      r(16, 3, 16, 1, ink);
+      r(13, 4, 22, 7, ink);
+      r(14, 4, 20, 6, outfit.base);
+      r(17, 5, 14, 1, outfit.hi);
+      r(21, 6, 6, 3, '#fffdf7'); r(22, 7, 4, 1, '#ea4f36'); // cap emblem
+      r(12, 10, 25, 2, outfit.sh); r(13, 11, 23, 1, ink); // curved visor
+      r(14, 12, 3, 4, hair.base); r(31, 12, 3, 4, hair.base);
     } else {
-      // 5 비니: ribbed knit beanie with folded cuff + peeking bangs
-      r(17, 2, 14, 2, outfit.sh);
-      r(15, 4, 18, 6, outfit.base);
-      r(18, 4, 2, 5, outfit.hi);
-      r(23, 4, 2, 5, outfit.hi);
-      r(28, 4, 2, 5, outfit.hi);
-      r(14, 9, 20, 3, outfit.sh);
-      r(15, 10, 18, 1, outfit.hi);
-      r(16, 12, 3, 2, hair.base);
-      r(29, 12, 3, 2, hair.base);
+      // 5 비니: slouchy ribbed knit beanie with woven tag + peeking bangs
+      r(16, 1, 16, 2, outfit.sh);
+      r(13, 3, 22, 7, outfit.base);
+      r(16, 3, 2, 6, outfit.hi); r(23, 3, 2, 6, outfit.hi); r(30, 3, 2, 6, outfit.hi);
+      r(12, 9, 24, 3, outfit.sh); r(13, 10, 22, 1, outfit.hi);
+      r(29, 9, 4, 3, '#fffdf7'); // woven beanie label
+      r(15, 12, 4, 3, hair.base); r(29, 12, 4, 3, hair.base);
     }
   } else {
-    // Female crown + broken-arc shine + soft framing bangs
-    r(17, 4, 14, 1, hair.out);
-    r(15, 5, 18, 6, hair.out);
-    r(16, 5, 16, 5, hair.base);
-    r(18, 6, 4, 1, hair.hi); r(24, 6, 5, 1, hair.hi);
+    // Female sculpted crown + curved sheen halo + delicate face-framing locks
+    r(16, 3, 16, 1, hair.out);
+    r(13, 4, 22, 7, hair.out);
+    r(14, 4, 20, 6, hair.base);
+    r(17, 5, 5, 1, hair.hi); r(25, 5, 6, 1, hair.hi); r(22, 6, 3, 1, hair.hi);
     if (hairStyle === 0 || hairStyle === 3) {
-      // Airy see-through bangs + silky side framing locks
-      r(16, 10, 4, 3, hair.base);
-      r(22, 10, 3, 2, hair.base);
-      r(28, 10, 4, 3, hair.base);
-      r(15, 11, 2, 13, hair.base);
-      r(31, 11, 2, 13, hair.base);
+      r(14, 10, 5, 3, hair.base); r(22, 10, 4, 2, hair.base); r(29, 10, 5, 3, hair.base);
+      r(13, 11, 2, 16, hair.base); r(33, 11, 2, 16, hair.base);
     } else if (hairStyle === 1) {
-      // Chic layered hime-cut cheek-framing bangs
-      r(16, 10, 5, 3, hair.base);
-      r(27, 10, 5, 3, hair.base);
-      r(15, 11, 3, 12, hair.base);
-      r(30, 11, 3, 12, hair.base);
+      r(14, 10, 6, 4, hair.base); r(28, 10, 6, 4, hair.base);
+      r(13, 12, 3, 13, hair.base); r(32, 12, 3, 13, hair.base);
     } else if (hairStyle === 4) {
-      // Romantic parted wave bangs
-      r(15, 10, 4, 3, hair.base);
-      r(29, 10, 4, 3, hair.base);
-      r(14, 12, 3, 14, hair.base);
-      r(31, 12, 3, 14, hair.base);
+      r(14, 10, 5, 3, hair.base); r(29, 10, 5, 3, hair.base);
+      r(12, 12, 3, 15, hair.base); r(33, 12, 3, 15, hair.base);
     } else if (hairStyle === 5) {
-      // Airy twin-bun front bangs
-      r(16, 10, 4, 3, hair.base);
-      r(22, 10, 3, 2, hair.base);
-      r(28, 10, 4, 3, hair.base);
-      r(15, 11, 2, 7, hair.base);
-      r(31, 11, 2, 7, hair.base);
+      r(15, 10, 4, 3, hair.base); r(22, 10, 4, 2, hair.base); r(29, 10, 4, 3, hair.base);
+      r(13, 11, 2, 8, hair.base); r(33, 11, 2, 8, hair.base);
     } else {
-      // Sleek high ponytail with delicate temple locks
-      r(16, 10, 3, 3, hair.base);
-      r(29, 10, 3, 3, hair.base);
-      r(15, 11, 2, 6, hair.base);
-      r(31, 11, 2, 6, hair.base);
+      r(14, 10, 4, 3, hair.base); r(30, 10, 4, 3, hair.base);
+      r(13, 11, 2, 8, hair.base); r(33, 11, 2, 8, hair.base);
     }
   }
 
-  // 10) Accessories (aligned flush with sculpted oval head) + Headphones
+  // 10) Accessories aligned flush with sculpted head + Studio Headphones
   if (accessory === 1) {
-    r(17, 15, 6, 4, ink);
-    r(25, 15, 6, 4, ink);
-    r(23, 16, 2, 1, ink);
-    ctx.fillStyle = 'rgba(165, 224, 255, 0.36)';
-    ctx.fillRect(Math.round(ox + 18 * u), Math.round(oy + (16 + bob) * u), Math.round(4 * u), Math.round(2 * u));
-    ctx.fillRect(Math.round(ox + 26 * u), Math.round(oy + (16 + bob) * u), Math.round(4 * u), Math.round(2 * u));
+    r(15, 16, 7, 5, ink); r(26, 16, 7, 5, ink); r(22, 17, 4, 1, ink);
+    ctx.fillStyle = 'rgba(170, 228, 255, 0.34)';
+    ctx.fillRect(Math.round(ox + 16 * u), Math.round(oy + (17 + bob) * u), Math.round(5 * u), Math.round(3 * u));
+    ctx.fillRect(Math.round(ox + 27 * u), Math.round(oy + (17 + bob) * u), Math.round(5 * u), Math.round(3 * u));
   } else if (accessory === 2) {
-    r(17, 15, 6, 4, '#2d2233');
-    r(25, 15, 6, 4, '#2d2233');
-    r(23, 16, 2, 1, '#f4b829');
-    r(18, 16, 4, 2, '#1d182b');
-    r(26, 16, 4, 2, '#1d182b');
-    r(18, 16, 2, 1, '#ffe28a');
-    r(26, 16, 2, 1, '#ffe28a');
+    r(15, 16, 7, 5, ink); r(26, 16, 7, 5, ink); r(22, 17, 4, 1, '#f4b829');
+    r(16, 17, 5, 3, '#1e182e'); r(27, 17, 5, 3, '#1e182e');
+    r(17, 17, 2, 1, '#ffe694'); r(28, 17, 2, 1, '#ffe694');
   } else if (accessory === 3) {
     if (isFemale) {
-      r(27, 9, 5, 2, '#f04f78');
-      r(29, 9, 1, 2, '#fff3b8');
+      r(28, 9, 6, 3, '#f04f78'); r(30, 9, 2, 3, '#fff3b8');
     } else {
-      r(15, 19, 2, 2, '#e2ebf5');
+      r(13, 20, 2, 2, '#e2ebf5');
     }
   } else if (accessory === 4) {
     if (isFemale) {
-      r(14, 19, 2, 3, '#fffdf7');
-      r(32, 19, 2, 3, '#fffdf7');
+      r(13, 20, 2, 3, '#fffdf7'); r(33, 20, 2, 3, '#fffdf7');
     } else {
-      r(20, 29, 8, 2, '#e2ebf5');
-      r(23, 31, 2, 2, '#fff3b8');
+      r(20, 30, 8, 2, '#e2ebf5'); r(23, 32, 2, 2, '#fff3b8');
     }
   } else if (accessory === 5) {
     if (isFemale) {
-      r(15, 2, 18, 5, '#c43b66');
-      r(17, 1, 13, 3, '#eb6e95');
-      r(23, 1, 2, 2, '#fff3b8');
+      r(13, 1, 22, 5, '#c43b66'); r(16, 0, 15, 3, '#f06e96'); r(23, 0, 2, 2, '#fff3b8');
     } else {
-      r(15, 9, 18, 2, '#18a999');
-      r(17, 9, 6, 1, '#8ef5d4');
+      r(13, 9, 22, 2, '#18a999'); r(16, 9, 6, 1, '#8ef5d4');
     }
   }
   if (cItem === 2) {
-    r(13, 14, 3, 6, itemCol);
-    r(32, 14, 3, 6, itemCol);
-    r(16, 4, 16, 2, itemCol);
-    r(18, 4, 12, 1, '#fff3b8');
+    r(11, 15, 3, 6, itemCol); r(34, 15, 3, 6, itemCol);
+    r(14, 3, 20, 2, itemCol); r(17, 3, 14, 1, '#fff3b8');
   }
 }
 
 /**
- * Refined Modern Indie 48x64 Store Boss Sprites (all 6 bosses).
- * Selective colored outlines, sculpted rounded head, sloped shoulders & crisp character details!
+ * Iconic Commercial-Grade 48x64 Store Boss Sprites (all 6 bosses).
+ * Distinct silhouettes, expressive faces, bespoke layered clothing & held signature props!
  */
 export function drawBossSprite(ctx, x, y, px, spriteId = 'boss_r', frame = 0) {
   const pal = BOSS_PALETTES[spriteId] || BOSS_PALETTES.boss_r;
@@ -556,7 +540,7 @@ export function drawBossSprite(ctx, x, y, px, spriteId = 'boss_r', frame = 0) {
   const skinHi = pal.female ? '#ffebd9' : '#f5d2b0';
   const skinSh = pal.female ? '#d4a17e' : '#c28e67';
   const skinDeep = '#915f44';
-  const ink = '#2d2233';
+  const ink = '#2a1f36';
   const u = Math.max(1, px * 0.25);
   const bob = Math.abs(frame) % 2 === 0 ? 0 : -1;
   const ox = x + 8 * px - 24 * u;
@@ -568,161 +552,186 @@ export function drawBossSprite(ctx, x, y, px, spriteId = 'boss_r', frame = 0) {
   };
 
   // Soft oval contact shadow
-  ctx.fillStyle = 'rgba(38, 28, 46, 0.26)';
-  ctx.fillRect(Math.round(ox + 14 * u), Math.round(oy + 60 * u), Math.round(20 * u), Math.round(3 * u));
+  ctx.fillStyle = 'rgba(42, 31, 54, 0.24)';
+  ctx.fillRect(Math.round(ox + 13 * u), Math.round(oy + 60 * u), Math.round(22 * u), Math.round(3 * u));
 
   // Back hair for female bosses
   if (spriteId === 'boss_a') {
-    r(13, 13, 22, 17, '#4d2536');
-    r(14, 14, 20, 15, '#733852');
-    r(15, 16, 2, 11, '#9c5473');
-    r(31, 16, 2, 11, '#9c5473');
+    r(11, 12, 26, 18, '#4d2034');
+    r(12, 13, 24, 16, '#7a3352');
+    r(13, 18, 2, 10, '#f06285'); // pink inner highlight!
+    r(33, 18, 2, 10, '#f06285');
   } else if (spriteId === 'boss_s') {
-    r(13, 13, 22, 16, '#6e3f35');
-    r(14, 14, 20, 14, '#8c5346');
+    r(11, 12, 26, 17, '#6b3b30');
+    r(12, 13, 24, 15, '#8f5243');
+    r(13, 16, 2, 10, '#b87663');
+    r(33, 16, 2, 10, '#b87663');
   }
 
-  // Legs & polished shoes
+  // Legs & bespoke footwear
   const legW = pal.female ? 5 : 6;
   const lx = pal.female ? 17 : 16;
-  r(lx, 47, legW, 11, '#312b3d');
-  r(26, 47, legW, 11, '#312b3d');
-  r(lx + 1, 48, 2, 9, '#463f57');
-  r(27, 48, 2, 9, '#463f57');
+  r(lx, 47, legW, 11, '#2f293d');
+  r(26, 47, legW, 11, '#2f293d');
+  r(lx + 1, 48, 2, 9, '#49415c');
+  r(27, 48, 2, 9, '#49415c');
   r(lx - 1, 57, legW + 1, 4, ink);
   r(26, 57, legW + 1, 4, ink);
   r(lx, 59, legW - 1, 1, '#fffdf7');
   r(27, 59, legW - 1, 1, '#fffdf7');
 
-  // Sloped-shoulder bespoke outfits (gy=28..47)
+  // Bespoke Boss Outfits & Silhouettes (gy = 29..47)
   const shL = pal.female ? 15 : 13;
   const torW = pal.female ? 18 : 22;
-  r(shL + 1, 28, torW - 2, 2, ink);
-  r(shL, 30, torW, 18, ink);
+  r(shL + 1, 29, torW - 2, 2, ink);
+  r(shL, 31, torW, 17, ink);
+
   if (spriteId === 'boss_r') {
-    r(14, 29, 20, 18, '#3f384a');
-    r(15, 29, 18, 2, '#625970');
-    r(18, 29, 12, 18, '#ea4f36');
-    r(22, 30, 4, 17, '#2d2233');
+    // 강철수: Broad quilted coral-orange utility vest over dark rolled-sleeve henley
+    r(14, 30, 20, 17, '#342d3f');
+    r(16, 30, 16, 17, '#ea4f36');
+    r(17, 34, 14, 1, '#c43b24'); r(17, 39, 14, 1, '#c43b24'); // quilted seams
+    r(22, 30, 4, 17, '#2a1f36'); r(23, 31, 2, 15, '#59657d');
     r(29, 34, 4, 2, '#f4b829');
+    // Arms (rolled sleeves showing forearms) + GLEAMING CHROME WRENCH held on right!
+    r(10, 31, 4, 10, ink); r(11, 31, 2, 5, '#342d3f'); r(11, 36, 2, 5, skin);
+    r(34, 31, 4, 10, ink); r(35, 31, 2, 5, '#342d3f'); r(35, 36, 2, 5, skin);
+    r(38, 26, 3, 16, '#8fa3b3'); r(39, 27, 1, 14, '#eef7fc'); // chrome wrench handle
+    r(36, 23, 7, 4, '#8fa3b3'); r(38, 23, 3, 2, '#eef7fc'); // wrench jaw
   } else if (spriteId === 'boss_i') {
-    r(14, 29, 20, 18, '#fffdf7');
-    r(14, 29, 2, 18, '#dfd3be');
-    r(32, 29, 2, 18, '#dfd3be');
-    r(20, 29, 8, 18, '#54b8ae');
-    r(23, 29, 2, 18, '#2d3b5c');
-    r(16, 35, 2, 4, '#ea4f36');
+    // 이박사: Flowing open ivory lab-coat over dark pixel-heart tee + cyan lanyard + RETRO HANDHELD CONSOLE!
+    r(14, 30, 20, 17, '#fffdf7');
+    r(14, 30, 2, 17, '#dfd3be'); r(32, 30, 2, 17, '#dfd3be');
+    r(19, 30, 10, 17, '#2d3352'); // dark pixel tee
+    r(22, 35, 4, 3, '#0eaf9b'); r(23, 36, 2, 1, '#7ef7c8'); // pixel heart emblem
+    r(21, 30, 1, 9, '#f4b829'); r(26, 30, 1, 9, '#f4b829'); // lanyard
+    r(10, 31, 4, 10, ink); r(11, 31, 2, 8, '#fffdf7'); r(11, 39, 2, 2, skin);
+    r(34, 31, 4, 10, ink); r(35, 31, 2, 8, '#fffdf7'); r(35, 39, 2, 2, skin);
+    // Glowing retro handheld console in right hand
+    r(36, 34, 7, 9, ink); r(37, 35, 5, 7, '#0eaf9b');
+    r(38, 36, 3, 3, '#fbff86'); r(38, 40, 1, 1, '#ea4f36'); r(40, 40, 1, 1, '#ffffff');
   } else if (spriteId === 'boss_a') {
-    r(16, 29, 16, 18, '#fff8eb');
-    r(16, 32, 16, 15, '#42364d');
-    r(17, 29, 14, 4, '#f4b829');
-    r(26, 32, 4, 10, '#f4b829');
-    r(27, 33, 2, 8, '#ffe694');
-    r(18, 38, 3, 2, '#f06285');
+    // 최아람: Chic cropped charcoal jacket + cream turtleneck + flowing golden scarf + PANTONE SWATCH FAN!
+    r(16, 30, 16, 17, '#3f344a');
+    r(20, 30, 8, 8, '#fff8eb');
+    r(17, 30, 14, 4, '#f4b829'); // golden scarf
+    r(26, 33, 4, 12, '#f4b829'); r(27, 34, 2, 10, '#ffe694');
+    r(12, 31, 4, 10, ink); r(13, 31, 2, 8, '#3f344a'); r(13, 39, 2, 2, skin);
+    r(32, 31, 4, 10, ink); r(33, 31, 2, 8, '#3f344a'); r(33, 39, 2, 2, skin);
+    // Colorful Pantone swatch fan in right hand
+    r(35, 35, 3, 7, '#f04f78'); r(37, 34, 3, 7, '#f4b829'); r(39, 36, 3, 6, '#5ec4ff');
   } else if (spriteId === 'boss_s') {
-    r(16, 29, 16, 18, '#2c946b');
-    r(18, 29, 12, 18, '#ede0c7');
-    r(19, 30, 10, 16, '#fffdf7');
-    r(22, 35, 4, 3, '#2c946b');
-    r(23, 36, 2, 1, '#98e6a8');
+    // 한소라: Cozy sage-green chunky cardigan over cream linen café dress + STEAMING LATTE MUG!
+    r(16, 30, 16, 17, '#2d946b');
+    r(19, 30, 10, 17, '#fffdf7');
+    r(19, 30, 1, 17, '#e6d8be'); r(28, 30, 1, 17, '#e6d8be');
+    r(22, 36, 4, 3, '#2d946b'); r(23, 37, 2, 1, '#98e6a8'); // embroidered leaf/paw
+    r(12, 31, 4, 10, ink); r(13, 31, 2, 8, '#2d946b'); r(13, 39, 2, 2, skin);
+    r(32, 31, 4, 10, ink); r(33, 31, 2, 8, '#2d946b'); r(33, 39, 2, 2, skin);
+    // Steaming latte mug in right hand
+    r(36, 36, 6, 6, ink); r(37, 37, 4, 4, '#fffdf7'); r(37, 37, 4, 1, '#a66b47');
+    r(38, 33 - (frame % 2), 1, 2, '#d8ebe4'); r(40, 32 - (frame % 2), 1, 2, '#d8ebe4');
   } else if (spriteId === 'boss_e') {
-    r(14, 29, 20, 18, '#2d2638');
-    r(15, 29, 18, 2, '#4c4666');
-    r(20, 29, 8, 18, '#fffdf7');
-    r(23, 29, 2, 18, '#f4b829');
-    r(16, 34, 3, 2, '#ffe694');
+    // 박대표: Double-breasted charcoal tuxedo blazer + satin lapels + champagne-gold tie + GOLDEN AUCTION GAVEL!
+    r(14, 30, 20, 17, '#292336');
+    r(15, 30, 18, 2, '#4c4669');
+    r(19, 30, 10, 17, '#fffdf7');
+    r(17, 31, 3, 9, '#4c4669'); r(28, 31, 3, 9, '#4c4669'); // satin peak lapels
+    r(23, 30, 2, 17, '#f4b829'); r(16, 35, 3, 2, '#ffe694'); // tie & pocket square
+    r(10, 31, 4, 10, ink); r(11, 31, 2, 8, '#292336'); r(11, 39, 2, 2, skin);
+    r(34, 31, 4, 10, ink); r(35, 31, 2, 8, '#292336'); r(35, 39, 2, 2, skin);
+    // Gleaming golden auction gavel!
+    r(37, 30, 2, 12, '#8d5b3e');
+    r(34, 27, 8, 4, '#f4b829'); r(35, 28, 6, 1, '#fff3b8');
   } else {
-    r(14, 29, 20, 18, '#fffdf7');
-    r(14, 29, 2, 18, '#cfe0eb');
-    r(32, 29, 2, 18, '#cfe0eb');
-    r(23, 29, 2, 18, '#4664b8');
-    r(28, 34, 4, 2, '#4664b8');
-    r(29, 34, 2, 1, '#99d6ff');
+    // 정기준: Pale-sky shirt + tailored dark-navy sweater vest + royal-blue tie + CLIPBOARD!
+    r(14, 30, 20, 17, '#eaf5fc');
+    r(16, 32, 16, 15, '#2b3a67'); // navy sweater vest
+    r(21, 30, 6, 5, '#eaf5fc');
+    r(23, 30, 2, 14, '#4664b8'); r(23, 36, 2, 1, '#e2ebf5'); // tie + silver clip
+    r(28, 35, 4, 3, '#fffdf7'); r(29, 36, 2, 1, '#4664b8'); // staff badge
+    r(10, 31, 4, 10, ink); r(11, 31, 2, 8, '#eaf5fc'); r(11, 39, 2, 2, skin);
+    r(34, 31, 4, 10, ink); r(35, 31, 2, 8, '#eaf5fc'); r(35, 39, 2, 2, skin);
+    // Clipboard in right hand
+    r(36, 33, 7, 10, '#7a4841'); r(37, 35, 5, 7, '#fffdf7'); r(38, 33, 3, 2, '#9babbf');
+    r(38, 37, 3, 1, '#4664b8'); r(38, 39, 3, 1, '#4664b8');
   }
 
-  // Arms & hands
-  r(shL - 3, 30, 3, 11, ink);
-  r(shL - 2, 30, 2, 9, pal.coat);
-  r(shL - 2, 39, 2, 2, skin);
-  r(shL + torW, 30, 3, 11, ink);
-  r(shL + torW, 30, 2, 9, pal.coat);
-  r(shL + torW, 39, 2, 2, skin);
-
-  // Sculpted rounded oval head (stepped corners + skinDeep selective outline)
-  r(21, 25, 6, 4, skinSh);
-  r(14, 16, 2, 4, skinSh);
-  r(32, 16, 2, 4, skinSh);
-  r(17, 8, 14, 1, skinDeep);
-  r(15, 9, 18, 15, skinDeep);
-  r(16, 9, 16, 15, skin);
-  r(17, 23, 14, 2, skinDeep);
-  r(18, 23, 12, 1, skinSh);
+  // Sculpted Larger Rounded Head (gy = 7..28)
+  r(21, 26, 6, 4, skinSh);
+  r(13, 17, 2, 4, skinSh); r(33, 17, 2, 4, skinSh);
+  r(17, 7, 14, 1, skinDeep);
+  r(15, 8, 18, 1, skinDeep);
+  r(14, 9, 20, 15, skinDeep);
+  r(15, 8, 18, 16, skin);
+  r(16, 23, 16, 3, skinDeep);
+  r(17, 23, 14, 2, skin);
+  r(19, 25, 10, 1, skinSh);
   r(18, 10, 12, 2, skinHi);
-  r(23, 18, 2, 1, skinSh);
+  r(23, 20, 2, 1, skinSh);
 
   if (spriteId === 'boss_r') {
-    r(16, 3, 16, 2, '#241e29');
-    r(14, 5, 20, 5, '#3f384a');
-    r(17, 5, 6, 1, '#685f78');
-    r(14, 9, 20, 3, '#ea4f36');
-    r(15, 6, 7, 4, '#594e5e');
-    r(26, 6, 7, 4, '#594e5e');
-    r(16, 7, 5, 2, '#f4b829');
-    r(27, 7, 5, 2, '#f4b829');
-    r(17, 7, 2, 1, '#fff3b8');
-    r(28, 7, 2, 1, '#fff3b8');
-    r(17, 14, 4, 1, ink); r(27, 14, 4, 1, ink);
-    r(17, 16, 4, 2, '#fffdf7'); r(27, 16, 4, 2, '#fffdf7');
-    r(18, 16, 2, 2, ink); r(28, 16, 2, 2, ink);
-    r(20, 21, 8, 2, ink); r(21, 21, 6, 1, '#fffdf7');
+    r(15, 2, 18, 2, '#221c29');
+    r(13, 4, 22, 6, '#3f384a');
+    r(17, 4, 6, 1, '#6c627d'); r(25, 4, 5, 1, '#6c627d');
+    r(13, 9, 22, 3, '#ea4f36'); r(34, 10, 4, 3, '#ea4f36'); // fluttering bandana knot!
+    r(14, 5, 8, 4, '#594e5e'); r(26, 5, 8, 4, '#594e5e');
+    r(15, 6, 6, 2, '#f4b829'); r(27, 6, 6, 2, '#f4b829');
+    r(16, 6, 2, 1, '#fff3b8'); r(28, 6, 2, 1, '#fff3b8');
+    r(16, 15, 5, 1, ink); r(27, 15, 5, 1, ink);
+    r(16, 17, 5, 2, '#fffdf7'); r(27, 17, 5, 2, '#fffdf7');
+    r(18, 17, 2, 2, ink); r(28, 17, 2, 2, ink);
+    r(20, 22, 8, 2, ink); r(21, 22, 6, 1, '#fffdf7');
   } else if (spriteId === 'boss_i') {
-    r(16, 3, 16, 2, '#24253d');
-    r(14, 5, 20, 6, '#36395c');
-    r(18, 5, 5, 1, '#586294'); r(26, 5, 4, 1, '#586294');
-    r(15, 10, 2, 5, '#36395c'); r(31, 10, 2, 5, '#36395c');
-    r(16, 14, 7, 5, ink); r(25, 14, 7, 5, ink); r(23, 16, 2, 1, ink);
-    r(17, 15, 5, 3, '#b8e4ff'); r(26, 15, 5, 3, '#b8e4ff');
-    r(17, 15, 2, 1, '#ffffff'); r(26, 15, 2, 1, '#ffffff');
-    r(19, 16, 2, 2, ink); r(28, 16, 2, 2, ink);
-    r(22, 21, 4, 1, skinDeep);
+    r(23, 1, 3, 3, '#36395c'); // bouncing ahoge!
+    r(15, 3, 18, 2, '#24253d');
+    r(13, 5, 22, 6, '#36395c');
+    r(17, 5, 5, 1, '#5d68a1'); r(26, 5, 5, 1, '#5d68a1');
+    r(14, 10, 2, 6, '#36395c'); r(32, 10, 2, 6, '#36395c');
+    r(15, 15, 8, 6, ink); r(25, 15, 8, 6, ink); r(23, 17, 2, 1, ink);
+    r(16, 16, 6, 4, '#b8ecff'); r(26, 16, 6, 4, '#b8ecff');
+    r(17, 16, 2, 1, '#ffffff'); r(27, 16, 2, 1, '#ffffff');
+    r(18, 17, 2, 2, ink); r(28, 17, 2, 2, ink);
+    r(21, 23, 6, 1, skinDeep);
   } else if (spriteId === 'boss_a') {
-    r(13, 2, 22, 6, '#bd2d56');
-    r(16, 1, 15, 4, '#f06285');
-    r(22, 1, 3, 2, '#fff3b8');
-    r(15, 8, 18, 3, '#57283c');
-    r(15, 10, 2, 12, '#733852'); r(31, 10, 2, 12, '#733852');
-    r(17, 14, 5, 1, ink); r(26, 14, 5, 1, ink);
-    r(18, 15, 4, 3, '#312642'); r(26, 15, 4, 3, '#312642');
-    r(18, 15, 1, 1, '#ffffff'); r(26, 15, 1, 1, '#ffffff');
-    r(19, 17, 2, 1, '#7d5f9e'); r(27, 17, 2, 1, '#7d5f9e');
-    r(16, 19, 2, 1, '#f498a8'); r(30, 19, 2, 1, '#f498a8');
-    r(22, 21, 4, 1, '#cc526b');
+    r(11, 1, 26, 6, '#c42b5c'); r(14, 0, 18, 4, '#f06285');
+    r(29, 3, 3, 3, '#fff3b8'); // golden star beret pin!
+    r(14, 8, 20, 3, '#572238');
+    r(14, 10, 2, 13, '#7a3352'); r(32, 10, 2, 13, '#7a3352');
+    r(13, 21, 2, 2, '#f4b829'); r(33, 21, 2, 2, '#f4b829'); // star earrings
+    r(16, 15, 6, 1, ink); r(26, 15, 6, 1, ink);
+    r(17, 16, 4, 4, '#2b1e3d'); r(27, 16, 4, 4, '#2b1e3d');
+    r(17, 16, 1, 2, '#ffffff'); r(27, 16, 1, 2, '#ffffff');
+    r(18, 19, 2, 1, '#9b7ec7'); r(28, 19, 2, 1, '#9b7ec7');
+    r(15, 20, 3, 1, '#f79eb0'); r(30, 20, 3, 1, '#f79eb0');
+    r(22, 23, 4, 1, '#d65874');
   } else if (spriteId === 'boss_s') {
-    r(19, 1, 10, 5, '#6e3f35');
-    r(21, 2, 6, 2, '#ad6e5c');
-    r(15, 5, 18, 6, '#8c5346');
-    r(18, 6, 5, 1, '#b87c6a'); r(26, 6, 4, 1, '#b87c6a');
-    r(15, 10, 2, 11, '#8c5346'); r(31, 10, 2, 11, '#8c5346');
-    r(18, 15, 4, 3, '#472a28'); r(26, 15, 4, 3, '#472a28');
-    r(18, 15, 1, 1, '#ffffff'); r(26, 15, 1, 1, '#ffffff');
-    r(16, 19, 2, 1, '#f498a8'); r(30, 19, 2, 1, '#f498a8');
-    r(21, 21, 6, 1, '#cc526b');
+    r(18, 0, 12, 6, '#6b3b30'); r(20, 1, 8, 3, '#b87663');
+    r(29, 2, 5, 1, '#f4b829'); // hair-stick!
+    r(14, 5, 20, 6, '#8f5243');
+    r(17, 6, 5, 1, '#c48370'); r(26, 6, 5, 1, '#c48370');
+    r(14, 10, 2, 12, '#8f5243'); r(32, 10, 2, 12, '#8f5243');
+    r(17, 16, 4, 4, '#472a28'); r(27, 16, 4, 4, '#472a28');
+    r(17, 16, 1, 2, '#ffffff'); r(27, 16, 1, 2, '#ffffff');
+    r(18, 19, 2, 1, '#a67458'); r(28, 19, 2, 1, '#a67458');
+    r(15, 20, 3, 1, '#f79eb0'); r(30, 20, 3, 1, '#f79eb0');
+    r(21, 23, 6, 1, '#d65874');
   } else if (spriteId === 'boss_e') {
-    r(16, 3, 16, 2, ink);
-    r(14, 5, 20, 6, '#2d2638');
-    r(17, 5, 6, 1, '#8c96ad'); r(26, 6, 4, 1, '#686e85');
-    r(16, 14, 7, 5, '#f4b829'); r(25, 14, 7, 5, '#f4b829'); r(23, 15, 2, 2, '#f4b829');
-    r(17, 15, 5, 3, '#1f1b2e'); r(26, 15, 5, 3, '#1f1b2e');
-    r(18, 15, 2, 1, '#ffe694'); r(27, 15, 2, 1, '#ffe694');
-    r(20, 21, 8, 2, ink); r(21, 21, 6, 1, '#fffdf7');
+    r(15, 2, 18, 2, ink);
+    r(13, 4, 22, 7, '#292336');
+    r(16, 5, 7, 1, '#a3adc7'); r(26, 6, 5, 1, '#7a829e'); // silver streaks
+    r(15, 15, 8, 5, '#f4b829'); r(25, 15, 8, 5, '#f4b829'); r(23, 16, 2, 2, '#f4b829');
+    r(16, 16, 6, 3, '#1a1626'); r(26, 16, 6, 3, '#1a1626');
+    r(17, 16, 2, 1, '#ffe694'); r(27, 16, 2, 1, '#ffe694');
+    r(19, 22, 10, 2, ink); r(20, 22, 8, 1, '#fffdf7');
   } else {
-    r(16, 3, 16, 2, '#242947');
-    r(14, 5, 20, 6, '#36416b');
-    r(19, 6, 2, 4, '#99d6ff');
-    r(16, 14, 7, 4, '#36416b'); r(25, 14, 7, 4, '#36416b'); r(23, 15, 2, 1, '#36416b');
-    r(17, 15, 5, 2, '#cceeff'); r(26, 15, 5, 2, '#cceeff');
-    r(19, 15, 2, 2, ink); r(28, 15, 2, 2, ink);
-    r(21, 21, 6, 1, skinDeep);
+    r(15, 2, 18, 2, '#242947');
+    r(13, 4, 22, 7, '#34406b');
+    r(18, 5, 2, 5, '#99d6ff'); // crisp 7:3 side part
+    r(15, 15, 8, 4, '#34406b'); r(25, 15, 8, 4, '#34406b'); r(23, 16, 2, 1, '#34406b');
+    r(16, 16, 6, 2, '#cceeff'); r(26, 16, 6, 2, '#cceeff');
+    r(18, 16, 2, 2, ink); r(28, 16, 2, 2, ink);
+    r(21, 23, 6, 1, skinDeep);
   }
 }
 
