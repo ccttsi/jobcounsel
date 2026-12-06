@@ -111,18 +111,27 @@ export function createGameEngine(bus, options = {}) {
     return state.profile;
   }
 
+  const PACE_SPEED_MAP = { very_slow: 0.58, slow: 0.78, normal: 1.0, fast: 1.28, very_fast: 1.60 };
+  const PACE_LIMIT_DIV = { very_slow: 0.68, slow: 0.84, normal: 1.0, fast: 1.18, very_fast: 1.38 };
+  const PACE_REVEAL_SEC = { very_slow: 4.8, slow: 4.0, normal: 3.2, fast: 2.5, very_fast: 1.9 };
+
+  function normalizePace(p) {
+    if (p === 'relaxed') return 'slow';
+    if (p === 'rush') return 'fast';
+    return PACE_SPEED_MAP[p] ? p : 'normal';
+  }
+
   function setPace(nextPace) {
-    if (nextPace === 'relaxed' || nextPace === 'normal' || nextPace === 'rush') {
-      if (state.pace !== nextPace) {
-        state.pace = nextPace;
-        state.paceHistory.push({ pace: nextPace, atSec: Math.round(state.elapsedSec), phase: state.fsmState });
-      }
+    const norm = normalizePace(nextPace);
+    if (state.pace !== norm) {
+      state.pace = norm;
+      state.paceHistory.push({ pace: norm, atSec: Math.round(state.elapsedSec), phase: state.fsmState });
     }
     return state.pace;
   }
 
   function paceSpeed() {
-    return state.pace === 'relaxed' ? 0.72 : state.pace === 'rush' ? 1.32 : 1.0;
+    return PACE_SPEED_MAP[state.pace] || 1.0;
   }
 
   function selectStore(storeData) {
@@ -403,7 +412,7 @@ export function createGameEngine(bus, options = {}) {
     const scaledLimit = nextEv.type === 'chain'
       ? Math.max(32, Math.round(baseLimit * 2.2))
       : Math.max(22, Math.round(baseLimit * 1.9));
-    const finalLimit = Math.round(scaledLimit / (state.pace === 'relaxed' ? 0.8 : state.pace === 'rush' ? 1.18 : 1.0));
+    const finalLimit = Math.round(scaledLimit / (PACE_LIMIT_DIV[state.pace] || 1.0));
     const entry = {
       id: `${nextEv.id}_${state.completedEventIds.length + state.activeQueue.length}`,
       baseId: nextEv.id,
@@ -465,7 +474,7 @@ export function createGameEngine(bus, options = {}) {
         return { mechanic: m, gridSize: size, anomalyIndex, normalIcon: cfg.normalIcon || '⚙', anomalyIcon: cfg.anomalyIcon || '✖', wrongClicks: 0 };
       }
       case 'order_memory':
-        return { mechanic: m, sequence: (cfg.sequence || ['▲', '●', '■', '◆']).slice(), revealSec: state.pace === 'relaxed' ? 4.0 : 3.2, input: [], wrongClicks: 0 };
+        return { mechanic: m, sequence: (cfg.sequence || ['▲', '●', '■', '◆']).slice(), revealSec: PACE_REVEAL_SEC[state.pace] || 3.2, input: [], wrongClicks: 0 };
       case 'swipe_sort':
         return { mechanic: m, items: (cfg.items || []).slice(), index: 0, correct: 0, wrong: 0, leftLabel: cfg.leftLabel || '왼쪽', rightLabel: cfg.rightLabel || '오른쪽' };
       case 'emotion_cue':
@@ -1023,7 +1032,7 @@ export function createGameEngine(bus, options = {}) {
 
       // Pacing tuned for ages 20s~50s: 0~20s calm single warmup; 20~58s steady 2-slot; 58~75s peak
       const sp = paceSpeed();
-      const maxConcurrent = state.elapsedSec < 20 ? 1 : (state.elapsedSec >= 58 && state.pace === 'rush') ? 3 : 2;
+      const maxConcurrent = state.elapsedSec < 20 ? 1 : (state.elapsedSec >= 58 && (state.pace === 'fast' || state.pace === 'very_fast')) ? 3 : 2;
       const baseInterval = state.elapsedSec < 20 ? 11.0 : state.elapsedSec < 58 ? 9.5 : 7.5;
       const spawnInterval = baseInterval / sp;
 

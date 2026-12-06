@@ -6,24 +6,27 @@
    - NO backdrop-filter, NO @media print, all interactive buttons >= 44x44px, 0 horizontal overflow. */
 
 :root {
-  color-scheme: dark;
-  --bg: #1f293a;
-  --panel: #29364d;
-  --panel-alt: #344561;
-  --surface-in: #182030;
-  --paper: #fff8eb;
-  --paper-ink: #1b2538;
-  --ink: #f4f7fb;
-  --muted: #a8bad4;
-  --line: #4e6488;
-  --acc: #ff6b35;
+  color-scheme: light;
+  --bg: #eef4ec;
+  --panel: #fbf8f1;
+  --panel-alt: #edf5f0;
+  --surface-in: #e3ede7;
+  --paper: #fffdf7;
+  --paper-ink: #1f303d;
+  --ink: #1f303d;
+  --muted: #526b78;
+  --line: #8aa8a1;
+  --line-strong: #2a444d;
+  --acc: #f26a3d;
   --acc-ink: #ffffff;
-  --teal: #18b8a4;
-  --gold: #f9c22b;
-  --ok: #30b87a;
-  --danger: #f04f68;
-  --shadow: 2px 2px 0 #101724;
-  --shadow-lg: 4px 4px 0 #101724;
+  --teal: #18a999;
+  --teal-dark: #0f766a;
+  --gold: #f4b829;
+  --gold-ink: #9c5600;
+  --ok: #27a36a;
+  --danger: #e0485c;
+  --shadow: 2px 2px 0 #b3c7c0;
+  --shadow-lg: 4px 4px 0 #9ab4ab;
 }
 
 *,
@@ -2478,7 +2481,7 @@ body {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px 12px;
   align-content: start;
-  overflow: hidden;
+  overflow-y: auto;
 }
 
 .ar-wtab-pane.ar-wtab-pace {
@@ -3075,7 +3078,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  overflow: hidden;
+  overflow-y: auto;
 }
 
 .ar-pane-title {
@@ -3100,29 +3103,72 @@ body {
 }
 
 .ar-pace-inline {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
   display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .ar-pace-inline .ar-pace-row {
-  width: 200px;
-  flex-shrink: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.ar-pace-inline .ar-pace-row .ar-toggle {
+  width: 100%;
+  min-width: 0;
+  padding: 4px 2px;
+  font-size: 11.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .ar-pace-inline .ar-crt-wrap {
-  width: 190px;
-  flex-shrink: 0;
+  flex: 1 1 0;
+  min-height: 76px;
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
 }
 
 .ar-pace-inline .ar-pace-canvas {
-  height: 52px;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: fill;
+}
+
+.ar-wtab-pane.ar-wtab-pace:not(.hidden) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  gap: 6px;
+}
+
+@media (max-width: 420px) {
+  .ar-pace-inline .ar-pace-row .ar-toggle {
+    font-size: 10px;
+    padding: 3px 1px;
+  }
 }
 
 /* ---- Laptop & Desktop (min-width: 900px & min-height: 620px):
-   ZERO empty void! Show ALL 3 structured modules simultaneously with 0px scroll! ---- */
-@media (min-width: 900px) and (min-height: 620px) {
+   Clean 2-Tab Switch: Tab 1 (캐릭터 꾸미기: Face + Outfit) | Tab 2 (진행 속도 · 풀높이 라이브 미리보기) ---- */
+.ar-wtab-desk {
+  display: none;
+}
+
+@media (min-width: 900px) {
   .ar-customize {
     grid-template-columns: 300px minmax(0, 1fr);
     max-height: min(640px, 100%);
@@ -3137,6 +3183,16 @@ body {
     margin: 0 auto;
   }
   .ar-wtab-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ar-wtab-desk {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ar-wtab-mob {
     display: none;
   }
   .ar-pane-title {
@@ -3145,30 +3201,35 @@ body {
   .ar-wardrobe-body {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    justify-content: space-between;
+    gap: 10px;
+    justify-content: flex-start;
   }
-  .ar-wtab-pane,
-  .ar-wtab-pane.hidden {
-    display: grid !important;
-    flex: 0 0 auto;
+  .ar-wtab-pane:not(.hidden) {
+    display: grid;
+    flex: 1 1 0;
+    min-height: 0;
     background: var(--surface-in);
-    border: 2px solid var(--line);
-    padding: 8px 11px;
-    gap: 7px 12px;
+    border: 2px solid #9ab5ae;
+    padding: 12px 14px;
+    gap: 10px 14px;
+    align-content: start;
   }
-  .ar-wtab-pane.ar-wtab-pace {
-    grid-template-columns: 1fr;
-    padding: 7px 11px;
-    gap: 6px;
+  .ar-wtab-pane.ar-wtab-pace:not(.hidden) {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+    height: 100%;
+    padding: 12px 14px;
+    gap: 10px;
   }
   .ar-field label {
-    font-size: 11.5px;
+    font-size: 12px;
   }
   .ar-toggle {
-    min-height: 30px;
-    padding: 3px 8px;
-    font-size: 12px;
+    min-height: 34px;
+    padding: 4px 10px;
+    font-size: 12.5px;
   }
 }
 
@@ -3273,10 +3334,10 @@ body {
   .ar-stage-canvas {
     flex: 0 0 auto;
     width: 100%;
-    height: auto;
-    max-height: 170px;
-    aspect-ratio: 16 / 10;
-    object-fit: contain;
+    height: 192px;
+    max-height: 192px;
+    aspect-ratio: auto;
+    object-fit: fill;
   }
   .ar-rush-bar { padding: 3px 6px; gap: 6px; }
   .ar-fever-top { font-size: 10px; }
@@ -3304,8 +3365,8 @@ body {
   .ar-mg-arena,
   .ar-mg-arena.is-gauge,
   .ar-mg-arena.is-sort {
-    height: 86px;
-    max-height: 86px;
+    height: 80px;
+    max-height: 80px;
     width: 100%;
     aspect-ratio: auto;
     object-fit: contain;
@@ -3316,4 +3377,838 @@ body {
   .ar-choice-list { gap: 4px; }
   .ar-choice-btn { min-height: 34px; padding: 5px 9px; font-size: 12px; }
   .ar-deck-panel .ar-btn { min-height: 30px; padding: 3px 8px; font-size: 11.5px; }
+}
+
+/* ============================================================================
+   Checkpoint 8B: Bright, Lively, Eye-Comfortable Daylight Mint-Cream Theme
+   Soft sage-cream bg + sunlit ivory panels + fresh mint-teal + warm coral/gold
+   Zero dark gloom, zero blinding pure white glare, crisp readable contrast.
+   ============================================================================ */
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.ar-topbar {
+  background: #f8fbf6;
+  border-bottom: 3px solid var(--line-strong);
+  color: var(--ink);
+}
+
+.ar-brand-btn,
+.ar-top-actions .ar-btn,
+.ar-top-actions .ar-btn-sm {
+  background: #ffffff;
+  color: var(--ink);
+  border-color: var(--line-strong);
+  box-shadow: 2px 2px 0 #b3c7c0;
+}
+
+.ar-hud-chip {
+  background: #e6f2ec;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.ar-hud-chip strong {
+  color: var(--gold-ink);
+}
+
+.ar-btn {
+  background: #ffffff;
+  color: var(--ink);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow);
+}
+
+.ar-btn-primary {
+  background: var(--acc);
+  color: #ffffff;
+  border-color: var(--line-strong);
+  box-shadow: 0 4px 0 #b5421d, 4px 4px 0 #9ab4ab;
+}
+
+.ar-btn-gold {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.ar-avatar-box,
+.ar-hero-panel {
+  background: var(--panel);
+  border: 3px solid var(--line-strong);
+  box-shadow: var(--shadow-lg);
+}
+
+.ar-wage-ticker {
+  background: #fff6db;
+  border: 2px solid #e09f1f;
+  color: var(--ink);
+}
+
+.ar-wage-ticker strong {
+  color: #c4541a;
+}
+
+.ar-stage-bezel {
+  border: 3px solid var(--line-strong);
+  box-shadow: 2px 2px 0 #b3c7c0;
+}
+
+.ar-pixel-pill {
+  background: var(--teal);
+  color: #ffffff;
+  border-color: var(--line-strong);
+}
+
+.ar-ready-chip {
+  background: #e0f5f1;
+  border-color: var(--teal);
+  color: var(--teal-dark);
+}
+
+.ar-wtab-pane {
+  background: var(--surface-in);
+  border-color: #9ab5ae;
+}
+
+.ar-pane-title {
+  color: var(--teal-dark);
+  border-bottom-color: #9ab5ae;
+}
+
+.ar-pane-pip {
+  background: var(--gold);
+  border-color: var(--line-strong);
+}
+
+.ar-field label {
+  color: #3d5966;
+}
+
+.ar-toggle {
+  background: #ffffff;
+  color: #36505c;
+  border-color: #8aa8a1;
+}
+
+.ar-toggle[aria-pressed="true"] {
+  background: var(--teal);
+  color: #ffffff;
+  border-color: #135c55;
+  box-shadow: 2px 2px 0 #135c55;
+}
+
+.ar-wtab {
+  background: #e3ede7;
+  color: #36505c;
+  border-color: #8aa8a1;
+}
+
+.ar-wtab.is-active {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.ar-crt-wrap,
+.ar-pace-canvas {
+  background: #eaf4ef;
+  border-color: var(--line-strong);
+  box-shadow: none;
+}
+
+.ar-nametag-badge {
+  background: var(--paper);
+  color: var(--paper-ink);
+  border-color: var(--line-strong);
+  box-shadow: 3px 3px 0 #9ab4ab;
+}
+
+.ar-nametag-top {
+  background: var(--acc);
+  border-bottom-color: var(--line-strong);
+}
+
+.ar-nametag-sub {
+  color: var(--teal-dark);
+}
+
+/* Street & Store Strip */
+.ar-street-stage {
+  background: #dce8e2;
+  border: 3px solid var(--line-strong);
+}
+
+.ar-store-row {
+  background: var(--panel);
+  color: var(--ink);
+  border: 2px solid #8aa8a1;
+  border-top: 3px solid var(--teal);
+  box-shadow: var(--shadow);
+}
+
+.ar-store-row.is-selected {
+  background: #fff6db;
+  border-color: var(--gold);
+}
+
+/* Tutorial & Opening Cabinets */
+.ar-vn-card,
+.ar-open-card {
+  background: var(--panel);
+  border: 3px solid var(--line-strong);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+
+.ar-vn-header {
+  background: #e3f0ea;
+  border: 2px solid #8aa8a1;
+  color: var(--ink);
+}
+
+.ar-vn-store-tag,
+.ar-vn-memo-title,
+.ar-open-title {
+  color: var(--ink);
+}
+
+.ar-vn-wage-pill,
+.ar-open-axis-pill {
+  background: #fff6db;
+  border-color: #e09f1f;
+  color: var(--gold-ink);
+}
+
+.ar-vn-box,
+.ar-vn-memo,
+.ar-open-right,
+.ar-open-zones-box {
+  background: var(--surface-in);
+  border-color: #8aa8a1;
+  color: var(--ink);
+}
+
+.ar-vn-speech-frame,
+.ar-open-quote-frame,
+.ar-vn-advance-pad,
+.ar-vn-pad-note,
+.ar-open-spec {
+  background: #ffffff;
+  border-color: #8aa8a1;
+  color: var(--ink);
+}
+
+.ar-vn-text,
+.ar-open-quote,
+.ar-vn-pad-hint,
+.ar-vn-checklist li {
+  color: var(--ink);
+}
+
+.ar-vn-step,
+.ar-vn-memo-meta,
+.ar-spec-k,
+.ar-vn-foot-hint,
+.ar-vn-kbd-hint {
+  color: var(--muted);
+}
+
+.ar-spec-v {
+  color: var(--teal-dark);
+}
+
+.ar-vn-chip,
+.ar-open-zone-chip,
+.ar-open-sig-chip {
+  background: #ffffff;
+  border-color: #8aa8a1;
+  color: var(--ink);
+}
+
+.ar-vn-choices .ar-choice-btn,
+.ar-choice-btn {
+  background: #ffffff;
+  border: 2px solid var(--line-strong);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 #b3c7c0;
+}
+
+.ar-vn-choices .ar-choice-btn:hover,
+.ar-choice-btn:hover {
+  background: #e2f6f2;
+  border-color: var(--teal);
+}
+
+.ar-choice-num {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.ar-tradeoff-tag {
+  background: #fff3cc;
+  border: 1px solid #d99714;
+  color: #8c4d00;
+}
+
+/* Play Stage & Deck */
+.ar-stage-wrap {
+  background: var(--panel);
+  border: 3px solid var(--line-strong);
+}
+
+.ar-stage-canvas {
+  border: 2px solid var(--line-strong);
+}
+
+.ar-rush-bar {
+  background: var(--surface-in);
+  border: 2px solid #8aa8a1;
+}
+
+.ar-fever-label {
+  color: var(--ink);
+}
+
+.ar-fever-box.is-fever .ar-fever-label {
+  color: #c43b1a;
+}
+
+.ar-fever-pct {
+  color: var(--gold-ink);
+}
+
+.ar-fever-track {
+  background: #cfe0da;
+  border-color: var(--line-strong);
+}
+
+.ar-rush-btn {
+  background: #dde8e3;
+  border-color: #8aa8a1;
+  color: #5b737d;
+}
+
+.ar-rush-btn.is-ready {
+  background: var(--gold);
+  border-color: var(--line-strong);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--line-strong);
+}
+
+.ar-rush-kbd {
+  background: var(--line-strong);
+  color: #fbff86;
+}
+
+.ar-queue-btn {
+  background: #ffffff;
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.ar-q-sec {
+  color: #c4541a;
+}
+
+.ar-deck-panel {
+  background: var(--panel);
+  border: 3px solid var(--line-strong);
+  color: var(--ink);
+}
+
+.ar-deck-title {
+  color: var(--ink);
+}
+
+.ar-deck-prompt {
+  color: #36505c;
+}
+
+.ar-mg-sort-card {
+  background: #fff6db;
+  border-color: #d99714;
+  color: var(--ink);
+}
+
+.ar-mg-chute-pill,
+.ar-mg-gauge-chip {
+  background: #ffffff;
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+/* Modals, Toast, Footer */
+.ar-modal-card {
+  background: var(--panel);
+  color: var(--ink);
+  border: 3px solid var(--line-strong);
+}
+
+.ar-toast {
+  background: #1f303d;
+  color: #fffdf7;
+  border: 2px solid var(--gold);
+}
+
+.ar-footer {
+  background: var(--surface-in);
+  border-top: 2px solid #9ab5ae;
+  color: var(--muted);
+}
+
+.ar-footer a {
+  color: var(--teal-dark);
+}
+
+/* ---- Symmetrical, Balanced Result Screen Action Panel ---- */
+.ar-next-panel {
+  background: var(--panel);
+  border: 3px solid var(--line-strong);
+  box-shadow: var(--shadow-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-self: start;
+}
+
+.ar-next-panel .ar-pane-title {
+  display: flex;
+}
+
+.ar-next-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.ar-receipt-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  align-items: stretch;
+  padding-top: 2px;
+}
+
+.ar-rc-btn {
+  width: 100%;
+  height: 50px;
+  min-height: 50px;
+  padding: 0 10px;
+  font-size: 14px;
+  font-weight: 900;
+  white-space: nowrap;
+  border: 2px solid var(--line-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.ar-rc-btn-coral {
+  background: var(--acc);
+  color: #ffffff;
+  box-shadow: 0 4px 0 #b5421d, 3px 3px 0 #9ab4ab;
+}
+
+.ar-rc-btn-teal {
+  background: var(--teal);
+  color: #ffffff;
+  box-shadow: 0 4px 0 #0f6e64, 3px 3px 0 #9ab4ab;
+}
+
+/* ============================================================================
+   Checkpoint 8C: Short-Height Safe Mode (Never Crush or Clip Elements!)
+   Unlocks clean vertical scrolling when viewport height < 640px (e.g. phone
+   landscape 844x390 / 915x412, foldable inner, split-screen or DevTools open).
+   ============================================================================ */
+@media (max-height: 639px) {
+  html,
+  body {
+    height: auto !important;
+    min-height: 100dvh;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+  .ar-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    min-height: 44px;
+    padding: 4px 10px;
+  }
+  .ar-brand-btn,
+  .ar-hud-chip,
+  .ar-top-actions .ar-btn,
+  .ar-top-actions .ar-btn-sm {
+    height: 34px;
+    min-height: 34px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  .ar-main {
+    flex: 1 0 auto;
+    height: auto !important;
+    overflow: visible !important;
+    align-items: flex-start;
+    padding: 10px 12px 16px;
+  }
+  .ar-main > section:not(.hidden) {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .ar-customize {
+    height: auto !important;
+    max-height: none !important;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+  .ar-avatar-box {
+    height: auto !important;
+    justify-content: flex-start;
+    padding: 10px;
+    gap: 8px;
+  }
+  .ar-stage-bezel {
+    flex: 0 0 auto !important;
+    width: 176px !important;
+    height: 176px !important;
+    min-height: 176px !important;
+    max-height: none !important;
+    margin: 0 auto;
+  }
+  .ar-hero-panel {
+    height: auto !important;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .ar-h1 {
+    font-size: 18px;
+  }
+  .ar-wtab {
+    min-height: 34px;
+    font-size: 12.5px;
+  }
+  .ar-wardrobe-body,
+  .ar-wtab-pane,
+  .ar-wtab-pane:not(.hidden),
+  .ar-wtab-pane.ar-wtab-pace:not(.hidden) {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 10px 12px;
+    gap: 8px 12px;
+  }
+  .ar-field label {
+    font-size: 12px;
+  }
+  .ar-toggle {
+    min-height: 32px;
+    min-width: 38px;
+    padding: 4px 9px;
+    font-size: 12px;
+  }
+  .ar-btn-arcade,
+  .ar-cta-bar .ar-btn {
+    min-height: 40px;
+    padding: 6px 16px;
+    font-size: 14px;
+  }
+  .ar-pace-inline .ar-crt-wrap {
+    flex: 0 0 auto !important;
+    height: 220px !important;
+    min-height: 220px !important;
+  }
+  .ar-vn-card,
+  .ar-open-card {
+    height: auto !important;
+    max-height: none !important;
+    min-height: 440px;
+    overflow: visible !important;
+  }
+  .ar-vn-body,
+  .ar-open-body {
+    height: auto;
+  }
+  .ar-vn-left,
+  .ar-vn-box,
+  .ar-open-left,
+  .ar-open-right {
+    height: auto !important;
+  }
+  .ar-vn-stage,
+  .ar-open-stage {
+    flex: 0 0 auto;
+    min-height: 200px;
+  }
+  .ar-play-grid {
+    height: auto !important;
+    max-height: none !important;
+    align-items: start;
+  }
+  .ar-stage-wrap {
+    height: auto !important;
+  }
+  .ar-stage-canvas {
+    min-height: 240px;
+    height: auto;
+  }
+  .ar-deck-panel {
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .ar-receipt-wrap,
+  .ar-receipt {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .ar-footer {
+    display: flex;
+  }
+}
+
+@media (max-width: 640px) and (max-height: 639px) {
+  .ar-customize {
+    grid-template-columns: 1fr;
+  }
+  .ar-stage-bezel {
+    width: 112px !important;
+    height: 112px !important;
+    min-height: 112px !important;
+  }
+  .ar-stage-canvas {
+    min-height: 192px;
+    height: 192px;
+  }
+}
+
+/* ============================================================================
+   Checkpoint 8D: Exaggerated Choice Micro-Interactions (Squish-Bounce + Shards + Micro-Shake)
+   & NPC Conversational Speech Banner + Crisp Pixel Action Icons
+   ============================================================================ */
+#arJuiceCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  image-rendering: pixelated;
+}
+
+@keyframes arSquishPop {
+  0%   { transform: scale(1, 1) translateY(0); }
+  22%  { transform: scale(0.91, 1.12) translateY(3px); }
+  52%  { transform: scale(1.06, 0.91) translateY(-3px); }
+  76%  { transform: scale(0.98, 1.03) translateY(1px); }
+  100% { transform: scale(1, 1) translateY(0); }
+}
+
+@keyframes arChipBounce {
+  0%   { transform: scale(1, 1); }
+  30%  { transform: scale(0.92, 1.09) translateY(2px); }
+  65%  { transform: scale(1.05, 0.95) translateY(-1px); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes arScreenMicroShake {
+  0%   { transform: translate3d(0, 0, 0); }
+  20%  { transform: translate3d(-3px, 2px, 0); }
+  45%  { transform: translate3d(3px, -2px, 0); }
+  70%  { transform: translate3d(-2px, -1px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.ar-choice-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  transform-origin: center center;
+  transition: transform 0.14s cubic-bezier(0.22, 1.4, 0.36, 1), background-color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.ar-choice-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 3px 4px 0 #9ab4ab;
+}
+
+.ar-choice-btn:active {
+  transform: scale(0.94, 1.07) translateY(2px);
+}
+
+.ar-choice-btn.is-juicy-press {
+  animation: arSquishPop 0.28s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+  background: #fff3cc !important;
+  border-color: var(--acc) !important;
+  box-shadow: 0 0 0 2px var(--gold), 3px 3px 0 var(--line-strong) !important;
+  position: relative;
+  z-index: 3;
+}
+
+.ar-toggle.is-juicy-tap,
+.ar-btn.is-juicy-tap {
+  animation: arChipBounce 0.22s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.is-micro-shake {
+  animation: arScreenMicroShake 0.18s steps(2, end);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-choice-btn.is-juicy-press,
+  .ar-toggle.is-juicy-tap,
+  .ar-btn.is-juicy-tap,
+  .is-micro-shake {
+    animation: none !important;
+  }
+}
+
+/* ---- Crisp Pixel Choice Action Icon Badges ---- */
+.ar-choice-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  border: 2px solid var(--line-strong);
+  background: #e6f3ee;
+  color: var(--ink);
+  box-shadow: 1px 1px 0 rgba(42, 68, 77, 0.35);
+}
+
+.ar-choice-ico svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.ar-choice-ico.is-axis-R { background: #ffe4dc; color: #b53517; border-color: #c94c26; }
+.ar-choice-ico.is-axis-I { background: #ddf2fa; color: #135a7a; border-color: #1e7aa3; }
+.ar-choice-ico.is-axis-A { background: #f8e4fb; color: #7e258c; border-color: #a63cb5; }
+.ar-choice-ico.is-axis-S { background: #def7ec; color: #10694b; border-color: #189169; }
+.ar-choice-ico.is-axis-E { background: #fff1cc; color: #8f4e00; border-color: #d68e13; }
+.ar-choice-ico.is-axis-C { background: #e6ecf7; color: #24406e; border-color: #3f6096; }
+
+.ar-choice-label {
+  flex: 1 1 0;
+  min-width: 0;
+  line-height: 1.32;
+}
+
+/* ---- NPC & Situational Illustration Speech Banner in Play Deck ---- */
+.ar-deck-scene {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 9px;
+  background: var(--surface-in);
+  border: 2px solid #8aa8a1;
+  margin-bottom: 2px;
+}
+
+.ar-deck-npc-cv {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  background: #fffdf7;
+  border: 2px solid var(--line-strong);
+  box-shadow: 2px 2px 0 #b3c7c0;
+  image-rendering: pixelated;
+}
+
+.ar-deck-bubble {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  background: #ffffff;
+  border: 2px solid var(--line-strong);
+  padding: 6px 10px;
+  box-shadow: 2px 2px 0 #b3c7c0;
+}
+
+.ar-deck-bubble::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 50%;
+  margin-top: -5px;
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-right: 7px solid var(--line-strong);
+}
+
+.ar-deck-bubble::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: 50%;
+  margin-top: -4px;
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-right: 5px solid #ffffff;
+}
+
+.ar-deck-bubble .ar-deck-prompt {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.38;
+  color: var(--ink);
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+@media (max-width: 640px) {
+  .ar-deck-scene {
+    gap: 6px;
+    padding: 4px 6px;
+    margin-bottom: 0;
+  }
+  .ar-deck-npc-cv {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+  }
+  .ar-deck-bubble {
+    padding: 4px 7px;
+  }
+  .ar-deck-bubble .ar-deck-prompt {
+    font-size: 11px;
+    line-height: 1.28;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .ar-choice-ico {
+    width: 21px;
+    height: 21px;
+    flex: 0 0 21px;
+  }
+  .ar-choice-ico svg {
+    width: 13px;
+    height: 13px;
+  }
+  .ar-choice-btn {
+    gap: 6px;
+    min-height: 33px;
+    padding: 4px 7px;
+    font-size: 11.5px;
+  }
 }

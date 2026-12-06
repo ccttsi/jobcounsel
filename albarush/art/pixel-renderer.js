@@ -719,11 +719,13 @@ export function createPixelStageRenderer(canvas) {
 
   const LOGICAL_W = 640;
   const LOGICAL_H = 400;
+  let curW = LOGICAL_W;
+  let curH = LOGICAL_H;
 
   function hitTestZone(clientX, clientY) {
     const rect = canvas.getBoundingClientRect();
-    const scaleX = LOGICAL_W / Math.max(1, rect.width);
-    const scaleY = LOGICAL_H / Math.max(1, rect.height);
+    const scaleX = curW / Math.max(1, rect.width);
+    const scaleY = curH / Math.max(1, rect.height);
     const cx = (clientX - rect.left) * scaleX;
     const cy = (clientY - rect.top) * scaleY;
     for (const zr of zoneRects) {
@@ -765,11 +767,14 @@ export function createPixelStageRenderer(canvas) {
       }
     }
 
-    const W = LOGICAL_W;
-    const H = LOGICAL_H;
+    const isMobileStage = canvas.clientWidth > 0 && canvas.clientWidth <= 520;
+    curW = isMobileStage ? 400 : LOGICAL_W;
+    curH = isMobileStage ? 240 : LOGICAL_H;
+    const W = curW;
+    const H = curH;
     ctx.imageSmoothingEnabled = false;
     ctx.save();
-    ctx.scale(canvas.width / LOGICAL_W, canvas.height / LOGICAL_H);
+    ctx.scale(canvas.width / W, canvas.height / H);
 
     // Trauma-based integer pixel screen shake
     const shakeMag = trauma > 0 ? trauma * trauma * 7 : gameState.activeModifier === 'shake' ? 2 : 0;
@@ -796,17 +801,33 @@ export function createPixelStageRenderer(canvas) {
         ? gameState.miniState.route[gameState.miniState.step]
         : null;
 
-    for (const z of zones) {
-      const zw = 128;
-      const zh = 68;
+    const mobileSlots = [
+      { x: 14, y: 58 },
+      { x: W - 172 - 14, y: 58 },
+      { x: 14, y: 150 },
+      { x: W - 172 - 14, y: 150 },
+    ];
+    let focusedMobileCenter = null;
+
+    for (let zi = 0; zi < zones.length; zi++) {
+      const z = zones[zi];
+      const zw = isMobileStage ? 172 : 128;
+      const zh = isMobileStage ? 78 : 68;
       const minY = Math.round(H * 0.27) + 14;
-      const zx = Math.max(12, Math.min(W - zw - 12, Math.round(z.x * W - zw / 2)));
-      const zy = Math.max(minY, Math.min(H - zh - 10, Math.round(z.y * H - zh / 2)));
+      const zx = isMobileStage
+        ? mobileSlots[zi % 4].x
+        : Math.max(12, Math.min(W - zw - 12, Math.round(z.x * W - zw / 2)));
+      const zy = isMobileStage
+        ? mobileSlots[zi % 4].y
+        : Math.max(minY, Math.min(H - zh - 10, Math.round(z.y * H - zh / 2)));
       zoneRects.push({ id: z.id, x: zx, y: zy, w: zw, h: zh });
 
       const queuedHere = activeQueue.find((q) => q.event.zone === z.id);
       const isFocused = queuedHere && queuedHere.id === activeEventId;
       const isSpatialTarget = spatialNextZone === z.id;
+      if (isMobileStage && (isFocused || (!focusedMobileCenter && zi === 0))) {
+        focusedMobileCenter = { x: zx + Math.round(zw / 2), y: zy + Math.round(zh / 2) };
+      }
 
       // Bespoke store-specific integrated pixel workstation
       if (store && store.id) {
@@ -818,23 +839,25 @@ export function createPixelStageRenderer(canvas) {
       ctx.lineWidth = isFocused || isSpatialTarget ? 3 : 2;
       ctx.strokeRect(zx + 1, zy + 1, zw - 2, zh - 2);
 
-      // High-contrast readable label pill at bottom of station
+      // High-contrast readable label pill at bottom of station (enlarged for mobile!)
+      const pillH = isMobileStage ? 22 : 17;
+      const pillY = zy + zh - (isMobileStage ? 31 : 27);
       ctx.fillStyle = isFocused ? '#182030' : '#1b2538';
-      ctx.fillRect(zx + 2, zy + zh - 27, zw - 4, 17);
+      ctx.fillRect(zx + 2, pillY, zw - 4, pillH);
       ctx.strokeStyle = isFocused ? '#f9c22b' : '#4e6488';
       ctx.lineWidth = 1;
-      ctx.strokeRect(zx + 2.5, zy + zh - 26.5, zw - 5, 16);
+      ctx.strokeRect(zx + 2.5, pillY + 0.5, zw - 5, pillH - 1);
       ctx.fillStyle = isFocused ? '#fbff86' : '#ffffff';
-      ctx.font = 'bold 14px Pretendard, sans-serif';
+      ctx.font = isMobileStage ? 'bold 16px Pretendard, sans-serif' : 'bold 14px Pretendard, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(z.label, zx + zw / 2, zy + zh - 18, zw - 8);
+      ctx.fillText(z.label, zx + zw / 2, pillY + Math.round(pillH / 2), zw - 8);
 
       // Shrinking deadline progress bar directly inside the zone block
       if (queuedHere) {
         const ratio = Math.max(0, Math.min(1, queuedHere.remainingSec / Math.max(1, queuedHere.maxSec || 22)));
         const barX = zx + 4;
-        const barY = zy + zh - 9;
+        const barY = zy + zh - (isMobileStage ? 8 : 9);
         const barW = zw - 8;
         ctx.fillStyle = '#2e222f';
         ctx.fillRect(barX, barY, barW, 5);
@@ -857,19 +880,40 @@ export function createPixelStageRenderer(canvas) {
       }
     }
 
+    // Large legible store signboard on mobile zoomed stage
+    if (isMobileStage && store) {
+      ctx.fillStyle = '#182030';
+      ctx.fillRect(108, 8, 184, 24);
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(109, 9, 182, 22);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 15px Pretendard, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(store.shortName || store.name, 200, 20, 172);
+    }
+
     // Draw Boss near top-right wall
     const frame = Math.floor(animTime * 4);
     if (store && store.boss) {
-      drawBossSprite(ctx, Math.round(W * 0.84) - 24, Math.round(H * 0.14), 3, store.boss.spriteId, frame);
+      drawBossSprite(
+        ctx,
+        isMobileStage ? W - 64 : Math.round(W * 0.84) - 24,
+        isMobileStage ? 6 : Math.round(H * 0.14),
+        isMobileStage ? 3 : 3,
+        store.boss.spriteId,
+        frame
+      );
     }
 
     // Draw Player Avatar with Squash & Stretch + 0.08s Pure White Hit-Flash
-    const pDrawX = Math.round(playerPos.x * W);
-    const pDrawY = Math.round(playerPos.y * H);
+    const pDrawX = isMobileStage && focusedMobileCenter ? focusedMobileCenter.x : Math.round(playerPos.x * W);
+    const pDrawY = isMobileStage && focusedMobileCenter ? focusedMobileCenter.y - 6 : Math.round(playerPos.y * H);
     ctx.save();
     ctx.translate(pDrawX, pDrawY + 12);
     ctx.scale(scaleX, scaleY);
-    drawPlayerSprite(ctx, -24, -48, 3, gameState.profile, frame);
+    drawPlayerSprite(ctx, -24, -48, isMobileStage ? 3.4 : 3, gameState.profile, frame);
     if (flashTimer > 0) {
       ctx.fillStyle = '#ffffff';
       ctx.globalAlpha = 0.78;

@@ -40,6 +40,270 @@ const LOGO_MAP = {
   c: '/albarush/logo-concept-c.svg',
 };
 
+// Crisp 16x16 Pixel SVG Action Icons for Choice Buttons (instant visual scannability)
+const PIXEL_CHOICE_ICONS = {
+  R: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="9" y="2" width="4" height="2" fill="currentColor"/><rect x="8" y="3" width="2" height="4" fill="currentColor"/><rect x="11" y="4" width="3" height="2" fill="currentColor"/><rect x="6" y="6" width="4" height="2" fill="currentColor"/><rect x="4" y="8" width="4" height="2" fill="currentColor"/><rect x="2" y="10" width="4" height="4" fill="currentColor"/></svg>',
+  I: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="2" width="5" height="2" fill="currentColor"/><rect x="2" y="4" width="2" height="5" fill="currentColor"/><rect x="9" y="4" width="2" height="5" fill="currentColor"/><rect x="4" y="9" width="5" height="2" fill="currentColor"/><rect x="9" y="9" width="2" height="2" fill="currentColor"/><rect x="11" y="11" width="3" height="3" fill="currentColor"/></svg>',
+  A: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="1" width="2" height="14" fill="currentColor"/><rect x="1" y="7" width="14" height="2" fill="currentColor"/><rect x="5" y="5" width="6" height="6" fill="currentColor"/><rect x="3" y="3" width="2" height="2" fill="currentColor"/><rect x="11" y="11" width="2" height="2" fill="currentColor"/></svg>',
+  S: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="3" width="4" height="3" fill="currentColor"/><rect x="9" y="3" width="4" height="3" fill="currentColor"/><rect x="2" y="5" width="12" height="4" fill="currentColor"/><rect x="4" y="9" width="8" height="2" fill="currentColor"/><rect x="6" y="11" width="4" height="2" fill="currentColor"/><rect x="7" y="13" width="2" height="1" fill="currentColor"/></svg>',
+  E: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="10" width="12" height="3" fill="currentColor"/><rect x="2" y="5" width="2" height="5" fill="currentColor"/><rect x="7" y="3" width="2" height="7" fill="currentColor"/><rect x="12" y="5" width="2" height="5" fill="currentColor"/><rect x="4" y="7" width="3" height="3" fill="currentColor"/><rect x="9" y="7" width="3" height="3" fill="currentColor"/></svg>',
+  C: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="2" width="10" height="12" fill="currentColor"/><rect x="5" y="4" width="6" height="8" fill="#ffffff"/><rect x="6" y="7" width="2" height="2" fill="currentColor"/><rect x="8" y="5" width="2" height="4" fill="currentColor"/></svg>',
+  bolt: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="1" width="4" height="3" fill="currentColor"/><rect x="5" y="4" width="4" height="3" fill="currentColor"/><rect x="4" y="7" width="8" height="2" fill="currentColor"/><rect x="6" y="9" width="4" height="3" fill="currentColor"/><rect x="4" y="12" width="4" height="3" fill="currentColor"/></svg>',
+  clock: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="2" width="8" height="2" fill="currentColor"/><rect x="4" y="12" width="8" height="2" fill="currentColor"/><rect x="2" y="4" width="2" height="8" fill="currentColor"/><rect x="12" y="4" width="2" height="8" fill="currentColor"/><rect x="7" y="4" width="2" height="5" fill="currentColor"/><rect x="9" y="7" width="2" height="2" fill="currentColor"/></svg>',
+  shield: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="2" width="10" height="3" fill="currentColor"/><rect x="3" y="5" width="10" height="4" fill="currentColor"/><rect x="4" y="9" width="8" height="2" fill="currentColor"/><rect x="6" y="11" width="4" height="2" fill="currentColor"/><rect x="7" y="13" width="2" height="1" fill="currentColor"/></svg>',
+  fire: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="1" width="2" height="3" fill="currentColor"/><rect x="5" y="4" width="6" height="3" fill="currentColor"/><rect x="3" y="7" width="10" height="4" fill="currentColor"/><rect x="4" y="11" width="8" height="3" fill="currentColor"/><rect x="6" y="8" width="4" height="4" fill="#fff3cc"/></svg>',
+};
+
+function getPrimaryAxis(item) {
+  if (!item) return 'R';
+  if (item.axis && PIXEL_CHOICE_ICONS[item.axis]) return item.axis;
+  const r = item.riasec;
+  if (r && typeof r === 'object') {
+    let best = 'R';
+    let bestV = -1;
+    for (const k of ['R', 'I', 'A', 'S', 'E', 'C']) {
+      if ((r[k] || 0) > bestV) {
+        bestV = r[k] || 0;
+        best = k;
+      }
+    }
+    return best;
+  }
+  return 'R';
+}
+
+function createChoiceIconEl(item, fallbackKey) {
+  const axis = getPrimaryAxis(item);
+  const icoKey = (item && item.icon && PIXEL_CHOICE_ICONS[item.icon]) ? item.icon : (fallbackKey && PIXEL_CHOICE_ICONS[fallbackKey] ? fallbackKey : axis);
+  const span = document.createElement('span');
+  span.className = `ar-choice-ico is-axis-${axis}`;
+  span.setAttribute('aria-hidden', 'true');
+  span.innerHTML = PIXEL_CHOICE_ICONS[icoKey] || PIXEL_CHOICE_ICONS.R;
+  return span;
+}
+
+// Exaggerated Tactile Juice Engine: Pixel Shards + Shockwave + Squish-Bounce + Screen Micro-Shake
+let juiceCanvas = null;
+let juiceParticles = [];
+let juiceRings = [];
+let juiceRafId = null;
+let juiceLastTs = 0;
+
+function ensureJuiceCanvas() {
+  if (juiceCanvas && juiceCanvas.isConnected) return juiceCanvas;
+  juiceCanvas = document.createElement('canvas');
+  juiceCanvas.id = 'arJuiceCanvas';
+  document.body.appendChild(juiceCanvas);
+  const syncSize = () => {
+    if (!juiceCanvas) return;
+    juiceCanvas.width = Math.max(1, window.innerWidth);
+    juiceCanvas.height = Math.max(1, window.innerHeight);
+  };
+  syncSize();
+  window.addEventListener('resize', syncSize);
+  return juiceCanvas;
+}
+
+function runJuiceLoop(ts) {
+  if (!juiceCanvas) {
+    juiceRafId = null;
+    return;
+  }
+  const ctx = juiceCanvas.getContext('2d');
+  if (!ctx) {
+    juiceRafId = null;
+    return;
+  }
+  const dt = Math.min(0.05, Math.max(0.004, (ts - juiceLastTs) / 1000));
+  juiceLastTs = ts;
+  ctx.clearRect(0, 0, juiceCanvas.width, juiceCanvas.height);
+
+  for (const ring of juiceRings) {
+    ring.age += dt;
+    const p = Math.min(1, ring.age / ring.dur);
+    const rad = Math.round(ring.r0 + (ring.r1 - ring.r0) * (1 - Math.pow(1 - p, 3)));
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, 1 - p);
+    ctx.strokeStyle = ring.color;
+    ctx.lineWidth = Math.max(2, Math.round(4 * (1 - p)));
+    ctx.strokeRect(Math.round(ring.x - rad), Math.round(ring.y - rad * 0.65), rad * 2, Math.round(rad * 1.3));
+    ctx.restore();
+  }
+  juiceRings = juiceRings.filter((r) => r.age < r.dur);
+
+  for (const pt of juiceParticles) {
+    pt.age += dt;
+    pt.x += pt.vx * dt;
+    pt.y += pt.vy * dt;
+    pt.vy += 760 * dt;
+    pt.vx *= 0.96;
+    const life = Math.max(0, 1 - pt.age / pt.dur);
+    const sz = Math.max(2, Math.round(pt.size * (0.45 + 0.55 * life)));
+    ctx.save();
+    ctx.globalAlpha = life;
+    ctx.fillStyle = pt.color;
+    const rx = Math.round(pt.x - sz / 2);
+    const ry = Math.round(pt.y - sz / 2);
+    ctx.fillRect(rx, ry, sz, sz);
+    if (pt.outline) {
+      ctx.fillStyle = '#2a444d';
+      ctx.fillRect(rx, ry + sz, sz, 1);
+    }
+    ctx.restore();
+  }
+  juiceParticles = juiceParticles.filter((p) => p.age < p.dur);
+
+  if (juiceParticles.length > 0 || juiceRings.length > 0) {
+    juiceRafId = requestAnimationFrame(runJuiceLoop);
+  } else {
+    ctx.clearRect(0, 0, juiceCanvas.width, juiceCanvas.height);
+    juiceRafId = null;
+  }
+}
+
+function spawnChoiceJuice(btnEl, evt, opts = {}) {
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const count = opts.count != null ? opts.count : 22;
+  const doShake = opts.shake !== false;
+  const tapClass = opts.tapClass || 'is-juicy-press';
+
+  if (btnEl) {
+    btnEl.classList.remove(tapClass);
+    void btnEl.offsetWidth;
+    btnEl.classList.add(tapClass);
+    if (tapClass === 'is-juicy-tap') {
+      setTimeout(() => btnEl.classList.remove(tapClass), 240);
+    }
+  }
+
+  if (reduced) return;
+
+  if (doShake) {
+    const mainEl = $('appMain');
+    if (mainEl) {
+      mainEl.classList.remove('is-micro-shake');
+      void mainEl.offsetWidth;
+      mainEl.classList.add('is-micro-shake');
+      setTimeout(() => mainEl.classList.remove('is-micro-shake'), 200);
+    }
+    if (renderer && typeof renderer.triggerShake === 'function') {
+      renderer.triggerShake(0.2);
+    }
+  }
+
+  const cv = ensureJuiceCanvas();
+  let cx = cv.width / 2;
+  let cy = cv.height / 2;
+  if (evt && typeof evt.clientX === 'number' && evt.clientX > 0 && evt.clientY > 0) {
+    cx = evt.clientX;
+    cy = evt.clientY;
+  } else if (btnEl) {
+    const r = btnEl.getBoundingClientRect();
+    cx = r.left + r.width / 2;
+    cy = r.top + r.height / 2;
+  }
+
+  const colors = opts.colors || ['#f26a3d', '#18a999', '#f4b829', '#fffdf7', '#2a444d'];
+  juiceRings.push({ x: cx, y: cy, r0: 14, r1: opts.ringMax || 58, age: 0, dur: 0.28, color: '#f4b829' });
+  for (let i = 0; i < count; i++) {
+    const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+    const spd = (opts.speed || 150) + Math.random() * 210;
+    juiceParticles.push({
+      x: cx + (Math.random() - 0.5) * 16,
+      y: cy + (Math.random() - 0.5) * 10,
+      vx: Math.cos(ang) * spd,
+      vy: Math.sin(ang) * spd - 95 - Math.random() * 75,
+      size: 4 + Math.floor(Math.random() * 5),
+      color: colors[i % colors.length],
+      outline: i % 3 === 0,
+      age: 0,
+      dur: 0.34 + Math.random() * 0.16,
+    });
+  }
+  if (!juiceRafId) {
+    juiceLastTs = performance.now();
+    juiceRafId = requestAnimationFrame(runJuiceLoop);
+  }
+}
+
+function triggerJuicyChoice(btnEl, evt, containerEl, onCommit) {
+  if (containerEl && containerEl.dataset.choiceBusy === '1') return;
+  if (containerEl) containerEl.dataset.choiceBusy = '1';
+  audio.playSfx('combo');
+  spawnChoiceJuice(btnEl, evt, { count: 22, shake: true, tapClass: 'is-juicy-press' });
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(() => {
+    if (containerEl) delete containerEl.dataset.choiceBusy;
+    onCommit();
+  }, reduced ? 20 : 185);
+}
+
+function renderDeckSceneIcon(canvas, st, ev) {
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const W = canvas.width;
+  const H = canvas.height;
+  ctx.imageSmoothingEnabled = false;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#eef6f2';
+  ctx.fillRect(0, 0, W, H);
+
+  const store = st && st.store;
+  const isBoss = (st && st.fsmState === STATES.BOSS_FIGHT) || !ev;
+  if (isBoss && store && store.boss && store.boss.spriteId) {
+    drawBossPortrait(ctx, 0, 0, 2, store.boss.spriteId, 0, true);
+    return;
+  }
+
+  // Cute 16x16 pixel situation illustration scaled 6x (96x96) based on store & event kind
+  const s = 6;
+  const px = (x, y, w, h, c) => {
+    ctx.fillStyle = c;
+    ctx.fillRect(x * s, y * s, w * s, h * s);
+  };
+  const sid = (store && store.id) || 'store-1';
+  const bgMap = {
+    'store-1': '#ffe9df',
+    'store-2': '#e1effa',
+    'store-3': '#fce6f4',
+    'store-4': '#e2f7ec',
+    'store-5': '#fff3d6',
+    'store-6': '#e7edf9',
+  };
+  px(0, 0, 16, 16, bgMap[sid] || '#eef6f2');
+  // Subtle corner pixel frame
+  px(1, 1, 14, 1, '#2a444d');
+  px(1, 14, 14, 1, '#2a444d');
+  px(1, 1, 1, 14, '#2a444d');
+  px(14, 1, 1, 14, '#2a444d');
+  px(2, 2, 12, 12, '#fffdf7');
+
+  // Cute pixel customer head + exclamation spark
+  const skin = '#f6d5b8';
+  const hairColors = { 'store-1': '#3b2c26', 'store-2': '#2b3d66', 'store-3': '#9e2b6b', 'store-4': '#6b4226', 'store-5': '#2a2a33', 'store-6': '#334a54' };
+  const shirtColors = { 'store-1': '#f26a3d', 'store-2': '#1e88b5', 'store-3': '#d9468f', 'store-4': '#18a999', 'store-5': '#e09f1f', 'store-6': '#3f62a3' };
+  const hair = hairColors[sid] || '#2a3441';
+  const shirt = shirtColors[sid] || '#18a999';
+
+  // Hair & head
+  px(5, 4, 6, 2, hair);
+  px(4, 5, 1, 3, hair);
+  px(11, 5, 1, 3, hair);
+  px(5, 6, 6, 4, skin);
+  // Eyes & surprised/chatting mouth
+  px(6, 7, 1, 1, '#1f303d');
+  px(9, 7, 1, 1, '#1f303d');
+  px(7, 9, 2, 1, '#c94c26');
+  // Shoulders
+  px(4, 10, 8, 4, shirt);
+  px(6, 10, 4, 2, '#fffdf7');
+  // Vivid alert/speech pixel spark in top-right!
+  const sparkColor = ev && ev.type === 'minigame' ? '#f4b829' : '#f26a3d';
+  px(12, 2, 2, 3, sparkColor);
+  px(12, 6, 2, 1, sparkColor);
+}
+
 const bus = createEventBus();
 const engine = createGameEngine(bus);
 
@@ -353,7 +617,7 @@ function finishTypewriterNow() {
   syncTutorialCursor();
 }
 
-const TUT_PACE_LABELS = { relaxed: '여유', normal: '보통', rush: '빠름' };
+const TUT_PACE_LABELS = { very_slow: '매우느림', slow: '느림', relaxed: '느림', normal: '보통', fast: '빠르게', rush: '빠르게', very_fast: '매우빠르게' };
 const TUT_ITEM_LABELS = ['가방', '텀블러', '헤드폰', '스케이트'];
 
 function renderTutorialSidebar(st, store, nodes, nodeIdx) {
@@ -448,8 +712,8 @@ function renderTutorialBeat() {
     $('tutStepBadge').textContent = `대화 ${nodeIdx + 1} / ${nodes.length}`;
     optWrap.classList.add('hidden');
     advRow.classList.remove('hidden');
-    nextBtn.textContent = '▼ 답지 보기';
-    if (padHint) padHint.textContent = '상황을 확인한 뒤 [답지 보기]를 눌러 선택하세요.';
+    nextBtn.textContent = '▼ 내 선택 보기';
+    if (padHint) padHint.textContent = '사장님 말을 듣고 [내 선택 보기]를 눌러 봐!';
     typeDialogueText(`"${node.storyLead}"`);
     return;
   }
@@ -460,6 +724,7 @@ function renderTutorialBeat() {
   advRow.classList.add('hidden');
   optWrap.classList.remove('hidden');
   optWrap.innerHTML = '';
+  delete optWrap.dataset.choiceBusy;
   if (typeof engine.markTutorialChoicesShown === 'function') engine.markTutorialChoicesShown();
   typeDialogueText(`"${node.prompt}"`);
 
@@ -470,10 +735,12 @@ function renderTutorialBeat() {
     const numSpan = document.createElement('span');
     numSpan.className = 'ar-choice-num';
     numSpan.textContent = String(idx + 1);
+    const icoSpan = createChoiceIconEl(opt, opt.icon);
     const labelSpan = document.createElement('span');
     labelSpan.className = 'ar-choice-label';
     labelSpan.textContent = opt.label;
     b.appendChild(numSpan);
+    b.appendChild(icoSpan);
     b.appendChild(labelSpan);
     if (opt.tradeoffTag) {
       const tagSpan = document.createElement('span');
@@ -481,13 +748,15 @@ function renderTutorialBeat() {
       tagSpan.textContent = opt.tradeoffTag;
       b.appendChild(tagSpan);
     }
-    b.addEventListener('click', () => {
-      const res = engine.answerTutorial(opt.id);
-      if (res && res.done) renderOpening();
-      else {
-        tutPhase = 'story';
-        renderTutorialBeat();
-      }
+    b.addEventListener('click', (e) => {
+      triggerJuicyChoice(b, e, optWrap, () => {
+        const res = engine.answerTutorial(opt.id);
+        if (res && res.done) renderOpening();
+        else {
+          tutPhase = 'story';
+          renderTutorialBeat();
+        }
+      });
     });
     optWrap.appendChild(b);
   });
@@ -784,10 +1053,16 @@ function renderMiniGameDeck(entry, ms) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'ar-choice-btn';
-      b.textContent = opt.label;
-      b.addEventListener('click', () => {
-        engine.interactMiniGame('opt', { index: idx });
-        renderPlayDeck();
+      b.appendChild(createChoiceIconEl(opt, 'S'));
+      const lbl = document.createElement('span');
+      lbl.className = 'ar-choice-label';
+      lbl.textContent = opt.label;
+      b.appendChild(lbl);
+      b.addEventListener('click', (e) => {
+        triggerJuicyChoice(b, e, body, () => {
+          engine.interactMiniGame('opt', { index: idx });
+          renderPlayDeck();
+        });
       });
       body.appendChild(b);
     });
@@ -881,16 +1156,23 @@ function renderBossDeck(st) {
   $('deckPrompt').textContent = st.bossTurnIndex === 0 ? `"${branch.line}" — ${turn ? turn.bossPrompt : ''}` : (turn ? turn.bossPrompt : '');
   const body = $('deckBody');
   body.innerHTML = '';
+  delete body.dataset.choiceBusy;
+  renderDeckSceneIcon($('deckNpcCanvas'), st, null);
   if (!turn) return;
   for (const card of turn.cards) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'ar-choice-btn';
-    b.textContent = card.label;
-    b.addEventListener('click', () => {
-      engine.chooseBossCard(card.id);
-      if (renderer) renderer.triggerShake(0.25);
-      renderPlayDeck();
+    b.appendChild(createChoiceIconEl(card));
+    const lbl = document.createElement('span');
+    lbl.className = 'ar-choice-label';
+    lbl.textContent = card.label;
+    b.appendChild(lbl);
+    b.addEventListener('click', (e) => {
+      triggerJuicyChoice(b, e, body, () => {
+        engine.chooseBossCard(card.id);
+        renderPlayDeck();
+      });
     });
     body.appendChild(b);
   }
@@ -913,7 +1195,8 @@ function renderPlayDeck() {
     if ($('deckZoneTag')) $('deckZoneTag').textContent = '대기 중';
     if ($('deckKindTag')) $('deckKindTag').textContent = 'STANDBY';
     $('deckTitle').textContent = '다음 손님 대기 중';
-    $('deckPrompt').textContent = '잠시 숨을 고르세요. 곧 다음 러시가 들어옵니다.';
+    $('deckPrompt').textContent = '잠깐 숨 돌리는 중! 곧 다음 손님이 뛰어 들어와!';
+    renderDeckSceneIcon($('deckNpcCanvas'), st, null);
     $('deckBody').innerHTML = '';
     return;
   }
@@ -927,10 +1210,11 @@ function renderPlayDeck() {
     }
   }
   if ($('deckKindTag')) {
-    $('deckKindTag').textContent = ev.type === 'minigame' ? 'ACTION MINI-GAME' : 'FIELD CHOICE';
+    $('deckKindTag').textContent = ev.type === 'minigame' ? '⚡ 액션 미니게임' : '💬 돌발 상황';
   }
 
   $('deckTitle').textContent = ev.title;
+  renderDeckSceneIcon($('deckNpcCanvas'), st, ev);
 
   if (ev.type === 'minigame') {
     $('deckPrompt').textContent = ev.prompt;
@@ -942,10 +1226,12 @@ function renderPlayDeck() {
   $('deckPrompt').textContent = stepObj ? stepObj.prompt : ev.prompt;
   const body = $('deckBody');
   body.innerHTML = '';
+  delete body.dataset.choiceBusy;
   for (const ch of (stepObj && stepObj.choices) || []) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = ch.tradeoffTag ? 'ar-choice-btn ar-choice-has-tag' : 'ar-choice-btn';
+    b.appendChild(createChoiceIconEl(ch));
     const lbl = document.createElement('span');
     lbl.className = 'ar-choice-label';
     lbl.textContent = ch.label;
@@ -956,9 +1242,11 @@ function renderPlayDeck() {
       tagSpan.textContent = ch.tradeoffTag;
       b.appendChild(tagSpan);
     }
-    b.addEventListener('click', () => {
-      engine.chooseOption(ch.id);
-      renderPlayDeck();
+    b.addEventListener('click', (e) => {
+      triggerJuicyChoice(b, e, body, () => {
+        engine.chooseOption(ch.id);
+        renderPlayDeck();
+      });
     });
     body.appendChild(b);
   }
@@ -1265,6 +1553,7 @@ function bindEvents() {
     const btn = e.target.closest('[data-gender]');
     if (!btn) return;
     audio.playSfx('tap');
+    spawnChoiceJuice(btn, e, { count: 8, shake: false, tapClass: 'is-juicy-tap', ringMax: 34 });
     const gender = btn.dataset.gender;
     $('genderGroup').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
     const curName = $('nicknameInput').value.trim();
@@ -1282,6 +1571,7 @@ function bindEvents() {
       const btn = e.target.closest(`[data-${attr}]`);
       if (!btn) return;
       audio.playSfx('tap');
+      spawnChoiceJuice(btn, e, { count: 8, shake: false, tapClass: 'is-juicy-tap', ringMax: 34 });
       grp.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       engine.updateProfile({ [key]: Number(btn.dataset[attr]) });
       refreshAvatar(true);
@@ -1295,22 +1585,42 @@ function bindEvents() {
   bindToggle('bottomGroup', 'bottom', 'bottom');
   bindToggle('itemGroup', 'item', 'commuteItem');
 
+  let activeWardrobeTab = 'look';
+  const applyWardrobeTab = (requestedTab) => {
+    const isDesktop = window.innerWidth >= 900;
+    let tab = requestedTab || activeWardrobeTab;
+    if (isDesktop) {
+      tab = tab === 'pace' ? 'pace' : 'look';
+    } else {
+      if (tab === 'look') tab = 'face';
+    }
+    activeWardrobeTab = tab;
+    const wt = $('wardrobeTabs');
+    if (wt) {
+      wt.querySelectorAll('[data-wtab]').forEach((t) => {
+        const active = t.dataset.wtab === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+    }
+    document.querySelectorAll('[data-wtab-pane]').forEach((pane) => {
+      const id = pane.dataset.wtabPane;
+      const show = isDesktop
+        ? (tab === 'look' ? (id === 'face' || id === 'outfit') : id === 'pace')
+        : (id === tab);
+      pane.classList.toggle('hidden', !show);
+    });
+  };
   const wardrobeTabs = $('wardrobeTabs');
   if (wardrobeTabs) {
     wardrobeTabs.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-wtab]');
       if (!btn) return;
       audio.playSfx('tap');
-      const target = btn.dataset.wtab;
-      wardrobeTabs.querySelectorAll('[data-wtab]').forEach((t) => {
-        const active = t === btn;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-      document.querySelectorAll('[data-wtab-pane]').forEach((pane) => {
-        pane.classList.toggle('hidden', pane.dataset.wtabPane !== target);
-      });
+      applyWardrobeTab(btn.dataset.wtab);
     });
+    window.addEventListener('resize', () => applyWardrobeTab(activeWardrobeTab));
+    applyWardrobeTab('look');
   }
 
   const randomLookBtn = $('randomLookBtn');
@@ -1407,17 +1717,21 @@ function bindEvents() {
     }
   });
 
-  // Pace selector + 2D continuous geometric preview canvas (0.00px aligned with the 3 buttons above)
-  const PACE_ORDER = ['relaxed', 'normal', 'rush'];
-  const PACE_LABELS = { relaxed: '여유', normal: '보통', rush: '빠름' };
-  const PACE_TEMPO = { relaxed: 0.88, normal: 1.0, rush: 1.15 };
-  const PACE_DEMO_SPEED = { relaxed: 1.35, normal: 2.45, rush: 4.35 };
+  // 5-Level Pace selector + Live Real-Gameplay Preview Canvas (0.00px aligned with the 5 buttons above)
+  const PACE_ORDER = ['very_slow', 'slow', 'normal', 'fast', 'very_fast'];
+  const PACE_LABELS = { very_slow: '매우느림', slow: '느림', normal: '보통', fast: '빠르게', very_fast: '매우빠르게' };
+  const PACE_SHORT = { very_slow: '초느림', slow: '느림', normal: '보통', fast: '빠름', very_fast: '초빠름' };
+  const PACE_DESC = { very_slow: '여유롭게 진행', slow: '차분한 속도', normal: '표준 속도', fast: '긴박한 러시', very_fast: '최고속 챌린지' };
+  const PACE_TEMPO = { very_slow: 0.80, slow: 0.90, normal: 1.0, fast: 1.12, very_fast: 1.24 };
+  const PACE_DEMO_SPEED = { very_slow: 0.58, slow: 0.78, normal: 1.0, fast: 1.28, very_fast: 1.60 };
   let paceDemoPhase = 0;
   let paceDemoSpeed = PACE_DEMO_SPEED.normal;
   let paceDemoLastTs = performance.now();
 
   const drawPaceDemoFrame = (ts) => {
-    const customizeVisible = !$('secCustomize').classList.contains('hidden');
+    const secCust = $('secCustomize');
+    if (!secCust) return;
+    const customizeVisible = !secCust.classList.contains('hidden');
     if (customizeVisible) {
       const dt = Math.min(0.05, Math.max(0.001, (ts - paceDemoLastTs) / 1000));
       paceDemoLastTs = ts;
@@ -1441,62 +1755,192 @@ function bindEvents() {
       avatarSparkles = avatarSparkles.filter((sp) => sp.life > 0);
       renderAvatarPreview($('avatarPreview'), engine.getState().profile, reduced ? 0 : ts / 1000, avatarJumpY, avatarSparkles);
 
-      // Render 2D geometric Pace Preview Canvas (Resurrect 64, integer pixels, strict floor collision)
+      // Render Live Mini-Gameplay Preview (1:1 crisp aspect-safe pixel art on both wide Laptop & tall Mobile!)
       const cv = $('paceDemoCanvas');
       if (cv) {
+        const rect = cv.getBoundingClientRect();
+        const targetW = Math.max(240, Math.round(rect.width));
+        const targetH = Math.max(84, Math.round(rect.height));
+        if (targetW > 0 && targetH > 0 && (cv.width !== targetW || cv.height !== targetH)) {
+          cv.width = targetW;
+          cv.height = targetH;
+        }
         const ctx = cv.getContext('2d');
         if (ctx) {
           const W = cv.width;
           const H = cv.height;
           ctx.imageSmoothingEnabled = false;
-          ctx.fillStyle = '#2e222f';
+          const st = engine.getState();
+          const curPace = st.pace || 'normal';
+          const cycle = (paceDemoPhase * 0.42) % 2;
+          const goingRight = cycle < 1;
+          const localT = goingRight ? cycle : cycle - 1;
+          const moveNorm = Math.min(1, localT / 0.55);
+          const ease = 1 - Math.pow(1 - moveNorm, 3);
+          const atStation = localT >= 0.55;
+          const stationProgress = atStation ? (localT - 0.55) / 0.45 : 0;
+          const isWide = W / Math.max(1, H) >= 2.6;
+
+          // Backdrop: Bright Eye-Comfortable Daylight Mint-Cream Store Floor
+          ctx.fillStyle = '#e8f2ed';
           ctx.fillRect(0, 0, W, H);
-          // 1) Left: 12-dot crisp pixel orbit ring (NO anti-aliased arc!)
-          const c1x = 36, c1y = 34, r1 = 18;
-          ctx.fillStyle = '#625565';
-          for (let i = 0; i < 12; i++) {
-            const a = (Math.PI * 2 * i) / 12;
-            ctx.fillRect(Math.round(c1x + Math.cos(a) * r1) - 1, Math.round(c1y + Math.sin(a) * r1) - 1, 2, 2);
+
+          const splitX = Math.round(W * (isWide ? 0.54 : 0.52));
+          const wallH = isWide ? 20 : 30;
+          ctx.fillStyle = '#d4e6de';
+          ctx.fillRect(0, 0, splitX, wallH);
+          ctx.fillStyle = '#2a444d';
+          ctx.fillRect(0, wallH - 2, splitX, 2);
+          for (let gx = 0; gx < splitX; gx += 16) {
+            for (let gy = wallH; gy < H; gy += 16) {
+              ctx.fillStyle = ((gx / 16 + (gy - wallH) / 16) | 0) % 2 === 0 ? '#eef5f1' : '#e1ece6';
+              ctx.fillRect(gx, gy, 16, 16);
+            }
           }
-          const ox = Math.round(c1x + Math.cos(paceDemoPhase) * r1);
-          const oy = Math.round(c1y + Math.sin(paceDemoPhase) * r1);
-          ctx.fillStyle = '#f9c22b';
-          ctx.fillRect(ox - 4, oy - 4, 8, 8);
-          ctx.fillStyle = '#fbff86';
-          ctx.fillRect(ox - 2, oy - 2, 4, 4);
+          // Store signboard
+          const sbW = Math.min(160, splitX - 16);
+          ctx.fillStyle = '#fffdf7';
+          ctx.fillRect(Math.round((splitX - sbW) / 2), 3, sbW, wallH - 7);
+          ctx.strokeStyle = '#18a999';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(Math.round((splitX - sbW) / 2) + 0.5, 3.5, sbW - 1, wallH - 8);
+          ctx.fillStyle = '#1f303d';
+          ctx.font = `bold ${isWide ? 10 : 11}px Pretendard, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('실시간 매장 시프트', Math.round(splitX / 2), Math.round(wallH / 2));
 
-          // 2) Center: Parabolic pixel bounce pinned strictly ON top of floorY = 54 (never crosses floor!)
-          const c2x = 105;
-          const floorY = 54;
-          const bounce = Math.abs(Math.sin(paceDemoPhase * 1.35));
-          const squash = bounce < 0.14;
-          const bw = squash ? 16 : 14;
-          const bh = squash ? 11 : 14;
-          const bottomY = Math.round(floorY - bounce * 30);
-          const topY = bottomY - bh; // at bounce=0 -> topY + bh === floorY (54) exactly!
-          // Floor platform line
-          ctx.fillStyle = '#625565';
-          ctx.fillRect(c2x - 16, floorY, 32, 3);
-          ctx.fillStyle = '#9babbf';
-          ctx.fillRect(c2x - 16, floorY, 32, 1);
-          // Bouncing pixel block
-          ctx.fillStyle = '#239063';
-          ctx.fillRect(Math.round(c2x - bw / 2), topY, bw, bh);
-          ctx.fillStyle = '#91db69';
-          ctx.fillRect(Math.round(c2x - bw / 2) + 2, topY + 2, bw - 4, 3);
-          ctx.strokeStyle = '#e7d5b3';
-          ctx.lineWidth = 1;
-          ctx.strokeRect(Math.round(c2x - bw / 2) + 0.5, topY + 0.5, bw - 1, bh - 1);
+          // Two workstations positioned proportionally
+          const stW = Math.min(96, Math.round(splitX * 0.34));
+          const stH = Math.min(54, Math.max(38, H - wallH - 18));
+          const stY = Math.round(wallH + (H - wallH - stH) / 2 + 4);
+          const stX1 = Math.round(splitX * 0.08);
+          const stX2 = Math.round(splitX - stW - splitX * 0.08);
+          const drawMiniStation = (sx, sy, label, active) => {
+            ctx.fillStyle = active ? '#fffdf7' : '#f2f7f4';
+            ctx.fillRect(sx, sy, stW, stH);
+            ctx.strokeStyle = active ? '#f26a3d' : '#8aa8a1';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(sx + 1, sy + 1, stW - 2, stH - 2);
+            ctx.fillStyle = '#d4a373';
+            ctx.fillRect(sx + 6, sy + 6, stW - 12, Math.max(8, Math.round(stH * 0.24)));
+            ctx.fillStyle = active ? '#1f303d' : '#dce8e2';
+            ctx.fillRect(sx + 5, sy + stH - 22, stW - 10, 14);
+            ctx.fillStyle = active ? '#fbff86' : '#36505c';
+            ctx.font = 'bold 10.5px Pretendard, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(label, sx + Math.round(stW / 2), sy + stH - 15);
+            if (active) {
+              const rem = Math.max(0.08, 1 - localT * 0.85);
+              ctx.fillStyle = '#cfe0da';
+              ctx.fillRect(sx + 5, sy + stH - 6, stW - 10, 4);
+              ctx.fillStyle = rem < 0.35 ? '#e0485c' : '#27a36a';
+              ctx.fillRect(sx + 5, sy + stH - 6, Math.round((stW - 10) * rem), 4);
+              ctx.fillStyle = '#f26a3d';
+              ctx.fillRect(sx + stW - 14, sy - 8, 12, 12);
+              ctx.fillStyle = '#ffffff';
+              ctx.font = 'bold 10px monospace';
+              ctx.fillText('!', sx + stW - 8, sy - 2);
+            }
+          };
+          drawMiniStation(stX1, stY, '계산대', !goingRight);
+          drawMiniStation(stX2, stY, '정비대', goingRight);
 
-          // 3) Right: 2D figure-8 pixel diamond (stepped pixel blocks)
-          const c3x = Math.round(172 + Math.sin(paceDemoPhase * 0.9) * 18);
-          const c3y = Math.round(34 + Math.sin(paceDemoPhase * 1.8) * 14);
-          ctx.fillStyle = '#ea4f36';
-          ctx.fillRect(c3x - 2, c3y - 8, 4, 16);
-          ctx.fillRect(c3x - 6, c3y - 4, 12, 8);
-          ctx.fillRect(c3x - 8, c3y - 2, 16, 4);
-          ctx.fillStyle = '#fbff86';
-          ctx.fillRect(c3x - 2, c3y - 2, 4, 4);
+          // Actual custom player dashing smoothly between stations!
+          const pPx = isWide ? 3 : 4;
+          const startX = (goingRight ? stX1 : stX2) + Math.round((stW - 16 * pPx) / 2);
+          const endX = (goingRight ? stX2 : stX1) + Math.round((stW - 16 * pPx) / 2);
+          const curX = Math.round(startX + (endX - startX) * ease);
+          const curY = Math.round(stY + stH - 16 * pPx + 2) - (atStation ? 0 : Math.round(Math.sin(moveNorm * Math.PI) * 5));
+          const walkFrame = atStation ? 0 : Math.floor(paceDemoPhase * 8) % 4;
+          drawPlayerSprite(ctx, curX, curY, pPx, st.profile || {}, walkFrame);
+
+          if (atStation) {
+            const popY = Math.round(stY - 4 - stationProgress * 14);
+            ctx.globalAlpha = Math.max(0, 1 - stationProgress * 0.9);
+            ctx.fillStyle = '#f26a3d';
+            ctx.font = 'bold 11.5px Pretendard, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('+1,200원!', curX + 8 * pPx, Math.max(12, popY));
+            ctx.globalAlpha = 1;
+          }
+
+          // Vertical divider
+          ctx.fillStyle = '#8aa8a1';
+          ctx.fillRect(splitX, 0, 2, H);
+
+          // ---- RIGHT HALF: Crisp Proportional Mini-Games ----
+          const rx = splitX + 8;
+          const rw = W - rx - 8;
+          const padY = isWide ? 5 : 10;
+          const hdrH = isWide ? 18 : 26;
+          ctx.fillStyle = '#fff6db';
+          ctx.fillRect(rx, padY, rw, hdrH);
+          ctx.strokeStyle = '#e09f1f';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(rx + 0.5, padY + 0.5, rw - 1, hdrH - 1);
+          ctx.fillStyle = '#1f303d';
+          ctx.font = `bold ${isWide ? 10.5 : 11.5}px Pretendard, sans-serif`;
+          ctx.textAlign = 'left';
+          ctx.fillText(`속도: ${PACE_LABELS[curPace] || '보통'}`, rx + 6, padY + Math.round(hdrH / 2));
+          ctx.fillStyle = '#c4541a';
+          ctx.textAlign = 'right';
+          ctx.fillText(PACE_DESC[curPace] || '표준 속도', rx + rw - 6, padY + Math.round(hdrH / 2));
+
+          const remH = H - padY * 2 - hdrH - 8;
+          const boxH = Math.floor((remH - 6) / 2);
+          const barX = rx + 6, barW = rw - 12;
+
+          // Mini-game 1: Rhythm Timing Bar
+          const rY = padY + hdrH + 6;
+          ctx.fillStyle = '#fffdf7';
+          ctx.fillRect(rx, rY, rw, boxH);
+          ctx.strokeStyle = '#8aa8a1';
+          ctx.strokeRect(rx + 0.5, rY + 0.5, rw - 1, boxH - 1);
+          ctx.fillStyle = '#36505c';
+          ctx.font = 'bold 10px Pretendard, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('리듬 타이밍', rx + 6, rY + 10);
+          const rBarH = Math.max(8, Math.min(16, boxH - 22));
+          const rBarY = rY + boxH - rBarH - 5;
+          ctx.fillStyle = '#dce8e2';
+          ctx.fillRect(barX, rBarY, barW, rBarH);
+          const gMin = Math.round(barW * 0.34), gW = Math.round(barW * 0.32);
+          ctx.fillStyle = '#27a36a';
+          ctx.fillRect(barX + gMin, rBarY + 1, gW, rBarH - 2);
+          const rPos = (paceDemoPhase * 0.55) % 1;
+          const inZone = rPos >= 0.34 && rPos <= 0.66;
+          ctx.fillStyle = inZone ? '#f26a3d' : '#1f303d';
+          ctx.fillRect(barX + Math.round(rPos * (barW - 8)), rBarY - 1, 8, rBarH + 2);
+          if (inZone) {
+            ctx.fillStyle = '#0f766a';
+            ctx.textAlign = 'right';
+            ctx.fillText('PERFECT!', rx + rw - 6, rY + 10);
+          }
+
+          // Mini-game 2: Dual PSI / Fever Gauge
+          const gY = rY + boxH + 6;
+          ctx.fillStyle = '#fffdf7';
+          ctx.fillRect(rx, gY, rw, boxH);
+          ctx.strokeStyle = '#8aa8a1';
+          ctx.strokeRect(rx + 0.5, gY + 0.5, rw - 1, boxH - 1);
+          ctx.fillStyle = '#36505c';
+          ctx.textAlign = 'left';
+          ctx.fillText('압력 게이지', rx + 6, gY + 10);
+          const gVal1 = 0.5 + Math.sin(paceDemoPhase * 1.4) * 0.32;
+          const gVal2 = 0.5 + Math.cos(paceDemoPhase * 1.1) * 0.32;
+          const rowH = Math.max(5, Math.min(11, Math.floor((boxH - 22) / 2)));
+          [
+            { y: gY + boxH - rowH * 2 - 7, v: gVal1, col: '#18a999' },
+            { y: gY + boxH - rowH - 4, v: gVal2, col: '#f4b829' },
+          ].forEach((row) => {
+            ctx.fillStyle = '#dce8e2';
+            ctx.fillRect(barX, row.y, barW, rowH);
+            ctx.fillStyle = 'rgba(39, 163, 106, 0.28)';
+            ctx.fillRect(barX + Math.round(barW * 0.55), row.y, Math.round(barW * 0.28), rowH);
+            ctx.fillStyle = row.col;
+            ctx.fillRect(barX + 1, row.y + 1, Math.max(4, Math.round((barW - 2) * row.v)), Math.max(3, rowH - 2));
+          });
         }
       }
     } else {
@@ -1512,7 +1956,7 @@ function bindEvents() {
     const compact = window.innerWidth <= 640;
     const p = engine.getState().pace || 'normal';
     const paused = Boolean(engine.getState().paused);
-    if ($('hudPaceBtn')) $('hudPaceBtn').textContent = compact ? PACE_LABELS[p] : `속도: ${PACE_LABELS[p]}`;
+    if ($('hudPaceBtn')) $('hudPaceBtn').textContent = compact ? (PACE_SHORT[p] || '보통') : `속도: ${PACE_LABELS[p] || '보통'}`;
     if ($('bgmBtn')) $('bgmBtn').textContent = compact ? (bgmMutedUi ? '♪OFF' : '♪ON') : (bgmMutedUi ? '음악 꺼짐' : '음악 켜짐');
     if ($('sfxBtn')) $('sfxBtn').textContent = compact ? (sfxMutedUi ? 'FX×' : 'FX') : (sfxMutedUi ? '효과음 끔' : '효과음');
     if ($('pauseBtn')) $('pauseBtn').textContent = compact ? (paused ? '▶' : '⏸') : (paused ? '계속하기' : '일시정지');
