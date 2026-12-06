@@ -539,9 +539,15 @@ export async function profileShift(payload = {}, opts = {}) {
     if (!res.ok) return localResult;
     const data = await res.json();
     if (data && data.ok && data.userReceipt && data.adminTelemetry) {
+      const scores = data.userReceipt.riasecProfile || data.adminTelemetry.riasecScores || localResult.userReceipt.riasecProfile;
+      const ranks = data.userReceipt.riasecRanks || data.adminTelemetry.riasecRanks || localResult.userReceipt.riasecRanks;
       return {
         source: 'server',
-        userReceipt: data.userReceipt,
+        userReceipt: {
+          ...data.userReceipt,
+          riasecProfile: { ...scores },
+          riasecRanks: Array.isArray(ranks) ? ranks.slice() : localResult.userReceipt.riasecRanks.slice(),
+        },
         adminTelemetry: data.adminTelemetry,
       };
     }
