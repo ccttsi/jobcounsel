@@ -928,11 +928,679 @@ def values_chunks():
     return out
 
 
+# ================================================================ 원천 15~19 · 섹터 HTML/JS 안의 정본 데이터
+#   intake·vpi·portfolio·theory·talk 는 데이터를 JSON 파일이 아니라 화면 코드(HTML·JS) 안에
+#   정본으로 들고 있다. 소개문이 아니라 «화면이 실제로 쓰는 값·문항·문장»을 옮기려면 그 리터럴을 읽어야 한다.
+#   그래서 아주 작은 JS 리터럴 읽개를 둔다 — 문자열·숫자·배열·객체·함수 호출 이름(Q()·O())만 읽는다.
+#   모르는 모양(연산자·템플릿 문자열·변수 참조)이 나오면 JsParseError 로 멈춘다(조용히 건너뛰지 않는다).
+JS_IDENT = re.compile(r"[A-Za-z_$][\w$]*")
+
+
+class JsParseError(Exception):
+    """자료실 화면 코드의 리터럴을 읽다가 만난 모양 — 빌드를 멈춰 원천을 확인하게 한다."""
+
+
+class JsReader:
+    def __init__(self, text, i=0):
+        self.s, self.i = text, i
+
+    def ws(self):
+        s, n = self.s, len(self.s)
+        while self.i < n:
+            c = s[self.i]
+            if c in " \t\r\n\ufeff":
+                self.i += 1
+            elif s.startswith("//", self.i):
+                j = s.find("\n", self.i)
+                self.i = n if j < 0 else j + 1
+            elif s.startswith("/*", self.i):
+                j = s.find("*/", self.i)
+                self.i = n if j < 0 else j + 2
+            else:
+                break
+
+    def value(self):
+        self.ws()
+        if self.i >= len(self.s):
+            raise JsParseError("입력 끝")
+        c = self.s[self.i]
+        if c in "'\"":
+            return self.string()
+        if c == "[":
+            return self.array()
+        if c == "{":
+            return self.obj()
+        if c.isdigit() or c == "." or (c == "-" and self.s[self.i + 1:self.i + 2] in "0123456789."):
+            return self.number()
+        m = JS_IDENT.match(self.s, self.i)
+        if m:
+            name = m.group(0)
+            self.i = m.end()
+            self.ws()
+            if self.i < len(self.s) and self.s[self.i] == "(":
+                return {"__call__": name, "args": self.args()}
+            if name in ("true", "false"):
+                return name == "true"
+            if name in ("null", "undefined"):
+                return None
+            raise JsParseError(f"모르는 이름 {name!r}")
+        raise JsParseError(f"모르는 글자 {c!r}")
+
+    def string(self):
+        q = self.s[self.i]
+        self.i += 1
+        out = []
+        while True:
+            if self.i >= len(self.s):
+                raise JsParseError("문자열이 닫히지 않음")
+            c = self.s[self.i]
+            if c == "\\":
+                out.append({"n": "\n", "t": "\t", "r": "\r"}.get(self.s[self.i + 1], self.s[self.i + 1]))
+                self.i += 2
+                continue
+            if c == q:
+                self.i += 1
+                return "".join(out)
+            out.append(c)
+            self.i += 1
+
+    def number(self):
+        m = re.compile(r"-?(?:\d+(?:\.\d+)?|\.\d+)").match(self.s, self.i)
+        self.i = m.end()
+        t = m.group(0)
+        return float(t) if "." in t else int(t)
+
+    def array(self):
+        self.i += 1
+        out = []
+        while True:
+            self.ws()
+            if self.s[self.i] == "]":
+                self.i += 1
+                return out
+            out.append(self.value())
+            self.ws()
+            if self.s[self.i] == ",":
+                self.i += 1
+            elif self.s[self.i] == "]":
+                self.i += 1
+                return out
+            else:
+                raise JsParseError("배열 구분자 오류")
+
+    def obj(self):
+        self.i += 1
+        out = {}
+        while True:
+            self.ws()
+            if self.s[self.i] == "}":
+                self.i += 1
+                return out
+            if self.s[self.i] in "'\"":
+                key = self.string()
+            else:
+                m = JS_IDENT.match(self.s, self.i)
+                if not m:
+                    raise JsParseError("객체 키 오류")
+                key = m.group(0)
+                self.i = m.end()
+            self.ws()
+            if self.s[self.i] != ":":
+                raise JsParseError("콜론 없음")
+            self.i += 1
+            out[key] = self.value()
+            self.ws()
+            if self.s[self.i] == ",":
+                self.i += 1
+            elif self.s[self.i] == "}":
+                self.i += 1
+                return out
+            else:
+                raise JsParseError("객체 구분자 오류")
+
+    def args(self):
+        self.i += 1
+        out = []
+        while True:
+            self.ws()
+            if self.s[self.i] == ")":
+                self.i += 1
+                return out
+            out.append(self.value())
+            self.ws()
+            if self.s[self.i] == ",":
+                self.i += 1
+            elif self.s[self.i] == ")":
+                self.i += 1
+                return out
+            else:
+                raise JsParseError("인자 구분자 오류")
+
+
+def js_after(text, marker):
+    """`var TYPES=` 처럼 «표지 + =» 뒤의 리터럴 하나를 읽는다."""
+    i = text.index(marker) + len(marker)
+    while text[i] in " \t\r\n":
+        i += 1
+    r = JsReader(text, i)
+    return r.value()
+
+
+# ---------------------------------------------------------------- 원천 15 · 초기상담 접수·구조화 시트(intake)
+#   intake/index.html 의 TYPES(유형 4개)를 그대로 읽는다 — 유형마다 여는 말·경계 안내·질문 7~8개
+#   (질문마다 «왜 묻는가»와 선택지별 다음 행동)·서류·제도 주의·연계가 화면의 정본이다.
+INTAKE_KW = {
+    "youth": ["청년", "첫 취업", "쉬었음", "진로 미정", "15~34세", "20대", "대학생", "첫 직장"],
+    "mid": ["중장년", "50대", "40대", "50+", "퇴직", "2막", "생계", "재취업", "나이", "경력"] ,
+    "women": ["경력보유여성", "경력단절여성", "경단녀", "경력단절", "육아", "전업주부", "경력 공백"],
+    "change": ["전직", "이직", "재직", "권고사직", "이직 사유", "퇴사", "직무 전환", "전환"],
+}
+INTAKE_STEP_KW = ["초기상담", "접수", "구조화", "15분", "서류", "상담 순서", "오프닝"]
+
+
+def short_line(text, n=26):
+    t = " ".join(str(text or "").split()).rstrip("?？！!. ")
+    return t if len(t) <= n else t[: n - 1] + "…"
+
+
+def intake_chunks():
+    raw = open(os.path.join(ROOT, "intake", "index.html"), encoding="utf-8").read()
+    types = js_after(raw, "var TYPES=")
+    out = []
+    for tp in types:
+        tid, name = tp.get("id", ""), tp.get("t", "")
+        base = INTAKE_KW.get(tid, [])
+        op = tp.get("open") or {}
+        head = f"{tp.get('n', '')} {name} — {tp.get('who', '')}"
+        out.append({"s": "intake", "t": f"{name} 초기상담 — 오프닝·15분 구조",
+                    "x": clip(f"{head}. 15분 구조: {' → '.join(tp.get('times') or [])}. 여는 말: {op.get('say', '')}"),
+                    "u": "./intake/", "k": kw(name, base, tp.get('who'), INTAKE_STEP_KW),
+                    "src": f"intake/index.html#type-{tid}/open", "as_of": ""})
+        tips = [str(t) for t in (op.get("tips") or [])]
+        if op.get("bnd") or tips:
+            out.append({"s": "intake", "t": f"{name} 초기상담 — 경계 안내·첫머리 유의점",
+                        "x": pack(f"{name} 상담 첫머리 — {op.get('bnd', '')}", [f" {t}" for t in tips]),
+                        "u": "./intake/", "k": kw(name, base, "경계", "안내", "비밀보장", "첫머리", INTAKE_STEP_KW),
+                        "src": f"intake/index.html#type-{tid}/boundary", "as_of": ""})
+        docs = [" ".join(str(x) for x in d if x) for d in (tp.get("docs") or [])]
+        notes = [str(n) for n in (tp.get("note") or [])]
+        if docs:
+            out.append({"s": "intake", "t": f"{name} 초기상담 — 받을 서류·제도 주의",
+                        "x": pack(f"{name} 접수 때 확인할 서류 — ", [d + "; " for d in docs],
+                                  (" 제도 주의: " + " ".join(notes)) if notes else ""),
+                        "u": "./intake/", "k": kw(name, base, "서류", "지참", "확인", "접수", "준비물",
+                                                    "이직확인서", "급여명세서", "근로계약서"),
+                        "src": f"intake/index.html#type-{tid}/docs", "as_of": ""})
+        for n, q in enumerate(tp.get("qs") or [], 1):
+            args = q.get("args") if isinstance(q, dict) else None
+            if not args or len(args) < 2:
+                continue
+            qs, why, opts = str(args[0]), str(args[1]), args[2] if len(args) > 2 else []
+            steps = []
+            for o in opts or []:
+                oa = o.get("args") if isinstance(o, dict) else None
+                if oa and len(oa) >= 2:
+                    steps.append(f"{oa[0]}→{oa[1]}")
+            out.append({"s": "intake", "t": f"{name} 질문 — {short_line(qs)}",
+                        "x": pack(f"{name} 상담 질문 «{qs}» 왜: {why.rstrip('. ')}.", [" " + s + ";" for s in steps]),
+                        "u": "./intake/", "k": kw(name, base, INTAKE_STEP_KW, "질문", "물어볼",
+                                                    words(qs), words(why, 3)),
+                        "src": f"intake/index.html#type-{tid}/q{n}", "as_of": ""})
+    return out
+
+
+# ---------------------------------------------------------------- 원천 16 · 직업선호도검사 L형 해석(vpi)
+#   vpi/index.html 의 검사 틀(TESTS)·유형 설명(DESC)·연결 지도(MAP)·유형 쌍(PAIRS)·
+#   다른 해석(ALTS)·예시 프로파일(PRESETS)을 그대로 읽는다. 점수 범위·경계는 화면 코드 상수
+#   (MIN=20·MAX=80·MEAN=50, 60 이상=강함·40 이하=약함)와 LEVEL_LABEL 을 따른다.
+VPI_KW = {
+    "R": ["현실형", "기계", "장비", "현장", "실무", "손으로", "기술직"],
+    "I": ["탐구형", "분석", "연구", "원리", "조사", "실험"],
+    "A": ["예술형", "창작", "표현", "디자인", "기획", "콘텐츠"],
+    "S": ["사회형", "사람", "돕는", "상담", "교육", "봉사"],
+    "E": ["진취형", "설득", "영업", "주도", "성과", "사업"],
+    "C": ["관습형", "정리", "규칙", "자료", "회계", "행정"],
+}
+
+
+def vpi_chunks():
+    raw = open(os.path.join(ROOT, "vpi", "index.html"), encoding="utf-8").read()
+    tests = js_after(raw, "var TESTS =")
+    desc = js_after(raw, "var DESC =")
+    link_map = js_after(raw, "var MAP =")
+    pairs = js_after(raw, "var PAIRS=")
+    alts = js_after(raw, "var ALTS=")
+    presets = js_after(raw, "var PRESETS =")
+    mid_text = js_after(raw, "var MID_TEXT=") if "var MID_TEXT=" in raw else ""
+    labels = js_after(raw, "var LEVEL_LABEL=") if "var LEVEL_LABEL=" in raw else {}
+    order = re.search(r"var ORDER=\[([^\]]*)\]", raw).group(1)
+    order = [x.strip().strip("'\"") for x in order.split(",") if x.strip()]
+    int_scales = {s.get("k"): s for s in (tests.get("int") or {}).get("scales") or []}
+    name_of = {}
+    for tkey in ("int", "per", "life"):
+        for s in (tests.get(tkey) or {}).get("scales") or []:
+            name_of[(tkey, s.get("k"))] = s.get("name") or s.get("short") or s.get("k")
+    out = [{"s": "vpi", "t": "직업선호도검사 L형 — 점수 읽는 법",
+            "x": clip(f"직업선호도검사 L형 해석: T점수는 평균 50·범위 20~80이고, 60 이상은 '{labels.get('hi', '강함')}', "
+                      f"40 이하는 '{labels.get('lo', '약함')}', 그 사이는 보통입니다({mid_text.rstrip('. ')}). "
+                      f"흥미 여섯 유형({' · '.join(int_scales.get(k, {}).get('name', k) for k in order)})·성격 다섯 요인·생활사 여덟 척도를 함께 읽습니다."),
+            "u": "./vpi/", "k": kw("직업선호도검사", "L형", "흥미", "T점수", "프로파일", "해석", "검사 결과", "RIASEC"),
+            "src": "vpi/index.html#method", "as_of": ""}]
+    for k in order:
+        sc = int_scales.get(k) or {}
+        per_names = [name_of.get(("per", p)) for p in ((link_map.get(k) or {}).get("p") or [])]
+        life_names = [name_of.get(("life", l)) for l in ((link_map.get(k) or {}).get("l") or [])]
+        sides = [f"{pair_key} {pairs[pair_key].rstrip('. ')}" for pair_key in pairs if k in pair_key and len(pair_key) == 2]
+        # 코드 쌍의 «예: …» 는 그 유형의 직업 예시로 쓰인다(화면도 같은 문장을 보여 준다).
+        job_examples = []
+        for s in sides:
+            m_ex = re.search(r"예:\s*([^.]+)\.?$", s)
+            if m_ex:
+                job_examples.append(m_ex.group(1).strip())
+        out.append({"s": "vpi", "t": f"흥미 유형 {k} — {sc.get('name', k)}",
+                    "x": pack(f"{sc.get('name', k)}({k}): {desc.get('int', {}).get(k, '')}",
+                              ([f" 성격 요인: {', '.join(x for x in per_names if x)}."] if any(per_names) else [])
+                              + ([f" 생활사: {', '.join(x for x in life_names if x)}."] if any(life_names) else [])
+                              + ([f" 직업 예시: {'; '.join(job_examples[:2])}."] if job_examples else [])
+                              + [f" 이웃 유형과의 결합: {s}. " for s in sides[:1]]),
+                    "u": "./vpi/#int", "k": kw(sc.get("name"), sc.get("short"), VPI_KW.get(k), "흥미", "유형", "검사 결과", "직업",
+                                                [p[:2] for p in sides]),
+                    "src": f"vpi/index.html#int-{k}", "as_of": ""})
+    for k, v in (desc.get("per") or {}).items():
+        out.append({"s": "vpi", "t": f"성격 요인 — {name_of.get(('per', k), k)}",
+                    "x": clip(f"{name_of.get(('per', k), k)}: 높으면 {v.get('hi', '')} 낮으면 {v.get('lo', '')}"),
+                    "u": "./vpi/#per", "k": kw(name_of.get(("per", k)), k, "성격", "요인", "높음", "낮음", "검사 결과"),
+                    "src": f"vpi/index.html#per-{k}", "as_of": ""})
+    for k, v in (desc.get("life") or {}).items():
+        out.append({"s": "vpi", "t": f"생활사 척도 — {name_of.get(('life', k), k)}",
+                    "x": clip(f"{name_of.get(('life', k), k)}: 높으면 {v.get('hi', '')} 낮으면 {v.get('lo', '')}"),
+                    "u": "./vpi/#life", "k": kw(name_of.get(("life", k)), k, "생활사", "경험", "높음", "낮음"),
+                    "src": f"vpi/index.html#life-{k}", "as_of": ""})
+    for pair, text in pairs.items():
+        members = " · ".join(int_scales.get(c, {}).get("name", c) for c in pair)
+        out.append({"s": "vpi", "t": f"흥미 결합 {pair} — {members}",
+                    "x": clip(f"{pair}({members}) 결합: {text.rstrip('. ')}."),
+                    "u": "./vpi/#int", "k": kw(pair, members, [int_scales.get(c, {}).get("name") for c in pair],
+                                                "흥미 코드", "결합", "유형"),
+                    "src": f"vpi/index.html#pair-{pair}", "as_of": ""})
+    for n, alt in enumerate(alts, 1):
+        if not isinstance(alt, list) or len(alt) < 2:
+            continue
+        out.append({"s": "vpi", "t": f"다른 해석 — {alt[0]}",
+                    "x": clip(f"{alt[0]}: {alt[1]}"),
+                    "u": "./vpi/", "k": kw(alt[0], [int_scales.get(c, {}).get("name") for c in order],
+                                              "다른 해석", "해석", "검사 결과", "낮게", "높게", "불일치"),
+                    "src": f"vpi/index.html#alt{n}", "as_of": ""})
+    for gi in range(0, len(presets), 3):
+        band = presets[gi:gi + 3]
+        rows = []
+        for p in band:
+            iv = p.get("int") or {}
+            top = sorted(order, key=lambda c: -(iv.get(c) or 0))
+            rows.append(f"{p.get('label', '')} — 높은 흥미 {top[0]}·{top[1]}({iv.get(top[0])}·{iv.get(top[1])}), 낮은 흥미 {top[-1]}({iv.get(top[-1])})")
+        out.append({"s": "vpi", "t": f"예시 프로파일 {gi // 3 + 1} — 해석 연습용",
+                    "x": clip("해석 연습용 예시 프로파일: " + "; ".join(rows) + "."),
+                    "u": "./vpi/", "k": kw([p.get("label") for p in band], "예시", "프로파일", "연습", "해석"),
+                    "src": f"vpi/index.html#preset{gi // 3 + 1}", "as_of": ""})
+    # 해석 판정 기준 — 화면의 «이 시뮬레이터의 판정 기준» 목록을 그대로 옮긴다(숫자 문턱이 들어 있다).
+    tail = raw.find("이 시뮬레이터의 판정 기준")
+    if tail >= 0:
+        ul = raw.find("<ul>", tail)
+        ul_end = raw.find("</ul>", ul)
+        items = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h)).strip()
+                 for h in re.findall(r"<li[^>]*>(.*?)</li>", raw[ul:ul_end], re.S)] if ul >= 0 and ul_end > ul else []
+        items = [x for x in items if x]
+        for n, band in enumerate((items[:2], items[2:5]), 1):
+            if not band:
+                continue
+            title = "고도·분화도" if n == 1 else "일관성·교차 매트릭스"
+            out.append({"s": "vpi", "t": f"L형 해석 기준 — {title}",
+                        "x": clip("직업선호도검사 L형 판정 기준: " + "; ".join(band) + "."),
+                        "u": "./vpi/",
+                        "k": kw("판정 기준", "해석", title.split("·"),
+                                ["고도", "분화도", "일관성", "육각형", "교차", "매트릭스", "정반대", "등가 반지름"]),
+                        "src": f"vpi/index.html#criteria{n}", "as_of": ""})
+    return out
+
+
+# ---------------------------------------------------------------- 원천 17 · 포트폴리오 편집실(portfolio)
+#   portfolio/data/studio.js(window.PF)를 그대로 읽는다 — 90초 스캔 5장면·6트랙·문장 전후 비교·
+#   소재 12종·윤리 점검 8항목·면접 꼬리질문·파일 형식 기준 모두 자료실이 직접 쓴 정본이다(SCHEMA.md).
+PORTFOLIO_KW = ["포트폴리오", "이력서", "자소서", "자기소개서", "90초", "6트랙", "스토리보드", "발표"]
+
+
+def portfolio_chunks():
+    raw = open(os.path.join(ROOT, "portfolio", "data", "studio.js"), encoding="utf-8").read()
+    pf = js_after(raw, "window.PF =")
+    out = []
+    scan = pf.get("scan") or {}
+    scenes = scan.get("scenes") or []
+    if scenes:
+        windows = ", ".join(f"{s.get('name', '')} {s.get('t0')}~{s.get('t1')}초" for s in scenes)
+        out.append({"s": "portfolio", "t": "90초 스캔 — 채용 담당자가 보는 순서",
+                    "x": clip(f"포트폴리오 90초 스캔: {scan.get('note', '')} 순서와 시간 — {windows}."),
+                    "u": "./portfolio/", "k": kw("90초", "스캔", "채용 담당자", "보는 순서", "포트폴리오", *PORTFOLIO_KW[3:]),
+                    "src": "portfolio/data/studio.js#scan", "as_of": ""})
+    for sc in scenes:
+        out.append({"s": "portfolio", "t": f"90초 스캔 — {sc.get('name', '')} 구간",
+                    "x": pack(f"{sc.get('name', '')}({sc.get('t0')}~{sc.get('t1')}초): 보는 사람은 «{sc.get('ask', '')}»를 봅니다. {sc.get('inner', '')}",
+                              [" " + x + ";" for x in (sc.get("look") or [])[:3]],
+                              f" 자주 빠지는 것: {sc.get('miss', '')}. 고치기: {sc.get('fix', '')}."),
+                    "u": "./portfolio/", "k": kw(sc.get("name"), words(sc.get("ask", ""), 3), "포트폴리오", "장면", "스캔", "첫 화면"),
+                    "src": f"portfolio/data/studio.js#scan-{sc.get('id', '')}", "as_of": ""})
+    roles = pf.get("roles") or []
+    if roles:
+        out.append({"s": "portfolio", "t": "이력서·자기소개서·포트폴리오의 역할 차이",
+                    "x": clip("세 서류의 역할: " + "; ".join(
+                        f"{r.get('name', '')}—{r.get('purpose', '')}, {r.get('len', '')}, 읽는 사람 {r.get('reader', '')}, 보는 것 {r.get('judged', '')}"
+                        for r in roles) + "."),
+                    "u": "./portfolio/", "k": kw([r.get("name") for r in roles], "역할", "차이", "분량", "채용 담당자"),
+                    "src": "portfolio/data/studio.js#roles", "as_of": ""})
+    for j in pf.get("jd") or []:
+        out.append({"s": "portfolio", "t": f"직군별 증거 — {j.get('job', '')}",
+                    "x": clip(f"{j.get('job', '')} 직군이 요구하는 것: {j.get('req', '')}. 증거로 쓸 것: {j.get('proof', '')}. 빠지기 쉬운 것: {j.get('miss', '')}."),
+                    "u": "./portfolio/", "k": kw(j.get("job"), "직군", "요구 역량", "증거", "공고", "포트폴리오"),
+                    "src": f"portfolio/data/studio.js#jd-{j.get('job', '')}", "as_of": ""})
+    sources = pf.get("sources") or []
+    for gi in range(0, len(sources), 4):
+        band = sources[gi:gi + 4]
+        rows = [f"{s.get('name', '')}(관련성 {s.get('rel')}, 기여도 {s.get('share')}%, 정량 {s.get('quant')}) — {s.get('note', '')}" for s in band]
+        out.append({"s": "portfolio", "t": f"소재 후보 — {', '.join(s.get('name', '') for s in band[:2])} 등",
+                    "x": clip("포트폴리오 소재: " + "; ".join(rows) + "."),
+                    "u": "./portfolio/", "k": kw([s.get("name") for s in band], [s.get("kind") for s in band],
+                                                  "소재", "경험", "재료", "기여도", "정량"),
+                    "src": f"portfolio/data/studio.js#sources{gi // 4 + 1}", "as_of": ""})
+    if pf.get("cutRule"):
+        out.append({"s": "portfolio", "t": "소재 선별 점수 — 3~5개만 남기는 법",
+                    "x": clip(f"소재 거르기: {pf.get('cutRule')} 점수는 관련성×2 + 정량화 + 기여도(60% 이상 2, 30% 이상 1)로 매깁니다."),
+                    "u": "./portfolio/", "k": kw("소재", "선별", "거르기", "점수", "관련성", "정량화", "기여도"),
+                    "src": "portfolio/data/studio.js#cutRule", "as_of": ""})
+    for d in pf.get("discover") or []:
+        out.append({"s": "portfolio", "t": f"소재 만들기 — {d.get('name', '')}",
+                    "x": pack(f"{d.get('name', '')}: {d.get('why', '')}", [" " + s + " →" for s in (d.get("steps") or [])],
+                              f" 결과물: {d.get('out', '')}."),
+                    "u": "./portfolio/", "k": kw(d.get("name"), "소재", "만들기", "경험 없", "신입", "경력 전환"),
+                    "src": f"portfolio/data/studio.js#discover-{d.get('name', '')}", "as_of": ""})
+    for t in pf.get("tracks") or []:
+        out.append({"s": "portfolio", "t": f"6트랙 — {t.get('name', '')}",
+                    "x": clip(f"6트랙 {t.get('name', '')}: {t.get('q', '')} 좋은 신호: {t.get('signal', '')}."),
+                    "u": "./portfolio/", "k": kw(t.get("name"), "6트랙", "스토리", "문장", "발표", "프로젝트"),
+                    "src": f"portfolio/data/studio.js#track-{t.get('id', '')}", "as_of": ""})
+    for p in pf.get("pairs") or []:
+        out.append({"s": "portfolio", "t": f"문장 전후 — {p.get('label', '')}",
+                    "x": pack(f"{p.get('label', '')}: «{p.get('before', '')}» → «{p.get('after', '')}»",
+                              [f" {p.get('why', '')}"]),
+                    "u": "./portfolio/", "k": kw(p.get("label"), "문장", "예시", "수정", "고치기", "표현"),
+                    "src": f"portfolio/data/studio.js#pair-{p.get('id', '')}", "as_of": ""})
+    files = pf.get("files") or []
+    for gi in range(0, len(files), 3):
+        band = files[gi:gi + 3]
+        out.append({"s": "portfolio", "t": f"파일 형식 — {', '.join(f.get('name', '') for f in band)}",
+                    "x": clip("제출 형식 기준: " + "; ".join(f"{f.get('name', '')} {f.get('rule', '')}" for f in band) + "."),
+                    "u": "./portfolio/", "k": kw([f.get("name") for f in band], "파일", "형식", "PDF", "링크", "용량", "제출"),
+                    "src": f"portfolio/data/studio.js#files{gi // 3 + 1}", "as_of": ""})
+    ethics = pf.get("ethics") or []
+    for gi in range(0, len(ethics), 3):
+        band = ethics[gi:gi + 3]
+        rows = [f"{e.get('name', '')}(위험 {e.get('risk', '')}) — {e.get('ask', '')} {e.get('fix', '')}" for e in band]
+        out.append({"s": "portfolio", "t": f"포트폴리오 윤리 점검 {gi // 3 + 1}",
+                    "x": clip("포트폴리오 점검: " + "; ".join(rows) + "."),
+                    "u": "./portfolio/", "k": kw([e.get("name") for e in band], "윤리", "보안", "기밀", "개인정보", "라이선스", "저작권"),
+                    "src": f"portfolio/data/studio.js#ethics{gi // 3 + 1}", "as_of": ""})
+    tails = pf.get("tails") or []
+    for gi in range(0, len(tails), 4):
+        band = tails[gi:gi + 4]
+        out.append({"s": "portfolio", "t": f"면접 꼬리질문 — {', '.join(t.get('aim', '') for t in band)}",
+                    "x": clip("포트폴리오에서 이어지는 면접 질문: " + "; ".join(
+                        f"«{t.get('q', '')}»({t.get('aim', '')}) 답하는 법: {t.get('frame', '')}" for t in band) + "."),
+                    "u": "./portfolio/", "k": kw([t.get("aim") for t in band], "면접", "꼬리질문", "질문", "답변"),
+                    "src": f"portfolio/data/studio.js#tails{gi // 4 + 1}", "as_of": ""})
+    talk = pf.get("talk") or {}
+    if talk.get("parts"):
+        out.append({"s": "portfolio", "t": "포트폴리오 3분 발표 — 시간 배분",
+                    "x": clip("3분 발표 구성: " + "; ".join(
+                        f"{p.get('name', '')}({p.get('t0')}~{p.get('t1')}초) {p.get('say', '')}" for p in talk["parts"]) + "."),
+                    "u": "./portfolio/", "k": kw("3분", "발표", "시간", "구성", "스토리", "포트폴리오"),
+                    "src": "portfolio/data/studio.js#talk", "as_of": ""})
+    rubric = (pf.get("ops") or {}).get("rubric") or []
+    if rubric:
+        out.append({"s": "portfolio", "t": "포트폴리오 채점 기준 5항목",
+                    "x": clip("채점 기준: " + "; ".join(f"{r[0]} — {r[1]}" for r in rubric if len(r) >= 2) + "."),
+                    "u": "./portfolio/", "k": kw([r[0] for r in rubric if r], "채점", "기준", "점검", "평가", "포트폴리오"),
+                    "src": "portfolio/data/studio.js#rubric", "as_of": ""})
+    return out
+
+
+# ---------------------------------------------------------------- 원천 18 · 직업상담 이론 위키(theory)
+#   theory/index.html 은 이론 123개(BASE)·신설 40개(NEWS)·계열 15개(GROUPS)·상담 단계(STAGES)를
+#   화면 정본으로 들고 있다. 각 이론의 사람·연도·한 줄 정의·핵심 설명·쓰는 자리·한계를 옮긴다.
+#   사람 이름의 한글 표기는 같은 화면의 KO 표를 그대로 쓴다(지어내지 않는다).
+THEORY_KW = ["이론", "학설", "학자"]
+
+
+def theory_items(raw):
+    """BASE(123) + NEWS(40) 를 같은 모양(dict)으로 돌려준다."""
+    base = js_after(raw, "const BASE=")
+    news = js_after(raw, "const NEWS=")
+    items = [dict(x) for x in base]
+    for n in news:
+        if not isinstance(n, dict) or n.get("__call__") != "N":
+            continue
+        a = n.get("args") or []
+        if len(a) < 9:
+            continue
+        extra = a[11] if len(a) > 11 and isinstance(a[11], dict) else {}
+        items.append({"id": a[0], "title": a[1], "person": a[2], "year": a[3], "kind": a[4],
+                      "keywords": a[5], "summary": a[6], "detail": a[7], "use": a[8],
+                      "limits": a[9] if len(a) > 9 else "", "related": a[10] if len(a) > 10 else "",
+                      "easy": extra.get("easy", ""), "exam": extra.get("exam", "")})
+    return items
+
+
+def theory_chunks():
+    raw = open(os.path.join(ROOT, "theory", "index.html"), encoding="utf-8").read()
+    items = theory_items(raw)
+    groups = js_after(raw, "const GROUPS=")
+    stages = js_after(raw, "const STAGES=")
+    ko = js_after(raw, "const KO=") if "const KO=" in raw else {}
+    title_of = {x.get("id"): x.get("title", "") for x in items}
+    out = []
+    for t in items:
+        tid = str(t.get("id", ""))
+        title = str(t.get("title", ""))
+        kn = re.sub(r"\s*\(.*?\)\s*", " ", str(ko.get(tid, ""))).strip()
+        head = f"{title}({kn}, {t.get('year', '')})" if kn else f"{title}({t.get('year', '')})"
+        lead = f"{head} — {t.get('summary', '')}"
+        parts = []
+        if t.get("easy"):
+            parts.append(f" 쉬운 말로: {t['easy']}")
+        if t.get("detail"):
+            parts.append(" " + first_sentences(t["detail"], 2, 160))
+        if t.get("use"):
+            parts.append(" 쓰는 자리: " + first_sentences(t["use"], 1, 110))
+        if t.get("limits"):
+            parts.append(" 주의: " + first_sentences(t["limits"], 1, 90))
+        kws = [x.strip() for x in str(t.get("keywords", "")).split(",") if x.strip()]
+        fam = next((g for g in groups if g.get("id") == t.get("fam")), {})
+        out.append({"s": "theory", "t": f"{title} — {kn or t.get('person', '')}".strip(" —"),
+                    "x": pack(lead, parts), "u": "./theory/#t-" + tid,
+                    "k": kw(title, kn, kws, fam.get("name"), t.get("kind"), THEORY_KW, words(title, 2)),
+                    "src": f"theory/index.html#{tid}", "as_of": ""})
+    for g in groups:
+        members = [title_of.get(i, "") for i in (g.get("ids") or [])]
+        out.append({"s": "theory", "t": f"이론 계열 — {g.get('name', '')}",
+                    "x": pack(f"{g.get('name', '')} 계열({g.get('key', '')}): {g.get('same', '')}",
+                              [f" 차이: {g.get('diff', '')}", f" 상담에서: {g.get('case', '')}"]),
+                    "u": "./theory/", "k": kw(g.get("name"), g.get("key"), members[:6], "계열", "묶음", "분류", "이론"),
+                    "src": f"theory/index.html#fam-{g.get('id', '')}", "as_of": ""})
+    for st in stages:
+        if not isinstance(st, dict):
+            continue
+        out.append({"s": "theory", "t": f"상담 과정 — {st.get('t', '')}",
+                    "x": pack(f"{st.get('t', '')}: {st.get('d', '')}",
+                              [f" «{q}»" for q in (st.get("q") or [])[:2]],
+                              (" 관련: " + ", ".join(title_of.get(i, i) for i in (st.get("ids") or [])[:3]) + ".")
+                              if st.get("ids") else ""),
+                    "u": "./theory/", "k": kw(st.get("t"), "상담 과정", "절차", "단계", "초기 상담", THEORY_KW),
+                    "src": f"theory/index.html#stage-{st.get('t', '')}", "as_of": ""})
+    return out
+
+
+# ---------------------------------------------------------------- 원천 19 · 상담 대화 연습장(talk)
+#   talk/data.js(TALK_DATA)를 그대로 읽는다 — 여섯 갈래의 갈래별 포인트·문장·피할 것,
+#   막힐 때 19상황, 구조화 6상황, 질문 바꾸기 표본, 모순 클라우드 쌍.
+#   문장은 모두 자료실이 새로 쓴 연습용 문장이다(파일 머리말).
+TALK_KW = ["상담 대화", "상담 화법", "발문", "경청", "반영"]
+
+
+def talk_chunks():
+    raw = open(os.path.join(ROOT, "talk", "data.js"), encoding="utf-8").read()
+    d = js_after(raw, "window.TALK_DATA =")
+    out = []
+    for m in d.get("modules") or []:
+        pts = [f"{p[0]} — {p[1]}" for p in (m.get("points") or []) if isinstance(p, list) and len(p) >= 2]
+        out.append({"s": "talk", "t": f"상담 대화 — {m.get('name', '')}({m.get('term', '')})",
+                    "x": pack(f"{m.get('name', '')}: {m.get('when', '')}. {m.get('lead', '')}",
+                              [" " + p.rstrip(". ") + "." for p in pts]),
+                    "u": "./talk/", "k": kw(m.get("name"), m.get("term"), m.get("when"), TALK_KW,
+                                              words(m.get("when", ""), 3)),
+                    "src": f"talk/data.js#mod-{m.get('id', '')}", "as_of": d.get("updated", "")})
+        phr = [f"{x.get('t', '')}({x.get('n', '')})" for x in (m.get("phrases") or [])][:4]
+        donts = [f"{x[0]} — {x[1]}" for x in (m.get("donts") or []) if isinstance(x, list) and len(x) >= 2]
+        if phr or donts:
+            out.append({"s": "talk", "t": f"상담 화법 — {m.get('name', '')} 문장과 피할 것",
+                        "x": pack(f"{m.get('name', '')}에서 쓰는 문장: ", [" " + p + ";" for p in phr],
+                                  (" 피할 것: " + "; ".join(donts[:2]) + ".") if donts else ""),
+                        "u": "./talk/", "k": kw(m.get("name"), m.get("term"), TALK_KW, "문장", "표현", "화법", "피할 것"),
+                        "src": f"talk/data.js#mod-{m.get('id', '')}/say", "as_of": d.get("updated", "")})
+    for key, label in (("stuck", "막힐 때"), ("frame", "선 긋고 길 잡기")):
+        for x in d.get(key) or []:
+            avoid = [f"{a[0]} — {a[1]}" for a in (x.get("avoid") or []) if isinstance(a, list) and len(a) >= 2]
+            tries = [str(t) for t in (x.get("try") or [])][:2]
+            out.append({"s": "talk", "t": f"{label} — {x.get('k', '')}",
+                        "x": pack(f"{x.get('k', '')}: {x.get('sign', '')}", [" " + t + ";" for t in tries],
+                                  f" 이어 가는 법: {x.get('next', '')}."),
+                        "u": "./talk/", "k": kw(x.get("k"), x.get("tags"), label, TALK_KW,
+                                                  "상황", "대응", "침묵", "반박"),
+                        "src": f"talk/data.js#{key}-{x.get('id', '')}", "as_of": d.get("updated", "")})
+    stages = d.get("structureList") or []
+    for gi in range(0, len(stages), 4):
+        band = stages[gi:gi + 4]
+        out.append({"s": "talk", "t": f"상담 구조화 {gi // 4 + 1} — 순서와 멘트",
+                    "x": clip("상담 진행 순서: " + "; ".join(f"{b.get('k', '')} {b.get('line', '')}" for b in band) + "."),
+                    "u": "./talk/", "k": kw([b.get("k") for b in band], "구조화", "순서", "시작", "마무리", "멘트"),
+                    "src": f"talk/data.js#structure{gi // 4 + 1}", "as_of": d.get("updated", "")})
+    bank = d.get("questionBank") or []
+    for gi in range(0, len(bank), 4):
+        band = bank[gi:gi + 4]
+        out.append({"s": "talk", "t": f"질문 바꾸기 표본 {gi // 4 + 1}",
+                    "x": clip("닫힌 질문 → 열린 질문: " + "; ".join(
+                        f"«{b.get('c', '')}» → «{b.get('o', '')}»({b.get('tag', '')})" for b in band) + "."),
+                    "u": "./talk/", "k": kw([b.get("tag") for b in band], "질문", "열린 질문", "닫힌 질문", "질문 바꾸기"),
+                    "src": f"talk/data.js#qbank{gi // 4 + 1}", "as_of": d.get("updated", "")})
+    for x in d.get("discrepancyTypes") or []:
+        out.append({"s": "talk", "t": f"엇갈림 — {x.get('k', '')}",
+                    "x": clip(f"{x.get('k', '')}({x.get('d', '')}): {x.get('f', '')}"),
+                    "u": "./talk/", "k": kw(x.get("k"), "엇갈림", "모순", "직면", "양가감정", "반영"),
+                    "src": f"talk/data.js#disc-{x.get('k', '')}", "as_of": d.get("updated", "")})
+    axes = d.get("tensionAxes") or []
+    for gi in range(0, len(axes), 3):
+        band = axes[gi:gi + 3]
+        out.append({"s": "talk", "t": f"엇갈린 마음 축 {gi // 3 + 1}",
+                    "x": clip("엇갈린 마음 쌍: " + "; ".join(
+                        f"{b.get('name', '')}({(b.get('a') or {}).get('label', '')} ↔ {(b.get('b') or {}).get('label', '')})" for b in band) + "."),
+                    "u": "./talk/", "k": kw([b.get("name") for b in band], "양가감정", "모순", "엇갈림", "하고 싶", "걱정"),
+                    "src": f"talk/data.js#tension{gi // 3 + 1}", "as_of": d.get("updated", "")})
+    cases = d.get("cushionCases") or []
+    for gi in range(0, len(cases), 3):
+        band = cases[gi:gi + 3]
+        out.append({"s": "talk", "t": f"쿠션어 조립 {gi // 3 + 1} — 안 되는 말 전하기",
+                    "x": clip("불편한 말 전하기: " + "; ".join(
+                        f"{b.get('k', '')} «{b.get('raw', '')}» → " + " / ".join(str(p) for p in (b.get("parts") or [])[:3]) for b in band) + "."),
+                    "u": "./talk/", "k": kw([b.get("k") for b in band], "쿠션어", "완곡", "거절", "피드백", "전하기"),
+                    "src": f"talk/data.js#cushion{gi // 3 + 1}", "as_of": d.get("updated", "")})
+    feels = d.get("feelings") or []
+    if feels:
+        words_by_kind = {}
+        for f in feels:
+            words_by_kind.setdefault(f.get("k", ""), []).append(f.get("w", ""))
+        rows = [f"{k}: {', '.join(v[:4])}" for k, v in list(words_by_kind.items())[:14]]
+        out.append({"s": "talk", "t": "감정 단어 고르기 — 반영에 쓰는 말",
+                    "x": clip("감정 반영에 쓰는 단어: " + "; ".join(rows) + "."),
+                    "u": "./talk/", "k": kw(list(words_by_kind.keys())[:12], "감정", "감정 반영", "단어", "반영"),
+                    "src": "talk/data.js#feelings", "as_of": d.get("updated", "")})
+    return out
+
+
+# ---------------------------------------------------------------- 원천 20 · 내담자 언어 번역기(translator)
+#   translator/data/terms.json(용어 5,020)에서 상담·공고 실무에서 먼저 만나는 말만 고른다.
+#   전부 넣으면 5,020조각이 되어 색인 크기와 IDF 가 망가지므로(기술서 §6), 묶음마다 «자료 순서 앞 N개»만
+#   싣는다 — 자료 순서는 현장에서 자주 만나는 말이 앞에 오도록 저자가 배열한 순서다.
+#   풀이(easy·ctx·swap·say)는 자료실이 새로 쓴 문장이다(SCHEMA.md §6).
+TR_QUOTA = {
+    # 고용제도 — «내담자가 줄여 부르는» 국취·훈련 쪽만. 실업급여·노동관계 용어는 hud·law·manual·policy-match
+    #   조각이 이미 정본으로 덮고 있어, 여기에 또 넣으면 같은 질문에 번역기 조각이 먼저 붙어 그쪽 근거를 밀어낸다(실측).
+    "pol-nat": 20, "pol-train": 15,
+    # 학력·자격 — 학위·훈련 경로
+    "edu-path": 20, "edu-train": 15,
+    # 은어 — 내담자가 자기 말로 쓰는 표현
+    "sl-job": 25, "sl-pay": 15, "sl-corp": 10, "sl-study": 5, "sl-field": 5,
+    # 비하·자조 — 상담사가 따라 쓰면 안 되는 말(금지 딱지가 붙은 용어)
+    "dg-self": 8, "dg-status": 4, "dg-job": 4, "dg-edu": 2, "dg-person": 2,
+    # 공고에 영어 약어·현장어로만 적히는 직무·산업 말 — 묶음마다 앞에서부터(현장 빈도 순)
+    "job-it": 15, "ind-semi": 10, "job-mfg": 10, "job-sales": 6, "ind-bio": 6, "ind-platform": 8,
+    "ind-auto": 6, "job-mgmt": 8, "job-logi": 14, "ind-energy": 8, "job-fin": 6, "job-svc": 6,
+    "ind-retail": 6, "job-lab": 6, "job-trade": 6, "ind-quality": 7, "ind-display": 4, "ind-batt": 4,
+    "job-design": 4, "job-rnd": 3, "job-const": 3, "ind-build": 4, "job-med": 4, "job-ehs": 4,
+    "ind-food": 4, "job-hotel": 4, "ind-content": 4,
+}
+
+
+def translator_chunks():
+    d = load("translator", "data", "terms.json")
+    when = d.get("updated_at", "")
+    cats = {c.get("id"): c.get("name", "") for c in d.get("categories") or []}
+    groups = {g.get("id"): g for g in d.get("groups") or []}
+    picked, seen = [], {}
+    for t in d.get("terms") or []:
+        gid = t.get("grp")
+        cap = TR_QUOTA.get(gid)
+        if not cap:
+            continue
+        if seen.get(gid, 0) >= cap:
+            continue
+        seen[gid] = seen.get(gid, 0) + 1
+        picked.append(t)
+    out = []
+    for t in picked:
+        term, kname = str(t.get("term", "")), str(t.get("ko", ""))
+        full = str(t.get("full", ""))
+        head = term if (kname and kname in term) else f"{term}({kname})"
+        if full and full not in (term, kname):
+            head += f" · {full}"
+        parts = [f" {t.get('easy', '')}"]
+        if t.get("ctx"):
+            parts.append(f" 현장에서: {t.get('ctx', '')}")
+        if t.get("ban"):
+            how = "상담사는 절대 쓰지 않습니다" if t["ban"] == "forbid" else "상담사는 따라 쓰지 않습니다"
+            parts.append(f" {how} — 대신: {', '.join(str(x) for x in (t.get('swap') or []))}.")
+        grp = (groups.get(t.get("grp")) or {}).get("name", "")
+        out.append({"s": "translator", "t": f"{term} — {kname}",
+                    "x": pack(head + ".", parts, f" ({cats.get(t.get('cat'), '')} · {grp})"),
+                    "u": "./translator/#t=" + str(t.get("id", "")),
+                    "k": kw(term, kname, full, (t.get("aka") or [])[:2], grp, cats.get(t.get("cat")),
+                            "번역기", "내담자 언어", "무슨 뜻", "용어"),
+                    "src": f"translator/data/terms.json#{t.get('id', '')}", "as_of": when})
+    return out
+
+
 def build():
     chunks = (legal_chunks() + law_chunks() + first_year_chunks() + labor_chunks()
               + policy_chunks() + triage_chunks() + kdt_chunks() + surgery_chunks() + interview_chunks()
               + cert_chunks() + cert_schedule_chunks() + hud_chunks() + reality_chunks()
-              + thermometer_chunks() + values_chunks())
+              + thermometer_chunks() + values_chunks()
+              + intake_chunks() + vpi_chunks() + portfolio_chunks() + theory_chunks()
+              + talk_chunks() + translator_chunks())
     for i, c in enumerate(chunks):
         c["i"] = i
     return {"v": "witw-chunks/1.0.0",
