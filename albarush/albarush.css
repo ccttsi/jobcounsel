@@ -7444,3 +7444,177 @@ textarea {
     color: #102027 !important;
   }
 }
+
+/* ============================================================================
+   Checkpoint 20: Decisive Sub-Tablet (< 768px) Vertical Redesign
+   - Completely hide unreadable miniature store canvas on < 768px vertical screens
+   - Mathematically prevent bottom button clipping on ALL mini-games (incl. dual-gauge)
+   - Eliminate topbar right-edge clipping across 344px..767px
+   ============================================================================ */
+@media (max-width: 767px) {
+  .ar-topbar {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 4px 6px !important;
+    gap: 4px !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    overflow: hidden !important;
+  }
+  .ar-top-actions {
+    max-width: calc(100% - 36px) !important;
+    gap: 3px !important;
+    flex-wrap: nowrap !important;
+  }
+  .ar-hud-metrics {
+    order: 3 !important;
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+
+@media (max-width: 767px) and (min-height: 521px), (max-width: 560px) {
+  /* Completely remove unreadable postage-stamp miniature stage map on vertical phones & foldables */
+  .ar-stage-canvas {
+    display: none !important;
+  }
+  .ar-stage-wrap {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    padding: 6px 8px !important;
+    gap: 6px !important;
+  }
+  .ar-rush-bar {
+    padding: 4px 8px !important;
+    gap: 8px !important;
+  }
+  .ar-rush-btn {
+    height: 36px !important;
+    padding: 0 12px !important;
+    font-size: 12.5px !important;
+  }
+  .ar-queue-strip {
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    gap: 6px !important;
+  }
+
+  /* Strip miniature canvases & memo bloat on Opening & Tutorial too */
+  .ar-open-left,
+  .ar-open-stage,
+  .ar-vn-memo {
+    display: none !important;
+  }
+  .ar-open-body {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  /* Mathematically guarantee ZERO bottom-button clipping on ALL mini-games */
+  .ar-deck-panel {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 10px 12px !important;
+    gap: 8px !important;
+    overflow: hidden !important;
+  }
+  .ar-deck-title {
+    font-size: 16.5px !important;
+    line-height: 1.3 !important;
+    height: auto !important;
+    flex: 0 0 auto !important;
+  }
+  .ar-deck-bubble .ar-deck-prompt {
+    font-size: 14.5px !important;
+    line-height: 1.45 !important;
+    color: #102027 !important;
+  }
+  #deckBody,
+  .ar-deck-body {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    overflow: hidden !important;
+  }
+  .ar-mg-arena,
+  .ar-mg-arena.is-gauge,
+  .ar-mg-arena.is-sort {
+    flex: 1 1 0 !important;
+    min-height: 96px !important;
+    max-height: 220px !important;
+    height: auto !important;
+    width: 100% !important;
+  }
+  .ar-mg-row,
+  .ar-mg-grid,
+  .ar-choice-list {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+  }
+  #deckBody .ar-choice-btn,
+  #deckBody .ar-btn,
+  .ar-deck-panel .ar-btn,
+  .ar-cta-bar .ar-btn {
+    min-height: 50px !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 10px 12px !important;
+    font-size: 14.5px !important;
+  }
+}
+
+/* Preserve clean 2-column Switch-like layout & 1-row topbar on short landscape (e.g. iPhone XS 812x375) */
+@media (max-height: 520px) and (min-width: 560px) {
+  .ar-topbar {
+    flex-wrap: nowrap !important;
+  }
+  .ar-hud-metrics {
+    order: 0 !important;
+    width: auto !important;
+    flex: 0 1 auto !important;
+  }
+  .ar-stage-canvas {
+    display: block !important;
+  }
+  #deckBody,
+  .ar-deck-body {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    overflow: hidden !important;
+  }
+  .ar-mg-arena,
+  .ar-mg-arena.is-gauge,
+  .ar-mg-arena.is-sort {
+    flex: 1 1 0 !important;
+    min-height: 62px !important;
+    max-height: 108px !important;
+    height: auto !important;
+    width: 100% !important;
+  }
+  .ar-mg-row,
+  .ar-mg-grid,
+  .ar-choice-list {
+    flex: 0 0 auto !important;
+  }
+}
+
+/* Global final safeguard: .hidden MUST ALWAYS win over every responsive rule */
+.hidden,
+.ar-main > section.hidden,
+.ar-hud-metrics.hidden,
+.ar-wtab-pane.hidden,
+.ar-modal.hidden,
+.ar-modal-backdrop.hidden {
+  display: none !important;
+}

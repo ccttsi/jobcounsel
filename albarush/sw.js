@@ -1,5 +1,5 @@
-/* ALBARUSH (알바러시) — Scoped Offline PWA Service Worker (Checkpoint 19) */
-const SHELL_CACHE = 'albarush-shell-v19';
+/* ALBARUSH (알바러시) — Scoped Offline PWA Service Worker (Checkpoint 20) */
+const SHELL_CACHE = 'albarush-shell-v20';
 const AUDIO_CACHE = 'albarush-audio-v17';
 
 const PRECACHE_URLS = [
