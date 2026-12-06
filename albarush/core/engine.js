@@ -18,6 +18,12 @@ import {
   createSaveSnapshot,
 } from './contracts.js';
 import { buildProceduralDeck, markTemplatePlayed } from './minigame-factory.js';
+import {
+  pickShiftForecast,
+  getStoreRegulars,
+  pickDraftCards,
+  getRegularGreeting,
+} from './shift-systems.js';
 
 const SNAPSHOT_STORAGE_KEY = 'albarush-save-snapshot-v1';
 
@@ -82,6 +88,16 @@ export function createGameEngine(bus, options = {}) {
     skillMaxCooldownSec: 20,
     hurryCued: false,
 
+    // Axis 2: Daily Forecast, Regulars & Mid-Shift 3-Pick-1 Roguelite Draft
+    forecast: null,
+    draftTriggered: false,
+    draftPending: false,
+    draftCards: [],
+    activeDraftCard: null,
+    regularsSpawnedCount: 0,
+    totalEventsSpawned: 0,
+    regularVisitsThisShift: [],
+
     // Telemetry
     crisisQueueOrder: [],
     zonePath: ['counter'],
@@ -101,6 +117,55 @@ export function createGameEngine(bus, options = {}) {
   };
 
   let perkMods = { timeMult: 1, tipMult: 1, feverMult: 1, penaltyMult: 1, bossMult: 1, baseBonus: 0 };
+  let regularBondsMap = {};
+
+  function setRegularBonds(map = {}) {
+    regularBondsMap = map && typeof map === 'object' ? { ...map } : {};
+  }
+
+  function rollForecast(force = false) {
+    if (!force && state.forecast) return state.forecast;
+    state.forecast = pickShiftForecast(rng);
+    return state.forecast;
+  }
+
+  function getEffectiveMods() {
+    const fc = (state.forecast && state.forecast.mods) || {};
+    const dc = (state.activeDraftCard && state.activeDraftCard.mods) || {};
+    return {
+      timeMult: (perkMods.timeMult || 1) * (fc.timeMult || 1) * (dc.timeMult || 1),
+      bonusMult: (fc.bonusMult || 1) * (dc.bonusMult || 1),
+      tipMult: (perkMods.tipMult || 1) * (fc.tipMult || 1) * (dc.tipMult || 1),
+      feverMult: (perkMods.feverMult || 1) * (fc.feverMult || 1) * (dc.feverMult || 1),
+      penaltyMult: (perkMods.penaltyMult || 1) * (fc.penaltyMult || 1) * (dc.penaltyMult || 1),
+      bossMult: (perkMods.bossMult || 1) * (fc.bossMult || 1) * (dc.bossMult || 1),
+      comboFlatTip: (fc.comboFlatTip || 0) + (dc.comboFlatTip || 0),
+      highComboBonusMult: fc.highComboBonusMult || 1,
+      regularTipMult: (fc.regularTipMult || 1) * (dc.regularTipMult || 1),
+      regularCount: fc.regularCount || 2,
+      skillCdMult: dc.skillCdMult || 1,
+      spawnRateMult: fc.spawnRateMult || 1,
+      baseBonus: perkMods.baseBonus || 0,
+    };
+  }
+
+  function resolveRegularOutcome(entry, satisfied) {
+    if (!entry || !entry.regular || entry.regularResolved) return 0;
+    entry.regularResolved = true;
+    const reg = entry.regular;
+    state.regularVisitsThisShift.push({ regularId: reg.id, name: reg.name, satisfied: Boolean(satisfied) });
+    if (satisfied) {
+      const mods = getEffectiveMods();
+      const tip = Math.round(400 * (1 + (reg.bond || 0)) * mods.regularTipMult);
+      state.wageTips += tip;
+      bus.emit(EVENTS.TOAST, {
+        kind: 'fever',
+        text: `♥ 단골 ${reg.name}님 만족! 단골 팁 +${tip.toLocaleString()}원!`,
+      });
+      return tip;
+    }
+    return 0;
+  }
   function setPerkModifiers(mods = {}) {
     perkMods = {
       timeMult: Number(mods.timeMult) || 1,
@@ -150,7 +215,8 @@ export function createGameEngine(bus, options = {}) {
 
   function selectStore(storeData) {
     state.store = storeData;
-    bus.emit(EVENTS.STORE_SELECT, { store: storeData });
+    state.forecast = pickShiftForecast(rng);
+    bus.emit(EVENTS.STORE_SELECT, { store: storeData, forecast: state.forecast });
   }
 
   function startTutorial(tutorialData) {
@@ -228,7 +294,8 @@ export function createGameEngine(bus, options = {}) {
     if (state.skillCooldownSec > 0) return { ok: false, reason: 'cooldown' };
     const sid = (state.store && state.store.id) || 'store-1';
     const def = getStoreSkillDef();
-    state.skillCooldownSec = state.skillMaxCooldownSec;
+    const mods = getEffectiveMods();
+    state.skillCooldownSec = Math.max(6, Math.round(state.skillMaxCooldownSec * mods.skillCdMult));
     bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'clear' });
     bus.emit('mini:feedback', { kind: 'hit' });
 
@@ -329,6 +396,14 @@ export function createGameEngine(bus, options = {}) {
     state.feverGauge = 0;
     state.skillCooldownSec = 0;
     state.hurryCued = false;
+    if (!state.forecast) state.forecast = pickShiftForecast(rng);
+    state.draftTriggered = false;
+    state.draftPending = false;
+    state.draftCards = [];
+    state.activeDraftCard = null;
+    state.regularsSpawnedCount = 0;
+    state.totalEventsSpawned = 0;
+    state.regularVisitsThisShift = [];
     state.crisisQueueOrder = [];
     state.zonePath = ['counter'];
     state.actionLogs = [];
@@ -372,6 +447,14 @@ export function createGameEngine(bus, options = {}) {
     state.feverGauge = 0;
     state.skillCooldownSec = 0;
     state.hurryCued = false;
+    if (!state.forecast) state.forecast = pickShiftForecast(rng);
+    state.draftTriggered = false;
+    state.draftPending = false;
+    state.draftCards = [];
+    state.activeDraftCard = null;
+    state.regularsSpawnedCount = 0;
+    state.totalEventsSpawned = 0;
+    state.regularVisitsThisShift = [];
     bus.emit(EVENTS.MODIFIER_CHANGE, { modifier: null, prev });
     if (prev === 'fever2x' && state.fsmState === STATES.PLAYING) {
       bus.emit(EVENTS.AUDIO_EVENT, { type: 'bgm', name: (state.store && state.store.id) || 'work' });
@@ -393,11 +476,37 @@ export function createGameEngine(bus, options = {}) {
     const scaledLimit = nextEv.type === 'chain'
       ? Math.max(32, Math.round(baseLimit * 2.2))
       : Math.max(22, Math.round(baseLimit * 1.9));
-    const finalLimit = Math.round((scaledLimit / (PACE_LIMIT_DIV[state.pace] || 1.0)) * (perkMods.timeMult || 1));
+    const mods = getEffectiveMods();
+    const finalLimit = Math.round((scaledLimit / (PACE_LIMIT_DIV[state.pace] || 1.0)) * mods.timeMult);
+    state.totalEventsSpawned += 1;
+
+    // Tag up to mods.regularCount events per shift with a named Store Regular (1st, 4th, 7th event)
+    let regular = null;
+    const storeRegs = getStoreRegulars(state.store.id);
+    const shouldSpawnReg =
+      storeRegs.length > 0 &&
+      state.regularsSpawnedCount < mods.regularCount &&
+      (state.totalEventsSpawned === 1 || state.totalEventsSpawned === 4 || state.totalEventsSpawned === 7);
+    if (shouldSpawnReg) {
+      const regDef = storeRegs[state.regularsSpawnedCount % storeRegs.length];
+      const bondInfo = regularBondsMap[regDef.id] || { visits: 0, bond: 0 };
+      regular = {
+        id: regDef.id,
+        name: regDef.name,
+        role: regDef.role,
+        variant: regDef.variant,
+        bond: Number(bondInfo.bond) || 0,
+        visits: Number(bondInfo.visits) || 0,
+        greeting: getRegularGreeting(regDef, Number(bondInfo.bond) || 0),
+      };
+      state.regularsSpawnedCount += 1;
+    }
+
     const entry = {
       id: `${nextEv.id}_${state.completedEventIds.length + state.activeQueue.length}`,
       baseId: nextEv.id,
       event: nextEv,
+      regular,
       remainingSec: finalLimit,
       maxSec: finalLimit,
       spawnedAt: nowFn(),
@@ -626,20 +735,25 @@ export function createGameEngine(bus, options = {}) {
     if (isSuccess) {
       state.combo += 1;
       state.maxCombo = Math.max(state.maxCombo, state.combo);
-      const bonus = Math.round(baseDelta * mult * (perkMods.tipMult || 1));
+      const mods = getEffectiveMods();
+      const hiComboMult = state.combo >= 4 ? mods.highComboBonusMult : 1;
+      const bonus = Math.round(
+        (Math.max(0, baseDelta) * mult * mods.tipMult * mods.bonusMult * hiComboMult) + state.combo * mods.comboFlatTip
+      );
       state.wageBonus += bonus;
       if (state.combo >= 3) {
-        state.wageTips += Math.round(300 * mult * (perkMods.tipMult || 1));
+        state.wageTips += Math.round(300 * mult * mods.tipMult);
         bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'combo', combo: state.combo });
       } else {
         bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'coin', combo: state.combo });
       }
-      addFever(Math.round((22 + Math.min(5, state.combo) * 4) * (perkMods.feverMult || 1)));
+      addFever(Math.round((22 + Math.min(5, state.combo) * 4) * mods.feverMult));
       return bonus;
     }
     state.combo = 0;
     addFever(-15);
-    const pen = Math.abs(Math.round(baseDelta * (perkMods.penaltyMult || 1)));
+    const mods = getEffectiveMods();
+    const pen = Math.abs(Math.round(baseDelta * mods.penaltyMult));
     state.wagePenalty += pen;
     bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'penalty' });
     const nags = (state.store && state.store.boss && state.store.boss.nagLines) || ['서둘러!'];
@@ -678,6 +792,11 @@ export function createGameEngine(bus, options = {}) {
         q.remainingSec = Math.max(2, Math.min(q.maxSec + 6, q.remainingSec + td));
         q.maxSec = Math.max(q.maxSec, q.remainingSec);
       }
+    }
+    if (entry.regular && !slipped) {
+      resolveRegularOutcome(entry, true);
+    } else if (entry.regular && slipped) {
+      resolveRegularOutcome(entry, false);
     }
     const log = createActionLog({
       ts: nowFn(),
@@ -725,6 +844,7 @@ export function createGameEngine(bus, options = {}) {
     const cfg = ev.minigameConfig || {};
     const reactionMs = Math.max(80, nowFn() - state.activeEventShownTs);
     const scoreDelta = awardComboAndWage(success ? (ev.baseReward || 1350) : (ev.penalty || 500), success);
+    if (entry.regular) resolveRegularOutcome(entry, success);
 
     const res = createMiniGameResult({
       eventId: ev.id,
@@ -1057,6 +1177,7 @@ export function createGameEngine(bus, options = {}) {
 
   function handleEventTimeout(entry) {
     const ev = entry.event;
+    if (entry.regular) resolveRegularOutcome(entry, false);
     const pen = awardComboAndWage(ev.penalty || 550, false);
     state.actionLogs.push(
       createActionLog({
@@ -1117,9 +1238,15 @@ export function createGameEngine(bus, options = {}) {
     const card = turn.cards.find((c) => c.id === cardId) || turn.cards[0];
 
     state.bossTurnsWon += 1;
-    state.bossBonusWage += Number(card.winBonus || 1800);
+    const mods = getEffectiveMods();
+    state.bossBonusWage += Math.round(Number(card.winBonus || 1800) * mods.bossMult);
     if (card.axis) state.bossRebuttalAxes.push(card.axis);
 
+    if (entry.regular && !slipped) {
+      resolveRegularOutcome(entry, true);
+    } else if (entry.regular && slipped) {
+      resolveRegularOutcome(entry, false);
+    }
     const log = createActionLog({
       ts: nowFn(),
       eventId: `boss_turn_${state.bossTurnIndex + 1}`,
@@ -1193,20 +1320,57 @@ export function createGameEngine(bus, options = {}) {
       pace: state.pace,
       paceHistory: state.paceHistory.slice(),
       commuteItem: state.profile.commuteItem,
+      forecast: state.forecast,
+      activeDraftCard: state.activeDraftCard,
+      regularVisitsThisShift: state.regularVisitsThisShift.slice(),
     };
+  }
+
+  function pickDraftCard(cardId) {
+    if (!state.draftPending) return null;
+    const card = state.draftCards.find((c) => c.id === cardId) || state.draftCards[0];
+    if (!card) {
+      state.draftPending = false;
+      return null;
+    }
+    state.activeDraftCard = card;
+    state.draftPending = false;
+    const m = card.mods || {};
+    if (m.instantCash) state.wageBonus += Number(m.instantCash);
+    if (m.instantFever) addFever(Number(m.instantFever));
+    if (m.instantQueueBoost) {
+      for (const q of state.activeQueue) {
+        q.remainingSec = Math.min(q.maxSec + m.instantQueueBoost, q.remainingSec + m.instantQueueBoost);
+        q.maxSec = Math.max(q.maxSec, q.remainingSec);
+      }
+    }
+    if (m.resetSkill) state.skillCooldownSec = 0;
+    lastFrameTs = typeof performance !== 'undefined' ? performance.now() : 0;
+    bus.emit(EVENTS.DRAFT_PICKED, { card });
+    bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'combo', combo: 5 });
+    return card;
   }
 
   /**
    * Core simulation tick (clamped dt <= 0.05s). Callable directly by headless simulator.
    */
   function step(rawDtSec) {
-    if (paused) return;
+    if (paused || state.draftPending) return;
     const dt = Math.min(Math.max(0, Number(rawDtSec) || 0), 0.05);
     if (dt <= 0) return;
 
     if (state.fsmState === STATES.PLAYING) {
       state.elapsedSec += dt;
       state.remainingSec = Math.max(0, SHIFT_SECONDS - state.elapsedSec);
+
+      // Mid-shift 3-Pick-1 Roguelite Tactical Card Draft at 36s midpoint
+      if (!state.draftTriggered && state.elapsedSec >= 36) {
+        state.draftTriggered = true;
+        state.draftPending = true;
+        state.draftCards = pickDraftCards(rng, 3);
+        bus.emit(EVENTS.DRAFT_OFFER, { cards: state.draftCards, forecast: state.forecast });
+        return;
+      }
 
       // Update active modifier timer & Fever gauge drain
       if (state.activeModifier) {
@@ -1229,7 +1393,7 @@ export function createGameEngine(bus, options = {}) {
       const sp = paceSpeed();
       const maxConcurrent = state.elapsedSec < 20 ? 1 : (state.elapsedSec >= 58 && (state.pace === 'fast' || state.pace === 'very_fast')) ? 3 : 2;
       const baseInterval = state.elapsedSec < 20 ? 11.0 : state.elapsedSec < 58 ? 9.5 : 7.5;
-      const spawnInterval = baseInterval / sp;
+      const spawnInterval = (baseInterval / sp) * getEffectiveMods().spawnRateMult;
 
       state.nextSpawnInSec -= dt;
       if (state.nextSpawnInSec <= 0 && state.activeQueue.length < maxConcurrent) {
@@ -1505,6 +1669,11 @@ export function createGameEngine(bus, options = {}) {
       easterUnlocked: state.easterUnlocked,
       pace: state.pace,
       actionCount: state.actionLogs.length,
+      forecast: state.forecast,
+      activeDraftCard: state.activeDraftCard,
+      draftPending: state.draftPending,
+      draftCards: state.draftCards,
+      regularVisitsThisShift: state.regularVisitsThisShift,
     };
   }
 
@@ -1523,6 +1692,9 @@ export function createGameEngine(bus, options = {}) {
     selectStore,
     setPace,
     setPerkModifiers,
+    setRegularBonds,
+    rollForecast,
+    pickDraftCard,
     startTutorial,
     markTutorialChoicesShown,
     answerTutorial,

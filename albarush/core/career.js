@@ -232,6 +232,7 @@ function defaultCareer() {
     stores: {},
     ownedPerks: [],
     achievements: [],
+    regularBonds: {},
   };
 }
 
@@ -246,6 +247,7 @@ export function loadCareer() {
       stores: parsed && typeof parsed.stores === 'object' ? parsed.stores : {},
       ownedPerks: Array.isArray(parsed?.ownedPerks) ? parsed.ownedPerks : [],
       achievements: Array.isArray(parsed?.achievements) ? parsed.achievements : [],
+      regularBonds: parsed && typeof parsed.regularBonds === 'object' ? parsed.regularBonds : {},
     };
   } catch {
     return defaultCareer();
@@ -383,4 +385,29 @@ export function buyPerk(perkId) {
   career.ownedPerks.push(perkId);
   saveCareer(career);
   return { ok: true, item, career };
+}
+
+export function recordRegularVisit(regularId, satisfied = true) {
+  if (!regularId) return null;
+  const career = loadCareer();
+  const prev = career.regularBonds[regularId] || { visits: 0, bond: 0, lastMood: 'happy' };
+  const next = {
+    visits: (Number(prev.visits) || 0) + 1,
+    bond: satisfied ? Math.min(3, (Number(prev.bond) || 0) + 1) : Math.max(0, Number(prev.bond) || 0),
+    lastMood: satisfied ? 'happy' : 'angry',
+  };
+  career.regularBonds[regularId] = next;
+  saveCareer(career);
+  return next;
+}
+
+export function getRegularBond(regularId) {
+  const career = loadCareer();
+  const rec = career.regularBonds[regularId];
+  return rec ? { ...rec } : { visits: 0, bond: 0, lastMood: 'happy' };
+}
+
+export function getAllRegularBonds() {
+  const career = loadCareer();
+  return { ...(career.regularBonds || {}) };
 }

@@ -348,6 +348,7 @@
 
           <div class="ar-open-quote-frame">
             <p id="openHookLine" class="ar-open-quote"></p>
+            <div id="openForecastPill" class="ar-forecast-pill hidden"></div>
           </div>
 
           <div class="ar-open-section">
@@ -539,6 +540,17 @@
   </div>
 </div>
 
+<!-- Mid-Shift 3-Pick-1 Roguelite Tactical Card Draft Modal -->
+<div id="draftModal" class="ar-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="시프트 중반 전략 카드 선택">
+  <div class="ar-modal ar-draft-modal">
+    <div class="ar-draft-head">
+      <strong class="ar-draft-title">⚡ 시프트 중반 전략 선택</strong>
+      <span class="ar-draft-sub">3장 중 1장 선택 (타이머 정지)</span>
+    </div>
+    <div id="draftCardsGrid" class="ar-draft-grid"></div>
+  </div>
+</div>
+
 <!-- Career, Gear Perk Shop, Stamp Book & Boss Story Modal -->
 <div id="careerModal" class="ar-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="알바 상점 및 경력 도장첩">
   <div class="ar-modal ar-career-modal">
@@ -553,6 +565,7 @@
       <button type="button" class="ar-btn ar-btn-sm ar-career-tab is-active" data-ctab="shop" role="tab" aria-selected="true">장비 상점</button>
       <button type="button" class="ar-btn ar-btn-sm ar-career-tab" data-ctab="stamps" role="tab" aria-selected="false">도장첩 · 업적</button>
       <button type="button" class="ar-btn ar-btn-sm ar-career-tab" data-ctab="stories" role="tab" aria-selected="false">사장님 스토리</button>
+      <button type="button" class="ar-btn ar-btn-sm ar-career-tab" data-ctab="regulars" role="tab" aria-selected="false">단골 도감</button>
     </div>
     <div id="careerTabBody" class="ar-career-body"></div>
   </div>

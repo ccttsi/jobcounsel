@@ -14,7 +14,10 @@ import {
   getCareerModifiers,
   recordShiftResult,
   buyPerk,
+  recordRegularVisit,
+  getAllRegularBonds,
 } from './core/career.js';
+import { REGULAR_CUSTOMERS, getRegularGreeting } from './core/shift-systems.js';
 import { audio } from './audio/chiptune.js';
 import {
   createPixelStageRenderer,
@@ -904,6 +907,16 @@ function renderOpening() {
   const epObj = storyPack && storyPack.episodes[epNum - 1];
   const hookLine = epObj ? `[Ep.${epObj.ep} · ${epObj.title}] "${epObj.line}"` : `"${store.openingHook}"`;
   $('openHookLine').textContent = hookLine;
+  const fcPill = $('openForecastPill');
+  if (fcPill) {
+    const fc = st.forecast || (engine.rollForecast && engine.rollForecast());
+    if (fc) {
+      fcPill.textContent = `${fc.icon} 오늘의 변수: ${fc.title} — ${fc.summary}`;
+      fcPill.classList.remove('hidden');
+    } else {
+      fcPill.classList.add('hidden');
+    }
+  }
   if ($('openAxisBadge')) {
     const starsStr = cStore && cStore.stars > 0 ? ` · ${'★'.repeat(cStore.stars)}${'☆'.repeat(3 - cStore.stars)}` : '';
     $('openAxisBadge').textContent = (AXIS_BADGE_MAP[store.primaryAxis] || '출근 준비') + starsStr;
@@ -1590,16 +1603,28 @@ function renderPlayDeck() {
   $('deckTitle').textContent = ev.title;
   renderDeckSceneIcon($('deckNpcCanvas'), st, ev);
 
+  const formatPromptWithRegular = (baseText) => {
+    const el = $('deckPrompt');
+    if (!el) return;
+    if (entry.regular) {
+      const reg = entry.regular;
+      const hearts = '♥'.repeat(Math.max(1, Math.min(3, (reg.bond || 0) + 1)));
+      el.innerHTML = `<span class="ar-regular-badge">${hearts} 단골 · ${reg.name}</span> ${reg.greeting} <span class="ar-regular-task">${baseText}</span>`;
+    } else {
+      el.textContent = baseText;
+    }
+  };
+
   if (ev.type === 'minigame') {
     syncDeckToyVisibility(st, true);
-    $('deckPrompt').textContent = ev.prompt;
+    formatPromptWithRegular(ev.prompt);
     renderMiniGameDeck(entry, st.miniState);
     return;
   }
 
   syncDeckToyVisibility(st, false);
   const stepObj = ev.type === 'chain' && Array.isArray(ev.steps) ? ev.steps[st.activeStepIndex] : ev;
-  $('deckPrompt').textContent = stepObj ? stepObj.prompt : ev.prompt;
+  formatPromptWithRegular(stepObj ? stepObj.prompt : ev.prompt);
   const body = $('deckBody');
   body.innerHTML = '';
   delete body.dataset.choiceBusy;
@@ -2067,7 +2092,76 @@ function bindEvents() {
     }
   });
 
+  const renderDraftModal = (cards = []) => {
+    const modal = $('draftModal');
+    const grid = $('draftCardsGrid');
+    if (!modal || !grid) return;
+    grid.innerHTML = '';
+    cards.forEach((card, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ar-draft-card';
+      btn.dataset.draftCardId = card.id;
+      btn.innerHTML = `
+        <div class="ar-draft-card-top">
+          <span class="ar-draft-ico">${card.icon}</span>
+          <strong class="ar-draft-name">${card.name}</strong>
+          <span class="ar-draft-tag">${card.tag}</span>
+        </div>
+        <p class="ar-draft-desc">${card.desc}</p>
+        <span class="ar-draft-kbd">[${idx + 1}] 선택</span>
+      `;
+      btn.addEventListener('click', () => {
+        engine.pickDraftCard(card.id);
+      });
+      grid.appendChild(btn);
+    });
+    modal.classList.remove('hidden');
+  };
+
+  bus.on(EVENTS.DRAFT_OFFER, ({ cards }) => {
+    renderDraftModal(cards || []);
+    if (audio && audio.playDoorbell) audio.playDoorbell();
+    if (audio && audio.haptic) audio.haptic('tap');
+  });
+
+  bus.on(EVENTS.DRAFT_PICKED, ({ card }) => {
+    const modal = $('draftModal');
+    if (modal) modal.classList.add('hidden');
+    if (card) {
+      showToast(`✨ 전략 카드 적용: ${card.icon} ${card.name}!`);
+      if (renderer && renderer.spawnCoinFlight) renderer.spawnCoinFlight(0.5, 0.5, 6);
+    }
+    renderPlayDeck();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const modal = $('draftModal');
+    if (!modal || modal.classList.contains('hidden')) return;
+    if (e.key === '1' || e.key === '2' || e.key === '3') {
+      const idx = Number(e.key) - 1;
+      const cards = (engine.getState().draftCards || []);
+      if (cards[idx]) {
+        e.preventDefault();
+        engine.pickDraftCard(cards[idx].id);
+      }
+    }
+  });
+
+  // Subtle tactile micro-haptic on touch press for primary game buttons
+  document.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'touch') return;
+    const t = e.target && e.target.closest ? e.target.closest('.ar-choice-btn, .ar-btn, .ar-draft-card') : null;
+    if (t && audio && audio.haptic) audio.haptic('tap');
+  }, { passive: true });
+
   bus.on(EVENTS.SHIFT_COMPLETE, ({ payload }) => {
+    if (payload && Array.isArray(payload.regularVisitsThisShift)) {
+      for (const v of payload.regularVisitsThisShift) {
+        recordRegularVisit(v.regularId, v.satisfied);
+      }
+      careerState = loadCareer();
+    }
     renderReceipt(payload);
   });
 
@@ -2323,6 +2417,7 @@ function bindEvents() {
   });
   $('startShiftBtn').addEventListener('click', () => {
     audio.playSfx('tap');
+    if (engine.setRegularBonds) engine.setRegularBonds(getAllRegularBonds());
     engine.startShift();
     renderPlayDeck();
   });
@@ -2897,6 +2992,28 @@ function renderCareerModalBody() {
     body.innerHTML = '';
     body.appendChild(grid);
     body.appendChild(achWrap);
+  } else if (activeCareerTab === 'regulars') {
+    const bonds = getAllRegularBonds();
+    const grid = document.createElement('div');
+    grid.className = 'ar-shop-grid';
+    for (const reg of REGULAR_CUSTOMERS) {
+      const rec = bonds[reg.id] || { visits: 0, bond: 0 };
+      const bLvl = Math.min(3, Number(rec.bond) || 0);
+      const stMeta = BOSS_STORIES[reg.storeId];
+      const card = document.createElement('div');
+      card.className = 'ar-shop-card ar-regular-card' + (bLvl > 0 ? ' is-owned' : '');
+      card.innerHTML = `
+        <div class="ar-shop-top">
+          <strong>${reg.name} · ${reg.role}</strong>
+          <span style="margin-left:auto;color:#ea4f36;">${'♥'.repeat(bLvl)}${'♡'.repeat(3 - bLvl)}</span>
+        </div>
+        <p class="ar-shop-desc">${stMeta ? stMeta.storeName : reg.storeId} · 방문 ${rec.visits}회</p>
+        <p class="ar-shop-desc" style="color:#1d313a;">"${getRegularGreeting(reg, bLvl)}"</p>
+      `;
+      grid.appendChild(card);
+    }
+    body.innerHTML = '';
+    body.appendChild(grid);
   } else {
     body.innerHTML = '';
     for (const sid of STORE_IDS) {
