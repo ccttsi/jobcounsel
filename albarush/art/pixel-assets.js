@@ -1,4 +1,5 @@
 import { PALETTE } from './palette.js';
+import { isSheetReady, drawSheetTile } from './sprite-loader.js';
 
 /**
  * ALBARUSH (알바러시) — 100% Original Commercial-Safe Procedural Pixel-Art Asset Library
@@ -645,6 +646,15 @@ export function drawStoreInterior(ctx, W, H, store, animTime = 0, skyMode = 'aut
     ctx.textBaseline = 'middle';
     ctx.fillText(store ? store.shortName : 'ALBARUSH', Math.round(W * 0.5), 27, sw - 16);
   }
+
+  // Real CC0 Kenney RPG Urban Pack & Tiny Town perimeter accents (keeps 70% center floor calm!)
+  if (isSheetReady('rpg_urban') && isSheetReady('tiny_town')) {
+    const doorTile = sid === 'store-4' || sid === 'store-5' ? ['tiny_town', 1, 7] : ['rpg_urban', 15, 10];
+    drawSheetTile(ctx, doorTile[0], doorTile[1], doorTile[2], Math.round(W / 2 - 14), H - 26, 28, 24);
+    drawSheetTile(ctx, 'tiny_town', 4, 1, 8, wallH + 6, 26, 26);
+    drawSheetTile(ctx, 'rpg_urban', 22, 8, W - 34, wallH + 6, 24, 24);
+    drawSheetTile(ctx, 'rpg_urban', 22, 9, W - 34, wallH + 20, 24, 18);
+  }
 }
 
 /**
@@ -882,7 +892,82 @@ export const drawZoneProp = drawZoneStation;
  * floating pixel speech bubble (patience dot), happy heart, or grumpy sweat-puff!
  */
 export function drawCustomerSprite(ctx, x, y, px = 3, variantIdx = 0, frame = 0, mood = 'waiting', patienceRatio = 1, orderText = '') {
-  // 12 Commercial-Grade Indie Customer Archetypes (selective colored outlines, hats/glasses/accessories)
+  const idx12 = Math.abs(variantIdx) % 12;
+  const u = Math.max(1, px * 0.5);
+  const ink = '#2a1f36';
+  const impatient = mood === 'waiting' && patienceRatio <= 0.28;
+  const bob = impatient
+    ? (Math.abs(frame) % 2 === 0 ? -1 : 0)
+    : (Math.abs(frame) % 4 === 1 || Math.abs(frame) % 4 === 3 ? -1 : 0);
+
+  // Real CC0 Kenney 16x16 Modern Urban Pedestrians (rpg_urban.png col 24, 6 outfits x 3-frame walk)
+  if (isSheetReady('rpg_urban')) {
+    const sz = Math.round(18 * u);
+    const dx = Math.round(x);
+    const dy = Math.round(y + 4 * u + bob * u);
+    ctx.fillStyle = 'rgba(28, 34, 48, 0.28)';
+    ctx.fillRect(Math.round(x + 2 * u), Math.round(y + 21 * u), Math.round(14 * u), Math.round(3 * u));
+    const urbanIdx = idx12 % 6;
+    const walkStep = Math.abs(frame) % 3;
+    drawSheetTile(ctx, 'rpg_urban', 24, urbanIdx * 3 + walkStep, dx, dy, sz, sz, idx12 >= 6);
+    if (mood === 'waiting') {
+      if (impatient) {
+        const pulse = frame % 2 === 0 ? 1 : 0;
+        ctx.fillStyle = '#ea4f36';
+        ctx.fillRect(Math.round(x + 15 * u), Math.round(y + (4 - pulse) * u), 5, 2);
+        ctx.fillRect(Math.round(x + 16.5 * u), Math.round(y + (2.5 - pulse) * u), 2, 5);
+      } else if (patienceRatio <= 0.65) {
+        ctx.fillStyle = '#4dc9ff';
+        ctx.fillRect(Math.round(x + 15 * u), Math.round(y + (5 + (frame % 3)) * u), 3, 5);
+      }
+      const hasTxt = Boolean(orderText);
+      const bw = hasTxt ? Math.max(50, Math.round(orderText.length * 11 + 14)) : Math.round(18 * u);
+      const bh = hasTxt ? 20 : Math.round(11 * u);
+      const bx = Math.round(x + 9 * u - bw / 2);
+      const by = Math.round(y - bh - 2 + bob * u);
+      ctx.fillStyle = ink;
+      ctx.fillRect(bx - 1, by - 1, bw + 2, bh + 2);
+      ctx.fillStyle = impatient ? '#ffe2dc' : hasTxt ? '#fff4b8' : '#ffffff';
+      ctx.fillRect(bx, by, bw, bh);
+      const tx = Math.round(x + 8 * u);
+      ctx.fillStyle = ink;
+      ctx.fillRect(tx - 1, by + bh + 1, 6, 3);
+      ctx.fillStyle = impatient ? '#ffe2dc' : hasTxt ? '#fff4b8' : '#ffffff';
+      ctx.fillRect(tx, by + bh, 4, 2);
+      const pCol = patienceRatio > 0.55 ? '#0f766e' : patienceRatio > 0.28 ? '#d98200' : '#c43b24';
+      const fillW = Math.max(2, Math.round((bw - 4) * Math.max(0, Math.min(1, patienceRatio))));
+      ctx.fillStyle = '#dce8e2';
+      ctx.fillRect(bx + 2, by + bh - 4, bw - 4, 3);
+      ctx.fillStyle = pCol;
+      ctx.fillRect(bx + 2, by + bh - 4, fillW, 3);
+      if (hasTxt) {
+        ctx.fillStyle = '#1d313a';
+        ctx.font = '11px "DungGeunMo", "Galmuri14", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(orderText, bx + bw / 2, by + Math.round((bh - 3) / 2), bw - 6);
+      } else {
+        for (let d = 0; d < 3; d++) {
+          ctx.fillStyle = ((frame + d) % 3 === 0) ? pCol : '#4a6470';
+          ctx.fillRect(bx + 5 + d * Math.round(4 * u), by + 3, Math.max(2, Math.round(2 * u)), Math.max(2, Math.round(2 * u)));
+        }
+      }
+    } else if (mood === 'happy') {
+      const hx = Math.round(x + 5 * u);
+      const hy = Math.round(y - 6 * u - (frame % 4) + bob * u);
+      ctx.fillStyle = '#f04f78';
+      ctx.fillRect(hx, hy, 4, 4); ctx.fillRect(hx + 6, hy, 4, 4);
+      ctx.fillRect(hx, hy + 2, 10, 4); ctx.fillRect(hx + 2, hy + 6, 6, 2); ctx.fillRect(hx + 4, hy + 8, 2, 2);
+    } else if (mood === 'angry') {
+      const ax = Math.round(x + 5 * u);
+      const ay = Math.round(y - 6 * u + bob * u);
+      ctx.fillStyle = '#382a42'; ctx.fillRect(ax + 1, ay + 2, 10, 6); ctx.fillRect(ax + 3, ay, 6, 8);
+      ctx.fillStyle = '#ea4f36'; ctx.fillRect(ax + 5, ay + 2, 2, 4);
+    }
+    return;
+  }
+
+  // Fallback procedural customers during initial 15ms sheet preload
   const styles = [
     { hair: '#2a2234', hairHi: '#4a3d5c', shirt: '#ea5238', shirtHi: '#ff8a6b', accent: '#ffd84d', pants: '#27354d', skin: '#f2c6a0', skinHi: '#ffdfbe', hat: 'helmet', acc: 'stripe' },     // 0 배달 라이더
     { hair: '#3b2820', hairHi: '#644637', shirt: '#1da894', shirtHi: '#5ae0cb', accent: '#243a4d', pants: '#2f4566', skin: '#f7d2b2', skinHi: '#ffe8d2', hat: 'fringe', acc: 'strap' },      // 1 캠퍼스 대학생
@@ -898,12 +983,6 @@ export function drawCustomerSprite(ctx, x, y, px = 3, variantIdx = 0, frame = 0,
     { hair: '#221d2b', hairHi: '#423952', shirt: '#25314d', shirtHi: '#3f517a', accent: '#f9c22b', pants: '#182033', skin: '#f0c49e', skinHi: '#ffdebe', hat: 'fedora', acc: 'lapel' },       // 11 미스터리 VIP
   ];
   const st = styles[Math.abs(variantIdx) % styles.length];
-  const ink = '#2a1f36';
-  const u = Math.max(1, px * 0.5);
-  const impatient = mood === 'waiting' && patienceRatio <= 0.28;
-  const bob = impatient
-    ? (Math.abs(frame) % 2 === 0 ? -1 : 0)
-    : (Math.abs(frame) % 4 === 1 || Math.abs(frame) % 4 === 3 ? -1 : 0);
   const r = (gx, gy, w, h, col) => {
     ctx.fillStyle = col;
     ctx.fillRect(Math.round(x + gx * u), Math.round(y + (gy + bob) * u), Math.max(1, Math.round(w * u)), Math.max(1, Math.round(h * u)));
@@ -2138,17 +2217,39 @@ export function drawDowntownStreet(ctx, W, H, stores, selectedStoreId, hoveredSt
     }
   };
 
-  // North Alley Props: Korean Drink Vending Machine, Swaying Trees, Bike Rack & Streetlamp
-  p(144, 96, 11, 20, '#2e222f');
-  p(145, 97, 9, 18, '#ea4f36');
-  p(146, 99, 7, 8, isLit ? '#fbff86' : '#8fd3ff');
-  p(147, 101, 2, 2, '#239063'); p(150, 101, 2, 2, '#4d65b4');
-  p(146, 110, 7, 3, '#2e222f');
-  drawTree(159, 92);
-
-  drawTree(305, 92);
-  drawLamp(325, 116);
-  p(328, 112, 8, 4, '#9babbf');
+  // Real CC0 Kenney RPG Urban Pack Boulevard, Trees, Streetlamps & Park Benches (smooth asphalt + crisp zebra crosswalk)
+  if (isSheetReady('rpg_urban') && isSheetReady('tiny_town')) {
+    const tSz = 32;
+    for (let rx = 0; rx < W; rx += tSz) {
+      drawSheetTile(ctx, 'rpg_urban', 1, 16, rx, 250, tSz, tSz);
+      drawSheetTile(ctx, 'rpg_urban', 1, 15, rx, 282, tSz, tSz);
+    }
+    // Crisp horizontal white zebra crosswalk stripes over smooth Kenney asphalt
+    ctx.fillStyle = '#f2ebd9';
+    for (let cy = 254; cy < 310; cy += 10) {
+      ctx.fillRect(440, cy, 76, 5);
+    }
+    drawSheetTile(ctx, 'rpg_urban', 21, 8, 306, 174, 32, 32);
+    drawSheetTile(ctx, 'rpg_urban', 21, 9, 306, 206, 32, 32);
+    drawSheetTile(ctx, 'rpg_urban', 21, 11, 614, 174, 32, 32);
+    drawSheetTile(ctx, 'rpg_urban', 21, 12, 614, 206, 32, 32);
+    drawSheetTile(ctx, 'rpg_urban', 0, 6, 290, 176, 28, 28);
+    drawSheetTile(ctx, 'rpg_urban', 0, 7, 290, 204, 28, 28);
+    drawSheetTile(ctx, 'rpg_urban', 2, 6, 646, 176, 28, 28);
+    drawSheetTile(ctx, 'rpg_urban', 2, 7, 646, 204, 28, 28);
+    drawSheetTile(ctx, 'rpg_urban', 7, 8, 336, 214, 28, 28);
+    drawSheetTile(ctx, 'rpg_urban', 6, 8, 608, 214, 28, 28);
+  } else {
+    p(144, 96, 11, 20, '#2e222f');
+    p(145, 97, 9, 18, '#ea4f36');
+    p(146, 99, 7, 8, isLit ? '#fbff86' : '#8fd3ff');
+    p(147, 101, 2, 2, '#239063'); p(150, 101, 2, 2, '#4d65b4');
+    p(146, 110, 7, 3, '#2e222f');
+    drawTree(159, 92);
+    drawTree(305, 92);
+    drawLamp(325, 116);
+    p(328, 112, 8, 4, '#9babbf');
+  }
 
   // 5) REALISTIC 6 KOREAN STOREFRONTS (Staggered with breathing alley space)
   const layout = [
@@ -2333,11 +2434,22 @@ export function drawDowntownStreet(ctx, W, H, stores, selectedStoreId, hoveredSt
     }
   });
 
-  // South alley streetlamps & trees
-  drawTree(152, 198);
-  drawLamp(170, 224);
-  drawTree(312, 198);
-  drawLamp(330, 224);
+  // South alley streetlamps & trees (Kenney CC0 RPG Urban Pack unified with north alleys)
+  if (isSheetReady('rpg_urban')) {
+    drawSheetTile(ctx, 'rpg_urban', 21, 8, 298, 386, 32, 32);
+    drawSheetTile(ctx, 'rpg_urban', 21, 9, 298, 418, 32, 32);
+    drawSheetTile(ctx, 'rpg_urban', 0, 6, 332, 390, 28, 28);
+    drawSheetTile(ctx, 'rpg_urban', 0, 7, 332, 418, 28, 28);
+    drawSheetTile(ctx, 'rpg_urban', 21, 11, 618, 386, 32, 32);
+    drawSheetTile(ctx, 'rpg_urban', 21, 12, 618, 418, 32, 32);
+    drawSheetTile(ctx, 'rpg_urban', 2, 6, 652, 390, 28, 28);
+    drawSheetTile(ctx, 'rpg_urban', 2, 7, 652, 418, 28, 28);
+  } else {
+    drawTree(152, 198);
+    drawLamp(170, 224);
+    drawTree(312, 198);
+    drawLamp(330, 224);
+  }
 
   // 6) LIVING ANIMATED TRAFFIC & STROLLING PEDESTRIANS ON AVENUE
   const scX = Math.floor((animTime * 46) % (GW + 80)) - 40;
@@ -2377,12 +2489,17 @@ export function drawDowntownStreet(ctx, W, H, stores, selectedStoreId, hoveredSt
     const px = pd.dir > 0
       ? Math.floor((pd.base + animTime * pd.sp) % GW)
       : GW - Math.floor((pd.base + animTime * pd.sp) % GW);
-    const step = (frame + i) % 2;
-    p(px, pd.y, 4, 3, '#2e222f');
-    p(px + 1, pd.y + 3, 2, 2, '#d7b594');
-    p(px, pd.y + 5, 4, 4, pd.col);
-    p(px + (step ? 0 : 1), pd.y + 9, 1, 2, '#2e222f');
-    p(px + (step ? 3 : 2), pd.y + 9, 1, 2, '#2e222f');
+    if (isSheetReady('rpg_urban')) {
+      const walkStep = (frame + i) % 3;
+      drawSheetTile(ctx, 'rpg_urban', 24, (i % 6) * 3 + walkStep, px * u - 6, pd.y * u - 8, 24, 24, pd.dir < 0);
+    } else {
+      const step = (frame + i) % 2;
+      p(px, pd.y, 4, 3, '#2e222f');
+      p(px + 1, pd.y + 3, 2, 2, '#d7b594');
+      p(px, pd.y + 5, 4, 4, pd.col);
+      p(px + (step ? 0 : 1), pd.y + 9, 1, 2, '#2e222f');
+      p(px + (step ? 3 : 2), pd.y + 9, 1, 2, '#2e222f');
+    }
   });
 
   return shopRects;
