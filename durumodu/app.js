@@ -359,11 +359,14 @@
     }
 
     var medallion = document.getElementById('dm-medallion');
+    var auditStep = 0;
     if (medallion && !reduce) {
       medallion.addEventListener('click', function () {
-        medallion.classList.remove('scanning');
+        auditStep = (auditStep + 1) % 6;
+        medallion.style.setProperty('--dm-shift', (-auditStep * 4) + 's');
+        medallion.classList.add('dm-reset');
         void medallion.offsetWidth;
-        medallion.classList.add('scanning');
+        medallion.classList.remove('dm-reset');
         if (stamp) {
           stamp.classList.remove('pop');
           void stamp.offsetWidth;
@@ -473,7 +476,7 @@
     });
 
     var score = Math.max(0, 100 - hits.length * 16);
-    var circ = 201.06;
+    var circ = 213.63;
     if (scoreEl) scoreEl.textContent = score + '점';
     if (arcEl) {
       arcEl.style.strokeDashoffset = (circ * (1 - score / 100)).toFixed(2);

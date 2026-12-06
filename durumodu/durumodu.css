@@ -469,8 +469,8 @@ html[data-theme="dark"] .dm-btn.primary {
 }
 .dm-gauge-wrap {
   position: relative;
-  width: 4.35rem;
-  height: 4.35rem;
+  width: 4.85rem;
+  height: 4.85rem;
   min-width: 44px;
   min-height: 44px;
   padding: 0;
@@ -484,27 +484,106 @@ html[data-theme="dark"] .dm-btn.primary {
   touch-action: manipulation;
   transition: transform 240ms cubic-bezier(.2, 1.35, .4, 1);
 }
-.dm-gauge-wrap.is-ok { --dm-scan-c: var(--ok); }
-.dm-gauge-wrap.has-risk { --dm-scan-c: var(--seal); }
 @media (hover: hover) {
   .dm-gauge-wrap:hover { transform: translate3d(0, -2px, 0); }
 }
 .dm-gauge-wrap:active { transform: translate3d(0, 1px, 0) scale(0.96); }
 .dm-gauge-svg { position: relative; width: 100%; height: 100%; flex-shrink: 0; transform: rotate(-90deg); }
-.dm-audit-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.dm-scan-beam { animation: dmAuditScan 4.2s cubic-bezier(.42, 0, .58, 1) infinite; }
-.dm-gauge-wrap.scanning .dm-scan-beam { animation: dmAuditSweepFast 540ms cubic-bezier(.22, .85, .32, 1) both; }
-@keyframes dmAuditScan {
-  0% { transform: translate3d(0, 0, 0); opacity: 0; }
-  12% { opacity: 1; }
-  82% { transform: translate3d(0, 29px, 0); opacity: 1; }
-  94% { transform: translate3d(0, 29px, 0); opacity: 0; }
-  100% { transform: translate3d(0, 0, 0); opacity: 0; }
+.dm-audit-stage {
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
 }
-@keyframes dmAuditSweepFast {
-  0% { transform: translate3d(0, 0, 0); opacity: 1; }
-  50% { transform: translate3d(0, 29px, 0); opacity: 1; }
-  100% { transform: translate3d(0, 0, 0); opacity: 0.9; }
+.dm-doc {
+  position: absolute;
+  width: 34px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  animation-duration: 24s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-delay: calc(-4s * var(--i, 0) + var(--dm-shift, 0s));
+}
+.dm-doc.d1 { --i: 0; }
+.dm-doc.d2 { --i: 5; }
+.dm-doc.d3 { --i: 4; }
+.dm-doc.d4 { --i: 3; }
+.dm-doc.d5 { --i: 2; }
+.dm-doc.d6 { --i: 1; }
+.dm-doc.is-pass { animation-name: dmDocPass; }
+.dm-doc.is-fail { animation-name: dmDocFail; }
+.dm-sheet-svg { width: 100%; height: 100%; display: block; }
+.dm-doc-scan {
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  top: 4px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--ink);
+  opacity: 0;
+  animation: dmDocScan 24s linear infinite;
+  animation-delay: calc(-4s * var(--i, 0) + var(--dm-shift, 0s));
+}
+.dm-doc.is-pass .dm-doc-scan { background: var(--ok); }
+.dm-doc.is-fail .dm-doc-scan { background: var(--seal); }
+.dm-bad-ln {
+  opacity: 0;
+  animation: dmBadLine 24s linear infinite;
+  animation-delay: calc(-4s * var(--i, 0) + var(--dm-shift, 0s));
+}
+.dm-verdict {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  animation: dmVerdictStamp 24s cubic-bezier(.2, 1.35, .4, 1) infinite;
+  animation-delay: calc(-4s * var(--i, 0) + var(--dm-shift, 0s));
+}
+.dm-verdict svg { width: 26px; height: 26px; display: block; }
+.dm-gauge-wrap.dm-reset .dm-doc,
+.dm-gauge-wrap.dm-reset .dm-doc-scan,
+.dm-gauge-wrap.dm-reset .dm-verdict,
+.dm-gauge-wrap.dm-reset .dm-bad-ln { animation: none !important; }
+@keyframes dmDocPass {
+  0% { transform: translate3d(0, 18px, 0) scale(0.9); opacity: 0; }
+  2.2%, 11.8% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  16.2% { transform: translate3d(26px, -11px, 0) rotate(8deg) scale(0.88); opacity: 0; }
+  16.5%, 100% { transform: translate3d(0, 18px, 0) scale(0.9); opacity: 0; }
+}
+@keyframes dmDocFail {
+  0% { transform: translate3d(0, 18px, 0) scale(0.9); opacity: 0; }
+  2.2%, 8.0% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  8.5% { transform: translate3d(-2.5px, 0, 0) scale(1); opacity: 1; }
+  9.1% { transform: translate3d(2.5px, 0, 0) scale(1); opacity: 1; }
+  9.7%, 11.8% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  16.2% { transform: translate3d(-26px, 12px, 0) rotate(-9deg) scale(0.88); opacity: 0; }
+  16.5%, 100% { transform: translate3d(0, 18px, 0) scale(0.9); opacity: 0; }
+}
+@keyframes dmDocScan {
+  0%, 2.1% { transform: translate3d(0, 0, 0); opacity: 0; }
+  2.8% { opacity: 0.95; }
+  7.6% { transform: translate3d(0, 32px, 0); opacity: 0.95; }
+  8.3%, 100% { transform: translate3d(0, 32px, 0); opacity: 0; }
+}
+@keyframes dmBadLine {
+  0%, 5.2% { opacity: 0; }
+  6.2%, 15.5% { opacity: 1; }
+  16.5%, 100% { opacity: 0; }
+}
+@keyframes dmVerdictStamp {
+  0%, 7.7% { opacity: 0; transform: scale(1.65); }
+  8.5% { opacity: 1; transform: scale(0.92); }
+  9.4%, 15.6% { opacity: 1; transform: scale(1); }
+  16.4%, 100% { opacity: 0; transform: scale(1); }
 }
 .dm-gauge-bg { fill: none; stroke: var(--line); stroke-width: 6; }
 .dm-gauge-arc { fill: none; stroke: var(--ok); stroke-width: 6; stroke-linecap: butt; transition: stroke-dashoffset 420ms cubic-bezier(.2, .9, .3, 1); animation: dmDialBreath 4.2s ease-in-out infinite; }
@@ -894,11 +973,15 @@ html[data-theme="dark"] .dm-btn.primary {
   .dm-gauge-box { padding: 0.75rem 0.8rem; gap: 0.65rem; }
   .dm-seal-box { padding: 0.65rem 0.75rem; min-width: 0; overflow: hidden; }
   .dm-stamp { padding: 0.38rem 0.65rem; font-size: 0.82rem; }
-  .dm-gauge-wrap { width: 3.7rem; height: 3.7rem; }
+  .dm-gauge-wrap { width: 4rem; height: 4rem; }
+  .dm-doc { width: 28px; height: 35px; }
+  .dm-verdict svg { width: 22px; height: 22px; }
   .dm-folder-bar { gap: 0.15rem; }
   .dm-folder-tab { padding: 0.5rem 0.7rem; font-size: 0.86rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .jc-ibtn, .jc-ibtn.fold svg, .dm-btn, .dm-folder-tab, .dm-folder-tab::before, .dm-tab-ink, .dm-chip, .dm-ratio-fill, .dm-gauge-arc, .dm-gauge-wrap, .dm-doc-h1, .dm-stamp, .dm-issue, .dm-issue::before { transition: none; }
-  .dm-masthead::after, .dm-dossier, .dm-h1-ln > span, .dm-doc-lead, .dm-doc-meta, .dm-gauge-arc, .dm-balance-beam, .dm-ed-pip, .dm-scan-beam, .dm-gauge-wrap.scanning .dm-scan-beam, .jc-ibtn.t.sw svg, .dm-panel.active, .dm-issue, .dm-stamp.pop, .dm-stamp.pop::after { animation: none; }
+  .dm-masthead::after, .dm-dossier, .dm-h1-ln > span, .dm-doc-lead, .dm-doc-meta, .dm-gauge-arc, .dm-balance-beam, .dm-ed-pip, .dm-doc, .dm-doc-scan, .dm-verdict, .dm-bad-ln, .jc-ibtn.t.sw svg, .dm-panel.active, .dm-issue, .dm-stamp.pop, .dm-stamp.pop::after { animation: none; }
+  .dm-doc.d1 { opacity: 1; transform: none; }
+  .dm-doc.d1 .dm-verdict { opacity: 1; transform: none; }
 }

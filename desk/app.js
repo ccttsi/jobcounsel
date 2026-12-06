@@ -933,16 +933,15 @@
     });
   }
 
-  var folioIdx = 1;
+  var folioStep = 0;
   function shuffleFolio() {
-    var fol = $('deskFolio'), noEl = $('deskFolioNo');
-    if (!fol) return;
-    folioIdx = (folioIdx % 4) + 1;
-    if (noEl) noEl.textContent = '0' + folioIdx;
-    if (reduce) return;
-    fol.classList.remove('shuffling');
+    var fol = $('deskFolio');
+    if (!fol || reduce) return;
+    folioStep = (folioStep + 1) % 4;
+    fol.style.setProperty('--df-shift', (-folioStep * 4) + 's');
+    fol.classList.add('df-reset');
     void fol.offsetWidth;
-    fol.classList.add('shuffling');
+    fol.classList.remove('df-reset');
   }
 
   function boot() {

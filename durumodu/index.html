@@ -81,22 +81,80 @@
 
     <div class="dm-dossier-status">
       <div class="dm-gauge-box" aria-label="노무 적법성 점수">
-        <button type="button" class="dm-gauge-wrap" id="dm-medallion" aria-label="법령 조문 검수 스캔 재생" title="법령 조문 검수">
+        <button type="button" class="dm-gauge-wrap" id="dm-medallion" aria-label="법령 문서 통과·차단 검수 시퀀스 넘기기" title="법령 검수 시퀀스 (클릭하여 다음 문서)">
           <svg class="dm-gauge-svg" viewBox="0 0 80 80" aria-hidden="true">
-            <circle class="dm-gauge-bg" cx="40" cy="40" r="32"/>
-            <circle class="dm-gauge-arc" id="dm-gauge-arc" cx="40" cy="40" r="32" stroke-dasharray="201.06" stroke-dashoffset="0"/>
+            <circle class="dm-gauge-bg" cx="40" cy="40" r="34"/>
+            <circle class="dm-gauge-arc" id="dm-gauge-arc" cx="40" cy="40" r="34" stroke-dasharray="213.63" stroke-dashoffset="0"/>
           </svg>
-          <svg class="dm-audit-svg" viewBox="0 0 80 80" aria-hidden="true">
-            <rect x="27" y="23" width="26" height="34" rx="1.5" fill="var(--paper)" stroke="currentColor" stroke-width="1.3" opacity="0.82"/>
-            <line x1="32" y1="31" x2="48" y2="31" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/>
-            <line x1="32" y1="38" x2="45" y2="38" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/>
-            <line x1="32" y1="45" x2="48" y2="45" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/>
-            <line x1="32" y1="51" x2="41" y2="51" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.4"/>
-            <g class="dm-scan-beam">
-              <rect x="24" y="23" width="32" height="6" fill="var(--dm-scan-c, var(--seal))" opacity="0.16"/>
-              <line x1="23" y1="26" x2="57" y2="26" stroke="var(--dm-scan-c, var(--seal))" stroke-width="1.6" stroke-linecap="round"/>
-            </g>
-          </svg>
+          <span class="dm-audit-stage" aria-hidden="true">
+            <span class="dm-doc is-pass d1">
+              <svg class="dm-sheet-svg" viewBox="0 0 36 44" fill="none">
+                <rect x="2" y="2" width="32" height="40" rx="2" fill="var(--paper)" stroke="currentColor" stroke-width="1.4" opacity="0.88"/>
+                <line x1="8" y1="12" x2="28" y2="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                <line x1="8" y1="19" x2="24" y2="19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                <line x1="8" y1="26" x2="27" y2="26" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                <line x1="8" y1="33" x2="20" y2="33" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+              </svg>
+              <span class="dm-doc-scan"></span>
+              <span class="dm-verdict"><svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="10.5" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2.8"/></svg></span>
+            </span>
+            <span class="dm-doc is-fail d2">
+              <svg class="dm-sheet-svg" viewBox="0 0 36 44" fill="none">
+                <rect x="2" y="2" width="32" height="40" rx="2" fill="var(--paper)" stroke="currentColor" stroke-width="1.4" opacity="0.88"/>
+                <line x1="8" y1="12" x2="26" y2="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                <line x1="8" y1="19" x2="28" y2="19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                <line class="dm-bad-ln" x1="8" y1="19" x2="28" y2="19" stroke="var(--seal)" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="8" y1="26" x2="22" y2="26" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                <line x1="8" y1="33" x2="25" y2="33" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+              </svg>
+              <span class="dm-doc-scan"></span>
+              <span class="dm-verdict"><svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="11" fill="var(--seal-soft)"/><path d="M9 9l10 10M19 9l-10 10" stroke="var(--seal)" stroke-width="2.8" stroke-linecap="round"/></svg></span>
+            </span>
+            <span class="dm-doc is-pass d3">
+              <svg class="dm-sheet-svg" viewBox="0 0 36 44" fill="none">
+                <rect x="2" y="2" width="32" height="40" rx="2" fill="var(--paper)" stroke="currentColor" stroke-width="1.4" opacity="0.88"/>
+                <line x1="8" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                <line x1="8" y1="20" x2="28" y2="20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                <line x1="8" y1="28" x2="24" y2="28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+              </svg>
+              <span class="dm-doc-scan"></span>
+              <span class="dm-verdict"><svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="10.5" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2.8"/></svg></span>
+            </span>
+            <span class="dm-doc is-pass d4">
+              <svg class="dm-sheet-svg" viewBox="0 0 36 44" fill="none">
+                <rect x="2" y="2" width="32" height="40" rx="2" fill="var(--paper)" stroke="currentColor" stroke-width="1.4" opacity="0.88"/>
+                <line x1="8" y1="11" x2="27" y2="11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                <line x1="8" y1="18" x2="21" y2="18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                <line x1="8" y1="25" x2="28" y2="25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                <line x1="8" y1="32" x2="23" y2="32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+              </svg>
+              <span class="dm-doc-scan"></span>
+              <span class="dm-verdict"><svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="10.5" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2.8"/></svg></span>
+            </span>
+            <span class="dm-doc is-fail d5">
+              <svg class="dm-sheet-svg" viewBox="0 0 36 44" fill="none">
+                <rect x="2" y="2" width="32" height="40" rx="2" fill="var(--paper)" stroke="currentColor" stroke-width="1.4" opacity="0.88"/>
+                <line x1="8" y1="12" x2="24" y2="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                <line x1="8" y1="19" x2="27" y2="19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                <line x1="8" y1="26" x2="28" y2="26" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                <line class="dm-bad-ln" x1="8" y1="26" x2="28" y2="26" stroke="var(--seal)" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="8" y1="33" x2="19" y2="33" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+              </svg>
+              <span class="dm-doc-scan"></span>
+              <span class="dm-verdict"><svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="11" fill="var(--seal-soft)"/><path d="M9 9l10 10M19 9l-10 10" stroke="var(--seal)" stroke-width="2.8" stroke-linecap="round"/></svg></span>
+            </span>
+            <span class="dm-doc is-fail d6">
+              <svg class="dm-sheet-svg" viewBox="0 0 36 44" fill="none">
+                <rect x="2" y="2" width="32" height="40" rx="2" fill="var(--paper)" stroke="currentColor" stroke-width="1.4" opacity="0.88"/>
+                <line x1="8" y1="12" x2="28" y2="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                <line class="dm-bad-ln" x1="8" y1="12" x2="28" y2="12" stroke="var(--seal)" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="8" y1="20" x2="23" y2="20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                <line x1="8" y1="28" x2="26" y2="28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+              </svg>
+              <span class="dm-doc-scan"></span>
+              <span class="dm-verdict"><svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="11" fill="var(--seal-soft)"/><path d="M9 9l10 10M19 9l-10 10" stroke="var(--seal)" stroke-width="2.8" stroke-linecap="round"/></svg></span>
+            </span>
+          </span>
         </button>
         <div>
           <div class="dm-gauge-meta">적법성 지수</div>
