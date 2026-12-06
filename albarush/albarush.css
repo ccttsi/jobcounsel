@@ -6187,3 +6187,78 @@ button.ar-open-zone-chip.is-active .ar-open-zone-dot {
   color: #1d313a !important;
   box-shadow: 2px 2px 0 rgba(196, 59, 36, 0.25);
 }
+
+/* ============================================================================
+   Checkpoint 14: Zero-Jitter Fixed-Width Topbar & HUD (Δ0.00px on ALL Toggles)
+   + Adult Mini-Game Layouts (3-col Craft Matrix, Multi-Line Clue Bubbles, SLA Chips)
+   ============================================================================ */
+.ar-top-actions > .ar-btn {
+  flex: 0 0 auto !important;
+  box-sizing: border-box !important;
+  justify-content: center !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+}
+
+#hudPaceBtn { width: 114px !important; }
+#bgmBtn     { width: 76px !important; }
+#sfxBtn     { width: 86px !important; }
+#pauseBtn   { width: 76px !important; }
+#saveBtn    { width: 54px !important; }
+#careerBtn  { width: 118px !important; font-variant-numeric: tabular-nums; }
+#accountBtn { width: 80px !important; }
+
+#hudTimer { display: inline-block; width: 56px; text-align: center; }
+#hudWage  { display: inline-block; width: 86px; text-align: center; }
+#hudCombo { display: inline-block; width: 32px; text-align: center; }
+
+@media (max-width: 640px) {
+  #hudPaceBtn { width: 48px !important; }
+  #bgmBtn     { width: 46px !important; }
+  #sfxBtn     { width: 44px !important; }
+  #pauseBtn   { width: 34px !important; }
+  #saveBtn    { width: 40px !important; }
+  #careerBtn  { width: 84px !important; }
+  #accountBtn { width: 44px !important; }
+}
+
+.ar-mg-row.is-3col {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 6px;
+}
+
+.ar-mg-row.is-3col .ar-btn {
+  padding: 6px 4px !important;
+  font-size: 12.5px !important;
+  min-height: 36px;
+}
+
+.ar-mg-cust-bubble {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  line-height: 1.24 !important;
+  font-size: 11.5px !important;
+  min-height: 32px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.ar-mg-route-node.is-sla strong {
+  color: #c43b24;
+  margin-left: 3px;
+}
+
+.ar-mg-top-bar.is-flip {
+  background: #fff1a8;
+  border-color: #c43b24;
+}
+
+.ar-mg-top-bar.is-flip .ar-mg-top-lbl {
+  color: #9c2b16;
+}

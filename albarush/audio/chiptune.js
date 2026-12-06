@@ -33,17 +33,20 @@ const MELODIC_SFX = new Set(['clear', 'easterEgg']);
 export function createChiptuneSynth() {
   let ctx = null;
   let masterGain = null;
+  let bgmInput = null;
   let bgmGain = null;
   let sfxGain = null;
+  let sfxLowpass = null;
   let analyser = null;
 
-  let bgmVol = 0.28;
-  let sfxVol = 0.52;
+  let bgmVol = 0.14;
+  let sfxVol = 0.34;
   let tempoScale = 1.0;
   let bgmMuted = false;
   let sfxMuted = false;
   let currentTrack = null;
   let bgmSource = null;
+  let bgmFadeGain = null;
   let playToken = 0;
 
   const bufferCache = new Map();
@@ -62,17 +65,62 @@ export function createChiptuneSynth() {
     try {
       ctx = new AudioCtx();
       masterGain = ctx.createGain();
+      bgmInput = ctx.createGain();
       bgmGain = ctx.createGain();
       sfxGain = ctx.createGain();
       analyser = ctx.createAnalyser();
       analyser.fftSize = 128;
 
+      // Studio Warmth Mastering Chain for BGM (removes harsh 2.5-4kHz square-wave screech)
+      const bgmHighpass = ctx.createBiquadFilter();
+      bgmHighpass.type = 'highpass';
+      bgmHighpass.frequency.value = 75;
+      bgmHighpass.Q.value = 0.7;
+
+      const bgmHarshCut = ctx.createBiquadFilter();
+      bgmHarshCut.type = 'peaking';
+      bgmHarshCut.frequency.value = 2900;
+      bgmHarshCut.Q.value = 1.1;
+      bgmHarshCut.gain.value = -9;
+
+      const bgmLowpass = ctx.createBiquadFilter();
+      bgmLowpass.type = 'lowpass';
+      bgmLowpass.frequency.value = 1750;
+      bgmLowpass.Q.value = 0.6;
+
+      const bgmWarmShelf = ctx.createBiquadFilter();
+      bgmWarmShelf.type = 'lowshelf';
+      bgmWarmShelf.frequency.value = 240;
+      bgmWarmShelf.gain.value = 2.5;
+
+      const bgmComp = ctx.createDynamicsCompressor();
+      bgmComp.threshold.value = -18;
+      bgmComp.knee.value = 14;
+      bgmComp.ratio.value = 4;
+      bgmComp.attack.value = 0.01;
+      bgmComp.release.value = 0.18;
+
+      sfxLowpass = ctx.createBiquadFilter();
+      sfxLowpass.type = 'lowpass';
+      sfxLowpass.frequency.value = 3200;
+      sfxLowpass.Q.value = 0.7;
+
+      bgmInput.gain.value = 1.0;
       bgmGain.gain.value = bgmMuted ? 0 : bgmVol;
       sfxGain.gain.value = sfxMuted ? 0 : sfxVol;
-      masterGain.gain.value = 0.88;
+      masterGain.gain.value = 0.78;
 
+      bgmInput.connect(bgmHighpass);
+      bgmHighpass.connect(bgmHarshCut);
+      bgmHarshCut.connect(bgmLowpass);
+      bgmLowpass.connect(bgmWarmShelf);
+      bgmWarmShelf.connect(bgmComp);
+      bgmComp.connect(bgmGain);
       bgmGain.connect(masterGain);
-      sfxGain.connect(masterGain);
+
+      sfxGain.connect(sfxLowpass);
+      sfxLowpass.connect(masterGain);
+
       masterGain.connect(analyser);
       analyser.connect(ctx.destination);
       return ctx;
@@ -114,6 +162,10 @@ export function createChiptuneSynth() {
       }
       bgmSource = null;
     }
+    if (bgmFadeGain) {
+      try { bgmFadeGain.disconnect(); } catch { /* ignore */ }
+      bgmFadeGain = null;
+    }
     currentTrack = null;
   }
 
@@ -131,12 +183,18 @@ export function createChiptuneSynth() {
       if (!buf || token !== playToken || currentTrack !== name) return;
       try {
         const src = c.createBufferSource();
+        const fade = c.createGain();
+        const now = c.currentTime;
         src.buffer = buf;
         src.loop = true;
         src.playbackRate.value = tempoScale;
-        src.connect(bgmGain);
+        fade.gain.setValueAtTime(0.001, now);
+        fade.gain.linearRampToValueAtTime(1.0, now + 0.45);
+        src.connect(fade);
+        fade.connect(bgmInput || bgmGain);
         src.start(0);
         bgmSource = src;
+        bgmFadeGain = fade;
       } catch {
         /* ignore */
       }
@@ -144,7 +202,7 @@ export function createChiptuneSynth() {
   }
 
   function setTempoScale(scale) {
-    tempoScale = Math.max(0.82, Math.min(1.22, Number(scale) || 1.0));
+    tempoScale = Math.max(0.88, Math.min(1.08, Number(scale) || 1.0));
     if (bgmSource) {
       try {
         bgmSource.playbackRate.value = tempoScale;
@@ -247,22 +305,22 @@ export function createChiptuneSynth() {
   }
 
   function playDoorbell() {
-    playTone(1318.5, 0.14, 'triangle', 0.11, 0);
-    playTone(1046.5, 0.22, 'triangle', 0.12, 0.11);
+    playTone(880, 0.14, 'triangle', 0.09, 0);
+    playTone(659.25, 0.22, 'triangle', 0.09, 0.11);
   }
 
   function playComboCoin(combo = 1) {
-    const step = Math.min(8, Math.max(0, Number(combo) || 0));
-    const base = 587.33 * Math.pow(1.06, step);
-    playTone(base, 0.09, 'square', 0.09, 0);
-    playTone(base * 1.25, 0.14, 'triangle', 0.12, 0.06);
+    const step = Math.min(6, Math.max(0, Number(combo) || 0));
+    const base = 523.25 * Math.pow(1.05, step);
+    playTone(base, 0.09, 'triangle', 0.08, 0);
+    playTone(base * 1.25, 0.14, 'triangle', 0.09, 0.06);
   }
 
   function playStampSlam() {
-    playTone(120, 0.11, 'sawtooth', 0.18, 0);
-    playTone(523.25, 0.16, 'triangle', 0.12, 0.08);
-    playTone(659.25, 0.18, 'triangle', 0.12, 0.15);
-    playTone(783.99, 0.26, 'triangle', 0.14, 0.22);
+    playTone(110, 0.11, 'triangle', 0.13, 0);
+    playTone(440, 0.16, 'triangle', 0.09, 0.08);
+    playTone(554.37, 0.18, 'triangle', 0.09, 0.15);
+    playTone(659.25, 0.24, 'triangle', 0.10, 0.22);
   }
 
   return {
@@ -278,7 +336,16 @@ export function createChiptuneSynth() {
     toggleBgmMute,
     toggleSfxMute,
     getAnalyser: () => analyser,
-    getState: () => ({ currentTrack, bgmMuted, sfxMuted, bgmVol, sfxVol, engine: '16bit-wav' }),
+    getState: () => ({
+      currentTrack,
+      bgmMuted,
+      sfxMuted,
+      bgmVol,
+      sfxVol,
+      bgmLowpassHz: 1750,
+      bgmHarshCutDb: -9,
+      engine: '16bit-wav-warm',
+    }),
     suspend,
     resume,
   };

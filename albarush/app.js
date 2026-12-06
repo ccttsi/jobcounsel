@@ -1254,12 +1254,20 @@ function renderMiniGameDeck(entry, ms) {
       const z = store && store.zones.find((it) => it.id === zid);
       return z ? z.label : zid;
     };
+    const visitedSet = new Set((ms.route || []).slice(0, ms.step || 0));
+    const stops = Array.isArray(ms.stops) && ms.stops.length
+      ? ms.stops
+      : (ms.route || []).map((zid, i) => ({ zoneId: zid, sec: 3 + i * 4 }));
+
     const routeBar = document.createElement('div');
     routeBar.className = 'ar-mg-route-bar';
-    (ms.route || []).forEach((zid, idx) => {
+    stops.forEach((stItem) => {
+      const isDone = visitedSet.has(stItem.zoneId);
       const node = document.createElement('span');
-      node.className = 'ar-mg-route-node' + (idx < ms.step ? ' is-done' : idx === ms.step ? ' is-now' : '');
-      node.innerHTML = (idx < ms.step ? MINI_PIXEL_ICONS.check : `${idx + 1}.`) + ` ${zLabel(zid)}`;
+      node.className = 'ar-mg-route-node' + (isDone ? ' is-done' : ' is-sla');
+      node.innerHTML = isDone
+        ? `${MINI_PIXEL_ICONS.check} ${zLabel(stItem.zoneId)}`
+        : `${zLabel(stItem.zoneId)} <strong>${stItem.sec}초</strong>`;
       routeBar.appendChild(node);
     });
     body.appendChild(routeBar);
@@ -1269,9 +1277,9 @@ function renderMiniGameDeck(entry, ms) {
     for (const z of (store && store.zones) || []) {
       const b = document.createElement('button');
       b.type = 'button';
-      const isTarget = z.id === ms.route[ms.step];
-      b.className = 'ar-btn' + (isTarget ? ' ar-btn-gold is-spatial-next' : '');
-      b.textContent = isTarget ? `★ ${z.label}` : z.label;
+      const isVisited = visitedSet.has(z.id);
+      b.className = 'ar-btn' + (isVisited ? ' is-used' : '');
+      b.textContent = isVisited ? `✓ ${z.label}` : z.label;
       b.addEventListener('click', (e) => {
         spawnChoiceJuice(b, e, { count: 8, shake: false, tapClass: 'is-juicy-tap', ringMax: 28 });
         engine.interactMiniGame('zone', { zoneId: z.id });
@@ -1283,17 +1291,19 @@ function renderMiniGameDeck(entry, ms) {
   } else if (ms.mechanic === 'craft_stack') {
     const bar = document.createElement('div');
     bar.className = 'ar-mg-recipe-bar';
-    ms.recipe.forEach((step, idx) => {
+    ms.recipe.forEach((_, idx) => {
       const sp = document.createElement('span');
       const isDone = idx < ms.built.length;
       const isNow = idx === ms.built.length;
       sp.className = 'ar-mg-recipe-chip' + (isDone ? ' is-done' : isNow ? ' is-now' : '');
-      sp.innerHTML = (isDone ? MINI_PIXEL_ICONS.check : `${idx + 1}.`) + ` ${step}`;
+      sp.innerHTML = isDone
+        ? `${MINI_PIXEL_ICONS.check} ${ms.built[idx]}`
+        : `${idx + 1}단계 ?`;
       bar.appendChild(sp);
     });
     body.appendChild(bar);
     const grid = document.createElement('div');
-    grid.className = 'ar-mg-row';
+    grid.className = 'ar-mg-row' + (ms.palette.length > 4 ? ' is-3col' : '');
     ms.palette.forEach((part) => {
       const used = ms.built.includes(part);
       const b = document.createElement('button');
@@ -1393,10 +1403,11 @@ function renderMiniGameDeck(entry, ms) {
   } else if (ms.mechanic === 'color_stroop') {
     const cur = ms.rounds[ms.index];
     const total = (ms.rounds && ms.rounds.length) || 4;
+    const isFlip = cur && cur.mode === 'mismatch';
     const topBar = document.createElement('div');
-    topBar.className = 'ar-mg-top-bar';
+    topBar.className = 'ar-mg-top-bar' + (isFlip ? ' is-flip' : '');
     topBar.innerHTML = `
-      <span class="ar-mg-top-lbl">글자 뜻 = 실제 색?</span>
+      <span class="ar-mg-top-lbl">${isFlip ? '규칙 반전: 뜻 ≠ 색 다르면 O' : '규칙: 뜻 = 색 같으면 O'}</span>
       ${buildPipsHtml(ms.index || 0, total)}
       <span class="ar-mg-top-num">${Math.min(total, (ms.index || 0) + 1)} / ${total}</span>
     `;
@@ -1411,7 +1422,7 @@ function renderMiniGameDeck(entry, ms) {
     const bYes = document.createElement('button');
     bYes.type = 'button';
     bYes.className = 'ar-btn ar-btn-teal';
-    bYes.textContent = 'O 일치';
+    bYes.textContent = 'O 맞다';
     bYes.addEventListener('click', (e) => {
       spawnChoiceJuice(bYes, e, { count: 10, shake: false, tapClass: 'is-juicy-tap', ringMax: 30 });
       engine.interactMiniGame('match');
@@ -1419,8 +1430,8 @@ function renderMiniGameDeck(entry, ms) {
     });
     const bNo = document.createElement('button');
     bNo.type = 'button';
-    bNo.className = 'ar-btn ar-btn-primary';
-    bNo.textContent = 'X 함정';
+    bNo.className = 'ar-btn ar-btn-coral';
+    bNo.textContent = 'X 아니다';
     bNo.addEventListener('click', (e) => {
       spawnChoiceJuice(bNo, e, { count: 10, shake: false, tapClass: 'is-juicy-tap', ringMax: 30 });
       engine.interactMiniGame('trap');
@@ -1456,10 +1467,11 @@ function renderMiniGameDeck(entry, ms) {
     ms.customers.forEach((ord, idx) => {
       const isDone = idx < ms.served;
       const isNow = idx === ms.served;
+      const label = ord && typeof ord === 'object' ? ord.clue : String(ord);
       const card = document.createElement('div');
       card.className = 'ar-mg-cust-card' + (isDone ? ' is-done' : isNow ? ' is-now' : '');
       card.innerHTML = `
-        <span class="ar-mg-cust-bubble">${isDone ? '완료 ✓' : ord}</span>
+        <span class="ar-mg-cust-bubble">${isDone ? '완료 ✓' : label}</span>
         ${MINI_PIXEL_ICONS.custs[idx % MINI_PIXEL_ICONS.custs.length]}
         <span class="ar-mg-cust-tag">${isNow ? '주문 중' : isDone ? '완료' : `대기 ${idx + 1}`}</span>
       `;
@@ -2542,8 +2554,8 @@ function bindEvents() {
     const p = engine.getState().pace || 'normal';
     const paused = Boolean(engine.getState().paused);
     if ($('hudPaceBtn')) $('hudPaceBtn').textContent = compact ? (PACE_SHORT[p] || '보통') : `속도: ${PACE_LABELS[p] || '보통'}`;
-    if ($('bgmBtn')) $('bgmBtn').textContent = compact ? (bgmMutedUi ? '♪OFF' : '♪ON') : (bgmMutedUi ? '음악 꺼짐' : '음악 켜짐');
-    if ($('sfxBtn')) $('sfxBtn').textContent = compact ? (sfxMutedUi ? 'FX×' : 'FX') : (sfxMutedUi ? '효과음 끔' : '효과음');
+    if ($('bgmBtn')) $('bgmBtn').textContent = compact ? (bgmMutedUi ? '♪NO' : '♪ON') : (bgmMutedUi ? '음악 끔' : '음악 켬');
+    if ($('sfxBtn')) $('sfxBtn').textContent = compact ? (sfxMutedUi ? 'FX×' : 'FXO') : (sfxMutedUi ? '효과음 끔' : '효과음 켬');
     if ($('pauseBtn')) $('pauseBtn').textContent = compact ? (paused ? '▶' : '⏸') : (paused ? '계속하기' : '일시정지');
     if ($('saveBtn')) $('saveBtn').textContent = '저장';
     if ($('accountBtn')) $('accountBtn').textContent = compact ? '계정' : '저장 계정';
