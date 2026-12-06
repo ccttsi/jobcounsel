@@ -421,7 +421,7 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
 }
 .desk-folio {
   position: relative;
-  width: 112px; height: 78px;
+  width: 124px; height: 86px;
   min-width: 44px; min-height: 44px;
   padding: 0; border: 0; background: transparent;
   cursor: pointer; flex: none;
@@ -431,7 +431,7 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
 .df-doc {
   position: absolute; inset: 13px 4px 2px 15px;
   display: flex; flex-direction: column; justify-content: space-between;
-  padding: 6px 8px 7px;
+  padding: 7px 9px 7px;
   border: 1px solid var(--doc-c, var(--rule-strong)); border-radius: 3px;
   background: var(--surface);
   box-shadow: 0 8px 18px -14px rgba(28, 25, 23, .28);
@@ -444,22 +444,22 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
 .df-doc.d3 { --doc-c: var(--df-c3); --i: 2; }
 .df-doc.d4 { --doc-c: var(--df-c4); --i: 1; }
 .df-tab {
-  position: absolute; top: -4px; width: 15px; height: 4px;
+  position: absolute; top: -4px; width: 16px; height: 4px;
   border-radius: 2px 2px 0 0; background: var(--doc-c);
 }
 .df-doc.d1 .df-tab { left: 6px; }
-.df-doc.d2 .df-tab { left: 22px; }
-.df-doc.d3 .df-tab { left: 38px; }
-.df-doc.d4 .df-tab { left: 54px; }
+.df-doc.d2 .df-tab { left: 24px; }
+.df-doc.d3 .df-tab { left: 42px; }
+.df-doc.d4 .df-tab { left: 60px; }
 .df-hd { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
 .df-tag { font: 700 9px/1 var(--sans); color: var(--doc-c); letter-spacing: -.02em; }
 .df-no { font: 700 9px/1 var(--mono); color: var(--doc-c); opacity: 0.8; font-variant-numeric: tabular-nums; }
-.df-art { position: relative; height: 26px; display: flex; align-items: flex-end; }
+.df-art { position: relative; height: 34px; display: flex; align-items: flex-end; }
 
-/* 문서 01: 적성·흥미 막대 차트 */
-.df-bars { gap: 5px; padding: 0 3px 2px; border-bottom: 1px solid var(--rule); }
+/* 문서 01: 적성·흥미 막대그래프 */
+.df-bars { gap: 6px; padding: 0 4px 2px; border-bottom: 1px solid var(--rule); }
 .df-bar {
-  flex: 1; height: 22px; background: var(--doc-c); border-radius: 1px 1px 0 0;
+  flex: 1; height: 28px; background: var(--doc-c); border-radius: 1px 1px 0 0;
   transform-origin: 50% 100%;
 }
 .df-bar.b1 { animation: dfBar1 2.4s ease-in-out infinite; }
@@ -471,54 +471,76 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
 @keyframes dfBar3 { 0%, 100% { transform: scaleY(0.28); opacity: 0.6; } 50% { transform: scaleY(0.76); opacity: 0.95; } }
 @keyframes dfBar4 { 0%, 100% { transform: scaleY(0.45); opacity: 0.72; } 50% { transform: scaleY(0.94); opacity: 1; } }
 
-/* 문서 02: 3단계 상담 경로 로드맵 */
-.df-path { align-items: center; }
-.df-path-svg { width: 100%; height: 20px; display: block; overflow: visible; }
-.df-bead { animation: dfPathBead 2.8s cubic-bezier(.45, 0, .55, 1) infinite; }
-@keyframes dfPathBead {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  45%, 55% { transform: translate3d(24px, 0, 0); }
-  85%, 92% { transform: translate3d(48px, 0, 0); }
+/* 문서 02: 원형(도넛) 비중 그래프 */
+.df-donut { align-items: center; gap: 8px; }
+.df-donut-svg { width: 32px; height: 32px; flex: none; display: block; }
+.df-donut-arc { animation: dfDonutDraw 2.8s cubic-bezier(.45, 0, .55, 1) infinite; }
+.df-donut-inner { transform-origin: 18px 18px; animation: dfDonutInner 4.2s ease-in-out infinite; }
+@keyframes dfDonutDraw {
+  0%, 100% { stroke-dashoffset: 56; }
+  50% { stroke-dashoffset: 16; }
 }
-
-/* 문서 03: 구직·수당 계산 원장 */
-.df-ledger { flex-direction: column; justify-content: center; gap: 5px; align-items: stretch; }
-.df-row { display: block; height: 2px; background: var(--rule-strong); opacity: 0.42; }
-.df-row.r1 { width: 84%; }
-.df-row.r2 { width: 62%; }
-.df-total { display: flex; align-items: center; gap: 5px; margin-top: 2px; }
-.df-sum {
-  flex: 1; height: 4px; background: var(--doc-c); border-radius: 1px;
+@keyframes dfDonutInner {
+  0%, 100% { transform: rotate(-28deg); opacity: 0.4; }
+  50% { transform: rotate(36deg); opacity: 0.85; }
+}
+.df-legend { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.df-lg {
+  display: block; height: 2.5px; border-radius: 1px; background: var(--doc-c);
   transform-origin: 0 50%;
-  animation: dfSumFill 2.6s cubic-bezier(.4, 0, .2, 1) infinite;
+  animation: dfLegendPulse 2.8s ease-in-out infinite;
 }
-.df-pip {
-  width: 5px; height: 5px; border-radius: 1px; background: var(--doc-c); flex: none;
-  animation: dfCalcPip 1.5s ease-in-out infinite;
-}
-@keyframes dfSumFill {
-  0%, 100% { transform: scaleX(0.28); opacity: 0.55; }
-  55%, 75% { transform: scaleX(1); opacity: 1; }
-}
-@keyframes dfCalcPip {
-  0%, 100% { transform: scale(0.75); opacity: 0.4; }
-  50% { transform: scale(1.18); opacity: 1; }
+.df-lg.g1 { width: 100%; opacity: 0.9; }
+.df-lg.g2 { width: 72%; opacity: 0.65; animation-delay: 0.35s; }
+.df-lg.g3 { width: 54%; opacity: 0.45; animation-delay: 0.7s; }
+@keyframes dfLegendPulse {
+  0%, 100% { transform: scaleX(0.68); }
+  50% { transform: scaleX(1); }
 }
 
-/* 문서 04: 매칭 체크시트 */
-.df-checks { flex-direction: column; justify-content: center; gap: 4px; align-items: stretch; }
-.df-crow { display: flex; align-items: center; gap: 5px; }
-.df-chk {
-  width: 6px; height: 6px; border: 1.5px solid var(--doc-c); border-radius: 1px;
-  background: var(--doc-c); flex: none;
+/* 문서 03: 꺾은선 추이 그래프 */
+.df-line { align-items: center; }
+.df-line-svg { width: 100%; height: 32px; display: block; overflow: visible; }
+.df-line-path { animation: dfLineDraw 2.8s cubic-bezier(.4, 0, .2, 1) infinite; }
+.df-line-area { animation: dfAreaFade 2.8s ease-in-out infinite; }
+.df-line-dot { transform-origin: 76px 5px; animation: dfPeakDot 2.8s ease-in-out infinite; }
+@keyframes dfLineDraw {
+  0% { stroke-dashoffset: 104; opacity: 0.4; }
+  55%, 82% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0.25; }
+}
+@keyframes dfAreaFade {
+  0%, 18% { opacity: 0.04; }
+  60%, 82% { opacity: 0.2; }
+  100% { opacity: 0.04; }
+}
+@keyframes dfPeakDot {
+  0%, 48% { transform: scale(0.3); opacity: 0; }
+  62% { transform: scale(1.25); opacity: 1; }
+  78% { transform: scale(0.95); opacity: 1; }
+  100% { transform: scale(0.5); opacity: 0; }
+}
+
+/* 문서 04: 방사형 역량 레이더 차트 */
+.df-radar { align-items: center; gap: 7px; }
+.df-radar-svg { width: 38px; height: 34px; flex: none; display: block; }
+.df-radar-poly { transform-origin: 20px 18px; animation: dfRadarPulse 3.0s ease-in-out infinite; }
+@keyframes dfRadarPulse {
+  0%, 100% { transform: scale(0.72) rotate(-4deg); opacity: 0.7; }
+  50% { transform: scale(1.04) rotate(3deg); opacity: 1; }
+}
+.df-rpips { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.df-rpip {
+  display: block; height: 3px; border-radius: 1px; background: var(--doc-c);
+  transform-origin: 0 50%;
   animation: dfCheckPop 2.8s ease-in-out infinite;
 }
-.df-crow.c2 .df-chk { animation-delay: 0.45s; }
-.df-crow.c3 .df-chk { animation-delay: 0.9s; }
-.df-cln { flex: 1; height: 1.5px; background: var(--rule-strong); opacity: 0.52; }
+.df-rpip.p1 { width: 92%; }
+.df-rpip.p2 { width: 68%; animation-delay: 0.45s; }
+.df-rpip.p3 { width: 82%; animation-delay: 0.9s; }
 @keyframes dfCheckPop {
-  0%, 20%, 100% { transform: scale(0.7); opacity: 0.28; }
-  45%, 72% { transform: scale(1.1); opacity: 1; }
+  0%, 20%, 100% { transform: scaleX(0.45); opacity: 0.35; }
+  45%, 72% { transform: scaleX(1); opacity: 0.95; }
 }
 
 @keyframes deskDeckTurn {
@@ -906,15 +928,18 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
   .beam-ends { grid-template-columns: 108px minmax(28px, 1fr) 108px; gap: 8px; }
   .end { padding: 0 8px; font-size: var(--t13); }
   .desk-title-row { gap: 10px; margin-bottom: 18px; }
-  .desk-folio { width: 82px; height: 58px; }
-  .df-doc { inset: 9px 2px 2px 10px; padding: 4px 6px 5px; }
+  .desk-folio { width: 90px; height: 64px; }
+  .df-doc { inset: 9px 2px 2px 10px; padding: 5px 6px 5px; }
   .df-tag, .df-no { font-size: 8px; }
-  .df-art { height: 20px; }
-  .df-bar { height: 17px; }
+  .df-art { height: 24px; }
+  .df-bar { height: 20px; }
+  .df-donut-svg { width: 23px; height: 23px; }
+  .df-line-svg { height: 23px; }
+  .df-radar-svg { width: 26px; height: 23px; }
   .df-tab { width: 12px; height: 3px; top: -3px; }
-  .df-doc.d2 .df-tab { left: 17px; }
-  .df-doc.d3 .df-tab { left: 28px; }
-  .df-doc.d4 .df-tab { left: 39px; }
+  .df-doc.d2 .df-tab { left: 18px; }
+  .df-doc.d3 .df-tab { left: 31px; }
+  .df-doc.d4 .df-tab { left: 44px; }
   .pier .pl { display: none; }
   .pier .ps { display: inline; }
   .piers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1039,7 +1064,7 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
 @media (prefers-reduced-motion: reduce) {
   .press, .turn, .rows > *, .thread > *, .bar i, .cable i, .cmd-row::after, .cmd .go::after, .end, .pier::before, .qchip, .qchip::after, .row, .row .ar, .tbtn, .ds-node, .desk-folio { transition: none !important; }
   .desk-hero, .dt-ln > span, .dt-accent::after, .beam.beam-surge .cable::after, .beam.beam-surge .end.on, .qchip, .st-on i, .top.hf-in .brand, .top.hf-in .top-r,
-  .ds-node, .ds-pulse, .df-doc, .df-bar, .df-bead, .df-sum, .df-pip, .df-chk,
+  .ds-node, .ds-pulse, .df-doc, .df-bar, .df-donut-arc, .df-donut-inner, .df-lg, .df-line-path, .df-line-area, .df-line-dot, .df-radar-poly, .df-rpip,
   .brand.bridging .brand-mark, .brand.bridging .br-cable, .brand.bridging .br-deck, .brand.bridging .word { animation: none !important; }
   .df-doc.d1 { opacity: 1; transform: none; z-index: 4; }
   .df-doc.d2 { opacity: 0.9; transform: translate3d(-3.5px, -2.5px, 0) rotate(-1.3deg) scale(0.98); z-index: 3; }
