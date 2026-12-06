@@ -107,14 +107,14 @@ export function drawBossPortrait(ctx, x, y, px, spriteId = 'boss_r', frame = 0, 
   const skinDeep = '#8f5d42';
   const ink = '#2e222f';
 
-  // Store-specific portrait backdrop & fine Bayer border
+  // Store-specific bright sunlit portrait backdrop & fine border
   const bgMap = {
-    boss_r: ['#2e222f', '#3e3546', '#4d2b32', '#ea4f36'],
-    boss_i: ['#181425', '#262b44', '#323353', '#8fd3ff'],
-    boss_a: ['#2e222f', '#3e3546', '#6b3e75', '#f68181'],
-    boss_s: ['#2e222f', '#263b38', '#1e6f50', '#91db69'],
-    boss_e: ['#181425', '#2e222f', '#4d2b32', '#f9c22b'],
-    boss_c: ['#181425', '#262b44', '#3a4466', '#8fd3ff'],
+    boss_r: ['#ffe8df', '#ffd4c4', '#fff5f0', '#ea4f36'],
+    boss_i: ['#dcf5f2', '#bceae5', '#f0fbf9', '#0eaf9b'],
+    boss_a: ['#ffe4ee', '#ffc8dc', '#fff5f8', '#f04f78'],
+    boss_s: ['#e1f5ea', '#c1ebd5', '#f2fbf6', '#239063'],
+    boss_e: ['#fff0d1', '#ffe0a3', '#fffaf0', '#f79617'],
+    boss_c: ['#e0ecff', '#c2d8fc', '#f2f7ff', '#4d65b4'],
   };
   const [bgOut, bgMid, bgIn, bgAcc] = bgMap[spriteId] || bgMap.boss_r;
   r(0, 0, 48, 48, ink);
@@ -338,51 +338,51 @@ export function drawLockerBackdrop(ctx, W, H, animTime = 0) {
   };
   const wallH = 112;
 
-  // 1) Trendy sunlit cozy-pop studio wall with soft lavender-sage paneling
-  p(0, 0, 180, wallH, '#485266');
+  // 1) Bright sunlit mint-cream studio wall with crisp paneling
+  p(0, 0, 180, wallH, '#eef7f2');
   for (let x = 0; x < 180; x += 12) {
-    p(x, 0, 1, wallH, '#3e4759');
-    p(x + 1, 0, 1, wallH, '#556178');
+    p(x, 0, 1, wallH, '#dcebe3');
+    p(x + 1, 0, 1, wallH, '#f8fcf9');
   }
-  // Subtle Bayer warm lamp glow at top center (crisp pixel dither, zero blurry polygon!)
+  // Subtle warm sunlit lamp dither glow at top center
   for (let gy = 8; gy < 72; gy += 2) {
     const spread = Math.round(18 + gy * 0.65);
     for (let gx = 90 - spread; gx <= 90 + spread; gx += 4) {
-      if (((gx + gy) % 8 === 0) && gy < 56) p(gx, gy, 1, 1, '#4d3b42');
+      if (((gx + gy) % 8 === 0) && gy < 56) p(gx, gy, 1, 1, '#fff6d1');
     }
   }
-  // Overhead industrial pendant lamp
-  p(89, 0, 2, 10, '#2e222f');
-  p(78, 10, 24, 3, '#2e222f');
-  p(80, 11, 20, 2, '#625565');
+  // Overhead brass-teal pendant lamp
+  p(89, 0, 2, 10, '#29404b');
+  p(78, 10, 24, 3, '#1d313a');
+  p(80, 11, 20, 2, '#45b5aa');
   p(82, 13, 16, 2, '#f9c22b');
   p(84, 15, 12, 1, '#fbff86');
 
-  // Lower wainscoting & baseboard molding
-  p(0, 86, 180, 3, '#625565');
-  p(0, 89, 180, 21, '#2e222f');
+  // Lower warm white-oak wainscoting & baseboard molding
+  p(0, 86, 180, 3, '#c9b08e');
+  p(0, 89, 180, 21, '#f5e8d3');
   for (let x = 4; x < 180; x += 16) {
-    p(x, 91, 12, 16, '#3e3546');
-    p(x + 1, 92, 10, 1, '#484a77');
+    p(x, 91, 12, 16, '#e8d5b7');
+    p(x + 1, 92, 10, 1, '#fffaf0');
   }
-  p(0, 109, 180, 3, '#181425');
+  p(0, 109, 180, 3, '#a87d4f');
 
-  // 2) Left detailed industrial steel staff locker (2px fine detail)
-  p(10, 22, 38, 90, '#181425');
-  p(11, 23, 36, 88, '#3a4466');
-  p(12, 24, 34, 86, '#484a77');
-  p(12, 24, 2, 86, '#625565'); // left bevel highlight
-  p(44, 24, 2, 86, '#262b44'); // right bevel shadow
+  // 2) Left bright teal-mint staff locker (2px fine detail)
+  p(10, 22, 38, 90, '#1d313a');
+  p(11, 23, 36, 88, '#21857b');
+  p(12, 24, 34, 86, '#38b2a6');
+  p(12, 24, 2, 86, '#5cd4c8'); // left bevel highlight
+  p(44, 24, 2, 86, '#1f6f67'); // right bevel shadow
   // Recessed louvers
   for (let i = 0; i < 5; i++) {
-    p(17, 30 + i * 4, 24, 2, '#181425');
-    p(17, 32 + i * 4, 24, 1, '#625565');
+    p(17, 30 + i * 4, 24, 2, '#1d313a');
+    p(17, 32 + i * 4, 24, 1, '#7ef7c8');
   }
   // Nameplate & handle & padlock
-  p(21, 54, 16, 5, '#e7d5b3');
-  p(22, 55, 14, 3, '#2e222f');
+  p(21, 54, 16, 5, '#fffdf7');
+  p(22, 55, 14, 3, '#1d313a');
   p(24, 56, 10, 1, '#f9c22b');
-  p(40, 66, 3, 10, '#181425');
+  p(40, 66, 3, 10, '#1d313a');
   p(41, 67, 2, 8, '#f9c22b');
   // Cap resting on top of locker
   p(16, 17, 16, 5, '#ea4f36');
@@ -390,57 +390,57 @@ export function drawLockerBackdrop(ctx, W, H, animTime = 0) {
   p(28, 20, 8, 2, '#b33831');
 
   // 3) Right analog pixel wall clock + shift bulletin board
-  p(138, 16, 26, 26, '#181425');
-  p(139, 17, 24, 24, '#625565');
-  p(141, 19, 20, 20, '#e7d5b3');
+  p(138, 16, 26, 26, '#1d313a');
+  p(139, 17, 24, 24, '#f4b829');
+  p(141, 19, 20, 20, '#fffdf7');
   // 4 cardinal ticks
-  p(150, 20, 2, 2, '#2e222f');
-  p(150, 36, 2, 2, '#2e222f');
-  p(142, 28, 2, 2, '#2e222f');
-  p(158, 28, 2, 2, '#2e222f');
+  p(150, 20, 2, 2, '#1d313a');
+  p(150, 36, 2, 2, '#1d313a');
+  p(142, 28, 2, 2, '#1d313a');
+  p(158, 28, 2, 2, '#1d313a');
   // Real local-time hands
   const now = new Date();
   const hrAng = (((now.getHours() % 12) + now.getMinutes() / 60) / 12) * Math.PI * 2 - Math.PI / 2;
   const minAng = (now.getMinutes() / 60) * Math.PI * 2 - Math.PI / 2;
   for (let i = 0; i <= 4; i++) {
-    p(150 + Math.round(Math.cos(hrAng) * i), 28 + Math.round(Math.sin(hrAng) * i), 2, 2, '#2e222f');
+    p(150 + Math.round(Math.cos(hrAng) * i), 28 + Math.round(Math.sin(hrAng) * i), 2, 2, '#1d313a');
   }
   for (let i = 0; i <= 6; i++) {
     p(150 + Math.round(Math.cos(minAng) * i), 28 + Math.round(Math.sin(minAng) * i), 2, 2, '#ea4f36');
   }
 
-  // Cork shift memo board
-  p(132, 48, 38, 30, '#181425');
-  p(133, 49, 36, 28, '#7a4841');
-  p(135, 51, 32, 24, '#ad7757');
+  // Warm honey cork shift memo board
+  p(132, 48, 38, 30, '#1d313a');
+  p(133, 49, 36, 28, '#c98c58');
+  p(135, 51, 32, 24, '#e8be8a');
   // Pinned memos with red/blue pins
-  p(138, 54, 10, 12, '#e7d5b3');
+  p(138, 54, 10, 12, '#fffdf7');
   p(142, 53, 2, 2, '#ea4f36');
-  p(139, 57, 7, 1, '#625565');
-  p(139, 60, 6, 1, '#625565');
-  p(151, 56, 12, 11, '#f9c22b');
-  p(156, 55, 2, 2, '#4d9be6');
-  p(153, 59, 8, 1, '#7a4841');
-  p(153, 62, 6, 1, '#7a4841');
+  p(139, 57, 7, 1, '#5b747e');
+  p(139, 60, 6, 1, '#5b747e');
+  p(151, 56, 12, 11, '#fff1a8');
+  p(156, 55, 2, 2, '#2d8fd5');
+  p(153, 59, 8, 1, '#8d5b3e');
+  p(153, 62, 6, 1, '#8d5b3e');
 
-  // 4) Clean perspective hardwood plank floor (NO yellow rectangle!)
-  p(0, wallH, 180, 180 - wallH, '#3b2d26');
+  // 4) Bright sunlit honey-oak hardwood plank floor
+  p(0, wallH, 180, 180 - wallH, '#d6ae7b');
   const plankRows = [112, 120, 129, 139, 150, 162, 175];
-  const plankTones = ['#44342c', '#3d2e27', '#4a382f', '#392b24'];
+  const plankTones = ['#e2bc8b', '#d6ae7b', '#ebc798', '#cfa46f'];
   for (let rIdx = 0; rIdx < plankRows.length; rIdx++) {
     const y0 = plankRows[rIdx];
     const y1 = rIdx + 1 < plankRows.length ? plankRows[rIdx + 1] : 180;
     const h = y1 - y0;
     p(0, y0, 180, h, plankTones[rIdx % plankTones.length]);
-    p(0, y0, 180, 1, '#261c18'); // plank horizontal seam
+    p(0, y0, 180, 1, '#a87d4f'); // plank horizontal seam
     const offset = (rIdx % 2) * 22;
     for (let x = offset; x < 180; x += 44) {
-      p(x, y0, 1, h, '#261c18'); // plank vertical joint
-      p(x + 2, y0 + 2, 12, 1, '#523f35'); // subtle wood grain highlight
+      p(x, y0, 1, h, '#a87d4f'); // plank vertical joint
+      p(x + 2, y0 + 2, 12, 1, '#f2d6ae'); // warm wood grain highlight
     }
   }
-  // Soft wall-to-floor ambient occlusion shadow strip
-  p(0, wallH, 180, 3, '#261c18');
+  // Soft wall-to-floor contact strip
+  p(0, wallH, 180, 2, '#9e7448');
 }
 
 /**
@@ -458,96 +458,114 @@ export function drawStoreInterior(ctx, W, H, store, animTime = 0, skyMode = 'aut
     ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
   };
 
-  // Base wall & floor
-  fr(0, 0, W, wallH, (store && store.wallColor) || '#2e222f');
-  fr(0, wallH + 4, W, H - wallH - 4, (store && store.floorColor) || '#3e3546');
+  // Base bright sunlit wall & floor (never dark purple-black)
+  const defaultWalls = {
+    'store-1': '#f7efe0',
+    'store-2': '#dff4f3',
+    'store-3': '#fff1f5',
+    'store-4': '#fdf6e7',
+    'store-5': '#fcf5e6',
+    'store-6': '#f4f9fc',
+  };
+  const defaultFloors = {
+    'store-1': '#e3e8eb',
+    'store-2': '#f2d8a7',
+    'store-3': '#f9e8d2',
+    'store-4': '#e6bc8a',
+    'store-5': '#fffdf7',
+    'store-6': '#e6f2fa',
+  };
+  fr(0, 0, W, wallH, (store && store.wallColor) || defaultWalls[sid] || '#f7efe0');
+  fr(0, wallH + 4, W, H - wallH - 4, (store && store.floorColor) || defaultFloors[sid] || '#e3e8eb');
 
   if (sid === 'store-1') {
-    // 1. 번개 바이크 & 캠핑 기어샵 — Garage Workshop Bay
-    // Concrete slab grid + subtle tire track pixels
-    for (let gx = 0; gx < W; gx += 48) fr(gx, wallH + 4, 2, H - wallH, '#2e222f');
-    for (let gy = wallH + 4; gy < H; gy += 48) fr(0, gy, W, 2, '#2e222f');
+    // 1. 번개 바이크 & 캠핑 기어샵 — Sunlit Garage Workshop & Outdoor Gear Bay
+    // Clean sunlit concrete slab grid + light tire tracks
+    for (let gx = 0; gx < W; gx += 48) fr(gx, wallH + 4, 2, H - wallH, '#c4d1d8');
+    for (let gy = wallH + 4; gy < H; gy += 48) fr(0, gy, W, 2, '#c4d1d8');
     for (let tx = 40; tx < W - 40; tx += 16) {
-      fr(tx, Math.round(H * 0.68), 8, 4, '#2e222f');
-      fr(tx + 4, Math.round(H * 0.72), 8, 4, '#2e222f');
+      fr(tx, Math.round(H * 0.68), 8, 4, '#b3c2ca');
+      fr(tx + 4, Math.round(H * 0.72), 8, 4, '#b3c2ca');
     }
-    // Left corrugated steel rolling shutter door
-    fr(16, 12, 88, wallH - 16, '#625565');
-    for (let sy = 16; sy < wallH - 8; sy += 8) fr(18, sy, 84, 3, '#3e3546');
+    // Left bright silver-sky corrugated rolling shutter door
+    fr(16, 12, 88, wallH - 16, '#c7d9e3');
+    for (let sy = 16; sy < wallH - 8; sy += 8) fr(18, sy, 84, 3, '#9eb6c4');
     fr(52, wallH - 14, 16, 4, '#f9c22b'); // shutter handle
-    // Center-left red tool pegboard with pixel wrenches & helmet
-    fr(116, 14, 68, wallH - 22, '#4d2b32');
-    fr(118, 16, 64, wallH - 26, '#2e222f');
-    fr(124, 22, 6, 26, '#9babbf'); fr(122, 20, 10, 6, '#c7dcd0'); // wrench 1
-    fr(140, 20, 6, 30, '#9babbf'); fr(138, 18, 10, 6, '#c7dcd0'); // wrench 2
-    fr(156, 24, 18, 16, '#ea4f36'); fr(160, 28, 10, 6, '#fbff86'); // helmet
-    // Right checkered racing banner + hanging workshop cage lamp
+    // Center-left coral-cream tool pegboard with pixel wrenches & helmet
+    fr(116, 14, 68, wallH - 22, '#ea4f36');
+    fr(119, 17, 62, wallH - 28, '#ffe6dc');
+    fr(125, 22, 6, 26, '#6e8494'); fr(123, 20, 10, 6, '#9cb2c2'); // wrench 1
+    fr(141, 20, 6, 30, '#6e8494'); fr(139, 18, 10, 6, '#9cb2c2'); // wrench 2
+    fr(157, 24, 18, 16, '#ea4f36'); fr(161, 28, 10, 6, '#fbff86'); // helmet
+    // Right checkered racing banner
     for (let cx = 0; cx < 8; cx++) {
       for (let cy = 0; cy < 3; cy++) {
-        fr(W - 144 + cx * 8, 16 + cy * 8, 8, 8, (cx + cy) % 2 === 0 ? '#e7d5b3' : '#2e222f');
+        fr(W - 144 + cx * 8, 16 + cy * 8, 8, 8, (cx + cy) % 2 === 0 ? '#fffdf7' : '#29404b');
       }
     }
-    // Yellow-black hazard curb along wall base
+    // Yellow-charcoal hazard curb along wall base
     for (let x = 0; x < W; x += 24) {
       fr(x, wallH - 6, 12, 8, '#f9c22b');
-      fr(x + 12, wallH - 6, 12, 8, '#2e222f');
+      fr(x + 12, wallH - 6, 12, 8, '#29404b');
     }
-    // Green turf mat under right camping bay
-    fr(Math.round(W * 0.67), Math.round(H * 0.36), Math.round(W * 0.28), Math.round(H * 0.42), '#165a4c');
-    fr(Math.round(W * 0.68), Math.round(H * 0.38), Math.round(W * 0.26), Math.round(H * 0.38), '#239063');
+    // Bright lush emerald camping turf mat under right camping bay
+    fr(Math.round(W * 0.67), Math.round(H * 0.36), Math.round(W * 0.28), Math.round(H * 0.42), '#2e9960');
+    fr(Math.round(W * 0.68), Math.round(H * 0.38), Math.round(W * 0.26), Math.round(H * 0.38), '#5fd18d');
   } else if (sid === 'store-2') {
-    // 2. 심야 보드게임 & 고전 오락 연구실 — Midnight Retro Arcade & Board-Game Lab
-    // Deep indigo circuit-grid carpet + pixel arcade motifs
-    for (let gx = 0; gx < W; gx += 32) fr(gx, wallH + 4, 2, H - wallH, '#484a77');
-    for (let gy = wallH + 4; gy < H; gy += 32) fr(0, gy, W, 2, '#484a77');
-    const starCols = ['#8fd3ff', '#f9c22b', '#f04f78', '#0eaf9b'];
+    // 2. 심야 보드게임 & 고전 오락 연구실 — Lively Sunlit Mint & Honey-Maple Game Lounge
+    // Warm honey-maple parquet board grid + playful pastel pixel motifs
+    for (let gx = 0; gx < W; gx += 32) fr(gx, wallH + 4, 2, H - wallH, '#dfc088');
+    for (let gy = wallH + 4; gy < H; gy += 32) fr(0, gy, W, 2, '#dfc088');
+    const starCols = ['#0eaf9b', '#f04f78', '#f9c22b', '#4d9be6'];
     for (let i = 0; i < 16; i++) {
       const sx = ((i * 89 + 24) % (W - 40)) + 20;
       const sy = wallH + 20 + ((i * 53) % Math.max(40, H - wallH - 40));
       fr(sx, sy, 4, 4, starCols[i % starCols.length]);
     }
-    // 3 Full-size animated CRT Arcade Cabinets along back wall
-    const cabXs = [22, 68, W - 118];
+    // Soft vertical mint-cream wall paneling
+    for (let wx = 0; wx < W; wx += 24) fr(wx, 0, 2, wallH, '#c9eae8');
+    // 3 Colorful Retro-Pastel Animated CRT Arcade Cabinets along back wall (cleanly spaced from right window)
+    const cabXs = [20, 68, W - 134];
+    const cabMarquees = ['#0eaf9b', '#f04f78', '#f79617'];
     cabXs.forEach((cx, idx) => {
-      fr(cx, 12, 38, wallH - 12, '#2e222f');
-      fr(cx + 2, 14, 34, 8, idx === 1 ? '#f04f78' : '#0eaf9b'); // neon marquee
+      fr(cx, 12, 38, wallH - 12, '#395770');
+      fr(cx + 2, 14, 34, 8, cabMarquees[idx % 3]); // vibrant marquee
       const flick = (frame + idx) % 2 === 0;
-      fr(cx + 5, 25, 28, 22, '#323353'); // CRT bezel
-      fr(cx + 7, 27, 24, 18, flick ? '#8fd3ff' : '#4d65b4'); // glowing screen
-      fr(cx + 11, 31 + (flick ? 0 : 4), 6, 4, '#fbff86'); // tiny pixel sprite
+      fr(cx + 5, 25, 28, 22, '#243a4d'); // CRT bezel
+      fr(cx + 7, 27, 24, 18, flick ? '#8fd3ff' : '#7ef7c8'); // bright glowing screen
+      fr(cx + 11, 31 + (flick ? 0 : 4), 6, 4, '#fbff86'); // pixel sprite
       fr(cx + 19, 35, 6, 4, '#ea4f36');
       fr(cx + 8, 52, 6, 6, '#f9c22b'); // joystick
       fr(cx + 20, 54, 4, 4, '#ea4f36');
       fr(cx + 26, 54, 4, 4, '#91db69');
     });
-    // Real-time synced skyline window right-far
-    drawSkyWindow(ctx, W - 68, 16, 50, wallH - 26, skyMode, frame, '#484a77');
-    fr(W - 60, wallH - 24, 12, 10, '#484a77');
-    fr(W - 44, wallH - 28, 16, 14, '#3e3546');
+    // Real-time synced skyline window right-far (completely unobstructed!)
+    drawSkyWindow(ctx, W - 68, 16, 50, wallH - 26, skyMode, frame, '#8d5b3e');
   } else if (sid === 'store-3') {
-    // 3. 네온 굿즈 & 커스텀 스튜디오 — Vibrant Neon Pop Atelier
-    // Studio floorboards
-    for (let y = wallH + 4; y < H; y += 20) fr(0, y, W, 2, '#2e222f');
-    // Checkered pastel-pop center atelier rug
+    // 3. 네온 굿즈 & 커스텀 스튜디오 — Bright Seongsu Pastel Pop Art Atelier
+    // Bright warm birch studio floorboards
+    for (let y = wallH + 4; y < H; y += 20) fr(0, y, W, 2, '#e6cea8');
+    // Playful pastel rose & lavender checkered center atelier rug
     const rx = Math.round(W * 0.24), ry = Math.round(H * 0.36), rw = Math.round(W * 0.52), rh = Math.round(H * 0.52);
     fr(rx - 4, ry - 4, rw + 8, rh + 8, '#f04f78');
     const rt = 16;
     for (let x = rx; x < rx + rw; x += rt) {
       for (let y = ry; y < ry + rh; y += rt) {
         const even = (((x - rx) / rt + (y - ry) / rt) | 0) % 2 === 0;
-        fr(x, y, Math.min(rt, rx + rw - x), Math.min(rt, ry + rh - y), even ? '#3e3546' : '#484a77');
+        fr(x, y, Math.min(rt, rx + rw - x), Math.min(rt, ry + rh - y), even ? '#ffd6e5' : '#e8ddff');
       }
     }
-    // Wall framed print gallery (left)
-    const pCols = ['#f04f78', '#f9c22b', '#8fd3ff', '#91db69'];
+    // Wall framed pop-art print gallery (left)
+    const pCols = ['#f04f78', '#f9c22b', '#5ec4ff', '#5fd18d'];
     pCols.forEach((col, i) => {
       const px = 22 + i * 32;
-      fr(px, 16, 24, 32, '#e7d5b3');
+      fr(px, 16, 24, 32, '#1d313a');
+      fr(px + 2, 18, 20, 28, '#fffdf7');
       fr(px + 4, 20, 16, 24, col);
       fr(px + 8, 26, 8, 8, '#ffffff');
     });
-    // Pulsing neon pixel star & heart on right wall
-    const starCol = frame % 2 === 0 ? '#fbff86' : '#f9c22b';
+    // Pulsing bright gold star & coral heart on right wall
+    const starCol = frame % 2 === 0 ? '#f9c22b' : '#f79617';
     const heartCol = frame % 2 === 0 ? '#f04f78' : '#ea4f36';
     const sx = W - 120;
     fr(sx + 8, 16, 4, 24, starCol); fr(sx, 24, 20, 4, starCol); fr(sx + 4, 20, 12, 12, starCol);
@@ -555,92 +573,92 @@ export function drawStoreInterior(ctx, W, H, store, animTime = 0, skyMode = 'aut
     fr(hx, 20, 8, 8, heartCol); fr(hx + 12, 20, 8, 8, heartCol);
     fr(hx, 24, 20, 8, heartCol); fr(hx + 4, 32, 12, 4, heartCol); fr(hx + 8, 36, 4, 4, heartCol);
   } else if (sid === 'store-4') {
-    // 4. 포근한 동네 북&펫 라운지 — Warm Sunlit Book & Pet Café
-    // Warm cedar wood-plank floor
+    // 4. 포근한 동네 북&펫 라운지 — Warm Sunlit Botanical Book & Pet Cafe
+    // Warm golden-honey wood-plank floor
     for (let y = wallH + 4; y < H; y += 16) {
-      fr(0, y, W, 16, ((y - wallH) / 16) % 2 === 0 ? '#7a4841' : '#4d2b32');
-      fr(0, y, W, 2, '#2e222f');
+      fr(0, y, W, 16, ((y - wallH) / 16) % 2 === 0 ? '#e6bc8a' : '#dba972');
+      fr(0, y, W, 2, '#c28d57');
     }
-    // Woven sage-green cozy center reading rug
+    // Lush botanical mint-sage cozy center reading rug
     const rx = Math.round(W * 0.28), ry = Math.round(H * 0.36), rw = Math.round(W * 0.44), rh = Math.round(H * 0.48);
-    fr(rx - 4, ry - 4, rw + 8, rh + 8, '#e7d5b3');
-    fr(rx, ry, rw, rh, '#165a4c');
-    fr(rx + 8, ry + 8, rw - 16, rh - 16, '#239063');
-    // Left large real-time synced bay window + dithered sunlight/moonlight patch
-    drawSkyWindow(ctx, 20, 12, 84, wallH - 20, skyMode, frame, '#7a4841');
-    const lightCol = getSkyPhase(skyMode) === 'night' ? '#8fd3ff' : '#f9c22b';
+    fr(rx - 4, ry - 4, rw + 8, rh + 8, '#fffdf7');
+    fr(rx, ry, rw, rh, '#4fb887');
+    fr(rx + 8, ry + 8, rw - 16, rh - 16, '#8de0b6');
+    // Left large real-time synced bay window + dithered golden sunbeam patch
+    drawSkyWindow(ctx, 20, 12, 84, wallH - 20, skyMode, frame, '#a66d46');
+    const lightCol = getSkyPhase(skyMode) === 'night' ? '#bae6ff' : '#fff3b0';
     for (let dx = 24; dx < 120; dx += 12) {
       for (let dy = wallH + 12; dy < wallH + 72; dy += 12) {
         if (((dx + dy) / 12) % 2 === 0) fr(dx, dy, 4, 4, lightCol);
       }
     }
-    // Right floor-to-ceiling colorful wooden bookcase
-    fr(W - 140, 12, 120, wallH - 14, '#7a4841');
-    fr(W - 136, 16, 112, wallH - 22, '#2e222f');
-    const bCols = ['#ea4f36', '#f9c22b', '#239063', '#8fd3ff', '#f04f78', '#e7d5b3'];
+    // Right floor-to-ceiling warm honey-oak bookcase
+    fr(W - 140, 12, 120, wallH - 14, '#c98c58');
+    fr(W - 136, 16, 112, wallH - 22, '#fff6e5');
+    const bCols = ['#ea4f36', '#f9c22b', '#239063', '#5ec4ff', '#f04f78', '#9d87d4'];
     for (let row = 0; row < 2; row++) {
-      fr(W - 136, 42 + row * 32, 112, 4, '#ad7757');
+      fr(W - 136, 42 + row * 32, 112, 4, '#b57845');
       for (let b = 0; b < 11; b++) {
         fr(W - 132 + b * 10, 22 + row * 32, 7, 20, bCols[(b + row * 3) % bCols.length]);
       }
     }
     // Potted trailing plant beside window
-    fr(114, wallH - 22, 18, 18, '#ad7757');
+    fr(114, wallH - 22, 18, 18, '#d48252');
     fr(110, wallH - 38, 26, 18, '#239063');
-    fr(116, wallH - 44, 14, 10, '#91db69');
+    fr(116, wallH - 44, 14, 10, '#7ef7c8');
   } else if (sid === 'store-5') {
-    // 5. 한정판 팝업 & 빈티지 경매샵 — VIP Red-Carpet Auction Hall
-    // Obsidian checkerboard marble tiles
+    // 5. 한정판 팝업 & 빈티지 경매샵 — Radiant Champagne-Gold Boutique Pop-Up Hall
+    // Bright pearl & alabaster checkerboard terrazzo tiles
     const t = 24;
     for (let gx = 0; gx < W; gx += t) {
       for (let gy = wallH + 4; gy < H; gy += t) {
-        fr(gx, gy, t, t, (((gx / t + gy / t) | 0) % 2 === 0) ? '#3e3546' : '#2e222f');
+        fr(gx, gy, t, t, (((gx / t + gy / t) | 0) % 2 === 0) ? '#fffdf7' : '#efe5d3');
       }
     }
-    // Grand crimson red carpet runner down the center + gold stanchion posts
+    // Vibrant scarlet-coral red carpet runner down the center + gold stanchion posts
     const rpx = Math.round(W * 0.38), rpw = Math.round(W * 0.24);
     fr(rpx - 4, wallH + 4, rpw + 8, H - wallH - 4, '#f9c22b');
-    fr(rpx, wallH + 4, rpw, H - wallH - 4, '#b33831');
-    fr(rpx + 8, wallH + 4, rpw - 16, H - wallH - 4, '#6e2727');
+    fr(rpx, wallH + 4, rpw, H - wallH - 4, '#e84a4a');
+    fr(rpx + 8, wallH + 4, rpw - 16, H - wallH - 4, '#d63636');
     // Gold stanchion posts along runway
     for (let py = wallH + 34; py < H - 30; py += 68) {
       fr(rpx - 14, py, 8, 16, '#f9c22b');
       fr(rpx + rpw + 6, py, 8, 16, '#f9c22b');
     }
-    // Left & right crimson velvet drapes on wall
-    fr(0, 0, 56, wallH, '#6e2727');
-    fr(12, 0, 10, wallH, '#b33831');
-    fr(34, 0, 10, wallH, '#b33831');
-    fr(W - 56, 0, 56, wallH, '#6e2727');
-    fr(W - 44, 0, 10, wallH, '#b33831');
-    fr(W - 22, 0, 10, wallH, '#b33831');
-    // Live blinking golden LED bid-ticker strip on upper wall
-    fr(66, wallH - 22, W - 132, 14, '#2e222f');
+    // Left & right lively coral-crimson boutique drapes on wall
+    fr(0, 0, 56, wallH, '#d94646');
+    fr(12, 0, 10, wallH, '#f26b6b');
+    fr(34, 0, 10, wallH, '#f26b6b');
+    fr(W - 56, 0, 56, wallH, '#d94646');
+    fr(W - 44, 0, 10, wallH, '#f26b6b');
+    fr(W - 22, 0, 10, wallH, '#f26b6b');
+    // Sleek golden LED bid-ticker strip on upper wall
+    fr(66, wallH - 22, W - 132, 14, '#293c47');
     const offset = (frame * 8) % 24;
     for (let lx = 74 + offset; lx < W - 78; lx += 24) {
-      fr(lx, wallH - 18, 12, 6, '#f9c22b');
+      fr(lx, wallH - 18, 12, 6, '#fbff86');
     }
   } else {
-    // 6. 24시 만능 편의·문서/복사 창구 — Crisp 24H Convenience & Print Hub
-    // Clean blue-slate checkerboard convenience tiles
+    // 6. 24시 만능 편의·문서/복사 창구 — Crisp Daylight 24H Convenience & Print Hub
+    // Bright sky-mint & white clean checkerboard tiles
     const t = 24;
     for (let gx = 0; gx < W; gx += t) {
       for (let gy = wallH + 4; gy < H; gy += t) {
-        fr(gx, gy, t, t, (((gx / t + gy / t) | 0) % 2 === 0) ? '#484a77' : '#323353');
+        fr(gx, gy, t, t, (((gx / t + gy / t) | 0) % 2 === 0) ? '#f7fbfe' : '#e4f0fa');
       }
     }
-    // Iconic 24H tri-color fascia band across top wall
+    // Iconic vibrant 24H tri-color fascia band across top wall
     fr(0, 4, W, 8, '#4d65b4');
-    fr(0, 12, W, 6, '#239063');
+    fr(0, 12, W, 6, '#18a999');
     fr(0, 18, W, 4, '#f9c22b');
-    // Left & right glowing glass beverage wall chillers
+    // Left & right bright glass beverage wall chillers
     const chXs = [18, W - 136];
     chXs.forEach((cx) => {
-      fr(cx, 28, 116, wallH - 30, '#2e222f');
-      fr(cx + 4, 32, 108, wallH - 38, '#8fd3ff');
-      const dCols = ['#ea4f36', '#f9c22b', '#239063', '#4d65b4', '#f04f78', '#e7d5b3'];
+      fr(cx, 28, 116, wallH - 30, '#2c4a6b');
+      fr(cx + 4, 32, 108, wallH - 38, '#d2f0ff');
+      const dCols = ['#ea4f36', '#f9c22b', '#18a999', '#4d65b4', '#f04f78', '#9d87d4'];
       for (let r = 0; r < 2; r++) {
-        fr(cx + 4, 52 + r * 24, 108, 4, '#3e3546');
+        fr(cx + 4, 52 + r * 24, 108, 4, '#7d9db8');
         for (let c = 0; c < 8; c++) {
           fr(cx + 8 + c * 13, 38 + r * 24, 9, 14, dCols[(c + r * 2) % dCols.length]);
         }
@@ -651,19 +669,19 @@ export function drawStoreInterior(ctx, W, H, store, animTime = 0, skyMode = 'aut
   }
 
   // Wall-to-floor crisp divider
-  fr(0, wallH, W, 4, '#2e222f');
+  fr(0, wallH, W, 4, '#29404b');
 
-  // Top-center store sign banner (skip on zoomed mobile stage <= 440px to avoid overlapping large mobile signboard)
+  // Top-center bright ivory store sign banner (skip on zoomed mobile stage <= 440px)
   if (W > 440) {
-    const sw = Math.round(W * 0.38);
+    const sw = Math.round(W * 0.36);
     const sx = Math.round((W - sw) / 2);
-    fr(sx + 4, 16, sw, 30, '#2e222f');
-    fr(sx, 12, sw, 30, '#3e3546');
+    fr(sx + 3, 15, sw, 30, 'rgba(29, 49, 58, 0.22)');
+    fr(sx, 12, sw, 30, '#fffdf7');
     fr(sx, 12, sw, 3, accent);
     fr(sx, 39, sw, 3, accent);
     fr(sx, 12, 3, 30, accent);
     fr(sx + sw - 3, 12, 3, 30, accent);
-    ctx.fillStyle = '#e7d5b3';
+    ctx.fillStyle = '#1d313a';
     ctx.font = '14px "DungGeunMo", "Galmuri14", "Galmuri11", monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -685,17 +703,17 @@ export function drawZoneStation(ctx, storeId, zoneId, zx, zy, zw, zh, animTime =
     ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
   };
 
-  // Subtle integrated floor mat / base shadow (distinct per store mood, NOT uniform dark box)
+  // Light, breathable store-matched floor pad (ZERO gloomy dark box!)
   const padBg =
-    storeId === 'store-1' ? '#2e222f'
-    : storeId === 'store-2' ? '#2e222f'
-    : storeId === 'store-3' ? '#3e3546'
-    : storeId === 'store-4' ? '#4d2b32'
-    : storeId === 'store-5' ? '#3e3546'
-    : '#323353';
-  fr(zx + 4, zy + 4, zw, zh, '#2e222f'); // crisp drop shadow
-  fr(zx, zy, zw, zh, isFocused ? '#484a77' : padBg);
-  fr(zx + 2, zy + 2, zw - 4, zh - 28, '#2e222f'); // upper prop stage bay
+    storeId === 'store-1' ? '#f4f7f9'
+    : storeId === 'store-2' ? '#eefaf7'
+    : storeId === 'store-3' ? '#fff7fa'
+    : storeId === 'store-4' ? '#fdf8ee'
+    : storeId === 'store-5' ? '#fffaf0'
+    : '#f2f8ff';
+  fr(zx + 3, zy + 3, zw, zh, 'rgba(29, 49, 58, 0.16)'); // soft sunlit ground shadow
+  fr(zx, zy, zw, zh, isFocused ? '#fff5d6' : padBg);
+  fr(zx + 2, zy + 2, zw - 4, zh - 26, 'rgba(255, 255, 255, 0.65)'); // clean sunlit furniture bay
 
   if (storeId === 'store-1') {
     if (zoneId === 'work') {
@@ -767,9 +785,9 @@ export function drawZoneStation(ctx, storeId, zoneId, zx, zy, zw, zh, animTime =
       const cols = ['#8fd3ff', '#f9c22b', '#f04f78', '#91db69', '#ea4f36', '#e7d5b3', '#0eaf9b'];
       cols.forEach((c, i) => fr(cx - 38 + i * 11, topY + 8, 8, 22, c));
     } else {
-      // Cyan neon rental desk + stacked game boxes
-      fr(cx - 44, topY + 12, 88, 22, '#323353');
-      fr(cx - 44, topY + 12, 88, 4, '#0eaf9b');
+      // Bright teal-navy rental desk + stacked colorful game boxes
+      fr(cx - 44, topY + 12, 88, 22, '#3f6085');
+      fr(cx - 44, topY + 12, 88, 4, '#18a999');
       fr(cx - 30, topY + 4, 22, 8, '#f04f78');
       fr(cx - 2, topY + 4, 22, 8, '#f9c22b');
       fr(cx + 24, topY + 6, 14, 6, '#8fd3ff');
@@ -777,17 +795,17 @@ export function drawZoneStation(ctx, storeId, zoneId, zx, zy, zw, zh, animTime =
   } else if (storeId === 'store-3') {
     if (zoneId === 'work') {
       // Heat-press badge studio machine with blinking status LED
-      fr(cx - 36, topY + 12, 72, 22, '#625565');
+      fr(cx - 36, topY + 12, 72, 22, '#7b8c9e');
       fr(cx - 28, topY + 4, 56, 10, '#f04f78');
-      fr(cx - 20, topY + 18, 28, 10, '#e7d5b3'); // tote bag
-      fr(cx + 16, topY + 18, 10, 8, frame % 2 === 0 ? '#91db69' : '#f9c22b');
+      fr(cx - 20, topY + 18, 28, 10, '#fffdf7'); // tote bag
+      fr(cx + 16, topY + 18, 10, 8, frame % 2 === 0 ? '#5fd18d' : '#f9c22b');
     } else if (zoneId === 'hall') {
       // Illuminated glass merch showcase with plushies & keyrings
       fr(cx - 44, topY + 4, 88, 30, '#8fd3ff');
-      fr(cx - 40, topY + 8, 80, 22, '#3e3546');
+      fr(cx - 40, topY + 8, 80, 22, '#fff3f8');
       fr(cx - 32, topY + 12, 16, 14, '#f04f78');
       fr(cx - 8, topY + 12, 16, 14, '#f9c22b');
-      fr(cx + 16, topY + 12, 16, 14, '#91db69');
+      fr(cx + 16, topY + 12, 16, 14, '#5fd18d');
     } else if (zoneId === 'phone') {
       // Drafting easel + Pantone swatches
       fr(cx - 26, topY + 4, 52, 28, '#e7d5b3');
@@ -900,9 +918,9 @@ export function drawZoneStation(ctx, storeId, zoneId, zx, zy, zw, zh, animTime =
 export const drawZoneProp = drawZoneStation;
 
 /**
- * Live interactive store interior preview for #secOpening (416x260).
- * Dense 2x2 workstation layout, big crisp labels, 1:1 matching Boss & Player sprites,
- * and returns clickable zone rects so clicking a zone moves the player live!
+ * Live interactive store interior preview for #secOpening (native 640x400 logical grid).
+ * Preserves each of the 6 stores' unique (z.x, z.y) spatial architecture & sunlit colors,
+ * keeps Boss & OPEN badge unobstructed, and moves Player smoothly on zone click!
  */
 export function drawOpeningPreview(
   ctx,
@@ -919,48 +937,48 @@ export function drawOpeningPreview(
 ) {
   ctx.imageSmoothingEnabled = false;
   const frame = Math.floor(animTime * 4);
+  const accent = (store && store.accent) || '#ea4f36';
   drawStoreInterior(ctx, W, H, store, animTime, skyMode);
 
   const zones = (store && store.zones) || [];
-  const zw = 184;
-  const zh = 78;
-  const slots = [
-    { x: 16, y: 76 },
-    { x: W - zw - 16, y: 76 },
-    { x: 16, y: 166 },
-    { x: W - zw - 16, y: 166 },
-  ];
+  const zw = 136;
+  const zh = 76;
+  const minY = Math.round(H * 0.27) + 14;
   const rects = [];
 
   for (let zi = 0; zi < zones.length; zi++) {
     const z = zones[zi];
-    const slot = slots[zi % 4];
-    const zx = slot.x;
-    const zy = slot.y;
+    const zx = Math.max(14, Math.min(W - zw - 14, Math.round(z.x * W - zw / 2)));
+    const zy = Math.max(minY, Math.min(H - zh - 12, Math.round(z.y * H - zh / 2)));
     const isSel = zi === activeZoneIdx;
     rects.push({ id: z.id, idx: zi, x: zx, y: zy, w: zw, h: zh, cx: zx + zw / 2, cy: zy + zh / 2 });
 
     drawZoneStation(ctx, store.id, z.id, zx, zy, zw, zh, animTime, isSel, isSel);
-    ctx.strokeStyle = isSel ? '#f4b829' : '#625565';
+    ctx.strokeStyle = isSel ? accent : '#4a6470';
     ctx.lineWidth = isSel ? 3 : 2;
     ctx.strokeRect(zx + 1, zy + 1, zw - 2, zh - 2);
 
-    ctx.fillStyle = isSel ? '#16242b' : '#1d2d38';
-    ctx.fillRect(zx + 3, zy + zh - 23, zw - 6, 20);
-    ctx.strokeStyle = isSel ? '#f4b829' : '#4e6488';
-    ctx.lineWidth = 1;
-    ctx.strokeRect(zx + 3.5, zy + zh - 22.5, zw - 7, 19);
-    ctx.fillStyle = isSel ? '#fbff86' : '#ffffff';
+    // Crisp bright ivory / butter-gold station label pill
+    ctx.fillStyle = isSel ? '#fff1b8' : '#fffdf7';
+    ctx.fillRect(zx + 4, zy + zh - 23, zw - 8, 20);
+    ctx.strokeStyle = isSel ? accent : '#4a6470';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(zx + 4.5, zy + zh - 22.5, zw - 9, 19);
+    ctx.fillStyle = '#1d313a';
     ctx.font = '14px "DungGeunMo", "Galmuri14", "Galmuri11", monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(z.label, zx + zw / 2, zy + zh - 13, zw - 12);
+    ctx.fillText(z.label, zx + zw / 2, zy + zh - 13, zw - 14);
   }
 
+  // Per-store unobstructed Boss position (store-2 left of right-corner window!)
   if (drawBossFn && store && store.boss) {
-    drawBossFn(ctx, W - 64, 10, 3, store.boss.spriteId, frame % 2);
+    const bossX = store.id === 'store-2' ? Math.round(W * 0.72) - 24 : Math.round(W * 0.84) - 24;
+    const bossY = Math.round(H * 0.14);
+    drawBossFn(ctx, bossX, bossY, 3, store.boss.spriteId, frame % 2);
   }
 
+  // Player smoothly moves to clicked zone at 1:1 Boss scale
   if (drawPlayerFn) {
     const targetRect = rects[activeZoneIdx] || rects[0] || { cx: W / 2, cy: H * 0.62 };
     const pxPos = playerPos ? playerPos.x : targetRect.cx;
@@ -968,16 +986,18 @@ export function drawOpeningPreview(
     drawPlayerFn(ctx, Math.round(pxPos - 24), Math.round(pyPos - 44), 3, profile || {}, Math.floor(animTime * 4) % 4);
   }
 
-  ctx.fillStyle = '#16242b';
-  ctx.fillRect(10, 10, 68, 24);
-  ctx.strokeStyle = frame % 2 === 0 ? '#7ef7c8' : '#18a999';
+  // Bright sunlit OPEN badge neatly placed beside top-center signboard (zero wall overlap!)
+  const openX = Math.round(W * 0.5 + W * 0.18 + 8);
+  ctx.fillStyle = frame % 2 === 0 ? '#18a999' : '#239063';
+  ctx.fillRect(openX, 15, 54, 24);
+  ctx.strokeStyle = '#1d313a';
   ctx.lineWidth = 2;
-  ctx.strokeRect(11, 11, 66, 22);
-  ctx.fillStyle = frame % 2 === 0 ? '#fbff86' : '#7ef7c8';
-  ctx.font = '12px "Silkscreen", "DungGeunMo", monospace';
+  ctx.strokeRect(openX + 1, 16, 52, 22);
+  ctx.fillStyle = '#fffdf7';
+  ctx.font = '11px "Silkscreen", "DungGeunMo", monospace';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText('OPEN', 44, 22);
+  ctx.fillText('OPEN', openX + 27, 27);
 
   return rects;
 }
@@ -1258,10 +1278,10 @@ export function drawStoreMiniGameArena(ctx, W, H, storeId, ms, tSec = 0) {
     ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
   };
 
-  // Resurrect 64 backdrop + crisp 16px pixel grid
-  fr(0, 0, W, H, '#2e222f');
-  for (let gx = 0; gx < W; gx += 16) fr(gx, 0, 2, H, '#3e3546');
-  for (let gy = 0; gy < H; gy += 16) fr(0, gy, W, 2, '#3e3546');
+  // Bright sunlit studio-grid arena backdrop (zero gloomy dark purple!)
+  fr(0, 0, W, H, '#f6fbf8');
+  for (let gx = 0; gx < W; gx += 16) fr(gx, 0, 1, H, '#e1eee8');
+  for (let gy = 0; gy < H; gy += 16) fr(0, gy, W, 1, '#e1eee8');
   // Top store-colored trim bar
   fr(0, 0, W, 4, acc);
 
@@ -1269,27 +1289,27 @@ export function drawStoreMiniGameArena(ctx, W, H, storeId, ms, tSec = 0) {
     const tx = Math.round(ms.targetX * W);
     const ty = Math.round(ms.targetY * H);
     // Vertical pixel drop guide
-    for (let dy = 8; dy < ty - 16; dy += 8) fr(tx - 2, dy, 4, 4, '#625565');
+    for (let dy = 8; dy < ty - 16; dy += 8) fr(tx - 2, dy, 4, 4, '#a6bfb5');
     // Catch tray at bottom
-    fr(12, H - 18, W - 24, 10, '#3e3546');
+    fr(12, H - 18, W - 24, 10, '#dceae4');
     fr(12, H - 18, W - 24, 3, acc);
     // Store-themed falling pixel item (32x32 @ s=2)
-    fr(tx - 22, ty - 22, 44, 44, '#3e3546');
-    ctx.strokeStyle = '#f9c22b';
+    fr(tx - 22, ty - 22, 44, 44, '#fffdf7');
+    ctx.strokeStyle = acc;
     ctx.lineWidth = 2;
     ctx.strokeRect(tx - 22, ty - 22, 44, 44);
     drawStorePixelItem(ctx, sid, tx, ty, 2, ms.hits || 0, false);
     if (ms.burst > 0) {
       const spread = Math.round((1 - ms.burst) * 28);
       [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([dx, dy]) => {
-        fr(tx + dx * (16 + spread) - 3, ty + dy * (16 + spread) - 3, 6, 6, '#fbff86');
+        fr(tx + dx * (16 + spread) - 3, ty + dy * (16 + spread) - 3, 6, 6, '#f4b829');
       });
     }
   } else if (ms.mechanic === 'rhythm_combo') {
     const cx = Math.round(W / 2);
     const cy = Math.round(H / 2);
     const rad = 64;
-    // 24 discrete pixel blocks forming crisp pixel timing ring (NO arc!)
+    // 24 discrete pixel blocks forming crisp pixel timing ring
     const steps = 24;
     for (let i = 0; i < steps; i++) {
       const frac = i / steps;
@@ -1297,21 +1317,21 @@ export function drawStoreMiniGameArena(ctx, W, H, storeId, ms, tSec = 0) {
       const bx = Math.round(cx + Math.cos(ang) * rad);
       const by = Math.round(cy + Math.sin(ang) * rad);
       const inHit = frac >= ms.hitMin && frac <= ms.hitMax;
-      fr(bx - 5, by - 5, 10, 10, inHit ? '#239063' : '#484a77');
-      if (inHit) fr(bx - 3, by - 3, 6, 6, '#91db69');
+      fr(bx - 5, by - 5, 10, 10, inHit ? '#18a999' : '#c4d8d1');
+      if (inHit) fr(bx - 3, by - 3, 6, 6, '#7ef7c8');
     }
-    // Center store emblem (hits counter rendered crisply in HTML status line below)
+    // Center store emblem
     drawStorePixelItem(ctx, sid, cx, cy, 2, 0, false);
     // Orbiting bright gold pixel marker
     const ang = ms.cursor * Math.PI * 2 - Math.PI / 2;
     const ox = Math.round(cx + Math.cos(ang) * rad);
     const oy = Math.round(cy + Math.sin(ang) * rad);
-    fr(ox - 8, oy - 8, 16, 16, '#2e222f');
-    fr(ox - 6, oy - 6, 12, 12, '#f9c22b');
-    fr(ox - 2, oy - 2, 4, 4, '#fbff86');
+    fr(ox - 8, oy - 8, 16, 16, '#1d313a');
+    fr(ox - 6, oy - 6, 12, 12, '#f4b829');
+    fr(ox - 2, oy - 2, 4, 4, '#fffdf7');
     if (ms.ripple > 0) {
       const rr = rad + Math.round((1 - ms.ripple) * 24);
-      ctx.strokeStyle = '#fbff86';
+      ctx.strokeStyle = '#f4b829';
       ctx.lineWidth = 2;
       ctx.strokeRect(cx - rr, cy - rr, rr * 2, rr * 2);
     }
@@ -1319,20 +1339,20 @@ export function drawStoreMiniGameArena(ctx, W, H, storeId, ms, tSec = 0) {
     const cx = Math.round(W / 2);
     const cy = Math.round(H / 2);
     const safeHalf = Math.round((ms.safeRadius || 0.26) * Math.min(W, H));
-    // Pixel tray frame + green safe square zone
-    fr(cx - safeHalf - 16, cy - safeHalf - 10, (safeHalf + 16) * 2, (safeHalf + 10) * 2, '#3e3546');
-    fr(cx - safeHalf, cy - safeHalf, safeHalf * 2, safeHalf * 2, '#165a4c');
-    ctx.strokeStyle = '#91db69';
+    // Bright pixel tray frame + mint safe square zone
+    fr(cx - safeHalf - 16, cy - safeHalf - 10, (safeHalf + 16) * 2, (safeHalf + 10) * 2, '#e4f0ea');
+    fr(cx - safeHalf, cy - safeHalf, safeHalf * 2, safeHalf * 2, '#c2f0dc');
+    ctx.strokeStyle = '#18a999';
     ctx.lineWidth = 2;
     ctx.strokeRect(cx - safeHalf, cy - safeHalf, safeHalf * 2, safeHalf * 2);
-    fr(cx - safeHalf, cy - 1, safeHalf * 2, 2, '#239063');
-    fr(cx - 1, cy - safeHalf, 2, safeHalf * 2, '#239063');
+    fr(cx - safeHalf, cy - 1, safeHalf * 2, 2, '#5cc7a3');
+    fr(cx - 1, cy - safeHalf, 2, safeHalf * 2, '#5cc7a3');
     // Hovering store item
     const px = Math.round(ms.pos * W);
     const py = Math.round((ms.posY != null ? ms.posY : 0.5) * H);
     const inside = Math.hypot(ms.pos - 0.5, (ms.posY != null ? ms.posY : 0.5) - 0.5) <= (ms.safeRadius || 0.26);
-    fr(px - 18, py - 18, 36, 36, inside ? '#f9c22b' : '#b33831');
-    fr(px - 15, py - 15, 30, 30, '#2e222f');
+    fr(px - 18, py - 18, 36, 36, inside ? '#f4b829' : '#ea4f36');
+    fr(px - 15, py - 15, 30, 30, '#fffdf7');
     drawStorePixelItem(ctx, sid, px, py, 2, 0, !inside);
   } else if (ms.mechanic === 'multi_gauge') {
     const colW = 84;
@@ -1341,21 +1361,21 @@ export function drawStoreMiniGameArena(ctx, W, H, storeId, ms, tSec = 0) {
     [0, 1].forEach((idx) => {
       const cx = idx === 0 ? Math.round(W * 0.28) : Math.round(W * 0.72);
       const x = cx - Math.round(colW / 2);
-      fr(x - 2, topY - 2, colW + 4, colH + 4, '#625565');
-      fr(x, topY, colW, colH, '#2e222f');
+      fr(x - 2, topY - 2, colW + 4, colH + 4, '#1d313a');
+      fr(x, topY, colW, colH, '#e6efe9');
       // Target safe band
       const bandTop = topY + Math.round((1 - ms.max) * colH);
       const bandH = Math.round((ms.max - ms.min) * colH);
-      fr(x + 2, bandTop, colW - 4, bandH, '#165a4c');
-      fr(x, bandTop, colW, 2, '#91db69');
-      fr(x, bandTop + bandH - 2, colW, 2, '#91db69');
+      fr(x + 2, bandTop, colW - 4, bandH, '#b5ebd6');
+      fr(x, bandTop, colW, 2, '#18a999');
+      fr(x, bandTop + bandH - 2, colW, 2, '#18a999');
       // Fluid fill
       const v = ms.vals[idx] || 0;
       const fh = Math.round(v * colH);
       const inBand = v >= ms.min && v <= ms.max;
-      fr(x + 6, topY + colH - fh, colW - 12, fh, inBand ? '#1ebc73' : '#f9c22b');
+      fr(x + 6, topY + colH - fh, colW - 12, fh, inBand ? '#18a999' : '#f4b829');
       // Pixel scale ticks
-      for (let ty = topY + 14; ty < topY + colH; ty += 16) fr(x + 2, ty, 6, 2, '#e7d5b3');
+      for (let ty = topY + 14; ty < topY + colH; ty += 16) fr(x + 2, ty, 6, 2, '#5b747e');
     });
   } else if (ms.mechanic === 'anomaly_spot') {
     const cellW = Math.floor(W / 3);
@@ -1367,21 +1387,20 @@ export function drawStoreMiniGameArena(ctx, W, H, storeId, ms, tSec = 0) {
       const bob = Math.round(Math.sin(tSec * 4 + i * 0.9) * 4);
       const cy = Math.round(row * cellH + cellH / 2 + bob);
       const isOdd = i === ms.anomalyIndex;
-      fr(col * cellW + 8, row * cellH + 6, cellW - 16, cellH - 12, '#3e3546');
-      ctx.strokeStyle = '#625565';
+      fr(col * cellW + 8, row * cellH + 6, cellW - 16, cellH - 12, '#fffdf7');
+      ctx.strokeStyle = '#9ab5ae';
       ctx.lineWidth = 2;
       ctx.strokeRect(col * cellW + 8, row * cellH + 6, cellW - 16, cellH - 12);
       drawStorePixelItem(ctx, sid, cx, cy, 2, 0, isOdd);
     }
   } else if (ms.mechanic === 'swipe_sort') {
-    // Pure crisp pixel art conveyor belt + centered item showcase + bold pixel directional chevrons
-    // (Korean chute & item labels are rendered crisply in HTML above the canvas — zero blur/overflow!)
+    // Bright crisp pixel conveyor belt + centered item showcase + bold directional chevrons
     const beltY = Math.round(H * 0.70);
-    fr(12, beltY, W - 24, 22, '#3e3546');
-    fr(12, beltY, W - 24, 3, '#625565');
+    fr(12, beltY, W - 24, 22, '#d3e0db');
+    fr(12, beltY, W - 24, 3, '#7b9991');
     const shift = Math.floor(tSec * 40) % 24;
     for (let bx = 16 + shift; bx < W - 24; bx += 24) {
-      fr(bx, beltY + 6, 8, 10, '#625565');
+      fr(bx, beltY + 6, 8, 10, '#9ab5ae');
     }
     // Left pixel chevron arrow (store accent)
     const ay = Math.round(H * 0.36);
@@ -1389,16 +1408,16 @@ export function drawStoreMiniGameArena(ctx, W, H, storeId, ms, tSec = 0) {
     fr(28, ay - 8, 6, 16, acc);
     fr(22, ay - 4, 6, 8, acc);
     // Right pixel chevron arrow (gold)
-    fr(W - 50, ay - 4, 16, 8, '#f9c22b');
-    fr(W - 34, ay - 8, 6, 16, '#f9c22b');
-    fr(W - 28, ay - 4, 6, 8, '#f9c22b');
+    fr(W - 50, ay - 4, 16, 8, '#f4b829');
+    fr(W - 34, ay - 8, 6, 16, '#f4b829');
+    fr(W - 28, ay - 4, 6, 8, '#f4b829');
     // Center bobbing pixel item box (48x48 crisp pixel showcase)
     const cx = Math.round(W / 2);
     const bob = Math.round(Math.sin(tSec * 4.5) * 4);
     const cy = Math.round(H * 0.36) + bob;
-    fr(cx - 32, cy - 28, 64, 56, '#2e222f');
-    fr(cx - 28, cy - 24, 56, 48, '#3e3546');
-    ctx.strokeStyle = '#f9c22b';
+    fr(cx - 32, cy - 28, 64, 56, '#1d313a');
+    fr(cx - 28, cy - 24, 56, 48, '#fffdf7');
+    ctx.strokeStyle = '#f4b829';
     ctx.lineWidth = 2;
     ctx.strokeRect(cx - 31, cy - 27, 62, 54);
     drawStorePixelItem(ctx, sid, cx, cy, 3, ms.index || 0, false);
@@ -1407,14 +1426,14 @@ export function drawStoreMiniGameArena(ctx, W, H, storeId, ms, tSec = 0) {
     const cupH = Math.max(70, H - 30);
     const cupX = Math.round((W - cupW) / 2);
     const cupY = Math.round((H - cupH) / 2) + 4;
-    fr(cupX - 4, cupY - 4, cupW + 8, cupH + 8, '#16242b');
-    fr(cupX, cupY, cupW, cupH, '#2a3846');
+    fr(cupX - 4, cupY - 4, cupW + 8, cupH + 8, '#1d313a');
+    fr(cupX, cupY, cupW, cupH, '#fffdf7');
     // Sweet spot green band
     const topY = cupY + Math.round((1 - ms.max) * cupH);
     const botY = cupY + Math.round((1 - ms.min) * cupH);
-    fr(cupX, topY, cupW, Math.max(4, botY - topY), 'rgba(24, 169, 153, 0.45)');
-    fr(cupX - 6, topY, cupW + 12, 2, '#7ef7c8');
-    fr(cupX - 6, botY, cupW + 12, 2, '#7ef7c8');
+    fr(cupX, topY, cupW, Math.max(4, botY - topY), 'rgba(24, 169, 153, 0.28)');
+    fr(cupX - 6, topY, cupW + 12, 2, '#18a999');
+    fr(cupX - 6, botY, cupW + 12, 2, '#18a999');
     // Liquid fill
     const fillH = Math.round(ms.level * cupH);
     fr(cupX + 2, cupY + cupH - fillH, cupW - 4, fillH, ms.fillColor || '#18a999');
@@ -1423,12 +1442,13 @@ export function drawStoreMiniGameArena(ctx, W, H, storeId, ms, tSec = 0) {
     }
   } else if (ms.mechanic === 'scan_bag') {
     const beltY = Math.round(H * 0.66);
-    fr(12, beltY, W - 24, 20, '#3e3546');
+    fr(12, beltY, W - 24, 20, '#d3e0db');
+    fr(12, beltY, W - 24, 3, '#7b9991');
     const zMin = Math.round(12 + ms.zoneMin * (W - 24));
     const zMax = Math.round(12 + ms.zoneMax * (W - 24));
     // Red laser scanner beam at center
-    fr(zMin, 10, zMax - zMin, beltY - 10, ms.flash > 0 ? 'rgba(126, 247, 200, 0.35)' : 'rgba(234, 79, 54, 0.25)');
-    fr(Math.round((zMin + zMax) / 2) - 1, 8, 2, beltY - 6, ms.flash > 0 ? '#7ef7c8' : '#ea4f36');
+    fr(zMin, 10, zMax - zMin, beltY - 10, ms.flash > 0 ? 'rgba(24, 169, 153, 0.30)' : 'rgba(234, 79, 54, 0.22)');
+    fr(Math.round((zMin + zMax) / 2) - 1, 8, 2, beltY - 6, ms.flash > 0 ? '#18a999' : '#ea4f36');
     // Gliding item box
     const ix = Math.round(12 + ms.cursor * (W - 24));
     const iy = Math.round(beltY - 26);
@@ -1486,10 +1506,10 @@ export function drawDowntownStreet(ctx, W, H, stores, selectedStoreId, hoveredSt
 
   // 1) REAL-TIME 4-PHASE HI-BIT SKY (gy: 0..60)
   const SKY_PALETTES = {
-    dawn:   ['#323353', '#484a77', '#905ea9', '#f04f78', '#f79617', '#e7d5b3'],
-    day:    ['#4d65b4', '#4d65b4', '#8fd3ff', '#8fd3ff', '#c7dcd0', '#e7d5b3'],
-    sunset: ['#323353', '#45293f', '#c32454', '#ea4f36', '#f79617', '#f9c22b'],
-    night:  ['#1b1626', '#2e222f', '#323353', '#323353', '#484a77', '#3e3546'],
+    dawn:   ['#4b538a', '#6d70ad', '#b87ec2', '#f27999', '#faaf5c', '#fce4b8'],
+    day:    ['#4fa8f6', '#6ec0ff', '#93d4ff', '#b8e4ff', '#d8f3ff', '#f2fbff'],
+    sunset: ['#3b406e', '#6e4569', '#d94862', '#f26a3d', '#f9a838', '#ffe07d'],
+    night:  ['#1f2242', '#2c3259', '#384173', '#445087', '#526199', '#4a5580'],
   };
   const bands = SKY_PALETTES[phase] || SKY_PALETTES.day;
   const bandH = 10;
@@ -1543,8 +1563,8 @@ export function drawDowntownStreet(ctx, W, H, stores, selectedStoreId, hoveredSt
   });
 
   // 2) FAR SEOUL CITY SKYLINE & N-TOWER SILHOUETTE (gy: 28..60)
-  const farCol = phase === 'day' ? '#625565' : phase === 'sunset' ? '#45293f' : '#2e222f';
-  const midCol = phase === 'day' ? '#484a77' : '#2e222f';
+  const farCol = phase === 'day' ? '#9bb3c7' : phase === 'sunset' ? '#5c4666' : '#353b61';
+  const midCol = phase === 'day' ? '#7d99b3' : '#292e4d';
   const skyline = [
     [0, 36, 28], [26, 30, 34], [58, 40, 26], [82, 26, 30], [110, 34, 38],
     [146, 38, 28], [174, 28, 34], [268, 32, 30], [296, 24, 36], [330, 36, 30],
@@ -1581,9 +1601,9 @@ export function drawDowntownStreet(ctx, W, H, stores, selectedStoreId, hoveredSt
   }
 
   // 4) GROUND, SIDEWALKS & LIVING CENTRAL AVENUE (gy: 58..240)
-  const sideCol = phase === 'night' ? '#3e3546' : '#625565';
-  const sideTile = phase === 'night' ? '#323353' : '#484a77';
-  const roadCol = phase === 'night' ? '#2e222f' : '#3e3546';
+  const sideCol = phase === 'night' ? '#4a526e' : '#dce6e0';
+  const sideTile = phase === 'night' ? '#3b425c' : '#c3d3ca';
+  const roadCol = phase === 'night' ? '#32384f' : '#677a86';
 
   p(0, 58, GW, 66, sideCol);
   for (let tx = 0; tx < GW; tx += 12) p(tx, 114, 1, 10, sideTile);
@@ -1695,120 +1715,120 @@ export function drawDowntownStreet(ctx, W, H, stores, selectedStoreId, hoveredSt
       anchorY: (gy * u) / H,
     });
 
-    p(gx + 3, gy + 4, gw, gh, '#2e222f');
+    p(gx + 3, gy + 4, gw, gh, 'rgba(29, 49, 58, 0.24)');
 
     if (st.id === 'store-1') {
-      p(gx, gy, gw, gh, '#7a4841');
+      p(gx, gy, gw, gh, '#d47c60');
       for (let by = gy + 4; by < gy + gh; by += 4) {
-        p(gx, by, gw, 1, '#4d2b32');
-        for (let bx = gx + ((by % 8) === 0 ? 0 : 4); bx < gx + gw; bx += 8) p(bx, by - 3, 1, 3, '#4d2b32');
+        p(gx, by, gw, 1, '#b55d43');
+        for (let bx = gx + ((by % 8) === 0 ? 0 : 4); bx < gx + gw; bx += 8) p(bx, by - 3, 1, 3, '#b55d43');
       }
-      p(gx - 2, gy, gw + 4, 4, '#3e3546');
+      p(gx - 2, gy, gw + 4, 4, '#5b7485');
       p(gx - 2, gy + 4, gw + 4, 2, '#ea4f36');
-      p(gx + 6, gy + 24, 58, 38, '#2e222f');
-      for (let sy = 25; sy < 35; sy += 3) p(gx + 8, gy + sy, 54, 1, '#625565');
-      p(gx + 14, gy + 44, 12, 12, '#9babbf'); p(gx + 17, gy + 47, 6, 6, '#2e222f');
-      p(gx + 40, gy + 44, 12, 12, '#9babbf'); p(gx + 43, gy + 47, 6, 6, '#2e222f');
+      p(gx + 6, gy + 24, 58, 38, '#eaf2f5');
+      for (let sy = 25; sy < 35; sy += 3) p(gx + 8, gy + sy, 54, 1, '#9ab2bf');
+      p(gx + 14, gy + 44, 12, 12, '#5b7485'); p(gx + 17, gy + 47, 6, 6, '#fffdf7');
+      p(gx + 40, gy + 44, 12, 12, '#5b7485'); p(gx + 43, gy + 47, 6, 6, '#fffdf7');
       p(gx + 20, gy + 46, 26, 3, '#ea4f36'); p(gx + 30, gy + 38, 3, 10, '#f9c22b');
-      p(gx + 70, gy + 24, 50, 38, isLit ? '#484a77' : '#323353');
-      p(gx + 72, gy + 26, 46, 34, isLit ? '#f79617' : '#3e3546');
-      p(gx + 74, gy + 28, 42, 30, '#323353');
+      p(gx + 70, gy + 24, 50, 38, '#5b7485');
+      p(gx + 72, gy + 26, 46, 34, isLit ? '#f79617' : '#d2effa');
+      p(gx + 74, gy + 28, 42, 30, isLit ? '#ffd880' : '#eef9ff');
       p(gx - 4, gy + 54, 6, 8, '#ea4f36'); p(gx - 3, gy + 57, 4, 2, '#ffffff');
     } else if (st.id === 'store-2') {
-      p(gx, gy, gw, gh, '#323353');
-      for (let tx = gx + 8; tx < gx + gw; tx += 8) p(tx, gy + 6, 1, gh - 6, '#2e222f');
-      p(gx - 2, gy, gw + 4, 5, '#484a77');
-      p(gx + gw - 18, gy + 7, 14, 10, '#9babbf');
-      p(gx + gw - 15, gy + 9, 6, 6, frame % 2 === 0 ? '#3e3546' : '#625565');
-      p(gx - 8, gy + 10, 8, 28, '#2e222f');
+      p(gx, gy, gw, gh, '#4f739e');
+      for (let tx = gx + 8; tx < gx + gw; tx += 8) p(tx, gy + 6, 1, gh - 6, '#3d5c82');
+      p(gx - 2, gy, gw + 4, 5, '#0eaf9b');
+      p(gx + gw - 18, gy + 7, 14, 10, '#e1eef2');
+      p(gx + gw - 15, gy + 9, 6, 6, frame % 2 === 0 ? '#5b7485' : '#8aa4b3');
+      p(gx - 8, gy + 10, 8, 28, '#1d313a');
       p(gx - 7, gy + 11, 6, 26, '#0eaf9b');
       p(gx - 5, gy + 14, 2, 4, '#fbff86'); p(gx - 5, gy + 21, 2, 4, '#fbff86'); p(gx - 5, gy + 28, 2, 4, '#fbff86');
-      p(gx + 6, gy + 24, 66, 32, '#2e222f');
-      p(gx + 8, gy + 26, 62, 28, '#1b1626');
+      p(gx + 6, gy + 24, 66, 32, '#29404b');
+      p(gx + 8, gy + 26, 62, 28, isLit ? '#293859' : '#dff4f3');
       [12, 32, 52].forEach((cx, i) => {
-        p(gx + cx, gy + 32, 14, 20, '#3e3546');
+        p(gx + cx, gy + 32, 14, 20, '#3f6085');
         p(gx + cx + 2, gy + 34, 10, 8, (frame + i) % 2 === 0 ? '#8fd3ff' : '#f04f78');
         p(gx + cx + 4, gy + 44, 6, 3, '#f9c22b');
       });
-      p(gx + 76, gy + 24, 42, 40, '#2e222f');
-      p(gx + 78, gy + 26, 38, 36, '#3e3546');
+      p(gx + 76, gy + 24, 42, 40, '#29404b');
+      p(gx + 78, gy + 26, 38, 36, '#f2f9fc');
     } else if (st.id === 'store-3') {
-      p(gx, gy, gw, gh, '#e7d5b3');
-      p(gx, gy + 44, gw, 20, '#c32454');
+      p(gx, gy, gw, gh, '#fff1f5');
+      p(gx, gy + 44, gw, 20, '#f04f78');
       for (let fx = gx + 6; fx < gx + gw - 6; fx += 10) {
-        p(fx, gy + 2, 3, 3, (fx + frame) % 2 === 0 ? '#fbff86' : '#f04f78');
+        p(fx, gy + 2, 3, 3, (fx + frame) % 2 === 0 ? '#f9c22b' : '#f04f78');
       }
       for (let ax = 0; ax < gw; ax += 8) {
-        p(gx + ax, gy + 21, 8, 6, (ax / 8) % 2 === 0 ? '#f04f78' : '#e7d5b3');
+        p(gx + ax, gy + 21, 8, 6, (ax / 8) % 2 === 0 ? '#f04f78' : '#fffdf7');
       }
-      p(gx + 8, gy + 30, 64, 28, '#2e222f');
-      p(gx + 10, gy + 32, 60, 24, '#3e3546');
+      p(gx + 8, gy + 30, 64, 28, '#1d313a');
+      p(gx + 10, gy + 32, 60, 24, '#ffeaf1');
       p(gx + 16, gy + 42, 10, 12, '#f04f78');
       p(gx + 32, gy + 40, 10, 14, '#f9c22b');
-      p(gx + 48, gy + 42, 10, 12, '#8fd3ff');
-      p(gx + 34, gy + 34, 6, 4, frame % 2 === 0 ? '#fbff86' : '#f04f78');
-      p(gx + 78, gy + 28, 42, 34, '#45293f');
-      p(gx + gw + 2, gy + 50, 8, 12, '#ad7757');
-      p(gx + gw + 3, gy + 52, 6, 6, '#2e222f');
+      p(gx + 48, gy + 42, 10, 12, '#5ec4ff');
+      p(gx + 34, gy + 34, 6, 4, frame % 2 === 0 ? '#f9c22b' : '#f04f78');
+      p(gx + 78, gy + 28, 42, 34, '#ffd4e4');
+      p(gx + gw + 2, gy + 50, 8, 12, '#d49a6a');
+      p(gx + gw + 3, gy + 52, 6, 6, '#fffdf7');
     } else if (st.id === 'store-4') {
-      p(gx - 3, gy, gw + 6, 5, '#4d2b32');
-      p(gx - 1, gy + 5, gw + 2, 4, '#7a4841');
-      p(gx, gy + 9, gw, gh - 9, '#ad7757');
-      for (let wx = gx + 4; wx < gx + gw; wx += 6) p(wx, gy + 9, 1, gh - 9, '#7a4841');
+      p(gx - 3, gy, gw + 6, 5, '#8d5b3e');
+      p(gx - 1, gy + 5, gw + 2, 4, '#b57845');
+      p(gx, gy + 9, gw, gh - 9, '#e8be8a');
+      for (let wx = gx + 4; wx < gx + gw; wx += 6) p(wx, gy + 9, 1, gh - 9, '#cf9e67');
       for (let ax = 0; ax < gw; ax += 8) {
-        p(gx + ax, gy + 22, 8, 6, (ax / 8) % 2 === 0 ? '#239063' : '#e7d5b3');
+        p(gx + ax, gy + 22, 8, 6, (ax / 8) % 2 === 0 ? '#239063' : '#fffdf7');
       }
-      p(gx + 8, gy + 30, 64, 26, '#4d2b32');
-      p(gx + 10, gy + 32, 60, 22, isLit ? '#f9c22b' : '#fbff86');
+      p(gx + 8, gy + 30, 64, 26, '#8d5b3e');
+      p(gx + 10, gy + 32, 60, 22, isLit ? '#ffe680' : '#fff9db');
       p(gx + 14, gy + 36, 5, 14, '#ea4f36'); p(gx + 20, gy + 36, 5, 14, '#239063'); p(gx + 26, gy + 36, 5, 14, '#4d65b4');
-      p(gx + 39, gy + 32, 2, 22, '#4d2b32');
-      p(gx + 52, gy + 44, 8, 8, '#2e222f'); p(gx + 52, gy + 42, 2, 2, '#2e222f'); p(gx + 58, gy + 42, 2, 2, '#2e222f');
-      p(gx + 78, gy + 30, 42, 32, '#4d2b32');
-      p(gx + 80, gy + 32, 38, 28, '#7a4841');
-      p(gx - 6, gy + 52, 6, 10, '#239063'); p(gx - 5, gy + 58, 4, 4, '#ad7757');
+      p(gx + 39, gy + 32, 2, 22, '#8d5b3e');
+      p(gx + 52, gy + 44, 8, 8, '#c97a3a'); p(gx + 52, gy + 42, 2, 2, '#c97a3a'); p(gx + 58, gy + 42, 2, 2, '#c97a3a');
+      p(gx + 78, gy + 30, 42, 32, '#8d5b3e');
+      p(gx + 80, gy + 32, 38, 28, '#fdf6e7');
+      p(gx - 6, gy + 52, 6, 10, '#239063'); p(gx - 5, gy + 58, 4, 4, '#d48252');
     } else if (st.id === 'store-5') {
-      p(gx, gy, gw, gh, '#2e222f');
+      p(gx, gy, gw, gh, '#f7eedc');
       p(gx, gy, gw, 5, '#f9c22b');
-      p(gx + 2, gy + 5, 4, gh - 5, '#3e3546');
-      p(gx + gw - 6, gy + 5, 4, gh - 5, '#3e3546');
+      p(gx + 2, gy + 5, 4, gh - 5, '#e8d7b8');
+      p(gx + gw - 6, gy + 5, 4, gh - 5, '#e8d7b8');
       p(gx + 10, gy + 24, 62, 34, '#f9c22b');
-      p(gx + 12, gy + 26, 58, 30, '#1b1626');
-      p(gx + 28, gy + 46, 26, 8, '#b33831');
-      p(gx + 35, gy + 34, 12, 10, frame % 2 === 0 ? '#f9c22b' : '#fbff86');
+      p(gx + 12, gy + 26, 58, 30, '#fffaf0');
+      p(gx + 28, gy + 46, 26, 8, '#e84a4a');
+      p(gx + 35, gy + 34, 12, 10, frame % 2 === 0 ? '#f9c22b' : '#f79617');
       p(gx + 32, gy + 36, 18, 4, '#f79617');
-      p(gx + 78, gy + 24, 40, 40, '#6e2727');
-      p(gx + 80, gy + 26, 36, 38, '#b33831');
+      p(gx + 78, gy + 24, 40, 40, '#d94646');
+      p(gx + 80, gy + 26, 36, 38, '#f26b6b');
       p(gx + 76, gy + 56, 3, 8, '#f9c22b');
       p(gx + 117, gy + 56, 3, 8, '#f9c22b');
     } else {
-      p(gx, gy, gw, gh, '#c7dcd0');
+      p(gx, gy, gw, gh, '#f2f9fc');
       p(gx - 2, gy + 2, gw + 4, 6, '#4d65b4');
-      p(gx - 2, gy + 8, gw + 4, 4, '#239063');
+      p(gx - 2, gy + 8, gw + 4, 4, '#18a999');
       p(gx - 2, gy + 12, gw + 4, 3, '#f9c22b');
-      p(gx + 6, gy + 26, 68, 32, '#323353');
-      p(gx + 8, gy + 28, 64, 28, isLit ? '#fbff86' : '#8fd3ff');
-      const dCols = ['#ea4f36', '#239063', '#f9c22b', '#4d65b4', '#f04f78'];
+      p(gx + 6, gy + 26, 68, 32, '#2c4a6b');
+      p(gx + 8, gy + 28, 64, 28, isLit ? '#fff5b8' : '#d2f0ff');
+      const dCols = ['#ea4f36', '#18a999', '#f9c22b', '#4d65b4', '#f04f78'];
       for (let r = 0; r < 2; r++) {
-        p(gx + 10, gy + 38 + r * 10, 60, 2, '#3e3546');
+        p(gx + 10, gy + 38 + r * 10, 60, 2, '#7d9db8');
         for (let c = 0; c < 6; c++) p(gx + 12 + c * 9, gy + 32 + r * 10, 6, 6, dCols[(c + r) % dCols.length]);
       }
-      p(gx + 78, gy + 26, 44, 36, '#8fd3ff');
-      p(gx + 99, gy + 26, 2, 36, '#323353');
-      p(gx - 7, gy + 48, 6, 14, '#b33831');
-      p(gx - 6, gy + 50, 4, 2, '#e7d5b3');
+      p(gx + 78, gy + 26, 44, 36, '#d2f0ff');
+      p(gx + 99, gy + 26, 2, 36, '#2c4a6b');
+      p(gx - 7, gy + 48, 6, 14, '#e84a4a');
+      p(gx - 6, gy + 50, 4, 2, '#fffdf7');
     }
 
-    // Crisp Signboard Plate (maxWidth clamped)
+    // Crisp Signboard Plate (bright ivory during daytime, warm navy at night)
     const sbX = (gx + 6) * u;
     const sbY = (gy + 7) * u;
     const sbW = (gw - 12) * u;
     const sbH = 24;
-    ctx.fillStyle = '#2e222f';
+    ctx.fillStyle = isLit ? '#1d313a' : '#fffdf7';
     ctx.fillRect(sbX, sbY, sbW, sbH);
     ctx.strokeStyle = st.accent || '#f9c22b';
     ctx.lineWidth = 2;
     ctx.strokeRect(sbX + 1, sbY + 1, sbW - 2, sbH - 2);
-    ctx.fillStyle = '#e7d5b3';
+    ctx.fillStyle = isLit ? '#fffdf7' : '#1d313a';
     ctx.font = '13px "DungGeunMo", "Galmuri14", "Galmuri11", monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -1912,16 +1932,26 @@ export function drawTutorialScene(
     ctx.fillRect(gx * px, gy * px, gw * px, gh * px);
   };
 
-  fillP(0, 0, 100, 34, '#4c576e');
+  const sid = (store && store.id) || 'store-1';
+  const tutWalls = {
+    'store-1': ['#f7efe0', '#ede2cd'],
+    'store-2': ['#dff4f3', '#cbeae8'],
+    'store-3': ['#fff1f5', '#ffe1ea'],
+    'store-4': ['#fdf6e7', '#f5e8ce'],
+    'store-5': ['#fcf5e6', '#f2e6cf'],
+    'store-6': ['#f4f9fc', '#e4eff7'],
+  };
+  const [wBase, wStripe] = tutWalls[sid] || tutWalls['store-1'];
+  fillP(0, 0, 100, 34, wBase);
   for (let gx = 0; gx < 100; gx += 8) {
-    fillP(gx, 0, 2, 34, '#414b61');
+    fillP(gx, 0, 2, 34, wStripe);
   }
-  fillP(0, 34, 100, 2, '#738299');
-  fillP(0, 36, 100, 12, '#61526b');
-  fillP(0, 46, 100, 2, '#2e222f');
+  fillP(0, 34, 100, 2, '#c9b08e');
+  fillP(0, 36, 100, 12, '#f2e2c8');
+  fillP(0, 46, 100, 2, '#a87d4f');
 
-  fillP(4, 3, 92, 1, '#625565');
-  const flagCols = [accent, '#f9c22b', '#e7d5b3', accent, '#f9c22b'];
+  fillP(4, 3, 92, 1, '#7a949e');
+  const flagCols = [accent, '#f9c22b', '#7ef7c8', accent, '#f9c22b'];
   for (let i = 0; i < 5; i++) {
     const fx = 10 + i * 19;
     fillP(fx, 4, 6, 2, flagCols[i]);
@@ -1929,18 +1959,18 @@ export function drawTutorialScene(
     fillP(fx + 2, 8, 2, 1, flagCols[i]);
   }
 
-  fillP(31, 4, 38, 9, '#2e222f');
-  fillP(32, 5, 36, 7, '#323353');
+  fillP(31, 4, 38, 9, '#1d313a');
+  fillP(32, 5, 36, 7, '#fffdf7');
   fillP(32, 5, 36, 1, accent);
   fillP(32, 11, 36, 1, accent);
-  ctx.fillStyle = '#fffdf7';
+  ctx.fillStyle = '#1d313a';
   ctx.font = '13px "DungGeunMo", "Galmuri14", "Galmuri11", monospace';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText((store && (store.shortName || store.name)) || '알바러시', 50 * px, 8.5 * px);
 
   drawRealWallClock(ctx, 10 * px, 15 * px, 4 * px);
-  drawSkyWindow(ctx, 76 * px, 11 * px, 18 * px, 14 * px, skyMode, frame, '#7a4841');
+  drawSkyWindow(ctx, 76 * px, 11 * px, 18 * px, 14 * px, skyMode, frame, '#8d5b3e');
 
   const bossSprite = (store && store.boss && store.boss.spriteId) || 'boss_r';
   if (drawBossFn) {
@@ -1951,7 +1981,7 @@ export function drawTutorialScene(
 
   if (isTalking) {
     const bounce = frame % 2 === 0 ? 0 : -1;
-    fillP(33, 18 + bounce, 7, 6, '#2e222f');
+    fillP(33, 18 + bounce, 7, 6, '#1d313a');
     fillP(34, 19 + bounce, 5, 4, '#fffdf7');
     fillP(32, 22 + bounce, 2, 2, '#fffdf7');
     ctx.fillStyle = accent;
@@ -1961,13 +1991,14 @@ export function drawTutorialScene(
     ctx.fillText(frame % 2 === 0 ? '!' : '♪', 36.5 * px, (21 + bounce) * px);
   }
 
-  fillP(0, 42, 100, 2, '#2e222f');
-  fillP(0, 44, 100, 3, '#ad7757');
-  fillP(0, 47, 100, 2, '#7a4841');
-  fillP(0, 49, 100, 11, '#4d2b32');
+  // Bright honey-oak front counter desk
+  fillP(0, 42, 100, 2, '#8d5b3e');
+  fillP(0, 44, 100, 3, '#e6b680');
+  fillP(0, 47, 100, 2, '#cf9962');
+  fillP(0, 49, 100, 11, '#bd8550');
   for (let gx = 4; gx < 96; gx += 12) {
-    fillP(gx, 51, 8, 6, '#3e3546');
-    fillP(gx + 1, 52, 6, 4, '#4d2b32');
+    fillP(gx, 51, 8, 6, '#a6703f');
+    fillP(gx + 1, 52, 6, 4, '#cf9962');
   }
 
   const steamShift = frame % 2;

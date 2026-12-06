@@ -801,8 +801,8 @@ function advanceTutorialBeat() {
 let openRafId = null;
 let openSelectedZoneIdx = 0;
 let openZoneRects = [];
-let openPlayerCur = { x: 108, y: 115 };
-let openPlayerTarget = { x: 108, y: 115 };
+let openPlayerCur = { x: 160, y: 240 };
+let openPlayerTarget = { x: 160, y: 240 };
 
 function selectOpeningZone(idx, withSfx = true) {
   openSelectedZoneIdx = Math.max(0, Math.min(3, idx));
@@ -831,11 +831,11 @@ function startOpenLoop() {
       openPlayerCur.y += (openPlayerTarget.y - openPlayerCur.y) * 0.22;
       if (ctx && st.store) {
         ctx.save();
-        ctx.scale(cv.width / 416, cv.height / 260);
+        ctx.scale(cv.width / 640, cv.height / 400);
         openZoneRects = drawOpeningPreview(
           ctx,
-          416,
-          260,
+          640,
+          400,
           st.store,
           st.profile,
           ts / 1000,
@@ -876,8 +876,11 @@ function renderOpening() {
   const store = st.store;
   if (!store) return;
   openSelectedZoneIdx = 0;
-  openPlayerCur = { x: 108, y: 115 };
-  openPlayerTarget = { x: 108, y: 115 };
+  const z0 = (store.zones && store.zones[0]) || { x: 0.25, y: 0.68 };
+  const initX = Math.max(82, Math.min(640 - 82, Math.round(z0.x * 640)));
+  const initY = Math.max(Math.round(400 * 0.27) + 52, Math.min(400 - 50, Math.round(z0.y * 400)));
+  openPlayerCur = { x: initX, y: initY };
+  openPlayerTarget = { x: initX, y: initY };
   $('openStoreName').textContent = store.name;
   $('openBossName').textContent = `${store.boss.name} · ${store.boss.outfit}`;
   $('openHookLine').textContent = `"${store.openingHook}"`;
@@ -2106,8 +2109,8 @@ function bindEvents() {
   if (openCv) {
     openCv.addEventListener('click', (e) => {
       const r = openCv.getBoundingClientRect();
-      const lx = ((e.clientX - r.left) / Math.max(1, r.width)) * 416;
-      const ly = ((e.clientY - r.top) / Math.max(1, r.height)) * 260;
+      const lx = ((e.clientX - r.left) / Math.max(1, r.width)) * 640;
+      const ly = ((e.clientY - r.top) / Math.max(1, r.height)) * 400;
       const hit = openZoneRects.find((z) => lx >= z.x && lx <= z.x + z.w && ly >= z.y && ly <= z.y + z.h);
       if (hit) {
         spawnChoiceJuice(openCv, e, { count: 10, shake: false, ringMax: 34 });
