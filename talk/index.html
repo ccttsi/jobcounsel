@@ -514,6 +514,10 @@ h1.brand>a{min-height:44px;display:inline-flex;align-items:center}.filt .fb,.dri
 .dbl-o,.dt-o{border-left:0;border-radius:16px 16px 4px 16px;background:var(--bub-v)}
 .hit-i{background:var(--bub-c)}
 .pg button[aria-current="true"]{border-radius:999px}
+.pk{border-radius:18px 18px 18px 4px}
+.pk[aria-current="page"]{background:var(--bub-c)}
+/* 휴대폰: 말풍선마다 되풀이되는 «이럴 때» 꼬리표는 접는다(화면 분량) */
+@media (max-width:599px){.home-picks .hp-tx small{display:none}.home-picks a{min-height:72px}}
 
 /* 큰 글씨: 입력 중 점 셋 → 제목 풍선이 꼬리에서 부풀어 나옴(처음 한 번 — talk-seen이 붙으면 다시 안 돎) */
 @keyframes tkPop{from{opacity:0;transform:scale(.55)}}
