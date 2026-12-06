@@ -1112,11 +1112,11 @@ export function drawDeckStoreDiorama(ctx, W, H, store, animTime = 0, reactTimer 
   }
   // Real-time synced sky window (left) + framed pastel poster (right) + trailing shelf plant
   drawSkyWindow(ctx, 16, 20, 56, 44, skyMode, frame, '#8d5b3e');
-  // Framed indie poster on right wall
-  fr(W - 72, 22, 44, 34, '#1d313a');
-  fr(W - 68, 26, 36, 26, '#fffdf7');
-  fr(W - 64, 30, 28, 12, sid === 'store-3' ? '#e58aa8' : sid === 'store-4' ? '#18a999' : '#f26a3d');
-  fr(W - 60, 44, 20, 4, '#526b78');
+  // Framed indie poster on right wall (cleanly separated from corner potted plant)
+  fr(W - 96, 22, 44, 34, '#1d313a');
+  fr(W - 92, 26, 36, 26, '#fffdf7');
+  fr(W - 88, 30, 28, 12, sid === 'store-3' ? '#e58aa8' : sid === 'store-4' ? '#18a999' : '#f26a3d');
+  fr(W - 84, 44, 20, 4, '#526b78');
   // Mini potted plant on right desk corner
   fr(W - 42, H - 46, 20, 18, '#c77a52');
   fr(W - 44, H - 48, 24, 4, '#9e5633');
