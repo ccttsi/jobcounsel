@@ -125,7 +125,7 @@ md(r"""
 | `lora_r`/`lora_alpha` | 덧붙임 층 크기. 4B 는 r=16/α=32, 8B 는 r=8~16 권장 |
 | `epochs`·`lr` | 3회·2e-4 가 무난. 손실이 안 내려가면 lr 을 절반으로 |
 | `time_budget_min` | 이 시간을 넘으면 스스로 멈춘다(비축 규칙) |
-| `gen` | 표본·추론 생성 파라미터. `repetition_penalty` 1.12 로 문장 반복 퇴화를 누릅니다(FTN-3b) |
+| `gen` | 표본·추론 생성 파라미터. `repetition_penalty` 1.12 + `no_repeat_ngram_size` 8 로 문장 반복 퇴화를 누릅니다(FTN-3b·v21) |
 | `merge_shard_size` | 병합본 조각 크기. `400MB` 로 나눠 저장해야 Kaggle Output 에서 내려받힙니다(FTN-3b) |
 """)
 
@@ -161,7 +161,7 @@ CONFIG = {
         "max_new_tokens": 320,
         "do_sample": False,             # 같은 질문에 같은 답(판끼리 비교가 되게)
         "repetition_penalty": 1.12,     # 이미 쓴 토큰에 벌점 — 같은 문장 반복 억제(FTN-3b)
-        "no_repeat_ngram_size": 0,      # 4 로 두면 같은 4-gram 재등장을 막지만 정상 표현까지 틀어짐
+        "no_repeat_ngram_size": 8,      # v21 — INT-WG-002 가 900토큰까지 같은 줄을 되풀이했다. 8-gram 은 긴 되풀이만 막고 정상 표현은 건드리지 않는다(4 는 정상까지 틀어짐)
     },
 
     # ── 병합본 ─────────────────────────────────────────

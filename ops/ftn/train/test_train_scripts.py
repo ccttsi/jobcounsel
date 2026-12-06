@@ -28,6 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
 
 import citation  # noqa: E402
+import distractors  # noqa: E402
 import measure_base  # noqa: E402
 import prepare_sft  # noqa: E402
 import sft_format  # noqa: E402
@@ -349,6 +350,70 @@ class CitationTest(unittest.TestCase):
         self.assertGreater(report["refs"]["two_or_more"], 49)   # v17(49건)보다 여러 근거 인용이 늘었다
 
 
+class DistractorTest(unittest.TestCase):
+    """FTN-4 v21 — 학습 근거에 «쓰지 않는 배경 조각»을 섞어 «모든 근거는 답에 쓸 자료» 습관을 끊는다.
+
+    v20 의 «빼야 할 자료 인용» 3문은 학습 490건의 근거 목록에 배경 섹터가 잡음으로 한 번도
+    들어오지 않은 탓이다(FTN4_COMPARISON.md §14-1).
+    """
+
+    def _three(self, ident="D-1", qtype="guide", answer="현실 필터에서 야간·교대를 빼고 찾으면 됩니다."):
+        return record(ident, q="야간 근무가 불편한데 어떤 직무를 찾아야 하나요?", answer=answer, refs=(1,),
+                      qtype=qtype, style="자료 안내", expect_sectors=("work-filter", "transit"),
+                      evidence=("【직업 현실 리얼 필터】 조건으로 직무를 거릅니다. (화면: ./work-filter/)",
+                                "【환승노선도】 갈림길. (화면: ./transit/)",
+                                "【고용 사이트 안내판】 고용24. (화면: ./portals/)"))
+
+    def _cited(self, rec):
+        blocks = citation.evidence_blocks(rec["input"])
+        return sorted(blocks[n - 1][1] for n in rec["refs"] if 1 <= n <= len(blocks))
+
+    def test_injection_adds_background_block_and_keeps_refs(self):
+        base = self._three()
+        shaped, info = distractors.inject(base, rate=1.0)
+        self.assertTrue(info["injected"])
+        self.assertIn(info["sector"], distractors.BACKGROUND)
+        before = citation.evidence_blocks(base["input"])
+        after = citation.evidence_blocks(shaped["input"])
+        self.assertEqual(len(after), len(before) + 1)
+        self.assertEqual([n for n, _b in after], list(range(1, len(after) + 1)))   # 번호 1부터 빈틈 없이
+        self.assertEqual(shaped["answer"], base["answer"])                       # 답 글자는 그대로
+        self.assertEqual(self._cited(shaped), self._cited(base))                  # 같은 근거를 가리킨다
+        self.assertNotIn(next(row["body"] for row in distractors.pool() if row["title"] == info["title"]),
+                         " ".join(self._cited(shaped)))                           # 잡음은 인용에 없다
+
+    def test_record_with_background_evidence_is_untouched(self):
+        base = self._three(ident="D-2")
+        base["input"] = base["input"].replace(
+            "【고용 사이트 안내판】 고용24. (화면: ./portals/)",
+            "【직업상담 이론 위키】 직무특성모형. (화면: ./theory/)")
+        base["expect_sectors"] = ["theory"]
+        shaped, info = distractors.inject(base, rate=1.0)
+        self.assertFalse(info["injected"])
+        self.assertEqual(shaped["input"], base["input"])
+
+    def test_injection_is_deterministic(self):
+        base = self._three(ident="D-3")
+        one, _ = distractors.inject(base, rate=1.0)
+        two, _ = distractors.inject(base, rate=1.0)
+        self.assertEqual(one["input"], two["input"])
+        self.assertEqual(one["refs"], two["refs"])
+
+    def test_refusal_is_untouched(self):
+        base = record("D-4", q="오늘 날씨 어때요?", answer="자료실 범위 밖이라 답하지 않아요.", evidence=(), refs=())
+        shaped, info = distractors.inject(base, rate=1.0)
+        self.assertFalse(info["injected"])
+        self.assertEqual(shaped["input"], base["input"])
+
+    def test_assembled_data_gets_distractors_at_serving_rate(self):
+        _rows, report = prepare_sft.prepare(check_leak=False)
+        block = report.get("distractors") or {}
+        self.assertTrue(block.get("enabled"))
+        self.assertGreaterEqual(block.get("injected", 0), 30)      # 490건의 6% 이상
+        self.assertLessEqual(block.get("injected", 0), 110)       # 22% 이하(과주입 금지)
+        self.assertTrue(set(block.get("by_sector") or {}).issubset(set(distractors.BACKGROUND)))
+
+
 class MeasureTest(unittest.TestCase):
     def test_prompt_copy_matches_source(self):
         """후보 실측 프롬프트 사본(p1~p6)이 공용 원천과 글자까지 같아야 한다 — 비교가 성립하려면."""
@@ -623,9 +688,14 @@ class NotebookTest(unittest.TestCase):
         self.assertNotIn('labels.append(list(ids)', code)        # 전체 토큰에 라벨을 달던 자리
 
     def test_repetition_guards(self):
-        """같은 문장 반복 퇴화를 누르는 생성 파라미터와, 되풀이를 세는 자리."""
+        """같은 문장 반복 퇴화를 누르는 생성 파라미터와, 되풀이를 세는 자리.
+
+        v21 — INT-WG-002 가 900토큰까지 같은 줄을 되풀이했다. 재학습 없이 `no_repeat_ngram_size` 8 로
+        긴 되풀이를 막는다(짧은 정상 반복은 8-gram 이라 걸리지 않는다).
+        """
         code = "\n".join("".join(c["source"]) for c in self.nb["cells"] if c["cell_type"] == "code")
         self.assertIn("repetition_penalty", code)
+        self.assertIn('"no_repeat_ngram_size": 8', code)
         self.assertIn('"gen"', code)
         self.assertIn("repetition_stats", code)
         self.assertIn('"rep"', code)
