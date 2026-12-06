@@ -5974,3 +5974,216 @@ button.ar-open-zone-chip.is-active .ar-open-zone-dot {
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================================================
+   Checkpoint 13: Locked 124px Diorama (0px Variance), Zero Black Stage Bars,
+   Full-Width Single Action Buttons, WCAG AA+ High-Contrast Colors & Speech Bubbles
+   ============================================================================ */
+.ar-deck-panel > .ar-choice-list {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.ar-deck-toy-wrap {
+  flex: 0 0 124px !important;
+  height: 124px !important;
+  min-height: 124px !important;
+  max-height: 124px !important;
+  margin-top: 0 !important;
+  padding: 5px !important;
+  overflow: hidden !important;
+}
+
+.ar-deck-toy-cv {
+  flex: 0 0 110px !important;
+  height: 110px !important;
+  min-height: 110px !important;
+  max-height: 110px !important;
+  width: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 641px) {
+  .ar-stage-canvas {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    height: auto !important;
+    flex: 0 1 auto !important;
+    margin: auto 0;
+    background: #edf5f0 !important;
+    border: 2px solid #1d313a !important;
+    object-fit: contain;
+  }
+}
+
+.ar-mg-row.is-single {
+  grid-template-columns: 1fr !important;
+}
+
+/* High-Contrast WCAG AA+ Separation Across All 6 Stores (NEVER white on pink/orange!) */
+.ar-vn-nameplate {
+  background: #1d313a !important;
+  color: #fffdf7 !important;
+  border: 2px solid #1d313a !important;
+  border-left: 6px solid var(--acc) !important;
+}
+
+.ar-btn-primary {
+  background: #0f766e !important;
+  color: #ffffff !important;
+  border-color: #1d313a !important;
+}
+
+.ar-btn-primary:hover {
+  background: #0b5e58 !important;
+}
+
+.ar-btn-coral {
+  background: #c43b24 !important;
+  color: #ffffff !important;
+  border-color: #1d313a !important;
+}
+
+.ar-btn-coral:hover {
+  background: #a8301c !important;
+}
+
+.ar-btn-teal {
+  background: #0f766e !important;
+  color: #ffffff !important;
+  border-color: #1d313a !important;
+}
+
+.ar-btn-teal:hover {
+  background: #0b5e58 !important;
+}
+
+.ar-btn-gold {
+  background: #f4b829 !important;
+  color: #1d313a !important;
+  border-color: #1d313a !important;
+}
+
+#deckKindTag {
+  color: #29404b !important;
+}
+
+.ar-mg-sort-ticket {
+  color: #9c2b16 !important;
+}
+
+/* Unmistakable Comic Pixel Speech Bubbles for rush_serve */
+.ar-mg-serve-row {
+  gap: 8px;
+  align-items: end;
+}
+
+.ar-mg-cust-card {
+  padding: 6px 6px 5px;
+  background: #eef6f2;
+  border: 2px solid #9ab5ae;
+  box-shadow: none;
+  gap: 4px;
+}
+
+.ar-mg-cust-card.is-now {
+  background: #fff9e6;
+  border-color: #c43b24;
+  box-shadow: 2px 2px 0 rgba(196, 59, 36, 0.22);
+}
+
+.ar-mg-cust-bubble {
+  position: relative;
+  display: inline-block;
+  min-width: 72%;
+  padding: 5px 8px;
+  margin-bottom: 6px;
+  background: #ffffff;
+  border: 2px solid #1d313a;
+  color: #1d313a;
+  font-size: 13px;
+  line-height: 1.2;
+  box-shadow: 2px 2px 0 rgba(29, 49, 58, 0.18);
+}
+
+.ar-mg-cust-bubble::before,
+.ar-mg-cust-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.ar-mg-cust-bubble::before {
+  bottom: -8px;
+  border-width: 8px 6px 0 6px;
+  border-color: #1d313a transparent transparent transparent;
+}
+
+.ar-mg-cust-bubble::after {
+  bottom: -5px;
+  border-width: 6px 4px 0 4px;
+  border-color: #ffffff transparent transparent transparent;
+}
+
+.ar-mg-cust-card.is-now .ar-mg-cust-bubble {
+  background: #fff1a8;
+  border-color: #c43b24;
+  color: #1d313a;
+}
+
+.ar-mg-cust-card.is-now .ar-mg-cust-bubble::before {
+  border-color: #c43b24 transparent transparent transparent;
+}
+
+.ar-mg-cust-card.is-now .ar-mg-cust-bubble::after {
+  border-color: #fff1a8 transparent transparent transparent;
+}
+
+.ar-mg-cust-card.is-done .ar-mg-cust-bubble {
+  background: #d8f5ea;
+  border-color: #0f766e;
+  color: #0b5e58;
+}
+
+.ar-mg-cust-card.is-done .ar-mg-cust-bubble::before {
+  border-color: #0f766e transparent transparent transparent;
+}
+
+.ar-mg-cust-card.is-done .ar-mg-cust-bubble::after {
+  border-color: #d8f5ea transparent transparent transparent;
+}
+
+.ar-mg-cust-svg {
+  width: 34px;
+  height: 34px;
+}
+
+.ar-mg-cust-tag {
+  font-size: 10.5px;
+  color: #46606b;
+}
+
+.ar-mg-cust-card.is-now .ar-mg-cust-tag {
+  color: #9c2b16;
+}
+
+.ar-btn.is-spatial-next {
+  border-color: #c43b24 !important;
+  box-shadow: 0 0 0 2px #f4b829, 2px 2px 0 rgba(196, 59, 36, 0.32) !important;
+}
+
+.ar-mg-route-node.is-now {
+  background: #f4b829 !important;
+  border-color: #c43b24 !important;
+  color: #1d313a !important;
+  box-shadow: 2px 2px 0 rgba(196, 59, 36, 0.25);
+}

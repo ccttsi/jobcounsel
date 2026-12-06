@@ -951,7 +951,7 @@ export const drawZoneProp = drawZoneStation;
  * 16-bit Living Pixel NPC Customer Sprite (6 distinct neighborhood regulars) with
  * floating pixel speech bubble (patience dot), happy heart, or grumpy sweat-puff!
  */
-export function drawCustomerSprite(ctx, x, y, px = 3, variantIdx = 0, frame = 0, mood = 'waiting', patienceRatio = 1) {
+export function drawCustomerSprite(ctx, x, y, px = 3, variantIdx = 0, frame = 0, mood = 'waiting', patienceRatio = 1, orderText = '') {
   const styles = [
     { hair: '#3b2b23', shirt: '#f26a3d', pants: '#2c3d59', skin: '#f5cba7' }, // Student
     { hair: '#1d2d3a', shirt: '#2d8fd5', pants: '#3b4a59', skin: '#e6ba91' }, // Cyclist
@@ -994,27 +994,42 @@ export function drawCustomerSprite(ctx, x, y, px = 3, variantIdx = 0, frame = 0,
   r(6, 6, 1, 2, '#1d313a');
   r(11, 6, 1, 2, '#1d313a');
 
-  // Floating Mood / Speech Bubble above customer head
+  // Floating Mood / Speech Bubble above customer head (with pixel downward pointer tail!)
   if (mood === 'waiting') {
-    const bx = Math.round(x + 1 * u);
-    const by = Math.round(y - 12 * u + bob * u);
-    const bw = Math.round(16 * u);
-    const bh = Math.round(10 * u);
+    const hasTxt = Boolean(orderText);
+    const bw = hasTxt ? Math.max(48, Math.round(orderText.length * 11 + 14)) : Math.round(18 * u);
+    const bh = hasTxt ? 20 : Math.round(11 * u);
+    const bx = Math.round(x + 9 * u - bw / 2);
+    const by = Math.round(y - bh - 4 + bob * u);
     ctx.fillStyle = '#1d313a';
     ctx.fillRect(bx - 1, by - 1, bw + 2, bh + 2);
-    ctx.fillStyle = '#fffdf7';
+    ctx.fillStyle = hasTxt ? '#fff1a8' : '#ffffff';
     ctx.fillRect(bx, by, bw, bh);
-    // Patience color indicator inside bubble
-    const pCol = patienceRatio > 0.55 ? '#18a999' : patienceRatio > 0.25 ? '#f4b829' : '#ea4f36';
+    // Crisp downward pixel speech-bubble pointer tail
+    const tx = Math.round(x + 8 * u);
+    ctx.fillStyle = '#1d313a';
+    ctx.fillRect(tx - 1, by + bh + 1, 6, 3);
+    ctx.fillStyle = hasTxt ? '#fff1a8' : '#ffffff';
+    ctx.fillRect(tx, by + bh, 4, 2);
+
+    const pCol = patienceRatio > 0.55 ? '#0f766e' : patienceRatio > 0.25 ? '#d98200' : '#c43b24';
     const fillW = Math.max(2, Math.round((bw - 4) * Math.max(0, Math.min(1, patienceRatio))));
     ctx.fillStyle = '#dce8e2';
-    ctx.fillRect(bx + 2, by + bh - 5, bw - 4, 3);
+    ctx.fillRect(bx + 2, by + bh - 4, bw - 4, 3);
     ctx.fillStyle = pCol;
-    ctx.fillRect(bx + 2, by + bh - 5, fillW, 3);
-    // Tiny animated pixel dots ("...") inside bubble
-    for (let d = 0; d < 3; d++) {
-      ctx.fillStyle = ((frame + d) % 3 === 0) ? pCol : '#5b747e';
-      ctx.fillRect(bx + 4 + d * Math.round(4 * u), by + 3, Math.max(2, Math.round(2 * u)), Math.max(2, Math.round(2 * u)));
+    ctx.fillRect(bx + 2, by + bh - 4, fillW, 3);
+
+    if (hasTxt) {
+      ctx.fillStyle = '#1d313a';
+      ctx.font = '11px "DungGeunMo", "Galmuri14", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(orderText, bx + bw / 2, by + Math.round((bh - 3) / 2), bw - 6);
+    } else {
+      for (let d = 0; d < 3; d++) {
+        ctx.fillStyle = ((frame + d) % 3 === 0) ? pCol : '#4a6470';
+        ctx.fillRect(bx + 5 + d * Math.round(4 * u), by + 3, Math.max(2, Math.round(2 * u)), Math.max(2, Math.round(2 * u)));
+      }
     }
   } else if (mood === 'happy') {
     // Floating pixel coral heart!

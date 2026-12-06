@@ -1046,7 +1046,7 @@ function renderMiniGameDeck(entry, ms) {
   } else if (ms.mechanic === 'rhythm_combo') {
     body.innerHTML = `
       <canvas id="mgCanvas" class="ar-mg-arena" width="680" height="300" aria-label="원형 궤도 타이밍 링"></canvas>
-      <div class="ar-mg-row">
+      <div class="ar-mg-row is-single">
         <button type="button" id="mgRhythmBtn" class="ar-btn ar-btn-primary" style="width:100%;">지금 맞춰 탭! (${ms.hits || 0} / ${ms.targetHits || 2})</button>
       </div>
     `;
@@ -1269,8 +1269,9 @@ function renderMiniGameDeck(entry, ms) {
     for (const z of (store && store.zones) || []) {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'ar-btn' + (z.id === ms.route[ms.step] ? ' ar-btn-gold' : '');
-      b.textContent = z.label;
+      const isTarget = z.id === ms.route[ms.step];
+      b.className = 'ar-btn' + (isTarget ? ' ar-btn-gold is-spatial-next' : '');
+      b.textContent = isTarget ? `★ ${z.label}` : z.label;
       b.addEventListener('click', (e) => {
         spawnChoiceJuice(b, e, { count: 8, shake: false, tapClass: 'is-juicy-tap', ringMax: 28 });
         engine.interactMiniGame('zone', { zoneId: z.id });
@@ -1343,7 +1344,7 @@ function renderMiniGameDeck(entry, ms) {
   } else if (ms.mechanic === 'hold_pour') {
     body.innerHTML = `
       <canvas id="mgCanvas" class="ar-mg-arena" width="680" height="230" aria-label="정량 홀드 차징 아레나"></canvas>
-      <div class="ar-mg-row">
+      <div class="ar-mg-row is-single">
         <button type="button" id="mgPourBtn" class="ar-btn ar-btn-primary" style="width:100%;">꾹 눌러 채우기 · 초록 구간에서 떼기</button>
       </div>
     `;
@@ -1438,7 +1439,7 @@ function renderMiniGameDeck(entry, ms) {
         <span class="ar-mg-top-num">${Math.min(total, (ms.index || 0) + 1)}/${total}</span>
       </div>
       <canvas id="mgCanvas" class="ar-mg-arena" width="680" height="220" aria-label="바코드 스캔 컨베이어"></canvas>
-      <div class="ar-mg-row">
+      <div class="ar-mg-row is-single">
         <button type="button" id="mgScanBtn" class="ar-btn ar-btn-primary" style="width:100%;">바코드 스캔!</button>
       </div>
     `;
@@ -1460,6 +1461,7 @@ function renderMiniGameDeck(entry, ms) {
       card.innerHTML = `
         <span class="ar-mg-cust-bubble">${isDone ? '완료 ✓' : ord}</span>
         ${MINI_PIXEL_ICONS.custs[idx % MINI_PIXEL_ICONS.custs.length]}
+        <span class="ar-mg-cust-tag">${isNow ? '주문 중' : isDone ? '완료' : `대기 ${idx + 1}`}</span>
       `;
       cRow.appendChild(card);
     });
@@ -1839,8 +1841,12 @@ async function renderReceipt(payload) {
   // Render Holland RIASEC Hexagon Radar Chart + 6-Axis Strength Bars
   const hexCode = $('rcHexCode');
   if (hexCode) hexCode.textContent = rc.hollandCode || 'RIC';
-  const rScores = rc.riasecProfile || { R: 50, I: 50, A: 50, S: 50, E: 50, C: 50 };
-  const rRanks = rc.riasecRanks || ['R', 'I', 'C'];
+  const rScores = rc.riasecProfile
+    || (profiled.adminTelemetry && profiled.adminTelemetry.riasecScores)
+    || { R: 50, I: 50, A: 50, S: 50, E: 50, C: 50 };
+  const rRanks = rc.riasecRanks
+    || (profiled.adminTelemetry && profiled.adminTelemetry.riasecRanks)
+    || (rc.hollandCode ? rc.hollandCode.split('') : ['R', 'I', 'C']);
   drawHollandHexagon($('rcHexCanvas'), rScores, rRanks);
   const barsEl = $('rcHexBars');
   if (barsEl) {

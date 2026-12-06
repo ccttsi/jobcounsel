@@ -896,10 +896,10 @@ export function createPixelStageRenderer(canvas) {
       const pillY = zy + zh - (isMobileStage ? 30 : 25);
       ctx.fillStyle = 'rgba(29, 49, 58, 0.20)';
       ctx.fillRect(pillX + 2, pillY + 2, pillW, pillH);
-      ctx.fillStyle = isFocused ? '#fff1b8' : '#fffdf7';
+      ctx.fillStyle = (isFocused || isSpatialTarget) ? '#fff1b8' : '#fffdf7';
       ctx.fillRect(pillX, pillY, pillW, pillH);
-      ctx.strokeStyle = isFocused ? accent : queuedHere ? '#18a999' : '#29404b';
-      ctx.lineWidth = isFocused ? 2 : 1.5;
+      ctx.strokeStyle = isSpatialTarget ? '#c43b24' : isFocused ? accent : queuedHere ? '#18a999' : '#29404b';
+      ctx.lineWidth = (isFocused || isSpatialTarget) ? 2 : 1.5;
       ctx.strokeRect(pillX + 0.5, pillY + 0.5, pillW - 1, pillH - 1);
       ctx.fillStyle = '#1d313a';
       ctx.font = isMobileStage ? '14px "DungGeunMo", "Galmuri14", "Galmuri11", monospace' : '12.5px "DungGeunMo", "Galmuri14", "Galmuri11", monospace';
@@ -1004,13 +1004,29 @@ export function createPixelStageRenderer(canvas) {
       });
     }
 
+    const activeServeOrder =
+      gameState.miniState && gameState.miniState.mechanic === 'rush_serve' && Array.isArray(gameState.miniState.customers)
+        ? (gameState.miniState.customers[gameState.miniState.served] || '')
+        : '';
+
     for (const c of npcCustomers) {
       const cx = Math.round(c.x * W) - 14;
       const cy = Math.round(c.y * H) - 34;
       const walking = Math.hypot(c.tx - c.x, c.ty - c.y) > 0.02;
+      const isFocusedCust = c.qid === activeEventId;
       drawables.push({
         y: cy + 36,
-        draw: () => drawCustomerSprite(ctx, cx, cy, isMobileStage ? 2.6 : 3, c.variant, walking ? frame : (frame % 2), c.mood, c.patience),
+        draw: () => drawCustomerSprite(
+          ctx,
+          cx,
+          cy,
+          isMobileStage ? 2.6 : 3,
+          c.variant,
+          walking ? frame : (frame % 2),
+          c.mood,
+          c.patience,
+          isFocusedCust ? activeServeOrder : ''
+        ),
       });
     }
 
@@ -1106,23 +1122,6 @@ export function createPixelStageRenderer(canvas) {
         ctx.fillRect(px, py, 6, 6);
       }
       ctx.globalAlpha = 1;
-    }
-
-    // Live 8-bit oscilloscope strip in top-left corner when analyser available
-    if (analyser) {
-      const bins = new Uint8Array(analyser.frequencyBinCount);
-      analyser.getByteTimeDomainData(bins);
-      ctx.fillStyle = '#2e222f';
-      ctx.fillRect(10, 10, 88, 24);
-      ctx.strokeStyle = '#625565';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(10, 10, 88, 24);
-      ctx.fillStyle = '#f9c22b';
-      for (let i = 0; i < 20; i++) {
-        const val = bins[Math.floor((i / 20) * bins.length)] / 255;
-        const barY = Math.round(12 + val * 18);
-        ctx.fillRect(14 + i * 4, barY, 3, 3);
-      }
     }
 
     ctx.restore();
