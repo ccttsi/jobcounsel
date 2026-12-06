@@ -411,25 +411,28 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 16px;
-  margin: 0 0 22px;
+  gap: clamp(16px, 2.2vw, 32px);
+  margin: 0 0 26px;
 }
 .desk-title {
   margin: 0;
-  font: 700 clamp(calc(24px * var(--fz)), 3.4vw, calc(42px * var(--fz)))/1.24 var(--serif);
+  font: 700 clamp(calc(24px * var(--fz)), 3.2vw, calc(42px * var(--fz)))/1.24 var(--serif);
   letter-spacing: -.03em; color: var(--ink);
 }
 .desk-folio {
   position: relative;
-  width: 128px; height: 90px;
+  width: clamp(210px, 21.5vw, 290px);
+  height: auto;
+  aspect-ratio: 280 / 196;
   min-width: 44px; min-height: 44px;
   padding: 0; border: 0; background: transparent;
   cursor: pointer; flex: none;
   touch-action: manipulation;
+  --df-ox: 22px; --df-oy: 13px; --df-flip-x: 42px; --df-flip-y: -14px;
   transition: transform 240ms cubic-bezier(.2, 1.35, .4, 1);
 }
 .df-doc {
-  position: absolute; inset: 8px 2px 0 10px;
+  position: absolute; inset: 15px 4px 2px 22px;
   pointer-events: none;
   will-change: transform, opacity;
   animation: deskDeckTurn 18s cubic-bezier(.42, 0, .24, 1) infinite;
@@ -439,22 +442,23 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
 .df-doc.d2 { --i: 3; }
 .df-doc.d3 { --i: 2; }
 .df-doc.d4 { --i: 1; }
+.df-pic { width: 100%; height: 100%; display: block; }
 .df-sheet-img { width: 100%; height: 100%; display: block; object-fit: contain; }
 .df-live {
-  position: absolute; inset: 35% 11.5% 18% 11%;
+  position: absolute; inset: 33% 10.5% 23% 10%;
   display: flex; align-items: flex-end;
 }
 
 /* 문서 01: 5막대 폴리리듬 라이브 적성 차트 (전 막대 음수 지연으로 초기 끊김 0) */
-.df-bars { gap: 4.5px; padding: 3px 5px 2px; }
+.df-bars { gap: 11px; padding: 6px 12px 4px; }
 .df-avg-line {
-  position: absolute; left: 4px; right: 4px; top: 46%;
-  height: 0; border-top: 1px dashed rgba(20, 83, 74, 0.55);
+  position: absolute; left: 8px; right: 8px; top: 46%;
+  height: 0; border-top: 1.4px dashed rgba(20, 83, 74, 0.58);
   animation: dfAvgDrift 4.3s ease-in-out -1.4s infinite;
   will-change: transform;
 }
 .df-bar {
-  flex: 1; height: 100%; background: #14534a; border-radius: 1.5px 1.5px 0 0;
+  flex: 1; height: 100%; background: #14534a; border-radius: 2px 2px 0 0;
   transform-origin: 50% 100%; will-change: transform;
 }
 .df-bar.b1 { animation: dfLiveBarA 2.3s cubic-bezier(.45, 0, .55, 1) -0.6s infinite; }
@@ -481,13 +485,13 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
   84% { transform: scaleY(0.76); opacity: 0.92; }
 }
 @keyframes dfAvgDrift {
-  0%, 100% { transform: translate3d(0, -3px, 0); opacity: 0.45; }
-  50% { transform: translate3d(0, 4px, 0); opacity: 0.85; }
+  0%, 100% { transform: translate3d(0, -5px, 0); opacity: 0.45; }
+  50% { transform: translate3d(0, 6px, 0); opacity: 0.88; }
 }
 
 /* 문서 02: 다중 세그먼트 라이브 리밸런싱 도넛 차트 */
-.df-donut { align-items: center; gap: 7px; padding: 1px 4px; }
-.df-donut-svg { width: 34px; height: 34px; flex: none; display: block; }
+.df-donut { align-items: center; gap: 16px; padding: 2px 10px; }
+.df-donut-svg { width: 78px; height: 78px; flex: none; display: block; }
 .df-arc.a1 { animation: dfArc1 3.3s cubic-bezier(.45, 0, .55, 1) -0.9s infinite; }
 .df-arc.a2 { animation: dfArc2 4.1s cubic-bezier(.45, 0, .55, 1) -2.1s infinite; }
 .df-arc.a3 { transform-origin: 19px 19px; animation: dfArcInner 5.3s ease-in-out -3.4s infinite; }
@@ -505,9 +509,9 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
   0%, 100% { transform: rotate(-34deg); opacity: 0.45; }
   50% { transform: rotate(42deg); opacity: 0.9; }
 }
-.df-legend { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.df-legend { flex: 1; display: flex; flex-direction: column; gap: 22px; padding-top: 12px; }
 .df-lg {
-  display: block; height: 2.5px; border-radius: 1px; background: #26538d;
+  display: block; height: 4px; border-radius: 1.5px; background: #26538d;
   transform-origin: 0 50%; will-change: transform;
 }
 .df-lg.g1 { width: 100%; animation: dfLiveMeter 2.9s ease-in-out -0.7s infinite; }
@@ -520,7 +524,7 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
 }
 
 /* 문서 03: 연속 흐름 듀얼 꺾은선 추이 차트 (끊김 없는 flow-through) */
-.df-line { align-items: center; padding: 1px 3px; }
+.df-line { align-items: center; padding: 4px 8px; }
 .df-line-svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .df-line-bench { animation: dfBenchDrift 4.9s ease-in-out -2.0s infinite; }
 .df-line-path { animation: dfLineFlow 3.6s cubic-bezier(.42, 0, .28, 1) -1.1s infinite; }
@@ -553,8 +557,8 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
 }
 
 /* 문서 04: 비대칭 유기적 변형 듀얼 레이더 차트 */
-.df-radar { align-items: center; gap: 6px; padding: 1px 4px; }
-.df-radar-svg { width: 38px; height: 36px; flex: none; display: block; }
+.df-radar { align-items: center; gap: 12px; padding: 2px 10px; }
+.df-radar-svg { width: 84px; height: 76px; flex: none; display: block; }
 .df-radar-ghost { transform-origin: 21px 19px; animation: dfRadarGhost 4.9s ease-in-out -2.3s infinite; }
 .df-radar-poly { transform-origin: 21px 19px; animation: dfRadarMorph 3.4s cubic-bezier(.45, 0, .55, 1) -0.8s infinite; will-change: transform; }
 @keyframes dfRadarGhost {
@@ -566,9 +570,9 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
   34% { transform: scale3d(1.06, 0.82, 1) skewX(-3deg); opacity: 1; }
   68% { transform: scale3d(0.92, 1.02, 1) rotate(3deg); opacity: 0.92; }
 }
-.df-rpips { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.df-rpips { flex: 1; display: flex; flex-direction: column; gap: 22px; padding-top: 12px; }
 .df-rpip {
-  display: block; height: 3px; border-radius: 1px; background: #9f3529;
+  display: block; height: 4.5px; border-radius: 1.5px; background: #9f3529;
   transform-origin: 0 50%; will-change: transform;
 }
 .df-rpip.p1 { width: 92%; animation: dfLiveMeter 2.9s ease-in-out -0.5s infinite; }
@@ -577,10 +581,10 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
 
 @keyframes deskDeckTurn {
   0%, 20% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1; z-index: 4; }
-  24% { transform: translate3d(20px, -8px, 0) rotate(6.5deg) scale(0.96); opacity: 0.1; z-index: 4; }
-  25%, 45% { transform: translate3d(-11px, -7px, 0) rotate(-3.8deg) scale(0.93); opacity: 0.68; z-index: 1; }
-  50%, 70% { transform: translate3d(-7px, -4.5px, 0) rotate(-2.4deg) scale(0.955); opacity: 0.84; z-index: 2; }
-  75%, 95% { transform: translate3d(-3.5px, -2.2px, 0) rotate(-1.2deg) scale(0.98); opacity: 0.95; z-index: 3; }
+  24% { transform: translate3d(var(--df-flip-x, 34px), var(--df-flip-y, -12px), 0) rotate(6.5deg) scale(0.96); opacity: 0.1; z-index: 4; }
+  25%, 45% { transform: translate3d(calc(var(--df-ox, 18px) * -1), calc(var(--df-oy, 11px) * -1), 0) rotate(-3.8deg) scale(0.93); opacity: 0.68; z-index: 1; }
+  50%, 70% { transform: translate3d(calc(var(--df-ox, 18px) * -0.66), calc(var(--df-oy, 11px) * -0.66), 0) rotate(-2.4deg) scale(0.955); opacity: 0.84; z-index: 2; }
+  75%, 95% { transform: translate3d(calc(var(--df-ox, 18px) * -0.33), calc(var(--df-oy, 11px) * -0.33), 0) rotate(-1.2deg) scale(0.98); opacity: 0.95; z-index: 3; }
   100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1; z-index: 4; }
 }
 .desk-folio.df-reset .df-doc { animation: none !important; }
@@ -956,17 +960,25 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
 .st-clock { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--ink); }
 
 /* ── 모바일 조정 ───────────────────────────────────── */
+@media (max-width: 767px) {
+  .desk-folio { width: 136px; height: 96px; --df-ox: 10px; --df-oy: 6px; --df-flip-x: 18px; --df-flip-y: -6px; }
+  .df-doc { inset: 8px 2px 0 10px; }
+  .df-live { inset: 34% 11% 17% 10.5%; }
+  .df-bars { gap: 5px; padding: 3px 5px 2px; }
+  .df-donut { gap: 7px; padding: 1px 5px; }
+  .df-donut-svg { width: 36px; height: 36px; }
+  .df-legend { gap: 6px; padding-top: 0; }
+  .df-lg { height: 2.5px; }
+  .df-line { padding: 2px 4px; }
+  .df-radar { gap: 6px; padding: 1px 5px; }
+  .df-radar-svg { width: 40px; height: 36px; }
+  .df-rpips { gap: 6px; padding-top: 0; }
+  .df-rpip { height: 3px; }
+}
 @media (max-width: 599px) {
   .beam-ends { grid-template-columns: 108px minmax(28px, 1fr) 108px; gap: 8px; }
   .end { padding: 0 8px; font-size: var(--t13); }
-  .desk-title-row { gap: 10px; margin-bottom: 18px; }
-  .desk-folio { width: 94px; height: 66px; }
-  .df-doc { inset: 6px 2px 0 8px; }
-  .df-bars { gap: 3px; padding: 2px 3px 1px; }
-  .df-donut { gap: 4px; padding: 1px 2px; }
-  .df-donut-svg { width: 24px; height: 24px; }
-  .df-radar { gap: 4px; padding: 1px 2px; }
-  .df-radar-svg { width: 26px; height: 24px; }
+  .desk-title-row { gap: 12px; margin-bottom: 18px; }
   .pier .pl { display: none; }
   .pier .ps { display: inline; }
   .piers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
