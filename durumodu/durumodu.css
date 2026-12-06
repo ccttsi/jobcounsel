@@ -445,9 +445,9 @@ html[data-theme="dark"] .dm-btn.primary {
   grid-template-columns: 308px 206px;
   align-items: stretch;
   gap: 0;
-  background: var(--paper);
-  border: 1.5px solid var(--line-dark);
-  border-radius: 2px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
 }
 .dm-scanner-bay {
   position: relative;
@@ -456,10 +456,8 @@ html[data-theme="dark"] .dm-btn.primary {
   padding: 0;
   border: 0;
   border-right: 1px solid var(--line);
-  background: var(--bg);
-  background-image:
-    radial-gradient(circle at center, rgba(20, 35, 60, 0.08) 1px, transparent 1px);
-  background-size: 14px 14px;
+  background: transparent;
+  background-image: none;
   color: var(--ink);
   cursor: pointer;
   display: grid;
@@ -605,7 +603,7 @@ html[data-theme="dark"] .dm-btn.primary {
 .dm-ledger-col {
   display: grid;
   grid-template-rows: 1fr auto;
-  background: var(--paper);
+  background: transparent;
 }
 .dm-score-cell {
   display: flex;
@@ -1016,7 +1014,11 @@ html[data-theme="dark"] .dm-btn.primary {
 }
 @media (max-width: 899px) {
   .dm-dossier { grid-template-columns: 1fr; }
-  .dm-dossier-status { grid-template-columns: minmax(156px, 1.08fr) minmax(156px, 1fr); }
+  .dm-dossier-status {
+    grid-template-columns: minmax(156px, 1.08fr) minmax(156px, 1fr);
+    border-top: 1px solid var(--line);
+    padding-top: 0.75rem;
+  }
   .dm-split { grid-template-columns: 1fr; gap: 1.25rem; }
   .dm-tab-ink { display: none; }
 }
