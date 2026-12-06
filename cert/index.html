@@ -599,31 +599,82 @@ a.tile{text-decoration:none;color:inherit}
 .tabs a.pl-tab i{background:currentColor;border-radius:2px}
 @media (max-width:520px){.tabs a.pl-tab{font-size:14.5px;padding:8px 11px 7px}}
 
-/* 고급화 1차(2026-12-05): 알약·서류철 상자·띄운 그림자를 걷고, 위계는 선 한 줄과 글자 무게로 */
-.hero h1{font-weight:720;letter-spacing:-.038em}
-.tabs{border-bottom:1px solid var(--line-2)}
-.tabs-in{gap:2px}
-.tabs a,.tabs a.pl-tab{border:0;border-radius:0;background:none;padding:8px 12px 9px;font-weight:650}
-.tabs a i{width:7px;height:7px;border-radius:50%}
-.tabs a[aria-current="page"]{background:none;color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
-.tabs a[aria-current="page"] small{opacity:1;color:var(--dim)}
+/* ═══ 개성 복구(2026-12-06) · 자격증 도감 = «발급 카드» ═══
+   기업 명함첩(종이·명조·주홍·밑줄 색인)과 겹치지 않게 이 섹터만의 재료로 간다:
+   재료 = 플라스틱 자격증 카드(둥근 모서리·세밀 무늬·홀로그램) · 글자 = 굵은 고딕 + 고정폭 번호 · 색 = 민트빛 회색 바탕 + 초록 + 4대 분류색
+   상호작용 = 첫머리 카드가 손끝을 따라 기울고 홀로그램 빛이 그 방향으로 흐른다 · 목록 = 분류색 IC칩, 누르면 지갑에서 빼듯 밀려 나온다
+   큰 글씨 움직임 = 숫자 «양각 눌러 찍기»(커졌다 박히며 자리 잡음). */
+:root{--bg:#eef1ee;--panel:#f7f9f7;--soft:#e3e9e5;--line:#d3dcd6;--line-2:#b6c4bc;--ink:#14201b;--muted:#46544e;--dim:#56635d;--card:#fbfcfb;--ease:cubic-bezier(.2,.8,.2,1)}
+:root[data-jc-tone="sepia"]{--bg:#ece5d5;--panel:#f3eddf;--soft:#e2d9c6;--line:#d3c8b1;--line-2:#bdb096;--ink:#26211a;--muted:#544a3c;--dim:#66594a;--card:#f7f2e6;--acc:#1f5f4d}
+:root[data-theme="dark"]{--bg:#0b110f;--panel:#111a16;--soft:#16211c;--line:#1f2b26;--line-2:#2e3e37;--ink:#e2ebe7;--muted:#a1b0a9;--dim:#8b9a93;--card:#121c18}
+.hd{background:var(--bg)}
+.ib{border-radius:10px;background:var(--panel)}
+
+/* 첫머리 — 굵은 고딕 두 줄, 숫자는 양각으로 찍힌다 */
+.hero h1{font-weight:820;font-size:clamp(32px,2.4vw + 22px,54px);line-height:1.16;letter-spacing:-.05em}
+.hero h1 em{display:block;font-weight:500;letter-spacing:-.045em}
+#heroN{display:inline-block;font-variant-numeric:tabular-nums;color:var(--acc);transform-origin:50% 60%}
+
+/* 발급 카드 — 두께·광택·둥근 모서리. 손끝을 따라 기운다(아래 스크립트가 --rx·--ry·--hx만 바꾼다) */
+.deck{perspective:1000px;margin:14px 10px 18px 0}
+.deck::before,.deck::after{border-radius:16px}
+.deck .lic{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d}
+.lic{border-radius:16px;border-color:var(--line-2);
+  background:linear-gradient(135deg,rgba(255,255,255,.55),transparent 42%),repeating-radial-gradient(circle at 108% 118%,transparent 0 9px,var(--guil) 9px 10px),repeating-radial-gradient(circle at -12% -30%,transparent 0 11px,var(--guil) 11px 12px),var(--card);
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 -2px 0 rgba(0,0,0,.06) inset,0 22px 40px -26px rgba(15,40,30,.45)}
+:root[data-theme="dark"] .lic{background:linear-gradient(135deg,rgba(255,255,255,.05),transparent 42%),repeating-radial-gradient(circle at 108% 118%,transparent 0 9px,var(--guil) 9px 10px),var(--card);box-shadow:0 0 0 1px rgba(255,255,255,.04)}
+.lic .nm{font-weight:850;letter-spacing:-.04em}
+.lic-top{border-bottom-style:solid;border-bottom-width:1px}
+.holo::after{transform:translateX(var(--hx,-70%))}
+.tally a{border-radius:8px}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){
+  .deck .lic{transition:transform .5s var(--ease)}
+  .deck.tilt .lic{transition:transform .08s linear}
+  .deck.tilt .holo::after{transition:transform .12s linear}
+}
+
+/* 분류 탭 — 지금 분류는 그 분류색으로 칠한 색인 꼬리표 */
+.tabs{border-bottom:2px solid var(--ink)}
+.tabs-in{gap:3px}
+.tabs a,.tabs a.pl-tab{border:0;border-radius:8px 8px 0 0;background:none;padding:8px 13px 8px;font-weight:650;transition:background-color .2s,color .2s}
+.tabs a i{width:8px;height:8px;border-radius:2px}
+.tabs a:hover{background:var(--soft)}
+.tabs a[aria-current="page"]{background:var(--cs,var(--ink));color:var(--c,var(--bg))}
+.tabs a[aria-current="page"] small{opacity:1;color:inherit}
 .tabs a.pl-tab{color:var(--acc)}
-.tabs a.pl-tab[aria-current="page"]{background:none;color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
-@media (max-width:520px){.tabs a,.tabs a.pl-tab{padding:8px 10px 9px}}
-.sb input{height:52px;border-radius:10px;box-shadow:none}
-.sb>svg{top:16px}
-.sb .clr{top:6px}
-.eg button{min-width:44px;border:0;padding:3px 6px;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px}
-.eg button:hover{color:var(--acc);text-decoration-color:currentColor}
-.chips a,.opts button,.fl-t{border-radius:8px}
-.opts button{background:none}
-.fg>summary em,.act button{border-radius:4px}
-.cdef{border-radius:0;background:none;border-left:3px solid var(--c,var(--acc));padding:4px 0 4px 14px}
-.tile{border-radius:10px}
-.ptabs{padding:0;gap:0;border-radius:0;background:none;border-bottom:1px solid var(--line-2)}
-.ptabs button{border-radius:0}
-.ptabs button[aria-selected="true"]{background:none;box-shadow:inset 0 -2px 0 var(--ink)}
-.r-n{font-weight:680}
+.tabs a.pl-tab[aria-current="page"]{background:var(--acc);color:var(--on-acc)}
+@media (max-width:520px){.tabs a,.tabs a.pl-tab{padding:8px 10px}}
+
+/* 찾기 — 카드 단말기 투입구처럼 굵은 테 한 칸 */
+.sb input{height:56px;border:1.5px solid var(--ink);border-radius:10px;background:var(--panel);box-shadow:inset 0 2px 0 rgba(0,0,0,.04);font-weight:500}
+.sb input:focus{border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-soft)}
+.eg button{min-width:44px;border:0;border-radius:6px;padding:3px 8px;background:var(--soft);color:var(--muted);transition:background-color .2s,color .2s}
+.eg button:hover{background:var(--acc-soft);color:var(--acc)}
+.opts button{border-radius:8px;background:var(--panel)}
+.opts button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.fl-t{border-radius:10px}
+.fg>summary em,.act button{border-radius:6px}
+.cdef{border-radius:10px;background:var(--panel);border:1px solid var(--line);padding:10px 14px}
+
+/* 목록 — 왼쪽 색 막대 대신 분류색 IC칩. 누르면 지갑에서 빼듯 오른쪽으로 밀려 나온다 */
+.rows{border-top:2px solid var(--ink)}
+.row{padding-left:30px;transition:transform .28s var(--ease),background-color .2s}
+.row::before{left:6px;top:50%;bottom:auto;width:15px;height:12px;margin-top:-6px;border-radius:3px;
+  background:linear-gradient(90deg,transparent 46%,rgba(255,255,255,.55) 46% 54%,transparent 54%),linear-gradient(transparent 46%,rgba(255,255,255,.55) 46% 54%,transparent 54%),var(--c);transition:transform .28s var(--ease)}
+.r-n{font-weight:720}
+@media (hover:hover){.row:hover{transform:translateX(4px);background:var(--panel)}.row:hover::before{transform:scale(1.15)}}
+.row:active{transform:translateX(2px)}
+.tile{border-radius:12px}
+.ptabs button[aria-selected="true"]{box-shadow:inset 0 -2px 0 var(--acc)}
+
+/* 처음 한 번 — 숫자가 양각으로 눌러 찍히고, 카드가 투입구에서 뽑혀 나온다(상시 루프 없음) */
+@keyframes certEmboss{0%{opacity:0;transform:scale(1.6)}55%{opacity:1;transform:scale(.94)}100%{transform:none}}
+@keyframes certIssue{from{opacity:0;transform:translateY(26px)}}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-jc-imm]) body[data-home] #heroN{animation:certEmboss .7s var(--ease) .15s both}
+  html:not([data-jc-imm]) body[data-home] .deck{animation:certIssue .8s var(--ease) .2s both}
+}
+html[data-jc-imm] .deck .lic{transform:none}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
@@ -675,6 +726,16 @@ a.tile{text-decoration:none;color:inherit}
 
   <p class="foot"><b>공공데이터포털(이용허락범위 제한 없음)·법령(저작권법 제7조 비보호)·공식 기관 단순 사실 정보를 정리한 참고용 자료이며, 최신 세부 일정과 과목은 반드시 시행기관 공고를 확인하세요.</b> 원자료는 한국산업인력공단·한국직업능력연구원·한국보건의료인국가시험원·법무부·국사편찬위원회가 공공데이터포털에 낸 파일데이터이고, 빈 항목 일부는 국가법령정보센터의 법령 조문·별표, Q-net 연간 시행일정, 민간자격정보서비스 검정 횟수로 채웠습니다. 민간 사이트의 설명문을 옮기지 않았습니다. 자세한 출처는 <a href="#about">출처와 한계</a>에 있습니다.</p>
 </div>
+<script>
+/* 발급 카드 기울이기(2026-12-06): 손끝이 카드 위에 있을 때만 움직인다 — 상시 루프 없음, transform 변수만 바꾼다 */
+(function(){var dk=document.querySelector('.deck');if(!dk||!window.matchMedia)return;
+if(!matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)return;
+var raf=0,ev=null;function draw(){raf=0;if(!ev||document.documentElement.hasAttribute('data-jc-imm'))return;var r=dk.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;
+dk.style.setProperty('--ry',(x*10).toFixed(2)+'deg');dk.style.setProperty('--rx',(-y*8).toFixed(2)+'deg');dk.style.setProperty('--hx',((x+.5)*140-70).toFixed(1)+'%');}
+dk.addEventListener('pointerenter',function(){dk.classList.add('tilt');});
+dk.addEventListener('pointermove',function(e){ev=e;if(!raf)raf=requestAnimationFrame(draw);});
+dk.addEventListener('pointerleave',function(){ev=null;dk.classList.remove('tilt');['--rx','--ry','--hx'].forEach(function(k){dk.style.removeProperty(k);});});})();
+</script>
 <script src="./app.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script>window.JC_FS_SKIP = ((window.JC_FS_SKIP ? window.JC_FS_SKIP + ',' : '') + '.seal2, .lic-top, .cal-h, .strip, .holo');
