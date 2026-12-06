@@ -20,7 +20,7 @@
   var LABEL = { light: '밝게', sepia: '세피아', dark: '검정', auto: '자동' };
   var DESC = { light: '밝게', sepia: '세피아(종이 톤)', dark: '검정(어둡게)', auto: '자동(오전 7시~오후 7시 밝게)' };
   var FS = [1, 1.15, 1.3], FS_LABEL = ['기본', '크게', '더 크게'];
-  var COLORS = { light: '#f7f5f0', dark: '#0d1014', sepia: '#f4ecd8' };   /* 브라우저 창 색(theme-color) */
+  var COLORS = { light: '#eff3f8', dark: '#0b1017', sepia: '#f1eee7' };   /* 브라우저 창 색(theme-color) */
 
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
