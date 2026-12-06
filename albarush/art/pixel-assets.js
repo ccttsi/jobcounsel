@@ -584,20 +584,22 @@ export function drawStoreInterior(ctx, W, H, store, animTime = 0) {
   // Wall-to-floor crisp divider
   fr(0, wallH, W, 4, '#2e222f');
 
-  // Top-center store sign banner (crisp double pixel border, zero overlap)
-  const sw = Math.round(W * 0.38);
-  const sx = Math.round((W - sw) / 2);
-  fr(sx + 4, 16, sw, 30, '#2e222f');
-  fr(sx, 12, sw, 30, '#3e3546');
-  fr(sx, 12, sw, 3, accent);
-  fr(sx, 39, sw, 3, accent);
-  fr(sx, 12, 3, 30, accent);
-  fr(sx + sw - 3, 12, 3, 30, accent);
-  ctx.fillStyle = '#e7d5b3';
-  ctx.font = 'bold 13.5px Pretendard, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(store ? store.shortName : 'ALBARUSH', Math.round(W * 0.5), 27, sw - 16);
+  // Top-center store sign banner (skip on zoomed mobile stage <= 440px to avoid overlapping large mobile signboard)
+  if (W > 440) {
+    const sw = Math.round(W * 0.38);
+    const sx = Math.round((W - sw) / 2);
+    fr(sx + 4, 16, sw, 30, '#2e222f');
+    fr(sx, 12, sw, 30, '#3e3546');
+    fr(sx, 12, sw, 3, accent);
+    fr(sx, 39, sw, 3, accent);
+    fr(sx, 12, 3, 30, accent);
+    fr(sx + sw - 3, 12, 3, 30, accent);
+    ctx.fillStyle = '#e7d5b3';
+    ctx.font = 'bold 13.5px "Galmuri11", "DungGeunMo", monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(store ? store.shortName : 'ALBARUSH', Math.round(W * 0.5), 27, sw - 16);
+  }
 }
 
 /**
@@ -848,7 +850,7 @@ export function drawOpeningPreview(ctx, W, H, store, profile, animTime = 0, draw
     ctx.fillStyle = '#2e222f';
     ctx.fillRect(zx + 4, zy + zh - 16, zw - 8, 13);
     ctx.fillStyle = '#e7d5b3';
-    ctx.font = 'bold 10px Pretendard, sans-serif';
+    ctx.font = 'bold 10px "Galmuri11", "DungGeunMo", monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(z.label, zx + zw / 2, zy + zh - 9, zw - 12);
@@ -1488,7 +1490,7 @@ export function drawDowntownStreet(ctx, W, H, stores, selectedStoreId, hoveredSt
     ctx.lineWidth = 2;
     ctx.strokeRect(sbX + 1, sbY + 1, sbW - 2, sbH - 2);
     ctx.fillStyle = '#e7d5b3';
-    ctx.font = 'bold 13px Pretendard, sans-serif';
+    ctx.font = 'bold 13px "Galmuri11", "DungGeunMo", monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(st.shortName || st.name, sbX + sbW / 2, sbY + sbH / 2, sbW - 12);
@@ -1607,7 +1609,7 @@ export function drawTutorialScene(ctx, W, H, store, profile, animTime = 0, isTal
   fillP(32, 5, 36, 1, accent);
   fillP(32, 11, 36, 1, accent);
   ctx.fillStyle = '#e7d5b3';
-  ctx.font = 'bold 12px Pretendard, sans-serif';
+  ctx.font = 'bold 12px "Galmuri11", "DungGeunMo", monospace';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText((store && (store.shortName || store.name)) || '알바러시', 50 * px, 8.5 * px);

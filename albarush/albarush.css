@@ -5,8 +5,18 @@
    - Motion Gate: transitions & keyframes ONLY animate transform and opacity!
    - NO backdrop-filter, NO @media print, all interactive buttons >= 44x44px, 0 horizontal overflow. */
 
+@font-face {
+  font-family: 'DungGeunMo';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
+  --font-px: "Galmuri11", "DungGeunMo", "Galmuri9", monospace;
+  --font-num: "Silkscreen", "Press Start 2P", "Galmuri11", monospace;
   --bg: #eef4ec;
   --panel: #fbf8f1;
   --panel-alt: #edf5f0;
@@ -49,9 +59,11 @@ body {
   overflow-x: hidden;
   background: var(--bg);
   color: var(--ink);
-  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  font-size: 15px;
+  font-family: var(--font-px);
+  font-size: 14px;
   line-height: 1.5;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
   word-break: keep-all;
 }
@@ -4210,5 +4222,499 @@ body {
     min-height: 33px;
     padding: 4px 7px;
     font-size: 11.5px;
+  }
+}
+
+/* ============================================================================
+   Checkpoint 9: Authentic 16-Bit Pixel-Art UI Renewal & Strict Fixed Geometry
+   - Crisp Korean bitmap pixel font (Galmuri11/DungGeunMo) + Arcade LED digits
+   - 16-bit beveled RPG pixel windows (symmetric shadow = 0.00px edge drift)
+   - Pre-defined fixed-spec boxes so text NEVER resizes outer containers
+   ============================================================================ */
+.ar-px-ico-svg {
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+  vertical-align: -2px;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+}
+
+.tabular,
+#hudTimer,
+#hudWage,
+#hudCombo,
+.ar-q-sec,
+.ar-fever-pct,
+.ar-fever-label,
+.ar-rush-kbd,
+.ar-rush-cd,
+.ar-pixel-pill,
+.ar-ready-chip,
+.ar-choice-num,
+.ar-wage-ticker strong,
+.ar-spec-v {
+  font-family: var(--font-num);
+  letter-spacing: 0.02em;
+}
+
+/* ---- 16-Bit Beveled Pixel RPG Window Frames (Symmetric Shadow = 0px Edge Drift) ---- */
+.ar-avatar-box,
+.ar-hero-panel,
+.ar-street-stage,
+.ar-vn-card,
+.ar-open-card,
+.ar-stage-wrap,
+.ar-deck-panel,
+.ar-receipt,
+.ar-next-panel,
+.ar-modal-card {
+  border: 3px solid #1d313a !important;
+  box-shadow:
+    inset 3px 3px 0 #ffffff,
+    inset -3px -3px 0 #c5d9d0,
+    0 4px 0 #1d313a !important;
+  background-color: var(--panel);
+  background-image:
+    linear-gradient(#8ca69c, #8ca69c),
+    linear-gradient(#8ca69c, #8ca69c),
+    linear-gradient(#8ca69c, #8ca69c),
+    linear-gradient(#8ca69c, #8ca69c);
+  background-size: 4px 4px;
+  background-position:
+    left 5px top 5px,
+    right 5px top 5px,
+    left 5px bottom 5px,
+    right 5px bottom 5px;
+  background-repeat: no-repeat;
+}
+
+/* Recessed Pixel Equipment Bays */
+.ar-wtab-pane,
+.ar-rush-bar,
+.ar-deck-scene,
+.ar-vn-box,
+.ar-vn-memo,
+.ar-open-right,
+.ar-open-zones-box {
+  border: 2px solid #1d313a;
+  box-shadow: inset 2px 2px 0 #c1d4cc, inset -2px -2px 0 #ffffff;
+}
+
+/* ---- Chunky 16-Bit Tactile Pixel Buttons ---- */
+.ar-btn,
+.ar-toggle,
+.ar-wtab,
+.ar-choice-btn,
+.ar-rc-btn,
+.ar-store-row,
+.ar-rush-btn,
+.ar-queue-btn {
+  border: 2px solid #1d313a;
+  border-bottom-width: 4px;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.7),
+    inset -2px -2px 0 rgba(29, 49, 58, 0.16);
+}
+
+.ar-btn-primary,
+.ar-rc-btn-coral {
+  border-color: #1d313a;
+  border-bottom-width: 4px;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 232, 214, 0.55),
+    inset -2px -2px 0 rgba(128, 36, 12, 0.35);
+}
+
+.ar-toggle[aria-pressed="true"],
+.ar-rc-btn-teal {
+  border-color: #1d313a;
+  border-bottom-width: 4px;
+  box-shadow:
+    inset 2px 2px 0 rgba(212, 255, 248, 0.45),
+    inset -2px -2px 0 rgba(11, 79, 71, 0.35);
+}
+
+.ar-btn-gold,
+.ar-wtab.is-active,
+.ar-rush-btn.is-ready {
+  border-color: #1d313a;
+  border-bottom-width: 4px;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 252, 224, 0.75),
+    inset -2px -2px 0 rgba(158, 102, 0, 0.28);
+}
+
+.ar-brand-btn,
+.ar-top-actions .ar-btn,
+.ar-top-actions .ar-btn-sm {
+  border: 2px solid #1d313a;
+  border-bottom-width: 3px;
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* ---- Arcade Pixel LED / LCD Countdown & HUD Counters ---- */
+@keyframes arUrgentBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.45; }
+}
+
+.ar-hud-chip {
+  background: #e2efe9;
+  border: 2px solid #1d313a;
+  border-bottom-width: 3px;
+  box-shadow: inset 2px 2px 0 #ffffff;
+  gap: 5px;
+  padding: 0 6px;
+}
+
+.ar-hud-chip strong {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  background: #16242b;
+  border: 2px solid #1d313a;
+  box-shadow: inset 2px 2px 0 #0a1216;
+  font-size: 12px;
+  line-height: 1.1;
+}
+
+#hudTimer {
+  color: #7ef7c8;
+  min-width: 58px;
+}
+
+#hudWage {
+  color: #ffd74a;
+  min-width: 82px;
+}
+
+#hudCombo {
+  color: #ffb347;
+  min-width: 36px;
+}
+
+.ar-hud-chip.is-urgent {
+  background: #ffe0db;
+  border-color: #b52d24;
+}
+
+.ar-hud-chip.is-urgent #hudTimer {
+  color: #ff6b6b;
+  border-color: #b52d24;
+  animation: arUrgentBlink 0.55s steps(2, end) infinite;
+}
+
+/* ---- Segmented 16-Bit Pixel Progress Bars (Fever & Queue Timers) ---- */
+.ar-fever-track {
+  height: 12px;
+  background: #16242b;
+  border: 2px solid #1d313a;
+  box-shadow: inset 2px 2px 0 #0a1216;
+}
+
+.ar-fever-fill {
+  background: repeating-linear-gradient(
+    90deg,
+    #f4b829 0px,
+    #f4b829 6px,
+    #16242b 6px,
+    #16242b 8px
+  );
+}
+
+.ar-fever-box.is-fever .ar-fever-fill {
+  background: repeating-linear-gradient(
+    90deg,
+    #f26a3d 0px,
+    #f26a3d 6px,
+    #16242b 6px,
+    #16242b 8px
+  );
+}
+
+.ar-q-bar {
+  height: 6px;
+  background: #16242b;
+  border: 1px solid #1d313a;
+}
+
+.ar-q-fill {
+  background: repeating-linear-gradient(
+    90deg,
+    #24b47e 0px,
+    #24b47e 5px,
+    rgba(22, 36, 43, 0.45) 5px,
+    rgba(22, 36, 43, 0.45) 7px
+  );
+}
+
+.ar-q-fill.is-warn {
+  background: repeating-linear-gradient(
+    90deg,
+    #f4b829 0px,
+    #f4b829 5px,
+    rgba(22, 36, 43, 0.45) 5px,
+    rgba(22, 36, 43, 0.45) 7px
+  );
+}
+
+.ar-q-fill.is-danger {
+  background: repeating-linear-gradient(
+    90deg,
+    #e0485c 0px,
+    #e0485c 5px,
+    rgba(22, 36, 43, 0.45) 5px,
+    rgba(22, 36, 43, 0.45) 7px
+  );
+}
+
+/* ---- STRICT PRE-DEFINED FIXED-SPEC GEOMETRY (ZERO TEXT-DRIVEN BOX RESIZING) ---- */
+.ar-stage-wrap,
+.ar-deck-panel {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Fixed 2-Slot (or 3-Slot) Pre-Defined Queue Tray — NEVER shrinks to text width */
+.ar-queue-strip {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+  max-height: 48px;
+  overflow: hidden !important;
+}
+
+.ar-queue-strip.has-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ar-queue-btn {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 4px 6px !important;
+  gap: 3px !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ar-queue-slot-empty {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e5efe9;
+  border: 2px dashed #93afa5;
+  color: #6b8780;
+  font-size: 10.5px;
+  font-weight: 700;
+  user-select: none;
+}
+
+.ar-q-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+}
+
+.ar-q-title {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.ar-q-sec {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 42px;
+  width: 42px;
+  padding: 1px 3px;
+  background: #16242b;
+  color: #ffd74a;
+  border: 1px solid #1d313a;
+  font-size: 10.5px;
+  line-height: 1.1;
+}
+
+.ar-q-sec.is-urgent {
+  color: #ff6b6b;
+  border-color: #b52d24;
+}
+
+/* Fixed Pre-Defined Sub-Frames Inside Play Deck */
+.ar-deck-head {
+  height: 26px;
+  flex: 0 0 26px;
+  width: 100%;
+}
+
+.ar-vn-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.ar-deck-title {
+  height: 24px;
+  flex: 0 0 24px;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15.5px;
+  line-height: 24px;
+}
+
+.ar-deck-scene {
+  height: 64px;
+  flex: 0 0 64px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.ar-deck-bubble {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+#deckBody .ar-choice-btn {
+  width: 100%;
+  height: 52px;
+  min-height: 52px;
+  max-height: 52px;
+  flex: 0 0 52px;
+  overflow: hidden;
+}
+
+#deckBody .ar-choice-label {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---- Mobile Portrait Strict 0.00px Alignment & Fixed Heights (<= 640px) ---- */
+@media (max-width: 640px) {
+  .ar-hud-metrics {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+  }
+  .ar-hud-chip {
+    width: 100%;
+    min-width: 0;
+    height: 28px;
+    min-height: 28px;
+    padding: 0 3px;
+    gap: 3px;
+    justify-content: space-between;
+    font-size: 9.5px;
+  }
+  .ar-hud-chip strong {
+    min-width: 0 !important;
+    padding: 1px 4px;
+    font-size: 10px;
+  }
+  .ar-play-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    width: 100%;
+    gap: 6px;
+  }
+  .ar-stage-wrap {
+    padding: 5px;
+    gap: 4px;
+  }
+  .ar-stage-canvas {
+    height: 172px;
+    max-height: 172px;
+  }
+  .ar-queue-strip {
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+    gap: 4px;
+  }
+  .ar-q-title {
+    font-size: 10px;
+  }
+  .ar-q-sec {
+    flex: 0 0 36px;
+    width: 36px;
+    font-size: 9.5px;
+  }
+  .ar-deck-panel {
+    padding: 5px 7px;
+    gap: 3px;
+  }
+  .ar-deck-head {
+    height: 19px;
+    flex: 0 0 19px;
+  }
+  .ar-deck-title {
+    height: 18px;
+    flex: 0 0 18px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+  .ar-deck-scene {
+    height: 40px;
+    flex: 0 0 40px;
+    padding: 2px 5px;
+  }
+  .ar-deck-npc-cv {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+  }
+  .ar-deck-bubble .ar-deck-prompt {
+    font-size: 10px;
+    line-height: 1.22;
+  }
+  .ar-mg-arena,
+  .ar-mg-arena.is-gauge,
+  .ar-mg-arena.is-sort {
+    height: 64px;
+    max-height: 64px;
+  }
+  #deckBody .ar-choice-btn {
+    height: 40px;
+    min-height: 40px;
+    max-height: 40px;
+    flex: 0 0 40px;
+    padding: 3px 6px;
+    font-size: 10.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-hud-chip.is-urgent #hudTimer {
+    animation: none !important;
   }
 }

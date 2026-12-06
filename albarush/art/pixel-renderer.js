@@ -848,7 +848,7 @@ export function createPixelStageRenderer(canvas) {
       ctx.lineWidth = 1;
       ctx.strokeRect(zx + 2.5, pillY + 0.5, zw - 5, pillH - 1);
       ctx.fillStyle = isFocused ? '#fbff86' : '#ffffff';
-      ctx.font = isMobileStage ? 'bold 16px Pretendard, sans-serif' : 'bold 14px Pretendard, sans-serif';
+      ctx.font = isMobileStage ? 'bold 15px "Galmuri11", "DungGeunMo", monospace' : 'bold 13px "Galmuri11", "DungGeunMo", monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(z.label, zx + zw / 2, pillY + Math.round(pillH / 2), zw - 8);
@@ -888,7 +888,7 @@ export function createPixelStageRenderer(canvas) {
       ctx.lineWidth = 2;
       ctx.strokeRect(109, 9, 182, 22);
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 15px Pretendard, sans-serif';
+      ctx.font = 'bold 14px "Galmuri11", "DungGeunMo", monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(store.shortName || store.name, 200, 20, 172);
