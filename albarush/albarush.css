@@ -5989,23 +5989,25 @@ button.ar-open-zone-chip.is-active .ar-open-zone-dot {
   overflow: hidden;
 }
 
-.ar-deck-toy-wrap {
-  flex: 0 0 124px !important;
-  height: 124px !important;
-  min-height: 124px !important;
-  max-height: 124px !important;
-  margin-top: 0 !important;
-  padding: 5px !important;
-  overflow: hidden !important;
-}
+@media (min-width: 901px) and (min-height: 660px) {
+  .ar-deck-toy-wrap {
+    flex: 0 0 124px !important;
+    height: 124px !important;
+    min-height: 124px !important;
+    max-height: 124px !important;
+    margin-top: 0 !important;
+    padding: 5px !important;
+    overflow: hidden !important;
+  }
 
-.ar-deck-toy-cv {
-  flex: 0 0 110px !important;
-  height: 110px !important;
-  min-height: 110px !important;
-  max-height: 110px !important;
-  width: 100%;
-  display: block;
+  .ar-deck-toy-cv {
+    flex: 0 0 110px !important;
+    height: 110px !important;
+    min-height: 110px !important;
+    max-height: 110px !important;
+    width: 100%;
+    display: block;
+  }
 }
 
 @media (min-width: 641px) {
@@ -6263,89 +6265,737 @@ button.ar-open-zone-chip.is-active .ar-open-zone-dot {
   color: #9c2b16;
 }
 
-.ar-btn.is-spatial-next {
-  border-color: #c43b24 !important;
-  box-shadow: 0 0 0 2px #f4b829, 2px 2px 0 rgba(196, 59, 36, 0.32) !important;
-}
-
-.ar-mg-route-node.is-now {
-  background: #f4b829 !important;
-  border-color: #c43b24 !important;
-  color: #1d313a !important;
-  box-shadow: 2px 2px 0 rgba(196, 59, 36, 0.25);
-}
-
 /* ============================================================================
-   Checkpoint 14: Zero-Jitter Fixed-Width Topbar & HUD (Δ0.00px on ALL Toggles)
-   + Adult Mini-Game Layouts (3-col Craft Matrix, Multi-Line Clue Bubbles, SLA Chips)
+   Checkpoint 16: Zero-Scroll Multi-Resolution Viewport Architecture
+   (iPhone XS Portrait 375x667/812, Landscape 812x375/320, 360x640, 1280x720)
+   Prunes decorative elements on tight viewports so gameplay fits 100% in 100dvh.
    ============================================================================ */
-.ar-top-actions > .ar-btn {
-  flex: 0 0 auto !important;
-  box-sizing: border-box !important;
-  justify-content: center !important;
-  text-align: center !important;
-  white-space: nowrap !important;
-  padding-left: 4px !important;
-  padding-right: 4px !important;
+html,
+body {
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  overflow: hidden !important;
 }
 
-#hudPaceBtn { width: 114px !important; }
-#bgmBtn     { width: 76px !important; }
-#sfxBtn     { width: 86px !important; }
-#pauseBtn   { width: 76px !important; }
-#saveBtn    { width: 54px !important; }
-#careerBtn  { width: 118px !important; font-variant-numeric: tabular-nums; }
-#accountBtn { width: 80px !important; }
+.ar-main {
+  flex: 1 1 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
 
-#hudTimer { display: inline-block; width: 56px; text-align: center; }
-#hudWage  { display: inline-block; width: 86px; text-align: center; }
-#hudCombo { display: inline-block; width: 32px; text-align: center; }
+.ar-main > section:not(.hidden) {
+  height: 100% !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
 
+/* Sync 3-tab mobile wardrobe visibility on narrow OR short landscape viewports */
+@media (max-width: 899px), (max-height: 559px) {
+  .ar-wtab-desk { display: none !important; }
+  .ar-wtab-mob  { display: inline-flex !important; }
+}
+
+/* Prune decorative non-essential chrome on tight widths or short heights */
+@media (max-width: 900px), (max-height: 659px) {
+  .ar-footer,
+  .ar-deck-toy-wrap,
+  .ar-wage-ticker,
+  .ar-hero-head,
+  .ar-pane-title,
+  .ar-nametag-top,
+  .ar-nametag-sub,
+  .ar-next-desc,
+  .ar-receipt-barcode,
+  .ar-receipt-top {
+    display: none !important;
+  }
+}
+
+/* Compact Zero-Overflow & Zero-Jitter Topbar (fits 360px/375px portrait & 812x375 landscape!) */
+@media (max-width: 960px), (max-height: 520px) {
+  .ar-topbar {
+    position: relative !important;
+    min-height: 36px !important;
+    padding: 3px 6px !important;
+    gap: 4px !important;
+    flex-wrap: nowrap !important;
+  }
+  .ar-brand-title {
+    display: none !important;
+  }
+  .ar-brand-btn {
+    padding: 2px 4px !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    width: 32px !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+  }
+  .ar-brand-logo {
+    width: 22px !important;
+    height: 22px !important;
+  }
+  .ar-top-actions {
+    gap: 3px !important;
+    flex-wrap: nowrap !important;
+  }
+  .ar-top-actions > .ar-btn {
+    height: 30px !important;
+    min-height: 30px !important;
+    font-size: 11px !important;
+    padding: 0 2px !important;
+  }
+  #hudPaceBtn { width: 40px !important; }
+  #bgmBtn     { width: 40px !important; }
+  #sfxBtn     { width: 38px !important; }
+  #pauseBtn   { width: 28px !important; }
+  #saveBtn    { width: 34px !important; }
+  #careerBtn  { width: 44px !important; }
+  #accountBtn { width: 38px !important; }
+
+  .ar-hud-metrics {
+    gap: 4px !important;
+  }
+  .ar-hud-chip {
+    height: 26px !important;
+    min-height: 26px !important;
+    padding: 0 5px !important;
+    font-size: 10.5px !important;
+    gap: 3px !important;
+  }
+  #hudTimer { width: 38px !important; }
+  #hudWage  { width: 62px !important; }
+  #hudCombo { width: 22px !important; }
+}
+
+/* ==================== Mobile Portrait (360x640, 375x667, 375x812, 390x844) ==================== */
 @media (max-width: 640px) {
-  #hudPaceBtn { width: 48px !important; }
-  #bgmBtn     { width: 46px !important; }
-  #sfxBtn     { width: 44px !important; }
-  #pauseBtn   { width: 34px !important; }
-  #saveBtn    { width: 40px !important; }
-  #careerBtn  { width: 84px !important; }
-  #accountBtn { width: 44px !important; }
+  .ar-topbar {
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    row-gap: 3px !important;
+  }
+  .ar-hud-metrics {
+    order: 3;
+    width: 100%;
+    justify-content: center !important;
+  }
+  .ar-main {
+    padding: 5px 6px !important;
+  }
+
+  /* Screen 1: Customize */
+  .ar-customize:not(.hidden) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    height: 100% !important;
+  }
+  .ar-avatar-box {
+    flex: 0 0 auto !important;
+    display: grid !important;
+    grid-template-columns: 92px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 6px 8px !important;
+    height: auto !important;
+  }
+  .ar-stage-bezel {
+    width: 88px !important;
+    height: 88px !important;
+    min-height: 88px !important;
+    max-height: 88px !important;
+    margin: 0 !important;
+  }
+  .ar-avatar-meta {
+    gap: 4px !important;
+  }
+  .ar-nametag-badge {
+    padding: 5px 8px !important;
+  }
+  .ar-nametag-input {
+    font-size: 14px !important;
+    padding: 2px 0 !important;
+  }
+  .ar-hero-panel {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 6px 8px !important;
+    gap: 6px !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .ar-wtab {
+    min-height: 30px !important;
+    padding: 3px 3px !important;
+    font-size: 10.5px !important;
+    white-space: nowrap !important;
+  }
+  .ar-wardrobe-body {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .ar-wtab-pane:not(.hidden) {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    padding: 6px !important;
+    gap: 6px !important;
+    overflow: hidden !important;
+  }
+  .ar-field {
+    gap: 3px !important;
+  }
+  .ar-field label {
+    font-size: 11px !important;
+  }
+  .ar-toggle-row {
+    gap: 4px !important;
+  }
+  .ar-toggle {
+    min-height: 28px !important;
+    min-width: 34px !important;
+    padding: 2px 6px !important;
+    font-size: 11px !important;
+  }
+  .ar-cta-bar {
+    flex: 0 0 auto !important;
+    gap: 6px !important;
+  }
+  .ar-cta-bar .ar-btn,
+  .ar-btn-arcade {
+    min-height: 38px !important;
+    padding: 6px 10px !important;
+    font-size: 13px !important;
+  }
+
+  /* Screen 2: Street */
+  .ar-street-wrap:not(.hidden) {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    gap: 5px !important;
+  }
+  .ar-street-canvas {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+
+  /* Screen 3: Tutorial & Opening */
+  .ar-vn-card:not(.hidden),
+  .ar-open-card:not(.hidden) {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    gap: 6px !important;
+    padding: 6px !important;
+  }
+  .ar-vn-body,
+  .ar-open-body {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+  }
+  .ar-vn-left,
+  .ar-open-left {
+    flex: 0 0 34% !important;
+    min-height: 0 !important;
+    max-height: 180px !important;
+  }
+  .ar-vn-stage,
+  .ar-open-stage {
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+  .ar-vn-box,
+  .ar-open-right {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    padding: 6px !important;
+    gap: 5px !important;
+  }
+
+  /* Screen 4: Play */
+  .ar-play-grid:not(.hidden) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    height: 100% !important;
+  }
+  .ar-stage-wrap {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    padding: 4px !important;
+    gap: 4px !important;
+  }
+  .ar-stage-canvas {
+    width: 100% !important;
+    height: 146px !important;
+    min-height: 120px !important;
+    max-height: 24dvh !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+  }
+  .ar-rush-bar {
+    padding: 3px 6px !important;
+    gap: 6px !important;
+  }
+  .ar-rush-btn {
+    height: 28px !important;
+    padding: 0 8px !important;
+    font-size: 11px !important;
+  }
+  .ar-queue-strip {
+    min-height: 28px !important;
+    gap: 4px !important;
+  }
+  .ar-queue-btn {
+    padding: 3px 6px !important;
+    font-size: 11px !important;
+  }
+  .ar-deck-panel {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 7px 8px !important;
+    gap: 5px !important;
+    overflow: hidden !important;
+  }
+  .ar-deck-title {
+    font-size: 14px !important;
+  }
+  .ar-deck-scene {
+    height: auto !important;
+    min-height: 46px !important;
+    flex: 0 0 auto !important;
+    padding: 5px 6px !important;
+    gap: 6px !important;
+  }
+  .ar-deck-npc-cv {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  .ar-deck-prompt {
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+  }
+  .ar-mg-arena,
+  .ar-mg-arena.is-gauge,
+  .ar-mg-arena.is-sort {
+    height: 82px !important;
+    max-height: 82px !important;
+  }
+  .ar-mg-cust-card {
+    padding: 4px 3px !important;
+    gap: 2px !important;
+  }
+  .ar-mg-cust-svg {
+    width: 22px !important;
+    height: 22px !important;
+  }
+  .ar-mg-cust-bubble {
+    font-size: 10px !important;
+    min-height: 26px !important;
+    padding: 3px 4px !important;
+    margin-bottom: 4px !important;
+  }
+  .ar-deck-panel .ar-btn,
+  .ar-choice-btn {
+    min-height: 36px !important;
+    padding: 5px 6px !important;
+    font-size: 12px !important;
+  }
+
+  /* Screen 5: Receipt */
+  .ar-receipt-wrap:not(.hidden) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    height: 100% !important;
+  }
+  .ar-receipt {
+    flex: 0 0 auto !important;
+    padding: 7px 10px !important;
+    gap: 4px !important;
+  }
+  .ar-receipt-head .ar-deck-title {
+    font-size: 14px !important;
+  }
+  #rcHolland {
+    font-size: 14px !important;
+  }
+  #rcHollandDesc,
+  #rcKsaLine,
+  #rcBossLine {
+    font-size: 11px !important;
+  }
+  #rcEvidenceList,
+  .ar-disclaimer {
+    display: none !important;
+  }
+  .ar-receipt-table {
+    font-size: 11.5px !important;
+  }
+  .ar-receipt-table td {
+    padding: 2px 0 !important;
+  }
+  .ar-grade-stamp {
+    top: 6px !important;
+    right: 8px !important;
+    transform: scale(0.72) rotate(-10deg) !important;
+    transform-origin: top right !important;
+  }
+  .ar-next-panel {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    padding: 6px 8px !important;
+    gap: 5px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+  }
+  .ar-hex-card {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    padding: 6px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  .ar-hex-body {
+    gap: 6px !important;
+    align-items: center !important;
+  }
+  #rcHexCanvas {
+    width: 122px !important;
+    height: 106px !important;
+  }
+  .ar-hex-bar-row {
+    font-size: 10px !important;
+  }
+  .ar-rc-career-bar {
+    padding: 4px 6px !important;
+  }
+  .ar-rc-career-txt {
+    font-size: 10.5px !important;
+  }
+  .ar-receipt-actions .ar-btn {
+    min-height: 34px !important;
+    font-size: 12px !important;
+  }
 }
 
-.ar-mg-row.is-3col {
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 6px;
+/* ==================== Short Landscape (iPhone XS 812x375 / Safari 812x320 / 844x390) ==================== */
+@media (max-height: 520px) and (min-width: 560px) {
+  .ar-hud-metrics {
+    order: 0 !important;
+    width: auto !important;
+    flex: 0 1 auto !important;
+    justify-content: center !important;
+  }
+  .ar-main {
+    padding: 4px 8px !important;
+  }
+
+  /* Screen 1: Customize */
+  .ar-customize:not(.hidden) {
+    display: grid !important;
+    grid-template-columns: 144px minmax(0, 1fr) !important;
+    gap: 8px !important;
+    height: 100% !important;
+    align-items: stretch !important;
+  }
+  .ar-avatar-box {
+    padding: 6px !important;
+    gap: 4px !important;
+    height: 100% !important;
+    justify-content: center !important;
+  }
+  .ar-stage-bezel {
+    width: 110px !important;
+    height: 110px !important;
+    min-height: 110px !important;
+    max-height: 110px !important;
+    margin: 0 auto !important;
+  }
+  .ar-nametag-badge {
+    padding: 4px 6px !important;
+  }
+  .ar-nametag-input {
+    font-size: 13px !important;
+    padding: 1px 0 !important;
+  }
+  .ar-hero-panel {
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 6px 8px !important;
+    gap: 4px !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .ar-wtab {
+    min-height: 26px !important;
+    padding: 2px 6px !important;
+    font-size: 11px !important;
+  }
+  .ar-wardrobe-body {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+  .ar-wtab-pane:not(.hidden) {
+    height: 100% !important;
+    padding: 4px 6px !important;
+    gap: 4px 8px !important;
+    overflow: hidden !important;
+  }
+  .ar-field {
+    gap: 2px !important;
+  }
+  .ar-field label {
+    font-size: 10.5px !important;
+  }
+  .ar-toggle-row {
+    gap: 4px !important;
+  }
+  .ar-toggle {
+    min-height: 24px !important;
+    min-width: 32px !important;
+    padding: 2px 6px !important;
+    font-size: 10.5px !important;
+  }
+  .ar-cta-bar .ar-btn,
+  .ar-btn-arcade {
+    min-height: 30px !important;
+    padding: 3px 10px !important;
+    font-size: 12px !important;
+  }
+  .ar-pace-inline .ar-crt-wrap {
+    height: 120px !important;
+    min-height: 120px !important;
+  }
+
+  /* Screen 2: Street */
+  .ar-street-wrap:not(.hidden) {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    gap: 4px !important;
+  }
+  .ar-street-canvas {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+
+  /* Screen 3: Tutorial & Opening */
+  .ar-vn-card,
+  .ar-open-card {
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 6px !important;
+    gap: 6px !important;
+  }
+  .ar-vn-body,
+  .ar-open-body {
+    display: grid !important;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) !important;
+    gap: 8px !important;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+  }
+  .ar-vn-stage,
+  .ar-open-stage {
+    height: 100% !important;
+    min-height: 0 !important;
+    object-fit: contain !important;
+  }
+  .ar-vn-box,
+  .ar-open-right {
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 6px !important;
+    gap: 4px !important;
+  }
+
+  /* Screen 4: Play */
+  .ar-play-grid:not(.hidden) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr) !important;
+    gap: 8px !important;
+    height: 100% !important;
+    align-items: stretch !important;
+  }
+  .ar-stage-wrap {
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 4px !important;
+    gap: 4px !important;
+  }
+  .ar-stage-canvas {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    width: 100% !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+  }
+  .ar-rush-bar {
+    padding: 2px 6px !important;
+    gap: 6px !important;
+  }
+  .ar-rush-btn {
+    height: 24px !important;
+    padding: 0 6px !important;
+    font-size: 10.5px !important;
+  }
+  .ar-queue-strip {
+    min-height: 26px !important;
+    gap: 4px !important;
+  }
+  .ar-queue-btn {
+    padding: 2px 6px !important;
+    font-size: 10.5px !important;
+  }
+  .ar-deck-panel {
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 6px 8px !important;
+    gap: 4px !important;
+    overflow: hidden !important;
+  }
+  .ar-deck-npc-cv {
+    display: none !important;
+  }
+  .ar-deck-title {
+    font-size: 13px !important;
+  }
+  .ar-deck-scene {
+    padding: 4px 6px !important;
+  }
+  .ar-deck-prompt {
+    font-size: 11.5px !important;
+    line-height: 1.25 !important;
+  }
+  .ar-mg-arena,
+  .ar-mg-arena.is-gauge,
+  .ar-mg-arena.is-sort {
+    height: 74px !important;
+    max-height: 74px !important;
+  }
+  .ar-mg-cust-card {
+    padding: 3px 3px !important;
+    gap: 2px !important;
+  }
+  .ar-mg-cust-svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  .ar-mg-cust-bubble {
+    font-size: 10px !important;
+    min-height: 24px !important;
+    padding: 2px 4px !important;
+    margin-bottom: 3px !important;
+  }
+  .ar-deck-panel .ar-btn,
+  .ar-choice-btn {
+    min-height: 28px !important;
+    padding: 3px 6px !important;
+    font-size: 11.5px !important;
+  }
+
+  /* Screen 5: Receipt */
+  .ar-receipt-wrap:not(.hidden) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 8px !important;
+    height: 100% !important;
+    align-items: stretch !important;
+  }
+  .ar-receipt {
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 6px 10px !important;
+    gap: 3px !important;
+    justify-content: center !important;
+  }
+  .ar-receipt-head .ar-deck-title {
+    font-size: 13px !important;
+  }
+  #rcHolland {
+    font-size: 13.5px !important;
+  }
+  #rcHollandDesc,
+  #rcKsaLine,
+  #rcBossLine {
+    font-size: 10.5px !important;
+  }
+  #rcEvidenceList,
+  .ar-disclaimer,
+  .ar-rc-career-bar {
+    display: none !important;
+  }
+  .ar-receipt-table {
+    font-size: 11px !important;
+  }
+  .ar-receipt-table td {
+    padding: 1.5px 0 !important;
+  }
+  .ar-grade-stamp {
+    top: 6px !important;
+    right: 8px !important;
+    transform: scale(0.7) rotate(-10deg) !important;
+    transform-origin: top right !important;
+  }
+  .ar-next-panel {
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 6px 8px !important;
+    gap: 4px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+  }
+  .ar-hex-card {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    padding: 5px 6px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  #rcHexCanvas {
+    width: 120px !important;
+    height: 104px !important;
+  }
+  .ar-hex-bar-row {
+    font-size: 10px !important;
+  }
+  .ar-receipt-actions .ar-btn {
+    min-height: 30px !important;
+    font-size: 11.5px !important;
+  }
 }
 
-.ar-mg-row.is-3col .ar-btn {
-  padding: 6px 4px !important;
-  font-size: 12.5px !important;
-  min-height: 36px;
-}
-
-.ar-mg-cust-bubble {
-  white-space: normal !important;
-  overflow: visible !important;
-  text-overflow: clip !important;
-  line-height: 1.24 !important;
-  font-size: 11.5px !important;
-  min-height: 32px;
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  word-break: keep-all;
-}
-
-.ar-mg-route-node.is-sla strong {
-  color: #c43b24;
-  margin-left: 3px;
-}
-
-.ar-mg-top-bar.is-flip {
-  background: #fff1a8;
-  border-color: #c43b24;
-}
-
-.ar-mg-top-bar.is-flip .ar-mg-top-lbl {
-  color: #9c2b16;
+/* Global final safeguard: .hidden MUST ALWAYS win over any responsive display rule */
+.hidden,
+.ar-main > section.hidden,
+.ar-hud-metrics.hidden,
+.ar-wtab-pane.hidden,
+.ar-modal.hidden {
+  display: none !important;
 }
