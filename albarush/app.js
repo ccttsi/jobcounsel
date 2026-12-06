@@ -329,13 +329,20 @@ let streetSkyMode = 'auto';
 const SKY_CYCLE = ['auto', 'dawn', 'day', 'sunset', 'night'];
 const SKY_LABELS = { dawn: '새벽', day: '낮', sunset: '노을', night: '심야' };
 
+const UI_PIXEL_ICONS = {
+  bolt: '<svg class="ar-px-ico-svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="1" width="4" height="3" fill="#f26a3d"/><rect x="5" y="4" width="4" height="3" fill="#f4b829"/><rect x="4" y="7" width="8" height="2" fill="#f4b829"/><rect x="6" y="9" width="4" height="3" fill="#f26a3d"/><rect x="4" y="12" width="4" height="3" fill="#f26a3d"/></svg>',
+  bubble: '<svg class="ar-px-ico-svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="2" width="12" height="9" fill="#18a999"/><rect x="4" y="4" width="8" height="5" fill="#fffdf7"/><rect x="5" y="6" width="2" height="1" fill="#1d313a"/><rect x="9" y="6" width="2" height="1" fill="#1d313a"/><rect x="4" y="11" width="3" height="2" fill="#18a999"/><rect x="3" y="13" width="2" height="1" fill="#18a999"/></svg>',
+  clock: '<svg class="ar-px-ico-svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="2" width="8" height="2" fill="currentColor"/><rect x="4" y="12" width="8" height="2" fill="currentColor"/><rect x="2" y="4" width="2" height="8" fill="currentColor"/><rect x="12" y="4" width="2" height="8" fill="currentColor"/><rect x="7" y="4" width="2" height="5" fill="currentColor"/><rect x="9" y="7" width="2" height="2" fill="currentColor"/></svg>',
+  fire: '<svg class="ar-px-ico-svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="1" width="2" height="3" fill="#f26a3d"/><rect x="5" y="4" width="6" height="3" fill="#f26a3d"/><rect x="3" y="7" width="10" height="4" fill="#f26a3d"/><rect x="4" y="11" width="8" height="3" fill="#f4b829"/><rect x="6" y="8" width="4" height="4" fill="#fff3cc"/></svg>',
+};
+
 function updateSkyBtnLabel() {
   const btn = $('skyModeBtn');
   if (!btn) return;
   if (streetSkyMode === 'auto') {
-    btn.textContent = `🕒 실시간 · ${SKY_LABELS[getSkyPhase('auto')] || '심야'}`;
+    btn.innerHTML = `${UI_PIXEL_ICONS.clock} 실시간 · ${SKY_LABELS[getSkyPhase('auto')] || '심야'}`;
   } else {
-    btn.textContent = `🕒 미리보기 · ${SKY_LABELS[streetSkyMode] || streetSkyMode}`;
+    btn.innerHTML = `${UI_PIXEL_ICONS.clock} 미리보기 · ${SKY_LABELS[streetSkyMode] || streetSkyMode}`;
   }
 }
 
@@ -398,9 +405,15 @@ function switchSection(fsmState) {
 }
 
 function updateHud(st) {
-  $('hudTimer').textContent = `${Math.ceil(st.remainingSec)}초`;
+  const secLeft = Math.ceil(st.remainingSec);
+  const timerEl = $('hudTimer');
+  if (timerEl) {
+    timerEl.textContent = `${secLeft}초`;
+    const timerChip = timerEl.closest('.ar-hud-chip');
+    if (timerChip) timerChip.classList.toggle('is-urgent', secLeft <= 15);
+  }
   $('hudWage').textContent = `${st.wageTotal.toLocaleString()}원`;
-  $('hudCombo').textContent = st.activeModifier === 'fever2x' ? `${st.combo} (2배!)` : `${st.combo}`;
+  $('hudCombo').textContent = st.activeModifier === 'fever2x' ? `${st.combo} ×2` : `${st.combo}`;
 
   // Sync Fever Gauge & Store Active Rush Skill HUD
   const feverBox = $('feverBox');
@@ -410,7 +423,7 @@ function updateHud(st) {
   if (feverBox && feverFill && feverPct) {
     const pct = Math.max(0, Math.min(100, Number(st.feverGauge || 0)));
     feverBox.classList.toggle('is-fever', Boolean(st.feverActive));
-    if (feverLabel) feverLabel.textContent = st.feverActive ? '🔥 FEVER ×2 RUSH!' : 'FEVER';
+    if (feverLabel) feverLabel.innerHTML = st.feverActive ? `${UI_PIXEL_ICONS.fire} FEVER ×2!` : 'FEVER';
     feverPct.textContent = `${pct}%`;
     feverFill.style.width = `${pct}%`;
     const track = feverBox.querySelector('.ar-fever-track');
@@ -864,15 +877,30 @@ function renderOpening() {
 
 function renderQueueStrip(st) {
   const wrap = $('queueStrip');
+  if (!wrap) return;
   wrap.innerHTML = '';
-  for (const q of st.activeQueue) {
+  const list = st.activeQueue || [];
+  wrap.classList.toggle('has-3', list.length >= 3);
+  const slotCount = Math.max(2, list.length);
+  for (let i = 0; i < slotCount; i++) {
+    const q = list[i];
+    if (!q) {
+      const ph = document.createElement('div');
+      ph.className = 'ar-queue-slot-empty';
+      ph.setAttribute('aria-hidden', 'true');
+      ph.innerHTML = '<span>대기 슬롯</span>';
+      wrap.appendChild(ph);
+      continue;
+    }
     const ratio = Math.max(0, Math.min(1, q.remainingSec / Math.max(1, q.maxSec || 22)));
+    const sec = Math.ceil(q.remainingSec);
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'ar-queue-btn' + (st.activeEntry && st.activeEntry.id === q.id ? ' is-active' : '');
     b.dataset.qid = q.id;
     const barCls = ratio <= 0.25 ? ' is-danger' : ratio <= 0.55 ? ' is-warn' : '';
-    b.innerHTML = `<span class="ar-q-top"><span>${q.event.title}</span><span class="ar-q-sec">${Math.ceil(q.remainingSec)}초</span></span><span class="ar-q-bar"><i class="ar-q-fill${barCls}" style="transform:scaleX(${ratio.toFixed(3)})"></i></span>`;
+    const secCls = sec <= 5 ? ' is-urgent' : '';
+    b.innerHTML = `<span class="ar-q-top"><span class="ar-q-title">${q.event.title}</span><span class="ar-q-sec${secCls}">${sec}초</span></span><span class="ar-q-bar"><i class="ar-q-fill${barCls}" style="transform:scaleX(${ratio.toFixed(3)})"></i></span>`;
     b.addEventListener('click', () => {
       audio.playSfx('tap');
       engine.activateEvent(q.id);
@@ -895,8 +923,12 @@ function updateQueueBars(st) {
     const q = qMap.get(b.dataset.qid);
     if (!q) { renderQueueStrip(st); return; }
     const ratio = Math.max(0, Math.min(1, q.remainingSec / Math.max(1, q.maxSec || 22)));
+    const sec = Math.ceil(q.remainingSec);
     const secEl = b.querySelector('.ar-q-sec');
-    if (secEl) secEl.textContent = `${Math.ceil(q.remainingSec)}초`;
+    if (secEl) {
+      secEl.textContent = `${sec}초`;
+      secEl.classList.toggle('is-urgent', sec <= 5);
+    }
     const fill = b.querySelector('.ar-q-fill');
     if (fill) {
       fill.style.transform = `scaleX(${ratio.toFixed(3)})`;
@@ -1210,7 +1242,9 @@ function renderPlayDeck() {
     }
   }
   if ($('deckKindTag')) {
-    $('deckKindTag').textContent = ev.type === 'minigame' ? '⚡ 액션 미니게임' : '💬 돌발 상황';
+    $('deckKindTag').innerHTML = ev.type === 'minigame'
+      ? `${UI_PIXEL_ICONS.bolt} 액션 미니게임`
+      : `${UI_PIXEL_ICONS.bubble} 돌발 상황`;
   }
 
   $('deckTitle').textContent = ev.title;
@@ -1805,7 +1839,7 @@ function bindEvents() {
           ctx.lineWidth = 1.5;
           ctx.strokeRect(Math.round((splitX - sbW) / 2) + 0.5, 3.5, sbW - 1, wallH - 8);
           ctx.fillStyle = '#1f303d';
-          ctx.font = `bold ${isWide ? 10 : 11}px Pretendard, sans-serif`;
+          ctx.font = `bold ${isWide ? 10 : 11}px "Galmuri11", "DungGeunMo", monospace`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText('실시간 매장 시프트', Math.round(splitX / 2), Math.round(wallH / 2));
@@ -1827,7 +1861,7 @@ function bindEvents() {
             ctx.fillStyle = active ? '#1f303d' : '#dce8e2';
             ctx.fillRect(sx + 5, sy + stH - 22, stW - 10, 14);
             ctx.fillStyle = active ? '#fbff86' : '#36505c';
-            ctx.font = 'bold 10.5px Pretendard, sans-serif';
+            ctx.font = 'bold 10.5px "Galmuri11", "DungGeunMo", monospace';
             ctx.textAlign = 'center';
             ctx.fillText(label, sx + Math.round(stW / 2), sy + stH - 15);
             if (active) {
@@ -1859,7 +1893,7 @@ function bindEvents() {
             const popY = Math.round(stY - 4 - stationProgress * 14);
             ctx.globalAlpha = Math.max(0, 1 - stationProgress * 0.9);
             ctx.fillStyle = '#f26a3d';
-            ctx.font = 'bold 11.5px Pretendard, sans-serif';
+            ctx.font = 'bold 11.5px "Galmuri11", "DungGeunMo", monospace';
             ctx.textAlign = 'center';
             ctx.fillText('+1,200원!', curX + 8 * pPx, Math.max(12, popY));
             ctx.globalAlpha = 1;
@@ -1880,7 +1914,7 @@ function bindEvents() {
           ctx.lineWidth = 1.5;
           ctx.strokeRect(rx + 0.5, padY + 0.5, rw - 1, hdrH - 1);
           ctx.fillStyle = '#1f303d';
-          ctx.font = `bold ${isWide ? 10.5 : 11.5}px Pretendard, sans-serif`;
+          ctx.font = `bold ${isWide ? 10.5 : 11.5}px "Galmuri11", "DungGeunMo", monospace`;
           ctx.textAlign = 'left';
           ctx.fillText(`속도: ${PACE_LABELS[curPace] || '보통'}`, rx + 6, padY + Math.round(hdrH / 2));
           ctx.fillStyle = '#c4541a';
@@ -1898,7 +1932,7 @@ function bindEvents() {
           ctx.strokeStyle = '#8aa8a1';
           ctx.strokeRect(rx + 0.5, rY + 0.5, rw - 1, boxH - 1);
           ctx.fillStyle = '#36505c';
-          ctx.font = 'bold 10px Pretendard, sans-serif';
+          ctx.font = 'bold 10px "Galmuri11", "DungGeunMo", monospace';
           ctx.textAlign = 'left';
           ctx.fillText('리듬 타이밍', rx + 6, rY + 10);
           const rBarH = Math.max(8, Math.min(16, boxH - 22));
