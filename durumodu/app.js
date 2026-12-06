@@ -361,9 +361,14 @@
     var medallion = document.getElementById('dm-medallion');
     if (medallion && !reduce) {
       medallion.addEventListener('click', function () {
-        medallion.classList.remove('inspect');
+        medallion.classList.remove('scanning');
         void medallion.offsetWidth;
-        medallion.classList.add('inspect');
+        medallion.classList.add('scanning');
+        if (stamp) {
+          stamp.classList.remove('pop');
+          void stamp.offsetWidth;
+          stamp.classList.add('pop');
+        }
       });
     }
   }
@@ -478,6 +483,25 @@
     if (badge) {
       badge.textContent = hits.length === 0 ? '적법 통과 (0건)' : '수정 요망 ' + hits.length + '건';
       badge.className = 'dm-badge ' + (hits.length === 0 ? 'ok' : 'bad');
+    }
+    var medEl = document.getElementById('dm-medallion');
+    var teleEl = document.getElementById('dm-telemetry');
+    var teleTxt = document.getElementById('dm-tele-t');
+    var hasText = !!text.trim();
+    var isClean = hasText && hits.length === 0;
+    var hasRisk = hits.length > 0;
+    if (medEl) {
+      medEl.classList.toggle('is-ok', isClean);
+      medEl.classList.toggle('has-risk', hasRisk);
+    }
+    if (teleEl) {
+      teleEl.classList.toggle('is-ok', isClean);
+      teleEl.classList.toggle('has-risk', hasRisk);
+    }
+    if (teleTxt) {
+      teleTxt.textContent = !hasText
+        ? '법령 원장 · 상시 검수'
+        : (hits.length === 0 ? '법령 원장 · 적법 통과' : '법령 원장 · 위험 ' + hits.length + '건');
     }
     if (stamp) {
       stamp.classList.remove('pop', 'ok');

@@ -272,11 +272,17 @@
       : '선택 없음';
     $('caseCode').textContent = labelText;
     if ($('stCase')) $('stCase').textContent = labelText;
+    if ($('deskSignal')) {
+      $('deskSignal').classList.toggle('has-a', !!st.c);
+      $('deskSignal').classList.toggle('has-b', !!st.w);
+      $('deskSignal').classList.toggle('connected', !!(st.c && st.w));
+    }
     if ($('deskTeleT')) {
       $('deskTeleT').textContent = st.c && st.w
-        ? '사람 · 일 다리 연결됨'
-        : (st.c || st.w) ? '다리 연결 진행 중' : '상담 데스크 · 연결 대기';
+        ? '내담자 · 사업 연결됨'
+        : (st.c || st.w) ? '연결 진행 중' : '내담자 · 사업 대기';
     }
+    if (push && (st.c || st.w)) shuffleFolio();
     eC.textContent = st.c ? st.c.short : '사람';
     eW.textContent = st.w ? st.w.short : '일';
     eC.classList.toggle('on', !!st.c);
@@ -927,6 +933,18 @@
     });
   }
 
+  var folioIdx = 1;
+  function shuffleFolio() {
+    var fol = $('deskFolio'), noEl = $('deskFolioNo');
+    if (!fol) return;
+    folioIdx = (folioIdx % 4) + 1;
+    if (noEl) noEl.textContent = '0' + folioIdx;
+    if (reduce) return;
+    fol.classList.remove('shuffling');
+    void fol.offsetWidth;
+    fol.classList.add('shuffling');
+  }
+
   function boot() {
     initLook();
     initHub();
@@ -935,13 +953,9 @@
     initModes();
     initComposer();
     initMagnetic();
-    var emb = $('deskEmblem');
-    if (emb && !reduce) {
-      emb.addEventListener('click', function () {
-        emb.classList.remove('align');
-        void emb.offsetWidth;
-        emb.classList.add('align');
-      });
+    var fol = $('deskFolio');
+    if (fol) {
+      fol.addEventListener('click', shuffleFolio);
     }
     /* 보기 설정에서 글자 크기를 바꾸면 입력칸 높이를 다시 잰다(글자가 칸에 가리지 않게) */
     d.addEventListener('desk-font', function () { try { sizeInput(); } catch (e) {} });
