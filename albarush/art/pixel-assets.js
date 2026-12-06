@@ -155,21 +155,18 @@ export function drawBossPortrait(ctx, x, y, px, spriteId = 'boss_r', frame = 0, 
   if (spriteId === 'boss_r') {
     r(7, 35 + bob, 34, 2, ink);
     r(5, 37 + bob, 38, 10, ink);
-    r(6, 36 + bob, 36, 11, '#3f384a');
-    r(13, 36 + bob, 22, 11, '#ea4f36');
-    r(19, 37 + bob, 10, 10, '#2d2233');
-    r(21, 38 + bob, 6, 9, '#4c517a');
-    r(31, 40 + bob, 5, 3, '#f4b829');
-    r(14, 5 + bob, 20, 2, '#241e29');
+    r(6, 36 + bob, 36, 11, '#342d3f');
+    r(12, 36 + bob, 24, 11, '#ea4f36');
+    r(19, 37 + bob, 10, 10, '#2a1f36');
+    r(21, 38 + bob, 6, 9, '#59657d');
+    r(36, 31 + bob, 5, 16, '#8fa3b3'); r(38, 32 + bob, 2, 14, '#eef7fc'); // chrome wrench on shoulder!
+    r(14, 5 + bob, 20, 2, '#221c29');
     r(12, 7 + bob, 24, 6, '#3f384a');
-    r(16, 7 + bob, 7, 1, '#685f78');
-    r(12, 11 + bob, 24, 4, '#ea4f36');
-    r(13, 8 + bob, 9, 5, '#594e5e');
-    r(26, 8 + bob, 9, 5, '#594e5e');
-    r(14, 9 + bob, 7, 3, '#f4b829');
-    r(27, 9 + bob, 7, 3, '#f4b829');
-    r(15, 9 + bob, 3, 1, '#fff3b8');
-    r(28, 9 + bob, 3, 1, '#fff3b8');
+    r(16, 7 + bob, 7, 1, '#6c627d');
+    r(12, 11 + bob, 24, 4, '#ea4f36'); r(35, 12 + bob, 4, 3, '#ea4f36');
+    r(13, 8 + bob, 9, 5, '#594e5e'); r(26, 8 + bob, 9, 5, '#594e5e');
+    r(14, 9 + bob, 7, 3, '#f4b829'); r(27, 9 + bob, 7, 3, '#f4b829');
+    r(15, 9 + bob, 3, 1, '#fff3b8'); r(28, 9 + bob, 3, 1, '#fff3b8');
     r(22, 10 + bob, 4, 2, ink);
     r(16, 17 + bob, 5, 2, ink); r(27, 17 + bob, 5, 2, ink);
     r(16, 20 + bob, 4, blink ? 1 : 2, '#fffdf7'); r(28, 20 + bob, 4, blink ? 1 : 2, '#fffdf7');
@@ -181,66 +178,65 @@ export function drawBossPortrait(ctx, x, y, px, spriteId = 'boss_r', frame = 0, 
     r(5, 37 + bob, 38, 10, ink);
     r(6, 36 + bob, 36, 11, '#dfd3be');
     r(8, 36 + bob, 32, 11, '#fffdf7');
-    r(18, 36 + bob, 12, 11, '#54b8ae');
-    r(23, 36 + bob, 2, 11, '#2d3b5c');
-    r(11, 40 + bob, 3, 5, '#ea4f36');
+    r(17, 36 + bob, 14, 11, '#2d3352');
+    r(22, 40 + bob, 4, 3, '#0eaf9b'); r(23, 41 + bob, 2, 1, '#7ef7c8'); // pixel heart tee
+    r(23, 2 + bob, 3, 4, '#36395c'); // ahoge!
     r(14, 5 + bob, 20, 2, '#24253d');
     r(12, 6 + bob, 24, 7, '#36395c');
-    r(17, 7 + bob, 6, 1, '#586294'); r(26, 7 + bob, 5, 1, '#586294');
+    r(17, 7 + bob, 6, 1, '#5d68a1'); r(26, 7 + bob, 5, 1, '#5d68a1');
     r(12, 12 + bob, 3, 7, '#36395c'); r(33, 12 + bob, 3, 7, '#36395c');
     r(14, 17 + bob, 9, 6, ink); r(25, 17 + bob, 9, 6, ink); r(23, 19 + bob, 2, 1, ink);
-    r(15, 18 + bob, 7, 4, '#b8e4ff'); r(26, 18 + bob, 7, 4, '#b8e4ff');
+    r(15, 18 + bob, 7, 4, '#b8ecff'); r(26, 18 + bob, 7, 4, '#b8ecff');
     r(16, 18 + bob, 2, 1, '#ffffff'); r(27, 18 + bob, 2, 1, '#ffffff');
     r(18, 19 + bob, 2, blink ? 1 : 2, ink); r(29, 19 + bob, 2, blink ? 1 : 2, ink);
     r(21, 26 + bob, 6, mouthOpen ? 2 : 1, skinDeep);
   } else if (spriteId === 'boss_a') {
     r(8, 35 + bob, 32, 2, ink);
     r(6, 37 + bob, 36, 10, ink);
-    r(7, 36 + bob, 34, 11, '#42364d');
+    r(7, 36 + bob, 34, 11, '#3f344a');
     r(13, 35 + bob, 22, 4, '#f4b829');
-    r(26, 38 + bob, 5, 9, '#f4b829');
-    r(27, 39 + bob, 3, 8, '#ffe694');
-    r(10, 5 + bob, 28, 7, '#bd2d56');
-    r(13, 4 + bob, 20, 4, '#f06285');
-    r(22, 2 + bob, 4, 2, '#fff3b8');
+    r(26, 38 + bob, 5, 9, '#f4b829'); r(27, 39 + bob, 3, 8, '#ffe694');
+    r(9, 4 + bob, 30, 8, '#c42b5c'); r(12, 3 + bob, 22, 4, '#f06285');
+    r(31, 6 + bob, 3, 3, '#fff3b8'); // star beret pin
+    r(12, 24 + bob, 2, 2, '#f4b829'); r(34, 24 + bob, 2, 2, '#f4b829'); // star earrings
     r(15, 17 + bob, 6, 1, ink); r(27, 17 + bob, 6, 1, ink);
-    r(16, 18 + bob, 4, blink ? 1 : 4, '#312642'); r(28, 18 + bob, 4, blink ? 1 : 4, '#312642');
+    r(16, 18 + bob, 4, blink ? 1 : 4, '#2b1e3d'); r(28, 18 + bob, 4, blink ? 1 : 4, '#2b1e3d');
     if (!blink) {
-      r(16, 18 + bob, 1, 1, '#ffffff'); r(28, 18 + bob, 1, 1, '#ffffff');
-      r(17, 21 + bob, 2, 1, '#7d5f9e'); r(29, 21 + bob, 2, 1, '#7d5f9e');
+      r(16, 18 + bob, 1, 2, '#ffffff'); r(28, 18 + bob, 1, 2, '#ffffff');
+      r(17, 21 + bob, 2, 1, '#9b7ec7'); r(29, 21 + bob, 2, 1, '#9b7ec7');
     }
-    r(15, 23 + bob, 3, 1, '#f498a8'); r(30, 23 + bob, 3, 1, '#f498a8');
-    r(21, 26 + bob, 6, mouthOpen ? 2 : 1, '#cc526b');
+    r(15, 23 + bob, 3, 1, '#f79eb0'); r(30, 23 + bob, 3, 1, '#f79eb0');
+    r(21, 26 + bob, 6, mouthOpen ? 2 : 1, '#d65874');
   } else if (spriteId === 'boss_s') {
     r(8, 35 + bob, 32, 2, ink);
     r(6, 37 + bob, 36, 10, ink);
-    r(7, 36 + bob, 34, 11, '#2c946b');
-    r(13, 36 + bob, 22, 11, '#ede0c7');
+    r(7, 36 + bob, 34, 11, '#2d946b');
     r(15, 36 + bob, 18, 11, '#fffdf7');
-    r(21, 40 + bob, 6, 4, '#2c946b');
-    r(23, 41 + bob, 2, 2, '#98e6a8');
-    r(18, 3 + bob, 12, 6, '#6e3f35');
-    r(20, 4 + bob, 8, 3, '#ad6e5c');
-    r(12, 8 + bob, 24, 6, '#8c5346');
-    r(17, 9 + bob, 6, 1, '#b87c6a'); r(26, 9 + bob, 5, 1, '#b87c6a');
-    r(16, 18 + bob, 4, blink ? 1 : 3, '#472a28'); r(28, 18 + bob, 4, blink ? 1 : 3, '#472a28');
+    r(21, 40 + bob, 6, 4, '#2d946b'); r(23, 41 + bob, 2, 2, '#98e6a8');
+    r(18, 2 + bob, 12, 6, '#6b3b30'); r(20, 3 + bob, 8, 3, '#b87663');
+    r(30, 4 + bob, 5, 1, '#f4b829'); // hair-stick
+    r(12, 8 + bob, 24, 6, '#8f5243');
+    r(17, 9 + bob, 6, 1, '#c48370'); r(26, 9 + bob, 5, 1, '#c48370');
+    r(16, 18 + bob, 4, blink ? 1 : 4, '#472a28'); r(28, 18 + bob, 4, blink ? 1 : 4, '#472a28');
     if (!blink) {
-      r(16, 18 + bob, 1, 1, '#ffffff'); r(28, 18 + bob, 1, 1, '#ffffff');
+      r(16, 18 + bob, 1, 2, '#ffffff'); r(28, 18 + bob, 1, 2, '#ffffff');
+      r(17, 21 + bob, 2, 1, '#a67458'); r(29, 21 + bob, 2, 1, '#a67458');
     }
-    r(15, 23 + bob, 3, 1, '#f498a8'); r(30, 23 + bob, 3, 1, '#f498a8');
-    r(20, 26 + bob, 8, mouthOpen ? 2 : 1, '#cc526b');
+    r(15, 23 + bob, 3, 1, '#f79eb0'); r(30, 23 + bob, 3, 1, '#f79eb0');
+    r(20, 26 + bob, 8, mouthOpen ? 2 : 1, '#d65874');
   } else if (spriteId === 'boss_e') {
     r(7, 35 + bob, 34, 2, ink);
     r(5, 37 + bob, 38, 10, ink);
-    r(6, 36 + bob, 36, 11, '#2d2638');
+    r(6, 36 + bob, 36, 11, '#292336');
     r(18, 36 + bob, 12, 11, '#fffdf7');
+    r(15, 36 + bob, 4, 11, '#4c4669'); r(29, 36 + bob, 4, 11, '#4c4669'); // satin lapels
     r(22, 36 + bob, 4, 11, '#f4b829');
-    r(11, 40 + bob, 4, 3, '#ffe694');
+    r(10, 40 + bob, 4, 3, '#ffe694');
     r(14, 5 + bob, 20, 2, ink);
-    r(12, 6 + bob, 24, 7, '#2d2638');
-    r(16, 7 + bob, 10, 2, '#8c96ad');
+    r(12, 6 + bob, 24, 7, '#292336');
+    r(16, 7 + bob, 10, 2, '#a3adc7');
     r(14, 18 + bob, 9, 5, '#f4b829'); r(25, 18 + bob, 9, 5, '#f4b829'); r(23, 19 + bob, 2, 2, '#f4b829');
-    r(15, 19 + bob, 7, 3, '#1f1b2e'); r(26, 19 + bob, 7, 3, '#1f1b2e');
+    r(15, 19 + bob, 7, 3, '#1a1626'); r(26, 19 + bob, 7, 3, '#1a1626');
     if (frame % 4 === 0) {
       r(16, 19 + bob, 3, 1, '#ffe694'); r(27, 19 + bob, 3, 1, '#ffe694');
     }
@@ -249,14 +245,15 @@ export function drawBossPortrait(ctx, x, y, px, spriteId = 'boss_r', frame = 0, 
   } else {
     r(7, 35 + bob, 34, 2, ink);
     r(5, 37 + bob, 38, 10, ink);
-    r(6, 36 + bob, 36, 11, '#fffdf7');
-    r(22, 36 + bob, 4, 11, '#4664b8');
-    r(30, 40 + bob, 5, 3, '#4664b8');
-    r(31, 41 + bob, 3, 1, '#99d6ff');
+    r(6, 36 + bob, 36, 11, '#eaf5fc');
+    r(11, 38 + bob, 26, 9, '#2b3a67'); // tailored navy vest
+    r(20, 36 + bob, 8, 6, '#eaf5fc');
+    r(22, 36 + bob, 4, 11, '#4664b8'); r(22, 42 + bob, 4, 1, '#e2ebf5'); // silver tie clip
+    r(30, 40 + bob, 5, 3, '#fffdf7'); r(31, 41 + bob, 3, 1, '#4664b8');
     r(14, 5 + bob, 20, 2, '#242947');
-    r(12, 6 + bob, 24, 7, '#36416b');
+    r(12, 6 + bob, 24, 7, '#34406b');
     r(18, 8 + bob, 2, 4, '#99d6ff');
-    r(14, 18 + bob, 9, 5, '#36416b'); r(25, 18 + bob, 9, 5, '#36416b'); r(23, 19 + bob, 2, 1, '#36416b');
+    r(14, 18 + bob, 9, 5, '#34406b'); r(25, 18 + bob, 9, 5, '#34406b'); r(23, 19 + bob, 2, 1, '#34406b');
     r(15, 19 + bob, 7, 3, '#cceeff'); r(26, 19 + bob, 7, 3, '#cceeff');
     r(17, 20 + bob, 2, blink ? 1 : 2, ink); r(28, 20 + bob, 2, blink ? 1 : 2, ink);
     r(20, 26 + bob, 8, mouthOpen ? 2 : 1, skinDeep);
