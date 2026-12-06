@@ -436,9 +436,8 @@ body{background-image:radial-gradient(rgba(90,58,39,.05) 1px,transparent 1.2px);
 }
 
 /* 목록 카드(첫머리 집계표): 붉은 머리줄 + 푸른 괘선 + 펀치 구멍 */
-.cat{border-radius:2px;background:linear-gradient(var(--red),var(--red)) 0 52px/100% 2px no-repeat,
-  repeating-linear-gradient(180deg,transparent 0 31px,var(--card-line) 31px 32px) 0 58px/100% calc(100% - 58px) no-repeat,var(--card)}
-.cat-k{font-family:var(--type);letter-spacing:0;font-size:12.5px;font-weight:700}
+.cat{border-radius:2px;background:repeating-linear-gradient(180deg,transparent 0 31px,var(--card-line) 31px 32px) 0 58px/100% calc(100% - 58px) no-repeat,var(--card)}
+.cat-k{font-family:var(--sans);letter-spacing:0;font-size:13px;font-weight:700;color:var(--red)}
 .cat-t{font-family:var(--sans);font-weight:800}
 .cat dd{font-family:var(--type)}
 
@@ -532,6 +531,9 @@ body{background-image:radial-gradient(rgba(90,58,39,.05) 1px,transparent 1.2px);
 .mail{border-radius:2px}
 .mail li::before{font-family:var(--type)}
 .foot{border-top-color:var(--line-2)}
+/* 큰 화면 화면 분량: 서랍은 이름표만, 카드는 넓으면 4단 */
+@media (min-width:900px){.hero{padding:14px 0 4px}.pn-t em{display:none}.pn-t{padding-top:9px;padding-bottom:9px}}
+@media (min-width:1200px){.pn .jg{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.jc,.jc::before{transition:none}}
 html[data-jc-imm] .jc{transition:none}
 </style>
@@ -576,7 +578,7 @@ html[data-jc-imm] .jc{transition:none}
   /* 큰 제목을 타자 치듯 한 글자씩(처음 한 번). 읽는 소리는 aria-label 한 줄로. 줄인 움직임·집중 보기에서는 나누지 않는다 */
   (function(){var hero=document.querySelector('.hero'),h1=hero&&hero.querySelector('h1');if(!h1||!window.matchMedia)return;
     if(matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.hasAttribute('data-jc-imm'))return;
-    h1.setAttribute('aria-label',h1.textContent.replace(/\s+/g,' ').trim());var n=0;
+    h1.setAttribute('aria-label',(h1.innerText||h1.textContent).replace(/\s+/g,' ').trim());var n=0;
     (function walk(el){Array.prototype.slice.call(el.childNodes).forEach(function(c){
       if(c.nodeType===3){var f=document.createDocumentFragment();Array.prototype.forEach.call(c.textContent,function(ch){var s=document.createElement('span');s.className='ch';s.setAttribute('aria-hidden','true');s.style.setProperty('--i',n++);s.textContent=ch;f.appendChild(s);});el.replaceChild(f,c);}
       else if(c.nodeType===1&&c.tagName!=='BR')walk(c);});})(h1);
