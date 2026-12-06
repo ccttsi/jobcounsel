@@ -887,19 +887,19 @@ export function createPixelStageRenderer(canvas) {
       }
 
       // Crisp focus / queued border frame
-      ctx.strokeStyle = isFocused || isSpatialTarget ? '#f9c22b' : queuedHere ? accent : '#625565';
+      ctx.strokeStyle = isFocused || isSpatialTarget ? '#f4b829' : queuedHere ? accent : '#4a6470';
       ctx.lineWidth = isFocused || isSpatialTarget ? 3 : 2;
       ctx.strokeRect(zx + 1, zy + 1, zw - 2, zh - 2);
 
-      // High-contrast readable label pill at bottom of station (enlarged for mobile!)
-      const pillH = isMobileStage ? 22 : 17;
+      // Bright high-contrast readable label pill at bottom of station
+      const pillH = isMobileStage ? 22 : 18;
       const pillY = zy + zh - (isMobileStage ? 31 : 27);
-      ctx.fillStyle = isFocused ? '#182030' : '#1b2538';
-      ctx.fillRect(zx + 2, pillY, zw - 4, pillH);
-      ctx.strokeStyle = isFocused ? '#f9c22b' : '#4e6488';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(zx + 2.5, pillY + 0.5, zw - 5, pillH - 1);
-      ctx.fillStyle = isFocused ? '#fbff86' : '#ffffff';
+      ctx.fillStyle = isFocused ? '#fff1b8' : '#fffdf7';
+      ctx.fillRect(zx + 3, pillY, zw - 6, pillH);
+      ctx.strokeStyle = isFocused ? accent : '#4a6470';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(zx + 3.5, pillY + 0.5, zw - 7, pillH - 1);
+      ctx.fillStyle = '#1d313a';
       ctx.font = isMobileStage ? '15px "DungGeunMo", "Galmuri14", "Galmuri11", monospace' : '13px "DungGeunMo", "Galmuri14", "Galmuri11", monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -909,49 +909,53 @@ export function createPixelStageRenderer(canvas) {
       if (queuedHere) {
         const ratio = Math.max(0, Math.min(1, queuedHere.remainingSec / Math.max(1, queuedHere.maxSec || 22)));
         const barX = zx + 4;
-        const barY = zy + zh - (isMobileStage ? 8 : 9);
+        const barY = zy + zh - (isMobileStage ? 8 : 8);
         const barW = zw - 8;
-        ctx.fillStyle = '#2e222f';
+        ctx.fillStyle = '#dce8e2';
         ctx.fillRect(barX, barY, barW, 5);
-        ctx.fillStyle = ratio > 0.55 ? '#239063' : ratio > 0.25 ? '#f9c22b' : '#b33831';
+        ctx.fillStyle = ratio > 0.55 ? '#18a999' : ratio > 0.25 ? '#f4b829' : '#ea4f36';
         ctx.fillRect(barX, barY, Math.round(barW * ratio), 5);
+        ctx.strokeStyle = '#1d313a';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(barX, barY, barW, 5);
       }
 
       // Alert indicator if crisis waiting here
       if (queuedHere || isSpatialTarget) {
         const pulse = Math.floor(animTime * 6) % 2 === 0;
         const ay = zy - 10 + (pulse ? -2 : 0);
-        ctx.fillStyle = isSpatialTarget ? '#239063' : pulse ? '#f9c22b' : accent;
+        ctx.fillStyle = isSpatialTarget ? '#18a999' : pulse ? '#f9c22b' : accent;
         ctx.fillRect(zx + zw - 24, ay, 20, 20);
-        ctx.strokeStyle = '#2e222f';
+        ctx.strokeStyle = '#1d313a';
         ctx.lineWidth = 2;
         ctx.strokeRect(zx + zw - 24, ay, 20, 20);
-        ctx.fillStyle = '#2e222f';
+        ctx.fillStyle = '#1d313a';
         ctx.font = 'bold 13px monospace';
         ctx.fillText(isSpatialTarget ? '★' : '!', zx + zw - 14, ay + 10);
       }
     }
 
-    // Large legible store signboard on mobile zoomed stage
+    // Large legible bright store signboard on mobile zoomed stage
     if (isMobileStage && store) {
-      ctx.fillStyle = '#182030';
+      ctx.fillStyle = '#fffdf7';
       ctx.fillRect(108, 8, 184, 24);
       ctx.strokeStyle = accent;
       ctx.lineWidth = 2;
       ctx.strokeRect(109, 9, 182, 22);
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = '#1d313a';
       ctx.font = '14px "DungGeunMo", "Galmuri14", "Galmuri11", monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(store.shortName || store.name, 200, 20, 172);
     }
 
-    // Draw Boss near top-right wall
+    // Draw Boss near top-right wall (unobstructed of store-2 right window!)
     const frame = Math.floor(animTime * 4);
     if (store && store.boss) {
+      const desktopBossX = store.id === 'store-2' ? Math.round(W * 0.72) - 24 : Math.round(W * 0.84) - 24;
       drawBossSprite(
         ctx,
-        isMobileStage ? W - 64 : Math.round(W * 0.84) - 24,
+        isMobileStage ? W - 64 : desktopBossX,
         isMobileStage ? 6 : Math.round(H * 0.14),
         isMobileStage ? 3 : 3,
         store.boss.spriteId,
