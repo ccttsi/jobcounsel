@@ -1,6 +1,6 @@
 {
  "schema_version": "1.4.0",
- "generated_at": "2026-12-06T07:13:41+09:00",
+ "generated_at": "2026-12-06T23:10:49+09:00",
  "note": "briefing.json·archive/*.json의 카드 중 labor_walk:true(고용·임금·직무·정책 등)를 모은 실기사 색인. 본문은 카드의 「무슨 일·수치·근거」를 그대로 옮긴 우리 말 요약이며 원문 문장이 아니다.",
  "dates": [
   "2026-12-06",
@@ -313,7 +313,7 @@
   "2025-05-15"
  ],
  "counts": {
-  "2026-12-06": 9,
+  "2026-12-06": 8,
   "2026-12-05": 9,
   "2026-12-04": 8,
   "2026-12-03": 9,
@@ -807,226 +807,157 @@
    "date": "2026-12-06",
    "card_id": "c05",
    "order": 5,
-   "title": "캐나다 11월 취업자 2만4,000명 — 실업률 6.4%, 청년은 13.4%",
-   "kicker": "실업률 6.4%(-0.3%p) · 전일제 +4만7,000명",
+   "title": "IIT 개발자 오퍼 30% 줄고 — AI·데이터 수요 25% 늘었다",
+   "kicker": "IIT 봄베이 SDE 오퍼 -30% · 칸푸르 데이터·AI 수요 +20~30%",
    "category": "해외 노동시장",
-   "topic": "해외 노동시장",
-   "theme_key": "th-global-labor",
-   "theme_label": "해외 노동시장",
+   "topic": "청년·중장년 고용",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
    "region": "global",
-   "track": "A",
-   "source_name": "캐나다 통계청(Statistics Canada)",
-   "source_title": "The Daily — Labour Force Survey, November 2026",
-   "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm",
-   "published_at": "2026-12-04",
-   "license_type": "CC-BY-4.0",
+   "track": "B",
+   "source_name": "경제시대(The Economic Times)",
+   "source_title": "AI reshapes IIT placements, cuts traditional software jobs",
+   "source_url": "https://economictimes.indiatimes.com/jobs/hr-policies-trends/ai-reshapes-iit-placements-cuts-traditional-software-jobs/articleshow/136487686.cms",
+   "published_at": "2026-12-05",
+   "license_type": "PRESS",
    "key_numbers": [
     {
-     "label": "실업률",
-     "value": "6.4%",
-     "delta": "-0.3%p",
-     "period": "2026년 11월"
+     "label": "IIT 봄베이 SDE 오퍼",
+     "value": "-30%",
+     "delta": "전년 동기 대비",
+     "period": "2026-27 배치 시즌"
     },
     {
-     "label": "취업자 증감",
-     "value": "+2만4,000명",
-     "delta": "+0.1% 전월비",
-     "period": "2026년 11월"
+     "label": "카라그푸르 20개사 SDE 오퍼",
+     "value": "232→178건",
+     "delta": "-23%",
+     "period": "2025→2026 배치 시즌"
     },
     {
-     "label": "청년(15~24세) 실업률",
-     "value": "13.4%",
-     "delta": "전년동월 보합",
-     "period": "2026년 11월"
-    },
-    {
-     "label": "훈련 참여율",
-     "value": "27.9%",
-     "delta": "-4.4%p(2024년 11월)",
-     "period": "25~54세, 최근 12개월"
+     "label": "칸푸르 데이터·AI 수요",
+     "value": "+20~30%",
+     "delta": "전년 대비 추정",
+     "period": "2026년 12월"
     }
    ],
-   "text": "캐나다 고용이 11월에 2만4,000명(+0.1%) 늘며 10월의 보합(-4,700명)에서 반등했다. 실업률은 0.3%포인트 내린 6.4%였는데, 일자리가 크게 늘기보다 구직자가 5만7,000명 줄어든 영향이 컸다.\n\n캐나다 통계청이 2026-12-04 낸 11월 노동력조사에서 취업자는 2,112만4,000명, 고용률 60.5%, 경제활동참가율 64.7%(-0.1%p)다. 전일제 +4만7,000명, 시간제 -2만3,000명. 청년(15~24세) 실업률은 13.4%로 2023년 10월 이후 코로나 이전 평균(10.8%)을 웃돌고, 청년 고용은 전년 대비 9만1,000명(-3.3%) 줄었다. 27주 이상 장기실업 비중은 23.5%로 2017~2019년 평균(17.2%)보다 높다."
+   "text": "인도공과대학(IIT)을 포함한 공대의 2026-27 배치 시즌에 전통적인 소프트웨어 개발자 채용이 줄고, AI·데이터·시스템·리스크 분석 채용이 늘고 있다고 경제시대가 보도했다. 코딩 업무를 AI가 대신하면서 대형 기술기업의 신입 소프트웨어 자리가 먼저 줄어든 모습이다.\n\nIIT 봄베이의 소프트웨어 개발 엔지니어(SDE) 오퍼는 지난 시즌 같은 시점보다 약 30% 줄었다. IIT 카라그푸르는 지난해 SDE 직무를 준 20개 기업 가운데 7곳이 올해 명단에 없고, 이들 20개 기업의 오퍼는 232건에서 178건으로 23% 감소했다. IIT 칸푸르의 데이터과학·AI 엔지니어 수요는 지난해보다 20~30% 높은 것으로 추정된다(2026년 12월)."
   },
   {
    "date": "2026-12-06",
    "card_id": "c06",
    "order": 6,
-   "title": "OECD \"AI로 감원한 기업 11%뿐 — 대신 신입 채용이 먼저 멈췄다\"",
-   "kicker": "AI 도입 기업 증원 39% vs 감원 11% · 초년생 타격 47%",
-   "category": "AI·직무",
-   "topic": "AI와 직무",
-   "theme_key": "th-ai-labor",
-   "theme_label": "AI와 직무 재편",
+   "title": "AI 인프라가 만든 일자리 — 숙련직 +8.9만 vs 기술업계 -8.2만",
+   "kicker": "숙련직 2026년 누계 +8만9,000 · 기술업계 -8만1,600",
+   "category": "해외 노동시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
    "region": "global",
-   "track": "A",
-   "source_name": "경제협력개발기구(OECD)",
-   "source_title": "OECD Economic Outlook, Volume 2026 Issue 2 — 2. Adopting Artificial Intelligence: From technological promise to economic gains",
-   "source_url": "https://www.oecd.org/en/publications/oecd-economic-outlook-volume-2026-issue-2_7d1b78b8-en/full-report/adopting-artificial-intelligence-from-technological-promise-to-economic-gains_0eaa0e7c.html",
-   "published_at": "2026-12-04",
-   "license_type": "CC-BY-4.0",
+   "track": "B",
+   "source_name": "뉴스네이션(NewsNation)",
+   "source_title": "AI construction, manufacturing jobs surge despite overall job losses",
+   "source_url": "https://www.newsnationnow.com/business/ai-infrastructure-jobs-skilled-trades-tech-layoffs/",
+   "published_at": "2026-12-05",
+   "license_type": "PRESS",
    "key_numbers": [
     {
-     "label": "AI 도입 고용주 중 감원",
-     "value": "11%",
-     "delta": "증원 39%",
-     "period": "최근 1년, 14개국 설문"
+     "label": "기술업계 고용",
+     "value": "-8만1,600",
+     "delta": "2026년 누계",
+     "period": "2026년"
     },
     {
-     "label": "AI가 감원 주된 이유",
-     "value": "9%",
-     "delta": "부분적 24%",
-     "period": "감원한 고용주 중"
+     "label": "숙련직 고용",
+     "value": "+8만9,000",
+     "delta": "2026년 누계(11월 +8,800)",
+     "period": "2026년 11월"
     },
     {
-     "label": "초년생이 더 타격",
-     "value": "47%",
-     "delta": "반대 9%",
-     "period": "AI 관련 감원 고용주"
-    },
-    {
-     "label": "AI 감원 기업 비중",
-     "value": "1.7%",
-     "delta": "전체 AI 도입 고용주 대비",
-     "period": "2026년 설문"
+     "label": "반도체·전자부품",
+     "value": "+1만",
+     "delta": "최근 5개월",
+     "period": "2026년 11월"
     }
    ],
-   "text": "OECD가 「경제전망」 2장에서 14개국 고용주·근로자 설문과 새 AI 채용 지표를 정리했다. 총고용에서는 아직 AI의 뚜렷한 감소 효과가 보이지 않지만, AI 노출이 큰 업종의 신입 채용에서 먼저 신호가 나타난다고 봤다.\n\nAI를 도입한 고용주 가운데 지난 1년 감원한 곳은 11%이고, 그중 AI가 주된 이유라고 답한 곳은 9%(부분적 24%)다. 반대로 증원한 곳은 39%로 감원의 3배가 넘는다. AI 관련 감원이 초년생에게 더 영향을 줬다는 고용주는 47%, 반대는 9%였지만 이는 전체 AI 도입 고용주의 1.7%에 그친다. 근로자 16%가 1년 안에 AI로 일자리를 잃을까 '매우 또는 극히' 걱정하고 40%가 '다소' 걱정한다고 답했다."
+   "text": "미국에서 AI 데이터센터 등 인프라를 짓는 숙련직과 제조업 고용이 늘어난 반면, 소프트웨어·시스템 설계·인터넷 서비스 같은 전통 기술업종은 줄었다고 뉴스네이션이 보도했다. 같은 기술경제 안에서도 디지털 일자리와 물리적 인프라 일자리가 갈리는 것이다.\n\n2026년 기술업종에서는 약 8만1,600개 일자리가 줄었다. 반면 배관·전기 등 숙련직은 11월 한 달에 8,800개 늘어 올해 누적 약 8만9,000개 증가했고, 반도체·전자부품 제조는 11월 2,600개, 최근 5개월 1만 개 이상 늘며 제조업 고용 감소를 되돌렸다(2026년 11월 기준)."
   },
   {
    "date": "2026-12-06",
    "card_id": "c07",
    "order": 7,
-   "title": "미국 기술직 11월 10만 명 늘어 713만 — AI 역량 공고 87% 급증",
-   "kicker": "기술직 실업률 2.9% · AI 역량 요구 공고 34만4,924건",
-   "category": "채용시장",
-   "topic": "훈련·재취업",
-   "theme_key": "th-skills-training",
-   "theme_label": "재취업과 직업훈련",
-   "region": "global",
-   "track": "B",
-   "source_name": "컴프티아(CompTIA)",
-   "source_title": "Technology workforce grows outside the tech sector as hiring activity runs well ahead of last year, CompTIA analysis finds",
-   "source_url": "https://www.prnewswire.com/news-releases/technology-workforce-grows-outside-the-tech-sector-as-hiring-activity-runs-well-ahead-of-last-year-comptia-analysis-finds-302958075.html",
-   "published_at": "2026-12-04",
-   "license_type": "PRESS",
-   "key_numbers": [
-    {
-     "label": "기술직 취업자",
-     "value": "713만명",
-     "delta": "+10만명(11월)",
-     "period": "2026년 11월"
-    },
-    {
-     "label": "기술직 실업률",
-     "value": "2.9%",
-     "delta": "전체 4.0%",
-     "period": "2026년 11월"
-    },
-    {
-     "label": "AI 역량 요구 공고",
-     "value": "34만4,924건",
-     "delta": "+87% 전년동월",
-     "period": "2026년 11월"
-    },
-    {
-     "label": "AI·ML 직함 공고",
-     "value": "1만4,851건",
-     "delta": "+50% 전년동월",
-     "period": "2026년 11월"
-    }
-   ],
-   "text": "미국 기술직 고용이 11월에 10만 명 늘어 713만 명이 됐다. 기술직 실업률은 2.9%로 전체 실업률(4.0%)보다 크게 낮았고, AI 역량을 요구하는 채용 공고는 1년 전보다 87% 늘었다.\n\n컴프티아가 미국 노동통계국 자료를 분석해 2026-12-04 발표했다. AI 역량을 요구한 활동 공고는 34만4,924건(+87%, 2024년 5월의 약 4배)이고, AI·머신러닝 직함 공고는 1만4,851건(+50%)이다. 1~11월 신규 기술직 공고는 290만 건(+16%), 11월 활동 공고는 57만1,899건(+14.6%)이었다. 기술 산업 자체 고용은 4,900명 늘어난 데 그쳐 전년 수준을 밑돈다."
-  },
-  {
-   "date": "2026-12-06",
-   "card_id": "c08",
-   "order": 8,
-   "title": "AI가 만든 일자리는 안전모 — 건설 +31.9만 vs AI 감원 20.8만",
-   "kicker": "AI 감원 20만8,000건 · 데이터센터 건설 +31만9,000명",
-   "category": "해외 노동시장",
-   "topic": "거시경제와 고용",
-   "theme_key": "th-macro-economy",
-   "theme_label": "거시경제와 고용",
-   "region": "global",
-   "track": "B",
-   "source_name": "포춘(Fortune)",
-   "source_title": "Goldman crunches the layoff math: 208,000 cuts blamed on AI versus 319,000 new construction jobs building data centers",
-   "source_url": "https://fortune.com/2026/12/04/goldman-sachs-ai-layoffs-data-center-construction-jobs-adoption-tracker/",
-   "published_at": "2026-12-04",
-   "license_type": "PRESS",
-   "key_numbers": [
-    {
-     "label": "AI를 이유로 한 감원",
-     "value": "20만8,000건",
-     "delta": "2023.5~2026.10 누적",
-     "period": "미국 기업 발표 기준"
-    },
-    {
-     "label": "데이터센터 건설 고용",
-     "value": "+31만9,000명",
-     "delta": "2022년 대비 추세 초과분",
-     "period": "2026년 10월까지"
-    },
-    {
-     "label": "AI 사용 사업체",
-     "value": "25.0%",
-     "delta": "+0.4%p",
-     "period": "2026년 11월 조사"
-    },
-    {
-     "label": "미국 AI 하드웨어 투자",
-     "value": "+6,970억 달러",
-     "delta": "2022년 대비, GDP 2.1%",
-     "period": "2026년"
-    }
-   ],
-   "text": "골드만삭스가 AI 도입 추적보고서에서 2023년 5월부터 2026년 10월까지 AI를 이유로 발표된 감원이 20만8,000건이라고 집계했다. 같은 기간 데이터센터 관련 건설 고용은 추세보다 31만9,000명 늘어, AI의 가장 큰 고용 효과는 현장에서 나타났다.\n\n미국 사업체의 25.0%가 AI를 사용한다고 답했고(직전 24.6%에서 +0.4%p) 28.2%가 6개월 안에 도입할 예정이다. 2026년 세계 AI 관련 설비투자는 1조 달러를 넘고, 미국 AI 하드웨어 투자는 2022년보다 6,970억 달러 늘어 GDP의 2.1%다. 11월 미국 비농업 취업자는 6,000명 줄었지만 비주거용 전문직종 건설은 8,800명 늘었다."
-  },
-  {
-   "date": "2026-12-06",
-   "card_id": "c09",
-   "order": 9,
-   "title": "AI 노출 큰 직무 -0.8%, 작은 직무 +0.3% — 신입에서 갈린다",
-   "kicker": "ADP·스탠퍼드 10월 기준 · AI 언급 공고 7%대",
+   "title": "경제학자도 '신입 35명→10명' — AI가 주니어 업무를 삼킨다",
+   "kicker": "퍼먼 \"CEA 일 대부분 10명이면 가능\" · FT 설문 94명",
    "category": "AI·직무",
    "topic": "AI와 직무",
    "theme_key": "th-ai-labor",
    "theme_label": "AI와 직무 재편",
    "region": "global",
    "track": "B",
-   "source_name": "CNBC",
-   "source_title": "AI is changing the labor market — even if it's not killing jobs",
-   "source_url": "https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html",
+   "source_name": "파이낸셜타임스(Financial Times)",
+   "source_title": "Economists study AI's effect on labour. Now it is coming for their jobs",
+   "source_url": "https://www.ft.com/content/3466afbc-a801-4513-8e3a-bf05690cd7da",
    "published_at": "2026-12-05",
    "license_type": "PRESS",
    "key_numbers": [
     {
-     "label": "AI 고노출 직무 고용",
-     "value": "-0.8%",
-     "delta": "전년동월비",
-     "period": "2026년 10월"
+     "label": "CEA 인원(퍼먼 재임 시)",
+     "value": "약 35명",
+     "delta": "AI 활용 시 10명 추정",
+     "period": "2009~2013년 대비 2026년 추정"
     },
     {
-     "label": "AI 저노출 직무 고용",
-     "value": "+0.3%",
-     "delta": "전년동월비",
-     "period": "2026년 10월"
+     "label": "세계 생산 효과(중위)",
+     "value": "+1.5%",
+     "delta": "연평균, 향후 10년",
+     "period": "2026년 12월 FT 설문"
     },
     {
-     "label": "AI 언급 채용공고 비중",
-     "value": "7%대",
-     "delta": "1년 새 2배",
-     "period": "2026년 9월, 인디드"
-    },
-    {
-     "label": "컴퓨터·정보과학 등록",
-     "value": "-12%",
-     "delta": "전년 대비",
-     "period": "2026년 가을(예비집계)"
+     "label": "G20 다수국 혜택 전망",
+     "value": "54%",
+     "delta": "",
+     "period": "2026년 12월, 경제학자 94명"
     }
    ],
-   "text": "CNBC가 챗GPT 이후 4년을 정리하며, AI 노출이 큰 직무의 고용은 10월 기준 전년 대비 0.8% 줄고 노출이 작은 직무는 0.3% 늘었다고 보도했다. 전체 고용은 무너지지 않았지만 직무·연령별 격차가 벌어지는 모습이다.\n\nADP·스탠퍼드대 분석(2026년 10월 기준)에서 AI 고노출 직무(소프트웨어 개발·고객상담 등) 고용은 -0.8%, 저노출 직무는 +0.3%다. 무디스는 2022년 말 이후 AI가 없앤 일자리보다 80만 개 이상 더 만들었다고 본다. 인디드에서 AI 관련 표현이 든 공고 비중은 9월에 7%대로 1년 새 두 배가 됐고, 4년제 컴퓨터·정보과학 등록은 전년 대비 12% 줄었다(2026년 10월 예비집계)."
+   "text": "AI가 노동시장에 미칠 영향을 연구해 온 경제학자들이 이제 자기 직업의 신입 자리에 같은 질문을 받고 있다고 파이낸셜타임스가 보도했다. 데이터 정리·회귀분석·초안 작성 같은 주니어 업무는 AI가 빠르게 대신하고, 가설을 의심하고 결과를 설명하는 일은 사람에게 남는다는 구분이다.\n\n버락 오바마 정부에서 경제자문위원회(CEA)를 이끈 제이슨 퍼먼은 당시 약 35명 규모였던 CEA의 일 대부분을 AI를 쓰면 '약 10명'이 할 수 있다고 말했다. FT가 아시아·미국·유럽 경제학자 94명을 설문한 결과, AI가 향후 10년 세계 생산을 연평균 중위 1.5% 늘릴 것으로 봤고, 54%는 혜택이 G20 다수 국가에 미칠 것으로 답했다(2026년 12월)."
+  },
+  {
+   "date": "2026-12-06",
+   "card_id": "c08",
+   "order": 8,
+   "title": "AI 고노출 직무 22~25세 -13% — '카나리아'가 먼저 울었다",
+   "kicker": "2022년 11월 이후 -13% · 26~30세도 -3.4%",
+   "category": "AI·직무",
+   "topic": "청년·중장년 고용",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "global",
+   "track": "B",
+   "source_name": "인디펜던트(The Independent)",
+   "source_title": "‘AI job apocalypse’: Data reveals where the first casualties are appearing",
+   "source_url": "https://www.independent.co.uk/tech/ai-job-losses-apocalypse-data-b3088941.html",
+   "published_at": "2026-12-05",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "22~25세 고노출 직무 고용",
+     "value": "-13%",
+     "delta": "2022년 11월 이후",
+     "period": "2026년"
+    },
+    {
+     "label": "26~30세 고노출 직무 인원",
+     "value": "-3.4%",
+     "delta": "전년 대비",
+     "period": "2026년 11월, ADP리서치"
+    },
+    {
+     "label": "고노출 직무 AI 실제 사용률",
+     "value": "37% 미만",
+     "delta": "AI 수행 가능 업무 90%+",
+     "period": "2026년 3월, 앤스로픽"
+    }
+   ],
+   "text": "챗GPT 등장 이후 미국 22~25세 청년의 AI 고노출 직무 고용이 두드러지게 줄었다는 분석이 나왔다고 인디펜던트가 보도했다. 해고가 늘기보다 신규 채용이 멈추는 방식으로 충격이 오고, 고노출 직무에서도 AI가 실제로 쓰이는 비중은 아직 37%를 넘지 않는다.\n\n스탠퍼드 디지털경제연구소가 2021~2026년 급여 기록을 추적한 결과, 22~25세의 AI 고노출 직무 고용은 2022년 11월 이후 13% 줄었고 같은 기간 저노출 3개 직군은 6~10% 늘었다. ADP리서치는 2026년 11월 기준 26~30세 고노출 직무 인원이 전년보다 3.4% 줄었다고 밝혔다. 앤스로픽의 3월 연구에서는 AI가 할 수 있는 업무 비중이 90%를 넘었지만 실제 사용률은 37% 미만이었다."
   },
   {
    "date": "2026-12-05",

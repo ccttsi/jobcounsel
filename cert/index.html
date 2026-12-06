@@ -15,6 +15,8 @@ document.documentElement.setAttribute('data-theme',t);})();
 <meta name="description" content="국가기술자격·국가전문자격(면허 포함)·국가공인 민간자격·국가주관 능력검정 830건의 시행처·소관부처·시험과목·시험방식·합격기준·시행 패턴을 찾아보는 참고용 자격증 위키">
 <title>자격증 도감 · 4대 분류 자격증 위키</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
@@ -684,6 +686,28 @@ html[data-jc-imm] .deck .lic{transform:none}
   .tally{margin-top:8px}
   .row{padding-top:8px;padding-bottom:8px}
 }
+/* 개성 보강(2026-12-06 태화님 지시) — 글꼴: 카드 제목은 «Black Han Sans»(OFL, 발급 카드 각인 같은 굵은 획),
+   숫자는 «Space Grotesk»(OFL). 둘째 줄(em)과 본문은 Pretendard 그대로.
+   멍때림(assets/idle.js 박자, 매 분 00초 5초): n=1 홀로그램 빛이 카드 위를 한 번 지나감 · n=2 목록 IC칩이 위에서부터 차례로 한 번 반짝 · n=3 카드가 지갑에서 꺼내 보듯 살짝 기울었다 돌아옴. */
+:root{--cert-disp:"Black Han Sans","Pretendard Variable",Pretendard,sans-serif;--cert-num:"Space Grotesk","Pretendard Variable",Pretendard,sans-serif}
+.hero h1,.lic .nm,.pl-top h1,.pl-nm,.ab h1{font-family:var(--cert-disp);font-weight:400;letter-spacing:-.02em}
+.hero h1 em{font-family:var(--sans);font-weight:500}
+#heroN,.tile b,.freq b,.pl-dday b,.lic-top span:last-child{font-family:var(--cert-num);font-weight:700;letter-spacing:-.02em}
+.tile{transition:transform .25s var(--ease)}
+@media (hover:hover){.tile:hover{transform:translateY(-3px) rotate(-.4deg)}}
+@keyframes certHolo{0%{transform:translateX(-70%);opacity:1}100%{transform:translateX(70%);opacity:1}}
+@keyframes certChip{0%,100%{transform:none}40%{transform:scale(1.35)}}
+@keyframes certTilt{0%,100%{transform:none}35%{transform:rotateY(-9deg) rotateX(4deg)}70%{transform:rotateY(5deg) rotateX(-2deg)}}
+@media (prefers-reduced-motion:no-preference){
+  html[data-jc-idle]:not([data-jc-imm])[data-jc-idle-n="1"] .holo::after{animation:certHolo 1.8s var(--ease) both}
+  html[data-jc-idle]:not([data-jc-imm])[data-jc-idle-n="2"] .row::before{animation:certChip .7s var(--ease) both}
+  html[data-jc-idle]:not([data-jc-imm])[data-jc-idle-n="2"] .row:nth-child(2)::before{animation-delay:.1s}
+  html[data-jc-idle]:not([data-jc-imm])[data-jc-idle-n="2"] .row:nth-child(3)::before{animation-delay:.2s}
+  html[data-jc-idle]:not([data-jc-imm])[data-jc-idle-n="2"] .row:nth-child(4)::before{animation-delay:.3s}
+  html[data-jc-idle]:not([data-jc-imm])[data-jc-idle-n="2"] .row:nth-child(5)::before{animation-delay:.4s}
+  html[data-jc-idle]:not([data-jc-imm])[data-jc-idle-n="2"] .row:nth-child(n+6)::before{animation-delay:.5s}
+  html[data-jc-idle]:not([data-jc-imm])[data-jc-idle-n="3"] .deck .lic{animation:certTilt 2.4s var(--ease) both}
+}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
@@ -746,6 +770,7 @@ dk.addEventListener('pointermove',function(e){ev=e;if(!raf)raf=requestAnimationF
 dk.addEventListener('pointerleave',function(){ev=null;dk.classList.remove('tilt');['--rx','--ry','--hx'].forEach(function(k){dk.style.removeProperty(k);});});})();
 </script>
 <script src="./app.js" defer></script>
+<script src="../assets/idle.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script>window.JC_FS_SKIP = ((window.JC_FS_SKIP ? window.JC_FS_SKIP + ',' : '') + '.seal2, .lic-top, .cal-h, .strip, .holo');
 window.JC_FOLD = [{ head: '.ab > h2:first-of-type', open: true }, { head: '.ab > h2' }]; /* 휴대폰에서 안내·출처는 제목만 보이고 누르면 펼침 */</script>
