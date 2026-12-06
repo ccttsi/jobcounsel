@@ -5465,3 +5465,512 @@ button.ar-open-zone-chip.is-active .ar-open-zone-dot {
     font-size: 16px;
   }
 }
+
+/* ============================================================================
+   Checkpoint 12: Crisp Tactile Mini-Game UI Polish & DESIGN.md §-2 Compliance
+   (border-radius: 0, 2px hard pixel shadows, GPU transform-only micro-motion)
+   ============================================================================ */
+.ar-btn-coral {
+  background: #ea4f36;
+  color: #fffdf7;
+  border-color: #1d313a;
+  border-bottom-width: 4px;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 224, 214, 0.5),
+    inset -2px -2px 0 rgba(128, 36, 12, 0.35);
+}
+
+.ar-btn-coral:hover {
+  background: #d94129;
+}
+
+.ar-btn-teal {
+  background: #18a999;
+  color: #fffdf7;
+  border-color: #1d313a;
+  border-bottom-width: 4px;
+  box-shadow:
+    inset 2px 2px 0 rgba(212, 255, 248, 0.45),
+    inset -2px -2px 0 rgba(11, 79, 71, 0.35);
+}
+
+.ar-btn-teal:hover {
+  background: #149688;
+}
+
+.ar-mg-top-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  background: #fffdf7;
+  border: 2px solid #1d313a;
+  box-shadow: 2px 2px 0 rgba(29, 49, 58, 0.14);
+}
+
+.ar-mg-top-lbl,
+.ar-mg-sort-ticket {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 13.5px;
+  color: #1d313a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ar-mg-sort-ticket {
+  color: #b53517;
+}
+
+.ar-mg-pips {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.ar-mg-pip {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid #1d313a;
+  background: #e6efe9;
+  display: inline-block;
+}
+
+.ar-mg-pip.is-done {
+  background: #18a999;
+}
+
+.ar-mg-top-num {
+  font-family: var(--font-num);
+  font-size: 10.5px;
+  color: #4a6470;
+  flex-shrink: 0;
+}
+
+.ar-mg-arena,
+.ar-mg-arena.is-gauge,
+.ar-mg-arena.is-sort {
+  background: #f6fbf8;
+  border: 2px solid #1d313a;
+  box-shadow: 2px 2px 0 rgba(29, 49, 58, 0.14);
+  max-height: 146px;
+}
+
+.ar-mg-gauge-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ar-mg-gauge-pod {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ar-mg-px-svg {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  vertical-align: -3px;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+}
+
+@keyframes arWhackPop {
+  0% { transform: scale(0.84); }
+  70% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.ar-mg-whack-cell {
+  height: 46px;
+  gap: 5px;
+  background: #dce8e2;
+  box-shadow: inset 2px 2px 0 rgba(29, 49, 58, 0.14);
+}
+
+.ar-mg-whack-cell.is-pop {
+  animation: arWhackPop 0.14s steps(3, end) forwards;
+}
+
+.ar-mg-whack-cell.is-target {
+  background: #fff3cc;
+  border-color: #ea4f36;
+  color: #1d313a;
+  box-shadow: 2px 2px 0 rgba(234, 79, 54, 0.28);
+}
+
+.ar-mg-whack-cell.is-decoy {
+  background: #ffe6e2;
+  border-color: #b52d24;
+  color: #b52d24;
+}
+
+.ar-mg-hole-dot {
+  width: 8px;
+  height: 4px;
+  background: #9eb5ac;
+  display: inline-block;
+}
+
+.ar-mg-pair-card {
+  height: 50px;
+  gap: 4px;
+}
+
+.ar-mg-pair-txt {
+  font-size: 13px;
+}
+
+.ar-mg-cust-card {
+  padding: 6px 4px 4px;
+  gap: 4px;
+  box-shadow: 2px 2px 0 rgba(29, 49, 58, 0.12);
+}
+
+.ar-mg-cust-bubble {
+  padding: 2px 6px;
+  background: #eef6f2;
+  border: 1.5px solid #1d313a;
+  font-size: 11px;
+  color: #1d313a;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ar-mg-cust-card.is-now .ar-mg-cust-bubble {
+  background: #fff3cc;
+  border-color: #ea4f36;
+  color: #b53517;
+}
+
+.ar-mg-cust-card.is-done .ar-mg-cust-bubble {
+  background: #def7ec;
+  border-color: #18a999;
+  color: #0f766e;
+}
+
+.ar-mg-cust-svg {
+  width: 28px;
+  height: 28px;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.ar-mg-pos-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 12px;
+  background: #eef6f2;
+  border: 2px solid #1d313a;
+  box-shadow: inset 2px 2px 0 #c8dbd3;
+}
+
+.ar-mg-pos-sub {
+  font-size: 12px;
+  color: #46606b;
+}
+
+.ar-mg-pos-screen strong {
+  font-size: 15px;
+  color: #b53517;
+}
+
+.ar-mg-mem-strip,
+.ar-mg-route-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 8px;
+  background: #fffdf7;
+  border: 2px solid #1d313a;
+}
+
+.ar-mg-mem-tag {
+  padding: 2px 6px;
+  background: #18a999;
+  color: #fffdf7;
+  border: 1.5px solid #1d313a;
+  font-size: 11px;
+}
+
+.ar-mg-mem-tag.is-reveal {
+  background: #f4b829;
+  color: #1d313a;
+}
+
+.ar-mg-route-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 7px;
+  border: 1.5px solid #1d313a;
+  background: #eef6f2;
+  font-size: 11.5px;
+  color: #1d313a;
+}
+
+.ar-mg-route-node.is-now {
+  background: #fff3cc;
+  border-color: #ea4f36;
+}
+
+.ar-mg-route-node.is-done {
+  background: #18a999;
+  color: #fffdf7;
+}
+
+.ar-btn.is-used {
+  opacity: 0.55;
+  background: #def7ec;
+}
+
+@media (max-width: 640px) {
+  .ar-mg-arena,
+  .ar-mg-arena.is-gauge,
+  .ar-mg-arena.is-sort {
+    max-height: 64px;
+  }
+  .ar-mg-whack-cell {
+    height: 36px;
+  }
+  .ar-mg-cust-svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* ============================================================================
+   Commercial Polish: Receipt Grade Rubber Stamp + Career Bankroll Bar + Gear Shop Modal
+   (Strictly border-radius: 0, 2px hard shadow, GPU transform/opacity animations only)
+   ============================================================================ */
+@keyframes arStampSlam {
+  0% { opacity: 0; transform: scale(2.1) rotate(-16deg); }
+  70% { opacity: 1; transform: scale(0.94) rotate(-9deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-10deg); }
+}
+
+.ar-grade-stamp {
+  position: absolute;
+  top: 46px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  padding: 5px 8px;
+  border: 3px solid #d9462f;
+  background: rgba(255, 254, 249, 0.94);
+  color: #d9462f;
+  box-shadow: 2px 2px 0 rgba(217, 70, 47, 0.25);
+  transform: rotate(-10deg);
+  pointer-events: none;
+  z-index: 4;
+  animation: arStampSlam 0.28s steps(4, end) forwards;
+}
+
+.ar-grade-stamp.is-grade-A {
+  border-color: #18a999;
+  color: #0f766e;
+  box-shadow: 2px 2px 0 rgba(24, 169, 153, 0.25);
+}
+
+.ar-grade-stamp.is-grade-B {
+  border-color: #d99714;
+  color: #9c6500;
+  box-shadow: 2px 2px 0 rgba(217, 151, 20, 0.25);
+}
+
+.ar-grade-stamp.is-grade-C {
+  border-color: #4d65b4;
+  color: #364b8c;
+  box-shadow: 2px 2px 0 rgba(77, 101, 180, 0.25);
+}
+
+.ar-stamp-grade {
+  font-family: var(--font-num);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.ar-stamp-lbl {
+  font-size: 10px;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.ar-rc-career-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: #fff8dc;
+  border: 2px solid #1d313a;
+  box-shadow: 2px 2px 0 rgba(29, 49, 58, 0.14);
+}
+
+.ar-rc-career-txt {
+  font-size: 12px;
+  color: #1d313a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ar-career-modal {
+  width: min(680px, 94vw);
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f5faf7;
+  border: 3px solid #1d313a;
+  box-shadow: 4px 4px 0 #1d313a;
+  padding: 14px 16px;
+}
+
+.ar-career-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ar-career-head .ar-deck-title {
+  flex: 0 0 auto;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+.ar-career-head-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ar-career-rank-pill {
+  padding: 3px 8px;
+  background: #fff3cc;
+  border: 2px solid #1d313a;
+  font-size: 12px;
+  color: #1d313a;
+}
+
+.ar-career-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ar-career-tab.is-active {
+  background: #18a999;
+  color: #fffdf7;
+}
+
+.ar-career-body {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 2px;
+}
+
+.ar-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ar-shop-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px;
+  background: #fffdf7;
+  border: 2px solid #1d313a;
+  box-shadow: 2px 2px 0 rgba(29, 49, 58, 0.14);
+}
+
+.ar-shop-card.is-owned {
+  background: #e6f7f1;
+  border-color: #18a999;
+}
+
+.ar-shop-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ar-shop-swatch {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #1d313a;
+  flex-shrink: 0;
+}
+
+.ar-shop-desc {
+  font-size: 12px;
+  color: #46606b;
+  margin: 0;
+}
+
+.ar-shop-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.ar-shop-price {
+  font-family: var(--font-num);
+  font-size: 11px;
+  color: #b53517;
+}
+
+.ar-story-card {
+  padding: 9px 11px;
+  background: #fffdf7;
+  border: 2px solid #1d313a;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ar-story-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  color: #0f766e;
+}
+
+.ar-story-ep {
+  font-size: 12px;
+  color: #1d313a;
+  line-height: 1.4;
+}
+
+.ar-story-ep.is-locked {
+  color: #7b939c;
+}
+
+@media (max-width: 640px) {
+  .ar-shop-grid {
+    grid-template-columns: 1fr;
+  }
+}

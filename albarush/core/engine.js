@@ -99,6 +99,18 @@ export function createGameEngine(bus, options = {}) {
     bossOutcome: null,
   };
 
+  let perkMods = { timeMult: 1, tipMult: 1, feverMult: 1, penaltyMult: 1, bossMult: 1, baseBonus: 0 };
+  function setPerkModifiers(mods = {}) {
+    perkMods = {
+      timeMult: Number(mods.timeMult) || 1,
+      tipMult: Number(mods.tipMult) || 1,
+      feverMult: Number(mods.feverMult) || 1,
+      penaltyMult: Number(mods.penaltyMult) || 1,
+      bossMult: Number(mods.bossMult) || 1,
+      baseBonus: Number(mods.baseBonus) || 0,
+    };
+  }
+
   function setState(next) {
     if (state.fsmState === next) return;
     const prev = state.fsmState;
@@ -298,7 +310,7 @@ export function createGameEngine(bus, options = {}) {
     state.elapsedSec = 0;
     state.remainingSec = SHIFT_SECONDS;
     state.shiftStartTs = nowFn();
-    state.wageBase = Math.round(MIN_WAGE_2026 * (SHIFT_SECONDS / 60));
+    state.wageBase = Math.round(MIN_WAGE_2026 * (SHIFT_SECONDS / 60)) + (perkMods.baseBonus || 0);
     state.wageBonus = 0;
     state.wageTips = 0;
     state.wagePenalty = 0;
@@ -377,7 +389,7 @@ export function createGameEngine(bus, options = {}) {
     const scaledLimit = nextEv.type === 'chain'
       ? Math.max(32, Math.round(baseLimit * 2.2))
       : Math.max(22, Math.round(baseLimit * 1.9));
-    const finalLimit = Math.round(scaledLimit / (PACE_LIMIT_DIV[state.pace] || 1.0));
+    const finalLimit = Math.round((scaledLimit / (PACE_LIMIT_DIV[state.pace] || 1.0)) * (perkMods.timeMult || 1));
     const entry = {
       id: `${nextEv.id}_${state.completedEventIds.length + state.activeQueue.length}`,
       baseId: nextEv.id,
@@ -599,20 +611,20 @@ export function createGameEngine(bus, options = {}) {
     if (isSuccess) {
       state.combo += 1;
       state.maxCombo = Math.max(state.maxCombo, state.combo);
-      const bonus = Math.round(baseDelta * mult);
+      const bonus = Math.round(baseDelta * mult * (perkMods.tipMult || 1));
       state.wageBonus += bonus;
       if (state.combo >= 3) {
-        state.wageTips += 300 * mult;
-        bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'combo' });
+        state.wageTips += Math.round(300 * mult * (perkMods.tipMult || 1));
+        bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'combo', combo: state.combo });
       } else {
-        bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'coin' });
+        bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'coin', combo: state.combo });
       }
-      addFever(22 + Math.min(5, state.combo) * 4);
+      addFever(Math.round((22 + Math.min(5, state.combo) * 4) * (perkMods.feverMult || 1)));
       return bonus;
     }
     state.combo = 0;
     addFever(-15);
-    const pen = Math.abs(Math.round(baseDelta));
+    const pen = Math.abs(Math.round(baseDelta * (perkMods.penaltyMult || 1)));
     state.wagePenalty += pen;
     bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'penalty' });
     const nags = (state.store && state.store.boss && state.store.boss.nagLines) || ['서둘러!'];
@@ -1485,6 +1497,7 @@ export function createGameEngine(bus, options = {}) {
     updateProfile,
     selectStore,
     setPace,
+    setPerkModifiers,
     startTutorial,
     markTutorialChoicesShown,
     answerTutorial,

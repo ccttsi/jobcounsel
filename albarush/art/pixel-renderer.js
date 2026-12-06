@@ -10,6 +10,7 @@ import {
   drawLockerBackdrop,
   drawStoreInterior,
   drawZoneStation,
+  drawCustomerSprite,
   drawDowntownStreet,
   getSkyPhase,
   drawTutorialScene,
@@ -712,6 +713,8 @@ export function createPixelStageRenderer(canvas) {
   let targetPos = { x: 0.25, y: 0.68 };
   let moveT = 1;
   let zoneRects = [];
+  let npcCustomers = [];
+  let nextCustVariant = 0;
 
   function spawnPopup(normX, normY, text, color = '#f9c22b') {
     const p = particles.find((it) => !it.active) || particles[0];
@@ -881,36 +884,35 @@ export function createPixelStageRenderer(canvas) {
         focusedMobileCenter = { x: zx + Math.round(zw / 2), y: zy + Math.round(zh / 2) };
       }
 
-      // Bespoke store-specific integrated pixel workstation
+      // Bespoke store-specific integrated 2.5D pixel workstation (NO rectangular card box!)
       if (store && store.id) {
         drawZoneStation(ctx, store.id, z.id, zx, zy, zw, zh, animTime, isFocused || isSpatialTarget, Boolean(queuedHere));
       }
 
-      // Crisp focus / queued border frame
-      ctx.strokeStyle = isFocused || isSpatialTarget ? '#f4b829' : queuedHere ? accent : '#4a6470';
-      ctx.lineWidth = isFocused || isSpatialTarget ? 3 : 2;
-      ctx.strokeRect(zx + 1, zy + 1, zw - 2, zh - 2);
-
-      // Bright high-contrast readable label pill at bottom of station
-      const pillH = isMobileStage ? 22 : 18;
-      const pillY = zy + zh - (isMobileStage ? 31 : 27);
+      // Compact floating pixel nameplate pill tucked cleanly under the 2.5D furniture
+      const pillH = isMobileStage ? 21 : 17;
+      const pillW = isMobileStage ? zw - 12 : Math.min(zw - 8, 104);
+      const pillX = Math.round(zx + (zw - pillW) / 2);
+      const pillY = zy + zh - (isMobileStage ? 30 : 25);
+      ctx.fillStyle = 'rgba(29, 49, 58, 0.20)';
+      ctx.fillRect(pillX + 2, pillY + 2, pillW, pillH);
       ctx.fillStyle = isFocused ? '#fff1b8' : '#fffdf7';
-      ctx.fillRect(zx + 3, pillY, zw - 6, pillH);
-      ctx.strokeStyle = isFocused ? accent : '#4a6470';
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(zx + 3.5, pillY + 0.5, zw - 7, pillH - 1);
+      ctx.fillRect(pillX, pillY, pillW, pillH);
+      ctx.strokeStyle = isFocused ? accent : queuedHere ? '#18a999' : '#29404b';
+      ctx.lineWidth = isFocused ? 2 : 1.5;
+      ctx.strokeRect(pillX + 0.5, pillY + 0.5, pillW - 1, pillH - 1);
       ctx.fillStyle = '#1d313a';
-      ctx.font = isMobileStage ? '15px "DungGeunMo", "Galmuri14", "Galmuri11", monospace' : '13px "DungGeunMo", "Galmuri14", "Galmuri11", monospace';
+      ctx.font = isMobileStage ? '14px "DungGeunMo", "Galmuri14", "Galmuri11", monospace' : '12.5px "DungGeunMo", "Galmuri14", "Galmuri11", monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(z.label, zx + zw / 2, pillY + Math.round(pillH / 2), zw - 8);
+      ctx.fillText(z.label, zx + zw / 2, pillY + Math.round(pillH / 2), pillW - 8);
 
-      // Shrinking deadline progress bar directly inside the zone block
+      // Shrinking deadline progress bar directly beneath the nameplate
       if (queuedHere) {
         const ratio = Math.max(0, Math.min(1, queuedHere.remainingSec / Math.max(1, queuedHere.maxSec || 22)));
-        const barX = zx + 4;
-        const barY = zy + zh - (isMobileStage ? 8 : 8);
-        const barW = zw - 8;
+        const barX = pillX;
+        const barY = pillY + pillH + 2;
+        const barW = pillW;
         ctx.fillStyle = '#dce8e2';
         ctx.fillRect(barX, barY, barW, 5);
         ctx.fillStyle = ratio > 0.55 ? '#18a999' : ratio > 0.25 ? '#f4b829' : '#ea4f36';
@@ -923,7 +925,7 @@ export function createPixelStageRenderer(canvas) {
       // Alert indicator if crisis waiting here
       if (queuedHere || isSpatialTarget) {
         const pulse = Math.floor(animTime * 6) % 2 === 0;
-        const ay = zy - 10 + (pulse ? -2 : 0);
+        const ay = zy - 8 + (pulse ? -2 : 0);
         ctx.fillStyle = isSpatialTarget ? '#18a999' : pulse ? '#f9c22b' : accent;
         ctx.fillRect(zx + zw - 24, ay, 20, 20);
         ctx.strokeStyle = '#1d313a';
@@ -949,34 +951,109 @@ export function createPixelStageRenderer(canvas) {
       ctx.fillText(store.shortName || store.name, 200, 20, 172);
     }
 
-    // Draw Boss near top-right wall (unobstructed of store-2 right window!)
-    const frame = Math.floor(animTime * 4);
-    if (store && store.boss) {
-      const desktopBossX = store.id === 'store-2' ? Math.round(W * 0.72) - 24 : Math.round(W * 0.84) - 24;
-      drawBossSprite(
-        ctx,
-        isMobileStage ? W - 64 : desktopBossX,
-        isMobileStage ? 6 : Math.round(H * 0.14),
-        isMobileStage ? 3 : 3,
-        store.boss.spriteId,
-        frame
-      );
+    // Sync living walking NPC customers with activeQueue
+    const qMap = new Map(activeQueue.map((q) => [q.id, q]));
+    for (const q of activeQueue) {
+      if (!npcCustomers.some((c) => c.qid === q.id)) {
+        const zr = zoneRects.find((r) => r.id === q.event.zone) || zoneRects[0];
+        const tx = zr ? (zr.x + zr.w * 0.72) / W : 0.5;
+        const ty = zr ? Math.min(0.90, (zr.y + zr.h * 0.55) / H) : 0.6;
+        npcCustomers.push({
+          qid: q.id,
+          variant: nextCustVariant++,
+          x: 0.50,
+          y: 0.94,
+          tx,
+          ty,
+          mood: 'waiting',
+          leaving: false,
+          patience: 1,
+        });
+      }
     }
+    for (const c of npcCustomers) {
+      const q = qMap.get(c.qid);
+      if (q) {
+        c.patience = Math.max(0, Math.min(1, q.remainingSec / Math.max(1, q.maxSec || 22)));
+      } else if (!c.leaving) {
+        c.leaving = true;
+        c.mood = c.patience > 0.05 ? 'happy' : 'angry';
+        c.tx = 0.50;
+        c.ty = 1.04;
+      }
+      if (simDt > 0) {
+        const speed = c.leaving ? 3.2 : 4.0;
+        c.x += (c.tx - c.x) * Math.min(1, simDt * speed);
+        c.y += (c.ty - c.y) * Math.min(1, simDt * speed);
+      }
+    }
+    npcCustomers = npcCustomers.filter((c) => !(c.leaving && c.y > 0.99));
 
-    // Draw Player Avatar with Squash & Stretch + 0.08s Pure White Hit-Flash
+    // Y-Depth Sorted Characters (Boss + Walking NPC Customers + Player)
+    const frame = Math.floor(animTime * 4);
     const pDrawX = isMobileStage && focusedMobileCenter ? focusedMobileCenter.x : Math.round(playerPos.x * W);
     const pDrawY = isMobileStage && focusedMobileCenter ? focusedMobileCenter.y - 6 : Math.round(playerPos.y * H);
-    ctx.save();
-    ctx.translate(pDrawX, pDrawY + 12);
-    ctx.scale(scaleX, scaleY);
-    drawPlayerSprite(ctx, -24, -48, isMobileStage ? 3.4 : 3, gameState.profile, frame);
-    if (flashTimer > 0) {
-      ctx.fillStyle = '#ffffff';
-      ctx.globalAlpha = 0.78;
-      ctx.fillRect(-18, -44, 36, 42);
-      ctx.globalAlpha = 1;
+    const drawables = [];
+
+    if (store && store.boss) {
+      const desktopBossX = store.id === 'store-2' ? Math.round(W * 0.72) - 24 : Math.round(W * 0.84) - 24;
+      const bossY = isMobileStage ? 6 : Math.round(H * 0.14);
+      drawables.push({
+        y: bossY + 48,
+        draw: () => drawBossSprite(ctx, isMobileStage ? W - 64 : desktopBossX, bossY, 3, store.boss.spriteId, frame),
+      });
     }
-    ctx.restore();
+
+    for (const c of npcCustomers) {
+      const cx = Math.round(c.x * W) - 14;
+      const cy = Math.round(c.y * H) - 34;
+      const walking = Math.hypot(c.tx - c.x, c.ty - c.y) > 0.02;
+      drawables.push({
+        y: cy + 36,
+        draw: () => drawCustomerSprite(ctx, cx, cy, isMobileStage ? 2.6 : 3, c.variant, walking ? frame : (frame % 2), c.mood, c.patience),
+      });
+    }
+
+    drawables.push({
+      y: pDrawY + 14,
+      draw: () => {
+        ctx.save();
+        ctx.translate(pDrawX, pDrawY + 12);
+        ctx.scale(scaleX, scaleY);
+        drawPlayerSprite(ctx, -24, -48, isMobileStage ? 3.4 : 3, gameState.profile, frame);
+        if (flashTimer > 0) {
+          ctx.fillStyle = '#ffffff';
+          ctx.globalAlpha = 0.78;
+          ctx.fillRect(-18, -44, 36, 42);
+          ctx.globalAlpha = 1;
+        }
+        ctx.restore();
+      },
+    });
+
+    drawables.sort((a, b) => a.y - b.y);
+    for (const d of drawables) d.draw();
+
+    // Live Arcade COMBO / FEVER Banner on Stage
+    if ((gameState.combo >= 3 || gameState.activeModifier === 'fever2x') && W > 440) {
+      const isFev = gameState.activeModifier === 'fever2x';
+      const label = isFev ? `FEVER ×2 · ${gameState.combo} COMBO!` : `${gameState.combo} COMBO!`;
+      const bw = isFev ? 168 : 114;
+      const bx = W - bw - 12;
+      const by = Math.round(H * 0.27) + 10;
+      ctx.fillStyle = '#1d313a';
+      ctx.fillRect(bx + 2, by + 2, bw, 22);
+      ctx.fillStyle = isFev ? '#ea4f36' : '#f4b829';
+      ctx.fillRect(bx, by, bw, 22);
+      ctx.strokeStyle = '#1d313a';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(bx + 1, by + 1, bw - 2, 20);
+      ctx.fillStyle = isFev ? '#fffdf7' : '#1d313a';
+      ctx.font = '12px "Silkscreen", "DungGeunMo", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, bx + bw / 2, by + 11);
+    }
 
     // Fever border pulse
     if (gameState.activeModifier === 'fever2x') {
