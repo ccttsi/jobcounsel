@@ -305,7 +305,87 @@ html[data-jc-imm] .seal{display:none}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
 }
+
+/* =========================================================================
+   개성 복구 CP10 — «천칭 저울»(2026-12-06, 클로드)
+   · 재료: 흰 대리석 판 위 무쇠 천칭 + 청동 분동. 왼쪽 접시 = 수강 전 낼 돈(구리), 오른쪽 접시 = 기간 동안 받는 돈(녹청).
+   · 결과 머리의 도장 자리에 저울을 세운다 — 조건을 바꾸면 저울대가 무거운 쪽으로 기울며 한 번 출렁이고 멈춘다.
+   · 조건 칩은 손잡이 달린 분동 모양, 고르면 청동.
+   · 표시 글꼴 Orbit(SIL OFL) — 체감비용 숫자·결과 머리·한눈 비교 제목·저울 이름표에만. 본문은 Pretendard.
+   · 멍때림(assets/idle.js): 저울이 살짝 흔들렸다 제자리(n마다 흔들림 무늬 다름).
+   ========================================================================= */
+:root{
+  --bg:#eef0ed;--panel:#fbfcfa;--soft:#e9ece8;--line:#dde2dc;--line2:#c6cdc5;
+  --acc:#7d5124;--acc-soft:rgba(125,81,36,.08);--acc-line:rgba(125,81,36,.32);
+  --cost:#a3471f;--cost-soft:rgba(163,71,31,.09);
+  --ben:#226e5a;--ben-soft:rgba(34,110,90,.09);
+  --kd-iron:#2d3134;--kd-bronze:#8f5b26;--kd-bronze-2:#b07a3c;--kd-vein:rgba(90,100,95,.07);
+  --kd-disp:"Orbit","Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#0f1211;--panel:#171b1a;--soft:#1d2221;--line:#262d2b;--line2:#36403d;
+  --acc:#e0ad74;--acc-soft:rgba(224,173,116,.12);--acc-line:rgba(224,173,116,.34);
+  --cost:#ff9f7a;--cost-soft:rgba(255,159,122,.12);
+  --ben:#6fd3b5;--ben-soft:rgba(111,211,181,.12);
+  --kd-iron:#c9d0cc;--kd-bronze:#c98d4c;--kd-bronze-2:#e0ad74;--kd-vein:rgba(255,255,255,.025);
+}
+/* 대리석 판 */
+.panel,.rc,.cmpcard,.mb{border-color:var(--line);
+  background-image:linear-gradient(115deg,transparent 0 38%,var(--kd-vein) 39% 40%,transparent 41% 72%,var(--kd-vein) 73% 73.6%,transparent 74%)}
+.rc{border-radius:14px}
+.rc::after{display:none}
+html:not([data-jc-imm]) .rc{box-shadow:0 1px 0 var(--line2),0 14px 24px -20px rgba(30,40,35,.4)}
+.panel{border-radius:14px;box-shadow:none}
+/* 분동 칩 — 위가 둥근 손잡이 분동, 고르면 청동 */
+.chip{position:relative;border-radius:14px 14px 7px 7px}
+.chip::before{content:"";position:absolute;left:50%;top:-1px;width:14px;height:4px;margin-left:-7px;border-radius:0 0 4px 4px;background:var(--line2)}
+.chip[aria-pressed="true"]{background:linear-gradient(180deg,var(--kd-bronze-2),var(--kd-bronze));border-color:var(--kd-bronze);color:#fffaf2}
+.chip[aria-pressed="true"]::before{background:rgba(255,250,240,.55)}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#1a1007}
+.pchip[aria-pressed="true"],.tab[aria-selected="true"],.tog[aria-checked="true"]{border-color:var(--acc-line);background:var(--acc-soft);color:var(--acc)}
+@media (hover:hover){.pchip{transition:transform .2s cubic-bezier(.2,.9,.3,1)}.pchip:hover{transform:translateY(-2px)}}
+.pchip:active,.chip:active{transform:translateY(1px)}
+/* 결과 머리: 숫자 + 저울(도장 자리) */
+.rc-k,.rc-big b,.cmphd h2,.kd-pan b{font-family:var(--kd-disp)}
+.rc-big b{font-family:var(--sans);font-weight:850;letter-spacing:-.045em}
+.tab .n{display:none}
+.rc-k{font-weight:700;letter-spacing:0}
+.rc .seal{display:none}
+.rc .bar{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.kd-scale{position:relative;flex:none;width:200px;height:92px;container-type:inline-size;margin:-4px -4px 0 0}
+.kd-post{position:absolute;left:50%;bottom:6px;width:4px;height:64px;margin-left:-2px;border-radius:2px;background:var(--kd-iron)}
+.kd-post::after{content:"";position:absolute;left:50%;bottom:-6px;width:56px;height:7px;margin-left:-28px;border-radius:4px 4px 2px 2px;background:var(--kd-iron)}
+.kd-sway{position:absolute;inset:0;transform-origin:50% 22px}
+.kd-beam{position:absolute;left:17%;right:17%;top:20px;height:4px;border-radius:2px;background:var(--kd-iron);
+  transform:rotate(var(--kd-t,0deg));transition:transform .95s cubic-bezier(.3,1.7,.45,1)}
+.kd-beam::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--kd-bronze)}
+.kd-pan{position:absolute;top:22px;width:64px;display:flex;flex-direction:column;align-items:center;
+  transition:transform .95s cubic-bezier(.3,1.7,.45,1)}
+.kd-pan.l{left:calc(17% - 32px);transform:translateY(calc(var(--kd-k,0) * -33cqw))}
+.kd-pan.r{right:calc(17% - 32px);transform:translateY(calc(var(--kd-k,0) * 33cqw))}
+.kd-pan i{display:block;width:1.5px;height:24px;background:var(--kd-iron);opacity:.6}
+.kd-pan s{display:block;width:62px;height:12px;border-radius:0 0 32px 32px;text-decoration:none}
+.kd-pan.l s{background:var(--cost)}
+.kd-pan.r s{background:var(--ben)}
+.kd-pan b{margin-top:3px;font-size:11px;font-weight:700;line-height:1.2;color:var(--muted);white-space:nowrap}
+.cmpcard{border-radius:14px}
+.crow[data-cur="1"]{background:var(--acc-soft)}
+@media (max-width:430px){
+  .rc-h{flex-wrap:wrap}
+  .kd-scale{width:100%;max-width:260px;height:84px;margin:4px auto 0}
+}
+@media (prefers-reduced-motion:no-preference){
+  html[data-jc-idle] .kd-sway{animation:kdSway 4.6s cubic-bezier(.45,0,.3,1) both}
+  html[data-jc-idle][data-jc-idle-n="2"] .kd-sway{animation-name:kdSway2}
+  html[data-jc-idle][data-jc-idle-n="3"] .kd-sway{animation-name:kdNod}
+  @keyframes kdSway{0%,100%{transform:none}18%{transform:rotate(3.2deg)}38%{transform:rotate(-2.4deg)}58%{transform:rotate(1.4deg)}78%{transform:rotate(-.6deg)}}
+  @keyframes kdSway2{0%,100%{transform:none}20%{transform:rotate(-3deg)}42%{transform:rotate(2deg)}64%{transform:rotate(-1deg)}}
+  @keyframes kdNod{0%,100%{transform:none}25%{transform:translateY(-4px)}50%{transform:translateY(1px)}70%{transform:translateY(-1px)}}
+}
+html[data-jc-imm] .kd-beam,html[data-jc-imm] .kd-pan{transition:none}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbit&display=swap">
 </head>
 <body data-jc-tool="kdt-calc">
 <link rel="stylesheet" href="../assets/brand.css">
@@ -471,7 +551,29 @@ html[data-jc-imm] .seal{display:none}
     <span>국비지원 자부담 계산기</span><span class="sep">·</span><a href="../hud/">실무 상담 HUD</a><span class="sep">·</span><a href="../transit/">환승노선도</a><span class="sep">·</span><span>로그인 없이 사용 · 참고용 계산 · 화면 밖으로 내보내지 않습니다</span>
   </footer>
 </div>
+<script>
+/* CP10 «천칭 저울» — 결과 카드가 다시 그려질 때마다 같은 저울 한 벌을 머리에 다시 꽂고,
+   직전 기울기에서 새 기울기로 넘어가게 한다(transform 전환만, 상시 루프 없음). */
+(function(){
+  var res=document.getElementById('res');if(!res||!window.MutationObserver)return;
+  var sc=document.createElement('div');sc.className='kd-scale';sc.setAttribute('aria-hidden','true');
+  sc.innerHTML='<div class="kd-sway"><i class="kd-beam"></i><span class="kd-pan l"><i></i><s></s><b>낼 돈</b></span><span class="kd-pan r"><i></i><s></s><b>받는 돈</b></span></div><i class="kd-post"></i>';
+  var k=0,busy=false;
+  function num(el){return el?(+String(el.textContent).replace(/[^0-9]/g,'')||0):0}
+  function place(){
+    var h=res.querySelector('.rc-h');if(!h||busy)return;busy=true;
+    var cost=num(res.querySelector('.row dd.cost')),get=num(res.querySelector('.row.sum dd'));
+    var m=Math.max(cost,get),nk=m?Math.max(-1,Math.min(1,(get-cost)/m)):0;
+    var t=nk*9;
+    if(sc.parentNode!==h){sc.style.setProperty('--kd-t',(k*9)+'deg');sc.style.setProperty('--kd-k',Math.sin(k*9*Math.PI/180));h.appendChild(sc);void sc.offsetWidth;}
+    sc.style.setProperty('--kd-t',t+'deg');sc.style.setProperty('--kd-k',Math.sin(t*Math.PI/180));k=nk;
+    busy=false;
+  }
+  new MutationObserver(place).observe(res,{childList:true});
+})();
+</script>
 <script src="./app.js" defer></script>
+<script src="../assets/idle.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script src="../assets/prefs.js" defer></script>
 </body>
