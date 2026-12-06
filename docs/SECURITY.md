@@ -34,7 +34,7 @@
 
 | 규칙 | 내용 |
 |---|---|
-| `INTERNAL_DIRS` | `ops` `design` `docs` `drafts` `mlc` `.claude` `.github` `supabase` `functions` `android` — 폴더째 내부 |
+| `INTERNAL_DIRS` | `ops` `design` `docs` `drafts` `mlc` `.claude` `.agent` `.github` `supabase` `functions` `android` — 폴더째 내부 |
 | `INTERNAL_EXTS` | `md` `py` `sql` `tsv` `yml` `yaml` `sh` `toml` `cfg` `ini` — 어느 폴더에 있든 내부 |
 | 루트 점·밑줄 파일 | `.nojekyll` `.gitignore` `_headers` `_routes.json` — Pages 설정 파일도 배포 뒤 200이었다 |
 | `ALWAYS_PUBLIC` | `robots.txt` 만 예외 |
