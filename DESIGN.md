@@ -239,6 +239,7 @@ Contra Labs «Frontier Design Benchmark»의 슬롭 패턴이 가리키는 자�
 9. 무한 반복 애니메이션은 쓰지 않는다(필요하면 opacity만, 저채도, 3회 이내).
 10. **검수(수치로 남긴다)**: `document.getAnimations()`로 연출 중 keyframe·transition 속성이 `transform`·`opacity`뿐인지 확인하고, rAF 간격의 p95 ≤ 20ms·20ms 초과 프레임 0을 실측한다. `layout-shift`·`longtask` 항목도 0이어야 한다.
 11. **공통 모션은 전 보기에서 실증한다**(헌법 5-8, 2026-11-22) — 로고 방치 모션·방치 유도처럼 여러 지면이 함께 쓰는 움직임은 대문 한 곳에서 끝내지 않고 **기본·시드·매치**와 **시드·매치 대표 섹터**에서 «트리거가 걸리고 합성 변환 값이 실제로 변하는지»를 잰다(`python3 ops/qa/shared_ui_probe.py`). 레이아웃 속성을 전환하는 CSS는 `validate_repo.py --only motion`이 막는다.
+12. **섹터 멍때림 모션**(2026-12-06 태화님 지시 «가만히 보고 있을 때 심심하지 않게»): 섹터는 상시 루프 대신 공용 `assets/idle.js`의 박자만 쓴다 — 10초 넘게 입력이 없을 때 **매 분 00초에 5.0초** 동안 `html[data-jc-idle]`이 붙고(`data-jc-idle-n` = 1·2·3 순환으로 무늬를 바꿀 수 있다), 섹터 CSS가 그 안에서만 transform·opacity 한 번을 돌린다. 대문 방치 유도와 같은 정각이다. 화면이 가려졌거나 움직임 줄이기·집중 보기·안내 중이면 붙지 않는다. 손을 대면 즉시 떨어진다.
 
 ---
 
@@ -272,6 +273,7 @@ Contra Labs «Frontier Design Benchmark»의 슬롭 패턴이 가리키는 자�
 
 ### 3-4. 타이포
 - 글꼴: `"Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif`. 웹폰트 파일을 저장소에 넣지 않는다.
+- **섹터 고유 글꼴**(2026-12-06 태화님 지시): 본문은 위 글꼴 그대로 두고, 섹터마다 **제목·큰 숫자·꼬리표에만** 오픈 라이선스(SIL OFL) 글꼴 하나(필요하면 숫자용 하나 더)를 CDN(`fonts.googleapis.com`·`cdn.jsdelivr.net`)으로 `display=swap` 불러 쓴다. 섹터끼리 같은 표시 글꼴을 겹쳐 쓰지 않으며 장부(`design/studies/2026-12-06-sector-identity-ledger.md`)의 «글자» 칸에 이름을 적는다. 글꼴이 늦거나 막혀도 배치가 흔들리지 않게 크기·줄 높이는 대체 글꼴 기준으로 잡는다.
 - 크기: 본문 16, 보조 14–15, 캡션 12.5–13, 최소 11(장식 8.5). 제목은 `clamp()` — 대문 히어로 `clamp(36px, 9.4vw, 52px)` → 768px 이상 `clamp(40px, 5.4vw, 84px)`.
 - 자간 제목 `-.03~-.05em`, 본문 `-.01em`. 숫자는 `tabular-nums`. 제목 `text-wrap:balance`, 문단 `pretty`(공용 층).
 - 숫자 자리를 글자 폭으로 잡을 때는 `min-width:Nch` + `white-space:nowrap` — 고정 `width:Nch`는 기기 기본 글꼴에서 두 자리가 넘치는 순간 두 줄이 된다(§10, 2026-11-28).
