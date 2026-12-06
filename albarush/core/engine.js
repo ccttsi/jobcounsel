@@ -480,8 +480,13 @@ export function createGameEngine(bus, options = {}) {
         return { mechanic: m, question: cfg.question || '', options: (cfg.options || []).slice(), answerIndex: cfg.answerIndex || 0 };
       case 'multi_gauge':
         return { mechanic: m, labels: cfg.gauges || ['A', 'B'], vals: [0.42, 0.45], holdSec: 0, targetHoldSec: 1.0, min: 0.45, max: 0.90 };
-      case 'spatial_move':
-        return { mechanic: m, route: (cfg.route || ['phone', 'work', 'counter']).slice(), step: 0, wrong: 0 };
+      case 'spatial_move': {
+        const route = (cfg.route || ['phone', 'work', 'counter']).slice();
+        const stops = Array.isArray(cfg.stops) && cfg.stops.length
+          ? cfg.stops.slice()
+          : route.map((zid, i) => ({ zoneId: zid, sec: 3 + i * 4 }));
+        return { mechanic: m, route, stops, step: 0, wrong: 0 };
+      }
       case 'craft_stack':
         return {
           mechanic: m,
@@ -544,14 +549,20 @@ export function createGameEngine(bus, options = {}) {
           misses: 0,
           flash: 0,
         };
-      case 'rush_serve':
+      case 'rush_serve': {
+        const defaultCustomers = [
+          { clue: '카페인 없이 속 편한 차', short: '무카페인 차', answer: '캐모마일 티' },
+          { clue: '우유 소화 안 되는 라떼', short: '식물성 라떼', answer: '오트 라떼' },
+          { clue: '책 읽다 표시해 둘 소품', short: '책 표시용', answer: '우드 책갈피' },
+        ];
         return {
           mechanic: m,
-          customers: (cfg.customers || ['커피', '빵', '음료']).slice(),
-          tray: (cfg.tray || ['커피', '빵', '음료']).slice(),
+          customers: (cfg.customers || defaultCustomers).slice(),
+          tray: (cfg.tray || ['캐모마일 티', '오트 라떼', '우드 책갈피', '연어 져키']).slice(),
           served: 0,
           wrong: 0,
         };
+      }
       default:
         return null;
     }
@@ -978,7 +989,8 @@ export function createGameEngine(bus, options = {}) {
         const cur = ms.rounds[ms.index];
         if (!cur) return completeMiniGame(true, 1);
         const userSaidMatch = action === 'match';
-        if (userSaidMatch === cur.isMatch) ms.correct += 1;
+        const expected = cur.expectYes != null ? cur.expectYes : cur.isMatch;
+        if (userSaidMatch === expected) ms.correct += 1;
         else ms.wrong += 1;
         ms.index += 1;
         if (ms.index >= ms.rounds.length) {
@@ -1006,7 +1018,8 @@ export function createGameEngine(bus, options = {}) {
 
       case 'rush_serve': {
         const item = payload.item;
-        const expected = ms.customers[ms.served];
+        const cur = ms.customers[ms.served];
+        const expected = cur && typeof cur === 'object' ? cur.answer : cur;
         if (item === expected) {
           ms.served += 1;
           if (ms.served >= ms.customers.length) {

@@ -72,23 +72,32 @@ const STORE_THEMES = {
   'store-1': {
     zones: ['work', 'counter', 'hall', 'phone'],
     sort: {
-      leftLabel: '긴급 정비',
-      rightLabel: '캠핑 진열',
+      leftLabel: '진열 통과',
+      rightLabel: '검수 보류',
+      rule: '규정: [KC인증 + 재고 2개↑]만 진열 통과, 미달은 보류!',
       pool: [
-        { text: '느슨한 체인', side: 'left' }, { text: '마모 브레이크 패드', side: 'left' },
-        { text: '펑크 난 튜브', side: 'left' }, { text: '휘어진 스포크', side: 'left' },
-        { text: '헐거운 페달 볼트', side: 'left' }, { text: '녹슨 기어 케이블', side: 'left' },
-        { text: '원터치 텐트', side: 'right' }, { text: 'LED 캠핑 랜턴', side: 'right' },
-        { text: '접이식 우드 체어', side: 'right' }, { text: '티타늄 머그컵', side: 'right' },
-        { text: '침낭 파우치', side: 'right' }, { text: '휴대용 버너', side: 'right' },
+        { text: '카본 헬멧 · KC인증 · 재고 4', side: 'left' }, { text: 'LED 랜턴 · KC인증 · 재고 3', side: 'left' },
+        { text: '미니 펌프 · KC인증 · 재고 6', side: 'left' }, { text: '방수 장갑 · KC인증 · 재고 5', side: 'left' },
+        { text: '티타늄 버너 · KC인증 · 재고 2', side: 'left' }, { text: '후미등 · KC인증 · 재고 8', side: 'left' },
+        { text: '충전 랜턴 · 미인증 · 재고 5', side: 'right' }, { text: '체인 오일 · KC인증 · 재고 1', side: 'right' },
+        { text: '접이 체어 · 미인증 · 재고 3', side: 'right' }, { text: '브레이크 패드 · KC인증 · 재고 1', side: 'right' },
+        { text: '휴대 버너 · 미인증 · 재고 4', side: 'right' }, { text: '원터치 텐트 · KC인증 · 재고 0', side: 'right' },
       ],
     },
     recipes: [
-      { title: '바이크 풀정비 조립', parts: ['프레임', '체인', '패드', '오일'] },
-      { title: '캠핑 풀세트 패킹', parts: ['매트', '폴대', '타프', '랜턴'] },
-      { title: '휠셋 밸런스 세팅', parts: ['허브', '스포크', '림테이프', '타이어'] },
+      { title: '바이크 체인 정비 공정', parts: ['체인세척', '오일도포', '장력조절', '시운전'], distractors: ['안장교체', '스티커부착'] },
+      { title: '캠핑 텐트 설치 순서', parts: ['바닥매트', '폴대연결', '스킨고정', '팩박기'], distractors: ['랜턴충전', '설거지'] },
+      { title: '휠셋 튜브 교체 공정', parts: ['휠탈거', '튜브교체', '공기주입', '브레이크점검'], distractors: ['헬멧세척', '물통장착'] },
     ],
-    orders: ['체인오일', '헬멧', '랜턴', '장갑', '물통케이지', '펌프'],
+    serveClues: [
+      { clue: '체인에서 쇳소리 나요', short: '체인 소음', answer: '윤활 오일' },
+      { clue: '밤에 텐트 안이 어두워요', short: '텐트 조명', answer: 'LED 랜턴' },
+      { clue: '타이어 바람이 다 빠졌어요', short: '공기 부족', answer: '미니 펌프' },
+      { clue: '내리막에서 제동이 밀려요', short: '제동 불량', answer: '브레이크 패드' },
+      { clue: '손이 시리고 미끄러워요', short: '손 보호용', answer: '방수 장갑' },
+      { clue: '야간 주행 뒤차 경고용이요', short: '야간 안전', answer: '후미등' },
+      { clue: '바닥 한기가 올라와요', short: '바닥 냉기', answer: '발포 매트' },
+    ],
     pairs: ['렌치', '기어', '텐트', '랜턴', '헬멧', '체인'],
     pourTitle: '브레이크 오일 정량 주입',
     pourPrompt: '꾹 눌러 오일을 초록 눈금까지 정확히 채워라!',
@@ -105,23 +114,31 @@ const STORE_THEMES = {
   'store-2': {
     zones: ['work', 'hall', 'counter', 'phone'],
     sort: {
-      leftLabel: '전략 보드',
-      rightLabel: '레트로 팩',
+      leftLabel: '대여 가능',
+      rightLabel: '점검 보류',
+      rule: '규정: [구성품 완비 + 2인 이상]만 대여, 아니면 보류!',
       pool: [
-        { text: '카탄 확장판', side: 'left' }, { text: '스플렌더 칩셋', side: 'left' },
-        { text: '티켓 투 라이드', side: 'left' }, { text: '테라포밍 마스', side: 'left' },
-        { text: '윙스팬 카드팩', side: 'left' }, { text: '아줄 타일세트', side: 'left' },
-        { text: '8비트 슈팅 롬팩', side: 'right' }, { text: '고전 퍼즐 카트리지', side: 'right' },
-        { text: '픽셀 RPG 팩', side: 'right' }, { text: '아케이드 조이스틱', side: 'right' },
-        { text: '레트로 콘솔 케이블', side: 'right' }, { text: 'CRT 튜닝 키트', side: 'right' },
+        { text: '카탄 · 완비 · 3~4인', side: 'left' }, { text: '스플렌더 · 완비 · 2~4인', side: 'left' },
+        { text: '아줄 · 완비 · 2~4인', side: 'left' }, { text: '윙스팬 · 완비 · 2~5인', side: 'left' },
+        { text: '테라포밍 · 완비 · 2~5인', side: 'left' }, { text: '다빈치코드 · 완비 · 2~4인', side: 'left' },
+        { text: '카탄 확장 · 토큰1누락 · 4인', side: 'right' }, { text: '솔로 퍼즐 · 완비 · 1인전용', side: 'right' },
+        { text: '스플렌더 · 칩2분실 · 2~4인', side: 'right' }, { text: '1인 미궁 · 완비 · 1인전용', side: 'right' },
+        { text: '아줄 · 타일파손 · 2~4인', side: 'right' }, { text: '독고다이 퀴즈 · 완비 · 1인', side: 'right' },
       ],
     },
     recipes: [
-      { title: '아케이드 기판 조립', parts: ['메인보드', '롬칩', '조이스틱', '전원선'] },
-      { title: '보드게임 풀세팅', parts: ['맵보드', '토큰', '카드덱', '주사위'] },
-      { title: '레트로 방송 세팅', parts: ['캡처보드', 'CRT선', '마이크', '조명'] },
+      { title: '아케이드 기판 수리 공정', parts: ['전원차단', '기판점검', '부품교체', '재부팅'], distractors: ['코인투입', '음료세팅'] },
+      { title: '보드게임 테이블 세팅', parts: ['맵펼치기', '토큰배치', '카드배분', '선공결정'], distractors: ['박스반납', '점수정산'] },
+      { title: '레트로 방송 세팅 순서', parts: ['CRT연결', '캡처인식', '음량체크', '방송시작'], distractors: ['종료인사', '기판분해'] },
     ],
-    orders: ['주사위', '카드슬리브', '코인', '롬팩', '타이머', '음료'],
+    serveClues: [
+      { clue: '카드 모서리가 닳을까 봐요', short: '카드 보호', answer: '카드 슬리브' },
+      { clue: '1~6 랜덤으로 굴릴 거요', short: '확률 도구', answer: '메탈 주사위' },
+      { clue: '장고 방지 시간 제한용이요', short: '시간 측정', answer: '모래시계' },
+      { clue: '오락기 넣을 동전 바꿔줘요', short: '오락실 동전', answer: '전용 코인' },
+      { clue: '고전 슈팅 게임 카트리지요', short: '고전 팩', answer: '8비트 롬팩' },
+      { clue: '방향 조작감이 뻑뻑해요', short: '레버 교체', answer: '조이스틱' },
+    ],
     pairs: ['스틱', '코인', '주사위', '롬팩', '카드', '픽셀'],
     pourTitle: '아케이드 냉각수 정량 충전',
     pourPrompt: '꾹 눌러 냉각수를 적정 눈금까지 채워라!',
@@ -138,23 +155,31 @@ const STORE_THEMES = {
   'store-3': {
     zones: ['work', 'hall', 'counter', 'phone'],
     sort: {
-      leftLabel: '파스텔 굿즈',
-      rightLabel: '네온 에디션',
+      leftLabel: '정상 출고',
+      rightLabel: '불량 반송',
+      rule: '규정: [인쇄 오차 0mm + 밀봉 OK]만 출고, 아니면 불량!',
       pool: [
-        { text: '크림 아크릴 키링', side: 'left' }, { text: '피치 스티커팩', side: 'left' },
-        { text: '라벤더 마스킹테이프', side: 'left' }, { text: '민트 포토카드홀더', side: 'left' },
-        { text: '버터 캔버스 토트', side: 'left' }, { text: '로즈 엽서세트', side: 'left' },
-        { text: '사이버 네온 포스터', side: 'right' }, { text: '홀로그램 응원봉', side: 'right' },
-        { text: 'LED 아크릴 무드등', side: 'right' }, { text: '형광 뱃지 세트', side: 'right' },
-        { text: '글리터 폰스트랩', side: 'right' }, { text: '야광 키캡 세트', side: 'right' },
+        { text: '아크릴 키링 · 0mm · 밀봉OK', side: 'left' }, { text: '포카 홀더 · 0mm · 밀봉OK', side: 'left' },
+        { text: '스티커 팩 · 0mm · 밀봉OK', side: 'left' }, { text: '네온 포스터 · 0mm · 밀봉OK', side: 'left' },
+        { text: '에나멜 뱃지 · 0mm · 밀봉OK', side: 'left' }, { text: '감성 엽서 · 0mm · 밀봉OK', side: 'left' },
+        { text: '아크릴 키링 · 오차2mm · 밀봉OK', side: 'right' }, { text: '포카 홀더 · 0mm · 미밀봉', side: 'right' },
+        { text: '스티커 팩 · 오차1mm · 밀봉OK', side: 'right' }, { text: '네온 엽서 · 0mm · 봉투찢김', side: 'right' },
+        { text: '캔버스 토트 · 번짐2mm · 밀봉OK', side: 'right' }, { text: '마스킹 · 0mm · 미밀봉', side: 'right' },
       ],
     },
     recipes: [
-      { title: '커스텀 키링 제작', parts: ['아크릴', '인쇄지', '레진코팅', '리본고리'] },
-      { title: '팬덤 응원팩 포장', parts: ['슬리브', '포토카드', '스티커', '홀로봉투'] },
-      { title: '감성 엽서 굿즈셋', parts: ['코튼지', '금박인쇄', '트레싱지', '실링왁스'] },
+      { title: '커스텀 키링 제작 공정', parts: ['시안확인', '인쇄출력', '레진코팅', '리본고리'], distractors: ['택배폐기', '전원차단'] },
+      { title: '팬덤 굿즈 패키징 순서', parts: ['슬리브넣기', '완충포장', '스티커봉인', '송장부착'], distractors: ['잉크교체', '시안삭제'] },
+      { title: '감성 엽서 인쇄 공정', parts: ['용지세팅', '컬러보정', '금박인쇄', '재단마감'], distractors: ['재고반품', '박스테이프'] },
     ],
-    orders: ['키링', '스티커', '포카홀더', '마스킹', '뱃지', '엽서'],
+    serveClues: [
+      { clue: '가방에 달 투명 열쇠고리요', short: '가방 고리', answer: '아크릴 키링' },
+      { clue: '최애 사진 구김 방지 케이스', short: '사진 보호', answer: '포카 홀더' },
+      { clue: '다이어리 테두리 꾸밀 종이테이프', short: '다꾸 용품', answer: '마스킹테이프' },
+      { clue: '방 불 끄고 켤 조명 소품', short: '방 조명', answer: '네온 무드등' },
+      { clue: '에코백에 꽂을 금속 핀이요', short: '가방 핀', answer: '에나멜 뱃지' },
+      { clue: '선물에 끼울 짧은 메시지 카드', short: '편지 대체', answer: '감성 엽서' },
+    ],
     pairs: ['별빛', '하트', '리본', '팔레트', '스티커', '키링'],
     pourTitle: '커스텀 레진 정량 붓기',
     pourPrompt: '꾹 눌러 몰드 적정선까지 투명 레진을 채워라!',
@@ -171,23 +196,31 @@ const STORE_THEMES = {
   'store-4': {
     zones: ['counter', 'hall', 'work', 'phone'],
     sort: {
-      leftLabel: '강아지·고양이',
-      rightLabel: '도서·카페',
+      leftLabel: '안심 제공',
+      rightLabel: '제공 보류',
+      rule: '규정: [카페인 0mg + 알레르기 표기]만 제공, 아니면 보류!',
       pool: [
-        { text: '연어 동결건조 간식', side: 'left' }, { text: '캣닢 깃털 장난감', side: 'left' },
-        { text: '저자극 펫 브러시', side: 'left' }, { text: '노즈워크 방석', side: 'left' },
-        { text: '무향 발바닥 밤', side: 'left' }, { text: '산책용 하네스', side: 'left' },
-        { text: '신간 에세이집', side: 'right' }, { text: '그림책 초판본', side: 'right' },
-        { text: '디카페인 라떼 원두', side: 'right' }, { text: '허브 캐모마일 티', side: 'right' },
-        { text: '우드 독서대', side: 'right' }, { text: '패브릭 북커버', side: 'right' },
+        { text: '캐모마일 · 0mg · 표기OK', side: 'left' }, { text: '루이보스 · 0mg · 표기OK', side: 'left' },
+        { text: '연어 져키 · 0mg · 표기OK', side: 'left' }, { text: '오트 바닐라 · 0mg · 표기OK', side: 'left' },
+        { text: '보리차 · 0mg · 표기OK', side: 'left' }, { text: '고구마 쿠키 · 0mg · 표기OK', side: 'left' },
+        { text: '얼그레이 · 45mg · 표기OK', side: 'right' }, { text: '수제 간식 · 0mg · 표기누락', side: 'right' },
+        { text: '말차 라떼 · 60mg · 표기OK', side: 'right' }, { text: '치즈 스틱 · 0mg · 표기누락', side: 'right' },
+        { text: '아메리카노 · 120mg · 표기OK', side: 'right' }, { text: '허브 쿠키 · 0mg · 성분미상', side: 'right' },
       ],
     },
     recipes: [
-      { title: '시그니처 라떼 완성', parts: ['얼음컵', '오트밀크', '에스프레소', '시나몬'] },
-      { title: '댕냥이 웰컴 트레이', parts: ['물그릇', '수제간식', '매트', '장난감'] },
-      { title: '북카페 힐링 세트', parts: ['추천도서', '책갈피', '허브티', '쿠키'] },
+      { title: '시그니처 라떼 제조 공정', parts: ['원두분쇄', '샷추출', '우유스티밍', '라떼아트'], distractors: ['설거지', '책정리'] },
+      { title: '반려동물 웰컴 응대 순서', parts: ['체크인', '자리안내', '물그릇세팅', '간식제공'], distractors: ['조명소등', '마감청소'] },
+      { title: '북카페 힐링 트레이 세팅', parts: ['도서추천', '책갈피동봉', '허브티추출', '트레이서빙'], distractors: ['원두폐기', '바닥걸레'] },
     ],
-    orders: ['라떼', '허브티', '펫간식', '그림책', '쿠키', '담요'],
+    serveClues: [
+      { clue: '카페인 없이 속 편한 따뜻한 차', short: '무카페인 차', answer: '캐모마일 티' },
+      { clue: '우유 소화 안 되는 고소한 라떼', short: '식물성 라떼', answer: '오트 라떼' },
+      { clue: '강아지 알레르기 적은 생선 간식', short: '강아지 간식', answer: '연어 져키' },
+      { clue: '고양이 사냥 본능 자극할 장난감', short: '냥이 놀이', answer: '캣닢 깃털' },
+      { clue: '책 읽다 페이지 표시해 둘 소품', short: '페이지 표시', answer: '우드 책갈피' },
+      { clue: '산책 후 갈라진 발바닥 케어용', short: '발바닥 케어', answer: '보습 밤' },
+    ],
     pairs: ['라떼', '발바닥', '그림책', '쿠키', '고양이', '허브티'],
     pourTitle: '스팀 밀크 정량 붓기',
     pourPrompt: '꾹 눌러 라떼 컵의 적정선까지 밀크를 부어라!',
@@ -204,23 +237,31 @@ const STORE_THEMES = {
   'store-5': {
     zones: ['hall', 'counter', 'work', 'phone'],
     sort: {
-      leftLabel: 'VIP 진품',
-      rightLabel: '검수 보류',
+      leftLabel: 'VIP 쇼케이스',
+      rightLabel: '일반·보류',
+      rule: '규정: [보증서 유 + 감정가 5만↑]만 VIP, 아니면 일반·보류!',
       pool: [
-        { text: '80s 필름 카메라(보증서)', side: 'left' }, { text: '초판 LP 음반(미개봉)', side: 'left' },
-        { text: '한정판 스니커즈(정품탭)', side: 'left' }, { text: '빈티지 기계식 시계', side: 'left' },
-        { text: '디자이너 아트토이', side: 'left' }, { text: '친필 사인 포스터', side: 'left' },
-        { text: '시리얼 지워진 시계', side: 'right' }, { text: '박스 훼손 피규어', side: 'right' },
-        { text: '렌즈 곰팡이 카메라', side: 'right' }, { text: '라벨 오타 한정판', side: 'right' },
-        { text: '재봉선 불량 토트백', side: 'right' }, { text: '보증서 누락 LP', side: 'right' },
+        { text: '필름카메라 · 보증O · 12만', side: 'left' }, { text: '초판 LP · 보증O · 8만', side: 'left' },
+        { text: '기계식시계 · 보증O · 24만', side: 'left' }, { text: '한정 스니커즈 · 보증O · 19만', side: 'left' },
+        { text: '아트토이 · 보증O · 7만', side: 'left' }, { text: '사인 포스터 · 보증O · 6만', side: 'left' },
+        { text: '빈티지시계 · 보증X · 18만', side: 'right' }, { text: '기념 뱃지 · 보증O · 2.5만', side: 'right' },
+        { text: '필름바디 · 보증X · 9만', side: 'right' }, { text: '미니 키링 · 보증O · 3만', side: 'right' },
+        { text: '초판 LP · 보증X · 11만', side: 'right' }, { text: '엽서 세트 · 보증O · 1.5만', side: 'right' },
       ],
     },
     recipes: [
-      { title: 'VIP 낙찰품 패키징', parts: ['벨벳박스', '진품카드', '완충재', '골드실링'] },
-      { title: '라이브 방송 스튜디오', parts: ['링조명', '삼각대', '핀마이크', '가격판'] },
-      { title: '빈티지 카메라 세팅', parts: ['바디클린', '필름장착', '렌즈캡', '스트랩'] },
+      { title: 'VIP 경매 진행 순서', parts: ['진품감정', '시세조회', '호가입력', '낙찰타봉'], distractors: ['박스폐기', '가격할인'] },
+      { title: '낙찰품 프리미엄 패키징', parts: ['진품카드', '벨벳박스', '완충포장', '골드실링'], distractors: ['비닐봉투', '가격표부착'] },
+      { title: '빈티지 카메라 점검 순서', parts: ['렌즈클린', '셔터테스트', '필름장착', '스트랩결합'], distractors: ['물세척', '배터리폐기'] },
     ],
-    orders: ['카메라', 'LP음반', '스니커즈', '시계', '아트토이', '선글라스'],
+    serveClues: [
+      { clue: '아날로그 감성 35mm 촬영용이요', short: '35mm 촬영', answer: '필름 카메라' },
+      { clue: '턴테이블에 올려 들을 초판 음반', short: '턴테이블용', answer: '바이닐 LP' },
+      { clue: '태엽 감아 쓰는 손목 소장품', short: '태엽 손목', answer: '기계식 시계' },
+      { clue: '정품 여부 증명할 공식 서류요', short: '정품 증명', answer: '감정 보증서' },
+      { clue: '야외 햇빛 가릴 빈티지 안경', short: '햇빛 차단', answer: '선글라스' },
+      { clue: '한정 넘버링 책상 위 피규어', short: '한정 피규어', answer: '아트토이' },
+    ],
     pairs: ['망치', '카메라', 'LP판', '왕관', '시계', '다이아'],
     pourTitle: '경매장 스포트라이트 조도',
     pourPrompt: '꾹 눌러 쇼케이스 조도를 황금 구간에 맞춰라!',
@@ -237,23 +278,31 @@ const STORE_THEMES = {
   'store-6': {
     zones: ['counter', 'work', 'hall', 'phone'],
     sort: {
-      leftLabel: '앞열 (오늘 마감)',
-      rightLabel: '뒷열 (여유 재고)',
+      leftLabel: '정상 진열',
+      rightLabel: '폐기·보류',
+      rule: '규정: [유통기한 D-2 이상 + 정상포장]만 진열, 아니면 보류!',
       pool: [
-        { text: '참치마요 삼각김밥 (오늘 22시)', side: 'left' }, { text: '에그 샌드위치 (오늘 23시)', side: 'left' },
-        { text: '딸기 생크림빵 (오늘 자정)', side: 'left' }, { text: '훈제 닭가슴살 샐러드 (오늘)', side: 'left' },
-        { text: '바나나 우유 (내일 새벽)', side: 'left' }, { text: '제육 도시락 (오늘 21시)', side: 'left' },
-        { text: '매운 컵라면 (6개월 여유)', side: 'right' }, { text: '500ml 생수 (1년 여유)', side: 'right' },
-        { text: '아몬드 초코볼 (8개월)', side: 'right' }, { text: '제로 탄산캔 (10개월)', side: 'right' },
-        { text: 'A4 복사용지 (무기한)', side: 'right' }, { text: '건전지 4입팩 (3년 여유)', side: 'right' },
+        { text: '생수 500ml · D-90 · 정상포장', side: 'left' }, { text: '삼각김밥 · D-3 · 정상포장', side: 'left' },
+        { text: '컵라면 · D-60 · 정상포장', side: 'left' }, { text: '제로 탄산 · D-45 · 정상포장', side: 'left' },
+        { text: '초코볼 · D-30 · 정상포장', side: 'left' }, { text: '바나나우유 · D-4 · 정상포장', side: 'left' },
+        { text: '제육도시락 · D-0 · 정상포장', side: 'right' }, { text: '샌드위치 · D-3 · 포장훼손', side: 'right' },
+        { text: '에그샐러드 · D-1 · 정상포장', side: 'right' }, { text: '생크림빵 · D-5 · 밀봉불량', side: 'right' },
+        { text: '참치김밥 · D-0 · 정상포장', side: 'right' }, { text: '요거트 · D-6 · 뚜껑파손', side: 'right' },
       ],
     },
     recipes: [
-      { title: '면접 포트폴리오 제본', parts: ['컬러출력', '페이지정돈', '천공펀치', '링제본'] },
-      { title: '편의점 야식 콤보', parts: ['도시락', '컵라면', '젓가락', '영수증'] },
-      { title: '당일 특급 택배 접수', parts: ['무게측정', '완충포장', '운송장', '바코드스캔'] },
+      { title: '면접 포트폴리오 제본 공정', parts: ['컬러출력', '페이지정돈', '천공펀치', '링제본'], distractors: ['문서파쇄', '택배접수'] },
+      { title: '당일 특급 택배 접수 순서', parts: ['완충포장', '무게측정', '운송장부착', '바코드스캔'], distractors: ['복사기예열', '온수붓기'] },
+      { title: '야식 콤보 결제 마무리', parts: ['바코드스캔', '할인적용', '카드결제', '영수증출력'], distractors: ['재고폐기', '천공펀치'] },
     ],
-    orders: ['아이스커피', '삼각김밥', '컬러제본', '택배송장', '호빵', '우산'],
+    serveClues: [
+      { clue: '면접 서류 깔끔하게 묶어줘요', short: '서류 묶기', answer: '링 제본' },
+      { clue: '잠 깨야 해요, 차갑고 쓴 걸로', short: '시원한 카페인', answer: '아이스 아메' },
+      { clue: '한 손으로 빨리 먹을 김 요리', short: '간편 한 끼', answer: '삼각김밥' },
+      { clue: '지방으로 박스 보낼 주소 스티커', short: '배송 스티커', answer: '택배 송장' },
+      { clue: '갑자기 소나기가 쏟아지네요', short: '비 가림용', answer: '접이식 우산' },
+      { clue: '리모컨이 안 눌려서 전원용', short: '리모컨 전원', answer: 'AA 배터리' },
+    ],
     pairs: ['영수증', '택배', '복사기', '김밥', '커피', '바코드'],
     pourTitle: '아이스 아메리카노 정량',
     pourPrompt: '꾹 눌러 얼음컵 적정선까지 커피를 추출해라!',
@@ -271,29 +320,51 @@ const STORE_THEMES = {
 
 function makePosMath(storeId, rng) {
   const catalogs = {
-    'store-1': [['체인오일', 4500], ['장갑', 8200], ['랜턴', 12000], ['펌프', 6800]],
-    'store-2': [['코인 5개', 2500], ['음료', 3000], ['보드이용권', 6000], ['슬리브', 4500]],
-    'store-3': [['키링', 5500], ['스티커', 2800], ['포카홀더', 6200], ['엽서', 1500]],
-    'store-4': [['라떼', 4800], ['쿠키', 3200], ['펫간식', 4500], ['허브티', 5000]],
-    'store-5': [['입장패스', 7000], ['필름롤', 9500], ['포스터', 6500], ['뱃지', 4000]],
-    'store-6': [['삼각김밥', 1500], ['아이스커피', 2100], ['컬러출력', 1200], ['택배비', 3400]],
+    'store-1': [['체인오일', 4500], ['장갑', 8500], ['랜턴', 12000], ['펌프', 6500]],
+    'store-2': [['코인 5개', 2500], ['음료', 3500], ['이용권', 6000], ['슬리브', 4500]],
+    'store-3': [['키링', 5500], ['스티커', 2500], ['포카홀더', 6500], ['엽서', 1500]],
+    'store-4': [['라떼', 4800], ['쿠키', 3200], ['펫간식', 4500], ['허브티', 5500]],
+    'store-5': [['입장패스', 7000], ['필름롤', 9500], ['포스터', 6500], ['뱃지', 4500]],
+    'store-6': [['삼각김밥', 1600], ['아이스커피', 2300], ['컬러출력', 1400], ['택배비', 3500]],
   };
   const items = pickN(catalogs[storeId] || catalogs['store-6'], 2, rng);
-  const total = items[0][1] + items[1][1];
-  const paid = Math.ceil((total + 1000) / 5000) * 5000;
-  const change = paid - total;
-  const askChange = rng() > 0.45;
-  const ans = askChange ? change : total;
-  const deltas = shuffleWith([-1000, -500, 500, 1000, 1500], rng).slice(0, 3);
-  const rawOpts = [ans, ...deltas.map((d) => Math.max(500, ans + d))];
+  const mode = Math.floor(rng() * 3);
+  let question = '';
+  let ans = 0;
+
+  if (mode === 0) {
+    // Mode A: Quantity x2 + second item, compute exact change from 20k/30k
+    const total = items[0][1] * 2 + items[1][1];
+    const paid = Math.ceil((total + 1500) / 10000) * 10000;
+    ans = paid - total;
+    question = `${items[0][0]}(${items[0][1].toLocaleString()}) × 2 + ${items[1][0]}(${items[1][1].toLocaleString()}), ${paid.toLocaleString()}원 받음! 거스름돈은?`;
+  } else if (mode === 1) {
+    // Mode B: 10% or 20% membership discount on clean subtotal
+    const rawSum = items[0][1] + items[1][1];
+    const sum = Math.round(rawSum / 1000) * 1000;
+    const adjB = sum - items[0][1];
+    const discPct = rng() > 0.45 ? 10 : 20;
+    ans = Math.round(sum * (100 - discPct) / 100);
+    question = `${items[0][0]}(${items[0][1].toLocaleString()}) + ${items[1][0]}(${adjB.toLocaleString()}), 멤버십 ${discPct}% 할인 결제액은?`;
+  } else {
+    // Mode C: 2+1 event (3 items pay for 2) + second item total
+    ans = items[0][1] * 2 + items[1][1];
+    question = `${items[0][0]}(${items[0][1].toLocaleString()}) × 3 (2+1 행사) + ${items[1][0]}(${items[1][1].toLocaleString()}) 합계는?`;
+  }
+
+  // Tight plausible adult distractors (±200, ±300, ±500, ±1,000)
+  const deltas = shuffleWith([-1000, -500, -300, -200, 200, 300, 500, 1000], rng).slice(0, 3);
+  const rawOpts = [ans, ...deltas.map((d) => Math.max(200, ans + d))];
   const uniqueOpts = [...new Set(rawOpts)];
-  while (uniqueOpts.length < 4) uniqueOpts.push(ans + uniqueOpts.length * 500);
+  let step = 200;
+  while (uniqueOpts.length < 4) {
+    uniqueOpts.push(ans + step);
+    step += 300;
+  }
   const shuffled = shuffleWith(uniqueOpts.slice(0, 4), rng);
   const answerIndex = shuffled.indexOf(ans);
   return {
-    question: askChange
-      ? `${items[0][0]}(${items[0][1].toLocaleString()}) + ${items[1][0]}(${items[1][1].toLocaleString()}), ${paid.toLocaleString()}원 받음! 거스름돈은?`
-      : `${items[0][0]}(${items[0][1].toLocaleString()}) + ${items[1][0]}(${items[1][1].toLocaleString()}) 합계 금액은?`,
+    question,
     options: shuffled.map((v) => `${v.toLocaleString()}원`),
     answerIndex,
   };
@@ -310,9 +381,11 @@ function makeStroopRounds(rng) {
   const rounds = [];
   for (let i = 0; i < 4; i++) {
     const word = palette[Math.floor(rng() * palette.length)];
-    const match = rng() > 0.5;
-    const ink = match ? word : palette.filter((p) => p.name !== word.name)[Math.floor(rng() * (palette.length - 1))];
-    rounds.push({ word: word.name, colorHex: ink.hex, isMatch: match });
+    const isMatch = rng() > 0.5;
+    const ink = isMatch ? word : palette.filter((p) => p.name !== word.name)[Math.floor(rng() * (palette.length - 1))];
+    const mode = i === 0 ? 'match' : (rng() > 0.45 ? 'mismatch' : 'match');
+    const expectYes = mode === 'match' ? isMatch : !isMatch;
+    rounds.push({ word: word.name, colorHex: ink.hex, isMatch, mode, expectYes });
   }
   return rounds;
 }
@@ -337,19 +410,20 @@ export function buildStoreTemplatePool(store, rng) {
     ...tpl,
   });
 
-  // 1) craft_stack (Tycoon 4-layer recipe assembly — 3 distinct recipes!)
+  // 1) craft_stack (Real causal 4-step workflow sequencing + 2 distractor parts — NO answer spoilers!)
   th.recipes.forEach((rec, idx) => {
-    const order = shuffleWith(rec.parts, rng);
+    const order = rec.parts.slice();
+    const distractors = Array.isArray(rec.distractors) ? rec.distractors : ['불량부품', '마감정리'];
     push({
       id: `${sid}_proc_craft_${idx}`,
       mechanic: 'craft_stack',
       zone: z(idx),
       title: rec.title,
-      prompt: '주문 순서대로 재료를 아래에서 위로 조립해!',
+      prompt: '실제 작업 순서에 맞춰 4단계 부품을 골라 조립해! (불필요 부품 주의)',
       riasec: { R: 6, A: 5, C: 4 },
       ksa: ['주문조립', '순서정확'],
-      evidence: `${rec.title} 주문을 한 번의 실수도 없이 완성했다`,
-      minigameConfig: { recipe: order, palette: shuffleWith(rec.parts, rng) },
+      evidence: `${rec.title} 공정을 정확한 실무 순서로 완성했다`,
+      minigameConfig: { recipe: order, palette: shuffleWith([...order, ...distractors], rng) },
     });
   });
 
@@ -432,39 +506,39 @@ export function buildStoreTemplatePool(store, rng) {
     });
   }
 
-  // 7) rush_serve (Hybrid Tycoon+Reflex: 3-customer counter serving — 2 variants!)
+  // 7) rush_serve (Adult natural-language clue decoding — ZERO 1:1 literal word matching!)
   for (let v = 0; v < 2; v++) {
-    const tray = pickN(th.orders, 4, rng);
-    const customers = [0, 1, 2].map(() => tray[Math.floor(rng() * tray.length)]);
+    const picked = pickN(th.serveClues, 4, rng);
+    const customers = picked.slice(0, 3);
+    const tray = shuffleWith(picked.map((c) => c.answer), rng);
     push({
       id: `${sid}_proc_serve_${v}`,
       mechanic: 'rush_serve',
       zone: 'counter',
-      title: v === 0 ? '카운터 3인 동시 서빙' : '러시타임 릴레이 응대',
-      prompt: '손님 말풍선 주문을 보고 아래 트레이에서 딱 골라 서빙해!',
+      title: v === 0 ? '카운터 3인 맞춤 응대' : '러시타임 요청 추론 서빙',
+      prompt: '손님 요청을 읽고 딱 맞는 매장 상품을 골라 서빙해!',
       riasec: { S: 7, E: 5 },
-      ksa: ['고객서빙', '멀티응대'],
-      evidence: '줄 선 손님 3명의 주문을 실수 없이 서빙했다',
-      minigameConfig: { customers, tray: shuffleWith(tray, rng) },
+      ksa: ['고객서빙', '요구추론'],
+      evidence: '손님 3명의 요구를 정확히 파악해 맞춤 상품을 서빙했다',
+      minigameConfig: { customers, tray },
     });
   }
 
-  // 8) order_memory (FIXED: 100% prompt-matched step labels + shuffled order & buttons — 2 variants!)
+  // 8) order_memory (True working-memory recall — NO permanent sequence spoiler in prompt!)
   th.steps.forEach((stepList, idx) => {
     const syms = ['▲', '●', '■', '◆'];
     const seq = shuffleWith(syms, rng);
     const symbolLabels = {};
     syms.forEach((s, i) => { symbolLabels[s] = stepList[i]; });
-    const promptSeq = seq.map((s) => symbolLabels[s]).join(' → ');
     push({
       id: `${sid}_proc_mem_${idx}`,
       mechanic: 'order_memory',
       zone: z(idx + 1),
       title: `4단계 ${stepList[0]}·${stepList[3]} 공정`,
-      prompt: `${promptSeq} 순서대로 정확히 눌러라!`,
+      prompt: '잠깐 표시되는 4단계 공정 순서를 외운 뒤 그대로 입력해!',
       riasec: { C: 7, I: 5 },
       ksa: ['절차준수', '작업기억'],
-      evidence: '4단계 작업 공정을 정확한 순서로 완수했다',
+      evidence: '4단계 작업 공정을 정확한 순서로 기억해 완수했다',
       minigameConfig: {
         sequence: seq,
         symbolLabels,
@@ -473,17 +547,17 @@ export function buildStoreTemplatePool(store, rng) {
     });
   });
 
-  // 9) swipe_sort (Randomized 4-item draw from 12-item store pool — 2 variants!)
+  // 9) swipe_sort (2-condition Papers-Please style inspection with single-condition traps!)
   for (let v = 0; v < 2; v++) {
     push({
       id: `${sid}_proc_sort_${v}`,
       mechanic: 'swipe_sort',
       zone: z(v + 2),
-      title: v === 0 ? `${th.sort.leftLabel}·${th.sort.rightLabel} 분류` : '입고 물량 퀵 분류',
-      prompt: `${th.sort.leftLabel}은 왼쪽, ${th.sort.rightLabel}은 오른쪽으로!`,
+      title: v === 0 ? `${th.sort.leftLabel}·${th.sort.rightLabel} 검수` : '입고 물량 2중 조건 검수',
+      prompt: th.sort.rule || `${th.sort.leftLabel}은 왼쪽, ${th.sort.rightLabel}은 오른쪽으로!`,
       riasec: { C: 6, R: 4 },
-      ksa: ['재고분류', '선입선출'],
-      evidence: '입고 상품을 기준에 맞춰 빠르게 분류했다',
+      ksa: ['재고분류', '기준검수'],
+      evidence: '2중 검수 기준에 맞춰 입고 상품을 정확히 판별했다',
       minigameConfig: {
         leftLabel: th.sort.leftLabel,
         rightLabel: th.sort.rightLabel,
@@ -564,16 +638,23 @@ export function buildStoreTemplatePool(store, rng) {
     evidence: '이중 장비 게이지를 안정 구간으로 복구했다',
     minigameConfig: { gauges: th.gauges || ['앞바퀴 PSI', '뒷바퀴 PSI'] },
   });
+  const spatialRoute = pickN(th.zones, 3, rng);
+  const slaPresets = [[2, 5, 9], [3, 6, 11], [4, 8, 13]];
+  const slaSecs = slaPresets[Math.floor(rng() * slaPresets.length)];
+  const spatialStops = shuffleWith(
+    spatialRoute.map((zid, i) => ({ zoneId: zid, sec: slaSecs[i] })),
+    rng
+  );
   push({
     id: `${sid}_proc_spatial_0`,
     mechanic: 'spatial_move',
     zone: 'hall',
-    title: '매장 3구역 순회 점검',
-    prompt: '표시되는 다음 구역 버튼을 순서대로 빠르게 이동해!',
+    title: '긴급 구역 우선순위 순회',
+    prompt: '남은 시간이 가장 짧은 구역부터 순서대로 순회해!',
     riasec: { R: 5, E: 5, S: 3 },
-    ksa: ['동선관리', '현장기동'],
-    evidence: '최단 동선으로 매장 3구역 순회 점검을 마쳤다',
-    minigameConfig: { route: pickN(th.zones, 3, rng) },
+    ksa: ['동선관리', '우선순위판단'],
+    evidence: '긴급도 우선순위에 맞춰 매장 3구역 순회 점검을 마쳤다',
+    minigameConfig: { route: spatialRoute, stops: spatialStops },
   });
 
   return templates;
