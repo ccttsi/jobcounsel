@@ -564,19 +564,19 @@ html[data-theme="dark"] .dm-btn.primary {
 }
 .dm-bad-hl {
   position: absolute;
-  left: 14px;
-  right: 16px;
-  height: 13px;
-  border-radius: 1.5px;
-  background: rgba(180, 35, 24, 0.3);
+  left: 12.5%;
+  right: 14%;
+  height: 7.6%;
+  border-radius: 0;
+  background: rgba(179, 38, 30, 0.26);
   border-left: 3px solid var(--seal);
   opacity: 0;
   animation: dmBadLine 24s linear infinite;
   animation-delay: calc(-4s * var(--i, 0) + var(--dm-shift, 0s));
 }
-.dm-bad-hl.row-1 { top: 34%; }
-.dm-bad-hl.row-2 { top: 46%; }
-.dm-bad-hl.row-3 { top: 58%; }
+.dm-bad-hl.row-1 { top: 37.6%; height: 7.8%; left: 13.5%; right: 14.5%; }
+.dm-bad-hl.row-2 { top: 48.5%; height: 7.4%; }
+.dm-bad-hl.row-3 { top: 60.5%; height: 7.4%; }
 .dm-verdict {
   position: absolute;
   inset: 0;
@@ -1036,7 +1036,6 @@ html[data-theme="dark"] .dm-btn.primary {
   .dm-scanner-bay { min-height: 170px; --dm-scan-y: 106px; --dm-ex-x: 78px; --dm-ex-y: 26px; }
   .dm-doc { width: 102px; height: 126px; }
   .dm-verdict svg { width: 60px; height: 60px; }
-  .dm-bad-hl { left: 11px; right: 12px; height: 10px; }
 }
 @media (max-width: 899px) {
   .dm-dossier { grid-template-columns: 1fr; }
@@ -1047,6 +1046,12 @@ html[data-theme="dark"] .dm-btn.primary {
   }
   .dm-split { grid-template-columns: 1fr; gap: 1.25rem; }
   .dm-tab-ink { display: none; }
+}
+@media (max-width: 767px) {
+  .dm-bad-hl { left: 12%; right: 14%; height: 7.5%; }
+  .dm-bad-hl.row-1 { top: 39.5%; left: 14%; right: 15%; }
+  .dm-bad-hl.row-2 { top: 41%; }
+  .dm-bad-hl.row-3 { top: 63.2%; }
 }
 @media (max-width: 720px) {
   .dm-sub-banner { grid-template-columns: 1fr; gap: 0.65rem; }
@@ -1063,7 +1068,6 @@ html[data-theme="dark"] .dm-btn.primary {
   .dm-tray-full { display: none; }
   .dm-doc { width: 74px; height: 92px; }
   .dm-verdict svg { width: 44px; height: 44px; }
-  .dm-bad-hl { left: 9px; right: 10px; height: 8px; }
   .dm-score-cell { padding: 0.65rem 0.7rem; gap: 0.5rem; }
   .dm-gauge-ring { width: 2.65rem; height: 2.65rem; }
   .dm-gauge-score { font-size: 1.25rem; }
