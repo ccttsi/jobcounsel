@@ -233,6 +233,108 @@ a{color:inherit}
 .loading{padding:30px 0;font-size:15px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 html[data-jc-imm] .hd .brand,html[data-jc-imm] .pv{display:none}
+
+/* ═══ 개성 복구(2026-12-06) · 내담자 언어 번역기 = «대역 사전·통역 노트» ═══
+   재료: 흑연색 «원어» 판 + 밝은 «풀이» 판을 나란히(두 면) · 가운데 제본선
+   글자: 원어는 고정폭 굵게, 풀이는 고딕 600 / 색: 흑연 + 청록 + (비하 경고만) 빨강
+   구조: 첫머리 두 면(왼쪽 원어판 = 제목, 오른쪽 풀이판 = 찾기) · 목록은 원어 칸 | 뜻 칸 대역 · 상세는 흑연 머리띠 + 풀이 본문
+   서명: 행에 올리면 뜻이 건너오듯 밀려 들어오고, 고른 말은 원어 칸이 흑연으로 / 큰 글씨: 제목이 안내판처럼 한 글자씩 뒤집힘 */
+:root{
+  --bg:#efefec;--panel:#fbfbf9;--soft:#e5e6e2;--line:#d8d9d4;--line-2:#babcb5;
+  --ink:#1d2121;--muted:#4c5352;--dim:#596060;
+  --acc:#126270;--acc-soft:rgba(18,98,112,.09);--on-acc:#f4fbfb;
+  --gr:#262b2c;--gr-2:#323839;--gr-ink:#e7ecea;--gr-dim:#a9b3b1;
+}
+:root[data-jc-tone="sepia"]{--bg:#ebe6da;--panel:#f6f2e8;--soft:#e1dccf}
+:root[data-theme="dark"]{
+  --bg:#0c0e0f;--panel:#141819;--soft:#1a1f20;--line:#252b2c;--line-2:#374041;
+  --ink:#e4e9e8;--muted:#a6b0ae;--dim:#95a09e;
+  --acc:#7fd0dc;--acc-soft:rgba(127,208,220,.11);--on-acc:#071315;
+  --gr:#1e2526;--gr-2:#283031;--gr-ink:#e7ecea;--gr-dim:#9fabaa;
+}
+.ib{border-radius:6px}
+.eye{letter-spacing:0;font-family:var(--sans)}
+
+/* 첫머리: 두 면 — 왼쪽 원어판(흑연), 오른쪽 풀이판 */
+.hero{gap:0;padding:0;margin-top:14px;border:1px solid var(--line-2);border-radius:6px;overflow:hidden;background:var(--panel)}
+.hero .h-l{padding:20px 18px 18px;background:var(--gr);color:var(--gr-ink)}
+.hero .h-r{padding:16px 18px 14px}
+.hero h1{font-weight:850;color:var(--gr-ink)}
+.hero h1 em{color:var(--acc);font-family:var(--mono);font-weight:800;letter-spacing:-.03em}
+:root:not([data-theme="dark"]) .hero h1 em{color:#8fd8e3}
+.hero .lead{color:var(--gr-dim)}
+@media (min-width:900px){
+  .hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:0;padding:0}
+  .hero .h-l{padding:26px 28px 22px;align-content:center}
+  .hero .h-r{padding:22px 26px 18px;align-content:center;border-left:1px solid var(--line-2);box-shadow:inset 6px 0 8px -8px rgba(0,0,0,.35)}
+}
+.qbar{border-radius:4px;box-shadow:none;border-width:1px}
+.qbar input{font-family:var(--mono);font-weight:700;letter-spacing:-.01em}
+.qbar input::placeholder{font-family:var(--sans)}
+.qbar .q-go{border-radius:3px;background:var(--gr);color:var(--gr-ink)}
+.quick button{font-family:var(--mono);font-weight:700}
+.quick button::before{border-radius:3px}
+.quick button:hover::before{background:var(--gr);border-color:var(--gr)}
+.quick button:hover{color:var(--gr-ink)}
+
+@media (min-width:900px) and (max-width:1199px){
+  .hero{margin-top:10px}
+  .hero .h-l{padding:16px 20px 14px}
+  .hero .h-r{padding:14px 20px 12px}
+  .hero .lead{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+}
+
+/* 분야 탭·묶음: 각진 색인 칸 */
+.tabs{gap:1px;border:1px solid var(--line-2);border-radius:4px;overflow:hidden;background:var(--line-2)}
+.tabs button{border:0;border-radius:0;background:var(--panel)}
+.tabs button[aria-selected="true"]{background:var(--gr);color:var(--gr-ink)}
+.tabs button[aria-selected="true"] small{color:var(--gr-dim);opacity:1}
+.grps button{border-radius:3px}
+.grps button[aria-pressed="true"]{background:var(--gr);border-color:var(--gr);color:var(--gr-ink)}
+.grps button[aria-pressed="true"] small{color:var(--gr-dim)}
+
+/* 목록: 원어 칸 | 뜻 칸 대역 */
+.lst-h{border-bottom:2px solid var(--gr)}
+.row{border-radius:0;padding-left:0}
+.r-t b{font-family:var(--mono);font-weight:800;letter-spacing:-.02em}
+.r-e{transition:transform .3s cubic-bezier(.2,.8,.2,1),color .2s}
+.row:hover{background:transparent}
+@media (hover:hover){.row:hover .r-e{transform:translateX(6px);color:var(--acc)}}
+@media (min-width:900px){
+  .r-m{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);align-items:center;column-gap:12px}
+  .r-t{padding:6px 8px;border-right:1px solid var(--line-2);align-self:stretch;align-content:center}
+  .r-e{margin-top:0;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+}
+.row[aria-current="true"]{background:var(--acc-soft);box-shadow:none}
+.row[aria-current="true"] .r-t{background:var(--gr);color:var(--gr-ink)}
+.row[aria-current="true"] .r-t small{color:var(--gr-dim)}
+@media (max-width:899px){.r-t{padding:2px 8px 0}.r-e{padding:0 8px}.row[aria-current="true"] .r-t{padding-top:4px;padding-bottom:4px}}
+.r-b{border-radius:3px}
+.pg button{border-radius:3px}
+
+/* 상세: 흑연 머리띠(원어) + 풀이 본문 */
+.card{border-radius:6px;box-shadow:none}
+.c-hd{padding:14px 16px 12px;background:var(--gr);color:var(--gr-ink);border-bottom:0;border-radius:4px}
+@media (min-width:900px){.c-hd{padding:18px 20px 14px}}
+.c-hd h2{font-family:var(--mono);letter-spacing:-.02em}
+.c-path{color:#8fd8e3}
+:root[data-theme="dark"] .c-path{color:var(--acc)}
+.c-sub{color:var(--gr-dim)}
+.c-sub b{color:var(--gr-ink)}
+.c-top .badge{border-radius:3px}
+.c-hd .badge{color:#8fd8e3;border-color:rgba(143,216,227,.55);background:transparent}
+:root[data-theme="dark"] .c-hd .badge{color:var(--acc);border-color:var(--acc)}
+.blk.b-ban{border-left-width:1px;border-top-width:3px;border-radius:4px}
+.blk.b-ban.is-forbid{border-left-width:2px;border-top-width:5px}
+.lks a{border-radius:3px}
+.card-hint{border-radius:6px}
+
+/* 큰 글씨: 제목이 안내판처럼 한 글자씩 뒤집힌다(처음 한 번) */
+@keyframes trFlap{from{opacity:0;transform:perspective(400px) rotateX(-88deg)}}
+.hero h1 .ch{display:inline-block;transform-origin:50% 50%}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-jc-imm]) .hero.flap .ch{animation:trFlap .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 55ms + 120ms)}
+}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
@@ -279,6 +381,16 @@ html[data-jc-imm] .hd .brand,html[data-jc-imm] .pv{display:none}
         <div class="quick" id="quick" role="group" aria-label="자주 듣는 말"></div>
       </div>
     </section>
+    <script>
+    /* 제목을 안내판처럼 한 글자씩(처음 한 번). 읽는 소리는 aria-label 한 줄. 줄인 움직임·집중 보기에서는 나누지 않는다 */
+    (function(){var hero=document.querySelector('.hero'),h1=hero&&hero.querySelector('h1');if(!h1||!window.matchMedia)return;
+      if(matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.hasAttribute('data-jc-imm'))return;
+      h1.setAttribute('aria-label',(h1.innerText||h1.textContent).replace(/\s+/g,' ').trim());var n=0;
+      (function walk(el){Array.prototype.slice.call(el.childNodes).forEach(function(c){
+        if(c.nodeType===3){var f=document.createDocumentFragment();Array.prototype.forEach.call(c.textContent,function(ch){if(/\s/.test(ch)){f.appendChild(document.createTextNode(ch));return;}var s=document.createElement('span');s.className='ch';s.setAttribute('aria-hidden','true');s.style.setProperty('--i',n++);s.textContent=ch;f.appendChild(s);});el.replaceChild(f,c);}
+        else if(c.nodeType===1)walk(c);});})(h1);
+      hero.classList.add('flap');setTimeout(function(){hero.classList.remove('flap');},n*55+900);})();
+    </script>
 
     <div class="tabs" id="tabs" role="tablist" aria-label="분야"></div>
     <div class="grps" id="grps" role="group" aria-label="상위 카테고리" hidden></div>
