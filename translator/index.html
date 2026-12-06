@@ -285,13 +285,10 @@ html[data-jc-imm] .hd .brand,html[data-jc-imm] .pv{display:none}
 }
 
 /* 분야 탭·묶음: 각진 색인 칸 */
-.tabs{gap:0;border:1px solid var(--line-2);border-radius:4px;overflow:hidden;background:var(--panel)}
-.tabs button{border:0;border-radius:0;border-left:1px solid var(--line)}
-.tabs button:first-child{border-left:0}
+.tabs{gap:1px;border:1px solid var(--line-2);border-radius:4px;overflow:hidden;background:var(--line-2)}
+.tabs button{border:0;border-radius:0;background:var(--panel)}
 .tabs button[aria-selected="true"]{background:var(--gr);color:var(--gr-ink)}
 .tabs button[aria-selected="true"] small{color:var(--gr-dim);opacity:1}
-@media (max-width:599px){.tabs button:nth-child(5n+1){border-left:0}.tabs button:nth-child(n+6){border-top:1px solid var(--line)}}
-@media (min-width:600px) and (max-width:899px){.tabs button:nth-child(7n+1){border-left:0}.tabs button:nth-child(n+8){border-top:1px solid var(--line)}}
 .grps button{border-radius:3px}
 .grps button[aria-pressed="true"]{background:var(--gr);border-color:var(--gr);color:var(--gr-ink)}
 .grps button[aria-pressed="true"] small{color:var(--gr-dim)}
@@ -316,9 +313,9 @@ html[data-jc-imm] .hd .brand,html[data-jc-imm] .pv{display:none}
 .pg button{border-radius:3px}
 
 /* 상세: 흑연 머리띠(원어) + 풀이 본문 */
-.card{border-radius:6px;overflow:hidden;padding:0;box-shadow:none}
-.c-hd{padding:16px 18px 14px;background:var(--gr);color:var(--gr-ink);border-bottom:0}
-@media (min-width:900px){.c-hd{padding:20px 22px 16px}}
+.card{border-radius:6px;box-shadow:none}
+.c-hd{padding:14px 16px 12px;background:var(--gr);color:var(--gr-ink);border-bottom:0;border-radius:4px}
+@media (min-width:900px){.c-hd{padding:18px 20px 14px}}
 .c-hd h2{font-family:var(--mono);letter-spacing:-.02em}
 .c-path{color:#8fd8e3}
 :root[data-theme="dark"] .c-path{color:var(--acc)}
@@ -327,9 +324,6 @@ html[data-jc-imm] .hd .brand,html[data-jc-imm] .pv{display:none}
 .c-top .badge{border-radius:3px}
 .c-hd .badge{color:#8fd8e3;border-color:rgba(143,216,227,.55);background:transparent}
 :root[data-theme="dark"] .c-hd .badge{color:var(--acc);border-color:var(--acc)}
-.card>.blk,.card>.c-src,.card>*:not(.c-hd){margin-left:18px;margin-right:18px}
-@media (min-width:900px){.card>*:not(.c-hd){margin-left:22px;margin-right:22px}}
-.card>*:last-child{margin-bottom:14px}
 .blk.b-ban{border-left-width:1px;border-top-width:3px;border-radius:4px}
 .blk.b-ban.is-forbid{border-left-width:2px;border-top-width:5px}
 .lks a{border-radius:3px}
