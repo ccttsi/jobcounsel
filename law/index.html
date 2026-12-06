@@ -16,6 +16,9 @@ document.documentElement.setAttribute('data-theme',t);})();
 <title>직업상담 법전 · 법령·조례 검색기</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@700;900&display=swap">
 <style>
 :root{
   --bg:#faf6ef;--panel:#fffdf8;--soft:#f4eee3;--line:#e9e0d2;--line-2:#d8ccb9;
@@ -385,6 +388,23 @@ html.book-mode .foot,html.book-mode .jc-next{display:none}
   html:not([data-jc-imm]):not(.law-view):not(.book-mode) .hero.open1{animation:lawOpen .9s cubic-bezier(.2,.8,.2,1) .1s both}
 }
 
+/* 보강(2026-12-06): 글꼴 = Gothic A1 900(표지 제목·법령 제목·조문 번호), 본문은 Pretendard */
+.hero h1,.lawhead h2,.paper h3,.res-h b,.r-no{font-family:"Gothic A1",var(--sans)}
+.hero h1,.lawhead h2,.paper h3{font-weight:900}
+.r-no{font-weight:700}
+/* 책등 단추: 올리면 책을 빼듯 옆으로 4px */
+@media (hover:hover){.bookBtn{transition:transform .25s cubic-bezier(.2,.8,.2,1)}.bookBtn:hover{transform:translateX(4px)}}
+/* 멍때림(assets/idle.js): n1 엄지 색인이 차례로 살짝 나옴 · n2 표지가 살짝 들렸다 닫힘 · n3 금박 제목이 다시 눌림 */
+.rows li:nth-child(2){--ld:.1s}.rows li:nth-child(3){--ld:.2s}.rows li:nth-child(4){--ld:.3s}.rows li:nth-child(5){--ld:.4s}.rows li:nth-child(6){--ld:.5s}.rows li:nth-child(n+7){--ld:.6s}
+@keyframes lawIdleThumb{0%,100%{transform:translateX(0)}40%,60%{transform:translateX(6px)}}
+@keyframes lawIdleLift{0%,100%{transform:perspective(1400px) rotateY(0)}45%{transform:perspective(1400px) rotateY(-7deg)}}
+@keyframes lawIdleFoil{0%,100%{opacity:1;transform:scale(1)}30%{opacity:.55;transform:scale(1.015)}}
+@media (prefers-reduced-motion:no-preference){
+  html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) .row .r-no{animation:lawIdleThumb 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--ld,0s)}
+  html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]):not(.law-view):not(.book-mode) .hero{animation:lawIdleLift 1.6s cubic-bezier(.3,.7,.3,1) both}
+  html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .hero h1{animation:lawIdleFoil 1.4s ease-in-out both;transform-origin:0 50%}
+}
+
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
@@ -461,6 +481,7 @@ html.book-mode .foot,html.book-mode .jc-next{display:none}
 
 <script>/* 표지 열림은 처음 한 번만 — 상세에서 돌아와도 다시 돌지 않게 */(function(){var h=document.querySelector('.hero.open1');if(h)h.addEventListener('animationend',function(){h.classList.remove('open1');});})();</script>
 <script src="./app.js" defer></script>
+<script src="../assets/idle.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script src="../assets/prefs.js" defer></script>
 </body>
