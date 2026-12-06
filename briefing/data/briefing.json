@@ -1,6 +1,6 @@
 {
  "schema_version": "1.4.0",
- "updated_at": "2026-12-06T07:11:38+09:00",
+ "updated_at": "2026-12-06T23:10:39+09:00",
  "edition": {
   "date": "2026-12-06",
   "weekday": "일",
@@ -952,492 +952,78 @@
   {
    "id": "c05",
    "order": 5,
-   "track": "A",
-   "category": "해외 노동시장",
-   "theme_key": "th-global-labor",
-   "theme_label": "해외 노동시장",
-   "region": "global",
-   "issue_id": "iss-canada-lfs-2026m11",
-   "title": "캐나다 11월 취업자 2만4,000명 — 실업률 6.4%, 청년은 13.4%",
-   "kicker": "실업률 6.4%(-0.3%p) · 전일제 +4만7,000명",
-   "three_step": {
-    "what": "캐나다 고용이 11월에 2만4,000명(+0.1%) 늘며 10월의 보합(-4,700명)에서 반등했다. 실업률은 0.3%포인트 내린 6.4%였는데, 일자리가 크게 늘기보다 구직자가 5만7,000명 줄어든 영향이 컸다.",
-    "evidence": "캐나다 통계청이 2026-12-04 낸 11월 노동력조사에서 취업자는 2,112만4,000명, 고용률 60.5%, 경제활동참가율 64.7%(-0.1%p)다. 전일제 +4만7,000명, 시간제 -2만3,000명. 청년(15~24세) 실업률은 13.4%로 2023년 10월 이후 코로나 이전 평균(10.8%)을 웃돌고, 청년 고용은 전년 대비 9만1,000명(-3.3%) 줄었다. 27주 이상 장기실업 비중은 23.5%로 2017~2019년 평균(17.2%)보다 높다.",
-    "implication": "실업률 하락을 '채용 회복'으로 읽지 않도록 참가율·구직자 수와 함께 보게 하고, 내담자의 구직 기간이 27주를 넘는지 먼저 확인하라."
-   },
-   "key_numbers": [
-    {
-     "label": "실업률",
-     "value": "6.4%",
-     "delta": "-0.3%p",
-     "period": "2026년 11월"
-    },
-    {
-     "label": "취업자 증감",
-     "value": "+2만4,000명",
-     "delta": "+0.1% 전월비",
-     "period": "2026년 11월"
-    },
-    {
-     "label": "청년(15~24세) 실업률",
-     "value": "13.4%",
-     "delta": "전년동월 보합",
-     "period": "2026년 11월"
-    },
-    {
-     "label": "훈련 참여율",
-     "value": "27.9%",
-     "delta": "-4.4%p(2024년 11월)",
-     "period": "25~54세, 최근 12개월"
-    }
-   ],
-   "chart_data": {
-    "type": "diverging_bar",
-    "unit": "천명",
-    "labels": [
-     "금융·보험·부동산",
-     "건설",
-     "정보·문화·여가",
-     "제조업"
-    ],
-    "series": [
-     {
-      "name": "산업별 취업자 증감",
-      "values": [
-       24,
-       17,
-       -18,
-       -15
-      ],
-      "emphasis": true
-     }
-    ],
-    "reference_value": 0,
-    "note": "계절조정 전월비(천 명). 캐나다 통계청 「2026년 11월 노동력조사」(2026-12-04).",
-    "source_id": "src_statcan_lfs_202611"
-   },
-   "counselor_question": "지난 12개월 안에 직무와 직접 관련된 교육을 받은 적이 있습니까? 없다면 가장 큰 이유는 무엇이었습니까?",
-   "tags": [
-    "캐나다",
-    "실업률",
-    "청년",
-    "직업훈련"
-   ],
-   "ncs": [
-    "직업상담서비스"
-   ],
-   "source": {
-    "id": "src_statcan_lfs_202611",
-    "source_id": "src_statcan_lfs_202611",
-    "source_name": "캐나다 통계청(Statistics Canada)",
-    "source_title": "The Daily — Labour Force Survey, November 2026",
-    "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm",
-    "published_at": "2026-12-04",
-    "license": {
-     "name": "Open Government Licence – Canada 2.0 (CC BY 4.0 호환)",
-     "type": "CC-BY-4.0",
-     "url": "https://open.canada.ca/en/open-government-licence-canada",
-     "scope": "보도자료·표의 텍스트와 수치(사진·도표 이미지·정부 상징 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-05",
-     "evidence": "캐나다 정부 「Open Government Licence – Canada 2.0」 원문 직접 확인(2026-12-05): 복제·수정·발행·번역·적응·배포를 상업적 목적 포함해 허용하고 출처 표시를 조건으로 한다. 캐나다 정부는 이 라이선스가 CC BY 4.0과 호환된다고 밝히고 있어, 스키마 허용 유형(CC-BY-4.0)으로 적고 이름에 원 라이선스를 함께 표기했습니다. 통계청 자체 약관 페이지는 자동 접근이 차단(HTTP 403)되어, 라이선스 원문으로 판정했습니다.",
-     "attribution_text": "Source: Statistics Canada, “The Daily — Labour Force Survey, November 2026” (2026-12-04), Open Government Licence – Canada 2.0. AI 한국어 번역, 내용 변경 없음."
-    },
-    "usage": "텍스트·수치를 요약·도표화하고 한국어로 옮겼습니다. 사진·도표 이미지 없음."
-   },
-   "edition": "global-2300",
-   "updated_at": "2026-12-05T23:09:00+09:00",
-   "run_id": "br-20261205-2309",
-   "labor_walk": true,
-   "labor_walk_topic": "해외 노동시장"
-  },
-  {
-   "id": "c06",
-   "order": 6,
-   "track": "A",
-   "category": "AI·직무",
-   "theme_key": "th-ai-labor",
-   "theme_label": "AI와 직무 재편",
-   "region": "global",
-   "issue_id": "iss-oecd-ai-adoption-2026",
-   "title": "OECD \"AI로 감원한 기업 11%뿐 — 대신 신입 채용이 먼저 멈췄다\"",
-   "kicker": "AI 도입 기업 증원 39% vs 감원 11% · 초년생 타격 47%",
-   "three_step": {
-    "what": "OECD가 「경제전망」 2장에서 14개국 고용주·근로자 설문과 새 AI 채용 지표를 정리했다. 총고용에서는 아직 AI의 뚜렷한 감소 효과가 보이지 않지만, AI 노출이 큰 업종의 신입 채용에서 먼저 신호가 나타난다고 봤다.",
-    "evidence": "AI를 도입한 고용주 가운데 지난 1년 감원한 곳은 11%이고, 그중 AI가 주된 이유라고 답한 곳은 9%(부분적 24%)다. 반대로 증원한 곳은 39%로 감원의 3배가 넘는다. AI 관련 감원이 초년생에게 더 영향을 줬다는 고용주는 47%, 반대는 9%였지만 이는 전체 AI 도입 고용주의 1.7%에 그친다. 근로자 16%가 1년 안에 AI로 일자리를 잃을까 '매우 또는 극히' 걱정하고 40%가 '다소' 걱정한다고 답했다.",
-    "implication": "내담자에게 'AI가 일자리를 없앤다'고 단정하지 말고, 신입·초년생 관문이 좁아졌다는 근거로 제시하면서 인턴·멘토링·포트폴리오처럼 경험을 채우는 계획을 함께 세워라."
-   },
-   "key_numbers": [
-    {
-     "label": "AI 도입 고용주 중 감원",
-     "value": "11%",
-     "delta": "증원 39%",
-     "period": "최근 1년, 14개국 설문"
-    },
-    {
-     "label": "AI가 감원 주된 이유",
-     "value": "9%",
-     "delta": "부분적 24%",
-     "period": "감원한 고용주 중"
-    },
-    {
-     "label": "초년생이 더 타격",
-     "value": "47%",
-     "delta": "반대 9%",
-     "period": "AI 관련 감원 고용주"
-    },
-    {
-     "label": "AI 감원 기업 비중",
-     "value": "1.7%",
-     "delta": "전체 AI 도입 고용주 대비",
-     "period": "2026년 설문"
-    }
-   ],
-   "chart_data": {
-    "type": "bar",
-    "unit": "%",
-    "labels": [
-     "감원",
-     "증원"
-    ],
-    "series": [
-     {
-      "name": "AI 도입 고용주 중 인력 변화",
-      "values": [
-       11,
-       39
-      ],
-      "emphasis": true
-     }
-    ],
-    "reference_value": null,
-    "note": "AI를 도입한 고용주 중 지난 1년 인력 감축·증가 비중(%). OECD 2026 AI 고용주·근로자 설문.",
-    "source_id": "src_oecd_eo2_ch2_ai"
-   },
-   "counselor_question": "AI 때문에 지원이 줄었다고 느끼는 직무라면, 그 직무 경험을 쌓을 수 있는 다른 경로(인턴·멘토링·프로젝트)를 알고 있습니까?",
-   "tags": [
-    "OECD",
-    "AI",
-    "신입 채용",
-    "고용주 설문"
-   ],
-   "ncs": [
-    "직업상담서비스"
-   ],
-   "source": {
-    "id": "src_oecd_eo2_ch2_ai",
-    "source_id": "src_oecd_eo2_ch2_ai",
-    "source_name": "경제협력개발기구(OECD)",
-    "source_title": "OECD Economic Outlook, Volume 2026 Issue 2 — 2. Adopting Artificial Intelligence: From technological promise to economic gains",
-    "source_url": "https://www.oecd.org/en/publications/oecd-economic-outlook-volume-2026-issue-2_7d1b78b8-en/full-report/adopting-artificial-intelligence-from-technological-promise-to-economic-gains_0eaa0e7c.html",
-    "published_at": "2026-12-04",
-    "license": {
-     "name": "CC BY 4.0 (Creative Commons Attribution 4.0)",
-     "type": "CC-BY-4.0",
-     "url": "https://creativecommons.org/licenses/by/4.0/",
-     "scope": "2024-07-01 이후 발간 OECD 집필 콘텐츠(보고서 본문 텍스트)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-05",
-     "evidence": "OECD 이용약관(https://www.oecd.org/en/about/terms-conditions.html, 2026-12-05 직접 확인) §1.1: 2024-07-01 이후 발간된 OECD 집필 콘텐츠는 대부분 CC BY 4.0이며 복제·배포·번역(adapt 포함)이 허용된다. 출처를 [OECD (연도), 제목, URL]로 표기하고, 번역본에는 '원문과 번역이 다를 경우 원문만 유효' 문구를 넣어야 한다. 2026-12-04 발간 보고서라 CC BY 4.0 적용으로 판정했습니다.",
-     "attribution_text": "OECD (2026), “Adopting Artificial Intelligence: From technological promise to economic gains”, OECD Economic Outlook, Volume 2026 Issue 2, https://www.oecd.org/en/publications/oecd-economic-outlook-volume-2026-issue-2_7d1b78b8-en/full-report/adopting-artificial-intelligence-from-technological-promise-to-economic-gains_0eaa0e7c.html — In the event of any discrepancy between the original work and the translation, only the text of the original work should be considered valid."
-    },
-    "usage": "본문 일부(요약·상자 2.4·정책 대목)를 그대로 싣고 한국어로 옮겼습니다. 도표·이미지 없음."
-   },
-   "edition": "global-2300",
-   "updated_at": "2026-12-05T23:09:00+09:00",
-   "run_id": "br-20261205-2309",
-   "labor_walk": true,
-   "labor_walk_topic": "AI와 직무"
-  },
-  {
-   "id": "c07",
-   "order": 7,
-   "track": "B",
-   "category": "채용시장",
-   "theme_key": "th-skills-training",
-   "theme_label": "재취업과 직업훈련",
-   "region": "global",
-   "issue_id": "iss-comptia-tech-jobs-2026m11",
-   "title": "미국 기술직 11월 10만 명 늘어 713만 — AI 역량 공고 87% 급증",
-   "kicker": "기술직 실업률 2.9% · AI 역량 요구 공고 34만4,924건",
-   "three_step": {
-    "what": "미국 기술직 고용이 11월에 10만 명 늘어 713만 명이 됐다. 기술직 실업률은 2.9%로 전체 실업률(4.0%)보다 크게 낮았고, AI 역량을 요구하는 채용 공고는 1년 전보다 87% 늘었다.",
-    "evidence": "컴프티아가 미국 노동통계국 자료를 분석해 2026-12-04 발표했다. AI 역량을 요구한 활동 공고는 34만4,924건(+87%, 2024년 5월의 약 4배)이고, AI·머신러닝 직함 공고는 1만4,851건(+50%)이다. 1~11월 신규 기술직 공고는 290만 건(+16%), 11월 활동 공고는 57만1,899건(+14.6%)이었다. 기술 산업 자체 고용은 4,900명 늘어난 데 그쳐 전년 수준을 밑돈다.",
-    "implication": "IT·디지털 훈련을 권할 때 'AI 직함'만 목표로 삼지 말고, 기존 직무 공고에 붙은 AI 역량 요구를 이력서·포트폴리오 문장으로 증명하게 하라."
-   },
-   "key_numbers": [
-    {
-     "label": "기술직 취업자",
-     "value": "713만명",
-     "delta": "+10만명(11월)",
-     "period": "2026년 11월"
-    },
-    {
-     "label": "기술직 실업률",
-     "value": "2.9%",
-     "delta": "전체 4.0%",
-     "period": "2026년 11월"
-    },
-    {
-     "label": "AI 역량 요구 공고",
-     "value": "34만4,924건",
-     "delta": "+87% 전년동월",
-     "period": "2026년 11월"
-    },
-    {
-     "label": "AI·ML 직함 공고",
-     "value": "1만4,851건",
-     "delta": "+50% 전년동월",
-     "period": "2026년 11월"
-    }
-   ],
-   "chart_data": {
-    "type": "bar",
-    "unit": "%",
-    "labels": [
-     "AI 역량 요구 공고",
-     "AI·ML 직함 공고",
-     "신규 기술직 공고"
-    ],
-    "series": [
-     {
-      "name": "전년동기 대비 증가율",
-      "values": [
-       87,
-       50,
-       16
-      ],
-      "emphasis": true
-     }
-    ],
-    "reference_value": null,
-    "note": "전년동기 대비 증가율(%). CompTIA 「Tech Jobs Report」 2026년 11월분(2026-12-04).",
-    "source_id": "src_comptia_techjobs_202611"
-   },
-   "counselor_question": "지원하려는 직무의 공고에서 AI 활용 역량을 요구하는 문장을 찾아본 적이 있습니까?",
-   "tags": [
-    "미국",
-    "기술직",
-    "AI 역량",
-    "채용공고"
-   ],
-   "ncs": [
-    "직업상담서비스"
-   ],
-   "source": {
-    "id": "src_comptia_techjobs_202611",
-    "source_id": "src_comptia_techjobs_202611",
-    "source_name": "컴프티아(CompTIA)",
-    "source_title": "Technology workforce grows outside the tech sector as hiring activity runs well ahead of last year, CompTIA analysis finds",
-    "source_url": "https://www.prnewswire.com/news-releases/technology-workforce-grows-outside-the-tech-sector-as-hiring-activity-runs-well-ahead-of-last-year-comptia-analysis-finds-302958075.html",
-    "published_at": "2026-12-04",
-    "license": {
-     "name": "언론 배포 보도자료 — 재가공 미확인(사실·수치 인용만)",
-     "type": "PRESS",
-     "url": null,
-     "scope": "텍스트 — 원문 재게시·번역 불가, 사실·수치 인용만(직접 인용 15단어 이내)",
-     "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
-     "verified": true,
-     "verified_at": "2026-12-05",
-     "evidence": "PR Newswire 배포 페이지(2026-12-05 열람): 기업 보도자료로 재사용·번역 허용 표기가 없어 트랙 B로 두었습니다. 사실·수치만 새로 썼습니다.",
-     "attribution_text": "출처: CompTIA, “Technology workforce grows outside the tech sector as hiring activity runs well ahead of last year” (2026.12.4, PR Newswire)"
-    },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내)."
-   },
-   "edition": "global-2300",
-   "updated_at": "2026-12-05T23:09:00+09:00",
-   "run_id": "br-20261205-2309",
-   "labor_walk": true,
-   "labor_walk_topic": "훈련·재취업"
-  },
-  {
-   "id": "c08",
-   "order": 8,
    "track": "B",
    "category": "해외 노동시장",
-   "theme_key": "th-macro-economy",
-   "theme_label": "거시경제와 고용",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
    "region": "global",
-   "issue_id": "iss-goldman-ai-adoption-2026",
-   "title": "AI가 만든 일자리는 안전모 — 건설 +31.9만 vs AI 감원 20.8만",
-   "kicker": "AI 감원 20만8,000건 · 데이터센터 건설 +31만9,000명",
+   "issue_id": "iss-iit-ai-placements-2026",
+   "title": "IIT 개발자 오퍼 30% 줄고 — AI·데이터 수요 25% 늘었다",
+   "kicker": "IIT 봄베이 SDE 오퍼 -30% · 칸푸르 데이터·AI 수요 +20~30%",
    "three_step": {
-    "what": "골드만삭스가 AI 도입 추적보고서에서 2023년 5월부터 2026년 10월까지 AI를 이유로 발표된 감원이 20만8,000건이라고 집계했다. 같은 기간 데이터센터 관련 건설 고용은 추세보다 31만9,000명 늘어, AI의 가장 큰 고용 효과는 현장에서 나타났다.",
-    "evidence": "미국 사업체의 25.0%가 AI를 사용한다고 답했고(직전 24.6%에서 +0.4%p) 28.2%가 6개월 안에 도입할 예정이다. 2026년 세계 AI 관련 설비투자는 1조 달러를 넘고, 미국 AI 하드웨어 투자는 2022년보다 6,970억 달러 늘어 GDP의 2.1%다. 11월 미국 비농업 취업자는 6,000명 줄었지만 비주거용 전문직종 건설은 8,800명 늘었다.",
-    "implication": "AI 전환을 사무직 감원으로만 설명하지 말고, 데이터센터·전기·설비·건설 같은 현장 직무의 단기 수요를 함께 제시해 진로 폭을 넓혀라."
+    "what": "인도공과대학(IIT)을 포함한 공대의 2026-27 배치 시즌에 전통적인 소프트웨어 개발자 채용이 줄고, AI·데이터·시스템·리스크 분석 채용이 늘고 있다고 경제시대가 보도했다. 코딩 업무를 AI가 대신하면서 대형 기술기업의 신입 소프트웨어 자리가 먼저 줄어든 모습이다.",
+    "evidence": "IIT 봄베이의 소프트웨어 개발 엔지니어(SDE) 오퍼는 지난 시즌 같은 시점보다 약 30% 줄었다. IIT 카라그푸르는 지난해 SDE 직무를 준 20개 기업 가운데 7곳이 올해 명단에 없고, 이들 20개 기업의 오퍼는 232건에서 178건으로 23% 감소했다. IIT 칸푸르의 데이터과학·AI 엔지니어 수요는 지난해보다 20~30% 높은 것으로 추정된다(2026년 12월).",
+    "implication": "구직자에게 '개발 직무' 하나로 묶어 안내하지 말고, 코드를 직접 짜는 실무형과 AI를 활용해 데이터·시스템을 설계하는 형으로 나눠 어느 쪽 경험을 먼저 쌓을지 정하게 하라."
    },
    "key_numbers": [
     {
-     "label": "AI를 이유로 한 감원",
-     "value": "20만8,000건",
-     "delta": "2023.5~2026.10 누적",
-     "period": "미국 기업 발표 기준"
+     "label": "IIT 봄베이 SDE 오퍼",
+     "value": "-30%",
+     "delta": "전년 동기 대비",
+     "period": "2026-27 배치 시즌"
     },
     {
-     "label": "데이터센터 건설 고용",
-     "value": "+31만9,000명",
-     "delta": "2022년 대비 추세 초과분",
-     "period": "2026년 10월까지"
+     "label": "카라그푸르 20개사 SDE 오퍼",
+     "value": "232→178건",
+     "delta": "-23%",
+     "period": "2025→2026 배치 시즌"
     },
     {
-     "label": "AI 사용 사업체",
-     "value": "25.0%",
-     "delta": "+0.4%p",
-     "period": "2026년 11월 조사"
-    },
-    {
-     "label": "미국 AI 하드웨어 투자",
-     "value": "+6,970억 달러",
-     "delta": "2022년 대비, GDP 2.1%",
-     "period": "2026년"
-    }
-   ],
-   "chart_data": {
-    "type": "bar",
-    "unit": "천명",
-    "labels": [
-     "AI를 이유로 한 감원",
-     "데이터센터 건설 고용 증가"
-    ],
-    "series": [
-     {
-      "name": "누적 규모",
-      "values": [
-       208,
-       319
-      ],
-      "emphasis": true
-     }
-    ],
-    "reference_value": null,
-    "note": "감원은 2023년 5월~2026년 10월 발표 누적, 건설은 2022년 이후 추세 대비 초과분(천 명). Fortune이 인용한 골드만삭스 AI 도입 추적보고서(2026-12-04).",
-    "source_id": "src_fortune_goldman_ai_20261204"
-   },
-   "counselor_question": "AI 관련 일자리라고 하면 사무직만 떠오르는데, 현장·설비·건설 쪽 직무를 함께 살펴본 적이 있습니까?",
-   "tags": [
-    "미국",
-    "AI 투자",
-    "건설",
-    "데이터센터"
-   ],
-   "ncs": [
-    "직업상담서비스"
-   ],
-   "source": {
-    "id": "src_fortune_goldman_ai_20261204",
-    "source_id": "src_fortune_goldman_ai_20261204",
-    "source_name": "포춘(Fortune)",
-    "source_title": "Goldman crunches the layoff math: 208,000 cuts blamed on AI versus 319,000 new construction jobs building data centers",
-    "source_url": "https://fortune.com/2026/12/04/goldman-sachs-ai-layoffs-data-center-construction-jobs-adoption-tracker/",
-    "published_at": "2026-12-04",
-    "license": {
-     "name": "언론사 기사 — 본문 재게시·번역 불가(사실·수치 인용만)",
-     "type": "PRESS",
-     "url": null,
-     "scope": "텍스트 — 본문 복제·직역 금지, 사실·수치 인용만(직접 인용 15단어 이내)",
-     "attribution_required": true,
-     "commercial_use": "not_allowed",
-     "modification": "not_allowed",
-     "verified": true,
-     "verified_at": "2026-12-05",
-     "evidence": "Fortune 기사(2026-12-05 열람): 언론사 기사로 재가공 허용 표기가 없어 트랙 B로 두었습니다. 기사가 인용한 골드만삭스 수치를 사실만 새로 썼습니다.",
-     "attribution_text": "출처: Fortune, “Goldman crunches the layoff math: 208,000 cuts blamed on AI versus 319,000 new construction jobs building data centers” (2026.12.4)"
-    },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내)."
-   },
-   "edition": "global-2300",
-   "updated_at": "2026-12-05T23:09:00+09:00",
-   "run_id": "br-20261205-2309",
-   "labor_walk": true,
-   "labor_walk_topic": "거시경제와 고용"
-  },
-  {
-   "id": "c09",
-   "order": 9,
-   "track": "B",
-   "category": "AI·직무",
-   "theme_key": "th-ai-labor",
-   "theme_label": "AI와 직무 재편",
-   "region": "global",
-   "issue_id": "iss-us-ai-job-market-2026",
-   "title": "AI 노출 큰 직무 -0.8%, 작은 직무 +0.3% — 신입에서 갈린다",
-   "kicker": "ADP·스탠퍼드 10월 기준 · AI 언급 공고 7%대",
-   "three_step": {
-    "what": "CNBC가 챗GPT 이후 4년을 정리하며, AI 노출이 큰 직무의 고용은 10월 기준 전년 대비 0.8% 줄고 노출이 작은 직무는 0.3% 늘었다고 보도했다. 전체 고용은 무너지지 않았지만 직무·연령별 격차가 벌어지는 모습이다.",
-    "evidence": "ADP·스탠퍼드대 분석(2026년 10월 기준)에서 AI 고노출 직무(소프트웨어 개발·고객상담 등) 고용은 -0.8%, 저노출 직무는 +0.3%다. 무디스는 2022년 말 이후 AI가 없앤 일자리보다 80만 개 이상 더 만들었다고 본다. 인디드에서 AI 관련 표현이 든 공고 비중은 9월에 7%대로 1년 새 두 배가 됐고, 4년제 컴퓨터·정보과학 등록은 전년 대비 12% 줄었다(2026년 10월 예비집계).",
-    "implication": "청년·전직 상담에서 '전공=직업' 공식을 그대로 두지 말고, 적응력·판단력처럼 AI가 대체하기 어려운 역량과 현장 경험을 함께 쌓도록 로드맵을 짜라."
-   },
-   "key_numbers": [
-    {
-     "label": "AI 고노출 직무 고용",
-     "value": "-0.8%",
-     "delta": "전년동월비",
-     "period": "2026년 10월"
-    },
-    {
-     "label": "AI 저노출 직무 고용",
-     "value": "+0.3%",
-     "delta": "전년동월비",
-     "period": "2026년 10월"
-    },
-    {
-     "label": "AI 언급 채용공고 비중",
-     "value": "7%대",
-     "delta": "1년 새 2배",
-     "period": "2026년 9월, 인디드"
-    },
-    {
-     "label": "컴퓨터·정보과학 등록",
-     "value": "-12%",
-     "delta": "전년 대비",
-     "period": "2026년 가을(예비집계)"
+     "label": "칸푸르 데이터·AI 수요",
+     "value": "+20~30%",
+     "delta": "전년 대비 추정",
+     "period": "2026년 12월"
     }
    ],
    "chart_data": {
     "type": "diverging_bar",
     "unit": "%",
     "labels": [
-     "AI 고노출 직무",
-     "AI 저노출 직무"
+     "IIT-B SDE 오퍼",
+     "IIT-Kharagpur SDE 오퍼",
+     "데이터·AI 수요"
     ],
     "series": [
      {
-      "name": "고용 증감률",
+      "name": "전년 대비 증감률",
       "values": [
-       -0.8,
-       0.3
+       -30,
+       -23,
+       25
       ],
       "emphasis": true
      }
     ],
     "reference_value": 0,
-    "note": "ADP·스탠퍼드대 분석, 2026년 10월 기준 전년동월비(%). CNBC(2026-12-05)가 인용.",
-    "source_id": "src_cnbc_ai_labor_20261205"
+    "note": "2026-27 배치 시즌, 지난해 같은 시기 대비(%). 카라그푸르는 232→178건에서 계산한 값, 데이터·AI 수요는 20~30% 추정의 중간값.",
+    "source_id": "src_et_iit_placements_2026"
    },
-   "counselor_question": "AI가 잘하는 일과 내가 강한 일을 나눠 적어본다면, 남는 역량은 무엇이라고 생각합니까?",
+   "counselor_question": "지원하려는 개발 직무가 코드를 직접 짜는 일과 AI를 써서 문제를 푸는 일 중 어디에 더 가깝나요?",
    "tags": [
-    "미국",
+    "인도",
     "AI",
-    "청년",
-    "채용공고"
+    "신입채용",
+    "소프트웨어"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_cnbc_ai_labor_20261205",
-    "source_id": "src_cnbc_ai_labor_20261205",
-    "source_name": "CNBC",
-    "source_title": "AI is changing the labor market — even if it's not killing jobs",
-    "source_url": "https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html",
+    "id": "src_et_iit_placements_2026",
+    "source_id": "src_et_iit_placements_2026",
+    "source_name": "경제시대(The Economic Times)",
+    "source_title": "AI reshapes IIT placements, cuts traditional software jobs",
+    "source_url": "https://economictimes.indiatimes.com/jobs/hr-policies-trends/ai-reshapes-iit-placements-cuts-traditional-software-jobs/articleshow/136487686.cms",
     "published_at": "2026-12-05",
     "license": {
      "name": "언론사 기사 — 본문 재게시·번역 불가(사실·수치 인용만)",
@@ -1448,17 +1034,306 @@
      "commercial_use": "not_allowed",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-05",
-     "evidence": "CNBC 기사(2026-12-05 열람): 언론사 기사로 재가공 허용 표기가 없어 트랙 B로 두었습니다. 기사가 인용한 ADP·스탠퍼드, 무디스, 인디드 수치를 사실만 새로 썼습니다.",
-     "attribution_text": "출처: CNBC, “AI is changing the labor market — even if it's not killing jobs” (2026.12.5)"
+     "verified_at": "2026-12-06",
+     "evidence": "경제시대 기사(2026-12-06 열람, 최초 게시 2026-12-05): 언론사 기사로 재가공 허용 표기가 없어 트랙 B로 두었습니다. IIT 배치 담당자·기업 발언에서 확인된 오퍼 건수·증감률만 새로 썼습니다.",
+     "attribution_text": "출처: The Economic Times, “AI reshapes IIT placements, cuts traditional software jobs” (2026.12.5)"
     },
     "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내)."
    },
    "edition": "global-2300",
-   "updated_at": "2026-12-05T23:09:00+09:00",
-   "run_id": "br-20261205-2309",
+   "updated_at": "2026-12-06T23:10:39+09:00",
+   "run_id": "br-20261206-2310",
+   "labor_walk": true,
+   "labor_walk_topic": "청년·중장년 고용"
+  },
+  {
+   "id": "c06",
+   "order": 6,
+   "track": "B",
+   "category": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "issue_id": "iss-ai-infra-trades-2026",
+   "title": "AI 인프라가 만든 일자리 — 숙련직 +8.9만 vs 기술업계 -8.2만",
+   "kicker": "숙련직 2026년 누계 +8만9,000 · 기술업계 -8만1,600",
+   "three_step": {
+    "what": "미국에서 AI 데이터센터 등 인프라를 짓는 숙련직과 제조업 고용이 늘어난 반면, 소프트웨어·시스템 설계·인터넷 서비스 같은 전통 기술업종은 줄었다고 뉴스네이션이 보도했다. 같은 기술경제 안에서도 디지털 일자리와 물리적 인프라 일자리가 갈리는 것이다.",
+    "evidence": "2026년 기술업종에서는 약 8만1,600개 일자리가 줄었다. 반면 배관·전기 등 숙련직은 11월 한 달에 8,800개 늘어 올해 누적 약 8만9,000개 증가했고, 반도체·전자부품 제조는 11월 2,600개, 최근 5개월 1만 개 이상 늘며 제조업 고용 감소를 되돌렸다(2026년 11월 기준).",
+    "implication": "기술직을 희망하는 내담자에게 대기업 소프트웨어 자리만 보지 말고, 데이터센터·반도체·전기·배관 같은 인프라 직무의 훈련과 자격 경로를 같은 진로 상자에 넣어 제시하라."
+   },
+   "key_numbers": [
+    {
+     "label": "기술업계 고용",
+     "value": "-8만1,600",
+     "delta": "2026년 누계",
+     "period": "2026년"
+    },
+    {
+     "label": "숙련직 고용",
+     "value": "+8만9,000",
+     "delta": "2026년 누계(11월 +8,800)",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "반도체·전자부품",
+     "value": "+1만",
+     "delta": "최근 5개월",
+     "period": "2026년 11월"
+    }
+   ],
+   "chart_data": {
+    "type": "diverging_bar",
+    "unit": "천명",
+    "labels": [
+     "기술업계(2026 누계)",
+     "숙련직(2026 누계)",
+     "반도체(최근 5개월)"
+    ],
+    "series": [
+     {
+      "name": "고용 증감",
+      "values": [
+       -81.6,
+       89,
+       10
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": 0,
+    "note": "NewsNation(2026-12-05) 보도 수치. 기술업계·숙련직은 2026년 누계, 반도체는 최근 5개월 누계로 기간이 다름.",
+    "source_id": "src_newsnation_ai_infra_2026"
+   },
+   "counselor_question": null,
+   "tags": [
+    "미국",
+    "인프라",
+    "숙련직",
+    "반도체"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_newsnation_ai_infra_2026",
+    "source_id": "src_newsnation_ai_infra_2026",
+    "source_name": "뉴스네이션(NewsNation)",
+    "source_title": "AI construction, manufacturing jobs surge despite overall job losses",
+    "source_url": "https://www.newsnationnow.com/business/ai-infrastructure-jobs-skilled-trades-tech-layoffs/",
+    "published_at": "2026-12-05",
+    "license": {
+     "name": "언론사 기사 — 본문 재게시·번역 불가(사실·수치 인용만)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "텍스트 — 본문 복제·직역 금지, 사실·수치 인용만(직접 인용 15단어 이내)",
+     "attribution_required": true,
+     "commercial_use": "not_allowed",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-06",
+     "evidence": "뉴스네이션 기사(2026-12-06 열람, 2026-12-05 갱신): 언론사 기사로 재가공 허용 표기가 없어 트랙 B로 두었습니다. 기사에 제시된 고용 증감 수치만 사실로 새로 썼습니다.",
+     "attribution_text": "출처: NewsNation, “AI construction, manufacturing jobs surge despite overall job losses” (2026.12.5)"
+    },
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내)."
+   },
+   "edition": "global-2300",
+   "updated_at": "2026-12-06T23:10:39+09:00",
+   "run_id": "br-20261206-2310",
+   "labor_walk": true,
+   "labor_walk_topic": "해외 노동시장"
+  },
+  {
+   "id": "c07",
+   "order": 7,
+   "track": "B",
+   "category": "AI·직무",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "global",
+   "issue_id": "iss-econ-ai-junior-2026",
+   "title": "경제학자도 '신입 35명→10명' — AI가 주니어 업무를 삼킨다",
+   "kicker": "퍼먼 \"CEA 일 대부분 10명이면 가능\" · FT 설문 94명",
+   "three_step": {
+    "what": "AI가 노동시장에 미칠 영향을 연구해 온 경제학자들이 이제 자기 직업의 신입 자리에 같은 질문을 받고 있다고 파이낸셜타임스가 보도했다. 데이터 정리·회귀분석·초안 작성 같은 주니어 업무는 AI가 빠르게 대신하고, 가설을 의심하고 결과를 설명하는 일은 사람에게 남는다는 구분이다.",
+    "evidence": "버락 오바마 정부에서 경제자문위원회(CEA)를 이끈 제이슨 퍼먼은 당시 약 35명 규모였던 CEA의 일 대부분을 AI를 쓰면 '약 10명'이 할 수 있다고 말했다. FT가 아시아·미국·유럽 경제학자 94명을 설문한 결과, AI가 향후 10년 세계 생산을 연평균 중위 1.5% 늘릴 것으로 봤고, 54%는 혜택이 G20 다수 국가에 미칠 것으로 답했다(2026년 12월).",
+    "implication": "경제·분석 직무를 준비하는 내담자에게 데이터 처리 속도보다 '가설을 의심하고 결과를 설명한' 경험을 쌓게 하고, 그 경험을 한 페이지 실적으로 남기도록 안내하라."
+   },
+   "key_numbers": [
+    {
+     "label": "CEA 인원(퍼먼 재임 시)",
+     "value": "약 35명",
+     "delta": "AI 활용 시 10명 추정",
+     "period": "2009~2013년 대비 2026년 추정"
+    },
+    {
+     "label": "세계 생산 효과(중위)",
+     "value": "+1.5%",
+     "delta": "연평균, 향후 10년",
+     "period": "2026년 12월 FT 설문"
+    },
+    {
+     "label": "G20 다수국 혜택 전망",
+     "value": "54%",
+     "delta": "",
+     "period": "2026년 12월, 경제학자 94명"
+    }
+   ],
+   "chart_data": {
+    "type": "slope",
+    "unit": "명",
+    "labels": [
+     "퍼먼 재임 시 CEA",
+     "AI 활용 시(퍼먼 추정)"
+    ],
+    "series": [
+     {
+      "name": "같은 업무를 하는 인원",
+      "values": [
+       35,
+       10
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "Financial Times(2026-12-05)가 전한 제이슨 퍼먼 전 CEA 의장 발언. 10명은 '일 대부분'을 AI로 처리할 때의 추정치.",
+    "source_id": "src_ft_econ_ai_junior_2026"
+   },
+   "counselor_question": "업무 중 AI가 대신하기 어려워 보이는 판단이 필요했던 순간은 언제였나요?",
+   "tags": [
+    "미국",
+    "AI",
+    "신입",
+    "전문직"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_ft_econ_ai_junior_2026",
+    "source_id": "src_ft_econ_ai_junior_2026",
+    "source_name": "파이낸셜타임스(Financial Times)",
+    "source_title": "Economists study AI's effect on labour. Now it is coming for their jobs",
+    "source_url": "https://www.ft.com/content/3466afbc-a801-4513-8e3a-bf05690cd7da",
+    "published_at": "2026-12-05",
+    "license": {
+     "name": "언론사 기사 — 본문 재게시·번역 불가(사실·수치 인용만)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "텍스트 — 본문 복제·직역 금지, 사실·수치 인용만(직접 인용 15단어 이내)",
+     "attribution_required": true,
+     "commercial_use": "not_allowed",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-06",
+     "evidence": "파이낸셜타임스 기사(2026-12-06 열람, 2026-12-05 05:00 UTC 게시): 유료 언론 기사로 재가공 허용 표기가 없어 트랙 B로 두었습니다. CEA 규모·퍼먼 발언, FT 설문 수치만 사실로 새로 썼습니다.",
+     "attribution_text": "출처: Financial Times, “Economists study AI's effect on labour. Now it is coming for their jobs” (2026.12.5)"
+    },
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내)."
+   },
+   "edition": "global-2300",
+   "updated_at": "2026-12-06T23:10:39+09:00",
+   "run_id": "br-20261206-2310",
    "labor_walk": true,
    "labor_walk_topic": "AI와 직무"
+  },
+  {
+   "id": "c08",
+   "order": 8,
+   "track": "B",
+   "category": "AI·직무",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "global",
+   "issue_id": "iss-ai-canaries-youth-2026",
+   "title": "AI 고노출 직무 22~25세 -13% — '카나리아'가 먼저 울었다",
+   "kicker": "2022년 11월 이후 -13% · 26~30세도 -3.4%",
+   "three_step": {
+    "what": "챗GPT 등장 이후 미국 22~25세 청년의 AI 고노출 직무 고용이 두드러지게 줄었다는 분석이 나왔다고 인디펜던트가 보도했다. 해고가 늘기보다 신규 채용이 멈추는 방식으로 충격이 오고, 고노출 직무에서도 AI가 실제로 쓰이는 비중은 아직 37%를 넘지 않는다.",
+    "evidence": "스탠퍼드 디지털경제연구소가 2021~2026년 급여 기록을 추적한 결과, 22~25세의 AI 고노출 직무 고용은 2022년 11월 이후 13% 줄었고 같은 기간 저노출 3개 직군은 6~10% 늘었다. ADP리서치는 2026년 11월 기준 26~30세 고노출 직무 인원이 전년보다 3.4% 줄었다고 밝혔다. 앤스로픽의 3월 연구에서는 AI가 할 수 있는 업무 비중이 90%를 넘었지만 실제 사용률은 37% 미만이었다.",
+    "implication": "청년 내담자와는 어떤 직무가 사라지는지보다 내 직무에서 AI가 맡기 어려운 과업이 무엇인지 먼저 정리하고, 그 과업을 해낸 실적을 한 줄로 남기게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "22~25세 고노출 직무 고용",
+     "value": "-13%",
+     "delta": "2022년 11월 이후",
+     "period": "2026년"
+    },
+    {
+     "label": "26~30세 고노출 직무 인원",
+     "value": "-3.4%",
+     "delta": "전년 대비",
+     "period": "2026년 11월, ADP리서치"
+    },
+    {
+     "label": "고노출 직무 AI 실제 사용률",
+     "value": "37% 미만",
+     "delta": "AI 수행 가능 업무 90%+",
+     "period": "2026년 3월, 앤스로픽"
+    }
+   ],
+   "chart_data": {
+    "type": "diverging_bar",
+    "unit": "%",
+    "labels": [
+     "22~25세 고노출",
+     "22~25세 저노출",
+     "26~30세 고노출"
+    ],
+    "series": [
+     {
+      "name": "고용 증감률",
+      "values": [
+       -13,
+       6,
+       -3.4
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": 0,
+    "note": "스탠퍼드 디지털경제연구소(2022-11 이후)·ADP리서치(전년 대비). 저노출 3개 직군은 6~10% 범위로, 그래프는 하한 6%.",
+    "source_id": "src_independent_ai_canaries_2026"
+   },
+   "counselor_question": "최근 지원한 공고에서 AI가 대신하기 어려울 것 같은 업무를 하나 꼽는다면 무엇인가요?",
+   "tags": [
+    "미국",
+    "청년",
+    "AI",
+    "신입"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_independent_ai_canaries_2026",
+    "source_id": "src_independent_ai_canaries_2026",
+    "source_name": "인디펜던트(The Independent)",
+    "source_title": "‘AI job apocalypse’: Data reveals where the first casualties are appearing",
+    "source_url": "https://www.independent.co.uk/tech/ai-job-losses-apocalypse-data-b3088941.html",
+    "published_at": "2026-12-05",
+    "license": {
+     "name": "언론사 기사 — 본문 재게시·번역 불가(사실·수치 인용만)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "텍스트 — 본문 복제·직역 금지, 사실·수치 인용만(직접 인용 15단어 이내)",
+     "attribution_required": true,
+     "commercial_use": "not_allowed",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-06",
+     "evidence": "인디펜던트 기사(2026-12-06 열람, 2026-12-05 14:34 EST 게시): 언론사 기사로 재가공 허용 표기가 없어 트랙 B로 두었습니다. 스탠퍼드·ADP리서치·앤스로픽 수치만 사실로 새로 썼습니다.",
+     "attribution_text": "출처: The Independent, “‘AI job apocalypse’: Data reveals where the first casualties are appearing” (2026.12.5)"
+    },
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내)."
+   },
+   "edition": "global-2300",
+   "updated_at": "2026-12-06T23:10:39+09:00",
+   "run_id": "br-20261206-2310",
+   "labor_walk": true,
+   "labor_walk_topic": "청년·중장년 고용"
   }
  ],
  "radar": null,
@@ -1471,9 +1346,9 @@
   },
   "global-2300": {
    "status": "ok",
-   "updated_at": "2026-12-05T23:09:00+09:00",
-   "last_ok": "2026-12-05",
-   "run_id": "br-20261205-2309"
+   "updated_at": "2026-12-06T23:10:39+09:00",
+   "last_ok": "2026-12-06",
+   "run_id": "br-20261206-2310"
   }
  },
  "sources": [
@@ -1566,99 +1441,11 @@
    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내)."
   },
   {
-   "id": "src_statcan_lfs_202611",
-   "source_id": "src_statcan_lfs_202611",
-   "source_name": "캐나다 통계청(Statistics Canada)",
-   "source_title": "The Daily — Labour Force Survey, November 2026",
-   "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm",
-   "published_at": "2026-12-04",
-   "license": {
-    "name": "Open Government Licence – Canada 2.0 (CC BY 4.0 호환)",
-    "type": "CC-BY-4.0",
-    "url": "https://open.canada.ca/en/open-government-licence-canada",
-    "scope": "보도자료·표의 텍스트와 수치(사진·도표 이미지·정부 상징 제외)",
-    "attribution_required": true,
-    "commercial_use": "allowed",
-    "modification": "allowed",
-    "verified": true,
-    "verified_at": "2026-12-05",
-    "evidence": "캐나다 정부 「Open Government Licence – Canada 2.0」 원문 직접 확인(2026-12-05): 복제·수정·발행·번역·적응·배포를 상업적 목적 포함해 허용하고 출처 표시를 조건으로 한다. 캐나다 정부는 이 라이선스가 CC BY 4.0과 호환된다고 밝히고 있어, 스키마 허용 유형(CC-BY-4.0)으로 적고 이름에 원 라이선스를 함께 표기했습니다. 통계청 자체 약관 페이지는 자동 접근이 차단(HTTP 403)되어, 라이선스 원문으로 판정했습니다.",
-    "attribution_text": "Source: Statistics Canada, “The Daily — Labour Force Survey, November 2026” (2026-12-04), Open Government Licence – Canada 2.0. AI 한국어 번역, 내용 변경 없음."
-   },
-   "usage": "텍스트·수치를 요약·도표화하고 한국어로 옮겼습니다. 사진·도표 이미지 없음."
-  },
-  {
-   "id": "src_oecd_eo2_ch2_ai",
-   "source_id": "src_oecd_eo2_ch2_ai",
-   "source_name": "경제협력개발기구(OECD)",
-   "source_title": "OECD Economic Outlook, Volume 2026 Issue 2 — 2. Adopting Artificial Intelligence: From technological promise to economic gains",
-   "source_url": "https://www.oecd.org/en/publications/oecd-economic-outlook-volume-2026-issue-2_7d1b78b8-en/full-report/adopting-artificial-intelligence-from-technological-promise-to-economic-gains_0eaa0e7c.html",
-   "published_at": "2026-12-04",
-   "license": {
-    "name": "CC BY 4.0 (Creative Commons Attribution 4.0)",
-    "type": "CC-BY-4.0",
-    "url": "https://creativecommons.org/licenses/by/4.0/",
-    "scope": "2024-07-01 이후 발간 OECD 집필 콘텐츠(보고서 본문 텍스트)",
-    "attribution_required": true,
-    "commercial_use": "allowed",
-    "modification": "allowed",
-    "verified": true,
-    "verified_at": "2026-12-05",
-    "evidence": "OECD 이용약관(https://www.oecd.org/en/about/terms-conditions.html, 2026-12-05 직접 확인) §1.1: 2024-07-01 이후 발간된 OECD 집필 콘텐츠는 대부분 CC BY 4.0이며 복제·배포·번역(adapt 포함)이 허용된다. 출처를 [OECD (연도), 제목, URL]로 표기하고, 번역본에는 '원문과 번역이 다를 경우 원문만 유효' 문구를 넣어야 한다. 2026-12-04 발간 보고서라 CC BY 4.0 적용으로 판정했습니다.",
-    "attribution_text": "OECD (2026), “Adopting Artificial Intelligence: From technological promise to economic gains”, OECD Economic Outlook, Volume 2026 Issue 2, https://www.oecd.org/en/publications/oecd-economic-outlook-volume-2026-issue-2_7d1b78b8-en/full-report/adopting-artificial-intelligence-from-technological-promise-to-economic-gains_0eaa0e7c.html — In the event of any discrepancy between the original work and the translation, only the text of the original work should be considered valid."
-   },
-   "usage": "본문 일부(요약·상자 2.4·정책 대목)를 그대로 싣고 한국어로 옮겼습니다. 도표·이미지 없음."
-  },
-  {
-   "id": "src_comptia_techjobs_202611",
-   "source_id": "src_comptia_techjobs_202611",
-   "source_name": "컴프티아(CompTIA)",
-   "source_title": "Technology workforce grows outside the tech sector as hiring activity runs well ahead of last year, CompTIA analysis finds",
-   "source_url": "https://www.prnewswire.com/news-releases/technology-workforce-grows-outside-the-tech-sector-as-hiring-activity-runs-well-ahead-of-last-year-comptia-analysis-finds-302958075.html",
-   "published_at": "2026-12-04",
-   "license": {
-    "name": "언론 배포 보도자료 — 재가공 미확인(사실·수치 인용만)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "텍스트 — 원문 재게시·번역 불가, 사실·수치 인용만(직접 인용 15단어 이내)",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-05",
-    "evidence": "PR Newswire 배포 페이지(2026-12-05 열람): 기업 보도자료로 재사용·번역 허용 표기가 없어 트랙 B로 두었습니다. 사실·수치만 새로 썼습니다.",
-    "attribution_text": "출처: CompTIA, “Technology workforce grows outside the tech sector as hiring activity runs well ahead of last year” (2026.12.4, PR Newswire)"
-   },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내)."
-  },
-  {
-   "id": "src_fortune_goldman_ai_20261204",
-   "source_id": "src_fortune_goldman_ai_20261204",
-   "source_name": "포춘(Fortune)",
-   "source_title": "Goldman crunches the layoff math: 208,000 cuts blamed on AI versus 319,000 new construction jobs building data centers",
-   "source_url": "https://fortune.com/2026/12/04/goldman-sachs-ai-layoffs-data-center-construction-jobs-adoption-tracker/",
-   "published_at": "2026-12-04",
-   "license": {
-    "name": "언론사 기사 — 본문 재게시·번역 불가(사실·수치 인용만)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "텍스트 — 본문 복제·직역 금지, 사실·수치 인용만(직접 인용 15단어 이내)",
-    "attribution_required": true,
-    "commercial_use": "not_allowed",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-05",
-    "evidence": "Fortune 기사(2026-12-05 열람): 언론사 기사로 재가공 허용 표기가 없어 트랙 B로 두었습니다. 기사가 인용한 골드만삭스 수치를 사실만 새로 썼습니다.",
-    "attribution_text": "출처: Fortune, “Goldman crunches the layoff math: 208,000 cuts blamed on AI versus 319,000 new construction jobs building data centers” (2026.12.4)"
-   },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내)."
-  },
-  {
-   "id": "src_cnbc_ai_labor_20261205",
-   "source_id": "src_cnbc_ai_labor_20261205",
-   "source_name": "CNBC",
-   "source_title": "AI is changing the labor market — even if it's not killing jobs",
-   "source_url": "https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html",
+   "id": "src_et_iit_placements_2026",
+   "source_id": "src_et_iit_placements_2026",
+   "source_name": "경제시대(The Economic Times)",
+   "source_title": "AI reshapes IIT placements, cuts traditional software jobs",
+   "source_url": "https://economictimes.indiatimes.com/jobs/hr-policies-trends/ai-reshapes-iit-placements-cuts-traditional-software-jobs/articleshow/136487686.cms",
    "published_at": "2026-12-05",
    "license": {
     "name": "언론사 기사 — 본문 재게시·번역 불가(사실·수치 인용만)",
@@ -1669,9 +1456,75 @@
     "commercial_use": "not_allowed",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-05",
-    "evidence": "CNBC 기사(2026-12-05 열람): 언론사 기사로 재가공 허용 표기가 없어 트랙 B로 두었습니다. 기사가 인용한 ADP·스탠퍼드, 무디스, 인디드 수치를 사실만 새로 썼습니다.",
-    "attribution_text": "출처: CNBC, “AI is changing the labor market — even if it's not killing jobs” (2026.12.5)"
+    "verified_at": "2026-12-06",
+    "evidence": "경제시대 기사(2026-12-06 열람, 최초 게시 2026-12-05): 언론사 기사로 재가공 허용 표기가 없어 트랙 B로 두었습니다. IIT 배치 담당자·기업 발언에서 확인된 오퍼 건수·증감률만 새로 썼습니다.",
+    "attribution_text": "출처: The Economic Times, “AI reshapes IIT placements, cuts traditional software jobs” (2026.12.5)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내)."
+  },
+  {
+   "id": "src_newsnation_ai_infra_2026",
+   "source_id": "src_newsnation_ai_infra_2026",
+   "source_name": "뉴스네이션(NewsNation)",
+   "source_title": "AI construction, manufacturing jobs surge despite overall job losses",
+   "source_url": "https://www.newsnationnow.com/business/ai-infrastructure-jobs-skilled-trades-tech-layoffs/",
+   "published_at": "2026-12-05",
+   "license": {
+    "name": "언론사 기사 — 본문 재게시·번역 불가(사실·수치 인용만)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "텍스트 — 본문 복제·직역 금지, 사실·수치 인용만(직접 인용 15단어 이내)",
+    "attribution_required": true,
+    "commercial_use": "not_allowed",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-06",
+    "evidence": "뉴스네이션 기사(2026-12-06 열람, 2026-12-05 갱신): 언론사 기사로 재가공 허용 표기가 없어 트랙 B로 두었습니다. 기사에 제시된 고용 증감 수치만 사실로 새로 썼습니다.",
+    "attribution_text": "출처: NewsNation, “AI construction, manufacturing jobs surge despite overall job losses” (2026.12.5)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내)."
+  },
+  {
+   "id": "src_ft_econ_ai_junior_2026",
+   "source_id": "src_ft_econ_ai_junior_2026",
+   "source_name": "파이낸셜타임스(Financial Times)",
+   "source_title": "Economists study AI's effect on labour. Now it is coming for their jobs",
+   "source_url": "https://www.ft.com/content/3466afbc-a801-4513-8e3a-bf05690cd7da",
+   "published_at": "2026-12-05",
+   "license": {
+    "name": "언론사 기사 — 본문 재게시·번역 불가(사실·수치 인용만)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "텍스트 — 본문 복제·직역 금지, 사실·수치 인용만(직접 인용 15단어 이내)",
+    "attribution_required": true,
+    "commercial_use": "not_allowed",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-06",
+    "evidence": "파이낸셜타임스 기사(2026-12-06 열람, 2026-12-05 05:00 UTC 게시): 유료 언론 기사로 재가공 허용 표기가 없어 트랙 B로 두었습니다. CEA 규모·퍼먼 발언, FT 설문 수치만 사실로 새로 썼습니다.",
+    "attribution_text": "출처: Financial Times, “Economists study AI's effect on labour. Now it is coming for their jobs” (2026.12.5)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내)."
+  },
+  {
+   "id": "src_independent_ai_canaries_2026",
+   "source_id": "src_independent_ai_canaries_2026",
+   "source_name": "인디펜던트(The Independent)",
+   "source_title": "‘AI job apocalypse’: Data reveals where the first casualties are appearing",
+   "source_url": "https://www.independent.co.uk/tech/ai-job-losses-apocalypse-data-b3088941.html",
+   "published_at": "2026-12-05",
+   "license": {
+    "name": "언론사 기사 — 본문 재게시·번역 불가(사실·수치 인용만)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "텍스트 — 본문 복제·직역 금지, 사실·수치 인용만(직접 인용 15단어 이내)",
+    "attribution_required": true,
+    "commercial_use": "not_allowed",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-06",
+    "evidence": "인디펜던트 기사(2026-12-06 열람, 2026-12-05 14:34 EST 게시): 언론사 기사로 재가공 허용 표기가 없어 트랙 B로 두었습니다. 스탠퍼드·ADP리서치·앤스로픽 수치만 사실로 새로 썼습니다.",
+    "attribution_text": "출처: The Independent, “‘AI job apocalypse’: Data reveals where the first casualties are appearing” (2026.12.5)"
    },
    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내)."
   }
