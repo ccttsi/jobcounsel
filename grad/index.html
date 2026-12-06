@@ -16,6 +16,9 @@ document.documentElement.setAttribute('data-theme',t);})();
 <title>대학원 탐구생활 · 석·박사 전공 위키와 전국 대학원 찾기</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Gowun+Dodum&display=swap">
 <style>
 :root{
   --bg:#faf6ef;--panel:#fffdf8;--soft:#f3ede2;--line:#e9e0d2;--line-2:#d8ccb9;
@@ -408,7 +411,7 @@ html[data-jc-imm] .fl{position:static;max-height:none}
   --acc:#7a2338;--acc-soft:rgba(122,35,56,.09);
   --card:#fbf6e8;--card-line:rgba(64,104,168,.24);--card-ink:#2a1c13;--stamp:#a8322c;--tape:rgba(206,186,140,.85);
   --red:#c4473f;--drawer:#5a3a27;--drawer-2:#6b4630;--drawer-ink:#f4e8cf;--brass:#b58c45;
-  --serif:var(--sans);--type:"Courier New",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --serif:var(--sans);--grad-h:"Gowun Dodum",var(--sans);--type:"Courier Prime","Courier New",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
   --shadow:0 1px 0 rgba(60,40,20,.08),0 10px 22px -16px rgba(60,40,20,.45);
 }
 :root[data-jc-tone="sepia"]{--bg:#e8dcc3;--panel:#f3ead6;--card:#f8f1df}
@@ -538,6 +541,24 @@ body{background-image:radial-gradient(rgba(90,58,39,.05) 1px,transparent 1.2px);
 html[data-jc-imm] .jc{transition:none}
 /* 누르는 칸 44px(찾기 화면) */
 .opts button,.vw .seg button,.pg button,.fg select,.reset,.ctx a,.ctx button,.hint a{min-height:44px}.pg button{min-width:44px}.ctx a,.ctx button,.hint a{display:inline-flex;align-items:center}
+
+/* 보강(2026-12-06): 글꼴 = 고운돋움(제목·서랍 이름·카드 이름) + Courier Prime(숫자·카드 글씨), 본문은 Pretendard */
+.hero h1,.cat-t,.jc-t,.pn-t b,.pn-h,.dae-h h2,.sec-h h2{font-family:var(--grad-h);font-weight:400}
+.hero h1{letter-spacing:-.03em}
+.stamp{font-family:var(--type)}
+/* 손잡이: 서랍에 올리면 손잡이가 당겨지듯 내려옴 */
+@media (min-width:900px) and (hover:hover){.pn-t::before{transition:transform .25s cubic-bezier(.2,.8,.2,1)}.pn-t:hover::before{transform:translateY(3px)}}
+/* 멍때림(assets/idle.js): n1 서랍이 차례로 살짝 들썩 · n2 카드가 차례로 들림 · n3 공시 소인이 다시 찍힘 */
+.pn-t:nth-child(3){--gd:.1s}.pn-t:nth-child(5){--gd:.2s}.pn-t:nth-child(7){--gd:.3s}.pn-t:nth-child(9){--gd:.4s}.pn-t:nth-child(11){--gd:.5s}.pn-t:nth-child(n+13){--gd:.6s}
+.jc:nth-child(2){--gd:.12s}.jc:nth-child(3){--gd:.24s}.jc:nth-child(4){--gd:.36s}.jc:nth-child(5){--gd:.48s}.jc:nth-child(n+6){--gd:.6s}
+@keyframes gIdleDrawer{0%,100%{transform:translateY(0)}30%{transform:translateY(-3px)}55%{transform:translateY(1px)}}
+@keyframes gIdleCard{0%,100%{transform:translateY(0)}40%,60%{transform:translateY(-8px)}}
+@keyframes gIdleStamp{0%{opacity:.86;transform:rotate(7deg)}25%{opacity:0;transform:rotate(7deg) scale(1.35)}55%{opacity:.95;transform:rotate(7deg) scale(.96)}100%{opacity:.86;transform:rotate(7deg)}}
+@media (prefers-reduced-motion:no-preference){
+  html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) .pn-t{animation:gIdleDrawer .9s cubic-bezier(.3,.7,.3,1) both;animation-delay:var(--gd,0s)}
+  html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .jc{animation:gIdleCard 1.4s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--gd,0s)}
+  html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .stamp{animation:gIdleStamp 1.2s cubic-bezier(.2,.8,.2,1) both}
+}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
@@ -600,6 +621,7 @@ html[data-jc-imm] .jc{transition:none}
   <p class="foot">개설 학과·대학원 목록은 교육부·한국대학교육협의회 대학알리미 공시(공공데이터포털 15139338, 자료 기준일 2024-10-07, 이용허락범위 제한 없음)를 정리한 것이며, 설립 구분은 2023년 공시(15014632)를 따랐습니다. 대학알리미는 이 목록이 통계 목적 자료이며 실제 모집·운영 학과와 다를 수 있다고 밝힙니다. 이 화면은 어떤 기관의 공식 자료도 아닌 참고·실습용 도구입니다. 학부 과정은 <a href="../univ/">대학학과위키</a>에서 볼 수 있습니다.</p>
 </div>
 <script src="./app.js" defer></script>
+<script src="../assets/idle.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <style>/* 휴대폰: 공시 소인이 숫자를 덮지 않게 영수증 윗가장자리에 반쯤 걸친다 */@media (max-width:599px){.stamp{top:-12px;right:10px}}</style>
 <script>window.JC_FS_SKIP = ((window.JC_FS_SKIP ? window.JC_FS_SKIP + ',' : '') + '.stamp, .cat-k');</script>
