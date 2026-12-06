@@ -1,33 +1,32 @@
-/* landofy/landofy.css — 랜도파이(LANDOFY): 스튜디오 오디오 · 트랙 보드 리뉴얼.
+/* landofy/landofy.css — 랜도파이(LANDOFY): 인더스트리얼 오디오 하드웨어 랙 · 신스 콘솔.
  *
- * 물질감: 차분한 스튜디오 콘솔과 1px 헤어라인 트랙 리스트.
- *  - 다크: 딥 차콜(#111316 / #181b20) + 고대비 잉크(#f2f4f7) + 절제된 스튜디오 라임(#84cc16)
- *  - 라이트: 따뜻한 종이(#f5f4f0 / #ffffff) + 잉크(#16191e) + 딥 올리브 라임(#3f6212)
- *  - 세피아: 종이 톤(#f2eadc / #fbf7ec) + 브라운 잉크(#261e14) + 딥 올리브 라임(#3f6212)
- *
+ * 물질감: 다크 아노다이징 섀시(#0a0b0d / #14161a) · 리세스 OLED 베이(#07080a) · 볼트 라임(#c8ff2e).
+ *  - 라이트: 브라운/디터 람스 테크니컬 그레이(#ddded9 / #ebece8) + 올리브 잉크(#235200) + 코랄 LED(#d63b1c)
+ *  - 타이포: Space Grotesk(디스플레이) + Gothic A1(한글) + Space Mono(실크스크린 모노)
  * 규칙: 모션은 transform·opacity만, 터치 최소 44px, 가로 넘침 0, 모든 테마 본문 대비 4.5:1 이상.
  */
 
 :root {
   color-scheme: dark;
   --scale: 1;
-  --bg: #101214;
-  --surface: #16191d;
-  --well: #0b0d0f;
-  --surface-2: #1f242b;
-  --border: #272c33;
-  --border-strong: #3a424d;
-  --ink: #f1f3f5;
-  --muted: #8b949e;
-  --lime: #c6ff33;
-  --lime-ink: #0d1105;
-  --lime-soft: rgba(198, 255, 51, 0.11);
+  --bg: #0a0b0d;
+  --surface: #14161a;
+  --well: #07080a;
+  --surface-2: #1e2228;
+  --border: #2a2f38;
+  --border-strong: #414854;
+  --ink: #f3f5f8;
+  --muted: #8e97a4;
+  --lime: #c8ff2e;
+  --lime-ink: #0a0d04;
+  --lime-soft: rgba(200, 255, 46, 0.12);
+  --rec: #ff5c38;
   --warn: #f59e0b;
   --warn-bg: rgba(245, 158, 11, 0.14);
-  --radius: 3px;
-  --sans: "IBM Plex Sans KR", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display: "Space Grotesk", var(--sans);
+  --radius: 8px;
+  --sans: "Gothic A1", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display: "Space Grotesk", "Gothic A1", sans-serif;
 }
 html[data-jc-font="0"] { --scale: 1; }
 html[data-jc-font="1"] { --scale: 1.15; }
@@ -35,33 +34,35 @@ html[data-jc-font="2"] { --scale: 1.28; }
 
 html[data-theme="light"] {
   color-scheme: light;
-  --bg: #eceeeb;
-  --surface: #f7f8f6;
-  --well: #ffffff;
-  --surface-2: #e2e5e0;
-  --border: #c8cdd3;
-  --border-strong: #aeb5bd;
-  --ink: #14171a;
-  --muted: #525a66;
-  --lime: #2f5e00;
+  --bg: #ddded9;
+  --surface: #ebece8;
+  --well: #f8f8f6;
+  --surface-2: #d2d4ce;
+  --border: #b6b9b1;
+  --border-strong: #8f938a;
+  --ink: #141517;
+  --muted: #4c5158;
+  --lime: #235200;
   --lime-ink: #ffffff;
-  --lime-soft: rgba(47, 94, 0, 0.1);
+  --lime-soft: rgba(35, 82, 0, 0.11);
+  --rec: #d63b1c;
   --warn: #b45309;
   --warn-bg: #fef3c7;
 }
 html[data-jc-tone="sepia"] {
   color-scheme: light;
-  --bg: #f2eadc;
-  --surface: #fbf7ec;
-  --well: #f6efe0;
-  --surface-2: #e9dfc9;
-  --border: #d2c3a8;
-  --border-strong: #baa888;
-  --ink: #261e14;
-  --muted: #5b4d3b;
-  --lime: #2f5e00;
-  --lime-ink: #fbf7ec;
-  --lime-soft: rgba(47, 94, 0, 0.11);
+  --bg: #ebe1cc;
+  --surface: #f4ecd9;
+  --well: #faf5e8;
+  --surface-2: #dfd2b6;
+  --border: #c5b493;
+  --border-strong: #9e8c6a;
+  --ink: #241b11;
+  --muted: #5a4c39;
+  --lime: #285700;
+  --lime-ink: #faf5e8;
+  --lime-soft: rgba(40, 87, 0, 0.11);
+  --rec: #b83214;
   --warn: #9a3412;
   --warn-bg: #f8e4c8;
 }
@@ -88,17 +89,17 @@ body {
 }
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-/* ── 상단 하드웨어 콘솔 바 ─────────────────────────── */
+/* ── 상단 인더스트리얼 하드웨어 트랜스포트 레일 ────────── */
 .lf-bar {
-  max-width: 1520px;
-  margin: 0 auto;
-  padding: 0.7rem clamp(1rem, 2.5vw, 2rem);
+  max-width: none;
+  margin: 0;
+  padding: 0.65rem clamp(1rem, 2.8vw, 2.25rem);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
   background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 2px solid var(--border-strong);
 }
 .lf-brand {
   display: inline-flex;
@@ -203,17 +204,31 @@ html[data-jc-tone="sepia"] .lf-brand-sub {
 .lf-telemetry {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.35rem 0.7rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  gap: 0.6rem;
+  padding: 0.42rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
   background: var(--well);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.32);
   font-family: var(--mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink);
   white-space: nowrap;
+}
+.lf-rec-led {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rec);
+  flex: none;
+  animation: lfLedBlink 2.6s ease-in-out infinite;
+}
+@keyframes lfLedBlink {
+  0%, 100% { opacity: 0.45; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
 }
 .lf-eq {
   display: inline-flex;
@@ -241,7 +256,7 @@ html[data-jc-tone="sepia"] .lf-brand-sub {
 .lf-controls {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   flex-shrink: 0;
 }
 .jc-ibtn {
@@ -250,6 +265,9 @@ html[data-jc-tone="sepia"] .lf-brand-sub {
   width: 44px;
   height: 44px;
   border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  border-bottom: 3px solid var(--border-strong);
+  background: var(--surface-2);
   display: inline-grid;
   place-items: center;
   cursor: pointer;
@@ -258,8 +276,8 @@ html[data-jc-tone="sepia"] .lf-brand-sub {
   touch-action: manipulation;
   transition: transform 0.14s ease;
 }
-.jc-ibtn:hover { background: var(--surface-2); }
-.jc-ibtn:active { transform: scale(0.94); }
+.jc-ibtn:hover { border-color: var(--lime); color: var(--lime); }
+.jc-ibtn:active { transform: translate3d(0, 2px, 0) scale(0.95); }
 .jc-ibtn:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
 .jc-ibtn svg {
   width: 20px;
@@ -297,14 +315,15 @@ html[data-jc-tone="sepia"] .lf-brand-sub {
   justify-content: center;
   gap: 0.4rem;
   min-height: 44px;
-  padding: 0 1.1rem;
-  border-radius: var(--radius);
+  padding: 0 1.15rem;
+  border-radius: 6px;
   border: 1px solid var(--border-strong);
-  background: var(--surface);
+  border-bottom: 3px solid var(--border-strong);
+  background: var(--surface-2);
   color: var(--ink);
-  font-family: inherit;
+  font-family: var(--display);
   font-size: 0.86rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   text-decoration: none;
   touch-action: manipulation;
@@ -325,7 +344,13 @@ html[data-jc-tone="sepia"] .lf-brand-sub {
 }
 .lf-btn:active { transform: translate3d(0, 2px, 0) scale(0.96); transition-duration: 75ms; }
 .lf-btn:disabled { opacity: 0.45; cursor: default; }
-.lf-btn.lime { background: var(--lime); color: var(--lime-ink); border-color: var(--lime); font-weight: 700; }
+.lf-btn.lime {
+  background: var(--lime);
+  color: var(--lime-ink);
+  border-color: var(--lime);
+  border-bottom-color: rgba(0, 0, 0, 0.34);
+  font-weight: 700;
+}
 .lf-btn.done { background: var(--lime-soft); color: var(--lime); border-color: var(--lime); }
 .lf-btn.pulse { animation: lfPulse 0.28s cubic-bezier(.2, 1.3, .4, 1) both; }
 @keyframes lfPulse {
@@ -335,35 +360,41 @@ html[data-jc-tone="sepia"] .lf-brand-sub {
 }
 .lf-btn:focus-visible, .lf-track-row:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
 
-/* ── 콘솔 레이아웃 (좌 316px 하드웨어 트랙 덱 : 우 1fr 작업대) ── */
+/* ── 하드웨어 랙 콘솔 레이아웃 (좌 336px 턴테이블 랙 : 우 1fr 신스 작업대) ── */
 .lf-console {
   max-width: 1520px;
   margin: 0 auto;
-  padding: 0 clamp(1rem, 2.5vw, 2rem) 6rem;
+  padding: 1.5rem clamp(1rem, 2.5vw, 2rem) 5.5rem;
   display: grid;
-  grid-template-columns: 316px minmax(0, 1fr);
-  gap: clamp(1.25rem, 3vw, 2.5rem);
+  grid-template-columns: 336px minmax(0, 1fr);
+  gap: 1.5rem;
   align-items: start;
 }
 .lf-console > * { min-width: 0; }
 .lf-console.head-collapsed { grid-template-columns: 1fr; }
 
-/* 좌측 트랙 보드 (밀드 알루미늄 덱) */
+/* 좌측 독립형 하드웨어 턴테이블 랙 유닛 */
 .lf-deck {
   position: sticky;
-  top: 0;
-  padding: 1.5rem 1.35rem 1.5rem 0;
-  border-right: 1px solid var(--border);
-  min-height: calc(100dvh - 66px);
+  top: 1.25rem;
+  padding: 1.35rem;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  min-height: auto;
 }
 .lf-deck[hidden] { display: none; }
 .lf-turntable {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.95rem;
-  padding-bottom: 1.15rem;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid var(--border);
+  text-align: center;
+  gap: 0.85rem;
+  padding: 1.1rem 0.75rem 1.25rem;
+  margin-bottom: 1.1rem;
+  background: var(--well);
+  border: 1px solid var(--border);
+  border-radius: 10px;
 }
 @keyframes lfVinylSpin {
   from { transform: rotate(0deg); }
@@ -379,14 +410,23 @@ html[data-jc-tone="sepia"] .lf-brand-sub {
 }
 .lf-vinyl-wrap {
   position: relative;
-  width: 4.5rem;
-  height: 4.5rem;
+  width: 6.2rem;
+  height: 6.2rem;
   flex-shrink: 0;
   border-radius: 50%;
-  padding: 3px;
-  border: 1px dashed var(--border-strong);
+  padding: 5px;
+  background: var(--surface);
+  border: 2px solid var(--border-strong);
   cursor: pointer;
   transition: transform 240ms cubic-bezier(.2, 1.35, .4, 1);
+}
+.lf-tonearm {
+  position: absolute;
+  right: -12px;
+  top: -4px;
+  width: 34px;
+  height: 50px;
+  pointer-events: none;
 }
 @media (hover: hover) {
   .lf-vinyl-wrap:hover { transform: scale(1.07); }
@@ -401,20 +441,21 @@ html[data-jc-tone="sepia"] .lf-brand-sub {
 .lf-ring-svg { position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); transform: rotate(-90deg); pointer-events: none; }
 .lf-ring-bg { fill: none; stroke: var(--border); stroke-width: 2.5; }
 .lf-ring-fg { fill: none; stroke: var(--lime); stroke-width: 3; stroke-linecap: round; transition: stroke-dashoffset 420ms cubic-bezier(.2, .9, .3, 1); }
-.lf-deck-title { margin: 0; font-size: 1.02rem; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }
-.lf-deck-stat { margin-top: 0.3rem; font-size: 0.76rem; color: var(--muted); font-weight: 500; }
+.lf-deck-title { margin: 0; font-family: var(--display); font-size: 1.04rem; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }
+.lf-deck-stat { margin-top: 0.3rem; font-size: 0.74rem; color: var(--lime); font-weight: 700; }
 
 .lf-playlist {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--border);
+  gap: 4px;
+  border-top: 0;
 }
 .lf-track-row {
   width: 100%;
-  min-height: 48px;
-  padding: 0.68rem 0.75rem;
-  border: 0;
-  border-bottom: 1px solid var(--border);
+  min-height: 46px;
+  padding: 0.62rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
   background: transparent;
   color: var(--muted);
   font-family: inherit;
@@ -427,14 +468,15 @@ html[data-jc-tone="sepia"] .lf-brand-sub {
   touch-action: manipulation;
   transition: transform 0.15s cubic-bezier(.2, .9, .3, 1);
 }
-.lf-track-row:hover { background: var(--surface); color: var(--ink); transform: translate3d(6px, 0, 0); }
+.lf-track-row:hover { background: var(--surface-2); color: var(--ink); transform: translate3d(4px, 0, 0); }
 .lf-track-row:active { transform: translate3d(2px, 1.5px, 0) scale(0.98); }
-.lf-track-no { font-size: 0.76rem; font-weight: 600; opacity: .7; }
-.lf-track-name { font-size: 0.88rem; font-weight: 600; line-height: 1.3; }
+.lf-track-no { font-size: 0.74rem; font-weight: 700; opacity: .7; }
+.lf-track-name { font-size: 0.87rem; font-weight: 600; line-height: 1.3; }
 .lf-track-state { font-size: 0.78rem; font-weight: 700; }
 .lf-track-row[aria-selected="true"] {
-  background: #080a0c;
+  background: var(--well);
   color: var(--ink);
+  border-color: var(--border-strong);
   box-shadow: inset 3px 0 0 var(--lime);
 }
 html[data-theme="light"] .lf-track-row[aria-selected="true"],
@@ -467,8 +509,8 @@ html[data-jc-tone="sepia"] .lf-track-row[aria-selected="true"] {
 .lf-egg-body { font-size: 0.8rem; line-height: 1.55; color: var(--ink); white-space: pre-line; }
 .lf-egg-list { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.35rem; }
 
-/* ── 우측 작업대 (스튜디오 베이) ────────────────────── */
-.lf-workstage { min-width: 0; padding-top: 1.5rem; }
+/* ── 우측 작업대 (머신드 하드웨어 콘솔 베이) ────────────── */
+.lf-workstage { min-width: 0; padding-top: 0; }
 .lf-panel { display: none; }
 .lf-panel.active { display: block; animation: lfRise 0.26s cubic-bezier(.2, .9, .3, 1) both; }
 @keyframes lfRise {
@@ -477,17 +519,17 @@ html[data-jc-tone="sepia"] .lf-track-row[aria-selected="true"] {
 }
 
 .lf-entry-hero {
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--border);
-  border-radius: 0;
-  padding: 0 0 1.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: clamp(1.25rem, 2.4vw, 1.85rem);
 }
 .lf-entry-hero .lf-card-title {
-  font-size: clamp(1.75rem, 3.6vw, 2.85rem);
-  font-weight: 700;
-  letter-spacing: -.035em;
-  line-height: 1.18;
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 3.1vw, 2.45rem);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1.2;
   animation: lfTitleReveal 680ms cubic-bezier(.16, 1, .3, 1) both;
   transition: transform 200ms cubic-bezier(.2, .9, .3, 1);
 }
@@ -528,10 +570,9 @@ html[data-jc-tone="sepia"] .lf-track-row[aria-selected="true"] {
 
 .lf-card {
   background: var(--surface);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: 1.15rem 1.2rem;
-  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 1.2rem 1.3rem;
+  border-radius: 12px;
 }
 .lf-card-head {
   display: flex;
@@ -561,10 +602,11 @@ html[data-jc-tone="sepia"] .lf-track-row[aria-selected="true"] {
 .lf-input, .lf-textarea, .lf-select {
   width: 100%;
   min-height: 46px;
-  padding: 0.75rem 0.95rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
+  padding: 0.78rem 0.95rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-strong);
   background: var(--well);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.22);
   color: var(--ink);
   font-family: inherit;
   font-size: 0.94rem;
@@ -687,19 +729,32 @@ html[data-jc-tone="sepia"] .lf-track-row[aria-selected="true"] {
 /* Track 3: Essay & AI Washer */
 .lf-preset-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
 .lf-preset-btn {
+  position: relative;
   min-height: 44px;
-  padding: 0 0.9rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
+  padding: 0 0.95rem 0 1.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
   border-bottom: 3px solid var(--border-strong);
   background: var(--surface-2);
   color: var(--ink);
-  font-family: inherit;
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
   cursor: pointer;
   touch-action: manipulation;
   transition: transform 0.16s cubic-bezier(.2, 1.35, .4, 1);
+}
+.lf-preset-btn::before {
+  content: "";
+  position: absolute;
+  left: 0.65rem;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--lime);
+  opacity: 0.65;
 }
 @media (hover: hover) {
   .lf-preset-btn:hover { transform: translate3d(0, -1.5px, 0); border-color: var(--lime); }
@@ -1005,10 +1060,13 @@ html[data-jc-tone="sepia"] .lf-track-row[aria-selected="true"] {
   .lf-bento { grid-template-columns: 1fr; }
 }
 @media (max-width: 899px) {
-  .lf-console { grid-template-columns: 1fr; padding: 0.75rem 0.9rem 5.8rem; gap: 1rem; }
-  .lf-deck { position: static; min-height: 0; padding: 0.5rem 0 0.9rem; border-right: 0; border-bottom: 1px solid var(--border); }
-  .lf-workstage { padding-top: 0.5rem; }
-  .lf-playlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lf-console { grid-template-columns: 1fr; padding: 0.85rem 0.9rem 5.8rem; gap: 1rem; }
+  .lf-deck { position: static; min-height: 0; padding: 1rem; }
+  .lf-turntable { flex-direction: row; text-align: left; padding: 0.8rem 0.95rem; }
+  .lf-vinyl-wrap { width: 4.4rem; height: 4.4rem; }
+  .lf-tonearm { width: 24px; height: 36px; right: -8px; top: -2px; }
+  .lf-workstage { padding-top: 0; }
+  .lf-playlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
   .lf-tool-grid, .lf-flip-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
@@ -1021,5 +1079,5 @@ html[data-jc-tone="sepia"] .lf-track-row[aria-selected="true"] {
 }
 @media (prefers-reduced-motion: reduce) {
   .jc-ibtn, .jc-ibtn.fold svg, .lf-btn, .lf-btn.lime::after, .lf-jet-svg, .lf-vinyl-wrap, .lf-vinyl, .lf-track-row, .lf-tool-card, .lf-bar-fill, .lf-flip-inner, .lf-preset-btn, .lf-entry-hero .lf-card-title { transition: none; }
-  .jc-ibtn.t.sw svg, .lf-panel.active, .lf-btn.pulse, .lf-vinyl, .lf-vinyl-wrap.nudge, .lf-eq i, .lf-track-row[aria-selected="true"] .lf-track-state, .lf-entry-hero .lf-card-title { animation: none; }
+  .jc-ibtn.t.sw svg, .lf-panel.active, .lf-btn.pulse, .lf-vinyl, .lf-vinyl-wrap.nudge, .lf-eq i, .lf-rec-led, .lf-track-row[aria-selected="true"] .lf-track-state, .lf-entry-hero .lf-card-title { animation: none; }
 }
