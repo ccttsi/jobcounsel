@@ -5,6 +5,16 @@
 import { STATES, EVENTS, createEventBus } from './core/contracts.js';
 import { createGameEngine } from './core/engine.js';
 import { profileShift, isAdminSession } from './core/profiler.js';
+import {
+  GEAR_CATALOG,
+  BOSS_STORIES,
+  ACHIEVEMENTS,
+  loadCareer,
+  getRankInfo,
+  getCareerModifiers,
+  recordShiftResult,
+  buyPerk,
+} from './core/career.js';
 import { audio } from './audio/chiptune.js';
 import {
   createPixelStageRenderer,
@@ -508,7 +518,8 @@ function startStreetLoop() {
           hoveredStreetStoreId,
           ts / 1000,
           drawBossSprite,
-          streetSkyMode
+          streetSkyMode,
+          careerState.stores
         );
       }
       streetRafId = requestAnimationFrame(tick);
@@ -883,9 +894,15 @@ function renderOpening() {
   openPlayerTarget = { x: initX, y: initY };
   $('openStoreName').textContent = store.name;
   $('openBossName').textContent = `${store.boss.name} · ${store.boss.outfit}`;
-  $('openHookLine').textContent = `"${store.openingHook}"`;
+  const cStore = (careerState.stores && careerState.stores[store.id]) || null;
+  const epNum = cStore ? Math.min(3, cStore.unlockedEp || 1) : 1;
+  const storyPack = BOSS_STORIES[store.id];
+  const epObj = storyPack && storyPack.episodes[epNum - 1];
+  const hookLine = epObj ? `[Ep.${epObj.ep} · ${epObj.title}] "${epObj.line}"` : `"${store.openingHook}"`;
+  $('openHookLine').textContent = hookLine;
   if ($('openAxisBadge')) {
-    $('openAxisBadge').textContent = AXIS_BADGE_MAP[store.primaryAxis] || 'SHIFT READY';
+    const starsStr = cStore && cStore.stars > 0 ? ` · ${'★'.repeat(cStore.stars)}${'☆'.repeat(3 - cStore.stars)}` : '';
+    $('openAxisBadge').textContent = (AXIS_BADGE_MAP[store.primaryAxis] || '출근 준비') + starsStr;
   }
   const zonesGrid = $('openZonesGrid');
   if (zonesGrid) {
@@ -983,6 +1000,27 @@ function updateQueueBars(st) {
   }
 }
 
+const MINI_PIXEL_ICONS = {
+  target: '<svg class="ar-mg-px-svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="3" width="10" height="10" fill="#ea4f36"/><rect x="5" y="5" width="6" height="6" fill="#fffdf7"/><rect x="7" y="7" width="2" height="2" fill="#ea4f36"/><rect x="7" y="1" width="2" height="3" fill="#1d313a"/><rect x="7" y="12" width="2" height="3" fill="#1d313a"/><rect x="1" y="7" width="3" height="2" fill="#1d313a"/><rect x="12" y="7" width="3" height="2" fill="#1d313a"/></svg>',
+  decoy: '<svg class="ar-mg-px-svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="#1d313a"/><rect x="3" y="3" width="10" height="10" fill="#ffe0db"/><rect x="5" y="5" width="2" height="2" fill="#c9352b"/><rect x="9" y="5" width="2" height="2" fill="#c9352b"/><rect x="7" y="7" width="2" height="2" fill="#c9352b"/><rect x="5" y="9" width="2" height="2" fill="#c9352b"/><rect x="9" y="9" width="2" height="2" fill="#c9352b"/></svg>',
+  cardBack: '<svg class="ar-mg-px-svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="2" width="4" height="4" fill="#7ef7c8"/><rect x="10" y="2" width="4" height="4" fill="#7ef7c8"/><rect x="6" y="6" width="4" height="4" fill="#fffdf7"/><rect x="2" y="10" width="4" height="4" fill="#7ef7c8"/><rect x="10" y="10" width="4" height="4" fill="#7ef7c8"/></svg>',
+  check: '<svg class="ar-mg-px-svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="8" width="2" height="2" fill="currentColor"/><rect x="5" y="10" width="2" height="2" fill="currentColor"/><rect x="7" y="8" width="2" height="2" fill="currentColor"/><rect x="9" y="6" width="2" height="2" fill="currentColor"/><rect x="11" y="4" width="2" height="2" fill="currentColor"/></svg>',
+  custs: [
+    '<svg class="ar-mg-cust-svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="2" width="8" height="3" fill="#4b352a"/><rect x="4" y="5" width="8" height="6" fill="#f5cba7"/><rect x="6" y="7" width="1" height="2" fill="#1d313a"/><rect x="9" y="7" width="1" height="2" fill="#1d313a"/><rect x="7" y="9" width="2" height="1" fill="#c95d6b"/><rect x="3" y="11" width="10" height="4" fill="#f26a3d"/></svg>',
+    '<svg class="ar-mg-cust-svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="2" width="10" height="4" fill="#293859"/><rect x="4" y="5" width="8" height="6" fill="#e6ba91"/><rect x="6" y="7" width="1" height="2" fill="#1d313a"/><rect x="9" y="7" width="1" height="2" fill="#1d313a"/><rect x="7" y="9" width="2" height="1" fill="#8f5d42"/><rect x="3" y="11" width="10" height="4" fill="#18a999"/></svg>',
+    '<svg class="ar-mg-cust-svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="2" width="10" height="4" fill="#c864a0"/><rect x="4" y="5" width="8" height="6" fill="#fde4c8"/><rect x="6" y="7" width="1" height="2" fill="#1d313a"/><rect x="9" y="7" width="1" height="2" fill="#1d313a"/><rect x="7" y="9" width="2" height="1" fill="#c95d6b"/><rect x="3" y="11" width="10" height="4" fill="#4d65b4"/></svg>',
+  ],
+};
+
+function buildPipsHtml(done, total) {
+  const n = Math.max(1, total || 1);
+  let out = '<span class="ar-mg-pips" aria-hidden="true">';
+  for (let i = 0; i < n; i++) {
+    out += `<span class="ar-mg-pip${i < done ? ' is-done' : ''}"></span>`;
+  }
+  return out + '</span>';
+}
+
 function renderMiniGameDeck(entry, ms) {
   const body = $('deckBody');
   body.innerHTML = '';
@@ -990,8 +1028,12 @@ function renderMiniGameDeck(entry, ms) {
 
   if (ms.mechanic === 'reaction_catch') {
     body.innerHTML = `
-      <canvas id="mgCanvas" class="ar-mg-arena" width="680" height="400" aria-label="낙하 도형 직접 터치 영역"></canvas>
-      <p id="mgStatusText" style="margin:0;font-size:13px;color:var(--muted);">움직이는 아이템을 직접 탭! (${ms.hits} / ${ms.targetHits})</p>
+      <div class="ar-mg-top-bar">
+        <span class="ar-mg-top-lbl">아이템 캐치</span>
+        ${buildPipsHtml(ms.hits || 0, ms.targetHits || 2)}
+        <span class="ar-mg-top-num">${ms.hits || 0} / ${ms.targetHits || 2}</span>
+      </div>
+      <canvas id="mgCanvas" class="ar-mg-arena" width="680" height="360" aria-label="낙하 도형 직접 터치 영역"></canvas>
     `;
     const cv = $('mgCanvas');
     cv.addEventListener('pointerdown', (e) => {
@@ -1003,26 +1045,30 @@ function renderMiniGameDeck(entry, ms) {
     });
   } else if (ms.mechanic === 'rhythm_combo') {
     body.innerHTML = `
-      <canvas id="mgCanvas" class="ar-mg-arena" width="680" height="400" aria-label="원형 궤도 타이밍 링"></canvas>
-      <p id="mgStatusText" style="margin:0;font-size:13px;color:var(--muted);">구슬이 초록 구간을 지날 때 탭! (${ms.hits} / ${ms.targetHits})</p>
+      <canvas id="mgCanvas" class="ar-mg-arena" width="680" height="300" aria-label="원형 궤도 타이밍 링"></canvas>
+      <div class="ar-mg-row">
+        <button type="button" id="mgRhythmBtn" class="ar-btn ar-btn-primary" style="width:100%;">지금 맞춰 탭! (${ms.hits || 0} / ${ms.targetHits || 2})</button>
+      </div>
     `;
-    const cv = $('mgCanvas');
-    cv.addEventListener('pointerdown', () => {
+    const fire = (e) => {
+      spawnChoiceJuice($('mgRhythmBtn'), e, { count: 10, shake: false, tapClass: 'is-juicy-tap', ringMax: 30 });
       engine.interactMiniGame('tap');
       renderPlayDeck();
-    });
+    };
+    $('mgCanvas').addEventListener('pointerdown', fire);
+    $('mgRhythmBtn').addEventListener('click', fire);
   } else if (ms.mechanic === 'physics_balance') {
     body.innerHTML = `
-      <canvas id="mgCanvas" class="ar-mg-arena" width="680" height="400" aria-label="2D 상하좌우 균형 필드"></canvas>
-      <p id="mgHoldText" style="margin:0;font-size:13px;color:var(--muted);">중앙 영역 안에 유지 ${ms.holdSec.toFixed(1)}초 / ${ms.targetHoldSec}초 (화면 터치 또는 방향 버튼)</p>
+      <canvas id="mgCanvas" class="ar-mg-arena" width="680" height="290" aria-label="2D 상하좌우 균형 필드"></canvas>
       <div class="ar-dpad">
-        <button type="button" id="mgLeftBtn" class="ar-btn ar-btn-sm ar-btn-gold">왼쪽</button>
-        <button type="button" id="mgUpBtn" class="ar-btn ar-btn-sm ar-btn-gold">위로</button>
-        <button type="button" id="mgDownBtn" class="ar-btn ar-btn-sm ar-btn-gold">아래</button>
-        <button type="button" id="mgRightBtn" class="ar-btn ar-btn-sm ar-btn-gold">오른쪽</button>
+        <button type="button" id="mgLeftBtn" class="ar-btn ar-btn-sm ar-btn-gold" aria-label="왼쪽">◀</button>
+        <button type="button" id="mgUpBtn" class="ar-btn ar-btn-sm ar-btn-gold" aria-label="위로">▲</button>
+        <button type="button" id="mgDownBtn" class="ar-btn ar-btn-sm ar-btn-gold" aria-label="아래">▼</button>
+        <button type="button" id="mgRightBtn" class="ar-btn ar-btn-sm ar-btn-gold" aria-label="오른쪽">▶</button>
       </div>
     `;
     const cv = $('mgCanvas');
+    let dragging = false;
     const steerFromEvent = (e) => {
       const r = cv.getBoundingClientRect();
       engine.interactMiniGame('steer', {
@@ -1030,15 +1076,21 @@ function renderMiniGameDeck(entry, ms) {
         y: (e.clientY - r.top) / Math.max(1, r.height),
       });
     };
-    cv.addEventListener('pointerdown', steerFromEvent);
+    cv.addEventListener('pointerdown', (e) => { dragging = true; steerFromEvent(e); });
+    cv.addEventListener('pointermove', (e) => { if (dragging) steerFromEvent(e); });
+    cv.addEventListener('pointerup', () => { dragging = false; });
+    cv.addEventListener('pointercancel', () => { dragging = false; });
     $('mgLeftBtn').addEventListener('click', () => engine.interactMiniGame('left'));
     $('mgRightBtn').addEventListener('click', () => engine.interactMiniGame('right'));
     $('mgUpBtn').addEventListener('click', () => engine.interactMiniGame('up'));
     $('mgDownBtn').addEventListener('click', () => engine.interactMiniGame('down'));
   } else if (ms.mechanic === 'anomaly_spot') {
     body.innerHTML = `
-      <canvas id="mgCanvas" class="ar-mg-arena" width="680" height="400" aria-label="움직이는 도형 중 불량품 찾기"></canvas>
-      <p style="margin:0;font-size:13px;color:var(--muted);">흔들리는 9개 중 불량품 1개를 직접 탭!</p>
+      <div class="ar-mg-top-bar">
+        <span class="ar-mg-top-lbl">불량 1건 찾기</span>
+        <span class="ar-mg-top-num">3×3 진열대</span>
+      </div>
+      <canvas id="mgCanvas" class="ar-mg-arena" width="680" height="360" aria-label="진열대 불량품 찾기"></canvas>
     `;
     const cv = $('mgCanvas');
     cv.addEventListener('pointerdown', (e) => {
@@ -1052,13 +1104,21 @@ function renderMiniGameDeck(entry, ms) {
     });
   } else if (ms.mechanic === 'order_memory') {
     const labelMap = ms.symbolLabels || { '▲': '1단계', '●': '2단계', '■': '3단계', '◆': '4단계' };
-    const fmtSeq = (arr) => arr.map((s) => `${s} ${labelMap[s] || s}`).join(' → ');
-    const info = document.createElement('p');
-    info.id = 'mgMemInfo';
-    info.style.margin = '0';
-    info.style.color = '#9c5600';
-    info.textContent = ms.revealSec > 0 ? `순서 기억: ${fmtSeq(ms.sequence)}` : `입력: ${ms.input.length ? fmtSeq(ms.input) : '차례대로 탭!'}`;
-    body.appendChild(info);
+    const topBar = document.createElement('div');
+    topBar.id = 'mgMemInfo';
+    topBar.className = 'ar-mg-mem-strip';
+    const seq = ms.sequence || [];
+    if (ms.revealSec > 0) {
+      topBar.innerHTML = `<span class="ar-mg-mem-tag is-reveal">기억</span>` +
+        seq.map((s) => `<span class="ar-mg-recipe-chip is-now">${labelMap[s] || s}</span>`).join('');
+    } else {
+      topBar.innerHTML = `<span class="ar-mg-mem-tag">입력</span>` +
+        seq.map((s, idx) => {
+          const entered = ms.input[idx];
+          return `<span class="ar-mg-recipe-chip${entered ? ' is-done' : idx === ms.input.length ? ' is-now' : ''}">${entered ? (labelMap[entered] || entered) : `${idx + 1}단계`}</span>`;
+        }).join('');
+    }
+    body.appendChild(topBar);
 
     const row = document.createElement('div');
     row.className = 'ar-mg-row';
@@ -1078,44 +1138,47 @@ function renderMiniGameDeck(entry, ms) {
     body.appendChild(row);
   } else if (ms.mechanic === 'swipe_sort') {
     const cur = ms.items && ms.items[ms.index];
+    const total = (ms.items && ms.items.length) || 4;
+    const idxNum = Math.min(total, (ms.index || 0) + 1);
     body.innerHTML = `
-      <div class="ar-mg-sort-header">
-        <span id="mgSortLeftPill" class="ar-mg-chute-pill"></span>
-        <span id="mgSortRightPill" class="ar-mg-chute-pill is-right"></span>
+      <div class="ar-mg-top-bar">
+        <span class="ar-mg-sort-ticket">${cur ? (cur.text || cur.label || '') : '분류 완료'}</span>
+        ${buildPipsHtml(ms.index || 0, total)}
+        <span class="ar-mg-top-num">${idxNum}/${total}</span>
       </div>
-      <div id="mgSortItemText" class="ar-mg-sort-card"></div>
-      <canvas id="mgCanvas" class="ar-mg-arena is-sort" width="680" height="240" aria-label="좌우 분류 아레나"></canvas>
+      <canvas id="mgCanvas" class="ar-mg-arena is-sort" width="680" height="220" aria-label="좌우 분류 컨베이어"></canvas>
       <div class="ar-mg-row">
-        <button type="button" id="mgSortL" class="ar-btn ar-btn-primary"></button>
-        <button type="button" id="mgSortR" class="ar-btn ar-btn-gold"></button>
+        <button type="button" id="mgSortL" class="ar-btn ar-btn-coral"></button>
+        <button type="button" id="mgSortR" class="ar-btn ar-btn-teal"></button>
       </div>
     `;
-    $('mgSortLeftPill').textContent = `◀ ${ms.leftLabel}`;
-    $('mgSortRightPill').textContent = `${ms.rightLabel} ▶`;
-    $('mgSortItemText').textContent = cur ? (cur.text || cur.label || '') : '분류 완료';
     $('mgSortL').textContent = `◀ ${ms.leftLabel}`;
     $('mgSortR').textContent = `${ms.rightLabel} ▶`;
     const cv = $('mgCanvas');
-    cv.addEventListener('pointerdown', (e) => {
+    let downX = null;
+    cv.addEventListener('pointerdown', (e) => { downX = e.clientX; });
+    cv.addEventListener('pointerup', (e) => {
       const r = cv.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / Math.max(1, r.width);
-      engine.interactMiniGame(nx < 0.5 ? 'left' : 'right');
+      const dx = downX !== null ? e.clientX - downX : 0;
+      downX = null;
+      const side = Math.abs(dx) > 24 ? (dx < 0 ? 'left' : 'right') : ((e.clientX - r.left) / Math.max(1, r.width) < 0.5 ? 'left' : 'right');
+      engine.interactMiniGame(side);
       renderPlayDeck();
     });
-    $('mgSortL').addEventListener('click', () => {
+    $('mgSortL').addEventListener('click', (e) => {
+      spawnChoiceJuice($('mgSortL'), e, { count: 10, shake: false, tapClass: 'is-juicy-tap', ringMax: 30 });
       engine.interactMiniGame('left');
       renderPlayDeck();
     });
-    $('mgSortR').addEventListener('click', () => {
+    $('mgSortR').addEventListener('click', (e) => {
+      spawnChoiceJuice($('mgSortR'), e, { count: 10, shake: false, tapClass: 'is-juicy-tap', ringMax: 30 });
       engine.interactMiniGame('right');
       renderPlayDeck();
     });
   } else if (ms.mechanic === 'emotion_cue') {
-    const cueP = document.createElement('p');
-    cueP.style.margin = '0';
-    cueP.style.color = 'var(--gold)';
-    cueP.style.fontWeight = '800';
-    cueP.textContent = `관찰: ${ms.cue}`;
+    const cueP = document.createElement('div');
+    cueP.className = 'ar-mg-pos-screen';
+    cueP.innerHTML = `<span class="ar-mg-pos-sub">손님 표정 · 말투 관찰</span><strong>${ms.cue}</strong>`;
     body.appendChild(cueP);
     ms.options.forEach((opt, idx) => {
       const b = document.createElement('button');
@@ -1135,12 +1198,13 @@ function renderMiniGameDeck(entry, ms) {
       body.appendChild(b);
     });
   } else if (ms.mechanic === 'pos_math') {
-    const qP = document.createElement('p');
-    qP.style.margin = '0';
-    qP.style.fontWeight = '900';
-    qP.style.color = 'var(--gold)';
-    qP.textContent = ms.question;
-    body.appendChild(qP);
+    const screen = document.createElement('div');
+    screen.className = 'ar-mg-pos-screen';
+    const qParts = String(ms.question || '').split('!');
+    const topLine = qParts[0] || ms.question;
+    const askLine = qParts[1] ? qParts[1].trim() : '정확한 금액 선택';
+    screen.innerHTML = `<span class="ar-mg-pos-sub">${topLine}</span><strong>${askLine}</strong>`;
+    body.appendChild(screen);
     const grid = document.createElement('div');
     grid.className = 'ar-mg-row';
     ms.options.forEach((opt, idx) => {
@@ -1148,7 +1212,8 @@ function renderMiniGameDeck(entry, ms) {
       b.type = 'button';
       b.className = 'ar-btn';
       b.textContent = opt;
-      b.addEventListener('click', () => {
+      b.addEventListener('click', (e) => {
+        spawnChoiceJuice(b, e, { count: 8, shake: false, tapClass: 'is-juicy-tap', ringMax: 28 });
         engine.interactMiniGame('ans', { index: idx });
         renderPlayDeck();
       });
@@ -1157,21 +1222,18 @@ function renderMiniGameDeck(entry, ms) {
     body.appendChild(grid);
   } else if (ms.mechanic === 'multi_gauge') {
     body.innerHTML = `
-      <canvas id="mgCanvas" class="ar-mg-arena is-gauge" width="680" height="320" aria-label="수직 압력 실린더 게이지"></canvas>
-      <div class="ar-mg-gauge-readout">
-        <span id="mgGaugeVal0" class="ar-mg-gauge-chip"></span>
-        <span id="mgGaugeVal1" class="ar-mg-gauge-chip"></span>
-      </div>
-      <p style="margin:0;font-size:12.5px;color:var(--muted);">기둥 위쪽 터치=상승 · 아래쪽 터치=방출 (초록 구간 유지)</p>
-      <div class="ar-dpad">
-        <button type="button" class="ar-btn ar-btn-sm" data-g-pump="0">${ms.labels[0]} ↑</button>
-        <button type="button" class="ar-btn ar-btn-sm" data-g-vent="0">${ms.labels[0]} ↓</button>
-        <button type="button" class="ar-btn ar-btn-sm" data-g-pump="1">${ms.labels[1]} ↑</button>
-        <button type="button" class="ar-btn ar-btn-sm" data-g-vent="1">${ms.labels[1]} ↓</button>
+      <canvas id="mgCanvas" class="ar-mg-arena is-gauge" width="680" height="280" aria-label="수직 압력 실린더 게이지"></canvas>
+      <div class="ar-mg-gauge-controls">
+        <div class="ar-mg-gauge-pod">
+          <button type="button" class="ar-btn ar-btn-sm ar-btn-teal" data-g-pump="0">▲ 올림</button>
+          <button type="button" class="ar-btn ar-btn-sm" data-g-vent="0">▼ 내림</button>
+        </div>
+        <div class="ar-mg-gauge-pod">
+          <button type="button" class="ar-btn ar-btn-sm ar-btn-teal" data-g-pump="1">▲ 올림</button>
+          <button type="button" class="ar-btn ar-btn-sm" data-g-vent="1">▼ 내림</button>
+        </div>
       </div>
     `;
-    $('mgGaugeVal0').textContent = `${ms.labels[0]} ${Math.round((ms.vals[0] || 0) * 100)}%`;
-    $('mgGaugeVal1').textContent = `${ms.labels[1]} ${Math.round((ms.vals[1] || 0) * 100)}%`;
     const cv = $('mgCanvas');
     cv.addEventListener('pointerdown', (e) => {
       const r = cv.getBoundingClientRect();
@@ -1192,20 +1254,25 @@ function renderMiniGameDeck(entry, ms) {
       const z = store && store.zones.find((it) => it.id === zid);
       return z ? z.label : zid;
     };
-    const info = document.createElement('p');
-    info.style.margin = '0';
-    info.style.fontWeight = '800';
-    info.textContent = `다음 목적지: ${zLabel(ms.route[ms.step])} (${ms.step}/${ms.route.length})`;
-    body.appendChild(info);
+    const routeBar = document.createElement('div');
+    routeBar.className = 'ar-mg-route-bar';
+    (ms.route || []).forEach((zid, idx) => {
+      const node = document.createElement('span');
+      node.className = 'ar-mg-route-node' + (idx < ms.step ? ' is-done' : idx === ms.step ? ' is-now' : '');
+      node.innerHTML = (idx < ms.step ? MINI_PIXEL_ICONS.check : `${idx + 1}.`) + ` ${zLabel(zid)}`;
+      routeBar.appendChild(node);
+    });
+    body.appendChild(routeBar);
 
     const grid = document.createElement('div');
     grid.className = 'ar-mg-row';
     for (const z of (store && store.zones) || []) {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'ar-btn';
+      b.className = 'ar-btn' + (z.id === ms.route[ms.step] ? ' ar-btn-gold' : '');
       b.textContent = z.label;
-      b.addEventListener('click', () => {
+      b.addEventListener('click', (e) => {
+        spawnChoiceJuice(b, e, { count: 8, shake: false, tapClass: 'is-juicy-tap', ringMax: 28 });
         engine.interactMiniGame('zone', { zoneId: z.id });
         renderPlayDeck();
       });
@@ -1217,17 +1284,20 @@ function renderMiniGameDeck(entry, ms) {
     bar.className = 'ar-mg-recipe-bar';
     ms.recipe.forEach((step, idx) => {
       const sp = document.createElement('span');
-      sp.className = 'ar-mg-recipe-chip' + (idx < ms.built.length ? ' is-done' : idx === ms.built.length ? ' is-now' : '');
-      sp.textContent = `${idx + 1}. ${step}`;
+      const isDone = idx < ms.built.length;
+      const isNow = idx === ms.built.length;
+      sp.className = 'ar-mg-recipe-chip' + (isDone ? ' is-done' : isNow ? ' is-now' : '');
+      sp.innerHTML = (isDone ? MINI_PIXEL_ICONS.check : `${idx + 1}.`) + ` ${step}`;
       bar.appendChild(sp);
     });
     body.appendChild(bar);
     const grid = document.createElement('div');
     grid.className = 'ar-mg-row';
     ms.palette.forEach((part) => {
+      const used = ms.built.includes(part);
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'ar-btn';
+      b.className = 'ar-btn' + (used ? ' is-used' : '');
       b.textContent = part;
       b.addEventListener('click', (e) => {
         spawnChoiceJuice(b, e, { count: 10, shake: false, tapClass: 'is-juicy-tap', ringMax: 30 });
@@ -1238,13 +1308,14 @@ function renderMiniGameDeck(entry, ms) {
     });
     body.appendChild(grid);
   } else if (ms.mechanic === 'whack_rush') {
-    const stat = document.createElement('p');
-    stat.id = 'mgWhackStat';
-    stat.style.margin = '0';
-    stat.style.fontSize = '12.5px';
-    stat.style.color = 'var(--teal-dark)';
-    stat.textContent = `성공: ${ms.hits} / ${ms.targetHits}`;
-    body.appendChild(stat);
+    const topBar = document.createElement('div');
+    topBar.className = 'ar-mg-top-bar';
+    topBar.innerHTML = `
+      <span class="ar-mg-top-lbl">목표: ${ms.targetLabel}</span>
+      <span id="mgWhackPips">${buildPipsHtml(ms.hits || 0, ms.targetHits || 5)}</span>
+      <span id="mgWhackStat" class="ar-mg-top-num">${ms.hits || 0} / ${ms.targetHits || 5}</span>
+    `;
+    body.appendChild(topBar);
     const grid = document.createElement('div');
     grid.id = 'mgWhackGrid';
     grid.className = 'ar-mg-whack-grid';
@@ -1254,8 +1325,13 @@ function renderMiniGameDeck(entry, ms) {
       b.dataset.widx = String(i);
       const isT = i === ms.targetIdx;
       const isD = i === ms.decoyIdx;
-      b.className = 'ar-mg-whack-cell' + (isT ? ' is-target' : isD ? ' is-decoy' : '');
-      b.textContent = isT ? ms.targetLabel : isD ? ms.decoyLabel : '·';
+      b.dataset.wstate = isT ? 't' : isD ? 'd' : 'e';
+      b.className = 'ar-mg-whack-cell' + (isT ? ' is-target is-pop' : isD ? ' is-decoy is-pop' : '');
+      b.innerHTML = isT
+        ? `${MINI_PIXEL_ICONS.target}<span>${ms.targetLabel}</span>`
+        : isD
+          ? `${MINI_PIXEL_ICONS.decoy}<span>${ms.decoyLabel}</span>`
+          : '<span class="ar-mg-hole-dot" aria-hidden="true"></span>';
       b.addEventListener('click', (e) => {
         spawnChoiceJuice(b, e, { count: 10, shake: false, tapClass: 'is-juicy-tap', ringMax: 28 });
         engine.interactMiniGame('whack', { index: i });
@@ -1266,21 +1342,34 @@ function renderMiniGameDeck(entry, ms) {
     body.appendChild(grid);
   } else if (ms.mechanic === 'hold_pour') {
     body.innerHTML = `
-      <canvas id="mgCanvas" class="ar-mg-arena" width="680" height="240" aria-label="정량 홀드 차징 아레나"></canvas>
+      <canvas id="mgCanvas" class="ar-mg-arena" width="680" height="230" aria-label="정량 홀드 차징 아레나"></canvas>
       <div class="ar-mg-row">
-        <button type="button" id="mgPourBtn" class="ar-btn ar-btn-primary" style="width:100%;">꾹 눌러 채우기 (초록선에서 떼기!)</button>
+        <button type="button" id="mgPourBtn" class="ar-btn ar-btn-primary" style="width:100%;">꾹 눌러 채우기 · 초록 구간에서 떼기</button>
       </div>
     `;
     const btn = $('mgPourBtn');
+    const cv = $('mgCanvas');
     const startHold = () => engine.interactMiniGame('down');
     const endHold = () => {
       engine.interactMiniGame('up');
       renderPlayDeck();
     };
-    btn.addEventListener('pointerdown', startHold);
-    btn.addEventListener('pointerup', endHold);
-    btn.addEventListener('pointercancel', endHold);
+    [btn, cv].forEach((el) => {
+      el.addEventListener('pointerdown', startHold);
+      el.addEventListener('pointerup', endHold);
+      el.addEventListener('pointercancel', endHold);
+    });
   } else if (ms.mechanic === 'pair_flip') {
+    const matchedPairs = Math.floor((ms.matched ? ms.matched.length : 0) / 2);
+    const totalPairs = Math.max(1, Math.floor((ms.cards ? ms.cards.length : 6) / 2));
+    const topBar = document.createElement('div');
+    topBar.className = 'ar-mg-top-bar';
+    topBar.innerHTML = `
+      <span class="ar-mg-top-lbl">짝 맞추기</span>
+      ${buildPipsHtml(matchedPairs, totalPairs)}
+      <span class="ar-mg-top-num">${matchedPairs} / ${totalPairs}쌍</span>
+    `;
+    body.appendChild(topBar);
     const grid = document.createElement('div');
     grid.className = 'ar-mg-pair-grid';
     ms.cards.forEach((label, idx) => {
@@ -1289,7 +1378,9 @@ function renderMiniGameDeck(entry, ms) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'ar-mg-pair-card' + (isM ? ' is-matched' : isO ? ' is-open' : '');
-      b.textContent = (isM || isO) ? label : '?';
+      b.innerHTML = (isM || isO)
+        ? `<span class="ar-mg-pair-txt">${label}</span>`
+        : MINI_PIXEL_ICONS.cardBack;
       b.addEventListener('click', (e) => {
         spawnChoiceJuice(b, e, { count: 8, shake: false, tapClass: 'is-juicy-tap', ringMax: 26 });
         engine.interactMiniGame('flip', { index: idx });
@@ -1300,17 +1391,26 @@ function renderMiniGameDeck(entry, ms) {
     body.appendChild(grid);
   } else if (ms.mechanic === 'color_stroop') {
     const cur = ms.rounds[ms.index];
+    const total = (ms.rounds && ms.rounds.length) || 4;
+    const topBar = document.createElement('div');
+    topBar.className = 'ar-mg-top-bar';
+    topBar.innerHTML = `
+      <span class="ar-mg-top-lbl">글자 뜻 = 실제 색?</span>
+      ${buildPipsHtml(ms.index || 0, total)}
+      <span class="ar-mg-top-num">${Math.min(total, (ms.index || 0) + 1)} / ${total}</span>
+    `;
+    body.appendChild(topBar);
     const box = document.createElement('div');
     box.className = 'ar-mg-stroop-box';
-    box.style.color = cur ? cur.colorHex : '#7ef7c8';
-    box.textContent = cur ? `${cur.word} (${ms.index + 1}/${ms.rounds.length})` : '완료!';
+    box.style.color = cur ? cur.colorHex : '#0d9488';
+    box.textContent = cur ? cur.word : '완료';
     body.appendChild(box);
     const row = document.createElement('div');
     row.className = 'ar-mg-row';
     const bYes = document.createElement('button');
     bYes.type = 'button';
-    bYes.className = 'ar-btn ar-btn-primary';
-    bYes.textContent = 'O 일치!';
+    bYes.className = 'ar-btn ar-btn-teal';
+    bYes.textContent = 'O 일치';
     bYes.addEventListener('click', (e) => {
       spawnChoiceJuice(bYes, e, { count: 10, shake: false, tapClass: 'is-juicy-tap', ringMax: 30 });
       engine.interactMiniGame('match');
@@ -1318,8 +1418,8 @@ function renderMiniGameDeck(entry, ms) {
     });
     const bNo = document.createElement('button');
     bNo.type = 'button';
-    bNo.className = 'ar-btn ar-btn-gold';
-    bNo.textContent = 'X 함정!';
+    bNo.className = 'ar-btn ar-btn-primary';
+    bNo.textContent = 'X 함정';
     bNo.addEventListener('click', (e) => {
       spawnChoiceJuice(bNo, e, { count: 10, shake: false, tapClass: 'is-juicy-tap', ringMax: 30 });
       engine.interactMiniGame('trap');
@@ -1330,8 +1430,13 @@ function renderMiniGameDeck(entry, ms) {
     body.appendChild(row);
   } else if (ms.mechanic === 'scan_bag') {
     const curItem = ms.items[ms.index] || '포장 완료';
+    const total = (ms.items && ms.items.length) || 3;
     body.innerHTML = `
-      <div class="ar-mg-sort-card">${curItem} (${ms.index + 1} / ${ms.items.length})</div>
+      <div class="ar-mg-top-bar">
+        <span class="ar-mg-sort-ticket">${curItem}</span>
+        ${buildPipsHtml(ms.index || 0, total)}
+        <span class="ar-mg-top-num">${Math.min(total, (ms.index || 0) + 1)}/${total}</span>
+      </div>
       <canvas id="mgCanvas" class="ar-mg-arena" width="680" height="220" aria-label="바코드 스캔 컨베이어"></canvas>
       <div class="ar-mg-row">
         <button type="button" id="mgScanBtn" class="ar-btn ar-btn-primary" style="width:100%;">바코드 스캔!</button>
@@ -1348,9 +1453,14 @@ function renderMiniGameDeck(entry, ms) {
     const cRow = document.createElement('div');
     cRow.className = 'ar-mg-serve-row';
     ms.customers.forEach((ord, idx) => {
+      const isDone = idx < ms.served;
+      const isNow = idx === ms.served;
       const card = document.createElement('div');
-      card.className = 'ar-mg-cust-card' + (idx < ms.served ? ' is-done' : idx === ms.served ? ' is-now' : '');
-      card.innerHTML = `<span>손님 ${idx + 1}</span><span>${idx < ms.served ? '완료' : ord}</span>`;
+      card.className = 'ar-mg-cust-card' + (isDone ? ' is-done' : isNow ? ' is-now' : '');
+      card.innerHTML = `
+        <span class="ar-mg-cust-bubble">${isDone ? '완료 ✓' : ord}</span>
+        ${MINI_PIXEL_ICONS.custs[idx % MINI_PIXEL_ICONS.custs.length]}
+      `;
       cRow.appendChild(card);
     });
     body.appendChild(cRow);
@@ -1522,35 +1632,43 @@ function updateLiveMiniGameDom(st) {
   const ms = st.miniState;
   if (!ms) return;
   renderMiniGameCanvas(ms, st.elapsedSec || performance.now() / 1000);
-  if (ms.mechanic === 'physics_balance') {
-    const hold = $('mgHoldText');
-    if (hold) hold.textContent = `중앙 영역 안에 유지 ${ms.holdSec.toFixed(1)}초 / ${ms.targetHoldSec}초 (화면 터치 또는 방향 버튼)`;
-  } else if (ms.mechanic === 'multi_gauge') {
-    const g0 = $('mgGaugeVal0');
-    const g1 = $('mgGaugeVal1');
-    if (g0) g0.textContent = `${ms.labels[0]} ${Math.round((ms.vals[0] || 0) * 100)}%`;
-    if (g1) g1.textContent = `${ms.labels[1]} ${Math.round((ms.vals[1] || 0) * 100)}%`;
-  } else if (ms.mechanic === 'order_memory') {
+  if (ms.mechanic === 'order_memory') {
     const info = $('mgMemInfo');
-    if (info && ms.revealSec <= 0 && info.textContent.startsWith('순서')) {
+    if (info && ms.revealSec <= 0 && info.querySelector('.is-reveal')) {
       const lm = ms.symbolLabels || {};
-      const txt = ms.input.map((s) => `${s} ${lm[s] || s}`).join(' → ');
-      info.textContent = `입력: ${txt || '차례대로 탭!'}`;
+      const seq = ms.sequence || [];
+      info.innerHTML = `<span class="ar-mg-mem-tag">입력</span>` +
+        seq.map((s, idx) => {
+          const entered = ms.input[idx];
+          return `<span class="ar-mg-recipe-chip${entered ? ' is-done' : idx === ms.input.length ? ' is-now' : ''}">${entered ? (lm[entered] || entered) : `${idx + 1}단계`}</span>`;
+        }).join('');
     }
   } else if (ms.mechanic === 'whack_rush') {
     const grid = $('mgWhackGrid');
     if (grid) {
       grid.querySelectorAll('.ar-mg-whack-cell').forEach((btn) => {
         const idx = Number(btn.dataset.widx);
-        const isT = idx === ms.targetIdx;
-        const isD = idx === ms.decoyIdx;
-        btn.classList.toggle('is-target', isT);
-        btn.classList.toggle('is-decoy', isD);
-        btn.textContent = isT ? ms.targetLabel : isD ? ms.decoyLabel : '·';
+        const nextState = idx === ms.targetIdx ? 't' : idx === ms.decoyIdx ? 'd' : 'e';
+        if (btn.dataset.wstate !== nextState) {
+          btn.dataset.wstate = nextState;
+          btn.classList.toggle('is-target', nextState === 't');
+          btn.classList.toggle('is-decoy', nextState === 'd');
+          btn.classList.toggle('is-pop', nextState !== 'e');
+          btn.innerHTML = nextState === 't'
+            ? `${MINI_PIXEL_ICONS.target}<span>${ms.targetLabel}</span>`
+            : nextState === 'd'
+              ? `${MINI_PIXEL_ICONS.decoy}<span>${ms.decoyLabel}</span>`
+              : '<span class="ar-mg-hole-dot" aria-hidden="true"></span>';
+        }
       });
     }
     const stat = $('mgWhackStat');
-    if (stat) stat.textContent = `성공: ${ms.hits} / ${ms.targetHits}`;
+    if (stat) stat.textContent = `${ms.hits || 0} / ${ms.targetHits || 5}`;
+    const pips = $('mgWhackPips');
+    if (pips && pips.dataset.hits !== String(ms.hits || 0)) {
+      pips.dataset.hits = String(ms.hits || 0);
+      pips.innerHTML = buildPipsHtml(ms.hits || 0, ms.targetHits || 5);
+    }
   }
 }
 
@@ -1685,6 +1803,39 @@ async function renderReceipt(payload) {
   $('rcBossLine').textContent = rc.bossLine ? `사장님 한마디: "${rc.bossLine}"` : '';
   $('rcDisclaimer').textContent = rc.disclaimer;
 
+  // Record Career Progression + Slam Grade Rubber Stamp onto Thermal Receipt!
+  const storeId = (st.store && st.store.id) || 'store-1';
+  const careerOutcome = recordShiftResult(storeId, {
+    actualEarned: rc.wage.actualEarned,
+    penalty: rc.wage.penalty,
+    maxCombo: st.maxCombo || 0,
+  });
+  careerState = careerOutcome.career;
+  syncCareerHud();
+  if (engine && engine.setPerkModifiers) engine.setPerkModifiers(getCareerModifiers(careerState));
+
+  const stampEl = $('rcGradeStamp');
+  if (stampEl) {
+    const gi = careerOutcome.gradeInfo;
+    stampEl.className = `ar-grade-stamp is-grade-${gi.grade}`;
+    stampEl.innerHTML = `<span class="ar-stamp-grade">${gi.grade}</span><span class="ar-stamp-lbl">${gi.label}</span>`;
+    stampEl.classList.remove('hidden');
+  }
+  const gainBar = $('rcCareerGain');
+  const gainTxt = $('rcCareerText');
+  if (gainBar && gainTxt) {
+    const parts = [
+      `+${rc.wage.actualEarned.toLocaleString()}원 입금`,
+      `+${careerOutcome.xpGain} XP`,
+      `Lv.${careerOutcome.newRank.level} ${careerOutcome.newRank.title}`,
+    ];
+    if (careerOutcome.leveledUp) parts.push('승급!');
+    if (careerOutcome.newlyUnlockedEp) parts.push(`사장님 Ep.${careerOutcome.newlyUnlockedEp} 해금!`);
+    gainTxt.textContent = parts.join(' · ');
+    gainBar.classList.remove('hidden');
+  }
+  if (audio && audio.playStampSlam) audio.playStampSlam();
+
   // Render Holland RIASEC Hexagon Radar Chart + 6-Axis Strength Bars
   const hexCode = $('rcHexCode');
   if (hexCode) hexCode.textContent = rc.hollandCode || 'RIC';
@@ -1757,9 +1908,13 @@ function bindEvents() {
     if (next === STATES.STREET) audio.playBgm('street');
   });
 
-  bus.on(EVENTS.AUDIO_EVENT, ({ type, name }) => {
+  bus.on(EVENTS.AUDIO_EVENT, ({ type, name, combo }) => {
     if (type === 'bgm') audio.playBgm(name);
-    else if (type === 'sfx') audio.playSfx(name);
+    else if (type === 'sfx') {
+      if (name === 'combo' && audio.playComboCoin) audio.playComboCoin(combo || 3);
+      else if (name === 'alert' && audio.playDoorbell) audio.playDoorbell();
+      else audio.playSfx(name);
+    }
   });
 
   bus.on(EVENTS.TOAST, ({ text }) => showToast(text));
@@ -2509,6 +2664,24 @@ function bindEvents() {
     }
   });
 
+  // Career, Gear Shop, Stamp Book & Boss Story Modal
+  const openCareerModal = (tab = 'shop') => {
+    careerState = loadCareer();
+    activeCareerTab = tab;
+    syncCareerHud();
+    renderCareerModalBody();
+    $('careerModal')?.classList.remove('hidden');
+  };
+  $('careerBtn')?.addEventListener('click', () => openCareerModal('shop'));
+  $('rcOpenShopBtn')?.addEventListener('click', () => openCareerModal('shop'));
+  $('closeCareerModalBtn')?.addEventListener('click', () => $('careerModal')?.classList.add('hidden'));
+  document.querySelectorAll('.ar-career-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCareerTab = btn.dataset.ctab || 'shop';
+      renderCareerModalBody();
+    });
+  });
+
   // Admin telemetry copy
   $('copyAdminJsonBtn').addEventListener('click', () => {
     if (!lastAdminTelemetry || !navigator.clipboard) return;
@@ -2518,7 +2691,134 @@ function bindEvents() {
     );
   });
 
+  syncCareerHud();
+  if (engine && engine.setPerkModifiers) engine.setPerkModifiers(getCareerModifiers(careerState));
   refreshAvatar();
+}
+
+let careerState = loadCareer();
+let activeCareerTab = 'shop';
+
+function syncCareerHud() {
+  const rank = getRankInfo(careerState.xp || 0);
+  const compact = typeof window !== 'undefined' && window.innerWidth <= 640;
+  const btn = $('careerBtn');
+  if (btn) {
+    btn.textContent = compact ? '상점' : `Lv.${rank.level} · ${(careerState.wallet || 0).toLocaleString()}원`;
+  }
+  const line = $('careerRankLine');
+  if (line) {
+    line.textContent = `Lv.${rank.level} ${rank.title} · 보유 ${(careerState.wallet || 0).toLocaleString()}원`;
+  }
+}
+
+function renderCareerModalBody() {
+  const body = $('careerTabBody');
+  if (!body) return;
+  syncCareerHud();
+  document.querySelectorAll('.ar-career-tab').forEach((b) => {
+    const on = b.dataset.ctab === activeCareerTab;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-selected', String(on));
+  });
+
+  if (activeCareerTab === 'shop') {
+    const owned = new Set(careerState.ownedPerks || []);
+    const grid = document.createElement('div');
+    grid.className = 'ar-shop-grid';
+    for (const item of GEAR_CATALOG) {
+      const isOwned = owned.has(item.id);
+      const canBuy = !isOwned && (careerState.wallet || 0) >= item.price;
+      const card = document.createElement('div');
+      card.className = 'ar-shop-card' + (isOwned ? ' is-owned' : '');
+      card.innerHTML = `
+        <div class="ar-shop-top">
+          <span class="ar-shop-swatch" style="background:${item.color};"></span>
+          <strong>${item.name}</strong>
+        </div>
+        <p class="ar-shop-desc">${item.desc}</p>
+        <div class="ar-shop-foot">
+          <span class="ar-shop-price">${isOwned ? '장착 중' : `${item.price.toLocaleString()}원`}</span>
+          <button type="button" class="ar-btn ar-btn-sm ${isOwned ? '' : canBuy ? 'ar-btn-teal' : ''}" data-buy-perk="${item.id}" ${isOwned ? 'disabled' : ''}>${isOwned ? '보유함' : '구매'}</button>
+        </div>
+      `;
+      grid.appendChild(card);
+    }
+    body.innerHTML = '';
+    body.appendChild(grid);
+    body.querySelectorAll('[data-buy-perk]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const res = buyPerk(b.dataset.buyPerk);
+        careerState = res.career;
+        if (res.ok) {
+          if (engine && engine.setPerkModifiers) engine.setPerkModifiers(getCareerModifiers(careerState));
+          if (audio && audio.playComboCoin) audio.playComboCoin(5);
+          showToast(`${res.item.name} 장착 완료! (${res.item.desc})`);
+          renderCareerModalBody();
+        } else if (res.reason === 'funds') {
+          showToast('보유 정산액이 부족합니다. 시프트를 뛰어 모으세요!');
+        }
+      });
+    });
+  } else if (activeCareerTab === 'stamps') {
+    const grid = document.createElement('div');
+    grid.className = 'ar-shop-grid';
+    for (const sid of STORE_IDS) {
+      const stMeta = BOSS_STORIES[sid];
+      const prog = (careerState.stores && careerState.stores[sid]) || { shifts: 0, bestWage: 0, stars: 0, bestGrade: '-' };
+      const card = document.createElement('div');
+      card.className = 'ar-shop-card' + (prog.stars > 0 ? ' is-owned' : '');
+      card.innerHTML = `
+        <div class="ar-shop-top">
+          <strong>${stMeta ? stMeta.storeName : sid}</strong>
+          <span style="margin-left:auto;color:#d99714;">${'★'.repeat(prog.stars)}${'☆'.repeat(3 - prog.stars)}</span>
+        </div>
+        <p class="ar-shop-desc">근무 ${prog.shifts}회 · 최고 ${prog.bestWage.toLocaleString()}원 · 등급 ${prog.bestGrade || '-'}</p>
+      `;
+      grid.appendChild(card);
+    }
+    const achWrap = document.createElement('div');
+    achWrap.className = 'ar-shop-grid';
+    const unlocked = new Set(careerState.achievements || []);
+    for (const a of ACHIEVEMENTS) {
+      const got = unlocked.has(a.id);
+      const card = document.createElement('div');
+      card.className = 'ar-shop-card' + (got ? ' is-owned' : '');
+      card.innerHTML = `
+        <div class="ar-shop-top">
+          <span class="ar-shop-swatch" style="background:${got ? '#18a999' : '#dce8e2'};color:${got ? '#fffdf7' : '#5b747e'};display:inline-flex;align-items:center;justify-content:center;font-size:10px;">${a.icon}</span>
+          <strong>${a.name}</strong>
+        </div>
+        <p class="ar-shop-desc">${a.desc}</p>
+      `;
+      achWrap.appendChild(card);
+    }
+    body.innerHTML = '';
+    body.appendChild(grid);
+    body.appendChild(achWrap);
+  } else {
+    body.innerHTML = '';
+    for (const sid of STORE_IDS) {
+      const pack = BOSS_STORIES[sid];
+      if (!pack) continue;
+      const prog = (careerState.stores && careerState.stores[sid]) || { unlockedEp: 1, shifts: 0 };
+      const maxEp = Math.max(1, prog.unlockedEp || 1);
+      const card = document.createElement('div');
+      card.className = 'ar-story-card';
+      card.innerHTML = `
+        <div class="ar-story-head">
+          <strong>${pack.storeName} · ${pack.bossName}</strong>
+          <span>Ep.${maxEp} / 3 해금</span>
+        </div>
+        ${pack.episodes.map((e) => (
+          e.ep <= maxEp
+            ? `<div class="ar-story-ep"><strong>Ep.${e.ep} ${e.title}</strong> — ${e.story}</div>`
+            : `<div class="ar-story-ep is-locked">Ep.${e.ep} [잠김 · 이 매장에서 시프트 추가 근무 시 해금]</div>`
+        )).join('')}
+      `;
+      body.appendChild(card);
+    }
+  }
 }
 
 async function init() {

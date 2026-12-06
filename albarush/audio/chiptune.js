@@ -224,10 +224,54 @@ export function createChiptuneSynth() {
     });
   }
 
+  function playTone(freq, durSec, type = 'triangle', gainAmt = 0.14, delaySec = 0) {
+    if (sfxMuted) return;
+    const c = ensureContext();
+    if (!c || !sfxGain) return;
+    try {
+      const now = c.currentTime + delaySec;
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(gainAmt, now + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.001, now + durSec);
+      osc.connect(g);
+      g.connect(sfxGain);
+      osc.start(now);
+      osc.stop(now + durSec + 0.02);
+    } catch {
+      /* ignore */
+    }
+  }
+
+  function playDoorbell() {
+    playTone(1318.5, 0.14, 'triangle', 0.11, 0);
+    playTone(1046.5, 0.22, 'triangle', 0.12, 0.11);
+  }
+
+  function playComboCoin(combo = 1) {
+    const step = Math.min(8, Math.max(0, Number(combo) || 0));
+    const base = 587.33 * Math.pow(1.06, step);
+    playTone(base, 0.09, 'square', 0.09, 0);
+    playTone(base * 1.25, 0.14, 'triangle', 0.12, 0.06);
+  }
+
+  function playStampSlam() {
+    playTone(120, 0.11, 'sawtooth', 0.18, 0);
+    playTone(523.25, 0.16, 'triangle', 0.12, 0.08);
+    playTone(659.25, 0.18, 'triangle', 0.12, 0.15);
+    playTone(783.99, 0.26, 'triangle', 0.14, 0.22);
+  }
+
   return {
     playBgm,
     stopBgm,
     playSfx,
+    playDoorbell,
+    playComboCoin,
+    playStampSlam,
     setTempoScale,
     setBgmVol,
     setSfxVol,

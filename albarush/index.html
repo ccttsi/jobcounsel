@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noai, noimageai">
-<meta name="theme-color" content="#1a1714">
+<meta name="theme-color" content="#edf5f0">
 <title>ALBARUSH — 알바러시</title>
 <meta name="description" content="여섯 가게의 105초 러시를 버티는 8비트 도트 하이브리드 타이쿤 알바러시(ALBARUSH). 2026 최저시급 10,320원 기준 정산서와 흥미·역량 체험 리포트를 만나 보세요.">
 <link rel="canonical" href="https://albarush.pages.dev/">
@@ -40,6 +40,7 @@
     <button type="button" id="sfxBtn" class="ar-btn ar-btn-sm" aria-pressed="false">효과음</button>
     <button type="button" id="pauseBtn" class="ar-btn ar-btn-sm hidden">일시정지</button>
     <button type="button" id="saveBtn" class="ar-btn ar-btn-sm hidden">저장</button>
+    <button type="button" id="careerBtn" class="ar-btn ar-btn-sm ar-btn-gold" aria-label="알바 상점 및 도장첩 열기">상점 · 0원</button>
     <button type="button" id="accountBtn" class="ar-btn ar-btn-sm">저장 계정</button>
   </div>
 </header>
@@ -72,16 +73,14 @@
     <div class="ar-hero-panel">
       <div class="ar-hero-head">
         <div class="ar-hero-title-row">
-          <span class="ar-pixel-pill">HI-BIT</span>
           <h1 class="ar-h1">대타 캐릭터 설정</h1>
         </div>
-        <span class="ar-ready-chip">SHIFT READY</span>
       </div>
 
       <div id="wardrobeTabs" class="ar-wtab-bar" role="tablist" aria-label="캐릭터 꾸미기 분류">
-        <button type="button" class="ar-wtab ar-wtab-desk is-active" data-wtab="look" role="tab" aria-selected="true">1. 캐릭터 꾸미기</button>
-        <button type="button" class="ar-wtab ar-wtab-mob is-active" data-wtab="face" role="tab" aria-selected="true">1. 얼굴·헤어</button>
-        <button type="button" class="ar-wtab ar-wtab-mob" data-wtab="outfit" role="tab" aria-selected="false">2. 의상·소품</button>
+        <button type="button" class="ar-wtab ar-wtab-desk is-active" data-wtab="look" role="tab" aria-selected="true">캐릭터 꾸미기</button>
+        <button type="button" class="ar-wtab ar-wtab-mob is-active" data-wtab="face" role="tab" aria-selected="true">얼굴·헤어</button>
+        <button type="button" class="ar-wtab ar-wtab-mob" data-wtab="outfit" role="tab" aria-selected="false">의상·소품</button>
         <button type="button" class="ar-wtab ar-wtab-both" data-wtab="pace" role="tab" aria-selected="false">진행 속도 · 미리보기</button>
       </div>
 
@@ -317,10 +316,10 @@
       <div class="ar-vn-header">
         <div class="ar-vn-head-left">
           <span class="ar-vn-lamp" aria-hidden="true"></span>
-          <strong class="ar-vn-store-tag">TIME CARD · 출근 직전 매장 브리핑</strong>
+          <strong class="ar-vn-store-tag">출근 타임카드 · 매장 브리핑</strong>
           <span class="ar-vn-wage-pill">2026 최저시급 10,320원</span>
         </div>
-        <span id="openAxisBadge" class="ar-open-axis-pill">SHIFT READY</span>
+        <span id="openAxisBadge" class="ar-open-axis-pill">출근 준비</span>
       </div>
 
       <div class="ar-open-body">
@@ -413,9 +412,10 @@
     <div class="ar-receipt-wrap">
       <article class="ar-receipt">
         <div class="ar-receipt-top">
-          <span>★ ALBARUSH PAYSLIP ★</span>
+          <span>★ 알바러시 정산 영수증 ★</span>
           <span class="ar-receipt-no">NO. 2026-10320</span>
         </div>
+        <div id="rcGradeStamp" class="ar-grade-stamp hidden" aria-label="시프트 등급 도장"></div>
         <div class="ar-receipt-head">
           <h2 id="rcTitle" class="ar-deck-title">ALBARUSH 알바 정산서</h2>
           <p id="rcMeta" class="ar-disclaimer"></p>
@@ -465,6 +465,10 @@
         </div>
 
         <div class="ar-next-footer">
+          <div id="rcCareerGain" class="ar-rc-career-bar hidden">
+            <span id="rcCareerText" class="ar-rc-career-txt"></span>
+            <button type="button" id="rcOpenShopBtn" class="ar-btn ar-btn-sm ar-btn-gold">장비 상점</button>
+          </div>
           <div class="ar-pane-title"><span class="ar-pane-pip" aria-hidden="true"></span>다음 시프트 선택</div>
           <p class="ar-next-desc">다른 매장에서 새 미니게임과 고유 필살기에 도전하거나, 같은 매장에서 최고 정산액을 경신해 보세요.</p>
           <div class="ar-cta-bar ar-receipt-actions">
@@ -528,6 +532,25 @@
         <button type="button" class="ar-btn ar-btn-sm ar-btn-gold" data-replay-logo="c">인트로 재생</button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- Career, Gear Perk Shop, Stamp Book & Boss Story Modal -->
+<div id="careerModal" class="ar-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="알바 상점 및 경력 도장첩">
+  <div class="ar-modal ar-career-modal">
+    <div class="ar-career-head">
+      <div class="ar-career-head-info">
+        <h2 class="ar-deck-title">알바 경력 · 장비 상점</h2>
+        <span id="careerRankLine" class="ar-career-rank-pill">Lv.1 수습 대타 · 보유 0원</span>
+      </div>
+      <button type="button" id="closeCareerModalBtn" class="ar-btn ar-btn-sm">닫기</button>
+    </div>
+    <div class="ar-career-tabs" role="tablist">
+      <button type="button" class="ar-btn ar-btn-sm ar-career-tab is-active" data-ctab="shop" role="tab" aria-selected="true">장비 상점</button>
+      <button type="button" class="ar-btn ar-btn-sm ar-career-tab" data-ctab="stamps" role="tab" aria-selected="false">도장첩 · 업적</button>
+      <button type="button" class="ar-btn ar-btn-sm ar-career-tab" data-ctab="stories" role="tab" aria-selected="false">사장님 스토리</button>
+    </div>
+    <div id="careerTabBody" class="ar-career-body"></div>
   </div>
 </div>
 

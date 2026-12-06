@@ -96,6 +96,7 @@ const STORE_THEMES = {
     scanItems: ['카본 헬멧', '미니 펌프', '캠핑 랜턴', '체인 오일', '방수 장갑', 'LED 후미등'],
     whackTarget: '볼트',
     whackDecoy: '과열',
+    gauges: ['앞바퀴 PSI', '뒷바퀴 PSI'],
     steps: [
       ['체인세척', '오일도포', '장력조절', '시운전'],
       ['폴대연결', '스킨고정', '팩박기', '스트링'],
@@ -128,6 +129,7 @@ const STORE_THEMES = {
     scanItems: ['메탈 주사위', '카드 슬리브', '레트로 롬팩', '아케이드 코인', '보드게임 타이머', '미니 조이스틱'],
     whackTarget: '버그',
     whackDecoy: '세이브',
+    gauges: ['전압 V', '쿨링 RPM'],
     steps: [
       ['전원차단', '기판점검', '케이블교체', '재부팅'],
       ['룰설명', '카드배분', '선공결정', '시작종'],
@@ -160,6 +162,7 @@ const STORE_THEMES = {
     scanItems: ['아크릴 키링', '포카 홀더', '스티커 팩', '네온 무드등', '리본 스트랩', '캔버스 토트'],
     whackTarget: '기포',
     whackDecoy: '반짝이',
+    gauges: ['프레스 온도', '압착 압력'],
     steps: [
       ['시안확인', '컬러보정', '압착출력', '리본포장'],
       ['잉크충전', '노즐정렬', '테스트컷', '라미네이팅'],
@@ -192,6 +195,7 @@ const STORE_THEMES = {
     scanItems: ['에세이 신간', '펫 수제간식', '패브릭 북커버', '허브티 틴케이스', '캣닢 인형', '우드 책갈피'],
     whackTarget: '털뭉치',
     whackDecoy: '낮잠냥',
+    gauges: ['스팀 압력', '추출 온도'],
     steps: [
       ['원두분쇄', '샷추출', '우유스티밍', '라떼아트'],
       ['체크인', '물그릇세팅', '자리안내', '간식서비스'],
@@ -224,6 +228,7 @@ const STORE_THEMES = {
     scanItems: ['필름 카메라', '한정판 LP', '빈티지 시계', '아트토이', '스니커즈', '진품 보증서'],
     whackTarget: '입찰!',
     whackDecoy: '취소',
+    gauges: ['메인 조명', '마이크 게인'],
     steps: [
       ['진품감정', '시세조회', '호가입력', '낙찰타봉'],
       ['조명체크', '오프닝멘트', '특가공개', '마감카운트'],
@@ -256,6 +261,7 @@ const STORE_THEMES = {
     scanItems: ['삼각김밥', '아이스컵', '택배 상자', 'A4 제본물', '제로 탄산', '우산'],
     whackTarget: '종이걸림',
     whackDecoy: '정상출력',
+    gauges: ['토너 농도', '정착 온도'],
     steps: [
       ['출력', '정돈', '천공', '링제본'],
       ['바코드', '결제', '봉투', '영수증'],
@@ -295,11 +301,11 @@ function makePosMath(storeId, rng) {
 
 function makeStroopRounds(rng) {
   const palette = [
-    { name: '코랄', hex: '#f26a3d' },
-    { name: '민트', hex: '#18a999' },
-    { name: '골드', hex: '#f4b829' },
-    { name: '블루', hex: '#4d65b4' },
-    { name: '로즈', hex: '#e58aa8' },
+    { name: '코랄', hex: '#e04826' },
+    { name: '민트', hex: '#0d9488' },
+    { name: '골드', hex: '#c97a00' },
+    { name: '블루', hex: '#2d58b8' },
+    { name: '로즈', hex: '#c93b76' },
   ];
   const rounds = [];
   for (let i = 0; i < 4; i++) {
@@ -556,7 +562,7 @@ export function buildStoreTemplatePool(store, rng) {
     riasec: { R: 6, I: 6 },
     ksa: ['장비제어', '멀티조절'],
     evidence: '이중 장비 게이지를 안정 구간으로 복구했다',
-    minigameConfig: { gauges: ['좌측 게이지', '우측 게이지'] },
+    minigameConfig: { gauges: th.gauges || ['앞바퀴 PSI', '뒷바퀴 PSI'] },
   });
   push({
     id: `${sid}_proc_spatial_0`,

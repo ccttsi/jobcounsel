@@ -668,8 +668,36 @@ export function drawStoreInterior(ctx, W, H, store, animTime = 0, skyMode = 'aut
     drawRealWallClock(ctx, 160, 46, 13);
   }
 
-  // Wall-to-floor crisp divider
+  // Wall-to-floor crisp baseboard + subtle ambient-occlusion shadow strip
   fr(0, wallH, W, 4, '#29404b');
+  fr(0, wallH + 4, W, 6, 'rgba(29, 49, 58, 0.10)');
+
+  // Warm diagonal sunlit light beams + gently drifting pixel dust motes (day/dawn/sunset)
+  const skyPh = getSkyPhase(skyMode);
+  if (skyPh !== 'night') {
+    const beamCol = skyPh === 'sunset' ? 'rgba(255, 224, 150, 0.14)' : 'rgba(255, 252, 224, 0.18)';
+    ctx.fillStyle = beamCol;
+    for (let bi = 0; bi < 3; bi++) {
+      const bx0 = Math.round(W * (0.14 + bi * 0.30));
+      for (let step = 0; step < 12; step++) {
+        fr(bx0 + step * 5, wallH + 6 + step * 10, 26, 10, beamCol);
+      }
+    }
+    // Floating pixel dust motes
+    for (let mi = 0; mi < 6; mi++) {
+      const mx = Math.round(((mi * 107 + animTime * 10) % (W - 40)) + 20);
+      const my = Math.round(wallH + 22 + ((mi * 37 + Math.sin(animTime * 2 + mi) * 8) % Math.max(40, H - wallH - 50)));
+      fr(mx, my, 3, 3, 'rgba(255, 255, 240, 0.65)');
+    }
+  }
+
+  // Storefront entrance threshold mat at bottom-center (where walking NPC customers enter & exit!)
+  const dw = 76;
+  const dx = Math.round((W - dw) / 2);
+  fr(dx - 4, H - 14, dw + 8, 14, '#29404b');
+  fr(dx, H - 12, dw, 12, '#fffdf7');
+  fr(dx + 4, H - 10, dw - 8, 8, accent);
+  fr(dx + 10, H - 8, dw - 20, 4, 'rgba(255, 253, 247, 0.45)');
 
   // Top-center bright ivory store sign banner (skip on zoomed mobile stage <= 440px)
   if (W > 440) {
@@ -703,17 +731,19 @@ export function drawZoneStation(ctx, storeId, zoneId, zx, zy, zw, zh, animTime =
     ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
   };
 
-  // Light, breathable store-matched floor pad (ZERO gloomy dark box!)
-  const padBg =
-    storeId === 'store-1' ? '#f4f7f9'
-    : storeId === 'store-2' ? '#eefaf7'
-    : storeId === 'store-3' ? '#fff7fa'
-    : storeId === 'store-4' ? '#fdf8ee'
-    : storeId === 'store-5' ? '#fffaf0'
-    : '#f2f8ff';
-  fr(zx + 3, zy + 3, zw, zh, 'rgba(29, 49, 58, 0.16)'); // soft sunlit ground shadow
-  fr(zx, zy, zw, zh, isFocused ? '#fff5d6' : padBg);
-  fr(zx + 2, zy + 2, zw - 4, zh - 26, 'rgba(255, 255, 255, 0.65)'); // clean sunlit furniture bay
+  // Box-free 2.5D grounded floor contact shadow + pulsing floor corner brackets (ZERO white card box!)
+  fr(cx - 46, topY + 26, 92, 16, 'rgba(24, 38, 48, 0.18)');
+  fr(cx - 42, topY + 30, 84, 14, 'rgba(24, 38, 48, 0.10)');
+  if (isFocused || isQueued) {
+    const pulse = Math.floor(animTime * 6) % 2 === 0;
+    const brCol = isFocused ? (pulse ? '#f4b829' : '#ea4f36') : '#18a999';
+    const bl = 10;
+    // Pulsing floor corner brackets around the 2.5D furniture footprint
+    fr(zx + 2, zy + 2, bl, 3, brCol); fr(zx + 2, zy + 2, 3, bl, brCol);
+    fr(zx + zw - bl - 2, zy + 2, bl, 3, brCol); fr(zx + zw - 5, zy + 2, 3, bl, brCol);
+    fr(zx + 2, zy + zh - 26, bl, 3, brCol); fr(zx + 2, zy + zh - 26 - bl + 3, 3, bl, brCol);
+    fr(zx + zw - bl - 2, zy + zh - 26, bl, 3, brCol); fr(zx + zw - 5, zy + zh - 26 - bl + 3, 3, bl, brCol);
+  }
 
   if (storeId === 'store-1') {
     if (zoneId === 'work') {
@@ -918,6 +948,96 @@ export function drawZoneStation(ctx, storeId, zoneId, zx, zy, zw, zh, animTime =
 export const drawZoneProp = drawZoneStation;
 
 /**
+ * 16-bit Living Pixel NPC Customer Sprite (6 distinct neighborhood regulars) with
+ * floating pixel speech bubble (patience dot), happy heart, or grumpy sweat-puff!
+ */
+export function drawCustomerSprite(ctx, x, y, px = 3, variantIdx = 0, frame = 0, mood = 'waiting', patienceRatio = 1) {
+  const styles = [
+    { hair: '#3b2b23', shirt: '#f26a3d', pants: '#2c3d59', skin: '#f5cba7' }, // Student
+    { hair: '#1d2d3a', shirt: '#2d8fd5', pants: '#3b4a59', skin: '#e6ba91' }, // Cyclist
+    { hair: '#c864a0', shirt: '#fffdf7', pants: '#4d65b4', skin: '#fde4c8' }, // Indie artist
+    { hair: '#7a4841', shirt: '#18a999', pants: '#8d5b3e', skin: '#f5cba7' }, // Pet lover
+    { hair: '#292633', shirt: '#f4b829', pants: '#29384a', skin: '#e0ab82' }, // Shopper
+    { hair: '#4a3a59', shirt: '#8f4f9e', pants: '#2c3859', skin: '#f5cba7' }, // Regular
+  ];
+  const st = styles[Math.abs(variantIdx) % styles.length];
+  const u = Math.max(1, px * 0.5);
+  const bob = Math.abs(frame) % 2 === 0 ? 0 : -1;
+  const r = (gx, gy, w, h, col) => {
+    ctx.fillStyle = col;
+    ctx.fillRect(Math.round(x + gx * u), Math.round(y + (gy + bob) * u), Math.max(1, Math.round(w * u)), Math.max(1, Math.round(h * u)));
+  };
+
+  // Ground contact shadow (no bob)
+  ctx.fillStyle = 'rgba(24, 38, 48, 0.28)';
+  ctx.fillRect(Math.round(x + 3 * u), Math.round(y + 22 * u), Math.round(12 * u), Math.round(3 * u));
+
+  // Legs (walking step alternation)
+  const stepL = frame % 4 === 1 ? -1 : 0;
+  const stepR = frame % 4 === 3 ? -1 : 0;
+  r(5, 17, 3, 5 + stepL, '#1d313a');
+  r(5, 17, 2, 4 + stepL, st.pants);
+  r(10, 17, 3, 5 + stepR, '#1d313a');
+  r(10, 17, 2, 4 + stepR, st.pants);
+
+  // Torso & arms
+  r(3, 10, 12, 8, '#1d313a');
+  r(4, 11, 10, 6, st.shirt);
+  r(4, 11, 10, 2, 'rgba(255,255,255,0.22)');
+  r(2, 11, 2, 5, st.skin);
+  r(14, 11, 2, 5, st.skin);
+
+  // Head & hair
+  r(4, 2, 10, 9, '#1d313a');
+  r(5, 3, 8, 7, st.skin);
+  r(4, 1, 10, 4, st.hair);
+  r(6, 6, 1, 2, '#1d313a');
+  r(11, 6, 1, 2, '#1d313a');
+
+  // Floating Mood / Speech Bubble above customer head
+  if (mood === 'waiting') {
+    const bx = Math.round(x + 1 * u);
+    const by = Math.round(y - 12 * u + bob * u);
+    const bw = Math.round(16 * u);
+    const bh = Math.round(10 * u);
+    ctx.fillStyle = '#1d313a';
+    ctx.fillRect(bx - 1, by - 1, bw + 2, bh + 2);
+    ctx.fillStyle = '#fffdf7';
+    ctx.fillRect(bx, by, bw, bh);
+    // Patience color indicator inside bubble
+    const pCol = patienceRatio > 0.55 ? '#18a999' : patienceRatio > 0.25 ? '#f4b829' : '#ea4f36';
+    const fillW = Math.max(2, Math.round((bw - 4) * Math.max(0, Math.min(1, patienceRatio))));
+    ctx.fillStyle = '#dce8e2';
+    ctx.fillRect(bx + 2, by + bh - 5, bw - 4, 3);
+    ctx.fillStyle = pCol;
+    ctx.fillRect(bx + 2, by + bh - 5, fillW, 3);
+    // Tiny animated pixel dots ("...") inside bubble
+    for (let d = 0; d < 3; d++) {
+      ctx.fillStyle = ((frame + d) % 3 === 0) ? pCol : '#5b747e';
+      ctx.fillRect(bx + 4 + d * Math.round(4 * u), by + 3, Math.max(2, Math.round(2 * u)), Math.max(2, Math.round(2 * u)));
+    }
+  } else if (mood === 'happy') {
+    // Floating pixel coral heart!
+    const hx = Math.round(x + 5 * u);
+    const hy = Math.round(y - 9 * u + bob * u);
+    ctx.fillStyle = '#f04f78';
+    ctx.fillRect(hx, hy, 4, 4);
+    ctx.fillRect(hx + 6, hy, 4, 4);
+    ctx.fillRect(hx, hy + 2, 10, 4);
+    ctx.fillRect(hx + 2, hy + 6, 6, 2);
+    ctx.fillRect(hx + 4, hy + 8, 2, 2);
+  } else if (mood === 'angry') {
+    const ax = Math.round(x + 6 * u);
+    const ay = Math.round(y - 9 * u + bob * u);
+    ctx.fillStyle = '#ea4f36';
+    ctx.fillRect(ax, ay, 8, 8);
+    ctx.fillStyle = '#fffdf7';
+    ctx.fillRect(ax + 3, ay + 1, 2, 4);
+    ctx.fillRect(ax + 3, ay + 6, 2, 1);
+  }
+}
+
+/**
  * Live interactive store interior preview for #secOpening (native 640x400 logical grid).
  * Preserves each of the 6 stores' unique (z.x, z.y) spatial architecture & sunlit colors,
  * keeps Boss & OPEN badge unobstructed, and moves Player smoothly on zone click!
@@ -954,21 +1074,23 @@ export function drawOpeningPreview(
     rects.push({ id: z.id, idx: zi, x: zx, y: zy, w: zw, h: zh, cx: zx + zw / 2, cy: zy + zh / 2 });
 
     drawZoneStation(ctx, store.id, z.id, zx, zy, zw, zh, animTime, isSel, isSel);
-    ctx.strokeStyle = isSel ? accent : '#4a6470';
-    ctx.lineWidth = isSel ? 3 : 2;
-    ctx.strokeRect(zx + 1, zy + 1, zw - 2, zh - 2);
 
-    // Crisp bright ivory / butter-gold station label pill
+    // Compact floating pixel nameplate pill tucked cleanly under the 2.5D furniture (NO outer card box!)
+    const pillW = Math.min(zw - 8, 108);
+    const pillX = Math.round(zx + (zw - pillW) / 2);
+    const pillY = zy + zh - 22;
+    ctx.fillStyle = 'rgba(29, 49, 58, 0.20)';
+    ctx.fillRect(pillX + 2, pillY + 2, pillW, 19);
     ctx.fillStyle = isSel ? '#fff1b8' : '#fffdf7';
-    ctx.fillRect(zx + 4, zy + zh - 23, zw - 8, 20);
-    ctx.strokeStyle = isSel ? accent : '#4a6470';
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(zx + 4.5, zy + zh - 22.5, zw - 9, 19);
+    ctx.fillRect(pillX, pillY, pillW, 19);
+    ctx.strokeStyle = isSel ? accent : '#29404b';
+    ctx.lineWidth = isSel ? 2 : 1.5;
+    ctx.strokeRect(pillX + 0.5, pillY + 0.5, pillW - 1, 18);
     ctx.fillStyle = '#1d313a';
-    ctx.font = '14px "DungGeunMo", "Galmuri14", "Galmuri11", monospace';
+    ctx.font = '13px "DungGeunMo", "Galmuri14", "Galmuri11", monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(z.label, zx + zw / 2, zy + zh - 13, zw - 14);
+    ctx.fillText(z.label, zx + zw / 2, pillY + 10, pillW - 10);
   }
 
   // Per-store unobstructed Boss position (store-2 left of right-corner window!)
@@ -1191,15 +1313,52 @@ function drawStorePixelItem(ctx, storeId, cx, cy, s = 2, variant = 0, isAnomaly 
   };
 
   if (isAnomaly) {
-    // Cracked/defective crimson warning pixel item (clearly distinct from normal items!)
-    r(2, 2, 12, 12, '#2e222f');
-    r(3, 3, 10, 10, '#b33831');
-    r(4, 4, 8, 8, '#ea4f36');
-    r(5, 5, 2, 2, '#fbff86');
-    r(9, 5, 2, 2, '#fbff86');
-    r(7, 7, 2, 2, '#2e222f');
-    r(5, 9, 2, 2, '#fbff86');
-    r(9, 9, 2, 2, '#fbff86');
+    // Store-specific witty defective pixel variants (cracked/glitched/spilled/tarnished) + subtle '!' spark
+    if (storeId === 'store-1') {
+      // Cracked rusty gear missing teeth
+      r(3, 3, 10, 10, '#6e2727');
+      r(4, 4, 8, 8, '#c94a38');
+      r(6, 1, 4, 5, '#c94a38');
+      r(1, 6, 5, 4, '#c94a38');
+      r(7, 5, 2, 6, '#1d313a'); // crack
+      r(5, 8, 6, 2, '#1d313a');
+    } else if (storeId === 'store-2') {
+      // Glitchy magenta-static cartridge
+      r(2, 2, 12, 12, '#1d313a');
+      r(3, 3, 10, 10, '#c43b66');
+      r(5, 5, 6, 5, '#fbff86');
+      r(5, 7, 6, 1, '#1d313a');
+      r(4, 11, 8, 2, '#f04f78');
+    } else if (storeId === 'store-3') {
+      // Cracked faded blue-gray heart badge
+      r(2, 4, 5, 5, '#6e7f91');
+      r(9, 4, 5, 5, '#6e7f91');
+      r(2, 6, 12, 4, '#6e7f91');
+      r(4, 10, 8, 2, '#4d5d6e');
+      r(7, 5, 2, 7, '#1d313a'); // crack split
+    } else if (storeId === 'store-4') {
+      // Spilled tilted mug with dark coffee puddle
+      r(2, 11, 12, 3, '#6b3f32'); // spill
+      r(4, 4, 8, 7, '#d9b99b');
+      r(5, 5, 6, 5, '#fffdf7');
+      r(7, 6, 2, 5, '#6b3f32');
+    } else if (storeId === 'store-5') {
+      // Tarnished dented box / cracked relic
+      r(3, 3, 10, 10, '#8d5b3e');
+      r(4, 4, 8, 8, '#c98c58');
+      r(4, 4, 8, 2, '#7a4841');
+      r(6, 5, 2, 6, '#1d313a'); // dent crack
+      r(8, 7, 3, 2, '#ea4f36');
+    } else {
+      // Squashed open kimbap with leaking filling
+      r(2, 6, 12, 7, '#1d313a');
+      r(4, 7, 8, 5, '#ea4f36');
+      r(6, 5, 4, 3, '#f9c22b');
+      r(3, 11, 10, 2, '#fffdf7');
+    }
+    // Tiny crisp warning pip in top-right corner
+    r(12, 1, 3, 3, '#ea4f36');
+    r(13, 2, 1, 1, '#fffdf7');
     return;
   }
 
@@ -1285,19 +1444,32 @@ export function drawStoreMiniGameArena(ctx, W, H, storeId, ms, tSec = 0) {
   // Top store-colored trim bar
   fr(0, 0, W, 4, acc);
 
+  const drawPips = (done, total) => {
+    const t = Math.max(1, total || 1);
+    const gap = 10;
+    const startX = W - 12 - t * gap;
+    for (let i = 0; i < t; i++) {
+      fr(startX + i * gap, 9, 7, 7, '#1d313a');
+      fr(startX + i * gap + 1, 10, 5, 5, i < done ? '#18a999' : '#fffdf7');
+    }
+  };
+
   if (ms.mechanic === 'reaction_catch') {
     const tx = Math.round(ms.targetX * W);
     const ty = Math.round(ms.targetY * H);
+    drawPips(ms.hits || 0, ms.targetHits || 2);
     // Vertical pixel drop guide
-    for (let dy = 8; dy < ty - 16; dy += 8) fr(tx - 2, dy, 4, 4, '#a6bfb5');
+    for (let dy = 10; dy < ty - 18; dy += 8) fr(tx - 2, dy, 4, 4, '#a6bfb5');
     // Catch tray at bottom
-    fr(12, H - 18, W - 24, 10, '#dceae4');
-    fr(12, H - 18, W - 24, 3, acc);
-    // Store-themed falling pixel item (32x32 @ s=2)
-    fr(tx - 22, ty - 22, 44, 44, '#fffdf7');
+    fr(12, H - 16, W - 24, 10, '#dceae4');
+    fr(12, H - 16, W - 24, 3, acc);
+    // Store-themed falling pixel item with crisp crosshair reticle
+    fr(tx - 24, ty - 24, 48, 48, '#fffdf7');
     ctx.strokeStyle = acc;
     ctx.lineWidth = 2;
-    ctx.strokeRect(tx - 22, ty - 22, 44, 44);
+    ctx.strokeRect(tx - 23, ty - 23, 46, 46);
+    fr(tx - 28, ty - 1, 6, 2, acc);
+    fr(tx + 22, ty - 1, 6, 2, acc);
     drawStorePixelItem(ctx, sid, tx, ty, 2, ms.hits || 0, false);
     if (ms.burst > 0) {
       const spread = Math.round((1 - ms.burst) * 28);
@@ -1307,8 +1479,9 @@ export function drawStoreMiniGameArena(ctx, W, H, storeId, ms, tSec = 0) {
     }
   } else if (ms.mechanic === 'rhythm_combo') {
     const cx = Math.round(W / 2);
-    const cy = Math.round(H / 2);
-    const rad = 64;
+    const cy = Math.round(H / 2) + 2;
+    const rad = Math.min(58, Math.round(H * 0.36));
+    drawPips(ms.hits || 0, ms.targetHits || 2);
     // 24 discrete pixel blocks forming crisp pixel timing ring
     const steps = 24;
     for (let i = 0; i < steps; i++) {
@@ -1321,7 +1494,7 @@ export function drawStoreMiniGameArena(ctx, W, H, storeId, ms, tSec = 0) {
       if (inHit) fr(bx - 3, by - 3, 6, 6, '#7ef7c8');
     }
     // Center store emblem
-    drawStorePixelItem(ctx, sid, cx, cy, 2, 0, false);
+    drawStorePixelItem(ctx, sid, cx, cy, 2, ms.hits || 0, false);
     // Orbiting bright gold pixel marker
     const ang = ms.cursor * Math.PI * 2 - Math.PI / 2;
     const ox = Math.round(cx + Math.cos(ang) * rad);
@@ -1330,17 +1503,25 @@ export function drawStoreMiniGameArena(ctx, W, H, storeId, ms, tSec = 0) {
     fr(ox - 6, oy - 6, 12, 12, '#f4b829');
     fr(ox - 2, oy - 2, 4, 4, '#fffdf7');
     if (ms.ripple > 0) {
-      const rr = rad + Math.round((1 - ms.ripple) * 24);
-      ctx.strokeStyle = '#f4b829';
+      const rr = rad + Math.round((1 - ms.ripple) * 20);
+      ctx.strokeStyle = '#18a999';
       ctx.lineWidth = 2;
       ctx.strokeRect(cx - rr, cy - rr, rr * 2, rr * 2);
     }
   } else if (ms.mechanic === 'physics_balance') {
+    // Live hold-progress bar at top of canvas
+    const holdRatio = Math.max(0, Math.min(1, (ms.holdSec || 0) / Math.max(0.5, ms.targetHoldSec || 1.8)));
+    fr(12, 8, W - 24, 10, '#dceae4');
+    fr(12, 8, Math.round((W - 24) * holdRatio), 10, '#18a999');
+    ctx.strokeStyle = '#1d313a';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(12.5, 8.5, W - 25, 9);
+
     const cx = Math.round(W / 2);
-    const cy = Math.round(H / 2);
-    const safeHalf = Math.round((ms.safeRadius || 0.26) * Math.min(W, H));
+    const cy = Math.round(H / 2) + 8;
+    const safeHalf = Math.round((ms.safeRadius || 0.26) * Math.min(W, H - 16));
     // Bright pixel tray frame + mint safe square zone
-    fr(cx - safeHalf - 16, cy - safeHalf - 10, (safeHalf + 16) * 2, (safeHalf + 10) * 2, '#e4f0ea');
+    fr(cx - safeHalf - 16, cy - safeHalf - 8, (safeHalf + 16) * 2, (safeHalf + 8) * 2, '#e4f0ea');
     fr(cx - safeHalf, cy - safeHalf, safeHalf * 2, safeHalf * 2, '#c2f0dc');
     ctx.strokeStyle = '#18a999';
     ctx.lineWidth = 2;
@@ -1349,18 +1530,45 @@ export function drawStoreMiniGameArena(ctx, W, H, storeId, ms, tSec = 0) {
     fr(cx - 1, cy - safeHalf, 2, safeHalf * 2, '#5cc7a3');
     // Hovering store item
     const px = Math.round(ms.pos * W);
-    const py = Math.round((ms.posY != null ? ms.posY : 0.5) * H);
+    const py = Math.round(20 + (ms.posY != null ? ms.posY : 0.5) * (H - 24));
     const inside = Math.hypot(ms.pos - 0.5, (ms.posY != null ? ms.posY : 0.5) - 0.5) <= (ms.safeRadius || 0.26);
-    fr(px - 18, py - 18, 36, 36, inside ? '#f4b829' : '#ea4f36');
+    fr(px - 18, py - 18, 36, 36, inside ? '#18a999' : '#ea4f36');
     fr(px - 15, py - 15, 30, 30, '#fffdf7');
     drawStorePixelItem(ctx, sid, px, py, 2, 0, !inside);
   } else if (ms.mechanic === 'multi_gauge') {
-    const colW = 84;
-    const colH = H - 28;
-    const topY = 14;
+    const colW = 76;
+    const topY = 26;
+    const colH = H - topY - 10;
+    const holdRatio = Math.max(0, Math.min(1, (ms.holdSec || 0) / Math.max(0.5, ms.targetHoldSec || 1.0)));
+
+    // Center stability meter between the two cylinders
+    const midX = Math.round(W / 2);
+    fr(midX - 24, topY + 26, 48, 12, '#dceae4');
+    fr(midX - 24, topY + 26, Math.round(48 * holdRatio), 12, '#18a999');
+    ctx.strokeStyle = '#1d313a';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(midX - 23.5, topY + 26.5, 47, 11);
+    ctx.fillStyle = '#1d313a';
+    ctx.font = '10px "DungGeunMo", "Galmuri14", monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('유지', midX, topY + 18);
+    ctx.fillText(`${Math.round(holdRatio * 100)}%`, midX, topY + 48);
+
     [0, 1].forEach((idx) => {
-      const cx = idx === 0 ? Math.round(W * 0.28) : Math.round(W * 0.72);
+      const cx = idx === 0 ? Math.round(W * 0.25) : Math.round(W * 0.75);
       const x = cx - Math.round(colW / 2);
+      const v = ms.vals[idx] || 0;
+      const pct = Math.round(v * 100);
+      const inBand = v >= ms.min && v <= ms.max;
+
+      // Label + live % directly above each cylinder
+      ctx.fillStyle = inBand ? '#0f766e' : '#1d313a';
+      ctx.font = '11px "DungGeunMo", "Galmuri14", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`${(ms.labels && ms.labels[idx]) || `게이지${idx + 1}`} ${pct}%`, cx, 14);
+
       fr(x - 2, topY - 2, colW + 4, colH + 4, '#1d313a');
       fr(x, topY, colW, colH, '#e6efe9');
       // Target safe band
@@ -1370,12 +1578,10 @@ export function drawStoreMiniGameArena(ctx, W, H, storeId, ms, tSec = 0) {
       fr(x, bandTop, colW, 2, '#18a999');
       fr(x, bandTop + bandH - 2, colW, 2, '#18a999');
       // Fluid fill
-      const v = ms.vals[idx] || 0;
       const fh = Math.round(v * colH);
-      const inBand = v >= ms.min && v <= ms.max;
       fr(x + 6, topY + colH - fh, colW - 12, fh, inBand ? '#18a999' : '#f4b829');
       // Pixel scale ticks
-      for (let ty = topY + 14; ty < topY + colH; ty += 16) fr(x + 2, ty, 6, 2, '#5b747e');
+      for (let ty = topY + 14; ty < topY + colH; ty += 14) fr(x + 2, ty, 6, 2, '#5b747e');
     });
   } else if (ms.mechanic === 'anomaly_spot') {
     const cellW = Math.floor(W / 3);
@@ -1384,79 +1590,110 @@ export function drawStoreMiniGameArena(ctx, W, H, storeId, ms, tSec = 0) {
       const col = i % 3;
       const row = Math.floor(i / 3);
       const cx = Math.round(col * cellW + cellW / 2);
-      const bob = Math.round(Math.sin(tSec * 4 + i * 0.9) * 4);
+      const bob = Math.round(Math.sin(tSec * 4 + i * 0.9) * 3);
       const cy = Math.round(row * cellH + cellH / 2 + bob);
       const isOdd = i === ms.anomalyIndex;
-      fr(col * cellW + 8, row * cellH + 6, cellW - 16, cellH - 12, '#fffdf7');
-      ctx.strokeStyle = '#9ab5ae';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(col * cellW + 8, row * cellH + 6, cellW - 16, cellH - 12);
+      // Beveled shelf cubby
+      fr(col * cellW + 9, row * cellH + 7, cellW - 16, cellH - 12, '#d5e4dd');
+      fr(col * cellW + 7, row * cellH + 5, cellW - 16, cellH - 12, '#fffdf7');
+      ctx.strokeStyle = '#4a6470';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(col * cellW + 7.5, row * cellH + 5.5, cellW - 17, cellH - 13);
       drawStorePixelItem(ctx, sid, cx, cy, 2, 0, isOdd);
     }
   } else if (ms.mechanic === 'swipe_sort') {
-    // Bright crisp pixel conveyor belt + centered item showcase + bold directional chevrons
-    const beltY = Math.round(H * 0.70);
-    fr(12, beltY, W - 24, 22, '#d3e0db');
-    fr(12, beltY, W - 24, 3, '#7b9991');
-    const shift = Math.floor(tSec * 40) % 24;
+    // Distinct color-coded Left Chute (coral #f26a3d) vs Right Chute (teal #18a999)
+    const cur = ms.items && ms.items[ms.index];
+    const itemText = (cur && (cur.text || cur.label)) || '';
+    const isDefect = /훼손|불량|곰팡이|오타|누락|지워진|펑크|느슨|마모|녹슨/.test(itemText);
+
+    // Left coral chute bay + Right teal chute bay
+    fr(6, 10, 52, H - 36, 'rgba(242, 106, 61, 0.14)');
+    fr(6, 10, 4, H - 36, '#f26a3d');
+    fr(W - 58, 10, 52, H - 36, 'rgba(24, 169, 153, 0.14)');
+    fr(W - 10, 10, 4, H - 36, '#18a999');
+
+    // Conveyor belt with moving rollers
+    const beltY = Math.round(H * 0.74);
+    fr(12, beltY, W - 24, 20, '#d3e0db');
+    fr(12, beltY, W - 24, 3, '#5b747e');
+    const shift = Math.floor(tSec * 42) % 24;
     for (let bx = 16 + shift; bx < W - 24; bx += 24) {
-      fr(bx, beltY + 6, 8, 10, '#9ab5ae');
+      fr(bx, beltY + 6, 8, 9, '#8aa49e');
     }
-    // Left pixel chevron arrow (store accent)
-    const ay = Math.round(H * 0.36);
-    fr(34, ay - 4, 16, 8, acc);
-    fr(28, ay - 8, 6, 16, acc);
-    fr(22, ay - 4, 6, 8, acc);
-    // Right pixel chevron arrow (gold)
-    fr(W - 50, ay - 4, 16, 8, '#f4b829');
-    fr(W - 34, ay - 8, 6, 16, '#f4b829');
-    fr(W - 28, ay - 4, 6, 8, '#f4b829');
-    // Center bobbing pixel item box (48x48 crisp pixel showcase)
+    // Left coral chevron arrow
+    const ay = Math.round(H * 0.40);
+    fr(30, ay - 4, 16, 8, '#f26a3d');
+    fr(24, ay - 8, 6, 16, '#f26a3d');
+    fr(18, ay - 4, 6, 8, '#f26a3d');
+    // Right teal chevron arrow
+    fr(W - 46, ay - 4, 16, 8, '#18a999');
+    fr(W - 30, ay - 8, 6, 16, '#18a999');
+    fr(W - 24, ay - 4, 6, 8, '#18a999');
+
+    // Center bobbing item showcase (shows defect variant when item is damaged/defective!)
     const cx = Math.round(W / 2);
-    const bob = Math.round(Math.sin(tSec * 4.5) * 4);
-    const cy = Math.round(H * 0.36) + bob;
-    fr(cx - 32, cy - 28, 64, 56, '#1d313a');
-    fr(cx - 28, cy - 24, 56, 48, '#fffdf7');
-    ctx.strokeStyle = '#f4b829';
+    const bob = Math.round(Math.sin(tSec * 4.5) * 3);
+    const cy = Math.round(H * 0.40) + bob;
+    fr(cx - 32, cy - 26, 64, 52, '#1d313a');
+    fr(cx - 28, cy - 22, 56, 44, isDefect ? '#fff1ef' : '#fffdf7');
+    ctx.strokeStyle = isDefect ? '#ea4f36' : '#f4b829';
     ctx.lineWidth = 2;
-    ctx.strokeRect(cx - 31, cy - 27, 62, 54);
-    drawStorePixelItem(ctx, sid, cx, cy, 3, ms.index || 0, false);
+    ctx.strokeRect(cx - 31, cy - 25, 62, 50);
+    drawStorePixelItem(ctx, sid, cx, cy, 2.5, ms.index || 0, isDefect);
   } else if (ms.mechanic === 'hold_pour') {
-    const cupW = 86;
-    const cupH = Math.max(70, H - 30);
+    const cupW = 88;
+    const cupH = Math.max(76, H - 24);
     const cupX = Math.round((W - cupW) / 2);
-    const cupY = Math.round((H - cupH) / 2) + 4;
+    const cupY = Math.round((H - cupH) / 2) + 2;
     fr(cupX - 4, cupY - 4, cupW + 8, cupH + 8, '#1d313a');
     fr(cupX, cupY, cupW, cupH, '#fffdf7');
-    // Sweet spot green band
+    // Sweet spot green band + OK tag
     const topY = cupY + Math.round((1 - ms.max) * cupH);
     const botY = cupY + Math.round((1 - ms.min) * cupH);
     fr(cupX, topY, cupW, Math.max(4, botY - topY), 'rgba(24, 169, 153, 0.28)');
     fr(cupX - 6, topY, cupW + 12, 2, '#18a999');
     fr(cupX - 6, botY, cupW + 12, 2, '#18a999');
+    ctx.fillStyle = '#0f766e';
+    ctx.font = '10px "Silkscreen", "DungGeunMo", monospace';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('OK', cupX + cupW + 10, Math.round((topY + botY) / 2));
     // Liquid fill
     const fillH = Math.round(ms.level * cupH);
     fr(cupX + 2, cupY + cupH - fillH, cupW - 4, fillH, ms.fillColor || '#18a999');
+    // Graduation ticks
+    for (let gy = cupY + 14; gy < cupY + cupH; gy += 14) fr(cupX + 2, gy, 7, 2, '#7b9991');
+    // Live % readout left of beaker
+    ctx.fillStyle = '#1d313a';
+    ctx.font = '12px "Silkscreen", "DungGeunMo", monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText(`${Math.round((ms.level || 0) * 100)}%`, cupX - 12, Math.round(H / 2));
     if (ms.holding) {
-      fr(Math.round(W / 2) - 3, 6, 6, Math.max(8, cupY + cupH - fillH - 6), ms.fillColor || '#18a999');
+      fr(Math.round(W / 2) - 3, 4, 6, Math.max(8, cupY + cupH - fillH - 4), ms.fillColor || '#18a999');
     }
   } else if (ms.mechanic === 'scan_bag') {
-    const beltY = Math.round(H * 0.66);
-    fr(12, beltY, W - 24, 20, '#d3e0db');
-    fr(12, beltY, W - 24, 3, '#7b9991');
+    drawPips(ms.index || 0, (ms.items && ms.items.length) || 3);
+    const beltY = Math.round(H * 0.70);
+    fr(12, beltY, W - 24, 18, '#d3e0db');
+    fr(12, beltY, W - 24, 3, '#5b747e');
     const zMin = Math.round(12 + ms.zoneMin * (W - 24));
     const zMax = Math.round(12 + ms.zoneMax * (W - 24));
-    // Red laser scanner beam at center
-    fr(zMin, 10, zMax - zMin, beltY - 10, ms.flash > 0 ? 'rgba(24, 169, 153, 0.30)' : 'rgba(234, 79, 54, 0.22)');
+    // Red/green laser scanner beam at center
+    fr(zMin, 10, zMax - zMin, beltY - 10, ms.flash > 0 ? 'rgba(24, 169, 153, 0.30)' : 'rgba(234, 79, 54, 0.20)');
     fr(Math.round((zMin + zMax) / 2) - 1, 8, 2, beltY - 6, ms.flash > 0 ? '#18a999' : '#ea4f36');
-    // Gliding item box
+    // Gliding item box with crisp pixel barcode stripes
     const ix = Math.round(12 + ms.cursor * (W - 24));
     const iy = Math.round(beltY - 26);
-    fr(ix - 24, iy - 16, 48, 40, '#fffdf7');
+    fr(ix - 26, iy - 18, 52, 42, '#fffdf7');
     ctx.strokeStyle = '#1d313a';
     ctx.lineWidth = 2;
-    ctx.strokeRect(ix - 23, iy - 15, 46, 38);
-    drawStorePixelItem(ctx, sid, ix, iy + 2, 2, ms.index || 0, false);
+    ctx.strokeRect(ix - 25, iy - 17, 50, 40);
+    drawStorePixelItem(ctx, sid, ix, iy - 2, 1.5, ms.index || 0, false);
+    // Pixel barcode strip at bottom of package
+    for (let bx = ix - 16; bx <= ix + 14; bx += 4) {
+      fr(bx, iy + 13, (bx % 8 === 0) ? 2 : 1, 7, '#1d313a');
+    }
   }
 }
 
@@ -1480,7 +1717,7 @@ export function getSkyPhase(skyMode = 'auto') {
  * staggered realistic 6 Korean storefronts separated by cozy alleys/trees/vending machine/bike rack,
  * animated passing scooters/cars & strolling pedestrians, crosswalk signal, and dusk/night neon asphalt reflections!
  */
-export function drawDowntownStreet(ctx, W, H, stores, selectedStoreId, hoveredStoreId, animTime = 0, drawBossFn = null, skyMode = 'auto') {
+export function drawDowntownStreet(ctx, W, H, stores, selectedStoreId, hoveredStoreId, animTime = 0, drawBossFn = null, skyMode = 'auto', careerStores = null) {
   ctx.imageSmoothingEnabled = false;
   const u = 2; // Fine 2px Hi-Bit dot unit (480x240 logical pixel canvas!)
   const GW = Math.floor(W / u);
@@ -1837,6 +2074,23 @@ export function drawDowntownStreet(ctx, W, H, stores, selectedStoreId, hoveredSt
     // Hi-Bit Boss sprite welcoming at doorway (48x64 crisp integer px centered in doorway)
     if (drawBossFn && st.boss) {
       drawBossFn(ctx, (gx + 82) * u, (gy + 29) * u, 4, st.boss.spriteId, (frame + idx) % 2);
+    }
+
+    // Mastery stars badge if player completed this store
+    const cSt = careerStores && careerStores[st.id];
+    if (cSt && cSt.stars > 0) {
+      const stCount = Math.min(3, cSt.stars);
+      const bx = (gx + gw - 34) * u;
+      const by = (gy - 7) * u;
+      ctx.fillStyle = '#1d313a';
+      ctx.fillRect(bx, by, 64, 16);
+      ctx.fillStyle = '#fff8dc';
+      ctx.fillRect(bx + 2, by + 2, 60, 12);
+      ctx.fillStyle = '#e8a317';
+      ctx.font = '11px "DungGeunMo", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('★'.repeat(stCount) + '☆'.repeat(3 - stCount), bx + 32, by + 8);
     }
 
     // Refined Golden Corner Reticle on Hover / Selection
