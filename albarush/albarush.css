@@ -15,8 +15,8 @@
 
 :root {
   color-scheme: light;
-  --font-px: "Galmuri11", "DungGeunMo", "Galmuri9", monospace;
-  --font-num: "Silkscreen", "Press Start 2P", "Galmuri11", monospace;
+  --font-px: "DungGeunMo", "Galmuri14", "Galmuri11", monospace;
+  --font-num: "Silkscreen", "Press Start 2P", "DungGeunMo", monospace;
   --bg: #eef4ec;
   --panel: #fbf8f1;
   --panel-alt: #edf5f0;
@@ -61,6 +61,8 @@ body {
   color: var(--ink);
   font-family: var(--font-px);
   font-size: 14px;
+  font-weight: 400;
+  font-synthesis: none;
   line-height: 1.5;
   -webkit-font-smoothing: none;
   -moz-osx-font-smoothing: grayscale;
@@ -4266,7 +4268,6 @@ body {
 .ar-open-card,
 .ar-stage-wrap,
 .ar-deck-panel,
-.ar-receipt,
 .ar-next-panel,
 .ar-modal-card {
   border: 3px solid #1d313a !important;
@@ -4716,5 +4717,751 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .ar-hud-chip.is-urgent #hudTimer {
     animation: none !important;
+  }
+}
+
+/* ============================================================================
+   Checkpoint 10: Thin Crisp Pixel Font (Zero ㄹ/ㅊ Clogging), Zero Dead Canvas
+   Strips, Compact Checkboard/Zone Bays, High-Contrast Checklist & Clickable Zones
+   ============================================================================ */
+body,
+button,
+input,
+.ar-h1,
+.ar-vn-text,
+.ar-deck-title,
+.ar-deck-prompt,
+.ar-open-title,
+.ar-open-quote,
+.ar-choice-btn,
+.ar-choice-label,
+.ar-toggle,
+.ar-wtab,
+.ar-btn,
+.ar-store-title,
+.ar-q-title,
+.ar-field label,
+.ar-vn-checklist li,
+.ar-vn-chip,
+.ar-vn-nameplate,
+.ar-vn-store-tag,
+.ar-pane-title,
+.ar-receipt,
+.ar-open-zone-chip,
+.ar-open-sig-chip,
+.ar-next-desc,
+.ar-tradeoff-tag,
+.ar-vn-pad-hint,
+.ar-vn-foot-hint {
+  font-weight: 400 !important;
+  font-synthesis: none;
+  letter-spacing: 0.01em;
+}
+
+.ar-vn-text {
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.ar-deck-bubble .ar-deck-prompt {
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+/* Zero dead purple strip on Tutorial & Opening stages + eliminate blank hole in lower bays */
+.ar-vn-stage,
+.ar-open-stage {
+  flex: 1 1 0 !important;
+  min-height: 220px;
+  width: 100%;
+  height: auto !important;
+  display: flex;
+  overflow: hidden;
+  border: 2px solid #1d313a;
+}
+
+.ar-vn-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: fill;
+  display: block;
+}
+
+.ar-vn-memo,
+.ar-open-zones-box {
+  flex: 0 0 auto !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  padding: 10px 12px !important;
+}
+
+/* High-contrast readable checklist & nameplate on daylight mint */
+.ar-vn-checklist li.is-done {
+  color: #0f6e52 !important;
+}
+
+.ar-vn-checklist li.is-done .ar-chk-box {
+  background: #18a999;
+  border-color: #1d313a;
+  color: #ffffff;
+}
+
+.ar-vn-checklist li.is-active {
+  color: #b54516 !important;
+}
+
+.ar-vn-checklist li.is-active .ar-chk-box {
+  background: #f4b829;
+  border-color: #1d313a;
+  color: #1d313a;
+}
+
+.ar-vn-nameplate {
+  color: #ffffff !important;
+}
+
+/* Interactive clickable 4-zone buttons in #secOpening */
+button.ar-open-zone-chip {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  cursor: pointer;
+  text-align: left;
+  border: 2px solid #1d313a;
+  border-bottom-width: 3px;
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.8);
+  transition: transform 0.1s ease, background-color 0.12s ease;
+}
+
+button.ar-open-zone-chip:hover {
+  background: #e4f5ef;
+  transform: translateY(-1px);
+}
+
+button.ar-open-zone-chip.is-active {
+  background: #fff3cc;
+  border-color: #1d313a;
+  box-shadow: inset 2px 2px 0 #ffffff, 0 0 0 2px var(--gold);
+}
+
+button.ar-open-zone-chip.is-active .ar-open-zone-dot {
+  background: var(--teal);
+}
+
+/* ---- Kill Choice Text Ellipsis Truncation + Spacious 2-Row Choice Cards ---- */
+.ar-choice-label,
+#deckBody .ar-choice-label {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  word-break: keep-all;
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  line-height: 1.35;
+}
+
+.ar-choice-main {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+}
+
+#deckBody .ar-choice-btn {
+  width: 100%;
+  height: 74px;
+  min-height: 74px;
+  max-height: 74px;
+  flex: 0 0 74px;
+  padding: 8px 12px;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+}
+
+#deckBody .ar-choice-ico {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+}
+
+#deckBody .ar-choice-label {
+  font-size: 13.5px;
+}
+
+/* ---- Interactive Store-Themed Pixel Diorama Footer in Desktop Play Deck ---- */
+.ar-deck-toy-wrap {
+  flex: 1 1 0;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: auto;
+  padding: 6px 8px;
+  background: var(--surface-in);
+  border: 2px solid #1d313a;
+  box-shadow: inset 2px 2px 0 #c1d4cc, inset -2px -2px 0 #ffffff;
+}
+
+.ar-deck-toy-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--teal-dark);
+}
+
+.ar-deck-toy-title {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ar-deck-toy-hint {
+  margin-left: auto;
+  padding: 1px 6px;
+  background: var(--gold);
+  color: #1d313a;
+  border: 1px solid #1d313a;
+  font-family: var(--font-num);
+  font-size: 9.5px;
+}
+
+.ar-deck-toy-cv {
+  flex: 1 1 0;
+  min-height: 80px;
+  width: 100%;
+  height: 100%;
+  background: #eef6f2;
+  border: 2px solid #1d313a;
+  cursor: pointer;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .ar-deck-toy-wrap {
+    display: none !important;
+  }
+  #deckBody .ar-choice-btn {
+    height: 48px;
+    min-height: 48px;
+    max-height: 48px;
+    flex: 0 0 48px;
+    padding: 4px 7px;
+    gap: 6px;
+  }
+  #deckBody .ar-choice-ico {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+  }
+  .ar-choice-main {
+    gap: 2px;
+  }
+  #deckBody .ar-choice-label {
+    font-size: 11px;
+    line-height: 1.22;
+  }
+  #deckBody .ar-tradeoff-tag {
+    font-size: 9.5px;
+    padding: 1px 4px;
+  }
+}
+
+@media (max-height: 639px) {
+  .ar-deck-toy-wrap {
+    display: none !important;
+  }
+}
+
+/* ============================================================================
+   Checkpoint 10B: Persistent Diegetic Counter Diorama + Holland RIASEC Hexagon
+   + Compact Expanded Customization Chips + New Arcade/Tycoon Mini-Game UIs
+   ============================================================================ */
+.ar-deck-toy-wrap {
+  flex: 1 1 0;
+  min-height: 92px;
+  padding: 5px;
+  gap: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ar-deck-toy-cv {
+  min-height: 78px;
+}
+
+.ar-mg-arena,
+.ar-mg-arena.is-gauge,
+.ar-mg-arena.is-sort {
+  max-height: 158px;
+}
+
+@media (min-width: 900px) {
+  .ar-toggle {
+    min-height: 30px;
+    padding: 3px 8px;
+    font-size: 12px;
+  }
+  .ar-wtab-pane:not(.hidden) {
+    padding: 9px 12px;
+    gap: 7px 12px;
+  }
+}
+
+/* ---- Result Screen: Authentic Thermal Paper Receipt + Seamless Holland RIASEC Hexagon ---- */
+.ar-receipt-wrap {
+  align-items: stretch;
+}
+
+.ar-receipt {
+  position: relative;
+  overflow: visible !important;
+  background: #fffef9 !important;
+  background-image: none !important;
+  border: 2px solid #2b3e46 !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  box-shadow:
+    0 6px 0 rgba(29, 49, 58, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9) !important;
+  padding: 12px 18px 10px !important;
+  margin: 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #1f303d;
+}
+
+.ar-receipt::before,
+.ar-receipt::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  height: 10px;
+  pointer-events: none;
+  background-size: 16px 10px;
+  background-repeat: repeat-x;
+}
+
+.ar-receipt::before {
+  top: -10px;
+  background-image:
+    linear-gradient(135deg, transparent 50%, #2b3e46 50%, #2b3e46 62%, #fffef9 62%),
+    linear-gradient(225deg, transparent 50%, #2b3e46 50%, #2b3e46 62%, #fffef9 62%);
+}
+
+.ar-receipt::after {
+  bottom: -10px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #2b3e46 50%, #2b3e46 62%, #fffef9 62%),
+    linear-gradient(315deg, transparent 50%, #2b3e46 50%, #2b3e46 62%, #fffef9 62%);
+}
+
+.ar-receipt-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-num);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: #5b747e;
+  padding-bottom: 4px;
+  border-bottom: 1px dashed #b2c5be;
+}
+
+.ar-receipt-no {
+  color: #18a999;
+}
+
+.ar-receipt-head {
+  text-align: center;
+}
+
+.ar-receipt-head .ar-deck-title {
+  font-size: 18px;
+  margin-bottom: 2px;
+}
+
+.ar-receipt-hr {
+  border: none;
+  border-top: 1px dashed #8aa49e;
+  margin: 2px 0;
+}
+
+.ar-receipt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.ar-receipt-table td {
+  padding: 3px 0;
+}
+
+.ar-receipt-table td:last-child {
+  text-align: right;
+  font-family: var(--font-num);
+}
+
+.ar-receipt-total-row td {
+  padding: 6px 6px 5px;
+  border-top: 2px solid #1d313a;
+  background: #f4faf7;
+  font-size: 14px;
+  line-height: 1.25;
+  color: #13252d;
+  vertical-align: middle;
+}
+
+.ar-receipt-total-row td:last-child {
+  color: #d95226;
+}
+
+.ar-receipt-barcode {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.ar-barcode-bars {
+  width: 84%;
+  height: 24px;
+  background: repeating-linear-gradient(
+    90deg,
+    #1f303d 0 2px,
+    transparent 2px 4px,
+    #1f303d 4px 7px,
+    transparent 7px 9px,
+    #1f303d 9px 10px,
+    transparent 10px 13px,
+    #1f303d 13px 16px,
+    transparent 16px 18px,
+    #1f303d 18px 20px,
+    transparent 20px 24px
+  );
+  opacity: 0.82;
+}
+
+.ar-receipt-barcode span {
+  font-family: var(--font-num);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: #5b747e;
+}
+
+.ar-next-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px !important;
+}
+
+.ar-hex-card {
+  flex: 1 1 0;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  background: #fffdf7;
+  border: 2px solid #1d313a;
+  box-shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #e3ede7;
+}
+
+.ar-hex-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #a7bfb8;
+}
+
+.ar-hex-title {
+  font-size: 13.5px;
+  color: var(--teal-dark);
+}
+
+.ar-hex-code {
+  margin-left: auto;
+  padding: 3px 9px;
+  background: #16242b;
+  color: #7ef7c8;
+  border: 2px solid #1d313a;
+  font-family: var(--font-num);
+  font-size: 12px;
+}
+
+.ar-hex-body {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(220px, 1.15fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.ar-hex-canvas {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: 0 auto;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  display: block;
+}
+
+.ar-hex-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.ar-hex-bar-row {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.ar-hex-bar-lbl {
+  color: #29404b;
+  white-space: nowrap;
+}
+
+.ar-hex-bar-row.is-top .ar-hex-bar-lbl {
+  color: #b53517;
+}
+
+.ar-hex-bar-track {
+  display: block;
+  width: 100%;
+  height: 12px;
+  background: #e6efe9;
+  border: 1px solid #9ab5ae;
+  box-shadow: inset 1px 1px 0 rgba(29, 49, 58, 0.14);
+  overflow: hidden;
+}
+
+.ar-hex-bar-fill {
+  display: block !important;
+  height: 100%;
+  min-width: 4px;
+  transition: width 0.35s ease;
+}
+
+.ar-hex-bar-fill.is-axis-R {
+  background: repeating-linear-gradient(90deg, #f26a3d 0 6px, #db5428 6px 8px);
+}
+
+.ar-hex-bar-fill.is-axis-I {
+  background: repeating-linear-gradient(90deg, #2d8fd5 0 6px, #1e74b5 6px 8px);
+}
+
+.ar-hex-bar-fill.is-axis-A {
+  background: repeating-linear-gradient(90deg, #c864a0 0 6px, #ad4c86 6px 8px);
+}
+
+.ar-hex-bar-fill.is-axis-S {
+  background: repeating-linear-gradient(90deg, #18a999 0 6px, #108c7e 6px 8px);
+}
+
+.ar-hex-bar-fill.is-axis-E {
+  background: repeating-linear-gradient(90deg, #e8a317 0 6px, #cc8a0c 6px 8px);
+}
+
+.ar-hex-bar-fill.is-axis-C {
+  background: repeating-linear-gradient(90deg, #4d65b4 0 6px, #3b4f96 6px 8px);
+}
+
+.ar-hex-bar-val {
+  text-align: right;
+  font-family: var(--font-num);
+  font-size: 11px;
+  color: #1f303d;
+}
+
+.ar-hex-bar-row.is-top .ar-hex-bar-val {
+  color: #b53517;
+}
+
+.ar-next-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #a7bfb8;
+}
+
+.ar-next-desc {
+  margin: 0;
+  font-size: 12px;
+  color: #46606b;
+  line-height: 1.4;
+}
+
+@media (max-width: 780px) {
+  .ar-hex-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- New Tycoon / Arcade / Hybrid Mini-Game Compact UIs ---- */
+.ar-mg-recipe-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: #fffdf7;
+  border: 2px solid #1d313a;
+}
+
+.ar-mg-recipe-chip {
+  padding: 3px 7px;
+  border: 2px solid #1d313a;
+  background: #e6f2ec;
+  font-size: 11.5px;
+  color: var(--ink);
+}
+
+.ar-mg-recipe-chip.is-done {
+  background: #18a999;
+  color: #ffffff;
+}
+
+.ar-mg-recipe-chip.is-now {
+  background: #fff3cc;
+  border-color: var(--acc);
+}
+
+.ar-mg-whack-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+
+.ar-mg-whack-cell {
+  height: 50px;
+  border: 2px solid #1d313a;
+  border-bottom-width: 4px;
+  background: #e3ede7;
+  color: var(--ink);
+  font-size: 12.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ar-mg-whack-cell.is-target {
+  background: #fff3cc;
+  border-color: var(--acc);
+}
+
+.ar-mg-whack-cell.is-decoy {
+  background: #ffe0db;
+  border-color: #b52d24;
+  color: #b52d24;
+}
+
+.ar-mg-pair-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+
+.ar-mg-pair-card {
+  height: 54px;
+  border: 2px solid #1d313a;
+  border-bottom-width: 4px;
+  background: #2a444d;
+  color: #fbff86;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ar-mg-pair-card.is-open,
+.ar-mg-pair-card.is-matched {
+  background: #fffdf7;
+  color: var(--ink);
+}
+
+.ar-mg-pair-card.is-matched {
+  background: #def7ec;
+  border-color: #18a999;
+}
+
+.ar-mg-stroop-box {
+  padding: 12px;
+  background: #16242b;
+  border: 2px solid #1d313a;
+  text-align: center;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+}
+
+.ar-mg-serve-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+
+.ar-mg-cust-card {
+  padding: 6px 4px;
+  border: 2px solid #1d313a;
+  background: #fffdf7;
+  text-align: center;
+  font-size: 11.5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.ar-mg-cust-card.is-done {
+  background: #def7ec;
+  border-color: #18a999;
+  opacity: 0.6;
+}
+
+.ar-mg-cust-card.is-now {
+  background: #fff3cc;
+  border-color: var(--acc);
+}
+
+@media (max-width: 640px) {
+  .ar-mg-whack-cell,
+  .ar-mg-pair-card {
+    height: 38px;
+    font-size: 11px;
+  }
+  .ar-mg-stroop-box {
+    padding: 8px;
+    font-size: 16px;
   }
 }

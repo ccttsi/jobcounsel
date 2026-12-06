@@ -408,13 +408,13 @@ export function computeLocalProfile(payload = {}, opts = {}) {
     .map((e) => e.text);
 
   if (topEvidence.length < 2) {
-    topEvidence.push('90초 알바 러시 동안 중도 포기 없이 끝까지 매장을 지켰다');
+    topEvidence.push('105초 알바 러시 동안 중도 포기 없이 끝까지 매장을 지켰다');
     if (topEvidence.length < 2) {
       topEvidence.push('사장님과의 정산 대결에서 2026 최저시급 기준을 확인했다');
     }
   }
 
-  // 2026 Minimum Wage Comparison (1 minute = 1 virtual work hour => 90s = 1.5h => 15,480원 baseline)
+  // 2026 Minimum Wage Comparison (1 minute = 1 virtual work hour => 105s = 1.75h => 18,060원 baseline)
   const shiftSec = Math.max(30, safeNum(payload.elapsedSec, SHIFT_SECONDS));
   const virtualHours = Math.round((shiftSec / 60) * VIRTUAL_HOURS_PER_MINUTE * 100) / 100;
   const minWageBaseline = Math.round(MIN_WAGE_2026 * virtualHours);
@@ -470,6 +470,8 @@ export function computeLocalProfile(payload = {}, opts = {}) {
       disclaimer:
         '본 정산서와 유형 요약은 알바러시(ALBARUSH) 플레이 행동 기반의 비공식 체험 리포트이며, 공식 직업심리검사나 법적 임금 산정서가 아닙니다.',
       hollandCode,
+      riasecProfile: { ...scores },
+      riasecRanks: ranks.slice(),
       primaryLabel: `${topAxisInfo.ko}(${topAxisInfo.code}) · ${secondAxisInfo.ko}(${secondAxisInfo.code})`,
       primaryDesc: topAxisInfo.desc,
       topKsa: fullKsa.slice(0, 2),

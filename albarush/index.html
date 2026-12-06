@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noai, noimageai">
 <meta name="theme-color" content="#1a1714">
 <title>ALBARUSH — 알바러시</title>
-<meta name="description" content="여섯 가게의 90초 러시를 버티는 8비트 도트 하이브리드 타이쿤 알바러시(ALBARUSH). 2026 최저시급 10,320원 기준 정산서와 흥미·역량 체험 리포트를 만나 보세요.">
+<meta name="description" content="여섯 가게의 105초 러시를 버티는 8비트 도트 하이브리드 타이쿤 알바러시(ALBARUSH). 2026 최저시급 10,320원 기준 정산서와 흥미·역량 체험 리포트를 만나 보세요.">
 <link rel="canonical" href="https://albarush.pages.dev/">
 <link rel="icon" type="image/png" sizes="48x48" href="/albarush/albarush-icon-48.png?v=2">
 <link rel="icon" type="image/png" sizes="96x96" href="/albarush/albarush-icon-96.png?v=2">
@@ -50,8 +50,7 @@
     <div class="ar-avatar-box">
       <div class="ar-wage-ticker">2026 최저시급 <strong>10,320원</strong></div>
       <div class="ar-stage-bezel">
-        <canvas id="avatarPreview" class="ar-avatar-canvas" width="360" height="360" aria-label="도트 캐릭터 미리보기 (누르면 점프)"></canvas>
-        <span class="ar-tap-hint" aria-hidden="true">TAP!</span>
+        <canvas id="avatarPreview" class="ar-avatar-canvas" width="360" height="360" aria-label="도트 캐릭터 미리보기"></canvas>
       </div>
       <div class="ar-avatar-meta">
         <label class="ar-nametag-badge" for="nicknameInput">
@@ -113,8 +112,10 @@
             <div class="ar-toggle-row" id="hairStyleGroup">
               <button type="button" class="ar-toggle" data-hairstyle="0" aria-pressed="true">투블럭</button>
               <button type="button" class="ar-toggle" data-hairstyle="1" aria-pressed="false">쉼표펌</button>
-              <button type="button" class="ar-toggle" data-hairstyle="2" aria-pressed="false">올백</button>
-              <button type="button" class="ar-toggle" data-hairstyle="3" aria-pressed="false">볼캡</button>
+              <button type="button" class="ar-toggle" data-hairstyle="2" aria-pressed="false">애즈펌</button>
+              <button type="button" class="ar-toggle" data-hairstyle="3" aria-pressed="false">올백</button>
+              <button type="button" class="ar-toggle" data-hairstyle="4" aria-pressed="false">볼캡</button>
+              <button type="button" class="ar-toggle" data-hairstyle="5" aria-pressed="false">비니</button>
             </div>
           </div>
 
@@ -122,11 +123,13 @@
             <label>헤어 색</label>
             <div class="ar-toggle-row" id="hairGroup">
               <button type="button" class="ar-toggle ar-chip-icon" data-hair="0" aria-pressed="true"><span class="ar-sw" style="background:#25212b;"></span>먹색</button>
-              <button type="button" class="ar-toggle ar-chip-icon" data-hair="1" aria-pressed="false"><span class="ar-sw" style="background:#6b3f32;"></span>밤색</button>
-              <button type="button" class="ar-toggle ar-chip-icon" data-hair="2" aria-pressed="false"><span class="ar-sw" style="background:#d99b38;"></span>금발</button>
-              <button type="button" class="ar-toggle ar-chip-icon" data-hair="3" aria-pressed="false"><span class="ar-sw" style="background:#3e548a;"></span>청회</button>
-              <button type="button" class="ar-toggle ar-chip-icon" data-hair="4" aria-pressed="false"><span class="ar-sw" style="background:#8f2848;"></span>와인</button>
-              <button type="button" class="ar-toggle ar-chip-icon" data-hair="5" aria-pressed="false"><span class="ar-sw" style="background:#9aa5b8;"></span>실버</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-hair="1" aria-pressed="false"><span class="ar-sw" style="background:#6b3f32;"></span>코코아</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-hair="2" aria-pressed="false"><span class="ar-sw" style="background:#d6b287;"></span>밀크티</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-hair="3" aria-pressed="false"><span class="ar-sw" style="background:#546c9e;"></span>애쉬블루</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-hair="4" aria-pressed="false"><span class="ar-sw" style="background:#e58aa8;"></span>로즈핑크</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-hair="5" aria-pressed="false"><span class="ar-sw" style="background:#a28cd4;"></span>라벤더</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-hair="6" aria-pressed="false"><span class="ar-sw" style="background:#a4bcc4;"></span>민트실버</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-hair="7" aria-pressed="false"><span class="ar-sw" style="background:#8f2848;"></span>체리와인</button>
             </div>
           </div>
         </div>
@@ -137,12 +140,14 @@
           <div class="ar-field">
             <label>작업복</label>
             <div class="ar-toggle-row" id="outfitGroup">
-              <button type="button" class="ar-toggle ar-chip-icon" data-outfit="0" aria-pressed="true"><span class="ar-sw" style="background:#ea4f36;"></span>주황</button>
-              <button type="button" class="ar-toggle ar-chip-icon" data-outfit="1" aria-pressed="false"><span class="ar-sw" style="background:#1b8787;"></span>청록</button>
-              <button type="button" class="ar-toggle ar-chip-icon" data-outfit="2" aria-pressed="false"><span class="ar-sw" style="background:#238057;"></span>초록</button>
-              <button type="button" class="ar-toggle ar-chip-icon" data-outfit="3" aria-pressed="false"><span class="ar-sw" style="background:#a8264f;"></span>버건디</button>
-              <button type="button" class="ar-toggle ar-chip-icon" data-outfit="4" aria-pressed="false"><span class="ar-sw" style="background:#444152;"></span>차콜</button>
-              <button type="button" class="ar-toggle ar-chip-icon" data-outfit="5" aria-pressed="false"><span class="ar-sw" style="background:#314882;"></span>네이비</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-outfit="0" aria-pressed="true"><span class="ar-sw" style="background:#ea4f36;"></span>코랄워크</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-outfit="1" aria-pressed="false"><span class="ar-sw" style="background:#18a999;"></span>민트앞치마</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-outfit="2" aria-pressed="false"><span class="ar-sw" style="background:#3e8c67;"></span>세이지자켓</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-outfit="3" aria-pressed="false"><span class="ar-sw" style="background:#c43b66;"></span>체리니트</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-outfit="4" aria-pressed="false"><span class="ar-sw" style="background:#444152;"></span>차콜셋업</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-outfit="5" aria-pressed="false"><span class="ar-sw" style="background:#314882;"></span>네이비셔츠</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-outfit="6" aria-pressed="false"><span class="ar-sw" style="background:#f2e6cf;"></span>크림가디건</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-outfit="7" aria-pressed="false"><span class="ar-sw" style="background:#9d87d4;"></span>라벤더후드</button>
             </div>
           </div>
 
@@ -150,7 +155,7 @@
             <label>하의</label>
             <div class="ar-toggle-row" id="bottomGroup">
               <button type="button" class="ar-toggle ar-chip-icon" data-bottom="0" aria-pressed="true"><span class="ar-sw" style="background:#2c3859;"></span>데님</button>
-              <button type="button" class="ar-toggle ar-chip-icon" data-bottom="1" aria-pressed="false"><span class="ar-sw" style="background:#b89c74;"></span>치노</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-bottom="1" aria-pressed="false"><span class="ar-sw" style="background:#b89c74;"></span>크림치노</button>
               <button type="button" class="ar-toggle ar-chip-icon" data-bottom="2" aria-pressed="false"><span class="ar-sw" style="background:#3c5442;"></span>카고</button>
               <button type="button" class="ar-toggle ar-chip-icon" data-bottom="3" aria-pressed="false"><span class="ar-sw" style="background:#34323d;"></span>슬랙스</button>
             </div>
@@ -163,6 +168,8 @@
               <button type="button" class="ar-toggle" data-acc="1" aria-pressed="false">뿔테</button>
               <button type="button" class="ar-toggle" data-acc="2" aria-pressed="false">선글라스</button>
               <button type="button" class="ar-toggle" data-acc="3" aria-pressed="false">피어싱</button>
+              <button type="button" class="ar-toggle" data-acc="4" aria-pressed="false">실버체인</button>
+              <button type="button" class="ar-toggle" data-acc="5" aria-pressed="false">헤어밴드</button>
             </div>
           </div>
 
@@ -172,7 +179,6 @@
               <button type="button" class="ar-toggle ar-chip-icon" data-item="0" aria-pressed="true"><svg class="ar-px-ico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="1" width="4" height="2" fill="currentColor"/><rect x="2" y="3" width="8" height="8" fill="#f0b429"/><rect x="4" y="5" width="4" height="2" fill="#141210"/></svg>가방</button>
               <button type="button" class="ar-toggle ar-chip-icon" data-item="1" aria-pressed="false"><svg class="ar-px-ico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="1" width="2" height="2" fill="#f4ecd8"/><rect x="3" y="3" width="6" height="8" fill="#70c2b4"/><rect x="3" y="3" width="6" height="2" fill="#f4ecd8"/></svg>텀블러</button>
               <button type="button" class="ar-toggle ar-chip-icon" data-item="2" aria-pressed="false"><svg class="ar-px-ico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="2" width="6" height="2" fill="#e87a5d"/><rect x="2" y="4" width="2" height="6" fill="#e87a5d"/><rect x="8" y="4" width="2" height="6" fill="#e87a5d"/></svg>헤드폰</button>
-              <button type="button" class="ar-toggle ar-chip-icon" data-item="3" aria-pressed="false"><svg class="ar-px-ico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="5" width="10" height="3" fill="#b8ae9c"/><rect x="2" y="8" width="2" height="2" fill="#f0b429"/><rect x="8" y="8" width="2" height="2" fill="#f0b429"/></svg>스케이트</button>
             </div>
           </div>
         </div>
@@ -286,11 +292,9 @@
           <div class="ar-vn-interact-slot">
             <div id="tutAdvanceRow" class="ar-vn-advance-pad">
               <div class="ar-vn-pad-note">
-                <span class="ar-vn-pad-badge">BRIEFING NOTE</span>
-                <p id="tutPadHint" class="ar-vn-pad-hint">사장님 이야기를 듣고 다음으로 넘겨 보세요. 대사창을 클릭하거나 스페이스바를 눌러도 넘어갑니다.</p>
+                <p id="tutPadHint" class="ar-vn-pad-hint"></p>
               </div>
               <div class="ar-vn-pad-action">
-                <span class="ar-vn-kbd-hint">CLICK / SPACE</span>
                 <button type="button" id="tutNextBtn" class="ar-btn ar-btn-gold ar-btn-arcade-sm">▼ 다음</button>
               </div>
             </div>
@@ -301,7 +305,7 @@
 
       <!-- Bottom Subtle Control Strip -->
       <div class="ar-vn-foot">
-        <span class="ar-vn-foot-hint">단축키 · [Space/Enter] 다음 · [1~4] 답지 선택</span>
+        <span class="ar-vn-foot-hint">단축키 · [Space/Enter] 다음 · [1~4] 선택지 고르기</span>
         <button type="button" id="skipTutBtn" class="ar-btn ar-btn-sm">워밍업 건너뛰기</button>
       </div>
     </div>
@@ -328,7 +332,6 @@
             <div class="ar-vn-memo-head">
               <span class="ar-vn-memo-dot" aria-hidden="true"></span>
               <span class="ar-vn-memo-title">오늘 담당할 4구역</span>
-              <span class="ar-vn-memo-meta">클릭 이동 가능</span>
             </div>
             <div id="openZonesGrid" class="ar-open-zones-grid"></div>
           </div>
@@ -399,6 +402,9 @@
         </div>
       </div>
       <div id="deckBody" class="ar-choice-list"></div>
+      <div id="deckToyWrap" class="ar-deck-toy-wrap">
+        <canvas id="deckToyCanvas" class="ar-deck-toy-cv" width="420" height="120" aria-label="매장 카운터 풍경"></canvas>
+      </div>
     </div>
   </section>
 
@@ -406,43 +412,65 @@
   <section id="secReceipt" class="hidden" aria-label="알바 정산 영수증">
     <div class="ar-receipt-wrap">
       <article class="ar-receipt">
-        <div>
+        <div class="ar-receipt-top">
+          <span>★ ALBARUSH PAYSLIP ★</span>
+          <span class="ar-receipt-no">NO. 2026-10320</span>
+        </div>
+        <div class="ar-receipt-head">
           <h2 id="rcTitle" class="ar-deck-title">ALBARUSH 알바 정산서</h2>
           <p id="rcMeta" class="ar-disclaimer"></p>
         </div>
         <hr class="ar-receipt-hr">
         <div>
-          <strong id="rcHolland" style="font-size:22px;"></strong>
-          <p id="rcHollandDesc" style="margin:4px 0 0;font-size:14px;"></p>
+          <strong id="rcHolland" style="font-size:20px;"></strong>
+          <p id="rcHollandDesc" style="margin:4px 0 0;font-size:13.5px;"></p>
         </div>
-        <div id="rcKsaLine" style="font-weight:800;font-size:14px;"></div>
-        <ul id="rcEvidenceList" style="margin:0;padding-left:18px;font-size:13.5px;"></ul>
+        <div id="rcKsaLine" style="font-size:13.5px;"></div>
+        <ul id="rcEvidenceList" style="margin:0;padding-left:18px;font-size:13px;"></ul>
         <hr class="ar-receipt-hr">
         <table class="ar-receipt-table">
           <tbody>
-            <tr><td>2026 최저시급 기준 (10,320원 × <span id="rcHours">1.5</span>시간)</td><td id="rcBaseline">15,480원</td></tr>
-            <tr><td>기본급</td><td id="rcBase">15,480원</td></tr>
+            <tr><td>2026 최저시급 기준 (10,320원 × <span id="rcHours">1.75</span>시간)</td><td id="rcBaseline">18,060원</td></tr>
+            <tr><td>기본급</td><td id="rcBase">18,060원</td></tr>
             <tr><td>업무 보너스 · 정산 대결</td><td id="rcBonus">0원</td></tr>
             <tr><td>콤보 팁 · 히든 보너스</td><td id="rcTips">0원</td></tr>
             <tr><td>지연 · 실수 차감</td><td id="rcPenalty">0원</td></tr>
-            <tr style="border-top:2px solid #141210;font-size:16px;"><td><strong>실제 수령액</strong></td><td id="rcTotal"><strong>0원</strong></td></tr>
+            <tr class="ar-receipt-total-row"><td><strong>실제 수령액</strong></td><td id="rcTotal"><strong>0원</strong></td></tr>
           </tbody>
         </table>
         <div id="rcEasterBox" class="hidden">
           <span id="rcEasterStamp" class="ar-stamp"></span>
           <p id="rcEasterLine" style="margin:6px 0 0;font-size:13px;"></p>
         </div>
-        <p id="rcBossLine" style="margin:0;font-size:13.5px;font-weight:700;"></p>
+        <p id="rcBossLine" style="margin:0;font-size:13px;"></p>
         <hr class="ar-receipt-hr">
         <p id="rcDisclaimer" class="ar-disclaimer"></p>
+        <div class="ar-receipt-barcode" aria-hidden="true">
+          <div class="ar-barcode-bars"></div>
+          <span>2026-ALBARUSH-SHIFT-OK</span>
+        </div>
       </article>
 
       <div class="ar-next-panel">
-        <div class="ar-pane-title"><span class="ar-pane-pip" aria-hidden="true"></span>다음 시프트 선택</div>
-        <p class="ar-next-desc">다른 매장에서 새 미니게임과 고유 필살기에 도전하거나, 같은 매장에서 최고 정산액을 경신해 보세요.</p>
-        <div class="ar-cta-bar ar-receipt-actions">
-          <button type="button" id="playAgainBtn" class="ar-btn ar-rc-btn ar-rc-btn-coral">▶ 다른 가게 대타</button>
-          <button type="button" id="retryStoreBtn" class="ar-btn ar-rc-btn ar-rc-btn-teal">↻ 이 가게 재도전</button>
+        <div id="rcHexCard" class="ar-hex-card">
+          <div class="ar-hex-head">
+            <span class="ar-pane-pip" aria-hidden="true"></span>
+            <span class="ar-hex-title">홀란드 6각형 성향 분석</span>
+            <span id="rcHexCode" class="ar-hex-code">RIC</span>
+          </div>
+          <div class="ar-hex-body">
+            <canvas id="rcHexCanvas" class="ar-hex-canvas" width="300" height="240" aria-label="홀란드 RIASEC 육각형 그래프"></canvas>
+            <div id="rcHexBars" class="ar-hex-bars"></div>
+          </div>
+        </div>
+
+        <div class="ar-next-footer">
+          <div class="ar-pane-title"><span class="ar-pane-pip" aria-hidden="true"></span>다음 시프트 선택</div>
+          <p class="ar-next-desc">다른 매장에서 새 미니게임과 고유 필살기에 도전하거나, 같은 매장에서 최고 정산액을 경신해 보세요.</p>
+          <div class="ar-cta-bar ar-receipt-actions">
+            <button type="button" id="playAgainBtn" class="ar-btn ar-rc-btn ar-rc-btn-coral">▶ 다른 가게 대타</button>
+            <button type="button" id="retryStoreBtn" class="ar-btn ar-rc-btn ar-rc-btn-teal">↻ 이 가게 재도전</button>
+          </div>
         </div>
 
         <!-- Admin-only Full Telemetry Drawer (rendered ONLY if jc-sync-session has admin:true) -->

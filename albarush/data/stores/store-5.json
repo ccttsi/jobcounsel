@@ -58,7 +58,7 @@
     "id": "egg_soldout_gavel",
     "triggerTag": "gold_gavel",
     "requiredCount": 2,
-    "stampTitle": "전설의 90초 완판 경매사",
+    "stampTitle": "전설의 105초 완판 경매사",
     "bossSecretLine": "사실 나도 첫 팝업 땐 손님 0명이라 길거리에서 혼자 떠들었어. 네 배짱이랑 센스 보니까 크게 될 상이야!"
   },
   "bossFight": {
@@ -426,11 +426,11 @@
       "penalty": 700,
       "steps": [
         {
-          "prompt": "카메라 불이 켜졌다! 첫 15초를 카메라 불이 켜졌을 때 나는?",
+          "prompt": "카메라 불이 켜졌다! 첫 15초를 사로잡을 때 나는?",
           "choices": [
             {
               "id": "l1a",
-              "label": "'90초 한정 깜짝 공개!' 멘트로 에너지 넘치게 오프닝을 연다",
+              "label": "'오늘 한정 깜짝 공개!' 멘트로 에너지 넘치게 오프닝을 연다",
               "riasec": {
                 "E": 9,
                 "A": 4

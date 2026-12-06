@@ -17,6 +17,7 @@ import {
   createBossOutcome,
   createSaveSnapshot,
 } from './contracts.js';
+import { buildProceduralDeck, markTemplatePlayed } from './minigame-factory.js';
 
 const SNAPSHOT_STORAGE_KEY = 'albarush-save-snapshot-v1';
 
@@ -287,45 +288,9 @@ export function createGameEngine(bus, options = {}) {
   };
 
   function buildEventDeck(store) {
+    if (!store) return [];
     const events = Array.isArray(store.events) ? store.events.slice() : [];
-    const chains = events.filter((e) => e.type === 'chain');
-    const minis = events.filter((e) => e.type === 'minigame');
-    const quicks = events.filter((e) => e.type === 'quick');
-    const shuffle = (arr) => {
-      const a = arr.slice();
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(rng() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    };
-    const sigPrefs = SIGNATURE_BY_STORE[store && store.id] || [];
-    const sigMinis = minis.filter((m) => sigPrefs.includes(m.mechanic));
-    const otherMinis = shuffle(minis.filter((m) => !sigPrefs.includes(m.mechanic)));
-    // Put store's signature interactive mini-games FIRST so every store feels distinct immediately!
-    const orderedMinis = [
-      ...sigPrefs.map((mech) => sigMinis.find((m) => m.mechanic === mech)).filter(Boolean),
-      ...shuffle(sigMinis).filter((m) => !sigPrefs.some((mech) => sigMinis.find((x) => x.mechanic === mech) === m)),
-      ...otherMinis,
-    ];
-    const sc = shuffle(chains);
-    const sq = shuffle(quicks);
-    const storyPool = [];
-    const smMax = Math.max(sc.length, sq.length);
-    for (let i = 0; i < smMax; i++) {
-      if (sq[i]) storyPool.push(sq[i]);
-      if (sc[i]) storyPool.push(sc[i]);
-    }
-    // Interleave: Signature Mini-Game -> Mini-Game -> Story/Quick -> Mini-Game...
-    const deck = [];
-    let mi = 0;
-    let si = 0;
-    while (mi < orderedMinis.length || si < storyPool.length) {
-      if (mi < orderedMinis.length) deck.push(orderedMinis[mi++]);
-      if (mi < orderedMinis.length) deck.push(orderedMinis[mi++]);
-      if (si < storyPool.length) deck.push(storyPool[si++]);
-    }
-    return deck;
+    return buildProceduralDeck(store, rng, events);
   }
 
   function startShift() {
@@ -422,6 +387,7 @@ export function createGameEngine(bus, options = {}) {
       spawnedAt: nowFn(),
     };
     state.activeQueue.push(entry);
+    markTemplatePlayed(state.store.id, nextEv.id);
     bus.emit(EVENTS.EVENT_SPAWN, { entry });
     bus.emit(EVENTS.AUDIO_EVENT, { type: 'sfx', name: 'alert' });
 
@@ -473,8 +439,27 @@ export function createGameEngine(bus, options = {}) {
         const anomalyIndex = Math.floor(rng() * size);
         return { mechanic: m, gridSize: size, anomalyIndex, normalIcon: cfg.normalIcon || '⚙', anomalyIcon: cfg.anomalyIcon || '✖', wrongClicks: 0 };
       }
-      case 'order_memory':
-        return { mechanic: m, sequence: (cfg.sequence || ['▲', '●', '■', '◆']).slice(), revealSec: PACE_REVEAL_SEC[state.pace] || 3.2, input: [], wrongClicks: 0 };
+      case 'order_memory': {
+        const syms = ['▲', '●', '■', '◆'];
+        const seq = (cfg.sequence || syms).slice();
+        let symbolLabels = cfg.symbolLabels ? { ...cfg.symbolLabels } : null;
+        if (!symbolLabels && typeof ev.prompt === 'string' && ev.prompt.includes('→')) {
+          const parts = ev.prompt.split('→').map((s) => s.replace(/순서.*|눌러.*|기억.*/g, '').trim()).filter(Boolean);
+          if (parts.length >= 4) {
+            symbolLabels = {};
+            seq.slice(0, 4).forEach((s, idx) => { symbolLabels[s] = parts[idx]; });
+          }
+        }
+        return {
+          mechanic: m,
+          sequence: seq,
+          symbolLabels: symbolLabels || { '▲': '1단계', '●': '2단계', '■': '3단계', '◆': '4단계' },
+          buttonOrder: (cfg.buttonOrder || syms).slice(),
+          revealSec: PACE_REVEAL_SEC[state.pace] || 3.2,
+          input: [],
+          wrongClicks: 0,
+        };
+      }
       case 'swipe_sort':
         return { mechanic: m, items: (cfg.items || []).slice(), index: 0, correct: 0, wrong: 0, leftLabel: cfg.leftLabel || '왼쪽', rightLabel: cfg.rightLabel || '오른쪽' };
       case 'emotion_cue':
@@ -485,6 +470,76 @@ export function createGameEngine(bus, options = {}) {
         return { mechanic: m, labels: cfg.gauges || ['A', 'B'], vals: [0.42, 0.45], holdSec: 0, targetHoldSec: 1.0, min: 0.45, max: 0.90 };
       case 'spatial_move':
         return { mechanic: m, route: (cfg.route || ['phone', 'work', 'counter']).slice(), step: 0, wrong: 0 };
+      case 'craft_stack':
+        return {
+          mechanic: m,
+          recipe: (cfg.recipe || ['베이스', '메인', '토핑', '마무리']).slice(),
+          palette: (cfg.palette || ['베이스', '메인', '토핑', '마무리']).slice(),
+          built: [],
+          wrong: 0,
+        };
+      case 'whack_rush': {
+        const tIdx = Math.floor(rng() * 9);
+        const dIdx = (tIdx + 1 + Math.floor(rng() * 8)) % 9;
+        return {
+          mechanic: m,
+          targetLabel: cfg.targetLabel || '잡기',
+          decoyLabel: cfg.decoyLabel || '함정',
+          targetIdx: tIdx,
+          decoyIdx: dIdx,
+          hits: 0,
+          targetHits: cfg.targetHits || 5,
+          misses: 0,
+          hopTimer: 0.95 / sp,
+        };
+      }
+      case 'hold_pour':
+        return {
+          mechanic: m,
+          level: 0.08,
+          holding: false,
+          min: cfg.min != null ? cfg.min : 0.60,
+          max: cfg.max != null ? cfg.max : 0.82,
+          fillColor: cfg.fillColor || '#18a999',
+          speed: 0.58 * sp,
+        };
+      case 'pair_flip':
+        return {
+          mechanic: m,
+          cards: (cfg.cards || ['A', 'B', 'C', 'A', 'B', 'C']).slice(),
+          flipped: [],
+          matched: [],
+          wrong: 0,
+        };
+      case 'color_stroop':
+        return {
+          mechanic: m,
+          rounds: (cfg.rounds || []).slice(),
+          index: 0,
+          correct: 0,
+          wrong: 0,
+        };
+      case 'scan_bag':
+        return {
+          mechanic: m,
+          items: (cfg.items || ['상품1', '상품2', '상품3']).slice(),
+          index: 0,
+          cursor: 0.1,
+          dir: 1,
+          speed: 0.65 * sp,
+          zoneMin: 0.34,
+          zoneMax: 0.66,
+          misses: 0,
+          flash: 0,
+        };
+      case 'rush_serve':
+        return {
+          mechanic: m,
+          customers: (cfg.customers || ['커피', '빵', '음료']).slice(),
+          tray: (cfg.tray || ['커피', '빵', '음료']).slice(),
+          served: 0,
+          wrong: 0,
+        };
       default:
         return null;
     }
@@ -842,6 +897,116 @@ export function createGameEngine(bus, options = {}) {
         return { done: false, miniState: ms };
       }
 
+      case 'craft_stack': {
+        const part = payload.part;
+        const expected = ms.recipe[ms.built.length];
+        if (part === expected) {
+          ms.built.push(part);
+          if (ms.built.length >= ms.recipe.length) {
+            return completeMiniGame(true, 1 / (1 + ms.wrong));
+          }
+        } else {
+          ms.wrong += 1;
+          if (ms.wrong >= 2) return completeMiniGame(false, 0.3);
+        }
+        return { done: false, miniState: ms };
+      }
+
+      case 'whack_rush': {
+        const idx = Number(payload.index);
+        if (idx === ms.targetIdx) {
+          ms.hits += 1;
+          if (ms.hits >= ms.targetHits) {
+            return completeMiniGame(true, ms.hits / Math.max(1, ms.hits + ms.misses));
+          }
+          ms.targetIdx = Math.floor(rng() * 9);
+          ms.decoyIdx = (ms.targetIdx + 1 + Math.floor(rng() * 8)) % 9;
+          ms.hopTimer = 0.95 / paceSpeed();
+        } else if (idx === ms.decoyIdx) {
+          ms.misses += 1;
+          if (ms.misses >= 2) return completeMiniGame(false, ms.hits / Math.max(1, ms.hits + ms.misses));
+        }
+        return { done: false, miniState: ms };
+      }
+
+      case 'hold_pour': {
+        if (action === 'down') {
+          ms.holding = true;
+          return { done: false, miniState: ms };
+        }
+        if (action === 'up') {
+          ms.holding = false;
+          const ok = ms.level >= ms.min && ms.level <= ms.max;
+          return completeMiniGame(ok, ok ? 1 : 0.25);
+        }
+        return { done: false, miniState: ms };
+      }
+
+      case 'pair_flip': {
+        const idx = Number(payload.index);
+        if (ms.matched.includes(idx) || ms.flipped.includes(idx)) return { done: false, miniState: ms };
+        if (ms.flipped.length >= 2) ms.flipped = [];
+        ms.flipped.push(idx);
+        if (ms.flipped.length === 2) {
+          const [a, b] = ms.flipped;
+          if (ms.cards[a] === ms.cards[b]) {
+            ms.matched.push(a, b);
+            ms.flipped = [];
+            if (ms.matched.length >= ms.cards.length) {
+              return completeMiniGame(true, 1 / (1 + ms.wrong * 0.25));
+            }
+          } else {
+            ms.wrong += 1;
+          }
+        }
+        return { done: false, miniState: ms };
+      }
+
+      case 'color_stroop': {
+        const cur = ms.rounds[ms.index];
+        if (!cur) return completeMiniGame(true, 1);
+        const userSaidMatch = action === 'match';
+        if (userSaidMatch === cur.isMatch) ms.correct += 1;
+        else ms.wrong += 1;
+        ms.index += 1;
+        if (ms.index >= ms.rounds.length) {
+          const acc = ms.correct / Math.max(1, ms.rounds.length);
+          return completeMiniGame(acc >= 0.75, acc);
+        }
+        return { done: false, miniState: ms };
+      }
+
+      case 'scan_bag': {
+        if (ms.cursor >= ms.zoneMin && ms.cursor <= ms.zoneMax) {
+          ms.index += 1;
+          ms.flash = 1;
+          ms.cursor = 0.08;
+          ms.dir = 1;
+          if (ms.index >= ms.items.length) {
+            return completeMiniGame(true, 1 / (1 + ms.misses * 0.3));
+          }
+        } else {
+          ms.misses += 1;
+          if (ms.misses >= 3) return completeMiniGame(false, 0.25);
+        }
+        return { done: false, miniState: ms };
+      }
+
+      case 'rush_serve': {
+        const item = payload.item;
+        const expected = ms.customers[ms.served];
+        if (item === expected) {
+          ms.served += 1;
+          if (ms.served >= ms.customers.length) {
+            return completeMiniGame(true, 1 / (1 + ms.wrong * 0.3));
+          }
+        } else {
+          ms.wrong += 1;
+          if (ms.wrong >= 2) return completeMiniGame(false, 0.25);
+        }
+        return { done: false, miniState: ms };
+      }
+
       default:
         return null;
     }
@@ -1085,6 +1250,26 @@ export function createGameEngine(bus, options = {}) {
               completeMiniGame(true, 1);
             }
           }
+        } else if (ms.mechanic === 'whack_rush') {
+          ms.hopTimer -= dt;
+          if (ms.hopTimer <= 0) {
+            ms.targetIdx = Math.floor(rng() * 9);
+            ms.decoyIdx = (ms.targetIdx + 1 + Math.floor(rng() * 8)) % 9;
+            ms.hopTimer = 1.05 / sp;
+          }
+        } else if (ms.mechanic === 'hold_pour') {
+          if (ms.holding) {
+            ms.level = Math.min(1.0, ms.level + ms.speed * dt);
+            if (ms.level >= 0.99) {
+              ms.holding = false;
+              completeMiniGame(false, 0.15);
+            }
+          }
+        } else if (ms.mechanic === 'scan_bag') {
+          ms.cursor += ms.dir * ms.speed * dt;
+          if (ms.cursor >= 0.96) { ms.cursor = 0.96; ms.dir = -1; }
+          if (ms.cursor <= 0.04) { ms.cursor = 0.04; ms.dir = 1; }
+          if (ms.flash > 0) ms.flash = Math.max(0, ms.flash - dt * 3);
         }
       }
 
