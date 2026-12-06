@@ -1164,7 +1164,7 @@ function bindEvents() {
     const p = engine.getState().profile;
     if (celebrate) spawnAvatarSparkles();
     renderAvatarPreview($('avatarPreview'), p, performance.now() / 1000, avatarJumpY, avatarSparkles);
-    $('avatarNameTag').textContent = `${p.nickname} · 대타 준비 완료`;
+    $('avatarNameTag').textContent = `${p.nickname} · 준비 완료`;
   };
 
   $('avatarPreview').addEventListener('click', () => {
@@ -1294,6 +1294,24 @@ function bindEvents() {
   bindToggle('outfitGroup', 'outfit', 'outfit');
   bindToggle('bottomGroup', 'bottom', 'bottom');
   bindToggle('itemGroup', 'item', 'commuteItem');
+
+  const wardrobeTabs = $('wardrobeTabs');
+  if (wardrobeTabs) {
+    wardrobeTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-wtab]');
+      if (!btn) return;
+      audio.playSfx('tap');
+      const target = btn.dataset.wtab;
+      wardrobeTabs.querySelectorAll('[data-wtab]').forEach((t) => {
+        const active = t === btn;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      document.querySelectorAll('[data-wtab-pane]').forEach((pane) => {
+        pane.classList.toggle('hidden', pane.dataset.wtabPane !== target);
+      });
+    });
+  }
 
   const randomLookBtn = $('randomLookBtn');
   if (randomLookBtn) {
@@ -1488,13 +1506,26 @@ function bindEvents() {
   };
   requestAnimationFrame(drawPaceDemoFrame);
 
+  let bgmMutedUi = false;
+  let sfxMutedUi = false;
+  const syncTopbarLabels = () => {
+    const compact = window.innerWidth <= 640;
+    const p = engine.getState().pace || 'normal';
+    const paused = Boolean(engine.getState().paused);
+    if ($('hudPaceBtn')) $('hudPaceBtn').textContent = compact ? PACE_LABELS[p] : `속도: ${PACE_LABELS[p]}`;
+    if ($('bgmBtn')) $('bgmBtn').textContent = compact ? (bgmMutedUi ? '♪OFF' : '♪ON') : (bgmMutedUi ? '음악 꺼짐' : '음악 켜짐');
+    if ($('sfxBtn')) $('sfxBtn').textContent = compact ? (sfxMutedUi ? 'FX×' : 'FX') : (sfxMutedUi ? '효과음 끔' : '효과음');
+    if ($('pauseBtn')) $('pauseBtn').textContent = compact ? (paused ? '▶' : '⏸') : (paused ? '계속하기' : '일시정지');
+    if ($('saveBtn')) $('saveBtn').textContent = '저장';
+    if ($('accountBtn')) $('accountBtn').textContent = compact ? '계정' : '저장 계정';
+  };
+
   const applyPace = (nextPace, notify = false) => {
     const p = PACE_ORDER.includes(nextPace) ? nextPace : 'normal';
     engine.setPace(p);
     if (audio.setTempoScale) audio.setTempoScale(PACE_TEMPO[p]);
     paceDemoSpeed = PACE_DEMO_SPEED[p];
-    const hudBtn = $('hudPaceBtn');
-    if (hudBtn) hudBtn.textContent = `속도: ${PACE_LABELS[p]}`;
+    syncTopbarLabels();
     const pg = $('paceGroup');
     if (pg) {
       pg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pace === p)));
@@ -1522,21 +1553,23 @@ function bindEvents() {
 
   // Topbar audio / pause / save controls
   $('bgmBtn').addEventListener('click', () => {
-    const muted = audio.toggleBgmMute();
-    $('bgmBtn').textContent = muted ? '음악 꺼짐' : '음악 켜짐';
-    $('bgmBtn').setAttribute('aria-pressed', String(muted));
+    bgmMutedUi = audio.toggleBgmMute();
+    $('bgmBtn').setAttribute('aria-pressed', String(bgmMutedUi));
+    syncTopbarLabels();
   });
   $('sfxBtn').addEventListener('click', () => {
-    const muted = audio.toggleSfxMute();
-    $('sfxBtn').textContent = muted ? '효과음 끔' : '효과음';
-    $('sfxBtn').setAttribute('aria-pressed', String(muted));
+    sfxMutedUi = audio.toggleSfxMute();
+    $('sfxBtn').setAttribute('aria-pressed', String(sfxMutedUi));
+    syncTopbarLabels();
   });
   $('pauseBtn').addEventListener('click', () => {
     const nextPaused = !engine.getState().paused;
     engine.setPaused(nextPaused);
-    $('pauseBtn').textContent = nextPaused ? '계속하기' : '일시정지';
+    syncTopbarLabels();
     showToast(nextPaused ? '일시정지되었습니다.' : '근무를 재개합니다!');
   });
+  window.addEventListener('resize', syncTopbarLabels);
+  syncTopbarLabels();
   $('saveBtn').addEventListener('click', () => {
     engine.saveSnapshot();
     showToast('현재 근무 상태를 이 기기에 저장했습니다.');
