@@ -41,6 +41,18 @@
       <span class="dm-brand-sub">대표자 인사·노무 서류철</span>
     </a>
 
+    <div class="dm-telemetry" id="dm-telemetry" aria-hidden="true">
+      <svg class="dm-balance-svg" viewBox="0 0 26 18" width="26" height="18" fill="none">
+        <path d="M13 3v12M8.5 15h9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        <g class="dm-balance-beam">
+          <path d="M4 6h18" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M4 6l-2 5h4l-2-5ZM22 6l-2 5h4l-2-5Z" stroke="var(--seal)" stroke-width="1.1" stroke-linejoin="round"/>
+        </g>
+        <circle cx="13" cy="6" r="1.4" fill="var(--seal)"/>
+      </svg>
+      <span class="dm-tele-t" id="dm-tele-t">법령 원장 · 상시 검수</span>
+    </div>
+
     <div class="dm-toolbar">
       <button type="button" class="jc-ibtn t" id="dm-theme-btn" aria-label="화면 테마 변경"></button>
       <button type="button" class="jc-ibtn f" id="dm-font-btn" data-l="0" aria-label="글자 크기 변경"><span>가<small>/a</small></span></button>
@@ -61,27 +73,88 @@
 <main class="dm-wrap">
   <section class="dm-dossier" id="dm-dossier-hero" aria-label="인사·노무 검수 요약">
     <div class="dm-doc-main">
-      <div class="dm-edition"><span class="dm-ed-no num">제2026-1205호</span><span>대표자 인사·노무 결재 원장</span></div>
+      <div class="dm-edition"><i class="dm-ed-pip" aria-hidden="true"></i><span class="dm-ed-no num">제2026-1205호</span><span>대표자 인사·노무 결재 원장</span></div>
       <h1 class="dm-doc-h1"><span class="dm-h1-ln"><span>대표자 인사·노무</span></span><span class="dm-h1-ln"><span>사전 검수 원장</span></span></h1>
       <p class="dm-doc-lead">채용공고 법 위반 문구를 게시 전에 차단하고, 4대보험 포함 월 총 인건비와 정부 고용지원금을 한 자리에서 확인합니다.</p>
       <p class="dm-doc-meta">기준일 <span class="num">2026/12/05</span> · 2026 법정 최저임금 <span class="num">10,320원</span> (월 <span class="num">2,156,880원</span>)</p>
     </div>
 
     <div class="dm-dossier-status">
-      <div class="dm-gauge-box" aria-label="노무 적법성 점수">
-        <svg class="dm-gauge-svg" viewBox="0 0 80 80" aria-hidden="true">
-          <circle class="dm-gauge-bg" cx="40" cy="40" r="32"/>
-          <circle class="dm-gauge-arc" id="dm-gauge-arc" cx="40" cy="40" r="32" stroke-dasharray="201.06" stroke-dashoffset="0"/>
-        </svg>
-        <div>
-          <div class="dm-gauge-meta">적법성 지수</div>
-          <div class="dm-gauge-score num" id="dm-gauge-score">100점</div>
-          <div class="dm-gauge-meta num" id="kpi-risk">리스크 0건</div>
+      <button type="button" class="dm-scanner-bay" id="dm-medallion" aria-label="법령 문서 통과·차단 검수 시퀀스 넘기기" title="법령 검수 시퀀스 (클릭하여 다음 문서)">
+        <span class="dm-tray dm-tray-ok" aria-hidden="true"><span class="dm-tray-full">적법 </span>통과 ↗</span>
+        <span class="dm-tray dm-tray-fail" aria-hidden="true">↙ <span class="dm-tray-full">보완 </span>반려</span>
+        <span class="dm-audit-stage" aria-hidden="true">
+          <span class="dm-doc is-pass d1">
+            <picture class="dm-pic">
+              <source media="(max-width: 767px)" srcset="/durumodu/doc-contract-sm.png">
+              <img class="dm-sheet-img" src="/durumodu/doc-contract.png" alt="" width="132" height="164">
+            </picture>
+            <span class="dm-doc-scan"></span>
+            <span class="dm-verdict"><svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="13" stroke="rgba(255,255,255,0.78)" stroke-width="5.6"/><circle cx="18" cy="18" r="13" stroke="var(--ok)" stroke-width="3.2"/></svg></span>
+          </span>
+          <span class="dm-doc is-fail d2">
+            <picture class="dm-pic">
+              <source media="(max-width: 767px)" srcset="/durumodu/doc-notice-sm.png">
+              <img class="dm-sheet-img" src="/durumodu/doc-notice.png" alt="" width="132" height="164">
+            </picture>
+            <span class="dm-bad-hl row-2"></span>
+            <span class="dm-doc-scan"></span>
+            <span class="dm-verdict"><svg viewBox="0 0 36 36" fill="none"><path d="M10.5 10.5l15 15M25.5 10.5l-15 15" stroke="rgba(255,255,255,0.8)" stroke-width="5.8" stroke-linecap="round"/><path d="M10.5 10.5l15 15M25.5 10.5l-15 15" stroke="var(--seal)" stroke-width="3.5" stroke-linecap="round"/></svg></span>
+          </span>
+          <span class="dm-doc is-pass d3">
+            <picture class="dm-pic">
+              <source media="(max-width: 767px)" srcset="/durumodu/doc-wage-sm.png">
+              <img class="dm-sheet-img" src="/durumodu/doc-wage.png" alt="" width="132" height="164">
+            </picture>
+            <span class="dm-doc-scan"></span>
+            <span class="dm-verdict"><svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="13" stroke="rgba(255,255,255,0.78)" stroke-width="5.6"/><circle cx="18" cy="18" r="13" stroke="var(--ok)" stroke-width="3.2"/></svg></span>
+          </span>
+          <span class="dm-doc is-pass d4">
+            <picture class="dm-pic">
+              <source media="(max-width: 767px)" srcset="/durumodu/doc-notice-sm.png">
+              <img class="dm-sheet-img" src="/durumodu/doc-notice.png" alt="" width="132" height="164">
+            </picture>
+            <span class="dm-doc-scan"></span>
+            <span class="dm-verdict"><svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="13" stroke="rgba(255,255,255,0.78)" stroke-width="5.6"/><circle cx="18" cy="18" r="13" stroke="var(--ok)" stroke-width="3.2"/></svg></span>
+          </span>
+          <span class="dm-doc is-fail d5">
+            <picture class="dm-pic">
+              <source media="(max-width: 767px)" srcset="/durumodu/doc-contract-sm.png">
+              <img class="dm-sheet-img" src="/durumodu/doc-contract.png" alt="" width="132" height="164">
+            </picture>
+            <span class="dm-bad-hl row-3"></span>
+            <span class="dm-doc-scan"></span>
+            <span class="dm-verdict"><svg viewBox="0 0 36 36" fill="none"><path d="M10.5 10.5l15 15M25.5 10.5l-15 15" stroke="rgba(255,255,255,0.8)" stroke-width="5.8" stroke-linecap="round"/><path d="M10.5 10.5l15 15M25.5 10.5l-15 15" stroke="var(--seal)" stroke-width="3.5" stroke-linecap="round"/></svg></span>
+          </span>
+          <span class="dm-doc is-fail d6">
+            <picture class="dm-pic">
+              <source media="(max-width: 767px)" srcset="/durumodu/doc-wage-sm.png">
+              <img class="dm-sheet-img" src="/durumodu/doc-wage.png" alt="" width="132" height="164">
+            </picture>
+            <span class="dm-bad-hl row-1"></span>
+            <span class="dm-doc-scan"></span>
+            <span class="dm-verdict"><svg viewBox="0 0 36 36" fill="none"><path d="M10.5 10.5l15 15M25.5 10.5l-15 15" stroke="rgba(255,255,255,0.8)" stroke-width="5.8" stroke-linecap="round"/><path d="M10.5 10.5l15 15M25.5 10.5l-15 15" stroke="var(--seal)" stroke-width="3.5" stroke-linecap="round"/></svg></span>
+          </span>
+        </span>
+      </button>
+      <div class="dm-ledger-col">
+        <div class="dm-score-cell" aria-label="노무 적법성 점수">
+          <div class="dm-gauge-ring" aria-hidden="true">
+            <svg class="dm-gauge-svg" viewBox="0 0 80 80">
+              <circle class="dm-gauge-bg" cx="40" cy="40" r="34"/>
+              <circle class="dm-gauge-arc" id="dm-gauge-arc" cx="40" cy="40" r="34" stroke-dasharray="213.63" stroke-dashoffset="0"/>
+            </svg>
+          </div>
+          <div>
+            <div class="dm-gauge-meta">적법성 지수</div>
+            <div class="dm-gauge-score num" id="dm-gauge-score">100점</div>
+            <div class="dm-gauge-meta num" id="kpi-risk">리스크 0건</div>
+          </div>
         </div>
-      </div>
-      <div class="dm-seal-box">
-        <span class="dm-seal-k">최종 결재</span>
-        <div class="dm-stamp" id="dm-stamp">검수 대기</div>
+        <div class="dm-seal-box">
+          <span class="dm-seal-k">최종 결재</span>
+          <div class="dm-stamp" id="dm-stamp">검수 대기</div>
+        </div>
       </div>
     </div>
   </section>

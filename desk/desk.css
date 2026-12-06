@@ -30,6 +30,10 @@
   --ild-1: #2b7a6c;
   --ild-2: #3b5bdb;
   --ild-pant: #1e293b;
+  --df-c1: #14534a;
+  --df-c2: #26538d;
+  --df-c3: #a15c12;
+  --df-c4: #9f3529;
 
   --top: 60px;
   --rail: 44px;
@@ -68,6 +72,10 @@ html[data-theme="dark"] {
   --ild-1: #5eead4;
   --ild-2: #93a8ff;
   --ild-pant: #e2e8f0;
+  --df-c1: #52c4b4;
+  --df-c2: #78a9ea;
+  --df-c3: #e5a957;
+  --df-c4: #e87f72;
   color-scheme: dark;
 }
 
@@ -91,6 +99,10 @@ html[data-jc-tone="sepia"]:not([data-theme="dark"]) {
   --ild-1: #1e6459;
   --ild-2: #3c529c;
   --ild-pant: #2a2117;
+  --df-c1: #0f524a;
+  --df-c2: #244a7a;
+  --df-c3: #8c4f0e;
+  --df-c4: #8f2e23;
   color-scheme: light;
 }
 
@@ -193,6 +205,47 @@ p { text-wrap: pretty; }
 }
 @media (max-width: 659px) { .brand-sub { display: none; } }
 
+/* 상단 인라인 라우팅 신호 (이중 마름모 노드 + 수평 펄스 레일) */
+.desk-signal {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding-left: 12px; margin-left: 4px;
+  border-left: 1px solid var(--rule);
+  font: 500 var(--t12)/1 var(--sans); color: var(--mute);
+  white-space: nowrap;
+}
+.ds-nodes { display: inline-flex; align-items: center; gap: 0; flex: none; }
+.ds-node {
+  display: block; width: 6px; height: 6px;
+  border: 1.5px solid var(--rule-strong); background: var(--bg);
+  transform: rotate(45deg);
+  transition: background-color 220ms var(--ease), border-color 220ms var(--ease), transform 220ms var(--ease);
+}
+.desk-signal.has-a .n-a,
+.desk-signal.has-b .n-b { background: var(--acc); border-color: var(--acc); }
+.desk-signal.connected .ds-node { animation: deskNodeLock 2.8s ease-in-out infinite; }
+@keyframes deskNodeLock {
+  0%, 100% { transform: rotate(45deg) scale(1); }
+  50% { transform: rotate(45deg) scale(1.22); }
+}
+.ds-rail {
+  position: relative; display: block; width: 26px; height: 1px;
+  margin: 0 3px; background: var(--rule-strong); overflow: hidden;
+}
+.ds-pulse {
+  position: absolute; inset: 0 auto 0 0; width: 10px;
+  background: var(--acc);
+  animation: deskSignalSweep 3.8s cubic-bezier(.45, 0, .55, 1) infinite;
+}
+@keyframes deskSignalSweep {
+  0% { transform: translate3d(-10px, 0, 0); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translate3d(26px, 0, 0); opacity: 0; }
+}
+@media (max-width: 979px) { .desk-tele-t { display: none; } }
+@media (max-width: 719px) { .desk-signal { display: none; } }
+html[data-desk-hf="off"] .desk-signal { display: none; }
+
 .top-r { display: flex; align-items: center; gap: 6px; margin-left: auto; min-width: 0; }
 .tbtn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -274,6 +327,7 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
   padding: clamp(22px, 3.2vw, 40px) var(--pad) 26px;
   border-bottom: 1px solid var(--rule);
   background: var(--bg);
+  overflow-x: clip;
   animation: deskRise 360ms var(--ease) both;
 }
 .beam {
@@ -352,12 +406,198 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
 .share-btn.copied { background: var(--acc-soft); color: var(--acc); border-color: var(--acc); }
 .clear[hidden] { display: none; }
 
-/* 에디토리얼 2줄 대형 헤드라인 (마스크 베이스라인 리빌 + 잉크 언더라인) */
+/* 에디토리얼 2줄 대형 헤드라인 + 4종 컬러 상담 문서 순환 폴리오 */
+.desk-title-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 32px);
+  margin: 0 0 26px;
+}
 .desk-title {
-  margin: 0 0 22px;
-  font: 700 clamp(calc(26px * var(--fz)), 3.5vw, calc(42px * var(--fz)))/1.24 var(--serif);
+  margin: 0;
+  font: 700 clamp(calc(24px * var(--fz)), 3.2vw, calc(42px * var(--fz)))/1.24 var(--serif);
   letter-spacing: -.03em; color: var(--ink);
 }
+.desk-folio {
+  position: relative;
+  width: clamp(210px, 21.5vw, 290px);
+  height: auto;
+  aspect-ratio: 280 / 196;
+  min-width: 44px; min-height: 44px;
+  padding: 0; border: 0; background: transparent;
+  cursor: pointer; flex: none;
+  touch-action: manipulation;
+  --df-ox: 22px; --df-oy: 13px; --df-flip-x: 42px; --df-flip-y: -14px;
+  transition: transform 240ms cubic-bezier(.2, 1.35, .4, 1);
+}
+.df-doc {
+  position: absolute; inset: 15px 4px 2px 22px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: deskDeckTurn 18s cubic-bezier(.42, 0, .24, 1) infinite;
+  animation-delay: calc(-4.5s * var(--i, 0) + var(--df-shift, 0s));
+}
+.df-doc.d1 { --i: 0; }
+.df-doc.d2 { --i: 3; }
+.df-doc.d3 { --i: 2; }
+.df-doc.d4 { --i: 1; }
+.df-pic { width: 100%; height: 100%; display: block; }
+.df-sheet-img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.df-live {
+  position: absolute; inset: 33% 10.5% 23% 10%;
+  display: flex; align-items: flex-end;
+}
+
+/* 문서 01: 5막대 폴리리듬 라이브 적성 차트 (전 막대 음수 지연으로 초기 끊김 0) */
+.df-bars { gap: 11px; padding: 6px 12px 4px; }
+.df-avg-line {
+  position: absolute; left: 8px; right: 8px; top: 46%;
+  height: 0; border-top: 1.4px dashed rgba(20, 83, 74, 0.58);
+  animation: dfAvgDrift 4.3s ease-in-out -1.4s infinite;
+  will-change: transform;
+}
+.df-bar {
+  flex: 1; height: 100%; background: #14534a; border-radius: 2px 2px 0 0;
+  transform-origin: 50% 100%; will-change: transform;
+}
+.df-bar.b1 { animation: dfLiveBarA 2.3s cubic-bezier(.45, 0, .55, 1) -0.6s infinite; }
+.df-bar.b2 { animation: dfLiveBarB 3.1s cubic-bezier(.45, 0, .55, 1) -1.9s infinite; }
+.df-bar.b3 { animation: dfLiveBarC 2.7s cubic-bezier(.45, 0, .55, 1) -0.3s infinite; }
+.df-bar.b4 { animation: dfLiveBarA 3.7s cubic-bezier(.45, 0, .55, 1) -2.5s infinite; }
+.df-bar.b5 { animation: dfLiveBarB 2.9s cubic-bezier(.45, 0, .55, 1) -1.2s infinite; }
+@keyframes dfLiveBarA {
+  0%, 100% { transform: scaleY(0.32); opacity: 0.72; }
+  22% { transform: scaleY(0.84); opacity: 0.96; }
+  48% { transform: scaleY(0.46); opacity: 0.8; }
+  74% { transform: scaleY(0.96); opacity: 1; }
+}
+@keyframes dfLiveBarB {
+  0%, 100% { transform: scaleY(0.58); opacity: 0.84; }
+  28% { transform: scaleY(0.24); opacity: 0.68; }
+  56% { transform: scaleY(0.92); opacity: 1; }
+  80% { transform: scaleY(0.42); opacity: 0.78; }
+}
+@keyframes dfLiveBarC {
+  0%, 100% { transform: scaleY(0.42); opacity: 0.78; }
+  30% { transform: scaleY(0.98); opacity: 1; }
+  62% { transform: scaleY(0.28); opacity: 0.7; }
+  84% { transform: scaleY(0.76); opacity: 0.92; }
+}
+@keyframes dfAvgDrift {
+  0%, 100% { transform: translate3d(0, -5px, 0); opacity: 0.45; }
+  50% { transform: translate3d(0, 6px, 0); opacity: 0.88; }
+}
+
+/* 문서 02: 다중 세그먼트 라이브 리밸런싱 도넛 차트 */
+.df-donut { align-items: center; gap: 16px; padding: 2px 10px; }
+.df-donut-svg { width: 78px; height: 78px; flex: none; display: block; }
+.df-arc.a1 { animation: dfArc1 3.3s cubic-bezier(.45, 0, .55, 1) -0.9s infinite; }
+.df-arc.a2 { animation: dfArc2 4.1s cubic-bezier(.45, 0, .55, 1) -2.1s infinite; }
+.df-arc.a3 { transform-origin: 19px 19px; animation: dfArcInner 5.3s ease-in-out -3.4s infinite; }
+@keyframes dfArc1 {
+  0%, 100% { stroke-dashoffset: 56; }
+  36% { stroke-dashoffset: 20; }
+  68% { stroke-dashoffset: 40; }
+}
+@keyframes dfArc2 {
+  0%, 100% { stroke-dashoffset: 62; }
+  45% { stroke-dashoffset: 38; }
+  78% { stroke-dashoffset: 54; }
+}
+@keyframes dfArcInner {
+  0%, 100% { transform: rotate(-34deg); opacity: 0.45; }
+  50% { transform: rotate(42deg); opacity: 0.9; }
+}
+.df-legend { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.df-mrow { display: flex; flex-direction: column; gap: 3px; text-align: left; }
+.df-mlbl {
+  font: 600 9.5px/1 var(--sans); color: #3d3630;
+  letter-spacing: -.02em; white-space: nowrap;
+}
+.df-lg {
+  display: block; height: 4px; border-radius: 1.5px; background: #26538d;
+  transform-origin: 0 50%; will-change: transform;
+}
+.df-lg.g1 { width: 100%; animation: dfLiveMeter 2.9s ease-in-out -0.7s infinite; }
+.df-lg.g2 { width: 78%; background: #1d7a6f; animation: dfLiveMeter 3.7s ease-in-out -2.1s infinite; }
+.df-lg.g3 { width: 62%; opacity: 0.6; animation: dfLiveMeter 4.3s ease-in-out -1.4s infinite; }
+@keyframes dfLiveMeter {
+  0%, 100% { transform: scaleX(0.45); opacity: 0.65; }
+  38% { transform: scaleX(1); opacity: 1; }
+  72% { transform: scaleX(0.68); opacity: 0.85; }
+}
+
+/* 문서 03: 연속 흐름 듀얼 꺾은선 추이 차트 (끊김 없는 flow-through) */
+.df-line { align-items: center; padding: 4px 8px; }
+.df-line-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.df-line-bench { animation: dfBenchDrift 4.9s ease-in-out -2.0s infinite; }
+.df-line-path { animation: dfLineFlow 3.6s cubic-bezier(.42, 0, .28, 1) -1.1s infinite; }
+.df-line-area { animation: dfAreaBreath 3.6s ease-in-out -1.1s infinite; }
+.df-ldot { will-change: transform, opacity; }
+.df-ldot.n1 { transform-origin: 20px 22px; animation: dfNodePing 3.6s ease-in-out -1.1s infinite; }
+.df-ldot.n2 { transform-origin: 52px 14px; animation: dfNodePing 3.6s ease-in-out -0.55s infinite; }
+.df-ldot.n3 { transform-origin: 84px 6px; animation: dfNodePing 3.6s ease-in-out -0.05s infinite; }
+@keyframes dfBenchDrift {
+  0%, 100% { transform: translate3d(0, 1.5px, 0); opacity: 0.28; }
+  50% { transform: translate3d(0, -2px, 0); opacity: 0.5; }
+}
+@keyframes dfLineFlow {
+  0% { stroke-dashoffset: 116; opacity: 0.2; }
+  12% { opacity: 1; }
+  58%, 74% { stroke-dashoffset: 0; opacity: 1; }
+  94% { stroke-dashoffset: -116; opacity: 0.15; }
+  100% { stroke-dashoffset: -116; opacity: 0; }
+}
+@keyframes dfAreaBreath {
+  0%, 10% { opacity: 0.03; }
+  54%, 72% { opacity: 0.22; }
+  94%, 100% { opacity: 0.03; }
+}
+@keyframes dfNodePing {
+  0%, 20% { transform: scale(0.45); opacity: 0.2; }
+  42% { transform: scale(1.28); opacity: 1; }
+  70% { transform: scale(0.95); opacity: 0.9; }
+  92%, 100% { transform: scale(0.45); opacity: 0.15; }
+}
+
+/* 문서 04: 비대칭 유기적 변형 듀얼 레이더 차트 */
+.df-radar { align-items: center; gap: 12px; padding: 2px 10px; }
+.df-radar-svg { width: 84px; height: 76px; flex: none; display: block; }
+.df-radar-ghost { transform-origin: 21px 19px; animation: dfRadarGhost 4.9s ease-in-out -2.3s infinite; }
+.df-radar-poly { transform-origin: 21px 19px; animation: dfRadarMorph 3.4s cubic-bezier(.45, 0, .55, 1) -0.8s infinite; will-change: transform; }
+@keyframes dfRadarGhost {
+  0%, 100% { transform: scale3d(0.86, 0.94, 1) rotate(3deg); opacity: 0.35; }
+  50% { transform: scale3d(1.02, 0.88, 1) rotate(-4deg); opacity: 0.65; }
+}
+@keyframes dfRadarMorph {
+  0%, 100% { transform: scale3d(0.78, 1.06, 1) skewX(3deg); opacity: 0.8; }
+  34% { transform: scale3d(1.06, 0.82, 1) skewX(-3deg); opacity: 1; }
+  68% { transform: scale3d(0.92, 1.02, 1) rotate(3deg); opacity: 0.92; }
+}
+.df-rpips { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.df-rpip {
+  display: block; height: 4.5px; border-radius: 1.5px; background: #9f3529;
+  transform-origin: 0 50%; will-change: transform;
+}
+.df-rpip.p1 { width: 92%; animation: dfLiveMeter 2.9s ease-in-out -0.5s infinite; }
+.df-rpip.p2 { width: 70%; animation: dfLiveMeter 3.7s ease-in-out -1.8s infinite; }
+.df-rpip.p3 { width: 84%; animation: dfLiveMeter 4.3s ease-in-out -2.7s infinite; }
+
+@keyframes deskDeckTurn {
+  0%, 20% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1; z-index: 4; }
+  24% { transform: translate3d(var(--df-flip-x, 34px), var(--df-flip-y, -12px), 0) rotate(6.5deg) scale(0.96); opacity: 0.1; z-index: 4; }
+  25%, 45% { transform: translate3d(calc(var(--df-ox, 18px) * -1), calc(var(--df-oy, 11px) * -1), 0) rotate(-3.8deg) scale(0.93); opacity: 0.68; z-index: 1; }
+  50%, 70% { transform: translate3d(calc(var(--df-ox, 18px) * -0.66), calc(var(--df-oy, 11px) * -0.66), 0) rotate(-2.4deg) scale(0.955); opacity: 0.84; z-index: 2; }
+  75%, 95% { transform: translate3d(calc(var(--df-ox, 18px) * -0.33), calc(var(--df-oy, 11px) * -0.33), 0) rotate(-1.2deg) scale(0.98); opacity: 0.95; z-index: 3; }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1; z-index: 4; }
+}
+.desk-folio.df-reset .df-doc { animation: none !important; }
+@media (hover: hover) {
+  .desk-folio:hover { transform: translate3d(0, -3px, 0); }
+  .desk-folio:hover .df-doc { animation-play-state: paused; }
+}
+.desk-folio:active { transform: translate3d(0, 1.5px, 0) scale(0.96); }
 .dt-ln { display: block; overflow: hidden; padding-bottom: 4px; }
 .dt-ln > span {
   display: inline-block;
@@ -725,9 +965,26 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
 .st-clock { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--ink); }
 
 /* ── 모바일 조정 ───────────────────────────────────── */
+@media (max-width: 767px) {
+  .desk-folio { width: 136px; height: 96px; --df-ox: 10px; --df-oy: 6px; --df-flip-x: 18px; --df-flip-y: -6px; }
+  .df-doc { inset: 8px 2px 0 10px; }
+  .df-live { inset: 34% 11% 17% 10.5%; }
+  .df-bars { gap: 5px; padding: 3px 5px 2px; }
+  .df-donut { gap: 7px; padding: 1px 5px; }
+  .df-donut-svg { width: 36px; height: 36px; }
+  .df-legend { gap: 6px; }
+  .df-mlbl { display: none; }
+  .df-lg { height: 2.5px; }
+  .df-line { padding: 2px 4px; }
+  .df-radar { gap: 6px; padding: 1px 5px; }
+  .df-radar-svg { width: 40px; height: 36px; }
+  .df-rpips { gap: 6px; }
+  .df-rpip { height: 3px; }
+}
 @media (max-width: 599px) {
   .beam-ends { grid-template-columns: 108px minmax(28px, 1fr) 108px; gap: 8px; }
   .end { padding: 0 8px; font-size: var(--t13); }
+  .desk-title-row { gap: 12px; margin-bottom: 18px; }
   .pier .pl { display: none; }
   .pier .ps { display: inline; }
   .piers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -850,8 +1107,13 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .press, .turn, .rows > *, .thread > *, .bar i, .cable i, .cmd-row::after, .cmd .go::after, .end, .pier::before, .qchip, .qchip::after, .row, .row .ar, .tbtn { transition: none !important; }
+  .press, .turn, .rows > *, .thread > *, .bar i, .cable i, .cmd-row::after, .cmd .go::after, .end, .pier::before, .qchip, .qchip::after, .row, .row .ar, .tbtn, .ds-node, .desk-folio { transition: none !important; }
   .desk-hero, .dt-ln > span, .dt-accent::after, .beam.beam-surge .cable::after, .beam.beam-surge .end.on, .qchip, .st-on i, .top.hf-in .brand, .top.hf-in .top-r,
+  .ds-node, .ds-pulse, .df-doc, .df-bar, .df-avg-line, .df-arc, .df-lg, .df-line-bench, .df-line-path, .df-line-area, .df-ldot, .df-radar-ghost, .df-radar-poly, .df-rpip,
   .brand.bridging .brand-mark, .brand.bridging .br-cable, .brand.bridging .br-deck, .brand.bridging .word { animation: none !important; }
+  .df-doc.d1 { opacity: 1; transform: none; z-index: 4; }
+  .df-doc.d2 { opacity: 0.9; transform: translate3d(-3.5px, -2.5px, 0) rotate(-1.3deg) scale(0.98); z-index: 3; }
+  .df-doc.d3 { opacity: 0.78; transform: translate3d(-7px, -5px, 0) rotate(-2.6deg) scale(0.955); z-index: 2; }
+  .df-doc.d4 { opacity: 0.65; transform: translate3d(-11px, -8px, 0) rotate(-4deg) scale(0.93); z-index: 1; }
   .turn.enter, .stagger > * { opacity: 1; transform: none; }
 }

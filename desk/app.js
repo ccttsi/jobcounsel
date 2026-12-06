@@ -272,6 +272,17 @@
       : '선택 없음';
     $('caseCode').textContent = labelText;
     if ($('stCase')) $('stCase').textContent = labelText;
+    if ($('deskSignal')) {
+      $('deskSignal').classList.toggle('has-a', !!st.c);
+      $('deskSignal').classList.toggle('has-b', !!st.w);
+      $('deskSignal').classList.toggle('connected', !!(st.c && st.w));
+    }
+    if ($('deskTeleT')) {
+      $('deskTeleT').textContent = st.c && st.w
+        ? '내담자 · 사업 연결됨'
+        : (st.c || st.w) ? '연결 진행 중' : '내담자 · 사업 대기';
+    }
+    if (push && (st.c || st.w)) shuffleFolio();
     eC.textContent = st.c ? st.c.short : '사람';
     eW.textContent = st.w ? st.w.short : '일';
     eC.classList.toggle('on', !!st.c);
@@ -922,6 +933,17 @@
     });
   }
 
+  var folioStep = 0;
+  function shuffleFolio() {
+    var fol = $('deskFolio');
+    if (!fol || reduce) return;
+    folioStep = (folioStep + 1) % 4;
+    fol.style.setProperty('--df-shift', (-folioStep * 4.5) + 's');
+    fol.classList.add('df-reset');
+    void fol.offsetWidth;
+    fol.classList.remove('df-reset');
+  }
+
   function boot() {
     initLook();
     initHub();
@@ -930,6 +952,10 @@
     initModes();
     initComposer();
     initMagnetic();
+    var fol = $('deskFolio');
+    if (fol) {
+      fol.addEventListener('click', shuffleFolio);
+    }
     /* 보기 설정에서 글자 크기를 바꾸면 입력칸 높이를 다시 잰다(글자가 칸에 가리지 않게) */
     d.addEventListener('desk-font', function () { try { sizeInput(); } catch (e) {} });
     load();
