@@ -892,67 +892,195 @@ export const drawZoneProp = drawZoneStation;
  * floating pixel speech bubble (patience dot), happy heart, or grumpy sweat-puff!
  */
 export function drawCustomerSprite(ctx, x, y, px = 3, variantIdx = 0, frame = 0, mood = 'waiting', patienceRatio = 1, orderText = '') {
+  // 12 Commercial-Grade Indie Customer Archetypes (selective colored outlines, hats/glasses/accessories)
   const styles = [
-    { hair: '#3b2b23', shirt: '#f26a3d', pants: '#2c3d59', skin: '#f5cba7' }, // Student
-    { hair: '#1d2d3a', shirt: '#2d8fd5', pants: '#3b4a59', skin: '#e6ba91' }, // Cyclist
-    { hair: '#c864a0', shirt: '#fffdf7', pants: '#4d65b4', skin: '#fde4c8' }, // Indie artist
-    { hair: '#7a4841', shirt: '#18a999', pants: '#8d5b3e', skin: '#f5cba7' }, // Pet lover
-    { hair: '#292633', shirt: '#f4b829', pants: '#29384a', skin: '#e0ab82' }, // Shopper
-    { hair: '#4a3a59', shirt: '#8f4f9e', pants: '#2c3859', skin: '#f5cba7' }, // Regular
+    { hair: '#2a2234', hairHi: '#4a3d5c', shirt: '#ea5238', shirtHi: '#ff8a6b', accent: '#ffd84d', pants: '#27354d', skin: '#f2c6a0', skinHi: '#ffdfbe', hat: 'helmet', acc: 'stripe' },     // 0 배달 라이더
+    { hair: '#3b2820', hairHi: '#644637', shirt: '#1da894', shirtHi: '#5ae0cb', accent: '#243a4d', pants: '#2f4566', skin: '#f7d2b2', skinHi: '#ffe8d2', hat: 'fringe', acc: 'strap' },      // 1 캠퍼스 대학생
+    { hair: '#9e3a6e', hairHi: '#d46ea2', shirt: '#fffdf7', shirtHi: '#ffffff', accent: '#3d58a8', pants: '#3b4a78', skin: '#fce0c4', skinHi: '#fff1e0', hat: 'beret', acc: 'breton' },      // 2 인디 일러스트레이터
+    { hair: '#5a3a2c', hairHi: '#855a46', shirt: '#6f9c68', shirtHi: '#9ecc96', accent: '#f4b829', pants: '#6d4b37', skin: '#f5cba7', skinHi: '#ffe4c8', hat: 'beanie', acc: 'scarf' },      // 3 반려견 산책러
+    { hair: '#4a3529', hairHi: '#735644', shirt: '#c99762', shirtHi: '#e6bc8a', accent: '#8f2d43', pants: '#2c3547', skin: '#e8bc96', skinHi: '#f9d7b8', hat: 'side', acc: 'glasses' },       // 4 빈티지 컬렉터
+    { hair: '#1e2430', hairHi: '#3d485c', shirt: '#344156', shirtHi: '#536480', accent: '#d93d3d', pants: '#212a38', skin: '#ebc09b', skinHi: '#fbd9bb', hat: 'neat', acc: 'tie' },           // 5 퇴근 직장인
+    { hair: '#292238', hairHi: '#4d4166', shirt: '#4d65b4', shirtHi: '#7a94e0', accent: '#fff4d2', pants: '#273042', skin: '#e0ad82', skinHi: '#f4c8a2', hat: 'capback', acc: 'phones' },     // 6 스트릿 댄서
+    { hair: '#c9d4dc', hairHi: '#eef4f8', shirt: '#8f4f7e', shirtHi: '#bd7dad', accent: '#ffd2e6', pants: '#3a344a', skin: '#f4ccb0', skinHi: '#ffe4d0', hat: 'bun', acc: 'floral' },        // 7 동네 할머니
+    { hair: '#5e3c2c', hairHi: '#8c5e48', shirt: '#fff2e6', shirtHi: '#ffffff', accent: '#f0648c', pants: '#4f5d78', skin: '#fce1c6', skinHi: '#fff2e2', hat: 'long', acc: 'ribbon' },       // 8 카페 인플루언서
+    { hair: '#5b4b8a', hairHi: '#8f7cc4', shirt: '#2b3248', shirtHi: '#434d6b', accent: '#4deeea', pants: '#1c2233', skin: '#f5d2b8', skinHi: '#ffe8d6', hat: 'bangs', acc: 'headset' },     // 9 심야 게이머
+    { hair: '#24303c', hairHi: '#44586c', shirt: '#2579c4', shirtHi: '#5cb0f5', accent: '#ffe14d', pants: '#222b38', skin: '#e6b890', skinHi: '#f8d4b2', hat: 'aero', acc: 'jersey' },       // 10 자전거 동호인
+    { hair: '#221d2b', hairHi: '#423952', shirt: '#25314d', shirtHi: '#3f517a', accent: '#f9c22b', pants: '#182033', skin: '#f0c49e', skinHi: '#ffdebe', hat: 'fedora', acc: 'lapel' },       // 11 미스터리 VIP
   ];
   const st = styles[Math.abs(variantIdx) % styles.length];
+  const ink = '#2a1f36';
   const u = Math.max(1, px * 0.5);
-  const bob = Math.abs(frame) % 2 === 0 ? 0 : -1;
+  const impatient = mood === 'waiting' && patienceRatio <= 0.28;
+  const bob = impatient
+    ? (Math.abs(frame) % 2 === 0 ? -1 : 0)
+    : (Math.abs(frame) % 4 === 1 || Math.abs(frame) % 4 === 3 ? -1 : 0);
   const r = (gx, gy, w, h, col) => {
     ctx.fillStyle = col;
     ctx.fillRect(Math.round(x + gx * u), Math.round(y + (gy + bob) * u), Math.max(1, Math.round(w * u)), Math.max(1, Math.round(h * u)));
   };
 
-  // Ground contact shadow (no bob)
-  ctx.fillStyle = 'rgba(24, 38, 48, 0.28)';
-  ctx.fillRect(Math.round(x + 3 * u), Math.round(y + 22 * u), Math.round(12 * u), Math.round(3 * u));
+  // Ground contact shadow (grounded, no bob)
+  ctx.fillStyle = 'rgba(28, 34, 48, 0.28)';
+  ctx.fillRect(Math.round(x + 2 * u), Math.round(y + 22 * u), Math.round(14 * u), Math.round(3 * u));
+  ctx.fillStyle = 'rgba(28, 34, 48, 0.16)';
+  ctx.fillRect(Math.round(x + 1 * u), Math.round(y + 23 * u), Math.round(16 * u), Math.round(1.5 * u));
 
-  // Legs (walking step alternation)
+  // Legs & shoes (4-frame walk cadence)
   const stepL = frame % 4 === 1 ? -1 : 0;
   const stepR = frame % 4 === 3 ? -1 : 0;
-  r(5, 17, 3, 5 + stepL, '#1d313a');
+  r(5, 17, 3, 5 + stepL, ink);
   r(5, 17, 2, 4 + stepL, st.pants);
-  r(10, 17, 3, 5 + stepR, '#1d313a');
+  r(5, 20 + stepL, 3, 2, '#3a4256');
+  r(10, 17, 3, 5 + stepR, ink);
   r(10, 17, 2, 4 + stepR, st.pants);
+  r(10, 20 + stepR, 3, 2, '#3a4256');
 
-  // Torso & arms
-  r(3, 10, 12, 8, '#1d313a');
+  // Layered torso + outfit detail
+  r(3, 10, 12, 8, ink);
   r(4, 11, 10, 6, st.shirt);
-  r(4, 11, 10, 2, 'rgba(255,255,255,0.22)');
-  r(2, 11, 2, 5, st.skin);
-  r(14, 11, 2, 5, st.skin);
+  r(4, 11, 10, 2, st.shirtHi);
+  if (st.acc === 'stripe' || st.acc === 'jersey') {
+    r(4, 14, 10, 1.5, st.accent);
+  } else if (st.acc === 'strap') {
+    r(5, 11, 1.5, 6, st.accent);
+    r(11.5, 11, 1.5, 6, st.accent);
+  } else if (st.acc === 'breton') {
+    r(4, 13, 10, 1, st.accent);
+    r(4, 15, 10, 1, st.accent);
+  } else if (st.acc === 'scarf') {
+    r(4, 10.5, 10, 2, st.accent);
+    r(10, 12, 2, 3, st.accent);
+  } else if (st.acc === 'tie') {
+    r(8, 11, 2, 5, st.accent);
+  } else if (st.acc === 'floral') {
+    r(6, 13, 1.5, 1.5, st.accent);
+    r(10.5, 14, 1.5, 1.5, st.accent);
+  } else if (st.acc === 'lapel') {
+    r(8, 11, 2, 4, '#fffdf7');
+    r(6, 12.5, 1.5, 1.5, st.accent);
+  } else if (st.acc === 'phones') {
+    r(5, 10.5, 8, 1.5, st.accent);
+  }
+  // Arms with cuff
+  r(2, 11, 2, 4, st.shirt);
+  r(2, 14, 2, 2, st.skin);
+  r(14, 11, 2, 4, st.shirt);
+  r(14, 14, 2, 2, st.skin);
 
-  // Head & hair
-  r(4, 2, 10, 9, '#1d313a');
+  // Rounded indie chibi head + skin highlight + cheeks
+  r(4, 2, 10, 9, ink);
   r(5, 3, 8, 7, st.skin);
-  r(4, 1, 10, 4, st.hair);
-  r(6, 6, 1, 2, '#1d313a');
-  r(11, 6, 1, 2, '#1d313a');
+  r(5, 3, 8, 2, st.skinHi);
+  r(5, 8, 1.5, 1, 'rgba(240, 100, 120, 0.38)');
+  r(11.5, 8, 1.5, 1, 'rgba(240, 100, 120, 0.38)');
+
+  // Distinct Hair / Headgear silhouette
+  if (st.hat === 'helmet' || st.hat === 'aero') {
+    r(3.5, 0.5, 11, 4.5, st.shirt);
+    r(4.5, 1, 9, 1.5, st.shirtHi);
+    r(4.5, 4, 9, 1.5, st.hat === 'helmet' ? '#2c3d59' : st.accent);
+  } else if (st.hat === 'beret') {
+    r(3, 0.5, 11, 3.5, '#d9486b');
+    r(4, 1, 7, 1.5, '#ff85a2');
+    r(4, 3.5, 10, 2, st.hair);
+  } else if (st.hat === 'beanie') {
+    r(4, 0, 10, 4, st.accent);
+    r(5, 0.5, 8, 1.5, '#ffe27a');
+    r(4, 3.5, 10, 1.5, st.hair);
+  } else if (st.hat === 'fedora') {
+    r(2, 3, 14, 1.5, '#1e2438');
+    r(4, 0.5, 10, 3, '#25314d');
+    r(4, 2.5, 10, 1, st.accent);
+  } else if (st.hat === 'capback') {
+    r(4, 1, 10, 3, st.shirt);
+    r(12, 2.5, 4, 1.5, st.accent);
+    r(4, 3.5, 10, 1.5, st.hair);
+  } else if (st.hat === 'bun') {
+    r(7, -0.5, 4, 2.5, st.hair);
+    r(4, 1.5, 10, 3, st.hair);
+    r(5, 2, 8, 1, st.hairHi);
+  } else if (st.hat === 'long') {
+    r(3.5, 1, 11, 3.5, st.hair);
+    r(3, 3.5, 2, 7.5, st.hair);
+    r(13, 3.5, 2, 7.5, st.hair);
+    r(5, 1.5, 7, 1, st.hairHi);
+    if (st.acc === 'ribbon') r(11, 1, 2.5, 2, st.accent);
+  } else {
+    r(3.5, 1, 11, 3.5, st.hair);
+    r(4.5, 1.5, 8, 1.2, st.hairHi);
+    r(4, 4, 2, 1.5, st.hair);
+    r(12, 4, 2, 1.5, st.hair);
+    if (st.acc === 'headset') {
+      r(3, 5, 1.5, 3, st.accent);
+      r(13.5, 5, 1.5, 3, st.accent);
+    }
+  }
+
+  // Expressive Eyes & Mood-Driven Facial Expressions
+  if (mood === 'happy') {
+    // Joyful ^ ^ curved smile eyes
+    r(6, 6, 2, 1, ink);
+    r(10, 6, 2, 1, ink);
+    r(8, 8, 2, 1, '#c95252');
+  } else if (mood === 'angry' || impatient) {
+    // Angled furrowed brows + intense eyes
+    r(5.5, 5, 2.5, 1, ink);
+    r(10, 5, 2.5, 1, ink);
+    r(6, 6.2, 1.8, 1.8, ink);
+    r(10.2, 6.2, 1.8, 1.8, ink);
+    r(8, 8.5, 2, 1, '#a6362e');
+  } else {
+    // Luminous 2px indie eyes with white catchlight
+    r(6, 5.8, 1.8, 2.2, ink);
+    r(10.2, 5.8, 1.8, 2.2, ink);
+    r(6, 5.8, 0.9, 0.9, '#ffffff');
+    r(10.2, 5.8, 0.9, 0.9, '#ffffff');
+  }
+
+  // Round glasses for Vintage Collector
+  if (st.acc === 'glasses') {
+    r(5.2, 5.5, 3, 2.8, 'rgba(255,255,255,0.28)');
+    r(9.8, 5.5, 3, 2.8, 'rgba(255,255,255,0.28)');
+    r(8.2, 6.4, 1.6, 0.8, '#2a1f36');
+  }
+
+  // Real-time temple emotion badge (sweat drop / anger vein / sparkle)
+  if (mood === 'waiting') {
+    if (patienceRatio <= 0.28) {
+      // Pulsing crimson anime anger vein
+      const pulse = frame % 2 === 0 ? 1 : 0;
+      r(13.5, 2.5 - pulse * 0.5, 2.5, 1, '#ea4f36');
+      r(14.3, 1.7 - pulse * 0.5, 1, 2.5, '#ea4f36');
+    } else if (patienceRatio <= 0.65) {
+      // Animated cyan sweat drop
+      const dropY = 3.5 + (frame % 3) * 0.6;
+      r(13.8, dropY, 1.6, 2.4, '#4dc9ff');
+      r(14.1, dropY + 0.4, 0.8, 0.8, '#e8fbff');
+    } else if (frame % 4 === 0) {
+      // Cheerful gold sparkle
+      r(13.8, 2, 1.5, 1.5, '#ffe14d');
+    }
+  }
 
   // Floating Mood / Speech Bubble above customer head (with pixel downward pointer tail!)
   if (mood === 'waiting') {
     const hasTxt = Boolean(orderText);
-    const bw = hasTxt ? Math.max(48, Math.round(orderText.length * 11 + 14)) : Math.round(18 * u);
+    const bw = hasTxt ? Math.max(50, Math.round(orderText.length * 11 + 14)) : Math.round(18 * u);
     const bh = hasTxt ? 20 : Math.round(11 * u);
     const bx = Math.round(x + 9 * u - bw / 2);
-    const by = Math.round(y - bh - 4 + bob * u);
-    ctx.fillStyle = '#1d313a';
+    const by = Math.round(y - bh - 5 + bob * u);
+    ctx.fillStyle = ink;
     ctx.fillRect(bx - 1, by - 1, bw + 2, bh + 2);
-    ctx.fillStyle = hasTxt ? '#fff1a8' : '#ffffff';
+    ctx.fillStyle = impatient ? '#ffe2dc' : hasTxt ? '#fff4b8' : '#ffffff';
     ctx.fillRect(bx, by, bw, bh);
     // Crisp downward pixel speech-bubble pointer tail
     const tx = Math.round(x + 8 * u);
-    ctx.fillStyle = '#1d313a';
+    ctx.fillStyle = ink;
     ctx.fillRect(tx - 1, by + bh + 1, 6, 3);
-    ctx.fillStyle = hasTxt ? '#fff1a8' : '#ffffff';
+    ctx.fillStyle = impatient ? '#ffe2dc' : hasTxt ? '#fff4b8' : '#ffffff';
     ctx.fillRect(tx, by + bh, 4, 2);
 
-    const pCol = patienceRatio > 0.55 ? '#0f766e' : patienceRatio > 0.25 ? '#d98200' : '#c43b24';
+    const pCol = patienceRatio > 0.55 ? '#0f766e' : patienceRatio > 0.28 ? '#d98200' : '#c43b24';
     const fillW = Math.max(2, Math.round((bw - 4) * Math.max(0, Math.min(1, patienceRatio))));
     ctx.fillStyle = '#dce8e2';
     ctx.fillRect(bx + 2, by + bh - 4, bw - 4, 3);
@@ -972,24 +1100,172 @@ export function drawCustomerSprite(ctx, x, y, px = 3, variantIdx = 0, frame = 0,
       }
     }
   } else if (mood === 'happy') {
-    // Floating pixel coral heart!
+    // Rising pixel coral heart + golden sparkle!
+    const floatY = (frame % 4);
     const hx = Math.round(x + 5 * u);
-    const hy = Math.round(y - 9 * u + bob * u);
+    const hy = Math.round(y - 10 * u - floatY + bob * u);
     ctx.fillStyle = '#f04f78';
     ctx.fillRect(hx, hy, 4, 4);
     ctx.fillRect(hx + 6, hy, 4, 4);
     ctx.fillRect(hx, hy + 2, 10, 4);
     ctx.fillRect(hx + 2, hy + 6, 6, 2);
     ctx.fillRect(hx + 4, hy + 8, 2, 2);
+    ctx.fillStyle = '#ffe14d';
+    ctx.fillRect(hx - 4, hy - 2, 2, 2);
+    ctx.fillRect(hx + 12, hy + 1, 2, 2);
   } else if (mood === 'angry') {
-    const ax = Math.round(x + 6 * u);
-    const ay = Math.round(y - 9 * u + bob * u);
+    // Stormy angry puff
+    const ax = Math.round(x + 5 * u);
+    const ay = Math.round(y - 10 * u + bob * u);
+    ctx.fillStyle = '#382a42';
+    ctx.fillRect(ax + 1, ay + 2, 10, 6);
+    ctx.fillRect(ax + 3, ay, 6, 8);
     ctx.fillStyle = '#ea4f36';
-    ctx.fillRect(ax, ay, 8, 8);
-    ctx.fillStyle = '#fffdf7';
-    ctx.fillRect(ax + 3, ay + 1, 2, 4);
-    ctx.fillRect(ax + 3, ay + 6, 2, 1);
+    ctx.fillRect(ax + 5, ay + 2, 2, 4);
+    ctx.fillRect(ax + 4, ay + 3, 4, 2);
   }
+}
+
+/**
+ * Stardew Valley / Terraria-grade store atmosphere & dynamic shift time-of-day lighting.
+ * Renders wall-to-floor ambient occlusion, morning sunbeams -> sunset wash -> twilight neon glow,
+ * plus store-unique living micro-details at 60fps integer pixels.
+ */
+export function drawStoreAtmosphere(ctx, W, H, store, animTime = 0, shiftProgress = 0, isFever = false, combo = 0) {
+  const sid = (store && store.id) || 'store-1';
+  const accent = (store && store.accent) || '#ea4f36';
+  const wallH = Math.round(H * 0.27);
+  const p = Math.max(0, Math.min(1, Number(shiftProgress) || 0));
+
+  ctx.save();
+  // 1) Tactile wall-to-floor baseboard ambient occlusion (3D room grounding)
+  ctx.fillStyle = 'rgba(26, 36, 48, 0.16)';
+  ctx.fillRect(0, wallH + 4, W, 5);
+  ctx.fillStyle = 'rgba(26, 36, 48, 0.07)';
+  ctx.fillRect(0, wallH + 9, W, 6);
+
+  // Subtle floor reflection shimmer near entrance
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+  ctx.fillRect(Math.round(W * 0.36), H - 22, Math.round(W * 0.28), 6);
+
+  // 2) Dynamic Shift Time-of-Day Lighting (Morning -> Golden Sunset -> Twilight Neon)
+  if (p < 0.40) {
+    // Crisp morning diagonal sunlight shafts from upper windows
+    const sunAlpha = 0.13 * (1 - p / 0.45);
+    ctx.fillStyle = `rgba(255, 248, 206, ${sunAlpha.toFixed(3)})`;
+    for (let s = 0; s < 3; s++) {
+      const sx = Math.round(W * (0.14 + s * 0.31));
+      ctx.beginPath();
+      ctx.moveTo(sx, wallH + 4);
+      ctx.lineTo(sx + Math.round(W * 0.10), wallH + 4);
+      ctx.lineTo(sx + Math.round(W * 0.18), H);
+      ctx.lineTo(sx + Math.round(W * 0.06), H);
+      ctx.closePath();
+      ctx.fill();
+    }
+    // Gentle sunlit floating dust motes
+    ctx.fillStyle = 'rgba(255, 252, 224, 0.55)';
+    for (let m = 0; m < 6; m++) {
+      const mx = Math.round(((m * 113 + animTime * (10 + m * 2)) % (W - 24)) + 12);
+      const my = Math.round(wallH + 16 + ((m * 47 + Math.sin(animTime * 1.4 + m) * 10) % Math.max(40, H - wallH - 36)));
+      ctx.fillRect(mx, my, 2, 2);
+    }
+  } else if (p < 0.75) {
+    // Rush hour golden sunset wash + soft warm overhead lamp cones
+    const t = (p - 0.40) / 0.35;
+    const warmAlpha = 0.05 + Math.sin(t * Math.PI) * 0.06;
+    ctx.fillStyle = `rgba(255, 162, 68, ${warmAlpha.toFixed(3)})`;
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(255, 232, 164, 0.10)';
+    for (let l = 0; l < 2; l++) {
+      const lx = Math.round(W * (0.28 + l * 0.44));
+      ctx.fillRect(lx - 44, wallH + 18, 88, Math.round((H - wallH) * 0.65));
+    }
+  } else {
+    // Closing climax twilight indigo + pulsing store-accent neon glow pools
+    const t = (p - 0.75) / 0.25;
+    ctx.fillStyle = `rgba(24, 20, 58, ${(0.07 + t * 0.06).toFixed(3)})`;
+    ctx.fillRect(0, 0, W, H);
+    const pulse = 0.08 + Math.sin(animTime * 4.5) * 0.04;
+    ctx.globalAlpha = pulse;
+    ctx.fillStyle = accent;
+    ctx.fillRect(Math.round(W * 0.08), wallH + 14, Math.round(W * 0.32), 26);
+    ctx.fillRect(Math.round(W * 0.60), wallH + 14, Math.round(W * 0.32), 26);
+    ctx.globalAlpha = 1;
+  }
+
+  // 3) Store-unique living ambient micro-details
+  if (sid === 'store-1') {
+    // Occasional welding / wrench glint near top-right repair bay
+    if (Math.floor(animTime * 3) % 5 === 0) {
+      const gx = Math.round(W * 0.76);
+      const gy = Math.round(H * 0.38);
+      ctx.fillStyle = '#fff49c';
+      ctx.fillRect(gx - 4, gy, 10, 2);
+      ctx.fillRect(gx, gy - 4, 2, 10);
+    }
+  } else if (sid === 'store-2') {
+    // Retro CRT floating cyan/amber data motes
+    for (let i = 0; i < 5; i++) {
+      const dx = Math.round(((i * 127 + animTime * 16) % (W - 20)) + 10);
+      const dy = Math.round(wallH + 12 + ((i * 53 + animTime * 8) % Math.max(30, H - wallH - 30)));
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(77, 238, 234, 0.38)' : 'rgba(249, 194, 43, 0.34)';
+      ctx.fillRect(dx, dy, 3, 3);
+    }
+  } else if (sid === 'store-3') {
+    // Pastel boutique floating 4-point sparkles
+    for (let i = 0; i < 4; i++) {
+      const sx = Math.round(W * (0.16 + i * 0.22));
+      const sy = Math.round(wallH + 18 + Math.sin(animTime * 2.2 + i * 1.7) * 14);
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(240, 100, 140, 0.45)' : 'rgba(255, 218, 92, 0.5)';
+      ctx.fillRect(sx - 2, sy, 5, 1);
+      ctx.fillRect(sx, sy - 2, 1, 5);
+    }
+  } else if (sid === 'store-4') {
+    // Gently rising warm latte steam wisps
+    ctx.fillStyle = 'rgba(255, 252, 240, 0.42)';
+    for (let i = 0; i < 3; i++) {
+      const prog = ((animTime * 0.7 + i * 0.33) % 1);
+      const sx = Math.round(W * 0.19 + Math.sin(prog * 6 + i) * 4);
+      const sy = Math.round(wallH + 34 - prog * 22);
+      ctx.fillRect(sx, sy, 3, 3);
+    }
+  } else if (sid === 'store-5') {
+    // Subtle sweeping golden auction showcase spotlight
+    const sweepX = Math.round(W * (0.5 + Math.sin(animTime * 0.9) * 0.24));
+    ctx.fillStyle = 'rgba(255, 224, 128, 0.11)';
+    ctx.beginPath();
+    ctx.moveTo(Math.round(W * 0.5), 0);
+    ctx.lineTo(sweepX - 36, H);
+    ctx.lineTo(sweepX + 36, H);
+    ctx.closePath();
+    ctx.fill();
+  } else if (sid === 'store-6') {
+    // Crisp mint/gold digital open-sign pulse along top baseboard
+    const on = Math.floor(animTime * 2) % 2 === 0;
+    ctx.fillStyle = on ? 'rgba(24, 169, 153, 0.16)' : 'rgba(244, 184, 41, 0.12)';
+    ctx.fillRect(Math.round(W * 0.32), wallH + 2, Math.round(W * 0.36), 4);
+  }
+
+  // 4) Combo / Fever subtle stage border energy
+  if (isFever) {
+    const pulse = Math.floor(animTime * 10) % 2;
+    ctx.fillStyle = pulse === 0 ? 'rgba(249, 194, 43, 0.34)' : 'rgba(242, 106, 61, 0.28)';
+    for (let i = 0; i < 5; i++) {
+      const sy = Math.round(((i * 78 + animTime * 240) % H));
+      ctx.fillRect(4, sy, 14, 3);
+      ctx.fillRect(W - 18, (H - sy) % H, 14, 3);
+    }
+  } else if (combo >= 3) {
+    const glow = 0.45 + Math.sin(animTime * 6) * 0.25;
+    ctx.fillStyle = `rgba(249, 194, 43, ${glow.toFixed(2)})`;
+    // Crisp 4 corner pixel brackets
+    ctx.fillRect(4, 4, 12, 3); ctx.fillRect(4, 4, 3, 12);
+    ctx.fillRect(W - 16, 4, 12, 3); ctx.fillRect(W - 7, 4, 3, 12);
+    ctx.fillRect(4, H - 7, 12, 3); ctx.fillRect(4, H - 16, 3, 12);
+    ctx.fillRect(W - 16, H - 7, 12, 3); ctx.fillRect(W - 7, H - 16, 3, 12);
+  }
+  ctx.restore();
 }
 
 /**

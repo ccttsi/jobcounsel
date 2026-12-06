@@ -9,6 +9,7 @@ import {
   drawBossPortrait,
   drawLockerBackdrop,
   drawStoreInterior,
+  drawStoreAtmosphere,
   drawZoneStation,
   drawCustomerSprite,
   drawDowntownStreet,
@@ -737,10 +738,24 @@ export function drawBossSprite(ctx, x, y, px, spriteId = 'boss_r', frame = 0) {
 
 export function createPixelStageRenderer(canvas) {
   const ctx = canvas.getContext('2d');
-  const MAX_PARTICLES = 40;
+  const MAX_PARTICLES = 64;
   const particles = Array.from({ length: MAX_PARTICLES }, () => ({
-    active: false, x: 0, y: 0, vx: 0, vy: 0, life: 0, maxLife: 0.7, color: '#f0b429', text: '',
+    active: false, x: 0, y: 0, vx: 0, vy: 0, life: 0, maxLife: 0.7, color: '#f0b429', text: '', tier: 'normal',
   }));
+  const MAX_COINS = 28;
+  const coins = Array.from({ length: MAX_COINS }, () => ({
+    active: false, sx: 0.5, sy: 0.5, cx: 0.5, cy: 0.25, tx: 0.5, ty: 0.04, t: 0, dur: 0.6, spinOffset: 0,
+  }));
+  const cutIn = {
+    active: false,
+    timer: 0,
+    duration: 1.55,
+    spriteId: 'boss_r',
+    bossName: '',
+    text: '',
+    accent: '#f4b829',
+    kind: 'fever',
+  };
 
   let animTime = 0;
   let trauma = 0;
@@ -754,36 +769,75 @@ export function createPixelStageRenderer(canvas) {
   let npcCustomers = [];
   let nextCustVariant = 0;
 
-  function spawnPopup(normX, normY, text, color = '#f9c22b') {
+  function spawnPopup(normX = null, normY = null, text = '', color = '#f9c22b', tier = 'normal') {
     const p = particles.find((it) => !it.active) || particles[0];
     p.active = true;
-    p.x = normX;
-    p.y = normY;
-    p.vx = (Math.random() - 0.5) * 0.05;
-    p.vy = -0.20;
-    p.life = 0.85;
-    p.maxLife = 0.85;
+    p.x = normX != null ? normX : playerPos.x;
+    p.y = normY != null ? normY : Math.max(0.18, playerPos.y - 0.14);
+    p.vx = (Math.random() - 0.5) * 0.04;
+    p.vy = tier === 'combo' ? -0.26 : -0.20;
+    p.life = tier === 'combo' ? 0.95 : 0.85;
+    p.maxLife = p.life;
     p.color = color;
     p.text = text;
+    p.tier = tier;
   }
 
-  function spawnBurst(normX, normY, color = '#f9c22b') {
+  function spawnBurst(normX = null, normY = null, color = '#f9c22b') {
+    const bx = normX != null ? normX : playerPos.x;
+    const by = normY != null ? normY : Math.max(0.18, playerPos.y - 0.08);
     let spawned = 0;
     for (const p of particles) {
-      if (!p.active && spawned < 8) {
+      if (!p.active && spawned < 10) {
         p.active = true;
-        p.x = normX;
-        p.y = normY;
-        const ang = (Math.PI * 2 * spawned) / 8;
-        p.vx = Math.cos(ang) * 0.18;
-        p.vy = Math.sin(ang) * 0.18 - 0.12;
+        p.x = bx;
+        p.y = by;
+        const ang = (Math.PI * 2 * spawned) / 10;
+        p.vx = Math.cos(ang) * 0.20;
+        p.vy = Math.sin(ang) * 0.20 - 0.12;
         p.life = 0.48;
         p.maxLife = 0.48;
         p.color = color;
         p.text = '';
+        p.tier = 'spark';
         spawned += 1;
       }
     }
+  }
+
+  function spawnCoinFlight(normX = null, normY = null, count = 5) {
+    const ox = normX != null ? normX : playerPos.x;
+    const oy = normY != null ? normY : Math.max(0.20, playerPos.y - 0.08);
+    const n = Math.max(1, Math.min(12, Math.round(count) || 5));
+    let spawned = 0;
+    for (const c of coins) {
+      if (!c.active && spawned < n) {
+        c.active = true;
+        c.sx = ox + (Math.random() - 0.5) * 0.06;
+        c.sy = oy + (Math.random() - 0.5) * 0.04;
+        // Parabolic control point arcing high & outward before snapping into top HUD
+        c.cx = (c.sx + 0.5) * 0.5 + (Math.random() - 0.5) * 0.28;
+        c.cy = Math.max(0.06, Math.min(c.sy, 0.35) - 0.14 - Math.random() * 0.12);
+        c.tx = 0.48 + (Math.random() - 0.5) * 0.08;
+        c.ty = 0.04;
+        c.t = -spawned * 0.035;
+        c.dur = 0.52 + Math.random() * 0.18;
+        c.spinOffset = Math.floor(Math.random() * 4);
+        spawned += 1;
+      }
+    }
+  }
+
+  function triggerBossCutIn(store, text, kind = 'fever') {
+    if (!store || !text) return;
+    cutIn.active = true;
+    cutIn.timer = 0;
+    cutIn.duration = 1.55;
+    cutIn.spriteId = (store.boss && store.boss.spriteId) || 'boss_r';
+    cutIn.bossName = (store.boss && store.boss.name) || store.shortName || '사장님';
+    cutIn.text = String(text);
+    cutIn.accent = kind === 'fever' ? '#f4b829' : (store.accent || '#18a999');
+    cutIn.kind = kind;
   }
 
   function addTrauma(amount = 0.45) {
@@ -881,8 +935,19 @@ export function createPixelStageRenderer(canvas) {
     const store = gameState.store;
     const accent = (store && store.accent) || '#ea4f36';
 
-    // Store-specific bespoke pixel interior (Resurrect 64, 6 unique architectures, synced real-time sky/clock)
+    // Store-specific bespoke pixel interior + Stardew/Terraria dynamic shift lighting & atmosphere
     drawStoreInterior(ctx, W, H, store, animTime, skyMode);
+    const shiftProgress = Math.max(0, Math.min(1, (gameState.elapsedSec || 0) / 105));
+    drawStoreAtmosphere(
+      ctx,
+      W,
+      H,
+      store,
+      animTime,
+      shiftProgress,
+      gameState.activeModifier === 'fever2x',
+      gameState.combo || 0
+    );
 
     // Draw 4 room-integrated store workstations
     zoneRects = [];
@@ -1135,7 +1200,37 @@ export function createPixelStageRenderer(canvas) {
       ctx.strokeRect(lx, ly, rx - lx, ry - ly);
     }
 
-    // Update & render pooled particles / floating +₩ popups with parabolic gravity & drag
+    // Update & render parabolic flying 16-bit gold coins toward top-center HUD
+    for (const c of coins) {
+      if (!c.active) continue;
+      if (simDt > 0) c.t += simDt;
+      if (c.t < 0) continue;
+      const uT = Math.min(1, c.t / c.dur);
+      const inv = 1 - uT;
+      const cx = (inv * inv * c.sx + 2 * inv * uT * c.cx + uT * uT * c.tx) * W;
+      const cy = (inv * inv * c.sy + 2 * inv * uT * c.cy + uT * uT * c.ty) * H;
+      const spinFrame = (Math.floor(animTime * 16) + c.spinOffset) % 4;
+      const cw = spinFrame === 0 ? 8 : spinFrame === 2 ? 3 : 6;
+      const ch = 8;
+      const rx = Math.round(cx - cw / 2);
+      const ry = Math.round(cy - ch / 2);
+      // Golden trail spark
+      ctx.fillStyle = 'rgba(255, 232, 118, 0.55)';
+      ctx.fillRect(rx - 2, ry + 5, 3, 3);
+      // Crisp outlined spinning pixel gold coin
+      ctx.fillStyle = '#1d313a';
+      ctx.fillRect(rx - 1, ry - 1, cw + 2, ch + 2);
+      ctx.fillStyle = '#f4b829';
+      ctx.fillRect(rx, ry, cw, ch);
+      ctx.fillStyle = '#fff7b2';
+      ctx.fillRect(rx + 1, ry + 1, Math.max(1, cw - 3), Math.max(2, ch - 4));
+      if (uT >= 1) {
+        c.active = false;
+        spawnBurst(c.tx, c.ty + 0.02, '#ffe14d');
+      }
+    }
+
+    // Update & render pooled particles / outlined floating +₩ popups with pop-bounce scale
     for (const p of particles) {
       if (!p.active) continue;
       if (simDt > 0) {
@@ -1144,25 +1239,94 @@ export function createPixelStageRenderer(canvas) {
           p.active = false;
           continue;
         }
-        p.vy += (p.text ? 0.18 : 0.55) * simDt;
+        p.vy += (p.text ? 0.16 : 0.55) * simDt;
         p.vx *= 0.94;
         p.x += p.vx * simDt;
         p.y += p.vy * simDt;
       }
       const px = Math.round(p.x * W);
       const py = Math.round(p.y * H);
-      ctx.globalAlpha = Math.max(0, Math.min(1, p.life / p.maxLife));
+      const age = p.maxLife - p.life;
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.life / (p.maxLife * 0.45)));
       if (p.text) {
-        ctx.font = 'bold 15px monospace';
-        ctx.fillStyle = '#2e222f';
-        ctx.fillText(p.text, px + 2, py + 2);
+        const popScale = age < 0.12 ? 1.26 - (age / 0.12) * 0.26 : 1.0;
+        const baseSz = p.tier === 'combo' || p.tier === 'perfect' ? (isMobileStage ? 15 : 18) : (isMobileStage ? 13 : 15);
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.scale(popScale, popScale);
+        ctx.font = `${baseSz}px "DungGeunMo", "Galmuri14", monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        // Crisp 4-way 2px pixel outline
+        ctx.fillStyle = '#1d313a';
+        ctx.fillText(p.text, -2, 0);
+        ctx.fillText(p.text, 2, 0);
+        ctx.fillText(p.text, 0, -2);
+        ctx.fillText(p.text, 0, 2);
+        ctx.fillText(p.text, 2, 2);
         ctx.fillStyle = p.color;
-        ctx.fillText(p.text, px, py);
+        ctx.fillText(p.text, 0, 0);
+        ctx.restore();
       } else {
+        ctx.fillStyle = '#1d313a';
+        ctx.fillRect(px - 1, py - 1, 7, 7);
         ctx.fillStyle = p.color;
-        ctx.fillRect(px, py, 6, 6);
+        ctx.fillRect(px, py, 5, 5);
       }
       ctx.globalAlpha = 1;
+    }
+
+    // Arcade Boss Portrait Cut-In Banner (Fever / Rush Skill — 0px DOM layout shift!)
+    if (cutIn.active) {
+      cutIn.timer += dt;
+      if (cutIn.timer >= cutIn.duration) {
+        cutIn.active = false;
+      } else {
+        const t = cutIn.timer;
+        const inT = Math.min(1, t / 0.18);
+        const outT = t > cutIn.duration - 0.25 ? Math.max(0, (cutIn.duration - t) / 0.25) : 1;
+        const easeBack = 1 + 1.4 * Math.pow(inT - 1, 3) + 0.4 * Math.pow(inT - 1, 2);
+        const slideProgress = t < 0.18 ? easeBack : outT;
+        const bh = isMobileStage ? 46 : 60;
+        const bw = isMobileStage ? W - 16 : Math.min(460, W - 40);
+        const bx = Math.round((W - bw) / 2 - (1 - slideProgress) * (W * 0.55));
+        const by = Math.round(H * 0.16);
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, outT));
+        // Dark outer frame + drop shadow
+        ctx.fillStyle = 'rgba(22, 30, 42, 0.55)';
+        ctx.fillRect(bx + 4, by + 4, bw, bh);
+        ctx.fillStyle = '#1d313a';
+        ctx.fillRect(bx - 3, by - 3, bw + 6, bh + 6);
+        ctx.fillStyle = '#fffdf7';
+        ctx.fillRect(bx, by, bw, bh);
+        // Slanted arcade accent stripe
+        ctx.fillStyle = cutIn.accent;
+        ctx.fillRect(bx, by, bh + 8, bh);
+        ctx.fillStyle = '#1d313a';
+        ctx.fillRect(bx + bh + 8, by, 3, bh);
+        // Animated talking Boss Portrait cleanly fitted inside left square frame (48-unit native)
+        const pSize = bh - 6;
+        const pPx = pSize / 48;
+        const pxOff = bx + Math.round((bh + 8 - pSize) / 2);
+        const pyOff = by + Math.round((bh - pSize) / 2);
+        drawBossPortrait(ctx, pxOff, pyOff, pPx, cutIn.spriteId, Math.floor(animTime * 8), true);
+        // Tag pill + hype cry
+        const textX = bx + bh + 18;
+        const tagLabel = cutIn.kind === 'fever' ? `🔥 FEVER · ${cutIn.bossName}` : `⚡ SKILL · ${cutIn.bossName}`;
+        ctx.fillStyle = '#1d313a';
+        ctx.fillRect(textX, by + 6, Math.min(180, bw - bh - 26), isMobileStage ? 14 : 18);
+        ctx.fillStyle = cutIn.kind === 'fever' ? '#ffe14d' : '#7ef7c8';
+        ctx.font = `${isMobileStage ? 10 : 12}px "DungGeunMo", "Galmuri14", monospace`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(tagLabel, textX + 6, by + (isMobileStage ? 13 : 15), bw - bh - 34);
+        ctx.fillStyle = '#1d313a';
+        ctx.font = `${isMobileStage ? 12 : 15}px "DungGeunMo", "Galmuri14", monospace`;
+        ctx.fillText(cutIn.text, textX, by + (isMobileStage ? 33 : 42), bw - bh - 26);
+        ctx.restore();
+      }
     }
 
     ctx.restore();
@@ -1172,6 +1336,8 @@ export function createPixelStageRenderer(canvas) {
     render,
     spawnPopup,
     spawnBurst,
+    spawnCoinFlight,
+    triggerBossCutIn,
     triggerShake,
     addTrauma,
     triggerHitstop,

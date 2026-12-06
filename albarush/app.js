@@ -1996,34 +1996,62 @@ function bindEvents() {
   bus.on(EVENTS.BOSS_START, () => renderPlayDeck());
   bus.on(EVENTS.BOSS_TURN, () => renderPlayDeck());
 
+  const BOSS_CUTIN_LINES = {
+    'store-1': { fever: '좋아! 정비대 풀가동, 피버 타임이다!', skill: '터보 렌치 발동! 손발 딱 맞네!' },
+    'store-2': { fever: '최적 효율 돌파! 지금이 피버 구간이야!', skill: '오버클럭 스캔! 완벽한 판독이군!' },
+    'store-3': { fever: '대박! 색감도 속도도 완벽해요, 피버!', skill: '네온 플래시! 굿즈가 빛이 나요!' },
+    'store-4': { fever: '손님들 표정이 환해졌어요! 피버 타임!', skill: '라떼 힐링 발동! 분위기가 따뜻해졌어요!' },
+    'store-5': { fever: '낙찰가 급등! 지금이 골든 피버다!', skill: '황금 망치! 단골 팁까지 싹쓸이하자고!' },
+    'store-6': { fever: '대기열 클리어! 전 창구 피버 가동!', skill: '패스트트랙 승인! 처리 속도 최고네요!' },
+  };
+  const fireBossCutIn = (kind) => {
+    if (!renderer || !renderer.triggerBossCutIn) return;
+    const stNow = engine.getState();
+    if (!stNow || !stNow.store) return;
+    const pack = BOSS_CUTIN_LINES[stNow.store.id] || BOSS_CUTIN_LINES['store-1'];
+    renderer.triggerBossCutIn(stNow.store, pack[kind] || pack.fever, kind);
+    if (renderer.spawnCoinFlight) renderer.spawnCoinFlight(kind === 'fever' ? 0.5 : null, kind === 'fever' ? 0.5 : null, kind === 'fever' ? 8 : 6);
+  };
+
+  bus.on(EVENTS.MODIFIER_CHANGE, ({ modifier }) => {
+    if (modifier === 'fever2x') fireBossCutIn('fever');
+  });
+
   bus.on(EVENTS.ACTION_RESOLVED, ({ log }) => {
     if (audio && audio.haptic) audio.haptic(log.wageDelta >= 0 ? 'perfect' : 'penalty');
     if (renderer) {
+      const stNow = engine.getState();
       const ok = log.wageDelta >= 0;
       const sign = ok ? '+' : '';
-      renderer.spawnPopup(0.5, 0.45, `${sign}${log.wageDelta.toLocaleString()}원`, ok ? '#f9c22b' : '#b33831');
-      renderer.triggerHitstop(0.06);
-      renderer.triggerFlash(0.08);
+      const combo = (stNow && stNow.combo) || 0;
+      renderer.spawnPopup(null, null, `${sign}${log.wageDelta.toLocaleString()}원`, ok ? '#f9c22b' : '#ff6b6b', ok ? 'perfect' : 'normal');
+      renderer.triggerHitstop(0.04);
+      renderer.triggerFlash(0.07);
       if (ok) {
-        renderer.spawnBurst(0.5, 0.48, '#f9c22b');
-        renderer.addTrauma(0.28);
+        renderer.spawnBurst(null, null, '#f9c22b');
+        if (renderer.spawnCoinFlight) renderer.spawnCoinFlight(null, null, Math.min(8, 3 + Math.floor(combo / 2)));
+        if (combo >= 3) renderer.spawnPopup(null, 0.28, `${combo} COMBO!`, '#7ef7c8', 'combo');
+        renderer.addTrauma(0.24);
       } else {
-        renderer.addTrauma(0.62);
+        renderer.addTrauma(0.58);
       }
     }
   });
 
   bus.on(EVENTS.MINIGAME_DONE, ({ result }) => {
     if (renderer) {
+      const stNow = engine.getState();
+      const combo = (stNow && stNow.combo) || 0;
       const sign = result.scoreDelta >= 0 ? '+' : '';
-      renderer.spawnPopup(0.5, 0.42, `${sign}${result.scoreDelta.toLocaleString()}원`, result.success ? '#91db69' : '#b33831');
-      renderer.triggerHitstop(0.06);
-      renderer.triggerFlash(0.08);
+      renderer.spawnPopup(null, null, `${sign}${result.scoreDelta.toLocaleString()}원`, result.success ? '#7ef7c8' : '#ff6b6b', result.success ? 'perfect' : 'normal');
+      renderer.triggerHitstop(0.04);
+      renderer.triggerFlash(0.07);
       if (result.success) {
-        renderer.spawnBurst(0.5, 0.44, '#91db69');
-        renderer.addTrauma(0.32);
+        renderer.spawnBurst(null, null, '#7ef7c8');
+        if (renderer.spawnCoinFlight) renderer.spawnCoinFlight(null, null, Math.min(8, 4 + Math.floor(combo / 2)));
+        renderer.addTrauma(0.28);
       } else {
-        renderer.addTrauma(0.65);
+        renderer.addTrauma(0.60);
       }
     }
   });
@@ -2302,7 +2330,10 @@ function bindEvents() {
   if (rushSkillBtn) {
     rushSkillBtn.addEventListener('click', () => {
       const res = engine.useRushSkill();
-      if (res && res.ok) renderPlayDeck();
+      if (res && res.ok) {
+        fireBossCutIn('skill');
+        renderPlayDeck();
+      }
     });
   }
   document.addEventListener('keydown', (e) => {
@@ -2316,6 +2347,7 @@ function bindEvents() {
     const res = engine.useRushSkill();
     if (res && res.ok) {
       e.preventDefault();
+      fireBossCutIn('skill');
       renderPlayDeck();
     }
   });
@@ -2935,6 +2967,7 @@ async function init() {
     bus,
     audio,
     stores,
+    renderer,
     getAdminTelemetry: () => lastAdminTelemetry,
   };
 }
