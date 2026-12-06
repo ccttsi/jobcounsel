@@ -41,7 +41,7 @@
 </header>
 
 <main id="appMain" class="ar-main">
-  <!-- 1) Commercial Mobile Dot-Game Customize Lobby -->
+  <!-- 1) Viewport-Locked RPG Character Creator Cabinet -->
   <section id="secCustomize" class="ar-customize" aria-label="대타 캐릭터 준비">
     <div class="ar-avatar-box">
       <div class="ar-wage-ticker">2026 최저시급 <strong>10,320원</strong></div>
@@ -49,110 +49,133 @@
         <canvas id="avatarPreview" class="ar-avatar-canvas" width="360" height="360" aria-label="도트 캐릭터 미리보기 (누르면 점프)"></canvas>
         <span class="ar-tap-hint" aria-hidden="true">TAP!</span>
       </div>
-      <div class="ar-nameplate">
-        <strong id="avatarNameTag">존 · 대타 준비 완료</strong>
+      <div class="ar-avatar-meta">
+        <label class="ar-nametag-badge" for="nicknameInput">
+          <span class="ar-nametag-top">
+            <span class="ar-nametag-pin" aria-hidden="true"></span>
+            <span>STAFF · 알바 명찰</span>
+            <span class="ar-nametag-edit">✎ 입력</span>
+          </span>
+          <span class="ar-nametag-field">
+            <input id="nicknameInput" class="ar-nametag-input" type="text" maxlength="12" value="존" autocomplete="off" placeholder="이름 입력" aria-label="알바 명찰 이름 입력">
+            <span class="ar-nametag-cursor" aria-hidden="true"></span>
+          </span>
+          <span id="avatarNameTag" class="ar-nametag-sub">존 · 준비 완료</span>
+        </label>
+        <button type="button" id="resumeBtn" class="ar-btn ar-btn-sm ar-btn-gold hidden">이어하기</button>
       </div>
-      <button type="button" id="resumeBtn" class="ar-btn ar-btn-gold hidden">이어하기 (저장본 복구)</button>
     </div>
 
     <div class="ar-hero-panel">
       <div class="ar-hero-head">
-        <span class="ar-pixel-pill">HI-BIT TYCOON</span>
-        <h1 class="ar-h1">알바 대타 뛰고 2026 최저시급 정산 받자</h1>
-        <p class="ar-lead">도트 번화가 여섯 가게 중 한 곳에 출근합니다. 나만의 대타 캐릭터를 꾸미고 바로 들어가세요.</p>
+        <div class="ar-hero-title-row">
+          <span class="ar-pixel-pill">HI-BIT</span>
+          <h1 class="ar-h1">대타 캐릭터 설정</h1>
+        </div>
+        <span class="ar-ready-chip">SHIFT READY</span>
       </div>
 
-      <div class="ar-wardrobe-grid">
-        <div class="ar-field">
-          <label for="nicknameInput">대타 이름표 (개인정보 입력 금지)</label>
-          <input id="nicknameInput" class="ar-input" type="text" maxlength="12" value="존" autocomplete="off" placeholder="존 또는 제인">
-        </div>
+      <div id="wardrobeTabs" class="ar-wtab-bar" role="tablist" aria-label="캐릭터 꾸미기 분류">
+        <button type="button" class="ar-wtab is-active" data-wtab="face" role="tab" aria-selected="true">1. 얼굴·헤어</button>
+        <button type="button" class="ar-wtab" data-wtab="outfit" role="tab" aria-selected="false">2. 의상·소품</button>
+        <button type="button" class="ar-wtab" data-wtab="pace" role="tab" aria-selected="false">3. 속도</button>
+      </div>
 
-        <div class="ar-field">
-          <label>성별 · 체형</label>
-          <div class="ar-toggle-row" id="genderGroup">
-            <button type="button" class="ar-toggle ar-chip-icon" data-gender="male" aria-pressed="true"><span class="ar-sw" style="background:#3e548a;border-color:#1b141d;"></span>남성 · 존</button>
-            <button type="button" class="ar-toggle ar-chip-icon" data-gender="female" aria-pressed="false"><span class="ar-sw" style="background:#f04f78;border-color:#6c3b20;"></span>여성 · 제인</button>
+      <div class="ar-wardrobe-body">
+        <!-- Tab 1 / Module 1: Face & Hair -->
+        <div class="ar-wtab-pane" data-wtab-pane="face" role="tabpanel">
+          <div class="ar-pane-title"><span class="ar-pane-pip" aria-hidden="true"></span>외형 · 얼굴 &amp; 헤어</div>
+          <div class="ar-field">
+            <label>성별 · 체형</label>
+            <div class="ar-toggle-row" id="genderGroup">
+              <button type="button" class="ar-toggle ar-chip-icon" data-gender="male" aria-pressed="true"><span class="ar-sw" style="background:#3e548a;border-color:#1b141d;"></span>남성 · 존</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-gender="female" aria-pressed="false"><span class="ar-sw" style="background:#f04f78;border-color:#6c3b20;"></span>여성 · 제인</button>
+            </div>
+          </div>
+
+          <div class="ar-field">
+            <label>피부 톤</label>
+            <div class="ar-toggle-row" id="skinGroup">
+              <button type="button" class="ar-toggle ar-chip-icon" data-skin="0" aria-pressed="false"><span class="ar-sw" style="background:#f6d5b8;"></span>밝음</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-skin="1" aria-pressed="true"><span class="ar-sw" style="background:#e6ba91;"></span>자연</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-skin="2" aria-pressed="false"><span class="ar-sw" style="background:#cf9668;"></span>웜탠</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-skin="3" aria-pressed="false"><span class="ar-sw" style="background:#a66b47;"></span>딥탠</button>
+            </div>
+          </div>
+
+          <div class="ar-field">
+            <label>헤어 스타일</label>
+            <div class="ar-toggle-row" id="hairStyleGroup">
+              <button type="button" class="ar-toggle" data-hairstyle="0" aria-pressed="true">투블럭</button>
+              <button type="button" class="ar-toggle" data-hairstyle="1" aria-pressed="false">쉼표펌</button>
+              <button type="button" class="ar-toggle" data-hairstyle="2" aria-pressed="false">올백</button>
+              <button type="button" class="ar-toggle" data-hairstyle="3" aria-pressed="false">볼캡</button>
+            </div>
+          </div>
+
+          <div class="ar-field">
+            <label>헤어 색</label>
+            <div class="ar-toggle-row" id="hairGroup">
+              <button type="button" class="ar-toggle ar-chip-icon" data-hair="0" aria-pressed="true"><span class="ar-sw" style="background:#25212b;"></span>먹색</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-hair="1" aria-pressed="false"><span class="ar-sw" style="background:#6b3f32;"></span>밤색</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-hair="2" aria-pressed="false"><span class="ar-sw" style="background:#d99b38;"></span>금발</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-hair="3" aria-pressed="false"><span class="ar-sw" style="background:#3e548a;"></span>청회</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-hair="4" aria-pressed="false"><span class="ar-sw" style="background:#8f2848;"></span>와인</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-hair="5" aria-pressed="false"><span class="ar-sw" style="background:#9aa5b8;"></span>실버</button>
+            </div>
           </div>
         </div>
 
-        <div class="ar-field">
-          <label>피부 톤</label>
-          <div class="ar-toggle-row" id="skinGroup">
-            <button type="button" class="ar-toggle ar-chip-icon" data-skin="0" aria-pressed="false"><span class="ar-sw" style="background:#f6d5b8;"></span>밝음</button>
-            <button type="button" class="ar-toggle ar-chip-icon" data-skin="1" aria-pressed="true"><span class="ar-sw" style="background:#e6ba91;"></span>자연</button>
-            <button type="button" class="ar-toggle ar-chip-icon" data-skin="2" aria-pressed="false"><span class="ar-sw" style="background:#cf9668;"></span>웜탠</button>
-            <button type="button" class="ar-toggle ar-chip-icon" data-skin="3" aria-pressed="false"><span class="ar-sw" style="background:#a66b47;"></span>딥탠</button>
+        <!-- Tab 2 / Module 2: Outfit & Accessories -->
+        <div class="ar-wtab-pane hidden" data-wtab-pane="outfit" role="tabpanel">
+          <div class="ar-pane-title"><span class="ar-pane-pip" aria-hidden="true"></span>착장 · 의상 &amp; 소품</div>
+          <div class="ar-field">
+            <label>작업복</label>
+            <div class="ar-toggle-row" id="outfitGroup">
+              <button type="button" class="ar-toggle ar-chip-icon" data-outfit="0" aria-pressed="true"><span class="ar-sw" style="background:#ea4f36;"></span>주황</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-outfit="1" aria-pressed="false"><span class="ar-sw" style="background:#1b8787;"></span>청록</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-outfit="2" aria-pressed="false"><span class="ar-sw" style="background:#238057;"></span>초록</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-outfit="3" aria-pressed="false"><span class="ar-sw" style="background:#a8264f;"></span>버건디</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-outfit="4" aria-pressed="false"><span class="ar-sw" style="background:#444152;"></span>차콜</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-outfit="5" aria-pressed="false"><span class="ar-sw" style="background:#314882;"></span>네이비</button>
+            </div>
+          </div>
+
+          <div class="ar-field">
+            <label>하의</label>
+            <div class="ar-toggle-row" id="bottomGroup">
+              <button type="button" class="ar-toggle ar-chip-icon" data-bottom="0" aria-pressed="true"><span class="ar-sw" style="background:#2c3859;"></span>데님</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-bottom="1" aria-pressed="false"><span class="ar-sw" style="background:#b89c74;"></span>치노</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-bottom="2" aria-pressed="false"><span class="ar-sw" style="background:#3c5442;"></span>카고</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-bottom="3" aria-pressed="false"><span class="ar-sw" style="background:#34323d;"></span>슬랙스</button>
+            </div>
+          </div>
+
+          <div class="ar-field">
+            <label>안경 · 액세서리</label>
+            <div class="ar-toggle-row" id="accGroup">
+              <button type="button" class="ar-toggle" data-acc="0" aria-pressed="true">없음</button>
+              <button type="button" class="ar-toggle" data-acc="1" aria-pressed="false">뿔테</button>
+              <button type="button" class="ar-toggle" data-acc="2" aria-pressed="false">선글라스</button>
+              <button type="button" class="ar-toggle" data-acc="3" aria-pressed="false">피어싱</button>
+            </div>
+          </div>
+
+          <div class="ar-field">
+            <label>출근 아이템</label>
+            <div class="ar-toggle-row" id="itemGroup">
+              <button type="button" class="ar-toggle ar-chip-icon" data-item="0" aria-pressed="true"><svg class="ar-px-ico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="1" width="4" height="2" fill="currentColor"/><rect x="2" y="3" width="8" height="8" fill="#f0b429"/><rect x="4" y="5" width="4" height="2" fill="#141210"/></svg>가방</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-item="1" aria-pressed="false"><svg class="ar-px-ico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="1" width="2" height="2" fill="#f4ecd8"/><rect x="3" y="3" width="6" height="8" fill="#70c2b4"/><rect x="3" y="3" width="6" height="2" fill="#f4ecd8"/></svg>텀블러</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-item="2" aria-pressed="false"><svg class="ar-px-ico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="2" width="6" height="2" fill="#e87a5d"/><rect x="2" y="4" width="2" height="6" fill="#e87a5d"/><rect x="8" y="4" width="2" height="6" fill="#e87a5d"/></svg>헤드폰</button>
+              <button type="button" class="ar-toggle ar-chip-icon" data-item="3" aria-pressed="false"><svg class="ar-px-ico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="5" width="10" height="3" fill="#b8ae9c"/><rect x="2" y="8" width="2" height="2" fill="#f0b429"/><rect x="8" y="8" width="2" height="2" fill="#f0b429"/></svg>스케이트</button>
+            </div>
           </div>
         </div>
 
-        <div class="ar-field">
-          <label>헤어 스타일</label>
-          <div class="ar-toggle-row" id="hairStyleGroup">
-            <button type="button" class="ar-toggle" data-hairstyle="0" aria-pressed="true">투블럭</button>
-            <button type="button" class="ar-toggle" data-hairstyle="1" aria-pressed="false">쉼표펌</button>
-            <button type="button" class="ar-toggle" data-hairstyle="2" aria-pressed="false">올백</button>
-            <button type="button" class="ar-toggle" data-hairstyle="3" aria-pressed="false">볼캡</button>
-          </div>
-        </div>
-
-        <div class="ar-field">
-          <label>헤어 색</label>
-          <div class="ar-toggle-row" id="hairGroup">
-            <button type="button" class="ar-toggle ar-chip-icon" data-hair="0" aria-pressed="true"><span class="ar-sw" style="background:#25212b;"></span>먹색</button>
-            <button type="button" class="ar-toggle ar-chip-icon" data-hair="1" aria-pressed="false"><span class="ar-sw" style="background:#6b3f32;"></span>밤색</button>
-            <button type="button" class="ar-toggle ar-chip-icon" data-hair="2" aria-pressed="false"><span class="ar-sw" style="background:#d99b38;"></span>금발</button>
-            <button type="button" class="ar-toggle ar-chip-icon" data-hair="3" aria-pressed="false"><span class="ar-sw" style="background:#3e548a;"></span>청회</button>
-            <button type="button" class="ar-toggle ar-chip-icon" data-hair="4" aria-pressed="false"><span class="ar-sw" style="background:#8f2848;"></span>와인</button>
-            <button type="button" class="ar-toggle ar-chip-icon" data-hair="5" aria-pressed="false"><span class="ar-sw" style="background:#9aa5b8;"></span>실버</button>
-          </div>
-        </div>
-
-        <div class="ar-field">
-          <label>안경 · 액세서리</label>
-          <div class="ar-toggle-row" id="accGroup">
-            <button type="button" class="ar-toggle" data-acc="0" aria-pressed="true">없음</button>
-            <button type="button" class="ar-toggle" data-acc="1" aria-pressed="false">뿔테</button>
-            <button type="button" class="ar-toggle" data-acc="2" aria-pressed="false">선글라스</button>
-            <button type="button" class="ar-toggle" data-acc="3" aria-pressed="false">피어싱</button>
-          </div>
-        </div>
-
-        <div class="ar-field">
-          <label>작업복</label>
-          <div class="ar-toggle-row" id="outfitGroup">
-            <button type="button" class="ar-toggle ar-chip-icon" data-outfit="0" aria-pressed="true"><span class="ar-sw" style="background:#ea4f36;"></span>주황</button>
-            <button type="button" class="ar-toggle ar-chip-icon" data-outfit="1" aria-pressed="false"><span class="ar-sw" style="background:#1b8787;"></span>청록</button>
-            <button type="button" class="ar-toggle ar-chip-icon" data-outfit="2" aria-pressed="false"><span class="ar-sw" style="background:#238057;"></span>초록</button>
-            <button type="button" class="ar-toggle ar-chip-icon" data-outfit="3" aria-pressed="false"><span class="ar-sw" style="background:#a8264f;"></span>버건디</button>
-            <button type="button" class="ar-toggle ar-chip-icon" data-outfit="4" aria-pressed="false"><span class="ar-sw" style="background:#444152;"></span>차콜</button>
-            <button type="button" class="ar-toggle ar-chip-icon" data-outfit="5" aria-pressed="false"><span class="ar-sw" style="background:#314882;"></span>네이비</button>
-          </div>
-        </div>
-
-        <div class="ar-field">
-          <label>하의</label>
-          <div class="ar-toggle-row" id="bottomGroup">
-            <button type="button" class="ar-toggle ar-chip-icon" data-bottom="0" aria-pressed="true"><span class="ar-sw" style="background:#2c3859;"></span>데님</button>
-            <button type="button" class="ar-toggle ar-chip-icon" data-bottom="1" aria-pressed="false"><span class="ar-sw" style="background:#b89c74;"></span>치노</button>
-            <button type="button" class="ar-toggle ar-chip-icon" data-bottom="2" aria-pressed="false"><span class="ar-sw" style="background:#3c5442;"></span>카고</button>
-            <button type="button" class="ar-toggle ar-chip-icon" data-bottom="3" aria-pressed="false"><span class="ar-sw" style="background:#34323d;"></span>슬랙스</button>
-          </div>
-        </div>
-
-        <div class="ar-field">
-          <label>출근 아이템</label>
-          <div class="ar-toggle-row" id="itemGroup">
-            <button type="button" class="ar-toggle ar-chip-icon" data-item="0" aria-pressed="true"><svg class="ar-px-ico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="1" width="4" height="2" fill="currentColor"/><rect x="2" y="3" width="8" height="8" fill="#f0b429"/><rect x="4" y="5" width="4" height="2" fill="#141210"/></svg>가방</button>
-            <button type="button" class="ar-toggle ar-chip-icon" data-item="1" aria-pressed="false"><svg class="ar-px-ico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="1" width="2" height="2" fill="#f4ecd8"/><rect x="3" y="3" width="6" height="8" fill="#70c2b4"/><rect x="3" y="3" width="6" height="2" fill="#f4ecd8"/></svg>텀블러</button>
-            <button type="button" class="ar-toggle ar-chip-icon" data-item="2" aria-pressed="false"><svg class="ar-px-ico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="2" width="6" height="2" fill="#e87a5d"/><rect x="2" y="4" width="2" height="6" fill="#e87a5d"/><rect x="8" y="4" width="2" height="6" fill="#e87a5d"/></svg>헤드폰</button>
-            <button type="button" class="ar-toggle ar-chip-icon" data-item="3" aria-pressed="false"><svg class="ar-px-ico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="5" width="10" height="3" fill="#b8ae9c"/><rect x="2" y="8" width="2" height="2" fill="#f0b429"/><rect x="8" y="8" width="2" height="2" fill="#f0b429"/></svg>스케이트</button>
-          </div>
-        </div>
-
-        <div class="ar-field">
-          <label>진행 속도</label>
-          <div class="ar-pace-box">
+        <!-- Tab 3 / Module 3: Shift Pace -->
+        <div class="ar-wtab-pane ar-wtab-pace hidden" data-wtab-pane="pace" role="tabpanel">
+          <div class="ar-pane-title"><span class="ar-pane-pip" aria-hidden="true"></span>진행 속도 · 템포</div>
+          <div class="ar-pace-inline">
             <div class="ar-pace-row" id="paceGroup">
               <button type="button" class="ar-toggle" data-pace="relaxed" aria-pressed="false">여유</button>
               <button type="button" class="ar-toggle" data-pace="normal" aria-pressed="true">보통</button>
@@ -166,7 +189,7 @@
       </div>
 
       <div class="ar-cta-bar">
-        <button type="button" id="goStreetBtn" class="ar-btn ar-btn-primary ar-btn-arcade">▶ 번화가로 출근하기</button>
+        <button type="button" id="goStreetBtn" class="ar-btn ar-btn-primary ar-btn-arcade">▶ 번화가 출근</button>
         <button type="button" id="randomLookBtn" class="ar-btn ar-btn-gold">🎲 랜덤 코디</button>
       </div>
     </div>
@@ -175,13 +198,10 @@
   <!-- 2) Interactive Pixel-Art Downtown Street Map -->
   <section id="secStreet" class="hidden" aria-label="도트 번화가 가게 선택">
     <div class="ar-street-head">
-      <div>
-        <h2 class="ar-h1">오늘 대타 뛸 가게를 골라 보세요</h2>
-        <p class="ar-lead">번화가 가게를 터치·클릭하면 말풍선이 열립니다 · 2026 최저시급 10,320원 기준 (105초 시프트)</p>
-      </div>
+      <h2 class="ar-h1">번화가 · 가게 선택</h2>
       <div class="ar-street-actions">
         <button type="button" id="skyModeBtn" class="ar-btn ar-btn-sm" aria-label="번화가 시간대 하늘 전환">🕒 실시간</button>
-        <button type="button" id="backCustomizeBtn" class="ar-btn">캐릭터 다시 꾸미기</button>
+        <button type="button" id="backCustomizeBtn" class="ar-btn ar-btn-sm">캐릭터</button>
       </div>
     </div>
 
@@ -426,8 +446,7 @@
 </main>
 
 <footer class="ar-footer">
-  <span>알바러시(ALBARUSH) · 위트(<a href="https://witw.pages.dev/" target="_blank" rel="noopener">witw.pages.dev</a>) 자매 서비스 · 2026 오리지널 도트 웹게임</span>
-  <span>무단 복제·크롤링·자동 수집 및 AI 학습 활용을 금합니다. 개인정보는 수집하지 않습니다.</span>
+  <span>알바러시 · 위트(<a href="https://witw.pages.dev/" target="_blank" rel="noopener">witw.pages.dev</a>) 자매 서비스 · 무단 복제·AI 학습 금지 · 비수집</span>
 </footer>
 
 <div id="toastBar" class="ar-toast hidden" role="status" aria-live="polite"></div>

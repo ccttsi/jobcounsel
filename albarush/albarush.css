@@ -7,21 +7,23 @@
 
 :root {
   color-scheme: dark;
-  --bg: #1a1714;
-  --panel: #24201c;
-  --panel-alt: #2e2924;
-  --paper: #f4ecd8;
-  --paper-ink: #1d1916;
-  --ink: #f4ecd8;
-  --muted: #b8ae9c;
-  --line: #4d453d;
-  --acc: #d95b2b;
-  --acc-ink: #fffaf2;
-  --gold: #f0b429;
-  --ok: #4d8b55;
-  --danger: #d64545;
-  --shadow: 2px 2px 0 #0b0908;
-  --shadow-lg: 4px 4px 0 #0b0908;
+  --bg: #1f293a;
+  --panel: #29364d;
+  --panel-alt: #344561;
+  --surface-in: #182030;
+  --paper: #fff8eb;
+  --paper-ink: #1b2538;
+  --ink: #f4f7fb;
+  --muted: #a8bad4;
+  --line: #4e6488;
+  --acc: #ff6b35;
+  --acc-ink: #ffffff;
+  --teal: #18b8a4;
+  --gold: #f9c22b;
+  --ok: #30b87a;
+  --danger: #f04f68;
+  --shadow: 2px 2px 0 #101724;
+  --shadow-lg: 4px 4px 0 #101724;
 }
 
 *,
@@ -2272,4 +2274,1046 @@ input:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   .ar-brand-btn:hover .ar-brand-logo { animation: none; }
+}
+
+/* ============================================================================
+   Checkpoint 7: RPG Maker / Emulator Viewport-Locked Zero-Scroll Cabinet
+   Zero page scroll (100dvh) across iPhone SE, Galaxy, Foldable Cover & Inner,
+   iPad Portrait/Landscape, Laptops (1280x720..1440x900), and Widescreen Desktop.
+   ============================================================================ */
+html,
+body {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ar-topbar {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 4px 10px;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.ar-brand-btn,
+.ar-hud-chip,
+.ar-top-actions .ar-btn,
+.ar-top-actions .ar-btn-sm {
+  height: 36px;
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.ar-main {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 8px 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ar-main > section:not(.hidden) {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ar-footer {
+  flex: 0 0 auto;
+  padding: 4px 12px;
+  font-size: 11px;
+  line-height: 1.25;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- Screen 1: RPG 3-Tab Customize Cabinet (Zero Scroll) ---- */
+.ar-customize {
+  display: grid;
+  grid-template-columns: minmax(220px, 310px) minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+  height: 100%;
+  max-height: 640px;
+}
+
+.ar-avatar-box {
+  height: 100%;
+  min-height: 0;
+  padding: 10px;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+/* Disable legacy rotate-nag overlay: native portrait zero-scroll layout now handles all phones & tablets */
+#portraitGuard,
+.ar-portrait-guard,
+.ar-portrait-gate {
+  display: none !important;
+}
+
+.ar-stage-bezel {
+  flex: 0 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 1 / 1;
+  max-height: calc(100% - 86px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin: auto 0;
+}
+
+.ar-avatar-canvas {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.ar-avatar-meta {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.ar-wage-ticker {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.ar-nameplate {
+  padding: 5px 8px;
+  font-size: 13px;
+}
+
+.ar-hero-panel {
+  height: 100%;
+  min-height: 0;
+  padding: 12px 14px;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.ar-hero-head {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.ar-hero-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ar-h1 {
+  font-size: clamp(16px, 2vw, 22px);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ar-input-inline {
+  min-height: 36px;
+  height: 36px;
+  width: 150px;
+  max-width: 45%;
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.ar-wtab-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.ar-wtab {
+  min-height: 36px;
+  padding: 4px 8px;
+  background: #141210;
+  border: 2px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.08s steps(2, end);
+}
+
+.ar-wtab.is-active {
+  background: var(--gold);
+  border-color: #fbff86;
+  color: #141210;
+  box-shadow: var(--shadow);
+}
+
+.ar-wtab-pane {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+  align-content: start;
+  overflow: hidden;
+}
+
+.ar-wtab-pane.ar-wtab-pace {
+  grid-template-columns: 1fr;
+}
+
+.ar-field {
+  gap: 4px;
+}
+
+.ar-field label {
+  font-size: 12px;
+}
+
+.ar-toggle-row {
+  gap: 5px;
+}
+
+.ar-toggle {
+  min-height: 34px;
+  min-width: 38px;
+  padding: 4px 9px;
+  font-size: 12.5px;
+}
+
+.ar-cta-bar {
+  flex: 0 0 auto;
+  padding-top: 2px;
+  gap: 8px;
+}
+
+.ar-btn-arcade {
+  min-height: 40px;
+  padding: 8px 18px;
+  font-size: 14.5px;
+}
+
+/* ---- Screen 2: Street Viewport-Locked ---- */
+#secStreet {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ar-street-head {
+  flex: 0 0 auto;
+  margin-bottom: 0;
+  gap: 8px;
+}
+
+.ar-street-stage {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ar-street-canvas {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  aspect-ratio: 960 / 480;
+}
+
+.ar-store-strip {
+  flex: 0 0 auto;
+  margin-top: 0;
+  gap: 6px;
+}
+
+.ar-store-row {
+  min-height: 44px;
+  padding: 5px 4px;
+  gap: 3px;
+}
+
+/* ---- Screen 3 & 4: Tutorial & Opening Viewport-Locked ---- */
+#secTutorial,
+#secOpening {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ar-vn-card,
+.ar-open-card {
+  max-height: 100%;
+  height: min(560px, 100%);
+  padding: 12px 14px;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.ar-vn-body,
+.ar-open-body {
+  flex: 1 1 0;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.ar-vn-left,
+.ar-vn-box,
+.ar-open-left,
+.ar-open-right {
+  height: 100%;
+  min-height: 0;
+}
+
+.ar-vn-stage,
+.ar-open-stage {
+  flex: 1 1 0;
+  min-height: 0;
+  height: auto;
+}
+
+.ar-vn-canvas {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.ar-vn-interact-slot {
+  flex: 1 1 0;
+  min-height: 0;
+  height: auto;
+}
+
+.ar-vn-choices {
+  height: 100%;
+  grid-template-rows: repeat(3, minmax(38px, 48px));
+  gap: 6px;
+}
+
+.ar-vn-choices .ar-choice-btn {
+  height: 100%;
+  min-height: 36px;
+}
+
+/* ---- Screen 5: Play Stage Viewport-Locked ---- */
+.ar-play-grid {
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.ar-stage-wrap {
+  height: 100%;
+  min-height: 0;
+  padding: 6px;
+  gap: 6px;
+}
+
+.ar-stage-canvas {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ar-deck-panel {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 12px;
+}
+
+/* ---- Screen 6: Receipt Viewport-Locked ---- */
+#secReceipt {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.ar-receipt-wrap {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.ar-receipt {
+  overflow-y: auto;
+  max-height: 100%;
+}
+
+/* ---- Laptop Compact (1280x720, 1366x768) ---- */
+@media (max-height: 760px) and (min-width: 760px) {
+  .ar-main { padding: 6px 10px; }
+  .ar-customize { gap: 10px; max-height: 100%; }
+  .ar-hero-panel { padding: 10px 12px; gap: 8px; }
+  .ar-toggle { min-height: 32px; padding: 3px 8px; font-size: 12px; }
+  .ar-wtab { min-height: 32px; font-size: 12px; }
+  .ar-vn-memo { padding: 8px; gap: 4px; }
+  .ar-vn-chips { display: none; }
+}
+
+/* ---- Foldable Inner Unfolded / Short Landscape (e.g. 717x512, 844x390) ---- */
+@media (max-height: 580px) and (min-width: 540px) {
+  .ar-footer { display: none; }
+  .ar-topbar { min-height: 38px; padding: 3px 8px; }
+  .ar-brand-btn,
+  .ar-hud-chip,
+  .ar-top-actions .ar-btn,
+  .ar-top-actions .ar-btn-sm { height: 30px; min-height: 30px; padding: 0 7px; font-size: 11px; }
+  .ar-main { padding: 4px 8px; }
+  .ar-customize { grid-template-columns: 184px minmax(0, 1fr); gap: 8px; }
+  .ar-avatar-box { padding: 6px; gap: 5px; }
+  .ar-wage-ticker, .ar-nameplate { padding: 3px 6px; font-size: 11px; }
+  .ar-hero-panel { padding: 8px 10px; gap: 6px; }
+  .ar-h1 { font-size: 15px; }
+  .ar-input-inline { height: 30px; min-height: 30px; width: 120px; font-size: 12px; }
+  .ar-wtab { min-height: 28px; font-size: 11px; }
+  .ar-wtab-pane { gap: 5px 8px; }
+  .ar-field label { font-size: 11px; }
+  .ar-toggle { min-height: 28px; min-width: 32px; padding: 2px 6px; font-size: 11px; }
+  .ar-btn-arcade, .ar-cta-bar .ar-btn { min-height: 34px; padding: 4px 12px; font-size: 12.5px; }
+  .ar-store-row { min-height: 34px; padding: 3px 2px; }
+  .ar-axis-tag { width: 20px; height: 20px; padding: 2px; }
+  .ar-store-title { font-size: 10.5px; }
+  .ar-vn-memo, .ar-vn-foot-hint, .ar-open-section { display: none; }
+  .ar-play-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+}
+
+/* ---- iPad / Tablet Portrait (e.g. 768x1024) ---- */
+@media (max-width: 900px) and (orientation: portrait) {
+  .ar-customize {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    max-height: 100%;
+    gap: 10px;
+  }
+  .ar-avatar-box {
+    flex-direction: row;
+    align-items: center;
+    height: auto;
+    padding: 10px 14px;
+    gap: 14px;
+  }
+  .ar-stage-bezel {
+    flex: 0 0 160px;
+    width: 160px;
+    height: 160px;
+  }
+  .ar-avatar-meta {
+    flex: 1 1 0;
+  }
+  .ar-play-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+  .ar-vn-body,
+  .ar-open-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 0.45fr) minmax(0, 0.55fr);
+  }
+  .ar-vn-memo { display: none; }
+}
+
+/* ---- Mobile Portrait (iPhone SE 375x667, iPhone 390x844, Galaxy 412x915) ---- */
+@media (max-width: 640px) {
+  .ar-footer { display: none; }
+  .ar-topbar {
+    min-height: 40px;
+    padding: 3px 6px;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .ar-brand-btn,
+  .ar-hud-chip,
+  .ar-top-actions .ar-btn,
+  .ar-top-actions .ar-btn-sm {
+    height: 32px;
+    min-height: 32px;
+    min-width: 34px;
+    padding: 0 7px;
+    font-size: 11px;
+  }
+  .ar-brand-title { display: none; }
+  .ar-hud-metrics {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .ar-hud-chip {
+    flex: 1 1 0;
+    justify-content: center;
+    height: 26px;
+    min-height: 26px;
+    padding: 0 4px;
+    font-size: 11px;
+  }
+  .ar-main { padding: 6px; }
+  .ar-customize {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 6px;
+  }
+  .ar-avatar-box {
+    flex-direction: row;
+    align-items: center;
+    height: auto;
+    padding: 6px 8px;
+    gap: 8px;
+  }
+  .ar-stage-bezel {
+    flex: 0 0 112px;
+    width: 112px;
+    height: 112px;
+  }
+  .ar-hero-panel {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .ar-hero-head { gap: 6px; }
+  .ar-pixel-pill { display: none; }
+  .ar-h1 { font-size: 15px; }
+  .ar-input-inline { width: 112px; height: 30px; min-height: 30px; font-size: 12px; padding: 2px 8px; }
+  .ar-wtab { min-height: 30px; font-size: 11.5px; padding: 2px 4px; }
+  .ar-wtab-pane {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .ar-field label { font-size: 11px; }
+  .ar-toggle-row { gap: 4px; }
+  .ar-toggle {
+    min-height: 30px;
+    min-width: 34px;
+    padding: 3px 7px;
+    font-size: 11.5px;
+  }
+  .ar-sw { width: 11px; height: 11px; }
+  .ar-cta-bar {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 6px;
+  }
+  .ar-btn-arcade,
+  .ar-cta-bar .ar-btn {
+    width: 100%;
+    min-height: 38px;
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  .ar-store-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .ar-store-row {
+    min-height: 38px;
+    padding: 4px 2px;
+  }
+  .ar-axis-tag { width: 20px; height: 20px; padding: 2px; }
+  .ar-store-title { font-size: 11px; }
+  .ar-vn-card,
+  .ar-open-card {
+    height: 100%;
+    padding: 8px;
+    gap: 6px;
+  }
+  .ar-vn-body,
+  .ar-open-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(110px, 0.42fr) minmax(0, 0.58fr);
+    gap: 6px;
+  }
+  .ar-vn-memo,
+  .ar-vn-wage-pill,
+  .ar-vn-foot-hint,
+  .ar-open-section { display: none; }
+  .ar-vn-box { padding: 8px; gap: 6px; }
+  .ar-vn-dialogue-pane { height: auto; flex: 0 0 auto; gap: 4px; }
+  .ar-vn-speech-frame { height: 54px; flex-basis: 54px; padding: 6px 8px; }
+  .ar-vn-text { font-size: 12.5px; }
+  .ar-vn-choices { grid-template-rows: repeat(3, minmax(34px, 42px)); gap: 5px; }
+  .ar-vn-choices .ar-choice-btn { font-size: 12px; padding: 0 8px; gap: 6px; }
+  .ar-tradeoff-tag { font-size: 10px; padding: 2px 5px; }
+  .ar-play-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 0.46fr) minmax(0, 0.54fr);
+    gap: 6px;
+  }
+  .ar-rush-bar { padding: 5px 7px; gap: 6px; }
+  .ar-rush-btn { height: 30px; padding: 0 8px; font-size: 11px; }
+  .ar-queue-btn { min-height: 32px; min-width: 110px; padding: 4px 7px; font-size: 11px; }
+}
+
+/* ---- Ultra-Narrow Foldable Cover (e.g. 344x882 Galaxy Z Fold Cover) ---- */
+@media (max-width: 360px) {
+  .ar-top-actions .ar-btn,
+  .ar-top-actions .ar-btn-sm { padding: 0 3px; font-size: 10px; }
+  .ar-stage-bezel { flex: 0 0 96px; width: 96px; height: 96px; }
+  .ar-toggle { min-height: 28px; padding: 2px 6px; font-size: 11px; }
+  .ar-h1 { font-size: 14px; }
+}
+
+/* ============================================================================
+   Checkpoint 7B: Lively Shift-Arcade Palette + Interactive Pixel Nametag
+   + Full Laptop/Desktop Structured Workbench + 0px-Clip Mobile Topbar
+   ============================================================================ */
+body {
+  background: var(--bg);
+}
+
+.ar-topbar {
+  background: var(--panel);
+  border-bottom: 2px solid var(--line);
+}
+
+.ar-hud-chip,
+.ar-wage-ticker,
+.ar-toggle,
+.ar-wtab,
+.ar-crt-wrap,
+.ar-pace-canvas,
+.ar-stage-bezel,
+.ar-street-stage,
+.ar-stage-wrap {
+  background: var(--surface-in);
+  border-color: var(--line);
+}
+
+.ar-wage-ticker {
+  border-color: var(--teal);
+  color: var(--ink);
+}
+
+.ar-wage-ticker strong {
+  color: var(--gold);
+}
+
+.ar-toggle[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--paper-ink);
+  border-color: var(--teal);
+}
+
+.ar-vn-card,
+.ar-open-card,
+.ar-deck-panel {
+  background: var(--panel);
+  border-color: var(--line);
+  box-shadow: var(--shadow-lg);
+}
+
+.ar-vn-header,
+.ar-rush-bar,
+.ar-vn-box,
+.ar-open-right,
+.ar-vn-memo,
+.ar-open-zones-box {
+  background: var(--surface-in);
+  border-color: var(--line);
+}
+
+.ar-vn-speech-frame,
+.ar-open-quote-frame,
+.ar-vn-advance-pad,
+.ar-vn-pad-note,
+.ar-open-spec {
+  background: var(--panel);
+  border-color: var(--line);
+}
+
+.ar-pixel-pill {
+  background: var(--teal);
+  color: #0e1a24;
+  border-color: #101724;
+}
+
+.ar-ready-chip {
+  padding: 3px 8px;
+  background: var(--surface-in);
+  border: 2px solid var(--teal);
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+/* ---- Interactive Pixel Staff Nametag Badge (Directly Under Character) ---- */
+.ar-nametag-badge {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--paper);
+  color: var(--paper-ink);
+  border: 3px solid #101724;
+  box-shadow: 3px 3px 0 #101724;
+  cursor: text;
+  overflow: hidden;
+}
+
+.ar-nametag-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px 8px;
+  background: var(--acc);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  border-bottom: 2px solid #101724;
+}
+
+.ar-nametag-pin {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  border: 1px solid #101724;
+  flex-shrink: 0;
+}
+
+.ar-nametag-edit {
+  color: #fff6d6;
+  font-size: 10px;
+}
+
+.ar-nametag-field {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 10px 4px;
+}
+
+.ar-nametag-input {
+  width: 100%;
+  max-width: 150px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px dashed #4e6488;
+  color: var(--paper-ink);
+  font-size: 16px;
+  font-weight: 900;
+  text-align: center;
+  padding: 1px 4px;
+  outline: none;
+}
+
+.ar-nametag-badge:focus-within {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.ar-nametag-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 16px;
+  background: var(--acc);
+  flex-shrink: 0;
+  animation: arCursorBlink 0.9s steps(2, end) infinite;
+}
+
+.ar-nametag-badge:focus-within .ar-nametag-cursor {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes arCursorBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-nametag-cursor { animation: none; opacity: 0.85; }
+}
+
+.ar-nametag-sub {
+  display: block;
+  text-align: center;
+  padding: 2px 6px 4px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #465878;
+}
+
+/* ---- Wardrobe Body & Pane Titles ---- */
+.ar-wardrobe-body {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.ar-pane-title {
+  display: none;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px dashed var(--line);
+  font-size: 11.5px;
+  font-weight: 900;
+  color: var(--teal);
+  letter-spacing: 0.03em;
+}
+
+.ar-pane-pip {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  border: 1px solid #101724;
+}
+
+.ar-pace-inline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ar-pace-inline .ar-pace-row {
+  width: 200px;
+  flex-shrink: 0;
+}
+
+.ar-pace-inline .ar-crt-wrap {
+  width: 190px;
+  flex-shrink: 0;
+}
+
+.ar-pace-inline .ar-pace-canvas {
+  height: 52px;
+}
+
+/* ---- Laptop & Desktop (min-width: 900px & min-height: 620px):
+   ZERO empty void! Show ALL 3 structured modules simultaneously with 0px scroll! ---- */
+@media (min-width: 900px) and (min-height: 620px) {
+  .ar-customize {
+    grid-template-columns: 300px minmax(0, 1fr);
+    max-height: min(640px, 100%);
+  }
+  .ar-avatar-box {
+    justify-content: center;
+    gap: 10px;
+  }
+  .ar-stage-bezel {
+    max-width: 268px;
+    max-height: 268px;
+    margin: 0 auto;
+  }
+  .ar-wtab-bar {
+    display: none;
+  }
+  .ar-pane-title {
+    display: flex;
+  }
+  .ar-wardrobe-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .ar-wtab-pane,
+  .ar-wtab-pane.hidden {
+    display: grid !important;
+    flex: 0 0 auto;
+    background: var(--surface-in);
+    border: 2px solid var(--line);
+    padding: 8px 11px;
+    gap: 7px 12px;
+  }
+  .ar-wtab-pane.ar-wtab-pace {
+    grid-template-columns: 1fr;
+    padding: 7px 11px;
+    gap: 6px;
+  }
+  .ar-field label {
+    font-size: 11.5px;
+  }
+  .ar-toggle {
+    min-height: 30px;
+    padding: 3px 8px;
+    font-size: 12px;
+  }
+}
+
+/* ---- Mobile Portrait Topbar 0px-Clip Fix & Street Tight Hug ---- */
+@media (max-width: 640px) {
+  .ar-topbar {
+    flex: 0 0 auto;
+    overflow: visible;
+    flex-wrap: wrap;
+    padding: 4px 6px;
+    gap: 4px;
+  }
+  .ar-brand-btn {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 30px;
+    min-height: 30px;
+    padding: 0;
+    justify-content: center;
+  }
+  .ar-top-actions {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px;
+    flex-wrap: nowrap;
+  }
+  .ar-top-actions .ar-btn,
+  .ar-top-actions .ar-btn-sm {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 62px;
+    height: 30px;
+    min-height: 30px;
+    padding: 0 3px;
+    font-size: 10.5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ar-avatar-box {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 6px 8px;
+  }
+  .ar-wage-ticker {
+    grid-column: 1 / -1;
+    padding: 3px 6px;
+    font-size: 11px;
+  }
+  .ar-stage-bezel {
+    width: 108px;
+    height: 108px;
+    max-height: 108px;
+    margin: 0;
+  }
+  .ar-nametag-top { font-size: 9.5px; padding: 2px 6px; }
+  .ar-nametag-field { padding: 4px 6px 2px; }
+  .ar-nametag-input { font-size: 14px; max-width: 110px; }
+  .ar-nametag-sub { font-size: 10px; }
+  .ar-ready-chip { display: none; }
+  .ar-street-stage {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+  .ar-street-canvas {
+    width: 100%;
+    height: auto;
+  }
+  #secStreet {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  .ar-store-strip {
+    flex: 1 1 0;
+    align-content: start;
+    gap: 6px;
+  }
+  .ar-store-row {
+    min-height: 54px;
+    padding: 8px 4px;
+    gap: 5px;
+    border-top: 3px solid var(--teal);
+  }
+  /* Mobile Portrait Play: Full-width legible stage + zero-scrollbar bottom deck */
+  .ar-play-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    height: 100%;
+    min-height: 0;
+  }
+  .ar-stage-wrap {
+    flex: 0 0 auto;
+    height: auto;
+    padding: 4px;
+    gap: 4px;
+  }
+  .ar-stage-canvas {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    max-height: 170px;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+  }
+  .ar-rush-bar { padding: 3px 6px; gap: 6px; }
+  .ar-fever-top { font-size: 10px; }
+  .ar-fever-track { height: 7px; }
+  .ar-rush-btn { height: 24px; padding: 0 7px; font-size: 10.5px; gap: 4px; }
+  .ar-rush-kbd { width: 15px; height: 15px; font-size: 10px; }
+  .ar-queue-strip { flex-wrap: nowrap; overflow-x: auto; gap: 4px; }
+  .ar-queue-btn { min-height: 24px; min-width: 120px; padding: 2px 6px; font-size: 10.5px; gap: 2px; }
+  .ar-deck-panel {
+    flex: 1 1 0;
+    min-height: 0;
+    height: auto;
+    padding: 5px 8px;
+    gap: 3px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-y: auto;
+  }
+  .ar-deck-head { margin: 0; }
+  .ar-deck-head .ar-vn-nameplate { padding: 1px 6px; font-size: 10.5px; }
+  .ar-deck-head .ar-vn-step { font-size: 10px; }
+  .ar-deck-title { font-size: 13.5px; margin: 0; line-height: 1.2; }
+  .ar-deck-prompt { font-size: 11px; margin: 0; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ar-mg-arena,
+  .ar-mg-arena.is-gauge,
+  .ar-mg-arena.is-sort {
+    height: 86px;
+    max-height: 86px;
+    width: 100%;
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+  .ar-mg-gauge-chip,
+  .ar-mg-chute-pill { padding: 2px 6px; font-size: 10.5px; }
+  .ar-mg-sort-card { padding: 4px 8px; font-size: 12.5px; }
+  .ar-choice-list { gap: 4px; }
+  .ar-choice-btn { min-height: 34px; padding: 5px 9px; font-size: 12px; }
+  .ar-deck-panel .ar-btn { min-height: 30px; padding: 3px 8px; font-size: 11.5px; }
 }

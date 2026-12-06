@@ -818,14 +818,17 @@ export function createPixelStageRenderer(canvas) {
       ctx.lineWidth = isFocused || isSpatialTarget ? 3 : 2;
       ctx.strokeRect(zx + 1, zy + 1, zw - 2, zh - 2);
 
-      // Compact label pill at bottom of station
-      ctx.fillStyle = '#2e222f';
-      ctx.fillRect(zx + 4, zy + zh - 24, zw - 8, 13);
-      ctx.fillStyle = '#e7d5b3';
-      ctx.font = 'bold 11px Pretendard, sans-serif';
+      // High-contrast readable label pill at bottom of station
+      ctx.fillStyle = isFocused ? '#182030' : '#1b2538';
+      ctx.fillRect(zx + 2, zy + zh - 27, zw - 4, 17);
+      ctx.strokeStyle = isFocused ? '#f9c22b' : '#4e6488';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(zx + 2.5, zy + zh - 26.5, zw - 5, 16);
+      ctx.fillStyle = isFocused ? '#fbff86' : '#ffffff';
+      ctx.font = 'bold 14px Pretendard, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(z.label, zx + zw / 2, zy + zh - 17, zw - 12);
+      ctx.fillText(z.label, zx + zw / 2, zy + zh - 18, zw - 8);
 
       // Shrinking deadline progress bar directly inside the zone block
       if (queuedHere) {
