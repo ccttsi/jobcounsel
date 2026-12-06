@@ -2173,7 +2173,7 @@ function bindEvents() {
 
   let activeWardrobeTab = 'look';
   const applyWardrobeTab = (requestedTab) => {
-    const isDesktop = window.innerWidth >= 900;
+    const isDesktop = window.innerWidth >= 900 && window.innerHeight >= 560;
     let tab = requestedTab || activeWardrobeTab;
     if (isDesktop) {
       tab = tab === 'pace' ? 'pace' : 'look';
@@ -2565,7 +2565,7 @@ function bindEvents() {
   let bgmMutedUi = false;
   let sfxMutedUi = false;
   const syncTopbarLabels = () => {
-    const compact = window.innerWidth <= 640;
+    const compact = window.innerWidth <= 960 || window.innerHeight <= 520;
     const p = engine.getState().pace || 'normal';
     const paused = Boolean(engine.getState().paused);
     if ($('hudPaceBtn')) $('hudPaceBtn').textContent = compact ? (PACE_SHORT[p] || '보통') : `속도: ${PACE_LABELS[p] || '보통'}`;
@@ -2574,6 +2574,7 @@ function bindEvents() {
     if ($('pauseBtn')) $('pauseBtn').textContent = compact ? (paused ? '▶' : '⏸') : (paused ? '계속하기' : '일시정지');
     if ($('saveBtn')) $('saveBtn').textContent = '저장';
     if ($('accountBtn')) $('accountBtn').textContent = compact ? '계정' : '저장 계정';
+    syncCareerHud();
   };
 
   const applyPace = (nextPace, notify = false) => {
@@ -2734,7 +2735,7 @@ let activeCareerTab = 'shop';
 
 function syncCareerHud() {
   const rank = getRankInfo(careerState.xp || 0);
-  const compact = typeof window !== 'undefined' && window.innerWidth <= 640;
+  const compact = typeof window !== 'undefined' && (window.innerWidth <= 960 || window.innerHeight <= 520);
   const btn = $('careerBtn');
   if (btn) {
     btn.textContent = compact ? '상점' : `Lv.${rank.level} · ${(careerState.wallet || 0).toLocaleString()}원`;
