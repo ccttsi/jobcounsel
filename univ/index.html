@@ -15,6 +15,8 @@ document.documentElement.setAttribute('data-theme',t);})();
 <meta name="description" content="전국 대학·전문대학의 개설 학과를 찾아보고, 유사학과와 같은 계열 학과를 묶어 보는 직업상담 참고·실습 도구">
 <title>대학학과위키 · 전국 대학과 개설 학과</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@200;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* ═══ 개성 복구(2026-12-06) · 대학학과위키 = «시간표 모눈» ═══
@@ -215,6 +217,28 @@ html[data-jc-imm] .row .nm::before{transition:none}
 .per button,.filt .fb,nav.pg button{min-height:44px}.per button,nav.pg button{min-width:44px}
 /* 휴대폰 360px 미만: 띄어쓰기 없는 제목(대학학과위키)이 잘리지 않게 개념 아이콘을 접는다(2026-11-30) */
 @media (max-width:359px){.hd .brand .jc-hic,header .brand .jc-hic{display:none}}
+
+/* 개성 보강(2026-12-06 태화님 지시) — 글꼴 «IBM Plex Sans KR»(OFL): 아주 얇은 큰 숫자(200)와 칸 숫자·제목(700).
+   멍때림(assets/idle.js 박자, 매 분 00초 5초): n=1 목록 이름에 형광펜이 위에서부터 한 번 칠해졌다 지워짐 ·
+   n=2 남색 칸이 큰 숫자 위를 한 번 지나감 · n=3 지역 기둥이 숨 쉬듯 한 번 낮아졌다 섬. */
+:root{--univ-f:"IBM Plex Sans KR","Pretendard Variable",Pretendard,sans-serif}
+.uh .bn,.cells dd,.col b,.scope b,.uh .k,h2,.sec h3{font-family:var(--univ-f)}
+.uh .bn{font-weight:200}
+.cells dd{font-weight:700}
+.cells div{transition:transform .25s var(--ease)}
+@media (hover:hover){.cells div:hover{transform:translateY(-2px)}}
+@keyframes uIdleHl{0%,100%{transform:scaleX(0)}40%,62%{transform:none}}
+@keyframes uIdleWipe{0%{transform:translateX(-101%)}42%,58%{transform:translateX(0)}100%{transform:translateX(101%)}}
+@keyframes uIdleCol{0%,100%{transform:scaleY(var(--h,1))}45%{transform:scaleY(calc(var(--h,1) * .55))}}
+@media (prefers-reduced-motion:no-preference){
+  html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) .row .nm::before{animation:uIdleHl 1.7s var(--ease) both}
+  html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) .row:nth-of-type(2) .nm::before{animation-delay:.12s}
+  html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) .row:nth-of-type(3) .nm::before{animation-delay:.24s}
+  html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) .row:nth-of-type(4) .nm::before{animation-delay:.36s}
+  html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) .row:nth-of-type(n+5) .nm::before{animation-delay:.48s}
+  html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .uh .big::after{animation:uIdleWipe 1.2s var(--ease) both}
+  html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .col i{animation:uIdleCol 1.4s var(--ease) both;animation-delay:calc(var(--i,0) * 40ms)}
+}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
@@ -470,6 +494,7 @@ fetch('../decalcomania/data/majors.json',{cache:'force-cache'}).then(function(r)
   .catch(function(){$('view').innerHTML='<p class="loading">자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';});
 })();
 </script>
+<script src="../assets/idle.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script>window.JC_FS_SKIP = ((window.JC_FS_SKIP ? window.JC_FS_SKIP + ',' : '') + '.uh .big');</script>
 <script src="../assets/prefs.js" defer></script>
