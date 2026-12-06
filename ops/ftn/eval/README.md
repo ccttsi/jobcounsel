@@ -52,6 +52,7 @@ python3 ops/ftn/eval/compare_ftn4.py --ftn ops/ftn/eval/ftn4_report_v17.json --a
 | v18 (2026-12-01 학습 · 12-02 추론) | **`ftn4_inputs_v18.jsonl`** (`system` 만 바뀜) | `ccttsi/witw-ftn4-eval-v18` | `ccttsi/ftn-4-compare-v18` | `ftn4_answers_v18.jsonl` | `ftn4_report_v18.json` · 비교 `ftn4_compare_v18.json` · 추론 기록 `ftn4_run_v18.json` |
 | v19 (2026-12-02 학습 · 12-03 추론·채점) | **`ftn4_inputs_v19.jsonl`** (`system` 만 바뀜 · sha256_16 `576e693c194163a3`) | `ccttsi/witw-ftn4-eval-v19` | `ccttsi/ftn-4-compare-v19` | `ftn4_answers_v19.jsonl` | `ftn4_report_v19.json` · 비교 `ftn4_compare_v19.json` · 추론 기록 `ftn4_run_v19.json` · 완료(불합격 2항 — 인용 83.1 · 안내 90.1) |
 | v20 (2026-12-03 학습 · 12-05 추론·채점) | **`ftn4_inputs_v20.jsonl`** (`system` 만 바뀜 · sha256_16 `903e40bca5b853b1` · 지침 1,754자) | `ccttsi/witw-ftn4-eval-v20` | `ccttsi/ftn-4-compare-v20` | `ftn4_answers_v20.jsonl` | `ftn4_report_v20.json` · 비교 `ftn4_compare_v20.json` · 추론 기록 `ftn4_run_v20.json` · 완료(불합격 1항 — 인용 86.7 · 안내 93.8 · 빼야 할 3문) |
+| v21 (2026-12-06 준비) | **`ftn4_inputs_v21.jsonl`** (`system` 만 바뀜 · sha256_16 `f14e02d1ae8ceb15` · 지침 1,952자) | `ccttsi/witw-ftn4-eval-v21` | `ccttsi/ftn-4-compare-v21` (라벨 `ftn3b-v21`) | — | — (푸시 전 · FTN4_COMPARISON.md §14) |
 
 - **입력은 판이 달라도 같은 파일입니다**(`sha256_16 = 1ff0689e427fa801`). 검색·근거·번호가 같아야 두 판을 견줄 수 있으므로 덤프를 다시 만들지 않습니다.
   **예외 — v18·v19·v20**: FTN 지침 요약(`guide_summary.md`)을 고칠 때마다 `system` 칸이 바뀝니다. v18 은 10번(refs 규칙)을 AUP `prompt.ts` 에 맞추면서
@@ -95,7 +96,7 @@ python3 ops/ftn/eval/compare_ftn4.py --ftn ops/ftn/eval/ftn4_report_v17.json --a
 - 다른 것: ① **지침 문장** — AUP 는 라이브 `prompt.ts` SYS(+유형 틀·보안 표식), FTN 은 학습 때 지침 요약
   (`ops/ftn/sources/guide_summary.md`). 각자 **서빙에서 실제로 쓰는 것**을 준다(그게 배포 모양이다).
   ② **답 모양** — AUP 는 JSON, FTN 은 평문 + 끝 `[[REFS:eN]]`(바꿔 넣는 자리는 러너 한 곳).
-  ③ **생성 설정** — AUP 는 Gemini temperature 0.3 · maxOutputTokens 1100, FTN 은 greedy · repetition_penalty 1.12 · 900토큰.
+  ③ **생성 설정** — AUP 는 Gemini temperature 0.3 · maxOutputTokens 1100, FTN 은 greedy · repetition_penalty 1.12 · v21 부터 `no_repeat_ngram_size` 8 · 900토큰.
 
 ## 지키는 선
 

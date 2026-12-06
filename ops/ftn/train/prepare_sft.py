@@ -27,6 +27,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "ops", "ftn"))
 
 import citation  # noqa: E402
+import distractors  # noqa: E402
 import sft_format  # noqa: E402
 
 SCHEMA = "witw-ftn-sft/1.0.0"
@@ -77,11 +78,15 @@ def leak_pool():
 
 
 def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, check_leak=True,
-            shape_citations=True):
+            shape_citations=True, inject_distractors=True):
     """(조립된 레코드, 보고서) — 파일은 쓰지 않는다. 노트북·시험이 이 함수를 부른다.
 
     `shape_citations`(기본 켬) — `citation.apply()` 로 ① 근거 순서 섞기 ② 답이 부른 자료를
     인용으로 확정하기(FTN-4 v17 의 «e1 습관» 을 데이터에서 없애는 자리).
+
+    `inject_distractors`(FTN-4 v21, 기본 켬) — 학습 근거에 «쓰지 않는 배경 조각»을 유형별
+    비율로 섞는다(`distractors.inject`). v20 까지 근거 목록에는 배경 섹터가 정답일 때만
+    들어 있어, 모델이 «모든 근거는 답에 쓸 자료»로 배운 것이 «빼야 할 자료 인용» 3문의 원인이었다.
     """
     base = base or DEFAULT_IN
     if isinstance(base, str):
@@ -94,6 +99,7 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
     pool, check_line = (leak_pool() if check_leak else (None, None))
     out, dropped, seen_ids, seen_q = [], [], set(), set()
     shaped = {"permuted": 0, "mentioned": 0, "coverage": 0, "unchanged": 0}
+    distractor_infos = []
 
     for split in ("train", "valid"):
         path = os.path.join(root, f"{split}.jsonl")
@@ -124,6 +130,9 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
             if question in seen_q:
                 dropped.append((ident, "같은 질문 중복"))
                 continue
+            if inject_distractors:
+                record, dinfo = distractors.inject(record)
+                distractor_infos.append(dinfo)
             if shape_citations:
                 record, info = citation.apply(record)
                 shaped["permuted" if info["permuted"] else "unchanged"] += 1
@@ -184,6 +193,7 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
         "refs": refs_stats(out),
         "citation": dict(shaped, enabled=bool(shape_citations), max_refs=citation.MAX_REFS,
                          top_share=citation.stats(out)["top_share"]),
+        "distractors": dict(distractors.stats(distractor_infos), enabled=bool(inject_distractors)),
         "refusal_share": round(
             sum(1 for r in out if r["meta"]["style"] == "거절") / len(out), 3) if out else 0.0,
         "drafts_included": sum(1 for r in out if r["meta"]["status"] == "draft"),
@@ -270,6 +280,8 @@ def main(argv=None):
     ap.add_argument("--no-leak-check", action="store_true", help="시험 문항 겹침 검사를 건너뛴다(권장하지 않음)")
     ap.add_argument("--no-citation-shape", action="store_true",
                     help="근거 순서 섞기·답이 부른 자료 인용 확정을 끈다(FTN-4 이전 판과 같은 모양)")
+    ap.add_argument("--no-distractors", action="store_true",
+                    help="배경 자료 잡음 주입을 끈다(v20 과 같은 근거 목록으로 재현할 때)")
     ap.add_argument("--dry-run", action="store_true", help="세어 보기만(파일 안 씀)")
     ap.add_argument("--check", action="store_true", help="커밋된 산출물이 지금 입력과 같은지(CI)")
     args = ap.parse_args(argv)
@@ -277,7 +289,8 @@ def main(argv=None):
     base = [os.path.join(ROOT, p) for p in args.frm] if args.frm else None
     rows, report = prepare(base, allow_draft=args.allow_draft, max_chars=args.max_chars,
                            limit=args.limit, check_leak=not args.no_leak_check,
-                           shape_citations=not args.no_citation_shape)
+                           shape_citations=not args.no_citation_shape,
+                           inject_distractors=not args.no_distractors)
     report["fingerprint"] = digest(rows)
     if args.tokenizer:
         report["tokens"] = token_lengths(rows, args.tokenizer, args.max_seq_len)
@@ -323,7 +336,7 @@ def main(argv=None):
         json.dump(report, fh, ensure_ascii=False, indent=2, sort_keys=True)
         fh.write("\n")
     print(json.dumps({k: report[k] for k in ("source", "kept", "dropped", "split", "drafts_included",
-                                            "refs", "citation", "fingerprint")},
+                                            "refs", "citation", "distractors", "fingerprint")},
                      ensure_ascii=False))
     print(f"저장: {args.out}/train.jsonl · valid.jsonl · manifest.json")
     return 0

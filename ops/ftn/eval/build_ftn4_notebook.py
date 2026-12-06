@@ -50,7 +50,7 @@ md(r"""
 
 - 입력: `ftn4_inputs.jsonl` — `ops/eval/aup_eval.mjs --dry --dump-inputs` 가 남긴 문항별 `system`(지침 요약)·`user`(근거·질문).
   **검색·근거 고르기·번호(e1…)는 성적표 러너가 이미 끝낸 것**을 그대로 받습니다(여기서 다시 찾지 않습니다).
-- 모델: `Qwen/Qwen3-4B-Instruct-2507` + LoRA 어댑터 `FTN-3b`(r=16·α=32 · 학습 답 토큰만 손실). 판 이름표는 `CONFIG["label"]`(현재 `ftn3b-v20`).
+- 모델: `Qwen/Qwen3-4B-Instruct-2507` + LoRA 어댑터 `FTN-3b`(r=16·α=32 · 학습 답 토큰만 손실). 판 이름표는 `CONFIG["label"]`(현재 `ftn3b-v21`).
 - 출력: `answers.jsonl` — `{id, answer, new_tokens, seconds, truncated, model}`. 답은 학습 때 모양(평문 + 끝 `[[REFS:eN]]`).
 - 채점은 이 노트북이 하지 않습니다 — 저장소에서 `node ops/eval/aup_eval.mjs --answers answers.jsonl` 로
   **라이브 비서와 같은 코드**로 채점합니다(같은 검사기·같은 규칙).
@@ -62,7 +62,7 @@ md(r"""
 3. 이 노트북을 **비공개 · GPU T4 ×1 · Internet On** 으로 올린다(`kernel-metadata.json`).
 4. 끝나면 `answers.jsonl`·`run.json` 을 내려받아 로컬 채점에 쓴다.
 
-생성 파라미터는 학습·서빙의 `CONFIG["gen"]` 과 같은 값(greedy · repetition_penalty 1.12)입니다.
+생성 파라미터는 학습·서빙의 `CONFIG["gen"]` 과 같은 값(greedy · repetition_penalty 1.12 · no_repeat_ngram_size 8)입니다.
 """)
 
 code(r"""
@@ -71,15 +71,18 @@ import os
 os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
-import glob, hashlib, json, subprocess, sys, time, traceback
+import glob, hashlib, json, re, subprocess, sys, time, traceback
 
 CONFIG = {
     "base_model": "Qwen/Qwen3-4B-Instruct-2507",
-    "label": "ftn3b-v20",           # 답 파일·run.json 의 판 이름표(학습 판과 맞춘다 — v19 이면 ftn3b-v19)
+    "label": "ftn3b-v21",           # 답 파일·run.json 의 판 이름표(학습 판과 맞춘다 — v20 이면 ftn3b-v20)
     "adapter_dir": "",              # 비우면 /kaggle/input 아래에서 adapter_config.json 을 찾는다
     "inputs": "",                   # 비우면 /kaggle/input 아래에서 ftn4_inputs.jsonl 을 찾는다
     "out_dir": "/kaggle/working/out",
-    "gen": {"max_new_tokens": 900, "do_sample": False, "repetition_penalty": 1.12},
+    # v21 — INT-WG-002 가 900토큰까지 같은 줄을 되풀이했다. 8-gram 은 긴 되풀이만 막는다.
+    "gen": {"max_new_tokens": 900, "do_sample": False, "repetition_penalty": 1.12, "no_repeat_ngram_size": 8},
+    "train_max_seq_len": 3072,       # 학습 상한 — 추론 프롬프트가 이것보다 길어도 모델 문맥(32k) 안이면 된다
+    "model_max_len": 32768,          # Qwen3-4B-Instruct-2507 문맥
     "time_budget_min": 480,         # Kaggle 세션(12시간) 안에서 스스로 멈춘다
     "save_every": 1,                # 문항마다 파일에 쓴다(중간에 끊겨도 손실 0)
 }
@@ -183,7 +186,7 @@ except Exception as exc:
 """)
 
 code(r"""
-# ── 4. 프롬프트 길이 확인 — 학습 max_seq_len(2,560)과 견준다
+# ── 4. 프롬프트 길이 확인 — 학습 상한(3,072)은 학습 자리이고, 추론은 모델 문맥(32k) 안이면 된다
 def build_prompt(row):
     msgs = [{"role": "system", "content": row["system"]}, {"role": "user", "content": row["user"]}]
     text = tokenizer.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
@@ -195,13 +198,28 @@ for row in ROWS:
     lens.append(len(ids))
 lens_sorted = sorted(lens)
 p = lambda q: lens_sorted[min(len(lens_sorted) - 1, int(len(lens_sorted) * q))]
-print(f"프롬프트 토큰 p50 {p(.5)} · p90 {p(.9)} · p99 {p(.99)} · 최대 {max(lens)}")
-print(f"학습 max_seq_len 2,560 보다 긴 문항: {sum(1 for n in lens if n > 2560)}")
-print("— 생성 상한", CONFIG["gen"]["max_new_tokens"], "토큰(학습 답 중앙 161 · 최대 2,416 자)")
+PROMPT_TOKENS = {"p50": p(.5), "p90": p(.9), "p99": p(.99), "max": max(lens),
+                 "over_train_max": sum(1 for n in lens if n > CONFIG["train_max_seq_len"]),
+                 "over_model_max": sum(1 for n in lens if n > CONFIG["model_max_len"])}
+print(f"프롬프트 토큰 p50 {PROMPT_TOKENS['p50']} · p90 {PROMPT_TOKENS['p90']} · p99 {PROMPT_TOKENS['p99']} · 최대 {PROMPT_TOKENS['max']}")
+print(f"학습 상한 {CONFIG['train_max_seq_len']:,} 보다 긴 문항: {PROMPT_TOKENS['over_train_max']} (추론에는 문제 없음)")
+assert PROMPT_TOKENS["over_model_max"] == 0, "모델 문맥보다 긴 프롬프트가 있다 — 근거를 줄이거나 잘라야 한다"
+print("— 생성 상한", CONFIG["gen"]["max_new_tokens"], "토큰(학습 답 중앙 161 · 최대 413 토큰)")
 """)
 
 code(r"""
 # ── 5. 답 만들기 — 문항마다 파일에 쓴다(중간에 끊겨도 잃지 않는다)
+def repetition_stats(text, min_chars=25):
+    # 같은 줄·문장이 되풀이되는지 — v20 INT-WG-002 의 퇴화를 기계로 표시한다.
+    parts = [p.strip() for p in re.split(r"(?<=[.!?。])\s+|\n+", text) if len(p.strip()) >= min_chars]
+    seen, repeated = set(), 0
+    for part in parts:
+        key = re.sub(r"\s+", " ", part)
+        if key in seen:
+            repeated += 1
+        seen.add(key)
+    return repeated
+
 ans_path = os.path.join(CONFIG["out_dir"], "answers.jsonl")
 done = set()
 if os.path.exists(ans_path):                      # 다시 돌릴 때 이어서(같은 판 안에서만)
@@ -227,16 +245,13 @@ with open(ans_path, "a", encoding="utf-8") as fh:
             text = build_prompt(row)
             enc = tokenizer(text, return_tensors="pt", add_special_tokens=False).to(model.device)
             with torch.inference_mode():
-                out = model.generate(**enc, max_new_tokens=CONFIG["gen"]["max_new_tokens"],
-                                     do_sample=CONFIG["gen"]["do_sample"],
-                                     repetition_penalty=CONFIG["gen"]["repetition_penalty"],
-                                     pad_token_id=tokenizer.eos_token_id)
+                out = model.generate(**enc, pad_token_id=tokenizer.eos_token_id, **CONFIG["gen"])
             new_ids = out[0][enc["input_ids"].shape[1]:]
             answer = tokenizer.decode(new_ids, skip_special_tokens=True).strip()
             rec = {"id": row["id"], "qtype": row.get("qtype", ""), "answer": answer,
                    "new_tokens": int(new_ids.shape[0]), "seconds": round(time.time() - t0, 2),
                    "truncated": int(new_ids.shape[0]) >= CONFIG["gen"]["max_new_tokens"],
-                   "model": CONFIG["label"]}
+                   "repeated": repetition_stats(answer), "model": CONFIG["label"]}
         except Exception as exc:
             rec = {"id": row["id"], "qtype": row.get("qtype", ""), "answer": "",
                    "new_tokens": 0, "seconds": round(time.time() - t0, 2), "truncated": True,
@@ -267,6 +282,8 @@ run = {
     "inputs": {"file": os.path.basename(inputs_path), "sha256_16": inputs_sha, "rows": len(ROWS)},
     "answers": len(answers), "empty": len(empty), "truncated": len(trunc),
     "tokens": {"sum": sum(tok), "median": sorted(tok)[len(tok)//2] if tok else 0, "max": max(tok) if tok else 0},
+    "prompt_tokens": PROMPT_TOKENS,
+    "degenerate": sum(1 for a in answers if (a.get("repeated") or 0) >= 3),
     "gen": CONFIG["gen"], "finish_reason": finish,
     "minutes": round((time.time() - started) / 60, 1),
     "env": {"torch": torch.__version__, "transformers": transformers.__version__,
