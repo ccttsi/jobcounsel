@@ -1493,9 +1493,9 @@ export function drawDowntownStreet(ctx, W, H, stores, selectedStoreId, hoveredSt
     ctx.textBaseline = 'middle';
     ctx.fillText(st.shortName || st.name, sbX + sbW / 2, sbY + sbH / 2, sbW - 12);
 
-    // Hi-Bit Boss sprite welcoming at doorway
+    // Hi-Bit Boss sprite welcoming at doorway (48x64 crisp integer px centered in doorway)
     if (drawBossFn && st.boss) {
-      drawBossFn(ctx, (gx + 86) * u, (gy + 32) * u, 3, st.boss.spriteId, (frame + idx) % 2);
+      drawBossFn(ctx, (gx + 82) * u, (gy + 29) * u, 4, st.boss.spriteId, (frame + idx) % 2);
     }
 
     // Refined Golden Corner Reticle on Hover / Selection

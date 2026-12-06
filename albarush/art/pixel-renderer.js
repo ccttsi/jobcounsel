@@ -424,12 +424,15 @@ export function drawPlayerSprite(ctx, x, y, px, profile = {}, frame = 0) {
 }
 
 /**
- * 2025-2027 Ultra-Dense Semi-Realistic Hi-Bit 48x64 store boss sprite matching player density.
+ * 2025-2027 Ultra-Dense Semi-Realistic Hi-Bit 48x64 store boss sprite.
+ * Bespoke face, hairstyle, eyes, expression & outfit for all 6 bosses matching drawBossPortrait!
  */
 export function drawBossSprite(ctx, x, y, px, spriteId = 'boss_r', frame = 0) {
   const pal = BOSS_PALETTES[spriteId] || BOSS_PALETTES.boss_r;
   const skin = pal.female ? '#f5cba7' : '#e0ab82';
+  const skinHi = pal.female ? '#fde4c8' : '#f0c59e';
   const skinSh = pal.female ? '#cf9a76' : '#ba825c';
+  const skinDeep = '#8f5d42';
   const ink = '#1b141d';
   const u = Math.max(1, px * 0.25);
   const bob = Math.abs(frame) % 2 === 0 ? 0 : -1;
@@ -441,45 +444,204 @@ export function drawBossSprite(ctx, x, y, px, spriteId = 'boss_r', frame = 0) {
     ctx.fillRect(Math.round(ox + gx * u), Math.round(oy + (gy + bob) * u), Math.max(1, Math.round(w * u)), Math.max(1, Math.round(h * u)));
   };
 
-  // Contact shadow
+  // Ground contact shadow
   ctx.fillStyle = 'rgba(24, 18, 28, 0.42)';
   ctx.fillRect(Math.round(ox + 13 * u), Math.round(oy + 60 * u), Math.round(22 * u), Math.round(3 * u));
 
+  // Back hair for female bosses
+  if (spriteId === 'boss_a') {
+    r(12, 13, 24, 18, '#4d2b32');
+    r(13, 14, 22, 16, '#6b3e75');
+  } else if (spriteId === 'boss_s') {
+    r(13, 13, 22, 16, '#7a4841');
+  }
+
   // Legs & boots
-  r(16, 46, 6, 12, '#2e222f');
-  r(26, 46, 6, 12, '#2e222f');
-  r(15, 57, 7, 4, ink);
-  r(26, 57, 7, 4, ink);
-  r(16, 59, 5, 1, '#625565');
-  r(27, 59, 5, 1, '#625565');
+  const legW = pal.female ? 5 : 6;
+  const lx = pal.female ? 17 : 16;
+  r(lx, 47, legW, 11, '#2e222f');
+  r(26, 47, legW, 11, '#2e222f');
+  r(lx - 1, 57, legW + 1, 4, ink);
+  r(26, 57, legW + 1, 4, ink);
+  r(lx, 59, legW - 1, 1, '#625565');
+  r(27, 59, legW - 1, 1, '#625565');
 
-  // Coat / Blazer + Accent tie/apron + badge
-  r(12, 28, 24, 19, ink);
-  r(13, 29, 22, 17, pal.coat);
-  r(14, 29, 20, 2, pal.coatHi);
-  r(21, 29, 6, 17, pal.accent);
-  r(30, 33, 4, 3, '#f9c22b');
+  // Bespoke Outfit / Torso (gy=28..47)
+  const shL = pal.female ? 14 : 12;
+  const torW = pal.female ? 20 : 24;
+  r(shL, 28, torW, 20, ink);
+  if (spriteId === 'boss_r') {
+    // 강철수: Charcoal mechanic jacket + orange inner vest + wrench pin
+    r(13, 29, 22, 18, '#3e3546');
+    r(14, 29, 20, 2, '#625565');
+    r(18, 29, 12, 18, '#ea4f36');
+    r(22, 30, 4, 17, '#2e222f');
+    r(30, 34, 4, 2, '#f9c22b');
+  } else if (spriteId === 'boss_i') {
+    // 이박사: Crisp white lab coat + cyan tie + pocket pens
+    r(13, 29, 22, 18, '#ffffff');
+    r(13, 29, 2, 18, '#e7d5b3');
+    r(33, 29, 2, 18, '#e7d5b3');
+    r(20, 29, 8, 18, '#4d9be6');
+    r(23, 29, 2, 18, '#323353');
+    r(16, 35, 2, 4, '#ea4f36');
+  } else if (spriteId === 'boss_a') {
+    // 최아람: Dark artist smock + golden scarf + paint dab
+    r(15, 29, 18, 18, '#3e3546');
+    r(17, 29, 14, 4, '#f9c22b');
+    r(26, 32, 4, 10, '#f9c22b');
+    r(27, 33, 2, 8, '#fbff86');
+    r(17, 38, 3, 2, '#f68181');
+  } else if (spriteId === 'boss_s') {
+    // 한소라: Forest sweater + cream cafe apron + green paw badge
+    r(15, 29, 18, 18, '#239063');
+    r(18, 29, 12, 18, '#e7d5b3');
+    r(19, 30, 10, 16, '#ffffff');
+    r(22, 35, 4, 3, '#239063');
+    r(23, 36, 2, 1, '#91db69');
+  } else if (spriteId === 'boss_e') {
+    // 박대표: Luxury black blazer + white shirt + gold tie + lapel pin
+    r(13, 29, 22, 18, '#2e222f');
+    r(14, 29, 20, 2, '#484a77');
+    r(20, 29, 8, 18, '#ffffff');
+    r(23, 29, 2, 18, '#f9c22b');
+    r(16, 34, 3, 2, '#f9c22b');
+  } else {
+    // 정기준: Crisp white dress shirt + royal blue tie + staff badge
+    r(13, 29, 22, 18, '#ffffff');
+    r(13, 29, 2, 18, '#c7dcd0');
+    r(33, 29, 2, 18, '#c7dcd0');
+    r(23, 29, 2, 18, '#4d65b4');
+    r(29, 34, 4, 2, '#4d65b4');
+    r(30, 34, 2, 1, '#8fd3ff');
+  }
 
-  // Neck & Head
+  // Arms & hands
+  r(shL - 3, 29, 3, 12, ink);
+  r(shL - 2, 30, 2, 9, pal.coat);
+  r(shL - 2, 39, 2, 2, skin);
+  r(shL + torW, 29, 3, 12, ink);
+  r(shL + torW, 30, 2, 9, pal.coat);
+  r(shL + torW, 39, 2, 2, skin);
+
+  // Neck, Ears & Clear Sculpted Face (18u x 16u: gx=15..32, gy=10..25)
   r(21, 25, 6, 4, skinSh);
-  r(16, 10, 16, 15, ink);
-  r(17, 11, 14, 13, skin);
-  r(17, 22, 14, 2, skinSh);
+  r(13, 16, 2, 4, skinSh);
+  r(33, 16, 2, 4, skinSh);
+  r(14, 9, 20, 17, ink);
+  r(15, 10, 18, 15, skin);
+  r(17, 11, 14, 2, skinHi);
+  r(15, 23, 18, 2, skinSh);
+  // Subtle nose bridge shadow
+  r(23, 17, 2, 3, skinSh);
 
-  // Signature headwear / hair
-  r(15, 5, 18, 7, ink);
-  r(16, 6, 16, 6, pal.hat);
-  r(18, 6, 11, 2, pal.hatHi);
-  r(16, 10, 16, 2, pal.accent);
-
-  // Signature eyewear / goggles / eyes
-  r(17, 15, 6, 4, ink);
-  r(25, 15, 6, 4, ink);
-  r(23, 16, 2, 1, ink);
-  r(18, 16, 4, 2, pal.visor);
-  r(26, 16, 4, 2, pal.visor);
-  // Mouth
-  r(21, 21, 6, 1, '#4d2b32');
+  // Bespoke Face, Eyes, Expression & Hair/Headwear for each of the 6 Bosses!
+  if (spriteId === 'boss_r') {
+    // 강철수: Spiked hair + orange bandana + welding goggles pushed UP on forehead + visible rugged face!
+    r(13, 4, 22, 7, ink);
+    r(14, 5, 20, 5, '#3e3546');
+    r(14, 9, 20, 3, '#ea4f36'); // bandana
+    r(15, 6, 7, 4, '#625565'); // left goggle on forehead
+    r(26, 6, 7, 4, '#625565'); // right goggle on forehead
+    r(16, 7, 5, 2, '#f9c22b');
+    r(27, 7, 5, 2, '#f9c22b');
+    r(17, 7, 2, 1, '#fbff86');
+    r(28, 7, 2, 1, '#fbff86');
+    // Stubble jaw
+    r(15, 21, 18, 4, '#b8825c');
+    // Thick brows & sharp male eyes (NO blush, NO anime glint)
+    r(16, 14, 5, 1, ink);
+    r(27, 14, 5, 1, ink);
+    r(16, 16, 5, 2, '#ffffff');
+    r(27, 16, 5, 2, '#ffffff');
+    r(18, 16, 2, 2, ink);
+    r(28, 16, 2, 2, ink);
+    // Confident grin
+    r(20, 21, 8, 2, ink);
+    r(21, 21, 6, 1, '#ffffff');
+  } else if (spriteId === 'boss_i') {
+    // 이박사: Tousled dark hair + round cyan glasses with visible eyes inside
+    r(13, 4, 22, 7, ink);
+    r(14, 5, 20, 6, '#323353');
+    r(19, 3, 6, 2, '#323353');
+    r(22, 5, 6, 2, '#4d65b4');
+    r(14, 10, 2, 6, '#323353');
+    r(32, 10, 2, 6, '#323353');
+    // Round cyan glasses + visible pupils
+    r(15, 14, 8, 6, ink);
+    r(25, 14, 8, 6, ink);
+    r(23, 16, 2, 1, ink);
+    r(16, 15, 6, 4, '#8fd3ff');
+    r(26, 15, 6, 4, '#8fd3ff');
+    r(17, 15, 2, 1, '#ffffff');
+    r(27, 15, 2, 1, '#ffffff');
+    r(18, 16, 2, 2, ink);
+    r(28, 16, 2, 2, ink);
+    // Composed mouth
+    r(21, 22, 6, 1, skinDeep);
+  } else if (spriteId === 'boss_a') {
+    // 최아람 (Female): Tilted magenta artist beret + dark bob framing cheeks + female eyes w/ glint & blush!
+    r(12, 3, 24, 7, '#b33831');
+    r(15, 2, 18, 4, '#f68181');
+    r(22, 1, 3, 2, '#f9c22b');
+    r(14, 9, 20, 3, '#4d2b32');
+    r(14, 11, 2, 13, '#4d2b32');
+    r(32, 11, 2, 13, '#4d2b32');
+    // Expressive female eyes + lashes + white eye glint + soft blush
+    r(16, 14, 5, 1, ink);
+    r(27, 14, 5, 1, ink);
+    r(17, 15, 4, 4, ink);
+    r(27, 15, 4, 4, ink);
+    r(17, 15, 1, 1, '#ffffff');
+    r(27, 15, 1, 1, '#ffffff');
+    r(15, 19, 3, 1, '#f68181');
+    r(30, 19, 3, 1, '#f68181');
+    r(21, 22, 6, 1, '#b33831');
+  } else if (spriteId === 'boss_s') {
+    // 한소라 (Female): Warm brown hair bun + soft framing hair + gentle female eyes w/ glint & blush!
+    r(19, 1, 10, 5, '#7a4841');
+    r(21, 2, 6, 2, '#ad7757');
+    r(13, 5, 22, 6, '#7a4841');
+    r(14, 10, 2, 12, '#7a4841');
+    r(32, 10, 2, 12, '#7a4841');
+    // Gentle smiling female eyes + glint + blush
+    r(17, 15, 4, 3, '#4d2b32');
+    r(27, 15, 4, 3, '#4d2b32');
+    r(17, 15, 1, 1, '#ffffff');
+    r(27, 15, 1, 1, '#ffffff');
+    r(15, 19, 3, 1, '#f68181');
+    r(30, 19, 3, 1, '#f68181');
+    r(21, 22, 6, 1, '#b33831');
+  } else if (spriteId === 'boss_e') {
+    // 박대표 (Male): Slicked black hair w/ sheen + gold-rimmed dark shades + confident white-toothed grin!
+    r(13, 4, 22, 7, ink);
+    r(16, 5, 14, 2, '#625565');
+    // Gold-rimmed dark sunglasses
+    r(15, 14, 8, 5, '#f9c22b');
+    r(25, 14, 8, 5, '#f9c22b');
+    r(23, 15, 2, 2, '#f9c22b');
+    r(16, 15, 6, 3, ink);
+    r(26, 15, 6, 3, ink);
+    r(17, 15, 2, 1, '#fbff86');
+    r(27, 15, 2, 1, '#fbff86');
+    // Wide dealer grin
+    r(19, 21, 10, 2, ink);
+    r(20, 21, 8, 1, '#ffffff');
+  } else {
+    // boss_c 정기준 (Male): Neat side-part navy hair + crisp rectangular glasses w/ visible pupils!
+    r(13, 4, 22, 7, '#323353');
+    r(19, 6, 2, 4, '#8fd3ff');
+    // Rectangular glasses + visible dark pupils
+    r(15, 14, 8, 5, '#323353');
+    r(25, 14, 8, 5, '#323353');
+    r(23, 15, 2, 1, '#323353');
+    r(16, 15, 6, 3, '#8fd3ff');
+    r(26, 15, 6, 3, '#8fd3ff');
+    r(18, 15, 2, 2, ink);
+    r(28, 15, 2, 2, ink);
+    // Composed straight mouth
+    r(21, 22, 6, 1, skinDeep);
+  }
 }
 
 export function createPixelStageRenderer(canvas) {
