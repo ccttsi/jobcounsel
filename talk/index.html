@@ -439,6 +439,96 @@ mark{background:none;color:inherit;border-radius:3px;padding:0 1px}
 
 /* 2026-11-22(C3-25): 누르는 칸 44px — 이 화면에서 44px에 못 미치던 단추·칩·쪽 번호·입력칸 */
 h1.brand>a{min-height:44px;display:inline-flex;align-items:center}.filt .fb,.drill-h.jc-fold-h{min-height:44px}
+
+/* ═══ 개성 복구(2026-12-06) · 상담 대화 연습장 = «말풍선 대화장» ═══
+   재료: 둥근 말풍선(꼬리 모서리 하나만 각짐) — 내담자 말은 왼쪽 산호빛, 상담자 말은 오른쪽 먹청빛
+   글자: 고딕 800 대사 + 600 본문 / 색: 분홍빛 회백 + 산호 + 먹청
+   구조: 첫머리 = 내담자 말풍선(제목) → 상담자 답풍선(찾기) → 날짜 띠 같은 가운데 알약 → 장면 말풍선 묶음
+   서명: 장면 풍선에 올리면 꼬리 쪽을 축으로 살짝 들림 / 큰 글씨: 입력 중 점 세 개 뒤 제목 풍선이 꼬리에서 부풀어 나옴(처음 한 번) */
+:root{
+  --bg:#f5eee9;--panel:#fffaf7;--soft:#f0e5de;--line:#e8dbd2;--line-2:#d6c3b6;
+  --acc:#a8401c;--acc-soft:rgba(168,64,28,.09);
+  --vo:#24476b;--vo-soft:rgba(36,71,107,.08);--bub-c:#fbe3d8;--bub-v:#e4ebf3;
+}
+:root[data-jc-tone="sepia"]{--bg:#efe6da;--panel:#faf4ea}
+:root[data-theme="dark"]{
+  --bg:#110f12;--panel:#1a171b;--soft:#211d22;--line:#2a2529;--line-2:#3b3439;
+  --acc:#ff9b78;--acc-soft:rgba(255,155,120,.1);
+  --vo:#9cc2ea;--vo-soft:rgba(156,194,234,.1);--bub-c:#2b1f1c;--bub-v:#1b2330;
+}
+/* 첫머리: 내담자 말풍선 */
+.intro{margin-top:12px;padding:18px 20px 6px;background:var(--bub-c);border-radius:24px 24px 24px 6px;max-width:46em}
+.intro .eyebrow{color:var(--acc)}
+@media (max-width:599px){.intro{padding:14px 16px 2px}.find{padding:12px 14px 6px}.find-l{font-size:17px}.home-picks{gap:8px}.home-picks a{padding:10px 14px}}
+.intro .lead{color:var(--muted)}
+/* 상담자 답풍선 = 찾기 */
+.find{margin:14px 0 6px;padding:16px 18px 10px;background:var(--bub-v);border-radius:24px 24px 6px 24px}
+@media (min-width:900px){.find{margin-left:auto;max-width:min(100%,62em)}}
+.find-l{color:var(--vo)}
+.find .in{border-radius:16px;box-shadow:none;border-color:var(--line-2);background:var(--panel)}
+.find .in:focus{border-color:var(--vo)}
+.find .btn-p{border-radius:16px;background:var(--vo);border-color:var(--vo);color:var(--panel)}
+:root[data-theme="dark"] .find .btn-p{background:var(--vo);color:#0d1520;border-color:var(--vo)}
+.filt-l{color:var(--vo)}
+.fb-s{border-radius:16px 16px 16px 4px;background:var(--panel);border-color:var(--line-2);box-shadow:none}
+.fb-s:hover{border-color:var(--acc);color:var(--acc)}
+/* 큰 화면: 묻고 답하는 두 풍선이 한 줄에서 엇갈려 선다(답은 조금 아래에서) */
+@media (min-width:1000px){
+  body[data-view="home"] #view{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);column-gap:16px;align-items:start}
+  body[data-view="home"] #view>*{grid-column:1/-1}
+  body[data-view="home"] #view>.intro{grid-column:1;margin-bottom:0}
+  body[data-view="home"] #view>.find{grid-column:2;grid-row:1/span 2;margin:40px 0 0;max-width:none}
+  body[data-view="home"] .intro h2{font-size:clamp(27px,2.6vw,36px)}
+  /* 왼쪽: 제목 풍선 → 장면 말풍선 / 오른쪽: 찾기 답풍선 → 오늘의 한 문제 */
+  body[data-view="home"] #view>.or{grid-column:1;grid-row:2;margin-top:16px}
+  body[data-view="home"] #view>.home-picks{grid-column:1;grid-row:2/span 3;align-self:start;margin-top:56px!important;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
+  body[data-view="home"] #view>.drill{grid-column:2;grid-row:3/span 2;margin-top:20px}
+  body[data-view="home"] .home-picks a{min-height:0;padding:10px 14px}
+  body[data-view="home"] .hp-no{width:44px;height:44px;font-size:22px}
+  body[data-view="home"] .hp-tx b{font-size:17.5px}
+  body[data-view="home"] .hp-tx small{display:none}
+  body[data-view="home"] #view>.or{margin-top:12px}
+  body[data-view="home"] #view>.intro{padding-bottom:2px}
+}
+/* 연습 문제: 내담자 말은 산호 풍선, 보기는 상담자 답풍선 */
+.drill-c{border-radius:20px 20px 20px 6px;background:var(--bub-c)}
+.op{border-radius:18px 18px 6px 18px;transition:border-color .15s,opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){.op:not([aria-disabled]):hover{border-color:var(--vo);transform:translateX(-4px)}}
+.drill{border-top:1px solid var(--line-2)}
+/* 날짜 띠처럼 가운데 알약 */
+.or{justify-content:center}
+.or::before,.or::after{display:none}
+.or span{padding:4px 14px;border-radius:999px;background:var(--soft);color:var(--muted)}
+/* 장면 = 말풍선 묶음(번갈아 꼬리) */
+.home-picks{gap:12px}
+@media (min-width:700px){.home-picks{column-gap:14px}}
+.home-picks li{display:flex}
+.home-picks a{flex:1;border:0;border-radius:22px 22px 22px 6px;padding:14px 16px;background:var(--panel);box-shadow:0 1px 0 var(--line-2);transform-origin:0 100%;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.home-picks li:nth-child(even) a{border-radius:22px 22px 6px 22px;transform-origin:100% 100%}
+.home-picks li:nth-child(even) .hp-no{background:var(--vo-soft)}
+@media (hover:hover){.home-picks a:hover{transform:translateY(-4px) rotate(-.6deg)}.home-picks li:nth-child(even) a:hover{transform:translateY(-4px) rotate(.6deg)}}
+.home-picks a:hover b{color:var(--acc)}
+.home-picks li:nth-child(even) a:hover b{color:var(--vo)}
+/* 왼쪽 막대 → 말풍선 */
+.warn{border-left:0;padding:10px 14px;background:var(--acc-soft);border-radius:16px 16px 16px 4px}
+.dbl-o,.dt-o{border-left:0;border-radius:16px 16px 4px 16px;background:var(--bub-v)}
+.hit-i{background:var(--bub-c)}
+.pg button[aria-current="true"]{border-radius:999px}
+.pk{border-radius:18px 18px 18px 4px}
+.pk[aria-current="page"]{background:var(--bub-c)}
+/* 휴대폰: 말풍선마다 되풀이되는 «이럴 때» 꼬리표는 접는다(화면 분량) */
+@media (max-width:599px){.home-picks .hp-tx small{display:none}.home-picks a{min-height:72px}}
+
+/* 큰 글씨: 입력 중 점 셋 → 제목 풍선이 꼬리에서 부풀어 나옴(처음 한 번 — talk-seen이 붙으면 다시 안 돎) */
+@keyframes tkPop{from{opacity:0;transform:scale(.55)}}
+@keyframes tkDots{0%,100%{opacity:0}15%,70%{opacity:1}}
+#view{position:relative}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-jc-imm]):not(.talk-seen) body[data-view="home"] .intro{transform-origin:0 100%;animation:tkPop .5s cubic-bezier(.2,1.3,.4,1) .75s both}
+  html:not([data-jc-imm]):not(.talk-seen) body[data-view="home"] #view::before{content:"";position:absolute;left:0;top:12px;width:64px;height:36px;border-radius:18px 18px 18px 6px;pointer-events:none;
+    background:radial-gradient(circle,var(--acc) 3.5px,transparent 4.5px) 16px 50%/12px 12px no-repeat,radial-gradient(circle,var(--acc) 3.5px,transparent 4.5px) 26px 50%/12px 12px no-repeat,radial-gradient(circle,var(--acc) 3.5px,transparent 4.5px) 36px 50%/12px 12px no-repeat,var(--bub-c);
+    animation:tkDots .8s linear both}
+}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
@@ -471,6 +561,7 @@ h1.brand>a{min-height:44px;display:inline-flex;align-items:center}.filt .fb,.dri
       <nav id="picks"></nav>
     </aside>
     <main id="view"><p class="loading">연습장을 펼치는 중입니다…</p></main>
+<script>/* 첫머리 말풍선은 처음 한 번만 부풀어 나온다 */setTimeout(function(){document.documentElement.classList.add('talk-seen');},1600);</script>
   </div>
 
   <p class="foot">이 연습장의 예문과 사례는 자료실이 새로 쓴 연습용 문장이며, 사례 속 인물은 지어낸 사람입니다. 상담 이론서와 교재의 문장을 옮기지 않았습니다. 바탕 이론과 출처는 「이 연습장에 대해」에 있습니다. AI의 도움을 받아 만든 비공식 학습 자료이며, 어떤 기관의 공식 지침도 아닙니다.</p>
