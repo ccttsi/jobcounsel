@@ -66,7 +66,7 @@
     return h;
   }
   function rowsHtml() {
-    return list().map(function (e) { var n = +e.id.replace('enc', ''); return '<button type="button" class="row" data-enc="' + e.id + '" aria-current="' + (UI.enc === e.id) + '" style="--c:' + (e.legal_flag === 'violation_alert' ? 'var(--alert)' : e.legal_flag === 'caution' ? 'var(--warn)' : 'transparent') + '"><span class="no num">' + n + '</span><span class="nm">' + esc(e.question.length > 40 ? e.question.slice(0, 40) + '…' : e.question) + '<small>' + esc(MODE[e.sub_mode].label) + ' · ' + e.time_limit_sec + '초</small></span><span class="lg" aria-hidden="true"></span></button>'; }).join('');
+    return list().map(function (e) { return '<button type="button" class="row" data-enc="' + e.id + '" aria-current="' + (UI.enc === e.id) + '" style="--c:' + (e.legal_flag === 'violation_alert' ? 'var(--alert)' : e.legal_flag === 'caution' ? 'var(--warn)' : 'transparent') + '"><span class="no" aria-hidden="true"></span><span class="nm">' + esc(e.question.length > 40 ? e.question.slice(0, 40) + '…' : e.question) + '<small>' + esc(MODE[e.sub_mode].label) + ' · ' + e.time_limit_sec + '초</small></span><span class="lg" aria-hidden="true"></span></button>'; }).join('');
   }
   function pips(n) { var h = '<span class="pips" aria-label="압박 ' + n + '단계 · ' + esc((PR[n] || {}).label || '') + '">'; for (var i = 1; i <= 5; i++) h += '<i class="' + (i <= n ? 'on' : '') + '"></i>'; return h + '</span>'; }
   function canFlip(e, i) {
