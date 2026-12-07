@@ -325,7 +325,87 @@ button{font-family:inherit;font-size:inherit;color:inherit;letter-spacing:inheri
   .hd .rst svg{position:relative;color:var(--acc)}
 }
 @media (max-width:380px){.hd .brand{font-size:13.5px}}
+
+/* ── 개성 복구 CP14 «우체국 분류대» — 크라프트 바탕 + 항공 우편 봉투(빨강·파랑 사선 테) + 우표 + 나무 분류함 칸 ── */
+:root{
+  --bg:#efe8dc;--panel:#fbf8f1;--soft:#e9e0d0;--line:#ddd2bf;--line-2:#c9baa0;
+  --ink:#2a231c;--muted:#5f554a;--dim:#685e53;
+  --acc:#2b4b8c;--acc-soft:rgba(43,75,140,.10);--on-acc:#fbf8f1;
+  --va-red:#c4372f;--va-kraft:#dcc8a4;--va-kraft-2:#c3a97c;--va-kraft-ink:#2c2014;
+  --va-hand:"Hi Melody",var(--sans);
+}
+:root[data-theme="dark"]{
+  --bg:#100e0c;--panel:#1a1714;--soft:#221e1a;--line:#2e2924;--line-2:#3e3731;
+  --ink:#ece6dc;--muted:#b0a698;--dim:#a2988a;
+  --acc:#9db7f2;--acc-soft:rgba(157,183,242,.13);--on-acc:#0c1428;
+  --va-red:#ef7d72;--va-kraft:#4a3a26;--va-kraft-2:#3a2d1d;--va-kraft-ink:#f1e5d0;
+}
+.card .nm,.dcard .nm,.t5 .h .v,.rank .t,.scale .sc-hd .t,.result h3,.bin .bn,.intro h2{font-family:var(--va-hand);font-weight:400;letter-spacing:0}
+.card .nm{font-size:30px}.dcard .nm{font-size:27px}.bin .bn{font-size:21px;line-height:1.15}.intro h2{font-size:clamp(25px,3.8vw,33px)}
+.rank .t,.scale .sc-hd .t,.result h3{font-size:23px}.t5 .h .v{font-size:20px}
+.intro .kick{background:transparent;padding:0;color:var(--dim)}
+/* 진행 = 우편 경로(번호 상자 대신 점선 길, 지금 구간만 실선) */
+.steps li{background:transparent;border:0;border-radius:0;border-bottom:3px dashed var(--line-2);padding:8px 4px}
+.steps li b{display:none}
+.steps li.on{background:transparent;border-bottom:3px solid var(--acc)}
+/* 봉투 = 항공 우편 사선 테 */
+.card,.dcard{border:6px solid transparent;border-radius:5px;
+  background:linear-gradient(var(--panel),var(--panel)) padding-box,
+    repeating-linear-gradient(135deg,var(--va-red) 0 9px,var(--panel) 9px 15px,var(--acc) 15px 24px,var(--panel) 24px 30px) border-box;
+  box-shadow:0 2px 0 rgba(60,45,25,.12),0 14px 24px -18px rgba(60,45,25,.45)}
+.card::before,.dcard::before{display:none}
+.ghost{border:0;border-radius:5px;background:var(--va-kraft)}
+.ghost.g2{background:var(--va-kraft-2)}
+/* 장 번호 = 우표(점선 톱니) */
+.cardnum{border:0;border-radius:0;background:var(--panel);color:var(--acc);outline:2px dotted var(--line-2);outline-offset:-1px;padding:3px 8px;transform:rotate(3deg);left:auto;right:12px}
+.undo{border-radius:4px}
+/* 세 더미 = 나무 분류함 칸 */
+.bin{border:0;border-radius:3px;background:var(--va-kraft);color:var(--va-kraft-ink);
+  box-shadow:inset 0 10px 14px -8px rgba(0,0,0,.4),inset 0 0 0 4px var(--va-kraft-2);
+  transition:transform .22s cubic-bezier(.3,1.5,.5,1),background-color .2s}
+.bin .bc{color:var(--va-kraft-ink);opacity:.8}
+.bin.b-must .bn{color:#8a1d14}
+:root[data-theme="dark"] .bin.b-must .bn{color:#ffb0a6}
+.bin.b-must.hot,.bin.b-nice.hot,.bin.b-no.hot{background:var(--panel);border:0;transform:scale(1.03)}
+.bin.b-must.full{box-shadow:inset 0 10px 14px -8px rgba(0,0,0,.4),inset 0 0 0 4px var(--va-red)}
+/* 칸 개수 = 둥근 소인 */
+.bin .cnt{top:-11px;border:1.5px solid var(--acc);border-radius:50%;min-width:28px;height:28px;display:grid;place-items:center;padding:0 4px;background:var(--panel);color:var(--acc);transform:rotate(-8deg)}
+/* 저울질·순서·결과 판 = 분류대 */
+.table,.scale,.rank,.result{border:0;border-radius:4px}
+.table{background:repeating-linear-gradient(0deg,transparent 0 34px,rgba(120,95,60,.06) 34px 35px),var(--panel)}
+.beam .pan{stroke:var(--va-red)}
+.ritem{border:0;border-radius:3px;background:var(--soft)}
+.ritem .no{border-radius:0;outline:2px dotted var(--panel);outline-offset:-3px;background:var(--acc);font-family:var(--va-hand);font-weight:400;font-size:17px}
+.ritem .mv button{border:0;border-radius:4px;background:var(--panel)}
+.go button,.acts button{border-radius:4px}
+.t5{border:0;border-radius:3px;background:var(--soft)}
+.t5::before{border:0}
+.t5 .h .n{display:grid;place-items:center;min-width:24px;height:24px;border:1.5px solid var(--acc);border-radius:50%;transform:rotate(-8deg)}
+.insight{border:0;border-radius:3px;background:var(--soft)}
+.next a{border:0;border-radius:3px;background:var(--soft)}
+.chip{border:0;border-radius:3px}
+.result .tape{border:0;border-radius:0;background:var(--va-kraft);color:var(--va-kraft-ink)}
+.hd .rst{border-radius:4px}
+@media (max-width:420px){.hd .brand{line-height:1.25}}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-jc-imm]) .card:not(.drag):not(.settle):hover{transform:rotate(-1.2deg) translateY(-3px)}
+  html:not([data-jc-imm]) .dcard:hover{transform:translate3d(0,-4px,0) rotate(-.8deg)}
+  /* 멍때림: n1 봉투가 살짝 흔들림 / n2 세 칸 소인이 차례로 다시 찍힘 / n3 아래 봉투 더미가 고쳐 쌓임 */
+  html[data-jc-idle] .card:not(.drag){animation:vaNudge 1.4s cubic-bezier(.3,1.4,.5,1) both}
+  html[data-jc-idle][data-jc-idle-n="2"] .card,html[data-jc-idle][data-jc-idle-n="3"] .card{animation:none}
+  html[data-jc-idle][data-jc-idle-n="2"] .bin .cnt{animation:vaStamp .7s cubic-bezier(.2,.9,.3,1.3) both}
+  html[data-jc-idle][data-jc-idle-n="2"] .bin:nth-child(2) .cnt{animation-delay:.3s}
+  html[data-jc-idle][data-jc-idle-n="2"] .bin:nth-child(3) .cnt{animation-delay:.6s}
+  html[data-jc-idle][data-jc-idle-n="3"] .ghost.g1{animation:vaShuffle 1.6s cubic-bezier(.3,1.3,.5,1) both}
+  html[data-jc-idle][data-jc-idle-n="3"] .ghost.g2{animation:vaShuffle2 1.6s cubic-bezier(.3,1.3,.5,1) .15s both}
+  @keyframes vaNudge{0%,100%{transform:none}30%{transform:rotate(-2deg) translateY(-3px)}60%{transform:rotate(1deg)}}
+  @keyframes vaStamp{0%{transform:rotate(-8deg) scale(1)}40%{transform:rotate(-14deg) scale(1.35);opacity:.6}100%{transform:rotate(-8deg) scale(1);opacity:1}}
+  @keyframes vaShuffle{0%,100%{transform:translate3d(6px,5px,0) rotate(1.4deg)}45%{transform:translate3d(14px,8px,0) rotate(3deg)}}
+  @keyframes vaShuffle2{0%,100%{transform:translate3d(-5px,2px,0) rotate(-1.1deg)}45%{transform:translate3d(-13px,6px,0) rotate(-3deg)}}
+}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hi+Melody&display=swap" rel="stylesheet">
 </head>
 <body data-jc-tool="values">
 <div class="wrap">
@@ -721,6 +801,7 @@ $('#rst').addEventListener('click',()=>{
 
 showCard();ghostVisible();refreshBins();
 </script>
+<script src="../assets/idle.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script src="../assets/prefs.js" defer></script>
 </body>
