@@ -294,6 +294,8 @@ body.a-root{background:var(--bg);color:var(--ink);font-family:var(--sans);font-s
   touch-action:pan-y;user-select:none;
 }
 .a-sis-pop.open{opacity:1;visibility:visible;pointer-events:auto;transform:translate3d(0,0,0)}
+/* 어둡게 테마의 --panel은 66% 반투명이라 팝업 아래 글자가 비쳤다(2026-12-07) — 같은 색의 불투명 판으로. */
+:root[data-theme="dark"] .a-sis-pop{background:#16181e}
 .a-sis-stage{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 0 10px;border-bottom:1px solid var(--line)}
 .a-sis-nav{
   min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);
@@ -4113,8 +4115,18 @@ window.addEventListener('jc-sync-change',function(){
     if(ds)ds.textContent=it.desc;
     if(go){go.href=it.href;go.textContent=it.cta;}
   }
+  /* 2026-12-07 태화님(휴대폰 363.jpg): 팝업은 단추 오른쪽 끝에 붙어 왼쪽으로 펼쳐지는데, 휴대폰에서는 단추가
+     화면 가운데쯤이라 왼쪽이 화면 밖으로 잘렸다. 열 때마다 화면 안(양옆 12px 이상)으로, 넘치면 화면 가운데로 오게 가로 자리(right)만 맞춘다(움직임 없음). */
+  function fit(){
+    pop.style.right='';
+    var r=pop.getBoundingClientRect(),vw=document.documentElement.clientWidth,M=12,dx=0;
+    if(r.left<M||r.right>vw-M)dx=Math.max(M,(vw-r.width)/2)-r.left;   // 넘치면 화면 가운데로(좌우 여백을 같게)
+    if(dx)pop.style.right=(-dx)+'px';
+  }
+  window.addEventListener('resize',function(){if(open)fit();});
   function setOpen(v){
     open=!!v;
+    if(open)fit();
     pop.classList.toggle('open',open);
     pop.setAttribute('aria-hidden',open?'false':'true');
     btn.setAttribute('aria-expanded',open?'true':'false');
