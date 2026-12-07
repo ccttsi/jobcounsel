@@ -296,6 +296,57 @@ html[data-jc-imm] .tabs{display:none}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style id="workfilter-camera">
+/* 개성 복구(2026-12-07) — «카메라 필터 다이얼»
+   재료: 흑연색 카메라 몸체(조건 판) + 위쪽 로렛(톱니 결) 띠 · 축마다 딸깍 멈추는 다이얼 칸 · 고른 칸엔 주황 눈금 표시 · 직무 목록은 밝은 인화지, 막대 여섯은 노출계
+   글꼴: Saira Condensed(축 이름·건수·수치 — 각인 숫자 결) + 본문 Pretendard
+   색: 흑연 몸체 + 주황 눈금 + 인화지 미색(목록) — 고른 직무는 주황 눈금
+   구조: 왼쪽 몸체(여섯 다이얼) → 가운데 인화지 목록 → 오른쪽 상세(기존)
+   손맛: 다이얼 칸을 누르면 위에 주황 삼각 눈금이 «딸깍» 떨어짐 · 왼쪽 색 막대(축 켜짐)는 눈금 표시로 대체
+   멍때림: 로렛 띠가 한 칸 돎 / 고른 눈금이 튐 / 앞 직무 노출계 막대가 차례로 출렁(n 1·2·3) */
+:root{--cond:"Saira Condensed","Pretendard Variable",sans-serif;--body-cam:#25282b;--body-cam2:#2f3337;--cam-ink:#eceae5;--cam-dim:#a9a69f;--mark:#e0701f}
+:root[data-theme="dark"]{--body-cam:#151719;--body-cam2:#1d2023;--cam-ink:#e4e2dd;--cam-dim:#9d9a93;--mark:#f08a3a}
+.filters{background:var(--body-cam);border-color:#111;color:var(--cam-ink);padding-top:0;position:relative}
+.filters::before{content:"";flex:none;display:block;height:9px;margin:0 -8px 4px;transform-origin:left;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 2px,rgba(0,0,0,.35) 2px 4px);border-bottom:1px solid rgba(0,0,0,.5)}
+.filters .f-head h2{color:var(--cam-ink);font-family:var(--cond);font-weight:700;font-size:17px;letter-spacing:.01em}
+.filters .f-hint{color:var(--cam-dim)}
+.filters .f-reset{color:var(--cam-dim);border-color:rgba(255,255,255,.22)}
+.ax{background:var(--body-cam2);border-color:transparent;border-left:1px solid transparent;border-radius:8px}
+.ax[data-on="1"]{border-left-color:transparent;background:var(--body-cam2);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mark) 55%,transparent)}
+.ax-h b{font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:0;color:var(--cam-ink)}
+.ax .seg button{position:relative;background:#1b1d1f;border-color:rgba(255,255,255,.1);color:var(--cam-dim);border-radius:6px}
+:root[data-theme="dark"] .ax .seg button{background:#0f1112}
+.ax .seg button[aria-pressed="true"]{background:#1b1d1f;border-color:var(--mark);color:var(--cam-ink)}
+:root[data-theme="dark"] .ax .seg button[aria-pressed="true"]{background:#0f1112}
+.ax .seg button::after{content:"";position:absolute;left:50%;top:2px;width:0;height:0;margin-left:-4px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid var(--mark);opacity:0;transform:translateY(-4px)}
+.ax .seg button[aria-pressed="true"]::after{opacity:1;transform:none;transition:transform .16s cubic-bezier(.2,.8,.25,1),opacity .1s}
+.f-sel-k{color:var(--cam-dim);letter-spacing:0}
+.f-sel li{background:#1b1d1f;border-color:rgba(255,255,255,.16);color:var(--cam-ink)}
+.f-sel li button{color:var(--cam-dim)}
+.f-sel p{color:var(--cam-dim)}
+/* 인화지 목록 */
+.jc{border-radius:4px}
+.jc[aria-current="true"]{border-color:var(--mark);background:color-mix(in srgb,var(--mark) 7%,var(--panel))}
+.jc-bars i{border-radius:1px;transform-origin:50% 100%}
+.count b,.axr-v,.ck-n,.crow span,.pager span{font-family:var(--cond);font-weight:700;letter-spacing:.01em}
+.count b{font-size:15px}
+.tabs button[aria-selected="true"],.ps[aria-pressed="true"]{background:var(--body-cam);border-color:var(--body-cam);color:var(--cam-ink)}
+.who-strip>span.lb,.sect-k{letter-spacing:0}
+.cbar .seg button[aria-pressed="true"]{background:var(--body-cam);border-color:var(--body-cam);color:var(--cam-ink)}
+.sheet .ax .seg button{min-height:44px}
+@media (prefers-reduced-motion:no-preference){
+  html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) .filters::before{animation:wfKnurl 1.2s ease-in-out 1}
+  html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .ax .seg button[aria-pressed="true"]::after,html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .ax-h b{animation:wfMark .6s ease-in-out 2}
+  .ax-h b{display:inline-block}
+  html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .list .jc:nth-child(-n+5) .jc-bars i{animation:wfMeter .7s ease-in-out 1;animation-delay:calc(var(--ri,0) * 110ms)}
+  .list .jc:nth-child(2) .jc-bars i{--ri:1}.list .jc:nth-child(3) .jc-bars i{--ri:2}.list .jc:nth-child(4) .jc-bars i{--ri:3}.list .jc:nth-child(5) .jc-bars i{--ri:4}
+}
+@keyframes wfKnurl{0%,100%{transform:none}50%{transform:translateX(-4px)}}
+@keyframes wfMark{0%,100%{transform:none}50%{transform:translateY(-3px)}}
+@keyframes wfMeter{0%,100%{transform:none}45%{transform:scaleY(.6)}}
+</style>
 </head>
 <body data-jc-tool="work-filter">
 <div class="wrap">
@@ -393,6 +444,7 @@ html[data-jc-imm] .tabs{display:none}
 </div>
 
 <script src="./app.js" defer></script>
+<script src="../assets/idle.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script src="../assets/prefs.js" defer></script>
 </body>
