@@ -1,3 +1,9 @@
+## 2026-12-08 — 🎨 개성 복구 — DACUM 마스터 아키텍처 «직무 설계 청사진» (누가: 클로드)
+
+- **무엇**: `dacum/index.html` 덮어쓰기 스타일(글꼴 **Architects Daughter**) + idle.js. 모듈 머리는 청사진 띠(모눈), 눈썹 글은 도면 번호 칸, 의무 코드는 원형 표지 기호, 왼쪽 막대(navl·lvl·issue·opt) 걷고 고른 수준엔 치수선. 동작 JS 그대로.
+- **실측**: `audit.js dacum/` 오류·넘침·44px 0, 화면 분량 main과 같음(390 3.0 · 1280 1.8 · 1600 1.4). 스모크 통과.
+- **다음 시작 파일**: `taxonomy/index.html`(브랜치 `feat/seed-taxonomy` 커밋됨).
+
 ## 2026-12-08 — 🎨 개성 복구 — 다시 읽는 『직업의 선택』 «1909 초판 고서» (누가: 클로드)
 
 - **무엇**: `parsons/index.html` 덮어쓰기 스타일 한 덩어리(글꼴 **Nanum Myeongjo + IM Fell English**) + idle.js. 괘지 결 카드·이중 판면 테두리·속표지 장식 괘·붉은 서표 리본. 동작 JS 그대로.
