@@ -16,6 +16,9 @@ document.documentElement.setAttribute('data-theme',t);})();
 <title>장점 ↔ 단점 뒤집기</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dongle:wght@400;700&display=swap">
 <style>
 :root{
   --bg:#faf6ef;--panel:#fffdf8;--soft:#f5efe4;--line:#e9e0d2;--line-2:#d8ccb9;
@@ -234,6 +237,98 @@ html[data-jc-imm] .chips,html[data-jc-imm] .trail{display:none}
 @media (prefers-reduced-motion:reduce){
   .rc.in{animation:none}
   .modes button,.chip,.kw{transition:none}
+}
+/* ───── 개성 — «펠트 판 · 양면 말» (2026-12-07) ─────
+   양모 펠트 판 위에 바느질 땀(안쪽 점선)으로 마감한 조각들. 출발 낱말은 한쪽은 녹, 한쪽은 청록인 양면 말 —
+   낱말이 바뀌면 말이 뒤집히며 놓이고, 결과 조각의 작은 말도 차례로 뒤집혀 반대 면을 보인다.
+   표시 글꼴 Dongle(SIL OFL) — 출발 낱말·결과 키워드·말 글자만. */
+:root{
+  --bg:#e7e1d5;--panel:#f6f1e6;--soft:#eee7da;--line:#dcd3c3;--line-2:#c9bda8;
+  --ink:#2b2422;--muted:#5c524b;--dim:#655a51;
+  --acc:#7a3456;--acc-soft:rgba(122,52,86,.10);
+  --weak:#9a3f1c;--weak-soft:rgba(154,63,28,.11);
+  --strong:#1c6656;--strong-soft:rgba(28,102,86,.11);
+  --stitch:rgba(122,52,86,.38);--felt-edge:#d3c8b5;
+  --tf-f:"Dongle","Pretendard Variable",Pretendard,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#16121a;--panel:#211a26;--soft:#272030;--line:#30283a;--line-2:#43384f;
+  --ink:#ece6ee;--muted:#b0a5b6;--dim:#a096a8;
+  --acc:#e6a2c4;--acc-soft:rgba(230,162,196,.13);
+  --weak:#f0a07e;--weak-soft:rgba(240,160,126,.13);
+  --strong:#82d3b8;--strong-soft:rgba(130,211,184,.13);
+  --stitch:rgba(230,162,196,.30);--felt-edge:#0c0a0e;
+}
+/* 펠트 조각 — 테두리 대신 안쪽 바느질 땀 */
+.card,.start,.rc{border:0;border-radius:20px;background:var(--panel);box-shadow:0 3px 0 var(--felt-edge);outline:1.5px dashed var(--stitch);outline-offset:-7px}
+.card{padding:16px 17px}
+.start{padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:center}
+.start>.sc-top{display:contents}
+.start>.sc-brief,.start>.als{grid-column:2}
+.modes{border:0;border-radius:18px;background:var(--soft);box-shadow:inset 0 2px 0 var(--felt-edge);padding:5px}
+.modes button{border-radius:14px}
+.modes button[aria-selected="true"]{border:0;background:var(--panel);box-shadow:0 2px 0 var(--felt-edge);outline:1.5px dashed var(--stitch);outline-offset:-5px}
+.inp{border-radius:16px;border:0;background:var(--panel);box-shadow:inset 0 2px 0 var(--felt-edge)}
+.inp:focus{box-shadow:inset 0 0 0 2px var(--acc)}
+.sug{border-radius:14px}
+.chip{border:0;background:var(--panel);box-shadow:0 2px 0 var(--felt-edge);transition:transform .18s cubic-bezier(.3,1.4,.5,1)}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed="true"]{background:var(--acc-soft);box-shadow:0 2px 0 var(--felt-edge),inset 0 0 0 1.5px var(--acc)}
+.trail .tp{border:0;background:var(--panel);box-shadow:0 2px 0 var(--felt-edge)}
+.trail .tp.on{box-shadow:0 2px 0 var(--felt-edge),inset 0 0 0 1.5px var(--acc)}
+.aw-w button,.awf button{border:0;background:var(--panel);box-shadow:0 2px 0 var(--felt-edge);border-radius:12px}
+.awf button[aria-pressed="true"]{box-shadow:0 2px 0 var(--felt-edge),inset 0 0 0 1.5px var(--acc)}
+.tag{border-radius:999px}
+/* 양면 말 — 출발 낱말 */
+.start .bdg{grid-row:1/span 3;width:66px;height:66px;padding:0;border-radius:50%;justify-content:center;font-family:var(--tf-f);font-size:27px;font-weight:700;letter-spacing:0;line-height:1;color:#fff;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),0 3px 0 var(--felt-edge)}
+.start .bdg.w{background:var(--weak)}
+.start .bdg.s{background:var(--strong)}
+:root[data-theme="dark"] .start .bdg{color:#16121a}
+.sc-top h2{font-family:var(--tf-f);font-weight:700;font-size:44px;line-height:.9;letter-spacing:0;margin-top:2px}
+.sc-brief{margin-top:2px}
+/* 결과 조각 — 작은 말과 키워드 */
+.rc{padding:14px 16px 12px}
+.kw{font-family:var(--tf-f);font-weight:700;font-size:31px;line-height:1;letter-spacing:0}
+.kw .ar{display:none}
+.rc-h .kind{width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center;font-family:var(--tf-f);font-size:21px;font-weight:700;letter-spacing:0;line-height:1;background:var(--strong);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+:root[data-theme="dark"] .rc-h .kind{color:#16121a}
+.rc:has(.qq) .rc-h .kind{background:var(--weak)}
+.rc-h .kind{transition:transform .35s cubic-bezier(.3,1.2,.4,1)}
+.rc:hover .rc-h .kind{transform:perspective(400px) rotateY(180deg)}
+/* 왼쪽 막대 대신 점선 땀 상자 */
+.ex,.qq{border-left:0;border-radius:12px;background:transparent;border:1.5px dashed var(--line-2)}
+.qq{border-color:color-mix(in srgb,var(--weak) 45%,var(--line-2))}
+.ex{border-color:color-mix(in srgb,var(--strong) 45%,var(--line-2))}
+.gd li::before{background:transparent;box-shadow:inset 0 0 0 1.5px var(--acc)}
+/* 놓일 때 — 말이 뒤집히며 놓이고, 낱말이 한 박자 늦게 */
+@keyframes tfDisc{0%{transform:perspective(500px) rotateY(180deg) scale(.86);opacity:.2}60%{transform:perspective(500px) rotateY(-12deg) scale(1.04);opacity:1}100%{transform:none;opacity:1}}
+@keyframes tfWord{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes tfKind{0%{transform:perspective(400px) rotateY(180deg)}100%{transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-jc-imm]) .start .bdg{animation:tfDisc .6s cubic-bezier(.3,1,.4,1) both}
+  html:not([data-jc-imm]) .start .sc-top h2{animation:tfWord .38s cubic-bezier(.2,1,.3,1) .12s both}
+  html:not([data-jc-imm]) .rc.in .rc-h .kind{animation:tfKind .5s cubic-bezier(.3,1.2,.4,1) backwards;animation-delay:calc(var(--i,0) * 60ms + .2s)}
+}
+@media (max-width:600px){
+  .start{column-gap:12px;padding:13px 14px}
+  .start .bdg{width:54px;height:54px;font-size:23px}
+  .sc-top h2{font-size:36px}
+  .kw{font-size:27px}
+  .rc{padding:11px 13px 9px}
+  .rc-h .kind{width:36px;height:36px;font-size:19px}
+  .start .bdg{grid-row:1/span 2}
+  .start>.als{grid-column:1/-1}
+}
+/* 멍때림 — assets/idle.js 박자 */
+.chips .chip:nth-child(2){--td:.08s}.chips .chip:nth-child(3){--td:.16s}.chips .chip:nth-child(4){--td:.24s}
+.chips .chip:nth-child(5){--td:.32s}.chips .chip:nth-child(6){--td:.4s}.chips .chip:nth-child(7){--td:.48s}.chips .chip:nth-child(8){--td:.56s}
+@keyframes tfIdleDisc{0%{transform:perspective(500px) rotateY(0)}50%{transform:perspective(500px) rotateY(180deg)}100%{transform:perspective(500px) rotateY(360deg)}}
+@keyframes tfIdleKind{0%,100%{transform:none}50%{transform:perspective(400px) rotateY(180deg)}}
+@keyframes tfIdleChip{0%,100%{transform:none}40%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:no-preference){
+  html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) .start .bdg{animation:tfDisc .6s cubic-bezier(.3,1,.4,1) both,tfIdleDisc 1.3s cubic-bezier(.5,0,.3,1) both}
+  html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .rc.in .rc-h .kind{animation:tfKind .5s cubic-bezier(.3,1.2,.4,1) backwards,tfIdleKind 1.1s ease-in-out both;animation-delay:0s,calc(var(--i,0) * 120ms)}
+  html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .chips .chip{animation:tfIdleChip .8s ease-in-out both;animation-delay:var(--td,0s)}
 }
 </style>
 <!-- 2026-11-22(C1-59): 공통 브랜드·머리말 층 — 다른 섹터와 같은 겉틀(여백·테마색·개념 아이콘 20px·제목 한 덩어리) -->
@@ -701,6 +796,7 @@ html[data-jc-imm] .chips,html[data-jc-imm] .trail{display:none}
   load();
 })();
 </script>
+<script src="../assets/idle.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script src="../assets/prefs.js" defer></script>
 </body>
