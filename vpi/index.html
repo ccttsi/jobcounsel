@@ -33,7 +33,7 @@ setInterval(apply,30000);})();
 <title>직업선호도검사 L형 해석 시뮬레이터</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link id="vpi-font" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link id="vpi-font" href="https://fonts.googleapis.com/css2?family=Diphylleia&display=swap" rel="stylesheet">
 <style id="vpi-style">
 :root{
   /* layout: sticky HUD, preset strip, 4 tabs, each tab a bento grid (chart + inputs + reading) */
@@ -205,6 +205,104 @@ footer p{padding:16px 0 22px;font-size:12.5px;color:var(--muted);max-width:none}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;max-width:calc(100vw - 32px);z-index:50}
 .toast[hidden]{display:none}
 [hidden]{display:none !important}
+
+/* ── 개성 복구 CP12 «광물 결정 표본실» — 석회 바탕 결정 격자 + 깎은 모서리 표본 판 + 공작석 초록 + 황수정 한 점 ── */
+:root{
+  --bg:#eceee8; --surface:#f8f9f5; --surface-2:#e5e9e1; --ink:#17211c; --muted:#56625b; --line:#d2d8cf;
+  --accent:#136b4c; --accent-ink:#ffffff; --accent-soft:#d6eadf;
+  --vp-cit:#d9970f; --vp-cit-ink:#3a2700; --vp-lat:rgba(19,107,76,.07);
+  --vp-disp:"Diphylleia",var(--font);
+  --vp-cut:14px;
+}
+:root[data-theme="dark"]{
+  --bg:#0c110f; --surface:#141b18; --surface-2:#1a2420; --ink:#e3ebe6; --muted:#9aa9a1; --line:#29352f;
+  --accent:#4fc79a; --accent-ink:#052117; --accent-soft:#143428;
+  --vp-cit:#f1bf4a; --vp-cit-ink:#2a1c00; --vp-lat:rgba(79,199,154,.06);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c110f; --surface:#141b18; --surface-2:#1a2420; --ink:#e3ebe6; --muted:#9aa9a1; --line:#29352f;
+  --accent:#4fc79a; --accent-ink:#052117; --accent-soft:#143428;
+  --vp-cit:#f1bf4a; --vp-cit-ink:#2a1c00; --vp-lat:rgba(79,199,154,.06);
+}}
+/* 결정 격자(60°·120°·수평, 정지) */
+body{background-color:var(--bg);background-image:
+  repeating-linear-gradient(60deg,var(--vp-lat) 0 1px,transparent 1px 34px),
+  repeating-linear-gradient(-60deg,var(--vp-lat) 0 1px,transparent 1px 34px),
+  repeating-linear-gradient(0deg,var(--vp-lat) 0 1px,transparent 1px 29.4px)}
+.hud{background:var(--surface)}
+/* 표본 판: 테두리 대신 네 모서리를 깎은 판 + 위쪽 빛 */
+.card{border:0;border-radius:0;background:var(--surface);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.05);
+  clip-path:polygon(var(--vp-cut) 0,calc(100% - var(--vp-cut)) 0,100% var(--vp-cut),100% calc(100% - var(--vp-cut)),calc(100% - var(--vp-cut)) 100%,var(--vp-cut) 100%,0 calc(100% - var(--vp-cut)),0 var(--vp-cut))}
+:root[data-theme="dark"] .card{box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.card h3,.panel-title,.tile .v{font-family:var(--vp-disp);font-weight:700;letter-spacing:0}
+.panel-title{font-size:clamp(20px,1.3vw + 14px,27px);display:inline-block;transform-origin:0 100%}
+/* 실습 시나리오 = 육각 기둥 표본 */
+.chip{border:0;border-radius:0;background:var(--surface);padding:6px 20px;
+  clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,11px 100%,0 50%);
+  transition:transform .22s cubic-bezier(.3,1.5,.5,1),background-color .2s}
+.chip:hover{background:var(--accent-soft);transform:translateY(-2px)}
+.chip:active{transform:translateY(1px) scale(.98)}
+.chip[aria-pressed="true"]{background:var(--vp-cit);color:var(--vp-cit-ink)}
+.chip.reset{background:transparent;color:var(--muted);text-decoration:underline dotted;text-underline-offset:4px}
+/* 검사 고르기 = 길쭉한 육각 결정 이름표 */
+.tabs{background:transparent;border:0;padding:0;gap:8px}
+.tab{border-radius:0;background:var(--surface-2);color:var(--muted);padding:6px 22px;
+  clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%);
+  transition:background-color .2s,color .2s,transform .22s cubic-bezier(.3,1.5,.5,1)}
+.tab span{display:flex;flex-direction:column;align-items:center;gap:1px}
+.tab small{font-size:11px;font-weight:600;opacity:.78}
+.tab:hover{transform:translateY(-2px)}
+.tab[aria-selected="true"]{color:var(--accent-ink);
+  background:repeating-linear-gradient(115deg,var(--accent) 0 9px,color-mix(in srgb,var(--accent) 86%,#000) 9px 12px,var(--accent) 12px 22px)}
+/* 측정 지표 = 한 귀퉁이 깎은 표본 이름표 */
+.tile{border:0;border-radius:0;background:var(--surface-2);
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);
+  transition:transform .26s cubic-bezier(.3,1.5,.5,1)}
+.tile:hover{transform:translateY(-2px) rotate(-.6deg)}
+.tile .v{font-size:23px}
+.row,details.sub,.note{border:0;border-radius:0;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+/* 판정 줄: 왼쪽 막대 대신 머리에 육각 결정 점 */
+.finding{border:0;border-radius:0;--vp-f:var(--info)}
+.finding.crit{--vp-f:var(--crit)} .finding.warn{--vp-f:var(--warn)} .finding.good{--vp-f:var(--good)}
+.finding .hd::before{content:"";flex:none;width:11px;height:12px;background:var(--vp-f);
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.bar .track{border:0}
+.bar .fill{background:var(--vp-cit);box-shadow:0 0 0 1px var(--accent)}
+/* 육각형 도표 = 결정 단면 */
+.g-axis{stroke-dasharray:2 5}
+.g-poly{fill-opacity:.2;stroke-width:2}
+.g-dot{fill:var(--vp-cit);stroke:var(--accent);stroke-width:2.5}
+@media (min-width:960px){.chart{max-width:470px}}
+@media (max-width:899px){
+  .presets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;margin:0 calc(-1 * clamp(16px,3vw,28px));padding:2px clamp(16px,3vw,28px)}
+  .presets::-webkit-scrollbar{display:none}
+  .presets .chip{flex:none;scroll-snap-align:start;white-space:nowrap}
+  .chart{max-width:340px}
+  .inputs{grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+  .tiles{grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+  .tile{padding:8px 10px}
+  .tile .v{font-size:20px}
+}
+@media (prefers-reduced-motion:no-preference){
+  /* 검사를 바꾸면 제목이 결정처럼 맺힘 */
+  .panel.on .panel-title{animation:vpCry .55s cubic-bezier(.2,.9,.3,1.15) both}
+  @keyframes vpCry{from{opacity:0;transform:translateY(8px) skewX(-8deg) scale(.96)}to{opacity:1;transform:none}}
+  /* 멍때림: n1 꼭짓점 반짝 / n2 지표 이름표가 차례로 기울었다 돌아옴 / n3 공작석 이름표의 띠가 한 번 흐름 */
+  html[data-jc-idle] .g-dot{animation:vpGlint 1.5s ease-in-out 2}
+  html[data-jc-idle][data-jc-idle-n="2"] .g-dot{animation:none}
+  html[data-jc-idle][data-jc-idle-n="2"] .panel.on .tile{animation:vpTip 1.2s cubic-bezier(.3,1.4,.5,1) both}
+  html[data-jc-idle][data-jc-idle-n="2"] .panel.on .tile:nth-child(2){animation-delay:.25s}
+  html[data-jc-idle][data-jc-idle-n="2"] .panel.on .tile:nth-child(3){animation-delay:.5s}
+  html[data-jc-idle][data-jc-idle-n="2"] .panel.on .tile:nth-child(4){animation-delay:.75s}
+  html[data-jc-idle][data-jc-idle-n="2"] .panel.on .tile:nth-child(5){animation-delay:1s}
+  html[data-jc-idle][data-jc-idle-n="3"] .g-dot{animation:none}
+  html[data-jc-idle][data-jc-idle-n="3"] .panel.on .panel-title{animation:vpCry 1.1s cubic-bezier(.2,.9,.3,1.15) both}
+  @keyframes vpGlint{0%,100%{opacity:1}50%{opacity:.25}}
+  @keyframes vpTip{0%,100%{transform:none}40%{transform:translateY(-3px) rotate(-1.2deg)}}
+}
+html[data-jc-imm] .panel.on .panel-title,html[data-jc-imm] .g-dot,html[data-jc-imm] .tile{animation:none !important}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
@@ -237,10 +335,10 @@ footer p{padding:16px 0 22px;font-size:12.5px;color:var(--muted);max-width:none}
     </div>
     <div class="presets" id="presets"></div>
     <div class="tabs" role="tablist" aria-label="검사 선택">
-      <button class="tab" role="tab" type="button" id="tab-int" data-tab="int" aria-controls="panel-int">1. 직업흥미검사 (RIASEC)</button>
-      <button class="tab" role="tab" type="button" id="tab-per" data-tab="per" aria-controls="panel-per">2. 성격 5요인검사 (Big 5)</button>
-      <button class="tab" role="tab" type="button" id="tab-life" data-tab="life" aria-controls="panel-life">3. 생활사 검사 (9척도)</button>
-      <button class="tab" role="tab" type="button" id="tab-tri" data-tab="tri" aria-controls="panel-tri">4. ⭐️ 종합 입체 판독실 (Triangulation Matrix)</button>
+      <button class="tab" role="tab" type="button" id="tab-int" data-tab="int" aria-controls="panel-int"><span>직업흥미검사 <small>RIASEC</small></span></button>
+      <button class="tab" role="tab" type="button" id="tab-per" data-tab="per" aria-controls="panel-per"><span>성격 5요인검사 <small>Big 5</small></span></button>
+      <button class="tab" role="tab" type="button" id="tab-life" data-tab="life" aria-controls="panel-life"><span>생활사 검사 <small>9척도</small></span></button>
+      <button class="tab" role="tab" type="button" id="tab-tri" data-tab="tri" aria-controls="panel-tri"><span>종합 입체 판독실 <small>세 검사 겹쳐 읽기</small></span></button>
     </div>
   </div>
 
@@ -502,19 +600,19 @@ var ALTS=[
 ];
 
 var PRESETS = [
-  {id:'p1',label:'① 다재다능 우유부단형',
+  {id:'p1',label:'다재다능 우유부단형',
    int:{R:68,I:70,A:72,S:69,E:71,C:67},per:{E:62,A:58,C:44,N:52,O:70},
    life:{rel:60,ind:45,fam:55,amb:62,aca:58,art:63,ath:60,rlg:50}},
-  {id:'p2',label:'② 외골수 스페셜리스트형',
+  {id:'p2',label:'외골수 스페셜리스트형',
    int:{R:52,I:78,A:48,S:34,E:36,C:50},per:{E:32,A:42,C:66,N:48,O:68},
    life:{rel:35,ind:70,fam:45,amb:55,aca:74,art:48,ath:40,rlg:42}},
-  {id:'p3',label:'③ 이상-기질 충돌형',
+  {id:'p3',label:'이상-기질 충돌형',
    int:{R:40,I:45,A:48,S:58,E:76,C:52},per:{E:33,A:44,C:50,N:60,O:50},
    life:{rel:34,ind:48,fam:52,amb:70,aca:50,art:45,ath:42,rlg:48}},
-  {id:'p4',label:'④ 무기력·침체형',
+  {id:'p4',label:'무기력·침체형',
    int:{R:36,I:38,A:40,S:37,E:32,C:39},per:{E:35,A:48,C:38,N:72,O:40},
    life:{rel:38,ind:33,fam:50,amb:32,aca:42,art:44,ath:36,rlg:50}},
-  {id:'p5',label:'⑤ 안정지향 모범생형',
+  {id:'p5',label:'안정지향 모범생형',
    int:{R:42,I:48,A:38,S:66,E:46,C:72},per:{E:50,A:64,C:74,N:40,O:42},
    life:{rel:62,ind:46,fam:68,amb:50,aca:66,art:40,ath:45,rlg:58}}
 ];
@@ -1232,6 +1330,7 @@ window.JCDeepLink=function(term){
 };
 })();
 </script>
+<script src="../assets/idle.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script src="../assets/prefs.js" defer></script>
 </body>
