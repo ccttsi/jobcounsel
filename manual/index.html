@@ -188,6 +188,56 @@ th{font-size:12.5px;color:var(--mute)}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
+<link href="https://fonts.googleapis.com/css2?family=Stylish&display=swap" rel="stylesheet">
+<style id="manual-clipboard">
+/* 개성 복구(2026-12-07) — «업무 결재판 + 링 바인더 색인»
+   재료: 갈색 하드보드 결재판(위쪽 금속 집게) 위 지금 단계 · 여섯 장은 링 바인더 색인 탭(장마다 탭 색) · 함정 칸은 붉은 점선 결재 메모
+   글꼴: Stylish(스타일리시 — 단계 제목·장 이름·용어 제목, 손으로 쓴 업무 표제 결) + 숫자는 기존 IBM Plex Mono, 본문 Pretendard
+   색: 하드보드 갈색 + 금속 회색 집게 + 색인 탭 여섯 색 + 남색 잉크(기존 강조)
+   구조: 위 계기판(입력·슬라이더) → 색인 탭 여섯 → 결재판(지금 단계 큰 번호) + 해설·함정·근거 벤토
+   손맛: 단계를 넘기면 결재판 큰 번호가 «도장처럼» 찍힘 · 고른 장의 색인 탭이 앞으로 나옴
+   멍때림: 집게가 한 번 들렸다 내려앉음 / 색인 탭이 차례로 들림 / 근거 조문 배지가 차례로 튐(n 1·2·3) */
+:root{--stl:"Stylish","Pretendard Variable",sans-serif;--board:#7a5a3c;--board2:#5f4530;--clip:#b9bec4;--clip2:#7d848b}
+:root[data-theme="dark"]{--board:#4a3726;--board2:#33261a;--clip:#8d939a;--clip2:#5a6067}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--board:#4a3726;--board2:#33261a;--clip:#8d939a;--clip2:#5a6067}}
+/* 색인 탭 */
+.parts{gap:3px;align-items:end}
+.part{border-radius:9px 9px 2px 2px;border-bottom-width:3px;transition:transform .16s ease,background .15s;transform-origin:50% 100%}
+.part:nth-child(1){--tab:#e8a598}.part:nth-child(2){--tab:#e9c46a}.part:nth-child(3){--tab:#9fd0a6}.part:nth-child(4){--tab:#8fc1e3}.part:nth-child(5){--tab:#b8a4e3}.part:nth-child(6){--tab:#e3a4c8}
+.part{border-color:var(--line);border-bottom-color:var(--tab,var(--line))}
+.part b{font-family:var(--stl);font-size:15px;font-weight:400}
+.part.on{background:var(--tab);border-color:var(--tab);color:#1d1a16;box-shadow:0 -4px 0 var(--tab)}
+.part.on span{color:#2b2620}
+/* 결재판 */
+.tile.coord{position:relative;background:linear-gradient(160deg,var(--board),var(--board2));border-color:var(--board2);color:#fbf6ee;padding-top:22px}
+.tile.coord::before{content:"";position:absolute;left:50%;top:-7px;width:84px;height:22px;margin-left:-42px;border-radius:6px 6px 10px 10px;background:linear-gradient(180deg,var(--clip),var(--clip2));box-shadow:0 2px 0 rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.5);transform-origin:50% 0}
+.tile.coord::after{content:"";position:absolute;left:50%;top:1px;width:28px;height:8px;margin-left:-14px;border-radius:4px;background:var(--board2);opacity:.75}
+.tile.coord .lab{color:#f3e8d6}
+.tile.coord .big{color:#fffaf2}
+.tile.coord h2{font-family:var(--stl);font-weight:400;font-size:23px;letter-spacing:-.01em}
+.tile.coord .pgb{background:#fffaf2;color:var(--board2);border-color:#fffaf2}
+.tile.pit{border-style:dashed;border-width:1.5px}
+.pitline{border-left:0;border:1.5px dashed var(--warn);border-radius:8px}
+.term h3,.sec h3,.side h2,.about h2{font-family:var(--stl);font-weight:400;font-size:17px;letter-spacing:0;line-height:1.3}
+@media (min-width:820px){
+  .toc button{border-left:0}
+  .toc button{position:relative}
+  .toc button.on{border-left:0}
+  .toc button.on::before{content:"";position:absolute;left:9px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:2px;background:var(--acc)}
+}
+.views button.on{box-shadow:inset 0 -3px 0 var(--acc)}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-jc-imm]) .flash .tile.coord .big{animation:mnStamp .34s cubic-bezier(.2,.8,.25,1) both}
+  html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) .tile.coord::before{animation:mnClip 1.2s ease-in-out 1}
+  html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .part:not(.on){animation:mnTab .7s ease-in-out 1;animation-delay:calc(var(--pi,0) * 110ms)}
+  .part:nth-child(2){--pi:1}.part:nth-child(3){--pi:2}.part:nth-child(4){--pi:3}.part:nth-child(5){--pi:4}.part:nth-child(6){--pi:5}
+  html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .bento .pgb{animation:mnPing .6s ease-in-out 1}
+}
+@keyframes mnStamp{0%{transform:scale(1.12);opacity:.3}60%{transform:scale(.98);opacity:1}100%{transform:none}}
+@keyframes mnClip{0%,100%{transform:none}40%{transform:translateY(-4px) rotate(-1.5deg)}}
+@keyframes mnTab{0%,100%{transform:none}45%{transform:translateY(-4px)}}
+@keyframes mnPing{0%,100%{transform:none}45%{transform:scale(1.06)}}
+</style>
 </head>
 <body data-jc-tool="manual">
 <link rel="stylesheet" href="../assets/shell.css">
@@ -379,6 +429,7 @@ setView(location.hash.slice(1)||'map',true);setStep(idx);
 })();
 </script>
 <script>/* 고정 머리말 높이 → 왼쪽 차례 고정 위치 */(function(){var h=document.querySelector('.hud');if(!h)return;function f(){var p=getComputedStyle(h).position;document.documentElement.style.setProperty('--hudH',(p==='sticky'||p==='fixed'?h.offsetHeight:0)+'px');}f();window.addEventListener('resize',f);if(window.ResizeObserver)new ResizeObserver(f).observe(h);})();</script>
+<script src="../assets/idle.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script src="../assets/prefs.js" defer></script>
 </body>
