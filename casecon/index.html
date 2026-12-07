@@ -310,6 +310,7 @@ body[data-jc-tool="casecon"]{--jc-acc:var(--acc)}
 }
 @media (prefers-reduced-motion:no-preference){
   html:not([data-jc-imm]) #panel.cc-in{animation:ccFilm .42s cubic-bezier(.2,.75,.25,1) both}
+  html:not([data-jc-imm]) #panel.cc-in::after{animation:ccSheet .42s cubic-bezier(.2,.75,.25,1) both}
   html:not([data-jc-imm]) #casebar.cc-in .cb-h,html:not([data-jc-imm]) #casebar.cc-in .say{animation:ccRise .38s cubic-bezier(.2,.75,.25,1) both}
   html:not([data-jc-imm]) #casebar.cc-in .say{animation-delay:.06s}
   html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) #panel::after{animation:ccShift 2.4s ease-in-out 1}
@@ -318,7 +319,8 @@ body[data-jc-tool="casecon"]{--jc-acc:var(--acc)}
   .fb:nth-child(2){--i:1}.fb:nth-child(3){--i:2}.fb:nth-child(4){--i:3}.fb:nth-child(5){--i:4}
   .fb:nth-child(6){--i:5}.fb:nth-child(7){--i:6}.fb:nth-child(8){--i:7}.fb:nth-child(9){--i:8}
 }
-@keyframes ccFilm{from{transform:translateX(18px);opacity:.35}to{transform:none;opacity:1}}
+@keyframes ccFilm{from{opacity:.35}to{opacity:1}}
+@keyframes ccSheet{from{transform:translate(-10px,2px)}to{transform:translate(6px,6px)}}
 @keyframes ccRise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
 @keyframes ccShift{0%,100%{transform:translate(6px,6px)}45%{transform:translate(14px,3px)}}
 @keyframes ccTab{0%,100%{transform:none}40%{transform:translateY(-5px)}}
