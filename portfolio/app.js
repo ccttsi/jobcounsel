@@ -87,7 +87,7 @@
     if (S.mod === 'scan') {
       D.scan.scenes.forEach(function (s, i) {
         h += '<button type="button" class="clip" role="listitem" data-act="scene" data-i="' + i + '" aria-current="' + (i === S.scene) + '">' +
-          '<span class="no">' + two(i + 1) + '</span>' +
+          '<span class="no" aria-hidden="true"></span>' +
           '<span class="t">' + esc(s.name) + '</span>' +
           '<span class="m">' + s.t0 + '–' + s.t1 + '초</span>' +
           '<span class="k">' + (s.t1 - s.t0) + 's</span></button>';
@@ -105,7 +105,7 @@
       D.tracks.forEach(function (t, i) {
         var v = (S.draft[t.id] || '').trim();
         h += '<button type="button" class="clip" role="listitem" data-act="track" data-id="' + t.id + '" aria-current="' + (t.id === S.track) + '">' +
-          '<span class="no">' + two(i + 1) + '</span>' +
+          '<span class="no" aria-hidden="true"></span>' +
           '<span class="t">' + esc(t.name) + '</span>' +
           '<span class="m">' + (v ? v.length + '자' : '비어 있음') + '</span>' +
           '<span class="k">' + (v ? '✓' : '—') + '</span></button>';
