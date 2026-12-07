@@ -1,7 +1,7 @@
 {
  "schema": "jobcounsel.openapi.v1",
  "kind": "manifest",
- "generated_at": "2026-12-07T09:48:37+09:00",
+ "generated_at": "2026-12-08T06:46:23+09:00",
  "tiers": {
   "daily": [
    "alio_recruitment",
@@ -25,7 +25,7 @@
    "qnet_stats"
   ]
  },
- "total_bytes": 27433600,
+ "total_bytes": 27384960,
  "sources": [
   {
    "key": "alio_recruitment",
@@ -33,10 +33,10 @@
    "service_id": "15125273",
    "tier": "daily",
    "path": "data/openapi/alio/recruitment.json",
-   "count": 583,
-   "fetched_at": "2026-12-07T09:40:03+09:00",
-   "bytes": 2539863,
-   "sha256": "b1302180649683b68a286acb7bfbf02685e7f5a20ce24e24109767bc5107d900",
+   "count": 572,
+   "fetched_at": "2026-12-08T06:46:12+09:00",
+   "bytes": 2491223,
+   "sha256": "b750f074a152a9e27816eeaf3a927154a8413e0a2a3815a4488620a16412472f",
    "license": "이용허락범위 제한 없음",
    "official_url": "https://www.data.go.kr/data/15125273/openapi.do"
   },
@@ -47,9 +47,9 @@
    "tier": "daily",
    "path": "data/openapi/qnet/exam-schedule.json",
    "count": 158,
-   "fetched_at": "2026-12-04T07:28:19+09:00",
+   "fetched_at": "2026-12-08T06:46:22+09:00",
    "bytes": 72863,
-   "sha256": "ae3ae2c3f4dce8be698eec88a97d2cdf2dc99f654ce2fa95b5465815c3de897b",
+   "sha256": "7c2a55370afa5efe925533073c57d9c7dabcb077c7ed798862b861955d6b5c7e",
    "license": "이용허락범위 제한 없음",
    "official_url": "https://www.data.go.kr/data/15074408/openapi.do"
   },
