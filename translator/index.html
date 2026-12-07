@@ -16,6 +16,9 @@ document.documentElement.setAttribute('data-theme',t);})();
 <title>내담자 언어 번역기 · 용어 5020</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@700&display=swap">
 <style>
 :root{
   --bg:#faf6ef;--panel:#fffdf8;--soft:#f4eee3;--line:#e9e0d2;--line-2:#d8ccb9;
@@ -335,6 +338,23 @@ html[data-jc-imm] .hd .brand,html[data-jc-imm] .pv{display:none}
 @media (prefers-reduced-motion:no-preference){
   html:not([data-jc-imm]) .hero.flap .ch{animation:trFlap .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 55ms + 120ms)}
 }
+
+/* 보강(2026-12-06): «원어» 글꼴 = 나눔고딕코딩(제목 원어·찾기 칸·자주 듣는 말·목록 원어·상세 머리), 풀이·본문은 Pretendard */
+:root{--tr-code:"Nanum Gothic Coding",var(--mono)}
+.hero h1 em,.qbar input,.quick button,.r-t b,.c-hd h2{font-family:var(--tr-code);font-weight:700}
+.qbar input::placeholder{font-family:var(--sans)}
+/* 자주 듣는 말: 올리면 쪽지를 집듯 2px 들림 */
+@media (hover:hover){.quick button{transition:transform .2s cubic-bezier(.2,.8,.2,1),color .2s}.quick button:hover{transform:translateY(-2px)}}
+/* 멍때림(assets/idle.js): n1 제목이 안내판처럼 한 번 더 뒤집힘 · n2 뜻 칸이 차례로 건너옴 · n3 자주 듣는 말이 차례로 들림 */
+.rows li:nth-child(2),.quick button:nth-child(2){--td:.1s}.rows li:nth-child(3),.quick button:nth-child(3){--td:.2s}.rows li:nth-child(4),.quick button:nth-child(4){--td:.3s}.rows li:nth-child(5),.quick button:nth-child(5){--td:.4s}.rows li:nth-child(6),.quick button:nth-child(6){--td:.5s}.rows li:nth-child(n+7),.quick button:nth-child(n+7){--td:.6s}
+@keyframes trIdleFlap{0%,100%{transform:perspective(400px) rotateX(0)}40%{transform:perspective(400px) rotateX(-80deg);opacity:.35}70%{opacity:1}}
+@keyframes trIdleCross{0%,100%{transform:translateX(0)}40%,60%{transform:translateX(8px)}}
+@keyframes trIdleLift{0%,100%{transform:translateY(0)}45%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:no-preference){
+  html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) .hero h1 .ch{animation:trIdleFlap .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+  html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .rows li .r-e{animation:trIdleCross 1.2s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--td,0s)}
+  html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .quick button{animation:trIdleLift .9s cubic-bezier(.3,.7,.3,1) both;animation-delay:var(--td,0s)}
+}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
@@ -419,6 +439,7 @@ html[data-jc-imm] .hd .brand,html[data-jc-imm] .pv{display:none}
 </div>
 
 <script src="./app.js" defer></script>
+<script src="../assets/idle.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script src="../assets/prefs.js" defer></script>
 </body>
