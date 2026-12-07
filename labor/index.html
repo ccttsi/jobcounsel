@@ -356,6 +356,45 @@ nav.toc a{min-height:44px}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700;800&display=swap" rel="stylesheet">
+<style id="labor-econ-page">
+/* 개성 복구(2026-12-07) — «신문 경제면 + 빨간 펜 첨삭»
+   재료: 신문 경제면(머리 위아래 굵은·가는 이중 괘선, 지면 차례 = 면 이름) · 모눈 그림판·스크랩·포스트잇(기존) 위에 빨간 펜 밑줄
+   글꼴: Hahmlet 800(큰 제목·면 이름·장 제목 — 신문 제목용 명조 고딕 사이 결) + 본문 Pretendard, 스크랩은 기존 명조
+   색: 신문 먹 + 빨간 펜 + 수요 주황·공급 청록(그래프)
+   구조: 머리 = 1면 제목(이중 괘선 사이) → 면 차례 탭 → 본문
+   손맛: 처음 한 번 제목 강조어에 빨간 펜 밑줄이 그어짐 · 고른 면은 먹 밑줄
+   멍때림: 균형점이 한 번 맥박 / 빨간 펜 밑줄 다시 긋기 / 오늘 수치 숫자가 차례로 튐(n 1·2·3) — 상시 돌던 균형점 맥박은 멈춤 */
+:root{--head:"Hahmlet","Noto Serif KR",serif}
+.hero{background:linear-gradient(var(--ink),var(--ink)) 0 0/100% 3px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 6px/100% 1px no-repeat,linear-gradient(var(--line-2),var(--line-2)) 0 100%/100% 1px no-repeat;padding-top:22px;padding-bottom:14px}
+.hero h1{font-family:var(--head);font-weight:800;letter-spacing:-.05em}
+.hero h1 em{position:relative;background:none!important;color:inherit;padding:0}
+.hero h1 em::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-.02em;height:.2em;transform-origin:left;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,var(--pen) 0 45%,transparent 50%) 0 0/8px 100% repeat-x,linear-gradient(var(--pen),var(--pen)) 0 50%/100% 2.5px no-repeat;opacity:.9;border-radius:2px}
+:root[data-theme="dark"] .hero h1 em{color:inherit}
+.hero-art .dot{animation:none}
+.tab{font-family:var(--head);font-weight:700;border-radius:4px}
+.tab[aria-current="page"]{box-shadow:none;background:transparent}
+.tab[aria-current="page"]::after{background:var(--ink);height:3px;border-radius:0;left:12px;right:12px}
+h2.tt,.ov-g h3,.board-h h3,.out-h h3{font-family:var(--head);font-weight:800;letter-spacing:-.05em}
+h3.st::before{display:none}
+.kick,.clipping b,.postit b,.ic .trap b,.toc h4,.nreal-k,.lwsrc .k{letter-spacing:0}
+.nreal-k::before{display:none}
+.toc a[aria-current="true"]{box-shadow:inset 0 0 0 1px var(--line);background:var(--panel)}
+.toc a[aria-current="true"]::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--pen);flex:none}
+.ic .trap{border-left:0;border:1.5px dashed var(--pen);border-radius:10px}
+.figs{border-top:0;background:linear-gradient(var(--ink),var(--ink)) 0 0/100% 3px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 5px/100% 1px no-repeat;padding-top:7px}
+.fig b{display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+  html:not(.lb-drawn):not([data-jc-imm]) .hero h1 em::after{animation:lbPen .8s .3s cubic-bezier(.3,.7,.2,1) both}
+  html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) .hero-art .dot{animation:pulse 1.3s ease-in-out 2}
+  html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .hero h1 em::after{animation:lbPen .9s cubic-bezier(.3,.7,.2,1) 1}
+  html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .fig:nth-child(-n+8) b,html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .ov-g h3{animation:lbBump .6s ease-in-out 1;animation-delay:calc(var(--fi,0) * 100ms)}
+  .fig:nth-child(2) b{--fi:1}.fig:nth-child(3) b{--fi:2}.fig:nth-child(4) b{--fi:3}.fig:nth-child(5) b{--fi:4}.fig:nth-child(6) b{--fi:5}.fig:nth-child(7) b{--fi:6}.fig:nth-child(8) b{--fi:7}
+}
+@keyframes lbPen{from{transform:scaleX(0)}to{transform:none}}
+@keyframes lbBump{0%,100%{transform:none}40%{transform:translateY(-4px)}}
+</style>
 </head>
 <body data-jc-tool="labor">
 <div class="wrap">
@@ -414,6 +453,8 @@ nav.toc a{min-height:44px}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../assets/legal-constants.js" defer></script>
 <script src="./app.js" defer></script>
+<script src="../assets/idle.js" defer></script>
+<script>setTimeout(function(){document.documentElement.classList.add('lb-drawn')},1400)</script>
 <script src="../assets/marker.js" defer></script>
 <script>window.JC_FS_SKIP = ((window.JC_FS_SKIP ? window.JC_FS_SKIP + ',' : '') + '.paper .clip, .marked sup, .ic-h .n');
 /* 휴대폰에서는 풀이·사례·이어 보기·확인처를 접어 두고 제목을 누르면 펼친다. 뉴스 읽기의 다섯 가지 질문은 넓은 화면에서도 접어 둔다. */
