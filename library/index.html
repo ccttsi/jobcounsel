@@ -658,6 +658,46 @@ document.documentElement.setAttribute('data-theme',t);})();
 <link rel="stylesheet" href="../assets/core.css">
 <!-- Tailwind 유틸: 실행형 CDN 대신 이 화면이 쓰는 것만 뽑은 정적 CSS(C3-26) — 예전 CDN처럼 머리 맨 끝에 둔다 -->
 <link rel="stylesheet" href="./tw.css">
+<link href="https://fonts.googleapis.com/css2?family=Diphylleia&display=swap" rel="stylesheet">
+<style id="library-reading-room">
+/* 개성 복구(2026-12-07) — «국회 열람실 책상»
+   재료: 나무 책장(기존) + 녹색 유리 갓 은행 램프가 비추는 열람 책상 · 서가 색인은 금박 장서표(이중 금선)
+   글꼴: Diphylleia(디필레이아 — 큰 제목·서가 색인·읽기 책상 제목) + 본문 Pretendard, 기호 JetBrains Mono 그대로
+   색: 호두나무 갈색 + 램프 유리 초록 + 금박 · 따뜻한 램프 불빛
+   구조: 머리(램프 아래 큰 제목) → 금박 장서표 색인 → 책장(기존)
+   손맛: 책을 고르는 동작은 기존 그대로(책이 빠져나옴) · 반투명 흐림 층은 걷어 내고 단색 베일로(모션 성능 가드레일)
+   멍때림: 램프 불빛이 한 번 일렁임 / 책 받침이 살짝 기울었다 섬 / 책장 점이 차례로 켜짐(n 1·2·3) */
+:root{--disp:"Diphylleia","Noto Serif KR",serif;--lamp-glass:#2f6b4f;--lamp-glass2:#1d4a35;--gilt:#b08a3e;--gilt2:#d9b96a}
+:root[data-theme="dark"]{--lamp-glass:#2b5c45;--lamp-glass2:#173627;--gilt:#c9a35a;--gilt2:#e6c983}
+/* 흐림 층 걷기 */
+.glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in srgb,var(--panel-soft) 96%,transparent)}
+.scrim{backdrop-filter:none;-webkit-backdrop-filter:none}
+.drawer,.palette-wrap{backdrop-filter:none;-webkit-backdrop-filter:none}
+:root[data-theme="dark"] .glass{background:#10141d}
+/* 램프 아래 제목 */
+main>section:first-child{position:relative;isolation:isolate}
+main>section:first-child::before{content:"";position:absolute;z-index:-1;right:clamp(0px,4vw,60px);top:clamp(4px,2vw,24px);width:clamp(84px,11vw,150px);aspect-ratio:2/1;border-radius:999px 999px 10px 10px/100% 100% 10px 10px;
+  background:linear-gradient(180deg,var(--lamp-glass),var(--lamp-glass2));box-shadow:inset 0 -5px 0 var(--gilt),inset 0 3px 6px rgba(255,255,255,.18)}
+main>section:first-child::after{content:"";position:absolute;z-index:-2;right:clamp(-60px,-2vw,0px);top:clamp(30px,4vw,74px);width:clamp(220px,34vw,520px);height:clamp(160px,20vw,300px);pointer-events:none;
+  background:radial-gradient(ellipse 50% 60% at 50% 0%,var(--lamp),transparent 70%);transform-origin:50% 0}
+main>section:first-child h1{font-family:var(--disp);font-weight:400!important;letter-spacing:-.03em!important;max-width:min(100%,24em)}
+main>section:first-child h1 .t-dim{font-family:"Pretendard Variable",Pretendard,sans-serif}
+@media (max-width:639px){main>section:first-child::before{width:64px;top:2px;right:2px}main>section:first-child h1{padding-right:70px}}
+/* 금박 장서표 색인 */
+.idx-h h2{font-family:var(--disp);font-weight:400;font-size:clamp(22px,1vw + 17px,28px);letter-spacing:-.02em;padding:2px 12px 3px;border:3px double var(--gilt);border-radius:3px;color:var(--ink)}
+.note-tag{border-color:color-mix(in srgb,var(--gilt) 55%,var(--hair))}
+#dTitle{font-family:var(--disp);font-weight:400!important;letter-spacing:-.02em}
+.sec-title{font-family:var(--disp);font-weight:400}
+@media (prefers-reduced-motion:no-preference){
+  html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) main>section:first-child::after{animation:lbLamp 1.8s ease-in-out 1}
+  html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .bookend{animation:lbTilt 1.4s ease-in-out 1;transform-origin:50% 100%}
+  html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .case-dot{animation:lbDot .6s ease-in-out 1;animation-delay:calc(var(--ci,0) * 110ms)}
+  .case-dot:nth-child(2){--ci:1}.case-dot:nth-child(3){--ci:2}.case-dot:nth-child(4){--ci:3}.case-dot:nth-child(5){--ci:4}.case-dot:nth-child(6){--ci:5}.case-dot:nth-child(7){--ci:6}.case-dot:nth-child(8){--ci:7}
+}
+@keyframes lbLamp{0%,100%{opacity:1}30%{opacity:.55}55%{opacity:.95}70%{opacity:.7}}
+@keyframes lbTilt{0%,100%{transform:none}40%{transform:rotate(-4deg)}}
+@keyframes lbDot{0%,100%{transform:none}45%{transform:scale(1.35)}}
+</style>
 </head>
 <body data-jc-tool="library">
 <link rel="stylesheet" href="../assets/shell.css">
@@ -3794,6 +3834,7 @@ const m = location.hash.match(/^#vol-(\d{2,3})$/);   // 권이 늘어나도 그�
 if (m && VOLS.some(v => v.id === parseInt(m[1], 10))) setTimeout(() => openSlate(parseInt(m[1], 10)), 300);
 </script>
 <script>window.JC_FS_SKIP = ((window.JC_FS_SKIP ? window.JC_FS_SKIP + ',' : '') + '.book, .bookend');</script>
+<script src="../assets/idle.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script>/* 휴대폰에서는 읽기 책상의 섹션을 제목만 보이게 접어 두고(첫 섹션 「핵심 메시지」는 펼친 채), 누르면 펼친다 */
 window.JC_FOLD = [{ box: '#dBody > section.sec:first-of-type', head: '.sec-title', open: true }, { box: '#dBody > section.sec', head: '.sec-title' }];</script>
