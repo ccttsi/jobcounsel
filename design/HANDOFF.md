@@ -1,3 +1,9 @@
+## 2026-12-08 — 🎨 개성 복구 — 커리어넷 원천 사전 «원천 천공 카드» (누가: 클로드)
+
+- **무엇**: `careernet/index.html` 덮어쓰기 스타일(글꼴 **Azeret Mono**) + idle.js. 미색 천공 카드(잘린 모서리·칸줄), 고른 카드엔 구멍, 목록은 카드 쟁반, 건수는 큰 고정폭 숫자. 동작 JS 그대로.
+- **실측**: `audit.js careernet/` 전 폭 통과(390 1.4 · 1280 1.2), 스모크 통과, 멍때림 셋 transform·opacity만.
+- **다음 시작 파일**: `decalcomania/index.html`(브랜치 `feat/seed-decalcomania` 커밋됨).
+
 ## 2026-12-08 — 🎨 개성 복구 — 분류 교차 사전 «분류 패치 베이» (누가: 클로드)
 
 - **무엇**: `taxonomy/index.html` 덮어쓰기 스타일(글꼴 **Chakra Petch**) + idle.js. 알루미늄 판·모서리 나사, 탭은 검은 스위치 줄 + LED(좌우 22px 대칭 — 글자 가운데), 코드는 검은 태그, 연결은 잭 노드 패치 케이블. 동작 JS 그대로.
