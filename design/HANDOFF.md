@@ -1,3 +1,9 @@
+## 2026-12-08 — 🎨 개성 복구 — 분류 교차 사전 «분류 패치 베이» (누가: 클로드)
+
+- **무엇**: `taxonomy/index.html` 덮어쓰기 스타일(글꼴 **Chakra Petch**) + idle.js. 알루미늄 판·모서리 나사, 탭은 검은 스위치 줄 + LED(좌우 22px 대칭 — 글자 가운데), 코드는 검은 태그, 연결은 잭 노드 패치 케이블. 동작 JS 그대로.
+- **실측**: `audit.js taxonomy/` 전 폭 통과(약 1.2~1.6), 스모크 통과, 멍때림 셋 transform만.
+- **다음 시작 파일**: `careernet/index.html`(브랜치 `feat/seed-careernet` 커밋됨).
+
 ## 2026-12-08 — 🎨 개성 복구 — DACUM 마스터 아키텍처 «직무 설계 청사진» (누가: 클로드)
 
 - **무엇**: `dacum/index.html` 덮어쓰기 스타일(글꼴 **Architects Daughter**) + idle.js. 모듈 머리는 청사진 띠(모눈), 눈썹 글은 도면 번호 칸, 의무 코드는 원형 표지 기호, 왼쪽 막대(navl·lvl·issue·opt) 걷고 고른 수준엔 치수선. 동작 JS 그대로.
