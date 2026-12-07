@@ -254,6 +254,68 @@ a{color:inherit}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
+<link href="https://fonts.googleapis.com/css2?family=Yeon+Sung&display=swap" rel="stylesheet">
+<style id="decal-paint">
+/* 개성 복구(2026-12-07) — «반으로 접은 수채 물감 종이»
+   재료: 결이 있는 수채 종이 · 가운데 접힌 자국(음영 골) · 접는 선 양쪽에 거울처럼 번진 물감 얼룩(학과 청록 / 직업 주황)
+   글꼴: Yeon Sung(연성 — 브랜드·상세 제목·두 판 이름, 붓 글씨 결) + 본문 Pretendard
+   색: 종이 미색 + 학과 청록 물 번짐(왼쪽·위) + 직업 주황 물 번짐(오른쪽·아래)
+   구조: 두 판이 접는 선을 축으로 마주 봄(판 바탕은 접는 선 쪽에서 물감이 번져 나가며 옅어짐) · 목록은 상자 없이 물감 점 + 가는 줄
+   손맛: 항목에 올리면 물감 점이 번지듯 커짐 · 상세 제목은 물감 스미듯 나타남
+   멍때림: 접는 선 물감이 한 번 번짐 / 두 도장이 다시 찍힘 / 목록 물감 점이 차례로 번짐(n 1·2·3) */
+:root{
+  --brush:"Yeon Sung","Pretendard Variable",sans-serif;
+  --bg:#f7f3ea;--panel:#fcf9f2;--soft:#f1ebdf;
+  --tooth:rgba(90,70,40,.045);--crease:rgba(70,50,25,.10);
+}
+:root[data-theme="dark"]{--bg:#0d0e10;--panel:#14161a;--soft:#171a20;--tooth:rgba(255,245,225,.025);--crease:rgba(0,0,0,.55)}
+body{background:radial-gradient(circle at 30% 40%,var(--tooth) 0 .8px,transparent 1.2px) 0 0/7px 7px,radial-gradient(circle at 70% 70%,var(--tooth) 0 .7px,transparent 1.1px) 3px 2px/9px 9px,var(--bg)}
+.hd{background:transparent}
+/* 두 판: 접는 선 쪽에서 번진 물 */
+#paneDept{background:linear-gradient(to top,color-mix(in srgb,var(--dept) 7%,transparent),transparent 46%)}
+#paneJob{background:linear-gradient(to bottom,color-mix(in srgb,var(--job) 7%,transparent),transparent 46%)}
+.crumbs{background:transparent}
+.crumb.root{font-family:var(--brush);font-weight:400;font-size:19px}
+/* 접는 선 = 종이 골 + 거울 물감 */
+.fold{background:var(--panel);overflow:visible}
+.fold::before{border:0;left:0;right:0;top:0;bottom:0;pointer-events:none;
+  background:radial-gradient(ellipse 34% 46% at 50% 18%,color-mix(in srgb,var(--dept) 30%,transparent),transparent 72%),radial-gradient(ellipse 34% 46% at 50% 82%,color-mix(in srgb,var(--job) 30%,transparent),transparent 72%),linear-gradient(transparent 42%,var(--crease) 50%,transparent 58%);transform-origin:center}
+.stamp{font-family:var(--brush);font-weight:400;font-size:15px}
+/* 목록: 상자 대신 물감 점 + 가는 줄 */
+.item{background:transparent;border:0;border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent);border-radius:0;box-shadow:none;margin-bottom:0;padding:8px 6px}
+.item:hover{background:color-mix(in srgb,var(--panel) 70%,transparent)}
+.dot{width:13px;height:11px;border:0;border-radius:58% 42% 55% 45%/48% 60% 40% 52%;background:color-mix(in srgb,var(--line-2) 80%,transparent);transition:transform .2s ease}
+#paneDept .dot{background:color-mix(in srgb,var(--dept) 26%,transparent)}
+#paneJob .dot{background:color-mix(in srgb,var(--job) 26%,transparent)}
+#paneJob .item.lk .dot{background:var(--dept)}
+#paneDept .item.lk .dot{background:var(--job)}
+.item:hover .dot{transform:scale(1.35) rotate(-8deg)}
+.dt h2{font-family:var(--brush);font-weight:400;font-size:clamp(30px,1.4vw + 22px,38px);letter-spacing:0;line-height:1.2}
+.sec{border-color:transparent;background:color-mix(in srgb,var(--panel) 82%,transparent);border-radius:14px 18px 15px 17px}
+.warn{border-left:0;padding:6px 10px;border-radius:10px;background:var(--soft)}
+.jump-h{letter-spacing:0}
+.tile{border-radius:46% 54% 50% 50%/52% 48% 52% 48%}
+@media (min-width:720px){
+  .fold::before{background:radial-gradient(ellipse 46% 26% at 18% 38%,color-mix(in srgb,var(--dept) 30%,transparent),transparent 72%),radial-gradient(ellipse 46% 26% at 82% 38%,color-mix(in srgb,var(--job) 30%,transparent),transparent 72%),
+    radial-gradient(ellipse 34% 14% at 22% 70%,color-mix(in srgb,var(--dept) 22%,transparent),transparent 72%),radial-gradient(ellipse 34% 14% at 78% 70%,color-mix(in srgb,var(--job) 22%,transparent),transparent 72%),
+    linear-gradient(90deg,transparent 40%,var(--crease) 50%,transparent 60%)}
+  #paneDept{background:linear-gradient(to left,color-mix(in srgb,var(--dept) 7%,transparent),transparent 42%)}
+  #paneJob{background:linear-gradient(to right,color-mix(in srgb,var(--job) 7%,transparent),transparent 42%)}
+}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-jc-imm]) .dt h2{animation:dcBleed .55s cubic-bezier(.2,.8,.25,1) both}
+  html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) .fold::before{animation:dcSpread 1.6s ease-in-out 1}
+  html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .stamp:not(.r){animation:dcPressL .6s ease-out 1}
+  html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .stamp.r{animation:dcPressR .6s .18s ease-out 1 backwards}
+  html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .scroll .item:nth-child(-n+8) .dot{animation:dcDot .7s ease-in-out 1;animation-delay:calc(var(--di,0) * 90ms)}
+  .item:nth-child(2) .dot{--di:1}.item:nth-child(3) .dot{--di:2}.item:nth-child(4) .dot{--di:3}.item:nth-child(5) .dot{--di:4}.item:nth-child(6) .dot{--di:5}.item:nth-child(7) .dot{--di:6}.item:nth-child(8) .dot{--di:7}
+}
+@keyframes dcBleed{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes dcSpread{0%,100%{transform:none}45%{transform:scale(1.12,1.06)}}
+@keyframes dcPressL{0%{transform:rotate(-3deg)}35%{transform:rotate(-3deg) scale(1.18);opacity:.4}100%{transform:rotate(-3deg)}}
+@keyframes dcPressR{0%{transform:rotate(3deg)}35%{transform:rotate(3deg) scale(1.18);opacity:.4}100%{transform:rotate(3deg)}}
+@keyframes dcDot{0%,100%{transform:none}45%{transform:scale(1.5) rotate(-10deg)}}
+</style>
 </head>
 <body data-jc-tool="decalcomania">
 <div class="app" id="app">
@@ -686,6 +748,7 @@ res.addEventListener('click',function(e){var b=e.target.closest('.res');if(!b)re
 d.addEventListener('pointerdown',function(e){if(!e.target.closest('.search'))res.hidden=true;});
 })();
 </script>
+<script src="../assets/idle.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script src="../assets/prefs.js" defer></script>
 </body>
