@@ -1,3 +1,15 @@
+## 2026-12-08 — 🎨 개성 복구 — 국회 미래고용 디지털 서재 «국회 열람실 책상» (누가: 클로드)
+
+- **무엇**: ``library/index.html`` 덮어쓰기 스타일(글꼴 **Grandiflora One**) + idle.js. 녹색 유리 갓 램프와 불빛, 금박 이중선 서가 색인, ``backdrop-filter`` 흐림 층 4곳(glass·scrim·drawer·palette) 걷고 단색 베일(성능 가드레일), 책등 최소 폭 44px.
+- **실측**: ``audit.js library/`` 오류·넘침 0, 휴대폰 44px 미달 2→0(책등). 화면 분량·검색 단추 칩 정렬 6px은 main과 같은 값(책장 지면, 기존). 스모크 통과.
+- **다음 시작 파일**: ``labor/index.html``(브랜치 ``feat/seed-labor`` 커밋됨).
+
+## 2026-12-08 — 🎨 개성 복구 — 커리어데칼코마니 «반으로 접은 수채 물감 종이» (누가: 클로드)
+
+- **무엇**: ``decalcomania/index.html`` 덮어쓰기 스타일(글꼴 **Yeon Sung**) + idle.js. 수채 종이 결, 접는 선 골과 거울 물감 얼룩, 목록은 물감 점 + 가는 줄(상자 걷음), 주의 칸 왼쪽 막대 걷음. 로고·동작 JS 그대로.
+- **실측**: ``audit.js decalcomania/`` 전 폭 통과(화면 1), 스모크 통과, 멍때림 셋 transform·opacity만.
+- **다음 시작 파일**: ``library/index.html``(브랜치 ``feat/seed-library`` 커밋됨).
+
 ## 2026-12-08 — 🎨 개성 복구 — 커리어넷 원천 사전 «원천 천공 카드» (누가: 클로드)
 
 - **무엇**: `careernet/index.html` 덮어쓰기 스타일(글꼴 **Azeret Mono**) + idle.js. 미색 천공 카드(잘린 모서리·칸줄), 고른 카드엔 구멍, 목록은 카드 쟁반, 건수는 큰 고정폭 숫자. 동작 JS 그대로.
