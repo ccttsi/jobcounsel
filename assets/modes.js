@@ -476,8 +476,9 @@
       ECG.c2 = ecgRGB(cs.getPropertyValue('--ecg-c'), ECG.c2);
       ECG.dark = document.documentElement.getAttribute('data-theme') === 'dark';
       ECG.gkey = ''; ECG.grad = null;          /* 테마가 바뀌면 그라데이션도 다시 만든다 */
-      /* 한붓그리기 기호 색: 어두운 테마에서는 종이 위 잉크색이 묻히므로 밝게 띄운다 */
-      ECG_KC = (ECG.dark ? ['#2dd4bf', '#f4715e', '#fbbf24', '#e6a6c2', '#93b4e0', '#c3d47a'] : ECG_COLORS)
+      /* 한붓그리기 기호 색: 2026-12-07 HUB-3부터 심전도 창은 테마와 상관없이 흑연 모니터라
+         밝은 테마에서도 밝은 형광색을 쓴다(종이 잉크색은 어두운 창에서 묻힌다). 얼음빛·황동·산호 결 */
+      ECG_KC = ['#b7d1ee', '#e2c07e', '#ff9d8a', '#d9c2ea', '#a8dcc6', '#f0e2b6']
         .map(function (h) { return ecgRGB(h, [15, 118, 110]); });
     } catch (e) { }
   }
