@@ -209,6 +209,124 @@ html[data-jc-imm] .crail,html[data-jc-imm] .frail{display:none}
 <!-- 2026-11-22(C1-59): 공통 브랜드·머리말 층이 빠져 있던 것 — 다른 섹터와 같은 겉틀(여백·테마색·개념 아이콘 20px·제목 한 덩어리) -->
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
+<link href="https://fonts.googleapis.com/css2?family=Hi+Melody&display=swap" rel="stylesheet">
+<style id="casecon-folder">
+/* 개성 복구(2026-12-07) — «사건 서류철 + 투명 필름 겹치기»
+   재료: 마닐라 서류철(색인 탭이 위로 솟은 사례철) 위에 틀마다 색이 다른 투명 필름이 한 장씩 덮인다
+   글꼴: Hi Melody(하이멜로디 — 서류철 이름표에 상담자가 손으로 적은 결: 사례 제목·내담자 한 마디·틀 이름·점수만) + 본문 Pretendard
+   색: 마닐라 황토 + 갈색 잉크 · 틀마다 필름 색(여덟 색상각)
+   구조: 사례 탭 → 서류철 한 장(사실 칸은 기입란 줄) → 필름 탭 → 필름 한 장(뒤에 한 장 더 겹친 그림자 필름)
+   손맛: 틀을 고르면 필름이 오른쪽에서 미끄러져 덮이고 색이 바뀜 · 사례를 바꾸면 서류철 제목이 한 번 올라옴
+   멍때림: 뒷장 필름이 어긋났다 맞춰짐 / 고른 사례 탭이 들렸다 내려앉음 / 필름 탭이 차례로 들림(n 1·2·3) */
+:root{
+  --display:"Hi Melody","Pretendard Variable",sans-serif;
+  --bg:#f6f2e9;--panel:#fffcf5;--soft:#f1ebdd;--line:#e4dac6;--line-2:#cdbd9f;
+  --acc:#6a4a1e;--acc-soft:rgba(106,74,30,.10);--on-acc:#fffcf5;
+  --kraft:#ecdcb6;--kraft-2:#dcc796;--kraft-ink:#4a3a20;
+  --film-a:.10;--film-b:.22;--film-l:50%;
+}
+:root[data-theme="dark"]{
+  --bg:#0f0d0a;--panel:#18150f;--soft:#1f1b14;--line:#2c271d;--line-2:#3d3628;
+  --ink:#ece6da;--muted:#b0a796;--dim:#a39a88;
+  --acc:#e6c88a;--acc-soft:rgba(230,200,138,.13);--on-acc:#1a1408;
+  --kraft:#2b2519;--kraft-2:#3a3121;--kraft-ink:#efdcb2;
+  --film-a:.11;--film-b:.26;--film-l:62%;
+}
+body[data-jc-tool="casecon"]{--jc-acc:var(--acc)}
+/* 사례 탭 = 서류철 색인 탭 */
+.crail{padding:6px 1px 0;gap:3px;margin-bottom:-1px;position:relative;z-index:1}
+.cb{border-radius:11px 11px 0 0;border-bottom-color:transparent;background:var(--soft);transition:transform .16s ease,background-color .16s}
+.cb .n{font-size:11.5px}
+.cb[aria-selected="true"]{background:var(--kraft);border-color:var(--kraft-2);border-bottom-color:var(--kraft);color:var(--kraft-ink)}
+.cb:hover{transform:translateY(-2px)}
+.cb:active{transform:translateY(0) scale(.98)}
+/* 서류철 한 장 */
+.casebar{background:var(--kraft);border-color:var(--kraft-2);border-radius:0 14px 14px 14px;box-shadow:0 1px 0 var(--kraft-2),0 14px 28px -22px rgba(70,50,15,.55);color:var(--kraft-ink);padding:12px 14px 12px}
+.cb-who{color:var(--kraft-ink);opacity:.82}
+.cb-h{font-family:var(--display);font-weight:400;font-size:clamp(22px,.8vw + 16px,27px);line-height:1.18;letter-spacing:-.03em;margin-top:4px}
+.say{font-family:var(--display);font-size:16.5px;line-height:1.45;color:var(--kraft-ink);margin-top:6px}
+.say::before,.say::after{color:inherit;font-weight:400;opacity:.6}
+.facts{border-top:1px solid color-mix(in srgb,var(--kraft-ink) 22%,transparent)}
+.facts div{color:var(--kraft-ink);padding-bottom:4px;border-bottom:1px dotted color-mix(in srgb,var(--kraft-ink) 35%,transparent)}
+.facts b{color:color-mix(in srgb,var(--kraft-ink) 78%,var(--kraft));letter-spacing:0}
+.firstqs{border-top:1px solid color-mix(in srgb,var(--kraft-ink) 22%,transparent);color:var(--kraft-ink)}
+.firstqs b{letter-spacing:0;color:inherit}
+.firstqs li::before{color:inherit}
+/* 틀마다 필름 색상각 */
+.fb:nth-child(1),#panel[aria-labelledby="fr-0"]{--fh:205}
+.fb:nth-child(2),#panel[aria-labelledby="fr-1"]{--fh:152}
+.fb:nth-child(3),#panel[aria-labelledby="fr-2"]{--fh:38}
+.fb:nth-child(4),#panel[aria-labelledby="fr-3"]{--fh:330}
+.fb:nth-child(5),#panel[aria-labelledby="fr-4"]{--fh:262}
+.fb:nth-child(6),#panel[aria-labelledby="fr-5"]{--fh:92}
+.fb:nth-child(7),#panel[aria-labelledby="fr-6"]{--fh:8}
+.fb:nth-child(8),#panel[aria-labelledby="fr-7"]{--fh:182}
+.fb.quiz,#panel[aria-labelledby="fr-q"]{--fh:30}
+/* 필름 탭 */
+.frail{margin-top:10px;gap:4px;padding:4px 1px 8px}
+.fb{--fh:30;border-radius:10px;background:hsl(var(--fh) 70% var(--film-l) / var(--film-a));border-color:hsl(var(--fh) 45% 45% / .38);color:var(--ink);transition:transform .16s ease,background-color .16s}
+.fb .n{opacity:.62}
+.fb:hover{transform:translateY(-3px)}
+.fb[aria-selected="true"]{background:hsl(var(--fh) 70% var(--film-l) / var(--film-b));border-color:hsl(var(--fh) 50% 42% / .75);box-shadow:inset 0 -3px 0 hsl(var(--fh) 50% 42% / .55)}
+.fb.quiz{background:transparent;border-style:dashed}
+.fb.quiz[aria-selected="true"]{background:var(--acc-soft)}
+.fb.seen::after{background:hsl(var(--fh) 55% 40%);opacity:.9}
+:root[data-theme="dark"] .fb.seen::after{background:hsl(var(--fh) 60% 70%)}
+/* 필름 한 장 + 뒤에 겹친 한 장 */
+/* 필름 바탕은 ::before(구멍 둘 포함), 뒷장은 ::after — 둘 다 패널 안쪽 층 아래에 깔린다 */
+#panel{--fh:30;position:relative;isolation:isolate;background:transparent;border-color:hsl(var(--fh) 45% 45% / .4);box-shadow:none;padding:22px 15px 15px}
+#panel::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:15px;pointer-events:none;
+  background:radial-gradient(circle at calc(50% - 18px) 11px,var(--bg) 3.3px,transparent 3.8px),radial-gradient(circle at calc(50% + 18px) 11px,var(--bg) 3.3px,transparent 3.8px),linear-gradient(hsl(var(--fh) 70% var(--film-l) / var(--film-a)),hsl(var(--fh) 70% var(--film-l) / var(--film-a))),var(--panel)}
+#panel::after{content:"";position:absolute;inset:-1px;z-index:-2;border-radius:16px;border:1px solid hsl(var(--fh) 45% 45% / .25);background:color-mix(in srgb,var(--bg) 86%,hsl(var(--fh) 70% var(--film-l)));transform:translate(6px,6px);pointer-events:none}
+.p-head h2,.quiz-h h2{font-family:var(--display);font-weight:400;font-size:clamp(23px,.7vw + 18px,27px);line-height:1.15;letter-spacing:-.03em}
+.p-head .p-who{border-color:hsl(var(--fh) 45% 40% / .6);background:hsl(var(--fh) 70% var(--film-l) / .14);color:var(--ink)!important}
+.blk h3{letter-spacing:0}
+.blk{margin-top:10px}
+.asks{gap:4px}
+.facts{margin-top:8px;padding-top:7px;gap:3px 10px}
+.firstqs{margin-top:7px;padding-top:7px}
+.lead{margin-top:8px}
+.blk.hi{background:color-mix(in srgb,var(--panel) 70%,transparent);border-color:hsl(var(--fh) 45% 45% / .45)}
+.blk.hi h3{color:var(--ink)}
+.blk.hi p{font-size:14.5px}
+.asks .q-no{background:hsl(var(--fh) 70% var(--film-l) / .22);color:var(--ink)}
+.caution{border-left:0;padding:8px 10px;border-radius:10px;border:1px dashed var(--line-2)}
+.cmp-h h3{letter-spacing:0;color:var(--muted)}
+.cmp-c{background:color-mix(in srgb,var(--panel) 72%,transparent)}
+.cmp-c b{font-family:var(--display);font-weight:400;font-size:17px;color:var(--ink)}
+.why{border-left:0;border:1px solid var(--line-2);border-radius:10px;background:color-mix(in srgb,var(--panel) 70%,transparent)}
+.score{font-family:var(--display);font-size:22px;font-weight:400;color:var(--ink)}
+.tbtn{background:color-mix(in srgb,var(--panel) 70%,transparent)}
+/* 곁칸: 본 틀 = 겹친 필름 장 수 */
+.card{background:var(--panel)}
+.c-h h2{letter-spacing:0}
+.tag{font-family:var(--display);font-weight:400;font-size:15px;background:var(--kraft);color:var(--kraft-ink)}
+.bar{height:8px;background:var(--kraft)}
+.bar i{background:var(--acc)}
+@media (min-width:900px){
+  .cb{padding:0 12px}
+  .casebar{padding:13px 16px 13px}
+  #panel{padding:21px 17px 15px}
+}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-jc-imm]) #panel.cc-in{animation:ccFilm .42s cubic-bezier(.2,.75,.25,1) both}
+  html:not([data-jc-imm]) #panel.cc-in::after{animation:ccSheet .42s cubic-bezier(.2,.75,.25,1) both}
+  html:not([data-jc-imm]) #casebar.cc-in .cb-h,html:not([data-jc-imm]) #casebar.cc-in .say{animation:ccRise .38s cubic-bezier(.2,.75,.25,1) both}
+  html:not([data-jc-imm]) #casebar.cc-in .say{animation-delay:.06s}
+  html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) #panel::after{animation:ccShift 2.4s ease-in-out 1}
+  html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .cb[aria-selected="true"]{animation:ccTab 1.6s ease-in-out 1}
+  html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .fb:not([aria-selected="true"]){animation:ccLift 1.1s ease-in-out 1;animation-delay:calc(var(--i,0) * 110ms)}
+  .fb:nth-child(2){--i:1}.fb:nth-child(3){--i:2}.fb:nth-child(4){--i:3}.fb:nth-child(5){--i:4}
+  .fb:nth-child(6){--i:5}.fb:nth-child(7){--i:6}.fb:nth-child(8){--i:7}.fb:nth-child(9){--i:8}
+}
+@keyframes ccFilm{from{opacity:.35}to{opacity:1}}
+@keyframes ccSheet{from{transform:translate(-10px,2px)}to{transform:translate(6px,6px)}}
+@keyframes ccRise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+@keyframes ccShift{0%,100%{transform:translate(6px,6px)}45%{transform:translate(14px,3px)}}
+@keyframes ccTab{0%,100%{transform:none}40%{transform:translateY(-5px)}}
+@keyframes ccLift{0%,100%{transform:none}45%{transform:translateY(-5px)}}
+html[data-jc-imm] #panel::after{display:none}
+</style>
 </head>
 <body data-jc-tool="casecon">
 <div class="wrap">
@@ -561,6 +679,13 @@ html[data-jc-imm] .crail,html[data-jc-imm] .frail{display:none}
   boot();
 })();
 </script>
+<script src="../assets/idle.js" defer></script>
+<script>/* 필름 덮기·서류철 제목 올림 — 고른 순간 한 번만(이미 고른 탭을 다시 누르면 그대로) */
+(function(){function kick(el){if(!el)return;el.classList.remove('cc-in');void el.offsetWidth;el.classList.add('cc-in')}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.cb,.fb,.p-tools .tbtn');if(!t)return;
+if(t.getAttribute('aria-selected')==='true')return;
+if(t.classList.contains('cb'))kick(document.getElementById('casebar'));
+kick(document.getElementById('panel'))},true)})();</script>
 <script src="../assets/marker.js" defer></script>
 <script src="../assets/prefs.js" defer></script>
 </body>
