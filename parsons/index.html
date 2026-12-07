@@ -361,6 +361,84 @@ h1.brand>a{min-height:44px;display:inline-flex;align-items:center}.seg button{mi
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet">
+<style id="parsons-letterpress">
+/* 개성 복구(2026-12-07) — «1909년 활판 인쇄본»
+   재료: 결이 비치는 미색 종이(가로 발 줄 + 세로 사슬 줄) 위 활판 먹 · 쪽마다 겹줄 판면 테두리 · 장마다 다른 색은 장식 글자에만
+   글꼴: 나눔명조 800(책 제목·카드 제목·장 표지 제목) + IM Fell English(영문 원제·장 번호·원문 인용) — 본문은 Pretendard 그대로(읽기 편함 우선)
+   색: 미색 종이 + 먹 + 붉은 인주 먹(강조)
+   구조: 속표지(가운데 덩굴 장식 줄) → 읽기 방식은 붉은 가름끈 → 카드는 낱장 판면
+   손맛: 카드를 올리면 종이가 살짝 눌림(활판 압) · 고른 읽기 방식은 붉은 가름끈
+   큰 글자 모션: 처음 한 번 책 제목이 «찍히듯» 내려앉음 · 멍때림: 장식 줄이 다시 그어짐 / 가름끈이 흔들림 / 표지 도장이 다시 찍힘(n 1·2·3) */
+:root{
+  --display:"Nanum Myeongjo","Noto Serif KR",serif;--fell:"IM Fell English","Iowan Old Style",Georgia,serif;
+  --bg:#f3ecdc;--panel:#faf5e9;--soft:#ece3cf;--line:#e0d4bb;--line-2:#cdbd9c;
+  --ink:#2a2118;--muted:#5f5446;--dim:#6b5f4f;
+  --acc:#8f2a1a;--stamp:#a3241a;--paper:#f8f1e1;
+  --laid:rgba(110,80,30,.045);--chain:rgba(110,80,30,.035);--press:rgba(255,252,240,.7);
+  --shadow:0 1px 1px rgba(70,50,20,.06),0 16px 34px -24px rgba(70,50,20,.42);
+}
+:root[data-theme="dark"]{
+  --bg:#13110d;--panel:#1c1913;--soft:#242018;--line:#2f2a20;--line-2:#433b2d;
+  --ink:#ece3d0;--muted:#b9ad97;--dim:#a39782;
+  --acc:#eba58f;--stamp:#f08b7a;--paper:#1d1a14;
+  --laid:rgba(255,240,200,.028);--chain:rgba(255,240,200,.02);--press:rgba(0,0,0,.5);
+  --shadow:0 18px 36px -26px rgba(0,0,0,.9);
+}
+body{background:var(--bg)}
+/* 속표지 */
+.intro{justify-content:center;text-align:center;margin:8px 0 12px}
+.intro>div{display:flex;flex-direction:column;align-items:center}
+.intro h2{font-family:var(--display);font-weight:800;font-size:clamp(27px,3.2vw + 14px,46px);letter-spacing:-.04em;line-height:1.22}
+.intro h2 em{background:none!important;color:var(--acc)}
+.intro>div::after{content:"";display:block;order:3;width:min(280px,62%);height:11px;margin-top:7px;color:var(--acc);
+  background:linear-gradient(currentColor,currentColor) left center/calc(50% - 16px) 1px no-repeat,linear-gradient(currentColor,currentColor) right center/calc(50% - 16px) 1px no-repeat,
+  radial-gradient(circle,currentColor 2.6px,transparent 3.1px) center/11px 11px no-repeat,radial-gradient(circle,currentColor 1.4px,transparent 1.9px) calc(50% - 9px) center/5px 5px no-repeat,radial-gradient(circle,currentColor 1.4px,transparent 1.9px) calc(50% + 9px) center/5px 5px no-repeat}
+.intro p{order:2;font-size:14px}
+.intro p i{font-family:var(--fell);font-size:1.12em}
+/* 읽기 방식 = 붉은 가름끈 */
+.bar{justify-content:center;margin-bottom:14px}
+.bar .sp{display:none}
+.seg{background:transparent;border:1px solid var(--line-2);border-radius:12px}
+.seg button{border-radius:9px}
+.seg button[aria-pressed="true"]{background:var(--acc);color:var(--paper);box-shadow:none;transform-origin:50% 0}
+.resume{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+/* 낱장 판면 */
+.cd{background:repeating-linear-gradient(0deg,transparent 0 5px,var(--laid) 5px 6px),repeating-linear-gradient(90deg,transparent 0 31px,var(--chain) 31px 32px),var(--paper);
+  border-radius:5px 10px 10px 5px;box-shadow:var(--shadow);transition:transform .2s ease}
+:root[data-theme="dark"] .cd{background:repeating-linear-gradient(0deg,transparent 0 5px,var(--laid) 5px 6px),repeating-linear-gradient(90deg,transparent 0 31px,var(--chain) 31px 32px),var(--paper)}
+.cd:not(.t-now)::before{content:"";position:absolute;inset:9px;border:3px double hsl(var(--h) 30% 38% / .3);border-radius:3px;pointer-events:none}
+:root[data-theme="dark"] .cd:not(.t-now)::before{border-color:hsl(var(--h) 40% 70% / .22)}
+.scroll .cd:hover{transform:translateY(1px) scale(.996)}
+.page:not(.t-now),:root[data-theme="dark"] .page:not(.t-now){background:repeating-linear-gradient(0deg,transparent 0 5px,var(--laid) 5px 6px),var(--paper)!important}
+.t-ask .cd-in{border-radius:0 0 10px 5px}
+.cd-top{font-family:var(--fell);font-size:14px;font-weight:400;letter-spacing:0}
+.tt{font-family:var(--display);font-weight:800;letter-spacing:-.04em}
+.cd-in b{background:linear-gradient(transparent 66%,var(--a-soft2) 66%)}
+/* 장 표지 */
+.cv-no{font-family:var(--fell);font-weight:400;color:var(--a);-webkit-text-stroke:0;letter-spacing:-.02em;text-shadow:0 1px 0 var(--press)}
+.cv-t{font-family:var(--display);font-weight:800;letter-spacing:-.05em}
+.cv-en{font-family:var(--fell)}
+.cv-o{background:transparent;border:1px solid currentColor;border-radius:3px}
+.stamp{font-family:var(--fell);font-weight:400;border-radius:50%;padding:9px 8px 7px}
+.q-mk,.q-en{font-family:var(--fell)}
+.q-ko{font-family:var(--display);font-weight:800;letter-spacing:-.04em}
+.toc .tn{font-family:var(--fell);font-weight:400;font-size:20px;border-radius:50%}
+.sh-hd h2{font-family:var(--display);font-weight:800}
+/* 쪽 번호 띠 */
+.segs span{border-radius:0;height:3px}
+@media (prefers-reduced-motion:no-preference){
+  html:not(.pa-pressed):not([data-jc-imm]) .intro h2{animation:paPress .62s cubic-bezier(.2,.8,.25,1) both}
+  html:not(.pa-pressed):not([data-jc-imm]) .intro>div::after{animation:paRule .7s .25s cubic-bezier(.2,.8,.25,1) both}
+  html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) .intro>div::after{animation:paRule .9s cubic-bezier(.2,.8,.25,1) 1}
+  html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .seg button[aria-pressed="true"]{animation:paRibbon 1.6s ease-in-out 1}
+  html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .stamp{animation:paStamp .9s cubic-bezier(.2,.8,.25,1) 1}
+}
+@keyframes paPress{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+@keyframes paRule{from{transform:scaleX(0);opacity:0}to{transform:none;opacity:1}}
+@keyframes paRibbon{0%,100%{transform:none}30%{transform:rotate(-2deg)}65%{transform:rotate(1.4deg)}}
+@keyframes paStamp{0%{transform:rotate(-9deg) scale(1)}35%{transform:rotate(-9deg) scale(1.12);opacity:.35}70%{transform:rotate(-9deg) scale(.97);opacity:.85}100%{transform:rotate(-9deg) scale(1)}}
+</style>
 </head>
 <body data-jc-tool="parsons" data-mode="scroll">
 <div id="prog" aria-hidden="true"></div>
@@ -437,6 +515,8 @@ document.documentElement.setAttribute('data-theme',t);var mt=document.getElement
 a();setInterval(a,60000);window.addEventListener('storage',function(e){if(e.key==='jc-theme')a();});})();
 </script>
 <script src="./app.js"></script>
+<script src="../assets/idle.js" defer></script>
+<script>/* 속표지 제목 «찍힘»은 처음 한 번만 */setTimeout(function(){document.documentElement.classList.add('pa-pressed')},1200);</script>
 <script src="../assets/marker.js" defer></script>
 <script>window.JC_FS_SKIP = ((window.JC_FS_SKIP ? window.JC_FS_SKIP + ',' : '') + '.cv-no, .q-mk, .stamp'); window.JC_DESIGN = { progress: false }; /* 읽은 만큼 표시는 이북 자체 막대가 맡는다 */</script>
 <script src="../assets/prefs.js" defer></script>

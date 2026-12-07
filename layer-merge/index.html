@@ -16,6 +16,9 @@ document.documentElement.setAttribute('data-theme',t);})();
 <title>경험×공고 레이어 · KSA 연결</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gugi&display=swap">
 <style>
 :root{
   --bg:#faf6ef;--panel:#fffdf8;--soft:#f3ede2;--line:#e9e0d2;--line-2:#d8ccb9;
@@ -257,6 +260,111 @@ textarea::placeholder{color:var(--dim)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 html[data-jc-imm] .board.go .sol,html[data-jc-imm] .layers.go .l3.on{animation:none}
+/* ───── 개성 — «제도판 · 트레이싱지» (2026-12-07) ─────
+   두 칸(L2 공고 · L1 경험)은 테이프로 붙인 반투명 트레이싱지, 오른쪽 위에 맞춤표(⊕).
+   병합하면 두 장이 맞춤표에 맞춰 제자리로 밀려 들어가고, L3는 겹친 종이 더미로 내려앉는다.
+   결과판은 테두리 안쪽에 한 줄 더 그은 도면지. 표시 글꼴 Gugi(SIL OFL) — 칸 이름·결과판 제목·병합 단추만. */
+:root{
+  --bg:#e4e6df;--panel:#fbfbf7;--soft:#eef0ea;--line:#d6d9cf;--line-2:#b9bdb1;
+  --ink:#26292c;--muted:#53585c;--dim:#5f6560;
+  --acc:#2f5f8f;--acc-soft:rgba(47,95,143,.09);
+  --vel:#f6f7f1;--vel-edge:#c3c8bc;--np:#3a76aa;--rv:#b9432a;--tape:rgba(226,212,160,.78);
+  --lm-f:"Gugi","Pretendard Variable",Pretendard,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#101215;--panel:#171a1f;--soft:#1c2026;--line:#262b32;--line-2:#363d46;
+  --ink:#e4e7ea;--muted:#a3abb4;--dim:#8f98a2;
+  --acc:#86b6e3;--acc-soft:rgba(134,182,227,.12);
+  --vel:#1a1e23;--vel-edge:#353c45;--np:#7fb1df;--rv:#f08a6c;--tape:rgba(226,212,160,.16);
+}
+/* 트레이싱지 — L2·L1 */
+.layer.l1,.layer.l2{background:var(--vel);border:1px solid var(--vel-edge);border-radius:3px;box-shadow:0 1px 0 var(--vel-edge),0 10px 22px -18px rgba(30,40,50,.45)}
+:root[data-theme="dark"] .layer.l1,:root[data-theme="dark"] .layer.l2{box-shadow:0 1px 0 var(--vel-edge)}
+.layer.l1::before,.layer.l2::before{content:"";position:absolute;top:-7px;left:22px;width:48px;height:15px;background:var(--tape);transform:rotate(-4deg);pointer-events:none}
+.layer.l1::before{left:auto;right:84px;transform:rotate(3deg)}
+.layer::after{content:"";position:absolute;top:-9px;right:62px;width:18px;height:18px;border:1.5px solid var(--np);border-radius:50%;background:linear-gradient(var(--np),var(--np)) center/100% 1.5px no-repeat,linear-gradient(var(--np),var(--np)) center/1.5px 100% no-repeat;pointer-events:none}
+.layer.l1::after{right:55px}
+.layer.l3::after{right:62px;top:-9px}
+.layer.l1:hover,.layer.l2:hover{transform:translateY(-2px)}
+.lnum{background:none;color:var(--np);border:1.5px solid currentColor;border-radius:3px;font-family:var(--lm-f);font-weight:400;font-size:13px;letter-spacing:.04em;height:26px}
+.l2 .lnum{background:none;color:var(--np)}
+:root[data-theme="dark"] .l2 .lnum{color:var(--np)}
+.lt b{font-family:var(--lm-f);font-weight:400;font-size:17px;letter-spacing:0}
+.layers textarea{border-radius:3px;border:1px solid var(--vel-edge);background:var(--panel)}
+.layers textarea:focus{border-color:var(--np)}
+.lfoot .tag{border-radius:3px;background:transparent;border:1px dashed var(--vel-edge)}
+.lfoot .tag b{color:var(--np)}
+.samples button{border-radius:3px;background:var(--panel);border:1px solid var(--line)}
+.samples button[aria-pressed="true"]{background:var(--acc-soft);border-color:var(--np)}
+/* 병합 단추 — 흑연 */
+.merge{border-radius:4px;background:var(--ink);color:var(--bg);font-family:var(--lm-f);font-weight:400;font-size:17px;box-shadow:3px 3px 0 var(--np)}
+:root[data-theme="dark"] .merge{color:#101215;background:var(--np);box-shadow:3px 3px 0 var(--line-2)}
+:root[data-theme="dark"] .merge:hover{background:color-mix(in srgb,var(--np) 86%,var(--ink))}
+.merge:hover{background:color-mix(in srgb,var(--ink) 86%,var(--np))}
+.merge:active{box-shadow:1px 1px 0 var(--np)}
+.merge kbd{font-family:var(--sans)}
+/* L3 — 겹친 종이 더미 */
+.layer.l3{border-radius:3px;border:1.5px dashed var(--np);background:var(--panel)}
+.layer.l3 .lnum{color:var(--rv)}
+.layer.l3.on{border:1px solid var(--vel-edge);background:var(--vel);box-shadow:4px 4px 0 -1px var(--vel),4px 4px 0 0 var(--vel-edge),8px 8px 0 -1px var(--vel),8px 8px 0 0 var(--vel-edge)}
+.ksa3 div{border-radius:3px;background:var(--panel)}
+.ksa3 b{font-family:var(--lm-f);font-weight:400;font-size:13px;letter-spacing:.02em}
+/* 결과판 — 안쪽 테두리를 한 줄 더 그은 도면지 */
+.board{border-radius:3px;border:1.5px solid var(--ink);background:var(--panel);box-shadow:none;outline:1px solid var(--line-2);outline-offset:-8px}
+.bh{padding:16px 20px 12px;margin:0 8px;border-bottom:1.5px solid var(--ink)}
+.bh h2{font-family:var(--lm-f);font-weight:400;font-size:22px;letter-spacing:0}
+.bh h2 .pill{font-family:var(--sans);border-radius:3px;background:transparent;border:1px solid var(--np);color:var(--np)}
+.scroll{padding:12px 20px 18px}
+@media (max-width:899px){.scroll{padding:8px 14px 14px}.bh{padding:12px 12px 9px;margin:0 6px}.bh h2{font-size:20px}.board{outline-offset:-6px}.lnum{height:24px}.lt b{font-size:15.5px;line-height:1.4}.blank h3{font-size:17px;line-height:1.35}.steps3 li b{font-size:13px;line-height:1.45}}
+/* 결과 카드 — 상자 대신 치수선 같은 점선으로 나눈다 */
+.sol{border:0;border-top:1px dashed var(--line-2);border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+.sol.dim{border-top-style:dotted}
+.sol-t{border-radius:3px}
+.sol-t .no{display:none}
+.sol-t h3{font-size:15.5px}
+.sol.ncs-card{border-top:1px dashed var(--line-2);background:transparent}
+.ncs-s .no{font-family:var(--lm-f);font-weight:400;color:var(--np);font-size:13px}
+.fit{border-radius:3px}
+.fit.good{background:transparent;border:1.5px solid var(--k)}
+.fit.mid{background:transparent;border:1px dashed var(--a)}
+.quote{border-left:0;border:1px dashed var(--np);border-radius:3px;background:transparent}
+.ksa div,.ksa-def,.steps3 li,.ncs-card .el{border-radius:3px}
+.ksa b,.ksa-def b{border-radius:3px}
+.steps3 li{background:var(--vel);border-color:var(--vel-edge)}
+.steps3 li b{font-family:var(--lm-f);font-weight:400;font-size:14px;color:var(--np)}
+.blank h3{font-family:var(--lm-f);font-weight:400;font-size:19px}
+.resume,.add,.ai{border-radius:3px}
+.resume .slot{color:var(--rv);border-bottom-color:var(--rv)}
+/* 병합 — 두 장이 맞춤표에 맞춰 제자리로, L3가 내려앉는다 */
+@keyframes lmRegL2{from{transform:translateX(14px)}to{transform:none}}
+@keyframes lmRegL1{from{transform:translateX(-14px)}to{transform:none}}
+@keyframes lmLay{from{opacity:0;transform:translateY(-12px) rotate(-1deg)}to{opacity:1;transform:none}}
+@keyframes lmHead{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-jc-imm]) .layers.go .layer.l2{animation:lmRegL2 .42s cubic-bezier(.2,1.1,.4,1) both}
+  html:not([data-jc-imm]) .layers.go .layer.l1{animation:lmRegL1 .42s cubic-bezier(.2,1.1,.4,1) both}
+  html:not([data-jc-imm]) .layers.go .l3.on{animation:lmLay .46s cubic-bezier(.2,1,.3,1) 80ms both}
+  html:not([data-jc-imm]) .board.go .bh h2{animation:lmHead .4s cubic-bezier(.2,1,.3,1) both}
+}
+/* 멍때림 — assets/idle.js 박자 */
+.steps3 li:nth-child(2),.sol:nth-child(2){--ld:.12s}
+.steps3 li:nth-child(3),.sol:nth-child(3){--ld:.24s}
+.sol:nth-child(4){--ld:.36s}.sol:nth-child(5){--ld:.48s}.sol:nth-child(6){--ld:.6s}
+@keyframes lmIdleReg{0%,100%{transform:none;opacity:1}40%{transform:scale(1.45) rotate(90deg);opacity:.55}}
+@keyframes lmIdleL2{0%,100%{transform:none}45%{transform:translateX(9px)}}
+@keyframes lmIdleL1{0%,100%{transform:none}45%{transform:translateX(-9px)}}
+@keyframes lmIdleTag{0%,100%{transform:none}40%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:no-preference){
+  html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) .layer::after{animation:lmIdleReg 1.3s cubic-bezier(.5,0,.3,1) both}
+  html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) .layer.l1::after{animation-delay:.18s}
+  html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) .layer.l3::after{animation-delay:.36s}
+  html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .layers .layer.l2{animation:lmIdleL2 1.4s cubic-bezier(.5,0,.3,1) both}
+  html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .layers .layer.l1{animation:lmIdleL1 1.4s cubic-bezier(.5,0,.3,1) .1s both}
+  /* 병합 뒤(.go)에는 처음 맞춤 애니메이션 이름을 첫 자리에 남겨, 박자가 끝난 뒤 다시 돌지 않게 한다 */
+  html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .layers.go .layer.l2{animation:lmRegL2 .42s cubic-bezier(.2,1.1,.4,1) both,lmIdleL2 1.4s cubic-bezier(.5,0,.3,1) both}
+  html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .layers.go .layer.l1{animation:lmRegL1 .42s cubic-bezier(.2,1.1,.4,1) both,lmIdleL1 1.4s cubic-bezier(.5,0,.3,1) .1s both}
+  html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .steps3 li,html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .sol .fit{animation:lmIdleTag .9s ease-in-out both;animation-delay:var(--ld,0s)}
+}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
@@ -353,6 +461,7 @@ html[data-jc-imm] .board.go .sol,html[data-jc-imm] .layers.go .l3.on{animation:n
   <p class="foot" id="foot"></p>
 </div>
 <script src="./app.js" defer></script>
+<script src="../assets/idle.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script src="../assets/prefs.js" defer></script>
 </body>

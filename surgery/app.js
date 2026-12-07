@@ -48,12 +48,12 @@
   }
 
   function renderDx() {
-    $('dx').innerHTML = MODS.map(function (m, i) { return '<button type="button" role="tab" data-m="' + m[0] + '" aria-selected="' + (UI.m === m[0]) + '"><span class="n">' + (i + 1) + '</span><span class="q">' + m[1] + '</span><b>' + m[2] + '</b></button>'; }).join('');
+    $('dx').innerHTML = MODS.map(function (m, i) { return '<button type="button" role="tab" data-m="' + m[0] + '" aria-selected="' + (UI.m === m[0]) + '"><span class="q">' + m[1] + '</span><b>' + m[2] + '</b></button>'; }).join('');
   }
   function render() {
     if (!A) return;
     var h = '';
-    if (!UI.m) h = '<div class="box" style="padding:18px"><p style="margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:-.03em">지금 손에 있는 것을 고르세요</p><p style="margin:0;color:var(--muted);font-size:15px">공고 문구 ' + A.jd_anatomy.length + '개 · 감점 문장 ' + A.xray_cases.length + '개 · 이력서 상황 ' + A.resume_layouts.length + '개를 한 겹씩 열어 보고, 단어 하나로 자소서 문장 예시를 조립해 봅니다.</p></div>';
+    if (!UI.m) h = '<div class="box land"><p class="land-t">지금 손에 있는 것을 고르세요</p><p class="land-d">공고 문구 ' + A.jd_anatomy.length + '개 · 감점 문장 ' + A.xray_cases.length + '개 · 이력서 상황 ' + A.resume_layouts.length + '개를 한 겹씩 열어 보고, 단어 하나로 자소서 문장 예시를 조립해 봅니다.</p></div>';
     else if (UI.m === 'jd') h = jdHtml(); else if (UI.m === 'xr') h = xrHtml(); else if (UI.m === 'ly') h = lyHtml(); else h = opHtml();
     $('main').innerHTML = h;
     if (UI.m === 'jd' && UI.jd) jdDet(true); else if (UI.m === 'xr' && UI.xr) xrDet(true); else if (UI.m === 'ly' && UI.ly) placeLy(null);

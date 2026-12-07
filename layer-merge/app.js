@@ -312,9 +312,9 @@
     if (!UI.merged) {
       out.innerHTML = '<div class="blank"><h3>두 레이어를 겹치면 이렇게 나옵니다</h3>' +
         '<ol class="steps3">' +
-        '<li><b>① 요구를 잡고</b>공고에서 요구를 최대 5개 골라 K·S·A로 나눕니다.</li>' +
-        '<li><b>② 경험을 붙이고</b>경험 칸의 낱말을 역량·행동·수치로 넓혀 요구에 잇습니다.</li>' +
-        '<li><b>③ 전개만 남기고</b>왜 닿는지와 이력서 한 줄·자소서 뼈대만 적습니다. 문장은 직접 씁니다.</li>' +
+        '<li><b>요구를 잡고</b>공고에서 요구를 최대 5개 골라 K·S·A로 나눕니다.</li>' +
+        '<li><b>경험을 붙이고</b>경험 칸의 낱말을 역량·행동·수치로 넓혀 요구에 잇습니다.</li>' +
+        '<li><b>전개만 남기고</b>왜 닿는지와 이력서 한 줄·자소서 뼈대만 적습니다. 문장은 직접 씁니다.</li>' +
         '</ol>' +
         '<div class="ksa-def">' +
         '<div><b>K</b><span>지식 — 이 요구를 하려면 알아야 하는 것</span></div>' +
@@ -333,7 +333,7 @@
     $('bhS').textContent = (UI.post.fam ? UI.post.fam.name + ' · ' : '') + (UI.post.guessed ? '공고에서 요구 표현을 찾지 못해 이 직무군에서 흔한 요구로 채웠습니다.' : '공고에서 잡은 요구를 기준으로 정리했습니다.') + (mq.matches ? ' 문장은 직접 씁니다.' : ' 카드를 누르면 펼쳐집니다.');
     out.innerHTML = rows.map(function (r) { return card(r); }).join('') + ncsCard() +
       '<p class="note" style="margin:2px 2px 0;font-size:12px;color:var(--dim);line-height:1.6">자동으로 계산된 참고용 결과입니다. K·S·A는 요구를 나눈 해석틀이니 숫자와 장면은 내 사실로 채우고, 완성 문장은 직접 쓰세요.</p>';
-    if (anim && !still()) { board.classList.remove('go'); void board.offsetWidth; board.classList.add('go'); }
+    if (anim && !still()) { [board, $('layers')].forEach(function (el) { el.classList.remove('go'); void el.offsetWidth; el.classList.add('go'); }); }
   }
 
   /* 이 직무군의 NCS 능력단위 — 결과판 맨 끝에서 원문 KSA를 펼쳐 본다 */
@@ -353,7 +353,7 @@
     var req = r.req, open = !!UI.open[r.id], ai = UI.ai[r.id];
     var fitTxt = r.fit === 'good' ? '강한 연결' : r.fit === 'mid' ? '연결 가능' : '약한 연결';
     var h = '<article class="sol' + (open ? ' open' : '') + (r.exp ? '' : ' dim') + '">';
-    h += '<button type="button" class="sol-t" data-card="' + r.id + '" aria-expanded="' + open + '"><span class="no num">' + r.no + '</span><h3>' + esc(req.label) + '</h3><span class="fit ' + r.fit + '">' + fitTxt + '</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>';
+    h += '<button type="button" class="sol-t" data-card="' + r.id + '" aria-expanded="' + open + '"><h3>' + esc(req.label) + '</h3><span class="fit ' + r.fit + '">' + fitTxt + '</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>';
     h += '<div class="sol-b">';
     if (r.hit.phrase) h += '<p class="quote"><b>공고에서 잡은 말</b> · ' + esc(r.hit.phrase) + '</p>';
     h += '<div class="ksa">' +
