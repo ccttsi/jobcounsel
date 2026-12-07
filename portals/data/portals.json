@@ -3,9 +3,9 @@
   "dataset": "job-portals-directory",
   "version": "1.6.0",
   "sector": "고용 사이트 안내판 — 채용·직업훈련·자격·기업정보·고용 행정·진로 정보 총망라",
-  "built_at": "2026-12-04",
+  "built_at": "2026-12-07",
   "repository": "ccttsi/jobcounsel",
-  "notice": "채용·직업훈련·자격·공시·기업정보·고용 행정·진로 정보 사이트의 이름·공식 주소·객관적 특징 요약만 담았습니다. 공고 본문·공시 자료·로고·슬로건을 복제해 싣지 않았고, 화면은 공식 페이지로 보내는 안내판입니다. 2026-12-04에 수록 139곳 중 137곳의 직전 확인(2026-11-30)을 그대로 두고, 새로 넣은 2곳(국가보훈부 제대군인지원센터·한국법무보호복지공단)은 2026-12-04에 실제 접속을 확인했습니다. 광주는 2026-10-01부터 전남·광주 통합 일자리정보망으로 통합 운영되어 별도 항목을 두지 않고 그 항목의 검색 별칭으로 갈음합니다. 접속되지 않거나 메뉴를 확인하지 못한 곳은 제외 목록에 사유와 함께 남겼습니다.",
+  "notice": "채용·직업훈련·자격·공시·기업정보·고용 행정·진로 정보 사이트의 이름·공식 주소·객관적 특징 요약만 담았습니다. 공고 본문·공시 자료·로고·슬로건을 복제해 싣지 않았고, 화면은 공식 페이지로 보내는 안내판입니다. 2026-12-07에 수록 139곳 전부를 다시 접속해 확인하고 확인일을 2026-12-07로 갱신했습니다. 광주는 2026-10-01부터 전남·광주 통합 일자리정보망으로 통합 운영되어 별도 항목을 두지 않고 그 항목의 검색 별칭으로 갈음합니다. 접속되지 않거나 메뉴를 확인하지 못한 곳은 제외 목록에 사유와 함께 남겼습니다.",
   "counts": {
    "total": 139,
    "by_sector": {
@@ -21,8 +21,8 @@
     "info": 7
    },
    "by_method": {
-    "curl": 121,
-    "browser": 18
+    "browser": 16,
+    "curl": 123
    },
    "by_owner": {
     "gov": 80,
@@ -31,8 +31,8 @@
    }
   },
   "verification": {
-   "checked_at": "2026-12-04",
-   "method": "curl GET(리다이렉트 추적, 데스크톱 UA)로 최종 200 확인 + 자바스크립트·메타 새로고침만 있는 화면은 안내 주소까지 따라가 본문 확인, 자동 접속을 막거나 해외망에서 끊기는 사이트는 실제 브라우저(국내망)로 첫 화면 확인. 2026-11-30: 수록 136곳 전부 재확인·검증일 갱신, 구 도메인이 사라진 포스코그룹 채용을 공식 새 주소(recruit.posco.com)로 새로 수록(136→137곳) / 2026-12-04: 제대군인지원센터(vnet.go.kr)·한국법무보호복지공단 취업지원 안내(koreha.or.kr)를 curl GET(리다이렉트 추적, 데스크톱 UA)으로 200 확인해 2곳 추가(137→139곳)",
+   "checked_at": "2026-12-07",
+   "method": "curl GET(리다이렉트 추적, 데스크톱 UA)로 최종 200 확인 + 자바스크립트·메타 새로고침만 있는 화면은 안내 주소까지 따라가 본문 확인, 자동 접속을 막거나 해외망에서 끊기는 사이트는 실제 브라우저(국내망)로 첫 화면 확인. 2026-11-30: 수록 136곳 전부 재확인·검증일 갱신, 구 도메인이 사라진 포스코그룹 채용을 공식 새 주소(recruit.posco.com)로 새로 수록(136→137곳) / 2026-12-04: 제대군인지원센터(vnet.go.kr)·한국법무보호복지공단 취업지원 안내(koreha.or.kr)를 curl GET(리다이렉트 추적, 데스크톱 UA)으로 200 확인해 2곳 추가(137→139곳) / 2026-12-07: 수록 139곳 전부 재확인·검증일 갱신. 123곳은 curl(모바일 UA 2곳: KIND·포스코그룹 채용, 인증서 체인 미완성 3곳은 -k)로 200과 본문 확인, 16곳(고용24·클린아이 2곳·지방공무원 원서접수·충북·충남·제주·경북 일자리포털·CJ·근로복지공단·캐치·잡플래닛·로켓펀치·넥슨·인디드·링크드인)은 실제 브라우저(국내망)로 첫 화면 확인. 접속 불가·이상 사이트 없음. 인사혁신처 채용정보는 구 주소(gongmuwon.gosi.go.kr)의 인증서가 만료돼 지금 주소(gongmuwon.gosi.kr)로 바뀐 것을 확인해 final_url을 고쳤다.",
    "passed": 139,
    "excluded": [
     {
@@ -337,10 +337,10 @@
     "trn_gov"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.work24.go.kr/cm/main.do",
-   "verify_method": "curl"
+   "verify_method": "browser"
   },
   {
    "id": "job_alio",
@@ -380,7 +380,7 @@
     "job_new"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://job.alio.go.kr/",
    "verify_method": "curl"
@@ -421,7 +421,7 @@
     "job_move"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.gojobs.go.kr/",
    "verify_method": "curl"
@@ -460,9 +460,9 @@
     "job_pub"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
-   "final_url": "https://gongmuwon.gosi.go.kr/intro.do",
+   "final_url": "https://gongmuwon.gosi.kr/",
    "verify_method": "curl"
   },
   {
@@ -498,7 +498,7 @@
     "job_pub"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://job.cleaneye.go.kr/",
    "verify_method": "browser"
@@ -537,7 +537,7 @@
     "job_pub"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://local.gosi.go.kr/klid/main/main.do",
    "verify_method": "browser"
@@ -577,7 +577,7 @@
     "job_new"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://job.seoul.go.kr/",
    "verify_method": "curl"
@@ -616,7 +616,7 @@
     "job_new"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://job.daegu.go.kr/",
    "verify_method": "curl"
@@ -659,7 +659,7 @@
     "job_pub"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://job.jeonnam-gwangju.go.kr/www",
    "verify_method": "curl"
@@ -704,7 +704,7 @@
     "aud_youth"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://busanjob.net/index.do",
    "verify_method": "curl"
@@ -748,7 +748,7 @@
     "job_pub"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.incheon.go.kr/jobs/main/main.do",
    "verify_method": "curl"
@@ -789,7 +789,7 @@
     "aud_youth"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.jobdaejeon.or.kr/main/index.do",
    "verify_method": "curl"
@@ -833,10 +833,11 @@
     "job_pub"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://job.ubpi.or.kr/job/main.do",
-   "verify_method": "browser"
+   "verify_method": "curl",
+   "verify_note": "TLS 중간 인증서 미전송으로 curl 기본 검증(unable to get local issuer certificate)은 실패, 인증서 검증을 끄고(-k) 본문·제목 확인(2026-12-07)"
   },
   {
    "id": "sejong_jobaram",
@@ -874,7 +875,7 @@
     "aud_youth"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.jobaram.com/",
    "verify_method": "curl"
@@ -915,7 +916,7 @@
     "job_pub"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.chungbuk.go.kr/jobinfo/index.do",
    "verify_method": "browser"
@@ -956,7 +957,7 @@
     "job_new"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://chungnam.work.go.kr/main.do/main.do",
    "verify_method": "browser"
@@ -998,7 +999,7 @@
     "aud_mid"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.1577-0365.or.kr/",
    "verify_method": "curl",
@@ -1040,7 +1041,7 @@
     "job_new"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.jobgb.co.kr/",
    "verify_method": "browser"
@@ -1083,7 +1084,7 @@
     "job_new"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://job.giba.or.kr/",
    "verify_method": "curl"
@@ -1125,7 +1126,7 @@
     "job_new"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://jeju.work.go.kr/main.do/main.do",
    "verify_method": "browser"
@@ -1166,7 +1167,7 @@
     "job_new"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://job.gwd.go.kr/gwjob",
    "verify_method": "curl"
@@ -1209,7 +1210,7 @@
     "job_short"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.saramin.co.kr/zf_user/",
    "verify_method": "curl"
@@ -1249,7 +1250,7 @@
     "job_move"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.jobkorea.co.kr/",
    "verify_method": "curl"
@@ -1289,7 +1290,7 @@
     "job_move"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.incruit.com/",
    "verify_method": "curl"
@@ -1326,7 +1327,7 @@
     "job_move"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.catch.co.kr/",
    "verify_method": "browser"
@@ -1362,7 +1363,7 @@
     "job_new"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://jasoseol.com/",
    "verify_method": "curl"
@@ -1403,7 +1404,7 @@
     "job_short"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://kr.indeed.com/",
    "verify_method": "browser"
@@ -1439,7 +1440,7 @@
     "corp_doc"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.jobplanet.co.kr/welcome/index",
    "verify_method": "browser"
@@ -1478,7 +1479,7 @@
     "job_new"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.career.co.kr/",
    "verify_method": "curl"
@@ -1518,7 +1519,7 @@
     "job_move"
    ],
    "owner": "corp",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.samsungcareers.com/",
    "verify_method": "curl"
@@ -1557,7 +1558,7 @@
     "job_move"
    ],
    "owner": "corp",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.skcareers.com/",
    "verify_method": "curl"
@@ -1596,7 +1597,7 @@
     "job_move"
    ],
    "owner": "corp",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://careers.lg.com/",
    "verify_method": "curl"
@@ -1636,7 +1637,7 @@
     "job_move"
    ],
    "owner": "corp",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://talent.hyundai.com/main/netFunnel.hc",
    "verify_method": "curl"
@@ -1675,7 +1676,7 @@
     "job_move"
    ],
    "owner": "corp",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://recruit.lotte.co.kr/",
    "verify_method": "curl"
@@ -1714,10 +1715,10 @@
     "job_move"
    ],
    "owner": "corp",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://recruit.cj.net/",
-   "verify_method": "curl"
+   "verify_method": "browser"
   },
   {
    "id": "doosan_careers",
@@ -1753,7 +1754,7 @@
     "job_move"
    ],
    "owner": "corp",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://career.doosan.com/",
    "verify_method": "curl"
@@ -1792,7 +1793,7 @@
     "job_move"
    ],
    "owner": "corp",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://job.shinsegae.com/",
    "verify_method": "curl"
@@ -1829,7 +1830,7 @@
     "corp_doc"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.teamblind.com/kr/",
    "verify_method": "curl"
@@ -1872,10 +1873,10 @@
     "job_move"
    ],
    "owner": "corp",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://recruit.posco.com/h22a01-front/H22AMain.html",
-   "verify_method": "browser"
+   "verify_method": "curl"
   },
   {
    "id": "wanted",
@@ -1910,7 +1911,7 @@
     "job_move"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.wanted.co.kr/",
    "verify_method": "curl"
@@ -1943,7 +1944,7 @@
     "job_tech"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://jumpit.saramin.co.kr/",
    "verify_method": "curl"
@@ -1979,7 +1980,7 @@
     "job_tech"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://programmers.co.kr/",
    "verify_method": "curl"
@@ -2013,7 +2014,7 @@
     "job_move"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.rallit.com/",
    "verify_method": "curl"
@@ -2049,7 +2050,7 @@
     "job_tech"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://groupby.kr/",
    "verify_method": "curl"
@@ -2088,7 +2089,7 @@
     "biz_start"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.rocketpunch.com/",
    "verify_method": "browser"
@@ -2127,7 +2128,7 @@
     "job_new"
    ],
    "owner": "corp",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://recruit.navercorp.com/",
    "verify_method": "curl"
@@ -2165,7 +2166,7 @@
     "job_new"
    ],
    "owner": "corp",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://careers.kakao.com/",
    "verify_method": "curl"
@@ -2203,7 +2204,7 @@
     "job_new"
    ],
    "owner": "corp",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://toss.im/career/jobs",
    "verify_method": "curl"
@@ -2242,7 +2243,7 @@
     "job_new"
    ],
    "owner": "corp",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.coupang.jobs/kr/",
    "verify_method": "curl"
@@ -2281,7 +2282,7 @@
     "job_new"
    ],
    "owner": "corp",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://careers.ncsoft.com/",
    "verify_method": "curl"
@@ -2320,7 +2321,7 @@
     "job_new"
    ],
    "owner": "corp",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://careers.nexon.com/",
    "verify_method": "browser"
@@ -2359,7 +2360,7 @@
     "corp_culture"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.linkedin.com/jobs/",
    "verify_method": "browser",
@@ -2396,7 +2397,7 @@
     "corp_culture"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://career.rememberapp.co.kr/",
    "verify_method": "curl"
@@ -2433,7 +2434,7 @@
     "job_move"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.peoplenjob.com/",
    "verify_method": "curl"
@@ -2470,7 +2471,7 @@
     "job_global"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.unicosearch.com/home",
    "verify_method": "curl"
@@ -2510,7 +2511,7 @@
     "job_global"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://manpower.co.kr/",
    "verify_method": "curl"
@@ -2548,7 +2549,7 @@
     "exp_dict"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.hibrain.net/",
    "verify_method": "curl"
@@ -2586,7 +2587,7 @@
     "job_move"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.worker.co.kr/",
    "verify_method": "curl"
@@ -2624,7 +2625,7 @@
     "job_move"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.mediajob.co.kr/",
    "verify_method": "curl"
@@ -2660,7 +2661,7 @@
     "job_move"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.designerjob.co.kr/",
    "verify_method": "curl"
@@ -2698,7 +2699,7 @@
     "job_move"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.gamejob.co.kr/main/home",
    "verify_method": "curl"
@@ -2736,7 +2737,7 @@
     "job_move"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.shopma.net/",
    "verify_method": "curl"
@@ -2775,7 +2776,7 @@
     "job_move"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.medicaljob.co.kr/",
    "verify_method": "curl"
@@ -2814,7 +2815,7 @@
     "job_move"
    ],
    "owner": "corp",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://koreanair.recruiter.co.kr/career/home",
    "verify_method": "curl"
@@ -2854,7 +2855,7 @@
     "job_move"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://sportsjobalio.com/",
    "verify_method": "curl"
@@ -2894,7 +2895,7 @@
     "job_local"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://saeil.mogef.go.kr/hom/HOM_Main.do",
    "verify_method": "curl"
@@ -2932,7 +2933,7 @@
     "sup_welfare"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.seniorro.or.kr/",
    "verify_method": "curl"
@@ -2970,7 +2971,7 @@
     "sup_welfare"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.youthcenter.go.kr/",
    "verify_method": "curl"
@@ -3009,7 +3010,7 @@
     "aud_youth"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.worldjob.or.kr/",
    "verify_method": "curl"
@@ -3046,7 +3047,7 @@
     "job_global"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.eps.go.kr/index.jsp",
    "verify_method": "curl"
@@ -3082,7 +3083,7 @@
     "sup_welfare"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.koreahana.or.kr/home/kor/main.do",
    "verify_method": "curl"
@@ -3119,7 +3120,7 @@
     "job_local"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.kead.or.kr/",
    "verify_method": "curl"
@@ -3157,7 +3158,7 @@
     "job_new"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.hifive.go.kr/",
    "verify_method": "curl"
@@ -3195,7 +3196,7 @@
     "sup_welfare"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.liveinkorea.kr/intro.do",
    "verify_method": "curl"
@@ -3233,7 +3234,7 @@
     "job_new"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.albamon.com/",
    "verify_method": "curl"
@@ -3269,7 +3270,7 @@
     "job_short"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.alba.co.kr/",
    "verify_method": "curl"
@@ -3306,7 +3307,7 @@
     "corp_doc"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.superookie.com/",
    "verify_method": "curl"
@@ -3342,7 +3343,7 @@
     "corp_doc"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://linkareer.com/",
    "verify_method": "curl"
@@ -3377,7 +3378,7 @@
     "corp_doc"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.campuspick.com/",
    "verify_method": "curl"
@@ -3415,7 +3416,7 @@
     "job_short"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://kmong.com/",
    "verify_method": "curl"
@@ -3451,7 +3452,7 @@
     "job_short"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://soomgo.com/",
    "verify_method": "curl"
@@ -3487,7 +3488,7 @@
     "job_tech"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.wishket.com/",
    "verify_method": "curl"
@@ -3527,7 +3528,7 @@
     "job_local"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.50plus.or.kr/",
    "verify_method": "curl"
@@ -3567,7 +3568,7 @@
     "job_local"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://jobs.daangn.com/",
    "verify_method": "curl"
@@ -3611,7 +3612,7 @@
     "trn_gov"
    ],
    "owner": "gov",
-   "verified_at": "2026-12-04",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.vnet.go.kr/",
    "verify_method": "curl"
@@ -3654,7 +3655,7 @@
     "sup_welfare"
    ],
    "owner": "gov",
-   "verified_at": "2026-12-04",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.koreha.or.kr/sub/02_01_4.do",
    "verify_method": "curl"
@@ -3690,7 +3691,7 @@
     "corp_fin"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://dart.fss.or.kr/",
    "verify_method": "curl"
@@ -3725,7 +3726,7 @@
     "corp_fin"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://kind.krx.co.kr/main.do?method=loadInitPage&scrnmode=1",
    "verify_method": "curl"
@@ -3763,7 +3764,7 @@
     "job_pub"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.alio.go.kr/main.do",
    "verify_method": "curl"
@@ -3796,7 +3797,7 @@
     "corp_fin"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.alioplus.go.kr/",
    "verify_method": "curl"
@@ -3831,7 +3832,7 @@
     "job_pub"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.cleaneye.go.kr/",
    "verify_method": "browser"
@@ -3866,7 +3867,7 @@
     "biz_start"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://npas.mois.go.kr/",
    "verify_method": "curl"
@@ -3903,7 +3904,7 @@
     "corp_fin"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.egroup.go.kr/",
    "verify_method": "curl"
@@ -3940,7 +3941,7 @@
     "corp_fin"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://franchise.ftc.go.kr/index.do",
    "verify_method": "curl"
@@ -3975,7 +3976,7 @@
     "biz_start"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://sminfo.mss.go.kr/cm/sv/CSV001R0.do",
    "verify_method": "curl"
@@ -4010,7 +4011,7 @@
     "corp_fin"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.bizinfo.go.kr/",
    "verify_method": "curl"
@@ -4045,7 +4046,7 @@
     "job_move"
    ],
    "owner": "corp",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.mme.or.kr/",
    "verify_method": "curl"
@@ -4081,7 +4082,7 @@
     "corp_fin"
    ],
    "owner": "corp",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.innobiz.net/",
    "verify_method": "curl"
@@ -4115,7 +4116,7 @@
     "corp_fin"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.smes.go.kr/venturein/home/viewHome",
    "verify_method": "curl"
@@ -4153,7 +4154,7 @@
     "corp_fin"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://thevc.kr/",
    "verify_method": "curl"
@@ -4189,7 +4190,7 @@
     "corp_fin"
    ],
    "owner": "biz",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.innoforest.co.kr/",
    "verify_method": "curl"
@@ -4227,7 +4228,7 @@
     "trn_cert"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.kopo.ac.kr/intro.do",
    "verify_method": "curl"
@@ -4264,7 +4265,7 @@
     "trn_gov"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.hrdkorea.or.kr/",
    "verify_method": "curl"
@@ -4300,10 +4301,11 @@
     "trn_online"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.hrd4u.or.kr/hrd4u",
-   "verify_method": "curl"
+   "verify_method": "curl",
+   "verify_note": "TLS 중간 인증서 미전송으로 curl 기본 검증(unable to get local issuer certificate)은 실패, 인증서 검증을 끄고(-k) 본문·제목 확인(2026-12-07)"
   },
   {
    "id": "kmooc",
@@ -4335,7 +4337,7 @@
     "trn_degree"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.kmooc.kr/",
    "verify_method": "curl"
@@ -4371,7 +4373,7 @@
     "trn_online"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://sesac.seoul.kr/sesac/main/main.do",
    "verify_method": "curl"
@@ -4408,7 +4410,7 @@
     "trn_gov"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.q-net.or.kr/man001.do?gSite=Q&gIntro=Y",
    "verify_method": "curl"
@@ -4445,7 +4447,7 @@
     "exp_dict"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.ncs.go.kr/index.do",
    "verify_method": "curl"
@@ -4481,7 +4483,7 @@
     "trn_gov"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.step.or.kr/portal/",
    "verify_method": "curl"
@@ -4519,7 +4521,7 @@
     "job_local"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.gjf.or.kr/main/main.do",
    "verify_method": "curl"
@@ -4555,10 +4557,11 @@
     "trn_online"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.kdata.or.kr/",
-   "verify_method": "browser"
+   "verify_method": "curl",
+   "verify_note": "TLS 중간 인증서 미전송으로 curl 기본 검증(unable to get local issuer certificate)은 실패, 인증서 검증을 끄고(-k) 본문·제목 확인(2026-12-07)"
   },
   {
    "id": "korcham_hrd",
@@ -4594,7 +4597,7 @@
     "trn_cert"
    ],
    "owner": "corp",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.korchamhrd.net/",
    "verify_method": "curl"
@@ -4631,7 +4634,7 @@
     "trn_online"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://hrdi.koreatech.ac.kr/",
    "verify_method": "curl"
@@ -4672,7 +4675,7 @@
     "trn_cert"
    ],
    "owner": "corp",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://license.korcham.net/",
    "verify_method": "curl"
@@ -4708,7 +4711,7 @@
     "trn_degree"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.cb.or.kr/creditbank/base/nMain.do",
    "verify_method": "curl"
@@ -4745,7 +4748,7 @@
     "trn_online"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.nile.or.kr/index.do",
    "verify_method": "curl"
@@ -4782,10 +4785,10 @@
     "corp_doc"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.work.go.kr/cyberedu/main.do",
-   "verify_method": "browser"
+   "verify_method": "curl"
   },
   {
    "id": "nps",
@@ -4818,7 +4821,7 @@
     "sup_welfare"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.nps.or.kr/gate.do",
    "verify_method": "curl"
@@ -4853,7 +4856,7 @@
     "sup_labor"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.nosa.or.kr/portal/",
    "verify_method": "curl"
@@ -4888,7 +4891,7 @@
     "sup_labor"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.law.go.kr/main.html",
    "verify_method": "curl"
@@ -4923,7 +4926,7 @@
     "exp_stats"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://eis.work24.go.kr/eisps/main/index.do",
    "verify_method": "curl"
@@ -4959,7 +4962,7 @@
     "biz_start"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.k-startup.go.kr/",
    "verify_method": "curl"
@@ -4995,7 +4998,7 @@
     "sup_ui"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.moel.go.kr/index.do",
    "verify_method": "curl"
@@ -5034,7 +5037,7 @@
     "sup_welfare"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.bokjiro.go.kr/ssis-tbu/index.do",
    "verify_method": "curl"
@@ -5069,7 +5072,7 @@
     "sup_labor"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://nlrc.go.kr/nlrc/main/main.do",
    "verify_method": "curl"
@@ -5105,7 +5108,7 @@
     "sup_labor"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.klac.or.kr/",
    "verify_method": "curl"
@@ -5141,7 +5144,7 @@
     "sup_ui"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.4insure.or.kr/pbiz/main/main.do",
    "verify_method": "curl"
@@ -5175,7 +5178,7 @@
     "sup_labor"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.minimumwage.go.kr/main.do",
    "verify_method": "curl"
@@ -5210,7 +5213,7 @@
     "sup_welfare"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://plus.gov.kr/",
    "verify_method": "curl"
@@ -5246,7 +5249,7 @@
     "sup_ui"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.comwel.or.kr/comwel/main.jsp",
    "verify_method": "browser"
@@ -5284,7 +5287,7 @@
     "sup_ui"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://labor.moel.go.kr/main/main.do",
    "verify_method": "curl"
@@ -5318,7 +5321,7 @@
     "sup_welfare"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.mss.go.kr/site/smba/main.do",
    "verify_method": "curl"
@@ -5356,7 +5359,7 @@
     "exp_dict"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.career.go.kr/cloud/w/main/home",
    "verify_method": "curl"
@@ -5392,7 +5395,7 @@
     "exp_dict"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.krivet.re.kr/kor/index.do",
    "verify_method": "curl"
@@ -5427,7 +5430,7 @@
     "exp_stats"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://kosis.kr/index/index.do",
    "verify_method": "curl"
@@ -5462,7 +5465,7 @@
     "exp_dict"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.keis.or.kr/keis/ko/index.do",
    "verify_method": "curl"
@@ -5501,7 +5504,7 @@
     "exp_stats"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.wagework.go.kr/pt/index.do",
    "verify_method": "curl"
@@ -5538,7 +5541,7 @@
     "corp_doc"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.jobplustv.or.kr/index.do",
    "verify_method": "curl"
@@ -5573,7 +5576,7 @@
     "sup_labor"
    ],
    "owner": "gov",
-   "verified_at": "2026-11-30",
+   "verified_at": "2026-12-07",
    "http_status": 200,
    "final_url": "https://www.kli.re.kr/",
    "verify_method": "curl"
