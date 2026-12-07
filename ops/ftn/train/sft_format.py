@@ -23,8 +23,12 @@
 """
 import os
 import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import textnorm  # noqa: E402  (같은 폴더 — 학습 답 표기 정리, FTN-4 v22)
 GUIDE = os.path.join(ROOT, "ops", "ftn", "sources", "guide_summary.md")
 
 REFS_TAIL = re.compile(r"\s*\[\[REFS:([^\]]*)\]\]\s*$")
@@ -153,7 +157,10 @@ def build_messages(record, guide=None, with_refs=True):
     system = guide or inputs["instruction"]
     body = ("근거:\n" + inputs["evidence"] + "\n\n" if inputs["evidence"] else "") + \
            "질문: " + inputs["question"]
-    answer = (record.get("answer") or "").strip()
+    # FTN-4 v22 — 학습 답의 비표준 공백(U+202F 등)을 보통 공백으로, 숫자 사이 공백은 붙인다.
+    #   학습 답 63건이 U+202F 를 띄어쓰기로 쓰고 있었고, 모델이 그 글자를 그대로 배워 v21 답 48문에
+    #   섞였다(«법정 수치» 3문이 값은 맞는데 표기가 깨져 실패). 답 글자·순서는 그대로, 공백만 정리한다.
+    answer = textnorm.normalize((record.get("answer") or "").strip())[0]
     if with_refs:
         answer = strip_inline_refs(answer)
         answer = (answer + "\n" + refs_line(record.get("refs"), inputs["n_evidence"])) if answer else answer

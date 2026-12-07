@@ -9,10 +9,16 @@
   FTN-3b LoRA 어댑터(Qwen3-4B-Instruct-2507)로 답만 만든다. 검색·근거·채점은 저장소의
   성적표 러너가 그대로 하므로, 이 노트북은 «답 생성» 한 가지만 책임진다(역할을 섞지 않는다).
   판 이름표(`CONFIG["label"]`)는 답 파일 `model` 칸에 그대로 적힌다 — v16 `ftn3b-v16`,
-  v17 `ftn3b-v17`, v18 `ftn3b-v18`, v19 `ftn3b-v19`, v20 `ftn3b-v20`. 다른 판을 돌릴 때는 이 값만 바꾸고 노트북을 다시 만든다.
+  v17 `ftn3b-v17`, v18 `ftn3b-v18`, v19 `ftn3b-v19`, v20 `ftn3b-v20`, v21 `ftn3b-v21`,
+  v22 `ftn3b-v22`. 다른 판을 돌릴 때는 이 값만 바꾸고 노트북을 다시 만든다.
+
+  **v22 — 답 표기 정리(추론 후처리).** 답을 파일에 쓰기 전에 `ops/ftn/train/textnorm.py` 를 그대로
+  실어 돌린다(비표준 공백 → 보통 공백, 숫자 사이 공백 제거). v21 은 «법정 수치» 3문에서 값은 맞고
+  표기가 깨져(`2,156,[U+202F]880원`) 검사기 문자열 대조에서 졌다. 검사기 규칙은 건드리지 않는다.
 
 지키는 선:
   · 입력 글자를 고치지 않는다 — 프롬프트 조립은 로컬 러너(`aup_eval.mjs`) 몫이고, 여기서는 읽기만 한다.
+  · 답의 숫자를 고치지 않는다 — 공백만 걷어낸다(자릿수·계산은 손대지 않는다).
   · 키를 박지 않는다(공개 Qwen3 는 토큰 없이 받는다. `HF_TOKEN` 이 있으면 kaggle_secrets 에서만 읽는다).
   · 시험 문항·근거는 비공개 Dataset 으로만 오간다(노트북은 비공개).
   · 시간이 다 되면 스스로 멈추고 `run.json` 의 `finish_reason` 에 «시간 한도(부분)» 을 적는다.
@@ -23,8 +29,23 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "ftn4_infer.ipynb")
+TEXTNORM = os.path.join(os.path.dirname(HERE), "train", "textnorm.py")
 
 CELLS = []
+
+
+def textnorm_cell():
+    """`ops/ftn/train/textnorm.py` 본문을 그대로 싣는다 — 한 벌만 고치면 노트북이 따라온다.
+
+    스페이스(`ops/serve/zerogpu/space/app.py`)도 같은 함수를 가지므로, 어느 쪽이 갈라지든
+    `ops/ftn/train/test_train_scripts.py` 와 이 생성기의 `--check` 가 먼저 멈춘다.
+    """
+    with open(TEXTNORM, encoding="utf-8") as fh:
+        body = fh.read().strip("\n")
+    head = ("# ── 답 표기 정리(추론 후처리) — ops/ftn/train/textnorm.py 본문을 그대로 싣는다.\n"
+            "#   비표준 공백(U+202F·U+00A0 …) → 보통 공백, 숫자 사이에 낀 공백 제거.\n"
+            "#   숫자·문장은 건드리지 않는다(검사기 규칙도 그대로 — answer-check.js 는 이 파일을 모른다).\n")
+    return head + body + "\n"
 
 
 def lines(text):
@@ -50,7 +71,7 @@ md(r"""
 
 - 입력: `ftn4_inputs.jsonl` — `ops/eval/aup_eval.mjs --dry --dump-inputs` 가 남긴 문항별 `system`(지침 요약)·`user`(근거·질문).
   **검색·근거 고르기·번호(e1…)는 성적표 러너가 이미 끝낸 것**을 그대로 받습니다(여기서 다시 찾지 않습니다).
-- 모델: `Qwen/Qwen3-4B-Instruct-2507` + LoRA 어댑터 `FTN-3b`(r=16·α=32 · 학습 답 토큰만 손실). 판 이름표는 `CONFIG["label"]`(현재 `ftn3b-v21`).
+- 모델: `Qwen/Qwen3-4B-Instruct-2507` + LoRA 어댑터 `FTN-3b`(r=16·α=32 · 학습 답 토큰만 손실). 판 이름표는 `CONFIG["label"]`(현재 `ftn3b-v22`).
 - 출력: `answers.jsonl` — `{id, answer, new_tokens, seconds, truncated, model}`. 답은 학습 때 모양(평문 + 끝 `[[REFS:eN]]`).
 - 채점은 이 노트북이 하지 않습니다 — 저장소에서 `node ops/eval/aup_eval.mjs --answers answers.jsonl` 로
   **라이브 비서와 같은 코드**로 채점합니다(같은 검사기·같은 규칙).
@@ -58,7 +79,7 @@ md(r"""
 ## 실행
 
 1. 이전에 `ops/ftn/eval/ftn4_inputs.jsonl` 을 만든다(로컬).
-2. Kaggle Dataset(`ccttsi/witw-ftn4-eval` = v16, `ccttsi/witw-ftn4-eval-v17` = v17 · `ccttsi/witw-ftn4-eval-v18` = v18 · `ccttsi/witw-ftn4-eval-v19` = v19 · `ccttsi/witw-ftn4-eval-v20` = v20)에 `ftn4_inputs.jsonl` 과 어댑터 파일을 올린다.
+2. Kaggle Dataset(`ccttsi/witw-ftn4-eval` = v16 … `ccttsi/witw-ftn4-eval-v21` = v21 · `ccttsi/witw-ftn4-eval-v22` = v22)에 `ftn4_inputs.jsonl` 과 어댑터 파일을 올린다.
 3. 이 노트북을 **비공개 · GPU T4 ×1 · Internet On** 으로 올린다(`kernel-metadata.json`).
 4. 끝나면 `answers.jsonl`·`run.json` 을 내려받아 로컬 채점에 쓴다.
 
@@ -75,7 +96,7 @@ import glob, hashlib, json, re, subprocess, sys, time, traceback
 
 CONFIG = {
     "base_model": "Qwen/Qwen3-4B-Instruct-2507",
-    "label": "ftn3b-v21",           # 답 파일·run.json 의 판 이름표(학습 판과 맞춘다 — v20 이면 ftn3b-v20)
+    "label": "ftn3b-v22",           # 답 파일·run.json 의 판 이름표(학습 판과 맞춘다 — v21 이면 ftn3b-v21)
     "adapter_dir": "",              # 비우면 /kaggle/input 아래에서 adapter_config.json 을 찾는다
     "inputs": "",                   # 비우면 /kaggle/input 아래에서 ftn4_inputs.jsonl 을 찾는다
     "out_dir": "/kaggle/working/out",
@@ -209,6 +230,8 @@ print("— 생성 상한", CONFIG["gen"]["max_new_tokens"], "토큰(학습 답 �
 
 code(r"""
 # ── 5. 답 만들기 — 문항마다 파일에 쓴다(중간에 끊겨도 잃지 않는다)
+""" + textnorm_cell() + r"""
+
 def repetition_stats(text, min_chars=25):
     # 같은 줄·문장이 되풀이되는지 — v20 INT-WG-002 의 퇴화를 기계로 표시한다.
     parts = [p.strip() for p in re.split(r"(?<=[.!?。])\s+|\n+", text) if len(p.strip()) >= min_chars]
@@ -221,6 +244,7 @@ def repetition_stats(text, min_chars=25):
     return repeated
 
 ans_path = os.path.join(CONFIG["out_dir"], "answers.jsonl")
+NORM_INFOS = []
 done = set()
 if os.path.exists(ans_path):                      # 다시 돌릴 때 이어서(같은 판 안에서만)
     for l in open(ans_path, encoding="utf-8"):
@@ -247,11 +271,15 @@ with open(ans_path, "a", encoding="utf-8") as fh:
             with torch.inference_mode():
                 out = model.generate(**enc, pad_token_id=tokenizer.eos_token_id, **CONFIG["gen"])
             new_ids = out[0][enc["input_ids"].shape[1]:]
-            answer = tokenizer.decode(new_ids, skip_special_tokens=True).strip()
+            raw_answer = tokenizer.decode(new_ids, skip_special_tokens=True).strip()
+            # v22 — 파일에 쓰기 전에 표기를 정리한다(공백만, 숫자는 그대로).
+            answer, norm = normalize(raw_answer)
+            NORM_INFOS.append(norm)
             rec = {"id": row["id"], "qtype": row.get("qtype", ""), "answer": answer,
                    "new_tokens": int(new_ids.shape[0]), "seconds": round(time.time() - t0, 2),
                    "truncated": int(new_ids.shape[0]) >= CONFIG["gen"]["max_new_tokens"],
-                   "repeated": repetition_stats(answer), "model": CONFIG["label"]}
+                   "repeated": repetition_stats(answer), "model": CONFIG["label"],
+                   "normalized": bool(norm["changed"]), "spaces": norm["spaces"], "gaps": norm["gaps"]}
         except Exception as exc:
             rec = {"id": row["id"], "qtype": row.get("qtype", ""), "answer": "",
                    "new_tokens": 0, "seconds": round(time.time() - t0, 2), "truncated": True,
@@ -283,6 +311,7 @@ run = {
     "answers": len(answers), "empty": len(empty), "truncated": len(trunc),
     "tokens": {"sum": sum(tok), "median": sorted(tok)[len(tok)//2] if tok else 0, "max": max(tok) if tok else 0},
     "prompt_tokens": PROMPT_TOKENS,
+    "textnorm": stats(NORM_INFOS),
     "degenerate": sum(1 for a in answers if (a.get("repeated") or 0) >= 3),
     "gen": CONFIG["gen"], "finish_reason": finish,
     "minutes": round((time.time() - started) / 60, 1),
@@ -307,7 +336,7 @@ md(r"""
 ## 다음 — 채점(저장소, 같은 코드)
 
 ```
-python3 -m kaggle kernels output ccttsi/ftn-4-compare-v19 -p ./ftn4-out
+python3 -m kaggle kernels output ccttsi/ftn-4-compare-v22 -p ./ftn4-out
 node --experimental-strip-types ops/eval/aup_eval.mjs --answers ./ftn4-out/answers.jsonl \
      --dump-inputs ops/ftn/eval/ftn4_inputs.jsonl --no-norm --out ops/ftn/eval/ftn4_report.json
 ```

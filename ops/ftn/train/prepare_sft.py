@@ -29,6 +29,7 @@ sys.path.insert(0, os.path.join(ROOT, "ops", "ftn"))
 import citation  # noqa: E402
 import distractors  # noqa: E402
 import sft_format  # noqa: E402
+import textnorm  # noqa: E402
 
 SCHEMA = "witw-ftn-sft/1.0.0"
 DEFAULT_IN = [os.path.join(ROOT, "mlc", "qa"), os.path.join(ROOT, "mlc", "qa", "preview")]
@@ -100,6 +101,7 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
     out, dropped, seen_ids, seen_q = [], [], set(), set()
     shaped = {"permuted": 0, "mentioned": 0, "coverage": 0, "unchanged": 0}
     distractor_infos = []
+    norm_infos = []
 
     for split in ("train", "valid"):
         path = os.path.join(root, f"{split}.jsonl")
@@ -117,6 +119,7 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
                 dropped.append((ident, "검사기가 고칠 것을 남김"))
                 continue
             answer = (record.get("answer") or "").strip()
+            norm_infos.append(textnorm.normalize(answer)[1])
             if len(answer) < MIN_ANSWER:
                 dropped.append((ident, f"답이 {len(answer)}자 — 너무 짧다"))
                 continue
@@ -194,6 +197,7 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
         "citation": dict(shaped, enabled=bool(shape_citations), max_refs=citation.MAX_REFS,
                          top_share=citation.stats(out)["top_share"]),
         "distractors": dict(distractors.stats(distractor_infos), enabled=bool(inject_distractors)),
+        "textnorm": dict(textnorm.stats(norm_infos), enabled=True),
         "refusal_share": round(
             sum(1 for r in out if r["meta"]["style"] == "거절") / len(out), 3) if out else 0.0,
         "drafts_included": sum(1 for r in out if r["meta"]["status"] == "draft"),
