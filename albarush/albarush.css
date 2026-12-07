@@ -1527,6 +1527,8 @@ input:focus-visible {
 
 .ar-fever-fill {
   height: 100%;
+  width: 100%;
+  transform-origin: 0 50%;
   background: repeating-linear-gradient(
     90deg,
     #f9c22b 0px,
@@ -1534,7 +1536,7 @@ input:focus-visible {
     #fb6b1d 10px,
     #fb6b1d 12px
   );
-  transition: width 0.14s steps(4, end);
+  transition: transform 0.14s steps(4, end);
 }
 
 .ar-fever-box.is-fever .ar-fever-track {
@@ -5263,8 +5265,10 @@ button.ar-open-zone-chip.is-active .ar-open-zone-dot {
 .ar-hex-bar-fill {
   display: block !important;
   height: 100%;
+  width: 100%;
   min-width: 4px;
-  transition: width 0.35s ease;
+  transform-origin: 0 50%;
+  transition: transform 0.35s ease;
 }
 
 .ar-hex-bar-fill.is-axis-R {
