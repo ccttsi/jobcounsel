@@ -1,7 +1,7 @@
 {
  "schema": "jobcounsel.openapi.v1",
  "kind": "manifest",
- "generated_at": "2026-12-06T06:33:56+09:00",
+ "generated_at": "2026-12-07T09:48:37+09:00",
  "tiers": {
   "daily": [
    "alio_recruitment",
@@ -25,7 +25,7 @@
    "qnet_stats"
   ]
  },
- "total_bytes": 27416942,
+ "total_bytes": 27433600,
  "sources": [
   {
    "key": "alio_recruitment",
@@ -33,10 +33,10 @@
    "service_id": "15125273",
    "tier": "daily",
    "path": "data/openapi/alio/recruitment.json",
-   "count": 579,
-   "fetched_at": "2026-12-06T06:33:44+09:00",
-   "bytes": 2523205,
-   "sha256": "ac2149aaccaf0faf85a4f5c34875b907f9c0a9c2f319939bb5cbb30327849d7e",
+   "count": 583,
+   "fetched_at": "2026-12-07T09:40:03+09:00",
+   "bytes": 2539863,
+   "sha256": "b1302180649683b68a286acb7bfbf02685e7f5a20ce24e24109767bc5107d900",
    "license": "이용허락범위 제한 없음",
    "official_url": "https://www.data.go.kr/data/15125273/openapi.do"
   },
@@ -60,9 +60,9 @@
    "tier": "weekly",
    "path": "data/openapi/ncs/training-courses.json",
    "count": 13023,
-   "fetched_at": "2026-11-30T05:48:51+09:00",
+   "fetched_at": "2026-12-07T09:48:15+09:00",
    "bytes": 8885841,
-   "sha256": "5046f2925ceabac5627eabe1dfbebc47bd61418c131f972ee940737517708518",
+   "sha256": "0cc437c9cc57e6a774b2bf4567afd1f025cb11bb272a8e8ace1bb2bbd3a72ccc",
    "license": "이용허락범위 제한 없음",
    "official_url": "https://www.data.go.kr/data/15086447/openapi.do"
   },

@@ -496,7 +496,7 @@ function updateHud(st) {
     feverBox.classList.toggle('is-fever', Boolean(st.feverActive));
     if (feverLabel) feverLabel.innerHTML = st.feverActive ? `${UI_PIXEL_ICONS.fire} FEVER ×2!` : 'FEVER';
     feverPct.textContent = `${pct}%`;
-    feverFill.style.width = `${pct}%`;
+    feverFill.style.transform = `scaleX(${(pct / 100).toFixed(3)})`;
     const track = feverBox.querySelector('.ar-fever-track');
     if (track) track.setAttribute('aria-valuenow', String(pct));
   }
@@ -1965,7 +1965,7 @@ async function renderReceipt(payload) {
       const pct = Math.max(4, Math.min(100, v));
       const row = document.createElement('div');
       row.className = 'ar-hex-bar-row' + (top2.has(k) ? ' is-top' : '');
-      row.innerHTML = `<span class="ar-hex-bar-lbl">${axisNames[k]}</span><span class="ar-hex-bar-track"><span class="ar-hex-bar-fill is-axis-${k}" style="width:${pct}%"></span></span><span class="ar-hex-bar-val">${v}</span>`;
+      row.innerHTML = `<span class="ar-hex-bar-lbl">${axisNames[k]}</span><span class="ar-hex-bar-track"><span class="ar-hex-bar-fill is-axis-${k}" style="transform:scaleX(${(pct / 100).toFixed(3)})"></span></span><span class="ar-hex-bar-val">${v}</span>`;
       barsEl.appendChild(row);
     }
   }
