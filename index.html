@@ -1108,38 +1108,59 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
   .a-root .a-orbit button:not([aria-current="true"]):hover::after{opacity:.45;transform:scale(.8)}}
 .a-orbit-n{font-family:var(--hp-serif);font-weight:300;letter-spacing:.04em;color:var(--muted)}
 .a-orbit-n b{font-family:var(--hp-serif);font-weight:600;font-size:14px;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
-/* 슬롯 레버 — 흑연 옻칠 판 + 황동 상감선 + 황동 손잡이(HUB-3). 크기·좌표는 그대로. */
-.a-root .a-lever-plate{border:1px solid #0e0f12;
-  background:linear-gradient(180deg,#2c2f36,#1a1c21 62%,#15171b);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 1px 0 rgba(255,255,255,.5),0 10px 16px -12px rgba(10,12,16,.7)}
-.a-root .a-lever-plate::before{border-color:rgba(214,182,124,.38)}
-:root[data-theme="dark"] .a-root .a-lever-plate{border-color:#3a3d45;
-  background:linear-gradient(180deg,#26292f,#18191d 62%,#131418);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 16px -12px #000}
-.a-root .a-lever-track{color:rgba(236,235,230,.24)}
-.a-root .a-lv-link{stroke:rgba(214,182,124,.42)}
-.a-root .a-lv-target{color:#d6b67c}
-.a-root .a-slot[data-st="armed"] .a-lv-ticks,.a-root .a-slot[data-st="pulled"] .a-lv-groove{color:rgba(214,182,124,.7)}
-.a-root .a-slot[data-st="pulled"] .a-lv-target,.a-root .a-slot[data-st="armed"] .a-lv-charge{color:#e7cf9c}
-.a-root .a-lever-shaft{background:linear-gradient(90deg,#6d7078,#e9e8e4 45%,#7b7e86)}
-.a-root .a-lever-cap{border:0;
-  background:radial-gradient(circle at 35% 30%,rgba(255,250,236,.95) 0 1.4px,transparent 4.2px),
-    radial-gradient(circle at 50% 58%,#ecd6a6 0,#c9a45e 46%,#7d5d24 100%);
-  box-shadow:0 1.5px 2px rgba(0,0,0,.45),inset 0 -1px 1px rgba(60,40,10,.35)}
-.a-root .a-slot[data-st="armed"] .a-lever-cap{box-shadow:0 0 0 1.5px rgba(231,207,156,.55),0 1.5px 2px rgba(0,0,0,.45)}
+/* ===== 제4의 벽 — 실물 오브제 두 개(2026-12-07 태화님 «슬롯머신 막대·심전도는 실제 기기를 가져온 듯, 사이트와 이질적으로») =====
+   사이트는 종이·잉크 톤이지만 이 두 단추만은 «화면 위에 진짜 물건을 얹은 것»처럼 그린다:
+   테마와 상관없이 같은 재질(크롬·빨간 공 / 의료용 흰 플라스틱 케이스·초록 형광 화면), 바닥에 실제 그림자를 드리운다.
+   크기·좌표(0.00px 고정 규칙)는 그대로 — 장식은 의사요소와 그림자로만 상자 밖에 그린다. 움직임은 기존 JS(transform)만. */
+/* 슬롯머신 레버 — 크롬 받침판 + 나사 네 개 + 검은 홈 + 크롬 막대 + 빨간 공 */
+.a-root .a-lever-plate,:root[data-theme="dark"] .a-root .a-lever-plate{border:1px solid #55595e;border-radius:10px;
+  background:
+    radial-gradient(circle at 6.5px 6.5px,#4a4e53 0 .9px,#d9dce0 1px 2.2px,#7d8186 2.3px 2.8px,transparent 3px),
+    radial-gradient(circle at calc(100% - 6.5px) 6.5px,#4a4e53 0 .9px,#d9dce0 1px 2.2px,#7d8186 2.3px 2.8px,transparent 3px),
+    radial-gradient(circle at 6.5px calc(100% - 6.5px),#4a4e53 0 .9px,#d9dce0 1px 2.2px,#7d8186 2.3px 2.8px,transparent 3px),
+    radial-gradient(circle at calc(100% - 6.5px) calc(100% - 6.5px),#4a4e53 0 .9px,#d9dce0 1px 2.2px,#7d8186 2.3px 2.8px,transparent 3px),
+    linear-gradient(90deg,#8a8e93 0%,#f4f5f7 20%,#c6c9cd 38%,#7a7e83 56%,#e8eaed 78%,#9b9fa4 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(0,0,0,.25),
+    0 1px 1px rgba(0,0,0,.25),3px 9px 14px -4px rgba(0,0,0,.42),1px 3px 4px rgba(0,0,0,.2)}
+/* 홈 — 막대가 오르내리는 검은 틈(안쪽 그림자) */
+.a-root .a-lever-plate::before,:root[data-theme="dark"] .a-root .a-lever-plate::before{inset:9px auto 9px 50%;width:7px;margin-left:-3.5px;border:0;border-radius:4px;
+  background:linear-gradient(90deg,#050505,#1d1e20 50%,#050505);box-shadow:inset 0 2px 3px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.6)}
+.a-root .a-lever-track .a-lv-groove,.a-root .a-lever-track .a-lv-ticks,.a-root .a-lever-track .a-lv-link,.a-root .a-lever-track .a-lv-target{display:none}
+.a-root .a-slot[data-st="armed"] .a-lv-charge{color:#ffcf4a;opacity:.9}
+.a-root .a-lever-hub,:root[data-theme="dark"] .a-root .a-lever-hub{background:radial-gradient(circle at 38% 32%,#fff,#a9adb2 55%,#4c5055);border:0;
+  box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+.a-root .a-lever-shaft,:root[data-theme="dark"] .a-root .a-lever-shaft{background:linear-gradient(90deg,#6c7075,#ffffff 38%,#c3c6ca 58%,#55595e);
+  box-shadow:0 0 0 .5px rgba(0,0,0,.35)}
+.a-root .a-lever-cap,:root[data-theme="dark"] .a-root .a-lever-cap,.a-root .a-slot[data-st="armed"] .a-lever-cap{border:0;background:none;box-shadow:none}
+.a-root .a-lever-cap::before{content:"";position:absolute;inset:-3.5px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#ffffff 0 1.4px,rgba(255,255,255,.55) 2.4px,transparent 4.6px),
+    radial-gradient(circle at 50% 60%,#ff5a4a 0,#e11d12 42%,#a10d07 78%,#5c0603 100%);
+  box-shadow:inset 0 -2px 3px rgba(60,0,0,.45),0 3px 4px -1px rgba(0,0,0,.5),0 1px 1px rgba(0,0,0,.35)}
 .a-root .a-lever-cap i{display:none}
-.a-root .a-lever-hub{background:radial-gradient(circle at 40% 35%,#f3e3bd,#8a6a2e 72%);border-color:#15171b}
-.a-root .a-slot-btn:hover .a-lever-plate{border-color:#0e0f12}
-/* 심장박동 트리거 — 흑연 모니터 창 + 얼음빛 눈금 격자(정적). 평상 얼음빛 · 장전 황동 · 격발 산호 */
-:root:root{--ecg-a:#b7d1ee;--ecg-b:#e2c07e;--ecg-c:#ff7d6b}
+.a-root .a-slot[data-st="armed"] .a-lever-cap::before{box-shadow:inset 0 -2px 3px rgba(60,0,0,.45),0 3px 4px -1px rgba(0,0,0,.5),0 0 0 2px rgba(255,207,74,.55)}
+.a-root .a-slot-btn:hover .a-lever-plate{border-color:#3f4347}
+/* 심전도 — 병원 환자 모니터: 흰 의료용 케이스(왼쪽 전원 등·오른쪽 다이얼) + 초록 형광 화면 + 유리 반사 */
+:root:root{--ecg-a:#3dff86;--ecg-b:#ffd23f;--ecg-c:#ff4d3d}
 .a-root .a-ecg-btn{background:
-    repeating-linear-gradient(90deg,rgba(183,209,238,.06) 0 1px,transparent 1px 12px),
-    repeating-linear-gradient(0deg,rgba(183,209,238,.06) 0 1px,transparent 1px 11px),
-    radial-gradient(120% 140% at 50% 0,#1c2027,#0d0f12 70%);
-  box-shadow:inset 0 0 0 1px #2c3038,inset 0 2px 8px rgba(0,0,0,.6),0 0 0 1px rgba(214,182,124,.18)}
-.a-root .a-ecg-btn::after{content:"";position:absolute;left:9px;top:8px;width:4px;height:4px;border-radius:50%;
-  background:var(--ecg-b);opacity:.85}
-.a-root .a-ecg-base{background:rgba(183,209,238,.26)}
+    linear-gradient(168deg,rgba(255,255,255,.13),rgba(255,255,255,0) 38%),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(61,255,134,.09) 0 1px,transparent 1px 12px),
+    repeating-linear-gradient(0deg,rgba(61,255,134,.09) 0 1px,transparent 1px 11px),
+    radial-gradient(120% 150% at 50% 40%,#06200f,#010703 72%);
+  border-radius:6px;
+  box-shadow:inset 0 0 0 1px #000,inset 0 2px 6px rgba(0,0,0,.85),inset 0 0 18px rgba(61,255,134,.06),
+    0 0 0 2px #a8ada6,0 1px 0 2px rgba(255,255,255,.7)}
+.a-root .a-ecg-btn::before{content:"";position:absolute;z-index:-1;inset:-7px -26px -8px -26px;border-radius:12px;pointer-events:none;
+  background:
+    radial-gradient(circle at calc(100% - 13px) 50%,#2b2e31 0 5px,#9da2a6 5.5px 6.6px,#575b60 7px 7.6px,transparent 8px),
+    linear-gradient(180deg,#f3f4f1,#dcdfd9 55%,#c9cdc6);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(0,0,0,.12),inset 0 0 0 1px rgba(0,0,0,.12),
+    0 1px 1px rgba(0,0,0,.2),2px 10px 18px -6px rgba(0,0,0,.45)}
+.a-root .a-ecg-btn::after{content:"";position:absolute;left:-15px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 35% 35%,#d6ffe5,#2bd96b 60%,#0f7a35);opacity:1;
+  box-shadow:0 0 6px rgba(61,255,134,.75),0 0 0 1px rgba(0,0,0,.25)}
+.a-root .a-ecg-base{background:rgba(61,255,134,.24)}
+.a-ecg-num{text-shadow:0 0 6px currentColor}
 /* 전체 목록 — 카드 더미 대신 색인 행 */
 .a-root .a-list li a,.a-root .a-list li[data-m] a{background:transparent;border-radius:0;border-top:1px solid var(--line);
   box-shadow:none;padding-right:34px;position:relative;transition:background-color .18s ease}
