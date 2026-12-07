@@ -33,6 +33,7 @@ import measure_base  # noqa: E402
 import prepare_sft  # noqa: E402
 import sft_format  # noqa: E402
 import summarize_measure  # noqa: E402
+import textnorm  # noqa: E402
 
 GUIDE = sft_format.guide_text()
 
@@ -409,9 +410,96 @@ class DistractorTest(unittest.TestCase):
         _rows, report = prepare_sft.prepare(check_leak=False)
         block = report.get("distractors") or {}
         self.assertTrue(block.get("enabled"))
-        self.assertGreaterEqual(block.get("injected", 0), 30)      # 490건의 6% 이상
-        self.assertLessEqual(block.get("injected", 0), 110)       # 22% 이하(과주입 금지)
+        self.assertGreaterEqual(block.get("injected", 0), 90)      # 490건의 18% 이상(v22: 115건)
+        self.assertLessEqual(block.get("injected", 0), 170)       # 35% 이하(과주입 금지)
         self.assertTrue(set(block.get("by_sector") or {}).issubset(set(distractors.BACKGROUND)))
+        self.assertGreater(block.get("doubled", 0), 0)            # 배경 조각 2개짜리도 있다(v22 §16-2 ①)
+        self.assertGreaterEqual(block.get("pieces", 0), block.get("injected", 0))
+
+    def test_two_pieces_keep_citations_on_the_same_evidence(self):
+        """배경 조각 2개를 넣어도 인용은 «원래 가리킨 근거» 그대로 — 번호만 밀린다."""
+        base = self._three(ident="D-5")
+        base["refs"] = [1, 3]
+        shaped, info = distractors.inject(base, rate=1.0, count=2)
+        self.assertTrue(info["injected"])
+        self.assertEqual(info["count"], 2)
+        self.assertEqual(len(citation.evidence_blocks(shaped["input"])),
+                         len(citation.evidence_blocks(base["input"])) + 2)
+        self.assertEqual(self._cited(shaped), self._cited(base))
+        self.assertEqual(shaped["answer"], base["answer"])
+
+    def test_new_serving_shaped_titles_are_in_the_pool(self):
+        """서빙에서 «화면 이름처럼» 보이는 이론 조각이 풀에 있다(하드 네거티브)."""
+        titles = {row["title"] for row in distractors.pool()}
+        for title in ("직무특성모형", "직무분석·직업정보 활용", "진로의사결정 발달이론", "진로의사결정 어려움 분류"):
+            self.assertIn(title, titles)
+            self.assertTrue(next(row for row in distractors.pool() if row["title"] == title)["body"].endswith(")"))
+
+
+class TextNormTest(unittest.TestCase):
+    """FTN-4 v22 — 답의 비표준 공백 정리(추론·서빙 후처리).
+
+    v21 «법정 수치» 4문 중 3문은 값은 맞고 표기가 깨져 졌다(`2,156,[U+202F]880원`).
+    검사기 규칙은 그대로 두고, 답을 만든 쪽에서 공백만 걷어낸다.
+    """
+
+    def test_non_standard_space_becomes_plain(self):
+        out, info = textnorm.normalize("최저임금은 10,320\u202f원입니다.")
+        self.assertEqual(out, "최저임금은 10,320 원입니다.")
+        self.assertEqual(info["spaces"], 1)
+        self.assertTrue(info["changed"])
+        self.assertNotIn("\u202f", out)
+        self.assertNotIn("\u00a0", textnorm.normalize("가\u00a0나")[0])
+
+    def test_space_between_digits_is_closed(self):
+        cases = [("월급은 2,156,\u202f880원입니다.", "월급은 2,156,880원입니다."),
+                 ("시간급은 10\u202f320원입니다.", "시간급은 10320원입니다."),
+                 ("상한은 68 100원입니다.", "상한은 68100원입니다.")]
+        for before, after in cases:
+            out, info = textnorm.normalize(before)
+            self.assertEqual(out, after, before)
+            self.assertGreater(info["gaps"], 0)
+
+    def test_units_and_operators_are_not_touched(self):
+        text = "209시간 × 10,320원 = 2,156,880원 · 수습 3개월 이내 10% 감액"
+        out, info = textnorm.normalize(text)
+        self.assertEqual(out, text)
+        self.assertFalse(info["changed"])
+
+    def test_plain_text_is_unchanged(self):
+        for text in ("", None, "자료실 자료에서는 확인하지 못했어요."):
+            out, info = textnorm.normalize(text)
+            self.assertEqual(out, text if text is not None else "")
+            self.assertFalse(info["changed"], text)
+
+    def test_training_answers_are_cleaned(self):
+        messages = sft_format.build_messages(record(answer="월급은 2,156,\u202f880원입니다. 계산기에서 확인하세요."))
+        answer = messages[2]["content"]
+        self.assertNotIn("\u202f", answer)
+        self.assertIn("2,156,880원", answer)
+
+    def test_serving_space_uses_the_same_function(self):
+        """서빙 스페이스(`ops/serve/zerogpu/space/app.py`)의 정규화가 같은 글자를 낸다.
+
+        스페이스는 저장소 모듈을 못 싣는 별도 배포라 함수를 한 벌 더 갖는다 — ast 로 그 함수만
+        꺼내 실행해, 두 벌이 «같은 답» 을 내는지 본다(글자가 갈라지면 여기서 멈춘다).
+        """
+        import ast
+        path = os.path.join(ROOT, "ops", "serve", "zerogpu", "space", "app.py")
+        source = open(path, encoding="utf-8").read()
+        tree = ast.parse(source)
+        wanted = {"NON_STANDARD", "SPACE_CLASS", "GAP_AFTER_COMMA", "GAP_BETWEEN_DIGITS", "normalize_answer"}
+        nodes = []
+        for node in tree.body:
+            if isinstance(node, ast.FunctionDef) and node.name == "normalize_answer":
+                nodes.append(node)
+            elif isinstance(node, ast.Assign) and any(getattr(t, "id", "") in wanted for t in node.targets):
+                nodes.append(node)
+        namespace = {"re": re}
+        exec(compile(ast.Module(body=nodes, type_ignores=[]), path, "exec"), namespace)
+        self.assertIn("normalize_answer", namespace)
+        for text in ("월급은 2,156,\u202f880원입니다.", "최저임금 \u202f10,320\u202f원", "그대로"):
+            self.assertEqual(namespace["normalize_answer"](text), textnorm.normalize(text)[0], text)
 
 
 class MeasureTest(unittest.TestCase):

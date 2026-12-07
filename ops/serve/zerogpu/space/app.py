@@ -5,6 +5,7 @@
 - 학습 뒤 LoRA: 환경변수 WITW_LORA_ADAPTER에 어댑터 리포 ID를 넣으면 병합해 서빙
 """
 import os
+import re
 
 import gradio as gr
 import torch
@@ -23,6 +24,25 @@ except ImportError:  # 로컬 시험용 — 스페이스 밖에서는 GPU 장식
 
 MODEL_ID = os.environ.get("WITW_MODEL_ID", "Qwen/Qwen3-4B-Instruct-2507")
 ADAPTER_ID = os.environ.get("WITW_LORA_ADAPTER", "").strip()
+
+# 답 표기 정리 — `ops/ftn/train/textnorm.py` 와 «같은 함수» 다(스페이스는 저장소 모듈을 못 싣는다).
+#   v21 은 «법정 수치» 3문에서 값은 맞고 표기가 깨져 졌다(`2,156,[U+202F]880원`) — 숫자 사이에 낀
+#   비표준 공백(U+202F·U+00A0 …)을 걷어내고, 숫자 사이 공백을 붙인다. 숫자는 고치지 않는다.
+#   두 벌이 갈라지지 않는지는 `test_train_scripts.py` 가 글자까지 대조한다.
+NON_STANDARD = "\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u202f\u205f\u3000"
+SPACE_CLASS = " \t" + NON_STANDARD
+GAP_AFTER_COMMA = re.compile(r"(?<=\d,)[" + SPACE_CLASS + r"]+(?=\d{3}(?!\d))")
+GAP_BETWEEN_DIGITS = re.compile(r"(?<=\d)[" + SPACE_CLASS + r"]+(?=\d)")
+
+
+def normalize_answer(text):
+    """답 글자의 비표준 공백 정리 — `textnorm.normalize()` 와 같은 규칙(숫자는 건드리지 않는다)."""
+    out = "" if text is None else str(text)
+    if not out:
+        return out
+    if any(ch in out for ch in NON_STANDARD):
+        out = out.translate({ord(ch): " " for ch in NON_STANDARD})
+    return GAP_BETWEEN_DIGITS.sub("", GAP_AFTER_COMMA.sub("", out))
 
 DEFAULT_INSTRUCTION = (
     "당신은 직업상담 자료실의 문답 비서입니다. "
@@ -60,7 +80,7 @@ def generate(instruction, evidence, question, max_new_tokens):
         messages, add_generation_prompt=True, return_tensors="pt"
     ).to("cuda")
     out = model.generate(ids, max_new_tokens=int(max_new_tokens), do_sample=False)
-    return tokenizer.decode(out[0][ids.shape[1]:], skip_special_tokens=True)
+    return normalize_answer(tokenizer.decode(out[0][ids.shape[1]:], skip_special_tokens=True))
 
 
 demo = gr.Interface(
