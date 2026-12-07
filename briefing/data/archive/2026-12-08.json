@@ -1,0 +1,2044 @@
+{
+ "schema_version": "1.4.0",
+ "updated_at": "2026-12-08T07:11:00+09:00",
+ "edition": {
+  "date": "2026-12-08",
+  "weekday": "화",
+  "title": "반도체 빼면 성장 1.6% — 재취업 지원은 OECD의 절반",
+  "subtitle": "52시간제가 남긴 제조업 -8.2%, 상담·알선에 쓴 돈 0.065%, 프리랜서 고용보험료 80% 지원을 한 장으로.",
+  "reading_minutes": 3,
+  "data_status": "ok",
+  "data_status_note": null
+ },
+ "headline_metrics": [
+  {
+   "id": "hm_kr_exsemigrowth_2027",
+   "label": "반도체 제외 성장률",
+   "value": 1.6,
+   "unit": "%",
+   "value_text": "1.6%",
+   "base_value": null,
+   "base_unit": null,
+   "direction": "down",
+   "period": "2027년 전망",
+   "delta_from": "2026년 2.1%",
+   "source_id": "src_yna_hankyung_forecast_2026",
+   "track": "B",
+   "spark": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-08T07:11:00+09:00",
+   "run_id": "br-20261208-0711"
+  },
+  {
+   "id": "hm_kr_employed_2027",
+   "label": "내년 취업자 증가",
+   "value": 15,
+   "unit": "만명",
+   "value_text": "+15만명",
+   "base_value": null,
+   "base_unit": null,
+   "direction": "up",
+   "period": "2027년 전망",
+   "delta_from": "2026년 12만명(추정)",
+   "source_id": "src_yna_hankyung_forecast_2026",
+   "track": "B",
+   "spark": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-08T07:11:00+09:00",
+   "run_id": "br-20261208-0711"
+  },
+  {
+   "id": "hm_kr_pes_spend_2023",
+   "label": "공공고용서비스 지출(GDP 대비)",
+   "value": 0.065,
+   "unit": "%",
+   "value_text": "0.065%",
+   "base_value": null,
+   "base_unit": null,
+   "direction": "flat",
+   "period": "2023년",
+   "delta_from": "OECD 평균 0.131%",
+   "source_id": "src_thepower_pes_2026",
+   "track": "B",
+   "spark": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-08T07:11:00+09:00",
+   "run_id": "br-20261208-0711"
+  },
+  {
+   "id": "hm_kr_flex_work_2026",
+   "label": "탄력적 근로시간제 활용",
+   "value": 5.02,
+   "unit": "%",
+   "value_text": "5.02%",
+   "base_value": null,
+   "base_unit": null,
+   "direction": "flat",
+   "period": "2026년 KDI 분석",
+   "delta_from": "선택적 근로시간제 4.58%",
+   "source_id": "src_kdi_workhours_2026",
+   "track": "A",
+   "spark": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-08T07:11:00+09:00",
+   "run_id": "br-20261208-0711"
+  }
+ ],
+ "main_themes": [
+  {
+   "theme_id": "th-ai-job-restructuring",
+   "title": "AI 직무 재편",
+   "summary": "AI가 일을 없애는가보다 일을 다시 묶는 쪽으로 움직인다. 직무 단위가 흔들리면 상담에서 묻는 것도 직업명이 아니라 \"어떤 일 묶음을 할 수 있는가\"로 바뀐다.",
+   "updated_at": "2026-12-07T07:09:59+09:00",
+   "items": [
+    {
+     "issue_id": "iss-kr-ai-adoption-2026",
+     "title": "경총 「기업의 AI 도입·활용 실태」 — AI 활용기업 43.7% “청년·신입 채용 축소”",
+     "source": {
+      "source_name": "연합뉴스",
+      "source_url": "https://www.yna.co.kr/view/AKR20261206023100003"
+     },
+     "license": {
+      "type": "PRESS",
+      "name": "언론사 기사(저작권자 보유)",
+      "verified": true,
+      "verified_at": "2026-12-07"
+     },
+     "first_seen": "2026-12-07",
+     "last_updated": "2026-12-07",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-wef-future-of-jobs-2027",
+     "title": "WEF 「일자리의 미래 2027」 — 2032년 일자리 순증 8,900만 개, AI 순효과 +40만 개",
+     "source": {
+      "source_name": "세계경제포럼(WEF)",
+      "source_url": "https://www.weforum.org/publications/the-future-of-jobs-report-2027/"
+     },
+     "license": {
+      "type": "PRESS",
+      "name": "민간 기관 보고서(사실·수치 요약·원문 링크만)",
+      "verified": true,
+      "verified_at": "2026-12-04"
+     },
+     "first_seen": "2026-12-04",
+     "last_updated": "2026-12-04",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-us-challenger-ai-cuts-2026",
+     "title": "미국 11월 감원 7만5,321건 — AI를 이유로 든 감원 2만992건(28%)",
+     "source": {
+      "source_name": "Challenger, Gray & Christmas",
+      "source_url": "https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf"
+     },
+     "license": {
+      "type": "PRESS",
+      "name": "민간 기업 보도자료(사실·수치 요약·원문 링크만)",
+      "verified": true,
+      "verified_at": "2026-12-03"
+     },
+     "first_seen": "2026-12-03",
+     "last_updated": "2026-12-03",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-oecd-ai-employment-2026",
+     "title": "OECD 「AI의 고용 영향」 — 감원 주범은 아니지만 신입·저숙련에 먼저 온다",
+     "source": {
+      "source_name": "OECD",
+      "source_url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en.html"
+     },
+     "license": {
+      "name": "CC BY 4.0 (Attribution 4.0 International)",
+      "type": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "보고서 본문 텍스트·수치(제3자 저작물·OECD 로고·표지 이미지 제외)",
+      "attribution_required": true,
+      "commercial_use": "allowed",
+      "modification": "allowed",
+      "verified": true,
+      "verified_at": "2026-12-01",
+      "evidence": "정책브리프 'Disclaimers' 절에 '© OECD 2026'과 'Attribution 4.0 International (CC BY 4.0)' 표기, 번역·변경 시 원문 표기·변경 사실 명시·불일치 시 원문 우선 문구를 직접 확인(2026-12-01). 해당 조건에 따라 한국어 번역본에 원문·변경 사실을 표기했다.",
+      "attribution_text": "OECD (2026), \"The employment impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers\", OECD Publishing, Paris, CC BY 4.0. AI 한국어 번역, 내용 변경 없음. 원문과 번역이 다를 경우 원문이 우선한다."
+     },
+     "first_seen": "2026-12-01",
+     "last_updated": "2026-12-01",
+     "track": "A"
+    },
+    {
+     "issue_id": "iss-ai-work-sample-test-2026",
+     "title": "AI 허용한 채용 과제 — 'AI 바닥' 보정 없이는 사람 능력을 못 가른다(arXiv:2611.37080)",
+     "source": {
+      "source_name": "arXiv (Julian Peh 외)",
+      "source_url": "https://arxiv.org/abs/2611.37080"
+     },
+     "license": {
+      "type": "CC-BY-4.0",
+      "name": "CC BY 4.0 (Attribution 4.0 International)",
+      "verified": true,
+      "verified_at": "2026-11-30"
+     },
+     "first_seen": "2026-11-30",
+     "last_updated": "2026-11-30",
+     "track": "A"
+    },
+    {
+     "issue_id": "iss-white-collar-hiring-pockets-2026",
+     "title": "화이트칼라 고용 -2%·산출 +16% — AI 붙이는 직무는 여전히 뽑는다(번링글래스연구소 분석)",
+     "source": {
+      "source_name": "Business Insider",
+      "source_url": "https://www.businessinsider.com/career-experts-say-these-white-collar-jobs-still-hiring-ai-2026-11"
+     },
+     "license": {
+      "type": "PRESS",
+      "name": "언론사 기사(사실·수치 요약·원문 링크만)",
+      "verified": true,
+      "verified_at": "2026-11-30"
+     },
+     "first_seen": "2026-11-30",
+     "last_updated": "2026-11-30",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-imf-ai-postings-2026",
+     "title": "AI 고노출 직종 구인 -9.5% — 대체형은 더 크게, 보완형은 덜 줄었다(IMF WP/26/220)",
+     "source": {
+      "source_name": "CEPR VoxEU·국제통화기금(IMF)",
+      "source_url": "https://cepr.org/voxeu/columns/how-labour-demand-changing-ai-improves"
+     },
+     "license": {
+      "type": "PRESS",
+      "name": "연구기관 칼럼(사실·수치만 인용)",
+      "verified": true,
+      "verified_at": "2026-11-30"
+     },
+     "first_seen": "2026-11-30",
+     "last_updated": "2026-11-30",
+     "track": "B"
+    }
+   ]
+  },
+  {
+   "theme_id": "th-youth-employment-gap",
+   "title": "청년 고용 사각지대",
+   "summary": "취업자 총수는 늘어도 청년층만 빠지는 구조가 이어진다. 청년 고용률·구직단념·첫 일자리 정책을 한 묶음으로 보고, 상담에서는 \"몇 살이라서\"가 아니라 \"어느 업종·직무에서 빠졌는지\"를 먼저 확인한다.",
+   "updated_at": "2026-12-06T07:11:38+09:00",
+   "items": [
+    {
+     "issue_id": "iss-neet-youth-reservation-wage-2026",
+     "title": "한국고용정보원 『고용이슈』 2026년 가을호 — '쉬었음' 청년 59.9만·유보임금 254.9만원",
+     "source": {
+      "source_name": "한국고용정보원(고용노동부 보도자료)",
+      "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20327"
+     },
+     "license": {
+      "name": "공공누리 미부착(담당자 협의 필요)",
+      "type": "KOGL-NONE",
+      "url": "https://www.kogl.or.kr/info/license.do",
+      "scope": "텍스트 — 원문 재게시·번역 불가, 사실·수치 인용만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-01",
+      "evidence": "고용노동부 보도자료 페이지(news_seq=20327)에 공공누리 표시가 없고, 고용노동부 저작권정책(2026-12-01 직접 확인)이 '공공누리가 부착되지 않은 자료는 담당자와 사전 협의 후 이용'이라고 밝혀 트랙 B로 두고 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
+      "attribution_text": "출처: 한국고용정보원 「고용이슈」 2026년 가을호(2026.11.30, 고용노동부 보도자료). 본문은 옮기지 않고 사실·수치만 정리했습니다."
+     },
+     "first_seen": "2026-12-01",
+     "last_updated": "2026-12-06",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-de-entry-level-2026",
+     "title": "독일 인사담당 29% \"신입 안 뽑는다\" — 이유는 AI가 아니라 비용·경력 선호",
+     "source": {
+      "source_name": "The Local (독일)",
+      "source_url": "https://www.thelocal.de/20261201/why-german-employers-say-theyre-not-hiring-beginners"
+     },
+     "license": {
+      "name": "언론사 기사(본문 재게시·번역 불가, 사실·수치만 인용)",
+      "type": "PRESS",
+      "url": null,
+      "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-01",
+      "evidence": "The Local 기사 페이지에 재사용 허락 표시 없음(2026-12-01 직접 확인) — 트랙 B로 내려 사실·수치만 새로 썼다. 원자료는 ifo연구소·스텝스톤(Stepstone) 조사 보도자료(2026-12-01).",
+      "attribution_text": "자료: The Local, \"Why German employers say they're not hiring beginners\"(2026-12-01), 원자료 ifo Institut·Stepstone"
+     },
+     "first_seen": "2026-12-01",
+     "last_updated": "2026-12-01",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-cl-youth-unemployment-2026",
+     "title": "칠레 청년 실업 25.4% — 1년 새 5.0%p 상승, 장기실업 19만4,000명(OCEC UDP 분석)",
+     "source": {
+      "source_name": "Periodismo2 (INE·OCEC UDP 분석 인용)",
+      "source_url": "https://periodismo2.cl/en/article/8fffcbb9-a10d-4728-91c5-1427c3982777"
+     },
+     "license": {
+      "type": "PRESS",
+      "name": "언론사 기사(사실·수치 요약·원문 링크만)",
+      "verified": true,
+      "verified_at": "2026-11-29"
+     },
+     "first_seen": "2026-11-29",
+     "last_updated": "2026-11-29",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-eu-youth-unemployment-ratio-2026",
+     "title": "유럽 청년 실업률은 장년의 3배 — 3배를 넘으면 청년에게 '특별한 장벽'(유로스타트 2026년 2분기)",
+     "source": {
+      "source_name": "유로뉴스(Euronews)",
+      "source_url": "https://www.euronews.com/2026/11/28/best-and-worst-places-in-europe-for-young-people-to-find-a-job"
+     },
+     "license": {
+      "name": "언론사 기사(저작권자 보유) — 사실·수치만 인용",
+      "type": "PRESS",
+      "url": null,
+      "scope": "본문 복제·번역 금지, 사실·수치 요약과 원문 링크만",
+      "attribution_required": true,
+      "commercial_use": "not_allowed",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-11-28",
+      "evidence": "유로뉴스 기사(2026-11-28) 원문 직접 확인 — 언론사 저작권 자료라 본문을 옮기지 않고 사실·수치만 우리 말로 새로 썼습니다.",
+      "attribution_text": "출처: 유로뉴스, “Best and worst places in Europe for young people to find a job” (2026-11-28)"
+     },
+     "first_seen": "2026-11-28",
+     "last_updated": "2026-11-28",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-ai-entry-level-bgi-2026",
+     "title": "AI가 신입 사다리를 걷어냈다 — 사무·행정 78만개 감소(버닝글래스연구소·RAISE US)",
+     "source": {
+      "source_name": "Yahoo Finance",
+      "source_url": "https://finance.yahoo.com/technology/ai/articles/ai-squeezing-entry-level-office-151520271.html"
+     },
+     "license": {
+      "name": "언론사 기사(저작권자 보유) — 사실·수치만 인용",
+      "type": "PRESS",
+      "url": null,
+      "scope": "본문 복제·번역 금지, 사실·수치 요약과 원문 링크만",
+      "attribution_required": true,
+      "commercial_use": "not_allowed",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-11-27",
+      "evidence": "Yahoo Finance 기사(2026-11-26) 원문 직접 확인 — 언론사 저작권 자료라 본문을 옮기지 않고 사실·수치만 우리 말로 새로 썼습니다.",
+      "attribution_text": "출처: Yahoo Finance, “AI is squeezing entry-level office jobs, and workers without degrees are most exposed” (2026-11-26)"
+     },
+     "first_seen": "2026-11-27",
+     "last_updated": "2026-11-27",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-ai-junior-task-complexity-2026",
+     "title": "AI가 신입 자리 대신할까 — 과업이 복잡하면 대체 의향 0.54점 낮아져(arXiv:2611.34099)",
+     "source": {
+      "source_name": "arXiv (ZEW 만하임·옥스퍼드 인터넷연구소)",
+      "source_url": "https://arxiv.org/abs/2611.34099"
+     },
+     "license": {
+      "name": "CC BY 4.0 (Attribution 4.0 International)",
+      "type": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "논문 초록·본문 텍스트",
+      "attribution_required": true,
+      "commercial_use": "allowed",
+      "modification": "allowed",
+      "verified": true,
+      "verified_at": "2026-11-26",
+      "evidence": "arXiv 초록 페이지(https://arxiv.org/abs/2611.34099)의 'view license' 링크가 creativecommons.org/licenses/by/4.0/로 열리는 것을 직접 확인(2026-11-26). arXiv 기본 라이선스(재배포 제한)·CC BY-NC 계열 논문은 수록에서 뺐습니다.",
+      "attribution_text": "Rost, V., & Stephany, F. (2026), Will AI Replace Juniors? How Task Complexity Reduces Automation Risk, arXiv:2611.34099, CC BY 4.0. AI 한국어 번역, 내용 변경 없음(초록)."
+     },
+     "first_seen": "2026-11-26",
+     "last_updated": "2026-11-26",
+     "track": "A"
+    },
+    {
+     "issue_id": "iss-ict-youth-entry-2026",
+     "title": "AI 코딩 확산 — ICT 전공 20대 정보통신업 취업 비중 47.6%→33.2%, 30대는 +6.6%",
+     "source": {
+      "source_name": "매일경제",
+      "source_url": "https://www.mk.co.kr/news/economy/12216276"
+     },
+     "license": {
+      "name": "언론사 기사(재가공 불가)",
+      "type": "PRESS",
+      "url": null,
+      "scope": "기사 본문·사진 전부(원문 재게시·번역 불가)",
+      "attribution_required": true,
+      "commercial_use": "not_allowed",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-11-24",
+      "evidence": "원문 페이지에서 언론사 저작물임을 확인(공공누리·CC 표시 없음, 2026-11-24). 사실·수치만 사용.",
+      "attribution_text": "출처: 매일경제 「코딩 열풍 막차 탄 30대…20대는 AI 취업 한파」(2026.11.23). 언론사 기사로 본문을 옮기지 않고 사실·수치만 새로 썼습니다."
+     },
+     "first_seen": "2026-11-24",
+     "last_updated": "2026-11-24",
+     "track": "B"
+    }
+   ]
+  },
+  {
+   "theme_id": "th-employment-indicators-ui",
+   "title": "고용 지표·실업급여 변화",
+   "summary": "구인·실업·고용보험·임금 지표와 실업급여 수급 조건이 함께 움직인다. 수치 하나가 아니라 지표 간 방향이 어긋나는 지점을 읽어야 상담에서 \"지금 지원해도 되는가\"를 판단할 수 있다.",
+   "updated_at": "2026-12-08T07:11:00+09:00",
+   "items": [
+    {
+     "issue_id": "iss-kr-pes-spending-oecd-2026",
+     "title": "공공고용서비스 지출 GDP 0.065% — OECD 평균의 절반, 상담·알선 확충 과제",
+     "source": {
+      "source_name": "더파워(한국고용정보원 OECD 30개국 비교)",
+      "source_url": "https://www.thepowernews.co.kr/view.php?ud=202612021447213245de3f0aa1be_7"
+     },
+     "license": {
+      "name": "언론사 기사(저작권자 보유)",
+      "type": "PRESS",
+      "url": null,
+      "scope": "본문 복제·번역 금지, 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-08",
+      "evidence": "더파워 기사(기사입력 2026.12.07 08:50) 하단 저작권 고지 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
+      "attribution_text": "출처: 더파워 「실업 지원은 OECD 수준인데 재취업 지원은 절반…한국 고용정책의 불균형」(2026.12.7)"
+     },
+     "first_seen": "2026-12-08",
+     "last_updated": "2026-12-08",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-kr-retirement-rule-2026",
+     "title": "정년제 둔 사업장 23.1% — 30인 미만 20.8%, 300인 이상 95.1%(고용부 사업체노동력조사 부가조사)",
+     "source": {
+      "source_name": "연합뉴스",
+      "source_url": "https://www.yna.co.kr/view/AKR20261204138700530"
+     },
+     "license": {
+      "name": "언론사 기사(저작권자 보유)",
+      "type": "PRESS",
+      "url": null,
+      "scope": "본문 복제·번역 금지, 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-06",
+      "evidence": "연합뉴스 기사(송고 2026.12.6. 06:01) 하단 저작권 고지 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
+      "attribution_text": "출처: 연합뉴스 「정년연장 혜택도 양극화 우려…30인미만 사업장 79% 정년제 없어」(2026.12.6)"
+     },
+     "first_seen": "2026-12-06",
+     "last_updated": "2026-12-06",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-uk-hiring-freeze-2026",
+     "title": "영국 채용·분리율 4.0→3.3·3.5 — ONS 'AI 확산이 초기 채용 누른다'",
+     "source": {
+      "source_name": "The Guardian",
+      "source_url": "https://www.theguardian.com/business/2026/nov/29/anxious-workers-financial-insecurity-uk-labour-market-risks-entering-deep-freeze"
+     },
+     "license": {
+      "type": "PRESS",
+      "name": "언론사 기사(사실·수치 요약·원문 링크만)",
+      "verified": true,
+      "verified_at": "2026-11-30"
+     },
+     "first_seen": "2026-11-30",
+     "last_updated": "2026-11-30",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-us-ic-final-rule-2026",
+     "title": "미국 근로자·독립계약자 구분 최종규칙 — 핵심 2요소·사례 14개(미 노동부)",
+     "source": {
+      "source_name": "미국 노동부 임금시간국(DOL WHD)",
+      "source_url": "https://www.dol.gov/newsroom/releases/whd/whd20261119"
+     },
+     "license": {
+      "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
+      "type": "PUBLIC-DOMAIN",
+      "url": "https://www.dol.gov/general/aboutdol/copyright",
+      "scope": "본문 텍스트(제3자 저작물·이미지 제외)",
+      "attribution_required": true,
+      "commercial_use": "allowed",
+      "modification": "allowed",
+      "verified": true,
+      "verified_at": "2026-11-20",
+      "evidence": "미국 노동부 저작권 안내(https://www.dol.gov/general/aboutdol/copyright, 2026-11-20 직접 확인): '연방정부가 만든 자료는 원칙적으로 퍼블릭 도메인이며 허락 없이 사용·복제·배포할 수 있다'(DOL의 사전 허가 불필요, 제3자 저작물·이미지 제외). 미국 저작권법 17 U.S.C. §105.",
+      "attribution_text": "Source: U.S. Department of Labor, Wage and Hour Division, “US Department of Labor announces final rule clarifying employee, independent contractor status under federal wage and hour laws” (November 19, 2026)"
+     },
+     "first_seen": "2026-11-20",
+     "last_updated": "2026-11-20",
+     "track": "A"
+    },
+    {
+     "issue_id": "iss-imf-article4-2026",
+     "title": "2026년 IMF 연례협의 — 잠재성장률 2.5%·경활참가율·임금격차·사회안전망 권고",
+     "source": {
+      "source_name": "국제통화기금(IMF)·재정경제부",
+      "source_url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156789604"
+     },
+     "license": {
+      "name": "공공누리 제1유형(출처표시)",
+      "type": "KOGL-1",
+      "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+      "scope": "텍스트 한정(사진·이미지·일러스트·동영상 제외)",
+      "attribution_required": true,
+      "commercial_use": "allowed",
+      "modification": "allowed",
+      "verified": true,
+      "verified_at": "2026-11-18",
+      "evidence": "정책브리핑 해당 페이지 하단 고지 직접 확인(2026-11-18): '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다. 단, 텍스트를 제외한 사진·이미지·일러스트·동영상 등 자료의 대부분은 정책브리핑이 저작권을 보유하고 있지 않으므로, 이용 전 해당 저작권자의 허락을 반드시 받으셔야 합니다.'",
+      "attribution_text": "출처: 재정경제부 「2026년 IMF 연례협의 결과 주요내용 발표」(2026.11.17, 정책브리핑 게재), 공공누리 제1유형. 속기자료(텍스트)만 이용했습니다."
+     },
+     "first_seen": "2026-11-18",
+     "last_updated": "2026-11-18",
+     "track": "A"
+    },
+    {
+     "issue_id": "iss-kr-wage-stagnation",
+     "title": "KDI 「기업 생산성 분석으로 살펴본 실질임금 정체의 배경과 시사점」",
+     "source": {
+      "source_name": "재정경제부·한국개발연구원(KDI)",
+      "source_url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156789396"
+     },
+     "license": {
+      "type": "KOGL-1",
+      "name": "공공누리 제1유형(출처표시)",
+      "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+      "verified": true,
+      "verified_at": "2026-11-17"
+     },
+     "first_seen": "2026-11-17",
+     "last_updated": "2026-11-17",
+     "track": "A"
+    },
+    {
+     "issue_id": "iss-fake-33",
+     "title": "가짜 3.3 위장고용·사업장 쪼개기 기획감독(140여 개소)",
+     "source": {
+      "source_name": "고용노동부",
+      "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20248"
+     },
+     "license": {
+      "type": "KOGL-NONE",
+      "name": "공공누리 미부착(사전 협의 필요)",
+      "verified": true,
+      "verified_at": "2026-11-17",
+      "evidence": "공공누리 표시 없음, '© Ministry of Employment and Labor. All rights reserved.'만 표시(2026-11-17 확인). 사실·수치만 사용."
+     },
+     "first_seen": "2026-11-17",
+     "last_updated": "2026-11-17",
+     "track": "B"
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c01",
+   "order": 1,
+   "track": "A",
+   "theme_key": "th-labor-policy",
+   "theme_label": "고용정책과 감독",
+   "region": "kr",
+   "issue_id": "iss-kr-workhours-cap-kdi-2026",
+   "category": "국내 고용행정",
+   "title": "300인 이상 제조업 정규직 -8.2% — KDI, 유연근무 활용 먼저",
+   "kicker": "매출 -13.7% · 탄력적 근로시간제 활용 5.02%",
+   "three_step": {
+    "what": "KDI가 12월 7일 브리핑에서 2018년 시행된 주 52시간 근로시간 상한제가 기업 성과에 미친 영향을 2015~2023년 사업체 자료로 분석해 발표했다. 전체 산업 평균 효과는 통계적으로 유의하지 않았지만, 제조업 사업체에서 고용·매출이 줄었고 특히 300인 이상에서 감소 폭이 컸다.",
+    "evidence": "300인 이상 제조업 정규직 고용 -8.2%, 매출액 -13.7%. 유연근로를 시행하지 않는 300인 미만 사업체는 -6.7%였지만 시행 사업체는 효과가 0에 가까웠다. 탄력적 근로시간제를 쓰는 근로자는 5.02%, 선택적 근로시간제는 4.58%에 그쳤다(2026년 12월 7일 KDI FOCUS).",
+    "implication": "52시간 상향 논의를 '규제 완화'로만 전하지 말고, 지원 사업장이 탄력·선택적 근로시간제를 두고 있는지 확인해 실제 근무시간 조건으로 비교해 주게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "300인 이상 제조업 정규직 고용",
+     "value": "-8.2%",
+     "delta": "",
+     "period": "52시간제 도입 후(2015~2023 비교)"
+    },
+    {
+     "label": "300인 이상 제조업 매출액",
+     "value": "-13.7%",
+     "delta": "",
+     "period": "52시간제 도입 후(2015~2023 비교)"
+    },
+    {
+     "label": "탄력적 근로시간제 활용 근로자",
+     "value": "5.02%",
+     "delta": "",
+     "period": "2026년 12월 KDI 분석"
+    },
+    {
+     "label": "선택적 근로시간제 활용 근로자",
+     "value": "4.58%",
+     "delta": "",
+     "period": "2026년 12월 KDI 분석"
+    }
+   ],
+   "chart_data": {
+    "type": "diverging_bar",
+    "unit": "%",
+    "labels": [
+     "정규직 고용",
+     "매출액"
+    ],
+    "series": [
+     {
+      "name": "300인 이상 제조업",
+      "values": [
+       -8.2,
+       -13.7
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": 0,
+    "note": "주 52시간제 도입 이후 300인 이상 제조업 추정 효과(%). 전체 산업 평균 효과는 통계적으로 유의하지 않음. KDI FOCUS 2026.12.7.",
+    "source_id": "src_kdi_workhours_2026"
+   },
+   "counselor_question": "지원하려는 사업장이 탄력적·선택적 근로시간제를 쓰고 있나요? 근무표와 초과근로 규칙을 함께 확인해 볼까요?",
+   "tags": [
+    "근로시간",
+    "52시간제",
+    "유연근무",
+    "제조업"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "source_id": "src_kdi_workhours_2026",
+    "source_name": "KDI(한국개발연구원)·대한민국 정책브리핑",
+    "source_title": "KDI FOCUS 「근로시간 상한 규제, 어떻게 개선할까?」 브리핑",
+    "source_url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156792577",
+    "published_at": "2026-12-07",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-08",
+     "evidence": "정책브리핑 브리핑 페이지(2026-12-08 열람) 하단 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지와 공공누리 1유형 배지 확인.",
+     "attribution_text": "출처: KDI 「KDI FOCUS 근로시간 상한 규제, 어떻게 개선할까?」(2026.12.7), 공공누리 제1유형. 텍스트만 이용했습니다."
+    },
+    "usage": "브리핑 발표문의 수치만 추출해 새로 쓴 요약. 원문 문장 복제·번역 없음.",
+    "id": "src_kdi_workhours_2026"
+   },
+   "labor_walk": true,
+   "labor_walk_topic": "고용정책·감독",
+   "edition": "kr-0700",
+   "updated_at": "2026-12-08T07:11:00+09:00",
+   "run_id": "br-20261208-0711"
+  },
+  {
+   "id": "c02",
+   "order": 2,
+   "track": "A",
+   "theme_key": "th-pension-social",
+   "theme_label": "퇴직과 사회안전망",
+   "region": "kr",
+   "issue_id": "iss-kr-freelancer-benefit-2026",
+   "category": "국내 고용행정",
+   "title": "프리랜서·배달기사 고용보험료 최대 80% — 출산급여 150만 원",
+   "kicker": "월평균 보수 270만 원 미만 36개월 · 체불 대지급금 2,100만 원",
+   "three_step": {
+    "what": "행정안전부가 12월 7일 프리랜서와 노무제공자가 놓치기 쉬운 고용·산재보험, 출산급여, 직업훈련, 법률·체불 대응 혜택을 정부24 '혜택알리미'에서 맞춤 안내한다고 밝혔다. 플랫폼 노동자·보험설계사·학습지 교사·가전제품 수리기사 등 고용보험법상 노무제공자가 대상이다.",
+    "evidence": "월평균 보수 270만 원 미만인 예술인·노무제공자는 두루누리 사회보험료 지원으로 고용보험료 부담분의 최대 80%를 36개월까지 받는다. 구직급여는 이직 전 평균 보수의 60%를 최대 9개월, 고용보험 미적용자 출산급여는 최대 150만 원, 체불근로자 대지급금은 최대 2,100만 원이다(2026년 12월 7일 행정안전부).",
+    "implication": "프리랜서·특고 이력이 있는 내담자에게는 고용보험료 납부 이력과 두루누리 지원 대상 여부를 먼저 확인하고, 정부24 혜택알리미 알림을 켜 두게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "고용보험료 부담분 지원",
+     "value": "최대 80%",
+     "delta": "",
+     "period": "월평균 보수 270만 원 미만, 36개월"
+    },
+    {
+     "label": "구직급여",
+     "value": "평균 보수 60%",
+     "delta": "",
+     "period": "최대 9개월(24개월 중 9개월 이상 납부)"
+    },
+    {
+     "label": "고용보험 미적용자 출산급여",
+     "value": "150만 원",
+     "delta": "",
+     "period": "2026년 12월"
+    },
+    {
+     "label": "체불근로자 대지급금",
+     "value": "2,100만 원",
+     "delta": "",
+     "period": "2026년 12월"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "만원",
+    "labels": [
+     "출산급여(고용보험 미적용자)",
+     "체불근로자 대지급금"
+    ],
+    "series": [
+     {
+      "name": "지원 상한액",
+      "values": [
+       150,
+       2100
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "프리랜서·노무제공자가 받을 수 있는 지원 상한액(만 원). 행정안전부 2026.12.7.",
+    "source_id": "src_mois_freelancer_2026"
+   },
+   "counselor_question": "프리랜서나 특고로 일한 기간에 고용보험료를 낸 적이 있나요? 두루누리 지원 대상인지 함께 확인해 볼까요?",
+   "tags": [
+    "프리랜서",
+    "고용보험",
+    "출산급여",
+    "체불임금"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "source_id": "src_mois_freelancer_2026",
+    "source_name": "행정안전부·대한민국 정책브리핑",
+    "source_title": "프리랜서·노무제공자 지원 혜택, '정부24 혜택알리미'서 맞춤 안내",
+    "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977377",
+    "published_at": "2026-12-07",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-08",
+     "evidence": "정책브리핑 정책뉴스 페이지(2026-12-08 열람) 하단 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지 확인. 원 보도자료 페이지(pressReleaseView?newsId=156792563)는 공공누리 미부착이라 원문 재게시는 하지 않았습니다.",
+     "attribution_text": "출처: 행정안전부 「프리랜서·노무제공자 지원 혜택, '정부24 혜택알리미'서 맞춤 안내」(2026.12.7), 공공누리 제1유형. 텍스트만 이용했습니다."
+    },
+    "usage": "정책 안내문의 지원 조건·금액만 추출해 새로 쓴 요약. 원문 문장 복제 없음(직접 인용 15단어 이내).",
+    "id": "src_mois_freelancer_2026"
+   },
+   "labor_walk": true,
+   "labor_walk_topic": "퇴직·사회안전망",
+   "edition": "kr-0700",
+   "updated_at": "2026-12-08T07:11:00+09:00",
+   "run_id": "br-20261208-0711"
+  },
+  {
+   "id": "c03",
+   "order": 3,
+   "track": "B",
+   "theme_key": "th-employment-service",
+   "theme_label": "고용서비스와 상담",
+   "region": "kr",
+   "issue_id": "iss-kr-pes-spending-oecd-2026",
+   "category": "국내 고용지표",
+   "title": "재취업 지원은 OECD의 절반 — 상담·알선 지출 GDP 0.065%",
+   "kicker": "OECD 평균 0.131% · 직업훈련 0.084% vs 0.111%",
+   "three_step": {
+    "what": "한국고용정보원 연구진이 OECD 30개국의 2013~2023년 노동시장정책 지출을 비교한 결과를 더파워가 12월 7일 보도했다. 실업급여 등 소득보전 지출은 OECD 평균 수준까지 올라왔지만, 구직 상담과 취업알선을 맡는 공공고용서비스 지출은 평균의 절반에 머물렀다.",
+    "evidence": "2023년 공공고용서비스 지출은 GDP 대비 0.065%로 OECD 평균 0.131%의 49.6%였다. 직업훈련은 0.084%로 평균 0.111%의 75.7%였고, 소극적 노동시장정책 지출은 2013년 0.274%에서 2023년 0.574%로 늘었다. 직접일자리창출 비중은 같은 기간 63.7%에서 29.7%로 줄었다(2026년 12월 7일 더파워).",
+    "implication": "내담자에게 실업급여만으로는 재취업이 어렵다는 구조를 수치로 설명하고, 상담·훈련 연계를 먼저 붙여 사례관리로 이어가라."
+   },
+   "key_numbers": [
+    {
+     "label": "공공고용서비스 지출(GDP 대비)",
+     "value": "0.065%",
+     "delta": "",
+     "period": "2023년, OECD 평균 0.131%"
+    },
+    {
+     "label": "직업훈련 지출(GDP 대비)",
+     "value": "0.084%",
+     "delta": "",
+     "period": "2023년, OECD 평균 0.111%"
+    },
+    {
+     "label": "소극적 노동시장정책 지출",
+     "value": "0.574%",
+     "delta": "+0.300%p",
+     "period": "2013→2023년"
+    },
+    {
+     "label": "직접일자리창출 비중",
+     "value": "29.7%",
+     "delta": "-34.0%p",
+     "period": "2013년 63.7% → 2023년"
+    }
+   ],
+   "chart_data": {
+    "type": "grouped_bar",
+    "unit": "% (GDP 대비)",
+    "labels": [
+     "공공고용서비스",
+     "직업훈련"
+    ],
+    "series": [
+     {
+      "name": "한국",
+      "values": [
+       0.065,
+       0.084
+      ],
+      "emphasis": true
+     },
+     {
+      "name": "OECD 평균",
+      "values": [
+       0.131,
+       0.111
+      ],
+      "emphasis": false
+     }
+    ],
+    "reference_value": null,
+    "note": "2023년 GDP 대비 노동시장정책 지출(%). 한국고용정보원 OECD 30개국 비교, 더파워 2026.12.7. 보도.",
+    "source_id": "src_thepower_pes_2026"
+   },
+   "counselor_question": "지금 받는 지원이 실업급여뿐인가요? 여기에 상담·훈련을 붙이면 어떤 점이 달라질지 같이 짚어 볼까요?",
+   "tags": [
+    "고용서비스",
+    "재취업",
+    "직업훈련",
+    "OECD"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "source_id": "src_thepower_pes_2026",
+    "source_name": "더파워",
+    "source_title": "[일자리의 미래, 달라지는 노동시장⑥] 실업 지원은 OECD 수준인데 재취업 지원은 절반…한국 고용정책의 불균형",
+    "source_url": "https://www.thepowernews.co.kr/view.php?ud=202612021447213245de3f0aa1be_7",
+    "published_at": "2026-12-07",
+    "license": {
+     "name": "언론사 기사(저작권자 보유)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "본문 복제·번역 금지, 사실·수치만",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-08",
+     "evidence": "더파워 기사(기사입력 2026.12.07 08:50) 하단 저작권 고지 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
+     "attribution_text": "출처: 더파워 「실업 지원은 OECD 수준인데 재취업 지원은 절반…한국 고용정책의 불균형」(2026.12.7)"
+    },
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
+    "id": "src_thepower_pes_2026"
+   },
+   "labor_walk": true,
+   "labor_walk_topic": "고용서비스·채용",
+   "edition": "kr-0700",
+   "updated_at": "2026-12-08T07:11:00+09:00",
+   "run_id": "br-20261208-0711"
+  },
+  {
+   "id": "c04",
+   "order": 4,
+   "track": "B",
+   "theme_key": "th-macro-economy",
+   "theme_label": "거시경제와 고용",
+   "region": "kr",
+   "issue_id": "iss-kr-hankyung-forecast-2027",
+   "category": "국내 고용지표",
+   "title": "내년 성장 3.9%, 반도체 빼면 1.6% — 취업자 +15만 명",
+   "kicker": "성장률 격차 0.7→2.3%p · 청년 고용 회복은 더디다",
+   "three_step": {
+    "what": "한국경제연구원이 12월 7일 '2027년 경제전망'을 내놓고 내년 성장률을 3.9%로 제시했다. 반도체가 포함된 컴퓨터·전자·광학기기 제조업을 뺀 나머지 부문 성장률은 1.6%로 떨어질 것으로 봤다.",
+    "evidence": "반도체 제외 성장률은 올해 2.1%에서 내년 1.6%로 낮아지고, 전체 성장률과의 격차는 지난해 0.7%포인트에서 내년 2.3%포인트로 벌어진다. 취업자 증가는 올해 12만 명에서 내년 15만 명으로 늘지만, AI 확산에 따른 신입 직무 대체로 청년층(15~29세) 고용 개선은 더딜 전망이다(2026년 12월 7일 한경연).",
+    "implication": "청년 내담자에게 '총량은 늘지만 신입 문은 좁다'를 수치로 설명하고, 반도체·AI 인접 직무 전직 훈련과 첫 경력 설계를 함께 세워라."
+   },
+   "key_numbers": [
+    {
+     "label": "2027년 성장률",
+     "value": "3.9%",
+     "delta": "",
+     "period": "2027년 전망(2026년 3.9% 추정)"
+    },
+    {
+     "label": "반도체 제외 성장률",
+     "value": "1.6%",
+     "delta": "-0.5%p",
+     "period": "2027년 전망(2026년 2.1%)"
+    },
+    {
+     "label": "취업자 증가",
+     "value": "+15만 명",
+     "delta": "+3만 명",
+     "period": "2027년 전망(2026년 12만 명)"
+    },
+    {
+     "label": "전체·반도체 제외 성장률 격차",
+     "value": "2.3%p",
+     "delta": "",
+     "period": "2027년 전망(2026년 0.7%p)"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "%",
+    "labels": [
+     "2026년",
+     "2027년"
+    ],
+    "series": [
+     {
+      "name": "반도체 제외 성장률",
+      "values": [
+       2.1,
+       1.6
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "컴퓨터·전자·광학기기 제외 성장률(%). 한국경제연구원 2027년 경제전망, 2026.12.7.",
+    "source_id": "src_yna_hankyung_forecast_2026"
+   },
+   "counselor_question": "지원하려는 업종이 반도체·AI 호황 안에 있나요, 밖에 있나요? 최근 3년 채용 공고가 어떻게 변했는지 같이 확인해 볼까요?",
+   "tags": [
+    "성장률",
+    "청년고용",
+    "반도체",
+    "전망"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "source_id": "src_yna_hankyung_forecast_2026",
+    "source_name": "연합뉴스",
+    "source_title": "한국경제硏 \"내년 한국 경제 3.9% 성장…반도체 제외시 1.6%\"(종합)",
+    "source_url": "https://www.yna.co.kr/view/AKR20261206026301003",
+    "published_at": "2026-12-07",
+    "license": {
+     "name": "언론사 기사(저작권자 보유)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "본문 복제·번역 금지, 사실·수치만",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-08",
+     "evidence": "연합뉴스 기사(송고 2026.12.7. 11:24) 하단 저작권 고지(저작권자(c) 연합뉴스, 무단 전재·재배포 금지) 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
+     "attribution_text": "출처: 연합뉴스 「한국경제硏 '내년 한국 경제 3.9% 성장…반도체 제외시 1.6%'」(2026.12.7)"
+    },
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
+    "id": "src_yna_hankyung_forecast_2026"
+   },
+   "labor_walk": true,
+   "labor_walk_topic": "거시경제와 고용",
+   "edition": "kr-0700",
+   "updated_at": "2026-12-08T07:11:00+09:00",
+   "run_id": "br-20261208-0711"
+  },
+  {
+   "id": "c05",
+   "order": 5,
+   "track": "B",
+   "category": "AI·직무",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "global",
+   "issue_id": "iss-us-hiring-split-experience-2026",
+   "title": "미국 채용은 경력자만 — 최근 졸업자 실업률 '30%' 경고",
+   "kicker": "시니어 구인은 버티고 신입은 얼어붙어 · 노동소득분배율 50% 아래로",
+   "three_step": {
+    "what": "미국 노동시장에서 AI가 경력에 따라 채용을 갈라놓고 있다고 세마포르가 월스트리트저널·CNBC 보도를 묶어 전했다. 경력직 수요는 남아 있는데 신입 자리는 구하기 어려워지고, AI에 취약한 업무부터 고용 약화가 나타난다는 분석이다.",
+    "evidence": "CNBC에 한 최고경영자는 최근 대학 졸업자 실업률이 곧 30%를 넘을 수 있다고 말했다. 골드만삭스는 고객서비스·그래픽디자인·마케팅처럼 AI에 취약한 업종에서 이미 고용 약화가 보인다고 분석했고, 미국 상무부 집계로는 2026년 3분기 근로자의 총국내소득 점유율이 대공황 이후 처음으로 50% 아래로 내려갔다(2026년 12월 7일 보도).",
+    "implication": "청년 내담자와는 '경력이 쌓이기 전에 무엇을 증명할 수 있나'로 대화를 바꾸고, 인턴·프로젝트·자격처럼 경력 칸을 대신 채울 증거를 한 가지 이상 만들게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "최근 대학 졸업자 실업률 전망",
+     "value": "30% 초과 가능",
+     "delta": "한 CEO 발언",
+     "period": "2026년 12월 7일, CNBC"
+    },
+    {
+     "label": "근로자 소득점유율(총국내소득 대비)",
+     "value": "50% 아래",
+     "delta": "대공황 이후 처음",
+     "period": "2026년 3분기"
+    },
+    {
+     "label": "AI 취약 업종",
+     "value": "3개",
+     "delta": "고객서비스·그래픽디자인·마케팅",
+     "period": "2026년 12월, 골드만삭스"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "%",
+    "labels": [
+     "최근 졸업자 실업률(전망)",
+     "근로자 소득점유율(2026 3Q)"
+    ],
+    "series": [
+     {
+      "name": "보도된 수치",
+      "values": [
+       30,
+       50
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "왼쪽은 한 CEO가 CNBC에 말한 '곧 30%를 넘을 수 있다'는 전망, 오른쪽은 상무부 집계로 50% 아래. 서로 다른 지표다.",
+    "source_id": "src_semafor_us_hiring_split_2026"
+   },
+   "counselor_question": "지원하려는 일에서 경력자와 나를 갈라놓는 차이는 무엇이라고 보나요?",
+   "tags": [
+    "미국",
+    "신입",
+    "AI",
+    "채용"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_semafor_us_hiring_split_2026",
+    "source_id": "src_semafor_us_hiring_split_2026",
+    "source_name": "세마포르(Semafor)",
+    "source_title": "AI alters US jobs market, though mass cuts remain distant",
+    "source_url": "https://www.semafor.com/article/12/07/2026/ai-upends-us-jobs-market-by-splitting-hiring-trends-based-on-experience",
+    "published_at": "2026-12-07",
+    "license": {
+     "name": "언론사 기사 — 본문 재게시·번역 불가(사실·수치 인용만)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "텍스트 — 본문 복제·직역 금지, 사실·수치 인용만(직접 인용 15단어 이내)",
+     "attribution_required": true,
+     "commercial_use": "not_allowed",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-07",
+     "evidence": "세마포르 기사(2026-12-07 06:56 EST 직접 열람): 재가공 허용 표기가 없는 언론사 기사로 트랙 B. 월스트리트저널·CNBC·골드만삭스·미 상무부를 인용한 사실과 수치만 새로 썼습니다.",
+     "attribution_text": "출처: Semafor, “AI alters US jobs market, though mass cuts remain distant” (2026.12.7)"
+    },
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음."
+   },
+   "edition": "global-2300",
+   "updated_at": "2026-12-07T23:09:09+09:00",
+   "run_id": "br-20261207-2309",
+   "labor_walk": true,
+   "labor_walk_topic": "AI와 직무"
+  },
+  {
+   "id": "c06",
+   "order": 6,
+   "track": "B",
+   "category": "채용시장",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "global",
+   "issue_id": "iss-indeed-ai-postings-2026",
+   "title": "AI 문구 넣은 미국 구인공고 7.8% — 역대 최고치",
+   "kicker": "2025년 9월 3.6%에서 두 배 · AI 직무 63%는 기술직 밖",
+   "three_step": {
+    "what": "미국 구인공고에서 AI 관련 용어가 차지하는 비중이 조사 이래 가장 높아졌다고 데이터코노미가 인디드 고용연구소 자료를 인용해 보도했다. AI를 다루는 일자리가 기술 업종 밖으로 번지면서 구직자의 AI 활용 경험이 직종을 가리지 않고 요구되는 쪽으로 가고 있다.",
+    "evidence": "인디드 AI 트래커에서 2026년 11월 중순 미국 구인공고의 7.8%가 AI 관련 용어를 포함해 최고치를 기록했다. 2026년 9월 7.2%, 2025년 9월 3.6%에서 올라온 것이고 2023~24년(1.8~2.4%)의 세 배가 넘는다. AI 관련 직함 822개 가운데 63%가 전통적인 기술 직종 밖이었고, 시니어 소프트웨어 개발 구인 증가분의 71%가 AI 직함이었다(2026년 12월 7일 보도).",
+    "implication": "직종을 묻지 말고 'AI를 써서 무엇을 해봤나'를 구체적으로 캐물어, 구직자가 자기 직무 언어로 답할 수 있게 코칭하라."
+   },
+   "key_numbers": [
+    {
+     "label": "AI 용어 포함 구인공고 비중",
+     "value": "7.8%",
+     "delta": "사상 최고",
+     "period": "2026년 11월 중순"
+    },
+    {
+     "label": "AI 직함 중 기술직 밖 비중",
+     "value": "63%",
+     "delta": "",
+     "period": "2026년"
+    },
+    {
+     "label": "시니어 소프트웨어 개발 구인 증가분 중 AI 직함",
+     "value": "71%",
+     "delta": "",
+     "period": "2026년"
+    },
+    {
+     "label": "AI 관련 직함 수",
+     "value": "822개",
+     "delta": "분석 가능 직무의 8.3%",
+     "period": "2026년 1분기"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "%",
+    "labels": [
+     "2022년 최고",
+     "2025년 9월",
+     "2026년 9월",
+     "2026년 11월"
+    ],
+    "series": [
+     {
+      "name": "AI 관련 용어 포함 비중",
+      "values": [
+       3.3,
+       3.6,
+       7.2,
+       7.8
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "미국 구인공고 중 AI 관련 용어 포함 비중. 인디드 고용연구소 AI 트래커, 2022년은 직전 최고치.",
+    "source_id": "src_dataconomy_indeed_ai_2026"
+   },
+   "counselor_question": "지원하는 직무에서 AI를 써서 결과를 낸 경험이 있나요? 있다면 무엇이 달라졌나요?",
+   "tags": [
+    "미국",
+    "AI",
+    "구인",
+    "채용"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_dataconomy_indeed_ai_2026",
+    "source_id": "src_dataconomy_indeed_ai_2026",
+    "source_name": "데이터코노미(Dataconomy)",
+    "source_title": "Indeed: AI terms reach record 7.8% of US job postings",
+    "source_url": "https://dataconomy.com/2026/12/07/indeed-ai-terms-reach-record-78-of-us-job-postings/",
+    "published_at": "2026-12-07",
+    "license": {
+     "name": "언론사 기사 — 본문 재게시·번역 불가(사실·수치 인용만)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "텍스트 — 본문 복제·직역 금지, 사실·수치 인용만(직접 인용 15단어 이내)",
+     "attribution_required": true,
+     "commercial_use": "not_allowed",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-07",
+     "evidence": "데이터코노미 기사(2026-12-07 직접 열람): 인디드 고용연구소 AI 트래커 수치를 전한 언론 보도로 재가공 허용 표기가 없어 트랙 B. 수치만 사실로 새로 썼습니다.",
+     "attribution_text": "출처: Dataconomy, “Indeed: AI terms reach record 7.8% of US job postings” (2026.12.7)"
+    },
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음."
+   },
+   "edition": "global-2300",
+   "updated_at": "2026-12-07T23:09:09+09:00",
+   "run_id": "br-20261207-2309",
+   "labor_walk": true,
+   "labor_walk_topic": "AI와 직무"
+  },
+  {
+   "id": "c07",
+   "order": 7,
+   "track": "B",
+   "category": "해외 노동시장",
+   "theme_key": "th-labor-policy",
+   "theme_label": "고용정책과 감독",
+   "region": "global",
+   "issue_id": "iss-japan-ai-targets-2026",
+   "title": "일본, 인력난 업종에 AI 목표 — 건설·병원 50% 도입",
+   "kicker": "2030년 건설 50%·2031년 병원 50% · 건설 업무 4만8,000명분 감축",
+   "three_step": {
+    "what": "일본 정부가 인력 부족이 심한 건설·의료·간병·물류 분야에 AI 도입 목표를 세운 실행계획을 승인했다고 교도통신이 보도했다. 사람을 줄이는 대신 부족한 인력을 AI로 보완한다는 구상으로, 업종별 목표와 법령 정비까지 함께 담았다.",
+    "evidence": "2030년까지 건설기업의 50%, 2031년까지 병원의 50%가 AI를 도입하는 것이 목표다. 건설은 서류작업 등 업무를 AI로 줄여 2030년까지 기술직 2만5,000명·사무직 2만3,000명 분의 일을 덜 것으로 본다. 의료는 2031년까지 간호사 등 이직률을 30%, 간병은 초과근무를 30%, 물류는 2030년까지 상하차 시간을 2024회계연도 대비 17% 줄이는 목표를 세웠고, 2026년 12월 7일 회의에서 법령 1만6,000개를 3월까지 검토하기로 했다.",
+    "implication": "인력난 업종으로 진로를 잡는 내담자에게 'AI가 대체할 직무'가 아니라 'AI 도입으로 업무량이 줄고 숙련자의 판단이 남는 직무'로 설명하고, 그 업종의 디지털 장비·기록 업무 경험을 쌓게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "건설기업 AI 도입 목표",
+     "value": "50%",
+     "delta": "",
+     "period": "2030년까지"
+    },
+    {
+     "label": "병원 AI 도입 목표",
+     "value": "50%",
+     "delta": "",
+     "period": "2031년까지"
+    },
+    {
+     "label": "건설 업무 감축",
+     "value": "4만8,000명분",
+     "delta": "기술직 2만5,000·사무직 2만3,000",
+     "period": "2030년까지"
+    },
+    {
+     "label": "검토할 법령",
+     "value": "1만6,000개",
+     "delta": "AI 도입 장벽 제거",
+     "period": "2027년 3월까지"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "%",
+    "labels": [
+     "건설 AI 도입(2030)",
+     "병원 AI 도입(2031)",
+     "간호 이직률 감소(2031)",
+     "간병 초과근무 감소(2031)",
+     "물류 상하차 시간 감소(2030)"
+    ],
+    "series": [
+     {
+      "name": "목표(%)",
+      "values": [
+       50,
+       50,
+       -30,
+       -30,
+       -17
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": 0,
+    "note": "일본 정부 AI·디지털전환회의 실행계획 목표. 앞의 두 값은 AI 도입률, 뒤의 세 값은 감축률(음수)이다.",
+    "source_id": "src_kyodo_japan_ai_targets_2026"
+   },
+   "counselor_question": null,
+   "tags": [
+    "일본",
+    "AI",
+    "인력난",
+    "고령화"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_kyodo_japan_ai_targets_2026",
+    "source_id": "src_kyodo_japan_ai_targets_2026",
+    "source_name": "교도통신(Kyodo News)",
+    "source_title": "Japan sets AI adoption targets for sectors facing labor shortages",
+    "source_url": "https://english.kyodonews.net/articles/-/93740",
+    "published_at": "2026-12-07",
+    "license": {
+     "name": "언론사 기사 — 본문 재게시·번역 불가(사실·수치 인용만)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "텍스트 — 본문 복제·직역 금지, 사실·수치 인용만(직접 인용 15단어 이내)",
+     "attribution_required": true,
+     "commercial_use": "not_allowed",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-07",
+     "evidence": "교도통신 기사(2026-12-07 18:54 JST 직접 열람): 일본 정부 AI·디지털전환회의 발표를 전한 언론 보도로 재가공 허용 표기가 없어 트랙 B. 목표 수치만 사실로 새로 썼습니다.",
+     "attribution_text": "출처: Kyodo News, “Japan sets AI adoption targets for sectors facing labor shortages” (2026.12.7)"
+    },
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음."
+   },
+   "edition": "global-2300",
+   "updated_at": "2026-12-07T23:09:09+09:00",
+   "run_id": "br-20261207-2309",
+   "labor_walk": true,
+   "labor_walk_topic": "고용정책·감독"
+  },
+  {
+   "id": "c08",
+   "order": 8,
+   "track": "B",
+   "category": "해외 노동시장",
+   "theme_key": "th-skills-training",
+   "theme_label": "재취업과 직업훈련",
+   "region": "global",
+   "issue_id": "iss-uk-youth-jobs-plan-2026",
+   "title": "영국, 2030년부터 매년 견습 4만5,000개 — 청년 일자리",
+   "kicker": "첨단제조 견습 연 45,000 · 현장실습 연 50,000",
+   "three_step": {
+    "what": "영국 정부가 재산업화 전략의 하나로 첨단 제조업과 창작산업에서 청년 일자리·훈련 기회를 늘리는 '일자리 계획'을 발표했다. 25세 미만에게 견습과 현장실습을 크게 늘려 학위 없이도 숙련 직업으로 들어가는 길을 넓히겠다는 것이다.",
+    "evidence": "2030년부터 매년 엔지니어링·제조 분야 견습 4만5,000개와 첨단 제조 현장실습 5만 개를 정부와 산업계가 함께 내놓기로 했다. 앞서 발표한 전문·사업서비스 분야에서는 25세 미만 견습 2만2,400개, 건설에서는 연 4만 개의 현장실습을 약속했고, 청년 고용 지원 예산은 25억 파운드다(2026년 12월 6일 발표).",
+    "implication": "학위 중심 진로 상담을 보완해, 견습·현장실습처럼 '일하면서 자격을 쌓는 경로'를 국내 일학습병행·청년일경험 제도와 나란히 놓고 비교해 주게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "첨단제조·엔지니어링 견습",
+     "value": "연 4만5,000개",
+     "delta": "2030년부터",
+     "period": "2026년 12월 6일 발표"
+    },
+    {
+     "label": "첨단제조 현장실습",
+     "value": "연 5만 개",
+     "delta": "",
+     "period": "2030년부터"
+    },
+    {
+     "label": "전문·사업서비스 견습(25세 미만)",
+     "value": "연 2만2,400개",
+     "delta": "",
+     "period": "기발표분"
+    },
+    {
+     "label": "청년 고용 지원 예산",
+     "value": "25억 파운드",
+     "delta": "",
+     "period": "2026년"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "개/년",
+    "labels": [
+     "첨단제조 견습(2030~)",
+     "첨단제조 현장실습",
+     "전문·사업서비스 견습",
+     "건설 현장실습"
+    ],
+    "series": [
+     {
+      "name": "연간 약속 물량",
+      "values": [
+       45000,
+       50000,
+       22400,
+       40000
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "영국 정부·산업계 일자리 계획의 연간 견습·현장실습 물량. 첨단제조는 2030년부터, 나머지는 앞서 발표된 분야별 계획.",
+    "source_id": "src_govuk_youth_jobs_plan_2026"
+   },
+   "counselor_question": null,
+   "tags": [
+    "영국",
+    "청년",
+    "견습",
+    "직업훈련"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_govuk_youth_jobs_plan_2026",
+    "source_id": "src_govuk_youth_jobs_plan_2026",
+    "source_name": "영국 정부(GOV.UK)",
+    "source_title": "Thousands of new jobs for young people as reindustrialisation to drive opportunity across the country",
+    "source_url": "https://www.gov.uk/government/news/thousands-of-new-jobs-for-young-people-as-reindustrialisation-to-drive-opportunity-across-the-country",
+    "published_at": "2026-12-06",
+    "license": {
+     "name": "영국 정부 공개자료(Open Government Licence v3.0) — 스키마 허용 라이선스 유형 아님",
+     "type": "KOGL-NONE",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+     "scope": "텍스트 — OGL v3.0으로 재사용 가능하나 스키마 허용 유형(KOGL-1·PUBLIC-DOMAIN·CC-BY-4.0)에 없어 본문 재게시는 하지 않고 사실·수치만 사용",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-07",
+     "evidence": "GOV.UK 공고문(2026-12-06 직접 열람): 영국 정부 저작물은 Open Government Licence v3.0으로 공개되어 재사용이 가능하지만, 브리핑 스키마가 허용하는 라이선스 유형이 아니라 트랙 B로 두고 사실·수치만 새로 썼습니다.",
+     "attribution_text": "출처: GOV.UK, Department for Business, Innovation and Science and Trade 외, “Thousands of new jobs for young people as reindustrialisation to drive opportunity across the country” (2026.12.6)"
+    },
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음."
+   },
+   "edition": "global-2300",
+   "updated_at": "2026-12-07T23:09:09+09:00",
+   "run_id": "br-20261207-2309",
+   "labor_walk": true,
+   "labor_walk_topic": "훈련·재취업"
+  },
+  {
+   "id": "c09",
+   "order": 9,
+   "track": "B",
+   "category": "AI·직무",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "global",
+   "issue_id": "iss-vertage-expertise-premium-2026",
+   "title": "기업 51% 'AI가 인재 부족 부른다' — 신입 뽑기 줄여",
+   "kicker": "AI 도입 뒤 신입 채용 축소 19% · 업무 여력은 71% 늘어",
+   "three_step": {
+    "what": "AI로 일이 빨라졌지만 그 속도가 사람이 전문성을 기르는 시간을 지워버릴 수 있다는 조사가 나왔다고 버티지가 발표했다. 기업 의사결정자들은 AI가 만든 여력이 학습으로 이어지지 않으면 곧 인재 부족으로 되돌아온다고 보고 있다.",
+    "evidence": "6개 시장의 기업 의사결정자 800명과 기간제 근로자 1,200명을 설문한 결과, 51%가 향후 5~10년 안에 AI 때문에 조직 내 인재 부족을 겪을까 우려했다. 19%는 AI 도입 뒤 신입 채용을 줄였다고 답했고 71%는 AI로 업무 여력이 늘었다고 했다. 기간제 근로자 43%는 AI가 자기 직업의 기회를 줄일까 걱정했다(2026년 12월 7일 발표).",
+    "implication": "기업이 신입에게 기대는 '일을 배우며 성장하는 시간'이 줄고 있으니, 내담자에게 첫 직장에서 무엇을 배울지(코치·피드백·승인 규칙)를 면접에서 확인하도록 질문지를 만들어 주게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "AI발 인재 부족 우려",
+     "value": "51%",
+     "delta": "향후 5~10년",
+     "period": "2026년 12월, 의사결정자 800명"
+    },
+    {
+     "label": "AI 도입 뒤 신입 채용 축소",
+     "value": "19%",
+     "delta": "",
+     "period": "2026년 12월"
+    },
+    {
+     "label": "AI로 업무 여력 증가",
+     "value": "71%",
+     "delta": "",
+     "period": "2026년 12월"
+    },
+    {
+     "label": "기간제 근로자 '기회 축소' 우려",
+     "value": "43%",
+     "delta": "",
+     "period": "2026년 12월, 1,200명"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "%",
+    "labels": [
+     "인재 부족 우려(5~10년)",
+     "신입 채용 축소",
+     "업무 여력 증가",
+     "기간제 '기회 축소' 우려"
+    ],
+    "series": [
+     {
+      "name": "응답 비율",
+      "values": [
+       51,
+       19,
+       71,
+       43
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "버티지 「The Expertise Premium」, 오피니엄 설문(2026년, 의사결정자 800명·기간제 근로자 1,200명, 6개 시장).",
+    "source_id": "src_vertage_expertise_premium_2026"
+   },
+   "counselor_question": "첫 직장에서 어떤 피드백과 코칭을 받을 수 있는지 물어볼 준비가 되어 있나요?",
+   "tags": [
+    "AI",
+    "신입",
+    "기업조사",
+    "인재난"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_vertage_expertise_premium_2026",
+    "source_id": "src_vertage_expertise_premium_2026",
+    "source_name": "버티지(Vertage) 보도자료(Business Wire)",
+    "source_title": "Vertage Data Shows Over Half of Enterprise Leaders Fear AI-Driven Talent Shortages Within a Decade",
+    "source_url": "https://www.businesswire.com/news/home/20261207833246/en/",
+    "published_at": "2026-12-07",
+    "license": {
+     "name": "언론사 기사 — 본문 재게시·번역 불가(사실·수치 인용만)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "텍스트 — 본문 복제·직역 금지, 사실·수치 인용만(직접 인용 15단어 이내)",
+     "attribution_required": true,
+     "commercial_use": "not_allowed",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-07",
+     "evidence": "버티지 보도자료(Business Wire, 2026-12-07 03:00 EST 직접 열람): 기업 백서 홍보를 위한 언론 배포 자료로 재가공 허용 표기가 없어 트랙 B. 오피니엄 설문 수치만 사실로 새로 썼습니다.",
+     "attribution_text": "출처: Business Wire, Vertage, “Vertage Data Shows Over Half of Enterprise Leaders Fear AI-Driven Talent Shortages Within a Decade” (2026.12.7)"
+    },
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음."
+   },
+   "edition": "global-2300",
+   "updated_at": "2026-12-07T23:09:09+09:00",
+   "run_id": "br-20261207-2309",
+   "labor_walk": true,
+   "labor_walk_topic": "AI와 직무"
+  }
+ ],
+ "radar": null,
+ "runs": {
+  "kr-0700": {
+   "status": "ok",
+   "updated_at": "2026-12-08T07:11:00+09:00",
+   "last_ok": "2026-12-08",
+   "run_id": "br-20261208-0711"
+  },
+  "global-2300": {
+   "status": "ok",
+   "updated_at": "2026-12-07T23:09:09+09:00",
+   "last_ok": "2026-12-07",
+   "run_id": "br-20261207-2309"
+  }
+ },
+ "sources": [
+  {
+   "source_id": "src_kdi_workhours_2026",
+   "source_name": "KDI(한국개발연구원)·대한민국 정책브리핑",
+   "source_title": "KDI FOCUS 「근로시간 상한 규제, 어떻게 개선할까?」 브리핑",
+   "source_url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156792577",
+   "published_at": "2026-12-07",
+   "license": {
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-08",
+    "evidence": "정책브리핑 브리핑 페이지(2026-12-08 열람) 하단 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지와 공공누리 1유형 배지 확인.",
+    "attribution_text": "출처: KDI 「KDI FOCUS 근로시간 상한 규제, 어떻게 개선할까?」(2026.12.7), 공공누리 제1유형. 텍스트만 이용했습니다."
+   },
+   "usage": "브리핑 발표문의 수치만 추출해 새로 쓴 요약. 원문 문장 복제·번역 없음.",
+   "id": "src_kdi_workhours_2026"
+  },
+  {
+   "source_id": "src_mois_freelancer_2026",
+   "source_name": "행정안전부·대한민국 정책브리핑",
+   "source_title": "프리랜서·노무제공자 지원 혜택, '정부24 혜택알리미'서 맞춤 안내",
+   "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977377",
+   "published_at": "2026-12-07",
+   "license": {
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-08",
+    "evidence": "정책브리핑 정책뉴스 페이지(2026-12-08 열람) 하단 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지 확인. 원 보도자료 페이지(pressReleaseView?newsId=156792563)는 공공누리 미부착이라 원문 재게시는 하지 않았습니다.",
+    "attribution_text": "출처: 행정안전부 「프리랜서·노무제공자 지원 혜택, '정부24 혜택알리미'서 맞춤 안내」(2026.12.7), 공공누리 제1유형. 텍스트만 이용했습니다."
+   },
+   "usage": "정책 안내문의 지원 조건·금액만 추출해 새로 쓴 요약. 원문 문장 복제 없음(직접 인용 15단어 이내).",
+   "id": "src_mois_freelancer_2026"
+  },
+  {
+   "source_id": "src_thepower_pes_2026",
+   "source_name": "더파워",
+   "source_title": "[일자리의 미래, 달라지는 노동시장⑥] 실업 지원은 OECD 수준인데 재취업 지원은 절반…한국 고용정책의 불균형",
+   "source_url": "https://www.thepowernews.co.kr/view.php?ud=202612021447213245de3f0aa1be_7",
+   "published_at": "2026-12-07",
+   "license": {
+    "name": "언론사 기사(저작권자 보유)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "본문 복제·번역 금지, 사실·수치만",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-08",
+    "evidence": "더파워 기사(기사입력 2026.12.07 08:50) 하단 저작권 고지 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
+    "attribution_text": "출처: 더파워 「실업 지원은 OECD 수준인데 재취업 지원은 절반…한국 고용정책의 불균형」(2026.12.7)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
+   "id": "src_thepower_pes_2026"
+  },
+  {
+   "source_id": "src_yna_hankyung_forecast_2026",
+   "source_name": "연합뉴스",
+   "source_title": "한국경제硏 \"내년 한국 경제 3.9% 성장…반도체 제외시 1.6%\"(종합)",
+   "source_url": "https://www.yna.co.kr/view/AKR20261206026301003",
+   "published_at": "2026-12-07",
+   "license": {
+    "name": "언론사 기사(저작권자 보유)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "본문 복제·번역 금지, 사실·수치만",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-08",
+    "evidence": "연합뉴스 기사(송고 2026.12.7. 11:24) 하단 저작권 고지(저작권자(c) 연합뉴스, 무단 전재·재배포 금지) 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
+    "attribution_text": "출처: 연합뉴스 「한국경제硏 '내년 한국 경제 3.9% 성장…반도체 제외시 1.6%'」(2026.12.7)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
+   "id": "src_yna_hankyung_forecast_2026"
+  },
+  {
+   "id": "src_semafor_us_hiring_split_2026",
+   "source_id": "src_semafor_us_hiring_split_2026",
+   "source_name": "세마포르(Semafor)",
+   "source_title": "AI alters US jobs market, though mass cuts remain distant",
+   "source_url": "https://www.semafor.com/article/12/07/2026/ai-upends-us-jobs-market-by-splitting-hiring-trends-based-on-experience",
+   "published_at": "2026-12-07",
+   "license": {
+    "name": "언론사 기사 — 본문 재게시·번역 불가(사실·수치 인용만)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "텍스트 — 본문 복제·직역 금지, 사실·수치 인용만(직접 인용 15단어 이내)",
+    "attribution_required": true,
+    "commercial_use": "not_allowed",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-07",
+    "evidence": "세마포르 기사(2026-12-07 06:56 EST 직접 열람): 재가공 허용 표기가 없는 언론사 기사로 트랙 B. 월스트리트저널·CNBC·골드만삭스·미 상무부를 인용한 사실과 수치만 새로 썼습니다.",
+    "attribution_text": "출처: Semafor, “AI alters US jobs market, though mass cuts remain distant” (2026.12.7)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음."
+  },
+  {
+   "id": "src_dataconomy_indeed_ai_2026",
+   "source_id": "src_dataconomy_indeed_ai_2026",
+   "source_name": "데이터코노미(Dataconomy)",
+   "source_title": "Indeed: AI terms reach record 7.8% of US job postings",
+   "source_url": "https://dataconomy.com/2026/12/07/indeed-ai-terms-reach-record-78-of-us-job-postings/",
+   "published_at": "2026-12-07",
+   "license": {
+    "name": "언론사 기사 — 본문 재게시·번역 불가(사실·수치 인용만)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "텍스트 — 본문 복제·직역 금지, 사실·수치 인용만(직접 인용 15단어 이내)",
+    "attribution_required": true,
+    "commercial_use": "not_allowed",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-07",
+    "evidence": "데이터코노미 기사(2026-12-07 직접 열람): 인디드 고용연구소 AI 트래커 수치를 전한 언론 보도로 재가공 허용 표기가 없어 트랙 B. 수치만 사실로 새로 썼습니다.",
+    "attribution_text": "출처: Dataconomy, “Indeed: AI terms reach record 7.8% of US job postings” (2026.12.7)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음."
+  },
+  {
+   "id": "src_kyodo_japan_ai_targets_2026",
+   "source_id": "src_kyodo_japan_ai_targets_2026",
+   "source_name": "교도통신(Kyodo News)",
+   "source_title": "Japan sets AI adoption targets for sectors facing labor shortages",
+   "source_url": "https://english.kyodonews.net/articles/-/93740",
+   "published_at": "2026-12-07",
+   "license": {
+    "name": "언론사 기사 — 본문 재게시·번역 불가(사실·수치 인용만)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "텍스트 — 본문 복제·직역 금지, 사실·수치 인용만(직접 인용 15단어 이내)",
+    "attribution_required": true,
+    "commercial_use": "not_allowed",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-07",
+    "evidence": "교도통신 기사(2026-12-07 18:54 JST 직접 열람): 일본 정부 AI·디지털전환회의 발표를 전한 언론 보도로 재가공 허용 표기가 없어 트랙 B. 목표 수치만 사실로 새로 썼습니다.",
+    "attribution_text": "출처: Kyodo News, “Japan sets AI adoption targets for sectors facing labor shortages” (2026.12.7)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음."
+  },
+  {
+   "id": "src_govuk_youth_jobs_plan_2026",
+   "source_id": "src_govuk_youth_jobs_plan_2026",
+   "source_name": "영국 정부(GOV.UK)",
+   "source_title": "Thousands of new jobs for young people as reindustrialisation to drive opportunity across the country",
+   "source_url": "https://www.gov.uk/government/news/thousands-of-new-jobs-for-young-people-as-reindustrialisation-to-drive-opportunity-across-the-country",
+   "published_at": "2026-12-06",
+   "license": {
+    "name": "영국 정부 공개자료(Open Government Licence v3.0) — 스키마 허용 라이선스 유형 아님",
+    "type": "KOGL-NONE",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "scope": "텍스트 — OGL v3.0으로 재사용 가능하나 스키마 허용 유형(KOGL-1·PUBLIC-DOMAIN·CC-BY-4.0)에 없어 본문 재게시는 하지 않고 사실·수치만 사용",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-07",
+    "evidence": "GOV.UK 공고문(2026-12-06 직접 열람): 영국 정부 저작물은 Open Government Licence v3.0으로 공개되어 재사용이 가능하지만, 브리핑 스키마가 허용하는 라이선스 유형이 아니라 트랙 B로 두고 사실·수치만 새로 썼습니다.",
+    "attribution_text": "출처: GOV.UK, Department for Business, Innovation and Science and Trade 외, “Thousands of new jobs for young people as reindustrialisation to drive opportunity across the country” (2026.12.6)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음."
+  },
+  {
+   "id": "src_vertage_expertise_premium_2026",
+   "source_id": "src_vertage_expertise_premium_2026",
+   "source_name": "버티지(Vertage) 보도자료(Business Wire)",
+   "source_title": "Vertage Data Shows Over Half of Enterprise Leaders Fear AI-Driven Talent Shortages Within a Decade",
+   "source_url": "https://www.businesswire.com/news/home/20261207833246/en/",
+   "published_at": "2026-12-07",
+   "license": {
+    "name": "언론사 기사 — 본문 재게시·번역 불가(사실·수치 인용만)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "텍스트 — 본문 복제·직역 금지, 사실·수치 인용만(직접 인용 15단어 이내)",
+    "attribution_required": true,
+    "commercial_use": "not_allowed",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-07",
+    "evidence": "버티지 보도자료(Business Wire, 2026-12-07 03:00 EST 직접 열람): 기업 백서 홍보를 위한 언론 배포 자료로 재가공 허용 표기가 없어 트랙 B. 오피니엄 설문 수치만 사실로 새로 썼습니다.",
+    "attribution_text": "출처: Business Wire, Vertage, “Vertage Data Shows Over Half of Enterprise Leaders Fear AI-Driven Talent Shortages Within a Decade” (2026.12.7)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음."
+  }
+ ],
+ "copyright_policy": {
+  "summary": "트랙 A는 라이선스가 허락한 범위에서 번역·도표화했고, 트랙 B는 본문을 옮기지 않고 사실·수치만 우리 말로 새로 썼습니다.",
+  "track_a_note": "공공누리 제1유형(출처표시)·퍼블릭 도메인·CC BY 4.0 자료를 카드마다 출처와 라이선스로 표시합니다.",
+  "track_b_note": "언론사 기사와 공공누리 미부착 자료는 본문·번역문을 싣지 않고 수치 사실과 원문 링크만 제공합니다.",
+  "quote_limit_words": 15,
+  "contact": "원문 권리자의 요청이 있으면 해당 카드를 즉시 내립니다."
+ },
+ "disclaimer": "이 브리핑은 직업상담과 구직 준비를 돕기 위한 사실·수치 요약이며 투자·법률 조언이 아닙니다. 수치는 발표 기관의 기준 시점 값이고 이후 개정될 수 있습니다.",
+ "archive_dates": [
+  "2026-12-08",
+  "2026-12-07",
+  "2026-12-06",
+  "2026-12-05",
+  "2026-12-04",
+  "2026-12-03",
+  "2026-12-02",
+  "2026-12-01",
+  "2026-11-30",
+  "2026-11-29",
+  "2026-11-28",
+  "2026-11-27",
+  "2026-11-26",
+  "2026-11-25",
+  "2026-11-24",
+  "2026-11-23",
+  "2026-11-22",
+  "2026-11-21",
+  "2026-11-20",
+  "2026-11-19",
+  "2026-11-18",
+  "2026-11-17",
+  "2026-11-16",
+  "2026-11-15",
+  "2026-11-14",
+  "2026-11-13",
+  "2026-11-12",
+  "2026-11-11",
+  "2026-11-10",
+  "2026-11-09",
+  "2026-11-08",
+  "2026-11-07",
+  "2026-11-06",
+  "2026-11-05",
+  "2026-11-04",
+  "2026-11-03",
+  "2026-11-02",
+  "2026-11-01",
+  "2026-10-31",
+  "2026-10-30",
+  "2026-10-29",
+  "2026-10-28",
+  "2026-10-27",
+  "2026-10-26",
+  "2026-10-25",
+  "2026-10-24",
+  "2026-10-23",
+  "2026-10-22",
+  "2026-10-21",
+  "2026-10-20",
+  "2026-10-19",
+  "2026-10-18",
+  "2026-10-17",
+  "2026-10-16",
+  "2026-10-15",
+  "2026-10-14",
+  "2026-10-13",
+  "2026-10-12",
+  "2026-10-11",
+  "2026-10-10",
+  "2026-10-09",
+  "2026-10-08",
+  "2026-10-07",
+  "2026-10-06",
+  "2026-10-05",
+  "2026-10-04",
+  "2026-10-03",
+  "2026-10-02",
+  "2026-10-01",
+  "2026-09-30",
+  "2026-09-29",
+  "2026-09-28",
+  "2026-09-27",
+  "2026-09-26",
+  "2026-09-25",
+  "2026-09-24",
+  "2026-09-23",
+  "2026-09-22",
+  "2026-09-21",
+  "2026-09-20",
+  "2026-09-19",
+  "2026-09-18",
+  "2026-09-17",
+  "2026-09-16",
+  "2026-09-15",
+  "2026-09-14",
+  "2026-09-13",
+  "2026-09-12",
+  "2026-09-11",
+  "2026-09-10",
+  "2026-09-09",
+  "2026-09-08",
+  "2026-09-07",
+  "2026-09-06",
+  "2026-09-05",
+  "2026-09-04",
+  "2026-09-03",
+  "2026-09-02",
+  "2026-09-01",
+  "2026-08-31",
+  "2026-08-30",
+  "2026-08-29",
+  "2026-08-28",
+  "2026-08-27",
+  "2026-08-26",
+  "2026-08-25",
+  "2026-08-24",
+  "2026-08-23",
+  "2026-08-22",
+  "2026-08-21",
+  "2026-08-20",
+  "2026-08-19",
+  "2026-08-18",
+  "2026-08-17",
+  "2026-08-16",
+  "2026-08-15",
+  "2026-08-14",
+  "2026-08-13",
+  "2026-08-12",
+  "2026-08-11",
+  "2026-08-10",
+  "2026-08-09",
+  "2026-08-08",
+  "2026-08-07",
+  "2026-08-06",
+  "2026-08-05",
+  "2026-08-04",
+  "2026-08-03",
+  "2026-08-02",
+  "2026-08-01",
+  "2026-07-31",
+  "2026-07-30",
+  "2026-07-29",
+  "2026-07-28",
+  "2026-07-27",
+  "2026-07-26",
+  "2026-07-25",
+  "2026-07-24",
+  "2026-07-23",
+  "2026-07-22",
+  "2026-07-21",
+  "2026-07-20",
+  "2026-07-19",
+  "2026-07-18",
+  "2026-07-17",
+  "2026-07-16",
+  "2026-07-15",
+  "2026-07-14",
+  "2026-07-13",
+  "2026-07-12",
+  "2026-07-11",
+  "2026-07-10",
+  "2026-07-09",
+  "2026-07-08",
+  "2026-07-07",
+  "2026-07-06",
+  "2026-07-05",
+  "2026-07-04",
+  "2026-07-03",
+  "2026-07-02",
+  "2026-07-01",
+  "2026-06-30",
+  "2026-06-24",
+  "2026-06-22",
+  "2026-06-18",
+  "2026-06-16",
+  "2026-06-11",
+  "2026-06-10",
+  "2026-06-09",
+  "2026-06-08",
+  "2026-06-05",
+  "2026-06-02",
+  "2026-05-30",
+  "2026-05-27",
+  "2026-05-22",
+  "2026-05-20",
+  "2026-05-19",
+  "2026-05-13",
+  "2026-05-12",
+  "2026-05-07",
+  "2026-05-04",
+  "2026-04-30",
+  "2026-04-27",
+  "2026-04-22",
+  "2026-04-20",
+  "2026-04-14",
+  "2026-04-11",
+  "2026-04-10",
+  "2026-04-08",
+  "2026-04-03",
+  "2026-04-02",
+  "2026-03-31",
+  "2026-03-27",
+  "2026-03-26",
+  "2026-03-23",
+  "2026-03-20",
+  "2026-03-19",
+  "2026-03-17",
+  "2026-03-16",
+  "2026-03-13",
+  "2026-03-11",
+  "2026-03-10",
+  "2026-03-06",
+  "2026-03-05",
+  "2026-03-03",
+  "2026-02-27",
+  "2026-02-25",
+  "2026-02-24",
+  "2026-02-23",
+  "2026-02-20",
+  "2026-02-16",
+  "2026-02-13",
+  "2026-02-11",
+  "2026-02-09",
+  "2026-02-06",
+  "2026-02-03",
+  "2026-02-02",
+  "2026-01-30",
+  "2026-01-29",
+  "2026-01-28",
+  "2026-01-27",
+  "2026-01-22",
+  "2026-01-21",
+  "2026-01-20",
+  "2026-01-16",
+  "2026-01-15",
+  "2026-01-12",
+  "2026-01-08",
+  "2026-01-07",
+  "2026-01-06",
+  "2026-01-02",
+  "2025-12-30",
+  "2025-12-26",
+  "2025-12-24",
+  "2025-12-23",
+  "2025-12-22",
+  "2025-12-19",
+  "2025-12-18",
+  "2025-12-17",
+  "2025-12-16",
+  "2025-12-12",
+  "2025-12-10",
+  "2025-12-09",
+  "2025-12-08",
+  "2025-12-05",
+  "2025-12-03",
+  "2025-12-01",
+  "2025-11-29",
+  "2025-11-27",
+  "2025-11-25",
+  "2025-11-21",
+  "2025-11-18",
+  "2025-11-17",
+  "2025-11-15",
+  "2025-11-12",
+  "2025-11-11",
+  "2025-11-10",
+  "2025-11-07",
+  "2025-11-05",
+  "2025-11-03",
+  "2025-10-30",
+  "2025-10-29",
+  "2025-10-27",
+  "2025-10-22",
+  "2025-10-21",
+  "2025-10-19",
+  "2025-10-17",
+  "2025-10-16",
+  "2025-10-02",
+  "2025-10-01",
+  "2025-09-30",
+  "2025-09-25",
+  "2025-09-24",
+  "2025-09-23",
+  "2025-09-18",
+  "2025-09-17",
+  "2025-09-16",
+  "2025-09-15",
+  "2025-09-11",
+  "2025-09-10",
+  "2025-09-03",
+  "2025-09-02",
+  "2025-09-01",
+  "2025-08-28",
+  "2025-08-27",
+  "2025-08-21",
+  "2025-08-20",
+  "2025-08-19",
+  "2025-08-14",
+  "2025-08-11",
+  "2025-08-08",
+  "2025-08-05",
+  "2025-07-31",
+  "2025-07-30",
+  "2025-07-22",
+  "2025-07-15",
+  "2025-07-14",
+  "2025-07-10",
+  "2025-07-09",
+  "2025-07-04",
+  "2025-06-27",
+  "2025-06-26",
+  "2025-06-18",
+  "2025-06-16",
+  "2025-06-15",
+  "2025-06-02",
+  "2025-05-28",
+  "2025-05-22",
+  "2025-05-19",
+  "2025-05-15",
+  "2025-02-14",
+  "2025-02-13",
+  "2025-02-12",
+  "2025-02-11",
+  "2025-02-10",
+  "2025-02-07",
+  "2025-02-06",
+  "2025-02-05",
+  "2025-02-04",
+  "2025-02-03",
+  "2025-01-31",
+  "2025-01-30",
+  "2025-01-24",
+  "2025-01-23",
+  "2025-01-22",
+  "2025-01-21",
+  "2025-01-20",
+  "2025-01-17",
+  "2025-01-16",
+  "2025-01-15",
+  "2025-01-14",
+  "2025-01-13",
+  "2025-01-10",
+  "2025-01-09",
+  "2025-01-08",
+  "2025-01-07",
+  "2025-01-06",
+  "2025-01-03",
+  "2025-01-02"
+ ]
+}
