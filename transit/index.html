@@ -610,6 +610,22 @@ html[data-mode="ai"] .hero h1 br{display:none}
   html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .rail .dot{animation:trIdleStop .8s ease-in-out both;animation-delay:var(--rd,0s)}
   html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .types .type{animation:trIdleBoard .8s ease-in-out both;animation-delay:var(--rd,0s)}
 }
+/* 화면 분량(2026-12-08) — 큰 화면은 제목 옆에 안내 문장, 보기 방식 탭 옆에 여정 선로를 한 줄로 놓는다.
+   출발역 탭과 안내 문장 사이가 맞닿던 것도 띄운다. */
+.mode.subt{margin-bottom:10px}
+@media (min-width:900px){
+  .hero{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:32px;align-items:end}
+  .hero p{margin:0 0 8px;max-width:34em}
+  .mr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:center;margin-top:12px}
+  .mr>.mode,.mr>.rail{margin:0}
+  html[data-mode="rev"] .mr,html[data-mode="ai"] .mr{grid-template-columns:minmax(0,1fr)}
+  .h2{margin-top:16px}
+  .go{margin-top:14px}
+  .type{padding:13px 16px 14px}
+}
+@media (min-width:900px) and (max-width:1099px){.hero h1{font-size:34px}}
+/* 휴대폰: 설명처럼 «이어지는 제도» 줄도 고른 출발역만 펼친다 */
+@media (max-width:599px){.type:not([aria-checked="true"]) .fc{display:none}}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
@@ -642,9 +658,11 @@ html[data-mode="ai"] .hero h1 br{display:none}
     <p>출발역에서 지금 상황을 고르고, 환승역을 하나씩 넘기며 쓸모 있는 역에만 탑승하세요. 직선 진입이 막힌 직무는 <b>AI 환승</b>에서 인접 직무로 우회하는 노선을 봅니다.</p>
   </section>
 
-  <div class="mode" id="mode" role="group" aria-label="노선 보기 방식"><button type="button" data-mode="fwd" aria-pressed="true">순행<small>출발 → 목표</small></button><button type="button" data-mode="rev" aria-pressed="false">역행<small>목표 → 역산</small></button><button type="button" data-mode="ai" aria-pressed="false">AI 환승<small>인접 직무</small></button></div>
+  <div class="mr">
+  <div class="mode" id="mode" data-jc-still role="group" aria-label="노선 보기 방식"><button type="button" data-mode="fwd" aria-pressed="true">순행<small>출발 → 목표</small></button><button type="button" data-mode="rev" aria-pressed="false">역행<small>목표 → 역산</small></button><button type="button" data-mode="ai" aria-pressed="false">AI 환승<small>인접 직무</small></button></div>
 
   <nav class="rail" id="rail" aria-label="여정 단계"><span class="fill" id="railFill"></span></nav>
+  </div>
 
   <main>
     <section class="panel" id="p1" aria-labelledby="h1t" hidden></section>
@@ -772,7 +790,7 @@ function dotsDiff(n){var h='<span class="diff" aria-label="난이도 '+n+'단계
 function renderStart(){
   var h='<h2 class="h2" id="h1t"><small>① 출발역</small>지금 어디에서 출발하나요?</h2>';
   /* 세 묶음을 한 번에 하나씩(탭) — 한 화면에 줄줄이 쌓으면 휴대폰에서 4화면이 넘는다. 출발 유형만 고르고 바로 넘어가도 된다. */
-  h+='<div class="mode subt" role="group" aria-label="출발역에서 고를 것"><button type="button" data-subt="a" aria-pressed="'+(SUB1==='a')+'">출발 유형<small id="subA"></small></button><button type="button" data-subt="b" aria-pressed="'+(SUB1==='b')+'">조건<small id="subB"></small></button><button type="button" data-subt="c" aria-pressed="'+(SUB1==='c')+'">가진 것<small id="subC"></small></button></div>';
+  h+='<div class="mode subt" data-jc-still role="group" aria-label="출발역에서 고를 것"><button type="button" data-subt="a" aria-pressed="'+(SUB1==='a')+'">출발 유형<small id="subA"></small></button><button type="button" data-subt="b" aria-pressed="'+(SUB1==='b')+'">조건<small id="subB"></small></button><button type="button" data-subt="c" aria-pressed="'+(SUB1==='c')+'">가진 것<small id="subC"></small></button></div>';
   h+='<div class="sub" data-sub="a"'+(SUB1==='a'?'':' hidden')+'><p class="lead">가장 가까운 상황 하나를 고릅니다. 고른 출발역에 따라 환승 구간에서 먼저 보여 줄 역이 달라집니다.</p>';
   h+='<div class="types" role="radiogroup" aria-label="출발 유형">';
   D.types.forEach(function(t){h+='<button type="button" class="type" role="radio" data-type="'+t.id+'" aria-checked="'+(S.type===t.id)+'"><span class="ck">'+CHECK+'</span><span class="tg">'+esc(t.tag)+'</span><b>'+esc(t.name)+'</b><p>'+esc(t.desc)+'</p><span class="fc">'+esc(t.focus)+'</span></button>';});
