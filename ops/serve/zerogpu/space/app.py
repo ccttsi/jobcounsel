@@ -44,6 +44,56 @@ def normalize_answer(text):
         out = out.translate({ord(ch): " " for ch in NON_STANDARD})
     return GAP_BETWEEN_DIGITS.sub("", GAP_AFTER_COMMA.sub("", out))
 
+
+# 근거 값 사본 — `ops/ftn/train/numcopy.py` 와 «같은 함수» 다(v23).
+#   근거에 없는 숫자가 같은 단위의 근거 값과 한 글자 차이면 근거의 값으로 맞춘다(계산하지 않는다).
+#   v22 답이 `2,156,880` 을 `2,156,080`·`2,156,480` 등으로 흩뿌려 «법정 수치» 에서 졌다 — 숫자를 고치는 자리가
+#   아니라 «근거에 적힌 값을 고르는» 자리다. 연도·날짜·조문 번호는 단위(원·%)가 없어 대상이 아니다.
+NUMBER_UNIT = re.compile(r"(?<![\d,.])(\d{1,3}(?:,\d{3})+|\d+)(\s*(?:원|%))")
+REL_TOL = 5e-4
+MIN_VALUE = {"원": 1000, "%": 1}
+
+
+def align_numbers(answer, source):
+    """답 → 근거 값으로 맞춘 답 — `numcopy.align()` 과 같은 규칙(두 벌이 갈라지면 시험이 멈춘다)."""
+    text = "" if answer is None else str(answer)
+    if not text or not source:
+        return text
+    values = {}
+    for match in NUMBER_UNIT.finditer(str(source)):
+        try:
+            values.setdefault((match.group(2).strip(), int(match.group(1).replace(",", ""))), match.group(1))
+        except ValueError:
+            continue
+    if not values:
+        return text
+    replacements = []
+    for match in NUMBER_UNIT.finditer(text):
+        raw, unit = match.group(1), match.group(2).strip()
+        try:
+            value = int(raw.replace(",", ""))
+        except ValueError:
+            continue
+        if (unit, value) in values:
+            continue
+        floor = MIN_VALUE.get(unit, 0)
+        candidates = sorted((abs(other - value), other, shown) for (other_unit, other), shown in values.items()
+                            if other_unit == unit and other >= floor
+                            and len(str(other)) == len(str(value))
+                            and abs(other - value) <= max(1, other) * REL_TOL)
+        if not candidates or (len(candidates) > 1 and candidates[1][0] == candidates[0][0]):
+            continue
+        replacements.append((match.start(1), match.end(1), candidates[0][2]))
+    if not replacements:
+        return text
+    pieces, cursor = [], 0
+    for start, end, new in sorted(replacements):
+        pieces.append(text[cursor:start])
+        pieces.append(new)
+        cursor = end
+    pieces.append(text[cursor:])
+    return "".join(pieces)
+
 DEFAULT_INSTRUCTION = (
     "당신은 직업상담 자료실의 문답 비서입니다. "
     "주어진 근거 조각 안에서만 답하고, 근거에 없는 사실·수치는 만들지 않습니다. "
@@ -80,7 +130,8 @@ def generate(instruction, evidence, question, max_new_tokens):
         messages, add_generation_prompt=True, return_tensors="pt"
     ).to("cuda")
     out = model.generate(ids, max_new_tokens=int(max_new_tokens), do_sample=False)
-    return normalize_answer(tokenizer.decode(out[0][ids.shape[1]:], skip_special_tokens=True))
+    answer = normalize_answer(tokenizer.decode(out[0][ids.shape[1]:], skip_special_tokens=True))
+    return align_numbers(answer, (evidence or "") + "\n" + (question or ""))
 
 
 demo = gr.Interface(
