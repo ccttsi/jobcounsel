@@ -134,7 +134,7 @@ python3 ops/scripts/validate_repo.py --only immune     # 저장본이 자기 안
 - **죽은 링크** — `www.kaasa.or.kr`(DNS 없음). 항공안전기술원이 **KIAST**(`www.kiast.or.kr`)로 옮겨 간 것을 확인해 출처 주소를 바꿨다.
 - **기관 개편으로 사라진 주소** — 환경부 `www.me.go.kr` → **기후에너지환경부** `www.mcee.go.kr` · 통계청 `www.kostat.go.kr` → **국가데이터처** `mods.go.kr` · 산업통상자원부 `www.motie.go.kr` → **산업통상부** `www.motir.go.kr` · 통계분류포털 `kssc.kostat.go.kr` → `kssc.mods.go.kr:8443`(허용표) · HRD-Net `www.hrd.go.kr` → 고용24 `www.work24.go.kr/cm/main.do`.
 - **넘김 19곳** — 번역기 출처 19개 주소를 최종 주소로 저장(토스 채용 `/career/jobs` → `/career` 는 안내판 항목도 함께 고쳤다). 나머지 8곳은 끝 슬래시만 다른 것이라 세지 않게 했고, 세션 ID가 붙는 2곳(`www.kaits.or.kr`·`www.keep.go.kr`)은 그대로 뒀다.
-- **봇 차단·시간 초과 6곳** — `www.iso.org`·`www.krx.co.kr`(403) · `www.mofa.go.kr`·`www.molit.go.kr`(쿠키 없는 요청에 307 반복) · `www.pps.go.kr`(연결 시간 초과) · `kosis.kr`(응답 6~9초) · `dart.fss.or.kr`(TCP 연결 시간 초과)를 2026-12-09 국내 브라우저(exit: KR)로 열리는 것을 확인해 허용표에 이유와 날짜를 적었다.
+- **봇 차단·시간 초과 7곳** — `www.iso.org`·`www.krx.co.kr`(403) · `www.mofa.go.kr`·`www.molit.go.kr`(쿠키 없는 요청에 307 반복) · `www.pps.go.kr`(연결 시간 초과) · `kosis.kr`(응답 6~9초) · `dart.fss.or.kr`(TCP 연결 시간 초과)를 2026-12-09 국내 브라우저(exit: KR)로 열리는 것을 확인해 허용표에 이유와 날짜를 적었다.
 
 2026-12-03 03:06 재점검에서는 438곳·큐 0건이었다(그 전날 남은 3건을 정리한 결과). 2026-12-02 02:11 재점검에서는 **3건**(P3 연말 알림 1 · P4 살아 있는 수집 1 · P4 넘김 131곳 1)이 남아 있었다.
 
