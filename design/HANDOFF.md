@@ -6,6 +6,10 @@
 - **빼야 할 자료**: `INT-YTH-016`·`INT-YTH-027` 은 고쳐졌고(배경 둘 처방이 먹힘) `INT-CR-003` 만 남았다(기대 섹터가 근거에 없는 자리).
 - **산출물**: `ops/ftn/FTN4_COMPARISON.md` §17(결과·항목표·조건·바뀐 자리·증거 답·남은 것) · `ops/ftn/eval/`(ftn4_inputs_v22 · ftn4_answers_v22 · ftn4_report_v22 · ftn4_compare_v22 · ftn4_run_v22 · README 판 표) · `ops/TODO.md`. PR **이 PR**.
 - **다음 시작 파일**: `ops/ftn/FTN4_COMPARISON.md` §17-6(숫자 «사본» 정확도 · `INT-CR-003` · 안내 91.4→93.8 · 인용 85.5→90.3).
+## 2026-12-08 — 🎨 개성 복구 — 취업 현위치 «측량 줄자 + 야장» (누가: 클로드)
+- **무엇**: ``reality/index.html`` 덮어쓰기 스타일(글꼴 **Gasoek One + Oswald**) + idle.js. 노란 줄자 눈금, 단계 번호는 말뚝 이름표, 카드는 줄 그은 야장, 고른 줄 왼쪽 막대 대신 마름모 표지.
+- **실측**: ``audit.js reality/`` 오류·넘침·44px·칩 0, 화면 분량 main과 같음(390 2.7 · 1280 2.9). 스모크 통과.
+- **다음 시작 파일**: ``work-filter/index.html``(브랜치 ``feat/seed-work-filter`` 커밋됨).
 
 ## 2026-12-08 — 🎨 개성 복구 — 노동시장 산책 «신문 경제면 + 빨간 펜» (누가: 클로드)
 
