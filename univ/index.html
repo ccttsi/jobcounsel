@@ -239,6 +239,17 @@ html[data-jc-imm] .row .nm::before{transition:none}
   html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .uh .big::after{animation:uIdleWipe 1.2s var(--ease) both}
   html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .col i{animation:uIdleCol 1.4s var(--ease) both;animation-delay:calc(var(--i,0) * 40ms)}
 }
+/* 겹침 정돈(2026-12-08) — 시간표 칸줄을 «칸끼리 -1px 겹치기» 대신 «1px 틈 + 칸줄색 바탕»으로 그린다.
+   모양은 같고 단추끼리 겹치지 않는다(스모크 «요소 겹침 1px» 7곳). */
+.pg{width:fit-content;max-width:100%;margin:12px auto 0;gap:1px;border:1px solid var(--line-2);background:var(--line-2)}
+.pg button{margin:0;border:0}
+.pg .gap{align-self:stretch;display:grid;place-items:center;background:var(--panel)}
+.pg button[aria-current="true"]{border:0}
+@media (min-width:900px){
+  .filt{gap:1px;border:1px solid var(--line-2);background:var(--line-2)}
+  .filt .fb,.filt .fb+.fb{margin:0;border:0}
+  .sec>.filt{border-width:0 0 1px}
+}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
