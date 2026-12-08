@@ -715,6 +715,21 @@ html,body{background:var(--bg)}
   html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .album .bc:nth-child(5)::before{animation-delay:.48s}
   html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .album .bc:nth-child(6)::before{animation-delay:.60s}
 }
+/* 화면 분량(2026-12-08) — 큰 화면에서 목록을 두 단으로 일찍 펴고(≥1000 — 원래 1320), 첫머리는 큰 숫자 옆에 문장을 붙이고 «이렇게도 찾습니다»를 찾기 칸 오른쪽에 둔다(≥1200) */
+@media (min-width:1000px){
+  .rows.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;border-top:0;background:linear-gradient(var(--rule),var(--rule)) 0 0/100% 1px no-repeat}
+}
+@media (min-width:1200px){
+  .hero{padding:30px 0 26px}
+  main:has(>#eg){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:28px;align-items:end}
+  main:has(>#eg)>*{grid-column:1/-1}
+  main:has(>#eg)>#sb{grid-column:1}
+  main:has(>#eg)>#eg{grid-column:2;margin:22px 0 14px}
+  .hero h1{display:flex;align-items:flex-end;column-gap:30px}
+  .hero h1 .big{flex:none;margin:0}
+  .hero h1 .t{padding-bottom:4px}
+  .hero p{max-width:none;margin-top:16px}
+}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
