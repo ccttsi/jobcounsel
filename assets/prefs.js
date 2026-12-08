@@ -317,7 +317,7 @@
   //  바로 옆 「청년 고용 사각지대」에는 있는 식으로 같은 줄에서 그림자가 갈렸다. 이제는 무리 안에
   //  폭 120px 이상이 하나라도 있으면 무리 전체가 같은 그림자를 쓴다(무리 전체가 작으면 아무도 안 쓴다).
   //  상태 클래스(on·active·sel…)는 모양이 아니라 «지금 골라져 있다»는 표시라 서명에서 뺀다.
-  var popPid = 0;
+  var popPid = 0, popDec = {}, popMem = {}, popNo = {}, popTries = typeof WeakMap === 'function' ? new WeakMap() : { get: function () { return 9; }, set: function () {} };
   function popSig(el) {
     var c = typeof el.className === 'string' ? el.className : '';
     return c.replace(/\s*jc-(pop|pop-l|in|boing)\b/g, ' ').replace(/\s*(on|active|sel|selected|current|now|open|done|checked|is-[\w-]+)\b/g, ' ').trim();
@@ -345,24 +345,47 @@
       if (grp && r.width < 44) { popSeen.add(el); continue; }
       cs = getComputedStyle(el);
       if (cs.transform !== 'none' && el.matches(':hover,:active')) { late++; continue; } // 마우스가 얹힌 순간 — 다음 바퀴
-      if (parseFloat(cs.borderTopLeftRadius) < 8 || cs.transform !== 'none' || /fixed|sticky|absolute/.test(cs.position) || /inline$/.test(cs.display)) { popSeen.add(el); continue; }
+      var key = pidOf(el.parentElement) + '|' + popSig(el) + '|' + Math.round(r.height / 4);
       bg = cs.backgroundColor; hasBg = bg && bg !== 'transparent' && !/rgba\(\s*0,\s*0,\s*0,\s*0\s*\)/.test(bg);
-      if (!hasBg && !(parseFloat(cs.borderTopWidth) >= 1 && cs.borderTopStyle !== 'none')) { popSeen.add(el); continue; }
+      if (parseFloat(cs.borderTopLeftRadius) < 8 || /fixed|sticky|absolute/.test(cs.position) || /inline$/.test(cs.display) ||
+          (!hasBg && !(parseFloat(cs.borderTopWidth) >= 1 && cs.borderTopStyle !== 'none'))) {
+        popSeen.add(el);
+        // 같은 무리인데 «골라진 것만» 바탕이 있는 탭·목록(세그먼트·색인)은 카드 무리가 아니다 — 무리 전체를 빼고,
+        // 앞서 그림자를 얻은 줄도 거둔다(2026-12-08 그림자 혼재: 골라진 줄만 진한 그림자가 뜨던 결함).
+        popNo[key] = true;
+        if (popMem[key]) popMem[key].forEach(function (x) { x.el.classList.remove('jc-pop', 'jc-pop-l'); });
+        continue;
+      }
+      // 2026-12-08: 섹터 자체 등장 모션(transform)이 도는 중에 심사하면 «아니다»로 굳어, 같은 목록에서 먼저 멈춘 줄만
+      // 그림자를 얻고 늦게 멈춘 줄은 빠졌다(태화님 제보 — 그림자 혼재). transform이 있으면 몇 바퀴 미뤄 보고,
+      // 끝내 남아 있으면(기울인 도장 등) 무리가 이미 그림자를 얻었을 때만 따라가고 아니면 뺀다.
+      if (cs.transform !== 'none') {
+        var tries = (popTries.get(el) || 0) + 1; popTries.set(el, tries);
+        if (tries < 5) { late++; continue; }
+        if (popDec[key] !== true) { popSeen.add(el); continue; }
+      }
       // 여기까지 온 것은 «모양»이 맞는 단추 — 폭만으로 혼자 정하지 않고 무리 단위로 모아 둔다
-      cand.push({ el: el, w: r.width, boost: !!grp, key: pidOf(el.parentElement) + '|' + popSig(el) + '|' + Math.round(r.height / 4) });
+      cand.push({ el: el, w: r.width, boost: !!grp, key: key });
       n++;
     }
     var groups = {}, k, j, g;
     for (i = 0; i < cand.length; i++) (groups[cand[i].key] = groups[cand[i].key] || []).push(cand[i]);
     for (k in groups) {
       g = groups[k];
-      var big = false;
-      for (j = 0; j < g.length; j++) if (g[j].w >= 120 || g[j].boost) { big = true; break; }
-      for (j = 0; j < g.length; j++) {
-        popSeen.add(g[j].el);
-        if (!big) continue; // 무리 전체가 작으면 그림자를 쓰지 않는다(무리 안에서는 여전히 통일)
-        g[j].el.classList.add('jc-pop');
-        if (g[j].w > 420) g[j].el.classList.add('jc-pop-l');
+      // 무리의 결정은 기억해 둔다 — 늦게 그려진 줄도 앞서 정한 줄과 같은 모습이 된다.
+      // 늦게 온 줄 때문에 «큰 무리»가 되면 앞서 빠졌던 줄까지 함께 그림자를 얻는다.
+      var big = popDec[k] === true;
+      for (j = 0; !big && j < g.length; j++) if (g[j].w >= 120 || g[j].boost) big = true;
+      var mem = popMem[k] || (popMem[k] = []);
+      if (mem.length > 120) mem = popMem[k] = mem.filter(function (x) { return x.el.isConnected; }); // 다시 그려 떨어져 나간 줄은 놓아 준다
+      for (j = 0; j < g.length; j++) { popSeen.add(g[j].el); mem.push(g[j]); }
+      if (popNo[k]) big = false;
+      if (!big) { popDec[k] = false; continue; } // 무리 전체가 작으면 그림자를 쓰지 않는다(무리 안에서는 여전히 통일)
+      popDec[k] = true;
+      for (j = 0; j < mem.length; j++) {
+        if (!mem[j].el.isConnected) continue;
+        mem[j].el.classList.add('jc-pop');
+        if (mem[j].w > 420) mem[j].el.classList.add('jc-pop-l');
       }
     }
     // 미뤄 둔 단추가 있으면 한 바퀴 뒤에 다시 본다(등장 모션이 끝난 뒤 확정)
