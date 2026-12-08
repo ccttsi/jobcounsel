@@ -28,8 +28,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
 
 import citation  # noqa: E402
+import build_distractor_pool  # noqa: E402
 import distractors  # noqa: E402
 import measure_base  # noqa: E402
+import numcopy  # noqa: E402
 import prepare_sft  # noqa: E402
 import sft_format  # noqa: E402
 import summarize_measure  # noqa: E402
@@ -352,10 +354,12 @@ class CitationTest(unittest.TestCase):
 
 
 class DistractorTest(unittest.TestCase):
-    """FTN-4 v21 — 학습 근거에 «쓰지 않는 배경 조각»을 섞어 «모든 근거는 답에 쓸 자료» 습관을 끊는다.
+    """FTN-4 v21~v23 — 학습 근거에 «쓰지 않는 조각»을 섞어 «모든 근거는 답에 쓸 자료» 습관을 끊는다.
 
     v20 의 «빼야 할 자료 인용» 3문은 학습 490건의 근거 목록에 배경 섹터가 잡음으로 한 번도
-    들어오지 않은 탓이다(FTN4_COMPARISON.md §14-1).
+    들어오지 않은 탓이다(FTN4_COMPARISON.md §14-1). v23 은 같은 이유를 «다른 실제 도구» 로 넓혔다 —
+    학습 안내 122건의 근거에 기대 섹터 밖의 실제 자료가 0건이라, 모델이 «제목이 질문 낱말과 겹치는
+    것» 을 고르는 법만 배웠다(§18-2).
     """
 
     def _three(self, ident="D-1", qtype="guide", answer="현실 필터에서 야간·교대를 빼고 찾으면 됩니다."):
@@ -371,17 +375,21 @@ class DistractorTest(unittest.TestCase):
 
     def test_injection_adds_background_block_and_keeps_refs(self):
         base = self._three()
-        shaped, info = distractors.inject(base, rate=1.0)
+        shaped, info = distractors.inject(base, rate=1.0, with_tool=False)
         self.assertTrue(info["injected"])
-        self.assertIn(info["sector"], distractors.BACKGROUND)
+        self.assertTrue(info["sectors"])
+        for sector in info["sectors"]:
+            self.assertIn(sector, distractors.BACKGROUND)
         before = citation.evidence_blocks(base["input"])
         after = citation.evidence_blocks(shaped["input"])
-        self.assertEqual(len(after), len(before) + 1)
+        self.assertEqual(len(after), len(before) + info["count"])
         self.assertEqual([n for n, _b in after], list(range(1, len(after) + 1)))   # 번호 1부터 빈틈 없이
         self.assertEqual(shaped["answer"], base["answer"])                       # 답 글자는 그대로
         self.assertEqual(self._cited(shaped), self._cited(base))                  # 같은 근거를 가리킨다
-        self.assertNotIn(next(row["body"] for row in distractors.pool() if row["title"] == info["title"]),
-                         " ".join(self._cited(shaped)))                           # 잡음은 인용에 없다
+        cited = " ".join(self._cited(shaped))
+        for title in info["titles"]:
+            self.assertNotIn(next(row["body"] for row in distractors.pool() if row["title"] == title),
+                             cited)                                               # 잡음은 인용에 없다
 
     def test_record_with_background_evidence_is_untouched(self):
         base = self._three(ident="D-2")
@@ -413,8 +421,13 @@ class DistractorTest(unittest.TestCase):
         self.assertGreaterEqual(block.get("injected", 0), 90)      # 490건의 18% 이상(v22: 115건)
         self.assertLessEqual(block.get("injected", 0), 170)       # 35% 이하(과주입 금지)
         self.assertTrue(set(block.get("by_sector") or {}).issubset(set(distractors.BACKGROUND)))
-        self.assertGreater(block.get("doubled", 0), 0)            # 배경 조각 2개짜리도 있다(v22 §16-2 ①)
+        counts = block.get("by_count") or {}
+        self.assertGreater(int(counts.get("2", 0)), 0)            # 배경 조각 2개짜리(v22 §16-2 ①)
+        self.assertGreater(int(counts.get("3", 0)), 0)            # 배경 조각 3개짜리(v23 — INT-CR-003 모양)
         self.assertGreaterEqual(block.get("pieces", 0), block.get("injected", 0))
+        tool = (block.get("tool") or {})
+        self.assertGreaterEqual(tool.get("injected", 0), 30)      # «다른 도구» 조각(v23)
+        self.assertTrue(set(tool.get("by_sector") or {}).isdisjoint(set(distractors.BACKGROUND)))
 
     def test_two_pieces_keep_citations_on_the_same_evidence(self):
         """배경 조각 2개를 넣어도 인용은 «원래 가리킨 근거» 그대로 — 번호만 밀린다."""
@@ -427,6 +440,53 @@ class DistractorTest(unittest.TestCase):
                          len(citation.evidence_blocks(base["input"])) + 2)
         self.assertEqual(self._cited(shaped), self._cited(base))
         self.assertEqual(shaped["answer"], base["answer"])
+
+    def test_tool_pool_is_built_from_the_index(self):
+        """`distractors.jsonl` 의 «다른 도구» 조각이 색인에서 만든 것과 같다(생성기·파일 갈라짐 방지)."""
+        self.assertEqual(build_distractor_pool.main(["--check"]), 0)
+        tools = distractors.tool_pool()
+        self.assertGreaterEqual(len(tools), 30)
+        for row in tools:
+            self.assertEqual(row["kind"], "tool")
+            self.assertNotIn(row["sector"], distractors.BACKGROUND)
+            self.assertTrue(row["body"].startswith("【") and row["body"].endswith(")"))
+            self.assertTrue(row.get("keys"))
+
+    def test_tool_noise_goes_to_a_confusable_sector_and_stays_out_of_citations(self):
+        """안내 답의 근거에 «이웃 도구» 조각을 넣어도 인용은 원래 근거 그대로(v23)."""
+        base = self._three(ident="D-6", qtype="guide")
+        base["expect_sectors"] = ["portals"]
+        shaped, info = distractors.inject(base, rate=0.0, tool_rate=1.0)
+        self.assertTrue(info["tool_injected"], info)
+        decoy = info["tool_piece"]["sector"]
+        self.assertIn(decoy, distractors.CONFUSABLE["portals"])
+        self.assertEqual(shaped["answer"], base["answer"])
+        self.assertEqual(self._cited(shaped), self._cited(base))
+        self.assertEqual(len(citation.evidence_blocks(shaped["input"])),
+                         len(citation.evidence_blocks(base["input"])) + 1)
+
+    def test_tool_noise_can_be_switched_off(self):
+        base = self._three(ident="D-7", qtype="guide")
+        shaped, info = distractors.inject(base, rate=0.0, tool_rate=1.0, with_tool=False)
+        self.assertFalse(info["tool_injected"])
+        self.assertEqual(shaped["input"], base["input"])
+
+    def test_citation_never_adds_a_distractor_number(self):
+        """답이 잡음 조각의 이름을 불러도 인용으로 확정하지 않는다(v23 — `distract: True` 표시)."""
+        base = self._three(ident="D-8", qtype="guide")
+        base["evidence"] = [{"s": "work-filter"}, {"s": "transit"}, {"s": "portals"}]
+        base["answer"] = "직무특성모형으로 보면 야간·교대를 빼고 찾으면 됩니다."
+        base["expect_sectors"] = ["work-filter"]
+        shaped, info = distractors.inject(base, rate=1.0, count=1, with_tool=False)
+        self.assertTrue(info["injected"])
+        self.assertTrue(any(entry.get("distract") for entry in shaped["evidence"]))
+        shaped2, cinfo = citation.apply(shaped)
+        blocks = citation.evidence_blocks(shaped2["input"])
+        decoy_bodies = {body for body, entry in zip([b for _n, b in blocks], shaped2["evidence"])
+                        if isinstance(entry, dict) and entry.get("distract")}
+        self.assertTrue(decoy_bodies)
+        for body in (blocks[n - 1][1] for n in shaped2["refs"]):
+            self.assertNotIn(body, decoy_bodies)
 
     def test_new_serving_shaped_titles_are_in_the_pool(self):
         """서빙에서 «화면 이름처럼» 보이는 이론 조각이 풀에 있다(하드 네거티브)."""
@@ -500,6 +560,96 @@ class TextNormTest(unittest.TestCase):
         self.assertIn("normalize_answer", namespace)
         for text in ("월급은 2,156,\u202f880원입니다.", "최저임금 \u202f10,320\u202f원", "그대로"):
             self.assertEqual(namespace["normalize_answer"](text), textnorm.normalize(text)[0], text)
+
+
+class NumCopyTest(unittest.TestCase):
+    """FTN-4 v23 — 답의 숫자를 «근거에 적힌 값» 으로 맞춘다(추론·서빙 후처리).
+
+    v22 답 248문에 `2,156,880` 이 한 번도 없고 여덟 가지로 흩어졌다(§17-4). 값은 근거에 또렷이
+    적혀 있었으므로, 새 수를 만드는 것이 아니라 «근거 값을 고르는» 일로 그 자리를 막는다.
+    """
+
+    SOURCE = "시간급 10,320 원/시간; 209시간 환산 2,156,880 원/월; 수습 하한 9,288 원/시간; 요율 4.75%"
+
+    def test_misread_digit_is_snapped_to_the_evidence_value(self):
+        for wrong in ("2,156,080", "2,156,480", "2,156,500", "2,156,000", "2,156,900"):
+            out, info = numcopy.align(f"월 환산은 {wrong}원입니다.", self.SOURCE)
+            self.assertIn("2,156,880원", out, wrong)
+            self.assertTrue(info["changed"])
+            self.assertEqual(info["items"][0]["from"], wrong)
+
+    def test_computed_values_are_left_alone(self):
+        out, info = numcopy.align("부담액은 291,517원입니다.", self.SOURCE)
+        self.assertEqual(out, "부담액은 291,517원입니다.")
+        self.assertFalse(info["changed"])
+
+    def test_number_from_the_question_is_a_source_too(self):
+        source = self.SOURCE + "\n[앞 화면] 월급이 2,156,880원보다 10만원 적으면요?"
+        out, info = numcopy.align("월 2,056,880원입니다.", source)
+        self.assertEqual(out, "월 2,056,880원입니다.")
+        self.assertFalse(info["changed"])
+
+    def test_ambiguous_candidates_are_not_touched(self):
+        out, info = numcopy.align("값은 2,156,880원입니다.", "2,156,880 원 · 2,156,880 원 · 2,156,081 원")
+        self.assertEqual(out, "값은 2,156,880원입니다.")       # 이미 근거에 있다
+        out2, info2 = numcopy.align("값은 2,156,881원입니다.", "2,156,880 원 · 2,156,882 원")
+        self.assertEqual(out2, "값은 2,156,881원입니다.")     # 두 값 사이 — 가릴 수 없다
+        self.assertEqual(info2["ambiguous"], 1)
+
+    def test_same_number_twice_is_fixed_everywhere(self):
+        out, info = numcopy.align("2,156,080원이며 2,156,080원입니다.", self.SOURCE)
+        self.assertEqual(out, "2,156,880원이며 2,156,880원입니다.")
+        self.assertEqual(info["snapped"], 2)
+
+    def test_percent_and_unit_are_needed(self):
+        out, _info = numcopy.align("요율은 4.74%입니다.", self.SOURCE)
+        self.assertEqual(out, "요율은 4.74%입니다.")            # 소수는 대상이 아니다
+        out2, _info2 = numcopy.align("10321원입니다.", self.SOURCE)
+        self.assertEqual(out2, "10,320원입니다.")              # 쉼표 없는 표기도 근거 표기로 맞춘다
+
+    def test_training_answers_already_copy_the_evidence(self):
+        """학습 답 490건에는 근거 값을 베낀 자리가 없다 — 규칙은 «앞으로 들어올 답» 의 안전망이다."""
+        changed = 0
+        for path in ("mlc/qa/train.jsonl", "mlc/qa/valid.jsonl"):
+            for line in open(os.path.join(ROOT, path), encoding="utf-8"):
+                rec = json.loads(line)
+                if rec.get("status") not in ("train", "valid"):
+                    continue
+                inputs = sft_format.to_serve_inputs(rec)
+                _out, info = numcopy.align(rec.get("answer") or "",
+                                           " ".join([inputs["evidence"], inputs["question"]]))
+                changed += 1 if info["changed"] else 0
+        self.assertEqual(changed, 0)
+
+    def test_serving_space_uses_the_same_function(self):
+        """서빙 스페이스의 `align_numbers` 가 `numcopy.align` 과 같은 글자를 낸다(두 벌 갈라짐 방지)."""
+        import ast
+        path = os.path.join(ROOT, "ops", "serve", "zerogpu", "space", "app.py")
+        tree = ast.parse(open(path, encoding="utf-8").read())
+        wanted = {"NUMBER_UNIT", "REL_TOL", "MIN_VALUE", "align_numbers"}
+        nodes = []
+        for node in tree.body:
+            if isinstance(node, ast.FunctionDef) and node.name == "align_numbers":
+                nodes.append(node)
+            elif isinstance(node, ast.Assign) and any(getattr(t, "id", "") in wanted for t in node.targets):
+                nodes.append(node)
+        namespace = {"re": re}
+        exec(compile(ast.Module(body=nodes, type_ignores=[]), path, "exec"), namespace)
+        cases = [("월 환산은 2,156,080원입니다.", self.SOURCE),
+                 ("부담액은 291,517원입니다.", self.SOURCE),
+                 ("값은 2,156,881원입니다.", "2,156,880 원 · 2,156,882 원"),
+                 ("10321원입니다.", self.SOURCE)]
+        for answer, source in cases:
+            self.assertEqual(namespace["align_numbers"](answer, source),
+                             numcopy.align(answer, source)[0], answer)
+
+    def test_inference_notebook_carries_the_module(self):
+        nb = json.load(open(os.path.join(ROOT, "ops", "ftn", "eval", "ftn4_infer.ipynb"), encoding="utf-8"))
+        text = "".join("".join(cell["source"]) for cell in nb["cells"])
+        self.assertIn("def align(", text)
+        self.assertIn("numcopy_stats = stats", text)
+        self.assertIn('answer, copy_info = align(answer, row["user"])', text)
+        self.assertIn('"numcopy": numcopy_stats(COPY_INFOS)', text)
 
 
 class MeasureTest(unittest.TestCase):

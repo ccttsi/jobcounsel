@@ -510,7 +510,98 @@ html[data-jc-imm] .hud-row2 .scale-note{display:none}
   footer .fn{-webkit-line-clamp:2}
 }
 @media (prefers-reduced-motion:reduce){.cfFill,.wfBar{transition:none!important}}
+
+/* ══ 개성 CP17 «회계 원장 패드» ══
+   초록 괘선 원장지 + 합계 밑 이중선(═) + 장부 색인 탭 + 붉은 펜 최소선 · 숫자는 Libre Caslon Text.
+   왼쪽 색 막대·번호 탭·테두리 카드는 걷어 내고, 상태는 기울어 찍힌 확인 표시와 잉크 색으로만. */
+:root{
+  --bg:#e7ede0;--surface:#fbfcf6;--surface-2:#f0f4e9;--line:#d3dfc9;--line-2:#a8bd9c;
+  --ink:#1e2924;--muted:#4f5c55;--dim:#59655e;
+  --acc:#1d5a44;--acc-ink:#ffffff;--acc-soft:#dcebe0;--acc-line:#8fb4a0;
+  --crit:#a8281d;--crit-soft:#f6e1dc;
+  --fl-rule:rgba(29,90,68,.06);--fl-red:#b8443a;--fl-fig:"Libre Caslon Text",Georgia,var(--sans);
+  --shadow:0 1px 0 var(--line-2),0 14px 26px -24px rgba(20,50,30,.5);
+}
+:root[data-theme="dark"]{
+  --bg:#0b110e;--surface:#111915;--surface-2:#16201b;--line:#22302a;--line-2:#34483e;
+  --ink:#e3ebe5;--muted:#9fb0a6;--dim:#8a9a90;
+  --acc:#7cc7a2;--acc-ink:#06231a;--acc-soft:#15291f;--acc-line:#2f5a46;
+  --fl-rule:rgba(124,199,162,.06);--fl-red:#e0796f;--shadow:none;
+}
+.hud{border-bottom:3px double var(--line-2)}
+.badge,.pill,.easyLine .et .tag{border-radius:2px}
+/* 원장지 — 가는 초록 괘선, 테두리 대신 종이 그림자 */
+.card,.easySum{border:0;border-radius:3px;background:var(--surface) repeating-linear-gradient(to bottom,transparent 0 25px,var(--fl-rule) 25px 26px);box-shadow:var(--shadow)}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .easySum{box-shadow:0 0 0 1px var(--line)}
+.card-h{padding-bottom:6px;border-bottom:3px double var(--acc-line)}
+/* 판 제목: 짧은 합계 이중선 */
+.panel-title{position:relative;padding-bottom:7px;font-family:var(--fl-fig);font-weight:700}
+.panel-title .pt-sub{font-family:var(--sans)}
+.panel-title::after{content:"";position:absolute;left:0;bottom:0;width:72px;height:4px;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform-origin:left center}
+/* 보기 방식·규모·가이드: 각진 장부 단추 */
+.scale,.modeSeg,.numSw{border-radius:4px}
+.scale button,.modeSeg button{border-radius:2px}
+.guideBtn{border-radius:4px;border-color:var(--line-2);gap:6px;padding:0 12px}
+.guideBtn .gi{border-radius:2px;padding:0 5px}
+/* 연습 패턴 = 장부 색인 탭(번호 없음) */
+.presets{gap:4px;align-items:flex-end;padding-bottom:0;border-bottom:2px solid var(--acc)}
+.chip{border-radius:7px 7px 0 0;border:1px solid var(--line-2);border-bottom:0;background:var(--surface-2);font-weight:700;transform-origin:bottom center;transition:transform .16s cubic-bezier(.3,1.4,.5,1)}
+.chip:hover{border-color:var(--acc-line);transform:translateY(-3px)}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.chip.reset{border-style:dashed;border-bottom:0;background:transparent}
+/* 해석 탭 = 원장 칸 머리(번호 없음, 고른 칸은 합계 이중선) */
+.tabs{background:transparent;border:0;border-bottom:1px solid var(--line-2);border-radius:0;padding:0;gap:4px}
+.tab{position:relative;border-radius:0}
+.tab+.tab::before{content:"";position:absolute;left:-3px;top:10px;bottom:10px;width:1px;background:var(--line-2)}
+.tab .tn{display:none}
+.tab[aria-selected="true"]{background:transparent;color:var(--acc)}
+.tab[aria-selected="true"]::after{content:"";position:absolute;left:14%;right:14%;bottom:5px;height:4px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor}
+/* 기초 읽기 = 원장 줄. 마지막 «그래서 지금은»은 합계 줄(위 한 줄 · 아래 이중선) */
+.easyRows{gap:0}
+.easyLine,.easyLine.good,.easyLine.mid,.easyLine.bad{border:0;border-radius:0;background:transparent;border-bottom:1px solid var(--line-2);padding:9px 4px}
+.easyLine:last-child{border-top:1.5px solid var(--ink);border-bottom:4px double var(--ink);margin-top:-1px}
+.easyLine .sd,.easyLine.good .sd,.easyLine.mid .sd,.easyLine.bad .sd{background:transparent;border:2px solid currentColor;border-radius:3px;transform:rotate(-6deg)}
+.easyLine.good .sd{color:var(--good)}.easyLine.mid .sd{color:var(--warn)}.easyLine.bad .sd{color:var(--crit)}
+.easyLine .eb b,.famCard .fb b{font-family:var(--fl-fig);font-weight:700;font-size:1.06em}
+/* 심화 판정 = 위 이중선 전표, 신호 = 점선 원장 줄 */
+.verdict,.verdict.good,.verdict.warn,.verdict.crit,.verdict.mid{border:0;border-radius:2px;border-top:4px double var(--acc)}
+.verdict.good{border-top-color:var(--good)}.verdict.warn{border-top-color:var(--warn)}.verdict.crit{border-top-color:var(--crit)}.verdict.mid{border-top-color:var(--info)}
+.verdict .vh{font-family:var(--fl-fig)}
+.finding,.finding.crit,.finding.warn,.finding.good{border:0;border-radius:0;background:transparent;border-bottom:1px dotted var(--line-2);padding:7px 2px}
+.finding.crit .fk{color:var(--crit)}.finding.warn .fk{color:var(--warn)}.finding.good .fk{color:var(--good)}.finding .fk{color:var(--info)}
+.qs{gap:0}
+.qs li{background:transparent;border-radius:0;border-bottom:1px solid var(--line)}
+.famCard{border:0;border-radius:2px;border-top:3px double var(--acc)}
+.ac{border:0;border-radius:0;background:transparent;border-bottom:3px double var(--line-2)}
+.ac .v,.cf .cv,.rng .rl .rv{font-family:var(--fl-fig);font-weight:700}
+.cfTrack{border-radius:3px}
+/* 오각형: 모눈 위 초록 잉크, 최소선은 붉은 펜 */
+.g-ring.z{fill:var(--acc-soft)}
+.g-ref{stroke:var(--fl-red);opacity:.85}
+.g-val{font-family:var(--fl-fig)}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-jc-imm]) .panel.on .panel-title::after{animation:flRule .5s cubic-bezier(.2,.8,.3,1) both}
+  /* 연습 패턴을 누르면 탭이 튀어 오르고, 기초 읽기 확인 표시가 위에서부터 찍힌다 */
+  html:not([data-jc-imm]) .chip.fl-hit{animation:flTab .42s cubic-bezier(.3,1.5,.5,1) both}
+  html:not([data-jc-imm]) #easyLines.fl-stamp .sd{animation:flTick .44s cubic-bezier(.2,.9,.3,1.4) both}
+  html:not([data-jc-imm]) #easyLines.fl-stamp .easyLine:nth-child(2) .sd{animation-delay:.09s}
+  html:not([data-jc-imm]) #easyLines.fl-stamp .easyLine:nth-child(3) .sd{animation-delay:.18s}
+  html:not([data-jc-imm]) #easyLines.fl-stamp .easyLine:nth-child(4) .sd{animation-delay:.27s}
+  /* 멍때림: n1 확인 표시 다시 찍힘 / n2 색인 탭이 차례로 들썩 / n3 합계 이중선 다시 그음 */
+  html[data-jc-idle][data-jc-idle-n="1"] .panel.on .easyLine .sd{animation:flTick .6s cubic-bezier(.2,.9,.3,1.4) both}
+  html[data-jc-idle][data-jc-idle-n="1"] .panel.on .easyLine:nth-child(2) .sd{animation-delay:.15s}
+  html[data-jc-idle][data-jc-idle-n="1"] .panel.on .easyLine:nth-child(3) .sd{animation-delay:.3s}
+  html[data-jc-idle][data-jc-idle-n="1"] .panel.on .easyLine:nth-child(4) .sd{animation-delay:.45s}
+  html[data-jc-idle][data-jc-idle-n="2"] .presets .chip{animation:flTab .7s cubic-bezier(.3,1.5,.5,1) both}
+  html[data-jc-idle][data-jc-idle-n="2"] .presets .chip:nth-child(2n){animation-delay:.12s}
+  html[data-jc-idle][data-jc-idle-n="2"] .presets .chip:nth-child(3n){animation-delay:.24s}
+  html[data-jc-idle][data-jc-idle-n="3"] .panel.on .panel-title::after{animation:flRule .9s cubic-bezier(.2,.8,.3,1) both}
+  @keyframes flRule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes flTab{0%,100%{transform:none}40%{transform:translateY(-6px)}}
+  @keyframes flTick{from{opacity:0;transform:rotate(-34deg) scale(1.8)}to{opacity:1;transform:rotate(-6deg) scale(1)}}
+}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
 </head>
@@ -2214,14 +2305,17 @@ function setNums(off){
 }
 
 /* ══════════ 14. 프리셋·탭·그리기 ══════════ */
+/* 연습 패턴을 고르면 색인 탭이 튀고 확인 표시가 찍힌다(끝나면 표시 해제 — 끌기로 다시 그릴 때 재생 안 함) */
+function flStamp(b){var e=$('easyLines');[b,e].forEach(function(x){if(!x)return;x.classList.remove(x===b?'fl-hit':'fl-stamp');void x.offsetWidth;x.classList.add(x===b?'fl-hit':'fl-stamp');});setTimeout(function(){b.classList.remove('fl-hit');if(e)e.classList.remove('fl-stamp');},900);}
 function buildPresets(){
   var box=$('presets');box.textContent='';
   PRESETS.forEach(function(p){
-    var b=h('button','chip');b.type='button';b.setAttribute('data-preset',p.id);b.textContent=p.label;
+    var b=h('button','chip');b.type='button';b.setAttribute('data-preset',p.id);b.textContent=p.label.replace(/^[\u2460-\u2473]\s*/,'');
     b.addEventListener('click',function(){
       if(state.preset===p.id){resetAll();return;}
       applyPreset(p);
       $('scaleNote').textContent=p.note;
+      flStamp(b);
     });
     b.title=p.note;
     box.appendChild(b);
@@ -2367,6 +2461,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 </script>
 <script>window.JC_FS_SKIP = ((window.JC_FS_SKIP ? window.JC_FS_SKIP + ',' : '') + '.badge,.pill,.ac .k,.mc .sn');</script>
+<script src="../assets/idle.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script src="../assets/prefs.js" defer></script>
 </body>

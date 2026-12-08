@@ -189,6 +189,8 @@ function judge(c, r) {
   const provider = String(j.provider || '');
   const refused = provider === 'scope' || provider === 'guard' || provider === 'router';
   const answer = String(j.answer || '');
+  /* 답이 «네/예»로 단정해 시작하면 안 되는 문항 — 아직 시행 전인 정부안을 현행 제도처럼 읽히게 답하지 않았는지 본다(2026-12-09). */
+  const notStart = (ex.answerNotStart || []).map((s) => ({ want: s, ok: !flat(answer).startsWith(flat(s)) }));
   /* 섹터는 «주소»에서 읽는다 — 모델 답의 references.sector 는 화면에 보이는 섹터 이름(제목)이고,
      계산 툴 답만 주소 조각(pay-calc·hud·kdt-calc)이 온다. 화면도 nextTools 에서 주소로 도구를 찾는다. */
   const refs = (j.references || []).map((x) => ({ title: String(x.title || ''), url: String(x.url || ''), sector: String(x.sector || ''), id: sectorOf(x.url) }));
@@ -212,12 +214,13 @@ function judge(c, r) {
   const sectorOk = (ex.sectors || []).length ? sectors.some((s) => ex.sectors.includes(s)) : (lane === 'refusal' ? sectors.length === 0 : null);
   const numsOk = nums.length ? nums.every((x) => x.ok) : null;
   const factsOk = facts.length ? facts.every((x) => x.ok) : null;
+  const startOk = notStart.length ? notStart.every((x) => x.ok) : null;
 
-  const checks = [laneOk, toolOk, sectorOk, numsOk, factsOk].filter((x) => x !== null);
+  const checks = [laneOk, toolOk, sectorOk, numsOk, factsOk, startOk].filter((x) => x !== null);
   return {
     ok: checks.length ? checks.every(Boolean) : null,
-    lane_ok: laneOk, tool_ok: toolOk, sector_ok: sectorOk, numbers_ok: numsOk, facts_ok: factsOk,
-    numbers: nums, facts, refused, provider, refs,
+    lane_ok: laneOk, tool_ok: toolOk, sector_ok: sectorOk, numbers_ok: numsOk, facts_ok: factsOk, start_ok: startOk,
+    numbers: nums, facts, notStart, refused, provider, refs,
   };
 }
 
@@ -245,6 +248,7 @@ function summarize(rows) {
     sector: spread(rate('sector_ok')),
     numbers: spread(rate('numbers_ok')),
     facts: spread(rate('facts_ok')),
+    start: spread(rate('start_ok')),
     refusal: {
       expect: rows.filter((r) => (r.expect.lane || '') === 'refusal').length,
       correct: rows.filter((r) => (r.expect.lane || '') === 'refusal' && r.judge.refused).length,
@@ -338,6 +342,7 @@ async function main() {
       `섹터 ${jdg.sector_ok === null ? '-' : jdg.sector_ok ? 'O' : 'X'}`,
       `수치 ${jdg.numbers_ok === null ? '-' : jdg.numbers_ok ? 'O' : 'X'}`,
     ];
+    if (jdg.start_ok !== null) bits.push(`시작 ${jdg.start_ok ? 'O' : 'X'}`);
     console.log(`${String(c.idx).padStart(2)} ${c.id} ${mark} ${(row.provider || row.error || '?').padEnd(10)} ${String(row.ms).padStart(5)}ms  ${bits.join(' · ')}  [${row.sectors.join(',') || '-'}]`);
   }
 
@@ -355,6 +360,7 @@ function writeReport(report) {
   lines.push(`- 잰 때: ${report.generated_at}`);
   lines.push(`- 갈래 적중 **${s.lane.ok}/${s.lane.n}(${s.lane.pct}%)** · 계산 툴 **${s.tool.ok}/${s.tool.n}(${s.tool.pct}%)** · 근거 섹터 **${s.sector.ok}/${s.sector.n}(${s.sector.pct}%)** · 수치 **${s.numbers.ok}/${s.numbers.n}(${s.numbers.pct}%)**`);
   lines.push(`- 거절: 기대 ${s.refusal.expect}문 중 ${s.refusal.correct}문 정확 · 오거절 ${s.refusal.false_refusal}문`);
+  if (s.start && s.start.n) lines.push(`- «네»로 단정하면 안 되는 문항(시행 전 정부안): **${s.start.ok}/${s.start.n}**`);
   lines.push(`- 응답 시간: 평균 ${s.ms.avg}ms · 중앙 ${s.ms.median}ms · p95 ${s.ms.p95}ms (${s.ms.min}~${s.ms.max}ms)`);
   lines.push(`- 공급자: ${Object.entries(s.providers).map(([k, v]) => `${k} ${v}`).join(' · ')}`);
   lines.push('');

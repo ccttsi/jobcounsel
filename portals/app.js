@@ -379,6 +379,7 @@
     if (p.verify_method === 'official') h += '<p class="note">' + esc(p.verify_note || '') + ' 국내 접속 기준이며 해외망에서는 차단될 수 있습니다.</p>';
     h += '<a class="go" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">사이트로 가기 <span aria-hidden="true">↗</span><small>새 탭</small></a>';
     $('det').innerHTML = h; $('det').scrollTop = 0;
+    $('det').style.setProperty('--c', 'var(--s-' + p.sector + ')'); /* 상세 큰 판 색 = 그 분류 색 */
     if (!quiet) writeHash(pushed);
     /* 딥링크로 도착했을 때는 넓지 않은 화면에서도 상세 시트를 덮지 않는다 —
        카드가 목록 맨 위에 보이는 것이 이 링크의 목적이다. 카드를 누르면 그때 펼친다. */
