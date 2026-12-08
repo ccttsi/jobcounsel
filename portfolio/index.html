@@ -561,6 +561,10 @@ html[data-jc-imm] .wk{height:auto}
 .sc:first-child,.sc:only-child{border-left-color:var(--film)}
 .sc:first-child{border-radius:4px 0 0 4px}.sc:last-child{border-radius:0 4px 4px 0}.sc:only-child{border-radius:4px}
 .sc+.sc{box-shadow:inset 3px 0 0 var(--tape)}
+/* 조각 사이 4px 틈(2026-12-08) — 잘라 낸 필름 조각이 한 장씩 보이게. 재생헤드는 조각의 실제 좌표로 놓으므로
+   (nle-workspace §2) 틈이 생겨도 칸 안쪽 비율이 그대로다. 휴대폰 3×2 선반은 원래 4px 틈. */
+.tl-row{gap:4px}
+.tl-row .sc,.tl-row .sc:first-child,.tl-row .sc:last-child{border-left:1px solid var(--film);border-radius:4px}
 .sc b{color:var(--film-ink)}
 .sc small{color:var(--film-dim)}
 .sc[aria-current="true"]{background-color:var(--film-2);border-color:var(--film);box-shadow:inset 0 0 0 2px var(--ph)}
