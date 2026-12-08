@@ -11,7 +11,7 @@
 
 ## 1. 태화님 지시사항 (앞으로의 기준)
 
-- **2026-12-09 [자가 면역] 12-03 이후 6일치 라이브 전수 점검 — 점검 범위를 20개 뿌리로 넓혀 죽은 링크 1 · 봇 차단 6 · 넘김 19를 고치고 큐 0 (누가: 피클)** — 12-03 03:20 점검 뒤 6일 동안 새로 들어온 자료(`policy.json` support 6제도, 새 섹터·개편 기관 주소)까지 보려고 `--live --apply` 를 돌렸다(PR **이 PR**).
+- **2026-12-09 [자가 면역] 12-03 이후 6일치 라이브 전수 점검 — 점검 범위를 20개 뿌리로 넓혀 죽은 링크 1 · 봇 차단 6 · 넘김 19를 고치고 큐 0 (누가: 피클)** — 12-03 03:20 점검 뒤 6일 동안 새로 들어온 자료(`policy.json` support 6제도, 새 섹터·개편 기관 주소)까지 보려고 `--live --apply` 를 돌렸다(PR **#884**).
   - [x] **점검** — `python3 ops/scripts/immune_check.py --live --apply` · 파일 **89개** · URL **499곳**(정상 442 · 넘김 2 · **죽음 0** · 실패 0 · 느림 0 · 차단 0, 허용표 42·브라우저로 열림 8·TLS체인 5) · 마감 **572건**(열림 266 · 7일 안 마감 261 · 마감 45) · 기준연도 8칸(노후 0, 연말 예고 6) · 수리 큐 **2 → 0건**. 448곳은 조각 실행(`--limit`/`--offset`)으로 캐시를 채운 뒤 한 번에 리포트를 만들었다.
   - [x] **범위 확대** — 사람에게 가리키는 기관 주소가 있는데도 범위 밖이던 정적 섹터 다섯(`translator`·`labor`·`valuechain`·`typetalk`·`parsons`)을 `url_scan.roots` 에 더했다(캐시 없는 새 주소 59곳). `briefing`·`emerging`·`outlook` 은 인용 보도·논문 링크라 원문이 사라진 것이 매주 P0로 쌓여 제외하고, 이유를 `url_scan.roots_note` 에 적었다.
   - [x] **죽은·개편 주소 수리** — `www.kaasa.or.kr`(DNS 없음) → **KIAST** `www.kiast.or.kr` · 환경부 `www.me.go.kr` → **기후에너지환경부** `www.mcee.go.kr` · 통계청 `www.kostat.go.kr` → **국가데이터처** `mods.go.kr` · 산업통상자원부 `www.motie.go.kr` → **산업통상부** `www.motir.go.kr` · HRD-Net `www.hrd.go.kr` → 고용24 · 통계분류포털 `kssc.kostat.go.kr` → `kssc.mods.go.kr:8443`(허용표) · 번역기 출처 19곳을 최종 주소로 저장(`curl -L` 200·더 넘김 없음 확인) · 안내판 토스 채용 `/career/jobs` → `/career` · `kosis.kr` → `index/index.do`.
