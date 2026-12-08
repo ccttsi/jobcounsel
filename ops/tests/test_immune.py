@@ -76,6 +76,13 @@ class ClassificationTest(unittest.TestCase):
         self.assertEqual(self.verdict("https://a.example/x", 206), ("ok", ""))
         self.assertEqual(self.verdict("https://a.example/x", 200, "https://a.example/y")[0], "moved")
 
+    def test_trailing_slash_only_is_not_a_move(self):
+        # 기관 누리집이 끝 슬래시만 붙여 넘기는 것은 고칠 것이 아니다(2026-12-09 실측 27곳).
+        self.assertEqual(self.verdict("https://a.example/x", 200, "https://a.example/x/"), ("ok", ""))
+        self.assertEqual(self.verdict("https://a.example/x/", 200, "https://a.example/x"), ("ok", ""))
+        self.assertEqual(self.verdict("http://a.example/x", 200, "https://a.example/x")[0], "moved")
+        self.assertEqual(self.verdict("https://a.example/x", 200, "https://a.example/x/main.do")[0], "moved")
+
     def test_dead_is_only_404_410_and_dns(self):
         self.assertEqual(self.verdict("https://a.example/x", 404), ("dead", "HTTP 404"))
         self.assertEqual(self.verdict("https://a.example/x", 410)[0], "dead")
