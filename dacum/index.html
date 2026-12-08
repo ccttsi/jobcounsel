@@ -280,6 +280,26 @@ section.mod>div:first-child kbd{background:transparent;color:var(--bp-ink);borde
 @keyframes dbGrid{from{transform:translate(20px,20px)}to{transform:none}}
 @keyframes dbStamp{0%{transform:none}35%{transform:scale(1.14) rotate(-2deg);opacity:.5}100%{transform:none;opacity:1}}
 @keyframes dbPop{0%,100%{transform:none}45%{transform:scale(1.14)}}
+/* 큰 화면 한 화면 안에(2026-12-09): 계보는 가로 연표 네 칸, 세 공리는 나란히 세 칸 — 세로로 쌓던 두 기둥을 도면처럼 가로로 편다 */
+@media (min-width:1200px){
+  #m1{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  #m1>div:first-child,#m1>.modnext{grid-column:1/-1}
+  #m1>.grid.gap-4{display:contents}
+  #m1>.grid.gap-4>.card{grid-column:1;grid-row:2}
+  #m1>.card{grid-column:2;grid-row:2}
+  #m1>.grid.gap-4>#axioms{grid-column:1/-1;grid-row:3;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+  #m1>.card #srcbox>*{grid-template-columns:minmax(0,1fr)}
+  #axioms .kv{grid-template-columns:minmax(0,1fr);row-gap:2px}
+  #axioms .kv dd{margin-bottom:8px}
+  #axioms .kv dd:last-child{margin-bottom:0}
+  main.grid{row-gap:12px}
+  div:has(>main.grid){padding-bottom:12px;position:relative}
+  /* 「다음 단원」 단추는 왼쪽 단원 목록 아래로 — 목록과 같은 기둥에서 다음 칸을 가리킨다 */
+  .mod>.modnext{position:absolute;left:0;top:412px;width:200px;margin:0}
+  .mod>.modnext>*{width:100%}
+  #m1>div:first-child{padding-top:16px;padding-bottom:14px}
+  main>footer{columns:2;column-gap:32px;padding-top:10px!important;line-height:1.5}
+}
 </style>
 </head>
 <body data-jc-tool="dacum">
