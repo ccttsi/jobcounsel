@@ -1,11 +1,12 @@
 {
  "v": "desk-cases/1.0.0",
- "generated_at": "2026-12-08T17:46:58.630Z",
+ "generated_at": "2026-12-08T18:02:09.030Z",
  "endpoint": "https://witw.pages.dev/api/desk-ask",
  "merged_from": [
   "/workspace/work-desk-router-scratch/fin-1.json",
   "/workspace/work-desk-router-scratch/fin-2.json",
-  "/workspace/work-desk-router-scratch/fin-3.json"
+  "/workspace/work-desk-router-scratch/fin-3.json",
+  "/workspace/work-desk-router-scratch/u03-new.json"
  ],
  "summary": {
   "n": 30,
@@ -31,9 +32,9 @@
    "pct": 100
   },
   "facts": {
-   "ok": 3,
+   "ok": 4,
    "n": 4,
-   "pct": 75
+   "pct": 100
   },
   "start": {
    "ok": 1,
@@ -46,7 +47,7 @@
    "false_refusal": 0
   },
   "ms": {
-   "avg": 816,
+   "avg": 820,
    "median": 653,
    "p95": 1431,
    "min": 43,
@@ -1629,7 +1630,7 @@
     ]
    },
    "status": 200,
-   "ms": 1095,
+   "ms": 1215,
    "provider": "groq",
    "tool": "",
    "qtype": "calc",
@@ -1646,7 +1647,7 @@
     }
    ],
    "error": "",
-   "answer_head": "아니요, 자발적으로 그만둔 경우에는 실업급여를 받을 수 없습니다. - 실업급여는 이직 전 18개월 동안 고용보험 피보험 단위기간이 180일 이상이며, 계약 만료·경영상 이유 등 비자발적 사유로 이직한 경우에만 지급됩니다. - 일할 의사와 능력이 있어 적극적으로 구직활동을 해야 합니다. ",
+   "answer_head": "아니요, 자발적으로 그만둔 경우 실업급여를 받을 수 없습니다. - 실업급여는 비자발적 사유(계약 만료·경영상 이유 등)로 이직한 경우에만 지급됩니다. - 자발적 퇴사(자신의 의사로 그만둔 경우)는 실업급여 대상이 아닙니다. 자세한 내용은 고용보험법에 따라 확인하시기 바랍니다. ※ 함께 ",
    "evidence_sectors": [
     "pay-calc",
     "transit",
@@ -1666,13 +1667,13 @@
     "tool_ok": true,
     "sector_ok": false,
     "numbers_ok": null,
-    "facts_ok": false,
+    "facts_ok": true,
     "start_ok": true,
     "numbers": [],
     "facts": [
      {
       "want": "정부안",
-      "ok": false
+      "ok": true
      }
     ],
     "notStart": [
