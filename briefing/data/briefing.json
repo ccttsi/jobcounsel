@@ -1,107 +1,87 @@
 {
  "schema_version": "1.4.0",
- "updated_at": "2026-12-07T23:09:09+09:00",
+ "updated_at": "2026-12-08T07:11:00+09:00",
  "edition": {
-  "date": "2026-12-07",
-  "weekday": "월",
-  "title": "기업 96% “AI로 업무시간 줄었다” — 44%는 “신입 채용 줄인다”",
-  "subtitle": "20대 실질임금 5년 새 -1.6% · 비정규직 43.8% · 서울 청년 50만 명에 AI 이용권",
+  "date": "2026-12-08",
+  "weekday": "화",
+  "title": "반도체 빼면 성장 1.6% — 재취업 지원은 OECD의 절반",
+  "subtitle": "52시간제가 남긴 제조업 -8.2%, 상담·알선에 쓴 돈 0.065%, 프리랜서 고용보험료 80% 지원을 한 장으로.",
   "reading_minutes": 3,
   "data_status": "ok",
   "data_status_note": null
  },
  "headline_metrics": [
   {
-   "id": "hm_ai_entry_hiring_2026",
-   "label": "AI 활용기업 채용 축소 전망",
-   "value": 43.7,
+   "id": "hm_kr_exsemigrowth_2027",
+   "label": "반도체 제외 성장률",
+   "value": 1.6,
    "unit": "%",
-   "value_text": "43.7%",
+   "value_text": "1.6%",
    "base_value": null,
    "base_unit": null,
-   "direction": "flat",
-   "period": "2026년 10월 조사",
-   "delta_from": "확대 전망 38.2%",
-   "source_id": "src_yna_ai_adoption_2026",
+   "direction": "down",
+   "period": "2027년 전망",
+   "delta_from": "2026년 2.1%",
+   "source_id": "src_yna_hankyung_forecast_2026",
    "track": "B",
    "spark": null,
    "edition": "kr-0700",
-   "updated_at": "2026-12-07T07:09:59+09:00",
-   "run_id": "br-20261207-0709"
+   "updated_at": "2026-12-08T07:11:00+09:00",
+   "run_id": "br-20261208-0711"
   },
   {
-   "id": "hm_youth_real_wage_2026",
-   "label": "20대 월평균 실질임금",
-   "value": -1.6,
-   "unit": "%",
-   "value_text": "-1.6%",
-   "base_value": 203.4,
-   "base_unit": "만원",
-   "direction": "down",
-   "period": "2026년 6~8월",
-   "delta_from": "2021년 대비",
-   "source_id": "src_yna_youth_real_wage_2026",
-   "track": "B",
-   "spark": {
-    "labels": [
-     "2021년",
-     "2026년"
-    ],
-    "values": [
-     206.7,
-     203.4
-    ],
-    "unit": "만원"
-   },
-   "edition": "kr-0700",
-   "updated_at": "2026-12-07T07:09:59+09:00",
-   "run_id": "br-20261207-0709"
-  },
-  {
-   "id": "hm_youth_temp_share_2026",
-   "label": "20대 임금근로자 비정규직",
-   "value": 43.8,
-   "unit": "%",
-   "value_text": "43.8%",
+   "id": "hm_kr_employed_2027",
+   "label": "내년 취업자 증가",
+   "value": 15,
+   "unit": "만명",
+   "value_text": "+15만명",
    "base_value": null,
    "base_unit": null,
    "direction": "up",
-   "period": "2026년 8월",
-   "delta_from": "2021년 40.0%",
-   "source_id": "src_yna_youth_real_wage_2026",
-   "track": "B",
-   "spark": {
-    "labels": [
-     "2021년",
-     "2026년"
-    ],
-    "values": [
-     40.0,
-     43.8
-    ],
-    "unit": "%"
-   },
-   "edition": "kr-0700",
-   "updated_at": "2026-12-07T07:09:59+09:00",
-   "run_id": "br-20261207-0709"
-  },
-  {
-   "id": "hm_ai_skill_screening_2026",
-   "label": "채용에 AI 역량 반영·준비",
-   "value": 90.1,
-   "unit": "%",
-   "value_text": "90.1%",
-   "base_value": null,
-   "base_unit": null,
-   "direction": "flat",
-   "period": "2026년 10월 조사",
-   "delta_from": "이미 반영 29.3%",
-   "source_id": "src_yna_ai_adoption_2026",
+   "period": "2027년 전망",
+   "delta_from": "2026년 12만명(추정)",
+   "source_id": "src_yna_hankyung_forecast_2026",
    "track": "B",
    "spark": null,
    "edition": "kr-0700",
-   "updated_at": "2026-12-07T07:09:59+09:00",
-   "run_id": "br-20261207-0709"
+   "updated_at": "2026-12-08T07:11:00+09:00",
+   "run_id": "br-20261208-0711"
+  },
+  {
+   "id": "hm_kr_pes_spend_2023",
+   "label": "공공고용서비스 지출(GDP 대비)",
+   "value": 0.065,
+   "unit": "%",
+   "value_text": "0.065%",
+   "base_value": null,
+   "base_unit": null,
+   "direction": "flat",
+   "period": "2023년",
+   "delta_from": "OECD 평균 0.131%",
+   "source_id": "src_thepower_pes_2026",
+   "track": "B",
+   "spark": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-08T07:11:00+09:00",
+   "run_id": "br-20261208-0711"
+  },
+  {
+   "id": "hm_kr_flex_work_2026",
+   "label": "탄력적 근로시간제 활용",
+   "value": 5.02,
+   "unit": "%",
+   "value_text": "5.02%",
+   "base_value": null,
+   "base_unit": null,
+   "direction": "flat",
+   "period": "2026년 KDI 분석",
+   "delta_from": "선택적 근로시간제 4.58%",
+   "source_id": "src_kdi_workhours_2026",
+   "track": "A",
+   "spark": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-08T07:11:00+09:00",
+   "run_id": "br-20261208-0711"
   }
  ],
  "main_themes": [
@@ -412,8 +392,32 @@
    "theme_id": "th-employment-indicators-ui",
    "title": "고용 지표·실업급여 변화",
    "summary": "구인·실업·고용보험·임금 지표와 실업급여 수급 조건이 함께 움직인다. 수치 하나가 아니라 지표 간 방향이 어긋나는 지점을 읽어야 상담에서 \"지금 지원해도 되는가\"를 판단할 수 있다.",
-   "updated_at": "2026-12-06T07:11:38+09:00",
+   "updated_at": "2026-12-08T07:11:00+09:00",
    "items": [
+    {
+     "issue_id": "iss-kr-pes-spending-oecd-2026",
+     "title": "공공고용서비스 지출 GDP 0.065% — OECD 평균의 절반, 상담·알선 확충 과제",
+     "source": {
+      "source_name": "더파워(한국고용정보원 OECD 30개국 비교)",
+      "source_url": "https://www.thepowernews.co.kr/view.php?ud=202612021447213245de3f0aa1be_7"
+     },
+     "license": {
+      "name": "언론사 기사(저작권자 보유)",
+      "type": "PRESS",
+      "url": null,
+      "scope": "본문 복제·번역 금지, 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-08",
+      "evidence": "더파워 기사(기사입력 2026.12.07 08:50) 하단 저작권 고지 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
+      "attribution_text": "출처: 더파워 「실업 지원은 OECD 수준인데 재취업 지원은 절반…한국 고용정책의 불균형」(2026.12.7)"
+     },
+     "first_seen": "2026-12-08",
+     "last_updated": "2026-12-08",
+     "track": "B"
+    },
     {
      "issue_id": "iss-kr-retirement-rule-2026",
      "title": "정년제 둔 사업장 23.1% — 30인 미만 20.8%, 300인 이상 95.1%(고용부 사업체노동력조사 부가조사)",
@@ -538,26 +542,6 @@
      "first_seen": "2026-11-17",
      "last_updated": "2026-11-17",
      "track": "B"
-    },
-    {
-     "issue_id": "iss-us-job-openings-sep",
-     "title": "2026년 9월 구인율 4.5%, 큰 변화 없음(미국 노동통계국)",
-     "source": {
-      "source_name": "미국 노동통계국(BLS) The Economics Daily",
-      "source_url": "https://www.bls.gov/opub/ted/2026/job-openings-rate-little-changed-at-4-5-percent-in-september-2026.htm"
-     },
-     "license": {
-      "type": "PUBLIC-DOMAIN",
-      "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
-      "url": "https://www.bls.gov/opub/copyright-information.htm",
-      "attribution_text": "Source: U.S. Bureau of Labor Statistics, The Economics Daily, “Job openings rate little changed at 4.5 percent in September 2026” (November 12, 2026)",
-      "verified": true,
-      "verified_at": "2026-11-16",
-      "evidence": "BLS 저작권 안내(2026-11-16 확인): BLS 발행물은 퍼블릭 도메인. 도표는 글자 표로만 옮기고 그림은 싣지 않음."
-     },
-     "first_seen": "2026-11-16",
-     "last_updated": "2026-11-16",
-     "track": "A"
     }
    ]
   }
@@ -566,217 +550,204 @@
   {
    "id": "c01",
    "order": 1,
-   "track": "B",
-   "theme_key": "th-ai-labor",
-   "theme_label": "AI와 직무 재편",
+   "track": "A",
+   "theme_key": "th-labor-policy",
+   "theme_label": "고용정책과 감독",
    "region": "kr",
-   "issue_id": "iss-kr-ai-adoption-2026",
-   "category": "AI·직무",
-   "title": "AI 쓰는 기업 44%, 신입 채용 줄인다 — 대기업은 절반",
-   "kicker": "채용 축소 전망 43.7% vs 확대 38.2% · 대기업 49.5%",
+   "issue_id": "iss-kr-workhours-cap-kdi-2026",
+   "category": "국내 고용행정",
+   "title": "300인 이상 제조업 정규직 -8.2% — KDI, 유연근무 활용 먼저",
+   "kicker": "매출 -13.7% · 탄력적 근로시간제 활용 5.02%",
    "three_step": {
-    "what": "한국경영자총협회가 100인 이상 기업 395곳을 조사했더니 99.5%가 이미 업무에 AI를 쓰고 있었고, 96.2%는 AI 덕에 업무시간이 줄었다고 답했다. 그런데 AI를 쓰는 기업의 43.7%는 앞으로 청년·신입 채용 규모가 줄어들 것으로 봤다.",
-    "evidence": "채용 축소 전망 43.7%(소폭 38.4%+대폭 5.3%)가 확대 전망 38.2%보다 5.5%포인트 높다. 대기업 49.5%·중견기업 46.3%는 축소 쪽, 인력난을 겪는 중소기업은 확대 45.7% 쪽이 많다. 신규 채용에서 지원자의 AI 활용 역량을 평가에 반영했거나 준비 중인 기업은 90.1%, 대기업은 96.1%다(2026년 9월 29일~10월 25일 조사, 경총 12월 6일 발표).",
-    "implication": "구직자에게 AI 역량을 막연한 자기계발이 아니라 채용 전형 항목으로 다루게 하고, AI 활용 과정과 결과 검증 사례를 이력서·면접에 남기도록 상담 과제를 주라."
+    "what": "KDI가 12월 7일 브리핑에서 2018년 시행된 주 52시간 근로시간 상한제가 기업 성과에 미친 영향을 2015~2023년 사업체 자료로 분석해 발표했다. 전체 산업 평균 효과는 통계적으로 유의하지 않았지만, 제조업 사업체에서 고용·매출이 줄었고 특히 300인 이상에서 감소 폭이 컸다.",
+    "evidence": "300인 이상 제조업 정규직 고용 -8.2%, 매출액 -13.7%. 유연근로를 시행하지 않는 300인 미만 사업체는 -6.7%였지만 시행 사업체는 효과가 0에 가까웠다. 탄력적 근로시간제를 쓰는 근로자는 5.02%, 선택적 근로시간제는 4.58%에 그쳤다(2026년 12월 7일 KDI FOCUS).",
+    "implication": "52시간 상향 논의를 '규제 완화'로만 전하지 말고, 지원 사업장이 탄력·선택적 근로시간제를 두고 있는지 확인해 실제 근무시간 조건으로 비교해 주게 하라."
    },
    "key_numbers": [
     {
-     "label": "AI 활용 기업",
-     "value": "99.5%",
+     "label": "300인 이상 제조업 정규직 고용",
+     "value": "-8.2%",
      "delta": "",
-     "period": "2026년 10월 조사"
+     "period": "52시간제 도입 후(2015~2023 비교)"
     },
     {
-     "label": "청년·신입 채용 축소 전망",
-     "value": "43.7%",
+     "label": "300인 이상 제조업 매출액",
+     "value": "-13.7%",
      "delta": "",
-     "period": "2026년 10월 조사"
+     "period": "52시간제 도입 후(2015~2023 비교)"
     },
     {
-     "label": "채용에 AI 역량 반영·준비",
-     "value": "90.1%",
+     "label": "탄력적 근로시간제 활용 근로자",
+     "value": "5.02%",
      "delta": "",
-     "period": "2026년 10월 조사"
+     "period": "2026년 12월 KDI 분석"
     },
     {
-     "label": "업무시간 단축 체감",
-     "value": "96.2%",
+     "label": "선택적 근로시간제 활용 근로자",
+     "value": "4.58%",
      "delta": "",
-     "period": "2026년 10월 조사"
-    }
-   ],
-   "chart_data": {
-    "type": "grouped_bar",
-    "unit": "%",
-    "labels": [
-     "대기업",
-     "중견기업",
-     "중소기업"
-    ],
-    "series": [
-     {
-      "name": "청년·신입 채용 축소 전망",
-      "values": [
-       49.5,
-       46.3,
-       39.1
-      ],
-      "emphasis": true
-     },
-     {
-      "name": "채용 확대 전망",
-      "values": [
-       26.7,
-       36.1,
-       45.7
-      ],
-      "emphasis": false
-     }
-    ],
-    "reference_value": null,
-    "note": "기업 규모별 AI 확산 이후 청년·신입 채용 전망(%). 100인 이상 기업 395곳, 한국경영자총협회 2026.12.6. 발표.",
-    "source_id": "src_yna_ai_adoption_2026"
-   },
-   "counselor_question": "준비 중인 이력서나 포트폴리오에 AI를 써서 만든 결과물과, 그 결과를 검증한 과정이 드러나 있나요?",
-   "tags": [
-    "AI",
-    "신입채용",
-    "채용기준",
-    "대기업"
-   ],
-   "ncs": [
-    "직업상담서비스"
-   ],
-   "source": {
-    "source_id": "src_yna_ai_adoption_2026",
-    "source_name": "연합뉴스",
-    "source_title": "AI 활용기업 44%, AI 확산으로 청년·신입 채용 축소 전망",
-    "source_url": "https://www.yna.co.kr/view/AKR20261206023100003",
-    "published_at": "2026-12-06",
-    "license": {
-     "name": "언론사 기사(저작권자 보유)",
-     "type": "PRESS",
-     "url": null,
-     "scope": "본문 복제·번역 금지, 사실·수치만",
-     "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
-     "verified": true,
-     "verified_at": "2026-12-07",
-     "evidence": "연합뉴스 기사(송고 2026.12.6. 12:00) 하단 저작권 고지(저작권자(c) 연합뉴스, 무단 전재·재배포 금지) 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
-     "attribution_text": "출처: 연합뉴스 「AI 활용기업 44%, AI 확산으로 청년·신입 채용 축소 전망」(2026.12.06)"
-    },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내)."
-   },
-   "edition": "kr-0700",
-   "updated_at": "2026-12-07T07:09:59+09:00",
-   "run_id": "br-20261207-0709",
-   "labor_walk": true,
-   "labor_walk_topic": "AI와 직무"
-  },
-  {
-   "id": "c02",
-   "order": 2,
-   "track": "B",
-   "theme_key": "th-wage-income",
-   "theme_label": "임금과 소득",
-   "region": "kr",
-   "issue_id": "iss-kr-youth-real-wage-2026",
-   "category": "국내 고용지표",
-   "title": "20대 실질임금 5년 새 1.6% 줄었다 — 30~50대는 모두 올랐다",
-   "kicker": "20대 -1.6% vs 50대 +7.3% · 비정규직 40.0%→43.8%",
-   "three_step": {
-    "what": "한국경제인협회가 국가데이터처 경제활동인구조사 8월 근로형태별 부가조사를 분석했더니 20대 임금근로자의 월평균 실질임금이 2021년보다 1.6% 낮아졌다. 같은 기간 30~50대는 모두 올랐다.",
-    "evidence": "20대 실질임금은 2021년 206만7,000원에서 2026년 203만4,000원으로 3만3,000원 줄었고, 30대 +0.7%·40대 +5.9%·50대 +7.3%와 갈렸다. 20대 비정규직 비중은 40.0%에서 43.8%로 3.8%포인트 올랐고, 저임금 산업 종사 비중도 39.5%에서 44.7%로 5.2%포인트 늘었다(한경협 12월 6일 발표).",
-    "implication": "20대 내담자와는 임금 액수만 비교하지 말고 정규직 전환과 고임금 산업으로 옮겨 갈 경로를 상담 안건으로 함께 세워라."
-   },
-   "key_numbers": [
-    {
-     "label": "20대 월평균 실질임금",
-     "value": "-1.6%",
-     "delta": "-3만3,000원",
-     "period": "2021년 대비 2026년"
-    },
-    {
-     "label": "20대 비정규직 비중",
-     "value": "43.8%",
-     "delta": "+3.8%p",
-     "period": "2021년 대비 2026년"
-    },
-    {
-     "label": "20대 저임금 산업 종사",
-     "value": "44.7%",
-     "delta": "+5.2%p",
-     "period": "2021년 대비 2026년"
-    },
-    {
-     "label": "취업자 100명당 신규 채용 임금일자리",
-     "value": "-3.4개",
-     "delta": "",
-     "period": "2021~2024년"
+     "period": "2026년 12월 KDI 분석"
     }
    ],
    "chart_data": {
     "type": "diverging_bar",
     "unit": "%",
     "labels": [
-     "20대",
-     "30대",
-     "40대",
-     "50대"
+     "정규직 고용",
+     "매출액"
     ],
     "series": [
      {
-      "name": "월평균 실질임금 누적 상승률(2021년 대비 2026년)",
+      "name": "300인 이상 제조업",
       "values": [
-       -1.6,
-       0.7,
-       5.9,
-       7.3
+       -8.2,
+       -13.7
       ],
       "emphasis": true
      }
     ],
     "reference_value": 0,
-    "note": "연령대별 월평균 실질임금 누적 상승률(%). 국가데이터처 경제활동인구조사 8월 부가조사 마이크로데이터 분석, 한국경제인협회 2026.12.6.",
-    "source_id": "src_yna_youth_real_wage_2026"
+    "note": "주 52시간제 도입 이후 300인 이상 제조업 추정 효과(%). 전체 산업 평균 효과는 통계적으로 유의하지 않음. KDI FOCUS 2026.12.7.",
+    "source_id": "src_kdi_workhours_2026"
    },
-   "counselor_question": "지금 일자리에서 정규직으로 전환될 여지가 있는지, 더 나은 산업으로 옮겨 갈 경로가 있는지 확인해 본 적 있나요?",
+   "counselor_question": "지원하려는 사업장이 탄력적·선택적 근로시간제를 쓰고 있나요? 근무표와 초과근로 규칙을 함께 확인해 볼까요?",
    "tags": [
-    "청년",
-    "실질임금",
-    "비정규직",
-    "저임금"
+    "근로시간",
+    "52시간제",
+    "유연근무",
+    "제조업"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "source_id": "src_yna_youth_real_wage_2026",
-    "source_name": "연합뉴스",
-    "source_title": "20대 비정규직 비중 5년 새 40→44%…월평균 임금은 1.6%↓",
-    "source_url": "https://www.yna.co.kr/view/AKR20261206021200003",
-    "published_at": "2026-12-06",
+    "source_id": "src_kdi_workhours_2026",
+    "source_name": "KDI(한국개발연구원)·대한민국 정책브리핑",
+    "source_title": "KDI FOCUS 「근로시간 상한 규제, 어떻게 개선할까?」 브리핑",
+    "source_url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156792577",
+    "published_at": "2026-12-07",
     "license": {
-     "name": "언론사 기사(저작권자 보유)",
-     "type": "PRESS",
-     "url": null,
-     "scope": "본문 복제·번역 금지, 사실·수치만",
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
      "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
+     "commercial_use": "allowed",
+     "modification": "allowed",
      "verified": true,
-     "verified_at": "2026-12-07",
-     "evidence": "연합뉴스 기사(송고 2026.12.6. 11:00) 하단 저작권 고지(저작권자(c) 연합뉴스, 무단 전재·재배포 금지) 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
-     "attribution_text": "출처: 연합뉴스 「20대 비정규직 비중 5년 새 40→44%…월평균 임금은 1.6%↓」(2026.12.06)"
+     "verified_at": "2026-12-08",
+     "evidence": "정책브리핑 브리핑 페이지(2026-12-08 열람) 하단 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지와 공공누리 1유형 배지 확인.",
+     "attribution_text": "출처: KDI 「KDI FOCUS 근로시간 상한 규제, 어떻게 개선할까?」(2026.12.7), 공공누리 제1유형. 텍스트만 이용했습니다."
     },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내)."
+    "usage": "브리핑 발표문의 수치만 추출해 새로 쓴 요약. 원문 문장 복제·번역 없음.",
+    "id": "src_kdi_workhours_2026"
    },
-   "edition": "kr-0700",
-   "updated_at": "2026-12-07T07:09:59+09:00",
-   "run_id": "br-20261207-0709",
    "labor_walk": true,
-   "labor_walk_topic": "임금·물가"
+   "labor_walk_topic": "고용정책·감독",
+   "edition": "kr-0700",
+   "updated_at": "2026-12-08T07:11:00+09:00",
+   "run_id": "br-20261208-0711"
+  },
+  {
+   "id": "c02",
+   "order": 2,
+   "track": "A",
+   "theme_key": "th-pension-social",
+   "theme_label": "퇴직과 사회안전망",
+   "region": "kr",
+   "issue_id": "iss-kr-freelancer-benefit-2026",
+   "category": "국내 고용행정",
+   "title": "프리랜서·배달기사 고용보험료 최대 80% — 출산급여 150만 원",
+   "kicker": "월평균 보수 270만 원 미만 36개월 · 체불 대지급금 2,100만 원",
+   "three_step": {
+    "what": "행정안전부가 12월 7일 프리랜서와 노무제공자가 놓치기 쉬운 고용·산재보험, 출산급여, 직업훈련, 법률·체불 대응 혜택을 정부24 '혜택알리미'에서 맞춤 안내한다고 밝혔다. 플랫폼 노동자·보험설계사·학습지 교사·가전제품 수리기사 등 고용보험법상 노무제공자가 대상이다.",
+    "evidence": "월평균 보수 270만 원 미만인 예술인·노무제공자는 두루누리 사회보험료 지원으로 고용보험료 부담분의 최대 80%를 36개월까지 받는다. 구직급여는 이직 전 평균 보수의 60%를 최대 9개월, 고용보험 미적용자 출산급여는 최대 150만 원, 체불근로자 대지급금은 최대 2,100만 원이다(2026년 12월 7일 행정안전부).",
+    "implication": "프리랜서·특고 이력이 있는 내담자에게는 고용보험료 납부 이력과 두루누리 지원 대상 여부를 먼저 확인하고, 정부24 혜택알리미 알림을 켜 두게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "고용보험료 부담분 지원",
+     "value": "최대 80%",
+     "delta": "",
+     "period": "월평균 보수 270만 원 미만, 36개월"
+    },
+    {
+     "label": "구직급여",
+     "value": "평균 보수 60%",
+     "delta": "",
+     "period": "최대 9개월(24개월 중 9개월 이상 납부)"
+    },
+    {
+     "label": "고용보험 미적용자 출산급여",
+     "value": "150만 원",
+     "delta": "",
+     "period": "2026년 12월"
+    },
+    {
+     "label": "체불근로자 대지급금",
+     "value": "2,100만 원",
+     "delta": "",
+     "period": "2026년 12월"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "만원",
+    "labels": [
+     "출산급여(고용보험 미적용자)",
+     "체불근로자 대지급금"
+    ],
+    "series": [
+     {
+      "name": "지원 상한액",
+      "values": [
+       150,
+       2100
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "프리랜서·노무제공자가 받을 수 있는 지원 상한액(만 원). 행정안전부 2026.12.7.",
+    "source_id": "src_mois_freelancer_2026"
+   },
+   "counselor_question": "프리랜서나 특고로 일한 기간에 고용보험료를 낸 적이 있나요? 두루누리 지원 대상인지 함께 확인해 볼까요?",
+   "tags": [
+    "프리랜서",
+    "고용보험",
+    "출산급여",
+    "체불임금"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "source_id": "src_mois_freelancer_2026",
+    "source_name": "행정안전부·대한민국 정책브리핑",
+    "source_title": "프리랜서·노무제공자 지원 혜택, '정부24 혜택알리미'서 맞춤 안내",
+    "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977377",
+    "published_at": "2026-12-07",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-08",
+     "evidence": "정책브리핑 정책뉴스 페이지(2026-12-08 열람) 하단 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지 확인. 원 보도자료 페이지(pressReleaseView?newsId=156792563)는 공공누리 미부착이라 원문 재게시는 하지 않았습니다.",
+     "attribution_text": "출처: 행정안전부 「프리랜서·노무제공자 지원 혜택, '정부24 혜택알리미'서 맞춤 안내」(2026.12.7), 공공누리 제1유형. 텍스트만 이용했습니다."
+    },
+    "usage": "정책 안내문의 지원 조건·금액만 추출해 새로 쓴 요약. 원문 문장 복제 없음(직접 인용 15단어 이내).",
+    "id": "src_mois_freelancer_2026"
+   },
+   "labor_walk": true,
+   "labor_walk_topic": "퇴직·사회안전망",
+   "edition": "kr-0700",
+   "updated_at": "2026-12-08T07:11:00+09:00",
+   "run_id": "br-20261208-0711"
   },
   {
    "id": "c03",
@@ -785,179 +756,85 @@
    "theme_key": "th-employment-service",
    "theme_label": "고용서비스와 상담",
    "region": "kr",
-   "issue_id": "iss-kr-ai-hiring-standard-2026",
-   "category": "채용시장",
-   "title": "기업 68% “AI 기초면 충분” vs 취준생 55% “고도화 필요”",
-   "kicker": "기업 67.5% · 취준생 54.8% / 유료 AI 3종 연 109만 원",
+   "issue_id": "iss-kr-pes-spending-oecd-2026",
+   "category": "국내 고용지표",
+   "title": "재취업 지원은 OECD의 절반 — 상담·알선 지출 GDP 0.065%",
+   "kicker": "OECD 평균 0.131% · 직업훈련 0.084% vs 0.111%",
    "three_step": {
-    "what": "기업마다 AI 역량을 재는 기준이 달라 취업준비생의 혼란이 커지고 있다. AI 면접과 역량검사를 도입하는 기업이 늘면서 준비 비용도 함께 뛰고 있다.",
-    "evidence": "한국경제인협회가 지난달 대기업 200곳과 대졸 취준생 500명에게 물었더니, 기업 67.5%는 검색·요약·초안 작성 등 기초 수준이면 충분하다고 봤지만 취준생 54.8%는 결과 검증·업무 재설계 같은 고도화 역량이 필요하다고 답했다. 챗GPT플러스·클로드프로·구글AI프로 3종을 함께 쓰면 연 109만2,000원이 든다(서울신문 12월 6일 보도).",
-    "implication": "상담에서는 지원 기업의 공고와 채용설명회에서 AI 평가 방식을 먼저 확인하게 하고, 기초 활용과 결과 검증 과정을 포트폴리오로 남기게 하라."
+    "what": "한국고용정보원 연구진이 OECD 30개국의 2013~2023년 노동시장정책 지출을 비교한 결과를 더파워가 12월 7일 보도했다. 실업급여 등 소득보전 지출은 OECD 평균 수준까지 올라왔지만, 구직 상담과 취업알선을 맡는 공공고용서비스 지출은 평균의 절반에 머물렀다.",
+    "evidence": "2023년 공공고용서비스 지출은 GDP 대비 0.065%로 OECD 평균 0.131%의 49.6%였다. 직업훈련은 0.084%로 평균 0.111%의 75.7%였고, 소극적 노동시장정책 지출은 2013년 0.274%에서 2023년 0.574%로 늘었다. 직접일자리창출 비중은 같은 기간 63.7%에서 29.7%로 줄었다(2026년 12월 7일 더파워).",
+    "implication": "내담자에게 실업급여만으로는 재취업이 어렵다는 구조를 수치로 설명하고, 상담·훈련 연계를 먼저 붙여 사례관리로 이어가라."
    },
    "key_numbers": [
     {
-     "label": "기업 “기초 수준이면 충분”",
-     "value": "67.5%",
+     "label": "공공고용서비스 지출(GDP 대비)",
+     "value": "0.065%",
      "delta": "",
-     "period": "2026년 11월 조사"
+     "period": "2023년, OECD 평균 0.131%"
     },
     {
-     "label": "취준생 “고도화 역량 필요”",
-     "value": "54.8%",
+     "label": "직업훈련 지출(GDP 대비)",
+     "value": "0.084%",
      "delta": "",
-     "period": "2026년 11월 조사"
+     "period": "2023년, OECD 평균 0.111%"
     },
     {
-     "label": "유료 AI 3종 연간 비용",
-     "value": "109만2,000원",
+     "label": "소극적 노동시장정책 지출",
+     "value": "0.574%",
      "delta": "",
-     "period": "2026년 12월"
+     "period": "2013→2023년"
     },
     {
-     "label": "채용에 AI 역량 반영·준비(경총)",
-     "value": "90.1%",
+     "label": "직접일자리창출 비중",
+     "value": "29.7%",
      "delta": "",
-     "period": "2026년 10월 조사"
+     "period": "2013년 63.7% → 2023년"
     }
    ],
    "chart_data": {
-    "type": "bar",
-    "unit": "%",
+    "type": "grouped_bar",
+    "unit": "% (GDP 대비)",
     "labels": [
-     "공식 전형에 이미 반영",
-     "반영 검토·준비 중",
-     "도입 계획 없음"
+     "공공고용서비스",
+     "직업훈련"
     ],
     "series": [
      {
-      "name": "신규 채용의 AI 활용 역량 평가 도입 단계",
+      "name": "한국",
       "values": [
-       29.3,
-       60.8,
-       9.9
+       0.065,
+       0.084
       ],
       "emphasis": true
+     },
+     {
+      "name": "OECD 평균",
+      "values": [
+       0.131,
+       0.111
+      ],
+      "emphasis": false
      }
     ],
     "reference_value": null,
-    "note": "AI 활용기업 395곳의 신규 채용 AI 역량 평가 도입 단계(%). 한국경영자총협회 2026.12.6. 발표.",
-    "source_id": "src_yna_ai_adoption_2026"
+    "note": "2023년 GDP 대비 노동시장정책 지출(%). 한국고용정보원 OECD 30개국 비교, 더파워 2026.12.7. 보도.",
+    "source_id": "src_thepower_pes_2026"
    },
-   "counselor_question": "지원하려는 기업이 AI 역량을 무엇으로 평가하는지, 공고나 채용설명회에서 확인해 본 적 있나요?",
+   "counselor_question": "지금 받는 지원이 실업급여뿐인가요? 여기에 상담·훈련을 붙이면 어떤 점이 달라질지 같이 짚어 볼까요?",
    "tags": [
-    "채용시장",
-    "AI역량",
-    "취업준비",
-    "면접"
+    "고용서비스",
+    "재취업",
+    "직업훈련",
+    "OECD"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "source_id": "src_seoul_shinmun_ai_hiring_2026",
-    "source_name": "서울신문",
-    "source_title": "AI 인재 '옥석' 가리기…기준 못 세운 기업, 갈피 못 잡는 취준생",
-    "source_url": "https://www.seoul.co.kr/news/plan/Recruitment-War-AgeAI/2026/12/07/20261207002002",
-    "published_at": "2026-12-06",
-    "license": {
-     "name": "언론사 기사(저작권자 보유)",
-     "type": "PRESS",
-     "url": null,
-     "scope": "본문 복제·번역 금지, 사실·수치만",
-     "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
-     "verified": true,
-     "verified_at": "2026-12-07",
-     "evidence": "서울신문 기사(입력 2026.12.6. 23:14, 12-07 2면) 하단 저작권 고지(무단 전재-재배포, AI 학습 및 활용 금지) 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
-     "attribution_text": "출처: 서울신문 「AI 인재 '옥석' 가리기…기준 못 세운 기업, 갈피 못 잡는 취준생」(2026.12.06)"
-    },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내)."
-   },
-   "edition": "kr-0700",
-   "updated_at": "2026-12-07T07:09:59+09:00",
-   "run_id": "br-20261207-0709",
-   "labor_walk": true,
-   "labor_walk_topic": "고용서비스·채용"
-  },
-  {
-   "id": "c04",
-   "order": 4,
-   "track": "B",
-   "theme_key": "th-skills-training",
-   "theme_label": "재취업과 직업훈련",
-   "region": "kr",
-   "issue_id": "iss-kr-seoul-youth-ai-2026",
-   "category": "국내 고용행정",
-   "title": "서울 청년 50만 명에 AI 이용권 — 266억 예산 재추진",
-   "kicker": "19~29세 50만 명 / 내년 사업비 265억8,000만 원",
-   "three_step": {
-    "what": "서울시가 청년 50만 명에게 생성형 AI 이용권과 실무 교육을 주는 '청년 AI 성장권' 사업을 다시 추진한다. 지난 9월 추경에서 예산이 전액 삭감됐지만 지원 대상과 교육 방식을 보완해 시의회 상임위원회를 통과했다.",
-    "evidence": "내년 사업비는 265억8,000만 원으로, 9월에 전액 삭감된 추경 56억2,500만 원을 크게 웃돈다. 대상은 서울 거주 19~29세 50만 명이며 기초생활수급자·가족돌봄청년 등 10개 유형을 우선 모집한다. AI 윤리교육은 분기별로 의무화했고, 예산안은 12월 16일 시의회 본회의에서 최종 의결될 예정이다(동아일보 12월 7일 보도).",
-    "implication": "서울 거주 19~29세 내담자에게는 내년 사업의 우선 모집 유형과 AI 윤리교육 요건을 안내 소재로 써 두고, 확정 전이므로 신청 시점은 공고로 확인하게 하라."
-   },
-   "key_numbers": [
-    {
-     "label": "지원 대상",
-     "value": "50만 명",
-     "delta": "",
-     "period": "서울 거주 19~29세"
-    },
-    {
-     "label": "내년 사업비",
-     "value": "265억8,000만 원",
-     "delta": "",
-     "period": "2027년 예산(상임위 통과)"
-    },
-    {
-     "label": "삭감된 추경 예산",
-     "value": "56억2,500만 원",
-     "delta": "",
-     "period": "2026년 9월"
-    },
-    {
-     "label": "1인당 월 이용료 산정액",
-     "value": "2.5달러",
-     "delta": "",
-     "period": "2026년 추경안 기준"
-    }
-   ],
-   "chart_data": {
-    "type": "bar",
-    "unit": "억원",
-    "labels": [
-     "2026년 추경(전액 삭감)",
-     "2027년 사업비(상임위 통과)"
-    ],
-    "series": [
-     {
-      "name": "청년 AI 성장권 사업비",
-      "values": [
-       56.25,
-       265.8
-      ],
-      "emphasis": true
-     }
-    ],
-    "reference_value": null,
-    "note": "2026년 추경 56억2,500만 원은 9월 전액 삭감, 2027년 265억8,000만 원은 11월 30일 시의회 도시계획균형위 통과. 동아일보 2026.12.7.",
-    "source_id": "src_donga_seoul_youth_ai_2026"
-   },
-   "counselor_question": "서울에 사는 19~29세 내담자라면, AI 이용권이나 AI 교육 같은 지원 제도를 어디서 확인하는지 알고 있나요?",
-   "tags": [
-    "청년",
-    "AI교육",
-    "서울시",
-    "지자체정책"
-   ],
-   "ncs": [
-    "직업상담서비스"
-   ],
-   "source": {
-    "source_id": "src_donga_seoul_youth_ai_2026",
-    "source_name": "동아일보",
-    "source_title": "서울 청년 AI 성장권 내년 재추진",
-    "source_url": "https://www.donga.com/news/Society/article/all/20261206/135151914/2",
+    "source_id": "src_thepower_pes_2026",
+    "source_name": "더파워",
+    "source_title": "[일자리의 미래, 달라지는 노동시장⑥] 실업 지원은 OECD 수준인데 재취업 지원은 절반…한국 고용정책의 불균형",
+    "source_url": "https://www.thepowernews.co.kr/view.php?ud=202612021447213245de3f0aa1be_7",
     "published_at": "2026-12-07",
     "license": {
      "name": "언론사 기사(저작권자 보유)",
@@ -968,17 +845,119 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-07",
-     "evidence": "동아일보 기사(입력 2026.12.7. 04:30) 하단 저작권 고지(무단 전재, 재배포 및 AI학습 이용 금지) 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
-     "attribution_text": "출처: 동아일보 「서울 청년 AI 성장권 내년 재추진」(2026.12.07)"
+     "verified_at": "2026-12-08",
+     "evidence": "더파워 기사(기사입력 2026.12.07 08:50) 하단 저작권 고지 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
+     "attribution_text": "출처: 더파워 「실업 지원은 OECD 수준인데 재취업 지원은 절반…한국 고용정책의 불균형」(2026.12.7)"
     },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내)."
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
+    "id": "src_thepower_pes_2026"
    },
-   "edition": "kr-0700",
-   "updated_at": "2026-12-07T07:09:59+09:00",
-   "run_id": "br-20261207-0709",
    "labor_walk": true,
-   "labor_walk_topic": "훈련·재취업"
+   "labor_walk_topic": "고용서비스·채용",
+   "edition": "kr-0700",
+   "updated_at": "2026-12-08T07:11:00+09:00",
+   "run_id": "br-20261208-0711"
+  },
+  {
+   "id": "c04",
+   "order": 4,
+   "track": "B",
+   "theme_key": "th-macro-economy",
+   "theme_label": "거시경제와 고용",
+   "region": "kr",
+   "issue_id": "iss-kr-hankyung-forecast-2027",
+   "category": "국내 고용지표",
+   "title": "내년 성장 3.9%, 반도체 빼면 1.6% — 취업자 +15만 명",
+   "kicker": "성장률 격차 0.7→2.3%p · 청년 고용 회복은 더디다",
+   "three_step": {
+    "what": "한국경제연구원이 12월 7일 '2027년 경제전망'을 내놓고 내년 성장률을 3.9%로 제시했다. 반도체가 포함된 컴퓨터·전자·광학기기 제조업을 뺀 나머지 부문 성장률은 1.6%로 떨어질 것으로 봤다.",
+    "evidence": "반도체 제외 성장률은 올해 2.1%에서 내년 1.6%로 낮아지고, 전체 성장률과의 격차는 지난해 0.7%포인트에서 내년 2.3%포인트로 벌어진다. 취업자 증가는 올해 12만 명에서 내년 15만 명으로 늘지만, AI 확산에 따른 신입 직무 대체로 청년층(15~29세) 고용 개선은 더딜 전망이다(2026년 12월 7일 한경연).",
+    "implication": "청년 내담자에게 '총량은 늘지만 신입 문은 좁다'를 수치로 설명하고, 반도체·AI 인접 직무 전직 훈련과 첫 경력 설계를 함께 세워라."
+   },
+   "key_numbers": [
+    {
+     "label": "2027년 성장률",
+     "value": "3.9%",
+     "delta": "",
+     "period": "2027년 전망(2026년 3.9% 추정)"
+    },
+    {
+     "label": "반도체 제외 성장률",
+     "value": "1.6%",
+     "delta": "",
+     "period": "2027년 전망(2026년 2.1%)"
+    },
+    {
+     "label": "취업자 증가",
+     "value": "+15만 명",
+     "delta": "",
+     "period": "2027년 전망(2026년 12만 명)"
+    },
+    {
+     "label": "전체·반도체 제외 성장률 격차",
+     "value": "2.3%p",
+     "delta": "",
+     "period": "2027년 전망(2026년 0.7%p)"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "%",
+    "labels": [
+     "2026년",
+     "2027년"
+    ],
+    "series": [
+     {
+      "name": "반도체 제외 성장률",
+      "values": [
+       2.1,
+       1.6
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "컴퓨터·전자·광학기기 제외 성장률(%). 한국경제연구원 2027년 경제전망, 2026.12.7.",
+    "source_id": "src_yna_hankyung_forecast_2026"
+   },
+   "counselor_question": "지원하려는 업종이 반도체·AI 호황 안에 있나요, 밖에 있나요? 최근 3년 채용 공고가 어떻게 변했는지 같이 확인해 볼까요?",
+   "tags": [
+    "성장률",
+    "청년고용",
+    "반도체",
+    "전망"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "source_id": "src_yna_hankyung_forecast_2026",
+    "source_name": "연합뉴스",
+    "source_title": "한국경제硏 \"내년 한국 경제 3.9% 성장…반도체 제외시 1.6%\"(종합)",
+    "source_url": "https://www.yna.co.kr/view/AKR20261206026301003",
+    "published_at": "2026-12-07",
+    "license": {
+     "name": "언론사 기사(저작권자 보유)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "본문 복제·번역 금지, 사실·수치만",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-08",
+     "evidence": "연합뉴스 기사(송고 2026.12.7. 11:24) 하단 저작권 고지(저작권자(c) 연합뉴스, 무단 전재·재배포 금지) 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
+     "attribution_text": "출처: 연합뉴스 「한국경제硏 '내년 한국 경제 3.9% 성장…반도체 제외시 1.6%'」(2026.12.7)"
+    },
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
+    "id": "src_yna_hankyung_forecast_2026"
+   },
+   "labor_walk": true,
+   "labor_walk_topic": "거시경제와 고용",
+   "edition": "kr-0700",
+   "updated_at": "2026-12-08T07:11:00+09:00",
+   "run_id": "br-20261208-0711"
   },
   {
    "id": "c05",
@@ -1502,9 +1481,9 @@
  "runs": {
   "kr-0700": {
    "status": "ok",
-   "updated_at": "2026-12-07T07:09:59+09:00",
-   "last_ok": "2026-12-07",
-   "run_id": "br-20261207-0709"
+   "updated_at": "2026-12-08T07:11:00+09:00",
+   "last_ok": "2026-12-08",
+   "run_id": "br-20261208-0711"
   },
   "global-2300": {
    "status": "ok",
@@ -1515,76 +1494,54 @@
  },
  "sources": [
   {
-   "source_id": "src_yna_ai_adoption_2026",
-   "source_name": "연합뉴스",
-   "source_title": "AI 활용기업 44%, AI 확산으로 청년·신입 채용 축소 전망",
-   "source_url": "https://www.yna.co.kr/view/AKR20261206023100003",
-   "published_at": "2026-12-06",
+   "source_id": "src_kdi_workhours_2026",
+   "source_name": "KDI(한국개발연구원)·대한민국 정책브리핑",
+   "source_title": "KDI FOCUS 「근로시간 상한 규제, 어떻게 개선할까?」 브리핑",
+   "source_url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156792577",
+   "published_at": "2026-12-07",
    "license": {
-    "name": "언론사 기사(저작권자 보유)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "본문 복제·번역 금지, 사실·수치만",
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
     "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
+    "commercial_use": "allowed",
+    "modification": "allowed",
     "verified": true,
-    "verified_at": "2026-12-07",
-    "evidence": "연합뉴스 기사(송고 2026.12.6. 12:00) 하단 저작권 고지(저작권자(c) 연합뉴스, 무단 전재·재배포 금지) 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
-    "attribution_text": "출처: 연합뉴스 「AI 활용기업 44%, AI 확산으로 청년·신입 채용 축소 전망」(2026.12.06)"
+    "verified_at": "2026-12-08",
+    "evidence": "정책브리핑 브리핑 페이지(2026-12-08 열람) 하단 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지와 공공누리 1유형 배지 확인.",
+    "attribution_text": "출처: KDI 「KDI FOCUS 근로시간 상한 규제, 어떻게 개선할까?」(2026.12.7), 공공누리 제1유형. 텍스트만 이용했습니다."
    },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
-   "id": "src_yna_ai_adoption_2026"
+   "usage": "브리핑 발표문의 수치만 추출해 새로 쓴 요약. 원문 문장 복제·번역 없음.",
+   "id": "src_kdi_workhours_2026"
   },
   {
-   "source_id": "src_yna_youth_real_wage_2026",
-   "source_name": "연합뉴스",
-   "source_title": "20대 비정규직 비중 5년 새 40→44%…월평균 임금은 1.6%↓",
-   "source_url": "https://www.yna.co.kr/view/AKR20261206021200003",
-   "published_at": "2026-12-06",
+   "source_id": "src_mois_freelancer_2026",
+   "source_name": "행정안전부·대한민국 정책브리핑",
+   "source_title": "프리랜서·노무제공자 지원 혜택, '정부24 혜택알리미'서 맞춤 안내",
+   "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977377",
+   "published_at": "2026-12-07",
    "license": {
-    "name": "언론사 기사(저작권자 보유)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "본문 복제·번역 금지, 사실·수치만",
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
     "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
+    "commercial_use": "allowed",
+    "modification": "allowed",
     "verified": true,
-    "verified_at": "2026-12-07",
-    "evidence": "연합뉴스 기사(송고 2026.12.6. 11:00) 하단 저작권 고지(저작권자(c) 연합뉴스, 무단 전재·재배포 금지) 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
-    "attribution_text": "출처: 연합뉴스 「20대 비정규직 비중 5년 새 40→44%…월평균 임금은 1.6%↓」(2026.12.06)"
+    "verified_at": "2026-12-08",
+    "evidence": "정책브리핑 정책뉴스 페이지(2026-12-08 열람) 하단 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지 확인. 원 보도자료 페이지(pressReleaseView?newsId=156792563)는 공공누리 미부착이라 원문 재게시는 하지 않았습니다.",
+    "attribution_text": "출처: 행정안전부 「프리랜서·노무제공자 지원 혜택, '정부24 혜택알리미'서 맞춤 안내」(2026.12.7), 공공누리 제1유형. 텍스트만 이용했습니다."
    },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
-   "id": "src_yna_youth_real_wage_2026"
+   "usage": "정책 안내문의 지원 조건·금액만 추출해 새로 쓴 요약. 원문 문장 복제 없음(직접 인용 15단어 이내).",
+   "id": "src_mois_freelancer_2026"
   },
   {
-   "source_id": "src_seoul_shinmun_ai_hiring_2026",
-   "source_name": "서울신문",
-   "source_title": "AI 인재 '옥석' 가리기…기준 못 세운 기업, 갈피 못 잡는 취준생",
-   "source_url": "https://www.seoul.co.kr/news/plan/Recruitment-War-AgeAI/2026/12/07/20261207002002",
-   "published_at": "2026-12-06",
-   "license": {
-    "name": "언론사 기사(저작권자 보유)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "본문 복제·번역 금지, 사실·수치만",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-07",
-    "evidence": "서울신문 기사(입력 2026.12.6. 23:14, 12-07 2면) 하단 저작권 고지(무단 전재-재배포, AI 학습 및 활용 금지) 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
-    "attribution_text": "출처: 서울신문 「AI 인재 '옥석' 가리기…기준 못 세운 기업, 갈피 못 잡는 취준생」(2026.12.06)"
-   },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
-   "id": "src_seoul_shinmun_ai_hiring_2026"
-  },
-  {
-   "source_id": "src_donga_seoul_youth_ai_2026",
-   "source_name": "동아일보",
-   "source_title": "서울 청년 AI 성장권 내년 재추진",
-   "source_url": "https://www.donga.com/news/Society/article/all/20261206/135151914/2",
+   "source_id": "src_thepower_pes_2026",
+   "source_name": "더파워",
+   "source_title": "[일자리의 미래, 달라지는 노동시장⑥] 실업 지원은 OECD 수준인데 재취업 지원은 절반…한국 고용정책의 불균형",
+   "source_url": "https://www.thepowernews.co.kr/view.php?ud=202612021447213245de3f0aa1be_7",
    "published_at": "2026-12-07",
    "license": {
     "name": "언론사 기사(저작권자 보유)",
@@ -1595,12 +1552,34 @@
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-07",
-    "evidence": "동아일보 기사(입력 2026.12.7. 04:30) 하단 저작권 고지(무단 전재, 재배포 및 AI학습 이용 금지) 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
-    "attribution_text": "출처: 동아일보 「서울 청년 AI 성장권 내년 재추진」(2026.12.07)"
+    "verified_at": "2026-12-08",
+    "evidence": "더파워 기사(기사입력 2026.12.07 08:50) 하단 저작권 고지 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
+    "attribution_text": "출처: 더파워 「실업 지원은 OECD 수준인데 재취업 지원은 절반…한국 고용정책의 불균형」(2026.12.7)"
    },
    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
-   "id": "src_donga_seoul_youth_ai_2026"
+   "id": "src_thepower_pes_2026"
+  },
+  {
+   "source_id": "src_yna_hankyung_forecast_2026",
+   "source_name": "연합뉴스",
+   "source_title": "한국경제硏 \"내년 한국 경제 3.9% 성장…반도체 제외시 1.6%\"(종합)",
+   "source_url": "https://www.yna.co.kr/view/AKR20261206026301003",
+   "published_at": "2026-12-07",
+   "license": {
+    "name": "언론사 기사(저작권자 보유)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "본문 복제·번역 금지, 사실·수치만",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-08",
+    "evidence": "연합뉴스 기사(송고 2026.12.7. 11:24) 하단 저작권 고지(저작권자(c) 연합뉴스, 무단 전재·재배포 금지) 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
+    "attribution_text": "출처: 연합뉴스 「한국경제硏 '내년 한국 경제 3.9% 성장…반도체 제외시 1.6%'」(2026.12.7)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
+   "id": "src_yna_hankyung_forecast_2026"
   },
   {
    "id": "src_semafor_us_hiring_split_2026",
@@ -1722,6 +1701,7 @@
  },
  "disclaimer": "이 브리핑은 직업상담과 구직 준비를 돕기 위한 사실·수치 요약이며 투자·법률 조언이 아닙니다. 수치는 발표 기관의 기준 시점 값이고 이후 개정될 수 있습니다.",
  "archive_dates": [
+  "2026-12-08",
   "2026-12-07",
   "2026-12-06",
   "2026-12-05",
