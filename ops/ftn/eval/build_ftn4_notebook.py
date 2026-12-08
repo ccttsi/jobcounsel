@@ -10,11 +10,16 @@
   성적표 러너가 그대로 하므로, 이 노트북은 «답 생성» 한 가지만 책임진다(역할을 섞지 않는다).
   판 이름표(`CONFIG["label"]`)는 답 파일 `model` 칸에 그대로 적힌다 — v16 `ftn3b-v16`,
   v17 `ftn3b-v17`, v18 `ftn3b-v18`, v19 `ftn3b-v19`, v20 `ftn3b-v20`, v21 `ftn3b-v21`,
-  v22 `ftn3b-v22`. 다른 판을 돌릴 때는 이 값만 바꾸고 노트북을 다시 만든다.
+  v22 `ftn3b-v22`, v23 `ftn3b-v23`. 다른 판을 돌릴 때는 이 값만 바꾸고 노트북을 다시 만든다.
 
   **v22 — 답 표기 정리(추론 후처리).** 답을 파일에 쓰기 전에 `ops/ftn/train/textnorm.py` 를 그대로
   실어 돌린다(비표준 공백 → 보통 공백, 숫자 사이 공백 제거). v21 은 «법정 수치» 3문에서 값은 맞고
   표기가 깨져(`2,156,[U+202F]880원`) 검사기 문자열 대조에서 졌다. 검사기 규칙은 건드리지 않는다.
+
+  **v23 — 근거 값 사본(추론 후처리).** 표기를 걷어내자 v22 는 `2,156,880` 을 `2,156,080`·`2,156,480`·`2,156,500`
+  등 여덟 가지로 흩뿌렸다(§17-4). 그래서 답을 쓰기 전에 `ops/ftn/train/numcopy.py` 를 그대로 실어, 근거에
+  없는 숫자가 같은 단위의 근거 값과 한 글자 차이면 **근거의 값으로 맞춘다**(계산하지 않는다 — 근거 값을 고를 뿐).
+  서빙 스페이스(`ops/serve/zerogpu/space/app.py`)도 같은 함수를 쓰고, `run.json` 에 `numcopy` 집계를 남긴다.
 
 지키는 선:
   · 입력 글자를 고치지 않는다 — 프롬프트 조립은 로컬 러너(`aup_eval.mjs`) 몫이고, 여기서는 읽기만 한다.
@@ -30,6 +35,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "ftn4_infer.ipynb")
 TEXTNORM = os.path.join(os.path.dirname(HERE), "train", "textnorm.py")
+NUMCOPY = os.path.join(os.path.dirname(HERE), "train", "numcopy.py")
 
 CELLS = []
 
@@ -46,6 +52,17 @@ def textnorm_cell():
             "#   비표준 공백(U+202F·U+00A0 …) → 보통 공백, 숫자 사이에 낀 공백 제거.\n"
             "#   숫자·문장은 건드리지 않는다(검사기 규칙도 그대로 — answer-check.js 는 이 파일을 모른다).\n")
     return head + body + "\n"
+
+
+def numcopy_cell():
+    """`ops/ftn/train/numcopy.py` 본문을 그대로 싣는다 — 서빙 스페이스의 `align_numbers` 와 같은 규칙."""
+    with open(NUMCOPY, encoding="utf-8") as fh:
+        body = fh.read().strip("\n")
+    head = ("# ── 근거 값 사본(추론 후처리) — ops/ftn/train/numcopy.py 본문을 그대로 싣는다.\n"
+            "#   근거에 없는 숫자가 같은 단위의 근거 값과 한 글자 차이면 근거의 값으로 맞춘다(계산하지 않는다).\n")
+    # `stats()` 는 textnorm 셀에도 같은 이름이 있다 — 이 셀에서 먼저 정의되므로 별칭으로 붙잡아 둔다.
+    tail = "\nnumcopy_stats = stats            # textnorm 셀이 같은 이름을 덮어쓰기 전에 붙잡아 둔다\n"
+    return head + body + tail
 
 
 def lines(text):
@@ -71,7 +88,7 @@ md(r"""
 
 - 입력: `ftn4_inputs.jsonl` — `ops/eval/aup_eval.mjs --dry --dump-inputs` 가 남긴 문항별 `system`(지침 요약)·`user`(근거·질문).
   **검색·근거 고르기·번호(e1…)는 성적표 러너가 이미 끝낸 것**을 그대로 받습니다(여기서 다시 찾지 않습니다).
-- 모델: `Qwen/Qwen3-4B-Instruct-2507` + LoRA 어댑터 `FTN-3b`(r=16·α=32 · 학습 답 토큰만 손실). 판 이름표는 `CONFIG["label"]`(현재 `ftn3b-v22`).
+- 모델: `Qwen/Qwen3-4B-Instruct-2507` + LoRA 어댑터 `FTN-3b`(r=16·α=32 · 학습 답 토큰만 손실). 판 이름표는 `CONFIG["label"]`(현재 `ftn3b-v23`).
 - 출력: `answers.jsonl` — `{id, answer, new_tokens, seconds, truncated, model}`. 답은 학습 때 모양(평문 + 끝 `[[REFS:eN]]`).
 - 채점은 이 노트북이 하지 않습니다 — 저장소에서 `node ops/eval/aup_eval.mjs --answers answers.jsonl` 로
   **라이브 비서와 같은 코드**로 채점합니다(같은 검사기·같은 규칙).
@@ -96,7 +113,7 @@ import glob, hashlib, json, re, subprocess, sys, time, traceback
 
 CONFIG = {
     "base_model": "Qwen/Qwen3-4B-Instruct-2507",
-    "label": "ftn3b-v22",           # 답 파일·run.json 의 판 이름표(학습 판과 맞춘다 — v21 이면 ftn3b-v21)
+    "label": "ftn3b-v23",           # 답 파일·run.json 의 판 이름표(학습 판과 맞춘다 — v22 면 ftn3b-v22)
     "adapter_dir": "",              # 비우면 /kaggle/input 아래에서 adapter_config.json 을 찾는다
     "inputs": "",                   # 비우면 /kaggle/input 아래에서 ftn4_inputs.jsonl 을 찾는다
     "out_dir": "/kaggle/working/out",
@@ -230,7 +247,7 @@ print("— 생성 상한", CONFIG["gen"]["max_new_tokens"], "토큰(학습 답 �
 
 code(r"""
 # ── 5. 답 만들기 — 문항마다 파일에 쓴다(중간에 끊겨도 잃지 않는다)
-""" + textnorm_cell() + r"""
+""" + numcopy_cell() + textnorm_cell() + r"""
 
 def repetition_stats(text, min_chars=25):
     # 같은 줄·문장이 되풀이되는지 — v20 INT-WG-002 의 퇴화를 기계로 표시한다.
@@ -245,6 +262,7 @@ def repetition_stats(text, min_chars=25):
 
 ans_path = os.path.join(CONFIG["out_dir"], "answers.jsonl")
 NORM_INFOS = []
+COPY_INFOS = []
 done = set()
 if os.path.exists(ans_path):                      # 다시 돌릴 때 이어서(같은 판 안에서만)
     for l in open(ans_path, encoding="utf-8"):
@@ -272,14 +290,18 @@ with open(ans_path, "a", encoding="utf-8") as fh:
                 out = model.generate(**enc, pad_token_id=tokenizer.eos_token_id, **CONFIG["gen"])
             new_ids = out[0][enc["input_ids"].shape[1]:]
             raw_answer = tokenizer.decode(new_ids, skip_special_tokens=True).strip()
-            # v22 — 파일에 쓰기 전에 표기를 정리한다(공백만, 숫자는 그대로).
+            # v22 — 파일에 쓰기 전에 표기를 정리한다(공백만).
             answer, norm = normalize(raw_answer)
             NORM_INFOS.append(norm)
+            # v23 — 근거에 적힌 값을 그대로 베꼈는지 맞춘다(근거에 없는 숫자만, 계산 없이).
+            answer, copy_info = align(answer, row["user"])
+            COPY_INFOS.append(copy_info)
             rec = {"id": row["id"], "qtype": row.get("qtype", ""), "answer": answer,
                    "new_tokens": int(new_ids.shape[0]), "seconds": round(time.time() - t0, 2),
                    "truncated": int(new_ids.shape[0]) >= CONFIG["gen"]["max_new_tokens"],
                    "repeated": repetition_stats(answer), "model": CONFIG["label"],
-                   "normalized": bool(norm["changed"]), "spaces": norm["spaces"], "gaps": norm["gaps"]}
+                   "normalized": bool(norm["changed"]), "spaces": norm["spaces"], "gaps": norm["gaps"],
+                   "ncopy": int(copy_info["snapped"]), "copied": bool(copy_info["changed"])}
         except Exception as exc:
             rec = {"id": row["id"], "qtype": row.get("qtype", ""), "answer": "",
                    "new_tokens": 0, "seconds": round(time.time() - t0, 2), "truncated": True,
@@ -312,6 +334,7 @@ run = {
     "tokens": {"sum": sum(tok), "median": sorted(tok)[len(tok)//2] if tok else 0, "max": max(tok) if tok else 0},
     "prompt_tokens": PROMPT_TOKENS,
     "textnorm": stats(NORM_INFOS),
+    "numcopy": numcopy_stats(COPY_INFOS),
     "degenerate": sum(1 for a in answers if (a.get("repeated") or 0) >= 3),
     "gen": CONFIG["gen"], "finish_reason": finish,
     "minutes": round((time.time() - started) / 60, 1),

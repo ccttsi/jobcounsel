@@ -708,6 +708,18 @@ html[data-jc-imm] .deck .lic{transform:none}
   html[data-jc-idle]:not([data-jc-imm])[data-jc-idle-n="2"] .row:nth-child(n+6)::before{animation-delay:.5s}
   html[data-jc-idle]:not([data-jc-imm])[data-jc-idle-n="3"] .deck .lic{animation:certTilt 2.4s var(--ease) both}
 }
+/* 화면 분량(2026-12-08) — 큰 화면(≥1000)은 발급 카드의 네 갈래를 2×2로, 설명 문장을 넓게, 예시 검색어를 찾기 칸 오른쪽에 둔다 */
+@media (min-width:1000px){
+  .hero{padding:22px 0 4px;align-items:start}
+  .hero p{max-width:40em}
+  .deck{margin:8px 10px 12px 0}
+  .tally{grid-template-columns:1fr 1fr;column-gap:14px}
+  main:has(>#eg){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:center}
+  main:has(>#eg)>*{grid-column:1/-1}
+  main:has(>#eg)>#sb{grid-column:1}
+  main:has(>#eg)>#eg{grid-column:2;margin:0 0 16px}
+}
+@media (min-width:1000px) and (max-width:1439px){.hero h1{font-size:44px}}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">

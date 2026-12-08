@@ -74,20 +74,23 @@ def sector_of(body):
     return match.group(1) if match else ""
 
 
-def mentioned_refs(answer, blocks, skip=(), limit=MAX_REFS, exclude=()):
+def mentioned_refs(answer, blocks, skip=(), limit=MAX_REFS, exclude=(), blocked=()):
     """답 본문이 이름으로 부른 자료의 번호 — `skip`(이미 인용한 번호)은 빼고, `limit`까지만.
 
     `exclude`(빼야 할 섹터)에 드는 근거는 답이 이름을 불렀어도 더하지 않는다.
+    `blocked`(v23 — 잡음으로 끼운 자리)도 더하지 않는다. «다른 도구» 조각처럼 섹터는 실제여도
+    답이 쓰지 않은 함정이 있기 때문이다.
     """
     text = re.sub(r"\[\[REFS:[^\]]*\]\]", " ", answer or "")
     out = []
     if limit <= 0:
         return out
     banned = {str(s) for s in (exclude or ())}
+    blocked = {int(n) for n in (blocked or ())}
     for num, body in blocks:
         if len(out) >= limit:
             break
-        if num in skip or num in out:
+        if num in skip or num in out or num in blocked:
             continue
         if banned and sector_of(body) in banned:
             continue
@@ -107,11 +110,12 @@ def expected_sectors(record, blocks):
     return [sector_of(body) for _n, body in blocks]
 
 
-def coverage_refs(record, blocks, refs, banned, target=GUIDE_REFS):
+def coverage_refs(record, blocks, refs, banned, target=GUIDE_REFS, blocked=()):
     """자료 안내 답이 «추천한 자료»의 근거를 2개까지 달도록 채운다(FTN-4 v20, `apply()` ③).
 
     대상은 `expect_sectors`(질문의 정답 섹터)에 드는 근거뿐이다 — 답이 안내하는 자료이고,
     빼야 할 섹터(`banned`)는 애초에 들어오지 않는다. 순서는 근거 목록 순.
+    `blocked`(v23 — 잡음으로 끼운 자리)는 빼고 고른다.
     """
     want = {str(s) for s in (record.get("expect_sectors") or [])}
     if not want:
@@ -119,10 +123,11 @@ def coverage_refs(record, blocks, refs, banned, target=GUIDE_REFS):
     sectors = expected_sectors(record, blocks)
     have = list(refs)
     added = []
+    blocked = {int(n) for n in (blocked or ())}
     for idx, (num, _body) in enumerate(blocks):
         if len(have) + len(added) >= target or len(have) + len(added) >= MAX_REFS:
             break
-        if num in have or num in added:
+        if num in have or num in added or num in blocked:
             continue
         sector = sectors[idx] if idx < len(sectors) else ""
         if sector not in want or sector in banned:
@@ -179,6 +184,13 @@ def apply(record, max_refs=MAX_REFS, exclude=None):
         return dict(record), info
 
     bodies = {num: body for num, body in blocks}
+    # v23 — 잡음으로 끼운 자리(배경·다른 도구)는 인용으로 확정하지 않는다. 레코드의 `evidence` 칸에
+    # `distract: True` 로 표시되어 있다(블록 수와 같을 때만 — 다르면 화면 주소로 판정한다).
+    listed = record.get("evidence") or []
+    blocked = set()
+    if len(listed) == len(blocks):
+        blocked = {num for (num, _body), entry in zip(blocks, listed)
+                   if isinstance(entry, dict) and entry.get("distract")}
     refs, seen = [], set()
     for ref in record.get("refs") or []:
         try:
@@ -188,14 +200,15 @@ def apply(record, max_refs=MAX_REFS, exclude=None):
         if 1 <= num <= len(blocks) and num not in seen:
             seen.add(num)
             refs.append(num)
-    extra = mentioned_refs(record.get("answer") or "", blocks, skip=seen, limit=max_refs - len(refs), exclude=banned)
+    extra = mentioned_refs(record.get("answer") or "", blocks, skip=seen, limit=max_refs - len(refs),
+                           exclude=banned, blocked=blocked)
     if len(refs) < max_refs:
         refs.extend(extra)
     info["mentioned"] = extra
     # ③ 자료 안내 답 — 기대 섹터의 근거를 2개까지 채운다(v20). 초안이 단 인용은 그대로 둔다.
     coverage = []
     if record.get("style") == GUIDE_STYLE or record.get("qtype") == "guide":
-        coverage = coverage_refs(record, blocks, refs, banned)
+        coverage = coverage_refs(record, blocks, refs, banned, blocked=blocked)
         refs.extend(coverage)
     info["coverage"] = coverage
     info["skipped"] = [num for num, body in blocks if sector_of(body) in banned]
