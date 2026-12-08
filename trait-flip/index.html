@@ -330,6 +330,30 @@ html[data-jc-imm] .chips,html[data-jc-imm] .trail{display:none}
   html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .rc.in .rc-h .kind{animation:tfKind .5s cubic-bezier(.3,1.2,.4,1) backwards,tfIdleKind 1.1s ease-in-out both;animation-delay:0s,calc(var(--i,0) * 120ms)}
   html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .chips .chip{animation:tfIdleChip .8s ease-in-out both;animation-delay:var(--td,0s)}
 }
+/* 화면 분량(2026-12-08) — 「장점 → 단점」은 조각이 5장까지 나온다.
+   넓은 판에서는 세 줄로 놓아 두 단만 쓰고, 휴대폰은 칩·이어 보기를 한 줄 띠로 접고 질문 이름표를 앞에 붙인다. */
+.main{container:tfmain/inline-size}
+@container tfmain (min-width:860px){.res{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){
+  .chips,.links{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:-2px;padding:5px 2px 2px}
+  .chips{margin-top:3px}
+  .chips::-webkit-scrollbar,.links::-webkit-scrollbar{display:none}
+  .chips>*,.links>*{flex:none}
+  .c-note{display:none}
+  .nx{display:flex;align-items:center;gap:10px}
+  .nx .c-h{flex:none}
+  .nx .links{flex:1;min-width:0;margin-top:0}
+  .pv-tt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gd{gap:2px}
+  .gd li{line-height:1.4}
+  .qq{line-height:1.45}
+}
+@media (min-width:1100px){
+  .main{display:grid;grid-template-columns:minmax(0,23rem) minmax(0,1fr);column-gap:12px;align-items:center}
+  .main>*{grid-column:1/-1}
+  .main>.modes{grid-column:1}
+  .main>.find{grid-column:2;margin-top:0}
+}
 </style>
 <!-- 2026-11-22(C1-59): 공통 브랜드·머리말 층 — 다른 섹터와 같은 겉틀(여백·테마색·개념 아이콘 20px·제목 한 덩어리) -->
 <link rel="stylesheet" href="../assets/brand.css">
@@ -401,7 +425,7 @@ html[data-jc-imm] .chips,html[data-jc-imm] .trail{display:none}
           <div id="awBody"></div>
         </details>
       </section>
-      <section class="card" style="margin-top:10px">
+      <section class="card nx" style="margin-top:10px">
         <div class="c-h"><h2>이어서 볼 자료</h2></div>
         <div class="links">
           <a class="chip" href="../surgery/">서류 해부실</a>
