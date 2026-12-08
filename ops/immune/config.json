@@ -18,7 +18,12 @@
       "reality/data",
       "thermometer/data",
       "triage/data",
-      "data/openapi/MANIFEST.json"
+      "data/openapi/MANIFEST.json",
+      "translator/data",
+      "labor/data",
+      "valuechain/data",
+      "typetalk/data",
+      "parsons/data"
     ],
     "exclude_dirs": [
       "briefing/data",
@@ -37,8 +42,9 @@
       ]
     ],
     "skip_paths_note": "키 경로가 이어서 같으면 그 아래 주소는 점검하지 않는다 — 「일부러 넣지 않은 곳」 기록(안내판의 제외 목록)은 살아 있는 링크가 아니라서다. 제외한 곳의 옮긴 주소는 items 에 따로 수록한다.",
-    "max_urls": 600,
-    "per_host_limit": 30
+    "max_urls": 900,
+    "per_host_limit": 30,
+    "roots_note": "링크 점검 뿌리. 2026-12-09에 정적 섹터 자료 다섯(translator·labor·valuechain·typetalk·parsons)를 더했다 — 사람에게 가리키는 기관 주소가 들어 있는데도 범위 밖이었다. 빼 둔 곳과 이유: briefing·emerging·outlook(날마다·주마다 갈아 끼우는 인용 보도·논문 링크라 원문이 사라진 것이 매주 P0로 쌓인다 — 수집 신선도와 지면 주인이 따로 본다) · company·decalcomania·careernet(레코드마다 붙은 대량 주소로 수집기가 다시 받을 때 갱신) · assistant·taxonomy(비서 말뭉치·분류 사전)."
   },
   "http": {
     "timeout_s": 8,
@@ -264,6 +270,41 @@
       "host": "www.liblicense.kr",
       "reason": "응답이 8~9초로 점검기 한도(8초)를 넘어 「느림」으로 잡힌다 — 2026-12-03 국내 브라우저(exit: KR)로 한국도서관협회 사서자격증 화면(자격제도·공지) 바로 열림 확인. 죽은 링크 아님.",
       "since": "2026-12-03"
+    },
+    {
+      "host": "dart.fss.or.kr",
+      "reason": "금융감독원 전자공시시스템 — 이 점검 환경에서는 TCP 연결이 맺어지지 않아(8·20·30초 모두 시간 초과, DNS 는 61.73.60.200 으로 정상) 「느림」으로 잡힌다. 2026-12-09 국내 브라우저(exit: KR)로 대문·「오늘의 공시」[2026-12-09 02:12] 열림 확인 — 죽은 링크 아님.",
+      "since": "2026-12-09"
+    },
+    {
+      "host": "www.iso.org",
+      "reason": "HTTP 403 — 데이터센터 IP·자동 요청 차단(정상 사이트). 2026-12-09 국내 브라우저(exit: KR)로 대문(ISO 9001:2026·ISO/IEC 27001 등) 열림 확인 — 죽은 링크 아님.",
+      "since": "2026-12-09"
+    },
+    {
+      "host": "www.krx.co.kr",
+      "reason": "HTTP 403 — 데이터센터 IP·자동 요청 차단(정상 사이트). 2026-12-09 국내 브라우저(exit: KR)로 한국거래소 대문(시장지수·공지) 열림 확인 — 죽은 링크 아님.",
+      "since": "2026-12-09"
+    },
+    {
+      "host": "kosis.kr",
+      "reason": "국가통계포털 — 응답이 6~9초로 점검기 한도(8초)에 걸려 「느림」으로 잡힌다. 2026-12-09 이 환경의 curl 로 200(index/index.do, 6.8초) 확인 — 죽은 링크 아님.",
+      "since": "2026-12-09"
+    },
+    {
+      "host": "www.pps.go.kr",
+      "reason": "조달청 — 이 점검 환경에서는 연결이 맺어지지 않는다(12초 시간 초과). 2026-12-09 국내 브라우저(exit: KR)로 조달청 대문(kor/index.do) 200 확인 — 죽은 링크 아님.",
+      "since": "2026-12-09"
+    },
+    {
+      "host": "www.mofa.go.kr",
+      "reason": "외교부 — 쿠키 없는 자동 요청에는 끝 슬래시로 307 을 32번 반복해 curl 이 「넘김」으로 잡는다. 2026-12-09 국내 브라우저(exit: KR)로 대문(/www/index.do, 제목 「외교부 홈페이지에 오신것을 환영합니다」) 열림 확인 — 죽은 링크 아님.",
+      "since": "2026-12-09"
+    },
+    {
+      "host": "www.molit.go.kr",
+      "reason": "국토교통부 — 쿠키 없는 자동 요청에 307 을 반복해(32회) curl 이 「넘김」으로 잡는다. 2026-12-09 브라우저로 대문 열림 확인 — 죽은 링크 아님.",
+      "since": "2026-12-09"
     }
   ],
   "deadline_sources": [

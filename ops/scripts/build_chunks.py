@@ -25,6 +25,13 @@
   · reality/data/reality_stats.json 취업 현실 공식 통계(국가데이터처·교육부·고용노동부 등, 기준시점·출처 표시).
   · thermometer/data/indicators.json 산업별 고용·생산·매출·수출 지표(고용노동부·통계청·한국은행·산업통상부 등, 기준시점 표시).
   · values/index.html              커리어 가치관 카드 24장·6축·소트 방법(자체 작성 — 수퍼 분류의 개념만 참고).
+  · work-filter/data/work-context.json KSCO 세분류 489개의 근무환경 6축·주로 만나는 사람(O*NET 31.0 CC BY 4.0 원자료를 공식 연계표로 잇고 분류 칸마다 가중 평균한 «파생 통계»).
+  · work-filter/data/clusters.json 자료실 기업 명함첩 주소를 시·군·구·산업 분야로 묶은 집계(공식 산업통계가 아님).
+  · decalcomania/data/majors.json  학과 501·개설 학과·학위(전문학사·학사)·학과→직업 「예시 직무」(커리어넷·대학알리미 공개분 정리).
+  · taxonomy/data/taxonomy.json    NCS(고시 제2025-80호)·KECO 2025·KSCO 제8차 분류 계층과 공식 매핑 — 층이름·능력단위 읽는 법만 조각화.
+  · valuechain/data/industries.json 산업 12곳 공정 66단계·역할·단계별 직무(단계는 통용 공정 순서를 자료실이 정리한 것).
+  · manual/index.html              국민취업지원제도 실무 매뉴얼 정본(DATA — 장 6·단계 94·용어 24·기준 숫자 23, 근거 조문 표시).
+  · transit/data/transit.json      재취업 노선도 — 역 22곳·종착역 3·출발 유형 4·경험 자산 21(2026-11-14 확인 참고값).
 
 조각 한 개(400자 이하 — 서버 assistant-proxy 의 근거 상한과 같다)
   {"i": 번호, "s": 섹터 id, "t": 제목, "x": 본문, "u": 자료실 안 주소, "k": 찾기 낱말, "src": 원천, "as_of": 기준}
@@ -259,7 +266,7 @@ LABOR_KW = {
 }
 POLICY_KW = {
     "ui": ["실업급여", "구직급여", "수급자격", "실업인정", "조기재취업수당", "퇴사", "권고사직"],
-    "kuk1": ["국취", "국민취업지원제도", "구직촉진수당", "Ⅰ유형", "1유형", "월 60만원"],
+    "kuk1": ["국취", "국민취업지원제도", "구직촉진수당", "Ⅰ유형", "1유형", "월 60만원", "부양가족", "가족수당", "수당 더"],
     "kuk2": ["국취", "국민취업지원제도", "Ⅱ유형", "2유형", "취업활동비용", "특정계층"],
     "card": ["국민내일배움카드", "내일배움카드", "훈련비", "자부담", "국비", "훈련"] ,
     "exp": ["국민취업지원제도", "취업성공패키지", "취업지원", "훈련", "알선"],
@@ -396,8 +403,8 @@ def kdt_chunks():
         text = (f"{p.get('name', '')}({p.get('label', '')}): {p.get('note', '')}. "
                 f"계좌 차감 상한 {comma(p.get('cardCap'))}원. 특별훈련수당 {'있음' if p.get('specialAllowance') else '없음'}.")
         out.append({"s": "kdt-calc", "t": f"{p.get('name', '')} — {p.get('note', '')}", "x": clip(text),
-                    "u": "./kdt-calc/", "k": kw(p.get("label"), p.get("name"), "국비", "훈련비", "자부담", "내일배움카드",
-                                                "카드", "훈련수당", "국비학원", "학원비", "수강료", "자비"),
+                    "u": "./kdt-calc/", "k": kw(p.get("label"), p.get("name"), "국비", "국비훈련", "훈련", "훈련비", "자부담", "내일배움카드",
+                                                "카드", "훈련수당", "국비학원", "학원비", "수강료", "자비", "K-디지털 트레이닝", "디지털 트레이닝"),
                     "src": f"kdt-calc/data/rules-2026.json#process/{p.get('id', '')}", "as_of": when})
     gen = d.get("general") or {}
     bands = gen.get("bands") or []
@@ -407,7 +414,7 @@ def kdt_chunks():
                 f"(한도 밖 {comma(gen.get('cardLimitExtra'))}원까지). 취업률에 따른 지원율 — {rows}.")
         out.append({"s": "kdt-calc", "t": "국민내일배움카드 — 훈련비 지원율·자부담", "x": clip(text),
                     "u": "./kdt-calc/", "k": kw("국민내일배움카드", "훈련비", "자부담", "자비", "지원율", "취업률", "카드 한도",
-                                                "300만원", "내일배움카드"),
+                                                "300만원", "내일배움카드", "국비", "국비훈련", "훈련", "얼마", "수강료"),
                     "src": "kdt-calc/data/rules-2026.json#general", "as_of": when})
     special = d.get("special") or {}
     tiers = special.get("tiers") or []
@@ -422,7 +429,7 @@ def kdt_chunks():
                 f"자부담 상한 {comma(special.get('selfPayMax'))}원. 훈련비별 자부담 — {'; '.join(rows)}.")
         out.append({"s": "kdt-calc", "t": "특별훈련(KDT·국기·산대특) 자부담 구간", "x": clip(text),
                     "u": "./kdt-calc/", "k": kw("KDT", "케이디티", "국기훈련", "산대특", "특별훈련", "자부담", "훈련비",
-                                                "지원율", "600만원"),
+                                                "지원율", "600만원", "K-디지털 트레이닝", "디지털 트레이닝", "국비", "총 얼마", "수강료"),
                     "src": "kdt-calc/data/rules-2026.json#special", "as_of": when})
     al = d.get("allowance") or {}
     if al:
@@ -431,7 +438,8 @@ def kdt_chunks():
                 f"특별훈련 하루 {comma(sp.get('day5'))}원(월 {comma(sp.get('cap5'))}원 상한)·일반훈련 하루 {comma(ge.get('day5'))}원"
                 f"(월 {comma(ge.get('cap5'))}원 상한), 단시간 과정은 하루 {comma(sp.get('dayShort'))}원·{comma(ge.get('dayShort'))}원.")
         out.append({"s": "kdt-calc", "t": "훈련수당 — 지급 조건과 금액", "x": clip(text),
-                    "u": "./kdt-calc/", "k": kw("훈련수당", "특별훈련수당", "출석", "훈련시간", "140시간", "수당"),
+                    "u": "./kdt-calc/", "k": kw("훈련수당", "특별훈련수당", "훈련장려금", "장려금", "출석", "출석률", "출석일", "80%",
+                                                "훈련시간", "140시간", "수당", "KDT", "국비", "한 달", "얼마"),
                     "src": "kdt-calc/data/rules-2026.json#allowance", "as_of": when})
     return out
 
@@ -1451,6 +1459,10 @@ def theory_chunks():
 #   막힐 때 19상황, 구조화 6상황, 질문 바꾸기 표본, 모순 클라우드 쌍.
 #   문장은 모두 자료실이 새로 쓴 연습용 문장이다(파일 머리말).
 TALK_KW = ["상담 대화", "상담 화법", "발문", "경청", "반영"]
+# 막힘 사례마다 현장에서 먼저 나오는 말 — 화면 태그(무기력·우울·소진)만으로는 «우울감을 호소하는 내담자»가 닿지 않는다.
+TALK_CASE_KW = {
+    "apathy": ["우울감", "우울", "무기력", "소진", "의욕", "하기 싫", "정신건강"],
+}
 
 
 def talk_chunks():
@@ -1480,7 +1492,7 @@ def talk_chunks():
             out.append({"s": "talk", "t": f"{label} — {x.get('k', '')}",
                         "x": pack(f"{x.get('k', '')}: {x.get('sign', '')}", [" " + t + ";" for t in tries],
                                   f" 이어 가는 법: {x.get('next', '')}."),
-                        "u": "./talk/", "k": kw(x.get("k"), x.get("tags"), label, TALK_KW,
+                        "u": "./talk/", "k": kw(x.get("k"), x.get("tags"), label, TALK_KW, TALK_CASE_KW.get(x.get("id")),
                                                   "상황", "대응", "침묵", "반박"),
                         "src": f"talk/data.js#{key}-{x.get('id', '')}", "as_of": d.get("updated", "")})
     stages = d.get("structureList") or []
@@ -1594,13 +1606,487 @@ def translator_chunks():
     return out
 
 
+# ---------------------------------------------------------------- 원천 21 · 직업 현실 리얼 필터(work-filter)
+#   work-context.json 은 KSCO 제8차 세분류 489개 직무의 근무환경 여섯 축(0~100)·주로 만나는 사람을
+#   O*NET 31.0(미국 노동부, CC BY 4.0) 원자료에서 공식 연계표로 이어 만든 «파생 통계»다.
+#   그래서 조각마다 «그 직무의 정확한 측정이 아니라 분류 칸의 가중 평균»임을 밝히고,
+#   직무 이름은 «그 축 값이 높은/낮은 예»로만 쓴다(직무의 성격을 단정하지 않는다).
+WORK_AXIS_KW = {
+    "field": ["현장성", "사무실", "내근", "현장", "야외", "실내"],
+    "people": ["사람 대면", "고객 응대", "민원", "대면", "혼자", "사람 만나는"],
+    "team": ["팀 협업", "팀", "협업", "혼자 맡은"],
+    "screen": ["컴퓨터", "이메일", "화면", "프로그램", "컴퓨터 앞"],
+    "travel": ["이동", "차량", "출장", "운전", "걷기"],
+    "shift": ["교대", "불규칙", "야간", "야근", "주말 근무", "근무 일정"],
+}
+WORK_WHO_KW = {
+    "customers": ["외부 고객", "고객 응대", "민원", "대중"],
+    "care": ["돌봄", "지도", "환자", "학생", "훈련생"],
+    "internal": ["동료", "팀", "조직 안"],
+    "conflict": ["민원", "갈등", "항의", "응대"],
+    "alone": ["혼자", "단독", "집중"],
+}
+
+
+def work_filter_chunks():
+    d = load("work-filter", "data", "work-context.json")
+    jobs = d.get("jobs") or []
+    cov = d.get("coverage") or {}
+    when = d.get("generated_at", "")
+    axes = d.get("axes") or []
+    out = []
+    out.append({"s": "work-filter", "t": "근무환경 프로필 — 여섯 축 읽는 법",
+                "x": clip(f"직업 현실 리얼 필터: KSCO 제8차 세분류 {len(jobs)}개 직무의 근무환경을 여섯 축"
+                          f"({' · '.join(a.get('name', '') for a in axes)}) 0~100으로 적은 자료입니다. "
+                          "0과 100은 축의 양 끝(예: 현장성 0=사무실, 100=현장·야외)입니다. "
+                          "값은 그 직무의 정확한 측정이 아니라 O*NET 원자료를 공식 연계표로 이어 분류 칸마다 가중 평균한 파생 통계입니다"
+                          f"(여섯 축 모두 값이 있는 직무 {cov.get('ksco_sub_groups_all_axes', '')}개, 근거가 없는 축은 비웁니다)."),
+                "u": "./work-filter/",
+                "k": kw("근무환경", "근무 조건", "직업 걸러", "리얼 필터", "여섯 축", "현장성", "사람 대면", "팀 협업",
+                        "컴퓨터", "이동", "교대", "앉아서", "서서 하는", "야간"),
+                "src": "work-filter/data/work-context.json#method", "as_of": when})
+    out.append({"s": "work-filter", "t": "근무환경 프로필 — 원자료와 라이선스",
+                "x": clip("근무환경 프로필의 원자료: O*NET 31.0 Database Work Context·Work Activities(미국 노동부 취업훈련청, CC BY 4.0)를 "
+                          "2018 SOC→2010 SOC→ISCO-08→KSCO 제8차, 그리고 KECO 2025 연계표(모두 공식 표)로 이었습니다. "
+                          "한 KSCO 칸에 여러 O*NET 직업이 이어지면 가중 평균하고, 한 O*NET 직업이 여러 ISCO로 갈리면 무게를 나눠 갖습니다. "
+                          "팀 인원수·연봉·출장 일수처럼 O*NET에 없는 값은 만들지 않았습니다."),
+                "u": "./work-filter/",
+                "k": kw("O*NET", "원자료", "라이선스", "CC BY", "출처", "근무환경 프로필", "연계표"),
+                "src": "work-filter/data/work-context.json#sources", "as_of": when})
+    for ax in axes:
+        aid, name = ax.get("id", ""), ax.get("name", "")
+        cuts = ax.get("cuts") or []
+        mine = [(j.get("profile") or {}).get(aid) for j in jobs]
+        ranked = sorted([(v, j.get("name", "")) for v, j in zip(mine, jobs) if isinstance(v, (int, float))], key=lambda x: -x[0])
+        top = [f"{n} {int(round(v))}" for v, n in ranked[:3]]
+        low = [f"{n} {int(round(v))}" for v, n in ranked[-2:]]
+        cut_txt = f"3등분 경계 {cuts[0]}·{cuts[1]}" if len(cuts) >= 2 else ""
+        out.append({"s": "work-filter", "t": f"근무환경 축 — {name}({ax.get('left', '')} ↔ {ax.get('right', '')})",
+                    "x": pack(f"근무환경 축 「{name}」({ax.get('left', '')} ↔ {ax.get('right', '')}) — 「{ax.get('question', '')}」 0~100, {cut_txt}.",
+                              [f" 값 높은 편 예: {', '.join(top)}.", f" 값 낮은 쪽 예: {', '.join(low)}."] if top else [],
+                              " 직무 이름은 그 축 값의 예시이고 값은 분류 칸 평균(파생 통계)입니다."),
+                    "u": "./work-filter/", "k": kw(name, ax.get("left"), ax.get("right"), WORK_AXIS_KW.get(aid),
+                                                 "근무환경", "근무 조건", [n for _, n in ranked[:2]]),
+                    "src": f"work-filter/data/work-context.json#axis-{aid}", "as_of": when})
+    for wt in d.get("who_types") or []:
+        wid, wname = wt.get("id", ""), wt.get("name", "")
+        picked = [j.get("name", "") for j in jobs if (j.get("who") or {}).get("primary") == wid][:4]
+        out.append({"s": "work-filter", "t": f"주로 만나는 사람 — {wname}",
+                    "x": pack(f"{wname}({wt.get('short', '')}): {wt.get('desc', '')}",
+                              [f" 이 유형이 주된 직무 예: {', '.join(picked)}."] if picked else [],
+                              f" 이 자료에서 이 유형으로 분류된 직무 {len([j for j in jobs if (j.get('who') or {}).get('primary') == wid])}개."),
+                    "u": "./work-filter/", "k": kw(wname, wt.get("short"), WORK_WHO_KW.get(wid), "주로 만나는 사람",
+                                                 "사람", "대면", "혼자"),
+                    "src": f"work-filter/data/work-context.json#who-{wid}", "as_of": when})
+    cl = load("work-filter", "data", "clusters.json")
+    fields = cl.get("fields") or []
+    if fields:
+        rows = []
+        for f in sorted(fields, key=lambda x: -x.get("total", 0))[:10]:
+            reg = (f.get("regions") or [{}])[0]
+            rows.append(f"{f.get('name', '')} {comma(f.get('total', 0))}곳" + (f"({reg.get('region', '')} {reg.get('companies', '')})" if reg else ""))
+        out.append({"s": "work-filter", "t": "산업 분야별 기업 수 — 자료실 기업 명함첩 집계",
+                    "x": clip("산업 분야 29곳의 기업 수(자료실 기업 명함첩 대기업·중견기업·공공기관 주소 집계, 공식 산업통계가 아님): "
+                              + " · ".join(rows) + ". 주소가 공개되지 않은 기업은 지역 집계에서 빠집니다."),
+                    "u": "./work-filter/", "k": kw("산업 분야", "기업 수", "클러스터", "지역", [f.get("name") for f in fields[:4]],
+                                                 "집 근처", "회사가 많은"),
+                    "src": "work-filter/data/clusters.json#fields", "as_of": cl.get("generated_at", "")})
+    regions = cl.get("regions") or []
+    if regions:
+        rows = []
+        for r in sorted(regions, key=lambda x: -x.get("total", 0))[:6]:
+            top = (r.get("fields") or [{}])[0]
+            rows.append(f"{r.get('region', '')} {comma(r.get('total', 0))}곳" + (f"({top.get('name', '')} {top.get('companies', '')})" if top else ""))
+        out.append({"s": "work-filter", "t": "지역별 기업 수 — 집 근처에 어떤 자리가 있나",
+                    "x": clip("지역 162곳의 기업 수(자료실 기업 명함첩 주소를 시·군·구로 묶은 집계, 대기업·중견·공공기관만 담아 중소기업 분포와 다름): "
+                              + " · ".join(rows) + ". 자세한 분야는 리얼 필터에서 지역으로 걸러 봅니다."),
+                    "u": "./work-filter/", "k": kw("지역", "집 근처", "가까운", "기업 수", [r.get("region") for r in regions[:3]],
+                                                 "클러스터"),
+                    "src": "work-filter/data/clusters.json#regions", "as_of": cl.get("generated_at", "")})
+    return out
+
+
+# ---------------------------------------------------------------- 원천 22 · 커리어데칼코마니(decalcomania)
+#   majors.json(학과 501)·jobs.json(직업 552)·edges.json(관계 6,769)은 커리어넷 학과정보·직업백과(한국직업능력연구원)
+#   공개분과 대학알리미 공시를 정리한 것이다. 조각은 «학과에서 이어지는 직업»을 커리어넷이 안내한 «예시 직무»로만 적고,
+#   학위·수업연한·취업률 같은 «집계»도 파생 통계임을 밝힌다(그 직업의 채용 요건을 뜻하지 않는다).
+DECAL_MAJORS = [
+    "경영학과", "경제학과", "세무회계학과", "심리학과", "사회복지학과", "아동가족학과", "유아교육과", "교육학과",
+    "간호학과", "보건행정학과", "임상병리학과", "방사선학과", "작업치료학과",
+    "컴퓨터공학과", "게임공학과", "통계학과", "수학과", "물리학과", "화학과", "생명과학과",
+    "기계공학과", "자동차공학과", "전기공학과", "전자공학과", "화학공학과", "신소재공학과", "산업공학과",
+    "건축학과", "토목공학과", "환경공학과", "식품영양학과", "의류ㆍ의상학과",
+    "행정학과", "법학과", "정치외교학과", "국어국문학과", "영어영문학과", "미디어학과", "광고홍보학과",
+    "관광경영학과", "호텔경영학과", "부동산학과", "체육학과", "디자인학과", "시각디자인학과", "실용음악학과",
+    "항공서비스학과", "반도체학과", "인공지능공학과",
+]
+
+
+def decalcomania_chunks():
+    m = load("decalcomania", "data", "majors.json")
+    meta = m.get("meta") or {}
+    when = meta.get("generated_at", "")
+    majors = m.get("majors") or []
+    by_name = {x.get("name"): x for x in majors}
+    depts = m.get("departments") or []
+    out = []
+    # 학제 — 학위 이름과 수업연한은 대학알리미 2024 공시 값의 집계다.
+    def col_count(col, val):
+        return len([d for d in depts if isinstance(d, list) and len(d) > col and d[col] == val])
+    st = {x.get("name"): x.get("major_count") for x in ((m.get("classifications") or {}).get("school_type") or [])}
+    out.append({"s": "decalcomania", "t": "전문학사·학사 — 2·3년제와 4년제의 차이",
+                "x": clip(f"전문대학(2·3년제)을 마치면 전문학사, 대학교(4년제)를 마치면 학사입니다. 자료실 학과 {len(majors)}개 중 "
+                          f"대학교(4년제) {st.get('대학교(4년제)', '')}개·전문대학(2·3년제) {st.get('전문대학(2·3년제)', '')}개이고, "
+                          f"개설 학과 {comma(len(depts))}개는 학사 {comma(col_count(7, '학사'))}·전문학사 {comma(col_count(7, '전문학사'))}입니다(대학알리미 2024 공시). "
+                          f"수업연한은 4년 {comma(col_count(8, '4년'))}·2년 {comma(col_count(8, '2년'))}·3년 {comma(col_count(8, '3년'))} 순입니다. "
+                          "응시 자격은 학위 이름이 아니라 종목별 응시자격 규정으로 확인합니다(자료실 자격 섹터)."),
+                "u": "./decalcomania/",
+                "k": kw("전문학사", "학사", "전문대", "4년제", "2년제", "3년제", "수업연한", "학위", "편입", "전과", "대졸"),
+                "src": "decalcomania/data/majors.json#degree", "as_of": when})
+    out.append({"s": "decalcomania", "t": "학과→직업 연결은 어떻게 되어 있나(예시 직무)",
+                "x": clip("커리어데칼코마니의 학과→직업 연결은 커리어넷(한국직업능력연구원) 학과정보·직업백과가 안내한 관계뿐입니다 — "
+                          "면허필수(법정 면허 경로)·전공우대(종사자 계열 비중 70% 이상)·관련전공(관련 학과로 안내)·전공무관(계열 분포 최대 40% 미만), "
+                          "그리고 졸업생이 실제 진출한 첫 직업분야 비중(진출통계)입니다. 여기 적힌 직업은 «그 학과에서 이어지는 예시 직무»이며 "
+                          "그 직업의 채용 요건·자격을 뜻하지 않습니다. 자료에 없는 연결은 추정해 채우지 않았습니다."),
+                "u": "./decalcomania/",
+                "k": kw("학과", "전공", "관련 직업", "예시 직무", "진출", "면허", "전공우대", "관련전공", "진출통계", "커리어넷"),
+                "src": "decalcomania/data/edges.json#relation", "as_of": when})
+    cats = (m.get("classifications") or {}).get("major_category") or []
+    if cats:
+        rows = [f"{c.get('name', '')} {c.get('major_count', '')}개" for c in cats]
+        out.append({"s": "decalcomania", "t": "학과 계열 7가지 — 계열별 학과 수",
+                    "x": clip(f"커리어넷 학과 계열은 {' · '.join(rows)}입니다(자료실 학과 {len(majors)}개 기준, 중복 없이 한 계열). "
+                              "계열은 학과를 묶는 표시일 뿐 그 계열 졸업생의 직업이 정해지는 것은 아닙니다."),
+                    "u": "./decalcomania/", "k": kw([c.get("name") for c in cats], "계열", "학과", "전공", "분류"),
+                    "src": "decalcomania/data/majors.json#category", "as_of": when})
+    for nm in DECAL_MAJORS:
+        x = by_name.get(nm)
+        if not x:
+            continue
+        jobs = [str(j) for j in (x.get("related_job_names") or []) if j]
+        certs = [str(c) for c in (x.get("certificates") or []) if c]
+        lic = [str(c) for c in (x.get("required_licenses") or []) if c]
+        fields = [str(f.get("name", "")) for f in (x.get("career_fields") or []) if f.get("name")]
+        emp = (x.get("stats") or {}).get("employment_rate") or {}
+        parts = []
+        if jobs:
+            parts.append(f" 커리어넷 관련 직업(예시): {' · '.join(jobs[:6])}.")
+        if certs:
+            parts.append(f" 관련 자격: {' · '.join(certs[:5])}.")
+        if lic:
+            parts.append(f" 필수 면허: {' · '.join(lic[:3])}.")
+        if fields:
+            parts.append(f" 진출 분야: {' · '.join(fields[:3])}.")
+        tail = f" 학과 취업률 {emp.get('total')}%({emp.get('year', '')}, 한국교육개발원)." if emp.get("total") is not None else ""
+        out.append({"s": "decalcomania", "t": f"{nm} — 이어지는 직업(예시)",
+                    "x": pack(f"{nm}({x.get('category', '')}·{x.get('school_type', '')}) —", parts, tail),
+                    "u": "./decalcomania/", "k": kw(nm, nm.rstrip("과"), x.get("category"), jobs[:4], certs[:3], lic[:2],
+                                                     "전공", "학과", "진로", "직업"),
+                    "src": f"decalcomania/data/majors.json#{x.get('id', '')}", "as_of": when})
+    return out
+
+
+# ---------------------------------------------------------------- 원천 23 · 직업·직무 3대 분류 교차 사전(taxonomy)
+#   taxonomy.json 은 NCS(국가직무능력표준, 고용노동부고시 제2025-80호)·KECO 2025·KSCO 제8차의
+#   분류 계층과 «공식 매핑 파일에 있는 연결만» 담은 교차 사전이다. 능력단위 13,442개를 다 조각으로 옮기면
+#   색인이 무너지므로, 색인의 «층名字(대분류·중분류·세분류)·능력단위 읽는 법»을 정본 문장으로 옮긴다.
+TAX_STEP_KW = ["직무 코드", "직업 코드", "분류", "NCS", "KECO", "KSCO", "능력단위", "세분류", "직업훈련", "훈련과정"]
+
+
+def taxonomy_chunks():
+    d = load("taxonomy", "data", "taxonomy.json")
+    meta = d.get("meta") or {}
+    when = meta.get("generated_at", "")
+    ncs, keco, ksco = d.get("ncs") or {}, d.get("keco") or {}, d.get("ksco") or {}
+    mp = d.get("mappings") or {}
+    ncs_lv, keco_lv, ksco_lv = ncs.get("levels") or {}, keco.get("levels") or {}, ksco.get("levels") or {}
+    units = ncs.get("units") or []
+    notice = ncs.get("notice") or {}
+    out = []
+    out.append({"s": "taxonomy", "t": "NCS 코드 읽는 법 — 대분류부터 능력단위까지",
+                "x": clip(f"NCS(국가직무능력표준, {notice.get('title', '')})는 다섯 층입니다 — "
+                          f"{' · '.join(notice.get('levels') or ['대분류', '중분류', '소분류', '세분류', '능력단위'])}. "
+                          f"대분류 {len(ncs_lv.get('major') or [])}·중분류 {len(ncs_lv.get('middle') or [])}·소분류 {len(ncs_lv.get('minor') or [])}"
+                          f"·세분류 {len(ncs_lv.get('sub') or [])}·능력단위 {comma(len(units))}개이고, 코드는 앞에서부터 층을 따라갑니다"
+                          "(예: 02 경영·회계·사무 → 0201 기획사무 → 020101 프로젝트관리). 근거는 " + str(notice.get("basis", "")) + "입니다."),
+                "u": "./taxonomy/", "k": kw("NCS", "국가직무능력표준", "코드", "대분류", "중분류", "소분류", "세분류", "능력단위", TAX_STEP_KW),
+                "src": "taxonomy/data/taxonomy.json#ncs-levels", "as_of": when})
+    out.append({"s": "taxonomy", "t": "KECO·KSCO 코드 읽는 법과 세 분류의 연결",
+                "x": clip(f"KECO(한국고용직업분류 {keco.get('version', '')})는 대분류 {len(keco_lv.get('major') or [])}·중분류 {len(keco_lv.get('middle') or [])}"
+                          f"·소분류 {len(keco_lv.get('minor') or [])}·세분류 {len(keco_lv.get('sub') or [])}이고, "
+                          f"KSCO({ksco.get('version', '')})는 대분류 {len(ksco_lv.get('major') or [])}·중분류 {len(ksco_lv.get('middle') or [])}"
+                          f"·소분류 {len(ksco_lv.get('minor') or [])}·세분류 {len(ksco_lv.get('sub') or [])}·세세분류 {len(ksco_lv.get('detail') or [])}입니다. "
+                          f"세 분류의 연결은 공식 매핑 파일에 있는 것만 담았습니다 — NCS↔KECO {len(mp.get('ncs_keco') or [])}건(소분류 단위), "
+                          f"KECO↔KSCO {len(mp.get('keco_ksco') or [])}건, NCS 세분류↔훈련과정 {len(mp.get('ncs_training') or [])}건. 없는 연결은 추정해 채우지 않았습니다."),
+                "u": "./taxonomy/", "k": kw("KECO", "KSCO", "한국고용직업분류", "직업분류", "코드", "연계", TAX_STEP_KW),
+                "src": "taxonomy/data/taxonomy.json#mappings", "as_of": when})
+    for mj in ncs_lv.get("major") or []:
+        code, name = str(mj.get("code", "")), mj.get("name", "")
+        mids = [m for m in (ncs_lv.get("middle") or []) if str(m.get("parent")) == code]
+        minors = [m for m in (ncs_lv.get("minor") or []) if str(m.get("parent", ""))[:len(code)] == code and len(str(m.get("parent", ""))) == len(code) + 2]
+        subs = [m for m in (ncs_lv.get("sub") or []) if str(m.get("code", ""))[:len(code)] == code]
+        mine = [u for u in units if str(u.get("code10", ""))[:len(code)] == code]
+        head = f"NCS 대분류 {code} {name} — 중분류: " + " · ".join(f"{m.get('name', '')}({m.get('code', '')})" for m in mids[:6]) + (f" 외 {len(mids) - 6}" if len(mids) > 6 else "") + "."
+        ex = []
+        for u in mine:
+            nm = u.get("name", "")
+            if nm and nm not in ex:
+                ex.append(nm)
+            if len(ex) >= 4:
+                break
+        out.append({"s": "taxonomy", "t": f"NCS 대분류 {code} {name}",
+                    "x": pack(head, [f" 소분류 {len(minors)}·세분류 {len(subs)}·능력단위 {comma(len(mine))}개.",
+                                      (" 능력단위 예: " + ", ".join(ex) + ".") if ex else ""]),
+                    "u": "./taxonomy/", "k": kw(name, [m.get("name") for m in mids[:6]], "NCS", "대분류", "능력단위", "세분류", "직무 코드"),
+                    "src": f"taxonomy/data/taxonomy.json#ncs-major-{code}", "as_of": when})
+    for mj in keco_lv.get("major") or []:
+        code, name = str(mj.get("code", "")), mj.get("name", "")
+        mids = [m for m in (keco_lv.get("middle") or []) if str(m.get("parent")) == code]
+        minors = [m for m in (keco_lv.get("minor") or []) if str(m.get("code", ""))[:1] == code]
+        subs = [m for m in (keco_lv.get("sub") or []) if str(m.get("code", ""))[:1] == code]
+        out.append({"s": "taxonomy", "t": f"KECO 대분류 {code} {name}",
+                    "x": pack(f"KECO(한국고용직업분류) 대분류 {code} {name} — 중분류: " + " · ".join(f"{m.get('name', '')}({m.get('code', '')})" for m in mids[:8]) + (f" 외 {len(mids) - 8}" if len(mids) > 8 else "") + ".",
+                              [f" 소분류 {len(minors)}·세분류 {len(subs)}개."] ),
+                    "u": "./taxonomy/", "k": kw(name, [m.get("name") for m in mids[:6]], "KECO", "한국고용직업분류", "대분류", "직업분류"),
+                    "src": f"taxonomy/data/taxonomy.json#keco-major-{code}", "as_of": when})
+    rows = [f"{m.get('code', '')} {m.get('name', '')}" for m in (ksco_lv.get("major") or [])]
+    out.append({"s": "taxonomy", "t": "KSCO 제8차 대분류 10가지",
+                "x": clip(f"KSCO(한국표준직업분류 제8차, {ksco.get('version', '')}) 대분류 — " + " · ".join(rows) +
+                          f". 중분류 {len(ksco_lv.get('middle') or [])}·소분류 {len(ksco_lv.get('minor') or [])}·세분류 {len(ksco_lv.get('sub') or [])}·세세분류 {len(ksco_lv.get('detail') or [])}입니다."),
+                "u": "./taxonomy/", "k": kw("KSCO", "한국표준직업분류", "대분류", [m.get("name") for m in (ksco_lv.get("major") or [])], "직업 코드"),
+                "src": "taxonomy/data/taxonomy.json#ksco-major", "as_of": when})
+    if units:
+        lv = {}
+        for u in units:
+            k2 = u.get("level")
+            lv[k2] = lv.get(k2, 0) + 1
+        lv_txt = " · ".join(f"level {k2} {comma(lv[k2])}" for k2 in sorted(lv))
+        hours = [u.get("hours") for u in units if isinstance(u.get("hours"), (int, float))]
+        notice_n = len([u for u in units if u.get("in_notice")])
+        ex = []
+        for u in units:
+            nm = u.get("name", "")
+            if nm and nm not in ex:
+                ex.append(nm)
+            if len(ex) >= 3:
+                break
+        out.append({"s": "taxonomy", "t": "NCS 능력단위 — 단위 코드·수준·훈련시간",
+                    "x": pack(f"NCS 능력단위 {comma(len(units))}개(고시 반영 {comma(notice_n)}개) — 코드는 숫자 10자리에 판본 꼬리표(예: _17v2)가 붙고, "
+                                  f"수준은 1~8단계, 훈련시간은 능력단위마다 적혀 있습니다(최대 {comma(max(hours)) if hours else ''}시간).",
+                              [f" 수준별: {lv_txt}."]),
+                    "u": "./taxonomy/", "k": kw("능력단위", "NCS", "수준", "훈련시간", "코드", "능력단위 코드", "훈련과정"),
+                    "src": "taxonomy/data/taxonomy.json#ncs-units", "as_of": when})
+    tr = mp.get("ncs_training") or []
+    if tr:
+        ex = []
+        for x in tr:
+            nm = x.get("training_name", "")
+            if nm and nm not in ex:
+                ex.append(nm)
+            if len(ex) >= 6:
+                break
+        out.append({"s": "taxonomy", "t": "NCS 세분류와 훈련과정 연결 — 어떤 훈련이 있나",
+                    "x": clip(f"NCS 세분류와 직업훈련과정을 이은 연결 {comma(len(tr))}건입니다(고용24·국민내일배움카드 훈련과정 공개분). "
+                              f"훈련과정 이름 예: {', '.join(ex)}. 어느 과정이 내 직무인지 볼 때는 세분류 이름과 훈련과정 이름을 함께 봅니다 — "
+                              "이름이 같다고 같은 훈련은 아니고, 개설 여부·자부담은 훈련기관·연도마다 달라 고용24에서 확인합니다."),
+                    "u": "./taxonomy/", "k": kw("훈련과정", "NCS", "세분류", "직업훈련", "국민내일배움카드", "훈련", ex[:4]),
+                    "src": "taxonomy/data/taxonomy.json#ncs-training", "as_of": when})
+    return out
+
+
+# ---------------------------------------------------------------- 원천 24 · 산업별 공정·밸류체인 지도(valuechain)
+#   industries.json 12곳의 단계(공정)는 산업별로 통용되는 순서를 자료실이 정리한 것이고(특정 기관 분류표를 옮기지 않음),
+#   기업은 자료실 기업 명함첩에서 그 단계를 맡는 곳만 골라 붙였으며, 직무 이름은 NCS 세분류에 실제로 있는 이름이다.
+VALUE_KW = ["밸류체인", "공정", "단계", "산업 구조", "업황", "회사", "직무"]
+
+
+def valuechain_chunks():
+    d = load("valuechain", "data", "industries.json")
+    meta = d.get("meta") or {}
+    when = meta.get("generated_at", "")
+    counts = meta.get("counts") or {}
+    out = []
+    out.append({"s": "valuechain", "t": "산업별 공정·밸류체인 지도 — 무엇을 담았나",
+                "x": clip(f"산업 {counts.get('industries', '')}곳의 공정(밸류체인)을 단계 {counts.get('steps', '')}개로 나누고, 단계마다 하는 일·직무·주의점을 적었습니다"
+                          f"(기업 {counts.get('companies', '')}곳·직무 {counts.get('jobs', '')}개 연결). "
+                          "단계는 산업별로 통용되는 공정 순서를 자료실이 정리한 것이고 특정 기관 분류표를 옮긴 것이 아닙니다. "
+                          "기업은 자료실 기업 명함첩에 있는 곳 가운데 그 단계를 맡는 곳만 붙였습니다. 직무 이름은 NCS 세분류에 실제로 있는 이름입니다."),
+                "u": "./valuechain/", "k": kw(VALUE_KW, "산업", "공정 순서", "라스트마일", "일하는 단계"),
+                "src": "valuechain/data/industries.json#meta", "as_of": when})
+    for ind in d.get("industries") or []:
+        iid, name = ind.get("id", ""), ind.get("name", "")
+        steps = ind.get("steps") or []
+        roles = ind.get("roles") or []
+        terms = [t.get("w", "") for t in (ind.get("terms") or []) if t.get("w")]
+        role_txt = " · ".join(r.get("role", "") for r in roles if r.get("role"))
+        out.append({"s": "valuechain", "t": f"{name} — 산업 구조와 역할",
+                    "x": pack(f"{name}({ind.get('en', '')}) — {ind.get('tagline', '')} {ind.get('structure', '')}",
+                              [f" 자리(역할): {role_txt}."] if role_txt else []),
+                    "u": "./valuechain/#" + iid, "k": kw(name, ind.get("short"), ind.get("en"), terms, "산업 구조", "회사",
+                                                         "어떤 자리", "직군"),
+                    "src": f"valuechain/data/industries.json#{iid}/structure", "as_of": when})
+        seq = " → ".join(f"{s.get('no', '')} {s.get('name', '')}" for s in steps)
+        out.append({"s": "valuechain", "t": f"{name} — 공정 순서 {len(steps)}단계",
+                    "x": clip(f"{name} 공정 순서: {seq}. 단계마다 하는 일과 그 단계를 맡는 직무·기업은 자료실 산업 지도에서 봅니다."),
+                    "u": "./valuechain/#" + iid, "k": kw(name, terms, [s.get("name") for s in steps[:6]], "공정 순서", "단계", "어디서 시작"),
+                    "src": f"valuechain/data/industries.json#{iid}/steps", "as_of": when})
+        for s in steps:
+            jobs = [str(j) for j in (s.get("jobs") or []) if j]
+            out.append({"s": "valuechain", "t": f"{name} {s.get('no', '')}단계 — {s.get('name', '')}",
+                        "x": pack(f"{name} {s.get('no', '')}단계 {s.get('name', '')}: {s.get('what', '')}",
+                                  ([f" 직무: {', '.join(jobs[:4])}."] if jobs else []),
+                                  (f" 현장 메모: {s.get('tip', '')}" if s.get("tip") else "")),
+                        "u": "./valuechain/#" + iid,
+                        "k": kw(name, s.get("name"), jobs[:3], terms[:3], "공정", "단계", "하는 일"),
+                        "src": f"valuechain/data/industries.json#{iid}/step{s.get('no', '')}", "as_of": when})
+    return out
+
+
+# ---------------------------------------------------------------- 원천 25 · 국취 실무 매뉴얼(manual)
+#   manual/index.html 이 들고 있는 DATA 가 국민취업지원제도 실무 매뉴얼의 정본이다 —
+#   C(장 6) · S(단계 94: 장·번호·제목·핵심 문장·주의·근거 조문) · T(용어 24) · N(기준 숫자 23).
+#   단계마다 조각 하나를 두어 «그 자리에서 무엇을 확인하는가»가 근거로 잡히게 한다(문장은 화면 정본 그대로).
+MANUAL_KW = {
+    "소득 발생 신고": ["알바", "아르바이트", "소득 신고", "수당 깎", "감액", "기준금액"],
+    "소득에 따른 감액과 지급 정지": ["알바", "소득", "깎", "감액", "지급 정지", "기준금액"],
+    "전문 심리상담 연계": ["우울", "우울감", "정신건강", "심리상담", "심리안정", "소진", "불안", "상담 연계", "훈련 권유", "권해도"],
+    "직업훈련": ["훈련", "국민내일배움카드", "훈련비", "국비훈련", "수강신청"],
+    "취업지원 유예: 의미, 기간, 사유": ["유예", "긴급복지", "출산", "질병", "간병", "참여 유예"],
+    "유예 절차와 수당 지급 중 유예": ["유예", "재참여", "유예 신청"],
+    "구직촉진수당 지급대상과 지급액": ["구직촉진수당", "60만원", "가족수당", "수당 얼마", "부양가족"],
+    "지급기간과 분할지급": ["분할", "지급기간", "6개월", "몇 달"],
+    "구직활동 이행 인정기준": ["구직활동", "2개", "출석", "인정"],
+    "취업활동비용(Ⅱ유형)": ["Ⅱ유형", "참여수당", "참여장려수당", "취업활동비용", "훈련참여지원수당"],
+    "부정행위의 정의와 성립": ["부정수급", "신고 안", "미신고", "부정행위"],
+    "조건부수급자 운영 개요": ["조건부수급자", "생계급여", "자활", "자활역량평가"],
+    "휴업 지원": [],
+}
+MANUAL_BASE_KW = ["국취", "국민취업지원제도", "실무", "매뉴얼", "고용센터"]
+
+
+def manual_chunks():
+    raw = open(os.path.join(ROOT, "manual", "index.html"), encoding="utf-8").read()
+    # 화면이 쓰는 정본은 index.html 안의 한 줄 JSON(DATA)이다 — 빼내지 않고 그대로 읽는다.
+    i = raw.index("const DATA=")
+    data, _ = json.JSONDecoder().raw_decode(raw, i + len("const DATA="))
+    chapters = {c[0]: c[1] for c in data.get("C") or [] if isinstance(c, list) and c}
+    out = []
+    for row in data.get("S") or []:
+        if not isinstance(row, list) or len(row) < 6:
+            continue
+        ch, no, title, points, caution, cite = row[0], row[1], row[2], row[3] or [], row[4] or "", row[5] or ""
+        chapter = chapters.get(ch, "")
+        parts = [str(p).rstrip(". ") + ". " for p in points[:3]]
+        tail = ("주의: " + str(caution).rstrip(". ") + ". " if caution else "") + ("근거: " + str(cite) + "." if cite else "")
+        out.append({"s": "manual", "t": f"국취 {chapter} {title}",
+                    "x": pack(f"국민취업지원제도 {chapter} 제{ch}장 {title} — ", parts, tail),
+                    "u": "./manual/", "k": kw(title, words(title, 3), chapter, MANUAL_KW.get(title), MANUAL_BASE_KW),
+                    "src": f"manual/index.html#step{ch}-{no}", "as_of": "2026"})
+    numbers = data.get("N") or []
+    for gi in range(0, len(numbers), 5):
+        band = [n for n in numbers[gi:gi + 5] if isinstance(n, list) and len(n) >= 3]
+        if not band:
+            continue
+        rows = "; ".join(f"{b[0]} {b[1]}({b[2]})" for b in band)
+        out.append({"s": "manual", "t": f"국취 기준 숫자 {gi // 5 + 1}",
+                    "x": clip("국민취업지원제도 실무 기준 숫자 — " + rows + "."),
+                    "u": "./manual/", "k": kw([b[0] for b in band], "기준", "금액", "숫자", "중위소득", "기간", MANUAL_BASE_KW),
+                    "src": f"manual/index.html#numbers{gi // 5 + 1}", "as_of": "2026"})
+    terms = data.get("T") or []
+    for gi in range(0, len(terms), 4):
+        band = [t for t in terms[gi:gi + 4] if isinstance(t, list) and len(t) >= 3]
+        if not band:
+            continue
+        rows = "; ".join(f"{b[0]}: {b[1]} — {b[2]}" for b in band)
+        out.append({"s": "manual", "t": f"국취 용어 {gi // 4 + 1} — {', '.join(str(b[0]) for b in band[:2])} 등",
+                    "x": clip("국민취업지원제도 실무 용어 — " + rows + "."),
+                    "u": "./manual/", "k": kw([b[0] for b in band], "용어", "뜻", "무슨 뜻", MANUAL_BASE_KW),
+                    "src": f"manual/index.html#terms{gi // 4 + 1}", "as_of": "2026"})
+    return out
+
+
+# ---------------------------------------------------------------- 원천 26 · 재취업 노선도(transit)
+#   transit.json 은 경력 전환 경로를 지하철 노선도로 그린 화면의 정본이다 — 역 22곳(단계·소요·대상·핵심 안내·
+#   팁·문의처) · 종착역 3가지 · 출발 유형 4가지 · 역마다 확인 질문. 수치·요건은 2026-11-14 확인 참고값이다.
+TRANSIT_KW = ["노선", "환승", "경로", "재취업", "전직", "순서", "어디서부터"]
+
+
+def dur_text(dur):
+    """주 단위 소요를 화면과 같은 말투로(바로 · n주 · n개월 · n년)."""
+    a = (dur or [0, 0])[0]
+    b = (dur or [0, 0])[1]
+    def one(x):
+        if x <= 0:
+            return "바로"
+        return f"{x}주" if x < 4 else (f"{round(x / 4.33)}개월" if x < 52 else f"{round(x / 52, 1)}년")
+    return one(a) if one(a) == one(b) else f"{one(a)}~{one(b)}"
+
+
+def transit_chunks():
+    d = load("transit", "data", "transit.json")
+    when = d.get("checked", "")
+    tiers = {t.get("id"): t for t in d.get("tiers") or []}
+    types = {t.get("id"): t for t in d.get("types") or []}
+    dest_name = {x.get("id"): f"{x.get('name', '')}({x.get('sub', '')})" for x in d.get("dests") or []}
+    groups = {g.get("id"): g.get("name", "") for g in d.get("assetGroups") or []}
+    out = []
+    tier_txt = " · ".join(f"{t.get('name', '')}({t.get('sub', '')})" for t in d.get("tiers") or [])
+    out.append({"s": "transit", "t": "재취업 노선도 — 어떻게 읽나",
+                "x": clip(f"재취업 노선도: 경력 전환을 지하철 노선도로 그린 화면입니다. 역 {len(d.get('stations') or [])}곳을 "
+                          f"소요·난이도로 세 구간({tier_txt})에 나누고, 종착역은 "
+                          f"{' · '.join(t.get('name', '') for t in d.get('dests') or [])} 세 갈래입니다. "
+                          f"{d.get('notice', '')}"),
+                "u": "./transit/", "k": kw("노선도", "재취업", "경로", "순서", "구간", "종착역", TRANSIT_KW),
+                "src": "transit/data/transit.json#notice", "as_of": when})
+    for tp in d.get("types") or []:
+        dest = tp.get("dest") or {}
+        out.append({"s": "transit", "t": f"출발 유형 — {tp.get('name', '')}({tp.get('tag', '')})",
+                    "x": clip(f"{tp.get('name', '')}({tp.get('tag', '')}): {tp.get('desc', '')} 먼저 챙길 것: {tp.get('focus', '')}. "
+                              "종착역 셋 — " + " / ".join(f"{dest_name.get(k2, k2)}: {v}" for k2, v in dest.items()) + "."),
+                    "u": "./transit/", "k": kw(tp.get("name"), tp.get("tag"), tp.get("focus"), words(tp.get("desc", ""), 3), TRANSIT_KW),
+                    "src": f"transit/data/transit.json#type-{tp.get('id', '')}", "as_of": when})
+    for s in d.get("stations") or []:
+        tier = tiers.get(s.get("tier")) or {}
+        core = [str(x) for x in (s.get("core") or [])][:2]
+        out.append({"s": "transit", "t": f"노선도 역 — {s.get('name', '')}",
+                    "x": pack(f"{s.get('kicker', '')} — {tier.get('name', '')}·{dur_text(s.get('dur'))}·난이도 {s.get('diff', '')}/3. 대상: {s.get('who', '')}.",
+                              [" " + c for c in core],
+                              (f" 팁: {s.get('tip', '')}" if s.get("tip") else "") + (f" 문의: {s.get('where', '')}." if s.get("where") else "")),
+                    "u": "./transit/#station=" + str(s.get("id", "")),
+                    "k": kw(s.get("name"), s.get("kicker"), tier.get("name"), "역", "노선", "상담", "신청"),
+                    "src": f"transit/data/transit.json#station-{s.get('id', '')}", "as_of": when})
+    for de in d.get("dests") or []:
+        checks = [str(c) for c in (de.get("checks") or [])][:3]
+        out.append({"s": "transit", "t": f"종착역 — {de.get('name', '')}({de.get('sub', '')})",
+                    "x": pack(f"{de.get('name', '')}({de.get('sub', '')}): {de.get('desc', '')}",
+                              ([f" 예: {', '.join(str(x) for x in (de.get('examples') or [])[:4])}."] if de.get("examples") else [])
+                              + ([" 확인할 것: " + "; ".join(checks) + "."] if checks else [])),
+                    "u": "./transit/", "k": kw(de.get("name"), de.get("sub"), "종착역", "환승", "경력", "연봉", "자격"),
+                    "src": f"transit/data/transit.json#dest-{de.get('id', '')}", "as_of": when})
+    assets = d.get("assets") or []
+    for gi in range(0, len(assets), 5):
+        band = assets[gi:gi + 5]
+        rows = []
+        for a in band:
+            jobs = [str(j) for j in (a.get("jobs") or [])][:3]
+            rows.append(f"{a.get('label', '')} → {a.get('to', '')}" + (f"(직무: {', '.join(jobs)})" if jobs else ""))
+        out.append({"s": "transit", "t": f"경험을 직무 언어로 — {groups.get(band[0].get('group'), '')} {gi // 5 + 1}",
+                    "x": clip("경험 자산을 직무 언어로 바꾸기 — " + "; ".join(rows) + "."),
+                    "u": "./transit/", "k": kw([a.get("label") for a in band], groups.get(band[0].get("group")),
+                                                 "경험", "직무 언어", "이력서", "자산"),
+                    "src": f"transit/data/transit.json#assets{gi // 5 + 1}", "as_of": when})
+    return out
+
+
 def build():
     chunks = (legal_chunks() + law_chunks() + first_year_chunks() + labor_chunks()
               + policy_chunks() + triage_chunks() + kdt_chunks() + surgery_chunks() + interview_chunks()
               + cert_chunks() + cert_schedule_chunks() + hud_chunks() + reality_chunks()
               + thermometer_chunks() + values_chunks()
               + intake_chunks() + vpi_chunks() + portfolio_chunks() + theory_chunks()
-              + talk_chunks() + translator_chunks())
+              + talk_chunks() + translator_chunks()
+              + work_filter_chunks() + decalcomania_chunks() + taxonomy_chunks()
+              + valuechain_chunks() + manual_chunks() + transit_chunks())
     for i, c in enumerate(chunks):
         c["i"] = i
     return {"v": "witw-chunks/1.0.0",

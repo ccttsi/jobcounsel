@@ -118,6 +118,18 @@ function splitRefs(text) {
   return { answer: body.trim(), refs };
 }
 
+/* 아직 시행 전인 제도(정부안·개정안) — 근거에 그런 낱말이 있는데 답이 빠뜨렸으면 안내 한 줄을 붙인다.
+   지침(DESK 의 «아직 시행 전인 제도» 절)이 먼저 말하지만 모델이 자주 빠뜨린다(2026-12-09 실측: 3회 중 1회만 적었다).
+   현장에서 «뉴스와 다른 안내»가 나가지 않게 결정적으로 받쳐 준다 — 근거를 다시 읽어 확인한 사실만 적고, 금액·날짜는 만들지 않는다. */
+const GOVPLAN = /(정부안|개정안|입법예고|국회\s*계류|국회\s*통과\s*전|국회를?\s*통과하지)/;
+const GOVPLAN_NOTE = '\n\n※ 함께 찾은 자료에 아직 시행 전인 정부안·개정안 이야기가 있습니다 — 현행 제도와 나누어 안내하세요(시행일·조건은 확정되지 않았을 수 있습니다).';
+function withGovPlanNote(answer, evidence) {
+  const a = String(answer || '');
+  if (!a || GOVPLAN.test(a)) return a;
+  if (!Array.isArray(evidence) || !evidence.some((e) => e && GOVPLAN.test(String(e.snippet || '')))) return a;
+  return a + GOVPLAN_NOTE;
+}
+
 /* ── 사용량 상한 ─────────────────────────────────────────── */
 const MEM = new Map();          // 표지 → [1분 창 시작, 1분 수, 날짜, 하루 수]
 async function tagOf(request, day) {
@@ -294,7 +306,7 @@ export async function onRequestPost(context) {
     if (byok) {
       return json({
         ok: true,
-        answer: String(byok.answer).slice(0, 4000),
+        answer: withGovPlanNote(String(byok.answer), ev).slice(0, 4000),
         references: Array.isArray(byok.references) ? byok.references : [],
         checked: byok.checked,
         qtype: byok.qtype || '',
@@ -351,7 +363,7 @@ export async function onRequestPost(context) {
   const c = CHECK.check(answer, picked.map((e) => ({ title: e.title, sector: e.sector, url: e.url, snippet: e.snippet })));
   return json({
     ok: true,
-    answer: c.answer.slice(0, 4000),
+    answer: withGovPlanNote(c.answer, ev).slice(0, 4000),
     references: c.references,
     checked: c.fixed,
     qtype,

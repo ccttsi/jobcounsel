@@ -217,7 +217,7 @@
       $('stName').textContent = '아직 판정 전';
       $('stTag').textContent = '사례 단추 또는 축을 고르세요';
       $('live').textContent = '';
-      $('resLine').innerHTML = '위의 사례 단추를 누르거나, 1~5번 축을 하나씩 고르세요. <b>소득·재산</b>만 넣어도 초안이 나옵니다.';
+      $('resLine').innerHTML = '위의 사례 단추를 누르거나, 다섯 축을 하나씩 고르세요. <b>소득·재산</b>만 넣어도 초안이 나옵니다.';
       $('why').innerHTML = '<li>등급이 정해지면 이 자리에 <b>왜 이 등급인지</b>가 숫자와 함께 나옵니다.</li>';
       ['route', 'alongBox', 'todoBox', 'warn'].forEach(function (id) { $(id).hidden = true; });
       Array.prototype.forEach.call(d.querySelectorAll('#ladder i'), function (el) { el.classList.remove('on'); });

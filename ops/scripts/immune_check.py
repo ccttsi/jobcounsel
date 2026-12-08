@@ -294,6 +294,18 @@ class _LimitedRedirect(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
+def same_page(a, b):
+    """주소 끝 슬래시만 다른 것은 같은 자리 — 넘김(moved)으로 세지 않는다.
+
+    기관 누리집 상당수가 `https://www.example.go.kr` → `https://www.example.go.kr/` 로
+    슬래시만 붙여 넘긴다. 그것을 「넘김」으로 적으면 저장 주소를 슬래시 붙은 모양으로
+    바꾸는 일만 수십 건 생긴다(2026-12-09 실측: 넘김 45곳 중 27곳이 이 경우).
+    """
+    if not a or not b:
+        return False
+    return a.rstrip("/") == b.rstrip("/")
+
+
 def classify_http(url, code, final, error, config):
     """HTTP 결과 하나를 판정으로. 죽은 링크와 봇 차단과 일시 오류를 섞지 않는다."""
     verdicts = config["url_verdicts"]
@@ -331,7 +343,7 @@ def classify_http(url, code, final, error, config):
     if code is None:
         return "error", "응답 없음"
     if 200 <= code < 300:
-        return ("moved" if final and final != url else "ok"), ""
+        return ("moved" if final and final != url and not same_page(final, url) else "ok"), ""
     if host in allow:
         # 허용표는 사람이 직접 확인해 「고칠 것이 아님」으로 둔 곳 — 어떤 응답이든 수리 큐로 올리지 않는다.
         return "blocked_allowlisted", f"HTTP {code} (허용표 — 조치 없음)"
@@ -420,7 +432,7 @@ def check_one_curl(entry, config):
         "source": entry["source"],
         "verdict": verdict,
         "http": code,
-        "final": final if final and final != url else None,
+        "final": final if final and final != url and not same_page(final, url) else None,
         "error": why or None,
         "ms": int((time.time() - started) * 1000),
     }
@@ -492,7 +504,7 @@ def check_one_urllib(entry, config):
         "source": entry["source"],
         "verdict": verdict,
         "http": code,
-        "final": final if final != url else None,
+        "final": final if final and final != url and not same_page(final, url) else None,
         "error": why or None,
         "ms": int((time.time() - started) * 1000),
     }
@@ -1222,6 +1234,8 @@ def self_test():
     expect("500", classify_http("https://a.example/p", 500, None, None, config)[0], "error")
     expect("200", classify_http("https://a.example/p", 200, None, None, config), ("ok", ""))
     expect("넘김", classify_http("https://a.example/p", 200, "https://a.example/q", None, config)[0], "moved")
+    expect("끝 슬래시만 다른 것은 넘김 아님", classify_http("https://a.example/p", 200, "https://a.example/p/", None, config)[0], "ok")
+    expect("http→https 는 넘김", classify_http("http://a.example/p", 200, "https://a.example/p", None, config)[0], "moved")
     expect("DNS", classify_http("https://gone.example/", None, None, "Name or service not known", config), ("dead", "도메인 없음(DNS)"))
     expect("시간 초과", classify_http("https://slow.example/", None, None, "timed out", config)[0], "timeout")
     expect("TLS", classify_http("https://bad.example/", None, None, "certificate verify failed", config)[0], "error")
@@ -1295,7 +1309,7 @@ def self_test():
         for line in failures:
             print("   - " + line)
         return 2
-    print("✓ 자가 면역 자기시험 통과 — 판정 17 · 날짜 6 · 마감 4 · 큐 6")
+    print("✓ 자가 면역 자기시험 통과 — 판정 19 · 날짜 6 · 마감 4 · 큐 6")
     return 0
 
 

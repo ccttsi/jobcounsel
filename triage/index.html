@@ -254,7 +254,64 @@ a{color:inherit}
   .seg span,.ladder i,.ps,.seg label:active span,.tabs button svg{transition:none;transform:none}
 }
 html[data-jc-imm] .strip{display:none}
+
+/* ══ 개성 CP21 «응급실 현황 화이트보드» ══
+   다섯 축은 알루미늄 테 화이트보드 한 장에 검정 비닐 테이프로 칸을 나눠 적고, 고른 칸엔 둥근 자석이 탁 붙는다.
+   등급은 등급 색 큰 자석, 판정 카드는 자석 하나로 보드에 붙인 메모. 칸 제목은 보드 마커 글씨 Kirang Haerang.
+   축 번호·왼쪽 색 막대·칸마다 테두리는 걷어 낸다. */
+:root{--tr-board:#fdfdfc;--tr-tape:#2b2d31;--tr-alu:#c5c9cf;--tr-alu2:#9ea4ac;--tr-mark:"Kirang Haerang",var(--sans);--tr-sheen:rgba(255,255,255,.7)}
+:root[data-theme="dark"]{--tr-board:#121722;--tr-tape:#3a4356;--tr-alu:#4a5262;--tr-alu2:#323947;--tr-sheen:rgba(255,255,255,.035)}
+/* 보드: 칸 사이 틈 = 검정 테이프, 바깥은 알루미늄 테 */
+.axes,.axes[class]{gap:3px;padding:3px;background:var(--tr-tape);border-radius:5px;box-shadow:0 0 0 4px var(--tr-alu),0 0 0 5px var(--tr-alu2),0 18px 30px -22px rgba(30,30,40,.5)}
+.board{padding:5px}
+.ax,.ax:focus-within{border:0;border-radius:2px;background:var(--tr-board) linear-gradient(115deg,transparent 35%,var(--tr-sheen) 48%,transparent 62%);padding:9px 11px}
+.ax-n{display:none}
+.ax-h b{font-family:var(--tr-mark);font-weight:400;font-size:21px;letter-spacing:0;line-height:1.1;color:var(--ink)}
+/* 고른 칸 = 자석이 붙은 칸 */
+.seg span{border-radius:6px;position:relative}
+.seg input:checked+span{background:var(--acc-soft);border-color:var(--acc);color:var(--ink);box-shadow:inset 0 0 0 1px var(--acc)}
+.seg input:checked+span::after{content:"";position:absolute;top:-6px;right:-5px;width:17px;height:17px;border-radius:50%;
+  background:radial-gradient(circle at 34% 32%,rgba(255,255,255,.85) 0 2px,transparent 3.5px),var(--acc);box-shadow:0 2px 3px rgba(0,0,0,.28)}
+.chk,.inp,.sel,.ps,.tabs button,.panel,.ib{border-radius:6px}
+/* 휴대폰 판정 띠: 왼쪽 막대 → 등급 자석 */
+.strip{border:0;border-radius:6px;box-shadow:0 0 0 1px var(--line-2)}
+.strip .st-n,.strip[data-lv] .st-n{border-radius:50%;box-shadow:0 2px 3px rgba(0,0,0,.22);background-image:radial-gradient(circle at 34% 30%,rgba(255,255,255,.6) 0 2px,transparent 4px)}
+/* 판정 = 자석으로 붙인 메모 */
+.res{position:relative;border:0;border-radius:3px;box-shadow:0 1px 0 var(--line-2),0 18px 30px -20px rgba(30,30,40,.45)}
+@media (min-width:900px){.res{position:sticky}}
+.res::before{content:"";position:absolute;left:50%;top:-8px;width:20px;height:20px;margin-left:-10px;border-radius:50%;
+  background:radial-gradient(circle at 34% 32%,rgba(255,255,255,.85) 0 2.5px,transparent 4px),var(--acc);box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.lv-n{border-radius:50%;background-image:radial-gradient(circle at 34% 30%,rgba(255,255,255,.55) 0 3px,transparent 6px);box-shadow:0 3px 5px rgba(0,0,0,.24)}
+.lv[data-empty="true"] .lv-n{box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.lv-t b{font-family:var(--tr-mark);font-weight:400;font-size:24px;letter-spacing:0;line-height:1.05}
+.ladder i{height:8px;border-radius:4px}
+.route{border:0;border-radius:3px;border-top:2px solid var(--tr-tape)}
+.rt-k{letter-spacing:0}
+.refhead h2{font-family:var(--tr-mark);font-weight:400;font-size:19px;letter-spacing:0}
+/* 기준 보기 탭: 접기 표시는 오른쪽 끝에 띄워 두고 글자는 정중앙에 */
+.tabs button{position:relative;padding:0 22px}
+.tabs button svg{display:none}
+.tabs button::after{content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);transition:transform .18s}
+.tabs button[aria-expanded="true"]::after{margin-top:-2px;transform:rotate(-135deg)}
+@media (prefers-reduced-motion:no-preference){
+  /* 고르면 자석이 탁 붙음 */
+  html:not([data-jc-imm]) .seg input:checked+span::after{animation:trSnap .4s cubic-bezier(.3,1.6,.5,1) both}
+  html:not([data-jc-imm]) .lv.pulse .lv-n{animation:trSnap .45s cubic-bezier(.3,1.6,.5,1) 1}
+  /* 멍때림: n1 붙은 자석이 차례로 들썩 / n2 판정 자석이 다시 붙음 / n3 사례 단추가 차례로 떠오름 */
+  html[data-jc-idle][data-jc-idle-n="1"] .seg input:checked+span::after{animation:trLift .8s cubic-bezier(.3,1.5,.5,1) both}
+  html[data-jc-idle][data-jc-idle-n="1"] .ax2 .seg input:checked+span::after{animation-delay:.12s}
+  html[data-jc-idle][data-jc-idle-n="1"] .ax3 .seg input:checked+span::after{animation-delay:.24s}
+  html[data-jc-idle][data-jc-idle-n="1"] .ax4 .seg input:checked+span::after{animation-delay:.36s}
+  html[data-jc-idle][data-jc-idle-n="1"] .ax5 .seg input:checked+span::after{animation-delay:.48s}
+  html[data-jc-idle][data-jc-idle-n="2"] .lv-n,html[data-jc-idle][data-jc-idle-n="2"] .res::before{animation:trSnap .7s cubic-bezier(.3,1.6,.5,1) both}
+  html[data-jc-idle][data-jc-idle-n="3"] .ps{animation:trLift .8s cubic-bezier(.3,1.5,.5,1) both}
+  html[data-jc-idle][data-jc-idle-n="3"] .ps:nth-child(2n){animation-delay:.12s}
+  html[data-jc-idle][data-jc-idle-n="3"] .ps:nth-child(3n){animation-delay:.24s}
+  @keyframes trSnap{0%{opacity:0;transform:scale(1.7)}55%{opacity:1;transform:scale(.88)}100%{opacity:1;transform:none}}
+  @keyframes trLift{0%,100%{transform:none}40%{transform:translateY(-4px)}}
+}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Kirang+Haerang&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
 </head>
@@ -396,7 +453,7 @@ html[data-jc-imm] .strip{display:none}
         </div>
         <div class="ladder" id="ladder" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
-      <p class="res-line" id="resLine">위의 사례 단추를 누르거나, 1~5번 축을 하나씩 고르세요. <b>소득·재산</b>만 넣어도 초안이 나옵니다.</p>
+      <p class="res-line" id="resLine">위의 사례 단추를 누르거나, 다섯 축을 하나씩 고르세요. <b>소득·재산</b>만 넣어도 초안이 나옵니다.</p>
       <ul class="why" id="why"></ul>
       <div class="route" id="route" hidden>
         <span class="rt-k">우선 배정</span>
@@ -441,6 +498,7 @@ html[data-jc-imm] .strip{display:none}
 </div>
 
 <script src="./app.js" defer></script>
+<script src="../assets/idle.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script src="../assets/prefs.js" defer></script>
 </body>

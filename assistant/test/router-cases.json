@@ -1,5 +1,5 @@
 {
-  "v": "witw-router-cases/1.0.0",
+  "v": "witw-router-cases/1.0.1",
   "note": "앞단 라우터 시험 문항 — ops/scripts/router_probe.mjs 와 validate_repo.py --only router 가 돌린다. 기대값은 data/legal-constants.json(2026)·data/calc-tables.json 의 산식으로 손계산한 값이다. 값을 고치면 원천과 함께 고친다.",
   "cases": [
     {
@@ -466,6 +466,45 @@
       "id": "consult-13",
       "q": "연말정산 하면 실수령 얼마예요? 월급 300만원",
       "expect": "consult"
+    },
+    {
+      "id": "calc-64",
+      "q": "참여장려수당까지 하면 얼마예요?",
+      "ctx": ["국취 Ⅱ유형 참여수당 20만원 받았어요"],
+      "expect": "calc",
+      "tool": "kukchwi-participation",
+      "complete": true,
+      "values": { "participation": 200000, "encourage": 100000, "total": 300000 },
+      "answerHas": ["300,000원", "앞 질문에서 말씀하신 조건(참여수당)"]
+    },
+    {
+      "id": "calc-65",
+      "q": "훈련장려금은 한 달에 얼마예요?",
+      "ctx": ["국비 KDT 과정을 다니고 있어요. 한 달 출석은 18일쯤 됩니다."],
+      "expect": "calc",
+      "tool": "training-allowance",
+      "complete": true,
+      "values": { "days": 18, "monthly": 180000, "total": 180000 },
+      "answerHas": ["180,000원", "앞 질문에서 말씀하신 조건(출석일수·훈련과정)"]
+    },
+    {
+      "id": "calc-66",
+      "q": "그럼 실수령액은 얼마예요?",
+      "ctx": ["세전 월급은 350만원이에요"],
+      "expect": "calc",
+      "tool": "net-pay",
+      "complete": true,
+      "values": { "monthly": 3500000, "net": 3019960 },
+      "answerHas": ["3,019,960원", "앞 질문에서 말씀하신 조건(세전 월급)"]
+    },
+    {
+      "id": "calc-67",
+      "q": "그럼 실수령액은 얼마예요?",
+      "ctx": ["참여수당 20만원 받았어요"],
+      "expect": "calc",
+      "tool": "net-pay",
+      "complete": false,
+      "why": "앞 턴의 «이름표 없는 금액»(참여수당 20만원)을 월급으로 이어받으면 안 된다 — 입력이 모자라면 «모른다»가 맞다"
     }
   ]
 }
