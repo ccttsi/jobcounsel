@@ -495,7 +495,9 @@ h1.brand>a{min-height:44px;display:inline-flex;align-items:center}.filt .fb,.dri
 }
 /* 연습 문제: 내담자 말은 산호 풍선, 보기는 상담자 답풍선 */
 .drill-c{border-radius:20px 20px 20px 6px;background:var(--bub-c)}
-.op{border-radius:18px 18px 6px 18px;transition:border-color .15s,opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
+/* 보기 글자 광학 정렬(2026-12-09) — 한글 글꼴은 줄 상자 안에서 잉크가 위로 1~2px 떠서, 위아래 같은 안쪽 여백이면 아래가 비어 보인다.
+   아래 여백을 1px 덜고 min-height(0.4px 덧붙던 자리)를 풀어 Pretendard·대체 글꼴 모두 잉크 위아래 차를 1px 안으로 맞춘다. */
+.op{padding:12px 14px 11px;min-height:0;border-radius:18px 18px 6px 18px;transition:border-color .15s,opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
 @media (hover:hover){.op:not([aria-disabled]):hover{border-color:var(--vo);transform:translateX(-4px)}}
 .drill{border-top:1px solid var(--line-2)}
 /* 날짜 띠처럼 가운데 알약 */
