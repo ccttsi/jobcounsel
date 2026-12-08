@@ -160,7 +160,8 @@ function serve() {
       /* 처음(단점→장점)과 방향을 바꾼 상태, 핑퐁으로 다시 돌아온 상태 셋 다 기준 안이어야 한다 */
       const worst = [a, r].reduce((m, x) => (x.screens > m.screens ? x : m), a);
       const bad = errs.length || a.overflow > 0 || r.overflow > 0 || a.smallCount || r.smallCount
-        || a.screens > LIMIT[kind] || r.screens > LIMIT[kind] || a.cards < 3 || r.cards < 3
+        /* 카드는 2~5장 — validate_repo.py check_trait_flip과 같은 기준(2026-12-03부터 2장 허용) */
+        || a.screens > LIMIT[kind] || r.screens > LIMIT[kind] || a.cards < 2 || r.cards < 2
         || a.s2w !== 'true' || r.w2s !== 'true';
       if (bad) fail++;
       console.log(`${bad ? '✗' : '✓'} /${pg} ${w}x${h} ${theme} 뒤집기(방향 전환+핑퐁)  오류 ${errs.length} · 넘침 ${Math.max(a.overflow, r.overflow)} · 44px 미달 ${a.smallCount + r.smallCount} · 화면 ${worst.screens}(기준 ${LIMIT[kind]}) · 카드 ${a.cards}→${r.cards} · 방향 ${a.s2w}/${r.w2s}` +
