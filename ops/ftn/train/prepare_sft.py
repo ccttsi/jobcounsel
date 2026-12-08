@@ -35,6 +35,7 @@ SCHEMA = "witw-ftn-sft/1.0.0"
 DEFAULT_IN = [os.path.join(ROOT, "mlc", "qa"), os.path.join(ROOT, "mlc", "qa", "preview")]
 MIN_ANSWER = 40
 MAX_CHARS_DEFAULT = 4200          # 지침+근거+질문 글자 상한(넘으면 자르지 않고 뺀다 — 질문이 잘리면 학습이 망가진다)
+INJECT_PROMPT_LIMIT = 99999      # 지침+입력이 이보다 긴 레코드에는 잡음을 안 넣는다(v23 — 토큰 상한 3,072 를 넘기지 않게)
 PII = re.compile(r"01[016789][-\s]?\d{3,4}[-\s]?\d{4}|\d{6}[-\s]?[1-4]\d{6}|[\w.+-]+@[\w-]+\.[\w.]+")
 KEEP_STATUS = {"train", "valid"}
 
@@ -79,7 +80,7 @@ def leak_pool():
 
 
 def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, check_leak=True,
-            shape_citations=True, inject_distractors=True):
+            shape_citations=True, inject_distractors=True, inject_tool=True):
     """(조립된 레코드, 보고서) — 파일은 쓰지 않는다. 노트북·시험이 이 함수를 부른다.
 
     `shape_citations`(기본 켬) — `citation.apply()` 로 ① 근거 순서 섞기 ② 답이 부른 자료를
@@ -133,8 +134,8 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
             if question in seen_q:
                 dropped.append((ident, "같은 질문 중복"))
                 continue
-            if inject_distractors:
-                record, dinfo = distractors.inject(record)
+            if inject_distractors and len(record.get("input") or "") + len(guide) <= INJECT_PROMPT_LIMIT:
+                record, dinfo = distractors.inject(record, with_tool=inject_tool)
                 distractor_infos.append(dinfo)
             if shape_citations:
                 record, info = citation.apply(record)
@@ -286,6 +287,8 @@ def main(argv=None):
                     help="근거 순서 섞기·답이 부른 자료 인용 확정을 끈다(FTN-4 이전 판과 같은 모양)")
     ap.add_argument("--no-distractors", action="store_true",
                     help="배경 자료 잡음 주입을 끈다(v20 과 같은 근거 목록으로 재현할 때)")
+    ap.add_argument("--no-tool-noise", action="store_true",
+                    help="«다른 도구» 조각 주입을 끈다(v22 와 같은 배경 잡음만 남길 때)")
     ap.add_argument("--dry-run", action="store_true", help="세어 보기만(파일 안 씀)")
     ap.add_argument("--check", action="store_true", help="커밋된 산출물이 지금 입력과 같은지(CI)")
     args = ap.parse_args(argv)
@@ -294,7 +297,8 @@ def main(argv=None):
     rows, report = prepare(base, allow_draft=args.allow_draft, max_chars=args.max_chars,
                            limit=args.limit, check_leak=not args.no_leak_check,
                            shape_citations=not args.no_citation_shape,
-                           inject_distractors=not args.no_distractors)
+                           inject_distractors=not args.no_distractors,
+                           inject_tool=not args.no_tool_noise)
     report["fingerprint"] = digest(rows)
     if args.tokenizer:
         report["tokens"] = token_lengths(rows, args.tokenizer, args.max_seq_len)
