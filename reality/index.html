@@ -263,6 +263,48 @@ html[data-jc-imm] .ruler .tk{background:none}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
+<link href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style id="reality-survey">
+/* 개성 복구(2026-12-07) — «측량 줄자 + 야장(현장 기록장)»
+   재료: 노란 강철 줄자(검은 눈금 · 숫자) 위에 내 예측 깃발과 실제 측량점 · 카드는 줄 그은 야장 낱장 · 네 단계는 측량 말뚝 번호
+   글꼴: Gasoek One(가석 — 큰 제목 한 줄만, 굵은 현장 표지 결) + Oswald(줄자 숫자·결과 큰 수치·확률) + 본문 Pretendard
+   색: 줄자 노랑 + 먹 눈금 + 내 예측 주황 + 실제 측량 남색
+   구조: 머리 = 현장 표지 제목 → 말뚝 번호 네 단계 → 야장 낱장
+   손맛: 예측을 찍으면 실제 측량점이 줄자 위로 미끄러짐(기존) · 결과 큰 수치는 «눈금 읽듯» 올라옴
+   멍때림: 실제 측량점이 한 번 튐 / 핵심어 말뚝이 차례로 박힘 / 단계 말뚝 번호가 차례로 튐(n 1·2·3) */
+:root{--sign:"Gasoek One","Pretendard Variable",sans-serif;--tape-n:"Oswald","Pretendard Variable",sans-serif;--tape:#f1c232;--tape-ink:#1d1a14;--rule:rgba(31,95,139,.07)}
+:root[data-theme="dark"]{--tape:#d9ab1f;--tape-ink:#141109;--rule:rgba(124,196,240,.05)}
+.hero h1{font-family:var(--sign);font-weight:400;letter-spacing:-.02em;line-height:1.2}
+.kw li{border-radius:3px;background:transparent;border:1.5px solid currentColor;transform-origin:50% 100%}
+.kw li::before{content:"";display:inline-block;width:6px;height:6px;margin:0 6px 1px 0;background:var(--me);transform:rotate(45deg)}
+/* 말뚝 번호 */
+.step b{font-family:var(--tape-n);font-weight:700;font-size:15px;display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:3px;background:var(--tape);color:var(--tape-ink)}
+.step[aria-current="step"] b{color:var(--tape-ink)}
+.step::after{background:var(--ink);border-radius:0}
+.kick{letter-spacing:0}
+/* 야장 낱장 */
+.card{border-color:transparent;background:repeating-linear-gradient(transparent 0 27px,var(--rule) 27px 28px),var(--panel);border-radius:6px}
+/* 줄자 */
+.ruler .tk{height:16px;bottom:-3px;background:repeating-linear-gradient(90deg,var(--tape-ink) 0 1.5px,transparent 1.5px 10%),repeating-linear-gradient(90deg,color-mix(in srgb,var(--tape-ink) 55%,transparent) 0 1px,transparent 1px 2%),var(--tape);background-size:100% 9px,100% 5px,100% 100%;background-repeat:no-repeat;background-position:0 0,0 0,0 0;border:0;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.ruler .tk::after{display:none}
+.scale{font-family:var(--tape-n);font-weight:500;font-size:12.5px;color:var(--muted)}
+.guess output,.res-top .big,.odds b,.facts li .v,.sim output,.bars .vl{font-family:var(--tape-n);font-weight:700;letter-spacing:-.01em}
+.res-top .big{font-size:44px}
+.lines button[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--acc)}
+.lines button[aria-pressed="true"]::before{content:"";display:inline-block;width:8px;height:8px;margin:0 8px 1px 0;background:var(--acc);transform:rotate(45deg)}
+.shield{border-radius:6px}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-jc-imm]) .res-top .big{animation:rsRead .45s cubic-bezier(.2,.8,.25,1) both}
+  html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) .mk.real i::before,html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) .mk.me i::after{animation:rsPing .7s ease-in-out 2}
+  html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .kw li{animation:rsStake .6s cubic-bezier(.2,.8,.25,1) 1;animation-delay:calc(var(--ki,0) * 140ms)}
+  .kw li:nth-child(2){--ki:1}.kw li:nth-child(3){--ki:2}
+  html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .step b{animation:rsPing .6s ease-in-out 1;animation-delay:calc(var(--si,0) * 130ms)}
+  .step:nth-child(2) b{--si:1}.step:nth-child(3) b{--si:2}.step:nth-child(4) b{--si:3}
+}
+@keyframes rsRead{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes rsPing{0%,100%{transform:none}45%{transform:scale(1.3)}}
+@keyframes rsStake{0%{transform:translateY(-8px);opacity:.3}60%{transform:translateY(1px);opacity:1}100%{transform:none}}
+</style>
 </head>
 <body data-jc-tool="reality">
 <div class="wrap">
@@ -304,6 +346,7 @@ html[data-jc-imm] .ruler .tk{background:none}
   <p class="foot">통계 수치는 국가데이터처·고용노동부·교육부·한국교육개발원·한국고용정보원·성평등가족부·한국여성정책연구원이 공표한 자료에서 수치와 요지만 인용했고, 원문 문장과 표는 옮기지 않았습니다. 기관명은 출처를 밝히기 위해서만 씁니다. 민간 조사(헤드헌팅 플랫폼·커리어플랫폼·중소기업중앙회 조사 보도)는 공식 통계와 섞지 않고 참고값으로 표시했습니다. 지원 횟수별 합격 확률은 수학적 모형으로 계산한 값이며 공식 통계가 아닙니다. 데이터셋 버전과 기준일은 화면 아래 출처 목록에 있습니다.</p>
 </div>
 <script src="./app.js" defer></script>
+<script src="../assets/idle.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script>window.JC_FOLD = [{ head: 'h4.fd' }];</script>
 <script src="../assets/prefs.js" defer></script>

@@ -1,15 +1,15 @@
 {
  "schema_version": "1.2.0",
- "updated_at": "2026-12-07T23:09:45+09:00",
- "date": "2026-12-07",
+ "updated_at": "2026-12-08T07:11:00+09:00",
+ "date": "2026-12-08",
  "data_status": "ok",
  "data_status_note": null,
  "runs": {
   "kr-0700": {
    "status": "ok",
-   "updated_at": "2026-12-07T07:09:59+09:00",
-   "last_ok": "2026-12-07",
-   "run_id": "br-20261207-0709"
+   "updated_at": "2026-12-08T07:11:00+09:00",
+   "last_ok": "2026-12-08",
+   "run_id": "br-20261208-0711"
   },
   "global-2300": {
    "status": "ok",
@@ -326,8 +326,32 @@
    "theme_id": "th-employment-indicators-ui",
    "title": "고용 지표·실업급여 변화",
    "summary": "구인·실업·고용보험·임금 지표와 실업급여 수급 조건이 함께 움직인다. 수치 하나가 아니라 지표 간 방향이 어긋나는 지점을 읽어야 상담에서 \"지금 지원해도 되는가\"를 판단할 수 있다.",
-   "updated_at": "2026-12-06T07:11:38+09:00",
+   "updated_at": "2026-12-08T07:11:00+09:00",
    "items": [
+    {
+     "issue_id": "iss-kr-pes-spending-oecd-2026",
+     "title": "공공고용서비스 지출 GDP 0.065% — OECD 평균의 절반, 상담·알선 확충 과제",
+     "source": {
+      "source_name": "더파워(한국고용정보원 OECD 30개국 비교)",
+      "source_url": "https://www.thepowernews.co.kr/view.php?ud=202612021447213245de3f0aa1be_7"
+     },
+     "license": {
+      "name": "언론사 기사(저작권자 보유)",
+      "type": "PRESS",
+      "url": null,
+      "scope": "본문 복제·번역 금지, 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-08",
+      "evidence": "더파워 기사(기사입력 2026.12.07 08:50) 하단 저작권 고지 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
+      "attribution_text": "출처: 더파워 「실업 지원은 OECD 수준인데 재취업 지원은 절반…한국 고용정책의 불균형」(2026.12.7)"
+     },
+     "first_seen": "2026-12-08",
+     "last_updated": "2026-12-08",
+     "track": "B"
+    },
     {
      "issue_id": "iss-kr-retirement-rule-2026",
      "title": "정년제 둔 사업장 23.1% — 30인 미만 20.8%, 300인 이상 95.1%(고용부 사업체노동력조사 부가조사)",
@@ -452,26 +476,6 @@
      "first_seen": "2026-11-17",
      "last_updated": "2026-11-17",
      "track": "B"
-    },
-    {
-     "issue_id": "iss-us-job-openings-sep",
-     "title": "2026년 9월 구인율 4.5%, 큰 변화 없음(미국 노동통계국)",
-     "source": {
-      "source_name": "미국 노동통계국(BLS) The Economics Daily",
-      "source_url": "https://www.bls.gov/opub/ted/2026/job-openings-rate-little-changed-at-4-5-percent-in-september-2026.htm"
-     },
-     "license": {
-      "type": "PUBLIC-DOMAIN",
-      "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
-      "url": "https://www.bls.gov/opub/copyright-information.htm",
-      "attribution_text": "Source: U.S. Bureau of Labor Statistics, The Economics Daily, “Job openings rate little changed at 4.5 percent in September 2026” (November 12, 2026)",
-      "verified": true,
-      "verified_at": "2026-11-16",
-      "evidence": "BLS 저작권 안내(2026-11-16 확인): BLS 발행물은 퍼블릭 도메인. 도표는 글자 표로만 옮기고 그림은 싣지 않음."
-     },
-     "first_seen": "2026-11-16",
-     "last_updated": "2026-11-16",
-     "track": "A"
     }
    ]
   }
@@ -479,34 +483,123 @@
  "keywords": [
   {
    "word": "미국",
-   "count": 19
+   "count": 17
+  },
+  {
+   "word": "직업훈련",
+   "count": 6
   },
   {
    "word": "AI 인재",
    "count": 4
   },
   {
-   "word": "직업훈련",
-   "count": 7
-  },
-  {
    "word": "청년 고용",
    "count": 2
   },
   {
-   "word": "노인일자리",
-   "count": 2
+   "word": "근로시간",
+   "count": 1
   },
   {
-   "word": "고령자",
-   "count": 2
+   "word": "고용보험",
+   "count": 1
   },
   {
-   "word": "지역고용",
-   "count": 2
+   "word": "프리랜서",
+   "count": 1
   }
  ],
  "items": [
+  {
+   "id": "n20261208-01",
+   "issue_id": "iss-kr-workhours-cap-kdi-2026",
+   "theme_id": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-08T07:11:00+09:00",
+   "run_id": "br-20261208-0711",
+   "headline": true,
+   "published_at": "2026-12-07",
+   "source": {
+    "source_name": "KDI(한국개발연구원)·대한민국 정책브리핑",
+    "source_url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156792577",
+    "country": "KR",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-08",
+     "evidence": "정책브리핑 브리핑 페이지(2026-12-08 열람) 하단 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지와 공공누리 1유형 배지 확인.",
+     "attribution_text": "출처: KDI 「KDI FOCUS 근로시간 상한 규제, 어떻게 개선할까?」(2026.12.7), 공공누리 제1유형. 텍스트만 이용했습니다."
+    }
+   },
+   "title_original": "KDI FOCUS '근로시간 상한 규제, 어떻게 개선할까?'",
+   "body_original": "안녕하세요? KDI 김민섭입니다.\n지금부터 오늘 말씀드릴 근로시간 상한 규제의 개선 방안에 대한 연구 결과를 말씀, 브리핑드리도록 하겠습니다.\n먼저, 배포드린 자료 맨 앞쪽에 요약이 되어 있습니다. 그래서 요약된 사항부터 먼저 말씀드리고 차근차근 말씀, 하나씩 말씀드리도록 하겠습니다.\n먼저, 이 연구에서 한 것은 '주 52시간 근로상한제'라고 불리는 근로시간 상한 규제가 기업의 경제적 성과에 미치는 영향을 먼저 실증적으로 분석해 보고, 분석 결과 전체 산업 평균적으로는 경제적인 영향이 미미했다. 이 말은 근로시간 상한 규제가 경제적, 사회적·경제적 비용은 크지 않은 것으로 보인다, 평균적으로는. 그런데 산업별로 나누어 봤더니 제조업 사업체를 중심으로 매출이라든지 고용이 하락한 가능성이 제기된다.\n그래서 이렇게 부문별로 근로시간 규제가 초래하는 경제적 비용에 차이가 있는 것 같으니 전체 52시간이라는 수준 자체는 변화시키지 않더라도 좀 더 근로시간을 유연하게 활용할 수 있도록 하는 제도를 활성화할 필요가 있다는 문제를 제기하려고 합니다.\n다음, 이어서 우리나라의 근로시간 규제 형태가 어떤지, 그 구속력은 얼마나 강한 수준인지에 대해서 국제 비교 분석을 했고요. 이 분석 결과에 있어서도 우리나라 근로시간 상한 규제가 여타 선진국들에 비해서 좀 경직적인 측면이 있다, 라는 말씀을 드리려고 합니다.\n그래서 이 분석 결과들을 바탕으로 볼 때 선택적 근로시간제 그리고 탄력적 근로시간제와 같이 현재 우리의 법에 있는 이 유연근로시간제를 좀 더 잘 활용할 방안을 강구해 봐야 될 것 같다, 라는 정책적 제언을 드리려고 합니다.\n하나씩 말씀드릴 텐데요. 먼저, 브리핑 자료 2쪽을 봐주시면 먼저 1번 '문제의 제기'입니다.\n그래서 왼쪽의 노란색 글씨가 문제인식인데요. 근로시간 상한 규제 목적이 뭐냐? 라고 생각해 보면 우리의 근로자들의 안전과 건강을 확보하는 것 그리고 어떤 측면에서는 근로자들이 비자발적으로 장시간 근로를 하지 않도록 보호하는 것이죠. 그래서 근로시간... 근로자의 근로시간 선택권을 보장하려는 취지가 있다, 이런 것들이 정책 목표다, 라고 할 수 있겠습니다.\n그러나 이런 여느 규제와 마찬가지로 근로시간 상한 규제도 사회적·경제적 비용을 초래하게 됩니다.\n특히 우리가 흔히 얘기하듯이 일감이 몰릴 때 그리고 업무량 변동이 예측하기 어려울 때, 몰아서, 집중해서 일해야 하는 시기가 있는 산업일수록 근로시간 상한을 엄격하게 규제하게 되면 기업의 활동, 고용이라든지 기업의 성과, 매출 같은 이런 것들이 부정적인 영향을 받을 수 있다.\n그래서 이런 사회적·경제적 비용이 있을 텐데 규제의 목표인 근로자의 안전과 건강을 보호하는 선에서 이러한 사회적·경제적 규제 비용이 완화될 수 있도록 방안을 모색하는 것이 바람직할 것입니다.\n이런 관점에서 지난 2019년 이후로 시행된 주 52시간 근로시간... 2018년부터 시행됐죠, 2018년부터 시행된 주 52시간 근로상한제가 기업 성과에 미치는 영향을 추정한 결과가 '그림 1'에 있습니다.\n'그림 1'을 봐주시면 먼저 '그림 1' 위에 있는 노란 글씨가 먼저 첫 번째 결과를 요약하고 있습니다. 주 52시간 근로상한제가 사업체의 고용 및 기업 성과에 미치는 영향은 전체 산업 평균적으로는 미미해 보인다, 통계적·경제적으로 유의미한 효과가 나타나지 않았다는 겁니다.\n이 결과는 '그림 1'에서 회색으로 표시된 추정치들을 보시면 됩니다. 색칠이 되어 있지 않은 것이 300인 이상 사업체이고 색칠이 된 것이 300인 미만 사업체가 되는데, 회색으로 표시된 추정치들 보면 0에 가깝게 그려져 있는 것을 볼 수 있습니다.\n그래서 평균 효과는 크지 않은 것 같다. 평균적으로, 이거 해석해 보자면 주 52시간 상한제가 초래하는 경제적 비용이 평균적으로는 크지 않은 것 같다, 라고 해석할 수 있을 것 같고요.\n그런데 산업별로는 차이가 있는 것 같다, 라는 게 두 번째 결론입니다.\n그래서 노란색으로 표시된 것이 제조업 사업체이고 파란색으로 표시된 것이 서비스업 사업체인데, 제조업 사업체일수록 추정치가 좀 더 마이너스 쪽으로 가 있는 것을 볼 수 있고, 이 결과로 볼 때는 제조업 사업체들의 어떤 경제적 성과가 주 52시간 상한제에서 여타 산업에 비해서 좀 더 부정적인 영향을 더 많이 미쳤을 수 있겠다, 라는 가능성이 제기됩니다.\n그래서 4쪽의 노란색 글씨에서 결론을 다시 정리하고 있는데요.\n제조업 사업체를 중심으로 고용과 매출이 감소하는 양상이 나타나고, 그렇다면 이 근로시간 상한 규제의 경제적 비용이 제조업 사업체를 중심으로 나타나고 있을 수 있다, 적어도 산업별 또는 어떤 사업체별 특성에 따라서 이질적일 것으로 판단이 된다. 그래서, 그렇다면 이 비용이 크게 발생하고 있는 부문에서는 좀 더 근로시간 규제를 완화한다든지 근로시간이 좀 더 유연하게 활용될 수 있도록 어떤 수단을 마련해 줄 필요성이 제기됩니다.\n그럼 이러한 수단이 지금 우리 제도에 없느냐 하면 그렇지 않습니다. 4쪽 아래의 노란색 글씨를 봐주시면 일률적인 근로시간 상한 규제의 보완장치로서 이미 탄력적 근로시간제와 선택적 근로시간제가 도입된 바가 있습니다.\n탄력적 근로시간제는 일감이 많은 주에는 근로시간을 늘릴 수 있도록 하고 다른 주에는 대신 근로시간을 줄일 수 있도록 함으로써 평균 근로시간이 주당 52시간 이내로 들어올 수 있도록, 최대 근로시간을 넘지 않는 선에서 근로시간을 유연하게 배분할 수 있도록 하는 제도이고요. 이거는 사업주의 주도로 하게 되는 제도입니다.\n한편, 선택적 근로시간제는 일정 기간, 그러니까 1개월 단위 등으로 정해진 단위 기간 내에서 업무의 시작·종료시간 그리고 언제, 언제 얼마만큼 길게 일할지를 근로자가 자율적으로 선택할 수 있도록 하는 제도입니다.\n이 두 가지 유연근로시간제는 연간 근로시간 총량은 변화시키지 않고 연간 근로시간 총량은 주 평균... 평균 주 52시간 이내로 들어올 수 있도록 하는 선에서 근로시간을 언제 더 많이 쓰고 언제 더 적게 쓸 건지를 배분할 수 있도록 하는 제도적 장치입니다.\n저희 연구 결과 실제로 선택적 그리고 탄력적 근로시간제를 활용하는... 하고 있는 사업체에서는 주 52시간 상한제가 기업의 성과에 미치는 부정적인 영향이 나타나지 않은 것으로 나타납니다. 이 결과가 '그림 2'에 나타나 있는 것이고요.\n여기서는 노란색으로 표현된 것이 유연근로를 시행하지 않고 있는 사업체입니다. 유연근로를 시행하지 않고 있는 이 노란색으로 표시된 사업체들은 추정치들이 보통 마이너스 쪽으로 나타나고 있어서 주 52시간 근로 상한 규제로 부정적인 영향을 받고 있는 사업체들이 주로 유연근로를 시행하지 않고 있는 사업체라는 것을 알 수 있습니다.\n그다음에 파란색으로 표시된 것이 유연근로를 시행하고 있는 사업체가 그렇지 않은 사업체에 대비해서 상대적으로 얼마나 효과가 더 있었느냐, 라는 것입니다.\n그러니까 해석을 할 때 조금 유의할 부분이 있어서 혹시 이 그림에서 숫자를 인용하시고 싶은 기자님께서는 조금 확인하셔야 될 부분이 있는데요. 유연근로 미시행으로 표시된 노란색 부분은 그냥 숫자 그대로 인용해 주시면 되고, 파란색으로 표시된 유연근로 시행 사업체에서 주 52시간 상한제 영향이 어떻게 되었느냐를 숫자로 쓰고 싶으시면 해당 카테고리의 노란색과 파란색을 더하면 됩니다.\n예를 들어서 그림 1... '그림 2' 왼쪽에 색칠된 유연근로 미시행 노란색 사업체를 보시면 300인 미만의 유연근로 미시행 사업체는 그냥 숫자 그대로 -6.7%라고 읽으시면 되고, 그다음에 유연근로를 시행하고 있는 300인 미만 사업체를 보시고 싶으면 300인 미만에 노란색 마름모 색칠된 사업체의 효과 더하기 파란색 네모로 표시된 300인 미만 상대효과 추정치를 더해야 됩니다.\n그러면 이 더한, 지금 보실 수 있는 게 노란색 마름모와 파란색 네모가 숫자가 절댓값으로 비슷한 것을 보실 수 있기 때문에 이 두 가지를 더하면 거의 0에 가깝게 되죠. 그러면 유연근로를 시행하고 있는 사업체에서는 적어도 주 52시간 근로시간 상한 규제가 부정적인 영향을 미치고 있는 것은 아닌 것으로 나타난다, 라고 해석할 수 있겠습니다.\n그런데 이러한 탄력적·선택적 근로시간제가 잘 활용되고 있느냐, 그러면 그렇지 않은 것으로 보입니다. 5쪽 아래에 노란 글씨로 표시된 것처럼 탄력적 근로시간제를 활용하는 근로자의 비율이 5.02%이고, 선택적 근로시간제를 활용하고 있는 비율은 4.58%에 그치고 있습니다.\n이 두 가지의 유연근로제도를 왜 이렇게 활용하기가, 잘 활용이 되지 않느냐를 확인하기 위해서 저희가 '표 1'에 나타난 것처럼 경제협·단체들을 대상으로 정성적으로 이 이슈에 대해서 설문조사를 했고요.\n유연근로시간제가 왜 활용하기 어려운지, 그러면 어떻게 개선하면 좋겠는지에 대해서 경영계의 주요 의견은 근로일별로 사전에 근무계획을 수립하는 절차가 까다롭고, 그래서 예측하기 어려운 어떤 업무량 변동에 대응하기 어려운 점이 있고, 그다음에 근로... 기존에 계획했던 것 대비 근로시간을 변경하려고 한다든가 상황이 변했을 때 그 변경 절차가 굉장히 엄격하고 행정적인 부담이 있다. 그리고 근로시간을 정산하는 어떤 단위 기간이 짧게 설정되어 있어서 실제로 활용하기에도 제약이 있다, 라는 의견들이 주로 있었습니다.\n그럼 이러한, 지금까지는 실증분석 결과를 바탕으로 근로시간 상한 규제가 미치는 어떤 경제적 비용에 대해서 가늠을 해보았고요. 그다음에 이 탄력적·선택적 근로시간제와 같은 유연근로시간제가 필요한 것 같다, 라는 말씀을 드렸습니다.\n그렇다면 여타 선진국들에서는 근로시간 상한을 어떻게 규제하고 있고 우리나라는 다른 국가들에 비해서 상한 규제 수준과 구속력이 어느 정도 되는지를 분석해 본 것이 6쪽부터입니다.\n6쪽 중간에 있는 동그라미 1, 2, 3번이 근로시간 규제를 국제적으로 비교하기 위해서 세운 기준입니다. 그래서 비교의 기준 척도라고 보실 수 있고요.\n첫 번째 기준은 원칙적인 근로시간 허용범위입니다. 법정근로시간과 최대근로시간을 어느 수준으로 선택해서 원칙적으로는 몇 시간까지 근로할 수 있도록 허용하고 있느냐, 여기에 저희가 주로 국제 비교할 때 하는 기준이고요.\n두 번째는 상시적 예외 허용 여부 내지는 상시적 구속력입니다. 구속력에 차이가 있다, 법정근로시간 또는 최대근로시간을 노사가 합의할 경우에 상시적으로 넘어서 연간근로시간의 총량을 허용하는... 확대하는 것이 허용되는지 여부입니다.\n예를 들어서 노사가 합의하에 주 52시간을 넘어서 우리는 주 54시간 일하기로 했다, 연중 내내. 이렇게 된 근로계약이 허용되는지 여부를 파악한 것이고요.\n그다음 3번은 일시적 구속력입니다. 이렇게 2번처럼 상시적으로 주 52시간을 넘어가는 것은 허용하지 않더라도 그러면 연평균 52시간 이내로 들어올 수 있도록 하는 선에서 잠깐 52시간 넘어서 일하고 대신에 그다음에는 52시간 아래로 들어오게 함으로써 평균적으로만 주 52시간 안으로 들어오면 그 정도는 허용할 수 있다, 이러한 예외가 허용되는지 여부를 판단하는 기준입니다.\n방금 말씀드린 선택적·탄력적 근로시간제 같은 유연근로시간제가 이 3번 기준에 해당됩니다.\n그러면 이 세 가지 척도에 대해서 각각 분석한 결과를 말씀드리겠습니다.\n먼저, 7쪽의 '그림 3'에 1번과 2번에 대한 답이 요약되어 있는데요. 7쪽 노란색 글씨에서 나타난 것처럼 우리나라의 법정근로시간은 OECD 평균 수준으로 나타나고, 최대근로시간은 다소 평균보다는 긴 것으로 나타납니다.\n그림 3번의 노란색 점들이 법정근로시간이고 파란색 점들이 최대근로시간입니다.\n법정근로시간을 보시면 우리나라, 중간쯤에 있는 우리나라를 비롯한 많은 국가들이 주 40시간을 기준으로 선택하고 있는 것으로 나타나고요. 최대근로시간을 봐주시면 우리나라가 주 52시간이니까 여타 국가들보다 다소 긴 것으로 보입니다.\n참고로 우리나라보다 최대근로시간이 길게 설정된 국가들이 6개 국가가 있고, 이 그림에 수직선으로 파란색, 옅은 수직선으로 표시된 국가들은 최대근로시간을 설정하지 않고 있는 국가들입니다. 그래서 이 국가들은 우리나라보다 근로시간 규제가 최대근로시간 수준 측면에서 원칙적으로 좀 유연한 것으로 판단할 수 있는 것이죠.\n그런데 이 12개국을 제외하면 우리나라의 최대근로시간이 제일 긴 거니까 우리나라의 원칙적인 근로시간 허용범위는 다소 유연한 것으로 보인다, 라는 것이 첫 번째 답입니다.\n그다음, 2번 기준에 대한 답을 확인해 보려고 합니다.\n2번 기준은 상시적인 구속력이었죠. 노사가 합의하면 최대근로시간을 1년 연중 내도록 넘어서 초과하여 근로할 수 있느냐, 이것이 허용되는지 여부인데, '그림 3'에 색칠이 되어 있는지 여부로 표시를 할 수 있습니다. 색칠이 되어 있으면 상시적인 구속력이 강한 것이고, 색칠이 되어 있지 않으면 구속력이 약한 것입니다.\n그럼 우리나라의 경우에는 법정근로시간은 색칠이 되어 있지 않으니 상시적 구속력이 약하고, 최대근로시간은 구속력이 강한 것으로 나타납니다.\n여타 국가들을 비교해 보시면 노란색 점들은 대개 색칠이 되어 있습니다. 그래서 다른 유럽 국가들을 중심으로 많은 선진국들은 법정근로시간부터 장벽을 일단 높게 세우고 있는 것이고요.\n다만, 최대근로시간을 보시면 한 절반 정도의 국가들은 최대근로시간이 없거나 그다음에 상시적 구속력이 약하도록 설정해 놓은 반면에 우리나라는 최대근로시간에 색칠이 되어 있다는 의미는 최대근로시간에 대한 구속력이 강하고 경직적이다.\n주 52시간을 넘어서는 근로계약은 불법으로 하고 있습니다. 그래서 노사가 합의하더라도 법적으로 허용되지 않는다는 점에서 우리나라는 규제가 강하다.\n그래서 정리를 하면 우리나라는 법정근로시간의 규제는 약하고 최대근로시간의 규제는 강한 것으로 나타납니다. 다시 표현해 보면 주 5시간 이내의 근로에 대해서는 유연하게 규제, 큰 규제 없이 적용하고 있는 반면에 주 52시간을 넘어서는 순간부터는 굉장히 경직적으로 규제하고 있다고 해석할 수 있겠습니다.\n그다음 3번의 일시적인 구속력의 척도로 비교해 본 것이 '그림 4'입니다. '그림 4'를 보시면 이 일시적 구속력이라는 것은 다시 말씀드리면 평균 근로시간은, 연평균 근로시간은 예를 들어서 주 52시간을 넘어서지 않도록 하면서도 일시적으로는 주 52시간을 넘어설 수 있도록 하는 어떤 제도들이 마련되어 있는지 여부를 비교한 것이고요.\n'그림 4'에 보시면 막대로 표시된 것들이 유연근로시간제의 단위 기간으로 해석하실 수 있겠습니다.\n예를 들면 이 단위 기간이 2주라고 하면 2주 평균 근로시간이 최대근로시간 이내로 들어와야 되고... 된다는 뜻입니다. 그래서 예를 들어 우리나라 같은 경우 주 52시간이 최대근로시간이니까 한 주에 주 54시간 근로했으면 단위 기간이 2주일 경우 그다음 주에는 50시간 이내로 근로를 해야 되는 거죠.\n그래서 이 단위기간이 길면 규제가 유연한 것이고 단위기간이 짧으면 규제가 경직적이다 또는 엄격하다, 라고 볼 수 있겠습니다.\n이 노란색으로 표현된 것이 기본 단위기간입니다. 노사 협의 없어도 사용자가 그냥 정해서 설정할 수 있는 단위기간이 어느 정도로 길게 설정되어 있냐, 라는 것이고, 최대 단위기간이라는 것은 기본 단위를 넘어서 노사가 협의하면 이 단위기간을 길게 늘릴 수 있도록 많은 국가들이 법을 만들어놓고 있습니다. 그러면 이 최대 단위기간이라는 것은 노사가 합의해서 단위기간을 늘릴 때 얼마나 길게까지 늘리도록 허용이 되느냐, 라는 뜻입니다.\n이 기본 단위기간과 최대 단위기간을 국제적으로 비교해 봤더니 이런 일시적인 구속력을 완화할 수 있는, 예외를 허용하는 국가들을 비교해 본 결과 우리나라는 기본 단위기간이 2주, 최대 단위기간도 26주인데 이것은 다른 국가들에 비하면 굉장히 짧은 것으로 나타납니다. 여타 국가들은 최대 단위기간이 1년까지도 나타나고 있기 때문에 이 측면에서도 우리나라는 최대근로시간에 대한 규제가 엄격하다.\n지금까지 결과를 종합하면 10쪽의 위에 있는 노란 글씨를 봐주시면 우리나라는 주 52시간 이내에 대한 근로는 굉장히 유연한 반면에 주 52시간을 초과하는 근로에 대해서는 경직적으로 규제하고 있다, 라고 판단이 됩니다.\n그래서 지금부터 결론과 정책제언을 마지막으로 말씀드리려고 하는데요.\n지금까지 분석 결과, 실증분석 결과와 국제비교 결과를 생각해 보면 실증분석 결과로 볼 때는 주 52시간 상한제의 경제적 비용이 전체 산업 평균적으로는 크지 않은 것 같지만 일부 기업집단 내지는 일부 산업에서는 좀 이런 제약이 크게 발생하고 있는 것으로 판단이 되고요. 그다음에 국제비교 분석 결과에서는 우리나라의 최대근로시간 또는 근로시간 상한 규제가 경직적인 측면이 있다, 라고 정리될 수 있겠습니다.\n그럼 이 두 가지 분석 결과를 바탕으로 생각해 보면 근로시간 상한을 주 52시간을 54시간으로 늘린다든지 이렇게 높이는 것 자체는 조금 성급한 것 같다, 라는 생각이 듭니다. 왜냐하면 이미 주 52시간 이내로는 근로시간 규제가 굉장히 유연하기 때문입니다.\n그래서 만약에 최대근로시간 자체를 옮겼을 때는 근로자의 건강과 안전의 보호 그리고 장시간 근로를 예방함으로써 근로자의 근로시간 선택권을 보장하겠다, 라는 이런 근로시간 규제 본래 목적을 달성하기 어려울 것이라는 우려가 제기됩니다.\n그렇다면 그것보다 먼저 우리가 유연근로시간제를 활용하는 것이 좀 더 먼저 논의해 봐야 되는 지점인 것 같다, 라는 것이 저의 제안, 이 연구의 제안입니다. 유연근로시간제를 어떻게 개선할 수... 개선하고 이것을 활성화하도록 할 수 있을 것인가에 대한 좀 더 구체적인 방안들을 11쪽에 정리해 두었습니다.\n첫 번째는 유연근로시간제의 정산 단위기간을 확대할 필요가 있다. 근로시간의 정산의 기준이 되는 단위기간을 확대해서 여타 국가들보다 우리나라가 이게 짧게 나타나고 있는 측면이 있으니 이 단위기간을 좀 더 확대함으로써 기업들이 이것을 활용하기 좀 더 좋게 만들어 보자, 라는 것이 첫 번째 제안이고요.\n두 번째는 앞서 경영계 대상의 유연근로시간 활용의 애로점에 대한 조사를 해보았더니 활용 요건이 까다롭다, 라는 의견이 있었던 만큼 예측하기 어려운 업무량 변동에 용이하게 대응하도록 하기 위해서는, 이 제도가 이용될 수 있도록 하기 위해서는 유연근로시간제의 활용 요건을 좀 더 간소화할 필요가 있겠습니다.\n예를 들어서 일별로 사전에 근로계획을 먼저 설정을 해야 되는데요. 이런 일별 계획을 주별 계획으로 완화시켜준다든지 이런 것들, 방안들을 논의할 수 있겠습니다.\n그다음에 이거 먼저 말씀드린 1번과 2번 제안은 사실 사업주 내지는 기업에게는 노동 투입을 유연하게 조정할 수 있으니 좋은 정책인데 근로자 입장에서는 우려가 제기되는 것이 사실입니다. 내가 원한 내... 나의 어떤 니즈가 아니라 기업의 니즈에 의해서 근로시간이 변동성이 있게 되고, 특히 집중해서 일하는 시간에 초장시간 근로를 하게 될까봐 노동계에서 우려가 제기되고 있는 부분입니다.\n따라서, 이런 1번·2번과 같은 유연근로... 근로시간의 유연화 제도를, 정책을 추진하기 위해서는 근로자의 권리 보장을 확실히 하는 것이 중요한 필요조건이라고 하겠습니다.\n예를 들어서 근로자의 건강권을 보장하기 위해서는 1일에 최대 몇 시간까지 근로할 수 있는지를 설정한다든지, 그다음에 노사 협의하에 충분한 휴식시간의 설정 그리고 건강 보호 조치의 마련 같은 것들이 반드시 필요하겠고요.\n한편, 근로자에게도 어떤 기업의 노동 투입을 유연화하게 조정해야 되는 기업의 수요에 협조하는 대신에, 근로자에게도 좀 더 뭔가 좋은 방안들을 제시해야 될 것입니다.\n그런 것들을 생각해 보자면 근로시간을 유연하게 하게 하는 대신에 연간근로시간은 총량은 좀 줄여주는 방식, 그래서 특정 주에 길게 일했으면 다른 주에 좀 더 짧게 일할 수 있고, 짧게 일하는 크기를 좀 더 늘리면 연간근로시간 총량을 줄일 수 있겠습니다.\n또는 경제적 보상을 높이는 거죠. 초과근로가 정말로, 최대 근로시간을 넘어서는 초과근로가 정말로 사회적 내지는 경제적으로 생산적인 것이라면 거기서 발생하는 경제적인 편익이 있을 것이고, 이것을 근로자와 기업이 합리적으로 나눠 가질 수 있는 협의가 있어야 되겠습니다.\n1, 2, 3번이 유연근로 시간의 개선 방안에 대해 말씀드린 것이고요. 4번이 좀 더 근본적인 내지는 원론적인 제안입니다. 이 연구를 하면서 개인적... 연구자들이 느끼게 되는 지점 중의 하나는 노사 협의에 바탕한 근로시간 운영체계의 구축이 필요하다는 것입니다.\n지금 우리가 국제비교에서 살펴본 많은 여타 선진국들은 단체협약 내지는 노사 간의 협의에 의해서 근로시간을 운영하는 체계가 잘 마련되어 있고, 그렇기 때문에 국가가 법으로 최대근로시간 이런 것들을 업종별로 정해주지 않더라도, 개별 사업장과 산업의 상황에 맞게 노사가 합의해서 유연하게 근로시간을 설정하고 근로시간을 유연하게 운영할 수 있는 여지가 마련되어 있습니다.\n반면에 우리나라는 노사 간의 협의에서 이런 것들을 설정하는 체계가 잘 마련되어 있지 않다 보니까 국가에서 업종별로 어떻게 근로시간을 설정해 줘야 되는지 이런 것들을 국가가 다 논의하도록 하게 하고 있고, 이런 것들이 국가 입장에서는 복잡다단한 현실의, 다양한 사업체들의 다양한 현실을 반영하면서 이 근로시간 규제를 만드는 것이 어려움에 봉... 이러한 어려움에 봉착하게 됩니다.\n따라서 근본적으로는 근로자대표제의 활성화와 유연근로제의 활성화 등을 통해서 노사 간의 자율적인 협의에 따라서 근로시간을 운영할 수 있도록 체계를 마련하고 지원할 필요가 있겠습니다.\n마지막으로, 근로시간 법제의 본래 목적이 근로자의 건강과 안전의 보장 그리고 근로자의 자발적인 근로시간 선택권 보호라는 것을 강조하고 싶습니다.\n최근에 최대근로시간 규제 완화 관련해서 경제적인 또는 국가경쟁력에 대한 논의가 많은데 그 이면에 있는 규제 본래 목적을 생각해서 근로자들의 건강과 안전을 확보하기 위한 조치 그리고 근로자에게 어떠한 경제적 편익을 제공할 수 있는지에 대한 논의도 같이 강화, 중요하게 다뤄져야 될 것으로 생각됩니다.\n이상입니다.\n(23:48)\n[질문·답변]\n※마이크 미사용으로 확인되지 않는 내용은 별표(***)로 표기하였으니 양해 바랍니다.\n<질문> 세 가지 질문드리는데요. 일단 첫 번째는 보고서에 300인 이상 제조업 52시간제 도입 이후 고용과 매출이 감소했다, 라는 내용이 있는데 혹시 52시간제 이외에 경기가 나빠진 것도 여기에 영향을 미쳤는지 궁금하고요. 미쳤다면 52시간 상한제가 더 큰 영향을 미친 건지, 아니면 업황이 더 큰 영향을 미친 건지 궁금합니다.\n그리고 두 번째는 보고서에는 제조업과 서비스업이 52시간제 도입 이후 고용과 매출이 어떻게 됐는지 이렇게 언급돼 있는데요. 두 업종 외에 어떤 업종을 같이 추산했는지 궁금하고, 그다음에 다른 업종도 52시간 도입 이후 고용과 매출 증감이 어떻게 되는지 구체적인 수치를 나중에라도 알려주시면 감사드리겠고요.\n그다음에 세 번째로는 정치권에서 메가프로젝트를 하면서 고소득이나 연구직 노동자의 주 52시간 예외 특례를 도입하려고 하는데 52시간 상한을 푸는 게 맞다고 보시는지 궁금합니다.\n<답변> 아주 중요한 질문들 해주셨다고 생각이 되고요. 먼저 첫 번째 질문부터 차례대로 말씀을 드리면, 먼저 300인 이상의 고용... 제조업에서 고용과 매출이 감소됐다는 수치를 제시해 드렸고 '그림 1'에 나타나 있는 이 수치들이 사실 조금 작지 않은 수치들입니다. 예를 들어 정규직 고용은 8.2%, 300인 이상에서, 그리고 매출액은 또 13.7%까지도 하락한 것으로 나타나는데, 여기에는, 먼저 결론부터 말씀드리면 주 52시간제 효과가 많이 들어가 있는 것이 분명한 것 같고요.\n그런데 그것만 들어가 있냐, 그러면 그런 것이 아니고 기자님께서 제시해 주신 것처럼 업황의, 산업별 업황의 차이 같은 것도 분명히 포함되게 됩니다. 이 분석의 아이디어를 간략히 말씀드리면, 근로시간 규제가 적용되는 업종과 적용되지 않는 업종의 기업 성과 추이를 대조하는 분석입니다.\n그러다 보니까 만약에 예를 들어 서비스업과 제조업에 다른 영향을 미치는 제3의 요인 같은 것들이 크게 있었다면, 그러면 여기 제가 말씀드리는 추정치에 같이 반영되게 됩니다.\n예를 들어서 이 분석 시기가 2015~2023년까지니까 이 시기에 있었던 중요한 사건들을 생각해 보면 최저임금이 급격하게 상승했다든지, 그다음에 코로나19로 인한 업황의 영향이 있었다든지 이런 것들이 있는데 이러한 것들이 산업별로 이질적으로 영향을 줬으면 그게 추정치에 반영됩니다.\n예를 들어서 코로나19의 영향이 서비스업보다 제조업에 차질을 줬다, 라고 하면 제조업에 줬던 그런 악영향이 섞여 들어가는 거죠. 그래서 이러한 업황의 차이 그리고 어떤 제3의 요인들이 포함된 추정치가 '그림 1'에 포함된 추정치라고 볼 수 있고요.\n그래서 어떤 제, 저의 해석은 이런 구체적인 숫자가 중요하다기 보다는 방향을 봐야 되지 않나, 생각됩니다.\n예를 들어 제조업 같은 경우는 최저임금이라든지 코로나, 이런 기간을 거치면서 주 52시간제 영향까지 받으니까 부정적인 영향이 있었던 반면에 서비스업은 플러스로 나타나고 있잖아요. 플러스라는 것은 서비스업이, 서비스업 역시 주 52시간제 영향을 받았을 수 있지만, 하지만 어떤 그 영향은, 부정적인 영향은 크지 않았던 것 같고 이 기간에 자본 투자라든지 코로나를 거치면서 뭔가 좀 더 경영을 효율화한 것들, 이런 것들이 좀 더 플러스로 기업 성과를 나타나게 하는 요인이었을 것 같습니다.\n그래서 서비스 외에도, 두 번째 질문에 대해서 말씀드리면 농업 이런 쪽 빼고는 모든 업종의 사업체가 들어간 데이터를 사용한 것이고요. 그래서 여기에 대해서는 아마 오늘 공개가 될 텐데 기본이 되는 보고서가 있습니다. 그래서 그 보고서 4장을 참고해 주시면 구체적인 숫자를 확인하실 수 있을 것 같습니다.\n그다음에, 마지막으로 최근에 논의되고 있는 고소득·연구직 특례에 대해서 질문 주셨는데 먼저 말씀드려야 될 것은 이 특례는 고소득과 연구직에 대해 논의되고 있는 이 특례 업종에 대한 특별 연장근로 완화라든지 화이트칼라 이그젬션을 얘기하시는 것으로 이해가 되고요.\n이런 것들은 연간근로시간의 총량을 늘리지 않은 겁니다. 그래서 오늘 제가 말씀드린 분석에 따르면 2번 기준을 완화하는 정책을 지금 제안하고 논의하고 있는 것이고요. 그런데 오늘 제가 말씀드린 유연근로시간제라는 것은 연간근로시간 총량을 늘리는 것이 아니고 총량은 유지하는 선에서 근로시간 운영을 유연하게 하자, 라는 방안이기 때문에 좀 결이 다른 정책이라고 할 수 있겠습니다.\n그래서 오늘 말씀드린 연구는 직접적으로 고소득·연구직 특례에 대한 어떤 내용은 아닌 거고요, 거리가 있다고 하겠습니다.\n하지만 그 문제의식 취지 자체는 좀 공감되는, 겹치는 부분이 있는 거죠. 최대근로시간 규제가 경직적인 측면이 있다, 이걸 어떻게 완화할 것인가에 대한 대안이고, 그렇다면 오늘 브리핑드린 자료의 마지막 쪽 12쪽에 밑에서 두 번째 문단에 여기에 해당되는 내용을 정리해 두었습니다.\n만약에 연간근로시간 총량을 확대해야 되는 이런 특례 제도 같은 것들을 고려하게 된다면 우리가 고려해야 될 것은 이 연구의 결과와 취지를 비추어 생각해 봤을 때 그것이 정말 경제적 편익이 있느냐? 그러면 그 경제적 편익이 정말 있는 부문에 대해서만 허용을 해야 되겠죠.\n그다음에 경제적 편익이 정말 있어서 초장시간 근로를 일부 근로자 집단에게 허용을 하게 할 것이라면, 그럼 이 사람들에 대한 권리... 근로자의 권리를 확실하게 보장할 수 있는 논의가 반드시 필요할 것입니다. 근로, 건강권 보장이라든지 그리고 정말 그 초과 근로가 경제적 편익이 있는 것이라면 그것을 그러면 그 초장시간 근로한 근로자와 어떻게 나눠가질 것인지에 대한 합리적인 논의가 필요조건이라고 할 수 있겠습니다.\n그래서 오늘 결과와 직접적으로 연관되지 않지만 개인적인 의견은 그렇습니다.\n<질문> 오늘 결과를 보면 일단은 큰 틀에서 보면 현재 상한에 대해서 손을 대지 말아야 된다, 라고 볼 수가 있는데, 다만 세부적으로 들어갔을 때 제조업의 경우는 실제적으로 영향이 있기 때문에 어느 정도의 완화는 필요할 수 있다, 라고 해석이 될 수도 있잖아요. 사실 예전에 10월에 한번 이게 보도가 나왔을 때 약간 지금 현재 말씀하신 이 결론과 다른 방향으로 해석이 됐었던 경우도 있었던 것 같아요.\n그래서 이 부분이 제조업 같은 경우는 그러니까 유연근로시간제가 아직 효과적으로 작동하지 않기 때문에 이걸 개선해야 된다, 라는 취지로 이해하거든요. 그러면 이 결론이 약간 일종의 유보적인 결론이라고 생각되는데, 그러니까 이걸 어느 정도로, 이게 개선이 되면 그 효과를 보고 나서 이후 논의를 다시 하자, 라고 판단하시는 건지 궁금합니다.\n<답변> 앞서 '그림 3'의 결과, 다른 나라에서 어떻게 근로시간 상한 규제를 하고 있는지에 대한 것을 봤을 때 제가 두 가지를 말씀드렸습니다. 우리나라가 주 52시간 이내에서는 이미 근로시간 규제가 굉장히 유연하다. 그런데 52시간을 넘어설 때 그 순간에 너무 경직적이 되니까 최근에 나오는 사회적 논의들은 이 52시간 이 부분을 조금 더 초점을 두고 완화해 달라, 이런 사회적 니즈가 있는 거죠.\n그런데 제가 오늘 말씀드린 기초적인 정책의 제언은 일단 주 52시간 자체를 건드리는 것보다는 지금 있는 상한 안에서 근로시간을 좀 더 유연하게 활용할 수 있는 방안을 먼저 찾아보자, 라는 것이 첫 번째고, 그런 면에서 유보적이라고 표현할 수도 있고 정책의 우선순위를 제안했다고, 논의의 우선순위를 제안했다고 이해해 주시면 좋겠습니다.\n만약에 어떤 산업은 정말 근로시간 유연하게 하는 것만으로는 부족하고 총량 자체를 늘려야 되는 산업도 있을 수 있을지 모릅니다. 그러한 것들은 그러면 물론 그 총량을 늘리는 규제 완화도 분명 생각해 볼 수 있겠지만 여기서 제가 말씀드리고 싶은 유의할 점은 지금 우리나라가 주 52시간 이내로는 규제가 굉장히 약하기 때문에 이 총량을 그대로 건드렸다가는 초장시간 근로를 초래하게 될 위험성이 있다.\n따라서 근로자의 권리를 보호하면서 노사 협의, 자발적인 협의하에 서로가 만족할 수 있는 대안을 찾기 위해서는 노사 협의에 바탕한 근로시간 운영체계를 먼저 설정하고, 그다음에 법정근로시간을 넘어서 주 40시간을 넘고 52시간 이내로 들어가는 연장근로, 여기에 대한 규제도 상대적으로 강화하는 대신에 최대근로시간을 완화하는 방식으로 논의가 되어야 될 것 같은데, 그런데 그런 부분은 사실 오늘의 연구 범위를 넘어서는 내용입니다. 그래서 지금 확답을 드리기는 어려울 것 같습니다.\n<질문> 안녕하세요? 저도 숫자 조금 여쭙고 싶은데 '그림 1'에서 '300인 이상 제조업 사업체가 정규직 고용이 8.2% 감소했다.' 이런 식으로 나와 있잖아요. 그런데 그게 몇 년 대비 몇 년인 건지, 각주 보면 2015~2023년 자료를 활용, 그러면 2015년 대비 2023년에 고용이 8.2% 감소한다, 이렇게 보면 되는 건지 여쭙고요.\n그런데 52시간제가 2019년도부터 도입이 됐지 않습니까? 그러면 사실상 4년간 8.2% 감소, 이렇게 해석해도 되는 건지 여쭙고요.\n그다음에 제가 잘 몰라서 그러는데 탄력적 근로시간제 기본 단위가 우리나라는 2년으로 굉장히 짧다고 말씀 주셨는데 이게 애당초 이렇게 짧게 설정된 이유가 뭔지 궁금하고요. 그동안에 얘를 늘리려는 노력은 없었는지, 만약에 확대한다면 혹시 몇 주 정도가 적당하다고 보시는지 여쭙습니다.\n<답변> 질문 두 가지 중요한 질문 주셨던 것... 주신 것 같고요. 먼저 '그림 1'에 대한 해석은 조금 복잡하다기보다는 디테일한 부분이 있습니다. 이게 이중 차분 분석이기 때문에 몇 년 대비로 보는 것이 중요한 부분이고, 일단 이 결과는 연 매출입니다. 연 단위 성과입니다. 그래서 연평균 고용 그리고 연평균 매출이 이 기간에 어떻게 변했는지로 해석을 하셔야 되고요.\n그다음에 이 추정치의 개념은 근로시간 적용 여부에 따라 산업을 비교하고 또 다른 차원에서는 근로시간 상한 적용 전후를 비교합니다. 정책 시행 전후 시점을 비교하는 개념입니다. 그래서 몇 년 대비로 보는 것이 중요한 부분이고, 그러면 300인 이상 기업들은 2019년부... 2018년, 2019년부터 규제가 적용됐기 때문에 그전 시점인 2017년 대비로 지금 추정치가 나와 있는 것이고요.\n그다음에 300인 미만 사업체들은 2020년 정도부터... 2019년, 2020년 이때부터 규제가 적용됐기 때문에 그러면... 아, 죄송합니다. 2019년 대비로 해석을 하셔야 됩니다. 그러니까 2019년 이후에 규제가 적용되었기 때문에 그 규제 적용 이전 시점인 2019년을 대비해서 추정치를 해석해야 될 것 같습니다.\n그다음에 두 번째 질문은 8,\n<질문> 이것 1년 사이에 8.2%가 빠진 거예요?\n<답변> 1년 사이라기보다는 규제 적용 이후에 다년간 기간이 있었잖아요. 그 기간 평균 8.2%가 됩니다. 연평균입니다. 사실 숫자가 굉장히 크게 나온 숫자고, 그래서 이 크게 나온 숫자의 이유를 생각해 보면 아마 주 52시간제의 부정적인 영향뿐만이 아니라 아까 기자님께서 질문하신 것처럼 업황의 차이, 그다음에 그 기간에 있었던 코로나와 최저임금 등의 영향 이런 것들이 같이 반영된 결과로 이해해 주시면 좋겠습니다.\n그다음에 두 번째 질문은 탄력적 단위기간에 대해서 말씀해 주셨고, 우리나라가 기본 단위기간이 2주로 짧고 최대 단위기간도 26주로 여타 국가들에 비해서는 짧게 되어 있는데요.\n이게 왜 이렇게 짧게 되어 있는지를 조금 생각을 해보면 아마 제가 이해하기로는 지금 기본적으로 우리가 앞서 말씀드린 것처럼 법정근로시간에 대한 규제가 약한 상황에서, 그리고 노사 협의하에 근로시간을 설정하는 체계도 마련되어 있지 않은 이런 상황에서 이 기본 단위기간을 그냥 늘리면 사실 사업주 위주로 근로시간이 그냥 결정되게 되고, 초장시간 근로에 대한 노동계의 우려를 불식시키기 어렵게 됩니다.\n그렇기 때문에 아마 2주로 굉장히 기본 단위기간이 짧게 설정된 것으로 보이고, 사실 최대 단위기간이 6개월로 다른 국가들과 비해서 짧게 설정된 것도 유사한 이유라고 생각이 됩니다.\n그래서 이 유연근로 단위기간을 늘리기 위해서는 노사 간에 협의해서 근로시간을 설정할 수 있는 체계가 먼저 필요하고요. 그다음에 이렇게 단위기간을 늘려서 유연하게 근로하더라도 초장시간 근로가 초래된다든지, 근로자의 건강권을 해치지 않는다든지 여기에 대해서 어떤 확실히 보장할 수 있는 어떤 대안이 논의가 되어야 될 것으로 보입니다.\n그간에 이런 논의들이 없었던 건 아니고요. 단위기간 늘려야 된다는 얘기는 사실 주 52시간제 시행할 때부터 지속적으로 제기가 되어 왔던 문제인데 노사 간에 대화가 어렵다 보니까 이런 것들이 잘 진행되지 않은 측면이 있습니다.\n<질문> 안녕하세요? 저는 좀 이해가 부족해서 그런 것 같은데, 기존에는 68시간 근무였다 52시간으로 줄어들었잖아요. 그러면 근무시간이 줄어들었는데 고용이 그러면 상식적으로 생각해 보면 늘어나는 게 맞는 방향이지 않을까 싶은데 이때, 이 기간에 고용이 줄었다는 거는 52시간제 때문이 아니라 다른 업황이라든지 그게 좀 더 영향이 있었던 것 아닌가, 그런 생각이 드는데 어떻게 보십니까?\n<답변> 네, 굉장히 중요한 질문해 주신 것 같습니다. 근로시간을 규제함으로써 일자리를 늘릴 수 있느냐, 라는 거는 사실 일정... 많이, 유럽 국가들에서도 많이 실험이 있었고 그러한 정책들이 많이 있었던 아이디어입니다. 근데 그간의 어떤 국제적인 결과를 종합해 봤을 때는 근로시간을 규제해서 고용을 늘리기는 좋은 아이디어는 아닌 걸로 일반적으로 생각이 됩니다.\n불경기에 근로자들을 해고하는 대신에 잠깐 임금을 낮추고 다 해고하지 말고 고용을 유지하자, 이런 정책들은 효과가 있는 것으로 나타납니다. 여기서 키는 근로자 임금을 낮춘 거죠. 그런데 그런 것 없이 그냥 근로시간 상한 규제를 주면, 우리가 또 기업 입장에서 어떤 효과가 있을지 생각해 보면 1명을 뽑아서 일할 수 있는, 생산할 수 있는 생산량의 양이 줄어들게 되는 거죠.\n그전에는 68시간 일할 수 있었는데 지금은 52시간까지 일해야 되니까 그럼 이것을 뒤집어서 생각해 보면 단위 생산량당 노동비용의 가격이 오른 겁니다. 그래서 노동이 비싸지는 것이고, 그럼 노동이 비싸지게 되면 기업 입장에서는 두 가지 효과가 발생합니다.\n최적 생산량을 달성하기 위해서 제공해야 되는 비용이 비싸지니까 생산량을 줄여야 될 유인이 발생하고, 그다음에 만약에 자본으로 대체되지 않으려면 고용을 늘려야 될 이런 요인도 분명히 존재, 기존의 생산량을 유지하려면 1명한테 시킬 수 있는 생산량의 양이 줄어드니까 고용을 늘리는 이런 작용도 이론적으로 있을 수 있는데 그간의 어떤 각 여러 나라들의 실증분석 결과들을 보면 고용을 늘리기보다는 줄이는 쪽으로 나타나는 것으로 판단이 됩니다.\n그래서 주 52시간 결과 자체가 만약에 주 52시간이 정말 어떤 기업의 기업 활동에 큰 제약으로 작용을 하고 그 제약이 매출과 수주하는 일감의 양 이런 것들을 줄이는 것으로 영향을 미쳤다면 그럼 고용을 줄... 고용이 줄어드는 것이 당연한 결과라고 이해할 수 있고요.\n그다음에, 이것이 첫 번째고 주 52시간제의 영향이 분명히 있는 것 같다, 라는 게 첫 번째로 드리고 싶은 말씀이고요.\n두 번째는 아까 지적해 주신 것처럼 다른 업황이나 제3의 요인이 들어간 것도 분명히 배제할 수 없습니다. 예를 들어 누차 말씀드리지만 이 기간에 늘어난 최저임금의 영향이 서비스업보다 제조업에 더 강했다라든지 이러한 산업별로 이질적인 영향을 주는 제3의 요인이 있었다면 그런 것들도 지금 '그림 1~2'의 추정치에 반영되어 있다, 라고 이해해 주시면 되겠습니다.\n<답변> (사회자) 추가로 질문 없으시면 이것으로 브리핑 마치도록 하겠습니다. 감사합니다.\n<끝>",
+   "topics": [
+    "고용·정책"
+   ],
+   "keywords": [
+    "근로시간"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261208-02",
+   "issue_id": "iss-kr-freelancer-benefit-2026",
+   "theme_id": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-08T07:11:00+09:00",
+   "run_id": "br-20261208-0711",
+   "headline": false,
+   "published_at": "2026-12-07",
+   "source": {
+    "source_name": "행정안전부·대한민국 정책브리핑",
+    "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977377",
+    "country": "KR",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-08",
+     "evidence": "정책브리핑 정책뉴스 페이지(2026-12-08 열람) 하단 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지 확인. 원 보도자료 페이지(pressReleaseView?newsId=156792563)는 공공누리 미부착이라 원문 재게시는 하지 않았습니다.",
+     "attribution_text": "출처: 행정안전부 「프리랜서·노무제공자 지원 혜택, '정부24 혜택알리미'서 맞춤 안내」(2026.12.7), 공공누리 제1유형. 텍스트만 이용했습니다."
+    }
+   },
+   "title_original": "프리랜서·노무제공자 지원 혜택, '정부24 혜택알리미'서 맞춤 안내",
+   "body_original": "정부24 '혜택알리미'에서 프리랜서와 노무제공자가 받을 수 있는 고용·산재보험, 출산 지원금, 직업훈련, 법률·체불 대응 혜택과 신청 시기를 확인할 수 있다.\n고용보험 미적용자 출산급여는 최대 150만 원, 체불근로자 대지급금은 최대 2100만 원까지 지원된다.\n행정안전부는 연말연시를 맞아 프리랜서와 노무제공자가 놓치기 쉬운 정부 지원 혜택을 안내한다고 밝혔다.\n노무제공자는 특정 기업에 소속되지 않고 사업주에게 직접 노무를 제공하는 사람으로, 플랫폼 노동자·보험설계사·학습지 교사·가전제품 수리기사 등 고용보험법에서 정한 직종에 종사하는 사람을 말한다.\n◆ 고용보험료 부담 줄이고 구직급여 신청\n…출산·육아로 일 쉬는 경우도 지원\n고용보험법 적용을 받는 프리랜서 예술인과 노무제공자는 월평균 보수가 270만 원 미만이면 가까운 근로복지공단에 신청해 '두루누리 사회보험료 지원'을 받을 수 있다. 고용보험료 부담분의 최대 80%를 36개월까지 지원한다.\n이직일 이전 24개월 동안 9개월 이상 보험료를 납부하고, 비자발적으로 실업하거나 소득이 일정 비율 이상 감소해 이직하는 등 법정 요건을 충족하면 구직급여를 신청할 수 있다. 거주지 관할 고용센터에서 신청하며, 이직 전 평균 보수의 60%를 최대 9개월까지 받는다.\n고용보험에 3개월 이상 가입한 적이 있고 출산·유산·사산 등으로 소득 활동을 하지 못하는 프리랜서와 노무제공자는 지방고용노동청에서 '노무제공자 출산전후급여'를 신청할 수 있다.\n소득 활동을 하지만 고용보험에 가입하지 않아 출산전후급여를 받지 못하는 경우에는 고용24 누리집이나 가까운 고용복지플러스센터에서 '고용보험 미적용자 출산급여'를 신청할 수 있다. 지원액은 최대 150만 원이다.\n◆ 권리 침해·임금 체불 때 법률 및 대지급금 지원\n배달 대행·퀵서비스·대리운전 등 노무 과정에서 민·형사 문제가 발생하거나 프리랜서 예술인이 창작물의 권리를 침해당한 경우, 대한법률구조공단 누리집이나 가까운 출장소에 무료 소송대리 서비스를 요청할 수 있다.\n사업주의 도산·파산으로 일한 대가를 받지 못한 경우에는 국가가 미지급 임금의 일부를 대신 지급하는 '체불근로자 대지급금'을 신청할 수 있다. 고용·산재보험 토탈서비스나 가까운 근로복지공단에서 신청하며, 지원액은 최대 2,100만 원이다.\n◆ 정부24 혜택알리미에서 맞춤 혜택 확인\n'정부24 혜택알리미'는 정부 보유 데이터를 활용해 가입자의 상황과 조건을 분석하고, 받을 수 있는 정부 지원 혜택을 안내하는 서비스다. 프리랜서와 노무제공자뿐 아니라 1인 가구, 소상공인, 중장년층 등도 이용할 수 있다.\n정부24와 기업은행·신한은행·하나은행·우리은행·농협은행·삼성카드·삼쩜삼·웰로 등 8개 민간 앱에서 가입하고 이용할 수 있다.\n황규철 행정안전부 인공지능정부실장은 \"앞으로도 국민 삶의 현장에서 실질적인 도움이 되는 생활 밀착형 디지털 서비스를 꾸준히 발굴·확대해 나가겠다\"라고 밝혔다.\n문의: 행정안전부 인공지능정부정책과(044-205-2711)",
+   "topics": [
+    "고용·정책"
+   ],
+   "keywords": [
+    "고용보험",
+    "프리랜서"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
   {
    "id": "n20261207-01",
    "issue_id": "iss-ilo-quality-jobs-eu-2026",
@@ -1884,116 +1977,15 @@
     "full_text_allowed": true,
     "ai_translation_allowed": true
    }
-  },
-  {
-   "id": "n20261128-02",
-   "issue_id": "iss-ilo-ethiopia-skills-2026",
-   "theme_id": null,
-   "edition": "global-2300",
-   "updated_at": "2026-11-28T23:09:21+09:00",
-   "run_id": "br-20261128-2309",
-   "headline": true,
-   "published_at": "2026-11-27",
-   "source": {
-    "source_name": "국제노동기구(ILO)",
-    "source_url": "https://www.ilo.org/resource/news/ilo-global-skills-programme-leaves-lasting-foundations-ethiopias-workforce",
-    "country": "ET",
-    "license": {
-     "name": "CC BY 4.0 (ILO Open Access 기본 라이선스)",
-     "type": "CC-BY-4.0",
-     "url": "https://www.ilo.org/rights-and-permissions",
-     "scope": "기사 본문 텍스트(사진·영상 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-11-28",
-     "evidence": "ILO 「Rights and permissions」 직접 확인(2026-11-28): 2023년 5월 3일 이후 발간된 ILO 지식생산물(보고서·뉴스 기사 포함)은 별도 표시가 없으면 CC BY 4.0이며 출처를 ILO로 밝히면 복제·배포·번역이 허용된다. 같은 문서에 'ILO 웹사이트의 보도자료·프레스킷 자료는 자유롭게 재생산할 수 있고 ILO를 출처로 밝혀 달라'고 적혀 있다. 해당 기사 페이지에는 별도 라이선스 표시가 없었다.",
-     "attribution_text": "Source: International Labour Organization, “ILO Global Skills Programme leaves lasting foundations for Ethiopia’s workforce” (27 November 2026), CC BY 4.0. AI 한국어 번역, 내용 변경 없음."
-    }
-   },
-   "title_original": "ILO Global Skills Programme leaves lasting foundations for Ethiopia's workforce",
-   "title_ko": "에티오피아 직업훈련 7년 — ILO \"훈련보다 경력 인정이 남았다\"",
-   "body_original": "Addis Ababa (ILO News) – Seven years of investment in skills development have helped Ethiopia strengthen the link between education, training and employment. Now, as the International Labour Organization's (ILO) Global Skills Programme (GSP) concludes, national stakeholders are working to ensure its achievements continue to benefit workers, enterprises and training institutions long after the Programme's closure.\n\nGovernment representatives, employers' and workers' organizations, technical and vocational education and training (TVET) institutions, universities and development partners gathered in Addis Ababa on 26 November for a National Sustainability Roundtable to review the Programme's achievements and identify practical measures to sustain them.\n\nFunded by the Government of Norway through the Norwegian Agency for Development Cooperation (NORAD), the Programme has supported Ethiopia in strengthening its skills development system through the integration of core and employability skills, Recognition of Prior Learning (RPL), quality apprenticeships, skills governance and green skills development.\n\nOpening the workshop, Khumbula Ndaba, Director of the ILO Country Office for Ethiopia, Djibouti, Somalia, Sudan and South Sudan, emphasized that the Programme's achievements extend beyond individual training activities. \"Skills are the bridge between education and employment. They connect young women and men to opportunities, workers to productivity, enterprises to competitiveness, and economies to inclusive growth,\" he said.\n\nHe stressed that sustaining these gains requires continued national ownership, institutional commitment and strong partnerships between government, employers, workers and training providers.\n\nAto Azmera Kebede, Advisor to the State Minister of the Ministry of Labour and Skills (MoLS), acknowledged the Programme's significant contribution to Ethiopia's TVET reforms, particularly in TVET strategy development, Recognition of Prior Learning, core skills, green TVET and skills governance.\n\nDr. Dawit Moges, President of the Ethiopia Employers' Federation (EEF), emphasized the Programme's contribution to strengthening private sector engagement, particularly in the implementation of Recognition of Prior Learning. He underscored that access to a skilled workforce is essential for enterprise productivity and competitiveness, and called for greater integration of core skills into training curricula. According to Dr. Dawit, communication, teamwork and critical thinking are essential competencies that complement technical skills, improve graduates' employability and help them succeed in the workplace.\n\nOver the past seven years, the Programme has worked with national institutions and social partners to make Ethiopia's skills development system more inclusive, responsive to labour market needs and better equipped to support economic transformation. A major contribution has been the integration of core and employability skills into education and training. Beyond technical competencies, these skills equip learners with communication, teamwork, problem-solving, adaptability and entrepreneurial abilities increasingly demanded by employers.\n\nThe Programme has collaborated with universities and TVET institutions across Ethiopia, including Hawassa University, Wolaita Sodo University, Arba Minch University, Addis Ababa University and several polytechnic colleges, to strengthen the capacity of trainers and institutions to deliver these skills.\n\nAnother important achievement has been the advancement of Recognition of Prior Learning (RPL), an approach that enables workers to have competencies acquired through work experience, informal learning and practical training formally assessed and recognized.\n\nIn Ethiopia, where many workers acquire valuable skills outside formal education, RPL offers an important pathway towards skills certification, improved employability and access to further learning opportunities. Through technical assistance, training and institutional collaboration, the GSP has supported the development and implementation of RPL guidelines and strengthened the capacity of institutions responsible for assessment and certification.\n\nAt Bahir Dar Polytechnic College, this approach is already helping connect workplace experience with formal skills recognition. Through collaboration with Kobel Agro-processing S.C. and other industries, the College has supported the assessment and recognition of competencies acquired by workers through years of practical experience.\n\nThe initiative has enabled experienced workers to demonstrate their skills through structured assessments, creating opportunities for professional recognition and career advancement. For enterprises, the approach supports better identification and utilization of workers' competencies, while helping training institutions align their programmes with workplace requirements.\n\nA representative of Bahir Dar Polytechnic College described the Programme's contribution as a shift towards a more inclusive, competency-based and demand-driven skills development system.\n\nThe Programme has also contributed to strengthening skills governance through the establishment and development of Sector Skills Bodies, creating platforms for closer collaboration between government, employers, workers and training institutions. These bodies are particularly important for bringing the private sector into skills development decisions and ensuring that training programmes respond to actual industry demands.\n\nBy enabling employers to identify emerging skills gaps and contribute to training priorities, Sector Skills Bodies can help bridge the persistent mismatch between skills supplied by training institutions and those required in the labour market.\n\nThe Programme has also promoted quality apprenticeships and work-based learning, supporting stronger pathways between training and employment in line with ILO Recommendation No. 208 on Quality Apprenticeships.\n\nAs Ethiopia advances towards a greener economy, the GSP has supported efforts to integrate green skills and sustainable practices into education and training. The initiative has strengthened the capacities of trainers and institutions to understand and deliver green skills, helping prepare learners and workers for changing occupational requirements.\n\nWith the Programme's current funding cycle ending on 31 December 2026, the National Sustainability Roundtable placed particular emphasis on national ownership, institutional integration and financing mechanisms that can safeguard its achievements.\n\nParticipants reflected on priority results, lessons learned and the responsibilities of national institutions in maintaining and expanding successful approaches. At Bahir Dar Polytechnic College, sustainability efforts will focus on institutionalizing core skills, green skills and RPL within regular training, assessment and quality assurance systems.\n\n\"While projects have end dates, development processes do not,\" Ndaba said, calling for continued investment in skills development and stronger collaboration between training institutions and the world of work. He emphasized the importance of expanding quality apprenticeships, strengthening institutional capacities and ensuring that women, young people, persons with disabilities and rural communities are not left behind.\n\nAbout the Global Skills Programme: The ILO Global Skills Programme (GSP) is a multi-country initiative funded by the Government of Norway through the Norwegian Agency for Development Cooperation (NORAD). Implemented in Ethiopia, Ghana, Malawi, Mali, Senegal and Tanzania, the Programme supports the development of inclusive, resilient and labour-market-responsive skills systems.",
-   "body_ko_ai": "아디스아바바(ILO 뉴스) – 7년간의 기량개발 투자는 에티오피아가 교육·훈련과 고용을 더 긴밀하게 잇도록 도왔습니다. 이제 국제노동기구(ILO)의 글로벌 기량 프로그램(GSP)이 마무리되면서, 에티오피아의 이해관계자들은 프로그램이 끝난 뒤에도 그 성과가 노동자·기업·훈련기관에 계속 도움이 되도록 하는 방법을 마련하고 있습니다.\n\n정부와 사용자·노동자 단체, 기술·직업교육훈련(TVET) 기관, 대학, 개발 파트너들이 11월 26일 아디스아바바에 모여 '국가 지속가능성 원탁회의'를 열고 프로그램의 성과를 검토하고 지속 방안을 논의했습니다.\n\n노르웨이 정부가 노르웨이개발협력청(NORAD)을 통해 지원한 이 프로그램은 핵심역량·직업기초역량 통합, 선행학습인정(RPL), 양질의 도제, 기량 거버넌스, 녹색기량 개발을 통해 에티오피아의 기량개발 체계를 강화해 왔습니다.\n\n회의를 열며 ILO 에티오피아·지부티·소말리아·수단·남수단 사무소장 쿰불라 은다바는 프로그램의 성과가 개별 훈련 활동을 넘어선다고 강조했습니다. 그는 \"기량은 교육과 고용을 잇는 다리\"라며 \"청년 여성과 남성을 기회에, 노동자를 생산성에, 기업을 경쟁력에, 경제를 포용적 성장에 연결한다\"고 말했습니다.\n\n그는 이런 성과를 유지하려면 국가의 지속적인 주인의식과 기관의 의지, 정부·사용자·노동자·훈련기관 사이의 강한 협력이 필요하다고 덧붙였습니다.\n\n노동기량부(MoLS) 차관 보좌관 아즈메라 케베데는 이 프로그램이 TVET 전략 수립, 선행학습인정, 핵심역량, 녹색 TVET, 기량 거버넌스 등 에티오피아의 TVET 개혁에 크게 기여했다고 평가했습니다.\n\n에티오피아 사용자연맹(EEF) 회장 다윗 모게스 박사는 특히 선행학습인정 시행에서 민간 부문의 참여를 넓힌 점을 높이 샀습니다. 그는 숙련 인력에 대한 접근이 기업 생산성과 경쟁력의 필수 조건이라며 핵심역량을 훈련과정에 더 많이 넣어야 한다고 말했습니다. 의사소통, 팀워크, 비판적 사고 같은 역량이 기술 역량을 보완해 졸업생의 취업 가능성을 높이고 직장 적응을 돕는다는 것입니다.\n\n지난 7년 동안 프로그램은 국가 기관과 사회적 파트너와 함께 에티오피아의 기량개발 체계를 더 포용적이고 노동시장 수요에 민감하며 경제 전환을 뒷받침할 수 있도록 만들었습니다. 가장 큰 기여는 핵심역량·직업기초역량을 교육과 훈련에 통합한 것입니다. 이런 역량은 기술 역량과 별개로 의사소통, 팀워크, 문제해결, 적응력, 기업가정신처럼 고용주가 요구하는 능력을 길러 줍니다.\n\n프로그램은 하와사대, 월라이타소도대, 아르바민치대, 아디스아바바대와 여러 직업전문대학 등 에티오피아 전역의 대학·TVET 기관과 협력해 훈련교사와 기관의 역량을 키웠습니다.\n\n또 하나의 중요한 성과는 선행학습인정(RPL)의 발전입니다. RPL은 일 경험, 비공식 학습, 실무 훈련으로 얻은 역량을 공식적으로 평가해 인정하는 제도입니다.\n\n많은 노동자가 정규 교육 밖에서 값진 기술을 익히는 에티오피아에서 RPL은 기술 인증, 취업 가능성 향상, 추가 학습으로 이어지는 중요한 통로입니다. GSP는 기술 지원과 훈련, 기관 협력을 통해 RPL 지침의 개발과 시행을 지원하고 평가·인증 기관의 역량을 강화했습니다.\n\n바히르다르 직업전문대학에서는 이 방식이 이미 일 경험과 공식 기술 인정을 잇고 있습니다. 코벨 아그로프로세싱 등 산업체와 협력해 노동자가 수년간의 실무 경험으로 얻은 역량을 평가·인정하는 일을 지원해 왔습니다.\n\n이 사업 덕분에 경력 노동자들은 구조화된 평가를 통해 자신의 기술을 입증하고 직업적 인정과 경력 발전의 기회를 얻었습니다. 기업에는 인력의 역량을 더 잘 파악하고 활용하는 길이 열렸고, 훈련기관은 교육과정을 현장 요구에 맞출 수 있게 됐습니다.\n\n바히르다르 직업전문대학 관계자는 이 프로그램이 더 포용적이고 역량 기반이며 수요 중심의 기량개발 체계로의 전환에 기여했다고 평가했습니다.\n\n프로그램은 또 부문별 기량협의체(Sector Skills Bodies)를 만들어 기량 거버넌스를 강화했습니다. 이 협의체는 정부·사용자·노동자·훈련기관이 더 가깝게 협력하는 장을 제공합니다. 민간 부문이 기량개발 결정에 참여하고 훈련과정이 실제 산업 수요에 맞도록 하는 데 특히 중요합니다.\n\n사용자가 새로 생기는 기량 격차를 찾아내고 훈련 우선순위에 참여할 수 있게 함으로써, 부문별 기량협의체는 훈련기관이 공급하는 기술과 노동시장이 요구하는 기술 사이의 만성적 불일치를 줄이는 데 도움을 줍니다.\n\n프로그램은 또 양질의 도제와 일터 기반 학습을 확산해 훈련과 고용 사이의 통로를 강화했으며, 이는 양질의 도제에 관한 ILO 제208호 권고의 취지에 맞습니다.\n\n에티오피아가 녹색 경제로 나아가는 가운데 GSP는 녹색기량과 지속가능한 실천을 교육·훈련에 넣도록 지원했습니다. 훈련교사와 기관이 녹색기량을 이해하고 가르칠 역량을 키워, 학습자와 노동자가 달라지는 직업 요구에 대비하도록 도왔습니다.\n\n프로그램의 현재 자금 지원 주기가 2026년 12월 31일 끝나면서, 원탁회의는 국가의 주인의식과 제도 통합, 성과를 지킬 재원 마련에 특히 무게를 뒀습니다.\n\n참가자들은 우선 성과와 교훈, 성공한 접근을 유지·확대할 국가 기관의 책임을 논의했습니다. 바히르다르 직업전문대학은 핵심역량과 녹색기량, RPL을 정규 훈련·평가·품질보증 체계에 제도화하는 데 지속 노력을 집중할 계획입니다.\n\n은다바 소장은 \"프로젝트에는 끝이 있어도 개발 과정에는 끝이 없다\"며 기량개발에 대한 지속 투자와 훈련기관·일터의 협력을 강화할 것을 촉구했습니다. 그는 양질의 도제 확대, 기관 역량 강화, 그리고 여성·청년·장애인·농촌 지역이 뒤처지지 않도록 하는 일이 중요하다고 강조했습니다.\n\n글로벌 기량 프로그램 소개: ILO 글로벌 기량 프로그램(GSP)은 노르웨이 정부가 NORAD를 통해 지원하는 다국가 사업입니다. 에티오피아·가나·말라위·말리·세네갈·탄자니아에서 시행되며, 포용적이고 회복력 있으며 노동시장 수요에 반응하는 기량 체계를 만드는 것을 지원합니다.",
-   "translation": {
-    "mode": "ai",
-    "engine": "pickle-ai-translation",
-    "translated_at": "2026-11-28T23:09:21+09:00"
-   },
-   "topics": [
-    "고용·정책",
-    "글로벌"
-   ],
-   "keywords": [
-    "직업훈련"
-   ],
-   "related_jobs": [
-    "직업상담사",
-    "취업지원"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
-  },
-  {
-   "id": "n20261128-03",
-   "issue_id": "iss-ilo-latam-pay-gap-2026",
-   "theme_id": null,
-   "edition": "global-2300",
-   "updated_at": "2026-11-28T23:09:21+09:00",
-   "run_id": "br-20261128-2309",
-   "headline": true,
-   "published_at": "2026-11-27",
-   "source": {
-    "source_name": "국제노동기구(ILO)",
-    "source_url": "https://www.ilo.org/resource/news/closing-gender-pay-gap-latin-america-requires-comprehensive-policies",
-    "country": "BR",
-    "license": {
-     "name": "CC BY 4.0 (ILO Open Access 기본 라이선스)",
-     "type": "CC-BY-4.0",
-     "url": "https://www.ilo.org/rights-and-permissions",
-     "scope": "기사 본문 텍스트(사진·영상 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-11-28",
-     "evidence": "ILO 「Rights and permissions」 직접 확인(2026-11-28): 2023년 5월 3일 이후 발간된 ILO 지식생산물(보고서·뉴스 기사 포함)은 별도 표시가 없으면 CC BY 4.0이며 출처를 ILO로 밝히면 복제·배포·번역이 허용된다. 같은 문서에 'ILO 웹사이트의 보도자료·프레스킷 자료는 자유롭게 재생산할 수 있고 ILO를 출처로 밝혀 달라'고 적혀 있다. 해당 기사 페이지에는 별도 라이선스 표시가 없었다.",
-     "attribution_text": "Source: International Labour Organization, “Closing the gender pay gap in Latin America requires comprehensive policies” (27 November 2026), CC BY 4.0. AI 한국어 번역, 내용 변경 없음."
-    }
-   },
-   "title_original": "Closing the gender pay gap in Latin America requires comprehensive policies",
-   "title_ko": "라틴아메리카 성별 임금격차 15~21% — ILO, 성별 중립 직무평가 도구",
-   "body_original": "BRASILIA (ILO News) – Achieving equal pay for women and men requires a coordinated and comprehensive set of policies. This was one of the key messages of a regional forum held from 24 to 27 November in Brasília, where 35 representatives from seven Latin American countries examined policies, shared experiences and explored ways to put the principle of equal remuneration for work of equal value into practice. The forum also featured a job evaluation tool developed by the International Labour Organization (ILO) to support gender-neutral assessments of different occupations.\n\nThe event, Towards Equal Pay: Regional Exchange Forum, brought together representatives of governments, employers' and workers' organizations, specialists and international organizations from Brazil, Costa Rica, Chile, Mexico, Panama, Peru and Uruguay.\n\nThe gender pay gap stems from multiple factors, including discrimination, occupational segregation and unequal access to employment opportunities. The latest data show that the hourly gender pay gap has narrowed since the beginning of the century but remains substantial, ranging from 15 to 21 per cent in many countries across the region. Addressing it requires a combination of legal measures, pay transparency mechanisms and action to remove the barriers women face in the world of work.\n\nAt the opening session, Paz Arancibia, Senior Gender Specialist at the ILO Regional Office for Latin America and the Caribbean, emphasized the importance of tackling these inequalities from both a social justice and an economic development perspective. \"Reducing and ultimately eliminating pay inequality is a matter of social justice. It is also a smart economic choice: it increases household incomes, strengthens productivity and public finances, and reduces poverty among older women,\" she said. \"No single measure can eliminate pay inequality. What is needed is a set of mutually reinforcing policies,\" she added.\n\nA central focus of the forum was the application of gender-neutral job evaluation methodologies. The ILO presented a tool designed to compare different occupations using objective criteria, including required skills, physical and mental effort, responsibilities and working conditions, in line with the Equal Remuneration Convention, 1951 (No. 100).\n\nRosalía Vázquez-Álvarez, ILO economist in the Gender, Equality, Diversity and Inclusion Department, presented a tool that helps identify pay gaps within enterprises through a gender-neutral approach to job evaluation. Its application encourages the participation of employers and workers through social dialogue.\n\nThe forum also examined the legal frameworks of the seven participating countries in light of the ILO Equal Remuneration Convention, 1951 (No. 100). A preliminary comparative analysis presented during the event identified differences in how countries incorporate the principle of equal remuneration for work of equal value into their legislation, as well as in their approaches to job evaluation, pay transparency and enforcement.\n\nThe discussions highlighted the importance of complementing legal frameworks with practical tools, institutions capable of monitoring compliance, and the active participation of employers' and workers' organizations.\n\nThe forum was jointly organized by the Brazilian Cooperation Agency, part of Brazil's Ministry of Foreign Affairs, the country's Ministry of Labour and Employment, and the ILO, with support from its International Training Centre (ITCILO).",
-   "body_ko_ai": "브라질리아(ILO 뉴스) – 여성과 남성의 동일임금을 이루려면 서로 맞물린 포괄적 정책 묶음이 필요하다는 것이 11월 24~27일 브라질리아에서 열린 지역 포럼의 핵심 메시지 가운데 하나였습니다. 라틴아메리카 7개국 대표 35명이 참석해 정책을 살피고 경험을 나누며, '동일가치 노동에 대한 동일보수' 원칙을 실제로 적용하는 방법을 논의했습니다. 포럼에서는 ILO가 개발한 직무평가 도구도 소개됐는데, 서로 다른 직업을 성별 중립적으로 평가하도록 돕는 도구입니다.\n\n'동일임금을 향하여: 지역 교류 포럼'에는 브라질·코스타리카·칠레·멕시코·파나마·페루·우루과이의 정부, 사용자·노동자 단체, 전문가, 국제기구 대표가 참석했습니다.\n\n성별 임금격차는 차별, 직업 분리, 고용 기회의 불평등 등 여러 요인에서 비롯됩니다. 최신 자료를 보면 시간당 성별 임금격차는 세기 초 이후 좁혀졌지만 여전히 커서, 이 지역 여러 나라에서 15~21% 수준입니다. 이를 해소하려면 법적 조치와 임금 투명성 장치, 여성이 일터에서 겪는 장벽을 없애는 조치가 함께 필요합니다.\n\n개회식에서 ILO 라틴아메리카·카리브 지역사무소의 선임 젠더 전문가 파스 아란시비아는 이 불평등을 사회정의와 경제발전 두 관점에서 다뤄야 한다고 강조했습니다. 그는 \"임금 불평등을 줄이고 궁극적으로 없애는 것은 사회정의의 문제\"라며 \"동시에 현명한 경제적 선택\"이라고 말했습니다. 가계 소득을 늘리고 생산성과 공공재정을 강화하며 고령 여성의 빈곤을 줄인다는 것입니다. 그는 \"어떤 단일 조치도 임금 불평등을 없앨 수 없다. 서로를 강화하는 정책 묶음이 필요하다\"고 덧붙였습니다.\n\n포럼의 중심 주제 가운데 하나는 성별 중립적 직무평가 방법의 적용이었습니다. ILO는 1951년 동일보수 협약(제100호)에 맞춰 요구 기술, 육체적·정신적 노력, 책임, 근로조건 같은 객관적 기준으로 서로 다른 직업을 비교하는 도구를 소개했습니다.\n\nILO 젠더·평등·다양성·포용 부서의 경제학자 로살리아 바스케스-알바레스는 성별 중립적 직무평가 방식으로 기업 안의 임금격차를 찾아내는 도구를 발표했습니다. 이 도구는 사회적 대화를 통해 사용자와 노동자의 참여를 이끌어 냅니다.\n\n포럼은 또 참가 7개국의 법제를 1951년 ILO 동일보수 협약(제100호)에 비추어 검토했습니다. 행사에서 발표된 예비 비교 분석은 각국이 동일가치 노동 동일보수 원칙을 법에 어떻게 반영하는지, 직무평가와 임금 투명성, 집행 방식이 어떻게 다른지를 보여 줬습니다.\n\n토론에서는 법제를 실무 도구, 준법 감시 기관, 사용자·노동자 단체의 적극적 참여로 보완하는 것이 중요하다는 점이 강조됐습니다.\n\n이 포럼은 브라질 외교부 산하 브라질협력청, 브라질 노동고용부, ILO가 공동 주최했으며 ILO 국제훈련센터(ITCILO)가 지원했습니다.",
-   "translation": {
-    "mode": "ai",
-    "engine": "pickle-ai-translation",
-    "translated_at": "2026-11-28T23:09:21+09:00"
-   },
-   "topics": [
-    "고용·정책",
-    "글로벌"
-   ],
-   "keywords": [
-    "미국"
-   ],
-   "related_jobs": [
-    "직업상담사"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
   }
  ],
  "excluded": {
-  "count": 83,
+  "count": 87,
   "reasons": [
+   {
+    "reason": "공공누리 미부착 공공자료 4건(고용노동부 보도자료 — 노동감독관 직무집행법 시행·택배노동자 겨울나기 지원·산재 보건의료 대상, 행정안전부 보도자료 원문 — 정책뉴스로 대체) — 원문 재게시·번역 불가, 트랙 B 카드와 정책뉴스 요약으로만 수록",
+    "count": 4
+   },
    {
     "reason": "공공누리 미부착 공공자료 5건(고용노동부 — 정년연장 보도참고·국가기술자격 시상식·퇴직연금사업자 평가·배달노동자 안전물품, 교육부 — 2026 국제 AI 인재양성 토론회) — 원문 재게시·번역 불가, 카드(트랙 B)로만 사실·수치 수록",
     "count": 5
@@ -2121,6 +2113,7 @@
   ]
  },
  "archive_dates": [
+  "2026-12-08",
   "2026-12-07",
   "2026-12-06",
   "2026-12-05",
