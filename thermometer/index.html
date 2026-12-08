@@ -328,7 +328,55 @@ html:not([data-jc-imm]) .jchm .rule{opacity:1}
   *{transition-duration:0s!important;animation-duration:0s!important}
 }
 .obs .late{color:var(--warm,#b4532a);font-weight:700}
+
+/* ══ 개성 CP19 «백엽상과 관측 야장» ══
+   온도계 두 자루는 흰 비늘살(루버) 백엽상 안에 걸리고, 목록은 연필 괘선 관측 야장.
+   온도·눈금 숫자는 계기판 글꼴 B612. 테두리 상자 대신 칠한 나무 판의 두께, 왼쪽 막대 대신 위 점선. */
+:root{--bg:#f0efe9;--panel:#fdfdfa;--soft:#efeee7;--line:#e0ded4;--line-2:#c9c6b8;
+  --th-fig:"B612",var(--sans);--th-slat:#e7e5dc;--th-edge:#d3d0c3}
+:root[data-theme="dark"]{--th-slat:#151c28;--th-edge:#26303f}
+.rule span,.mast h1 small,.dk .t,.row .tv,.th-v,.ax-s .vv,.ax-b .yy,.pager .pg,.idx-h .cnt,.grp-h .c{font-family:var(--th-fig);letter-spacing:-.01em}
+.th-v{font-weight:700}
+.grp-h,.grp-h em,.blk h3,.row .cd,.tag{letter-spacing:0}
+/* 칠한 나무 판 — 테두리 대신 두께 */
+.index,.det-in,.more{border:0;border-radius:6px;box-shadow:0 1px 0 var(--th-edge),0 3px 0 var(--th-edge),0 16px 28px -24px rgba(40,36,24,.5)}
+:root[data-theme="dark"] .index,:root[data-theme="dark"] .det-in,:root[data-theme="dark"] .more{box-shadow:0 0 0 1px var(--line),0 3px 0 var(--th-edge)}
+/* 백엽상: 비스듬한 비늘살 사이로 온도계 */
+.thermo,[data-theme="dark"] .thermo{border:0;border-radius:4px;position:relative;
+  background:repeating-linear-gradient(to bottom,var(--panel) 0 8px,var(--th-slat) 8px 11px,var(--panel) 11px 12px);
+  box-shadow:inset 0 0 0 1px var(--th-edge),inset 0 -4px 0 var(--th-edge)}
+.thermo::before{content:"";position:absolute;left:50%;top:-6px;width:58%;height:6px;transform:translateX(-50%);border-radius:3px 3px 0 0;background:var(--th-edge)}
+.th-v,.th-b,.th-h,.th-c{position:relative}
+.th-x{background:var(--panel);border-radius:3px;padding:2px 8px}
+@media (min-width:900px){.th-x{padding:4px 10px}}
+/* 관측 야장 줄 */
+.row{border-bottom:1px dashed var(--line-2)}
+.kv li{border-left:0;padding-left:0;padding-top:4px;border-top:1px dotted var(--line-2)}
+.ax-b li{border:0;border-radius:2px;border-top:1px dotted var(--line-2);background:transparent}
+.seg,.q input,.lk,.nv button,.ib{border-radius:6px}
+.seg{padding:3px}
+.seg button{border-radius:4px;display:inline-flex;align-items:center;line-height:1}
+.pager .pg{border-radius:4px;line-height:1}
+.tag{border-radius:3px}
+@media (prefers-reduced-motion:no-preference){
+  /* 산업을 고르면 백엽상 문을 두드린 듯 온도계가 한 번 흔들림 */
+  html:not([data-jc-imm]) .det .thermo{animation:thTap .55s cubic-bezier(.3,1.6,.5,1) both}
+  html:not([data-jc-imm]) .det .thermo+.thermo{animation-delay:.08s}
+  /* 멍때림: n1 두 온도 숫자가 차례로 고쳐 적힘 / n2 백엽상이 바람에 흔들 / n3 요약 띠 온도가 차례로 떠오름 */
+  html[data-jc-idle][data-jc-idle-n="1"] .det .th-v{animation:thWrite .8s cubic-bezier(.2,.9,.3,1) both}
+  html[data-jc-idle][data-jc-idle-n="1"] .det .thermo+.thermo .th-v{animation-delay:.25s}
+  html[data-jc-idle][data-jc-idle-n="2"] .det .thermo{animation:thTap .9s cubic-bezier(.3,1.6,.5,1) both}
+  html[data-jc-idle][data-jc-idle-n="2"] .det .thermo+.thermo{animation-delay:.18s}
+  html[data-jc-idle][data-jc-idle-n="3"] .dk .t{animation:thLift .8s cubic-bezier(.3,1.5,.5,1) both}
+  html[data-jc-idle][data-jc-idle-n="3"] .dk:nth-child(2) .t{animation-delay:.12s}
+  html[data-jc-idle][data-jc-idle-n="3"] .dk:nth-child(3) .t{animation-delay:.24s}
+  html[data-jc-idle][data-jc-idle-n="3"] .dk:nth-child(4) .t{animation-delay:.36s}
+  @keyframes thTap{0%,100%{transform:none}25%{transform:rotate(-.8deg)}55%{transform:rotate(.5deg)}}
+  @keyframes thWrite{0%{opacity:.25;transform:translateY(4px)}100%{opacity:1;transform:none}}
+  @keyframes thLift{0%,100%{transform:none}40%{transform:translateY(-4px)}}
+}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
 </head>
@@ -391,6 +439,7 @@ html:not([data-jc-imm]) .jchm .rule{opacity:1}
   </footer>
 </div>
 <script src="./app.js" defer></script>
+<script src="../assets/idle.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script src="../assets/prefs.js" defer></script>
 </body>

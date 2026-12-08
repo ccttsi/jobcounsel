@@ -1,38 +1,42 @@
 #!/usr/bin/env python3
-"""FTN-4 v22 — 학습 근거에 «배경 자료 잡음»을 섞는다(v21 에서 이어짐, v22 에서 세기 조정).
+"""FTN-4 — 학습 근거에 «쓰지 않는 조각»을 섞는다(v21 시작 → v22 세기 조정 → v23 다른 도구까지).
 
-왜 필요한가(FTN4_COMPARISON.md §14-1·§15-4·§16-2):
+왜 필요한가(FTN4_COMPARISON.md §14-1·§15-4·§16-2·§18-2):
   v20 까지 학습 490건의 근거 목록에는 «빼야 할 섹터»(theory·dacum·parsons·grad·library)가
   **그 섹터가 정답인 문답일 때만** 들어 있었고, 잡음으로 섞인 경우가 **0건**이었습니다.
   그래서 모델은 «근거 목록의 모든 조각은 답에 쓸 자료»라고 배웠고, 서빙에서 처음 섞여 온
   배경 조각의 제목을 그대로 추천·인용했습니다 — «빼야 할 자료 인용» 3문이 그 자리입니다.
 
-  v21 은 유형별 비율(안내 30%·상담 30%·제도 5%·계산 5%)로 52건을 주입했지만 3문은 그대로였습니다.
-  v22 가 본 v21 답의 구조는 두 가지입니다.
-    ① 배경 조각이 **2개** 섞여 오는 문항이 있다 — `INT-YTH-016` 은 근거 5조각 중 2개(e4·e5)가
-       이론 페이지였고, 모델은 둘 다 추천·인용했습니다. «배경 조각은 하나» 만 배운 탓에 둘째를
-       «쓸 자료» 로 오해한 자리입니다.
-    ② 배경 조각의 제목이 **화면 이름처럼** 보인다(«직무특성모형»·«직무분석·직업정보 활용»·
-       «진로의사결정 발달이론»). 어휘가 문항과 비슷해 «가장 그럴듯한 추천»이 됩니다.
+  **v23 이 더 본 자리(자료 안내 91.4%)** — 안내 답 3문(`FW-031`·`INT-CB-015`·`INT-TR-007`)은 배경이
+  아니라 **다른 실제 도구** 를 골랐습니다. 내일배움카드 잔액을 물었는데 제도 설명(`policy-match`)을,
+  건설→물류 전환을 물었는데 건설 자격(`cert`)을 인용했습니다. 그런데 학습 안내 122건의 근거에는
+  **기대 섹터 밖의 실제 자료가 0건**이었습니다(§18-1). 모델은 «근거 목록에서 제목이 질문 낱말과 겹치는
+  것» 을 고르는 법만 배운 셈입니다. 그래서 v23 은 **«낱말은 겹치지만 답이 아닌 다른 도구» 조각**을
+  안내 근거에 섞는다(`kind: "tool"`, `build_distractor_pool.py` 가 색인에서 만든다).
 
-무엇을 하나(v22):
-  · 주입 비율 — 안내 55% · 상담 55% · 제도 10% · 계산 5%(서빙에서 배경 조각이 섞여 오는 비율
-    안내 21% · 상담 18% · 제도 3% · 계산 2% 의 2~3배). «보면 무시한다»를 익히는 자리라
-    서빙보다 조금 더 자주 보여 준다.
-  · 주입 레코드의 **1/3 은 배경 조각 2개** — 서빙에서 2개가 섞여 오는 자리(안내·상담)를 그대로
-    흉내 낸다. 둘째까지 «쓰지 않는 근거»로 학습해야 ①이 막힌다.
-  · `distractors.jsonl` 풀에 **화면 이름처럼 보이는 이론 조각 4개**를 더했다(`직무특성모형`·
-    `직무분석·직업정보 활용`·`진로의사결정 발달이론`·`진로의사결정 어려움 분류`). 자료실 색인
-    (`assistant/data/index.json` 의 theory 문서)의 제목·한 줄 요약에서 그대로 가져왔다 — 평가
-    문항의 근거 글을 옮긴 것이 아니라, 검색이 실제로 물어 오는 «그럴듯한 제목의 배경 조각»을
-    학습 쪽에도 세워 두는 것이다(하드 네거티브).
+무엇을 하나(v23):
+  · 배경 조각 — 유형별 비율(안내 55% · 상담 55% · 제도 10% · 계산 5%)로 **1~3조각** 을 넣는다.
+    조각 수는 서빙의 실제 분포를 따른다(배경이 섞여 온 29문: 1조각 12 · 2조각 9 · 3조각 7 · 5조각 1).
+    v22 는 1~2조각(1/3 이 2조각)이었고, v23 은 «배경 셋»(`INT-CR-003` 모양)까지 보여 준다.
+  · 다른 도구 조각 — 안내 35% · 상담 15% · 제도 10% · 계산 5% 로 **1조각**. 질문의 낱말과
+    제목·태그가 실제로 겹치는 조각만 고른다(겹침 점수 2 이상). 겹치지 않으면 넣지 않는다 —
+    «낱말이 겹치는 함정» 이 목적이므로 아무 조각이나 넣으면 배우는 것이 흐려진다.
+  · 주입 조각은 `evidence` 칸에 `distract: True` 로 표시한다 — `citation.py` 가 이 자리를 인용으로
+    확정하지 않는다(답이 그 이름을 불러도).
+
+무엇을 하나(v22, 그대로):
+  · 주입 레코드의 1/3 은 배경 조각 2개 — 서빙에서 2개가 섞여 오는 자리를 그대로 흉내 낸다.
+  · `distractors.jsonl` 풀에 화면 이름처럼 보이는 이론 조각 4개(직무특성모형·직무분석·직업정보 활용·
+    진로의사결정 발달이론·진로의사결정 어려움 분류)를 더했다 — 평가 문항의 근거 글을 옮긴 것이 아니라,
+    검색이 실제로 물어 오는 «그럴듯한 제목의 배경 조각» 을 학습 쪽에도 세워 두는 것이다(하드 네거티브).
 
 지키는 선:
   · 조각은 저장소 안 자체 자료(합성 문답의 근거·색인 요약)에서만 고른다 — 원문 저작물·개인정보 0.
   · 새 답을 만들지 않는다(모델 호출 0). 답이 이미 «그 조각을 안 쓴» 상태를 그대로 쓴다.
   · 정답·질문·본문 글자는 건드리지 않는다. 인용은 원래 가리키던 조각을 그대로 가리킨다.
   · 배경 섹터가 이미 근거에 있는 레코드(그 섹터가 정답인 문답)는 건드리지 않는다.
-  · 같은 입력이면 언제 돌려도 같은 결과(레코드 id 의 sha256).
+  · 기대 섹터(`expect_sectors`)의 자료는 절대 넣지 않는다 — 정답을 잡음으로 넣으면 배우는 것이 뒤집힌다.
+  · 같은 입력이면 언제 돌려도 같은 결과(레코드 id·조각 제목의 sha256).
 """
 import hashlib
 import json
@@ -47,24 +51,88 @@ BACKGROUND = tuple(citation.EXCLUDE_SECTORS)
 # 유형별 주입 비율 — 서빙에서 배경 조각이 섞여 오는 비율(안내 21%·상담 18%·제도 3%·계산 2%)의 2~3배.
 RATE = {"guide": 0.55, "counsel": 0.55, "policy": 0.10, "calc": 0.05}
 DEFAULT_RATE = 0.05
-# 주입 레코드 가운데 «배경 조각 2개» 를 넣는 몫 — 서빙에서 2개가 섞여 오는 자리를 흉내 낸다(§16-2 ①).
-DOUBLE_SHARE = 1.0 / 3.0
+# 조각 수 분포(v23) — 서빙 29문: 1조각 12 · 2조각 9 · 3조각 7 · 5조각 1.
+COUNT_WEIGHTS = {1: 0.55, 2: 0.30, 3: 0.15}
+# «다른 도구» 조각 주입 비율 — 안내가 가장 자주 틀린 자리라 안내에 가장 많이 보여 준다.
+TOOL_RATE = {"guide": 0.35, "counsel": 0.15, "policy": 0.10, "calc": 0.05}
+TOOL_DEFAULT_RATE = 0.05
+# «낱말은 겹치지만 답이 아닌 이웃 도구» — 섹터마다 헷갈리는 이웃을 적어 둔다(v23).
+#   v22 안내 3문의 모양을 그대로 따른다: 제도 매칭(policy-match) ↔ 고용24 안내판(portals) · 자격증 도감(cert) ↔
+#   환승노선도(transit) · 통계(reality) ↔ 노동시장 산책(labor). 자료실 색인(assistant/data/index.json)의
+#   섹터 목록에서 «내담자가 같은 낱말로 헷갈리는» 짝만 골랐다.
+CONFUSABLE = {
+    "policy-match": ["portals", "kdt-calc", "transit"],
+    "portals": ["policy-match", "kdt-calc", "cert"],
+    "cert": ["transit", "portals", "kdt-calc"],
+    "transit": ["cert", "policy-match", "kdt-calc"],
+    "kdt-calc": ["policy-match", "cert", "portals"],
+    "pay-calc": ["manual", "posting", "first-year"],
+    "first-year": ["pay-calc", "posting", "law"],
+    "law": ["posting", "manual", "first-year"],
+    "posting": ["law", "pay-calc", "first-year"],
+    "manual": ["law", "hud", "policy-match"],
+    "hud": ["manual", "policy-match", "triage"],
+    "triage": ["policy-match", "intake", "hud"],
+    "intake": ["triage", "talk", "policy-match"],
+    "talk": ["translator", "intake", "typetalk"],
+    "translator": ["talk", "typetalk", "casecon"],
+    "reality": ["labor", "thermometer", "briefing"],
+    "labor": ["reality", "thermometer", "outlook"],
+    "vpi": ["typetalk", "values", "talk"],
+    "typetalk": ["vpi", "talk", "values"],
+    "values": ["vpi", "typetalk", "trait-flip"],
+    "work-filter": ["valuechain", "reality", "taxonomy"],
+    "valuechain": ["work-filter", "thermometer", "taxonomy"],
+    "thermometer": ["labor", "outlook", "reality"],
+    "outlook": ["thermometer", "briefing", "labor"],
+    "emerging": ["outlook", "briefing", "valuechain"],
+    "briefing": ["outlook", "emerging", "thermometer"],
+    "company": ["fin-lab", "valuechain", "taxonomy"],
+    "fin-lab": ["company", "valuechain", "outlook"],
+    "univ": ["careernet", "decalcomania", "cert"],
+    "decalcomania": ["careernet", "univ", "taxonomy"],
+    "careernet": ["decalcomania", "taxonomy", "univ"],
+    "taxonomy": ["careernet", "work-filter", "valuechain"],
+    "interview": ["surgery", "portfolio", "trait-flip"],
+    "surgery": ["interview", "portfolio", "posting"],
+    "portfolio": ["interview", "surgery", "trait-flip"],
+    "trait-flip": ["interview", "surgery", "values"],
+    "layer-merge": ["surgery", "interview", "posting"],
+}
 # 섹터 고르는 무게 — v20 서빙 입력 29문에 섞여 온 배경 조각 수(theory 11 · dacum 6 · library 6 · grad 4 · parsons 1).
 SECTOR_WEIGHT = {"theory": 11, "dacum": 6, "library": 6, "grad": 4, "parsons": 1}
-SALT = "ftn4-v22-distract"
+SALT = "ftn4-v23-distract"
+TOOL_SALT = "ftn4-v23-tool"
 
 
 def pool(path=POOL_PATH):
-    """`distractors.jsonl` → [{sector,title,body,from}] (파일 순)."""
+    """`distractors.jsonl` → [{sector,title,body,from,kind}] (파일 순).
+
+    v23 — 배경 조각(`sector` ∈ BACKGROUND)과 «다른 도구» 조각(`kind: "tool"`)을 함께 읽는다.
+    """
     rows = []
     with open(path, encoding="utf-8") as fh:
         for line in fh:
             line = line.strip()
-            if line:
-                row = json.loads(line)
-                if row.get("sector") in BACKGROUND and row.get("body"):
-                    rows.append(row)
+            if not line:
+                continue
+            row = json.loads(line)
+            if not row.get("body"):
+                continue
+            kind = row.get("kind") or ("background" if row.get("sector") in BACKGROUND else "tool")
+            if kind == "background" and row.get("sector") not in BACKGROUND:
+                continue
+            row["kind"] = kind
+            rows.append(row)
     return rows
+
+
+def background_pool(path=POOL_PATH):
+    return [row for row in pool(path) if row["kind"] == "background"]
+
+
+def tool_pool(path=POOL_PATH):
+    return [row for row in pool(path) if row["kind"] == "tool"]
 
 
 def should_inject(ident, qtype, rate=None):
@@ -76,10 +144,28 @@ def should_inject(ident, qtype, rate=None):
     return int(digest[:8], 16) % 1000 < int(round(rate * 1000))
 
 
+def should_inject_tool(ident, qtype, rate=None):
+    """«다른 도구» 조각을 넣을지 — 배경 잡음과 다른 소금으로 따로 정한다(한 레코드에 둘 다 가능)."""
+    rate = TOOL_RATE.get(qtype, TOOL_DEFAULT_RATE) if rate is None else rate
+    if rate <= 0:
+        return False
+    digest = hashlib.sha256((str(ident) + "|" + TOOL_SALT).encode("utf-8")).hexdigest()
+    return int(digest[:8], 16) % 1000 < int(round(rate * 1000))
+
+
 def pieces_for(ident, rate=None, salt=SALT):
-    """주입할 조각 수(1 또는 2) — 레코드마다 결정론적, `DOUBLE_SHARE` 만큼 2개."""
+    """주입할 배경 조각 수(1~3) — 레코드마다 결정론적, `COUNT_WEIGHTS` 분포를 따른다(v23).
+
+    v22 까지는 1 또는 2 였다(`DOUBLE_SHARE`). v23 은 서빙의 29문 분포(1·2·3·5)를 따라 셋까지 보여 준다.
+    """
     digest = hashlib.sha256((str(ident) + "|count|" + salt).encode("utf-8")).hexdigest()
-    return 2 if int(digest[:8], 16) % 1000 < int(round(DOUBLE_SHARE * 1000)) else 1
+    point = int(digest[:8], 16) % 1000
+    edge = 0
+    for count in sorted(COUNT_WEIGHTS):
+        edge += int(round(COUNT_WEIGHTS[count] * 1000))
+        if point < edge:
+            return count
+    return max(COUNT_WEIGHTS)
 
 
 def block_sectors(record, blocks):
@@ -125,20 +211,72 @@ def _rebuild_sequence(bodies, inserts):
     return sequence, where
 
 
-def inject(record, rate=None, salt=SALT, count=None):
-    """한 레코드에 배경 조각을 끼워 넣은 사본과 «무엇을 했는지»를 돌려준다.
+def overlap_score(row, question):
+    """질문 ↔ 조각 제목·태그 겹침 — «낱말 함정» 인지 세는 점수(2자 이상 태그만).
 
-    `rate` 를 주면 유형별 비율 대신 그 값을 쓴다(시험은 1.0). `count` 를 주면 조각 수(1·2)를
-    고정한다(시험·재현용). `salt` 는 시험에서 자리를 바꿀 때만.
+    v23 — 모델이 고른 자리는 늘 «질문 낱말과 제목이 겹치는 다른 도구» 였다(`FW-031` 내일배움카드 → 제도,
+    `INT-TR-007` 자격 → cert). 그래서 학습에서도 «겹치지만 답이 아닌» 조각을 세우고, 고르는 기준을
+    내용으로 옮긴다.
+    """
+    text = question or ""
+    keys = [str(k) for k in (row.get("keys") or []) if len(str(k)) >= 2]
+    keys.append(str(row.get("title") or ""))
+    return sum(1 for key in keys if key and key in text)
+
+
+def pick_tool(record, blocks, expect, seed):
+    """«낱말은 겹치지만 답이 아닌 이웃 도구» 조각 하나 — 섹터 짝(`CONFUSABLE`)으로 고른다(v23).
+
+    · 기대 섹터(`expect`)의 이웃(`CONFUSABLE`) 중에서, 근거에 이미 있지 않고 답이 이름을 부르지 않은
+      섹터를 후보로 둔다.
+    · 같은 후보가 여려 개면 질묻 낱말이 제목·태그와 많이 겹치는 것 → 해시 순으로 고른다.
+    · 고를 것이 없으면 넣지 않는다.
+    """
+    _guide, _page, _bodies, question = _question_of(record)
+    have = {str(s) for s in block_sectors(record, blocks)}
+    answer = record.get("answer") or ""
+    wanted = []
+    for sector in sorted(expect):
+        wanted.extend(CONFUSABLE.get(sector, []))
+    ranks = []
+    for row in tool_pool():
+        sector = row["sector"]
+        if sector not in wanted or sector in expect or sector in have or sector in BACKGROUND:
+            continue
+        if citation.title_name(row["body"]) in answer:
+            continue
+        score = overlap_score(row, question)
+        tie = int(hashlib.sha256((str(record.get("id", "?")) + sector + row["title"])
+                            .encode("utf-8")).hexdigest()[:8], 16)
+        ranks.append((-score, tie, row))
+    if not ranks:
+        return None
+    ranks.sort(key=lambda item: (item[0], item[1]))
+    return ranks[0][2]
+
+
+def _question_of(record):
+    """기록 → (지침, 앞 화면, 근거 본문들, 질문) — `sft_format.parse_input` 과 같은 규칙(순환 import 없이)."""
+    try:
+        import sft_format
+        return sft_format.parse_input(record.get("input", "") or "")
+    except Exception:
+        return "", "", [], ""
+
+
+def inject(record, rate=None, salt=SALT, count=None, tool_rate=None, with_tool=True):
+    """한 레코드에 «쓰지 않는 조각»을 끼워 넣은 사본과 «무엇을 했는지»를 돌려준다.
+
+    `rate`·`count` 는 배경 조각(시험은 1.0·1), `tool_rate`·`with_tool` 은 «다른 도구» 조각(v23).
+    `salt` 는 시험에서 자리를 바꿀 때만.
     """
     text = record.get("input", "") or ""
     blocks = citation.evidence_blocks(text)
-    info = {"injected": False, "sector": "", "title": "", "position": 0, "count": 0,
-            "qtype": record.get("qtype", ""),
-            "rate": RATE.get(record.get("qtype", ""), DEFAULT_RATE) if rate is None else rate}
+    qtype = record.get("qtype", "")
+    info = {"injected": False, "sector": "", "title": "", "position": 0, "count": 0, "qtype": qtype,
+            "rate": RATE.get(qtype, DEFAULT_RATE) if rate is None else rate,
+            "tool": {}, "tool_injected": False}
     if len(blocks) < 1:
-        return dict(record), info
-    if not should_inject(record.get("id", "?"), record.get("qtype", ""), rate):
         return dict(record), info
 
     sectors = block_sectors(record, blocks)
@@ -147,38 +285,49 @@ def inject(record, rate=None, salt=SALT, count=None):
         return dict(record), info
 
     ident = str(record.get("id", "?"))
-    want = pieces_for(ident, salt=salt) if count is None else int(count)
-    # 넣을 조각은 «배경 섹터» 가운데 이 문답의 정답 섹터가 아닌 것 — 정답 섹터를 잡음으로
-    # 넣으면 배우는 것이 뒤집힌다. 레코드의 `exclude`(빼야 할 섹터)는 여기서 거르는 기준이 아니다
-    # (그 목록이 바로 배경 섹터라서, 그것으로 거르면 넣을 조각이 하나도 남지 않는다).
     expect = {str(s) for s in (record.get("expect_sectors") or [])}
-    answer = record.get("answer") or ""
-    candidates = [row for row in pool()
-                  if row["sector"] not in expect and citation.title_name(row["body"]) not in answer]
-    if not candidates:
-        info["skip"] = "넣을 배경 조각이 없다"
-        return dict(record), info
-
     digest = hashlib.sha256((ident + "|" + salt).encode("utf-8")).hexdigest()
     seed = int(digest[:16], 16)
-    chosen, used, tries = [], set(), 0
-    while len(chosen) < min(want, len(candidates)) and tries < 12:
-        row = _pick([c for c in candidates if c["title"] not in used], seed + tries * 7919)
-        tries += 1
-        if row is None:
-            break
-        used.add(row["title"])
-        chosen.append(row)
-    if not chosen:
-        info["skip"] = "넣을 배경 조각이 없다"
+
+    # ① 배경 조각(v21~v22 그대로 + v23 은 1~3조각)
+    chosen = []
+    if should_inject(ident, qtype, rate):
+        want = pieces_for(ident, salt=salt) if count is None else int(count)
+        # 넣을 조각은 «배경 섹터» 가운데 이 문답의 정답 섹터가 아닌 것 — 정답 섹터를 잡음으로
+        # 넣으면 배우는 것이 뒤집힌다. 레코드의 `exclude`(빼야 할 섹터)는 여기서 거르는 기준이 아니다
+        # (그 목록이 바로 배경 섹터라서, 그것으로 거르면 넣을 조각이 하나도 남지 않는다).
+        answer = record.get("answer") or ""
+        candidates = [row for row in background_pool()
+                      if row["sector"] not in expect and citation.title_name(row["body"]) not in answer]
+        used, tries = set(), 0
+        while candidates and len(chosen) < min(want, len(candidates)) and tries < 12:
+            row = _pick([c for c in candidates if c["title"] not in used], seed + tries * 7919)
+            tries += 1
+            if row is None:
+                break
+            used.add(row["title"])
+            chosen.append(row)
+
+    # ② «다른 도구» 조각(v23) — 낱말이 겹치는 것 하나
+    tool_row = None
+    if with_tool and should_inject_tool(ident, qtype, tool_rate):
+        tool_row = pick_tool(record, blocks, expect, seed)
+    info["tool"] = {"rate": TOOL_RATE.get(qtype, TOOL_DEFAULT_RATE) if tool_rate is None else tool_rate,
+                    "picked": bool(tool_row),
+                    "sector": tool_row["sector"] if tool_row else "",
+                    "title": tool_row["title"] if tool_row else ""}
+    if not chosen and tool_row is None:
+        info["skip"] = "넣을 조각이 없다" if not chosen else info.get("skip", "")
         return dict(record), info
 
     # 자리 — 조각마다 서로 다른 슬롯(0 = 맨 앞, len(blocks) = 맨 뒤). 결정론적.
-    inserts = []
+    inserts, stamps, placed = [], [], []
     slots = list(range(len(blocks) + 1))
-    for index, row in enumerate(chosen):
+    for index, row in enumerate(chosen + ([tool_row] if tool_row else [])):
         slot = slots[(seed >> (8 * (index + 1))) % len(slots)]
         inserts.append((slot, " ".join(row["body"].split())))
+        stamps.append({"s": row["sector"], "distract": True, "kind": row.get("kind", "background")})
+        placed.append((slot, row))
         slots = [s for s in slots if s != slot] or slots
 
     bodies = [body for _n, body in blocks]
@@ -199,15 +348,18 @@ def inject(record, rate=None, salt=SALT, count=None):
     # «기록의 섹터» 를 그대로 쓰게 해, 화면 주소가 없는 조각이 섞여도 정답 섹터 판정이 흔들리지 않는다.
     listed = record.get("evidence")
     if isinstance(listed, list) and len(listed) == len(blocks):
-        stamps = [{"s": row["sector"], "distract": True} for row in chosen]
         marked = _rebuild_sequence(listed, [(slot, stamp) for (slot, _body), stamp in zip(inserts, stamps)])
         shaped["evidence"] = [entry for _distract, entry in marked[0]]
-    info.update({"injected": True, "sector": ",".join(row["sector"] for row in chosen),
+    info.update({"injected": bool(chosen), "sector": ",".join(row["sector"] for row in chosen),
                  "title": " + ".join(row["title"] for row in chosen),
                  "count": len(chosen), "sectors": [row["sector"] for row in chosen],
                  "titles": [row["title"] for row in chosen],
-                 "position": sorted(slot for slot, _body in inserts),
-                 "refs_before": list(record.get("refs") or []), "refs_after": sorted(shifted)})
+                 "position": sorted(slot for slot, _row in placed),
+                 "refs_before": list(record.get("refs") or []), "refs_after": sorted(shifted),
+                 "tool_injected": bool(tool_row),
+                 "tool_piece": ({**{"sector": tool_row["sector"], "title": tool_row["title"]}}
+                                if tool_row else {}),
+                 "all_titles": [row["title"] for _slot, row in placed]})
     return shaped, info
 
 
@@ -225,12 +377,21 @@ def _rewrite(text, sequence):
 def stats(infos):
     """주입 결과 집계 — 리포트에 남길 값."""
     injected = [i for i in infos if i.get("injected")]
-    by_sector, by_qtype = {}, {}
+    tools = [i for i in infos if i.get("tool_injected")]
+    by_sector, by_qtype, by_tool_sector, by_count = {}, {}, {}, {}
     for i in injected:
         for sector in i.get("sectors") or ([i["sector"]] if i.get("sector") else []):
             by_sector[sector] = by_sector.get(sector, 0) + 1
         by_qtype[i.get("qtype", "")] = by_qtype.get(i.get("qtype", ""), 0) + 1
+        count = int(i.get("count") or 0)
+        by_count[str(count)] = by_count.get(str(count), 0) + 1
+    for i in tools:
+        sector = (i.get("tool_piece") or {}).get("sector", "")
+        by_tool_sector[sector] = by_tool_sector.get(sector, 0) + 1
     return {"injected": len(injected), "pieces": sum(int(i.get("count") or 0) for i in injected),
-            "doubled": sum(1 for i in injected if int(i.get("count") or 0) > 1),
+            "multi": sum(1 for i in injected if int(i.get("count") or 0) > 1),
+            "by_count": dict(sorted(by_count.items())),
             "by_sector": dict(sorted(by_sector.items())),
-            "by_qtype": dict(sorted(by_qtype.items())), "eligible": len(infos), "rate": dict(RATE)}
+            "by_qtype": dict(sorted(by_qtype.items())), "eligible": len(infos), "rate": dict(RATE),
+            "tool": {"injected": len(tools), "by_sector": dict(sorted(by_tool_sector.items())),
+                     "rate": dict(TOOL_RATE)}}

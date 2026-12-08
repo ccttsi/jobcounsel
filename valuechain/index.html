@@ -182,7 +182,64 @@ a{color:inherit}
 .ft{margin-top:18px;font-size:11.5px;line-height:1.6;color:var(--dim);border-top:1px solid var(--line);padding-top:10px}
 .ft a{text-decoration:none;border-bottom:1px solid var(--line-2)}
 .load{margin:0;padding:24px 4px;font-size:13px;color:var(--dim)}
+
+/* ══ 개성 CP20 «컨베이어 라인» ══
+   공정 단계 = 고무 벨트 위 상자(고른 상자는 노란 상자로 벨트에 툭 떨어짐) · 작업대 머리에 안전 테이프 ·
+   산업 목록은 공장 구역판(고른 구역은 먹판). 영문 이름·건수는 스텐실 Big Shoulders Stencil.
+   왼쪽 막대·01 번호·자간 넓힌 머리글은 걷어 낸다. */
+:root{--vc-hz:#f0bf2c;--vc-hz-ink:#2a2306;--vc-belt:#3b3732;--vc-roll:#7a7268;--vc-sten:"Big Shoulders Stencil Display",var(--sans);
+  --bg:#f2f0eb;--panel:#fdfcf9;--soft:#efece5}
+:root[data-theme="dark"]{--vc-hz:#e3b52a;--vc-hz-ink:#1d1704;--vc-belt:#262c37;--vc-roll:#4d586a}
+.mast h1 small{letter-spacing:0}
+.ih .lnk .k,.dh .dn,.roles .r b{letter-spacing:0}
+.ih .en{font-family:var(--vc-sten);font-size:16px;font-weight:800;letter-spacing:.01em;color:var(--muted)}
+.ind .ct,.dh .dn,.dh .dw,.pager .pos,.stp .n,.blk h4 .c{font-family:var(--vc-sten);font-weight:800;letter-spacing:.01em}
+.ind .ct,.pager .pos,.dh .dw{font-size:13px}
+.dh .dn{font-size:14px}
+/* 산업 = 공장 구역판 */
+.ind .n{display:none}
+.ind{border-radius:4px;line-height:1.2}
+.ind[aria-pressed="true"],.ind[aria-pressed="true"]:hover{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:none}
+.ind[aria-pressed="true"] .ct{color:var(--vc-hz)}
+:root[data-theme="dark"] .ind[aria-pressed="true"] .ct{color:#6a4d00}
+@media (min-width:900px){.ind[aria-pressed="true"]{box-shadow:none}}
+/* 작업대: 안전 테이프 한 줄 + 철판 두께 */
+.stage{position:relative;border:0;border-radius:4px;box-shadow:0 1px 0 var(--line-2),0 3px 0 var(--line-2),0 16px 30px -24px rgba(40,34,24,.5);overflow:hidden}
+:root[data-theme="dark"] .stage{box-shadow:0 0 0 1px var(--line),0 3px 0 var(--line-2)}
+.stage::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(-45deg,var(--vc-hz) 0 9px,var(--vc-belt) 9px 18px)}
+@media (min-width:900px){.stage{padding-top:20px}}
+.stage{padding-top:18px}
+/* 단계 레일 = 컨베이어 벨트 */
+.rail{background:repeating-linear-gradient(90deg,var(--vc-roll) 0 2px,transparent 2px 16px) 0 calc(50% + 15px)/100% 6px repeat-x,linear-gradient(var(--vc-belt),var(--vc-belt)) 0 calc(50% + 15px)/100% 8px repeat-x;background-attachment:local}
+.stp+.stp::before{display:none}
+.stp{border:1px solid var(--line-2);border-radius:3px;background:var(--panel);box-shadow:0 2px 0 var(--line-2);margin-bottom:6px}
+.stp .n{border-radius:2px;border:0;background:transparent;width:auto;min-width:14px;font-size:15px;color:var(--dim)}
+.stp[aria-pressed="true"]{background:var(--vc-hz);border-color:#c79a1a;color:var(--vc-hz-ink);box-shadow:0 2px 0 #b08714}
+.stp[aria-pressed="true"] .n,:root[data-theme="dark"] .stp[aria-pressed="true"] .n{background:transparent;color:var(--vc-hz-ink)}
+.stp:hover{border-color:var(--ink)}
+/* 작업 지시서·부품 꼬리표 */
+.blk.tip{border-radius:2px;background:color-mix(in oklab,var(--vc-hz) 16%,var(--panel));border-top:2px dashed color-mix(in oklab,var(--vc-hz) 70%,var(--ink))}
+.chips a,.co,.co .cat,.pager button,.ih .lnk a,.ih .lnk span,.more,.ib{border-radius:4px}
+@media (prefers-reduced-motion:no-preference){
+  /* 단계를 고르면 노란 상자가 벨트 위로 툭 떨어짐 */
+  html:not([data-jc-imm]) .stp[aria-pressed="true"]{animation:vcDrop .5s cubic-bezier(.3,1.5,.5,1) both}
+  /* 멍때림: n1 상자가 벨트를 따라 차례로 들썩 / n2 고른 상자가 흔들 / n3 구역판 건수가 차례로 떠오름 */
+  html[data-jc-idle][data-jc-idle-n="1"] .stp{animation:vcBump .7s cubic-bezier(.3,1.5,.5,1) both}
+  html[data-jc-idle][data-jc-idle-n="1"] .stp:nth-child(2){animation-delay:.1s}
+  html[data-jc-idle][data-jc-idle-n="1"] .stp:nth-child(3){animation-delay:.2s}
+  html[data-jc-idle][data-jc-idle-n="1"] .stp:nth-child(4){animation-delay:.3s}
+  html[data-jc-idle][data-jc-idle-n="1"] .stp:nth-child(5){animation-delay:.4s}
+  html[data-jc-idle][data-jc-idle-n="1"] .stp:nth-child(n+6){animation-delay:.5s}
+  html[data-jc-idle][data-jc-idle-n="2"] .stp[aria-pressed="true"]{animation:vcWob .9s ease-in-out both}
+  html[data-jc-idle][data-jc-idle-n="3"] .ind .ct{animation:vcBump .8s cubic-bezier(.3,1.5,.5,1) both}
+  html[data-jc-idle][data-jc-idle-n="3"] .ind:nth-child(2n) .ct{animation-delay:.12s}
+  html[data-jc-idle][data-jc-idle-n="3"] .ind:nth-child(3n) .ct{animation-delay:.24s}
+  @keyframes vcDrop{0%{opacity:0;transform:translateY(-14px)}60%{opacity:1;transform:translateY(2px)}100%{transform:none}}
+  @keyframes vcBump{0%,100%{transform:none}40%{transform:translateY(-4px)}}
+  @keyframes vcWob{0%,100%{transform:none}30%{transform:rotate(-2deg)}65%{transform:rotate(1.5deg)}}
+}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
 </head>
@@ -230,6 +287,7 @@ a{color:inherit}
   </footer>
 </div>
 <script src="./app.js" defer></script>
+<script src="../assets/idle.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script src="../assets/prefs.js" defer></script>
 </body>
