@@ -819,18 +819,6 @@ DESIGN_EXCEPTIONS = {
             },
         ],
     },
-    "/parsons/": {
-        "name": "다시 읽는 『직업의 선택』 — 본문 속 용어 풀이 낱말",
-        "overlap": [
-            {
-                "name": "본문 줄 안 용어 낱말(.gl)",
-                "parents": {"bd", "bd sm", "TH"},
-                "pairs": {("gl", "gl"), ("gl seen", "gl"), ("gl", "gl seen"), ("gl seen", "gl seen")},
-                "kinds": {"겹침"},
-                "why": "글줄 안 낱말 단추의 누르는 칸을 44px까지 위아래로 넓히고 음수 여백으로 줄 간격(32px)을 지켰다(parsons #parsons-letterpress .gl) — 이웃 줄 낱말끼리 보이지 않는 여백만 겹친다. 글자·밑줄은 겹치지 않는다.",
-            },
-        ],
-    },
 }
 
 
