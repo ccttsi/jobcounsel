@@ -98,6 +98,26 @@
     'kukchwi-participation': /(청년\s*빈일자리|특화\s*프로그램|경과\s*조치|2025\s*년\s*신청|같이\s*받|함께\s*받|중복)/
   };
 
+  /* 앞 질문(이어지는 질문)에서 이어받는 조건 — parse() 가 읽는 이름표 그대로.
+     계산 툴이 새 입력을 쓰게 되면 여기에도 넣는다(넣지 않으면 «그럼 얼마예요?»가 값을 다시 묻는다).
+     이어받기는 «이번 질문에 그 값이 없을 때만»이라, 이번 질문이 말한 값이 언제나 앞선다. */
+  var INHERIT = [
+    'monthly', 'hourly', 'weeklyHours', 'dailyHours', 'monthHours',
+    'years', 'age', 'insuredYears',
+    /* 훈련장려금 — 출석일수·총 훈련시간·출석률·과정·지역 */
+    'trainingDays', 'trainingHours', 'attendRate', 'program', 'region',
+    /* 실수령액 — 부양가족·자녀 */
+    'family', 'children',
+    /* 국취 Ⅱ유형 참여수당, 훈련장려금 예외(자영업자·실업급여 수급·1일 5시간 미만) */
+    'participation', 'selfEmployed', 'onUi', 'day5'
+  ];
+  var INHERIT_LABEL = {
+    monthly: '세전 월급', hourly: '시급', weeklyHours: '주 근무시간', dailyHours: '하루 근무시간',
+    monthHours: '월 근무시간', years: '근속기간', age: '나이', insuredYears: '피보험기간',
+    trainingDays: '출석일수', trainingHours: '총 훈련시간', attendRate: '출석률', program: '훈련과정',
+    region: '지역', family: '부양가족 수', children: '자녀 수', participation: '참여수당'
+  };
+
   /* ── 파라미터 읽기 ───────────────────────────────────────────── */
   var NUM = '(\\d{1,3}(?:,\\d{3})+|\\d+(?:\\.\\d+)?)';
   var UNIT = '(만\\s*원|만원|원)';
@@ -321,11 +341,15 @@
 
     if (picked.length) {
       var p = parse(text);
-      /* 앞 질문에서 말한 조건은 이번 질문에 없을 때만 이어받는다. */
+      /* 앞 질문에서 말한 조건은 이번 질문에 없을 때만 이어받는다(INHERIT — 값이 있는 이름표만).
+         단 «이름표 없이 적힌 금액»(assumeMonthly)은 월급으로 이어받지 않는다 — 앞 턴의 «참여수당 20만원»을
+         월급으로 읽어 실수령액을 그 금액으로 셈하는 일을 막는다(2026-12-09). */
+      var inherited = [];
       if (prev.length) {
         var pp = parse(prev.join(' '));
-        ['monthly', 'hourly', 'weeklyHours', 'dailyHours', 'years', 'age', 'insuredYears'].forEach(function (k) {
-          if (p[k] == null && pp[k] != null) { p[k] = pp[k]; p.inherited = true; }
+        if (pp.assumeMonthly) pp.monthly = null;
+        INHERIT.forEach(function (k) {
+          if (p[k] == null && pp[k] != null) { p[k] = pp[k]; p.inherited = true; if (INHERIT_LABEL[k]) inherited.push(INHERIT_LABEL[k]); }
         });
       }
       /* 숫자는 «셈에 쓰는 숫자»만 센다 — 「180일 요건」 같은 기간 언급이 계산 질문을 부르지 않게. */
@@ -379,6 +403,12 @@
             });
           });
           out.references = refs.slice(0, 3);
+          /* 앞 턴 조건을 이어받아 셈했으면 답 끝에 밝힌다 — 현장에서 «어떤 조건으로 낸 금액인지»가 보여야 한다.
+             금액은 계산 툴이 낸 것만 쓰고, 여기에는 이름표만 적는다(답 검사기가 값으로 오해하지 않게). */
+          if (inherited.length) {
+            out.answer = (out.answer + '\n\n※ 앞 질문에서 말씀하신 조건(' + inherited.join('·') +
+              ')을 이어받아 셈했습니다. 다른 조건이면 그 값을 함께 적어 주세요.').slice(0, 4000);
+          }
         } else {
           out.context = buildContext(results, blocked, p);
         }
