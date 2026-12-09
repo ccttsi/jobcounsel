@@ -1,107 +1,97 @@
 {
  "schema_version": "1.4.0",
- "updated_at": "2026-12-09T07:22:00+09:00",
+ "updated_at": "2026-12-10T07:37:00+09:00",
  "edition": {
-  "date": "2026-12-09",
-  "weekday": "수",
-  "title": "시민제안 18대 '직무급 전환' — 채용공고 85%는 AI 역량",
-  "subtitle": "탈석탄 특구 신청 개시, AI 진로상담 진로쌤, 부트캠프 3.5만 명, 주 35시간제 3사 사례까지 한 장으로.",
+  "date": "2026-12-10",
+  "weekday": "목",
+  "title": "신입에게 '협업' 52.5% — 46.1%는 3~5년 내 채용 축소",
+  "subtitle": "4시간 근무 휴게 선택 12월 10일 시행, 중장년 조선용접 60일 훈련, 모두의 창업 2만명까지 한 장으로.",
   "reading_minutes": 3,
   "data_status": "ok",
   "data_status_note": null
  },
  "headline_metrics": [
   {
-   "id": "hm_kr_ai_skill_2026",
-   "label": "AI 역량 요구 채용공고",
-   "value": 85,
-   "unit": "%",
-   "value_text": "85%",
-   "base_value": 2000,
-   "base_unit": "건",
-   "direction": "up",
-   "period": "2026년",
-   "delta_from": "전년 50%",
-   "source_id": "src_news2day_hire_2026",
-   "track": "B",
-   "spark": {
-    "labels": [
-     "2025년",
-     "2026년"
-    ],
-    "values": [
-     50,
-     85
-    ],
-    "unit": "%"
-   },
-   "edition": "kr-0700",
-   "updated_at": "2026-12-09T07:22:00+09:00",
-   "run_id": "br-20261209-0722"
-  },
-  {
-   "id": "hm_kr_bootcamp_2027",
-   "label": "2027 첨단산업 부트캠프",
-   "value": 35000,
+   "id": "hm_kr_startup_20000",
+   "label": "모두의 창업 선발",
+   "value": 20000,
    "unit": "명",
-   "value_text": "3만5,000명",
-   "base_value": 9000,
+   "value_text": "2만명",
+   "base_value": 15000,
    "base_unit": "명",
    "direction": "up",
    "period": "2027년",
-   "delta_from": "2026년 9,000명",
-   "source_id": "src_moe_bootcamp_2027",
-   "track": "B",
+   "delta_from": "기존 1만5,000명",
+   "source_id": "src_startup_council_2026",
+   "track": "A",
    "spark": {
     "labels": [
-     "2026년",
-     "2027년"
+     "기존",
+     "확대"
     ],
     "values": [
-     9000,
-     35000
+     15000,
+     20000
     ],
     "unit": "명"
    },
    "edition": "kr-0700",
-   "updated_at": "2026-12-09T07:22:00+09:00",
-   "run_id": "br-20261209-0722"
+   "updated_at": "2026-12-10T07:37:00+09:00",
+   "run_id": "br-20261210-0737"
   },
   {
-   "id": "hm_kr_real_worktime_2026",
-   "label": "주 35시간제 실근로시간",
-   "value": 35.0,
-   "unit": "시간",
-   "value_text": "35.0시간",
-   "base_value": 40.3,
-   "base_unit": "시간",
+   "id": "hm_kr_youth_emp_2026m10",
+   "label": "청년 고용률",
+   "value": 42.9,
+   "unit": "%",
+   "value_text": "42.9%",
+   "base_value": null,
+   "base_unit": null,
    "direction": "down",
-   "period": "2026년",
-   "delta_from": "도입 전 40.3시간",
-   "source_id": "src_nodong_worktime_cases_2026",
+   "period": "2026년 10월",
+   "delta_from": "전년동월(-1.7%p, 30개월 연속 하락)",
+   "source_id": "src_mt_open_job_search_2026",
    "track": "B",
    "spark": null,
    "edition": "kr-0700",
-   "updated_at": "2026-12-09T07:22:00+09:00",
-   "run_id": "br-20261209-0722"
+   "updated_at": "2026-12-10T07:37:00+09:00",
+   "run_id": "br-20261210-0737"
   },
   {
-   "id": "hm_kr_taxi_edu_2026",
-   "label": "개인택시 양수교육",
-   "value": 2,
-   "unit": "일",
-   "value_text": "2일",
-   "base_value": 5,
-   "base_unit": "일",
+   "id": "hm_kr_newhire_shrink_2026",
+   "label": "신입 채용 축소 전망",
+   "value": 46.1,
+   "unit": "%",
+   "value_text": "46.1%",
+   "base_value": 284,
+   "base_unit": "명",
    "direction": "down",
-   "period": "2027년 상반기",
-   "delta_from": "현행 5일",
-   "source_id": "src_mois_taxi_edu_2026",
-   "track": "A",
+   "period": "2026년 12월",
+   "delta_from": "향후 3~5년, 인사담당자 설문",
+   "source_id": "src_seoul_hiring_survey_2026",
+   "track": "B",
    "spark": null,
    "edition": "kr-0700",
-   "updated_at": "2026-12-09T07:22:00+09:00",
-   "run_id": "br-20261209-0722"
+   "updated_at": "2026-12-10T07:37:00+09:00",
+   "run_id": "br-20261210-0737"
+  },
+  {
+   "id": "hm_kr_hire_ai_eval_2026",
+   "label": "AI 역량 평가(대기업)",
+   "value": 68.4,
+   "unit": "%",
+   "value_text": "68.4%",
+   "base_value": null,
+   "base_unit": null,
+   "direction": "up",
+   "period": "2026년 12월",
+   "delta_from": "중소기업 24.6%",
+   "source_id": "src_seoul_hiring_survey_2026",
+   "track": "B",
+   "spark": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-10T07:37:00+09:00",
+   "run_id": "br-20261210-0737"
   }
  ],
  "main_themes": [
@@ -109,8 +99,32 @@
    "theme_id": "th-ai-job-restructuring",
    "title": "AI 직무 재편",
    "summary": "AI가 일을 없애는가보다 일을 다시 묶는 쪽으로 움직인다. 직무 단위가 흔들리면 상담에서 묻는 것도 직업명이 아니라 \"어떤 일 묶음을 할 수 있는가\"로 바뀐다.",
-   "updated_at": "2026-12-09T07:22:00+09:00",
+   "updated_at": "2026-12-10T07:37:00+09:00",
    "items": [
+    {
+     "issue_id": "iss-kr-hiring-process-ai-2026",
+     "title": "자소서 폐지·하프데이 면접 — AI 대필에 기업 채용 절차가 바뀐다",
+     "source": {
+      "source_name": "서울신문",
+      "source_url": "https://www.seoul.co.kr/news/plan/Recruitment-War-AgeAI/2026/12/10/20261210002001"
+     },
+     "license": {
+      "name": "언론사 기사(저작권자 보유)",
+      "type": "PRESS",
+      "url": null,
+      "scope": "본문 복제·번역 금지, 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-10",
+      "evidence": "서울신문 기사(입력 2026-12-09 17:55) 직접 열람 — 기업별 채용 절차 변경의 사실·수치만 새로 썼습니다.",
+      "attribution_text": "출처: 서울신문 「‘AI 대필’ 우려에 자소서 폐지… ‘심층면접’으로 옥석 가리는 기업들」(2026.12.9)"
+     },
+     "first_seen": "2026-12-10",
+     "last_updated": "2026-12-10",
+     "track": "B"
+    },
     {
      "issue_id": "iss-kr-ai-skill-postings-2026",
      "title": "채용공고 85%가 AI 활용 역량 요구 — 히든스카우트 2026 채용 트렌드",
@@ -209,23 +223,6 @@
      "first_seen": "2026-12-01",
      "last_updated": "2026-12-01",
      "track": "A"
-    },
-    {
-     "issue_id": "iss-white-collar-hiring-pockets-2026",
-     "title": "화이트칼라 고용 -2%·산출 +16% — AI 붙이는 직무는 여전히 뽑는다(번링글래스연구소 분석)",
-     "source": {
-      "source_name": "Business Insider",
-      "source_url": "https://www.businessinsider.com/career-experts-say-these-white-collar-jobs-still-hiring-ai-2026-11"
-     },
-     "license": {
-      "type": "PRESS",
-      "name": "언론사 기사(사실·수치 요약·원문 링크만)",
-      "verified": true,
-      "verified_at": "2026-11-30"
-     },
-     "first_seen": "2026-11-30",
-     "last_updated": "2026-11-30",
-     "track": "B"
     },
     {
      "issue_id": "iss-imf-ai-postings-2026",
@@ -584,84 +581,79 @@
    "id": "c01",
    "order": 1,
    "track": "A",
-   "theme_key": "th-wage-income",
-   "theme_label": "임금과 소득",
+   "theme_key": "th-labor-policy",
+   "theme_label": "고용정책과 감독",
    "region": "kr",
-   "issue_id": "iss-kr-citizen-proposals-2026",
+   "issue_id": "iss-kr-startup-council-2026",
    "category": "국내 고용행정",
-   "title": "직무급 전환·1+1 협업형 일자리 — 시민제안 18대",
-   "kicker": "시민 277명·의견 4,600건 → 6대 과제·64개 실행방안",
+   "title": "'모두의 창업' 2만명·딥테크 유니콘 50개 — 창업 컨트롤타워 출범",
+   "kicker": "모두의 창업 1.5만→2만명 · 창업초기펀드 3조원",
    "three_step": {
-    "what": "경제사회노동위원회 공론화 특별위원회가 12월 8일 '인구구조 변화와 일자리 18대 시민제안'을 노사정에 전달했다. 지난 8월부터 네 단계 공론화를 거쳐 시민들이 직접 만든 제안서다.",
-    "evidence": "시민 277명이 낸 4,600여 건의 의견에서 6대 핵심과제·64개 실행방안을 추리고 18대 시민제안으로 정리했다. 직무 난이도·노동강도·숙련도를 반영한 직종별 최저임금 기준, 호봉제를 완화한 직무 중심 임금체계 단계 전환, 청년과 장년이 2인1조로 일하는 '1+1 협업형 일자리'를 담았다(2026년 12월 8일).",
-    "implication": "정년연장·임금 상담에서 '호봉제 유지'를 전제로 답하지 말고, 내담자가 속한 사업장의 직무평가 기준과 단계 전환 일정을 먼저 확인하도록 안내하세요."
+    "what": "국무총리 주재 '제1차 국가창업시대 전략위원회'가 12월 9일 출범했다. 10개 관계부처와 민간위원 20명으로 구성돼 부처별로 흩어진 창업정책을 잇는 컨트롤타워를 맡는다.",
+    "evidence": "'모두의 창업' 선발 규모를 1만5,000명에서 2만명으로 늘리고, 창업초기펀드를 2030년까지 3조원 규모로 조성한다. 2027년 재창업자금 1,200억원, 2030년까지 재도전 펀드 1조원, 창업도시 4곳→10곳(2030년까지 스타트업 2,000개사), 2035년까지 딥테크 유니콘기업 50개가 목표다(2026년 12월 9일).",
+    "implication": "창업을 진로로 고민하는 내담자에게는 '모두의 창업 → 창업초기펀드 → 재도전 펀드'로 이어지는 지원 사다리를 단계별로 안내하고, 해당되는 사업 한 건을 함께 찾아보세요."
    },
    "key_numbers": [
     {
-     "label": "시민참여단",
-     "value": "277명",
-     "delta": "",
-     "period": "2026년 8~12월 공론화"
+     "label": "모두의 창업 선발",
+     "value": "2만명",
+     "delta": "+5,000명",
+     "period": "기존 1만5,000명"
     },
     {
-     "label": "시민제안",
-     "value": "18대",
+     "label": "창업초기펀드",
+     "value": "3조원",
      "delta": "",
-     "period": "2026년 12월 8일 전달"
+     "period": "2030년까지"
     },
     {
-     "label": "실행방안",
-     "value": "64개",
+     "label": "재창업자금",
+     "value": "1,200억원",
      "delta": "",
-     "period": "2단계 공론 도출"
+     "period": "2027년"
     },
     {
-     "label": "핵심과제",
-     "value": "6대",
+     "label": "딥테크 유니콘",
+     "value": "50개",
      "delta": "",
-     "period": "1단계 공론 도출"
+     "period": "2035년까지"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "건",
+    "unit": "만명",
     "labels": [
-     "핵심과제",
-     "실행방안",
-     "시민제안"
+     "기존 계획",
+     "이번 확대"
     ],
     "series": [
      {
-      "name": "산출물",
+      "name": "모두의 창업 선발 규모",
       "values": [
-       6,
-       64,
-       18
+       1.5,
+       2.0
       ],
       "emphasis": true
      }
     ],
-    "reference_value": null,
-    "note": "경사노위 공론화 단계별 산출물(2026년 8~12월).",
-    "source_id": "src_eslc_citizen_proposals_2026"
+    "reference_value": 0,
+    "note": "'모두의 창업' 연간 선발 규모(만명). 국무조정실 보도자료(2026.12.9.).",
+    "source_id": "src_startup_council_2026"
    },
-   "counselor_question": "사업장에 직무기술서나 직무평가 기준이 있나요? 임금협상 때 무엇을 근거로 이야기할 수 있는지 같이 정리해 볼까요?",
+   "counselor_question": "창업을 생각하는 내담자라면, 지금 필요한 것이 자금인지 현장 경험인지부터 확인해 보시겠어요?",
    "tags": [
-    "정년연장",
-    "임금체계",
-    "직무급",
-    "시민제안"
+    "창업",
+    "딥테크",
+    "고용정책"
    ],
    "ncs": [
-    "직업상담서비스",
-    "노동시장분석"
+    "직업상담서비스"
    ],
    "source": {
-    "source_id": "src_eslc_citizen_proposals_2026",
-    "source_name": "경제사회노동위원회·대한민국 정책브리핑",
-    "source_title": "[보도자료] 경사노위, 「인구구조 변화와 일자리 18대 시민제안 노사정 전달식」 개최",
-    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792763",
-    "published_at": "2026-12-08",
+    "source_name": "국무조정실·대한민국 정책브리핑",
+    "source_title": "[보도자료] 한성숙 국무총리 주재 제1차 국가창업시대 전략위원회",
+    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793013",
+    "published_at": "2026-12-09",
     "license": {
      "name": "공공누리 제1유형(출처표시)",
      "type": "KOGL-1",
@@ -671,296 +663,191 @@
      "commercial_use": "allowed",
      "modification": "allowed",
      "verified": true,
-     "verified_at": "2026-12-09",
-     "evidence": "정책브리핑 보도자료 페이지(2026-12-09 열람)의 '이 자료는 경제사회노동위원회의 보도자료를 전재하여 제공함을 알려드립니다' 및 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지, 공공누리 1유형 배지 확인.",
-     "attribution_text": "출처: 경제사회노동위원회 「인구구조 변화와 일자리 18대 시민제안 노사정 전달식」(2026.12.8), 공공누리 제1유형. 텍스트만 이용했습니다."
+     "verified_at": "2026-12-10",
+     "evidence": "정책브리핑 보도자료 페이지(2026-12-10 열람)의 '이 자료는 국무조정실의 보도자료를 전재하여 제공함을 알려드립니다' 및 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지, 공공누리 1유형 배지 확인.",
+     "attribution_text": "출처: 국무조정실 「한성숙 국무총리 주재 제1차 국가창업시대 전략위원회」(2026.12.9), 공공누리 제1유형. 텍스트만 이용했습니다."
     },
     "usage": "보도자료 텍스트를 그대로 게시(17-1)하고, 카드에는 수치만 추려 새로 썼습니다.",
-    "id": "src_eslc_citizen_proposals_2026"
+    "id": "src_startup_council_2026",
+    "source_id": "src_startup_council_2026"
    },
-   "labor_walk": true,
-   "labor_walk_topic": "임금·물가",
    "edition": "kr-0700",
-   "updated_at": "2026-12-09T07:22:00+09:00",
-   "run_id": "br-20261209-0722"
+   "updated_at": "2026-12-10T07:37:00+09:00",
+   "run_id": "br-20261210-0737",
+   "labor_walk": true,
+   "labor_walk_topic": "고용정책·감독"
   },
   {
    "id": "c02",
    "order": 2,
-   "track": "B",
-   "theme_key": "th-labor-policy",
-   "theme_label": "고용정책과 감독",
+   "track": "A",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
    "region": "kr",
-   "issue_id": "iss-kr-just-transition-district-2026",
-   "category": "국내 고용행정",
-   "title": "탈석탄 지역 '정의로운 전환 특구' — 내년 1분기 첫 지정",
-   "kicker": "최대 5년 지정 · 2038년까지 석탄발전 39기 폐지",
+   "issue_id": "iss-kr-public-ai-admin-2026",
+   "category": "AI·직무",
+   "title": "실·국장 1,300명 AI 워크숍 — 공직 업무방식 바꾼다",
+   "kicker": "AI 정부실험실 330억원 · AX 혁신스토어 100개",
    "three_step": {
-    "what": "고용노동부와 산업통상부가 12월 8일 '정의로운 전환 특구' 지정기준 고시를 제정·시행하고 지자체 신청을 받기 시작했다. 탄소중립 전환으로 일자리가 줄어드는 시·군·구를 묶어 고용안정과 사업전환을 지원한다.",
-    "evidence": "내년에만 석탄화력발전소 7기가 폐지되고 2038년까지 39기가 문을 닫는다. 특구는 2년 지정 뒤 2년 연장, 특별지원 1년을 더해 최대 5년 유지되며 첫 특구는 2027년 1분기에 지정된다. 신청에 앞서 시·도지사는 지역 계획을 20일 이상 공고해야 한다(2026년 12월 8일).",
-    "implication": "석탄·자동차 부품·석유화학 협력사 근로자를 만나면 거주 지역이 특구 신청 대상인지 확인하고, 훈련지원금·채용장려금 우선지원과 고용안정추진단 상담을 함께 안내하세요."
+    "what": "정부가 공직자의 AI 활용은 지원하고 관리자 교육은 대폭 늘리는 쪽으로 AI 행정혁신을 밀고 있다. 국무총리는 12월 9일 공공 AI 대전환 챌린지 수상자 등을 격려하며 이 방침을 밝혔다.",
+    "evidence": "2027년 'AI 정부실험실' 예산 약 330억원을 새로 반영했고, 'AX 혁신스토어'는 12월 중 열어 2027년까지 100개 서비스를 운영하는 것이 목표다. 2027년 1분기까지 중앙부처 실·국장급 관리자 1,300여 명 전원에게 AX 전략 워크숍을 열고, 챌린지는 1,035팀 가운데 23팀이 결선에 올랐다(2026년 12월 9일).",
+    "implication": "공공기관·공무원 취업을 준비하는 내담자에게는 직급과 무관하게 AI 활용 역량이 요구된다는 근거로 쓰고, 내담자가 배울 AI 활용법 한 가지를 이번 주 안에 정하도록 안내하세요."
    },
    "key_numbers": [
     {
-     "label": "특구 최대 지정기간",
-     "value": "5년",
-     "delta": "",
-     "period": "2년+연장 2년+1년"
-    },
-    {
-     "label": "석탄발전 폐지",
-     "value": "7기",
-     "delta": "",
+     "label": "AI 정부실험실 예산",
+     "value": "330억원",
+     "delta": "신규 반영",
      "period": "2027년"
     },
     {
-     "label": "누적 폐지",
-     "value": "39기",
+     "label": "AX 전략 워크숍 대상",
+     "value": "1,300여 명",
      "delta": "",
-     "period": "2038년까지"
+     "period": "2027년 1분기까지"
     },
     {
-     "label": "첫 특구 지정",
-     "value": "2027년 1분기",
+     "label": "챌린지 경쟁률",
+     "value": "45대 1",
      "delta": "",
-     "period": "2026년 12월 8일 고시"
+     "period": "1,035팀 중 23팀 결선"
+    },
+    {
+     "label": "AX 혁신스토어 목표",
+     "value": "100개",
+     "delta": "",
+     "period": "2027년"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "기",
+    "unit": "팀",
     "labels": [
-     "2027년 폐지",
-     "2038년까지 누적"
+     "챌린지 응모",
+     "결선 진출"
     ],
     "series": [
      {
-      "name": "석탄화력발전소",
+      "name": "공공 AI 대전환 챌린지",
       "values": [
-       7,
-       39
+       1035,
+       23
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "석탄화력발전소 폐지 계획(2027년 7기, 2038년까지 누적 39기). 연합뉴스 2026.12.8.",
-    "source_id": "src_yna_just_transition_2026"
+    "note": "공공 AI 대전환 챌린지 응모·결선 팀 수(팀). 국무조정실 보도자료(2026.12.9.).",
+    "source_id": "src_public_ai_admin_2026"
    },
-   "counselor_question": "지금 다니는 사업장이 석탄발전이나 자동차 부품 협력사인가요? 지역 전환 계획이 나오면 훈련·전직 지원을 먼저 신청할 수 있습니다.",
+   "counselor_question": "공공기관을 준비한다면, 내 업무에 AI를 붙여 본 경험을 한 줄로 설명할 수 있을까요?",
    "tags": [
-    "정의로운전환",
-    "탈석탄",
-    "지역고용",
-    "전직지원"
+    "AI 활용",
+    "공직",
+    "일하는 방식"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "source_id": "src_yna_just_transition_2026",
-    "source_name": "연합뉴스",
-    "source_title": "탈석탄 등으로 일자리 감소 지역 지원…내년 1분기 첫 특구 지정",
-    "source_url": "https://www.yna.co.kr/view/AKR20261208151100530",
-    "published_at": "2026-12-08",
+    "source_name": "국무조정실·대한민국 정책브리핑",
+    "source_title": "[보도자료] 한성숙 국무총리 주재 AI 행정혁신 우수공직자 격려 오찬 간담회",
+    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793008",
+    "published_at": "2026-12-09",
     "license": {
-     "name": "언론사 기사(저작권자 보유)",
-     "type": "PRESS",
-     "url": null,
-     "scope": "본문 복제·번역 금지, 사실·수치만",
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
      "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
+     "commercial_use": "allowed",
+     "modification": "allowed",
      "verified": true,
-     "verified_at": "2026-12-09",
-     "evidence": "연합뉴스 기사(송고 2026-12-08 16:51) 직접 열람 — 재가공 허용 표기가 없는 언론사 기사로 트랙 B. 노동부·산업부 고시의 사실·수치만 새로 썼습니다.",
-     "attribution_text": "출처: 연합뉴스 「탈석탄 등으로 일자리 감소 지역 지원…내년 1분기 첫 특구 지정」(2026.12.8)"
+     "verified_at": "2026-12-10",
+     "evidence": "정책브리핑 보도자료 페이지(2026-12-10 열람)의 '이 자료는 국무조정실의 보도자료를 전재하여 제공함을 알려드립니다' 및 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지, 공공누리 1유형 배지 확인.",
+     "attribution_text": "출처: 국무조정실 「한성숙 국무총리 주재 AI 행정혁신 우수공직자 격려 오찬 간담회」(2026.12.9), 공공누리 제1유형. 텍스트만 이용했습니다."
     },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
-    "id": "src_yna_just_transition_2026"
+    "usage": "보도자료 텍스트를 그대로 게시(17-1)하고, 카드에는 수치만 추려 새로 썼습니다.",
+    "id": "src_public_ai_admin_2026",
+    "source_id": "src_public_ai_admin_2026"
    },
-   "labor_walk": true,
-   "labor_walk_topic": "고용정책·감독",
    "edition": "kr-0700",
-   "updated_at": "2026-12-09T07:22:00+09:00",
-   "run_id": "br-20261209-0722"
+   "updated_at": "2026-12-10T07:37:00+09:00",
+   "run_id": "br-20261210-0737",
+   "labor_walk": true,
+   "labor_walk_topic": "AI와 직무"
   },
   {
    "id": "c03",
    "order": 3,
    "track": "B",
-   "theme_key": "th-ai-labor",
-   "theme_label": "AI와 직무 재편",
+   "theme_key": "th-labor-policy",
+   "theme_label": "고용정책과 감독",
    "region": "kr",
-   "issue_id": "iss-kr-ai-skill-postings-2026",
-   "category": "채용시장",
-   "title": "채용공고 85%가 'AI 활용 역량' 요구 — 1년 새 35%p",
-   "kicker": "AI 직무 공고 +20% · 팀장급 공고 60%는 '플레잉 매니저'",
-   "three_step": {
-    "what": "헤드헌팅 플랫폼 히든스카우트가 자사 채용공고 2,000건을 분석해 12월 8일 '2026 채용 트렌드 HIRE'를 발표했다. AI 활용 역량이 개발 직군을 넘어 마케팅·기획까지 주요 요건으로 번졌다.",
-    "evidence": "AI 활용 역량을 요구하는 공고 비중은 지난해 50%에서 올해 85%로 늘었다. AI 관련 직무 공고는 전년보다 20% 늘었고, 전체 공고의 65%가 팀장급 이상이었으며 그중 60%가 실무를 겸하는 '플레잉 매니저'를 요구했다(2026년 12월 8일).",
-    "implication": "구직자 상담에서 직무 경험을 정리할 때 'AI 도구로 무엇을 얼마나 줄였는지'를 한 줄씩 붙이게 하고, 희망 직무 공고 3건에서 AI 요구 문구를 직접 확인시키세요."
-   },
-   "key_numbers": [
-    {
-     "label": "AI 역량 요구 공고",
-     "value": "85%",
-     "delta": "+35%p",
-     "period": "2026년, 전년 50%"
-    },
-    {
-     "label": "AI 관련 직무 공고",
-     "value": "+20%",
-     "delta": "",
-     "period": "2025년 대비"
-    },
-    {
-     "label": "플레잉 매니저 요구",
-     "value": "60%",
-     "delta": "+30%p",
-     "period": "팀장급 공고 중, 전년 30%"
-    },
-    {
-     "label": "팀장급 이상 공고",
-     "value": "65%",
-     "delta": "",
-     "period": "전체 공고 중"
-    }
-   ],
-   "chart_data": {
-    "type": "bar",
-    "unit": "%",
-    "labels": [
-     "2025년",
-     "2026년"
-    ],
-    "series": [
-     {
-      "name": "AI 활용 역량 요구 공고 비중",
-      "values": [
-       50,
-       85
-      ],
-      "emphasis": true
-     }
-    ],
-    "reference_value": null,
-    "note": "히든스카우트 채용공고 2,000건 분석(뉴스투데이 2026.12.8.).",
-    "source_id": "src_news2day_hire_2026"
-   },
-   "counselor_question": "최근에 AI 도구로 업무를 줄여 본 경험이 있나요? 그 경험을 어떤 직무 문장으로 바꿀 수 있을지 같이 써 볼까요?",
-   "tags": [
-    "채용시장",
-    "AI역량",
-    "플레잉매니저",
-    "구직"
-   ],
-   "ncs": [
-    "직업상담서비스",
-    "취업지원"
-   ],
-   "source": {
-    "source_id": "src_news2day_hire_2026",
-    "source_name": "뉴스투데이",
-    "source_title": "“비개발 직군도 AI 못 쓰면 안 뽑는다”…채용공고 85%가 요구, 1년 새 35%포인트 늘었다",
-    "source_url": "https://www.news2day.co.kr/article/20261208500104",
-    "published_at": "2026-12-08",
-    "license": {
-     "name": "언론사 기사(저작권자 보유)",
-     "type": "PRESS",
-     "url": null,
-     "scope": "본문 복제·번역 금지, 사실·수치만",
-     "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
-     "verified": true,
-     "verified_at": "2026-12-09",
-     "evidence": "뉴스투데이 기사(입력 2026.12.08 16:17) 직접 열람 — 히든스카우트 「2026 채용 트렌드 HIRE」 발표의 사실·수치만 새로 썼습니다.",
-     "attribution_text": "출처: 뉴스투데이 「“비개발 직군도 AI 못 쓰면 안 뽑는다”…채용공고 85%가 요구」(2026.12.8)"
-    },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
-    "id": "src_news2day_hire_2026"
-   },
-   "labor_walk": true,
-   "labor_walk_topic": "AI와 직무",
-   "edition": "kr-0700",
-   "updated_at": "2026-12-09T07:22:00+09:00",
-   "run_id": "br-20261209-0722"
-  },
-  {
-   "id": "c04",
-   "order": 4,
-   "track": "B",
-   "theme_key": "th-employment-service",
-   "theme_label": "고용서비스와 상담",
-   "region": "kr",
-   "issue_id": "iss-kr-jinrossem-2026",
+   "issue_id": "iss-kr-break-waiver-2026",
    "category": "국내 고용행정",
-   "title": "교육부 AI '진로쌤' — 고교 진로·학업설계 상담 돕는다",
-   "kicker": "진로전담교사 배치 94% · 12월 7일 운영 개시",
+   "title": "4시간 근무 땐 30분 휴게 '선택' — 12월 10일 시행",
+   "kicker": "반차 써도 4시간30분 대신 4시간 근무 · 요청은 서면·전산으로",
    "three_step": {
-    "what": "교육부가 AI 기반 진로(진학)·학업설계 상담 보조 시스템 '진로쌤'을 12월 7일부터 운영한다. 고교학점제 과목 선택과 학업 설계를 진로전담교사 상담에 연결하는 도구다.",
-    "evidence": "진로쌤은 학교 교육과정과 내신·이수 과목을 바탕으로 희망 계열·학과 탐색, 학기별 과목 추천, 진로 적합률을 제시하고 상담 예약·이력 관리까지 지원한다. 2026년 4월 기준 고등학교 진로전담교사 배치율은 94%(2,392교 중 2,249교)이고, 8월에는 진로전담교사 1,315명이 활용 연수를 받았다.",
-    "implication": "고등학생 자녀를 둔 내담자에게는 학교 진로전담교사 상담을 먼저 예약하게 하고, 진로쌤이 뽑은 과목·적합률은 참고자료일 뿐 최종 판단은 교사 상담으로 받으라고 안내하세요."
+    "what": "1일 근로시간이 4시간인 근로자가 휴게시간을 쓰지 않겠다고 명시적으로 요청하면, 사용자가 휴게시간을 주지 않아도 되도록 한 개정 근로기준법 제54조가 12월 10일 시행됐다.",
+    "evidence": "그동안은 4시간 근무에도 30분 이상 휴게가 의무여서, 반차를 쓴 날에도 사업장에 4시간30분을 머물러야 했다. 요청 방식은 구두·서면·전산으로 노사가 정할 수 있고, 사용자가 요청 없이 일방적으로 휴게를 빼는 것은 허용되지 않는다. 실제 근로시간이 4시간을 넘으면 법정 휴게를 줘야 한다(2026년 12월 10일 시행).",
+    "implication": "반차·단시간 근무를 하는 내담자에게는 '요청해야 적용된다'는 점과 함께, 나중의 다툼을 막기 위해 서면·전산으로 기록을 남기라고 안내하세요."
    },
    "key_numbers": [
     {
-     "label": "진로전담교사 배치율",
-     "value": "94%",
-     "delta": "",
-     "period": "2026년 4월, 2,392교 중 2,249교"
+     "label": "1일 4시간 근무 휴게",
+     "value": "30분",
+     "delta": "요청 시 면제",
+     "period": "2026년 12월 10일부터"
     },
     {
-     "label": "활용 연수",
-     "value": "1,315명",
-     "delta": "",
-     "period": "2026년 8월"
+     "label": "사업장 체류(반차)",
+     "value": "4시간",
+     "delta": "-30분",
+     "period": "기존 4시간30분"
     },
     {
-     "label": "운영 개시",
-     "value": "12월 7일",
+     "label": "적용 기준",
+     "value": "4시간 이하",
      "delta": "",
-     "period": "2026년"
+     "period": "초과 시 법정 휴게"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "교",
+    "unit": "분",
     "labels": [
-     "진로전담교사 배치",
-     "미배치"
+     "개정 전(의무)",
+     "개정 후(요청 시)"
     ],
     "series": [
      {
-      "name": "고등학교 2,392교",
+      "name": "4시간 근무일 휴게시간",
       "values": [
-       2249,
-       143
+       30,
+       0
       ],
       "emphasis": true
      }
     ],
-    "reference_value": null,
-    "note": "2026년 4월 기준 고등학교 진로전담교사 배치(2,249교)와 미배치(143교).",
-    "source_id": "src_moe_jinrossem_2026"
+    "reference_value": 0,
+    "note": "1일 근로시간 4시간인 날의 법정 휴게시간(분). 근로자가 미사용을 요청한 경우. 고용노동부 보도자료(2026.12.9.).",
+    "source_id": "src_moel_break_2026"
    },
-   "counselor_question": "자녀가 다니는 학교에 진로전담교사가 있나요? 진로쌤으로 과목을 먼저 짜 보고 상담을 예약해 보셨나요?",
+   "counselor_question": "단시간·반차 근무를 하는 내담자라면, 남는 30분을 무엇에 쓸지 본인이 선택해 본 적 있나요?",
    "tags": [
-    "진로상담",
-    "고교학점제",
-    "AI상담",
-    "학교"
+    "근로시간",
+    "휴게시간",
+    "근로기준법"
    ],
    "ncs": [
-    "직업상담서비스",
-    "진로지도"
+    "직업상담서비스"
    ],
    "source": {
-    "source_id": "src_moe_jinrossem_2026",
-    "source_name": "교육부·대한민국 정책브리핑",
-    "source_title": "인공지능 “진로쌤”으로 더 촘촘해지는 학교 진로·학업설계 상담",
-    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792727",
-    "published_at": "2026-12-08",
+    "source_name": "고용노동부·대한민국 정책브리핑",
+    "source_title": "4시간 근무 시, 노동자가 요청하면 휴게시간 없이 바로 퇴근할 수 있습니다",
+    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792923",
+    "published_at": "2026-12-09",
     "license": {
      "name": "공공누리 미부착 공공자료(사전 협의 필요)",
      "type": "KOGL-NONE",
@@ -970,95 +857,84 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-09",
-     "evidence": "정책브리핑 보도자료 페이지(2026-12-09 열람) 하단 '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다' 고지 확인 — 원문 재게시 없이 사실·수치만 새로 썼습니다.",
-     "attribution_text": "출처: 교육부 「인공지능 「진로쌤」으로 더 촘촘해지는 학교 진로·학업설계 상담」(2026.12.8)"
+     "verified_at": "2026-12-10",
+     "evidence": "정책브리핑 보도자료 페이지(2026-12-10 열람) 하단 '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다' 고지 확인 — 원문 재게시 없이 사실·수치만 새로 썼습니다.",
+     "attribution_text": "출처: 고용노동부 「4시간 근무 시, 노동자가 요청하면 휴게시간 없이 바로 퇴근할 수 있습니다」(2026.12.9)"
     },
     "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
-    "id": "src_moe_jinrossem_2026"
+    "id": "src_moel_break_2026",
+    "source_id": "src_moel_break_2026"
    },
-   "labor_walk": true,
-   "labor_walk_topic": "고용서비스·채용",
    "edition": "kr-0700",
-   "updated_at": "2026-12-09T07:22:00+09:00",
-   "run_id": "br-20261209-0722"
+   "updated_at": "2026-12-10T07:37:00+09:00",
+   "run_id": "br-20261210-0737",
+   "labor_walk": true,
+   "labor_walk_topic": "고용정책·감독"
   },
   {
-   "id": "c05",
-   "order": 5,
+   "id": "c04",
+   "order": 4,
    "track": "B",
    "theme_key": "th-skills-training",
    "theme_label": "재취업과 직업훈련",
    "region": "kr",
-   "issue_id": "iss-kr-bootcamp-2027",
+   "issue_id": "iss-kr-midage-shipbuilding-2026",
    "category": "국내 고용행정",
-   "title": "2027 부트캠프 3만5,000명으로 — 예산 2.5배",
-   "kicker": "첨단산업 9천→3만5,000명 · 청년도약 4천→1만 명",
+   "title": "중장년 조선용접 60일 훈련 — 체험 17명 중 13명 착수",
+   "kicker": "직무설명회 50명 · 12월 8일 채용면접",
    "three_step": {
-    "what": "교육부와 한국산업기술진흥원이 12월 8일 2027년 첨단산업·청년도약 인재양성 부트캠프 운영계획을 공고했다. 대학과 기업이 함께 1년 이내 단기집중교육을 여는 사업이다.",
-    "evidence": "첨단산업 부트캠프 예산은 1,342억 원에서 3,293억 원으로, 양성 규모는 9,000명(88개 사업단)에서 3만5,000명(220개)으로 늘어난다. 청년도약 부트캠프는 283억 원·4,000명에서 706억 원·1만 명으로 확대되고 지원 대상이 만 18~39세 일자리 밖 청년으로 넓어진다(2026년 12월 8일).",
-    "implication": "미취업 청년에게 고졸·비이공계·경력단절도 지원 대상이라는 점을 먼저 알리고, 2027년 사업단 공고가 뜨면 전공·나이 조건을 확인해 신청 일정을 잡게 하세요."
+    "what": "노사발전재단이 12월 9일 ㈜케이조선과 중장년 기술인력 양성·재취업 업무협약을 맺었다. 대형조선소 중심이던 취업지원 협력망을 중형조선소까지 넓히는 것이 목적이다.",
+    "evidence": "9월 1일 케이조선 생산기술직 직무설명회에 중장년 구직자 50명이 참여했고, 9월 9일 조선용접 직업체험 참가자 17명 가운데 13명이 60일짜리 '조선용접 채용 예정자 과정' 훈련을 받고 있다. 12월 8일에는 사내·외 협력사와 구인구직 만남의 날을 열어 채용면접을 진행했고, 2027년에는 협력사 채용수요 설문으로 적합직무를 발굴할 계획이다(2026년 12월 9일).",
+    "implication": "중장년 내담자에게 '직무설명회 → 직업체험 → 단기직무교육 → 채용면접' 순서를 그대로 보여 주고, 부산·울산 중장년내일센터의 조선업 특화 과정을 함께 확인하세요."
    },
    "key_numbers": [
     {
-     "label": "첨단산업 양성규모",
-     "value": "3만5,000명",
-     "delta": "+2만6,000명",
-     "period": "2027년, 2026년 9,000명"
-    },
-    {
-     "label": "첨단산업 예산",
-     "value": "3,293억 원",
-     "delta": "+1,951억 원",
-     "period": "2027년"
-    },
-    {
-     "label": "청년도약 양성규모",
-     "value": "1만 명",
-     "delta": "+6,000명",
-     "period": "2026년 4,000명"
-    },
-    {
-     "label": "지원 연령",
-     "value": "18~39세",
+     "label": "직무설명회 참여",
+     "value": "50명",
      "delta": "",
-     "period": "2027년 확대"
+     "period": "2026년 9월 1일"
+    },
+    {
+     "label": "직업체험 참여",
+     "value": "17명",
+     "delta": "",
+     "period": "2026년 9월 9일"
+    },
+    {
+     "label": "기술훈련 착수",
+     "value": "13명",
+     "delta": "",
+     "period": "조선용접 60일 과정"
     }
    ],
    "chart_data": {
-    "type": "grouped_bar",
+    "type": "bar",
     "unit": "명",
     "labels": [
-     "첨단산업(대학생)",
-     "청년도약(구직청년)"
+     "직무설명회",
+     "직업체험",
+     "훈련 착수"
     ],
     "series": [
      {
-      "name": "2026년",
+      "name": "단계별 참여 인원",
       "values": [
-       9000,
-       4000
-      ],
-      "emphasis": false
-     },
-     {
-      "name": "2027년",
-      "values": [
-       35000,
-       10000
+       50,
+       17,
+       13
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "부트캠프 양성 규모(명). 교육부·한국산업기술진흥원 2026.12.8. 공고.",
-    "source_id": "src_moe_bootcamp_2027"
+    "note": "케이조선 연계 중장년 취업지원 단계별 참여 인원(명). 고용노동부 보도자료(2026.12.9.).",
+    "source_id": "src_midage_shipbuilding_2026"
    },
-   "counselor_question": "전공이나 나이 때문에 지원이 안 될까 걱정하나요? 2027년에는 고졸·비이공계·경력단절도 대상이라 조건을 다시 확인해 볼 만합니다.",
+   "counselor_question": "중장년 내담자가 '현장을 먼저 보고 싶다'고 하면, 어떤 직업체험부터 연결할 수 있을까요?",
    "tags": [
-    "부트캠프",
-    "청년훈련",
-    "첨단산업",
+    "중장년",
+    "재취업",
+    "조선업",
     "직업훈련"
    ],
    "ncs": [
@@ -1066,11 +942,10 @@
     "취업지원"
    ],
    "source": {
-    "source_id": "src_moe_bootcamp_2027",
-    "source_name": "교육부·대한민국 정책브리핑",
-    "source_title": "2027년 첨단산업·청년도약 인재양성 부트캠프 운영계획 공고 안내",
-    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792729",
-    "published_at": "2026-12-08",
+    "source_name": "고용노동부",
+    "source_title": "조선업 인력난, 중장년에서 해답 찾는다",
+    "source_url": "https://moel.go.kr/news/enews/report/enewsView.do?news_seq=20380",
+    "published_at": "2026-12-09",
     "license": {
      "name": "공공누리 미부착 공공자료(사전 협의 필요)",
      "type": "KOGL-NONE",
@@ -1080,342 +955,329 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-09",
-     "evidence": "정책브리핑 보도자료 페이지(2026-12-09 열람) 하단 '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다' 고지 확인 — 원문 재게시 없이 사실·수치만 새로 썼습니다.",
-     "attribution_text": "출처: 교육부 「2027년 첨단산업·청년도약 인재양성 부트캠프 운영계획 공고 안내」(2026.12.8)"
+     "verified_at": "2026-12-10",
+     "evidence": "고용노동부 누리집 보도자료(2026-12-10 열람) — 공공누리 표시가 없는 부처 보도자료로 원문 재게시·번역 없이 사실·수치만 새로 썼습니다.",
+     "attribution_text": "출처: 고용노동부 「조선업 인력난, 중장년에서 해답 찾는다」(2026.12.9)"
     },
     "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
-    "id": "src_moe_bootcamp_2027"
+    "id": "src_midage_shipbuilding_2026",
+    "source_id": "src_midage_shipbuilding_2026"
    },
-   "labor_walk": true,
-   "labor_walk_topic": "훈련·재취업",
    "edition": "kr-0700",
-   "updated_at": "2026-12-09T07:22:00+09:00",
-   "run_id": "br-20261209-0722"
+   "updated_at": "2026-12-10T07:37:00+09:00",
+   "run_id": "br-20261210-0737",
+   "labor_walk": true,
+   "labor_walk_topic": "훈련·재취업"
   },
   {
-   "id": "c06",
-   "order": 6,
+   "id": "c05",
+   "order": 5,
    "track": "B",
-   "theme_key": "th-skills-training",
-   "theme_label": "재취업과 직업훈련",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
    "region": "kr",
-   "issue_id": "iss-kr-songdo-bio-center-2026",
-   "category": "국내 고용행정",
-   "title": "송도에 AI·바이오 교육센터 — 연 320명, 교육비 무료",
-   "kicker": "국비 45억 투입 · 송도 바이오 종사자 5,800명",
+   "issue_id": "iss-kr-hiring-survey-2026",
+   "category": "채용시장",
+   "title": "신입에게 원하는 건 '협업' 52.5% — AI 활용은 43.7%",
+   "kicker": "생산성 격차 있다 72.5% · 3~5년 내 채용 축소 46.1%",
    "three_step": {
-    "what": "한국폴리텍대학이 12월 8일 인천 송도에 '송도바이오교육센터'를 열었다. AI 기반 바이오의약품 제조·품질관리 인력을 기르는 공공 직업교육 시설이다.",
-    "evidence": "센터는 1,815㎡ 규모로 국비 45억 원이 투입됐고, 청년·중장년 정규과정 120명과 재직자 향상교육 200명 등 연 320명을 기른다. 인천의 바이오의약품 생산능력은 116.5만 리터로 단일 도시 기준 세계 최대 수준이며, 송도에만 바이오·제약 종사자 약 5,800명이 일한다(2026년 12월 8일).",
-    "implication": "바이오 생산직을 검토하는 내담자에게 교육비·재료비·식비 전액 무료와 훈련장려금 월 최대 11.6만 원을 알리고, 청년 하이테크과정과 중장년특화과정 모집 시기를 확인하게 하세요."
+    "what": "국내 기업 인사담당자들은 AI 시대 신입 채용에서 AI 활용 능력보다 의사소통·협업 능력을 더 높게 봤다. 서울신문이 사람인과 함께 인사담당자 284명을 설문(11월 30일~12월 4일)한 결과다.",
+    "evidence": "중요 역량은 의사소통·협업 52.5%, 직무 전문지식 45.1%, AI 활용 43.7% 순이었다. IT 업계는 AI 활용이 56.1%로 1위, 대기업은 창의적 문제해결 52.6%를 두 번째로 꼽았다. 직원의 AI 활용 능력에 따라 성과 격차가 있다는 응답은 72.5%, 향후 3~5년 신입 채용 규모가 줄 것이라는 응답은 46.1%(IT 73.2%·제조 31.4%)였다(2026년 12월 9일 보도).",
+    "implication": "자기소개서·면접 준비의 초점을 'AI를 써 봤다'에서 '함께 해결한 과정'으로 옮기도록 코칭하세요. 협업 사례 한 가지를 STAR 구조로 정리해 오게 하면 됩니다."
    },
    "key_numbers": [
     {
-     "label": "연 양성 인원",
-     "value": "320명",
-     "delta": "",
-     "period": "정규 120명+재직자 200명"
+     "label": "의사소통·협업",
+     "value": "52.5%",
+     "delta": "1위",
+     "period": "2026년 12월 설문"
     },
     {
-     "label": "국비 투입",
-     "value": "45억 원",
-     "delta": "",
-     "period": "장비 36억·시설 9억"
+     "label": "AI 활용 능력",
+     "value": "43.7%",
+     "delta": "3위",
+     "period": "2026년 12월 설문"
     },
     {
-     "label": "송도 바이오 종사자",
-     "value": "5,800명",
+     "label": "생산성 격차 있다",
+     "value": "72.5%",
      "delta": "",
-     "period": "삼성바이오로직스·셀트리온 등"
+     "period": "2026년 12월 설문"
     },
     {
-     "label": "훈련장려금",
-     "value": "월 11.6만 원",
+     "label": "신입 채용 축소 전망",
+     "value": "46.1%",
      "delta": "",
-     "period": "최대"
+     "period": "향후 3~5년"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "명",
+    "unit": "%",
     "labels": [
-     "정규과정(청년·중장년)",
-     "재직자 향상교육"
+     "협업·의사소통",
+     "직무 전문지식",
+     "AI 활용"
     ],
     "series": [
      {
-      "name": "연간 양성 인원",
+      "name": "신입 채용에서 중요하게 보는 역량",
       "values": [
-       120,
-       200
+       52.5,
+       45.1,
+       43.7
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "송도바이오교육센터 연간 교육 인원(폴리텍대학 2026.12.8.).",
-    "source_id": "src_polytech_songdo_bio_2026"
+    "note": "기업 인사담당자 284명 설문(최대 3개 선택, %). 서울신문·사람인(2026.12.9. 보도).",
+    "source_id": "src_seoul_hiring_survey_2026"
    },
-   "counselor_question": "바이오 생산·품질 직무를 생각해 본 적 있나요? 교육비 전액 무료 과정이니 커리큘럼과 모집 시기를 같이 확인해 볼까요?",
+   "counselor_question": "내담자 경험 가운데 '혼자 한 일'보다 '함께 해낸 일'을 한 문장으로 꺼낼 수 있을까요?",
    "tags": [
-    "바이오",
-    "AI융합",
-    "직업훈련",
-    "송도"
-   ],
-   "ncs": [
-    "직업상담서비스",
-    "취업지원"
-   ],
-   "source": {
-    "source_id": "src_polytech_songdo_bio_2026",
-    "source_name": "한국폴리텍대학·대한민국 정책브리핑",
-    "source_title": "세계 최대 바이오 생산도시 송도에서 '인공지능(AI) 바이오 인재 양성' 나선다",
-    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792769",
-    "published_at": "2026-12-08",
-    "license": {
-     "name": "공공누리 미부착 공공자료(사전 협의 필요)",
-     "type": "KOGL-NONE",
-     "url": null,
-     "scope": "텍스트 — 원문 재게시·번역 불가, 사실·수치만",
-     "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
-     "verified": true,
-     "verified_at": "2026-12-09",
-     "evidence": "정책브리핑 보도자료 페이지(2026-12-09 열람) 하단 '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다' 고지 확인 — 원문 재게시 없이 사실·수치만 새로 썼습니다.",
-     "attribution_text": "출처: 한국폴리텍대학 「세계 최대 바이오 생산도시 송도에서 AI 바이오 인재 양성 나선다」(2026.12.8)"
-    },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
-    "id": "src_polytech_songdo_bio_2026"
-   },
-   "labor_walk": true,
-   "labor_walk_topic": "훈련·재취업",
-   "edition": "kr-0700",
-   "updated_at": "2026-12-09T07:22:00+09:00",
-   "run_id": "br-20261209-0722"
-  },
-  {
-   "id": "c07",
-   "order": 7,
-   "track": "A",
-   "theme_key": "th-employment-service",
-   "theme_label": "고용서비스와 상담",
-   "region": "kr",
-   "issue_id": "iss-kr-taxi-edu-waiver-2026",
-   "category": "국내 고용행정",
-   "title": "개인택시 양수교육, 경력 6개월이면 면제 — 3개월은 5일→2일",
-   "kicker": "재교육도 5일→2일 · 제3교육장 2028년 익산",
-   "three_step": {
-    "what": "국무총리비서실이 12월 8일 개인택시면허 양수교육 개선안을 내놨다. 법인택시 운전 경력을 교육과정에 반영해 이미 쌓은 경력을 다시 교육받게 하던 부담을 줄인다.",
-    "evidence": "내년 상반기부터 법인택시 경력 6개월 이상은 양수교육이 면제되고, 3개월 이상은 기존 5일 교육이 2일로 줄어든다. 내년 1분기부터는 교육을 이수하고도 1년 안에 면허를 양수하지 못한 사람의 재교육도 5일에서 2일로 단축되고, 장기 추첨 탈락자는 가점 순으로 예약대기를 우선 배정받는다(2026년 12월 8일).",
-    "implication": "운송직 전환을 검토하는 내담자에게 법인택시 경력을 먼저 쌓으면 개인택시 진입 교육이 줄어든다는 점을 알리고, 경력 증빙 서류를 미리 준비하게 하세요."
-   },
-   "key_numbers": [
-    {
-     "label": "양수교육(경력 3개월 이상)",
-     "value": "2일",
-     "delta": "-3일",
-     "period": "현행 5일"
-    },
-    {
-     "label": "양수교육 면제",
-     "value": "6개월 이상",
-     "delta": "",
-     "period": "2027년 상반기부터"
-    },
-    {
-     "label": "재교육 기간",
-     "value": "2일",
-     "delta": "-3일",
-     "period": "2027년 1분기부터"
-    },
-    {
-     "label": "제3교육장",
-     "value": "2028년 말",
-     "delta": "",
-     "period": "전북 익산"
-    }
-   ],
-   "chart_data": {
-    "type": "bar",
-    "unit": "일",
-    "labels": [
-     "현행",
-     "경력 3개월 이상",
-     "경력 6개월 이상"
-    ],
-    "series": [
-     {
-      "name": "양수교육 일수",
-      "values": [
-       5,
-       2,
-       0
-      ],
-      "emphasis": true
-     }
-    ],
-    "reference_value": null,
-    "note": "개인택시면허 양수교육 일수. 6개월 이상은 면제(0일). 국무조정실 2026.12.8.",
-    "source_id": "src_mois_taxi_edu_2026"
-   },
-   "counselor_question": "법인택시 운전 경력이 얼마나 되나요? 6개월만 채우면 양수교육을 건너뛸 수 있으니 남은 기간을 계산해 볼까요?",
-   "tags": [
-    "개인택시",
-    "자격교육",
-    "운송직",
-    "규제개선"
-   ],
-   "ncs": [
-    "직업상담서비스",
-    "취업지원"
-   ],
-   "source": {
-    "source_id": "src_mois_taxi_edu_2026",
-    "source_name": "국무조정실·대한민국 정책브리핑",
-    "source_title": "법인택시 운전 경력 6개월 이상 '개인택시 양수교육' 면제",
-    "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977502",
-    "published_at": "2026-12-08",
-    "license": {
-     "name": "공공누리 제1유형(출처표시)",
-     "type": "KOGL-1",
-     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
-     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-09",
-     "evidence": "정책브리핑 정책뉴스 페이지(2026-12-09 열람) 하단 공공누리 1유형 배지와 본문 뒤 이용조건 고지(텍스트에 한하여 공공누리 제1유형) 확인.",
-     "attribution_text": "출처: 국무조정실 「법인택시 운전 경력 6개월 이상 개인택시 양수교육 면제」(2026.12.8), 공공누리 제1유형. 텍스트만 이용했습니다."
-    },
-    "usage": "정책뉴스 텍스트를 그대로 게시(17-1)하고, 카드에는 수치만 추려 새로 썼습니다.",
-    "id": "src_mois_taxi_edu_2026"
-   },
-   "labor_walk": true,
-   "labor_walk_topic": "고용서비스·채용",
-   "edition": "kr-0700",
-   "updated_at": "2026-12-09T07:22:00+09:00",
-   "run_id": "br-20261209-0722"
-  },
-  {
-   "id": "c08",
-   "order": 8,
-   "track": "B",
-   "theme_key": "th-labor-policy",
-   "theme_label": "고용정책과 감독",
-   "region": "kr",
-   "issue_id": "iss-kr-real-worktime-cases-2026",
-   "category": "국내 고용행정",
-   "title": "주 35시간제 도입 3사 — 주 실근로 40.3→35.0시간",
-   "kicker": "보고서 작성 14→4일 · 시간당 생산성 15%↑",
-   "three_step": {
-    "what": "노사발전재단이 12월 8일 '실노동시간 단축 사례 공유 및 확산 토론회'를 열고 '워라밸+4.5 프로젝트' 참여기업 3곳의 도입 성과를 공개했다.",
-    "evidence": "부산 IT 인프라 기업 디아이앤씨는 주 35시간제로 주 평균 실근로시간이 40.3시간에서 35.0시간으로 13% 줄고 월간 보고서 작성 기간이 14일에서 4일로 71% 단축, 시간당 생산성은 15% 올랐다. 경주 남경엔지니어링은 40.2시간에서 37.5시간으로 6.5% 줄면서 핵심 설계 업무 비중이 57%에서 69%로 높아졌다(2026년 12월 8일).",
-    "implication": "근로시간 단축을 걱정하는 내담자·사업주에게 줄인 시간을 AI·전자결재·회의 축소로 메운 사례를 수치로 보여 주고, 일터혁신 상생컨설팅 신청을 권하세요."
-   },
-   "key_numbers": [
-    {
-     "label": "디아이앤씨 주 실근로",
-     "value": "35.0시간",
-     "delta": "-5.3시간",
-     "period": "도입 전 40.3시간"
-    },
-    {
-     "label": "월간 보고서 작성",
-     "value": "4일",
-     "delta": "-10일",
-     "period": "도입 전 14일"
-    },
-    {
-     "label": "시간당 생산성",
-     "value": "+15%",
-     "delta": "",
-     "period": "도입 후"
-    },
-    {
-     "label": "남경엔지니어링 설계 비중",
-     "value": "69%",
-     "delta": "+12%p",
-     "period": "도입 전 57%"
-    }
-   ],
-   "chart_data": {
-    "type": "grouped_bar",
-    "unit": "시간/주",
-    "labels": [
-     "디아이앤씨",
-     "남경엔지니어링"
-    ],
-    "series": [
-     {
-      "name": "도입 전",
-      "values": [
-       40.3,
-       40.2
-      ],
-      "emphasis": false
-     },
-     {
-      "name": "도입 후",
-      "values": [
-       35.0,
-       37.5
-      ],
-      "emphasis": true
-     }
-    ],
-    "reference_value": null,
-    "note": "주 평균 실근로시간(시간). 노사발전재단 토론회 사례(2026.12.8.).",
-    "source_id": "src_nodong_worktime_cases_2026"
-   },
-   "counselor_question": "사업주가 근로시간 단축을 걱정한다면, 줄인 시간을 무엇으로 메울지 먼저 정해 두면 설득이 쉬워집니다. 어떤 업무부터 줄일 수 있을까요?",
-   "tags": [
-    "근로시간",
-    "일터혁신",
-    "생산성",
-    "워라밸"
+    "채용",
+    "AI 역량",
+    "협업",
+    "설문"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "source_id": "src_nodong_worktime_cases_2026",
-    "source_name": "노사발전재단·대한민국 정책브리핑",
-    "source_title": "“일하는 방식 혁신으로 생산성 유지” 실노동시간 단축, 현장에 뿌리내리다",
-    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792770",
-    "published_at": "2026-12-08",
+    "source_name": "서울신문",
+    "source_title": "AI 잘 쓰기보다 '협업' 잘 하는 사람… 이런 '신입' 먼저 뽑힌다[AI시대 채용 전쟁]",
+    "source_url": "https://www.seoul.co.kr/news/plan/Recruitment-War-AgeAI/2026/12/10/20261210002003",
+    "published_at": "2026-12-09",
     "license": {
-     "name": "공공누리 미부착 공공자료(사전 협의 필요)",
-     "type": "KOGL-NONE",
+     "name": "언론사 기사(저작권자 보유)",
+     "type": "PRESS",
      "url": null,
-     "scope": "텍스트 — 원문 재게시·번역 불가, 사실·수치만",
+     "scope": "본문 복제·번역 금지, 사실·수치만",
      "attribution_required": true,
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-09",
-     "evidence": "정책브리핑 보도자료 페이지(2026-12-09 열람) 하단 '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다' 고지 확인 — 원문 재게시 없이 사실·수치만 새로 썼습니다.",
-     "attribution_text": "출처: 노사발전재단 「실노동시간 단축, 현장에 뿌리내리다」(2026.12.8)"
+     "verified_at": "2026-12-10",
+     "evidence": "서울신문 기사(입력 2026-12-09 19:03) 직접 열람 — 사람인 공동 설문(인사담당자 284명, 11월 30일~12월 4일)의 사실·수치만 새로 썼습니다.",
+     "attribution_text": "출처: 서울신문 「AI 잘 쓰기보다 ‘협업’ 잘 하는 사람… 이런 ‘신입’ 먼저 뽑힌다」(2026.12.9)"
     },
     "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
-    "id": "src_nodong_worktime_cases_2026"
+    "id": "src_seoul_hiring_survey_2026",
+    "source_id": "src_seoul_hiring_survey_2026"
    },
-   "labor_walk": true,
-   "labor_walk_topic": "고용정책·감독",
    "edition": "kr-0700",
-   "updated_at": "2026-12-09T07:22:00+09:00",
-   "run_id": "br-20261209-0722"
+   "updated_at": "2026-12-10T07:37:00+09:00",
+   "run_id": "br-20261210-0737",
+   "labor_walk": true,
+   "labor_walk_topic": "AI와 직무"
+  },
+  {
+   "id": "c06",
+   "order": 6,
+   "track": "B",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "kr",
+   "issue_id": "iss-kr-hiring-process-ai-2026",
+   "category": "채용시장",
+   "title": "자소서 폐지·반나절 면접 — AI 대필에 채용이 바뀐다",
+   "kicker": "SK하이닉스 하프데이 면접 · 신한은행 영상면접·상황판단",
+   "three_step": {
+    "what": "AI가 자기소개서와 면접 답변까지 만들어 주면서, 기업들이 AI가 만든 답변과 지원자 본연의 역량을 가르는 쪽으로 채용 절차를 바꾸고 있다.",
+    "evidence": "SK하이닉스는 하반기 신입 채용에서 자기소개서 서식을 없애고, 20~30분이던 면접을 문제해결 PT·AI 화상면접·그룹토론으로 구성한 '하프데이 심층면접'(반나절)으로 바꿨다. 신한은행은 자기소개서를 폐지하고 영상 인터뷰와 상황판단 검사를 넣었고, 카카오는 인성검사를, CJ올리브네트웍스는 약 3주 인턴십을 도입했다(2026년 12월 9일 보도).",
+    "implication": "면접 준비를 'AI 없이 답 외우기'에서 'AI를 쓴 과정을 설명하기'로 바꿔야 합니다. 내담자와 과제형 모의 발표를 한 번 해 보세요."
+   },
+   "key_numbers": [
+    {
+     "label": "SK하이닉스 면접",
+     "value": "반나절",
+     "delta": "",
+     "period": "기존 20~30분"
+    },
+    {
+     "label": "자소서 폐지",
+     "value": "2곳",
+     "delta": "",
+     "period": "SK하이닉스·신한은행"
+    },
+    {
+     "label": "CJ올리브네트웍스 인턴십",
+     "value": "3주",
+     "delta": "",
+     "period": "면접 이후"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "곳",
+    "labels": [
+     "자소서 폐지",
+     "인성검사 추가",
+     "인턴십 도입"
+    ],
+    "series": [
+     {
+      "name": "채용 절차를 바꾼 기업(보도된 4곳)",
+      "values": [
+       2,
+       1,
+       1
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "서울신문이 전한 기업별 채용 절차 변경(곳). 2026.12.9. 보도.",
+    "source_id": "src_seoul_hiring_process_2026"
+   },
+   "counselor_question": "면접에서 AI를 썼다면, '어떤 질문을 넣고 결과를 어떻게 검증했는지'를 말할 수 있게 준비됐나요?",
+   "tags": [
+    "면접",
+    "채용절차",
+    "AI 대필",
+    "자기소개서"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "source_name": "서울신문",
+    "source_title": "‘AI 대필’ 우려에 자소서 폐지… ‘심층면접’으로 옥석 가리는 기업들[AI시대 채용 전쟁]",
+    "source_url": "https://www.seoul.co.kr/news/plan/Recruitment-War-AgeAI/2026/12/10/20261210002001",
+    "published_at": "2026-12-09",
+    "license": {
+     "name": "언론사 기사(저작권자 보유)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "본문 복제·번역 금지, 사실·수치만",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-10",
+     "evidence": "서울신문 기사(입력 2026-12-09 17:55) 직접 열람 — 기업별 채용 절차 변경의 사실·수치만 새로 썼습니다.",
+     "attribution_text": "출처: 서울신문 「‘AI 대필’ 우려에 자소서 폐지… ‘심층면접’으로 옥석 가리는 기업들」(2026.12.9)"
+    },
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
+    "id": "src_seoul_hiring_process_2026",
+    "source_id": "src_seoul_hiring_process_2026"
+   },
+   "edition": "kr-0700",
+   "updated_at": "2026-12-10T07:37:00+09:00",
+   "run_id": "br-20261210-0737",
+   "labor_walk": true,
+   "labor_walk_topic": "AI와 직무"
+  },
+  {
+   "id": "c07",
+   "order": 7,
+   "track": "B",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "kr",
+   "issue_id": "iss-kr-open-job-search-2026",
+   "category": "국내 고용지표",
+   "title": "60곳 탈락 28세 세무사, SNS로 구직 — 청년 고용률 42.9%",
+   "kicker": "청년 고용률 -1.7%p · 30개월 연속 하락",
+   "three_step": {
+    "what": "청년 고용 한파가 길어지면서 채용 공고를 기다리는 대신 SNS에 경력과 역량을 먼저 공개하는 '공개 구직'이 퍼지고 있다. 세무사 합격자, 웹툰 작가, 개발자 사례가 잇따라 보도됐다.",
+    "evidence": "올해 세무사 시험에 합격한 28세 오씨는 수습처 60여곳에 지원했다 모두 탈락한 뒤 SNS에 이력을 올려 두 회사의 연락을 받았다. 웹툰 각색 작가 29세 이씨는 3개월간 전국에서 찾은 채용 공고가 2건뿐이었지만, SNS 구직 글 뒤 20건 넘는 문의를 받았다. 2026년 10월 15~29세 청년 고용률은 42.9%로 전년동월 대비 1.7%p 하락했고 30개월 연속 내리막이다(2026년 12월 10일 보도).",
+    "implication": "공고만 기다리는 내담자에게 경력·역량을 공개하는 '셀프 홍보'를 한 가지 채널로 시도하도록 제안하고, 첫 글에 넣을 강점 한 문장을 같이 만들어 주세요."
+   },
+   "key_numbers": [
+    {
+     "label": "청년 고용률",
+     "value": "42.9%",
+     "delta": "-1.7%p",
+     "period": "2026년 10월"
+    },
+    {
+     "label": "청년 고용률 하락",
+     "value": "30개월",
+     "delta": "연속",
+     "period": "2026년 10월까지"
+    },
+    {
+     "label": "수습처 지원",
+     "value": "60여곳",
+     "delta": "",
+     "period": "28세 세무사 합격자"
+    },
+    {
+     "label": "각색 채용 공고",
+     "value": "2건",
+     "delta": "",
+     "period": "3개월간 전국"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "건",
+    "labels": [
+     "각색 공고(3개월)",
+     "SNS 구직 문의"
+    ],
+    "series": [
+     {
+      "name": "웹툰 작가 구직 사례",
+      "values": [
+       2,
+       20
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "한 구직 사례의 채용 공고 수와 SNS 구직 글 이후 문의 수(건). 머니투데이(2026.12.10.).",
+    "source_id": "src_mt_open_job_search_2026"
+   },
+   "counselor_question": "공고를 기다리는 대신 내 경력을 먼저 보여 줄 방법이 있다면, 무엇부터 해 볼 수 있을까요?",
+   "tags": [
+    "청년",
+    "구직방법",
+    "공개구직"
+   ],
+   "ncs": [
+    "직업상담서비스",
+    "취업지원"
+   ],
+   "source": {
+    "source_name": "머니투데이",
+    "source_title": "28세 세무사, 60곳 탈락 '충격'...\"최저시급 안 줘도 돼\" 또 공개구직",
+    "source_url": "https://www.mt.co.kr/society/2026/12/10/2026120919390198165",
+    "published_at": "2026-12-10",
+    "license": {
+     "name": "언론사 기사(저작권자 보유)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "본문 복제·번역 금지, 사실·수치만",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-10",
+     "evidence": "머니투데이 기사(입력 2026-12-10 03:42) 직접 열람 — 인터뷰 사례와 국가데이터처 10월 고용동향 수치만 새로 썼습니다.",
+     "attribution_text": "출처: 머니투데이 「28세 세무사, 60곳 탈락 ‘충격’…“최저시급 안 줘도 돼” 또 공개구직」(2026.12.10)"
+    },
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
+    "id": "src_mt_open_job_search_2026",
+    "source_id": "src_mt_open_job_search_2026"
+   },
+   "edition": "kr-0700",
+   "updated_at": "2026-12-10T07:37:00+09:00",
+   "run_id": "br-20261210-0737",
+   "labor_walk": true,
+   "labor_walk_topic": "청년·중장년 고용"
   }
  ],
  "radar": null,
  "runs": {
   "kr-0700": {
    "status": "ok",
-   "updated_at": "2026-12-09T07:22:00+09:00",
-   "last_ok": "2026-12-09",
-   "run_id": "br-20261209-0722"
+   "updated_at": "2026-12-10T07:37:00+09:00",
+   "last_ok": "2026-12-10",
+   "run_id": "br-20261210-0737"
   },
   "global-2300": {
    "status": "ok",
@@ -1426,11 +1288,11 @@
  },
  "sources": [
   {
-   "source_id": "src_eslc_citizen_proposals_2026",
-   "source_name": "경제사회노동위원회·대한민국 정책브리핑",
-   "source_title": "[보도자료] 경사노위, 「인구구조 변화와 일자리 18대 시민제안 노사정 전달식」 개최",
-   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792763",
-   "published_at": "2026-12-08",
+   "source_id": "src_startup_council_2026",
+   "source_name": "국무조정실·대한민국 정책브리핑",
+   "source_title": "[보도자료] 한성숙 국무총리 주재 제1차 국가창업시대 전략위원회",
+   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793013",
+   "published_at": "2026-12-09",
    "license": {
     "name": "공공누리 제1유형(출처표시)",
     "type": "KOGL-1",
@@ -1440,129 +1302,19 @@
     "commercial_use": "allowed",
     "modification": "allowed",
     "verified": true,
-    "verified_at": "2026-12-09",
-    "evidence": "정책브리핑 보도자료 페이지(2026-12-09 열람)의 '이 자료는 경제사회노동위원회의 보도자료를 전재하여 제공함을 알려드립니다' 및 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지, 공공누리 1유형 배지 확인.",
-    "attribution_text": "출처: 경제사회노동위원회 「인구구조 변화와 일자리 18대 시민제안 노사정 전달식」(2026.12.8), 공공누리 제1유형. 텍스트만 이용했습니다."
+    "verified_at": "2026-12-10",
+    "evidence": "정책브리핑 보도자료 페이지(2026-12-10 열람)의 '이 자료는 국무조정실의 보도자료를 전재하여 제공함을 알려드립니다' 및 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지, 공공누리 1유형 배지 확인.",
+    "attribution_text": "출처: 국무조정실 「한성숙 국무총리 주재 제1차 국가창업시대 전략위원회」(2026.12.9), 공공누리 제1유형. 텍스트만 이용했습니다."
    },
    "usage": "보도자료 텍스트를 그대로 게시(17-1)하고, 카드에는 수치만 추려 새로 썼습니다.",
-   "id": "src_eslc_citizen_proposals_2026"
+   "id": "src_startup_council_2026"
   },
   {
-   "source_id": "src_yna_just_transition_2026",
-   "source_name": "연합뉴스",
-   "source_title": "탈석탄 등으로 일자리 감소 지역 지원…내년 1분기 첫 특구 지정",
-   "source_url": "https://www.yna.co.kr/view/AKR20261208151100530",
-   "published_at": "2026-12-08",
-   "license": {
-    "name": "언론사 기사(저작권자 보유)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "본문 복제·번역 금지, 사실·수치만",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-09",
-    "evidence": "연합뉴스 기사(송고 2026-12-08 16:51) 직접 열람 — 재가공 허용 표기가 없는 언론사 기사로 트랙 B. 노동부·산업부 고시의 사실·수치만 새로 썼습니다.",
-    "attribution_text": "출처: 연합뉴스 「탈석탄 등으로 일자리 감소 지역 지원…내년 1분기 첫 특구 지정」(2026.12.8)"
-   },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
-   "id": "src_yna_just_transition_2026"
-  },
-  {
-   "source_id": "src_news2day_hire_2026",
-   "source_name": "뉴스투데이",
-   "source_title": "“비개발 직군도 AI 못 쓰면 안 뽑는다”…채용공고 85%가 요구, 1년 새 35%포인트 늘었다",
-   "source_url": "https://www.news2day.co.kr/article/20261208500104",
-   "published_at": "2026-12-08",
-   "license": {
-    "name": "언론사 기사(저작권자 보유)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "본문 복제·번역 금지, 사실·수치만",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-09",
-    "evidence": "뉴스투데이 기사(입력 2026.12.08 16:17) 직접 열람 — 히든스카우트 「2026 채용 트렌드 HIRE」 발표의 사실·수치만 새로 썼습니다.",
-    "attribution_text": "출처: 뉴스투데이 「“비개발 직군도 AI 못 쓰면 안 뽑는다”…채용공고 85%가 요구」(2026.12.8)"
-   },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
-   "id": "src_news2day_hire_2026"
-  },
-  {
-   "source_id": "src_moe_jinrossem_2026",
-   "source_name": "교육부·대한민국 정책브리핑",
-   "source_title": "인공지능 “진로쌤”으로 더 촘촘해지는 학교 진로·학업설계 상담",
-   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792727",
-   "published_at": "2026-12-08",
-   "license": {
-    "name": "공공누리 미부착 공공자료(사전 협의 필요)",
-    "type": "KOGL-NONE",
-    "url": null,
-    "scope": "텍스트 — 원문 재게시·번역 불가, 사실·수치만",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-09",
-    "evidence": "정책브리핑 보도자료 페이지(2026-12-09 열람) 하단 '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다' 고지 확인 — 원문 재게시 없이 사실·수치만 새로 썼습니다.",
-    "attribution_text": "출처: 교육부 「인공지능 「진로쌤」으로 더 촘촘해지는 학교 진로·학업설계 상담」(2026.12.8)"
-   },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
-   "id": "src_moe_jinrossem_2026"
-  },
-  {
-   "source_id": "src_moe_bootcamp_2027",
-   "source_name": "교육부·대한민국 정책브리핑",
-   "source_title": "2027년 첨단산업·청년도약 인재양성 부트캠프 운영계획 공고 안내",
-   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792729",
-   "published_at": "2026-12-08",
-   "license": {
-    "name": "공공누리 미부착 공공자료(사전 협의 필요)",
-    "type": "KOGL-NONE",
-    "url": null,
-    "scope": "텍스트 — 원문 재게시·번역 불가, 사실·수치만",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-09",
-    "evidence": "정책브리핑 보도자료 페이지(2026-12-09 열람) 하단 '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다' 고지 확인 — 원문 재게시 없이 사실·수치만 새로 썼습니다.",
-    "attribution_text": "출처: 교육부 「2027년 첨단산업·청년도약 인재양성 부트캠프 운영계획 공고 안내」(2026.12.8)"
-   },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
-   "id": "src_moe_bootcamp_2027"
-  },
-  {
-   "source_id": "src_polytech_songdo_bio_2026",
-   "source_name": "한국폴리텍대학·대한민국 정책브리핑",
-   "source_title": "세계 최대 바이오 생산도시 송도에서 '인공지능(AI) 바이오 인재 양성' 나선다",
-   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792769",
-   "published_at": "2026-12-08",
-   "license": {
-    "name": "공공누리 미부착 공공자료(사전 협의 필요)",
-    "type": "KOGL-NONE",
-    "url": null,
-    "scope": "텍스트 — 원문 재게시·번역 불가, 사실·수치만",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-09",
-    "evidence": "정책브리핑 보도자료 페이지(2026-12-09 열람) 하단 '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다' 고지 확인 — 원문 재게시 없이 사실·수치만 새로 썼습니다.",
-    "attribution_text": "출처: 한국폴리텍대학 「세계 최대 바이오 생산도시 송도에서 AI 바이오 인재 양성 나선다」(2026.12.8)"
-   },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
-   "id": "src_polytech_songdo_bio_2026"
-  },
-  {
-   "source_id": "src_mois_taxi_edu_2026",
+   "source_id": "src_public_ai_admin_2026",
    "source_name": "국무조정실·대한민국 정책브리핑",
-   "source_title": "법인택시 운전 경력 6개월 이상 '개인택시 양수교육' 면제",
-   "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977502",
-   "published_at": "2026-12-08",
+   "source_title": "[보도자료] 한성숙 국무총리 주재 AI 행정혁신 우수공직자 격려 오찬 간담회",
+   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793008",
+   "published_at": "2026-12-09",
    "license": {
     "name": "공공누리 제1유형(출처표시)",
     "type": "KOGL-1",
@@ -1572,19 +1324,19 @@
     "commercial_use": "allowed",
     "modification": "allowed",
     "verified": true,
-    "verified_at": "2026-12-09",
-    "evidence": "정책브리핑 정책뉴스 페이지(2026-12-09 열람) 하단 공공누리 1유형 배지와 본문 뒤 이용조건 고지(텍스트에 한하여 공공누리 제1유형) 확인.",
-    "attribution_text": "출처: 국무조정실 「법인택시 운전 경력 6개월 이상 개인택시 양수교육 면제」(2026.12.8), 공공누리 제1유형. 텍스트만 이용했습니다."
+    "verified_at": "2026-12-10",
+    "evidence": "정책브리핑 보도자료 페이지(2026-12-10 열람)의 '이 자료는 국무조정실의 보도자료를 전재하여 제공함을 알려드립니다' 및 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지, 공공누리 1유형 배지 확인.",
+    "attribution_text": "출처: 국무조정실 「한성숙 국무총리 주재 AI 행정혁신 우수공직자 격려 오찬 간담회」(2026.12.9), 공공누리 제1유형. 텍스트만 이용했습니다."
    },
-   "usage": "정책뉴스 텍스트를 그대로 게시(17-1)하고, 카드에는 수치만 추려 새로 썼습니다.",
-   "id": "src_mois_taxi_edu_2026"
+   "usage": "보도자료 텍스트를 그대로 게시(17-1)하고, 카드에는 수치만 추려 새로 썼습니다.",
+   "id": "src_public_ai_admin_2026"
   },
   {
-   "source_id": "src_nodong_worktime_cases_2026",
-   "source_name": "노사발전재단·대한민국 정책브리핑",
-   "source_title": "“일하는 방식 혁신으로 생산성 유지” 실노동시간 단축, 현장에 뿌리내리다",
-   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792770",
-   "published_at": "2026-12-08",
+   "source_id": "src_moel_break_2026",
+   "source_name": "고용노동부·대한민국 정책브리핑",
+   "source_title": "4시간 근무 시, 노동자가 요청하면 휴게시간 없이 바로 퇴근할 수 있습니다",
+   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792923",
+   "published_at": "2026-12-09",
    "license": {
     "name": "공공누리 미부착 공공자료(사전 협의 필요)",
     "type": "KOGL-NONE",
@@ -1594,12 +1346,100 @@
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-09",
-    "evidence": "정책브리핑 보도자료 페이지(2026-12-09 열람) 하단 '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다' 고지 확인 — 원문 재게시 없이 사실·수치만 새로 썼습니다.",
-    "attribution_text": "출처: 노사발전재단 「실노동시간 단축, 현장에 뿌리내리다」(2026.12.8)"
+    "verified_at": "2026-12-10",
+    "evidence": "정책브리핑 보도자료 페이지(2026-12-10 열람) 하단 '공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다' 고지 확인 — 원문 재게시 없이 사실·수치만 새로 썼습니다.",
+    "attribution_text": "출처: 고용노동부 「4시간 근무 시, 노동자가 요청하면 휴게시간 없이 바로 퇴근할 수 있습니다」(2026.12.9)"
    },
    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
-   "id": "src_nodong_worktime_cases_2026"
+   "id": "src_moel_break_2026"
+  },
+  {
+   "source_id": "src_midage_shipbuilding_2026",
+   "source_name": "고용노동부",
+   "source_title": "조선업 인력난, 중장년에서 해답 찾는다",
+   "source_url": "https://moel.go.kr/news/enews/report/enewsView.do?news_seq=20380",
+   "published_at": "2026-12-09",
+   "license": {
+    "name": "공공누리 미부착 공공자료(사전 협의 필요)",
+    "type": "KOGL-NONE",
+    "url": null,
+    "scope": "텍스트 — 원문 재게시·번역 불가, 사실·수치만",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-10",
+    "evidence": "고용노동부 누리집 보도자료(2026-12-10 열람) — 공공누리 표시가 없는 부처 보도자료로 원문 재게시·번역 없이 사실·수치만 새로 썼습니다.",
+    "attribution_text": "출처: 고용노동부 「조선업 인력난, 중장년에서 해답 찾는다」(2026.12.9)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
+   "id": "src_midage_shipbuilding_2026"
+  },
+  {
+   "source_id": "src_seoul_hiring_survey_2026",
+   "source_name": "서울신문",
+   "source_title": "AI 잘 쓰기보다 '협업' 잘 하는 사람… 이런 '신입' 먼저 뽑힌다[AI시대 채용 전쟁]",
+   "source_url": "https://www.seoul.co.kr/news/plan/Recruitment-War-AgeAI/2026/12/10/20261210002003",
+   "published_at": "2026-12-09",
+   "license": {
+    "name": "언론사 기사(저작권자 보유)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "본문 복제·번역 금지, 사실·수치만",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-10",
+    "evidence": "서울신문 기사(입력 2026-12-09 19:03) 직접 열람 — 사람인 공동 설문(인사담당자 284명, 11월 30일~12월 4일)의 사실·수치만 새로 썼습니다.",
+    "attribution_text": "출처: 서울신문 「AI 잘 쓰기보다 ‘협업’ 잘 하는 사람… 이런 ‘신입’ 먼저 뽑힌다」(2026.12.9)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
+   "id": "src_seoul_hiring_survey_2026"
+  },
+  {
+   "source_id": "src_seoul_hiring_process_2026",
+   "source_name": "서울신문",
+   "source_title": "‘AI 대필’ 우려에 자소서 폐지… ‘심층면접’으로 옥석 가리는 기업들[AI시대 채용 전쟁]",
+   "source_url": "https://www.seoul.co.kr/news/plan/Recruitment-War-AgeAI/2026/12/10/20261210002001",
+   "published_at": "2026-12-09",
+   "license": {
+    "name": "언론사 기사(저작권자 보유)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "본문 복제·번역 금지, 사실·수치만",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-10",
+    "evidence": "서울신문 기사(입력 2026-12-09 17:55) 직접 열람 — 기업별 채용 절차 변경의 사실·수치만 새로 썼습니다.",
+    "attribution_text": "출처: 서울신문 「‘AI 대필’ 우려에 자소서 폐지… ‘심층면접’으로 옥석 가리는 기업들」(2026.12.9)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
+   "id": "src_seoul_hiring_process_2026"
+  },
+  {
+   "source_id": "src_mt_open_job_search_2026",
+   "source_name": "머니투데이",
+   "source_title": "28세 세무사, 60곳 탈락 '충격'...\"최저시급 안 줘도 돼\" 또 공개구직",
+   "source_url": "https://www.mt.co.kr/society/2026/12/10/2026120919390198165",
+   "published_at": "2026-12-10",
+   "license": {
+    "name": "언론사 기사(저작권자 보유)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "본문 복제·번역 금지, 사실·수치만",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-10",
+    "evidence": "머니투데이 기사(입력 2026-12-10 03:42) 직접 열람 — 인터뷰 사례와 국가데이터처 10월 고용동향 수치만 새로 썼습니다.",
+    "attribution_text": "출처: 머니투데이 「28세 세무사, 60곳 탈락 ‘충격’…“최저시급 안 줘도 돼” 또 공개구직」(2026.12.10)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 원문 문장 복제·번역 없음(직접 인용 15단어 이내).",
+   "id": "src_mt_open_job_search_2026"
   }
  ],
  "copyright_policy": {
@@ -1611,6 +1451,7 @@
  },
  "disclaimer": "이 브리핑은 직업상담과 구직 준비를 돕기 위한 사실·수치 요약이며 투자·법률 조언이 아닙니다. 수치는 발표 기관의 기준 시점 값이고 이후 개정될 수 있습니다.",
  "archive_dates": [
+  "2026-12-10",
   "2026-12-09",
   "2026-12-08",
   "2026-12-07",
