@@ -687,6 +687,9 @@ main>section:first-child h1 .t-dim{font-family:"Pretendard Variable",Pretendard,
 .idx-h h2{font-family:var(--disp);font-weight:400;font-size:clamp(22px,1vw + 17px,28px);letter-spacing:-.02em;padding:2px 12px 3px;border:3px double var(--gilt);border-radius:3px;color:var(--ink)}
 #idxCount{letter-spacing:0}
 .book{min-width:44px}
+/* 검색 단추: 오른쪽 Ctrl K 글쇠는 안쪽 여백 7px이 있어 글자가 왼쪽 돋보기보다 6px 안쪽에 선다 — 양쪽 여백을 3px씩 옮겨 눈에 보이는 잉크를 가운데로 */
+@media (min-width:768px) and (max-width:1023px){#btnSearch{padding-left:13px;padding-right:11px}}
+@media (min-width:1024px){#btnSearch{padding-left:15px;padding-right:9px}}
 .note-tag{border-color:color-mix(in srgb,var(--gilt) 55%,var(--hair))}
 #dTitle{font-family:var(--disp);font-weight:400!important;letter-spacing:-.02em}
 .sec-title{font-family:var(--disp);font-weight:400}

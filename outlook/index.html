@@ -16,7 +16,7 @@ document.documentElement.setAttribute('data-theme',t);})();
 <title>Job Outlook · 일자리 전망</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* 일자리 전망 — 브리핑·신산업 브리핑과 같은 지면 문법(제호·달력·색인·한 장 보기)을 쓰고,
@@ -29,7 +29,7 @@ document.documentElement.setAttribute('data-theme',t);})();
   --down:#8a4b2a;--down-soft:rgba(138,75,42,.09);
   --slate:#1f4a63;--slate-soft:rgba(31,74,99,.09);
   --c-sub:#b9ae9f;
-  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --serif:"Young Serif",Georgia,"Times New Roman",serif;
   --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
   color-scheme:light;
 }
@@ -294,7 +294,45 @@ html[data-jc-font="1"] .lead-line .dek-tx,html[data-jc-font="2"] .lead-line .dek
 }
 html[data-jc-imm] .lead-line .dek-tx.swap,html[data-jc-imm] .art.turn,html[data-jc-imm] .hb .tr i,html[data-jc-imm] .col .rest p{animation:none}
 html[data-jc-imm] .rail .compass,html[data-jc-imm] .side{display:none}
-</style>
+/* ══ 개성 CP24 «항해 해도» — 내일의 일자리를 읽는 바다 지도 ══
+   아홉 동인 칸은 나침도(방위 선이 퍼지는 해도 바탕) 위의 구역이고, 고른 구역엔 바늘이 꽂혀 흔들리다 선다.
+   오른쪽 칸·도표는 해도 테두리처럼 위에 위경도 눈금 자. 질문 칸 왼쪽 막대는 위 점선 측심선으로.
+   글꼴 Young Serif(SIL OFL) — 제호·동인 이름표에만, 기울이지 않는다. 모션은 transform·opacity만. */
+:root{--ol-sea:rgba(63,100,87,.055);--ol-rh:rgba(63,100,87,.16)}
+:root[data-theme="dark"]{--ol-sea:rgba(134,212,180,.05);--ol-rh:rgba(134,212,180,.14)}
+.mast h1,.drv i{font-style:normal}
+.mast h1{font-weight:400;letter-spacing:0}
+.drv i{font-weight:400}
+.compass{position:relative;overflow:hidden;border:0;border-radius:0;background:radial-gradient(circle at 50% 58%,var(--ol-sea) 0 38%,transparent 38.5%),repeating-conic-gradient(from 0deg at 50% 58%,var(--ol-rh) 0 .35deg,transparent .35deg 22.5deg),var(--panel);box-shadow:inset 0 0 0 1px var(--line-2),inset 0 0 0 4px var(--panel),inset 0 0 0 5px var(--line-2)}
+.compass{padding:10px}
+.cp-h b{letter-spacing:0;color:var(--ink)}
+.cp{border-radius:0;background:color-mix(in srgb,var(--panel) 80%,transparent);box-shadow:inset 0 0 0 1px var(--line-2)}
+.cp.off{box-shadow:inset 0 0 0 1px var(--line)}
+.cp i{display:none}
+.cp b{font-size:13px}
+.cp[aria-current="true"]{background:var(--acc)}
+.cp[aria-current="true"]::after{content:"";position:absolute;right:9px;top:50%;width:6px;height:22px;margin-top:-11px;background:linear-gradient(var(--bg) 0 50%,color-mix(in srgb,var(--bg) 45%,transparent) 50%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform-origin:50% 50%}
+.card,.lens{border:0;border-radius:0;background:transparent;padding:14px 2px 10px;box-shadow:inset 0 -1px 0 var(--line-2);position:relative}
+.card::before,.lens::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(var(--ink),var(--ink)) top/100% 1px no-repeat,repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 12px) top/100% 5px no-repeat;opacity:.55}
+.lens{padding:14px 2px 10px}
+.ask{border-left:0;border-radius:0;background:transparent;border-top:1px dashed var(--acc);padding:9px 2px 4px}
+.ask b,.lens-c .t,.cp-f,.card h4{letter-spacing:0}
+.keys{border-radius:0}
+.fig{border-top-width:2px}
+@media (prefers-reduced-motion:no-preference){
+  /* 동인을 고르면 바늘이 흔들리다 선다 */
+  .cp[aria-current="true"]::after{animation:olNeedle .9s cubic-bezier(.3,1.4,.4,1) both}
+  /* 멍때림: n1 바늘 다시 흔들 / n2 눈금 자가 한 칸 밀림 / n3 켜진 구역이 차례로 들썩 */
+  html[data-jc-idle][data-jc-idle-n="1"] .cp[aria-current="true"]::after{animation:olNeedle 1.1s cubic-bezier(.3,1.4,.4,1) both}
+  html[data-jc-idle][data-jc-idle-n="2"] .card::before{animation:olTick 1s ease-in-out both}
+  html[data-jc-idle][data-jc-idle-n="3"] .cp:not(.off){animation:olLift .7s cubic-bezier(.3,1.5,.5,1) both}
+  html[data-jc-idle][data-jc-idle-n="3"] .cp:not(.off):nth-child(3n+2){animation-delay:.1s}
+  html[data-jc-idle][data-jc-idle-n="3"] .cp:not(.off):nth-child(3n){animation-delay:.2s}
+  @keyframes olNeedle{0%{transform:rotate(-70deg)}35%{transform:rotate(38deg)}60%{transform:rotate(-16deg)}80%{transform:rotate(6deg)}100%{transform:none}}
+  @keyframes olTick{0%,100%{transform:none}50%{transform:translateX(6px)}}
+  @keyframes olLift{0%,100%{transform:none}40%{transform:translateY(-3px)}}
+}
+html[data-jc-imm] .cp::after,html[data-jc-imm] .card::before,html[data-jc-imm] .cp{animation:none!important}</style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
 <link rel="stylesheet" href="../assets/scrapbook.css">
@@ -350,5 +388,6 @@ html[data-jc-imm] .rail .compass,html[data-jc-imm] .side{display:none}
 <script src="./app.js" defer></script>
 <script src="../assets/marker.js" defer></script>
 <script src="../assets/prefs.js" defer></script>
+<script src="../assets/idle.js" defer></script>
 </body>
 </html>
