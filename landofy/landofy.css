@@ -965,6 +965,11 @@ html[data-jc-tone="sepia"] .lf-track-row[aria-selected="true"] {
   display: inline;
   cursor: pointer;
   color: transparent;
+  /* 배경을 글자 모양으로 오리는(background-clip:text) 방식은 «칠하는 면» 밖으로 나간 글자 잉크를 잘라 낸다.
+     한글 굵은 글자는 잉크가 글자 상자(1em) 위로 0.06em쯤 솟아서, 위쪽 획이 칼로 자른 듯 납작해진다
+     (ㅎ·ㅊ의 윗획이 사라져 «한참»이 «안잠»으로 읽힌다). 안쪽 세로 여백은 줄 높이·글자 폭을 바꾸지 않으면서
+     칠하는 면만 넓히므로, 여백으로 잘림을 없앤다. 좌우 여백은 자간·줄바꿈을 흔들어 넣지 않는다. */
+  padding: 0.4em 0;
   background-image: linear-gradient(to right, var(--kr-fill) 0%, var(--kr-fill) var(--p, 0%), var(--kr-dim) var(--p, 0%), var(--kr-dim) 100%);
   -webkit-background-clip: text;
   background-clip: text;
