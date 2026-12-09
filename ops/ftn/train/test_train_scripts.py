@@ -488,12 +488,77 @@ class DistractorTest(unittest.TestCase):
         for body in (blocks[n - 1][1] for n in shaped2["refs"]):
             self.assertNotIn(body, decoy_bodies)
 
+    def test_counsel_never_gets_more_than_one_background_piece(self):
+        """v24 — 상담 배경 조각은 1개까지(§19-6). 여럿 보여 주면 «인용해도 된다»를 배운다."""
+        self.assertEqual(distractors.COUNT_CAP.get("counsel"), 1)
+        for ident in ("D-C1", "D-C2", "D-C3", "D-C4"):
+            base = self._three(ident=ident, qtype="counsel")
+            shaped, info = distractors.inject(base, rate=1.0, with_tool=False)
+            self.assertTrue(info["injected"], info)
+            self.assertEqual(info["count"], 1, info)
+            self.assertEqual(len(citation.evidence_blocks(shaped["input"])),
+                             len(citation.evidence_blocks(base["input"])) + 1)
+            self.assertEqual(self._cited(shaped), self._cited(base))
+
+    def test_pieces_for_respects_the_type_cap(self):
+        """`pieces_for(cap=1)` 은 3조각 분포에서 뽑혀도 1을 돌려준다(분포는 그대로)."""
+        counts = {distractors.pieces_for(f"C-{n}", cap=1) for n in range(60)}
+        self.assertEqual(counts, {1})
+        unclamped = {distractors.pieces_for(f"C-{n}") for n in range(60)}
+        self.assertEqual(unclamped, {1, 2, 3})
+
+    def test_assembled_data_caps_counsel_but_keeps_three_for_guides(self):
+        """조립된 490건 — 상담은 2조각 이상 0, 안내는 2·3조각이 남아 있다(v24)."""
+        _rows, report = prepare_sft.prepare(check_leak=False)
+        block = report.get("distractors") or {}
+        self.assertEqual(block.get("cap", {}).get("counsel"), 1)
+        self.assertEqual(block.get("cap", {}).get("guide"), 3)
+        multi = block.get("multi_by_qtype") or {}
+        self.assertEqual(int(multi.get("counsel", 0)), 0)
+        self.assertGreater(int(multi.get("guide", 0)), 0)
+        self.assertGreaterEqual(int((block.get("by_count") or {}).get("3", 0)), 1)
+
     def test_new_serving_shaped_titles_are_in_the_pool(self):
         """서빙에서 «화면 이름처럼» 보이는 이론 조각이 풀에 있다(하드 네거티브)."""
         titles = {row["title"] for row in distractors.pool()}
         for title in ("직무특성모형", "직무분석·직업정보 활용", "진로의사결정 발달이론", "진로의사결정 어려움 분류"):
             self.assertIn(title, titles)
             self.assertTrue(next(row for row in distractors.pool() if row["title"] == title)["body"].endswith(")"))
+
+
+class GuideV24Test(unittest.TestCase):
+    """v24 지침 — 상담 인용은 배경 섹터 이름으로만 금지하고, 계산형은 «자료 없음»으로 닫지 않는다.
+
+    v23 의 상담 틀 «인용은 상담에 쓴 근거만(배경 제외)» 이 상담 밖 근거까지 좁혀 상담 인용이
+    72.0 으로 내려앉았다(FTN4_COMPARISON.md §19-4). 문장이 되돌아가지 않게 글자로 잠근다.
+    """
+
+    def test_counsel_frame_names_the_background_sectors(self):
+        line = next(row for row in GUIDE.splitlines() if row.startswith("- **상담 진행**"))
+        self.assertNotIn("상담에 쓴 근거만", line)
+        self.assertIn("상담 밖 제도·자격·화면 근거도 넣고", line)
+        for sector in ("theory", "dacum", "library", "grad", "parsons"):
+            self.assertIn(sector, line)
+
+    def test_calc_frame_does_not_close_on_no_data(self):
+        line = next(row for row in GUIDE.splitlines() if row.startswith("- **계산**"))
+        self.assertIn("«자료 없음»으로 닫지 않습니다", line)
+        self.assertIn("평균임금↔기초일액", line)
+
+    def test_standard_spellings_are_stated(self):
+        self.assertIn("최저임금·시급·기준일급·유급주휴", GUIDE)
+
+    def test_eval_dump_uses_the_guide_of_its_version(self):
+        """평가 입력 덤프의 `system` 칸이 이 지침과 같은 글자인지(v24 는 system 만 교체한다)."""
+        path = os.path.join(ROOT, "ops", "ftn", "eval", "ftn4_inputs_v24.jsonl")
+        if not os.path.exists(path):
+            self.skipTest("ftn4_inputs_v24.jsonl 이 아직 없다 — 입력 덤프를 만들기 전")
+        seen = set()
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                if line.strip():
+                    seen.add(json.loads(line)["system"])
+        self.assertEqual(seen, {GUIDE})
 
 
 class TextNormTest(unittest.TestCase):
@@ -782,7 +847,7 @@ class CompletionOnlyTest(unittest.TestCase):
             sft_format.encode_supervised(self.tok, self.messages[:2])
 
     def test_real_tokenizer_fits_committed_records(self):
-        """실제 Qwen3 토크나이저로 커밋된 문답 30건을 재어 본다 — 정답 토큰이 3,072 안에 다 들어가는가.
+        """실제 Qwen3 토크나이저로 커밋된 문답 30건을 재어 본다 — 정답 토큰이 3,200(v24 상한) 안에 다 들어가는가.
 
         토크나이저를 못 얻으면(오프라인·캐시 없음) 건너뛴다. 전체 490건 실측은 README §1 에 있다.
         """
@@ -802,7 +867,7 @@ class CompletionOnlyTest(unittest.TestCase):
         for row in rows:
             ids, labels = sft_format.encode_supervised(tok, sft_format.build_messages(row))
             counts = sft_format.label_counts(ids, labels)
-            self.assertLessEqual(counts["tokens"], 3072, row.get("id"))
+            self.assertLessEqual(counts["tokens"], 3200, row.get("id"))
             self.assertGreater(counts["answer"], 0, row.get("id"))
             self.assertEqual(labels.count(sft_format.IGNORE_INDEX), counts["prompt"])
 

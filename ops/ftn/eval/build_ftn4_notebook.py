@@ -96,7 +96,7 @@ md(r"""
 ## 실행
 
 1. 이전에 `ops/ftn/eval/ftn4_inputs.jsonl` 을 만든다(로컬).
-2. Kaggle Dataset(`ccttsi/witw-ftn4-eval` = v16 … `ccttsi/witw-ftn4-eval-v21` = v21 · `ccttsi/witw-ftn4-eval-v22` = v22)에 `ftn4_inputs.jsonl` 과 어댑터 파일을 올린다.
+2. Kaggle Dataset(`ccttsi/witw-ftn4-eval` = v16 … `ccttsi/witw-ftn4-eval-v21` = v21 · `ccttsi/witw-ftn4-eval-v22` = v22 · `ccttsi/witw-ftn4-eval-v24` = v24)에 `ftn4_inputs.jsonl` 과 어댑터 파일을 올린다.
 3. 이 노트북을 **비공개 · GPU T4 ×1 · Internet On** 으로 올린다(`kernel-metadata.json`).
 4. 끝나면 `answers.jsonl`·`run.json` 을 내려받아 로컬 채점에 쓴다.
 
@@ -113,13 +113,13 @@ import glob, hashlib, json, re, subprocess, sys, time, traceback
 
 CONFIG = {
     "base_model": "Qwen/Qwen3-4B-Instruct-2507",
-    "label": "ftn3b-v23",           # 답 파일·run.json 의 판 이름표(학습 판과 맞춘다 — v22 면 ftn3b-v22)
+    "label": "ftn3b-v24",           # 답 파일·run.json 의 판 이름표(학습 판과 맞춘다 — v24 면 ftn3b-v24)
     "adapter_dir": "",              # 비우면 /kaggle/input 아래에서 adapter_config.json 을 찾는다
     "inputs": "",                   # 비우면 /kaggle/input 아래에서 ftn4_inputs.jsonl 을 찾는다
     "out_dir": "/kaggle/working/out",
     # v21 — INT-WG-002 가 900토큰까지 같은 줄을 되풀이했다. 8-gram 은 긴 되풀이만 막는다.
     "gen": {"max_new_tokens": 900, "do_sample": False, "repetition_penalty": 1.12, "no_repeat_ngram_size": 8},
-    "train_max_seq_len": 3072,       # 학습 상한 — 추론 프롬프트가 이것보다 길어도 모델 문맥(32k) 안이면 된다
+    "train_max_seq_len": 3200,       # 학습 상한(v24) — 추론 프롬프트가 이것보다 길어도 모델 문맥(32k) 안이면 된다
     "model_max_len": 32768,          # Qwen3-4B-Instruct-2507 문맥
     "time_budget_min": 480,         # Kaggle 세션(12시간) 안에서 스스로 멈춘다
     "save_every": 1,                # 문항마다 파일에 쓴다(중간에 끊겨도 손실 0)
@@ -224,7 +224,7 @@ except Exception as exc:
 """)
 
 code(r"""
-# ── 4. 프롬프트 길이 확인 — 학습 상한(3,072)은 학습 자리이고, 추론은 모델 문맥(32k) 안이면 된다
+# ── 4. 프롬프트 길이 확인 — 학습 상한(3,200)은 학습 자리이고, 추론은 모델 문맥(32k) 안이면 된다
 def build_prompt(row):
     msgs = [{"role": "system", "content": row["system"]}, {"role": "user", "content": row["user"]}]
     text = tokenizer.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)

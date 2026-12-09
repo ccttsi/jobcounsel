@@ -34,7 +34,8 @@ import textnorm  # noqa: E402
 SCHEMA = "witw-ftn-sft/1.0.0"
 DEFAULT_IN = [os.path.join(ROOT, "mlc", "qa"), os.path.join(ROOT, "mlc", "qa", "preview")]
 MIN_ANSWER = 40
-MAX_CHARS_DEFAULT = 4200          # 지침+근거+질문 글자 상한(넘으면 자르지 않고 뺀다 — 질문이 잘리면 학습이 망가진다)
+MAX_CHARS_DEFAULT = 4400          # 지침+근거+질문 글자 상한(넘으면 자르지 않고 뺀다 — 질문이 잘리면 학습이 망가진다)
+                                  # v24 — 지침이 2,122 → 2,362자로 늘어 한 건(FTN1-CS-0062, 4,288자)이 4,200 에 걸렸다. 토큰은 3,200 안(최대 3,11x)이라 글자 상한만 올린다.
 INJECT_PROMPT_LIMIT = 99999      # 지침+입력이 이보다 긴 레코드에는 잡음을 안 넣는다(v23 — 토큰 상한 3,072 를 넘기지 않게)
 PII = re.compile(r"01[016789][-\s]?\d{3,4}[-\s]?\d{4}|\d{6}[-\s]?[1-4]\d{6}|[\w.+-]+@[\w-]+\.[\w.]+")
 KEEP_STATUS = {"train", "valid"}
