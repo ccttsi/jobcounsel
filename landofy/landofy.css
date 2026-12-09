@@ -73,6 +73,10 @@ html {
   margin: 0;
   padding: 0;
   overflow-x: clip;
+  /* 하단 «이전 · 이 트랙 완료 · 다음» 막대 높이 = 44px 단추 + 위아래 0.4rem + 테두리 2px.
+     스크롤로 어떤 요소를 화면에 맞출 때(scrollIntoView·anchor) 이만큼 아래를 비워 둔다 — 막대가 글자를 덮지 않게. */
+  --lf-dock-h: calc(44px + 0.8rem + 2px);
+  scroll-padding-bottom: calc(var(--lf-dock-h) + 1.6rem + env(safe-area-inset-bottom));
 }
 body {
   margin: 0;
@@ -315,7 +319,7 @@ html[data-jc-tone="sepia"] .lf-brand-sub {
   justify-content: center;
   gap: 0.4rem;
   min-height: 44px;
-  padding: 0 1.15rem;
+  padding: 1px 1.15rem 0;
   border-radius: 6px;
   border: 1px solid var(--border-strong);
   border-bottom: 3px solid var(--border-strong);
@@ -324,6 +328,10 @@ html[data-jc-tone="sepia"] .lf-brand-sub {
   font-family: var(--display);
   font-size: 0.86rem;
   font-weight: 700;
+  /* 글자 세로 중앙 — 줄 상자를 1.05로 조이고 위 여백 1px로 아래 3px 능선을 상쇄한다.
+     line-height:normal이면 글꼴 내부 여백이 위·아래로 치우쳐, 글꼴이 다른 환경(망 분리·폴백)에서
+     라벨이 4px쯤 내려앉는다(2026-12-09 실측). */
+  line-height: 1.05;
   cursor: pointer;
   text-decoration: none;
   touch-action: manipulation;
@@ -730,8 +738,11 @@ html[data-jc-tone="sepia"] .lf-track-row[aria-selected="true"] {
 .lf-preset-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
 .lf-preset-btn {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
   min-height: 44px;
-  padding: 0 0.95rem 0 1.6rem;
+  padding: 1px 0.95rem 0 1.6rem;
   border-radius: 6px;
   border: 1px solid var(--border-strong);
   border-bottom: 3px solid var(--border-strong);
@@ -740,6 +751,8 @@ html[data-jc-tone="sepia"] .lf-track-row[aria-selected="true"] {
   font-family: var(--mono);
   font-size: 0.78rem;
   font-weight: 700;
+  /* .lf-btn과 같은 이유 — 글꼴이 달라져도 라벨이 세로 가운데에 앉는다(2026-12-09) */
+  line-height: 1.05;
   cursor: pointer;
   touch-action: manipulation;
   transition: transform 0.16s cubic-bezier(.2, 1.35, .4, 1);
@@ -873,7 +886,7 @@ html[data-jc-tone="sepia"] .lf-track-row[aria-selected="true"] {
 }
 .lf-pf-card summary::-webkit-details-marker { display: none; }
 .lf-pf-body { margin-top: 0.65rem; padding-top: 0.65rem; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.55rem; }
-.lf-pf-check { display: flex; align-items: flex-start; gap: 0.55rem; font-size: 0.86rem; color: var(--ink); cursor: pointer; min-height: 36px; }
+.lf-pf-check { display: flex; align-items: center; gap: 0.55rem; font-size: 0.86rem; color: var(--ink); cursor: pointer; min-height: 44px; }
 .lf-pf-check input { margin-top: 0.25rem; accent-color: var(--lime); width: 18px; height: 18px; }
 .lf-pf-tackle { padding: 0.6rem 0.75rem; border-radius: 6px; background: var(--warn-bg); color: var(--warn); font-size: 0.82rem; font-weight: 700; }
 
@@ -952,7 +965,7 @@ html[data-jc-tone="sepia"] .lf-track-row[aria-selected="true"] {
 .lf-kr-ctrls { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; flex-wrap: wrap; margin-top: 0.85rem; padding-top: 0.8rem; border-top: 1px solid var(--border); }
 .lf-kr-opt { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; font-weight: 700; color: var(--muted); min-height: 44px; }
 .lf-kr-sel { width: auto; min-height: 44px; padding: 0.2rem 0.6rem; font-size: 0.82rem; }
-.lf-kr-opt input[type="range"] { width: 84px; accent-color: var(--lime); cursor: pointer; }
+.lf-kr-opt input[type="range"] { width: 84px; height: 16px; padding: 14px 0; box-sizing: content-box; margin: -14px 0; accent-color: var(--lime); cursor: pointer; }
 .lf-kr-editor { margin-top: 0.85rem; padding: 0.9rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); }
 .lf-kr-stage-box { margin-top: 0.9rem; padding: 1.1rem 1.2rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); max-height: 46vh; overflow-y: auto; }
 .lf-kr-meta { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.85rem; }

@@ -1856,7 +1856,12 @@
     Promise.all([
       fetch('/interview/data/deck.json').then(function (r) { return r.json(); }).catch(function () { return { encounters: [] }; }),
       fetch('/trait-flip/data/traits.json').then(function (r) { return r.json(); }).catch(function () { return { pairs: [], nodes: {} }; }),
-      fetch('./data/ai-patterns.json').then(function (r) { return r.json(); }).catch(function () { return { patterns: [] }; })
+      /* 절대 경로를 쓴다 — landofy.pages.dev 의 «/» 는 미들웨어가 이 지면을 그대로 내보내므로
+         상대 경로('./data/…')는 /data/… 로 풀려 404 가 되고, 세척기가 조용히 빈 규칙으로 돌았다(2026-12-09). */
+      fetch('/landofy/data/ai-patterns.json').then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).catch(function () { return { patterns: [] }; })
     ]).then(function (res) {
       INTERVIEW_DECK = (res[0] && res[0].encounters) ? res[0].encounters : [];
       if (res[0] && res[0].rules && res[0].rules.pace_table) {
