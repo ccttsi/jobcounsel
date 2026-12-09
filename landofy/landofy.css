@@ -861,11 +861,14 @@ html[data-jc-tone="sepia"] .lf-track-row[aria-selected="true"] {
 .lf-gap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.65rem; }
 .lf-gap-col { padding: 0.8rem 0.9rem; border-radius: 6px; background: var(--bg); border: 1px solid var(--border); }
 .lf-draft-lim { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; font-weight: 700; }
+/* KPI 카드 — 390px 2×2에서 긴 모델명이 이웃 카드로 삐져나오고 글자가 왼쪽에만 몰려 보이던 것(2026-12-09).
+   카드는 가운데 정렬, 값은 카드 폭 안에서 줄바꿈된다. */
 .lf-stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; margin-bottom: 0.7rem; }
-.lf-stat-box { padding: 0.7rem 0.8rem; border-radius: 6px; background: var(--bg); border: 1px solid var(--border); }
-.lf-stat-k { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
-.lf-stat-v { font-size: 1rem; font-weight: 800; margin-top: 0.15rem; color: var(--ink); }
+.lf-stat-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.12rem; min-width: 0; padding: 0.7rem 0.55rem; border-radius: 6px; background: var(--bg); border: 1px solid var(--border); text-align: center; }
+.lf-stat-k { font-size: 0.75rem; color: var(--muted); font-weight: 700; line-height: 1.3; overflow-wrap: break-word; word-break: keep-all; }
+.lf-stat-v { font-size: 1rem; font-weight: 800; color: var(--ink); line-height: 1.25; white-space: normal; overflow-wrap: break-word; word-break: keep-all; }
 .lf-stat-v.ok { color: var(--lime); }
+.lf-stat-tag { font-size: 0.78em; font-weight: 700; color: var(--muted); }
 .lf-stat-v.warn { color: var(--warn); }
 
 .lf-pf-card {

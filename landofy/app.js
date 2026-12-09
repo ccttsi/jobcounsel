@@ -1153,9 +1153,17 @@
 
     var aiScore = Math.min(100, Math.round(totalWeight * 1.35 + rhythmWeight));
     var topModel = '균형(자연스러움)';
+    /* KPI 카드(390px 2×2)에는 가족명만 붙인다. 계열명 전체는 카드 아래 알약 줄이 맡는다(2026-12-09). */
+    var topModelShort = '자연스러움';
     if (aiScore >= 22) {
       var best = Object.keys(modelScores).sort(function (a, b) { return modelScores[b] - modelScores[a]; })[0];
-      topModel = modelScores[best] > 0 ? (MODEL_FAMILY_LABELS[best] || best) + ' 우세' : '3사 공통 AI 패턴';
+      if (modelScores[best] > 0) {
+        topModel = (MODEL_FAMILY_LABELS[best] || best) + ' 우세';
+        topModelShort = best;
+      } else {
+        topModel = '3사 공통 AI 패턴';
+        topModelShort = '3사 공통';
+      }
     }
 
     var sumM = modelScores.Gemini + modelScores.GPT + modelScores.Claude;
@@ -1171,6 +1179,7 @@
       rhythmFlags: rhythmFlags,
       aiScore: aiScore,
       topModel: topModel,
+      topModelShort: topModelShort,
       modelPct: modelPct
     };
   }
@@ -1226,7 +1235,7 @@
       '<div class="lf-stat-grid">' +
         '<div class="lf-stat-box"><div class="lf-stat-k">글자수 (공백 포함/제외)</div><div class="lf-stat-v num ' + lenClass + '">' + withSpace + ' / ' + noSpace + '자</div></div>' +
         '<div class="lf-stat-box"><div class="lf-stat-k">공고 키워드 반영률</div><div class="lf-stat-v num ' + (kwRate >= 40 ? 'ok' : 'warn') + '">' + kwRate + '% (' + hitKws.length + '/' + reqKws.length + ')</div></div>' +
-        '<div class="lf-stat-box"><div class="lf-stat-k">AI 말투 의심 지수</div><div class="lf-stat-v num ' + aiClass + '">' + wash.aiScore + '% · ' + esc(wash.topModel) + '</div></div>' +
+        '<div class="lf-stat-box"><div class="lf-stat-k">AI 말투 의심 지수</div><div class="lf-stat-v num ' + aiClass + '" title="' + esc(wash.topModel) + '">' + wash.aiScore + '%<span class="lf-stat-tag"> · ' + esc(wash.topModelShort) + '</span></div></div>' +
         '<div class="lf-stat-box"><div class="lf-stat-k">정량 수치 / 탐지 패턴</div><div class="lf-stat-v num">' + numHits.length + '건 / ' + wash.hits.length + '종</div></div>' +
       '</div>' +
       '<div class="lf-bars">' +
