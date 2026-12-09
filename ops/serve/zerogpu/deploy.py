@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """ZeroGPU 스페이스 배포 — 2026-12-22(계정 생성 30일) 당일 실행.
 
-준비: HF write 토큰(볼트 「instinct-spaces」)을 환경변수 HF_TOKEN으로 넣는다.
+준비: HF write 토큰(/workspace/.secrets/hf_token, 12-09 발급 «witw-zerogpu»)을 환경변수 HF_TOKEN으로 넣는다.
+    예: export HF_TOKEN=$(cat /workspace/.secrets/hf_token)
     토큰 값은 저장소·문서·로그에 남기지 않는다(CONSTITUTION 3-2).
 
 실행: HF_TOKEN=... python3 ops/serve/zerogpu/deploy.py [계정/스페이스이름]
@@ -21,7 +22,7 @@ def main() -> None:
     repo_id = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_REPO
     token = os.environ.get("HF_TOKEN", "").strip()
     if not token:
-        sys.exit("HF_TOKEN이 비어 있다 — 볼트 「instinct-spaces」 write 토큰을 환경변수로 넣고 다시 실행.")
+        sys.exit("HF_TOKEN이 비어 있다 — /workspace/.secrets/hf_token 값을 환경변수로 넣고 다시 실행(export HF_TOKEN=$(cat /workspace/.secrets/hf_token)).")
     api = HfApi(token=token)
     who = api.whoami()
     print(f"계정 확인: {who.get('name')} — 스페이스 {repo_id} 생성/갱신")
