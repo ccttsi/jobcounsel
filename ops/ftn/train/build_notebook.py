@@ -64,6 +64,10 @@ md("## 1. 환경 확인·설치\n\nKaggle 이미지에 없는 것만 설치합�
 code(r'''
 import subprocess, sys, os, json, math, time, random, re
 
+# v24(2026-12-09 1차) 가 4비트 역전파에서 OOM 으로 멈췄다 — torch 가 «예약했지만 안 쓴» 조각 5.04GB 를 남겨
+# 994MiB 하나를 못 잡았다(torch 자신의 안내 그대로). torch 를 부르기 **전에** 조각을 다시 붙이게 한다.
+os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
+
 # Kaggle 은 T4 두 장을 함께 보여줄 때가 있다. 학습은 한 장으로 충분하고, 두 장이면 «DataParallel» 로 감싸
 # dtype·grad 가 한 겹 더 섞이므로, torch 를 부르기 **전에** 한 장만 보이게 한다.
 # 두 장을 다 쓰려면 `WITW_CUDA_VISIBLE_DEVICES=0,1` 로 실행(그때는 학습기 쪽도 손봐야 한다).
@@ -107,6 +111,7 @@ if importlib.util.find_spec("torchao"):
 
 import torch
 print("\ntorch", torch.__version__, "| cuda", torch.cuda.is_available())
+print("PYTORCH_CUDA_ALLOC_CONF:", os.environ.get("PYTORCH_CUDA_ALLOC_CONF", "(없음)"))
 if torch.cuda.is_available():
     props = torch.cuda.get_device_properties(0)
     print("GPU", torch.cuda.get_device_name(0), f"{props.total_memory/1024**3:.1f}GB", "| bf16", torch.cuda.is_bf16_supported())
@@ -121,7 +126,7 @@ md(r"""
 | 칸 | 뜻 |
 |---|---|
 | `base_model` | 기본 모델. 기본은 `Qwen/Qwen3-4B-Instruct-2507`(Apache-2.0). `kakaocorp/kanana-1.5-8b-instruct-2505` 로 바꾸면 8B 판 |
-| `max_seq_len` | 한 문장 최대 토큰. 지침+근거+질문이라 **3,200 이면 전부 들어간다**(v24 실측: 전체 중앙 2,062 · 최대 3,147 — v23 은 3,072 에서 최대 3,067). 8B 로 바꿀 때는 2,048(넘는 25건은 빠짐) |
+| `max_seq_len` | 한 문장 최대 토큰. v24 2차는 **3,072** — v23 이 이 값으로 84스텝을 완주했고, 3,200 은 T4 14.56GB 역전파에서 994MiB OOM 으로 멈췄다(v24 1차, 2026-12-09). 3,072 를 넘는 문장은 **1건**(`FTN1-CS-0062` 3,147토큰)뿐이라 train 437 이 되고 스텝은 84 그대로다. 8B 로 바꿀 때는 2,048(넘는 25건은 빠짐) |
 | `lora_r`/`lora_alpha` | 덧붙임 층 크기. 4B 는 r=16/α=32, 8B 는 r=8~16 권장 |
 | `epochs`·`lr` | 3회·2e-4 가 무난. 손실이 안 내려가면 lr 을 절반으로 |
 | `time_budget_min` | 이 시간을 넘으면 스스로 멈춘다(비축 규칙). v22·v23 은 **260** — v22 가 209.3분 걸렸다(여유 50.7분) |
@@ -134,7 +139,7 @@ CONFIG = {
     # ── 모델 ─────────────────────────────────────────────
     "base_model": "Qwen/Qwen3-4B-Instruct-2507",
     "load_bits": 4,                 # QLoRA — 4비트 NF4
-    "max_seq_len": 3200,          # v24 — 지침이 2,239자로 늘어 최대 3,147토큰. 3,200 이면 490건 전부 들어간다(v23 은 3,072)
+    "max_seq_len": 3072,          # v24 2차 — 3,200 은 T4 14.56GB 역전파에서 994MiB OOM(v24 1차). v23 이 84스텝 완주한 3,072 로 되돌린다(넘는 1건 FTN1-CS-0062 만 빠진다)
 
     # ── LoRA ─────────────────────────────────────────────
     "lora_r": 16,
