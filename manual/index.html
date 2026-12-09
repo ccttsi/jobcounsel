@@ -226,6 +226,10 @@ th{font-size:12.5px;color:var(--mute)}
   .toc button.on::before{content:"";position:absolute;left:9px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:2px;background:var(--acc)}
 }
 .views button.on{box-shadow:inset 0 -3px 0 var(--acc)}
+/* 글꼴 위아래 여백 차이로 글자가 1.6px 높이 선다 — 위 여백을 0.8px 늘리고 아래를 그만큼 줄여 가운데로 */
+.views button{padding-top:1.8px;padding-bottom:.2px}
+.toc button{padding-top:7.8px;padding-bottom:6.2px;margin-bottom:2px}
+.views{gap:4px}
 @media (prefers-reduced-motion:no-preference){
   html:not([data-jc-imm]) .flash .tile.coord .big{animation:mnStamp .34s cubic-bezier(.2,.8,.25,1) both}
   html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) .tile.coord::before{animation:mnClip 1.2s ease-in-out 1}
