@@ -45,6 +45,50 @@
     var lastT = null;
     var rafId = 0;
     var timeline = [];
+    var reduceMotion = false;
+    try { reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+
+    /* ── 하단 «이전 · 이 트랙 완료 · 다음» 막대(.lf-dock, position:fixed)가 가사 글자 위를 덮지 않게 한다.
+       글자를 따라가는 스크롤은 안쪽 상자만 움직이고(예전에는 scrollIntoView가 «페이지까지» 끌고 가
+       상자 아래쪽이 막대 밑으로 들어갔다 — 2026-12-09 제보), 페이지는 상자가 막대에 닿았을 때만
+       필요한 만큼만 밀어 올린다. */
+    function dockClearance() {
+      var dock = document.querySelector('.lf-dock');
+      if (!dock) return 0;
+      var dr = dock.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      if (dr.width < 2 || dr.top >= vh) return 0;   /* 막대가 화면 밖이면 겹치지 않는다 */
+      return dr.top;
+    }
+    function keepPrompterClear(behavior, maxShift) {
+      if (!stageBox) return;
+      var dockTop = dockClearance();
+      if (!dockTop) return;
+      var br = stageBox.getBoundingClientRect();
+      if (br.width < 2) return;                     /* 다른 트랙이면 상자가 숨어 있다 */
+      var over = br.bottom - (dockTop - 12);
+      if (over <= 0.5) return;
+      /* 너무 멀리 있으면(상자가 화면 아래에 걸쳐 있다) 사용자를 끌고 가지 않는다 — 읽고 있을 때만 밀어 올린다 */
+      if (over > (maxShift || 240)) return;
+      var maxY = (document.documentElement.scrollHeight || 0) - (window.innerHeight || 0);
+      var target = Math.min(maxY, (window.scrollY || 0) + over);
+      if (target - (window.scrollY || 0) < 0.5) return;   /* 이미 끝까지 내려왔다 */
+      try { window.scrollTo({ top: target, behavior: behavior || (reduceMotion ? 'auto' : 'smooth') }); }
+      catch (e) { window.scrollTo(0, target); }
+    }
+    function followActiveChar(el) {
+      if (!stageBox || !el) return;
+      var br = stageBox.getBoundingClientRect();
+      if (br.width < 2) return;
+      var er = el.getBoundingClientRect();
+      var pad = 48;
+      if (er.top >= br.top + pad && er.bottom <= br.bottom - pad) return;
+      /* 안쪽 상자 좌표로 바꿔 «줄 높이의 1/3» 자리에 앉힌다 — 페이지 스크롤은 건드리지 않는다 */
+      var inner = er.top - br.top + stageBox.scrollTop;
+      var want = Math.max(0, inner - stageBox.clientHeight * 0.34);
+      try { stageBox.scrollTo({ top: want, behavior: reduceMotion ? 'auto' : 'smooth' }); }
+      catch (e) { stageBox.scrollTop = want; }
+    }
 
     function fmtTime(ms) {
       var s = Math.max(0, ms / 1000);
@@ -89,13 +133,7 @@
         it.el.classList.toggle('active-char', it.el === activeEl);
       }
 
-      if (activeEl && playing && stageBox) {
-        var cr = stageBox.getBoundingClientRect();
-        var er = activeEl.getBoundingClientRect();
-        if (er.top < cr.top + 48 || er.bottom > cr.bottom - 48) {
-          activeEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-      }
+      if (activeEl && playing) followActiveChar(activeEl);
 
       var eff = elapsedMs / 1000;
       wrap.classList.remove('state-warn', 'state-done', 'state-over');
@@ -140,6 +178,8 @@
         it.el.addEventListener('click', function () {
           elapsedMs = sf * ((targetSec * 1000) / speed);
           renderProgress();
+          /* 읽기 시작한 자리부터 막대에 가리지 않게 — 한 번만 조용히 밀어 올린다 */
+          keepPrompterClear('auto', 200);
         });
         return { el: it.el, start: sf, end: ef };
       });
@@ -167,6 +207,7 @@
     function togglePlay() {
       var totalMs = (targetSec * 1000) / speed;
       if (!playing && elapsedMs >= totalMs - 10) elapsedMs = 0;
+      if (!playing) keepPrompterClear();
       playing = !playing;
       if (playing) {
         if (playBtn) playBtn.textContent = '⏸ 일시정지';
@@ -191,6 +232,24 @@
 
     if (playBtn) playBtn.addEventListener('click', togglePlay);
     if (resetBtn) resetBtn.addEventListener('click', resetKr);
+    /* 5트랙으로 들어올 때·창 크기가 바뀔 때·가사를 안쪽에서 스크롤할 때 자리를 맞춘다.
+       (페이지를 직접 스크롤하는 중에는 끼어들지 않는다 — 밀어 올릴 양이 240px을 넘으면 그대로 둔다) */
+    document.addEventListener('lf-step-change', function (e) {
+      if (!e.detail || Number(e.detail.step) !== 5) return;
+      setTimeout(function () { keepPrompterClear(); }, 380);
+    });
+    var clearTimer = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(clearTimer);
+      clearTimer = setTimeout(function () { keepPrompterClear('auto'); }, 220);
+    });
+    if (stageBox) {
+      var boxTimer = 0;
+      stageBox.addEventListener('scroll', function () {
+        clearTimeout(boxTimer);
+        boxTimer = setTimeout(function () { keepPrompterClear('smooth', 200); }, 320);
+      }, { passive: true });
+    }
     if (trackEl) {
       trackEl.addEventListener('click', function (e) {
         var r = trackEl.getBoundingClientRect();
