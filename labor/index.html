@@ -395,6 +395,30 @@ h3.st::before{display:none}
 @keyframes lbPen{from{transform:scaleX(0)}to{transform:none}}
 @keyframes lbBump{0%,100%{transform:none}40%{transform:translateY(-4px)}}
 </style>
+<style id="labor-wide">
+/* 큰 화면 한 화면 안에(2026-12-09): 개념 산책 첫 장(목록)은 왼쪽 차례와 같은 목록이라 차례를 접고, 장 다섯을 신문 지면처럼 세 단으로 흘린다 */
+@media (min-width:1200px){
+  .cv:has(.ov-intro){grid-template-columns:minmax(0,1fr)}
+  .cv:has(.ov-intro)>.toc{display:none}
+  .cv:has(.ov-intro)>div:has(>.ov-intro){columns:3;column-gap:36px;column-rule:1px solid var(--line-2)}
+  .cv .ov-intro{column-span:all;margin-bottom:18px}
+  .cv:has(.ov-intro) .ov-g{margin-top:0;margin-bottom:18px}
+  .cv:has(.ov-intro) .ov-g>h3{break-after:avoid}
+  .cv:has(.ov-intro) .ov-g>p{break-after:avoid}
+  .cv:has(.ov-intro) .ov-l>li{break-inside:avoid}
+  .cv:has(.ov-intro) .ov-l{grid-template-columns:minmax(0,1fr)}
+  /* 지면 단 안에서는 «깊이» 표지를 제목 옆 작은 꼬리표로, 요약은 한 줄 */
+  .cv:has(.ov-intro) .ov-l a{padding-top:9px;padding-bottom:9px}
+  .cv:has(.ov-intro) .ov-l a .dtag{display:inline-block;width:auto;margin:0 0 0 6px;padding:1px 8px;vertical-align:middle;font-size:11.5px;line-height:1.5}
+  .cv:has(.ov-intro) .ov-l a>span:not(.dtag){-webkit-line-clamp:1;line-clamp:1}
+  .cv:has(.ov-intro) .ov-g>p{margin-bottom:4px}
+  .cv:has(.ov-intro) .ov-intro{padding-bottom:10px;margin-bottom:14px}
+  .wrap:has(.ov-intro){padding-bottom:20px}
+  .wrap:has(.ov-intro)>.tabs{margin-bottom:12px}
+  .wrap:has(.ov-intro)>.hero{padding-top:12px;padding-bottom:10px}
+  .wrap:has(.ov-intro)>.foot{margin-top:14px}
+}
+</style>
 </head>
 <body data-jc-tool="labor">
 <div class="wrap">

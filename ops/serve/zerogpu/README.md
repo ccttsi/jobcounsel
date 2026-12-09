@@ -33,7 +33,7 @@
 
 ## 12-22 당일 절차
 
-1. 사전 점검: 계정 30일 경과 확인, HF write 토큰(볼트 「instinct-spaces」) 준비.
+1. 사전 점검: 계정 30일 경과 확인(계정 생성 2026-11-22 09:48 KST → 12-22 09:48부터 가능), HF write 토큰 준비 — `/workspace/.secrets/hf_token`(12-09 발급 «witw-zerogpu», write 권한)을 `export HF_TOKEN=$(cat /workspace/.secrets/hf_token)`로 넣는다.
    **토큰 값은 저장소·문서·로그에 넣지 않는다(CONSTITUTION 3-2).**
 2. `HF_TOKEN=... python3 ops/serve/zerogpu/deploy.py Ccttsi/witw-qna-serve`
 3. 스페이스에 ZeroGPU 하드웨어 지정(하드웨어 문자열은 배포 시점 HF 문서로 확인 — `deploy.py` 주석).
@@ -49,6 +49,6 @@
 
 ## 지키는 선
 
-- 비밀값·내부 ID 커밋 금지(CONSTITUTION 3-2) — 토큰·계정 값은 환경변수·볼트로만.
+- 비밀값·내부 ID 커밋 금지(CONSTITUTION 3-2) — 토큰은 `/workspace/.secrets/hf_token` 파일과 `HF_TOKEN` 환경변수로만 쓰고, 다른 곳에 사본을 만들지 않는다.
 - 내담자 개인정보 입력칸을 만들지 않는다(CONSTITUTION 3-3) — 스페이스 안내 문구에도 명시.
 - 이 폴더 밖의 파일은 건드리지 않는다(병렬 작업 규칙 — validate_repo.py는 #567·AUP-8 CP6 영역).
