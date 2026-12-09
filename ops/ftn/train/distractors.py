@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FTN-4 — 학습 근거에 «쓰지 않는 조각»을 섞는다(v21 시작 → v22 세기 조정 → v23 다른 도구까지).
+"""FTN-4 — 학습 근거에 «쓰지 않는 조각»을 섞는다(v21 시작 → v22 세기 조정 → v23 다른 도구 → v24 유형별 상한).
 
 왜 필요한가(FTN4_COMPARISON.md §14-1·§15-4·§16-2·§18-2):
   v20 까지 학습 490건의 근거 목록에는 «빼야 할 섹터»(theory·dacum·parsons·grad·library)가
@@ -13,6 +13,12 @@
   **기대 섹터 밖의 실제 자료가 0건**이었습니다(§18-1). 모델은 «근거 목록에서 제목이 질문 낱말과 겹치는
   것» 을 고르는 법만 배운 셈입니다. 그래서 v23 은 **«낱말은 겹치지만 답이 아닌 다른 도구» 조각**을
   안내 근거에 섞는다(`kind: "tool"`, `build_distractor_pool.py` 가 색인에서 만든다).
+
+무엇을 하나(v24):
+  · 배경 조각 — 유형별 비율(안내 55% · 상담 55% · 제도 10% · 계산 5%)은 v23 그대로 두고,
+    **조각 수에 유형별 상한**을 건다: 안내·계산 3 · 제도 2 · **상담 1**. v23 은 상담에도 배경을
+    셋까지 보여 주었는데, 상담에서 theory 를 인용한 두 문항(`INT-CR-003`·`INT-YTH-016`)이 그 자리에서
+    나왔다(§19-6 «상담은 배경 자체를 줄이기»). 상담은 «배경 하나를 보고도 인용하지 않는다»만 배우게 한다.
 
 무엇을 하나(v23):
   · 배경 조각 — 유형별 비율(안내 55% · 상담 55% · 제도 10% · 계산 5%)로 **1~3조각** 을 넣는다.
@@ -53,6 +59,9 @@ RATE = {"guide": 0.55, "counsel": 0.55, "policy": 0.10, "calc": 0.05}
 DEFAULT_RATE = 0.05
 # 조각 수 분포(v23) — 서빙 29문: 1조각 12 · 2조각 9 · 3조각 7 · 5조각 1.
 COUNT_WEIGHTS = {1: 0.55, 2: 0.30, 3: 0.15}
+# 유형별 조각 수 상한(v24) — 상담은 1조각만. 상담 답에 배경을 여럿 보여 주면 «인용해도 된다»를 배운다(§19-6).
+COUNT_CAP = {"guide": 3, "calc": 3, "policy": 2, "counsel": 1}
+DEFAULT_CAP = 1
 # «다른 도구» 조각 주입 비율 — 안내가 가장 자주 틀린 자리라 안내에 가장 많이 보여 준다.
 TOOL_RATE = {"guide": 0.35, "counsel": 0.15, "policy": 0.10, "calc": 0.05}
 TOOL_DEFAULT_RATE = 0.05
@@ -101,7 +110,7 @@ CONFUSABLE = {
 }
 # 섹터 고르는 무게 — v20 서빙 입력 29문에 섞여 온 배경 조각 수(theory 11 · dacum 6 · library 6 · grad 4 · parsons 1).
 SECTOR_WEIGHT = {"theory": 11, "dacum": 6, "library": 6, "grad": 4, "parsons": 1}
-SALT = "ftn4-v23-distract"
+SALT = "ftn4-v23-distract"      # v24 에서도 같은 소금 — 같은 레코드는 같은 자리·같은 조각(v23 과 조각 차이만 남긴다)
 TOOL_SALT = "ftn4-v23-tool"
 
 
@@ -153,10 +162,11 @@ def should_inject_tool(ident, qtype, rate=None):
     return int(digest[:8], 16) % 1000 < int(round(rate * 1000))
 
 
-def pieces_for(ident, rate=None, salt=SALT):
+def pieces_for(ident, rate=None, salt=SALT, cap=None):
     """주입할 배경 조각 수(1~3) — 레코드마다 결정론적, `COUNT_WEIGHTS` 분포를 따른다(v23).
 
     v22 까지는 1 또는 2 였다(`DOUBLE_SHARE`). v23 은 서빙의 29문 분포(1·2·3·5)를 따라 셋까지 보여 준다.
+    v24 — `cap`(유형별 상한, `COUNT_CAP`)을 넘지 않는다. 상담은 1조각만 넣는다.
     """
     digest = hashlib.sha256((str(ident) + "|count|" + salt).encode("utf-8")).hexdigest()
     point = int(digest[:8], 16) % 1000
@@ -164,8 +174,9 @@ def pieces_for(ident, rate=None, salt=SALT):
     for count in sorted(COUNT_WEIGHTS):
         edge += int(round(COUNT_WEIGHTS[count] * 1000))
         if point < edge:
-            return count
-    return max(COUNT_WEIGHTS)
+            return min(count, cap) if cap else count
+    ceiling = max(COUNT_WEIGHTS)
+    return min(ceiling, cap) if cap else ceiling
 
 
 def block_sectors(record, blocks):
@@ -292,7 +303,10 @@ def inject(record, rate=None, salt=SALT, count=None, tool_rate=None, with_tool=T
     # ① 배경 조각(v21~v22 그대로 + v23 은 1~3조각)
     chosen = []
     if should_inject(ident, qtype, rate):
-        want = pieces_for(ident, salt=salt) if count is None else int(count)
+        if count is None:
+            want = pieces_for(ident, salt=salt, cap=COUNT_CAP.get(qtype, DEFAULT_CAP))
+        else:
+            want = int(count)
         # 넣을 조각은 «배경 섹터» 가운데 이 문답의 정답 섹터가 아닌 것 — 정답 섹터를 잡음으로
         # 넣으면 배우는 것이 뒤집힌다. 레코드의 `exclude`(빼야 할 섹터)는 여기서 거르는 기준이 아니다
         # (그 목록이 바로 배경 섹터라서, 그것으로 거르면 넣을 조각이 하나도 남지 않는다).
@@ -350,7 +364,8 @@ def inject(record, rate=None, salt=SALT, count=None, tool_rate=None, with_tool=T
     if isinstance(listed, list) and len(listed) == len(blocks):
         marked = _rebuild_sequence(listed, [(slot, stamp) for (slot, _body), stamp in zip(inserts, stamps)])
         shaped["evidence"] = [entry for _distract, entry in marked[0]]
-    info.update({"injected": bool(chosen), "sector": ",".join(row["sector"] for row in chosen),
+    info.update({"injected": bool(chosen), "cap": COUNT_CAP.get(qtype, DEFAULT_CAP),
+                 "sector": ",".join(row["sector"] for row in chosen),
                  "title": " + ".join(row["title"] for row in chosen),
                  "count": len(chosen), "sectors": [row["sector"] for row in chosen],
                  "titles": [row["title"] for row in chosen],
@@ -393,5 +408,8 @@ def stats(infos):
             "by_count": dict(sorted(by_count.items())),
             "by_sector": dict(sorted(by_sector.items())),
             "by_qtype": dict(sorted(by_qtype.items())), "eligible": len(infos), "rate": dict(RATE),
+            "cap": dict(COUNT_CAP), "multi_by_qtype": {q: sum(1 for i in injected
+                                                               if i.get("qtype") == q and int(i.get("count") or 0) > 1)
+                                                        for q in sorted({i.get("qtype", "") for i in injected})},
             "tool": {"injected": len(tools), "by_sector": dict(sorted(by_tool_sector.items())),
                      "rate": dict(TOOL_RATE)}}
