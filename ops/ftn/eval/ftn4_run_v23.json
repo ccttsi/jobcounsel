@@ -1,0 +1,57 @@
+{
+ "schema": "witw-ftn4-infer/1.0.0",
+ "at": "2026-12-09T00:33:01",
+ "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+ "label": "ftn3b-v23",
+ "adapter": "witw-ftn4-eval-v23",
+ "inputs": {
+  "file": "ftn4_inputs.jsonl",
+  "sha256_16": "33324234fe6da58b",
+  "rows": 248
+ },
+ "answers": 248,
+ "empty": 0,
+ "truncated": 1,
+ "tokens": {
+  "sum": 42899,
+  "median": 165,
+  "max": 900
+ },
+ "prompt_tokens": {
+  "p50": 2459,
+  "p90": 2907,
+  "p99": 3217,
+  "max": 3421,
+  "over_train_max": 8,
+  "over_model_max": 0
+ },
+ "textnorm": {
+  "answers": 248,
+  "changed": 5,
+  "spaces": 0,
+  "gaps": 6
+ },
+ "numcopy": {
+  "answers": 248,
+  "changed": 20,
+  "checked": 193,
+  "snapped": 29,
+  "ambiguous": 0
+ },
+ "degenerate": 0,
+ "gen": {
+  "max_new_tokens": 900,
+  "do_sample": false,
+  "repetition_penalty": 1.12,
+  "no_repeat_ngram_size": 8
+ },
+ "finish_reason": "완주",
+ "minutes": 115.2,
+ "env": {
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "peft": "0.21.2",
+  "gpu": "Tesla T4"
+ },
+ "missing": []
+}
