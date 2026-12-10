@@ -1,15 +1,15 @@
 {
  "schema_version": "1.2.0",
- "updated_at": "2026-12-10T23:11:00+09:00",
- "date": "2026-12-10",
+ "updated_at": "2026-12-11T07:12:00+09:00",
+ "date": "2026-12-11",
  "data_status": "ok",
  "data_status_note": null,
  "runs": {
   "kr-0700": {
    "status": "ok",
-   "updated_at": "2026-12-10T07:37:00+09:00",
-   "last_ok": "2026-12-10",
-   "run_id": "br-20261210-0737"
+   "updated_at": "2026-12-11T07:12:00+09:00",
+   "last_ok": "2026-12-11",
+   "run_id": "br-20261211-0712"
   },
   "global-2300": {
    "status": "ok",
@@ -171,8 +171,32 @@
    "theme_id": "th-youth-employment-gap",
    "title": "청년 고용 사각지대",
    "summary": "취업자 총수는 늘어도 청년층만 빠지는 구조가 이어진다. 청년 고용률·구직단념·첫 일자리 정책을 한 묶음으로 보고, 상담에서는 \"몇 살이라서\"가 아니라 \"어느 업종·직무에서 빠졌는지\"를 먼저 확인한다.",
-   "updated_at": "2026-12-09T07:22:00+09:00",
+   "updated_at": "2026-12-11T07:12:00+09:00",
    "items": [
+    {
+     "issue_id": "iss-kr-population-projection-2026",
+     "title": "장래인구추계 2025~2075 — 생산연령 10년 새 381만명 감소, 청년인구 465만명(2075년)",
+     "source": {
+      "source_name": "국가데이터처",
+      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793131"
+     },
+     "license": {
+      "name": "공공누리 제1유형(출처표시)",
+      "type": "KOGL-1",
+      "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+      "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+      "attribution_required": true,
+      "commercial_use": "allowed",
+      "modification": "allowed",
+      "verified": true,
+      "verified_at": "2026-12-11",
+      "evidence": "정책브리핑 전재 페이지(2026-12-11 열람)에서 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지와 공공누리 1유형 배지를 확인. 사진·이미지는 제외.",
+      "attribution_text": "출처: 국가데이터처 「장래인구추계: 2025~2075년」(2026.12.10), 공공누리 제1유형. 텍스트만 이용했습니다."
+     },
+     "first_seen": "2026-12-11",
+     "last_updated": "2026-12-11",
+     "track": "A"
+    },
     {
      "issue_id": "iss-kr-citizen-proposals-2026",
      "title": "경사노위 18대 시민제안 — 청년·장년 '1+1 협업형 일자리'·직무급 전환",
@@ -308,30 +332,6 @@
      },
      "first_seen": "2026-11-28",
      "last_updated": "2026-11-28",
-     "track": "B"
-    },
-    {
-     "issue_id": "iss-ai-entry-level-bgi-2026",
-     "title": "AI가 신입 사다리를 걷어냈다 — 사무·행정 78만개 감소(버닝글래스연구소·RAISE US)",
-     "source": {
-      "source_name": "Yahoo Finance",
-      "source_url": "https://finance.yahoo.com/technology/ai/articles/ai-squeezing-entry-level-office-151520271.html"
-     },
-     "license": {
-      "name": "언론사 기사(저작권자 보유) — 사실·수치만 인용",
-      "type": "PRESS",
-      "url": null,
-      "scope": "본문 복제·번역 금지, 사실·수치 요약과 원문 링크만",
-      "attribution_required": true,
-      "commercial_use": "not_allowed",
-      "modification": "not_allowed",
-      "verified": true,
-      "verified_at": "2026-11-27",
-      "evidence": "Yahoo Finance 기사(2026-11-26) 원문 직접 확인 — 언론사 저작권 자료라 본문을 옮기지 않고 사실·수치만 우리 말로 새로 썼습니다.",
-      "attribution_text": "출처: Yahoo Finance, “AI is squeezing entry-level office jobs, and workers without degrees are most exposed” (2026-11-26)"
-     },
-     "first_seen": "2026-11-27",
-     "last_updated": "2026-11-27",
      "track": "B"
     }
    ]
@@ -503,34 +503,168 @@
  "keywords": [
   {
    "word": "미국",
-   "count": 16
+   "count": 13
+  },
+  {
+   "word": "일자리",
+   "count": 7
   },
   {
    "word": "직업훈련",
-   "count": 6
+   "count": 7
   },
   {
    "word": "청년 고용",
-   "count": 4
+   "count": 5
   },
   {
    "word": "AI 인재",
    "count": 3
   },
   {
-   "word": "창업",
+   "word": "전직",
    "count": 1
   },
   {
-   "word": "일자리",
-   "count": 5
-  },
-  {
-   "word": "일하는 방식",
+   "word": "창업",
    "count": 1
   }
  ],
  "items": [
+  {
+   "id": "n20261211-01",
+   "issue_id": "iss-kr-just-transition-2026",
+   "theme_id": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-11T07:12:00+09:00",
+   "run_id": "br-20261211-0712",
+   "headline": false,
+   "published_at": "2026-12-10T16:30:00+09:00",
+   "source": {
+    "source_name": "국가기후위기대응위원회·국무조정실(정책브리핑)",
+    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793239",
+    "country": "KR",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-11",
+     "evidence": "정책브리핑 전재 페이지(2026-12-11 열람)에서 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지와 공공누리 1유형 배지 확인. 사진·이미지는 제외.",
+     "attribution_text": "출처: 국가기후위기대응위원회 「2026 기후위기대응 정의로운 전환 포럼 개최」(2026.12.10), 공공누리 제1유형. 텍스트만 이용했습니다."
+    }
+   },
+   "title_original": "2026 기후위기대응 정의로운 전환 포럼 개최",
+   "body_original": "국가 기후대응위, ‘정의로운 전환’ 실행력 높일 해법 모색\n\n- ｢2026 기후위기대응 정의로운 전환 포럼｣ 개최로 정부·노동계·전문가 등 정의로운 전환의 이행력과 성과 확보방안 논의\n\n□ 국가기후위기대응위원회(공동위원장 : 한성숙 국무총리, 이창훈 민간위원장, 이하 ‘기후대응위’)는 12월 10일(목) 여의도 전경련회관 다이아몬드홀에서 ‘정의로운 전환으로 여는 탄소중립의 미래’라는 주제로「2026 기후위기대응 정의로운 전환 포럼」을 개최했다.\n\nㅇ 이번 포럼은 정의로운 전환을 위한 주요 정책수단을 점검하고, 정책 이행력과 성과 확보를 위한 소통의 장을 마련하기 위해 개최되었으며, 행사에는 이창훈 민간위원장과 박지혜 국회의원을 비롯해 정부·노동계·전문가 등 150여 명이 참석했다.\n\n□ ‘정의로운 전환’은 탄소중립 이행과정에서 직·간접적 피해를 받을 수 있는 지역, 산업 노동자 등을 보호하여 전환에 따른 부담을 사회적으로 분담하고 취약계층의 피해를 최소화하는 정책 방향을 말한다.\n\nㅇ 이를 위해, 내년 상반기에는 기후대응위 심의를 거쳐 ‘정의로운 전환 특별지구’가 지정될 계획이다. 특히, 석탄발전 폐지*가 ‘27년부터 본격화됨에 따라 발전소 소재지의 지역경제와 고용에 미치는 영향을 최소화할 수 있도록 산업부·노동부 및 기후부를 중심으로 특별지구 지정 및 지원 대책을 마련할 예정이며 포럼에서는 이와 관련한 주제가 중점적으로 논의되었다.\n\n* ‘27년 7기(하동#1·2·3, 보령#5·6, 삼천포#3·4), ’28년 4기, ‘29년 6기\n\n□ 주제 발표에서는 탄소중립을 위한 정의로운 전환 정책 방향, 2040 석탄발전 폐지 로드맵과 특별법 추진현황, 정의로운 전환 특별지구 지정 및 지원 방안을 다뤘다.\n\nㅇ 첫 번째 발표에서 기후대응위 여형범 정의로운 전환 전문위원장은 국가 정의로운 전환 거버넌스와 추진체계의 개선과 지역의 전환 역량 강화를 통한 정의로운 전환 정책 방향을 제시했다.\n\nㅇ 두 번째 발표에서 기후에너지환경부 강부영 청정전력전환과장은 2040년까지 추진되는 석탄발전의 폐지 로드맵 수립현황과 ’27년 9월 시행 예정인 ｢석탄화력발전소 노동자 및 폐지지역 지원 특별법｣ 준비상황을 공유했다.\n\nㅇ 세 번째 발표에서는 고용노동부 어일천 산업전환일자리지원단 과장이 내년 상반기 지정 예정인 ｢정의로운 전환 특별지구｣와 관련한 지방정부 모집 등 준비상황과 지원 방안 등을 소개했다.\n\n□ 이어진 패널토론에서는 기후대응위 박정연 기후적응·소통협력 분과위원장이 좌장을 맡고 정부, 노동계, 제도·거버넌스·도시재생 분야 전문가들이 참여하여 정의로운 전환의 이행력과 성과 확보방안에 대해 논의했다.\n\nㅇ 토론에서는 정의로운 전환을 위한 재원의 확보와 활용, 지속 가능한 전환을 위한 모니터링과 성과 평가, 발전소 노동자 고용승계와 유휴부지 활용방안 등을 중심으로 의견을 나누고, 현장 참석자 질의응답을 통해 소외되는 지역과 이해관계자가 없는 정의로운 전환이 강조되었다.\n\n□ 축사를 맡은 박지혜 국회의원은 “발전소 폐지 과정에서는 특히 노동자의 고용충격 완화가 중요하다”고 강조하면서, “전환 과정에서 소외될 수 있는 2차 이하 하청 노동자들에 대한 면밀한 영향 조사와 지원대책이 마련되어야 할 것”을 강조했다.\n\n□ 이창훈 기후대응위 민간위원장은 “탄소중립 이행과정에서 다양한 이해관계자들과 긴밀히 협력하여 현장의 목소리가 정책에 충실히 반영되어야 한다” 면서, “그 성과가 우리 모두의 전환으로 이어질 수 있도록 노력하겠다”고 밝혔다.\n\n담당 부서\n\n국무조정실\n\n국가기후위기대응위원회\n\n책임자\n\n과 장\n\n김승현\n\n(044-200-1948)\n\n담당자\n\n사무관\n\n박경환\n\n(044-200-1954)\n\n공정전환과\n\n참고\n\n포럼 홍보물",
+   "topics": [
+    "고용·정책"
+   ],
+   "keywords": [
+    "전직",
+    "일자리"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261211-02",
+   "issue_id": "iss-kr-amro-2026",
+   "theme_id": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-11T07:12:00+09:00",
+   "run_id": "br-20261211-0712",
+   "headline": false,
+   "published_at": "2026-12-10T14:30:00+09:00",
+   "source": {
+    "source_name": "재정경제부·아세안+3 거시경제조사기구(AMRO)",
+    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793187",
+    "country": "KR",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-11",
+     "evidence": "정책브리핑 전재 페이지(2026-12-11 열람)에서 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지와 공공누리 1유형 배지 확인. 사진·이미지는 제외.",
+     "attribution_text": "출처: 재정경제부 「아세안+3 거시경제조사기구(AMRO) 2026 한국 연례협의 결과 발표」(2026.12.10), 공공누리 제1유형. 텍스트만 이용했습니다."
+    }
+   },
+   "title_original": "아세안+3 거시경제조사기구(AMRO) 2026 한국 연례협의 결과 발표",
+   "body_original": "한국: AI 성장 과실의 활용과 경제 회복력 강화\n\n서울, 2026년 12월 10일 – 전 세계적인 인공지능(AI) 투자 붐에 힘입은 반도체 수출 급증이 2026년 한국 경제를 견인했다. 단기적으로 성장세는 견조하게 유지될 것으로 예상되나, 그 효과가 경제 전반으로 확산하는 데는 시간이 걸리고 있는 것으로 보인다. 이러한 모멘텀을 지속하기 위해서는 AI 붐을 보다 광범위한 소득 및 생산성 향상으로 연결하고, 거시경제 및 금융 안정을 유지하며, 재정 회복력과 장기 경쟁력을 강화하는 정책이 필요하다.\n\n이 예비 평가는 아세안+3 거시경제조사기구(AMRO)가 2026년 11월 30일부터 12월 10일까지 실시한 한국 연례협의에 따라 작성되었다. 키안 헹 페(Kian Heng Peh) 책임경제학자가 미션단을 이끌었다. 야수토 와타나베(Yasuto Watanabe) AMRO 소장과 동 허(Dong He) 수석경제학자도 정책 협의에 참여했으며, 이형일 부총리 겸 재정경제부 장관 및 신현송 한국은행 총재와 면담을 가졌다.\n\n경제 동향 및 전망\n\nAMRO는 한국 경제가 2026년 약 3.9%, 2027년 4.0% 성장할 것으로 전망한다. 실질 GDP 성장률은 AI 관련 반도체 수출과 생산설비 투자에 힘입어 2026년 상반기에 전년 동기 대비 3.8%로 성장하였으며, 3분기에도 3.5% 성장하며 견조한 흐름을 이어갔다.\n\n페(Peh) 단장은 “한국은 전 세계적인 AI 투자 붐으로부터 큰 수혜를 입고 있다. 현재의 우선순위는 높아진 불확실성 하에서 안정을 지키는 동시에, 이러한 성과를 보다 광범위한 투자, 고용, 그리고 가계소득으로 연결하는 것”이라고 밝혔다.\n\n반도체 관련 기업과 지역은 수익 증가, 투자 확대, 임직원 상여금 등의 혜택을 누렸다. 그러나 경제 전반으로 보면 가계소득과 고용은 비교적 완만한 속도로 증가하였다. 건설 투자는 장기 침체에서 벗어나 회복세를 보이기 시작했지만, 수도권 외 지역의 미분양 주택 증가를 포함한 역풍에 여전히 직면해 있다.\n\n에너지 가격 상승과 연초 원화 약세는 인플레이션 상승에 기여했다. AMRO는 소비자물가 상승률이 2026년 연평균 약 2.7%로 한국은행의 물가안정목표인 2%를 상회한 뒤, 2027년에는 2.3%로 완화될 것으로 전망한다. 한국은행은 하반기 중 기준금리를 누적 기준 75bp 인상하여 3.25%로 조정했다.\n\n강력한 반도체 수출과 칩 가격 상승에 따라 경상수지 흑자는 사상 최고치를 기록했다. 원화 가치는 상반기 중 지정학적 불확실성과 미국 통화정책에 대한 기대 변화 속에서 외국인 투자자들이 주식 차익실현에 나서고 미 달러화가 강세를 보이면서 약세를 보였다. 원화 가치는 6월 이후 수출기업이 수출대금을 원화로 환전하면서 반등했다. 충분한 외환보유액은 대외 충격과 자본 유출입 변동성에 대한 완충 장치를 제공하고 있다.\n\n반도체 업황 호조는 재정 수입 증가로 이어졌다. 사회보장성기금을 제외한 관리재정수지 적자 비율은 2026년 GDP 대비 1.3%로 축소될 것으로 추정된다. 2027년 예산안은 균형재정에 가까운 수준을 목표로 하고 있다. 신설이 추진되는 미래대응기금은 늘어난 수입을 경쟁력 유지를 위한 전략적 투자와 향후 수입 부족에 대비한 재원 비축에 활용할 수 있게 한다.\n\n위험 요인, 취약성 및 도전 과제\n\n글로벌 AI 투자의 반전이나 반도체 가격 조정은 수출, 기업 실적, 투자 및 주식시장에 큰 부담을 줄 수 있다. 미국의 통상 및 기술 정책을 둘러싼 불확실성과 에너지 또는 식품 가격의 재급등 또한 성장을 저해하고 인플레이션을 가중시킬 수 있다.\n\n부동산 프로젝트 파이낸싱 부실 역시 비은행 금융기관과 비수도권 지역을 중심으로 우려 요인으로 남아 있다.\n\n중기적으로는 반도체 경쟁 심화, AI 관련 수요에 대한 의존도, 전문 인력 부족, 급속한 인구 고령화가 잠재성장률과 공공재정에 부담을 줄 것이다.\n\n정책 우선순위\n\n인플레이션 및 금융안정 위험 억제: 목표치를 상회하는 인플레이션과 가계부채의 반등세를 고려할 때 최근의 통화 긴축은 적절하다. 통화정책을 운용함에 있어 한국은행은 공급 충격이 지속되고 수요 압력이 심화될 위험에 계속 주의를 기울이는 한편, 높은 금리에 내수가 어떻게 반응하는지 면밀히 모니터링해야 한다. 거시건전성 조치를 통해 투기적 주택 수요를 지속적으로 억제하는 한편, 수도권 주택 수급 불균형을 완화하기 위한 노력도 병행해야 한다. 당국은 손실흡수능력을 강화하고 지역별·부문별 익스포저를 점검하며 부실 프로젝트 파이낸싱 정리를 지속해야 한다.\n\n최근 개혁을 토대로 외환시장 심화: 시장 참여자 확대와 거래 시간 전반에 걸친 지속적인 유동성 확보가 최우선 과제가 되어야 한다. 이러한 조치들은 시장 스트레스 시기를 포함하여 증가하는 포트폴리오 투자 및 환헤지 자금 흐름을 시장이 원활히 흡수하는 데 도움이 될 것이다.\n\n재정정책 강화: 2027년 재정 기조는 경기 안정화와 경제 구조 전환 지원 사이에서 대체로 균형을 이루고 있다. 에너지 관련 지원은 물가 압력이 완화됨에 따라 단계적으로 종료되어야 한다. 모든 신규 조치들은 선별적이고 한시적이어야 한다. 미래대응기금은 명확한 투자 및 안정화 책무, 사업 선정 및 자금 인출에 관한 투명한 규칙, 엄격한 국회 감독, 신중한 자산운용 체계를 갖추어야 한다. 재정 개혁을 통해 특별회계 및 기금의 효율성을 높이고, 변화하는 경제 및 인구 구조적 수요에 맞춰 교육재정을 정비해야 한다.\n\nAI 성과 확산 및 생산성 제고: 국내 공급망 연계를 강화하고 맞춤형 사회안전망을 구축하면 AI 붐의 혜택을 더 넓게 확산할 수 있다. 특히 중소기업을 중심으로 AI 도입을 확대하고 인력 재교육을 추진하면 생산성을 높이고 일자리 대체 위험을 완화할 수 있다.\n\n장기 경쟁력 유지: 한국은 차세대 메모리 기술 혁신을 지속하고 팹리스 및 비메모리 생태계를 강화해야 한다. 전력·용수 및 숙련 인력 관련 제약 해소, 핵심 공급원 다변화, 그리고 해외 전문 인력 유치 및 정착 여건 개선은 투자와 생산성을 뒷받침할 것이다.\n\nAMRO 미션단은 연례협의 기간 중 대한민국 정부 당국과 참여 기관들이 보여준 협조와 진솔한 논의에 깊은 감사를 전한다.",
+   "topics": [
+    "고용·정책"
+   ],
+   "keywords": [
+    "일자리"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261211-03",
+   "issue_id": "iss-kr-population-projection-2026",
+   "theme_id": "th-youth-employment-gap",
+   "edition": "kr-0700",
+   "updated_at": "2026-12-11T07:12:00+09:00",
+   "run_id": "br-20261211-0712",
+   "headline": true,
+   "published_at": "2026-12-10T12:00:00+09:00",
+   "source": {
+    "source_name": "국가데이터처",
+    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793131",
+    "country": "KR",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-11",
+     "evidence": "정책브리핑 전재 페이지(2026-12-11 열람)에서 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지와 공공누리 1유형 배지를 확인. 사진·이미지는 제외.",
+     "attribution_text": "출처: 국가데이터처 「장래인구추계: 2025~2075년」(2026.12.10), 공공누리 제1유형. 텍스트만 이용했습니다."
+    }
+   },
+   "title_original": "장래인구추계: 2025~2075년",
+   "body_original": "장래인구추계(2025~2075년) 결과(요약)\n\n총인구는 2025년 5,182만명에서 2075년 3,691만명으로 감소\n\n□ (총인구) 2025년 5,182만명에서 2030년 5,194만명 수준으로 증가한 후 감소하여 2046년 4,975만명, 2075년 3,691만명(1978년 수준)에 이를 전망\n  ㅇ 고위 추계(높은 출산율-기대수명-국제순이동) 가정시 2075년 인구는 4,419만명(1993년 수준), 저위 추계 가정시 2075년 인구는 3,032만명(1967년 수준)\n\n□ (인구성장률) 2030년까지 연평균 0.05% 수준이며, 이후 감소하여 2075년 –1.18% 수준으로 전망\n\n□ (자연증가) 자연증가(출생아수-사망자수) 규모는 2025년 –8만명에서 2040년 –28만명, 2075년 –52만명 수준으로 전망\n  ㅇ 출생아수는 2025년 28만명에서 2075년 16만명(2025년의 56.2% 수준)으로 감소\n  ㅇ 사망자수는 2025년 36만명에서 2075년 68만명(2025년의 1.9배 수준)으로 증가\n\n2025년부터 향후 10년간 생산연령인구는 381만명 감소, 고령인구는 482만명 증가\n\n□ (연령구조) 2025년과 2075년의 연령별 인구 구성비를 보면, 15~64세 생산연령인구는 감소(69.4%→46.9%), 65세 이상 고령인구는 증가(20.3%→46.3%), 0~14세 유소년인구는 감소(10.2%→6.7%)할 전망\n\n□ (생산연령인구) 2025년 3,599만명에서 향후 10년간 381만명 감소, 2075년 1,733만명 수준일 전망\n\n□ (고령인구) 2025년 1,053만명에서 2050년 1,916만명으로 증가 후 감소하여 2075년 1,710만명에 이를 전망\n  ㅇ 베이비붐세대가 고령인구로 이동하는 2030년까지 연평균 50만명 증가, 이후 2040년까지 연평균 43만명 증가할 전망\n\n□ (유소년인구) 2025년 530만명에서 2075년 249만명 수준일 전망\n\n□ (학령인구: 6~21세) 2025년 702만명에서 2075년 289만명 수준일 전망\n\n□ (청년인구: 19~34세) 2025년 1,028만명에서 2075년 465만명 수준일 전망\n\n□ (중위연령) 2025년 46.7세에서 2075년 62.5세로 증가할 전망\n\n총부양비는 2025년 44명에서 2075년 113명으로 2.6배 증가\n\n□ (총부양비) 생산연령인구 1백명당 부양할 인구는 2025년 44.0명(노년 29.3명)에서 2075년 113.0명(노년 98.7명)으로 증가할 전망\n\n□ (노령화지수) 유소년인구 1백명당 고령인구는 2025년 198.8명에서, 2075년 687.5명으로 3.5배 증가할 전망",
+   "topics": [
+    "고용·정책"
+   ],
+   "keywords": [
+    "청년 고용",
+    "직업훈련"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
   {
    "issue_id": "iss-us-real-earnings-cpi-202611",
    "theme_id": null,
@@ -1819,50 +1953,6 @@
    }
   },
   {
-   "id": "n20261203-01",
-   "issue_id": "iss-cpi-nov-2026",
-   "theme_id": null,
-   "edition": "kr-0700",
-   "updated_at": "2026-12-03T07:14:31+09:00",
-   "run_id": "br-20261203-0714",
-   "headline": true,
-   "published_at": "2026-12-02",
-   "source": {
-    "source_name": "국가데이터처",
-    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791854",
-    "country": "KR",
-    "license": {
-     "name": "공공누리 제1유형(출처표시)",
-     "type": "KOGL-1",
-     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
-     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-03",
-     "evidence": "정책브리핑 게시본(newsId=156791854) 하단 고지 직접 확인(2026-12-03): '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다. 단, 텍스트를 제외한 사진·이미지·일러스트·동영상 등 자료의 대부분은 정책브리핑이 저작권을 보유하고 있지 않으므로, 이용 전 해당 저작권자의 허락을 받으셔야 합니다.' 텍스트만 옮겼고 사진·도표 이미지는 싣지 않았습니다.",
-     "attribution_text": "출처: 국가데이터처 「2026년 11월 소비자물가동향」(2026.12.2, 정책브리핑), 공공누리 제1유형. 텍스트만 이용했습니다."
-    }
-   },
-   "title_original": "2026년 11월 소비자물가동향",
-   "body_original": "□ 11월 소비자물가지수는 전월대비 0.3% 하락, 전년동월대비 2.7% 상승\n\n o 전월비는 공업제품, 전기·가스·수도는 상승하였으나, 농축수산물, 서비스가 하락하여 전체 0.3% 하락\n\n o 전년동월비는 농축수산물은 하락하였으나, 서비스, 공업제품, 전기·가스·수도가 상승하여 전체 2.7% 상승\n\n□ 식료품및에너지제외지수는 전월대비 0.1% 하락, 전년동월대비 2.9% 상승\n\n농산물및석유류제외지수는 전월대비 0.1% 하락, 전년동월대비 2.8% 상승\n\n□ 생활물가지수는 전월대비 0.3% 하락, 전년동월대비 2.3% 상승\n\n o 전년동월대비 식품은 1.4%, 식품이외는 2.8% 각각 상승\n\n□ 신선식품지수는 전월대비 5.2%, 전년동월대비 7.4% 각각 하락\n\n o 전년동월대비 신선어개 4.5% 상승, 신선채소 13.5%, 신선과실 9.1% 각각 하락",
-   "topics": [
-    "고용·정책"
-   ],
-   "keywords": [
-    "미국"
-   ],
-   "related_jobs": [
-    "직업상담사"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
-  },
-  {
    "id": "n20261202-01",
    "issue_id": "iss-eu-unemployment-oct-2026",
    "theme_id": null,
@@ -1914,116 +2004,10 @@
     "full_text_allowed": true,
     "ai_translation_allowed": true
    }
-  },
-  {
-   "id": "n20261202-02",
-   "issue_id": "iss-us-jolts-oct-2026",
-   "theme_id": null,
-   "edition": "global-2300",
-   "updated_at": "2026-12-02T23:11:26+09:00",
-   "run_id": "br-20261202-2311",
-   "headline": true,
-   "published_at": "2026-12-01",
-   "source": {
-    "source_name": "미국 노동통계국(BLS)",
-    "source_url": "https://www.bls.gov/news.release/jolts.nr0.htm",
-    "country": "US",
-    "license": {
-     "name": "미국 연방정부 저작물 · 퍼블릭 도메인",
-     "type": "PUBLIC-DOMAIN",
-     "url": null,
-     "scope": "보도자료·표의 텍스트와 수치(사진·일러스트·BLS 엠블럼 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-02",
-     "evidence": "미국 노동통계국 저작권 안내(https://www.bls.gov/opub/copyright-information.htm, 2026-12-02 직접 확인): 'BLS가 발간하는 모든 자료는 퍼블릭 도메인이며 출처로 BLS를 밝혀 달라. BLS 엠블럼은 등록상표로 사용 금지.' 재가공·번역 허용으로 판정.",
-     "attribution_text": "Source: U.S. Bureau of Labor Statistics, “Job Openings and Labor Turnover Summary — October 2026” (December 1, 2026)."
-    }
-   },
-   "title_original": "Job Openings and Labor Turnover Summary — October 2026",
-   "title_ko": "미국 구인 770만 건 — 정보업 해고는 늘고 구인은 제자리",
-   "body_original": "Job Openings and Labor Turnover – October 2026\n\nThe number of job openings was little changed at 7.7 million in October, the U.S. Bureau of Labor Statistics reported today. Hires and total separations changed little at 5.4 million and 5.2 million, respectively. Within separations, quits (3.3 million) and layoffs and discharges (1.6 million) were little changed.\n\nThis release includes estimates of the number and rate of job openings, hires, and separations for the total nonfarm sector, by industry, and by establishment size class. Job openings include all positions that are open on the last business day of the month. Hires and separations include all changes to the payroll during the entire month.\n\nJob Openings\n\nThe number and rate of job openings were little changed at 7.7 million and 4.6 percent, respectively, in October. Job openings increased in finance and insurance (+162,000) and in federal government (+28,000) but decreased in state and local government, excluding education (-69,000). Over the year, total nonfarm job openings increased by 569,000.\n\nHires\n\nThe number of hires in October changed little at 5.4 million, while the rate was unchanged at 3.4 percent. Hires changed little in all industries.\n\nSeparations\n\nTotal separations include quits, layoffs and discharges, and other separations. Quits are generally voluntary separations initiated by the employee. Therefore, the quits rate can serve as a measure of workers' willingness or ability to leave jobs. Layoffs and discharges are involuntary separations initiated by the employer. Other separations include separations due to retirement, death, disability, and transfers to other locations of the same firm.\n\nIn October, the number and rate of total separations were little changed at 5.2 million and 3.3 percent, respectively. Total separations increased in state and local government, excluding education (+37,000).\n\nThe number and rate of quits were little changed over the month at 3.3 million and 2.1 percent, respectively. Quits increased in state and local government, excluding education (+21,000). Over the year, total nonfarm quits increased by 320,000.\n\nIn October, the number of layoffs and discharges changed little at 1.6 million, while the rate was unchanged at 1.0 percent. Layoffs and discharges decreased in transportation, warehousing, and utilities (-36,000) but increased in information (+25,000) and in state and local government, excluding education (+13,000). Over the year, total nonfarm layoffs and discharges decreased by 324,000.\n\nThe number of other separations was little changed at 334,000 in October.\n\nEstablishment Size Class\n\nIn October, establishments with 1 to 9 employees showed little change in job openings, hires, and separations rates. The layoffs and discharges rate decreased for establishments with 5,000 or more employees, while the job openings, hires, quits, and total separations rates showed little or no change.\n\nSeptember 2026 Revisions\n\nThe number of job openings for September was revised up by 2,000 to 7.5 million, the number of hires was revised up by 67,000 to 5.5 million, and the number of total separations was revised up by 81,000 to 5.4 million. Within separations, the number of quits was revised up by 69,000 to 3.4 million, and the number of layoffs and discharges was revised up by 16,000 to 1.7 million. (Monthly revisions result from additional reports received from businesses and government agencies since the last published estimates and from the recalculation of seasonal factors.)",
-   "body_ko_ai": "구인·이직조사 – 2026년 10월\n\n미국 노동통계국(BLS)이 오늘 발표한 자료에 따르면 10월 구인 수는 770만 건으로 거의 변동이 없었다. 채용과 총 분리(이직·해고 등)는 각각 540만 건, 520만 건으로 큰 변화가 없었다. 분리 가운데 자발적 퇴사(330만 건)와 해고·해고처분(160만 건)도 거의 변동이 없었다.\n\n이 자료는 비농업 민간·공공 전 부문의 구인·채용·분리 건수와 비율을 산업별, 사업장 규모별로 담고 있다. 구인은 그 달 마지막 영업일에 열려 있던 모든 자리를 포함하고, 채용과 분리는 그 달 전체의 급여명세 변동을 포함한다.\n\n구인\n\n10월 구인 수와 구인율은 각각 770만 건, 4.6%로 거의 변동이 없었다. 구인은 금융·보험(+16만2,000건)과 연방정부(+2만8,000건)에서 늘었고, 교육을 제외한 주·지방정부(-6만9,000건)에서 줄었다. 1년 전과 비교하면 비농업 전체 구인은 56만9,000건 늘었다.\n\n채용\n\n10월 채용은 540만 건으로 거의 변동이 없었고 채용률은 3.4%로 같았다. 모든 산업에서 채용은 큰 변화가 없었다.\n\n분리\n\n분리에는 자발적 퇴사, 해고·해고처분, 그 밖의 분리가 포함된다. 자발적 퇴사는 보통 근로자가 시작한 자발적 이직으로, 퇴사율은 근로자가 일자리를 떠날 의사나 능력의 척도로 쓰인다. 해고·해고처분은 사용자가 시작한 비자발적 분리이고, 그 밖의 분리는 은퇴·사망·장애·같은 회사의 다른 사업장 전출 등에 따른 분리다.\n\n10월 총 분리 수와 비율은 각각 520만 건, 3.3%로 거의 변동이 없었다. 총 분리는 교육을 제외한 주·지방정부(+3만7,000건)에서 늘었다.\n\n자발적 퇴사 수와 비율은 각각 330만 건, 2.1%로 한 달 사이 거의 변동이 없었다. 퇴사는 교육을 제외한 주·지방정부(+2만1,000건)에서 늘었다. 1년 전과 비교하면 비농업 전체 퇴사는 32만 건 늘었다.\n\n10월 해고·해고처분은 160만 건으로 거의 변동이 없었고 비율은 1.0%로 같았다. 해고·해고처분은 운송·창고·유틸리티(-3만6,000건)에서 줄었고, 정보(+2만5,000건)와 교육을 제외한 주·지방정부(+1만3,000건)에서 늘었다. 1년 전과 비교하면 비농업 전체 해고·해고처분은 32만4,000건 줄었다.\n\n그 밖의 분리는 10월 33만4,000건으로 거의 변동이 없었다.\n\n사업장 규모별\n\n10월에 종사자 1~9명 사업장은 구인·채용·분리 비율이 모두 큰 변화가 없었다. 종사자 5,000명 이상 사업장은 해고·해고처분 비율이 줄었고, 구인·채용·퇴사·총 분리 비율은 변화가 없거나 미미했다.\n\n2026년 9월 수정치\n\n9월 구인은 2,000건 늘어난 750만 건, 채용은 6만7,000건 늘어난 550만 건, 총 분리는 8만1,000건 늘어난 540만 건으로 각각 위로 수정됐다. 분리 가운데 퇴사는 6만9,000건 늘어난 340만 건, 해고·해고처분은 1만6,000건 늘어난 170만 건으로 수정됐다. (월간 수정치는 지난 발표 이후 기업·정부기관이 보낸 추가 보고와 계절조정 요인 재계산에서 나온다.)",
-   "translation": {
-    "mode": "ai",
-    "engine": "pickle-ai-translation",
-    "translated_at": "2026-12-02T23:11:26+09:00"
-   },
-   "topics": [
-    "취업시장",
-    "글로벌"
-   ],
-   "keywords": [
-    "미국"
-   ],
-   "related_jobs": [
-    "직업상담사",
-    "노동시장 분석"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
-  },
-  {
-   "id": "n20261202-03",
-   "issue_id": "iss-ilo-ai-skills-2026",
-   "theme_id": null,
-   "edition": "global-2300",
-   "updated_at": "2026-12-02T23:11:26+09:00",
-   "run_id": "br-20261202-2311",
-   "headline": true,
-   "published_at": "2026-12-01",
-   "source": {
-    "source_name": "국제노동기구(ILO)",
-    "source_url": "https://www.ilo.org/resource/news/sharing-benefits-ai-requires-integrated-skills-policies-and-social-dialogue",
-    "country": "BE",
-    "license": {
-     "name": "CC BY 4.0 (ILO Open Access 기본 라이선스)",
-     "type": "CC-BY-4.0",
-     "url": "https://www.ilo.org/rights-and-permissions",
-     "scope": "기사 본문 텍스트(사진·영상·ILO 엠블럼 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-02",
-     "evidence": "ILO 「Rights and permissions」 직접 확인(2026-12-02): 2023년 5월 3일 이후 발간된 ILO 지식생산물은 별도 표시가 없으면 CC BY 4.0으로 출처를 밝히면 복제·배포·번역이 허용된다. 같은 문서에 'ILO 웹사이트의 보도자료·프레스킷 자료는 자유롭게 재생산할 수 있고 ILO를 출처로 밝혀 달라'고 적혀 있다. 번역물 앞부분에 ILO가 검토·승인하지 않았다는 고지를 넣었다.",
-     "attribution_text": "Source: International Labour Organization, “Sharing benefits of AI requires integrated skills policies and social dialogue” (1 December 2026), CC BY 4.0. AI 한국어 번역, 내용 변경 없음. 이 번역은 ILO가 준비·검토·승인한 공식 번역이 아니다."
-    }
-   },
-   "title_original": "Sharing benefits of AI requires integrated skills policies and social dialogue",
-   "title_ko": "AI 혜택을 나누려면 기술 정책과 사회적 대화를 함께 — ILO",
-   "body_original": "Sharing benefits of AI requires integrated skills policies and social dialogue\n\nBRUSSELS (ILO News) - Artificial intelligence (AI) offers significant opportunities to boost productivity, drive innovation and strengthen European competitiveness, but ensuring that its benefits are widely shared requires coordinated skills, employment and development policies, the International Labour Organization (ILO) emphasized at a policy dialogue.\n\nSpeaking at an event on AI readiness and the Union of Skills, the Director of the ILO Office for the EU and the Benelux countries highlighted the importance of preparing workers for technological change while ensuring that AI contributes to better jobs and working conditions.\n\nAccording to ILO research, around one in four workers is employed in an occupation with some exposure to generative AI. Artificial intelligence is expected to transform tasks within jobs, automating some activities, enhancing others and creating new responsibilities.\n\nWhile AI can improve productivity, these gains do not automatically translate into higher wages, better working conditions or more jobs. The benefits also vary considerably between countries, workers, and enterprises.\n\n\"The challenge is therefore not simply how quickly AI can be adopted, but how it is introduced into workplaces, how workers are prepared and supported and how the resulting benefits are shared,\" said Carlien van Empel, Director of the ILO Brussels Office.\n\nRicher economies and larger firms have adopted AI more swiftly, creating a digital divide. Occupations which are mostly held by women are almost twice as much exposed to generative AI than those held by men. Ensuring that women benefit from technological change requires equal access to training, addressing barriers to participation, protecting the quality of work, and involving women in decisions about AI in the workplace. Meanwhile, young people may face challenges entering professions where traditional entry-level tasks are increasingly automated.\n\nAn ILO report on lifelong learning and skills for the future highlights the growing importance for workers to combine technical and digital competencies with human skills, including critical thinking, problem-solving and communication, as well as the ability to work effectively with new technologies.\n\nHowever, access to quality training remains unequal, and skills development is most effective when connected to real employment opportunities and supported by appropriate labour market institutions.\n\nThe ILO therefore advocates an integrated approach linking skills development with employment policies, social protection and decent work. Social dialogue plays a central role in this process, bringing together governments, employers and workers to anticipate changing skills needs and shape the introduction of new technologies.\n\nThe EU's Union of Skills initiative offers an important opportunity to strengthen these connections, and the ILO reaffirmed its commitment to deepen its cooperation with European institutions and social partners to ensure that technological progress supports both competitiveness and decent work.\n\nIn concluding, the Director underlined the international dimension of AI governance. As European companies operate within global supply chains, promoting fair AI practices and decent work beyond Europe's borders is also in Europe's interest.",
-   "body_ko_ai": "[번역 고지] 이 번역은 국제노동기구(ILO)의 저작물을 AI(Pickle)가 한국어로 옮긴 것으로, ILO가 준비·검토·승인한 공식 번역이 아닙니다. ILO는 번역의 내용과 정확성에 대해 책임지지 않으며, 원문과 번역이 다를 경우 원문이 우선합니다.\n\nAI의 혜택을 나누려면 기술 정책과 사회적 대화를 함께 묶어야\n\n브뤼셀(ILO 뉴스) – 인공지능(AI)은 생산성을 높이고 혁신을 이끌며 유럽의 경쟁력을 강화할 큰 기회를 주지만, 그 혜택이 널리 공유되게 하려면 기술·고용·개발 정책을 함께 짜야 한다고 국제노동기구(ILO)가 정책 대화에서 강조했다.\n\nAI 준비도와 '기술 연합(Union of Skills)'을 주제로 열린 행사에서 ILO 유럽연합·베네룩스 사무소장은 기술 변화에 대비해 근로자를 준비시키는 일과 AI가 더 나은 일자리와 근로조건에 기여하게 하는 일이 함께 가야 한다고 밝혔다.\n\nILO 연구에 따르면 근로자 4명 중 1명꼴로 생성형 AI에 어느 정도 노출된 직종에 종사한다. AI는 일자리 자체보다 직무 안의 과업을 바꾸는 쪽으로 작동해, 일부 활동은 자동화하고 다른 활동은 강화하며 새로운 책무를 만든다.\n\nAI가 생산성을 높일 수는 있지만 그 성과가 임금 인상, 더 나은 근로조건, 일자리 증가로 자동으로 이어지지는 않는다. 혜택은 국가·근로자·기업에 따라 크게 다르다.\n\nILO 브뤼셀 사무소장 카를린 판 엠펠은 \"따라서 과제는 AI를 얼마나 빨리 도입하느냐가 아니라, 일터에 어떻게 들여오고 근로자를 어떻게 준비시키고 지원하며 그 결과를 어떻게 나누느냐다\"라고 말했다.\n\n부유한 경제권과 큰 기업이 AI를 더 빠르게 도입해 디지털 격차가 생겼다. 여성이 다수인 직종은 남성이 다수인 직종보다 생성형 AI 노출이 거의 두 배 높다. 여성이 기술 변화의 혜택을 받게 하려면 훈련에 같은 수준으로 접근하게 하고, 참여를 막는 장벽을 없애고, 일의 질을 지키고, 일터의 AI 결정에 여성을 참여시켜야 한다. 한편 청년은 전통적인 초임 과업이 자동화되는 직업에 진입하기 어려워질 수 있다.\n\nILO의 평생학습·미래 기술 보고서는 근로자가 기술·디지털 역량과 함께 비판적 사고, 문제해결, 의사소통 같은 인간 역량, 그리고 새 기술을 효과적으로 다루는 능력을 겸비해야 한다고 강조한다.\n\n그러나 양질의 훈련에 대한 접근은 여전히 불평등하고, 기술개발은 실제 고용 기회와 연결되고 노동시장 제도가 뒷받침할 때 가장 효과적이다.\n\n그래서 ILO는 기술개발을 고용정책, 사회보장, 양질의 일자리와 잇는 통합적 접근을 권한다. 이 과정에서 정부·사용자·근로자를 모아 달라지는 기술 수요를 미리 읽고 새 기술의 도입 방식을 함께 설계하는 사회적 대화가 중심 역할을 한다.\n\nEU의 '기술 연합' 구상은 이 연결을 강화할 중요한 기회이며, ILO는 기술 발전이 경쟁력과 양질의 일자리를 함께 뒷받침하도록 유럽 기관·사회적 파트너와의 협력을 더 깊게 하겠다고 밝혔다.\n\n마무리에서 사무소장은 AI 거버넌스의 국제적 차원을 강조했다. 유럽 기업이 글로벌 공급망 안에서 활동하는 만큼, 유럽 밖에서도 공정한 AI 관행과 양질의 일자리를 확산하는 것이 유럽의 이익에도 맞는다는 것이다.",
-   "translation": {
-    "mode": "ai",
-    "engine": "pickle-ai-translation",
-    "translated_at": "2026-12-02T23:11:26+09:00"
-   },
-   "topics": [
-    "AI·직무",
-    "고용·정책"
-   ],
-   "keywords": [
-    "미국"
-   ],
-   "related_jobs": [
-    "직업상담사",
-    "직업훈련 교강사"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
   }
  ],
  "excluded": {
-  "count": 120,
+  "count": 132,
   "reasons": [
    {
     "reason": "공공누리 미부착 공공자료 4건(고용노동부 보도자료 — 노동감독관 직무집행법 시행·택배노동자 겨울나기 지원·산재 보건의료 대상, 행정안전부 보도자료 원문 — 정책뉴스로 대체) — 원문 재게시·번역 불가, 트랙 B 카드와 정책뉴스 요약으로만 수록",
@@ -2204,10 +2188,23 @@
    {
     "reason": "12-10 해외판 — 실업수당 청구는 12-03 지면에서 카드로 다룬 주제라 이번 회차는 새 주차 수치를 원문(17-1)으로만 수록하고 카드로는 싣지 않음",
     "count": 1
+   },
+   {
+    "reason": "12-11 한국판 — 공공누리 미부착 공공자료 5건(고용노동부 「NCS 개발·개선」·「거짓 구인광고 직업안정법 시행」·「고용영향평가 결과발표회」·「내일을 여는 청년의 날」·「산단 행복일터」, 행정안전부 「군 경력증명서 정부24」) — 원문 재게시·번역 불가, 카드(트랙 B)로만 사실·수치 수록",
+    "count": 6
+   },
+   {
+    "reason": "12-11 한국판 — 공공누리 제1유형 확인 후 원문(17-1)으로만 수록하고 카드로는 싣지 않은 자료 1건(방송미디어통신위원회 「인공지능서비스 이용자 선택권 보장」 — 회의 개최 공지로 수치 근거가 적어 카드 제외)",
+    "count": 1
+   },
+   {
+    "reason": "12-11 한국판 — 관련성·중복으로 제외 5건(중소벤처기업부 「국가창업시대Plus 추진전략」·「국가창업시대 전략위원회」는 12-10 지면 창업 카드와 중복, 행정안전부 「AI챔피언 고급과정 43명」은 12-10 공직 AI 카드와 주제 중복, 과기정통부 「5극3특 AI 전환」·「경남 이노베이션아카데미」는 지역 AI 인프라 중심으로 상담 관련성 낮음)",
+    "count": 5
    }
   ]
  },
  "archive_dates": [
+  "2026-12-11",
   "2026-12-10",
   "2026-12-09",
   "2026-12-08",
