@@ -325,7 +325,13 @@ export async function onRequestPost(context) {
   /* ⑥ 지침 조립 — 비서 서버와 같은 순서(지침 → 데스크 → 유형 틀 → 계산 맥락 → 범위·보안 → 형식) */
   let system = SYS + '\n\n' + DESK + typeBrief(q, prev);
   const qtype = lane.kind === 'calc' ? 'calc' : QTYPE.check(q, prev).type;
-  if (lane.kind === 'calc' && lane.context) system += '\n\n' + lane.context;
+  if (lane.kind === 'calc' && lane.context) {
+    system += '\n\n' + lane.context +
+      '\n\n■ 이 계산 결과를 쓰는 법' +
+      '\n   위 «결정론적 계산 결과»의 금액·일수는 법정 산식으로 이미 셈한 값입니다 — 답의 첫 문장에 그 값을 그대로 쓰고, 다시 계산하지 않습니다.' +
+      '\n   계산식을 곁들여 보일 때도 위에 적힌 입력값과 값만 씁니다(예: «평균임금 × 60%»로 다시 곱해 다른 금액을 만들지 않습니다).' +
+      '\n   질문이 묻는 값이 위에 없으면 부족한 입력만 되묻고, 있는 값은 그대로 답에 씁니다.';
+  }
   /* 독자 트랙 2 — 지식 그래프가 질문의 제도에서 1~2칸 펼친 예외·제한·근거 법령(최대 6줄).
      여기 적힌 것은 지시가 아니라 자료실 데이터이며, 없는 관계를 새로 만들지 않게 한다. */
   if (graph.length) {
