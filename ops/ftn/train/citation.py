@@ -27,6 +27,12 @@
      그래서 **자료 안내 문답**은 답이 안내하는 기대 섹터(`expect_sectors`)의 근거를 2개까지 채운다(v20).
      채우는 근거는 질문의 정답 섹터 안에서만 고르므로 «빼야 할 자료 인용 0» 을 건드리지 않는다.
      다른 유형은 손대지 않는다 — 제도·계산·상담 답은 근거 하나로 서는 경우가 많다.
+     **v26 보강** — v20~v25 는 «이미 단 인용 수» 로 자리를 셈했다. 그래서 초안이 배경·이웃 도구 인용을
+     둘 달아 둔 안내 문답(`FTN1-CS-0227` 의 `parsons`·`library`)에는 기대 센터를 하나도 못 채웠고,
+     기대 센터가 둘인 안내 문답 21건 가운데 **12건이 한 센터만** 인용한 채 학습됐다. 그 하나가
+     «확인 화면» 이고 빠진 것이 답을 가진 센터인 자리(`FW-031` portals+kdt-calc · `FW-034` decalcomania+univ ·
+     `INT-CB-014` taxonomy+work-filter · `INT-CB-015` reality+labor)가 서빙에서 «화면 한 조각 빠짐» 으로
+     되돌아온 자리다(FTN4 §23-6). 이제 **기대 센터 인용끼리** 세고, 서로 다른 기대 센터를 2개까지 함께 단다.
 
 지키는 선:
   · 근거 본문·질문·답 글자는 한 글자도 고치지 않는다(번호표와 순서만 다시 쓴다).
@@ -114,16 +120,41 @@ def coverage_refs(record, blocks, refs, banned, target=GUIDE_REFS, blocked=()):
     """자료 안내 답이 «추천한 자료»의 근거를 2개까지 달도록 채운다(FTN-4 v20, `apply()` ③).
 
     대상은 `expect_sectors`(질문의 정답 섹터)에 드는 근거뿐이다 — 답이 안내하는 자료이고,
-    빼야 할 섹터(`banned`)는 애초에 들어오지 않는다. 순서는 근거 목록 순.
-    `blocked`(v23 — 잡음으로 끼운 자리)는 빼고 고른다.
+    빼야 할 섹터(`banned`)는 애초에 들어오지 않는다. `blocked`(v23 — 잡음으로 끼운 자리)는 빼고 고른다.
+
+    v26 — 자리를 셀 때 **기대 센터 인용만** 센다. 초안이 이미 단 배경·이웃 도구 인용이 두 칸을
+    차지해도, 근거에 기대 센터 조각이 있으면 그 자리를 채운다(§24-2 ①). 같은 센터는 한 조각이면
+    충분하므로 서로 다른 기대 센터를 모은다 — «정답 센터 + 확인 화면» 을 함께 다는 자리다.
     """
     want = {str(s) for s in (record.get("expect_sectors") or [])}
     if not want:
         return []
     sectors = expected_sectors(record, blocks)
     have = list(refs)
+    blocked = {int(n) for n in (blocked or [])}
+
+    def sector_at(num):
+        return sectors[num - 1] if 1 <= num <= len(sectors) else ""
+
+    taken = {sector_at(num) for num in have} & want
+    ceiling = min(int(target), len(want))
     added = []
-    blocked = {int(n) for n in (blocked or ())}
+
+    def _add(num, sector):
+        added.append(num)
+        taken.add(sector)
+
+    # ① v26 — 서로 다른 기대 센터를 `target` 개까지 함께 단다(«정답 센터 + 확인 화면»).
+    for idx, (num, _body) in enumerate(blocks):
+        if len(taken) >= ceiling or len(have) + len(added) >= MAX_REFS:
+            break
+        if num in have or num in added or num in blocked:
+            continue
+        sector = sectors[idx] if idx < len(sectors) else ""
+        if sector not in want or sector in banned or sector in taken:
+            continue
+        _add(num, sector)
+    # ② v20 그대로 — 기대 센터가 하나뿐인 안내 문답은 전체 인용을 2개까지 채운다.
     for idx, (num, _body) in enumerate(blocks):
         if len(have) + len(added) >= target or len(have) + len(added) >= MAX_REFS:
             break
@@ -132,7 +163,7 @@ def coverage_refs(record, blocks, refs, banned, target=GUIDE_REFS, blocked=()):
         sector = sectors[idx] if idx < len(sectors) else ""
         if sector not in want or sector in banned:
             continue
-        added.append(num)
+        _add(num, sector)
     return added
 
 
