@@ -152,14 +152,18 @@
   }
   function evidence(q, hits, total) {
     total = total || 5;
-    var out = [], urls = {}, allow = {}, nallow = 0;
+    var out = [], urls = {}, allow = {}, nallow = 0, took = {};
     (hits || []).forEach(function (h) {
       var s = secOf(h.url) || h.sector;
       if (s && !allow[s]) { allow[s] = 1; nallow++; }
     });
+    /* 앞자리 둘은 «서로 다른 지면»으로 채운다(2026-12-10) — 같은 지면의 조각이 둘을 다 차지하면
+       답에 필요한 다른 지면의 숫자 조각이 밀려난다(일다리 dk-u02 «권고사직 실업급여 얼마»에서는
+       전직·이직 상담 질문 조각 둘이 앞자리를 다 써 구직급여 일액 상한·하한 조각이 빠졌다). */
     find(q, 6).forEach(function (c) {
-      if (out.length >= 2) return;
+      if (out.length >= 2 || took[c.sector]) return;
       if (nallow && !allow[c.sector] && c.score < OFF_MIN) return;
+      took[c.sector] = 1;
       out.push({ title: c.title, sector: c.sector, url: c.url, snippet: c.snippet, kind: 'chunk' });
     });
     (hits || []).forEach(function (h) {
