@@ -1,6 +1,6 @@
 {
  "schema_version": "1.2.0",
- "updated_at": "2026-12-10T07:37:00+09:00",
+ "updated_at": "2026-12-10T23:11:00+09:00",
  "date": "2026-12-10",
  "data_status": "ok",
  "data_status_note": null,
@@ -13,9 +13,9 @@
   },
   "global-2300": {
    "status": "ok",
-   "updated_at": "2026-12-08T23:13:15+09:00",
-   "last_ok": "2026-12-08",
-   "run_id": "br-20261208-2313"
+   "updated_at": "2026-12-10T23:11:00+09:00",
+   "last_ok": "2026-12-10",
+   "run_id": "br-20261210-2311"
   }
  },
  "main_themes": [
@@ -523,7 +523,7 @@
   },
   {
    "word": "일자리",
-   "count": 1
+   "count": 5
   },
   {
    "word": "일하는 방식",
@@ -531,6 +531,210 @@
   }
  ],
  "items": [
+  {
+   "issue_id": "iss-us-real-earnings-cpi-202611",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-10T23:11:00+09:00",
+   "run_id": "br-20261210-2311",
+   "headline": false,
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   },
+   "related_jobs": [],
+   "id": "n20261210-03",
+   "published_at": "2026-12-10T08:30:00-05:00",
+   "source": {
+    "source_name": "미국 노동통계국(BLS)",
+    "source_url": "https://www.bls.gov/news.release/cpi.nr0.htm",
+    "country": "US",
+    "license": {
+     "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
+     "type": "PUBLIC-DOMAIN",
+     "url": "https://www.bls.gov/opub/copyright-information.htm",
+     "scope": "보도자료 텍스트와 표의 수치(사진·일러스트·BLS 엠블럼 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-10",
+     "evidence": "미국 노동통계국 저작권 안내(2026-12-10 직접 열람): \"The Bureau of Labor Statistics (BLS) is a Federal government agency and everything that we publish ... is in the public domain, except for previously copyrighted photographs and illustrations. You are free to use our public domain material without specific permission, although we do ask that you cite the Bureau of Labor Statistics as the source.\" BLS 엠블럼은 등록상표로 사용 금지. 원문 재게시·AI 한국어 번역 허용으로 판정.",
+     "attribution_text": "Source: U.S. Bureau of Labor Statistics, “Consumer Price Index — November 2026,” USDL-26-1764 (December 10, 2026)."
+    }
+   },
+   "title_original": "Consumer Price Index — November 2026",
+   "title_ko": "미국 11월 물가 3.7% — 휘발유 22.2%, 근원 2.9%",
+   "body_original": "The Consumer Price Index for All Urban Consumers (CPI-U) decreased 0.1 percent on a seasonally adjusted basis in November after rising 0.4 percent in October and 0.6 percent in September, the U.S. Bureau of Labor Statistics reported today.\n\nOver the last 12 months, the all items index increased 3.7 percent before seasonal adjustment.\n\nThe energy index declined 4.6 percent over the month following a 0.7-percent increase in October. The index for gasoline fell 8.6 percent in November and was the largest contributor to the monthly all items decrease, more than offsetting increases in other major indexes. The food index increased 0.5 percent in November, as the food at home index rose 0.6 percent and the food away from home index increased 0.3 percent.\n\nThe index for all items less food and energy rose 0.2 percent in November after rising 0.3 percent in each of the preceding 3 months. The shelter index rose 0.4 percent over the month. Other indexes that increased in November include household furnishings and operations, motor vehicle insurance, communication, personal care, and new vehicles. Conversely, the index for used cars and trucks and the index for apparel were among the few major indexes that decreased in November.\n\nThe all items index rose 3.7 percent for the 12 months ending November. The all items less food and energy index rose 2.9 percent over the year. The energy index increased 13.9 percent over the 12 months ending in November. The food index increased 3.4 percent over the last year.\n\nNot seasonally adjusted CPI measures\n\nThe Consumer Price Index for All Urban Consumers (CPI-U) increased 3.7 percent over the last 12 months to an index level of 336.040 (1982-84=100). For the month, the index fell 0.4 percent prior to seasonal adjustment.\n\nThe Consumer Price Index for Urban Wage Earners and Clerical Workers (CPI-W) increased 3.6 percent over the last 12 months to an index level of 328.896 (1982-84=100). For the month, the index decreased 0.7 percent prior to seasonal adjustment.\n\nThe Chained Consumer Price Index for All Urban Consumers (C-CPI-U) increased 3.5 percent over the last 12 months. For the month, the index decreased 0.4 percent on a not seasonally adjusted basis. Please note that the indexes for the past 10 to 12 months are subject to revision.",
+   "body_ko_ai": "미국 노동통계국(BLS)은 2026년 11월 소비자물가지수(CPI-U)가 계절조정 기준으로 전월 대비 0.1% 하락했다고 오늘 발표했다. 10월에는 0.4%, 9월에는 0.6% 올랐던 지수다. 계절조정 전 기준으로 최근 12개월 동안 전체 지수는 3.7% 올랐다.\n\n에너지 지수는 10월 0.7% 오른 뒤 이번 달 4.6% 내렸다. 휘발유 지수가 11월에 8.6% 떨어져 월간 전체 지수 하락에 가장 크게 기여했고, 다른 주요 지수의 상승분을 상쇄하고도 남았다. 식품 지수는 11월 0.5% 올랐다. 집에서 먹는 음식 지수가 0.6%, 외식 지수가 0.3% 올랐다.\n\n식품과 에너지를 뺀 지수는 앞선 3개월 연속 0.3% 오른 뒤 11월에는 0.2% 올랐다. 주거비 지수는 이번 달 0.4% 올랐다. 11월에 오른 다른 지수로는 가구·가사용품, 자동차보험, 통신, 개인관리, 신차가 있다. 반대로 중고차·트럭 지수와 의류 지수는 11월에 내린 몇 안 되는 주요 지수에 들었다.\n\n11월까지 12개월 동안 전체 지수는 3.7% 올랐다. 식품·에너지 제외 지수는 같은 기간 2.9% 올랐다. 에너지 지수는 11월까지 12개월 동안 13.9% 올랐고, 식품 지수는 지난 1년 동안 3.4% 올랐다.\n\n[계절조정 전 CPI 지표]\n\n도시 소비자 전체(CPI-U) 지수는 최근 12개월 동안 3.7% 올라 336.040(1982-84=100)이 됐다. 월간으로는 계절조정 전 기준 0.4% 하락했다.\n\n도시 임금노동자·사무직(CPI-W) 지수는 최근 12개월 동안 3.6% 올라 328.896이 됐다. 월간으로는 계절조정 전 기준 0.7% 하락했다.\n\n연쇄 소비자물가지수(C-CPI-U)는 최근 12개월 동안 3.5% 올랐다. 월간으로는 계절조정 전 기준 0.4% 하락했다. 지난 10~12개월 지수는 개정될 수 있다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "pickle-ai-translation",
+    "translated_at": "2026-12-10T23:11:00+09:00"
+   },
+   "topics": [
+    "고용·정책",
+    "글로벌"
+   ],
+   "keywords": [
+    "미국",
+    "일자리"
+   ]
+  },
+  {
+   "issue_id": "iss-us-real-earnings-cpi-202611",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-10T23:11:00+09:00",
+   "run_id": "br-20261210-2311",
+   "headline": true,
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   },
+   "related_jobs": [],
+   "id": "n20261210-04",
+   "published_at": "2026-12-10T08:30:00-05:00",
+   "source": {
+    "source_name": "미국 노동통계국(BLS)",
+    "source_url": "https://www.bls.gov/news.release/realer.nr0.htm",
+    "country": "US",
+    "license": {
+     "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
+     "type": "PUBLIC-DOMAIN",
+     "url": "https://www.bls.gov/opub/copyright-information.htm",
+     "scope": "보도자료 텍스트와 표의 수치(사진·일러스트·BLS 엠블럼 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-10",
+     "evidence": "미국 노동통계국 저작권 안내(2026-12-10 직접 열람): \"The Bureau of Labor Statistics (BLS) is a Federal government agency and everything that we publish ... is in the public domain, except for previously copyrighted photographs and illustrations. You are free to use our public domain material without specific permission, although we do ask that you cite the Bureau of Labor Statistics as the source.\" BLS 엠블럼은 등록상표로 사용 금지. 원문 재게시·AI 한국어 번역 허용으로 판정.",
+     "attribution_text": "Source: U.S. Bureau of Labor Statistics, “Real Earnings — November 2026,” USDL-26-1766 (December 10, 2026)."
+    }
+   },
+   "title_original": "Real Earnings — November 2026",
+   "title_ko": "미국 실질임금 1년 새 0.7% 줄어 — 명목임금은 0.2% 올랐다",
+   "body_original": "REAL EARNINGS — NOVEMBER 2026 All employees\n\nReal average hourly earnings for all employees increased 0.3 percent from October to November, seasonally adjusted, the U.S. Bureau of Labor Statistics reported today. This result stems from an increase of 0.2 percent in average hourly earnings combined with a decrease of 0.1 percent in the Consumer Price Index for All Urban Consumers (CPI-U).\n\nReal average weekly earnings increased 0.3 over the month due to the change in real average hourly earnings combined with no change in the average workweek.\n\nFrom November 2025 to November 2026, real average hourly earnings decreased 0.7 percent, seasonally adjusted. The change in real average hourly earnings combined with a 0.3-percent increase in the average workweek resulted in a 0.4-percent decrease in real average weekly earnings over this period.\n\nProduction and nonsupervisory employees\n\nReal average hourly earnings for production and nonsupervisory employees increased 0.6 percent from October to November, seasonally adjusted. This result stems from a 0.2-percent increase in average hourly earnings combined with a decrease of 0.3 percent in the Consumer Price Index for Urban Wage Earners and Clerical Workers (CPI-W).\n\nReal average weekly earnings increased 0.5 percent over the month due to the change in real average hourly earnings combined with no change in the average workweek.\n\nFrom November 2025 to November 2026, real average hourly earnings decreased 0.2 percent, seasonally adjusted. The change in real average hourly earnings combined with no change in the average workweek resulted in a 0.3-percent decrease in real average weekly earnings over this period.",
+   "body_ko_ai": "[실질임금 — 2026년 11월]\n\n전체 근로자\n\n전체 근로자의 실질 평균 시간당임금은 계절조정 기준으로 10월에서 11월 사이 0.3% 증가했다고 미국 노동통계국이 오늘 발표했다. 이는 명목 평균 시간당임금이 0.2% 오르고 소비자물가지수(CPI-U)가 0.1% 내린 데 따른 결과다.\n\n실질 평균 주간임금은 실질 평균 시간당임금 변화와 주당 평균 근로시간 불변이 겹쳐 이번 달 0.3% 늘었다.\n\n2025년 11월부터 2026년 11월까지 실질 평균 시간당임금은 계절조정 기준 0.7% 감소했다. 실질 평균 시간당임금 변화와 주당 평균 근로시간 0.3% 증가가 겹쳐, 같은 기간 실질 평균 주간임금은 0.4% 감소했다.\n\n생산·비감독직 근로자\n\n생산·비감독직 근로자의 실질 평균 시간당임금은 계절조정 기준으로 10월에서 11월 사이 0.6% 증가했다. 명목 평균 시간당임금이 0.2% 오르고 도시 임금노동자·사무직 소비자물가지수(CPI-W)가 0.3% 내린 데 따른 결과다.\n\n실질 평균 주간임금은 실질 평균 시간당임금 변화와 주당 평균 근로시간 불변이 겹쳐 이번 달 0.5% 늘었다.\n\n2025년 11월부터 2026년 11월까지 실질 평균 시간당임금은 계절조정 기준 0.2% 감소했다. 실질 평균 시간당임금 변화와 주당 평균 근로시간 불변이 겹쳐 같은 기간 실질 평균 주간임금은 0.3% 감소했다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "pickle-ai-translation",
+    "translated_at": "2026-12-10T23:11:00+09:00"
+   },
+   "topics": [
+    "취업시장",
+    "글로벌"
+   ],
+   "keywords": [
+    "미국",
+    "일자리"
+   ]
+  },
+  {
+   "issue_id": "iss-us-ui-claims-20261210",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-10T23:11:00+09:00",
+   "run_id": "br-20261210-2311",
+   "headline": false,
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   },
+   "related_jobs": [],
+   "id": "n20261210-06",
+   "published_at": "2026-12-10T08:30:00-05:00",
+   "source": {
+    "source_name": "미국 노동부(DOL)",
+    "source_url": "https://www.dol.gov/sites/dolgov/files/OPA/newsreleases/ui-claims/20261767.pdf",
+    "country": "US",
+    "license": {
+     "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
+     "type": "PUBLIC-DOMAIN",
+     "url": "https://www.dol.gov/general/aboutdol/copyright",
+     "scope": "연방정부가 만든 문서 본문(사진·로고·제3자 저작물 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-10",
+     "evidence": "미국 노동부 「Public Domain Copyright Trademark & Patent Information Schedule」(2026-12-10 직접 열람): \"Materials created by the federal government are generally part of the public domain and may be used, reproduced and distributed without permission.\" 단 DOL 인장·로고는 사용 금지, 제3자 저작물은 별도 허가 필요. 원문 재게시·AI 한국어 번역 허용으로 판정.",
+     "attribution_text": "Source: U.S. Department of Labor, “Unemployment Insurance Weekly Claims Report,” December 10, 2026."
+    }
+   },
+   "title_original": "Unemployment Insurance Weekly Claims Report",
+   "title_ko": "미 실업수당 청구 19만3,000건 — 한 주 새 1만2,000건 늘어",
+   "body_original": "In the week ending December 5, the advance figure for seasonally adjusted initial claims was 193,000, an increase of 12,000 from the previous week's unrevised level of 181,000. The 4-week moving average was 191,750, a decrease of 2,250 from the previous week's unrevised average of 194,000.\n\nThe advance seasonally adjusted insured unemployment rate was 1.1 percent for the week ending November 28, unchanged from the previous week's unrevised rate. The advance number for seasonally adjusted insured unemployment during the week ending November 28 was 1,661,000, a decrease of 51,000 from the previous week's revised level. The previous week's level was revised down by 18,000 from 1,730,000 to 1,712,000. The 4-week moving average was 1,712,750, a decrease of 8,000 from the previous week's revised average. The previous week's average was revised down by 4,500 from 1,725,250 to 1,720,750.",
+   "body_ko_ai": "미국 노동부가 2026년 12월 10일 발표한 실업보험 주간 청구 보고서다.\n\n[계절조정 수치]\n\n12월 5일로 끝난 주의 신규 실업수당 청구 건수(잠정치)는 계절조정 기준 19만3,000건으로, 수정되지 않은 전주 수치 18만1,000건보다 1만2,000건 늘었다. 4주 이동평균은 19만1,750건으로, 수정되지 않은 전주 평균 19만4,000건보다 2,250건 줄었다.\n\n11월 28일로 끝난 주의 실업보험 수급률(잠정치, 계절조정)은 1.1%로 수정되지 않은 전주 수치와 같았다. 11월 28일로 끝난 주의 계절조정 실업보험 수급자 수(잠정치)는 166만1,000건으로 전주 수정치보다 5만1,000건 줄었다. 전주 수치는 173만 건에서 171만2,000건으로 1만8,000건 하향 수정됐다. 4주 이동평균은 171만2,750건으로 전주 수정 평균보다 8,000건 줄었고, 전주 평균은 172만5,250건에서 172만750건으로 4,500건 하향 수정됐다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "pickle-ai-translation",
+    "translated_at": "2026-12-10T23:11:00+09:00"
+   },
+   "topics": [
+    "고용·정책",
+    "글로벌"
+   ],
+   "keywords": [
+    "미국",
+    "일자리"
+   ]
+  },
+  {
+   "issue_id": "iss-us-fomc-20261209",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-10T23:11:00+09:00",
+   "run_id": "br-20261210-2311",
+   "headline": true,
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   },
+   "related_jobs": [],
+   "id": "n20261210-05",
+   "published_at": "2026-12-09T14:00:00-05:00",
+   "source": {
+    "source_name": "미국 연방준비제도(Fed) 이사회",
+    "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+    "country": "US",
+    "license": {
+     "name": "미국 연방준비제도 이사회 자료 — 퍼블릭 도메인",
+     "type": "PUBLIC-DOMAIN",
+     "url": "https://www.federalreserve.gov/disclaimer.htm",
+     "scope": "연준 이사회 홈페이지 자료(별도 표시가 없는 한. 제3자 사진·도표 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-10",
+     "evidence": "연준 이사회 「Disclaimer」 페이지(2026-12-10 직접 열람) 'Copyright/trademark' 항목: \"Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information.\" 원문 재게시·AI 한국어 번역 허용으로 판정.",
+     "attribution_text": "Source: Board of Governors of the Federal Reserve System, “Federal Reserve issues FOMC statement,” December 9, 2026."
+    }
+   },
+   "title_original": "Federal Reserve issues FOMC statement",
+   "title_ko": "연준 기준금리 0.25%p 인상 — 4.00~4.25%, 12대 0 전원 찬성",
+   "body_original": "The Federal Open Market Committee approved the following statement for release by a 12-0 vote:\n\nThe Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate. The Committee is continuing its policy of maintaining ample reserves in the banking system.\n\nEconomic activity is expanding at a strong pace. While uncertainty remains elevated owing, in part, to geopolitical developments, domestic spending has been resilient. Productivity growth is strong, and capital investment is robust. Job gains have kept pace with the workforce, and the unemployment rate has changed little.\n\nInflation remains elevated. Today's policy action will help support a timely return of inflation to the Committee's 2 percent goal. The Committee will deliver price stability.",
+   "body_ko_ai": "연방공개시장위원회(FOMC)는 2026년 12월 9일(현지시간) 아래 성명을 12대 0으로 의결해 발표했다.\n\n위원회는 연방준비제도의 이중 책무를 뒷받침하기 위해 연방기금금리 목표 범위를 0.25%p 올려 4~4.25%로 정했다. 위원회는 은행 시스템에 충분한 지급준비금을 유지하는 정책을 계속한다.\n\n경제 활동은 강한 속도로 확장하고 있다. 지정학적 변화 등으로 불확실성이 높은 가운데서도 국내 지출은 견조했다. 생산성 증가가 강하고 자본투자도 활발하다. 일자리 증가는 노동력 증가와 보조를 맞췄고 실업률은 거의 변하지 않았다.\n\n물가는 여전히 높은 수준이다. 이번 정책 조치는 물가가 위원회의 2% 목표로 때맞춰 돌아가도록 돕는다. 위원회는 물가 안정을 이룬다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "pickle-ai-translation",
+    "translated_at": "2026-12-10T23:11:00+09:00"
+   },
+   "topics": [
+    "고용·정책",
+    "글로벌"
+   ],
+   "keywords": [
+    "미국",
+    "일자리"
+   ]
+  },
   {
    "id": "n20261210-01",
    "issue_id": "iss-kr-startup-council-2026",
@@ -612,97 +816,6 @@
    "keywords": [
     "AI 인재",
     "일하는 방식"
-   ],
-   "related_jobs": [
-    "직업상담사"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
-  },
-  {
-   "id": "n20261209-01",
-   "issue_id": "iss-kr-citizen-proposals-2026",
-   "theme_id": "th-youth-employment-gap",
-   "edition": "kr-0700",
-   "updated_at": "2026-12-09T07:22:00+09:00",
-   "run_id": "br-20261209-0722",
-   "headline": true,
-   "published_at": "2026-12-08",
-   "source": {
-    "source_name": "경제사회노동위원회·대한민국 정책브리핑",
-    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792763",
-    "country": "KR",
-    "license": {
-     "name": "공공누리 제1유형(출처표시)",
-     "type": "KOGL-1",
-     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
-     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-09",
-     "evidence": "정책브리핑 보도자료 페이지(2026-12-09 열람)의 '이 자료는 경제사회노동위원회의 보도자료를 전재하여 제공함을 알려드립니다' 및 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지, 공공누리 1유형 배지 확인.",
-     "attribution_text": "출처: 경제사회노동위원회 「인구구조 변화와 일자리 18대 시민제안 노사정 전달식」(2026.12.8), 공공누리 제1유형. 텍스트만 이용했습니다."
-    }
-   },
-   "title_original": "경사노위, 「인구구조 변화와 일자리 18대 시민제안 노사정 전달식」 개최",
-   "body_original": "경제사회노동위원회(이하 ‘경사노위’) 「인구구조 변화와 일자리 공론화 특별위원회」(위원장 김지형, 이하 ‘공론화 특위’)는 12월 8일(화) 오후 2시 세종대학교 컨벤션C홀에서 ‘인구구조 변화와 일자리 18대 시민제안 노사정 전달식: 시민의 목소리, 정책과 일터의 변화로 잇다’를 개최했다. 이번 행사는 지난 8월부터 진행해 온 ‘국민과 함께 설계하는 인구구조 변화와 일자리 공론화’의 마지막 과정으로, 그간의 공론화 성과를 국민과 공유하고 시민들이 숙의 과정을 거쳐 직접 마련한 시민제안서를 노동계·경영계·정부에 공식 전달하기 위해 마련됐다. 경사노위는 지난 8월 30일과 9월 5일 두 차례의 숙의토론회(1단계 공론)를 시작으로, 10월 24~25일 ‘100인 시민회의’(2단계 공론), 11월 14일과 29일 ‘30인 시민회의’(3단계 공론) 등 단계별 공론화를 진행했다. 이를 통해 상생 및 평생일자리 6대 핵심과제, 64개 실행방안, 18대 시민제안을 도출했다. 이날 행사는 제1부 ‘공론화 성과 공유 및 시민제안서 전달식’과 제2부 ‘시민과 함께하는 토크콘서트’로 나뉘어 진행됐다.\n\n제1부에서는 김지형 경사노위 위원장의 환영사를 시작으로 류기섭 한국노동조합총연맹 사무총장, 이동근 한국경영자총협회 상근부회장, 권창준 고용노동부 차관의 인사말이 이어졌다. 이어 시민정책제언 발표에서는 시민참여단 대표가 직접 시민제안서의 마련 취지와 18대 시민제안의 주요 내용을 설명했다. 상생일자리에서는 청년과 장년이 함께 일하고 성장할 수 있도록 공정한 보상체계와 세대 간 협업을 기반으로 한 노동시장으로의 전환을 제안했다.\n· 보상체계 - 일의 가치에 따른 정당한 보상을 위한 직무 중심 임금체계로의 단계적 전환 - 직무난이도·노동강도·숙련도 등을 고려한 공정한 보상체계 마련\n· 협업형 일자리 - 장년의 고용안정과 청년의 일자리 확대가 상호 보완될 수 있도록 청년과 장년이 함께 일하는 ‘1+1 협업형 일자리’ 도입 - 숙련전수를 위한 일자리 등 세대 상생(win-win)형 일자리 모델 마련 평생일자리에서는 지역 중심의 양질의 일자리 창출을 우선 과제로 제시하고, 일·생활·돌봄의 균형과 평생직업교육을 뒷받침하는 노동환경 조성을 제안했다. * 지역 중심 양질의 일자리 창출 - 지역 대학과 연계한 산학협력 강화 - 기업의 지역인재 채용 할당제 도입 - 지역 중소기업의 경쟁력 제고를 위한 협동조합 활성화\n· 일∙생활∙돌봄 균형 및 평생교육 강화 - 육아휴직 대체인력 ‘경력포인트제’ 도입 및 생애주기별 유연근무 확대 - 숙련을 반영한 현장 중심의 자격제도 개편, 직업역량·만족도 정기검진제 도입\n\n아울러 시민참여단은 시민제안이 선언적 수준에 머무르지 않고 실질적인 정책과 제도 개선으로 이어질 수 있도록 다섯 가지 이행방안을 제시했다. 첫째, 노사정은 시민제안서를 바탕으로 사회적 대화에 적극 참여하고, 2027년 「인구구조 변화와 일자리 공론화 특별위원회」 운영기간 내에 구체적인 정책방안과 입법과제를 마련할 것, 둘째, 시민제안서에 대한 사회적 대화 추진 과정과 이행 상황을 투명하게 공개·공유할 것, 셋째, 관계기관은 시민제안서의 충실한 검토와 실질적인 이행을 위해 적극 협력할 것, 넷째, 시민참여단이 정책 추진 과정을 확인하고 의견을 제시할 수 있도록 지속적인 참여와 소통의 기회를 마련할 것, 다섯째, 지역 차원의 사회적 대화와 협력을 활성화하여 시민제안서의 이행을 촉진할 것을 요청했다. 의제자문단장인 이철희 서울대 교수는 “이번 시민제안의 가장 큰 성과는 국민의 삶과 일터에서 출발한 문제의식이 구체적인 정책 대안으로 발전했다는 점”이라며, “보상체계와 유연근무 등 기존 노사 중심의 논의에서 접점을 찾기 어려웠던 의제에 새로운 해법의 가능성을 제시하고, 일의 가치에 대한 정당한 보상 등 우리 사회 임금체계의 구조적 문제까지 논의의 지평을 넓혔다”고 평가했다. 또한 “임신·출산·육아를 연계한 원스톱 지원체계, 육아휴직 대체인력 경력포인트제, 현장 숙련을 반영한 자격제도 등 시민들의 경험과 지혜를 바탕으로 참신하고 실질적인 정책 대안을 발굴했다는 점에서 시민 참여형 사회적 대화의 가능성을 확인할 수 있었다”고 말했다. 이후 성별·연령·지역 등을 고려해 선정된 시민참여단 대표들이 전체 시민참여단 277명의 뜻을 모아 공론화 특위 위원장과 노동계·경영계·정부에 시민제안서를 공식 전달했다. 제2부에서는 ‘시민과 함께하는 토크콘서트’를 통해 공론화 과정에 직접 참여한 시민들의 경험과 소회를 공유했다. 다양한 연령과 지역, 직업적 배경을 가진 시민참여단을 비롯해 숙의 과정을 지원한 모더레이터, 전문가 등이 패널로 참여해 서로 다른 의견을 조율하고 공감대를 형성하며 시민제안을 마련하기까지의 생생한 경험을 나눴다. 아울러 시민제안이 국민의 일과 삶에 갖는 의미를 되짚어 보고, 향후 노사정 사회적 대화에 대한 기대와 바람도 공유했다. 공론화 특위는 이번 시민제안서 전달을 계기로 공론화 과정을 마무리하고, 오는 제5차 공론화 특별위원회 전체회의(12.17.)에서 시민제안서를 바탕으로 향후 노사정 사회적 대화의 추진 방향을 본격적으로 논의할 계획이다. 김지형 경사노위 위원장은 “시민참여단이 이해관계에 얽매이지 않는 시선으로 우리 사회가 함께 나아갈 길을 모색하고, 제안의 실현에 필요한 여건까지 함께 고민했다는 점에서 이번 공론화의 의미가 크다”고 밝혔다. 이어 “시민제안을 성실하게 논의하고 그 과정과 결과를 시민들에게 알리는 것이 노사정의 책무”라며, “시민제안이 정책과 제도의 개선을 넘어 일터의 실질적인 변화로 이어질 수 있도록 최선을 다하겠다”고 강조했다.",
-   "topics": [
-    "고용·정책"
-   ],
-   "keywords": [
-    "임금체계",
-    "청년 고용",
-    "직업훈련"
-   ],
-   "related_jobs": [
-    "직업상담사"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
-  },
-  {
-   "id": "n20261209-02",
-   "issue_id": "iss-kr-taxi-edu-waiver-2026",
-   "theme_id": null,
-   "edition": "kr-0700",
-   "updated_at": "2026-12-09T07:22:00+09:00",
-   "run_id": "br-20261209-0722",
-   "headline": false,
-   "published_at": "2026-12-08",
-   "source": {
-    "source_name": "국무조정실·대한민국 정책브리핑",
-    "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977502",
-    "country": "KR",
-    "license": {
-     "name": "공공누리 제1유형(출처표시)",
-     "type": "KOGL-1",
-     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
-     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-09",
-     "evidence": "정책브리핑 정책뉴스 페이지(2026-12-09 열람) 하단 공공누리 1유형 배지와 본문 뒤 이용조건 고지(텍스트에 한하여 공공누리 제1유형) 확인.",
-     "attribution_text": "출처: 국무조정실 「법인택시 운전 경력 6개월 이상 개인택시 양수교육 면제」(2026.12.8), 공공누리 제1유형. 텍스트만 이용했습니다."
-    }
-   },
-   "title_original": "법인택시 운전 경력 6개월 이상 '개인택시 양수교육' 면제",
-   "body_original": "내년 상반기부터 법인택시 운전 경력이 3개월 이상인 경우 기존 5일의 교육을 2일로 단축하고 6개월 이상인 경우에는 양수교육을 면제한다.\n실제 택시운전 경험을 교육과정에 합리적으로 반영해 불필요한 교육 부담을 줄이고 확보된 교육 여력을 신규 신청자에게 제공해 교육 기회 확대에도 기여할 것으로 기대된다.\n이와 함께 정부는 내년 1분기부터 재교육 기간을 기존 5일에서 2일로 단축해 부담을 줄이고 중복교육에 따른 교육자원의 비효율성도 개선할 계획이다.\n그동안 개인택시면허 양수교육을 어렵게 이수하고도 자금 부족이나 개인적인 사정으로 1년 이내에 면허를 양수하지 못하면 다시 5일 동안의 교육을 처음부터 받아야 했다.\n이미 교육을 이수했음에도 동일한 교육을 다시 받아야 하는 것은 개인택시 운전을 준비하는 사람에게 또 다른 경제적·시간적 부담으로 작용해 왔다.\n이 밖에도 정부는 내년 1분기부터 장기 미당첨 예약대기자에 대해서도 가점을 반영해 가점이 높은 신청자부터 예약대기를 우선 배정한다.\n이를 통해 오랜 기간 교육을 기다려 온 사람에게 실질적인 교육 기회를 제공하고, 반복적인 추첨 탈락에 따른 생업 개시 지연과 경제적 부담을 줄여 나갈 계획이다.\n한국교통안전공단은 개인택시면허 양수교육생을 추첨해 선발할 때 탈락 1회당 가점 1점을 부여했으나, 취소자 발생에 대비한 예약대기자를 선정할 때는 가점을 적용하지 않아 장기 탈락자가 대기 순번에서 밀려나는 문제가 있었다.\n이번 제도개선은 단순히 교육장을 늘리는 데 그치지 않고, 교육방식부터 교육생 선정, 경력 인정 및 재교육에 이르기까지 개인택시면허 양수교육 전반을 재검토했다.\n특히 생업을 유지하면서 교육받아야 하는 경우, 가족 돌봄으로 장기간 집합교육이 어려운 경우, 반복적인 추첨 탈락으로 교육을 기다려 온 경우, 경제적 사정으로 면허 양수가 지연된 경우 등 다양한 생활 여건을 제도에 반영하기로 했다\n앞으로도 총리비서실은 기존 규정과 관행으로 해결되지 못했던 불편을 적극 발굴하고 관계기관과 협의해 일상생활에서 체감할 수 있는 제도개선을 지속해서 추진해 나갈 계획이다.\n문의: 국무총리비서실 민정민원비서관실(044-200-2823)\n이 자료는\n텍스트에 한하여 공공누리 제1유형(출처표시)의 조건\n에 따라 이용할 수 있습니다.\n단, 텍스트를 제외한 사진·이미지·일러스트·동영상 등 자료의 대부분은 정책브리핑이 저작권을 보유하고 있지 않으므로, 이용 전 해당",
-   "topics": [
-    "취업시장"
-   ],
-   "keywords": [
-    "자격제도",
-    "직업훈련"
    ],
    "related_jobs": [
     "직업상담사"
@@ -857,6 +970,97 @@
    ],
    "keywords": [
     "미국"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261209-01",
+   "issue_id": "iss-kr-citizen-proposals-2026",
+   "theme_id": "th-youth-employment-gap",
+   "edition": "kr-0700",
+   "updated_at": "2026-12-09T07:22:00+09:00",
+   "run_id": "br-20261209-0722",
+   "headline": true,
+   "published_at": "2026-12-08",
+   "source": {
+    "source_name": "경제사회노동위원회·대한민국 정책브리핑",
+    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792763",
+    "country": "KR",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-09",
+     "evidence": "정책브리핑 보도자료 페이지(2026-12-09 열람)의 '이 자료는 경제사회노동위원회의 보도자료를 전재하여 제공함을 알려드립니다' 및 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지, 공공누리 1유형 배지 확인.",
+     "attribution_text": "출처: 경제사회노동위원회 「인구구조 변화와 일자리 18대 시민제안 노사정 전달식」(2026.12.8), 공공누리 제1유형. 텍스트만 이용했습니다."
+    }
+   },
+   "title_original": "경사노위, 「인구구조 변화와 일자리 18대 시민제안 노사정 전달식」 개최",
+   "body_original": "경제사회노동위원회(이하 ‘경사노위’) 「인구구조 변화와 일자리 공론화 특별위원회」(위원장 김지형, 이하 ‘공론화 특위’)는 12월 8일(화) 오후 2시 세종대학교 컨벤션C홀에서 ‘인구구조 변화와 일자리 18대 시민제안 노사정 전달식: 시민의 목소리, 정책과 일터의 변화로 잇다’를 개최했다. 이번 행사는 지난 8월부터 진행해 온 ‘국민과 함께 설계하는 인구구조 변화와 일자리 공론화’의 마지막 과정으로, 그간의 공론화 성과를 국민과 공유하고 시민들이 숙의 과정을 거쳐 직접 마련한 시민제안서를 노동계·경영계·정부에 공식 전달하기 위해 마련됐다. 경사노위는 지난 8월 30일과 9월 5일 두 차례의 숙의토론회(1단계 공론)를 시작으로, 10월 24~25일 ‘100인 시민회의’(2단계 공론), 11월 14일과 29일 ‘30인 시민회의’(3단계 공론) 등 단계별 공론화를 진행했다. 이를 통해 상생 및 평생일자리 6대 핵심과제, 64개 실행방안, 18대 시민제안을 도출했다. 이날 행사는 제1부 ‘공론화 성과 공유 및 시민제안서 전달식’과 제2부 ‘시민과 함께하는 토크콘서트’로 나뉘어 진행됐다.\n\n제1부에서는 김지형 경사노위 위원장의 환영사를 시작으로 류기섭 한국노동조합총연맹 사무총장, 이동근 한국경영자총협회 상근부회장, 권창준 고용노동부 차관의 인사말이 이어졌다. 이어 시민정책제언 발표에서는 시민참여단 대표가 직접 시민제안서의 마련 취지와 18대 시민제안의 주요 내용을 설명했다. 상생일자리에서는 청년과 장년이 함께 일하고 성장할 수 있도록 공정한 보상체계와 세대 간 협업을 기반으로 한 노동시장으로의 전환을 제안했다.\n· 보상체계 - 일의 가치에 따른 정당한 보상을 위한 직무 중심 임금체계로의 단계적 전환 - 직무난이도·노동강도·숙련도 등을 고려한 공정한 보상체계 마련\n· 협업형 일자리 - 장년의 고용안정과 청년의 일자리 확대가 상호 보완될 수 있도록 청년과 장년이 함께 일하는 ‘1+1 협업형 일자리’ 도입 - 숙련전수를 위한 일자리 등 세대 상생(win-win)형 일자리 모델 마련 평생일자리에서는 지역 중심의 양질의 일자리 창출을 우선 과제로 제시하고, 일·생활·돌봄의 균형과 평생직업교육을 뒷받침하는 노동환경 조성을 제안했다. * 지역 중심 양질의 일자리 창출 - 지역 대학과 연계한 산학협력 강화 - 기업의 지역인재 채용 할당제 도입 - 지역 중소기업의 경쟁력 제고를 위한 협동조합 활성화\n· 일∙생활∙돌봄 균형 및 평생교육 강화 - 육아휴직 대체인력 ‘경력포인트제’ 도입 및 생애주기별 유연근무 확대 - 숙련을 반영한 현장 중심의 자격제도 개편, 직업역량·만족도 정기검진제 도입\n\n아울러 시민참여단은 시민제안이 선언적 수준에 머무르지 않고 실질적인 정책과 제도 개선으로 이어질 수 있도록 다섯 가지 이행방안을 제시했다. 첫째, 노사정은 시민제안서를 바탕으로 사회적 대화에 적극 참여하고, 2027년 「인구구조 변화와 일자리 공론화 특별위원회」 운영기간 내에 구체적인 정책방안과 입법과제를 마련할 것, 둘째, 시민제안서에 대한 사회적 대화 추진 과정과 이행 상황을 투명하게 공개·공유할 것, 셋째, 관계기관은 시민제안서의 충실한 검토와 실질적인 이행을 위해 적극 협력할 것, 넷째, 시민참여단이 정책 추진 과정을 확인하고 의견을 제시할 수 있도록 지속적인 참여와 소통의 기회를 마련할 것, 다섯째, 지역 차원의 사회적 대화와 협력을 활성화하여 시민제안서의 이행을 촉진할 것을 요청했다. 의제자문단장인 이철희 서울대 교수는 “이번 시민제안의 가장 큰 성과는 국민의 삶과 일터에서 출발한 문제의식이 구체적인 정책 대안으로 발전했다는 점”이라며, “보상체계와 유연근무 등 기존 노사 중심의 논의에서 접점을 찾기 어려웠던 의제에 새로운 해법의 가능성을 제시하고, 일의 가치에 대한 정당한 보상 등 우리 사회 임금체계의 구조적 문제까지 논의의 지평을 넓혔다”고 평가했다. 또한 “임신·출산·육아를 연계한 원스톱 지원체계, 육아휴직 대체인력 경력포인트제, 현장 숙련을 반영한 자격제도 등 시민들의 경험과 지혜를 바탕으로 참신하고 실질적인 정책 대안을 발굴했다는 점에서 시민 참여형 사회적 대화의 가능성을 확인할 수 있었다”고 말했다. 이후 성별·연령·지역 등을 고려해 선정된 시민참여단 대표들이 전체 시민참여단 277명의 뜻을 모아 공론화 특위 위원장과 노동계·경영계·정부에 시민제안서를 공식 전달했다. 제2부에서는 ‘시민과 함께하는 토크콘서트’를 통해 공론화 과정에 직접 참여한 시민들의 경험과 소회를 공유했다. 다양한 연령과 지역, 직업적 배경을 가진 시민참여단을 비롯해 숙의 과정을 지원한 모더레이터, 전문가 등이 패널로 참여해 서로 다른 의견을 조율하고 공감대를 형성하며 시민제안을 마련하기까지의 생생한 경험을 나눴다. 아울러 시민제안이 국민의 일과 삶에 갖는 의미를 되짚어 보고, 향후 노사정 사회적 대화에 대한 기대와 바람도 공유했다. 공론화 특위는 이번 시민제안서 전달을 계기로 공론화 과정을 마무리하고, 오는 제5차 공론화 특별위원회 전체회의(12.17.)에서 시민제안서를 바탕으로 향후 노사정 사회적 대화의 추진 방향을 본격적으로 논의할 계획이다. 김지형 경사노위 위원장은 “시민참여단이 이해관계에 얽매이지 않는 시선으로 우리 사회가 함께 나아갈 길을 모색하고, 제안의 실현에 필요한 여건까지 함께 고민했다는 점에서 이번 공론화의 의미가 크다”고 밝혔다. 이어 “시민제안을 성실하게 논의하고 그 과정과 결과를 시민들에게 알리는 것이 노사정의 책무”라며, “시민제안이 정책과 제도의 개선을 넘어 일터의 실질적인 변화로 이어질 수 있도록 최선을 다하겠다”고 강조했다.",
+   "topics": [
+    "고용·정책"
+   ],
+   "keywords": [
+    "임금체계",
+    "청년 고용",
+    "직업훈련"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261209-02",
+   "issue_id": "iss-kr-taxi-edu-waiver-2026",
+   "theme_id": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-09T07:22:00+09:00",
+   "run_id": "br-20261209-0722",
+   "headline": false,
+   "published_at": "2026-12-08",
+   "source": {
+    "source_name": "국무조정실·대한민국 정책브리핑",
+    "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977502",
+    "country": "KR",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-09",
+     "evidence": "정책브리핑 정책뉴스 페이지(2026-12-09 열람) 하단 공공누리 1유형 배지와 본문 뒤 이용조건 고지(텍스트에 한하여 공공누리 제1유형) 확인.",
+     "attribution_text": "출처: 국무조정실 「법인택시 운전 경력 6개월 이상 개인택시 양수교육 면제」(2026.12.8), 공공누리 제1유형. 텍스트만 이용했습니다."
+    }
+   },
+   "title_original": "법인택시 운전 경력 6개월 이상 '개인택시 양수교육' 면제",
+   "body_original": "내년 상반기부터 법인택시 운전 경력이 3개월 이상인 경우 기존 5일의 교육을 2일로 단축하고 6개월 이상인 경우에는 양수교육을 면제한다.\n실제 택시운전 경험을 교육과정에 합리적으로 반영해 불필요한 교육 부담을 줄이고 확보된 교육 여력을 신규 신청자에게 제공해 교육 기회 확대에도 기여할 것으로 기대된다.\n이와 함께 정부는 내년 1분기부터 재교육 기간을 기존 5일에서 2일로 단축해 부담을 줄이고 중복교육에 따른 교육자원의 비효율성도 개선할 계획이다.\n그동안 개인택시면허 양수교육을 어렵게 이수하고도 자금 부족이나 개인적인 사정으로 1년 이내에 면허를 양수하지 못하면 다시 5일 동안의 교육을 처음부터 받아야 했다.\n이미 교육을 이수했음에도 동일한 교육을 다시 받아야 하는 것은 개인택시 운전을 준비하는 사람에게 또 다른 경제적·시간적 부담으로 작용해 왔다.\n이 밖에도 정부는 내년 1분기부터 장기 미당첨 예약대기자에 대해서도 가점을 반영해 가점이 높은 신청자부터 예약대기를 우선 배정한다.\n이를 통해 오랜 기간 교육을 기다려 온 사람에게 실질적인 교육 기회를 제공하고, 반복적인 추첨 탈락에 따른 생업 개시 지연과 경제적 부담을 줄여 나갈 계획이다.\n한국교통안전공단은 개인택시면허 양수교육생을 추첨해 선발할 때 탈락 1회당 가점 1점을 부여했으나, 취소자 발생에 대비한 예약대기자를 선정할 때는 가점을 적용하지 않아 장기 탈락자가 대기 순번에서 밀려나는 문제가 있었다.\n이번 제도개선은 단순히 교육장을 늘리는 데 그치지 않고, 교육방식부터 교육생 선정, 경력 인정 및 재교육에 이르기까지 개인택시면허 양수교육 전반을 재검토했다.\n특히 생업을 유지하면서 교육받아야 하는 경우, 가족 돌봄으로 장기간 집합교육이 어려운 경우, 반복적인 추첨 탈락으로 교육을 기다려 온 경우, 경제적 사정으로 면허 양수가 지연된 경우 등 다양한 생활 여건을 제도에 반영하기로 했다\n앞으로도 총리비서실은 기존 규정과 관행으로 해결되지 못했던 불편을 적극 발굴하고 관계기관과 협의해 일상생활에서 체감할 수 있는 제도개선을 지속해서 추진해 나갈 계획이다.\n문의: 국무총리비서실 민정민원비서관실(044-200-2823)\n이 자료는\n텍스트에 한하여 공공누리 제1유형(출처표시)의 조건\n에 따라 이용할 수 있습니다.\n단, 텍스트를 제외한 사진·이미지·일러스트·동영상 등 자료의 대부분은 정책브리핑이 저작권을 보유하고 있지 않으므로, 이용 전 해당",
+   "topics": [
+    "취업시장"
+   ],
+   "keywords": [
+    "자격제도",
+    "직업훈련"
    ],
    "related_jobs": [
     "직업상담사"
@@ -1816,218 +2020,10 @@
     "full_text_allowed": true,
     "ai_translation_allowed": true
    }
-  },
-  {
-   "id": "n20261201-01",
-   "issue_id": "iss-oecd-ai-employment-2026",
-   "theme_id": "th-ai-job-restructuring",
-   "edition": "global-2300",
-   "updated_at": "2026-12-01T23:07:00+09:00",
-   "run_id": "br-20261201-2307",
-   "headline": true,
-   "published_at": "2026-12-01",
-   "source": {
-    "source_name": "OECD",
-    "source_url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
-    "country": "FR",
-    "license": {
-     "name": "CC BY 4.0 (Attribution 4.0 International)",
-     "type": "CC-BY-4.0",
-     "url": "https://creativecommons.org/licenses/by/4.0/",
-     "scope": "보고서 본문 텍스트·수치(제3자 저작물·OECD 로고·표지 이미지 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-01",
-     "evidence": "정책브리프 'Disclaimers' 절에 '© OECD 2026'과 'Attribution 4.0 International (CC BY 4.0)' 표기, 번역·변경 시 원문 표기·변경 사실 명시·불일치 시 원문 우선 문구를 직접 확인(2026-12-01). 해당 조건에 따라 한국어 번역본에 원문·변경 사실을 표기했다.",
-     "attribution_text": "OECD (2026), \"The employment impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers\", OECD Publishing, Paris, CC BY 4.0. AI 한국어 번역, 내용 변경 없음. 원문과 번역이 다를 경우 원문이 우선한다."
-    }
-   },
-   "title_original": "The employment impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers",
-   "title_ko": "OECD 「AI의 고용 영향」 — 감원 주범은 아니지만 신입·저숙련에 먼저 온다",
-   "body_original": "Key messages\n\nNew OECD survey evidence suggests that AI has not been a major driver of job loss. Among AI-adopting employers, 11% report reducing headcount over the past year and only 9% of those employers say AI played a major role in the reduction, while another 24% said that AI played a minor role, but that it was mostly other factors. AI-adopting employers are more than three times as likely to report increasing headcount (39%) as reducing it (11%) and are no more likely to report reductions than non-adopting employers.\n\nWhile rare, when AI-related headcount reductions occur, they disproportionately impact early-career and low-skilled workers. Where AI played either a major or minor role in headcount reductions, 47% of employers say that early-career employees have been more impacted than advanced-career employees, compared to just 9% that say the opposite. However, this is still only 1.7% of all AI-adopting employers.\n\nWorkers’ concerns about AI-related job loss remain substantial. 16% are extremely or very worried about losing their job due to AI within the next year and a further 40% are moderately or slightly worried. While overall levels of worry have remained relatively stable since the 2022 OECD AI Survey of Employers and Workers, it is now non-users of AI who are more worried than AI users. Worries are also higher among younger workers and workers with lower levels of educational attainment.\n\nPolicymakers should focus on sharing the benefits of AI while supporting workers and employers through adjustment. Priority areas include strengthening AI-related skills and training, monitoring labour market impacts, supporting workers likely to be displaced, and ensuring that early-career workers continue to have pathways to gain professional expertise, for example, through white-collar apprenticeships or by addressing skill gaps through micro-credentials.\n\nWhat’s the issue?\n\nThere is an apparent paradox at the heart of discussions around the impact of AI on work. AI can perform an impressive and growing array of work tasks, to the extent that some high-profile companies have attributed layoffs to AI automation. Yet there is little evidence so far that AI has led to a decline in overall employment. In fact, employment rates remain near historically high levels in most OECD countries. Some studies indicate weaker hiring and employment growth among young and junior workers in occupations highly exposed to AI, while other studies find no such indications. AI also has the potential to increase employment through productivity gains. Policymakers will want to know how their own countries’ labour markets are evolving, whether changes are due to AI or other factors, and whether they represent a temporary period of adjustment or a new equilibrium.\n\nThe 2026 OECD AI Surveys of Employers and Workers contribute to the existing evidence by fusing over 8 000 employers’ and over 22 000 workers’ perspectives on AI at work and delivering timely, comparable and representative data across 13 OECD countries: Australia, Austria, Belgium (worker survey only), Germany, Ireland, Israel, Italy, Luxembourg, Poland (worker survey only), Spain, Switzerland, the United Kingdom and the United States. In addition, similar data was collected in Japan through a partnership with the Japan Institute for Labour Policy and Training (JILPT). The surveys capture individual employers’ and workers’ reported AI use and intensity of use rather than relying on occupation-level exposure measures. They are designed to illuminate the mechanisms through which AI reshapes work, including task reorganisation, hiring and headcount adjustment, and evolving skill needs. The surveys reveal differences in perceptions and reported outcomes across different types of workers and according to employer practices such as training, governance and worker consultation.\n\nHow is AI impacting overall headcount?\n\nVery few employers say that AI is a major factor in decisions to reduce headcount. Just 11% of AI-adopting employers report a reduction in headcount over the past year and just 9% of those employers say that AI played a major role in this reduction, while 64% say that AI played no role and 24% say that it played a minor role but that it was mostly other factors. That just 1% of AI-adopting employers say that AI played a major role in headcount reductions may help explain why employment rates remain high in most OECD countries.\n\nAI-adopting employers were more likely to increase headcount than decrease it in the past year (Figure 1). More than three times as many report an increase (39%) than a decrease (11%). Non-adopting employers are roughly equally likely to report a decrease (12%). These patterns appear roughly consistent with high aggregate employment rates across the OECD, even if direct comparison is prevented due to the impossibility of surveying employers that ceased operations. 7% of AI-adopting employers reporting an increase in headcount say that AI played a major role, roughly mirroring the views among those experiencing a headcount reduction and reinforcing the idea that other factors are driving overall employment trends.\n\nLarger employers are more likely to attribute decisions to reduce headcount to AI. Employers with 250 or more employees are more likely (19%) as employers with 50 to 249 employees (13%) and three times as likely as employers with under 50 employees (6%) to say that AI played a major role in headcount reductions, although there is little difference in the likelihood to report headcount reductions in the first place. This difference may reflect the more mature and extensive use of AI in larger employers. The surveys show that larger employers are more likely to have adopted AI before the public launch of ChatGPT, to use AI across a wider range of business activities, and to use AI in core business activities (i.e. producing goods or delivering services). Understanding that AI-related headcount reductions are more likely in larger employers with more extensive AI use can help policymakers implement effective support for displaced workers today while also anticipating that displacement risk may increase as the technology matures.\n\nWhich workers are most affected by AI-related headcount reductions?\n\nWhere AI plays any role in headcount reductions (major or minor), the impact appears to fall disproportionately on early-career and low-skilled workers. 47% of employers reporting AI-related headcount reductions say that early-career employees have been more impacted by reductions than advanced-career employees (Figure 2), compared to just 9% that say the opposite, although many report both groups are equally impacted (44%). Employers are also more likely to implement AI-related headcount reductions through hiring freezes (38%) than through redundancies (28%), while 31% report using both approaches.\n\nTogether, these findings suggest that the initial negative employment effects of AI, although rare, may be concentrated among labour market entrants and younger workers rather than existing employees. If these early signs of weaker early-career hiring are sustained, this could have important policy implications, including higher youth unemployment, erosion of the traditional career ladder and future skill and labour shortages. It could also weaken the connection between education systems and labour market opportunities by making it harder for young people to convert formal qualifications into meaningful early-career employment. These impacts are still small. For context, only 1.7% of AI-adopting employers report AI-related headcount reductions that impacted early-career employees more than others. A practical implication is that further analysis of this subset of the sample by country or industry is not feasible.\n\nPolicymakers will need to monitor these trends while recognising that AI is one of several forces reshaping early-career employment opportunities. The 2026 OECD Employment Outlook shows that unemployment rates for young graduates in some OECD countries have been deteriorating relative to overall unemployment rates for at least a decade, i.e. well before the public launch of ChatGPT in late 2022. This suggests that longer-term structural changes in technology and skill needs, including growing digital offshoring and remote work and the diminishing signalling value of formal qualifications, are at play. AI may be reinforcing these trends even if it did not initiate them.\n\nEmployers also say that AI-related headcount reductions have thus far fallen more heavily on low-skilled employees. 45% of employers reporting AI-related headcount reductions say that low-skilled employees have been more impacted by reductions than high-skilled employees, compared to just 18% that say the opposite, although many also report that both groups have been impacted equally (33%). At the same time, employers also view AI-related employment opportunities as favouring high-skilled workers. 42% of employers reporting AI-related headcount increases say that high-skilled employees have been more impacted by these increases, compared to just 9% that say that low-skilled employees have been more impacted. These results suggest that AI’s employment opportunities primarily favour high-skilled employees while AI-driven displacement primarily threatens low-skilled employees. This may be because many high-skilled occupations still require skills that are complementary to AI, such as problem solving and social interaction. These are areas where the gap between AI capabilities and what is required from humans in their jobs is still the largest (OECD, 2025).\n\nHow do workers and employers expect AI to impact employment in future?\n\nAlthough relatively few employers report AI-related headcount reductions in the past year, many workers are concerned about their own job security. 16% of workers say they are extremely or very worried about losing their job as a result of AI in the next year, while 39% are moderately or slightly worried and 43% are not worried at all. These worries appear to outweigh reported incidences of job loss to date, with just 8% of workers saying they know of job losses in their organisation due to AI in the last year. This gap between job losses observed to date and expected for the future may reflect underlying concerns about how rapidly AI capabilities will improve.\n\nSome workers are more worried than others. 25% of workers who have not completed secondary education report being extremely or very worried, compared with 16% of workers with secondary education and 14% of tertiary-educated workers (Figure 3). Workers aged 18 to 24 report more worries than workers aged 55 to 65, which is consistent with employers’ suggestion that early-career workers are more affected by AI-related headcount reductions. Men are more worried than women, although differences are small. Workers in Spain and Italy are the most likely to say they are extremely or very worried.\n\nDespite major advances in AI in recent years, workers are just as likely to report they are extremely or very worried about job loss today as they were in 2022. In the 2022 OECD AI Survey of Workers (Lane, Williams and Broecke, 2023), 17% of workers in the manufacturing and financial sectors reported being extremely or very worried about losing their job due to AI within the subsequent two years. Comparisons based on these two sectors should be interpreted cautiously however because the 2022 survey covered a different set of countries and refers to a longer time horizon. Some demographic patterns are consistent across time, with younger workers continuing to report higher levels of concern about AI-related job loss. However, there are also notable differences. In the 2022 survey, workers who used AI for their work and workers with a university degree were more worried about job loss whereas in 2026, concerns are higher among non-users and workers with lower educational attainment. As AI has become more visible and widely adopted, concerns appear to have shifted away from those most familiar with the technology toward groups who may feel less prepared to adapt.\n\nAmid these concerns, it is worth noting that employers do not anticipate substantial labour market disruption in the immediate future. 19% of AI-adopting employers expect AI to increase headcount over the next year, while only 9% expect AI to reduce it (Figure 4). A further 71% expect no change. The limited expectations of future headcount reductions thus roughly match employers’ reports of headcount changes in the last year. The largest employers (with over 250 employees) are more likely to expect decreases (13%) and just as likely to expect increases (18%) as Small and Medium Enterprises (SMEs), predictions mirroring the changes to date. Employers in Italy and Australia are most likely to expect AI to increase headcount, while employers in Luxembourg are most likely to expect it to decrease headcount.\n\nWhat can policymakers do?\n\nResults from the 2026 OECD AI Surveys of Employers and Workers do not point to widespread AI-driven job displacement today but they do highlight emerging issues that require attention from policymakers. While few employers say that AI was a major factor in headcount reductions over the last year, AI appears to pose a larger automation risk to early-career and low-skilled workers. Worker concerns about job security remain substantial even if most employers do not anticipate headcount reductions due to AI in the near future. Policymakers can promote a wide sharing of the benefits of AI through the following measures:\n\nMonitor AI’s labour market impacts. The earliest indicators of AI’s impact on employment appear concentrated rather than widespread. Initiatives such as the forthcoming OECD Employment Monitor can help detect emerging displacement risks and employment opportunities and identify groups of workers or employers experiencing the biggest impacts.\n\nEquip workers and employers with the skills needed to thrive in an AI-enabled economy. Employers can play an important role in developing and delivering training that builds skills complementary to AI and responds to workplace needs, including where headcount is expected to increase due to AI. A forthcoming policy brief on AI, skills and training reveals how skill needs are evolving, based on the 2026 OECD AI Surveys of Employers and Workers. Targeted upskilling and reskilling support may be needed for workers with lower levels of educational attainment, who report the greatest concerns about job security and who typically participate less in training.\n\nEnsure timely support for displaced workers. The surveys help identify those at greater risk: early-career and low-skilled workers and workers in larger employers. Re-employment services, social protection and re-skilling support should therefore be implemented with these groups in mind.\n\nHelp young people build experience and establish careers. If AI leads to permanently lower hiring of early-career workers, policymakers may need to rethink pathways for developing professional expertise. They could consider expanded access to white-collar apprenticeships or mentoring, greater use of micro-credentials to address skill gaps, employer engagement to ensure that training delivers as needed, and enhanced focus within formal education on the skills currently accumulated through workplace experience.\n\n[도표(Figure 1~4) 캡션·주석, 참고문헌, 집필진·후원 기관 목록은 이 번역에서 옮기지 않았습니다. 원문 전체는 링크를 참고하세요.]",
-   "body_ko_ai": "핵심 메시지\n\nOECD의 새 설문 증거는 AI가 일자리 감소의 주된 동인이 아니었음을 시사한다. AI를 도입한 고용주 가운데 11%가 지난 1년간 인력 감축을 보고했고, 이들 가운데 AI가 감축에서 주된 역할을 했다고 답한 곳은 9%뿐이었다. 또 다른 24%는 AI가 부차적 역할을 했지만 대부분은 다른 요인이었다고 답했다. AI를 도입한 고용주는 인력 감축(11%)보다 인력 증가(39%)를 보고할 가능성이 3배 이상 높았고, AI를 도입하지 않은 고용주에 비해 감축을 보고할 가능성도 더 높지 않았다.\n\n드물지만 AI 관련 인력 감축이 일어날 때는 초기 경력자와 저숙련 근로자가 불균형적으로 영향을 받는다. AI가 감축에서 주된 또는 부차적 역할을 했다고 답한 고용주 가운데 47%는 초기 경력 직원이 경력 직원보다 더 영향을 받았다고 답했고, 반대라고 답한 곳은 9%에 그쳤다. 다만 이는 AI 도입 고용주 전체의 1.7%에 해당한다.\n\n근로자들의 AI 관련 일자리 상실 우려는 여전히 상당하다. 16%는 앞으로 1년 안에 AI 때문에 일자리를 잃을까 '매우' 또는 '극히' 걱정한다고 답했고, 추가로 40%는 '다소' 또는 '약간' 걱정한다고 답했다. 전반적 우려 수준은 2022년 OECD 고용주·근로자 AI 조사 이후 비교적 안정적으로 유지됐지만, 이제는 AI 이용자가 아닌 사람들이 AI 이용자보다 더 걱정한다. 우려는 젊은 근로자와 교육 수준이 낮은 근로자에게서 더 높다.\n\n정책 입안자는 AI의 혜택을 넓게 나누는 동시에 조정 과정의 근로자와 고용주를 지원하는 데 초점을 맞춰야 한다. 우선 분야는 AI 관련 역량과 훈련 강화, 노동시장 영향 모니터링, 감원 가능성이 큰 근로자 지원, 그리고 초기 경력 근로자가 화이트칼라 도제나 마이크로 크리덴셜을 통한 역량 격차 해소 등으로 전문성을 쌓을 경로를 계속 갖도록 하는 것이다.\n\n문제는 무엇인가\n\nAI가 노동에 미치는 영향에 관한 논의의 중심에는 겉보기 역설이 있다. AI는 놀랍고도 늘어나는 작업을 수행할 수 있어, 일부 유명 기업들은 AI 자동화를 감원 이유로 들었다. 그러나 지금까지 AI가 전체 고용 감소로 이어졌다는 증거는 거의 없다. 실제로 대부분의 OECD 국가에서 고용률은 역사적 고점 근처에 머물러 있다. 일부 연구는 AI 노출도가 높은 직종에서 청년·주니어 근로자의 채용과 고용 성장이 약해졌다고 보고하지만, 그런 징후가 없다고 보는 연구도 있다. AI는 생산성 향상을 통해 고용을 늘릴 가능성도 있다. 정책 입안자는 자국의 노동시장이 어떻게 변하는지, 그 변화가 AI 때문인지 다른 요인 때문인지, 일시적 조정기인지 새로운 균형인지를 알고 싶어 한다.\n\n2026년 OECD 고용주·근로자 AI 조사는 고용주 8,000여 곳과 근로자 22,000여 명의 관점을 결합해 13개 OECD 국가(호주, 오스트리아, 벨기에(근로자 조사만), 독일, 아일랜드, 이스라엘, 이탈리아, 룩셈부르크, 폴란드(근로자 조사만), 스페인, 스위스, 영국, 미국)의 시의적절하고 비교 가능하며 대표성 있는 자료를 제공한다. 여기에 일본노동정책훈련연구소(JILPT)와의 협력으로 일본에서도 유사한 자료를 수집했다. 이 조사는 직종 수준의 노출도 지표에 의존하지 않고 개별 고용주와 근로자가 보고한 AI 이용 여부와 이용 강도를 포착한다. 업무 재편, 채용과 인력 조정, 변화하는 기술 수요 등 AI가 노동을 재편하는 기제를 밝히도록 설계됐다. 조사는 근로자 유형과 훈련·거버넌스·근로자 협의 같은 고용주 관행에 따라 인식과 보고된 결과가 어떻게 다른지 보여 준다.\n\nAI는 전체 인력 규모에 어떤 영향을 주고 있나\n\nAI가 감원 결정의 주된 요인이라고 답하는 고용주는 매우 적다. AI를 도입한 고용주 가운데 지난 1년간 인력 감축을 보고한 곳은 11%뿐이고, 그중 AI가 이 감축에서 주된 역할을 했다고 답한 곳은 9%다. 64%는 AI가 아무 역할도 하지 않았다고, 24%는 부차적 역할을 했지만 대부분 다른 요인이었다고 답했다. AI 도입 고용주의 1%만이 감원에서 AI가 주된 역할을 했다고 답한 점은 대부분의 OECD 국가에서 고용률이 높게 유지되는 이유를 설명하는 데 도움이 될 수 있다.\n\nAI를 도입한 고용주는 지난 1년간 인력을 줄이기보다 늘렸을 가능성이 더 컸다(도표 1). 증가(39%)를 보고한 곳은 감소(11%)를 보고한 곳의 3배가 넘었다. AI를 도입하지 않은 고용주도 감소(12%)를 보고할 가능성이 비슷했다. 이런 양상은 OECD 전반의 높은 총고용률과 대체로 일치해 보이는데, 다만 문을 닫은 고용주는 설문할 수 없어 직접 비교에는 한계가 있다. 인력 증가를 보고한 AI 도입 고용주의 7%는 AI가 주된 역할을 했다고 답해, 감축을 겪은 곳의 견해와 대체로 대칭을 이룬다. 이는 전체 고용 추세를 움직이는 것이 다른 요인이라는 생각을 뒷받침한다.\n\n규모가 큰 고용주일수록 감원 결정을 AI 탓으로 돌릴 가능성이 크다. 종업원 250명 이상 고용주는 19%, 50~249명은 13%, 50명 미만은 6%가 감원에서 AI가 주된 역할을 했다고 답해, 250명 이상은 50명 미만보다 3배나 높았다. 다만 애초에 감원을 보고할 가능성 자체는 큰 차이가 없었다. 이 차이는 AI를 더 성숙하고 폭넓게 활용하는 데서 비롯될 수 있다. 조사에 따르면 규모가 큰 고용주는 ChatGPT 공개 전에 AI를 도입했을 가능성이 크고, 더 많은 사업 활동에 AI를 쓰며, 핵심 사업 활동(재화 생산·서비스 제공)에도 AI를 쓴다. AI 활용이 넓은 대형 고용주에서 AI 관련 감원이 더 잘 일어난다는 점을 이해하면, 정책 입안자는 오늘의 감원 근로자를 효과적으로 지원하면서 기술이 성숙할수록 감원 위험이 커질 수 있음을 대비할 수 있다.\n\nAI 관련 감원에서 누가 가장 영향을 받나\n\nAI가 감축에 어떤 역할이든(주된 또는 부차적) 한 경우, 그 영향은 초기 경력자와 저숙련 근로자에게 불균형적으로 나타나는 것으로 보인다. AI 관련 감축을 보고한 고용주 가운데 47%는 초기 경력 직원이 경력 직원보다 더 영향을 받았다고 답했고(도표 2), 반대라고 답한 곳은 9%뿐이었다. 다만 두 집단이 똑같이 영향을 받았다고 답한 곳도 44%였다. 고용주는 또 AI 관련 감원을 정리해고(28%)보다 채용동결(38%)로 실행할 가능성이 컸고, 두 방식을 함께 쓴 곳은 31%였다.\n\n종합하면, AI의 초기 부정적 고용 효과는 드물지만 기존 직원보다 노동시장 진입자와 젊은 근로자에게 집중될 수 있다는 뜻이다. 초기 경력 채용 약화의 이런 초기 징후가 지속된다면 청년 실업 상승, 전통적 경력 사다리 훼손, 미래의 기술·노동 부족 같은 중요한 정책적 함의가 생길 수 있다. 또한 젊은이가 정식 자격을 의미 있는 초기 경력 고용으로 전환하기 어려워지면서 교육 체계와 노동시장 기회의 연결이 약해질 수 있다. 이런 영향은 아직 작다. 맥락을 보면 AI 도입 고용주의 1.7%만이 초기 경력자에게 더 큰 영향을 준 AI 관련 감축을 보고했다. 실무적으로는 이 표본 부분집합을 국가·산업별로 더 분석하는 것이 가능하지 않다는 뜻이기도 하다.\n\n정책 입안자는 AI가 초기 경력 고용 기회를 재편하는 여러 힘 중 하나임을 인식하면서 이 추세를 지켜봐야 한다. 2026년 OECD 고용전망은 일부 OECD 국가에서 젊은 졸업자의 실업률이 전체 실업률에 비해 적어도 10년째 악화돼 왔다고 보여 준다. 이는 2022년 말 ChatGPT가 공개되기 훨씬 전의 일이다. 이는 디지털 오프쇼어링과 원격근무의 확대, 정식 자격의 신호 가치 약화 등 기술과 역량 수요의 장기 구조 변화가 작동하고 있음을 시사한다. AI는 이 추세를 시작한 것이 아니라 강화하고 있을 수 있다.\n\n고용주는 또 AI 관련 감원이 지금까지 저숙련 직원에게 더 무겁게 떨어졌다고 답한다. AI 관련 감축을 보고한 고용주 가운데 45%는 저숙련 직원이 고숙련 직원보다 더 영향을 받았다고 답했고, 반대는 18%였으며, 두 집단이 똑같이 영향을 받았다고 답한 곳도 33%였다. 동시에 고용주는 AI 관련 고용 기회가 고숙련 근로자에게 유리하다고 본다. AI 관련 인력 증가를 보고한 고용주 가운데 42%는 고숙련 직원이 더 영향을 받았다고 답했고, 저숙련이 더 영향을 받았다고 답한 곳은 9%뿐이었다. 이 결과는 AI의 고용 기회가 주로 고숙련 근로자에게 유리하고, AI로 인한 감원은 주로 저숙련 근로자를 위협한다는 것을 시사한다. 많은 고숙련 직종이 문제 해결, 사회적 상호작용처럼 AI와 보완적인 역량을 여전히 요구하기 때문일 수 있다. 이 분야들은 AI의 능력과 직무에서 인간에게 요구되는 것 사이의 격차가 여전히 가장 큰 영역이다(OECD, 2025).\n\n근로자와 고용주는 앞으로 AI가 고용에 어떤 영향을 줄 것으로 보나\n\n지난 1년간 AI 관련 감원을 보고한 고용주는 비교적 적지만, 많은 근로자가 자기 고용 안정을 걱정한다. 근로자의 16%는 앞으로 1년 안에 AI 때문에 일자리를 잃을까 '매우' 또는 '극히' 걱정한다고 답했고, 39%는 '다소' 또는 '약간' 걱정한다고, 43%는 전혀 걱정하지 않는다고 답했다. 이런 우려는 지금까지 보고된 실제 일자리 상실 사례보다 큰 것으로 보인다. 지난 1년간 자기 조직에서 AI로 인한 일자리 상실을 안다고 답한 근로자는 8%뿐이었다. 지금까지 관찰된 상실과 미래에 대한 기대 사이의 이 격차는 AI 능력이 얼마나 빠르게 향상될지에 대한 근본적 우려를 반영할 수 있다.\n\n일부 근로자는 더 걱정한다. 중등교육을 마치지 않은 근로자의 25%가 '매우' 또는 '극히' 걱정한다고 답해, 중등교육 이수자 16%, 고등교육 이수자 14%보다 높았다(도표 3). 18~24세 근로자는 55~65세보다 더 걱정한다고 답해, 초기 경력 근로자가 AI 관련 감원에서 더 영향을 받는다는 고용주의 지적과 일치한다. 남성이 여성보다 더 걱정하지만 차이는 작다. 스페인과 이탈리아 근로자가 '매우' 또는 '극히' 걱정한다고 답할 가능성이 가장 높았다.\n\n최근 몇 년간 AI가 크게 발전했는데도 근로자는 오늘날 2022년과 마찬가지로 일자리 상실을 '매우' 또는 '극히' 걱정한다고 답한다. 2022년 OECD 근로자 AI 조사(Lane, Williams and Broecke, 2023)에서 제조업과 금융 부문 근로자의 17%가 앞으로 2년 안에 AI 때문에 일자리를 잃을까 '매우' 또는 '극히' 걱정한다고 답했다. 다만 2022년 조사는 대상 국가가 다르고 기간도 길어 두 부문 비교는 신중해야 한다. 젊은 근로자가 AI 관련 일자리 상실을 더 걱정한다는 등 일부 인구학적 양상은 시기에 걸쳐 일관된다. 그러나 뚜렷한 차이도 있다. 2022년 조사에서는 일에 AI를 쓰는 근로자와 대학 학위 근로자가 더 걱정했는데, 2026년에는 AI 비이용자와 교육 수준이 낮은 근로자의 우려가 더 높다. AI가 더 눈에 띄고 널리 도입되면서, 우려가 기술에 가장 익숙한 집단에서 적응 준비가 덜 됐다고 느끼는 집단으로 옮겨간 것으로 보인다.\n\n이런 우려와 별개로, 고용주는 가까운 미래에 큰 노동시장 혼란을 예상하지 않는다는 점을 짚을 만하다. AI를 도입한 고용주의 19%는 앞으로 1년간 AI가 인력을 늘릴 것으로, 9%만 줄일 것으로 예상한다(도표 4). 나머지 71%는 변화가 없을 것으로 본다. 향후 감원에 대한 제한적 기대는 지난 1년간 고용주가 보고한 인력 변화와 대체로 맞아떨어진다. 250명 이상 대형 고용주는 감소(13%)를 예상할 가능성이 더 크고, 증가(18%)는 중소기업과 비슷하게 예상한다. 이는 지금까지의 변화를 그대로 비추는 예측이다. 이탈리아와 호주 고용주는 AI가 인력을 늘릴 것으로, 룩셈부르크 고용주는 줄일 것으로 예상할 가능성이 가장 높았다.\n\n정책 입안자는 무엇을 할 수 있나\n\n2026년 OECD 고용주·근로자 AI 조사 결과는 오늘날 광범위한 AI발 일자리 감소를 가리키지 않지만, 정책 입안자의 관심이 필요한 새로운 문제를 드러낸다. 지난 1년간 감원에서 AI가 주된 요인이었다고 답한 고용주는 적지만, AI는 초기 경력자와 저숙련 근로자에게 더 큰 자동화 위험을 주는 것으로 보인다. 대부분 고용주가 가까운 미래의 AI발 감원을 예상하지 않더라도 근로자의 고용 안정 우려는 여전히 상당하다. 정책 입안자는 다음 조치로 AI의 혜택을 넓게 나눌 수 있다.\n\nAI의 노동시장 영향을 모니터링한다. AI가 고용에 미치는 영향의 가장 이른 지표는 광범위하기보다 집중된 것으로 보인다. 예정된 OECD 고용 모니터 같은 사업은 새로운 감원 위험과 고용 기회를 감지하고, 가장 큰 영향을 겪는 근로자·고용주 집단을 식별하는 데 도움이 될 수 있다.\n\n근로자와 고용주에게 AI 시대에 필요한 역량을 갖추게 한다. 고용주는 AI와 보완적인 역량을 키우고 직장 수요에 맞는 훈련을 개발·제공하는 데 중요한 역할을 할 수 있다. AI 때문에 인력이 늘 것으로 예상되는 곳에서도 마찬가지다. 곧 나올 AI·역량·훈련 정책브리프는 2026년 OECD 고용주·근로자 AI 조사를 바탕으로 역량 수요가 어떻게 변하는지 보여 준다. 고용 안정에 대한 우려가 가장 크고 훈련 참여가 상대적으로 적은 저학력 근로자에게는 표적화된 상향·재훈련 지원이 필요할 수 있다.\n\n감원 근로자를 시의적절하게 지원한다. 조사는 위험이 큰 집단을 식별하는 데 도움을 준다. 초기 경력자, 저숙련 근로자, 대형 고용주의 근로자다. 따라서 재취업 서비스, 사회보장, 재훈련 지원은 이 집단을 염두에 두고 시행해야 한다.\n\n청년이 경험을 쌓고 경력을 세우도록 돕는다. AI가 초기 경력자 채용을 영구히 줄인다면, 정책 입안자는 전문성을 쌓는 경로를 다시 생각해야 할 수 있다. 화이트칼라 도제나 멘토링의 확대, 역량 격차를 메우는 마이크로 크레덴셜 활용 확대, 훈련이 필요에 맞게 이뤄지도록 하는 고용주 참여, 직장 경험으로 축적되는 역량에 대한 정규교육의 초점 강화를 고려할 수 있다.\n\n[도표(Figure 1~4) 캡션·주석, 참고문헌, 집필진·후원 기관 목록은 이 번역에서 옮기지 않았습니다. 원문 전체는 링크를 참고하세요.]",
-   "translation": {
-    "mode": "ai",
-    "engine": "pickle-ai-translation",
-    "translated_at": "2026-12-01T23:07:00+09:00"
-   },
-   "topics": [
-    "AI·직무",
-    "고용·정책"
-   ],
-   "keywords": [
-    "미국"
-   ],
-   "related_jobs": [
-    "직업상담사",
-    "인사·노무 담당자"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
-  },
-  {
-   "id": "n20261201-02",
-   "issue_id": "iss-bls-ors-driving-2025",
-   "theme_id": null,
-   "edition": "global-2300",
-   "updated_at": "2026-12-01T23:07:00+09:00",
-   "run_id": "br-20261201-2307",
-   "headline": false,
-   "published_at": "2026-11-30T00:00:00-05:00",
-   "source": {
-    "source_name": "U.S. Bureau of Labor Statistics",
-    "source_url": "https://www.bls.gov/opub/ted/2026/26-6-percent-of-workers-were-required-to-drive-on-the-job-in-2025.htm",
-    "country": "US",
-    "license": {
-     "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
-     "type": "PUBLIC-DOMAIN",
-     "url": "https://www.bls.gov/opub/copyright-information.htm",
-     "scope": "본문 텍스트·도표 수치(기존 저작권 사진·삽화·BLS 엠블럼 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-01",
-     "evidence": "미국 노동통계국 저작권 안내(https://www.bls.gov/opub/copyright-information.htm) 직접 확인(2026-12-01): 'BLS가 발행하는 모든 자료(인쇄·전자)는 기존 저작권이 있는 사진·삽화를 제외하고 퍼블릭 도메인이며 별도 허가 없이 사용할 수 있다'. 도표는 글자 표로만 옮기고 그림은 싣지 않았다.",
-     "attribution_text": "Source: U.S. Bureau of Labor Statistics, The Economics Daily, \"26.6 percent of workers were required to drive on the job in 2025\" (November 30, 2026), Occupational Requirements Survey. AI 한국어 번역, 내용 변경 없음."
-    }
-   },
-   "title_original": "26.6 percent of workers were required to drive on the job in 2025",
-   "title_ko": "일하는 사람 26.6%는 운전이 업무 — 재가요양·전기 직무도 운전이 요건",
-   "body_original": "Get your kicks ... with these BLS data. November 2026 marks the 100th anniversary of the establishment of the \"mother road\" from Chicago to L.A., more than two thousand miles all the way, Route 66. While public highways and byways serve all sorts of drivers, driving to make great time or to have a great time, BLS has data on workers who drive on the job. Let's start with this fact you \"auto\" know: On average, 26.6 percent of workers had jobs that required driving in 2025.\n\nPercent of workers that required driving, selected occupations, 2025\n\n[Table: Percent of workers that required driving, selected occupations, 2025. Heavy and tractor-trailer truck drivers 99.5; light truck drivers 99.5; bus drivers, school 99.5; shuttle drivers and chauffeurs 99.5; construction managers 98.3; couriers and messengers 89.4; automotive service technicians and mechanics 89.2; refuse and recyclable material collectors 88.9; parking attendants 77.8; firefighters 72.8; landscaping and groundskeeping workers 65.0; electricians 58.0; home health aides 56.9; construction laborers 47.5; computer network support specialists 46.1; paralegals and legal assistants 35.6; network and computer systems administrators 32.2; all occupations 26.6; amusement and recreation attendants 23.2; computer user support specialists 17.8; maids and housekeeping cleaners 13.0; registered nurses 7.9; childcare workers 4.8; packers and packagers, hand 0.5. Note: Values of 99.5 indicate 99.5 percent or more.]\n\nIt makes sense that more than 99.5 percent of heavy and tractor-trailer truck drivers, light truck drivers, school bus drivers, and shuttle drivers and chauffeurs were required to drive. Most (98.3 percent) construction managers had driving duties, while only 47.5 percent of construction laborers had that same job requirement. Among computer support specialists, more computer network support specialists (46.1 percent) were required to drive in 2025 than computer user support specialists (17.8 percent). These data are from the Occupational Requirements Survey. Want to learn more? Get hip to this timely tip and see Occupational Requirements in the United States — 2025.",
-   "body_ko_ai": "깜짝 놀랄 BLS 자료를 준비했습니다. 2026년 11월은 시카고에서 로스앤젤레스까지 2,000마일이 넘는 '어머니의 길' 루트 66이 개통된 지 100주년이 되는 달입니다. 공공도로는 온갖 운전자를 위한 것이지만, BLS는 일 때문에 운전하는 근로자에 대한 자료도 갖고 있습니다. 여러분이 '이미 아는' 사실부터 시작하죠. 2025년 평균 26.6%의 근로자가 운전이 필요한 직업에 종사했습니다.\n\n운전이 필요한 근로자 비율(주요 직업, 2025년)\n\n[표: 운전이 필요한 근로자 비율(주요 직업, 2025년). 중형·대형 트럭 기사 99.5, 경트럭 기사 99.5, 학교 버스 기사 99.5, 셔틀·전세버스 기사 99.5, 건설관리자 98.3, 택배·전령 89.4, 자동차 정비사 89.2, 쓰레기·재활용 수거원 88.9, 주차관리원 77.8, 소방관 72.8, 조경·정원 관리원 65.0, 전기공 58.0, 재가요양보호사 56.9, 건설 노무자 47.5, 컴퓨터 네트워크 지원 전문가 46.1, 법무 보조·비서 35.6, 네트워크·컴퓨터 시스템 관리자 32.2, 전체 직업 26.6, 오락·레저 안내원 23.2, 컴퓨터 사용자 지원 전문가 17.8, 객실·하우스키핑 청소원 13.0, 등록간호사 7.9, 보육교사 4.8, 수작업 포장·포장보조 0.5. 주: 99.5는 99.5% 이상을 뜻한다.]\n\n중형·대형 트럭 기사, 경트럭 기사, 학교 버스 기사, 셔틀·전세버스 기사의 99.5% 이상이 운전을 해야 했다는 것은 당연합니다. 건설관리자는 대부분(98.3%)이 운전 업무를 했지만, 건설 노무자는 같은 요건이 47.5%에 그쳤습니다. 컴퓨터 지원 전문가 중에서는 컴퓨터 사용자 지원 전문가(17.8%)보다 컴퓨터 네트워크 지원 전문가(46.1%)가 운전이 필요한 비율이 높았습니다. 이 자료는 직업요건조사(Occupational Requirements Survey)에서 나왔습니다. 더 알고 싶다면 「Occupational Requirements in the United States — 2025」를 참고하세요.",
-   "translation": {
-    "mode": "ai",
-    "engine": "pickle-ai-translation",
-    "translated_at": "2026-12-01T23:07:00+09:00"
-   },
-   "topics": [
-    "글로벌"
-   ],
-   "keywords": [
-    "미국"
-   ],
-   "related_jobs": [
-    "직업상담사"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
-  },
-  {
-   "id": "n20261130-01",
-   "issue_id": "iss-datacenter-local-resistance-2026",
-   "theme_id": null,
-   "edition": "global-2300",
-   "updated_at": "2026-11-30T23:12:26+09:00",
-   "run_id": "br-20261130-2312",
-   "headline": true,
-   "published_at": "2026-11-30T01:00:00+00:00",
-   "source": {
-    "source_name": "arXiv (Jason Miklian)",
-    "source_url": "https://arxiv.org/abs/2611.35260",
-    "country": "US",
-    "license": {
-     "name": "CC BY 4.0 (Attribution 4.0 International)",
-     "type": "CC-BY-4.0",
-     "url": "https://creativecommons.org/licenses/by/4.0/",
-     "scope": "논문 초록·본문 텍스트(사진·이미지 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-11-30",
-     "evidence": "arXiv 초록 페이지(arXiv:2611.35260) 라이선스 표기 'Creative Commons Attribution 4.0' 직접 확인(2026-11-30).",
-     "attribution_text": "Miklian, J., \"Data Center Constructions in the United States: When and How does Local Resistance Succeed?\", arXiv:2611.35260 (2026), CC BY 4.0. AI 한국어 번역, 내용 변경 없음."
-    }
-   },
-   "title_original": "Data Center Constructions in the United States: When and How does Local Resistance Succeed?",
-   "title_ko": "미국 데이터센터 2,191건 분석 — 445개 카운티가 규제 603건, 11월 주민투표 42건 전부 부결",
-   "body_original": "Residents across the United States are organizing against data centers proposed by the world's largest companies. Local governments have adopted 603 moratoria and other restrictions in 445 different counties through October 2026, most this year. Firms pitch the projects by offering jobs and tax revenue, while residents bear the brunt of the facilities' power demand, water use, noise, and societal consequences, reflected in the fact that all 42 data center proposals on ballots across the US in November 2026 were rejected. When are local communities able to restrict data centers, what are the most successful strategies, and can we decipher the conditions for when this resistance succeeds?\n\nTo answer, this paper collects 2,191 data center projects across the United States, matching them to local policy records to establish when counties acted and which activities lead to construction, a moratorium, or cancellation. The analysis finds that successful resisters were most likely to adopt restrictions in the first six months after a project announcement. After one county adopted a restriction, restrictions were more frequent in neighboring counties, suggesting a spillover effect. Projects in counties with no opposition had the largest construction gap after early restrictions, and correlated with lower local media penetration, suggesting that access to local media helps increase awareness of projects and more successful resistance via moratoria engagement after projects are permitted. A firm's threat to build elsewhere gives it bargaining power, but since residents do not receive the typical benefits from such sorts of project (e.g. jobs), the power of this forum shopping threat is diminished. These findings show where and why new data center projects succeed or are shelved, building evidence for scholars, policymakers, and the public on this polarizing issue.",
-   "body_ko_ai": "미국 전역의 주민들이 세계 최대 기업들이 제안하는 데이터센터에 반대해 조직적으로 움직이고 있다. 2026년 10월까지 445개 카운티의 지방정부가 603건의 모라토리엄과 기타 규제를 채택했으며, 대부분이 올해 나왔다. 기업은 일자리와 세수를 내세워 사업을 제안하지만, 주민들은 시설의 전력 수요, 용수 사용, 소음, 사회적 결과를 고스란히 떠안는다. 2026년 11월 미국 전역의 투표에 오른 데이터센터 제안 42건이 모두 부결된 사실이 이를 보여준다. 지역사회는 언제 데이터센터를 규제할 수 있고, 가장 성공적인 전략은 무엇이며, 이 반대가 성공하는 조건을 읽어낼 수 있을까?\n\n이 질문에 답하기 위해 이 논문은 미국 전역의 데이터센터 프로젝트 2,191건을 모아 지방 정책 기록과 대조해, 카운티가 언제 행동했는지 그리고 어떤 활동이 착공, 모라토리엄, 취소로 이어지는지 밝힌다. 분석에 따르면 성공한 반대 측은 프로젝트 발표 후 첫 6개월 안에 규제를 채택할 가능성이 가장 높았다. 한 카운티가 규제를 채택한 뒤에는 인접 카운티에서 규제가 더 자주 나타났으며, 이는 파급 효과를 시사한다. 반대가 없었던 카운티의 프로젝트는 조기 규제 이후 착공 격차가 가장 컸고, 지역 언론 침투율이 낮은 것과 상관관계를 보였다. 이는 지역 언론 접근성이 프로젝트에 대한 인식을 높이고, 사업이 허가된 뒤 모라토리엄 참여를 통한 성공적 반대로 이어진다는 것을 시사한다. 기업이 다른 곳에 짓겠다는 위협은 협상력을 주지만, 주민들이 이런 종류의 프로젝트에서 통상적인 이익(예: 일자리)을 받지 못하기 때문에 그 '입지 선택(forum shopping)' 위협의 힘은 약해진다. 이 결과는 새로운 데이터센터 프로젝트가 어디서, 왜 성공하거나 보류되는지를 보여주며, 이 논쟁적인 사안에 대해 학자, 정책입안자, 대중을 위한 근거를 쌓는다.",
-   "translation": {
-    "mode": "ai",
-    "engine": "pickle-ai-translation",
-    "translated_at": "2026-11-30T23:12:26+09:00"
-   },
-   "topics": [
-    "AI·직무"
-   ],
-   "keywords": [
-    "지역고용",
-    "미국"
-   ],
-   "related_jobs": [
-    "직업상담사"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
-  },
-  {
-   "id": "n20261129-02",
-   "issue_id": "iss-uk-curriculum-2026",
-   "theme_id": null,
-   "edition": "global-2300",
-   "updated_at": "2026-11-29T23:09:47+09:00",
-   "run_id": "br-20261129-2309",
-   "headline": false,
-   "published_at": "2026-11-29T08:52:00+00:00",
-   "source": {
-    "source_name": "Department for Education (GOV.UK)",
-    "source_url": "https://www.gov.uk/government/news/major-national-curriculum-overhaul-to-equip-young-people-for-their-fast-changing-future-not-some-bygone-past-with-the-knowledge-skills-know-how-and-ap",
-    "country": "GB",
-    "license": {
-     "name": "Open Government Licence v3.0 (출처표시·변경·상업이용 허용, CC BY 4.0 호환)",
-     "type": "CC-BY-4.0",
-     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-     "scope": "GOV.UK 페이지 본문 텍스트(사진·로고 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-11-29",
-     "evidence": "GOV.UK 모든 페이지 하단 'Open Government Licence v3.0' 고지와 라이선스 원문(2026-11-29 직접 확인): 복제·배포·변경·상업적 이용 허용, 출처 표시 의무. OGL v3.0은 CC BY 4.0과 호환되는 개방 라이선스로 보아 이 지면의 CC-BY-4.0 트랙 A로 처리했다.",
-     "attribution_text": "Department for Education, \"Major National Curriculum overhaul to equip young people for their fast-changing future\", GOV.UK, 29 November 2026, Open Government Licence v3.0. AI 한국어 번역, 내용 변경 없음."
-    }
-   },
-   "title_original": "Major National Curriculum overhaul to \"equip young people for their fast-changing future, not some bygone past\" with the knowledge, skills, know-how and application they need to succeed in the modern world",
-   "title_ko": "영국, 국가교육과정 대개편 — \"지나간 과거가 아니라 빠르게 변하는 미래\"에 필요한 지식·기술·활용 능력을",
-   "body_original": "Children across the country will benefit from a once-in-a-generation overhaul of the curriculum, giving every young person the knowledge, skills and know-how they need to navigate the future, with more pathways to success.\n\nAhead of full publication to parliament on Monday, the Education Secretary is today setting out a first raft of changes - including a new teacher assessment of oracy at the end of primary to help secure the strong foundations children need for a successful transition to secondary and stretch the very brightest students. A new, stronger statutory citizenship curriculum will also be introduced from primary school and through secondary.\n\nPupils will also learn how to understand the opportunities and risks associated with new technologies, from spotting misinformation and understanding bias to recognising how algorithms and AI-generated content shape the information they encounter. New content will run from Key Stages 1 to 4, developing from recognising misleading content in primary to understanding bias in secondary. Digital and media literacy will be embedded across the curriculum from English to computing and citizenship.\n\nComputer science will also be brought firmly into the modern age, with a new, broader Computing GCSE combining rigorous foundations in programming and computer science with practical skills in data, AI and creating digital products, so young people can apply their knowledge to the technologies shaping their future.\n\nTechnical, vocational and creative subjects will also be at the forefront of the new curriculum, with new GCSEs and more pathways, giving young people more opportunities to bring their learning and passions to life through practical application and creativity, to be at the cutting edge of new technologies used in work, and a clearer sense of purpose for the future.\n\nGiving young people time to explore the breadth of the curriculum before starting GCSE subjects, usually at 14, will create more space to develop mastery in a much more coherent, sequenced and deep curriculum as well as the technical, creative, practical skills and human judgement needed to navigate the modern world.\n\nThe reforms go hand in hand with plans to restore Key Stage 3 as a distinct three-year phase, giving pupils the time and space for richer experiences and deeper understanding across the full breadth of the curriculum rather than narrowing their options too early for GCSEs.\n\nThe strengthened citizenship curriculum will build children's understanding of democracy, rights and the law, with pupils learning to weigh evidence, discuss different viewpoints respectfully and put their learning into practice through opportunities to make a positive difference in their communities. Alongside stronger financial and media literacy, this will help prepare young people to participate confidently and responsibly in society.\n\nKate Shoesmith, Director of Policy & Insight, British Chambers of Commerce said: \"With nearly a million young people not in education, employment or training, it's vital that schools equip young people with the skills they need to succeed in the workplace. Businesses will welcome a greater focus on oracy and practical skills. Our research has found that 73% of employers want young people to focus on oral communication, more than any other skill.\"\n\nCollectively, the reforms will represent the biggest overhaul of the curriculum in a decade, combining stronger foundations in reading, writing and oracy with core knowledge, and a deeper understanding of how to apply knowledge and skills in real-world contexts.",
-   "body_ko_ai": "전국의 아이들이 한 세대에 한 번 있을 교육과정 개편의 혜택을 받게 된다. 모든 젊은이가 미래를 헤쳐 나가는 데 필요한 지식과 기술, 실천 능력을 갖추고 성공으로 가는 더 많은 경로를 얻게 하려는 것이다.\n\n교육장관은 월요일 의회에 전체안을 제출하기에 앞서 오늘 1차 개편안을 발표한다. 여기에는 초등 과정 마지막에 새로 도입되는 교사 평가 방식의 말하기(oracy) 평가가 포함된다. 이는 중등으로 성공적으로 넘어가는 데 필요한 기초를 확실히 하고, 가장 뛰어난 학생의 역량을 더 끌어올리기 위한 것이다. 초등부터 중등까지 이어지는 더 강화된 법정 시민교육 과정도 새로 도입된다.\n\n학생들은 새 기술이 주는 기회와 위험을 이해하는 법도 배운다. 잘못된 정보를 알아채고 편향을 이해하는 것에서 나아가, 알고리즘과 AI가 만든 콘텐츠가 접하는 정보를 어떻게 형성하는지 인식하는 수준까지 다룬다. 새 내용은 초등 1단계부터 중등 4단계까지 이어지며, 초등에서는 오해를 부르는 콘텐츠를 알아채는 데서 시작해 중등에서는 편향을 이해하는 단계로 심화된다. 디지털·미디어 리터러시는 영어, 컴퓨팅, 시민교육 등 교육과정 전반에 녹아든다.\n\n컴퓨터 과학도 현대적인 내용으로 확실히 개편된다. 새롭고 폭넓은 컴퓨팅 GCSE는 프로그래밍과 컴퓨터 과학의 탄탄한 기초 위에 데이터, AI, 디지털 제품 제작의 실무 역량을 결합해, 학생들이 배운 것을 자신의 미래를 만드는 기술에 적용할 수 있게 한다.\n\n기술·직업·창의 과목도 새 교육과정의 전면에 선다. 새 GCSE와 더 많은 경로를 통해 학생들은 실습과 창의성으로 배움과 관심을 살려 나가고, 일터에서 쓰이는 새 기술의 최전선에 서며, 미래에 대한 목적의식을 더 분명히 갖게 된다.\n\n보통 14세에 GCSE 과목을 시작하기 전에 교육과정의 폭을 살펴볼 시간을 줌으로써, 더 일관되고 순차적이며 깊이 있는 교육과정에서 숙달할 공간을 만들고, 현대 사회를 헤쳐 나가는 데 필요한 기술·창의·실무 역량과 인간의 판단력을 기른다.\n\n이 개혁은 중등 3단계(Key Stage 3)를 별도의 3년 과정으로 되살리는 계획과 함께 간다. GCSE를 위해 진로를 너무 일찍 좁히지 않고, 교육과정 전반에서 더 풍부한 경험과 깊은 이해를 쌓을 시간과 여유를 주려는 것이다.\n\n강화된 시민교육 과정은 민주주의, 권리, 법에 대한 이해를 쌓는다. 학생들은 근거를 저울질하고, 서로 다른 관점을 존중하며 논의하고, 지역사회에 긍정적 변화를 만드는 기회를 통해 배운 것을 실천한다. 금융·미디어 리터러시가 강화되는 것과 함께, 이는 젊은이들이 사회의 일원으로 자신 있게, 책임 있게 참여하도록 준비시키는 데 도움이 된다.\n\n영국상공회의소(BCC) 정책·인사이트 담당 이사 케이트 슈스미스는 \"교육도 고용도 훈련도 하지 않는 청년이 거의 100만 명인 만큼, 학교가 청년에게 일터에서 성공하는 데 필요한 기술을 갖추게 하는 것이 중요하다\"고 말했다. \"기업들은 말하기와 실무 역량에 더 무게를 두는 것을 반길 것이다. 우리 조사에서 고용주의 73%가 청년이 다른 어떤 기술보다 '구두 의사소통'에 집중하기를 원했다.\"\n\n이 개혁들은 함께 지난 10년간 가장 큰 교육과정 개편이 된다. 읽기·쓰기·말하기의 탄탄한 기초와 핵심 지식을 결합하고, 지식과 기술을 실제 상황에 적용하는 법을 더 깊이 이해하게 한다.",
-   "translation": {
-    "mode": "ai",
-    "engine": "pickle-ai-translation",
-    "translated_at": "2026-11-29T23:09:47+09:00"
-   },
-   "topics": [
-    "AI·직무"
-   ],
-   "keywords": [
-    "미국"
-   ],
-   "related_jobs": [
-    "직업상담사",
-    "진로상담사"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
   }
  ],
  "excluded": {
-  "count": 117,
+  "count": 120,
   "reasons": [
    {
     "reason": "공공누리 미부착 공공자료 4건(고용노동부 보도자료 — 노동감독관 직무집행법 시행·택배노동자 겨울나기 지원·산재 보건의료 대상, 행정안전부 보도자료 원문 — 정책뉴스로 대체) — 원문 재게시·번역 불가, 트랙 B 카드와 정책뉴스 요약으로만 수록",
@@ -2199,6 +2195,14 @@
    },
    {
     "reason": "12-10 한국판 — 해외 발표는 이번 권역에서 제외: 미 연준 기준금리 0.25%p 인상(2026-12-10 04:38 보도)은 해외판(23:00, global-2300) 소관",
+    "count": 1
+   },
+   {
+    "reason": "12-10 해외판 — arXiv 신규 논문 2건(2612.15240 「AI 사용 데이터를 노동시장 연구에 여는 법」·2612.15436 여성기업 AI 도입)은 arXiv 기본 비독점 라이선스라 원문 재게시·AI 번역이 불가해 원문 수록에서 제외",
+    "count": 2
+   },
+   {
+    "reason": "12-10 해외판 — 실업수당 청구는 12-03 지면에서 카드로 다룬 주제라 이번 회차는 새 주차 수치를 원문(17-1)으로만 수록하고 카드로는 싣지 않음",
     "count": 1
    }
   ]
