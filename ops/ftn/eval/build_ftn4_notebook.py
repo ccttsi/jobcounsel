@@ -10,7 +10,7 @@
   성적표 러너가 그대로 하므로, 이 노트북은 «답 생성» 한 가지만 책임진다(역할을 섞지 않는다).
   판 이름표(`CONFIG["label"]`)는 답 파일 `model` 칸에 그대로 적힌다 — v16 `ftn3b-v16`,
   v17 `ftn3b-v17`, v18 `ftn3b-v18`, v19 `ftn3b-v19`, v20 `ftn3b-v20`, v21 `ftn3b-v21`,
-  v22 `ftn3b-v22`, v23 `ftn3b-v23`. 다른 판을 돌릴 때는 이 값만 바꾸고 노트북을 다시 만든다.
+  v22 `ftn3b-v22`, v23 `ftn3b-v23`, v24 `ftn3b-v24`, v25 `ftn3b-v25`. 다른 판을 돌릴 때는 이 값만 바꾸고 노트북을 다시 만든다.
 
   **v22 — 답 표기 정리(추론 후처리).** 답을 파일에 쓰기 전에 `ops/ftn/train/textnorm.py` 를 그대로
   실어 돌린다(비표준 공백 → 보통 공백, 숫자 사이 공백 제거). v21 은 «법정 수치» 3문에서 값은 맞고
@@ -110,16 +110,17 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
 import glob, hashlib, json, re, subprocess, sys, time, traceback
+import collections
 
 CONFIG = {
     "base_model": "Qwen/Qwen3-4B-Instruct-2507",
-    "label": "ftn3b-v24",           # 답 파일·run.json 의 판 이름표(학습 판과 맞춘다 — v24 면 ftn3b-v24)
+    "label": "ftn3b-v25",           # 답 파일·run.json 의 판 이름표(학습 판과 맞춘다 — v25 면 ftn3b-v25)
     "adapter_dir": "",              # 비우면 /kaggle/input 아래에서 adapter_config.json 을 찾는다
     "inputs": "",                   # 비우면 /kaggle/input 아래에서 ftn4_inputs.jsonl 을 찾는다
     "out_dir": "/kaggle/working/out",
     # v21 — INT-WG-002 가 900토큰까지 같은 줄을 되풀이했다. 8-gram 은 긴 되풀이만 막는다.
     "gen": {"max_new_tokens": 900, "do_sample": False, "repetition_penalty": 1.12, "no_repeat_ngram_size": 8},
-    "train_max_seq_len": 3200,       # 학습 상한(v24) — 추론 프롬프트가 이것보다 길어도 모델 문맥(32k) 안이면 된다
+    "train_max_seq_len": 3072,       # 학습 상한(v24 2차~v25 — 3,200 은 T4 에서 OOM) · 추론 프롬프트는 모델 문맥(32k) 안이면 된다
     "model_max_len": 32768,          # Qwen3-4B-Instruct-2507 문맥
     "time_budget_min": 480,         # Kaggle 세션(12시간) 안에서 스스로 멈춘다
     "save_every": 1,                # 문항마다 파일에 쓴다(중간에 끊겨도 손실 0)
@@ -224,7 +225,7 @@ except Exception as exc:
 """)
 
 code(r"""
-# ── 4. 프롬프트 길이 확인 — 학습 상한(3,200)은 학습 자리이고, 추론은 모델 문맥(32k) 안이면 된다
+# ── 4. 프롬프트 길이 확인 — 학습 상한(3,072)은 학습 자리이고, 추론은 모델 문맥(32k) 안이면 된다
 def build_prompt(row):
     msgs = [{"role": "system", "content": row["system"]}, {"role": "user", "content": row["user"]}]
     text = tokenizer.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
@@ -259,6 +260,16 @@ def repetition_stats(text, min_chars=25):
             repeated += 1
         seen.add(key)
     return repeated
+
+def word_loop(text):
+    # v25 — 문장 단위로는 안 잡히는 «낱말 되풀이»(v24 INT-WG-004: «근로기준·퇴직연금 …» 96번)를 센다.
+    #   같은 낱말(2자 이상)이 가장 많이 나온 횟수와 «서로 다른 낱말 비율»(1 - 고유/전체)을 돌려준다.
+    #   v24 답 248문에서 최다 낱말 횟수는 96(INT-WG-004) vs 나머지 ≤ 8 로 갈렸다 — 문턱은 12.
+    words = [w for w in re.split(r"[^0-9A-Za-z가-힣]+", text or "") if len(w) >= 2]
+    if not words:
+        return 0, 0.0
+    top = max(collections.Counter(words).values())
+    return top, round(1 - len(set(words)) / len(words), 3)
 
 ans_path = os.path.join(CONFIG["out_dir"], "answers.jsonl")
 NORM_INFOS = []
@@ -296,10 +307,12 @@ with open(ans_path, "a", encoding="utf-8") as fh:
             # v23 — 근거에 적힌 값을 그대로 베꼈는지 맞춘다(근거에 없는 숫자만, 계산 없이).
             answer, copy_info = align(answer, row["user"])
             COPY_INFOS.append(copy_info)
+            loop_top, loop_ratio = word_loop(answer)
             rec = {"id": row["id"], "qtype": row.get("qtype", ""), "answer": answer,
                    "new_tokens": int(new_ids.shape[0]), "seconds": round(time.time() - t0, 2),
                    "truncated": int(new_ids.shape[0]) >= CONFIG["gen"]["max_new_tokens"],
-                   "repeated": repetition_stats(answer), "model": CONFIG["label"],
+                   "repeated": repetition_stats(answer), "loop": loop_top, "loop_ratio": loop_ratio,
+                   "model": CONFIG["label"],
                    "normalized": bool(norm["changed"]), "spaces": norm["spaces"], "gaps": norm["gaps"],
                    "ncopy": int(copy_info["snapped"]), "copied": bool(copy_info["changed"])}
         except Exception as exc:
@@ -335,7 +348,13 @@ run = {
     "prompt_tokens": PROMPT_TOKENS,
     "textnorm": stats(NORM_INFOS),
     "numcopy": numcopy_stats(COPY_INFOS),
-    "degenerate": sum(1 for a in answers if (a.get("repeated") or 0) >= 3),
+    # v25 — v24 의 `degenerate` 는 «같은 문장 3번» 만 봐서 INT-WG-004(한 낱말 96번·900토큰 잘림)를 0 으로 남겼다.
+    #   낱말 되풀이(loop >= 12)·잘린 답의 반복(truncated & repeated>=1)을 함께 센다.
+    "degenerate": sum(1 for a in answers if (a.get("repeated") or 0) >= 3 or (a.get("loop") or 0) >= 12
+                      or (a.get("truncated") and (a.get("repeated") or 0) >= 1)),
+    "degenerate_ids": [a["id"] for a in answers if (a.get("repeated") or 0) >= 3 or (a.get("loop") or 0) >= 12
+                       or (a.get("truncated") and (a.get("repeated") or 0) >= 1)],
+    "off_scope_open": sum(1 for a in answers if (a.get("answer") or "").startswith("자료실 범위 밖")),
     "gen": CONFIG["gen"], "finish_reason": finish,
     "minutes": round((time.time() - started) / 60, 1),
     "env": {"torch": torch.__version__, "transformers": transformers.__version__,
@@ -359,7 +378,7 @@ md(r"""
 ## 다음 — 채점(저장소, 같은 코드)
 
 ```
-python3 -m kaggle kernels output ccttsi/ftn-4-compare-v22 -p ./ftn4-out
+python3 -m kaggle kernels output ccttsi/ftn-4-compare-v25 -p ./ftn4-out
 node --experimental-strip-types ops/eval/aup_eval.mjs --answers ./ftn4-out/answers.jsonl \
      --dump-inputs ops/ftn/eval/ftn4_inputs.jsonl --no-norm --out ops/ftn/eval/ftn4_report.json
 ```

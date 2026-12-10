@@ -15,6 +15,14 @@
   0.05% 안쪽으로 가까우면 **근거의 값으로 바꾼다**. 예: 답 `2,156,080원` + 근거 `2,156,880 원/월`
   → `2,156,880원`. 후보가 둘 이상이면(어느 값인지 가릴 수 없으면) **건드리지 않는다**.
 
+무엇을 더 하나(v25 — «한 글자 사본»):
+  0.05% 규칙은 `10,320` 을 `10,300` 으로(0.19%), `9,288` 을 `9,270` 으로(0.19%) 옮겨 적은 자리를
+  놓쳤습니다 — 그 답에는 «× 90% = 9,270» 처럼 스스로 계산한 값이 함께 있어 한 글자 오독이
+  «계산 결과» 로 보였습니다(`CTX-001` — §21-4·§21-6). 그래서 **원 단위**에 한해, 같은 자릿수이면서
+  **앞 두 자리가 같은** 근거 값이 0.3% 안쪽으로 가까우면 그 값으로 바꿉니다. 계산으로 얻는 값은
+  보통 근거 값과 앞자리부터 다르므로(예: 4대보험료) 그대로 둡니다. v24 답 248문에 적용해 바뀐 답은
+  **3문(CTX-001·FW-002·INT-WG-009)** 뿐이고 셋 다 근거 값을 베끼다 어긋난 자리였습니다.
+
 지키는 선:
   · **계산하지 않는다** — 새 값을 만들지 않고, 근거에 이미 적힌 값 중 하나를 고를 뿐이다.
   · **근거에 없는 값은 그대로 둔다** — 계산으로 얻은 값(예: 4대보험료 291,517원)은 근거 값과
@@ -36,6 +44,8 @@ import re
 # 답·근거에서 «숫자 + 단위» 만 잡는다. 소수(2,156.88만 원)는 단위가 바로 뒤에 오지 않으므로 빠진다.
 NUMBER_UNIT = re.compile(r"(?<![\d,.])(\d{1,3}(?:,\d{3})+|\d+)(\s*(?:원|%))")
 REL_TOL = 5e-4            # 0.05% — 한 글자 베낀 자리(2,156,080 vs 2,156,880 = 0.037%)를 덮는다
+LOOSE_TOL = 3e-3          # 0.3% — v25 «앞 두 자리는 같은데 뒤가 어긋난» 사본(10,300 vs 10,320 = 0.19%)
+LOOSE_PREFIX = 2          # 앞자리 몇 개까지 같은 값을 «같은 수의 사본»으로 보는가(원 단위만)
 MIN_VALUE = {"원": 1000, "%": 1}
 
 
@@ -67,7 +77,7 @@ def align(answer, source):
     `source` 는 «근거 + 앞 화면 + 질문» 글자다(서빙은 근거와 질문을 이어 붙여 넘긴다).
     """
     text = "" if answer is None else str(answer)
-    info = {"checked": 0, "snapped": 0, "ambiguous": 0, "changed": False, "items": []}
+    info = {"checked": 0, "snapped": 0, "ambiguous": 0, "loose": 0, "changed": False, "items": []}
     if not text or not source:
         return text, info
     values = source_values(source)
@@ -80,31 +90,42 @@ def align(answer, source):
         if (unit, value) in values:
             continue
         floor = MIN_VALUE.get(unit, 0)
-        candidates = [(abs(other - value), other, shown) for (other_unit, other), shown in values.items()
-                      if other_unit == unit and other >= floor
-                      and len(str(other)) == len(str(value))
-                      and abs(other - value) <= max(1, other) * REL_TOL]
+        digits = str(value)
+        candidates = []
+        for (other_unit, other), shown in values.items():
+            if other_unit != unit or other < floor or len(str(other)) != len(digits):
+                continue
+            diff = abs(other - value)
+            if diff == 0:
+                continue
+            if diff <= max(1, other) * REL_TOL:
+                candidates.append((diff, other, shown, "strict"))
+            elif unit == "원" and diff <= other * LOOSE_TOL and str(other)[:LOOSE_PREFIX] == digits[:LOOSE_PREFIX]:
+                # v25 — 앞 두 자리는 같은데 뒤가 어긋난 한두 글자 사본만(원 단위)
+                candidates.append((diff, other, shown, "loose"))
         if not candidates:
             continue
-        candidates.sort()
+        candidates.sort(key=lambda item: item[0])
         best = candidates[0]
         # 같은 거리의 후보가 둘 이상이면 어느 값인지 가릴 수 없다 — 건드리지 않는다.
         if len(candidates) > 1 and candidates[1][0] == best[0]:
             info["ambiguous"] += 1
             continue
-        replacements.append((start, end, best[2], raw, best[1]))
+        if best[3] == "loose":
+            info["loose"] = int(info.get("loose") or 0) + 1
+        replacements.append((start, end, best[2], raw, best[1], best[3]))
 
     if not replacements:
         return text, info
 
     # 여러 자리를 한 번에 바꾼다 — 같은 숫자가 여러 번 나와도 자리마다 정확히 바꾼다.
     pieces, cursor = [], 0
-    for start, end, new, raw, value in sorted(replacements):
+    for start, end, new, raw, value, rule in sorted(replacements):
         pieces.append(text[cursor:start])
         pieces.append(new)
         cursor = end
         info["items"].append({"from": raw, "to": new, "unit": text[end:end + 1] if end < len(text) else "",
-                              "value": value})
+                              "value": value, "rule": rule})
     pieces.append(text[cursor:])
     out = "".join(pieces)
     info["snapped"] = len(replacements)
@@ -118,4 +139,5 @@ def stats(infos):
     return {"answers": len(infos), "changed": sum(1 for i in infos if i.get("changed")),
             "checked": sum(int(i.get("checked") or 0) for i in infos),
             "snapped": sum(int(i.get("snapped") or 0) for i in infos),
+            "loose": sum(int(i.get("loose") or 0) for i in infos),
             "ambiguous": sum(int(i.get("ambiguous") or 0) for i in infos)}

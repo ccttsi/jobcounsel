@@ -508,15 +508,31 @@ class DistractorTest(unittest.TestCase):
         self.assertEqual(unclamped, {1, 2, 3})
 
     def test_assembled_data_caps_counsel_but_keeps_three_for_guides(self):
-        """조립된 490건 — 상담은 2조각 이상 0, 안내는 2·3조각이 남아 있다(v24)."""
+        """조립된 490건 — 상담은 2조각 이상 0, 안내는 2조각까지 남아 있다(v25)."""
         _rows, report = prepare_sft.prepare(check_leak=False)
         block = report.get("distractors") or {}
         self.assertEqual(block.get("cap", {}).get("counsel"), 1)
-        self.assertEqual(block.get("cap", {}).get("guide"), 3)
+        self.assertEqual(block.get("cap", {}).get("guide"), 2)      # v25 — 안내 상한 3 → 2
         multi = block.get("multi_by_qtype") or {}
         self.assertEqual(int(multi.get("counsel", 0)), 0)
         self.assertGreater(int(multi.get("guide", 0)), 0)
-        self.assertGreaterEqual(int((block.get("by_count") or {}).get("3", 0)), 1)
+        self.assertGreaterEqual(int((block.get("by_count") or {}).get("2", 0)), 1)
+
+    def test_record_whose_correct_sector_is_background_is_untouched(self):
+        """v25 — 정답이 배경 섹터인 문답(`INT-CS-003`·`FW-038` 모양)에는 배경 잡음을 넣지 않는다."""
+        base = self._three(ident="D-9", qtype="guide")
+        base["expect_sectors"] = ["parsons", "theory"]
+        base["q"] = "파슨스의 특성-요인 상담 절차를 원문 기준으로 다시 읽고 싶습니다."
+        shaped, info = distractors.inject(base, rate=1.0, with_tool=False)
+        self.assertFalse(info["injected"], info)
+        self.assertEqual(shaped["input"], base["input"])
+        self.assertIn("배경", info.get("skip", ""))
+
+    def test_guide_background_rate_is_lower_than_counsel(self):
+        """v25 — 안내 배경 주입 55% → 35%(안내 답이 배경을 함께 인용한 `INT-TR-002` — §21-4)."""
+        self.assertEqual(distractors.COUNT_CAP.get("guide"), 2)
+        self.assertLess(distractors.RATE["guide"], 0.55)
+        self.assertLessEqual(distractors.RATE["guide"], distractors.RATE["counsel"])
 
     def test_new_serving_shaped_titles_are_in_the_pool(self):
         """서빙에서 «화면 이름처럼» 보이는 이론 조각이 풀에 있다(하드 네거티브)."""
@@ -549,16 +565,44 @@ class GuideV24Test(unittest.TestCase):
         self.assertIn("최저임금·시급·기준일급·유급주휴", GUIDE)
 
     def test_eval_dump_uses_the_guide_of_its_version(self):
-        """평가 입력 덤프의 `system` 칸이 이 지침과 같은 글자인지(v24 는 system 만 교체한다)."""
-        path = os.path.join(ROOT, "ops", "ftn", "eval", "ftn4_inputs_v24.jsonl")
+        """평가 입력 덤프의 `system` 칸이 이 지침과 같은 글자인지(v25 는 system 만 교체한다)."""
+        path = os.path.join(ROOT, "ops", "ftn", "eval", "ftn4_inputs_v25.jsonl")
         if not os.path.exists(path):
-            self.skipTest("ftn4_inputs_v24.jsonl 이 아직 없다 — 입력 덤프를 만들기 전")
+            self.skipTest("ftn4_inputs_v25.jsonl 이 아직 없다 — 입력 덤프를 만들기 전")
         seen = set()
         with open(path, encoding="utf-8") as fh:
             for line in fh:
                 if line.strip():
                     seen.add(json.loads(line)["system"])
         self.assertEqual(seen, {GUIDE})
+
+
+class GuideV25Test(unittest.TestCase):
+    """v25 지침 — 안내는 화면 근거를 빠뜨리지 않고, 사본은 한 글자도 바꾸지 않는다.
+
+    v24 는 다섯 자리 중 넷을 얻었지만 자료 안내가 95.1 → 91.4 로 되돌아갔고(§21-4),
+    `CTX-001`(기준 시급 10,320 → 10,300)·`INT-CR-003`·`INT-TR-002` 가 남았다. 문장이 되돌아가지 않게 잡는다.
+    """
+
+    def test_guide_frame_keeps_every_screen_citation(self):
+        line = next(row for row in GUIDE.splitlines() if row.startswith("- **안내**"))
+        self.assertIn("추천한 자료마다 그 화면 근거를 하나씩 빠뜨리지 않습니다", line)
+        self.assertIn("«자료 없음»으로 닫지 않습니다", line)
+        self.assertIn("3~6문장", line)
+        for sector in ("theory", "dacum", "library", "grad", "parsons"):
+            self.assertIn(sector, line)
+
+    def test_calc_frame_says_copy_the_result_value(self):
+        line = next(row for row in GUIDE.splitlines() if row.startswith("- **계산**"))
+        self.assertIn("곱하지 말고 그대로 적습니다", line)
+        self.assertIn("9,288", line)
+
+    def test_counsel_frame_says_cite_nothing_when_the_sector_is_absent(self):
+        line = next(row for row in GUIDE.splitlines() if row.startswith("- **상담 진행**"))
+        self.assertIn("답할 섹터 근거가 없으면 다른 섹터로 채우지 않고 인용을 비웁니다", line)
+
+    def test_law_number_copy_is_locked(self):
+        self.assertIn("10,320 을 10,300 으로 적지 않습니다", GUIDE)
 
 
 class TextNormTest(unittest.TestCase):
@@ -672,6 +716,21 @@ class NumCopyTest(unittest.TestCase):
         out2, _info2 = numcopy.align("10321원입니다.", self.SOURCE)
         self.assertEqual(out2, "10,320원입니다.")              # 쉼표 없는 표기도 근거 표기로 맞춘다
 
+    def test_two_digit_misread_with_same_prefix_is_snapped(self):
+        """v25 — `CTX-001` 모양: 앞 두 자리는 같고 뒤가 어긋난 사본(0.3% 안)·스스로 계산한 결과값."""
+        out, info = numcopy.align("2026년 최고임금 10,300원/시간 × 90% = 9,270원/시간입니다.", self.SOURCE)
+        self.assertIn("10,320원", out)
+        self.assertIn("9,288원", out)
+        self.assertEqual(info["snapped"], 2)
+        self.assertGreaterEqual(info["loose"], 1)
+
+    def test_loose_rule_leaves_other_computed_values_alone(self):
+        """앞자리가 다른 계산값(보험료·수당)은 그대로 — v25 규칙은 «사본» 만 본다."""
+        for answer in ("부담액은 291,517원입니다.", "수당은 210,000원입니다.", "합계 1,265,000원입니다."):
+            out, info = numcopy.align(answer, self.SOURCE)
+            self.assertEqual(out, answer)
+            self.assertFalse(info["changed"], answer)
+
     def test_training_answers_already_copy_the_evidence(self):
         """학습 답 490건에는 근거 값을 베낀 자리가 없다 — 규칙은 «앞으로 들어올 답» 의 안전망이다."""
         changed = 0
@@ -691,7 +750,7 @@ class NumCopyTest(unittest.TestCase):
         import ast
         path = os.path.join(ROOT, "ops", "serve", "zerogpu", "space", "app.py")
         tree = ast.parse(open(path, encoding="utf-8").read())
-        wanted = {"NUMBER_UNIT", "REL_TOL", "MIN_VALUE", "align_numbers"}
+        wanted = {"NUMBER_UNIT", "REL_TOL", "LOOSE_TOL", "LOOSE_PREFIX", "MIN_VALUE", "align_numbers"}
         nodes = []
         for node in tree.body:
             if isinstance(node, ast.FunctionDef) and node.name == "align_numbers":
@@ -703,7 +762,8 @@ class NumCopyTest(unittest.TestCase):
         cases = [("월 환산은 2,156,080원입니다.", self.SOURCE),
                  ("부담액은 291,517원입니다.", self.SOURCE),
                  ("값은 2,156,881원입니다.", "2,156,880 원 · 2,156,882 원"),
-                 ("10321원입니다.", self.SOURCE)]
+                 ("10321원입니다.", self.SOURCE),
+                 ("최고임금 10,300원 × 90% = 9,270원입니다.", self.SOURCE)]
         for answer, source in cases:
             self.assertEqual(namespace["align_numbers"](answer, source),
                              numcopy.align(answer, source)[0], answer)
@@ -715,6 +775,10 @@ class NumCopyTest(unittest.TestCase):
         self.assertIn("numcopy_stats = stats", text)
         self.assertIn('answer, copy_info = align(answer, row["user"])', text)
         self.assertIn('"numcopy": numcopy_stats(COPY_INFOS)', text)
+        # v25 — 반복 붕괴 지표를 낱말 단위까지 넓혔다(`INT-WG-004` — 한 낱말 96번·900토큰 잘림).
+        self.assertIn("def word_loop(", text)
+        self.assertIn('"degenerate_ids"', text)
+        self.assertIn('"train_max_seq_len": 3072', text)
 
 
 class MeasureTest(unittest.TestCase):
