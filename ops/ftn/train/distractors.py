@@ -14,6 +14,15 @@
   것» 을 고르는 법만 배운 셈입니다. 그래서 v23 은 **«낱말은 겹치지만 답이 아닌 다른 도구» 조각**을
   안내 근거에 섞는다(`kind: "tool"`, `build_distractor_pool.py` 가 색인에서 만든다).
 
+무엇을 하나(v25):
+  · **안내 배경 주입을 줄인다** — v24 안내 91.4(7문) 가운데 `INT-TR-002` 는 안내 답에서 `taxonomy`(정답)와
+    함께 배경 `dacum` 을 인용한 자리였습니다(§21-4). 안내는 배경 셋까지 보여 주면 «배경도 골라도 된다»를
+    배우므로, 배경 주입 비율을 55% → **35%**, 조각 수 상한을 3 → **2** 로 낮춥니다(안내의 실제 약점은
+    «다른 도구 고르기» 이고 그 잡음은 `tool` 쪽이 맡습니다).
+  · **정답이 배경 섹터인 문답은 건드리지 않는다** — `expect_sectors` 에 theory·dacum·library·grad·parsons 가
+    있으면(예: `INT-CS-003`·`FW-038`) 배경 조각을 더 넣지 않습니다. 그 문답에서는 배경이 «빼야 할 자료»가 아니라
+    정답이므로, 잡음으로 넣으면 배우는 것이 뒤집힙니다.
+
 무엇을 하나(v24):
   · 배경 조각 — 유형별 비율(안내 55% · 상담 55% · 제도 10% · 계산 5%)은 v23 그대로 두고,
     **조각 수에 유형별 상한**을 건다: 안내·계산 3 · 제도 2 · **상담 1**. v23 은 상담에도 배경을
@@ -55,12 +64,13 @@ POOL_PATH = os.path.join(HERE, "distractors.jsonl")
 
 BACKGROUND = tuple(citation.EXCLUDE_SECTORS)
 # 유형별 주입 비율 — 서빙에서 배경 조각이 섞여 오는 비율(안내 21%·상담 18%·제도 3%·계산 2%)의 2~3배.
-RATE = {"guide": 0.55, "counsel": 0.55, "policy": 0.10, "calc": 0.05}
+# v25 — 안내 55% → 35%(안내 답이 배경을 함께 인용한 `INT-TR-002` — §21-4·§21-6).
+RATE = {"guide": 0.35, "counsel": 0.55, "policy": 0.10, "calc": 0.05}
 DEFAULT_RATE = 0.05
 # 조각 수 분포(v23) — 서빙 29문: 1조각 12 · 2조각 9 · 3조각 7 · 5조각 1.
 COUNT_WEIGHTS = {1: 0.55, 2: 0.30, 3: 0.15}
-# 유형별 조각 수 상한(v24) — 상담은 1조각만. 상담 답에 배경을 여럿 보여 주면 «인용해도 된다»를 배운다(§19-6).
-COUNT_CAP = {"guide": 3, "calc": 3, "policy": 2, "counsel": 1}
+# 유형별 조각 수 상한(v24 → v25) — 상담은 1조각만(§19-6), 안내는 2조각(v25 — 배경도 골라도 된다를 줄인다).
+COUNT_CAP = {"guide": 2, "calc": 3, "policy": 2, "counsel": 1}
 DEFAULT_CAP = 1
 # «다른 도구» 조각 주입 비율 — 안내가 가장 자주 틀린 자리라 안내에 가장 많이 보여 준다.
 TOOL_RATE = {"guide": 0.35, "counsel": 0.15, "policy": 0.10, "calc": 0.05}
@@ -300,9 +310,12 @@ def inject(record, rate=None, salt=SALT, count=None, tool_rate=None, with_tool=T
     digest = hashlib.sha256((ident + "|" + salt).encode("utf-8")).hexdigest()
     seed = int(digest[:16], 16)
 
-    # ① 배경 조각(v21~v22 그대로 + v23 은 1~3조각)
+    # ① 배경 조각(v21~v22 그대로 + v23 은 1~3조각 + v25 는 안내 상한 2)
     chosen = []
-    if should_inject(ident, qtype, rate):
+    if expect & set(BACKGROUND):
+        # v25 — 정답이 배경 섹터인 문답(이론·원전을 묻는 질문)에는 배경 잡음을 넣지 않는다.
+        info["skip"] = "정답이 배경 섹터다"
+    elif should_inject(ident, qtype, rate):
         if count is None:
             want = pieces_for(ident, salt=salt, cap=COUNT_CAP.get(qtype, DEFAULT_CAP))
         else:
@@ -331,7 +344,7 @@ def inject(record, rate=None, salt=SALT, count=None, tool_rate=None, with_tool=T
                     "sector": tool_row["sector"] if tool_row else "",
                     "title": tool_row["title"] if tool_row else ""}
     if not chosen and tool_row is None:
-        info["skip"] = "넣을 조각이 없다" if not chosen else info.get("skip", "")
+        info["skip"] = info.get("skip") or "넣을 조각이 없다"
         return dict(record), info
 
     # 자리 — 조각마다 서로 다른 슬롯(0 = 맨 앞, len(blocks) = 맨 뒤). 결정론적.

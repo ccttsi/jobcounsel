@@ -51,6 +51,8 @@ def normalize_answer(text):
 #   아니라 «근거에 적힌 값을 고르는» 자리다. 연도·날짜·조문 번호는 단위(원·%)가 없어 대상이 아니다.
 NUMBER_UNIT = re.compile(r"(?<![\d,.])(\d{1,3}(?:,\d{3})+|\d+)(\s*(?:원|%))")
 REL_TOL = 5e-4
+LOOSE_TOL = 3e-3          # v25 — 앞 두 자리는 같은데 뒤가 어긋난 사본(10,300 vs 10,320 = 0.19%)
+LOOSE_PREFIX = 2
 MIN_VALUE = {"원": 1000, "%": 1}
 
 
@@ -77,10 +79,19 @@ def align_numbers(answer, source):
         if (unit, value) in values:
             continue
         floor = MIN_VALUE.get(unit, 0)
-        candidates = sorted((abs(other - value), other, shown) for (other_unit, other), shown in values.items()
-                            if other_unit == unit and other >= floor
-                            and len(str(other)) == len(str(value))
-                            and abs(other - value) <= max(1, other) * REL_TOL)
+        digits = str(value)
+        loose = []
+        for (other_unit, other), shown in values.items():
+            if other_unit != unit or other < floor or len(str(other)) != len(digits):
+                continue
+            diff = abs(other - value)
+            if diff == 0:
+                continue
+            if diff <= max(1, other) * REL_TOL:
+                loose.append((diff, other, shown))
+            elif unit == "원" and diff <= other * LOOSE_TOL and str(other)[:LOOSE_PREFIX] == digits[:LOOSE_PREFIX]:
+                loose.append((diff, other, shown))
+        candidates = sorted(loose)
         if not candidates or (len(candidates) > 1 and candidates[1][0] == candidates[0][0]):
             continue
         replacements.append((match.start(1), match.end(1), candidates[0][2]))
