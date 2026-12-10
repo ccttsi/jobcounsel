@@ -67,9 +67,12 @@ require(path.join(ROOT, 'supabase', 'functions', 'assistant-proxy', 'calc-data.j
 require(path.join(ROOT, 'assistant', 'calc-tools.js'));
 require(path.join(ROOT, 'assistant', 'router.js'));
 
-const SEARCH = globalThis.window.JCAssistSearch;
-const CHUNKS = globalThis.window.JCAssistChunks;
-const GRAPH = globalThis.window.JCGraph;
+const SEARCH = globalThis.window.JCAssistSearch || globalThis.JCAssistSearch;
+/* chunks.js·graph.js 는 «한 파일을 브라우저와 Node 가 함께 쓴다» — 브라우저에서는 window(JCAssistChunks·JCGraph),
+   Node 에서는 globalThis 에 스스로를 붙인다(root = globalThis). 종전에는 여기서 window 만 읽어
+   Node 실측에서 근거 조각·지식 그래프가 늘 비어 있었다(graph_lines 0 · 검색 6건만) — 2026-12-10 고침. */
+const CHUNKS = globalThis.JCAssistChunks || globalThis.window.JCAssistChunks;
+const GRAPH = globalThis.JCGraph || globalThis.window.JCGraph;
 const REWRITE = globalThis.JCAssistRewrite;
 const ROUTER = globalThis.JCAssistRouter;
 
