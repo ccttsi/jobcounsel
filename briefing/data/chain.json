@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T23:11:37+09:00",
+ "generated_at": "2026-12-11T02:20:25+09:00",
  "schema_version": "1.4.0",
  "note": "날짜별 카드에서 만든 파생 색인. 날짜 JSON을 고친 뒤 이 도구를 다시 돌린다.",
  "dates": [
@@ -167,9 +167,15 @@
   "2026-07-02",
   "2026-07-01",
   "2026-06-30",
+  "2026-06-29",
+  "2026-06-26",
+  "2026-06-25",
   "2026-06-24",
+  "2026-06-23",
   "2026-06-22",
+  "2026-06-19",
   "2026-06-18",
+  "2026-06-17",
   "2026-06-16",
   "2026-06-11",
   "2026-06-10",
@@ -568,6 +574,28 @@
      "source_name": "고용노동부",
      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156766960",
      "published_at": "2026-06-17"
+    },
+    {
+     "date": "2026-06-23",
+     "card_id": "c03",
+     "title": "공무원 경력채용 문턱 낮춘다 — 자격증 이전 경력도 50% 인정",
+     "kicker": "AI 등 분야 경력요건 1년 단축 · 5급 조기승진제 · 저소득층 구분모집 확대(2027)",
+     "category": "공직 채용",
+     "region": "kr",
+     "source_name": "인사혁신처",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156767707",
+     "published_at": "2026-06-23"
+    },
+    {
+     "date": "2026-06-29",
+     "card_id": "c01",
+     "title": "고용24 AI 고용서비스 3종 — 취업확률·채용확률 컨설팅에 공고 검증까지",
+     "kicker": "6.30 공개 · 2개월 시범 후 8월 정식 · 8월 취업활동계획 지원, 12월 이력서 컨설팅",
+     "category": "고용서비스",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156768659",
+     "published_at": "2026-06-29"
     },
     {
      "date": "2026-07-04",
@@ -1156,6 +1184,72 @@
      "source_name": "고용노동부·한국산업인력공단",
      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156760013",
      "published_at": "2026-05-06"
+    },
+    {
+     "date": "2026-06-17",
+     "card_id": "c02",
+     "title": "AI 활용 선도교사 1만 명 — 6개 권역 대학 컨소시엄이 32차시 연수 맡는다",
+     "kicker": "6.23~8.7 · 신청 10,268명(초 44%·중 56%) · 기본 6+집중 24+공유 5차시",
+     "category": "AI·교육",
+     "region": "kr",
+     "source_name": "교육부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156766902",
+     "published_at": "2026-06-17"
+    },
+    {
+     "date": "2026-06-17",
+     "card_id": "c03",
+     "title": "공무원 AI 해커톤에 200팀 — 본선 24팀, 기획형 지원자가 기술형의 두 배",
+     "kicker": "6.23~24 킨텍스 · 8.3대 1 · 4시간 안에 서비스 구현 · 총상금 1,140만 원",
+     "category": "AI·공공",
+     "region": "kr",
+     "source_name": "행정안전부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156766905",
+     "published_at": "2026-06-17"
+    },
+    {
+     "date": "2026-06-19",
+     "card_id": "c01",
+     "title": "AX 스프린트 229개 제품 — 91.3%가 수요기업과 컨소시엄, 1~2년 내 상용화",
+     "kicker": "7,540억 원 · 경쟁률 6.5대 1 · 국산 AI 모델 41.3% · 국산 NPU 30.6%",
+     "category": "AI·산업",
+     "region": "kr",
+     "source_name": "기획예산처",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156767307",
+     "published_at": "2026-06-19"
+    },
+    {
+     "date": "2026-06-26",
+     "card_id": "c01",
+     "title": "‘한국형 팔란티어’ 육성 — 2030년까지 기업가치 1조 원 5개사, 매출 1천억 원 50개사",
+     "kicker": "OTA형 R&D 기업당 5년 100억 원 · 한국형 인큐텔 · 드론·로봇, 국방AI·반도체, 우주항공, 사이버·양자",
+     "category": "산업·방산",
+     "region": "kr",
+     "source_name": "중소벤처기업부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156768365",
+     "published_at": "2026-06-26"
+    },
+    {
+     "date": "2026-06-26",
+     "card_id": "c02",
+     "title": "법령 검색도 생성형 AI로 — 하루 90만 명이 쓰는 국가법령정보센터, 2027년 7월 개통",
+     "kicker": "750만 건 이상 법령정보 · RAG로 환각 최소화 · 가드레일 구축",
+     "category": "AI·공공",
+     "region": "kr",
+     "source_name": "법제처",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156768354",
+     "published_at": "2026-06-26"
+    },
+    {
+     "date": "2026-06-29",
+     "card_id": "c02",
+     "title": "제조AI 2030 전략 — 2030년까지 20조 원 투자, 산업단지를 AI 산업단지로",
+     "kicker": "부가가치 100조 원 · 3대 과제 · 산업단지가 제조업 생산·수출 2/3·고용 절반",
+     "category": "산업·AI",
+     "region": "kr",
+     "source_name": "과학기술정보통신부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156768660",
+     "published_at": "2026-06-29"
     },
     {
      "date": "2026-07-03",
@@ -2934,6 +3028,17 @@
      "published_at": "2026-06-17"
     },
     {
+     "date": "2026-06-19",
+     "card_id": "c02",
+     "title": "산업전환 고용안정 기본계획 — AI 훈련 청년·석탄화력 지역·자동차 부품업계 목소리",
+     "kicker": "6.19 위원회 · 위원 20명(정부 5·노사 8·민간 6) · 지난 회의 5.28",
+     "category": "고용정책",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156767302",
+     "published_at": "2026-06-19"
+    },
+    {
      "date": "2026-06-22",
      "card_id": "c02",
      "title": "개정 노조법 100일, 원청 439곳에 하청노조 1,161개 교섭요구",
@@ -2943,6 +3048,17 @@
      "source_name": "고용노동부",
      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156767571",
      "published_at": "2026-06-22"
+    },
+    {
+     "date": "2026-06-23",
+     "card_id": "c02",
+     "title": "7월 1일부터 재직자도 직업훈련 수당 — 주말 4시간 훈련에 하루 5만 원",
+     "kicker": "청년 7만 5천 원 우대 · 배우자 출산휴가 20일 쓰면 업무분담 지원금 · 산재 청력검사 병·의원 확대",
+     "category": "고용보험",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156767715",
+     "published_at": "2026-06-23"
     },
     {
      "date": "2026-06-24",
@@ -4235,6 +4351,39 @@
      "source_name": "고용노동부",
      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156765962",
      "published_at": "2026-06-10"
+    },
+    {
+     "date": "2026-06-17",
+     "card_id": "c01",
+     "title": "K-뉴딜 아카데미 72개 과정 열린다 — 15~34세 미취업 청년, 400시간 이상 훈련",
+     "kicker": "107개 기업 신청→53개 기업·72개 아카데미 · 예산 988억 원 · 7월 순차 개설",
+     "category": "청년 고용",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156766923",
+     "published_at": "2026-06-17"
+    },
+    {
+     "date": "2026-06-23",
+     "card_id": "c04",
+     "title": "사회연대경제 청년 일경험 2,000명 — 5개월 일하고 월 234만 원",
+     "kicker": "마을기업·협동조합 · 19~34세(조례에 따라 39세) · 4대 보험·수료증·이력 확인서",
+     "category": "청년 고용",
+     "region": "kr",
+     "source_name": "행정안전부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156767692",
+     "published_at": "2026-06-23"
+    },
+    {
+     "date": "2026-06-25",
+     "card_id": "c03",
+     "title": "재외공관에 청년 130여 명 — 지방청년 33명은 26개국 31개 공관으로",
+     "kicker": "6개월 파견 · 61개국 84개 공관 · 16개 광역지자체 추천 · 기파견자 20여 명 멘토링",
+     "category": "청년 고용",
+     "region": "kr",
+     "source_name": "외교부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156768219",
+     "published_at": "2026-06-25"
     },
     {
      "date": "2026-07-06",
@@ -5809,6 +5958,28 @@
      "published_at": "2026-06-22"
     },
     {
+     "date": "2026-06-25",
+     "card_id": "c01",
+     "title": "국가기술자격 통계연보 — 229만 명 응시, 71만 명 취득, 과정평가형은 두 자릿수 증가",
+     "kicker": "540개 종목 · 20대 응시 39.5% · 컴활2급 247,841명 · 지게차 110,316명",
+     "category": "자격·훈련",
+     "region": "kr",
+     "source_name": "고용노동부·한국산업인력공단",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156768134",
+     "published_at": "2026-06-25"
+    },
+    {
+     "date": "2026-06-29",
+     "card_id": "c03",
+     "title": "일학습병행 기업현장교사 70여 명 모였다 — 1·2급 과정 AI 기반으로 개편",
+     "kicker": "6.29~30 서울 · 1급 기업현장교사 뱃지 수여 · LMS 고도화·AI 챗봇·마이크로러닝",
+     "category": "직업훈련",
+     "region": "kr",
+     "source_name": "한국기술교육대학교",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156768665",
+     "published_at": "2026-06-29"
+    },
+    {
      "date": "2026-07-03",
      "card_id": "c01",
      "title": "엑스레이 판독 221명·탐지조사 8명, 역대 최대 규모로 세관 배치",
@@ -7359,6 +7530,39 @@
      "published_at": "2026-05-29"
     },
     {
+     "date": "2026-06-23",
+     "card_id": "c01",
+     "title": "2027년 최저임금 첫 제시 — 노동자 12,000원, 사용자 10,320원",
+     "kicker": "8차 회의 6.23 · 27명 전원 참석 · 노 +16.3%·사 0% · 9차 6.25",
+     "category": "임금·노동",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156767760",
+     "published_at": "2026-06-23"
+    },
+    {
+     "date": "2026-06-25",
+     "card_id": "c02",
+     "title": "최저임금 9차 회의도 수정안 없이 끝나 — 10차 6월 30일",
+     "kicker": "27명 전원 참석 · 최초 요구안 중심 논의 · 위원장이 수정안 제출 요청",
+     "category": "임금·노동",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156768217",
+     "published_at": "2026-06-25"
+    },
+    {
+     "date": "2026-06-26",
+     "card_id": "c03",
+     "title": "사회복지시설 인건비 준수율 98.2% — 2027년 100% 목표, 저연차 처우도 손본다",
+     "kicker": "2021년 90.2%→2025년 96.4%→2026년 98.2% · 국고지원 10종+2종 · 대체인력 지원 근거 마련",
+     "category": "임금·돌봄",
+     "region": "kr",
+     "source_name": "보건복지부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156768368",
+     "published_at": "2026-06-26"
+    },
+    {
      "date": "2026-07-05",
      "card_id": "c01",
      "title": "외국인 선원 33,171명, 한국인보다 많아졌다",
@@ -7781,6 +7985,17 @@
   "th-global-labor": {
    "label": "해외 노동시장",
    "items": [
+    {
+     "date": "2026-06-19",
+     "card_id": "c03",
+     "title": "계절노동자 ‘찾아가는 이동출입국’ 3→13개소 — 공공숙소 12개소 운영",
+     "kicker": "인권실태점검 139개 시군(6.8~7.8) · 안전관리 교육 6.17~6.26 · 쿨링조끼 1,019→1,335벌",
+     "category": "외국인 노동",
+     "region": "kr",
+     "source_name": "농림축산식품부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156767365",
+     "published_at": "2026-06-19"
+    },
     {
      "date": "2026-08-08",
      "card_id": "c02",
