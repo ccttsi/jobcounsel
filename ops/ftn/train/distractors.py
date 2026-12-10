@@ -65,15 +65,17 @@ POOL_PATH = os.path.join(HERE, "distractors.jsonl")
 BACKGROUND = tuple(citation.EXCLUDE_SECTORS)
 # 유형별 주입 비율 — 서빙에서 배경 조각이 섞여 오는 비율(안내 21%·상담 18%·제도 3%·계산 2%)의 2~3배.
 # v25 — 안내 55% → 35%(안내 답이 배경을 함께 인용한 `INT-TR-002` — §21-4·§21-6).
-RATE = {"guide": 0.35, "counsel": 0.55, "policy": 0.10, "calc": 0.05}
+RATE = {"guide": 0.30, "counsel": 0.35, "policy": 0.10, "calc": 0.05}
 DEFAULT_RATE = 0.05
 # 조각 수 분포(v23) — 서빙 29문: 1조각 12 · 2조각 9 · 3조각 7 · 5조각 1.
 COUNT_WEIGHTS = {1: 0.55, 2: 0.30, 3: 0.15}
 # 유형별 조각 수 상한(v24 → v25) — 상담은 1조각만(§19-6), 안내는 2조각(v25 — 배경도 골라도 된다를 줄인다).
-COUNT_CAP = {"guide": 2, "calc": 3, "policy": 2, "counsel": 1}
+COUNT_CAP = {"guide": 2, "calc": 2, "policy": 2, "counsel": 1}
 DEFAULT_CAP = 1
 # «다른 도구» 조각 주입 비율 — 안내가 가장 자주 틀린 자리라 안내에 가장 많이 보여 준다.
-TOOL_RATE = {"guide": 0.35, "counsel": 0.15, "policy": 0.10, "calc": 0.05}
+# v26 — 안내 35% → 50%: 안내 실패 7문이 모두 «정답 센터가 아닌 확인 화면·이웃 도구» 를 골랐고(§23-4),
+#   학습 안내 122건의 근거에는 기대 센터 밖 실제 자료가 드물게만 섞여 있었다 —— 단어 함정 표본을 늘린다.
+TOOL_RATE = {"guide": 0.50, "counsel": 0.15, "policy": 0.10, "calc": 0.05}
 TOOL_DEFAULT_RATE = 0.05
 # «낱말은 겹치지만 답이 아닌 이웃 도구» — 섹터마다 헷갈리는 이웃을 적어 둔다(v23).
 #   v22 안내 3문의 모양을 그대로 따른다: 제도 매칭(policy-match) ↔ 고용24 안내판(portals) · 자격증 도감(cert) ↔
@@ -119,7 +121,11 @@ CONFUSABLE = {
     "layer-merge": ["surgery", "interview", "posting"],
 }
 # 섹터 고르는 무게 — v20 서빙 입력 29문에 섞여 온 배경 조각 수(theory 11 · dacum 6 · library 6 · grad 4 · parsons 1).
-SECTOR_WEIGHT = {"theory": 11, "dacum": 6, "library": 6, "grad": 4, "parsons": 1}
+SECTOR_WEIGHT = {"theory": 6, "dacum": 8, "library": 8, "grad": 5, "parsons": 3}
+# v26 — theory 11 → 6(비중 39% → 20%): 주입 128조각 중 theory 가 52조각이었고, 「뻐야 할 자료」 세 문 중
+#   둘이 배경 theory 인용이었다(§23-6). 다른 넷을 올려 합은 30 으로 맞춘다(배경은 계속 보여 준다 — 부재가 아니다).
+# v26 — theory 11 → 4: 주입 128조각 중 theory 가 52조각(41%)이었고, 「뻐야 할 자료」 세 문 중 둘이
+#   배경 theory 인용이었다(§23-6). 나머지 넷을 올려 합은 32 로 맞춘다.
 SALT = "ftn4-v23-distract"      # v24 에서도 같은 소금 — 같은 레코드는 같은 자리·같은 조각(v23 과 조각 차이만 남긴다)
 TOOL_SALT = "ftn4-v23-tool"
 

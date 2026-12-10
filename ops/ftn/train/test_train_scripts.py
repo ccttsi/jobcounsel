@@ -418,12 +418,18 @@ class DistractorTest(unittest.TestCase):
         _rows, report = prepare_sft.prepare(check_leak=False)
         block = report.get("distractors") or {}
         self.assertTrue(block.get("enabled"))
-        self.assertGreaterEqual(block.get("injected", 0), 90)      # 490건의 18% 이상(v22: 115건)
+        # v26 — 배경 주입을 줄였다(안내 35→30% · 상담 55→35% · 계산 상한 3→2, 이론 무게 11→6).
+        #   v25 는 100건/128조각이었고, v26 은 73건/94조각이다(FTN4 §24-2 ③).
+        self.assertGreaterEqual(block.get("injected", 0), 60)      # 490건의 12% 이상
         self.assertLessEqual(block.get("injected", 0), 170)       # 35% 이하(과주입 금지)
         self.assertTrue(set(block.get("by_sector") or {}).issubset(set(distractors.BACKGROUND)))
         counts = block.get("by_count") or {}
         self.assertGreater(int(counts.get("2", 0)), 0)            # 배경 조각 2개짜리(v22 §16-2 ①)
-        self.assertGreater(int(counts.get("3", 0)), 0)            # 배경 조각 3개짜리(v23 — INT-CR-003 모양)
+        self.assertEqual(int(counts.get("3", 0)), 0)              # v26 — 유형별 상한이 2 라 3조각은 없다
+        self.assertLessEqual(sum(int(v) for v in counts.values()), block.get("injected", 0))
+        # 이론(theory) 조각이 주입 전체의 30% 를 넘지 않는다 — v25 는 41%(52/128)였다(§23-6).
+        theory = int((block.get("by_sector") or {}).get("theory", 0))
+        self.assertLess(theory / max(1, block.get("pieces", 1)), 0.30)
         self.assertGreaterEqual(block.get("pieces", 0), block.get("injected", 0))
         tool = (block.get("tool") or {})
         self.assertGreaterEqual(tool.get("injected", 0), 30)      # «다른 도구» 조각(v23)
@@ -603,6 +609,95 @@ class GuideV25Test(unittest.TestCase):
 
     def test_law_number_copy_is_locked(self):
         self.assertIn("10,320 을 10,300 으로 적지 않습니다", GUIDE)
+
+
+class GuideV26Test(unittest.TestCase):
+    """v26 — 지침 문구는 늘리지 않고 «표본»을 고쳤다(FTN4_COMPARISON.md §24-2).
+
+    v25 는 안내 틀 ②③④를 더하고도 91.4 그대로였고 실패 7문이 절반 바뀌었다(§23-4) —
+    "문구만 더하는 판은 그만" 이 이번 판의 전제다. 그래서 ① 안내 인용은 «기대 센터 인용끼리»
+    세고 서로 다른 기대 센터를 2개까지 함께 달며 ② 요율 문답에는 «다른 보험» 질문을 앞 화면으로
+    달고 ③ 배경 theory 비중을 낮추고 안내 «다른 도구» 함정을 늘렸다.
+    """
+
+    def test_coverage_adds_a_second_expected_sector_even_when_refs_are_full(self):
+        """초안이 이미 둘(기대 1 + 엉뚱한 1)을 달았어도 기대 센터가 둘 다 있으면 하나 더 단다."""
+        base = record("G-26A", q="지원하는 회사가 중견기업인지 어디서 확인해요?", style="자료 안내", qtype="guide",
+                      answer="확인하는 화면이 두 곳이라 둘 다 보시면 됩니다.",
+                      evidence=("【고용24】 채용·훈련 신청. (화면: ./portals/)",
+                                "【중견기업정보마당】 확인서 발급 기업. (화면: ./company/)",
+                                "【제도 매칭】 지원제도 찾기. (화면: ./policy-match/)"),
+                      refs=(1, 3), expect_sectors=["portals", "company"])
+        shaped, info = citation.apply(base)
+        bodies = {n: b for n, b in citation.evidence_blocks(shaped["input"])}
+        cited = " ".join(bodies[n] for n in shaped["refs"])
+        self.assertEqual(len(shaped["refs"]), 3)           # 2 → 3(기대 센터 company 가 채워짐)
+        self.assertIn("중견기업정보마당", cited)
+        self.assertEqual(len(info["coverage"]), 1)
+
+    def test_coverage_does_not_fill_a_sector_that_is_not_in_the_evidence(self):
+        """기대 센터의 근거가 근거 목록에 없으면 인용을 지어내지 않는다(학습 490건 다수)."""
+        base = record("G-26B", q="상담 자료 어디를 보면 되나요?", style="자료 안내", qtype="guide",
+                      answer="상담 화면을 보세요.",
+                      evidence=("【상담 대화 가이드】 대화 예시. (화면: ./talk/)",), refs=(1,),
+                      expect_sectors=["talk", "manual"])
+        shaped, info = citation.apply(base)
+        self.assertEqual(info["coverage"], [])
+        self.assertEqual(len(shaped["refs"]), 1)
+
+    def test_rate_question_gets_a_different_insurance_page(self):
+        """«앞 화면 = 다른 보험, 질문 = 고용보험» 표본 — CTX-011 모양(§23-4)."""
+        base = record("R-26", q="고용보험은 몇 퍼센트예요?", qtype="calc", style="계산",
+                      answer="고용보험(실업급여분) 근로자 부담은 0.9%입니다.", expect_sectors=["pay-calc"])
+        peers = [{"id": "P-1", "q": "국민연금은 근로자 부담이 몇 퍼센트인가요?", "want": {"pay-calc"}},
+                 {"id": "P-2", "q": "고용보험 실업급여분은 근로자가 얼마를 내나요?", "want": {"pay-calc"}},
+                 {"id": "R-26", "q": "고용보험은 몇 퍼센트예요?", "want": {"pay-calc"}}]
+        page = prepare_sft.page_for(base, peers)
+        self.assertEqual(page, "국민연금은 근로자 부담이 몇 퍼센트인가요?")   # 같은 보험 질문은 앞 화면이 아니다
+        shaped = prepare_sft.attach_page(base, page)
+        user = sft_format.build_messages(shaped)[1]["content"]
+        self.assertIn("[앞 화면] 국민연금은", user)
+        self.assertTrue(user.rstrip().endswith("질문: 고용보험은 몇 퍼센트예요?"))
+
+    def test_non_rate_question_does_not_always_get_a_page(self):
+        """일반 문답은 `PAGE_RATE` 비율로만 — 모든 문답에 앞 화면을 달지 않는다."""
+        pages = 0
+        for n in range(200):
+            base = record(f"Q-{n}", q="최저임금 시급이 얼마예요?", qtype="calc")
+            peers = [{"id": "P-9", "q": "주휴수당은 어떻게 계산하나요?", "want": {"pay-calc"}}]
+            base["expect_sectors"] = ["pay-calc"]
+            if prepare_sft.page_for(base, peers):
+                pages += 1
+        self.assertGreater(pages, 10)
+        self.assertLess(pages, 60)
+
+    def test_assembled_pages_are_attached_at_a_small_rate(self):
+        rows, report = prepare_sft.prepare(check_leak=False)
+        pages = report.get("pages") or {}
+        self.assertTrue(pages.get("enabled"))
+        self.assertGreaterEqual(pages.get("attached", 0), 30)
+        self.assertLessEqual(pages.get("attached", 0), 120)
+        with_page = [r for r in rows if "[앞 화면]" in r["messages"][1]["content"]]
+        self.assertEqual(len(with_page), pages.get("attached"))
+
+    def test_notebook_budget_is_300_minutes(self):
+        """v25 가 82/84 스텝에서 260.5분에 걸렸다 — 84스텝이 들어가는 예산인지 노트북에서 확인한다."""
+        path = os.path.join(HERE, "ftn3_qlora.ipynb")
+        with open(path, encoding="utf-8") as fh:
+            nb = json.load(fh)
+        code = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
+        self.assertIn('"time_budget_min": 300', code)
+        self.assertIn('"max_seq_len": 3072', code)
+
+    def test_eval_notebook_widens_off_scope_open(self):
+        """v25 의 `off_scope_open` 은 «자료실 범위 밖» 시작만 세어 6문을 0 으로 남겼다(§23-6)."""
+        path = os.path.join(ROOT, "ops", "ftn", "eval", "build_ftn4_notebook.py")
+        with open(path, encoding="utf-8") as fh:
+            source = fh.read()
+        for phrase in ("자료실 범위 밑", "자료실 자료에서는 확인되지 않았", "자료실 자료에서는 확인하지 못했"):
+            self.assertIn(phrase, source)
+        self.assertIn("off_scope_ids", source)
+        self.assertIn('a["id"] not in REFUSE_IDS', source)
 
 
 class TextNormTest(unittest.TestCase):

@@ -41,6 +41,16 @@ MAX_CHARS_DEFAULT = 4600          # 지침+근거+질문 글자 상한(넘으면
 INJECT_PROMPT_LIMIT = 99999      # 지침+입력이 이보다 긴 레코드에는 잡음을 안 넣는다(v23 — 토큰 상한 3,072 를 넘기지 않게)
 PII = re.compile(r"01[016789][-\s]?\d{3,4}[-\s]?\d{4}|\d{6}[-\s]?[1-4]\d{6}|[\w.+-]+@[\w-]+\.[\w.]+")
 KEEP_STATUS = {"train", "valid"}
+# FTN-4 v26 — «앞 화면»(따라오는 질문) 표본. 평가 248문 중 20문이 followup 이고 프롬프트에
+# `[앞 화면] …` 줄이 들어 있는데(CTX-011 등), 학습 490건에는 그 줄이 **한 건도** 없었다. 그래서
+# «앞 화면은 다른 보험 이야기, 질문은 고용보험» 자리가 학습에 없었고 — CTX-011 이 앞 화면의 국민연금
+# 4.75% 를 그대로 옮겨 적었다(§23-4). 같은 센터의 다른 문답 질문을 앞 화면으로 달아, 답은 «지금 질문»
+# 의 근거로 서게 한다. 문장은 기존 문답의 질문 그대로이고, 답·근거·인용은 건드리지 않는다.
+PAGE_SALT = "ftn4-v26-page"
+PAGE_RATE = 0.15                 # 앞 화면을 다는 비율(요율 문답 11건은 따로 항상 단다)
+PAGE_MAX_CHARS = 90
+PAGE_PROMPT_CHARS = 3970         # 앞 화면을 달아 이 글자 수를 넘으면 뺀다(≈ 3,000토큰 — 3,072 안쪽)
+INSURANCE = ("국민연금", "건강보험", "고용보험", "장기요양")
 
 
 def load_jsonl(path):
@@ -82,8 +92,64 @@ def leak_pool():
         return None, None
 
 
+def _page_candidates(record, peers):
+    """앞 화면에 달 «같은 센터·다른 문답» 질문 후보 — 요율 문답이면 «다른 보험» 질문만."""
+    ident = record.get("id", "?")
+    question = (record.get("q") or "").strip()
+    mine = [name for name in INSURANCE if name in question]
+    want = {str(s) for s in (record.get("expect_sectors") or [])}
+    out = []
+    for peer in peers:
+        if peer["id"] == ident or not peer["q"] or len(peer["q"]) > PAGE_MAX_CHARS:
+            continue
+        if mine:
+            theirs = [name for name in INSURANCE if name in peer["q"]]
+            if not theirs or any(name in mine for name in theirs):
+                continue
+        elif not (want & peer["want"]):
+            continue
+        out.append(peer)
+    out.sort(key=lambda peer: peer["id"])
+    return out
+
+
+def page_for(record, peers):
+    """이 레코드에 달 앞 화면 질문 — 요율 문답은 항상, 나머지는 `PAGE_RATE` 비율로."""
+    question = (record.get("q") or "").strip()
+    rate_question = any(name in question for name in INSURANCE) and "%" in (record.get("answer") or "")
+    if not rate_question:
+        digest = hashlib.sha256((str(record.get("id", "?")) + "|" + PAGE_SALT).encode("utf-8")).hexdigest()
+        if int(digest[:8], 16) % 1000 >= int(round(PAGE_RATE * 1000)):
+            return ""
+    candidates = _page_candidates(record, peers)
+    if not candidates:
+        return ""
+    digest = hashlib.sha256((str(record.get("id", "?")) + "|pick|" + PAGE_SALT).encode("utf-8")).hexdigest()
+    return candidates[int(digest[:8], 16) % len(candidates)]["q"]
+
+
+def attach_page(record, page):
+    """기록의 `input` 에 `<current_page>` 한 줄을 붙인 사본 — 근거·질문·답은 그대로."""
+    if not page:
+        return record
+    shaped = dict(record)
+    shaped["input"] = f"<current_page>{page}</current_page>\n" + (record.get("input") or "")
+    return shaped
+
+
+def detach_page(record):
+    """`attach_page` 를 되돌린 사본 — 앞 화면을 달면 너무 길어지는 문답에 쓴다(§24-3)."""
+    text = record.get("input") or ""
+    match = re.match(r"\s*<current_page>.*?</current_page>\s*\n*", text, re.S)
+    if not match:
+        return record
+    shaped = dict(record)
+    shaped["input"] = text[match.end():]
+    return shaped
+
+
 def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, check_leak=True,
-            shape_citations=True, inject_distractors=True, inject_tool=True):
+            shape_citations=True, inject_distractors=True, inject_tool=True, attach_pages=True):
     """(조립된 레코드, 보고서) — 파일은 쓰지 않는다. 노트북·시험이 이 함수를 부른다.
 
     `shape_citations`(기본 켬) — `citation.apply()` 로 ① 근거 순서 섞기 ② 답이 부른 자료를
@@ -106,6 +172,18 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
     shaped = {"permuted": 0, "mentioned": 0, "coverage": 0, "unchanged": 0}
     distractor_infos = []
     norm_infos = []
+    page_infos = []
+
+    peers = []
+    if attach_pages:
+        for split in ("train", "valid"):
+            for record in load_jsonl(os.path.join(root, f"{split}.jsonl")):
+                if not allow_draft and record.get("status", "") not in KEEP_STATUS:
+                    continue
+                if not (record.get("answer") or "").strip() or record.get("style") == "거절":
+                    continue
+                peers.append({"id": record.get("id", "?"), "q": (record.get("q") or "").strip(),
+                              "want": {str(s) for s in (record.get("expect_sectors") or [])}})
 
     for split in ("train", "valid"):
         path = os.path.join(root, f"{split}.jsonl")
@@ -137,6 +215,12 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
             if question in seen_q:
                 dropped.append((ident, "같은 질문 중복"))
                 continue
+            page = ""
+            if attach_pages:
+                page = page_for(record, peers)
+                if page:
+                    record = attach_page(record, page)
+                    page_infos.append({"id": ident, "qtype": record.get("qtype", ""), "page": page})
             if inject_distractors and len(record.get("input") or "") + len(guide) <= INJECT_PROMPT_LIMIT:
                 record, dinfo = distractors.inject(record, with_tool=inject_tool)
                 distractor_infos.append(dinfo)
@@ -153,6 +237,15 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
                 dropped.append((ident, "질문을 풀지 못했다(input 모양 확인)"))
                 continue
             size = len(messages[0]["content"]) + len(messages[1]["content"])
+            # v26 — 앞 화면을 달아 3,072 토큰(≈3,900자)을 넘는 문답은 앞 화면만 뺐다 다시 조립한다.
+            #   3,072 초과가 5건을 넘으면 train 438 → 433(28스텝/에폭)이 깨져 84스텝이 81스텝이 된다.
+            if page and size > PAGE_PROMPT_CHARS:
+                record = detach_page(record)
+                page = ""
+                page_infos.pop()
+                messages = sft_format.build_messages(record, guide=guide)
+                inputs = sft_format.to_serve_inputs(record)
+                size = len(messages[0]["content"]) + len(messages[1]["content"])
             if size > max_chars:
                 dropped.append((ident, f"지침+근거+질문 {size}자 — 상한 {max_chars}자"))
                 continue
@@ -202,6 +295,9 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
                          top_share=citation.stats(out)["top_share"]),
         "distractors": dict(distractors.stats(distractor_infos), enabled=bool(inject_distractors)),
         "textnorm": dict(textnorm.stats(norm_infos), enabled=True),
+        "pages": {"attached": len(page_infos), "enabled": bool(attach_pages),
+                  "by_qtype": histogram(info["qtype"] for info in page_infos),
+                  "samples": page_infos[:5]},
         "refusal_share": round(
             sum(1 for r in out if r["meta"]["style"] == "거절") / len(out), 3) if out else 0.0,
         "drafts_included": sum(1 for r in out if r["meta"]["status"] == "draft"),
