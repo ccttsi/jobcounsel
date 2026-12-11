@@ -115,7 +115,8 @@ function graphBrief(ctx) {                  /* desk/app.js graphBrief — 예외
 function evidenceOf(sq, prev, ctx, lead) {  /* desk/app.js evidence — 검색 6 + 근거 조각 + 그래프 섹터 */
   let hits = [];
   if (SEARCH && SEARCH.ready()) {
-    const opt = { limit: 6 };
+    /* 후보 12개까지 — 검색 6위 밖은 선참조 지도가 집은 섹터만 근거에 든다(화면과 같은 차례). */
+    const opt = { limit: 12 };
     if (prev && prev.length) opt.ctx = prev;
     try {
       hits = SEARCH.search(sq, opt).map((x) => ({ title: x.title, sector: x.sectorTitle || x.sector, sid: x.sector, url: x.url, snippet: x.snippet || '' }));

@@ -199,10 +199,12 @@
     find(q, 8).forEach(function (c) {
       rows.push({ kind: 'chunk', title: c.title, sector: c.sector, url: c.url, snippet: c.snippet, score: c.score, seen: c.sector });
     });
-    (hits || []).forEach(function (h) {
+    (hits || []).forEach(function (h, i) {
       var s = secOf(h.url) || h.sector;
       if (s && !allow[s]) { allow[s] = 1; nallow++; }
-      rows.push({ kind: 'hit', title: h.title, sector: h.sector, url: h.url, snippet: h.snippet || '', sid: h.sid || s, seen: s });
+      /* 검색 6위 밖은 «선참조 지도가 집은 섹터»만 후보로 받는다 — 지도가 «먼저 보라»고 한 지면은 검색
+         순위가 낮아도 근거에 서야 한다(«흥미 코드 R-I-A» 질문의 흥미 코드 대화 가이드 — 검색 11위). */
+      rows.push({ kind: 'hit', title: h.title, sector: h.sector, url: h.url, snippet: h.snippet || '', sid: h.sid || s, seen: s, far: i >= 6 });
     });
     /* 차례 — ① 실무 지면(선참조 지도 순서 → 원래 차례) ② 배경 이론·용어. 같은 자리면 조각이 검색보다 앞.
        Array.prototype.sort 는 안정 정렬이라 같은 무게끼리는 원래 차례가 그대로 남는다. */
@@ -225,6 +227,7 @@
          조문 문서 둘이·노선도 두 장이 앞자리를 채우면 정작 답에 쓸 다른 지면(계산기·기사 조각)이 밀려난다
          (일다리 dk-u03 — «자발적 퇴사» 정부안 기사 조각이 6번째 밖으로 밀렸다). */
       if (took[r.seen]) return;
+      if (r.far && rank[r.seen] == null) return;   /* 검색 6위 밖 — 지도가 집은 섹터만 */
       if (r.kind === 'chunk') {
         if (nchunk >= 2) return;
         if (nallow && !allow[r.seen] && r.score < OFF_MIN) return;
