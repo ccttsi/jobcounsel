@@ -1,6 +1,6 @@
 {
  "schema": "jobcounsel.immune.http.v1",
- "checked_at": "2026-12-09T02:22:18+09:00",
+ "checked_at": "2026-12-12T03:41:23+09:00",
  "timeout_s": 8,
  "results": [
   {
@@ -29,7 +29,7 @@
    "source": "cert/data/certifications.json",
    "verdict": "blocked_allowlisted",
    "http": null,
-   "final": "http://builder.kr/",
+   "final": null,
    "error": "시간 초과 (허용표 — 조치 없음)",
    "ms": 8010
   },
@@ -101,7 +101,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1036
+   "ms": 928
   },
   {
    "url": "http://kt.com",
@@ -121,7 +121,7 @@
    "http": 400,
    "final": "http://license.agrohealing.go.kr/503.html",
    "error": "HTTP 400",
-   "ms": 947
+   "ms": 1061
   },
   {
    "url": "http://license.korcham.net/",
@@ -241,7 +241,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1165
+   "ms": 1096
   },
   {
    "url": "http://www.hanja.re.kr",
@@ -311,7 +311,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1016
+   "ms": 835
   },
   {
    "url": "http://www.ikpe.or.kr/index.asp",
@@ -361,7 +361,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2756
+   "ms": 1999
   },
   {
    "url": "http://www.kait.or.kr",
@@ -379,9 +379,9 @@
    "source": "cert/data/certifications.json",
    "verdict": "moved",
    "http": 200,
-   "final": "http://www.kaits.or.kr/web/main.do;jsessionid=76948A35057F6F8300A91E4CEC98061B?screenTp=USER",
+   "final": "http://www.kaits.or.kr/web/main.do;jsessionid=A6091884CABE30E836B29F8E857D5B44?screenTp=USER",
    "error": null,
-   "ms": 1459
+   "ms": 1295
   },
   {
    "url": "http://www.kaiwa.org",
@@ -431,7 +431,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1060
+   "ms": 1077
   },
   {
    "url": "http://www.kbuwel.or.kr/Intro/WalkInstructor",
@@ -441,7 +441,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 303
+   "ms": 629
   },
   {
    "url": "http://www.kcaa.or.kr",
@@ -449,9 +449,9 @@
    "source": "cert/data/certifications.json",
    "verdict": "blocked_allowlisted",
    "http": 403,
-   "final": "http://www.kcaa.or.kr/",
+   "final": null,
    "error": "HTTP 403 (허용표 — 조치 없음)",
-   "ms": 904
+   "ms": 777
   },
   {
    "url": "http://www.kcha.or.kr",
@@ -471,7 +471,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1405
+   "ms": 1380
   },
   {
    "url": "http://www.kdata.or.kr",
@@ -521,7 +521,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 703
+   "ms": 723
   },
   {
    "url": "http://www.kipa.org",
@@ -551,7 +551,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1047
+   "ms": 1243
   },
   {
    "url": "http://www.kkc.or.kr",
@@ -571,7 +571,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1034
+   "ms": 790
   },
   {
    "url": "http://www.klata.or.kr",
@@ -611,7 +611,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 743
+   "ms": 610
   },
   {
    "url": "http://www.koama.or.kr",
@@ -651,7 +651,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1424
+   "ms": 1372
   },
   {
    "url": "http://www.koreabonsai.com",
@@ -739,9 +739,9 @@
    "source": "cert/data/certifications.json",
    "verdict": "timeout",
    "http": null,
-   "final": "http://www.origin.or.kr/",
+   "final": null,
    "error": "시간 초과",
-   "ms": 10009
+   "ms": 10031
   },
   {
    "url": "http://www.pct.or.kr",
@@ -781,7 +781,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 335
+   "ms": 298
   },
   {
    "url": "http://www.q-net.or.kr/site/CPL",
@@ -791,7 +791,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 331
+   "ms": 302
   },
   {
    "url": "http://www.q-net.or.kr/site/MC",
@@ -801,7 +801,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 339
+   "ms": 343
   },
   {
    "url": "http://www.q-net.or.kr/site/TC",
@@ -811,7 +811,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 297
+   "ms": 302
   },
   {
    "url": "http://www.q-net.or.kr/site/customs",
@@ -821,7 +821,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 340
+   "ms": 297
   },
   {
    "url": "http://www.q-net.or.kr/site/gamaeng",
@@ -831,7 +831,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 339
+   "ms": 325
   },
   {
    "url": "http://www.q-net.or.kr/site/gamjeong",
@@ -841,7 +841,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 331
+   "ms": 335
   },
   {
    "url": "http://www.q-net.or.kr/site/geomryang",
@@ -851,7 +851,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 312
+   "ms": 298
   },
   {
    "url": "http://www.q-net.or.kr/site/geomsu",
@@ -861,7 +861,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 288
+   "ms": 294
   },
   {
    "url": "http://www.q-net.or.kr/site/haengjung",
@@ -871,7 +871,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 290
+   "ms": 341
   },
   {
    "url": "http://www.q-net.or.kr/site/hotelg",
@@ -881,7 +881,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 330
+   "ms": 290
   },
   {
    "url": "http://www.q-net.or.kr/site/hotelm",
@@ -891,7 +891,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 322
+   "ms": 339
   },
   {
    "url": "http://www.q-net.or.kr/site/hotels",
@@ -901,7 +901,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 299
+   "ms": 307
   },
   {
    "url": "http://www.q-net.or.kr/site/housing",
@@ -911,7 +911,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 303
+   "ms": 337
   },
   {
    "url": "http://www.q-net.or.kr/site/indusafe",
@@ -921,7 +921,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 327
+   "ms": 338
   },
   {
    "url": "http://www.q-net.or.kr/site/indusani",
@@ -931,7 +931,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 295
+   "ms": 337
   },
   {
    "url": "http://www.q-net.or.kr/site/interpreter",
@@ -941,7 +941,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 298
+   "ms": 330
   },
   {
    "url": "http://www.q-net.or.kr/site/jeongsoo",
@@ -951,7 +951,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 337
+   "ms": 304
   },
   {
    "url": "http://www.q-net.or.kr/site/jidosa",
@@ -961,7 +961,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 297
+   "ms": 300
   },
   {
    "url": "http://www.q-net.or.kr/site/junggae",
@@ -971,7 +971,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 333
+   "ms": 296
   },
   {
    "url": "http://www.q-net.or.kr/site/kyungmae",
@@ -981,7 +981,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 303
+   "ms": 332
   },
   {
    "url": "http://www.q-net.or.kr/site/loss",
@@ -991,7 +991,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 342
+   "ms": 335
   },
   {
    "url": "http://www.q-net.or.kr/site/nomu",
@@ -1001,7 +1001,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 299
+   "ms": 302
   },
   {
    "url": "http://www.q-net.or.kr/site/nongsanmul",
@@ -1011,7 +1011,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 299
+   "ms": 332
   },
   {
    "url": "http://www.q-net.or.kr/site/patent",
@@ -1021,7 +1021,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 301
+   "ms": 300
   },
   {
    "url": "http://www.q-net.or.kr/site/sangdamsa",
@@ -1031,7 +1031,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 301
+   "ms": 292
   },
   {
    "url": "http://www.q-net.or.kr/site/sbanjeon",
@@ -1041,7 +1041,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 331
+   "ms": 337
   },
   {
    "url": "http://www.q-net.or.kr/site/sbsiseol",
@@ -1051,7 +1051,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 331
+   "ms": 336
   },
   {
    "url": "http://www.q-net.or.kr/site/security",
@@ -1061,7 +1061,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 331
+   "ms": 336
   },
   {
    "url": "http://www.ref.or.kr",
@@ -1101,7 +1101,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1252
+   "ms": 1125
   },
   {
    "url": "http://www.tchrm.or.kr",
@@ -1129,9 +1129,9 @@
    "source": "cert/data/certifications.json",
    "verdict": "error",
    "http": null,
-   "final": "http://www.tta.or.kr/",
+   "final": null,
    "error": "Remote end closed connection without response",
-   "ms": 275,
+   "ms": 282,
    "retried": true
   },
   {
@@ -1162,7 +1162,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1452
+   "ms": 1421
   },
   {
    "url": "https://1350.moel.go.kr/rtmview.do?id=1000324861",
@@ -1172,7 +1172,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 769
+   "ms": 701
   },
   {
    "url": "https://acei.arte.or.kr",
@@ -1192,7 +1192,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1124
+   "ms": 996
   },
   {
    "url": "https://aiincontext.com/articles/ai-exposed-jobs-in-china-fell-10-points-faster-bloomberg-finds",
@@ -1202,7 +1202,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1045
+   "ms": 117
   },
   {
    "url": "https://ailicense.nias.go.kr",
@@ -1220,9 +1220,9 @@
    "source": "cert/data/certifications.json",
    "verdict": "blocked_allowlisted",
    "http": 403,
-   "final": "https://alok.co.kr/",
+   "final": null,
    "error": "HTTP 403 (허용표 — 조치 없음)",
-   "ms": 2387
+   "ms": 1037
   },
   {
    "url": "https://archive.org/details/choosingavocati00parsgoog",
@@ -1232,7 +1232,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1205
+   "ms": 445
   },
   {
    "url": "https://auditor.nia.or.kr/",
@@ -1242,7 +1242,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 671
+   "ms": 795
   },
   {
    "url": "https://bea.kemco.or.kr",
@@ -1272,7 +1272,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 579
+   "ms": 982
   },
   {
    "url": "https://busanjob.net/",
@@ -1292,7 +1292,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1547
+   "ms": 1461
   },
   {
    "url": "https://cafe.daum.net/swsw2011",
@@ -1302,7 +1302,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1026
+   "ms": 890
   },
   {
    "url": "https://care.idolbom.go.kr/dolbomi/",
@@ -1312,7 +1312,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1873
+   "ms": 1910
   },
   {
    "url": "https://career.doosan.com/",
@@ -1322,7 +1322,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 738
+   "ms": 317
   },
   {
    "url": "https://career.rememberapp.co.kr/",
@@ -1332,7 +1332,7 @@
    "http": 200,
    "final": null,
    "error": "봇 차단 — 브라우저로는 열린다",
-   "ms": 579
+   "ms": 649
   },
   {
    "url": "https://careers.kakao.com/",
@@ -1342,7 +1342,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 999
+   "ms": 964
   },
   {
    "url": "https://careers.lg.com/",
@@ -1352,7 +1352,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 380
+   "ms": 340
   },
   {
    "url": "https://careers.ncsoft.com/",
@@ -1362,7 +1362,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1025
+   "ms": 902
   },
   {
    "url": "https://careers.nexon.com/",
@@ -1372,7 +1372,7 @@
    "http": 403,
    "final": null,
    "error": "HTTP 403 (허용표 — 조치 없음)",
-   "ms": 53
+   "ms": 69
   },
   {
    "url": "https://ccmm.kpc.or.kr",
@@ -1392,7 +1392,7 @@
    "http": 302,
    "final": "https://certi.kidi.or.kr:10443/",
    "error": "HTTP 302 (허용표 — 조치 없음)",
-   "ms": 1240
+   "ms": 1487
   },
   {
    "url": "https://chuksaro.nias.go.kr/ailicense/index.do",
@@ -1402,7 +1402,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 975
+   "ms": 1213
   },
   {
    "url": "https://chungnam.work.go.kr/",
@@ -1412,7 +1412,7 @@
    "http": null,
    "final": null,
    "error": "시간 초과 (허용표 — 조치 없음)",
-   "ms": 8009
+   "ms": 8011
   },
   {
    "url": "https://counselor.ccrs.or.kr/ccedu/main/main.do",
@@ -1422,7 +1422,7 @@
    "http": null,
    "final": null,
    "error": "시간 초과 (허용표 — 조치 없음)",
-   "ms": 8014
+   "ms": 8011
   },
   {
    "url": "https://cp.kaiot.or.kr/main/index.nx",
@@ -1432,7 +1432,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 992
+   "ms": 993
   },
   {
    "url": "https://cpa.fss.or.kr",
@@ -1452,7 +1452,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1220
+   "ms": 1044
   },
   {
    "url": "https://creativecommons.org/licenses/by/4.0/",
@@ -1462,7 +1462,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 62
+   "ms": 56
   },
   {
    "url": "https://dart.fss.or.kr/",
@@ -1472,7 +1472,7 @@
    "http": null,
    "final": null,
    "error": "시간 초과 (허용표 — 조치 없음)",
-   "ms": 8011
+   "ms": 8013
   },
   {
    "url": "https://datatrade.kodia.kr/",
@@ -1482,7 +1482,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1859
+   "ms": 1846
   },
   {
    "url": "https://ecos.bok.or.kr",
@@ -1492,7 +1492,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 726
+   "ms": 688
   },
   {
    "url": "https://edu.kmiti.or.kr",
@@ -1500,9 +1500,9 @@
    "source": "cert/data/certifications.json",
    "verdict": "timeout",
    "http": null,
-   "final": "https://edu.kmiti.or.kr/",
+   "final": null,
    "error": "시간 초과",
-   "ms": 10010
+   "ms": 10013
   },
   {
    "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=288091&topic=C",
@@ -1512,7 +1512,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2898
+   "ms": 2856
   },
   {
    "url": "https://eis.work24.go.kr/",
@@ -1522,7 +1522,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 942
+   "ms": 702
   },
   {
    "url": "https://epstopik.hrdkorea.or.kr",
@@ -1542,7 +1542,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 576
+   "ms": 714
   },
   {
    "url": "https://exam.koreanurse.or.kr",
@@ -1562,7 +1562,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2447
+   "ms": 1144
   },
   {
    "url": "https://exam.scourt.go.kr",
@@ -1582,7 +1582,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 844
+   "ms": 778
   },
   {
    "url": "https://flex.hufs.ac.kr/flex/index.do",
@@ -1592,7 +1592,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1615
+   "ms": 1418
   },
   {
    "url": "https://forensickorea.org/",
@@ -1602,7 +1602,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 655
+   "ms": 690
   },
   {
    "url": "https://fotilms.forest.go.kr",
@@ -1622,7 +1622,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 542
+   "ms": 686
   },
   {
    "url": "https://franchise.ftc.go.kr/",
@@ -1632,7 +1632,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 653
+   "ms": 580
   },
   {
    "url": "https://ftims.forest.go.kr",
@@ -1652,7 +1652,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 3003
+   "ms": 2923
   },
   {
    "url": "https://github.com/ccttsi/jobcounsel/tree/main/company/data",
@@ -1662,7 +1662,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1055
+   "ms": 516
   },
   {
    "url": "https://github.com/ccttsi/jobcounsel/tree/main/taxonomy/data",
@@ -1672,7 +1672,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 757
+   "ms": 430
   },
   {
    "url": "https://gjjobgo.com/",
@@ -1682,7 +1682,7 @@
    "http": null,
    "final": null,
    "error": "시간 초과",
-   "ms": 10009
+   "ms": 10011
   },
   {
    "url": "https://gongmuwon.gosi.kr/",
@@ -1692,7 +1692,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 525
+   "ms": 438
   },
   {
    "url": "https://groupby.kr/",
@@ -1702,7 +1702,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 871
+   "ms": 642
   },
   {
    "url": "https://hiddenscout.stibee.com/p/16",
@@ -1712,7 +1712,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 574
+   "ms": 919
   },
   {
    "url": "https://hrd.korcham.net/",
@@ -1742,7 +1742,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1000
+   "ms": 956
   },
   {
    "url": "https://iccwbo.org",
@@ -1752,7 +1752,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 86
+   "ms": 231
   },
   {
    "url": "https://ich.org/",
@@ -1762,7 +1762,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1055
+   "ms": 1568
   },
   {
    "url": "https://imsm.kcg.go.kr/CLMS/main.do",
@@ -1772,7 +1772,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1356
+   "ms": 1963
   },
   {
    "url": "https://insight.wanted.co.kr/",
@@ -1792,7 +1792,7 @@
    "http": 200,
    "final": null,
    "error": "봇 차단 — 브라우저로는 열린다",
-   "ms": 589
+   "ms": 583
   },
   {
    "url": "https://jeju.work.go.kr/",
@@ -1802,7 +1802,7 @@
    "http": null,
    "final": null,
    "error": "시간 초과 (허용표 — 조치 없음)",
-   "ms": 8010
+   "ms": 8011
   },
   {
    "url": "https://job.alio.go.kr/",
@@ -1812,7 +1812,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 422
+   "ms": 486
   },
   {
    "url": "https://job.cleaneye.go.kr/",
@@ -1822,7 +1822,7 @@
    "http": null,
    "final": null,
    "error": "시간 초과 (허용표 — 조치 없음)",
-   "ms": 8010
+   "ms": 8013
   },
   {
    "url": "https://job.daegu.go.kr/",
@@ -1832,7 +1832,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 807
+   "ms": 762
   },
   {
    "url": "https://job.giba.or.kr/",
@@ -1842,7 +1842,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2049
+   "ms": 2039
   },
   {
    "url": "https://job.gwd.go.kr/",
@@ -1852,7 +1852,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 710
+   "ms": 821
   },
   {
    "url": "https://job.jeonnam-gwangju.go.kr/",
@@ -1872,7 +1872,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 998
+   "ms": 1185
   },
   {
    "url": "https://job.seoul.go.kr/",
@@ -1882,7 +1882,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 428
+   "ms": 606
   },
   {
    "url": "https://job.shinsegae.com/",
@@ -1892,7 +1892,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1416
+   "ms": 3712
   },
   {
    "url": "https://job.ubpi.or.kr/job/main.do",
@@ -1902,7 +1902,7 @@
    "http": 200,
    "final": null,
    "error": "TLS 중간 인증서 누락 — 서버는 정상 응답(브라우저는 열린다)",
-   "ms": 681
+   "ms": 661
   },
   {
    "url": "https://jobs.daangn.com/",
@@ -1912,7 +1912,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1158
+   "ms": 838
   },
   {
    "url": "https://jumpit.saramin.co.kr/",
@@ -1922,7 +1922,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 867
+   "ms": 861
   },
   {
    "url": "https://kassw.or.kr",
@@ -1942,7 +1942,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 958
+   "ms": 880
   },
   {
    "url": "https://kess.kedi.re.kr",
@@ -1962,7 +1962,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1403
+   "ms": 1835
   },
   {
    "url": "https://kind.krx.co.kr/",
@@ -1972,7 +1972,7 @@
    "http": 200,
    "final": null,
    "error": "봇 차단 — 브라우저로는 열린다",
-   "ms": 369
+   "ms": 223
   },
   {
    "url": "https://klp.korean.go.kr/certif/",
@@ -1982,7 +1982,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1109
+   "ms": 1207
   },
   {
    "url": "https://kmong.com/",
@@ -1992,7 +1992,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 897
+   "ms": 850
   },
   {
    "url": "https://koreanair.recruiter.co.kr/career/home",
@@ -2002,7 +2002,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 547
+   "ms": 557
   },
   {
    "url": "https://kosha.or.kr/landing",
@@ -2012,7 +2012,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 705
+   "ms": 855
   },
   {
    "url": "https://kosid.or.kr/",
@@ -2022,7 +2022,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 3536
+   "ms": 2024
   },
   {
    "url": "https://kosis.kr",
@@ -2048,11 +2048,11 @@
    "url": "https://kosis.kr/index/index.do",
    "host": "kosis.kr",
    "source": "portals/data/portals.json",
-   "verdict": "blocked_allowlisted",
-   "http": null,
+   "verdict": "ok",
+   "http": 200,
    "final": null,
-   "error": "시간 초과 (허용표 — 조치 없음)",
-   "ms": 8021
+   "error": null,
+   "ms": 2175
   },
   {
    "url": "https://kr.indeed.com/",
@@ -2062,7 +2062,7 @@
    "http": 403,
    "final": null,
    "error": "HTTP 403 (허용표 — 조치 없음)",
-   "ms": 66
+   "ms": 53
   },
   {
    "url": "https://kreditjob.com/",
@@ -2080,9 +2080,9 @@
    "source": "valuechain/data/industries.json",
    "verdict": "error",
    "http": null,
-   "final": "https://kssc.kostat.go.kr/",
+   "final": null,
    "error": "TLS 인증서 오류",
-   "ms": 688
+   "ms": 697
   },
   {
    "url": "https://kssc.mods.go.kr:8443/",
@@ -2092,7 +2092,7 @@
    "http": null,
    "final": null,
    "error": "연결 거부·끊김 (허용표 — 조치 없음)",
-   "ms": 140
+   "ms": 138
   },
   {
    "url": "https://kteacher.korean.go.kr",
@@ -2122,7 +2122,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1473
+   "ms": 1225
   },
   {
    "url": "https://kwwa.step.or.kr",
@@ -2142,7 +2142,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2343
+   "ms": 2015
   },
   {
    "url": "https://labor.moel.go.kr/",
@@ -2152,7 +2152,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1269
+   "ms": 788
   },
   {
    "url": "https://laborstat.moel.go.kr",
@@ -2162,7 +2162,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1308
+   "ms": 1570
   },
   {
    "url": "https://lems.seaman.or.kr",
@@ -2182,7 +2182,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1510
+   "ms": 1419
   },
   {
    "url": "https://lic.kotsa.or.kr",
@@ -2202,7 +2202,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 457
+   "ms": 523
   },
   {
    "url": "https://lic.welfare.net",
@@ -2232,7 +2232,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1715
+   "ms": 1611
   },
   {
    "url": "https://license.kins.re.kr",
@@ -2252,7 +2252,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2048
+   "ms": 643
   },
   {
    "url": "https://license.korcham.net",
@@ -2272,7 +2272,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 706
+   "ms": 408
   },
   {
    "url": "https://license.korcham.net/co/examguide03.do?cd=0202&mm=34",
@@ -2282,7 +2282,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1198
+   "ms": 1182
   },
   {
    "url": "https://license.kpc.or.kr/qplus/lsm/",
@@ -2292,7 +2292,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 865
+   "ms": 522
   },
   {
    "url": "https://linkareer.com/",
@@ -2302,7 +2302,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1266
+   "ms": 1353
   },
   {
    "url": "https://lledu.nile.or.kr/",
@@ -2312,7 +2312,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1444
+   "ms": 1286
   },
   {
    "url": "https://local.gosi.go.kr/",
@@ -2322,7 +2322,7 @@
    "http": null,
    "final": null,
    "error": "시간 초과 (허용표 — 조치 없음)",
-   "ms": 8010
+   "ms": 8016
   },
   {
    "url": "https://m.korea.kr/multi/visualNewsView.do?newsId=148975088",
@@ -2332,7 +2332,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2736
+   "ms": 2895
   },
   {
    "url": "https://manpower.co.kr/",
@@ -2342,7 +2342,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1746
+   "ms": 1526
   },
   {
    "url": "https://min24.energy.or.kr/nbea/",
@@ -2352,7 +2352,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 804
+   "ms": 3025
   },
   {
    "url": "https://minwon.moel.go.kr/",
@@ -2362,7 +2362,7 @@
    "http": null,
    "final": null,
    "error": "시간 초과",
-   "ms": 10011
+   "ms": 10018
   },
   {
    "url": "https://mods.go.kr/board.es?act=view&bid=210&list_no=437676&mid=a10301010000",
@@ -2372,7 +2372,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2398
+   "ms": 2466
   },
   {
    "url": "https://mods.go.kr/board.es?act=view&bid=216&list_no=447747&mid=a10301050100",
@@ -2392,7 +2392,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 3167
+   "ms": 2768
   },
   {
    "url": "https://mods.go.kr/index.es?sid=a1",
@@ -2402,7 +2402,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2780
+   "ms": 1915
   },
   {
    "url": "https://moel.go.kr/common/downloadFile.do?bbs_id=23&bbs_seq=20260200945&file_ext=pdf",
@@ -2412,7 +2412,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 621
+   "ms": 449
   },
   {
    "url": "https://moel.go.kr/common/downloadFile.do?bbs_id=9&bbs_seq=20251101287&file_ext=pdf&file_seq=20251102165",
@@ -2422,7 +2422,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 7177
+   "ms": 6540
   },
   {
    "url": "https://moel.go.kr/news/enews/report/enewsView.do?news_seq=20162",
@@ -2432,7 +2432,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2914
+   "ms": 2327
   },
   {
    "url": "https://namudr.kifds.or.kr/main.do",
@@ -2442,7 +2442,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1013
+   "ms": 1312
   },
   {
    "url": "https://namudr.kofpi.or.kr",
@@ -2450,9 +2450,9 @@
    "source": "cert/data/certifications.json",
    "verdict": "timeout",
    "http": null,
-   "final": "https://namudr.kofpi.or.kr/",
+   "final": null,
    "error": "시간 초과",
-   "ms": 10010
+   "ms": 10015
   },
   {
    "url": "https://nlrc.go.kr/nlrc/main/main.do",
@@ -2462,7 +2462,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1533
+   "ms": 1836
   },
   {
    "url": "https://npas.mois.go.kr/",
@@ -2472,7 +2472,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1131
+   "ms": 838
   },
   {
    "url": "https://oica.net/auto-industry-growth-shifted-east-in-2025-amid-global-repositioning/",
@@ -2482,7 +2482,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2682
+   "ms": 2750
   },
   {
    "url": "https://opendart.fss.or.kr/",
@@ -2492,7 +2492,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 992
+   "ms": 1008
   },
   {
    "url": "https://pmo.or.kr/",
@@ -2502,7 +2502,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1323
+   "ms": 1575
   },
   {
    "url": "https://preterview.com/guide/public-enterprise-interview-preparation",
@@ -2512,7 +2512,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 758
+   "ms": 1077
   },
   {
    "url": "https://programmers.co.kr/",
@@ -2522,7 +2522,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 693
+   "ms": 238
   },
   {
    "url": "https://programmers.co.kr/ai-assessment/insight/ai-competency-assessment-hiring-trends",
@@ -2532,7 +2532,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1008
+   "ms": 482
   },
   {
    "url": "https://qtest.mcee.go.kr/qt/main.do",
@@ -2542,7 +2542,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 771
+   "ms": 1165
   },
   {
    "url": "https://qtest.me.go.kr",
@@ -2550,9 +2550,9 @@
    "source": "cert/data/certifications.json",
    "verdict": "error",
    "http": null,
-   "final": "https://qtest.me.go.kr/",
+   "final": null,
    "error": "TLS 인증서 오류",
-   "ms": 701
+   "ms": 593
   },
   {
    "url": "https://recruit.cj.net/",
@@ -2562,7 +2562,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 555
+   "ms": 910
   },
   {
    "url": "https://recruit.lotte.co.kr/",
@@ -2572,7 +2572,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1555
+   "ms": 1323
   },
   {
    "url": "https://recruit.navercorp.com/",
@@ -2582,7 +2582,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 963
+   "ms": 1309
   },
   {
    "url": "https://recruit.posco.co.kr/",
@@ -2602,7 +2602,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 443
+   "ms": 469
   },
   {
    "url": "https://saeil.mogef.go.kr",
@@ -2622,7 +2622,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1888
+   "ms": 1913
   },
   {
    "url": "https://saeil.mogef.go.kr/hom/jobOffer/jobOfferInternIntro.do",
@@ -2632,7 +2632,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1121
+   "ms": 1132
   },
   {
    "url": "https://seirock.com/post-group-discussion-pt-interview",
@@ -2642,7 +2642,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 193
+   "ms": 111
   },
   {
    "url": "https://sesac.seoul.kr/",
@@ -2652,7 +2652,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 736
+   "ms": 860
   },
   {
    "url": "https://sldict.korean.go.kr/kslteacher/main/main.do",
@@ -2662,7 +2662,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1565
+   "ms": 1439
   },
   {
    "url": "https://slitt.deafkorea.com/main/",
@@ -2672,7 +2672,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 934
+   "ms": 1003
   },
   {
    "url": "https://sminfo.mss.go.kr/cm/sv/CSV001R0.do",
@@ -2682,7 +2682,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1993
+   "ms": 1741
   },
   {
    "url": "https://soomgo.com/",
@@ -2692,7 +2692,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1080
+   "ms": 951
   },
   {
    "url": "https://sportsjobalio.com/",
@@ -2702,7 +2702,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1153
+   "ms": 1033
   },
   {
    "url": "https://sqms.kspo.or.kr",
@@ -2722,7 +2722,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1237
+   "ms": 1126
   },
   {
    "url": "https://step.or.kr/",
@@ -2742,7 +2742,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 799
+   "ms": 816
   },
   {
    "url": "https://talent.hyundai.com/main/netFunnel.hc",
@@ -2752,7 +2752,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 467
+   "ms": 491
   },
   {
    "url": "https://tchrm.or.kr/",
@@ -2762,7 +2762,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1526
+   "ms": 1441
   },
   {
    "url": "https://thevc.kr/",
@@ -2772,7 +2772,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1557
+   "ms": 1383
   },
   {
    "url": "https://toss.im/career",
@@ -2782,7 +2782,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1397
+   "ms": 1352
   },
   {
    "url": "https://toss.im/career/jobs",
@@ -2812,7 +2812,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1140
+   "ms": 1223
   },
   {
    "url": "https://web.hanja114.org/common/main/main.do",
@@ -2822,7 +2822,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1371
+   "ms": 1091
   },
   {
    "url": "https://worldsteel.org/media/press-releases/2026/october-2026-crude-steel-production/",
@@ -2832,7 +2832,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1907
+   "ms": 1814
   },
   {
    "url": "https://www.1577-0365.or.kr/",
@@ -2842,7 +2842,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1448
+   "ms": 1333
   },
   {
    "url": "https://www.4insure.or.kr/",
@@ -2852,7 +2852,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1011
+   "ms": 1286
   },
   {
    "url": "https://www.50plus.or.kr/",
@@ -2862,7 +2862,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2613
+   "ms": 2162
   },
   {
    "url": "https://www.abeek.or.kr",
@@ -2872,7 +2872,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1547
+   "ms": 1452
   },
   {
    "url": "https://www.agrohealing.go.kr/sf/crfrmr/testGuid/retrieveTestGuid.do",
@@ -2882,7 +2882,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2114
+   "ms": 1973
   },
   {
    "url": "https://www.alba.co.kr/",
@@ -2892,7 +2892,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1659
+   "ms": 1580
   },
   {
    "url": "https://www.albamon.com/",
@@ -2902,7 +2902,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 211
+   "ms": 43
   },
   {
    "url": "https://www.alio.go.kr",
@@ -2912,7 +2912,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1494
+   "ms": 1224
   },
   {
    "url": "https://www.alio.go.kr/main.do",
@@ -2922,7 +2922,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1473
+   "ms": 1456
   },
   {
    "url": "https://www.alioplus.go.kr/",
@@ -2932,7 +2932,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2320
+   "ms": 2204
   },
   {
    "url": "https://www.apqa.go.kr/listindexWebAction.do",
@@ -2942,7 +2942,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2483
+   "ms": 2565
   },
   {
    "url": "https://www.archives.go.kr",
@@ -2962,7 +2962,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2567
+   "ms": 2724
   },
   {
    "url": "https://www.bcdm.or.kr/",
@@ -2972,7 +2972,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1646
+   "ms": 1260
   },
   {
    "url": "https://www.bctp.or.kr",
@@ -2992,7 +2992,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 5026
+   "ms": 3871
   },
   {
    "url": "https://www.blindrecruit.com/",
@@ -3002,7 +3002,7 @@
    "http": null,
    "final": null,
    "error": "TLS 인증서 오류",
-   "ms": 207
+   "ms": 234
   },
   {
    "url": "https://www.bls.gov/ces/",
@@ -3012,7 +3012,7 @@
    "http": 200,
    "final": null,
    "error": "봇 차단 — 브라우저로는 열린다",
-   "ms": 165
+   "ms": 517
   },
   {
    "url": "https://www.bls.gov/soc/2018/crosswalks.htm",
@@ -3022,7 +3022,7 @@
    "http": 200,
    "final": null,
    "error": "봇 차단 — 브라우저로는 열린다",
-   "ms": 379
+   "ms": 333
   },
   {
    "url": "https://www.bls.gov/soc/soccrosswalks.htm",
@@ -3032,7 +3032,7 @@
    "http": 200,
    "final": null,
    "error": "봇 차단 — 브라우저로는 열린다",
-   "ms": 291
+   "ms": 278
   },
   {
    "url": "https://www.bok.or.kr",
@@ -3052,7 +3052,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 594
+   "ms": 558
   },
   {
    "url": "https://www.bok.or.kr/portal/main/main.do",
@@ -3062,7 +3062,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1740
+   "ms": 1657
   },
   {
    "url": "https://www.bokjiro.go.kr/",
@@ -3082,7 +3082,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 491
+   "ms": 405
   },
   {
    "url": "https://www.braintrainer.or.kr/index.asp",
@@ -3092,17 +3092,17 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1111
+   "ms": 1070
   },
   {
    "url": "https://www.busan.go.kr/woman/whintern",
    "host": "www.busan.go.kr",
    "source": "policy-match/data/policy.json",
-   "verdict": "blocked_allowlisted",
-   "http": null,
+   "verdict": "ok",
+   "http": 200,
    "final": null,
-   "error": "TLS 인증서 오류 (허용표 — 조치 없음)",
-   "ms": 330
+   "error": null,
+   "ms": 998
   },
   {
    "url": "https://www.campuspick.com/",
@@ -3112,7 +3112,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 416
+   "ms": 407
   },
   {
    "url": "https://www.career.co.kr/",
@@ -3122,7 +3122,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2875
+   "ms": 2781
   },
   {
    "url": "https://www.career.go.kr",
@@ -3152,7 +3152,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1604
+   "ms": 1105
   },
   {
    "url": "https://www.career.go.kr/cnet/front/openapi/openApiJobCenter.do",
@@ -3162,7 +3162,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1472
+   "ms": 1013
   },
   {
    "url": "https://www.career.go.kr/cnet/front/openapi/openApiMajorCenter.do",
@@ -3172,7 +3172,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1256
+   "ms": 1049
   },
   {
    "url": "https://www.catch.co.kr/",
@@ -3182,7 +3182,7 @@
    "http": 403,
    "final": null,
    "error": "HTTP 403 (허용표 — 조치 없음)",
-   "ms": 802
+   "ms": 545
   },
   {
    "url": "https://www.cb.or.kr",
@@ -3192,7 +3192,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 582
+   "ms": 636
   },
   {
    "url": "https://www.cb.or.kr/",
@@ -3202,7 +3202,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 616
+   "ms": 988
   },
   {
    "url": "https://www.ceia.re.kr",
@@ -3210,9 +3210,9 @@
    "source": "cert/data/certifications.json",
    "verdict": "error",
    "http": null,
-   "final": "https://www.ceia.re.kr/",
+   "final": null,
    "error": "TLS 인증서 오류",
-   "ms": 858
+   "ms": 827
   },
   {
    "url": "https://www.cepa.or.kr/common/downloadBoardFile.do?seq=8853",
@@ -3222,7 +3222,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1734
+   "ms": 1701
   },
   {
    "url": "https://www.chungbuk.go.kr/jobinfo/index.do",
@@ -3232,7 +3232,7 @@
    "http": null,
    "final": null,
    "error": "연결 거부·끊김 (허용표 — 조치 없음)",
-   "ms": 547
+   "ms": 839
   },
   {
    "url": "https://www.cica.or.kr",
@@ -3240,9 +3240,9 @@
    "source": "cert/data/certifications.json",
    "verdict": "blocked_allowlisted",
    "http": null,
-   "final": "https://www.cica.or.kr/",
+   "final": null,
    "error": "시간 초과 (허용표 — 조치 없음)",
-   "ms": 8010
+   "ms": 8012
   },
   {
    "url": "https://www.cleaneye.go.kr/",
@@ -3252,7 +3252,7 @@
    "http": null,
    "final": null,
    "error": "시간 초과 (허용표 — 조치 없음)",
-   "ms": 8009
+   "ms": 8012
   },
   {
    "url": "https://www.comwel.or.kr/comwel/main.jsp",
@@ -3262,7 +3262,7 @@
    "http": 400,
    "final": null,
    "error": "HTTP 400 (허용표 — 조치 없음)",
-   "ms": 1059
+   "ms": 810
   },
   {
    "url": "https://www.cookjob.co.kr/",
@@ -3272,7 +3272,7 @@
    "http": null,
    "final": null,
    "error": "시간 초과",
-   "ms": 10010
+   "ms": 10012
   },
   {
    "url": "https://www.coupang.jobs/kr/",
@@ -3282,7 +3282,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 410
+   "ms": 419
   },
   {
    "url": "https://www.cq.or.kr",
@@ -3302,7 +3302,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1273
+   "ms": 1223
   },
   {
    "url": "https://www.customs.go.kr",
@@ -3312,7 +3312,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 470
+   "ms": 2062
   },
   {
    "url": "https://www.dapa.go.kr",
@@ -3322,7 +3322,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 786
+   "ms": 925
   },
   {
    "url": "https://www.data.go.kr/data/15000115/openapi.do",
@@ -3332,7 +3332,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1479
+   "ms": 2425
   },
   {
    "url": "https://www.data.go.kr/data/15014632/fileData.do",
@@ -3342,7 +3342,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1041
+   "ms": 2752
   },
   {
    "url": "https://www.data.go.kr/data/15025329/openapi.do",
@@ -3352,7 +3352,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2419
+   "ms": 2418
   },
   {
    "url": "https://www.data.go.kr/data/15043184/openapi.do",
@@ -3362,7 +3362,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1326
+   "ms": 2460
   },
   {
    "url": "https://www.data.go.kr/data/15043459/openapi.do",
@@ -3372,7 +3372,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1413
+   "ms": 2341
   },
   {
    "url": "https://www.data.go.kr/data/15053153/fileData.do",
@@ -3382,7 +3382,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2159
+   "ms": 2565
   },
   {
    "url": "https://www.data.go.kr/data/15061941/fileData.do",
@@ -3392,7 +3392,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1915
+   "ms": 2779
   },
   {
    "url": "https://www.data.go.kr/data/15069557/fileData.do",
@@ -3402,7 +3402,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1051
+   "ms": 2388
   },
   {
    "url": "https://www.data.go.kr/data/15074408/openapi.do",
@@ -3412,7 +3412,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1745
+   "ms": 2357
   },
   {
    "url": "https://www.data.go.kr/data/15075600/fileData.do",
@@ -3422,7 +3422,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2340
+   "ms": 2943
   },
   {
    "url": "https://www.data.go.kr/data/15081808/openapi.do",
@@ -3432,7 +3432,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1859
+   "ms": 2618
   },
   {
    "url": "https://www.data.go.kr/data/15082998/fileData.do",
@@ -3442,7 +3442,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1574
+   "ms": 2811
   },
   {
    "url": "https://www.data.go.kr/data/15083321/fileData.do",
@@ -3452,7 +3452,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1104
+   "ms": 2958
   },
   {
    "url": "https://www.data.go.kr/data/15086447/openapi.do",
@@ -3462,7 +3462,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1283
+   "ms": 3064
   },
   {
    "url": "https://www.data.go.kr/data/15089380/openapi.do",
@@ -3472,7 +3472,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1071
+   "ms": 2585
   },
   {
    "url": "https://www.data.go.kr/data/15090299/fileData.do",
@@ -3482,7 +3482,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1753
+   "ms": 2878
   },
   {
    "url": "https://www.data.go.kr/data/15103571/fileData.do",
@@ -3492,7 +3492,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1823
+   "ms": 2305
   },
   {
    "url": "https://www.data.go.kr/data/15112802/fileData.do",
@@ -3502,7 +3502,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1456
+   "ms": 2601
   },
   {
    "url": "https://www.data.go.kr/data/15125273/openapi.do",
@@ -3512,7 +3512,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2082
+   "ms": 2712
   },
   {
    "url": "https://www.data.go.kr/data/15139338/fileData.do",
@@ -3522,7 +3522,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1528
+   "ms": 2202
   },
   {
    "url": "https://www.data.go.kr/data/15144767/fileData.do",
@@ -3532,7 +3532,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 981
+   "ms": 2102
   },
   {
    "url": "https://www.data.go.kr/data/15154290/fileData.do",
@@ -3542,7 +3542,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1046
+   "ms": 2494
   },
   {
    "url": "https://www.data.go.kr/data/15155201/fileData.do",
@@ -3552,7 +3552,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1421
+   "ms": 2763
   },
   {
    "url": "https://www.data.go.kr/data/15158873/fileData.do",
@@ -3562,7 +3562,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1040
+   "ms": 2403
   },
   {
    "url": "https://www.data.go.kr/data/3038404/fileData.do",
@@ -3572,7 +3572,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1156
+   "ms": 2751
   },
   {
    "url": "https://www.data.go.kr/data/3059204/fileData.do",
@@ -3582,7 +3582,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1025
+   "ms": 2739
   },
   {
    "url": "https://www.designerjob.co.kr/",
@@ -3592,7 +3592,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 3636
+   "ms": 2986
   },
   {
    "url": "https://www.e-unwto.org/doi/abs/10.18111/wtobarometereng.2026.24.1.3",
@@ -3602,7 +3602,7 @@
    "http": 403,
    "final": null,
    "error": "HTTP 403 (허용표 — 조치 없음)",
-   "ms": 83
+   "ms": 57
   },
   {
    "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1730387",
@@ -3623,7 +3623,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 809
+   "ms": 824
   },
   {
    "url": "https://www.edujob.co.kr/",
@@ -3633,7 +3633,7 @@
    "http": null,
    "final": null,
    "error": "TLS 인증서 오류",
-   "ms": 1733
+   "ms": 1707
   },
   {
    "url": "https://www.egroup.go.kr/",
@@ -3643,7 +3643,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 936
+   "ms": 893
   },
   {
    "url": "https://www.ei.go.kr/",
@@ -3653,7 +3653,7 @@
    "http": null,
    "final": null,
    "error": "시간 초과",
-   "ms": 10011
+   "ms": 10010
   },
   {
    "url": "https://www.eia.gov/outlooks/steo/report/global_oil.php",
@@ -3663,7 +3663,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 314
+   "ms": 317
   },
   {
    "url": "https://www.ekape.or.kr",
@@ -3683,7 +3683,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 8010
+   "ms": 4952
   },
   {
    "url": "https://www.ekr.or.kr/",
@@ -3693,7 +3693,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2650
+   "ms": 2984
   },
   {
    "url": "https://www.eps.go.kr/",
@@ -3703,7 +3703,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1071
+   "ms": 903
   },
   {
    "url": "https://www.etnews.com/20260109000170",
@@ -3713,7 +3713,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 574
+   "ms": 677
   },
   {
    "url": "https://www.fao.org/newsroom/detail/fao-food-price-index-edges-down-in-october-amid-subdued-demand/en",
@@ -3734,7 +3734,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 668
+   "ms": 631
   },
   {
    "url": "https://www.fsc.go.kr",
@@ -3754,7 +3754,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1320
+   "ms": 1393
   },
   {
    "url": "https://www.fss.or.kr",
@@ -3774,7 +3774,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2275
+   "ms": 2674
   },
   {
    "url": "https://www.ftc.go.kr",
@@ -3784,7 +3784,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 478
+   "ms": 615
   },
   {
    "url": "https://www.ftc.go.kr/",
@@ -3794,7 +3794,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1130
+   "ms": 563
   },
   {
    "url": "https://www.g-enews.com/article/Global-Biz/2026/07/2026073020335398429a1f309431_1",
@@ -3804,17 +3804,17 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2429
+   "ms": 2450
   },
   {
    "url": "https://www.gamejob.co.kr/main/home",
    "host": "www.gamejob.co.kr",
    "source": "portals/data/portals.json",
-   "verdict": "ok",
-   "http": 200,
+   "verdict": "blocked_allowlisted",
+   "http": null,
    "final": null,
-   "error": null,
-   "ms": 1220
+   "error": "시간 초과 (허용표 — 조치 없음)",
+   "ms": 8012
   },
   {
    "url": "https://www.gjf.or.kr/",
@@ -3824,7 +3824,7 @@
    "http": 200,
    "final": "https://www.gjf.or.kr/main/intro.do",
    "error": "봇 차단 — 브라우저로는 열린다",
-   "ms": 1201
+   "ms": 1982
   },
   {
    "url": "https://www.gojobs.go.kr/",
@@ -3834,7 +3834,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 510
+   "ms": 753
   },
   {
    "url": "https://www.gov.kr",
@@ -3844,7 +3844,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 578
+   "ms": 414
   },
   {
    "url": "https://www.gov.kr/",
@@ -3854,7 +3854,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 496
+   "ms": 451
   },
   {
    "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/149200005016",
@@ -3864,7 +3864,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1526
+   "ms": 1407
   },
   {
    "url": "https://www.hani.co.kr/arti/economy/economy_general/1288677.html",
@@ -3874,7 +3874,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 435
+   "ms": 375
   },
   {
    "url": "https://www.hanja.re.kr",
@@ -3882,29 +3882,29 @@
    "source": "cert/data/certifications.json",
    "verdict": "blocked_allowlisted",
    "http": null,
-   "final": "https://www.hanja.re.kr/",
+   "final": null,
    "error": "연결 거부·끊김 (허용표 — 조치 없음)",
-   "ms": 993
+   "ms": 1048
   },
   {
    "url": "https://www.hankyung.com/",
    "host": "www.hankyung.com",
    "source": "cert/data/certifications.json",
-   "verdict": "ok",
-   "http": 200,
+   "verdict": "blocked_allowlisted",
+   "http": 403,
    "final": null,
-   "error": null,
-   "ms": 272
+   "error": "HTTP 403 (허용표 — 조치 없음)",
+   "ms": 46
   },
   {
    "url": "https://www.hankyung.com/article/2026090819681",
    "host": "www.hankyung.com",
    "source": "interview/data/deck.json",
-   "verdict": "ok",
-   "http": 200,
+   "verdict": "blocked_allowlisted",
+   "http": 403,
    "final": null,
-   "error": null,
-   "ms": 317
+   "error": "HTTP 403 (허용표 — 조치 없음)",
+   "ms": 48
   },
   {
    "url": "https://www.hanwhain.com/",
@@ -3924,7 +3924,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 921
+   "ms": 986
   },
   {
    "url": "https://www.hifive.go.kr/",
@@ -3934,7 +3934,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1308
+   "ms": 1444
   },
   {
    "url": "https://www.hira.or.kr",
@@ -3944,7 +3944,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1107
+   "ms": 678
   },
   {
    "url": "https://www.historyexam.go.kr",
@@ -3964,7 +3964,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 751
+   "ms": 439
   },
   {
    "url": "https://www.horsepia.com",
@@ -3984,7 +3984,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1073
+   "ms": 1079
   },
   {
    "url": "https://www.hrd.go.kr",
@@ -4024,7 +4024,7 @@
    "http": 200,
    "final": null,
    "error": "TLS 중간 인증서 누락 — 서버는 정상 응답(브라우저는 열린다)",
-   "ms": 800
+   "ms": 553
   },
   {
    "url": "https://www.hrdive.com/news/executives-get-more-ai-training-than-other-workers-hurting-adoption/875395/",
@@ -4034,7 +4034,7 @@
    "http": 403,
    "final": null,
    "error": "HTTP 403 (허용표 — 조치 없음)",
-   "ms": 140
+   "ms": 94
   },
   {
    "url": "https://www.hrdkorea.or.kr/",
@@ -4044,7 +4044,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1150
+   "ms": 1330
   },
   {
    "url": "https://www.humanrights.go.kr/webzine/webzineListAndDetail?boardNo=7608825&issueNo=7608811",
@@ -4054,7 +4054,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1462
+   "ms": 1323
   },
   {
    "url": "https://www.ich.org",
@@ -4072,9 +4072,9 @@
    "source": "cert/data/certifications.json",
    "verdict": "blocked_allowlisted",
    "http": null,
-   "final": "https://www.icqa.or.kr/",
+   "final": null,
    "error": "시간 초과 (허용표 — 조치 없음)",
-   "ms": 8009
+   "ms": 8010
   },
   {
    "url": "https://www.in.or.kr",
@@ -4082,9 +4082,9 @@
    "source": "cert/data/certifications.json",
    "verdict": "blocked_allowlisted",
    "http": null,
-   "final": "https://www.in.or.kr/",
+   "final": null,
    "error": "시간 초과 (허용표 — 조치 없음)",
-   "ms": 8008
+   "ms": 8010
   },
   {
    "url": "https://www.incheon.go.kr/jobs",
@@ -4104,7 +4104,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2007
+   "ms": 2023
   },
   {
    "url": "https://www.incruit.com/",
@@ -4114,7 +4114,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1779
+   "ms": 1650
   },
   {
    "url": "https://www.index.go.kr/unity/potal/eNara/sub/showStblGams3.do?freq=Y&idx_cd=4212&period=N&stts_cd=421201",
@@ -4124,7 +4124,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2473
+   "ms": 2716
   },
   {
    "url": "https://www.index.go.kr/unity/potal/main/EachDtlPageDetail.do?idx_cd=1505",
@@ -4134,7 +4134,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1728
+   "ms": 1986
   },
   {
    "url": "https://www.inflearn.com/",
@@ -4154,7 +4154,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1142
+   "ms": 1244
   },
   {
    "url": "https://www.innoforest.co.kr/",
@@ -4164,7 +4164,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 428
+   "ms": 279
   },
   {
    "url": "https://www.insis.or.kr:8443",
@@ -4172,9 +4172,9 @@
    "source": "cert/data/certifications.json",
    "verdict": "error",
    "http": null,
-   "final": "https://www.insis.or.kr:8443/",
+   "final": null,
    "error": "연결 거부·끊김",
-   "ms": 731,
+   "ms": 18,
    "retried": true
   },
   {
@@ -4185,7 +4185,7 @@
    "http": 403,
    "final": null,
    "error": "HTTP 403 (허용표 — 조치 없음)",
-   "ms": 50
+   "ms": 49
   },
   {
    "url": "https://www.jobaram.com/",
@@ -4195,7 +4195,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1176
+   "ms": 1168
   },
   {
    "url": "https://www.jobdaejeon.or.kr/",
@@ -4215,7 +4215,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1558
+   "ms": 1625
   },
   {
    "url": "https://www.jobgb.co.kr/",
@@ -4225,17 +4225,17 @@
    "http": null,
    "final": null,
    "error": "시간 초과 (허용표 — 조치 없음)",
-   "ms": 8011
+   "ms": 8015
   },
   {
    "url": "https://www.jobkorea.co.kr/",
    "host": "www.jobkorea.co.kr",
    "source": "portals/data/portals.json",
-   "verdict": "ok",
-   "http": 200,
+   "verdict": "blocked_allowlisted",
+   "http": null,
    "final": null,
-   "error": null,
-   "ms": 1214
+   "error": "시간 초과 (허용표 — 조치 없음)",
+   "ms": 8012
   },
   {
    "url": "https://www.jobplanet.co.kr/",
@@ -4245,7 +4245,7 @@
    "http": 403,
    "final": null,
    "error": "HTTP 403 (허용표 — 조치 없음)",
-   "ms": 304
+   "ms": 54
   },
   {
    "url": "https://www.jobplustv.or.kr/index.do",
@@ -4255,7 +4255,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 4358
+   "ms": 4228
   },
   {
    "url": "https://www.k-startup.go.kr",
@@ -4275,7 +4275,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 680
+   "ms": 617
   },
   {
    "url": "https://www.kaasa.or.kr",
@@ -4295,7 +4295,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2062
+   "ms": 2028
   },
   {
    "url": "https://www.kait.or.kr/",
@@ -4305,7 +4305,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1703
+   "ms": 1725
   },
   {
    "url": "https://www.kaiwa.org/",
@@ -4315,7 +4315,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1512
+   "ms": 1337
   },
   {
    "url": "https://www.kams.or.kr",
@@ -4335,7 +4335,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1547
+   "ms": 1022
   },
   {
    "url": "https://www.kamsw.or.kr",
@@ -4343,9 +4343,9 @@
    "source": "cert/data/certifications.json",
    "verdict": "blocked_allowlisted",
    "http": 403,
-   "final": "https://www.kamsw.or.kr/",
+   "final": null,
    "error": "HTTP 403 (허용표 — 조치 없음)",
-   "ms": 916
+   "ms": 1379
   },
   {
    "url": "https://www.kawc.or.kr",
@@ -4365,7 +4365,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1283
+   "ms": 1270
   },
   {
    "url": "https://www.kbi.or.kr/",
@@ -4375,7 +4375,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1174
+   "ms": 1128
   },
   {
    "url": "https://www.kbskorean.org/",
@@ -4385,7 +4385,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1459
+   "ms": 1156
   },
   {
    "url": "https://www.kca.kr/",
@@ -4395,7 +4395,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1152
+   "ms": 1078
   },
   {
    "url": "https://www.kcla.kr",
@@ -4403,7 +4403,7 @@
    "source": "cert/data/certifications.json",
    "verdict": "blocked_allowlisted",
    "http": 404,
-   "final": "https://www.kcla.kr/",
+   "final": null,
    "error": "HTTP 404 (허용표 — 조치 없음)",
    "ms": 912
   },
@@ -4435,7 +4435,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1098
+   "ms": 1027
   },
   {
    "url": "https://www.kdata.or.kr",
@@ -4445,7 +4445,7 @@
    "http": 200,
    "final": "https://www.kdata.or.kr/",
    "error": "TLS 중간 인증서 누락 — 서버는 정상 응답(브라우저는 열린다)",
-   "ms": 983
+   "ms": 911
   },
   {
    "url": "https://www.kdata.or.kr/",
@@ -4455,7 +4455,7 @@
    "http": 200,
    "final": null,
    "error": "TLS 중간 인증서 누락 — 서버는 정상 응답(브라우저는 열린다)",
-   "ms": 915
+   "ms": 964
   },
   {
    "url": "https://www.kdca.go.kr",
@@ -4465,7 +4465,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 880
+   "ms": 524
   },
   {
    "url": "https://www.kead.or.kr/",
@@ -4475,7 +4475,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2009
+   "ms": 1673
   },
   {
    "url": "https://www.keep.go.kr/license",
@@ -4483,9 +4483,9 @@
    "source": "cert/data/certifications.json",
    "verdict": "moved",
    "http": 200,
-   "final": "https://www.keep.go.kr/license/cmmn/index.do;LICSSESSIONID=B73537146BC11249281C719CD9D56D42.keepwas1",
+   "final": "https://www.keep.go.kr/license/cmmn/index.do;LICSSESSIONID=42C944FDA28B80AD1F45BC28493AD584.keepwas1",
    "error": null,
-   "ms": 1550
+   "ms": 1464
   },
   {
    "url": "https://www.keis.or.kr/",
@@ -4495,7 +4495,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 862
+   "ms": 553
   },
   {
    "url": "https://www.kfsi.or.kr",
@@ -4515,7 +4515,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 810
+   "ms": 924
   },
   {
    "url": "https://www.khousing.or.kr/",
@@ -4525,7 +4525,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1699
+   "ms": 1954
   },
   {
    "url": "https://www.kiast.or.kr/kr/index.do",
@@ -4535,7 +4535,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1572
+   "ms": 1538
   },
   {
    "url": "https://www.kicece.or.kr/kcpi/business/certificate2.do",
@@ -4545,7 +4545,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2021
+   "ms": 1882
   },
   {
    "url": "https://www.kicpa.or.kr/",
@@ -4555,7 +4555,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 610
+   "ms": 519
   },
   {
    "url": "https://www.kidee2011.or.kr",
@@ -4575,7 +4575,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1403
+   "ms": 1380
   },
   {
    "url": "https://www.kidp.or.kr",
@@ -4595,7 +4595,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1200
+   "ms": 1201
   },
   {
    "url": "https://www.kinfa.or.kr/",
@@ -4625,7 +4625,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1278
+   "ms": 1563
   },
   {
    "url": "https://www.kipa.org/kipa/index.jsp",
@@ -4635,7 +4635,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2379
+   "ms": 2437
   },
   {
    "url": "https://www.kipo.go.kr",
@@ -4655,7 +4655,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2820
+   "ms": 2849
   },
   {
    "url": "https://www.kira.or.kr",
@@ -4675,7 +4675,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 832
+   "ms": 698
   },
   {
    "url": "https://www.kisa.or.kr",
@@ -4685,7 +4685,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 956
+   "ms": 787
   },
   {
    "url": "https://www.klac.or.kr/",
@@ -4695,7 +4695,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 3481
+   "ms": 2966
   },
   {
    "url": "https://www.klata.or.kr/",
@@ -4705,7 +4705,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1089
+   "ms": 1031
   },
   {
    "url": "https://www.klcma.or.kr/new/main/",
@@ -4715,7 +4715,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1137
+   "ms": 1120
   },
   {
    "url": "https://www.kli.re.kr/",
@@ -4725,7 +4725,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1696
+   "ms": 2490
   },
   {
    "url": "https://www.kmiti.or.kr/kr/contents/busi_04_02/view.do",
@@ -4735,7 +4735,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 5936
+   "ms": 5893
   },
   {
    "url": "https://www.kmooc.kr/",
@@ -4745,7 +4745,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 3077
+   "ms": 3122
   },
   {
    "url": "https://www.knrotc.or.kr/main/",
@@ -4755,7 +4755,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1829
+   "ms": 1418
   },
   {
    "url": "https://www.knrotc.or.kr:50015",
@@ -4763,9 +4763,9 @@
    "source": "cert/data/certifications.json",
    "verdict": "error",
    "http": null,
-   "final": "https://www.knrotc.or.kr:50015/",
+   "final": null,
    "error": "연결 거부·끊김",
-   "ms": 855,
+   "ms": 619,
    "retried": true
   },
   {
@@ -4776,7 +4776,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 950
+   "ms": 1096
   },
   {
    "url": "https://www.koama.or.kr/",
@@ -4786,7 +4786,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 885
+   "ms": 839
   },
   {
    "url": "https://www.koat.or.kr/main2.do",
@@ -4796,7 +4796,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 3189
+   "ms": 2855
   },
   {
    "url": "https://www.kocca.kr",
@@ -4816,7 +4816,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1214
+   "ms": 1060
   },
   {
    "url": "https://www.koeea.or.kr/",
@@ -4826,7 +4826,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 6265
+   "ms": 5932
   },
   {
    "url": "https://www.kofic.or.kr",
@@ -4846,7 +4846,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 590
+   "ms": 431
   },
   {
    "url": "https://www.komir.or.kr/",
@@ -4856,7 +4856,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1236
+   "ms": 928
   },
   {
    "url": "https://www.kopo.ac.kr",
@@ -4886,7 +4886,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 3030
+   "ms": 2138
   },
   {
    "url": "https://www.korcham.net",
@@ -4906,7 +4906,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2728
+   "ms": 1760
   },
   {
    "url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156739604",
@@ -4916,7 +4916,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 3184
+   "ms": 2364
   },
   {
    "url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156788701",
@@ -4926,7 +4926,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 3091
+   "ms": 2625
   },
   {
    "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156770250",
@@ -4936,7 +4936,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2235
+   "ms": 2176
   },
   {
    "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156787411",
@@ -4956,7 +4956,17 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2210
+   "ms": 2766
+  },
+  {
+   "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148956536",
+   "host": "www.korea.kr",
+   "source": "policy-match/data/policy.json",
+   "verdict": "ok",
+   "http": 200,
+   "final": null,
+   "error": null,
+   "ms": 2688
   },
   {
    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148956536",
@@ -4976,7 +4986,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1406
+   "ms": 875
   },
   {
    "url": "https://www.koreahana.or.kr/",
@@ -4986,7 +4996,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 803
+   "ms": 904
   },
   {
    "url": "https://www.korean.go.kr",
@@ -5006,7 +5016,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1803
+   "ms": 2104
   },
   {
    "url": "https://www.koreatech.ac.kr/",
@@ -5026,7 +5036,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1670
+   "ms": 2010
   },
   {
    "url": "https://www.koroad.or.kr",
@@ -5034,7 +5044,7 @@
    "source": "cert/data/certifications.json",
    "verdict": "blocked_allowlisted",
    "http": null,
-   "final": "https://www.koroad.or.kr/",
+   "final": null,
    "error": "시간 초과 (허용표 — 조치 없음)",
    "ms": 8010
   },
@@ -5076,7 +5086,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1803
+   "ms": 1750
   },
   {
    "url": "https://www.kpc.or.kr/",
@@ -5086,7 +5096,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1186
+   "ms": 1141
   },
   {
    "url": "https://www.kpf.or.kr",
@@ -5106,7 +5116,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 684
+   "ms": 648
   },
   {
    "url": "https://www.kreta.kr/",
@@ -5116,7 +5126,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1979
+   "ms": 1315
   },
   {
    "url": "https://www.krivet.re.kr/",
@@ -5136,7 +5146,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1286
+   "ms": 874
   },
   {
    "url": "https://www.krx.co.kr",
@@ -5146,7 +5156,7 @@
    "http": 403,
    "final": null,
    "error": "HTTP 403 (허용표 — 조치 없음)",
-   "ms": 200
+   "ms": 73
   },
   {
    "url": "https://www.kshp.or.kr/",
@@ -5156,7 +5166,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1299
+   "ms": 985
   },
   {
    "url": "https://www.kt.com/",
@@ -5166,7 +5176,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 562
+   "ms": 623
   },
   {
    "url": "https://www.kuksiwon.or.kr",
@@ -5186,7 +5196,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 543
+   "ms": 535
   },
   {
    "url": "https://www.law.go.kr/",
@@ -5196,7 +5206,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 567
+   "ms": 435
   },
   {
    "url": "https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/2026%EB%85%84%EC%A0%81%EC%9A%A9%EC%B5%9C%EC%A0%80%EC%9E%84%EA%B8%88%EA%B3%A0%EC%8B%9C",
@@ -5206,7 +5216,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 3417
+   "ms": 3262
   },
   {
    "url": "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000280036",
@@ -5216,7 +5226,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1371
+   "ms": 1387
   },
   {
    "url": "https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000081610",
@@ -5226,7 +5236,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 681
+   "ms": 600
   },
   {
    "url": "https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000279150",
@@ -5236,7 +5246,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2640
+   "ms": 3055
   },
   {
    "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=164182289",
@@ -5246,7 +5256,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 3583
+   "ms": 4017
   },
   {
    "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20261022&lsiSeq=291175",
@@ -5256,7 +5266,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2954
+   "ms": 2565
   },
   {
    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=206564&efYd=20190101",
@@ -5266,7 +5276,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1365
+   "ms": 1282
   },
   {
    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=218301&efYd=20200526",
@@ -5276,7 +5286,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 980
+   "ms": 1016
   },
   {
    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=218303&efYd=20200526",
@@ -5286,7 +5296,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1390
+   "ms": 1260
   },
   {
    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=232201&efYd=20210518",
@@ -5296,7 +5306,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1147
+   "ms": 1124
   },
   {
    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=253641&efYd=20240209",
@@ -5306,7 +5316,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1721
+   "ms": 1580
   },
   {
    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=259231&efYd=20240724",
@@ -5316,7 +5326,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2951
+   "ms": 2281
   },
   {
    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283459&efYd=20260701",
@@ -5326,7 +5336,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 4733
+   "ms": 4403
   },
   {
    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284449&efYd=20260918",
@@ -5336,7 +5346,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 3824
+   "ms": 3406
   },
   {
    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284451&efYd=20260918",
@@ -5346,7 +5356,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 509
+   "ms": 454
   },
   {
    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284455&efYd=20260918",
@@ -5356,7 +5366,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2932
+   "ms": 2385
   },
   {
    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284457&efYd=20260918",
@@ -5366,7 +5376,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2784
+   "ms": 2553
   },
   {
    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=285273&efYd=20261008",
@@ -5376,7 +5386,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 4036
+   "ms": 3926
   },
   {
    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=285279&efYd=20261008",
@@ -5386,7 +5396,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 3232
+   "ms": 3366
   },
   {
    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=286257&efYd=20260526",
@@ -5396,7 +5406,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2254
+   "ms": 2397
   },
   {
    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=291347&efYd=20261020",
@@ -5406,7 +5416,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 4282
+   "ms": 4716
   },
   {
    "url": "https://www.law.go.kr/LSW/lsPdfPrint.do?efYd=20260918&lsiSeq=284449",
@@ -5416,7 +5426,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1337
+   "ms": 1216
   },
   {
    "url": "https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=1287227",
@@ -5426,7 +5436,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1112
+   "ms": 1125
   },
   {
    "url": "https://www.law.go.kr/법령/군인사법시행규칙/제83조의3",
@@ -5436,7 +5446,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2518
+   "ms": 1928
   },
   {
    "url": "https://www.law.go.kr/법령/농어촌정비법/제28조",
@@ -5446,7 +5456,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1984
+   "ms": 2537
   },
   {
    "url": "https://www.law.go.kr/법령/목재의지속가능한이용에관한법률/제19조의4",
@@ -5456,7 +5466,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2811
+   "ms": 2271
   },
   {
    "url": "https://www.law.go.kr/법령/선원법시행규칙/제43조",
@@ -5466,7 +5476,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2663
+   "ms": 2668
   },
   {
    "url": "https://www.law.go.kr/법령/선원법시행규칙/제43조의2",
@@ -5476,7 +5486,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2067
+   "ms": 2385
   },
   {
    "url": "https://www.law.go.kr/법령/성폭력범죄의처벌등에관한특례법/제35조",
@@ -5486,7 +5496,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2791
+   "ms": 2329
   },
   {
    "url": "https://www.law.go.kr/법령/약사법/제45조",
@@ -5526,7 +5536,7 @@
    "http": null,
    "final": null,
    "error": "시간 초과 (허용표 — 조치 없음)",
-   "ms": 8011
+   "ms": 8012
   },
   {
    "url": "https://www.lifelongedu.go.kr/",
@@ -5536,7 +5546,7 @@
    "http": null,
    "final": null,
    "error": "TLS 인증서 오류",
-   "ms": 691
+   "ms": 682
   },
   {
    "url": "https://www.linkedin.com/jobs/",
@@ -5546,7 +5556,7 @@
    "http": 429,
    "final": null,
    "error": "HTTP 429 (허용표 — 조치 없음)",
-   "ms": 80
+   "ms": 138
   },
   {
    "url": "https://www.liveinkorea.kr/intro.do",
@@ -5556,7 +5566,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1282
+   "ms": 965
   },
   {
    "url": "https://www.mafra.go.kr",
@@ -5566,7 +5576,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 777
+   "ms": 696
   },
   {
    "url": "https://www.mcee.go.kr/",
@@ -5576,7 +5586,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 541
+   "ms": 505
   },
   {
    "url": "https://www.mcst.go.kr",
@@ -5586,7 +5596,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 414
+   "ms": 478
   },
   {
    "url": "https://www.me.go.kr",
@@ -5594,9 +5604,9 @@
    "source": "translator/data/terms.json",
    "verdict": "error",
    "http": null,
-   "final": "https://www.me.go.kr/",
+   "final": null,
    "error": "연결 거부·끊김",
-   "ms": 546,
+   "ms": 17,
    "retried": true
   },
   {
@@ -5607,7 +5617,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 3160
+   "ms": 3166
   },
   {
    "url": "https://www.medicaljob.co.kr/",
@@ -5617,7 +5627,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1935
+   "ms": 2037
   },
   {
    "url": "https://www.medijob.co.kr/",
@@ -5627,7 +5637,7 @@
    "http": null,
    "final": null,
    "error": "시간 초과",
-   "ms": 10014
+   "ms": 10010
   },
   {
    "url": "https://www.mfds.go.kr",
@@ -5647,7 +5657,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 3387
+   "ms": 2036
   },
   {
    "url": "https://www.minimumwage.go.kr/",
@@ -5657,7 +5667,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 930
+   "ms": 847
   },
   {
    "url": "https://www.mireco.or.kr",
@@ -5677,7 +5687,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 198
+   "ms": 196
   },
   {
    "url": "https://www.mk.co.kr/news/economy/12216276",
@@ -5687,7 +5697,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 248
+   "ms": 261
   },
   {
    "url": "https://www.mma.go.kr",
@@ -5697,7 +5707,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 504
+   "ms": 455
   },
   {
    "url": "https://www.mme.or.kr/",
@@ -5707,7 +5717,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 975
+   "ms": 759
   },
   {
    "url": "https://www.mme.or.kr/PGPC0010.do",
@@ -5717,7 +5727,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 4149
+   "ms": 3953
   },
   {
    "url": "https://www.modunong.or.kr/",
@@ -5727,7 +5737,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 847
+   "ms": 498
   },
   {
    "url": "https://www.modunong.or.kr:449",
@@ -5735,7 +5745,7 @@
    "source": "cert/data/certifications.json",
    "verdict": "error",
    "http": null,
-   "final": "https://www.modunong.or.kr:449/",
+   "final": null,
    "error": "연결 거부·끊김",
    "ms": 561,
    "retried": true
@@ -5748,7 +5758,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 423
+   "ms": 775
   },
   {
    "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=105011&lev=0",
@@ -5758,7 +5768,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 4737
+   "ms": 3669
   },
   {
    "url": "https://www.moel.go.kr",
@@ -5768,7 +5778,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 680
+   "ms": 499
   },
   {
    "url": "https://www.moel.go.kr/",
@@ -5778,7 +5788,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 486
+   "ms": 488
   },
   {
    "url": "https://www.moel.go.kr/common/downloadFile.do?bbs_id=12&bbs_seq=19309&file_ext=pdf&file_seq=20260402566",
@@ -5788,7 +5798,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2235
+   "ms": 2627
   },
   {
    "url": "https://www.moel.go.kr/common/downloadFile.do?bbs_id=9&bbs_seq=20260100566&file_ext=pdf&file_seq=20260100852",
@@ -5798,7 +5808,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 3444
+   "ms": 4047
   },
   {
    "url": "https://www.moel.go.kr/common/downloadFile.do?bbs_id=9&bbs_seq=20260300763&file_ext=pdf&file_seq=20260301413",
@@ -5808,7 +5818,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 7214
+   "ms": 7414
   },
   {
    "url": "https://www.moel.go.kr/faq/faqView.do?seqRepeat=524",
@@ -5818,7 +5828,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2737
+   "ms": 2299
   },
   {
    "url": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20251201795",
@@ -5828,7 +5838,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2709
+   "ms": 2400
   },
   {
    "url": "https://www.moel.go.kr/news/cardinfo/view.do?bbs_seq=20251201443",
@@ -5838,7 +5848,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 3217
+   "ms": 2350
   },
   {
    "url": "https://www.moel.go.kr/news/enews/report/enewsList.do",
@@ -5848,7 +5858,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2848
+   "ms": 2495
   },
   {
    "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=18595",
@@ -5858,7 +5868,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2552
+   "ms": 2794
   },
   {
    "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=18886",
@@ -5868,7 +5878,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2780
+   "ms": 2615
   },
   {
    "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=18906",
@@ -5878,7 +5888,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2596
+   "ms": 2786
   },
   {
    "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=18942",
@@ -5888,7 +5898,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 3190
+   "ms": 2300
   },
   {
    "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20178",
@@ -5898,7 +5908,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2502
+   "ms": 2347
   },
   {
    "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20216",
@@ -5908,7 +5918,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2647
+   "ms": 2324
   },
   {
    "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20328",
@@ -5918,7 +5928,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2644
+   "ms": 2671
   },
   {
    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20260800734",
@@ -5928,7 +5938,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2621
+   "ms": 2625
   },
   {
    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261100752",
@@ -5938,7 +5948,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2439
+   "ms": 2425
   },
   {
    "url": "https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20240300367",
@@ -5948,7 +5958,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2508
+   "ms": 2922
   },
   {
    "url": "https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20251201775",
@@ -5958,7 +5968,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2644
+   "ms": 2638
   },
   {
    "url": "https://www.mofa.go.kr",
@@ -5968,7 +5978,7 @@
    "http": 307,
    "final": null,
    "error": "HTTP 307 (허용표 — 조치 없음)",
-   "ms": 2657
+   "ms": 2783
   },
   {
    "url": "https://www.mohw.go.kr",
@@ -5978,7 +5988,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2170
+   "ms": 2246
   },
   {
    "url": "https://www.mohw.go.kr/board.es?act=view&bid=0026&list_no=1487112&mid=a10409020000",
@@ -5988,7 +5998,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2389
+   "ms": 2001
   },
   {
    "url": "https://www.mohw.go.kr/menu.es?mid=a10708010100",
@@ -5998,7 +6008,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2076
+   "ms": 1877
   },
   {
    "url": "https://www.moj.go.kr/moj/440/subview.do",
@@ -6008,7 +6018,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 3068
+   "ms": 3462
   },
   {
    "url": "https://www.molit.go.kr",
@@ -6018,7 +6028,7 @@
    "http": 307,
    "final": null,
    "error": "HTTP 307 (허용표 — 조치 없음)",
-   "ms": 2768
+   "ms": 2724
   },
   {
    "url": "https://www.motie.go.kr",
@@ -6038,7 +6048,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2240
+   "ms": 2649
   },
   {
    "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172411/view",
@@ -6048,7 +6058,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1958
+   "ms": 1755
   },
   {
    "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view",
@@ -6058,7 +6068,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 3102
+   "ms": 3180
   },
   {
    "url": "https://www.mpva.go.kr",
@@ -6068,7 +6078,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 757
+   "ms": 635
   },
   {
    "url": "https://www.mpva.go.kr/mpva/contents.do?key=139",
@@ -6078,7 +6088,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1960
+   "ms": 1943
   },
   {
    "url": "https://www.msit.go.kr",
@@ -6088,7 +6098,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 480
+   "ms": 763
   },
   {
    "url": "https://www.mss.go.kr",
@@ -6118,7 +6128,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2086
+   "ms": 2131
   },
   {
    "url": "https://www.munhwa.com/article/11629266",
@@ -6128,7 +6138,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1165
+   "ms": 916
   },
   {
    "url": "https://www.museum.go.kr/curator",
@@ -6158,7 +6168,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1030
+   "ms": 1101
   },
   {
    "url": "https://www.ncmh.go.kr:2450",
@@ -6166,9 +6176,9 @@
    "source": "cert/data/certifications.json",
    "verdict": "blocked_allowlisted",
    "http": null,
-   "final": "https://www.ncmh.go.kr:2450/",
+   "final": null,
    "error": "연결 거부·끊김 (허용표 — 조치 없음)",
-   "ms": 403
+   "ms": 380
   },
   {
    "url": "https://www.ncs.go.kr",
@@ -6178,7 +6188,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 778
+   "ms": 1218
   },
   {
    "url": "https://www.ncs.go.kr/",
@@ -6188,7 +6198,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1285
+   "ms": 1124
   },
   {
    "url": "https://www.nfqs.go.kr/hpmg/",
@@ -6198,7 +6208,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2047
+   "ms": 1957
   },
   {
    "url": "https://www.nfsa.go.kr",
@@ -6218,7 +6228,7 @@
    "http": 200,
    "final": null,
    "error": "봇 차단 — 브라우저로는 열린다",
-   "ms": 681
+   "ms": 533
   },
   {
    "url": "https://www.nids.or.kr/",
@@ -6228,7 +6238,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1594
+   "ms": 1154
   },
   {
    "url": "https://www.nile.or.kr/index.do",
@@ -6238,7 +6248,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1700
+   "ms": 1695
   },
   {
    "url": "https://www.nlrc.go.kr/",
@@ -6268,7 +6278,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 6941
+   "ms": 5168
   },
   {
    "url": "https://www.nps.or.kr",
@@ -6298,7 +6308,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 899
+   "ms": 855
   },
   {
    "url": "https://www.ntok.go.kr/staff/",
@@ -6308,7 +6318,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1082
+   "ms": 1208
   },
   {
    "url": "https://www.nts.go.kr",
@@ -6318,7 +6328,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2657
+   "ms": 2527
   },
   {
    "url": "https://www.nursejob.co.kr/",
@@ -6328,7 +6338,7 @@
    "http": null,
    "final": null,
    "error": "시간 초과",
-   "ms": 10010
+   "ms": 10012
   },
   {
    "url": "https://www.onetcenter.org/database.html",
@@ -6338,7 +6348,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 973
+   "ms": 921
   },
   {
    "url": "https://www.onetonline.org/find/descriptor/browse/1.B.1",
@@ -6348,7 +6358,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 413
+   "ms": 315
   },
   {
    "url": "https://www.origami.or.kr/kr/",
@@ -6358,7 +6368,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1287
+   "ms": 1213
   },
   {
    "url": "https://www.origin.or.kr",
@@ -6378,7 +6388,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1541
+   "ms": 1476
   },
   {
    "url": "https://www.pct.or.kr/",
@@ -6388,7 +6398,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1353
+   "ms": 1423
   },
   {
    "url": "https://www.peoplenjob.com/",
@@ -6398,7 +6408,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2113
+   "ms": 2132
   },
   {
    "url": "https://www.pps.go.kr",
@@ -6408,7 +6418,7 @@
    "http": null,
    "final": null,
    "error": "시간 초과 (허용표 — 조치 없음)",
-   "ms": 8010
+   "ms": 8014
   },
   {
    "url": "https://www.q-net.or.kr/",
@@ -6418,7 +6428,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 560
+   "ms": 558
   },
   {
    "url": "https://www.qia.go.kr",
@@ -6438,7 +6448,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1132
+   "ms": 1156
   },
   {
    "url": "https://www.ref.or.kr/",
@@ -6448,7 +6458,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 848
+   "ms": 845
   },
   {
    "url": "https://www.robertwalters.co.kr/",
@@ -6468,7 +6478,7 @@
    "http": 403,
    "final": null,
    "error": "HTTP 403 (허용표 — 조치 없음)",
-   "ms": 57
+   "ms": 62
   },
   {
    "url": "https://www.safedriving.or.kr",
@@ -6488,7 +6498,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1189
+   "ms": 1284
   },
   {
    "url": "https://www.samilexam.com/",
@@ -6498,7 +6508,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1097
+   "ms": 1118
   },
   {
    "url": "https://www.samsungcareers.com/",
@@ -6508,7 +6518,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 665
+   "ms": 919
   },
   {
    "url": "https://www.saramin.co.kr/",
@@ -6528,7 +6538,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1571
+   "ms": 1095
   },
   {
    "url": "https://www.sbiz24.kr/",
@@ -6558,7 +6568,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 835
+   "ms": 936
   },
   {
    "url": "https://www.semiconductors.org/global-semiconductor-sales-increase-24-1-from-q2-2026-to-q3-2026/",
@@ -6579,7 +6589,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 368
+   "ms": 302
   },
   {
    "url": "https://www.seniorro.or.kr/",
@@ -6589,7 +6599,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 766
+   "ms": 1470
   },
   {
    "url": "https://www.seoul.co.kr/news/society/2021/12/21/20211221500081",
@@ -6599,7 +6609,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1348
+   "ms": 1485
   },
   {
    "url": "https://www.shopma.net/",
@@ -6609,7 +6619,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2126
+   "ms": 1970
   },
   {
    "url": "https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf",
@@ -6619,7 +6629,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 3204
+   "ms": 3275
   },
   {
    "url": "https://www.skcareers.com/",
@@ -6629,7 +6639,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 777
+   "ms": 644
   },
   {
    "url": "https://www.smes.go.kr/venturein/",
@@ -6639,7 +6649,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 573
+   "ms": 467
   },
   {
    "url": "https://www.staff.or.kr",
@@ -6647,9 +6657,9 @@
    "source": "cert/data/certifications.json",
    "verdict": "error",
    "http": null,
-   "final": "https://www.staff.or.kr/",
+   "final": null,
    "error": "TLS 인증서 오류",
-   "ms": 975
+   "ms": 1011
   },
   {
    "url": "https://www.step.or.kr/portal/",
@@ -6659,7 +6669,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 4468
+   "ms": 4438
   },
   {
    "url": "https://www.superookie.com/",
@@ -6669,7 +6679,7 @@
    "http": 403,
    "final": null,
    "error": "HTTP 403 (허용표 — 조치 없음)",
-   "ms": 82
+   "ms": 89
   },
   {
    "url": "https://www.teacherjob.co.kr/",
@@ -6679,7 +6689,7 @@
    "http": null,
    "final": null,
    "error": "시간 초과",
-   "ms": 10014
+   "ms": 10020
   },
   {
    "url": "https://www.teamblind.com/kr/",
@@ -6689,7 +6699,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 460
+   "ms": 650
   },
   {
    "url": "https://www.teps.or.kr/",
@@ -6699,7 +6709,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1715
+   "ms": 1362
   },
   {
    "url": "https://www.theclimategroup.org/re100",
@@ -6709,7 +6719,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 215
+   "ms": 102
   },
   {
    "url": "https://www.there100.org",
@@ -6729,7 +6739,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1510
+   "ms": 1782
   },
   {
    "url": "https://www.topik.go.kr",
@@ -6749,7 +6759,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 564
+   "ms": 575
   },
   {
    "url": "https://www.tourjob.co.kr/",
@@ -6759,7 +6769,7 @@
    "http": null,
    "final": null,
    "error": "시간 초과",
-   "ms": 10011
+   "ms": 10012
   },
   {
    "url": "https://www.tta.or.kr",
@@ -6779,7 +6789,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2738
+   "ms": 1754
   },
   {
    "url": "https://www.unico.co.kr/",
@@ -6799,7 +6809,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1278
+   "ms": 1349
   },
   {
    "url": "https://www.upa.or.kr/main.do",
@@ -6809,7 +6819,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1747
+   "ms": 1737
   },
   {
    "url": "https://www.vnet.go.kr/",
@@ -6819,7 +6829,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 4462
+   "ms": 3855
   },
   {
    "url": "https://www.vnet.go.kr/em/EmMemberInfo3.do",
@@ -6829,7 +6839,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 2289
+   "ms": 2559
   },
   {
    "url": "https://www.wagework.go.kr/pt/index.do",
@@ -6839,7 +6849,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1190
+   "ms": 1248
   },
   {
    "url": "https://www.wanted.co.kr/",
@@ -6849,7 +6859,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 783
+   "ms": 795
   },
   {
    "url": "https://www.welfare.net/lic",
@@ -6869,7 +6879,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 979
+   "ms": 959
   },
   {
    "url": "https://www.wishket.com/",
@@ -6879,7 +6889,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1351
+   "ms": 1328
   },
   {
    "url": "https://www.woowahan.com/recruit",
@@ -6909,7 +6919,7 @@
    "http": null,
    "final": null,
    "error": "시간 초과 (허용표 — 조치 없음)",
-   "ms": 8012
+   "ms": 8013
   },
   {
    "url": "https://www.work.go.kr/gongsi",
@@ -6949,7 +6959,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1187
+   "ms": 1225
   },
   {
    "url": "https://www.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systClId=SC00000197&systId=SI00000423",
@@ -6999,7 +7009,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1150
+   "ms": 1381
   },
   {
    "url": "https://www.work24.go.kr/hr/h/a/1100/selectIssuGudn.do",
@@ -7009,7 +7019,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1012
+   "ms": 1132
   },
   {
    "url": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do",
@@ -7019,7 +7029,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1191
+   "ms": 1211
   },
   {
    "url": "https://www.work24.go.kr/wk/g/b/1100/busiIntro.do",
@@ -7029,7 +7039,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1032
+   "ms": 1100
   },
   {
    "url": "https://www.work24.go.kr/wk/m/m/0200/retrieveMasBusiIntro.do",
@@ -7039,7 +7049,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1065
+   "ms": 1124
   },
   {
    "url": "https://www.worker.co.kr/",
@@ -7049,7 +7059,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 8010
+   "ms": 8013
   },
   {
    "url": "https://www.workplus.go.kr/",
@@ -7059,7 +7069,7 @@
    "http": null,
    "final": null,
    "error": "시간 초과",
-   "ms": 10010
+   "ms": 10013
   },
   {
    "url": "https://www.worldjob.or.kr/",
@@ -7069,7 +7079,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 496
+   "ms": 476
   },
   {
    "url": "https://www.wsts.org/76/Global-Semiconductor-Market-records-exceptional-growth-in-Q2-2026",
@@ -7099,7 +7109,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1981
+   "ms": 1812
   },
   {
    "url": "https://www.yna.co.kr/view/AKR20211003032200004",
@@ -7109,7 +7119,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1145
+   "ms": 1012
   },
   {
    "url": "https://www.yna.co.kr/view/AKR20260109117400030",
@@ -7119,7 +7129,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1128
+   "ms": 1018
   },
   {
    "url": "https://www.yna.co.kr/view/AKR20261204147700003",
@@ -7129,7 +7139,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 979
+   "ms": 1066
   },
   {
    "url": "https://www.youthcenter.go.kr",
@@ -7149,7 +7159,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 1829
+   "ms": 1795
   },
   {
    "url": "https://www.yulchon.com/ko/resources/publications/legal-update-view/37582/page.do",
@@ -7159,7 +7169,7 @@
    "http": null,
    "final": null,
    "error": "시간 초과 (허용표 — 조치 없음)",
-   "ms": 8011
+   "ms": 8010
   },
   {
    "url": "https://yachtmnr.or.kr",
@@ -7169,7 +7179,7 @@
    "http": 200,
    "final": "https://yachtmnr.or.kr/",
    "error": "TLS 중간 인증서 누락 — 서버는 정상 응답(브라우저는 열린다)",
-   "ms": 672
+   "ms": 656
   },
   {
    "url": "https://youth.incheon.go.kr/IC010101/view?nttNo=2045553",
@@ -7189,7 +7199,7 @@
    "http": 200,
    "final": null,
    "error": null,
-   "ms": 948
+   "ms": 906
   }
  ]
 }
