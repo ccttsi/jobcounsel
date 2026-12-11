@@ -112,7 +112,7 @@ function graphBrief(ctx) {                  /* desk/app.js graphBrief — 예외
     return seen[r.k] <= (cap[r.k] || 1);
   }).slice(0, 6).map((r) => r.k + ' · ' + r.t);
 }
-function evidenceOf(sq, prev, ctx) {        /* desk/app.js evidence — 검색 6 + 근거 조각 + 그래프 섹터 */
+function evidenceOf(sq, prev, ctx, lead) {  /* desk/app.js evidence — 검색 6 + 근거 조각 + 그래프 섹터 */
   let hits = [];
   if (SEARCH && SEARCH.ready()) {
     const opt = { limit: 6 };
@@ -123,7 +123,8 @@ function evidenceOf(sq, prev, ctx) {        /* desk/app.js evidence — 검색 6
   }
   let list = hits;
   if (CHUNKS && CHUNKS.ready && CHUNKS.ready()) {
-    try { list = CHUNKS.evidence(sq, hits); } catch { list = hits; }
+    /* 일다리 화면과 같은 차례 — 실무 지면 먼저(field) + 선참조 지도 순서(lead), 근거 여섯까지(2026-12-12). */
+    try { list = CHUNKS.evidence(sq, hits, 6, { field: true, lead: lead || [] }); } catch { list = hits; }
   }
   if (ctx && GRAPH && GRAPH.merge) {
     try { list = GRAPH.merge(list, ctx, 6); } catch { /* 그대로 */ }
@@ -306,11 +307,13 @@ async function main() {
     const sq = prev.length ? (REWRITE.rewrite(c.q, prev).q || c.q) : c.q;
     await queryVector(sq);
     const gctx = graphCtx(sq);
-    const ev = evidenceOf(sq, prev, gctx);
+    /* 선참조 지도 순서를 먼저 구해 근거 고르기에 넘긴다 — 화면(desk/app.js)과 같은 차례(2026-12-12). */
+    let map = [], route = [], lead = [];
+    if (SEARCH && SEARCH.route) { try { lead = SEARCH.route(sq, { limit: 4 }).map((x) => x.id || ''); } catch { lead = []; } }
+    const ev = evidenceOf(sq, prev, gctx, lead);
     const body = { q: c.q, prev, evidence: ev.map((e) => ({ title: e.title, sector: e.sector, url: e.url, snippet: e.snippet })) };
     const gl = graphBrief(gctx);
     if (gl.length) body.graph = gl;
-    let map = [], route = [];
     if (SEARCH && SEARCH.map && SEARCH.preface && SEARCH.preface()) {
       map = SEARCH.map(30);
       body.map = map;

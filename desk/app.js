@@ -485,9 +485,10 @@
       return good;
     }).catch(function () { try { S.setQueryVector(q, null); } catch (e) {} return false; });
   }
-  /* 근거 고르기 — 근거 조각(법정 수치·법령 풀이·조문)을 앞에, 검색 결과를 뒤에, 그래프가 가리킨 섹터를 마지막에.
-     고르는 규칙은 자료실 비서와 같은 파일(assistant/search.js·chunks.js·graph.js) 하나뿐이다. */
-  function evidence(sq, prev, ctx) {
+  /* 근거 고르기 — 일다리는 «실무 지면 먼저»(2026-12-12): 선참조 지도 순서 → 실무 지면 → 배경 이론·용어,
+     그래프가 가리킨 섹터를 마지막에. 고르는 규칙은 자료실 비서와 같은 파일(search.js·chunks.js·graph.js)
+     하나이고, 이 화면만 field: true 로 그 차례를 쓴다. */
+  function evidence(sq, prev, ctx, lead) {
     var hits = [];
     var S = window.JCAssistSearch;
     if (S && S.ready()) {
@@ -502,7 +503,9 @@
     var list = hits;
     var C = window.JCAssistChunks;
     if (C && C.ready && C.ready()) {
-      try { list = C.evidence(sq, hits); } catch (e) { list = hits; }
+      /* 실무 지면 먼저 — 선참조 지도 순서(lead)를 따라 근거 앞자리에 그 상황의 도구 지면을 세운다(2026-12-12).
+         이 화면(일다리)만 field: true 다 — 자료실 본체 비서는 종전 차례를 쓴다(chunks.js 머리말). */
+      try { list = C.evidence(sq, hits, 6, { field: true, lead: lead || [] }); } catch (e) { list = hits; }
     }
     if (ctx && window.JCGraph && window.JCGraph.merge) {
       try { list = window.JCGraph.merge(list, ctx, 6); } catch (e) {}
@@ -715,8 +718,11 @@
       var gctx = graphOf(sq);
       return queryVector(sq).then(function () { return { sq: sq, gctx: gctx }; });
     }).then(function (pre) {
-      var ev = evidence(pre.sq, prev, pre.gctx);
       var S = window.JCAssistSearch;
+      /* 선참조 지도 — 근거 고르기 전에 섹터 순서를 먼저 집는다(근거 앞자리에 그 지면을 세운다). */
+      var rt = [], lead = [];
+      try { lead = (S && S.route) ? S.route(pre.sq, { limit: 4 }).map(function (r) { return r.id || ''; }) : []; } catch (e) { lead = []; }
+      var ev = evidence(pre.sq, prev, pre.gctx, lead);
       var body = {
         q: m.q, prev: prev,
         evidence: ev.map(function (e) { return { title: e.title, sector: e.sector, url: e.url, snippet: e.snippet }; }),
@@ -730,7 +736,6 @@
       /* 선참조 지도 — 지침이 후보 섹터를 먼저 보고, 근거가 얇을 때만 전체 섹터 목록을 편다(토큰 절약). */
       if (S && S.map && S.preface && S.preface()) {
         body.map = S.map(30);
-        var rt = [];
         try { rt = S.route ? S.route(pre.sq, { limit: 3 }) : []; } catch (e) { rt = []; }
         if (rt.length) {
           body.route = rt.map(function (r) { return { no: r.no || '', title: r.title, url: r.url, why: r.why || [] }; });

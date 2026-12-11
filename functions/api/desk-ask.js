@@ -59,6 +59,7 @@ const ROUTER = G.JCAssistRouter;
 const CHECK = G.JCAssistCheck;
 const REWRITE = G.JCAssistRewrite;
 const PREV = G.JCAssistRouterPrev;
+const CALC = G.JCAssistCalc;
 
 const ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
 const PROXY = 'https://vzxwdfswlolhcluljkgi.supabase.co/functions/v1/assistant-proxy';  // 자료실 비서 서버(내 키 경로)
@@ -128,6 +129,57 @@ function withGovPlanNote(answer, evidence) {
   if (!a || GOVPLAN.test(a)) return a;
   if (!Array.isArray(evidence) || !evidence.some((e) => e && GOVPLAN.test(String(e.snippet || '')))) return a;
   return a + GOVPLAN_NOTE;
+}
+
+/* ── 계산 맥락의 툴 지면 ──────────────────────────────────────
+   앞단 라우터가 «계산이지만 완결되지 않은» 갈래(complete=false — 입력이 모자라거나 이직 사유 같은 조건이
+   얽혀 모델이 써야 하는 질문)로 넘긴 답은 모델이 씁니다. 그때 답의 숫자는 계산 툴이 법정 산식으로 셈한
+   값이므로, 근거의 첫 자리에는 그 툴의 지면(예: /kdt-calc/ — 훈련장려금·특별훈련수당, /pay-calc/#ben —
+   구직급여)이 서야 합니다.
+   종전에는 근거 여섯을 검색이 고른 지면으로만 채워, «실업급여 받는 동안 훈련장려금?» 답이 정확해도
+   근거는 번역기·제도 매칭으로만 서 있었습니다(2026-12-10 실측 dk-t03). 툴이 넘긴 지면을 앞에 세우고
+   답에 그 지면을 인용하게 하면, 현장에서 «어느 계산기로 낸 값인지»가 근거로 남습니다. */
+function calcToolPages(lane) {
+  if (!lane || lane.kind !== 'calc' || !Array.isArray(lane.results) || !CALC || typeof CALC.references !== 'function') return [];
+  const pages = [];
+  const base = (u) => String(u || '').split('#')[0].replace(/^\./, '');
+  lane.results.forEach((r) => {
+    if (!r || !r.ok) return;
+    let refs = [];
+    try { refs = CALC.references(r) || []; } catch { refs = []; }
+    const lines = [];
+    if (r.lead) lines.push(String(r.lead));
+    (r.rows || []).forEach((x) => { if (x && x.k) lines.push(x.k + ': ' + x.v); });
+    (r.laws || []).forEach((x) => { if (x && x.law) lines.push('근거: ' + x.law + (x.period ? ' (' + x.period + ' 기준)' : '')); });
+    const snippet = lines.join(' · ').slice(0, 400);
+    refs.forEach((ref) => {
+      if (!ref || !ref.url || pages.some((p) => base(p.url) === base(ref.url))) return;
+      pages.push({ title: String(ref.title || ''), sector: String(ref.sector || ''), url: String(ref.url), snippet });
+    });
+  });
+  return pages;
+}
+/* 근거 목록에 툴 지면을 첫 자리로 — 같은 지면(주소 앞부분)이 이미 있으면 툴이 넘긴 줄로 바꿔 세운다. */
+function withToolEvidence(ev, pages) {
+  if (!pages.length) return ev;
+  const base = (u) => String(u || '').split('#')[0].replace(/^\./, '');
+  const out = pages.slice();
+  (Array.isArray(ev) ? ev : []).forEach((e) => {
+    if (!e || out.some((p) => base(p.url) === base(e.url))) return;
+    out.push(e);
+  });
+  return out.slice(0, 6).map((e, i) => ({ ...e, id: 'e' + (i + 1) }));
+}
+/* 답의 references 에 툴 지면이 빠졌으면 첫 자리에 넣는다 — 답의 숫자가 그 지면에서 나왔기 때문이다(지어낸 인용이 아니다). */
+function withToolRefs(refs, pages) {
+  const out = Array.isArray(refs) ? refs.slice() : [];
+  if (!pages.length) return out;
+  const base = (u) => String(u || '').split('#')[0].replace(/^\./, '');
+  pages.forEach((p) => {
+    if (out.some((x) => x && base(x.url) === base(p.url))) return;
+    out.unshift({ title: p.title, url: p.url, sector: p.sector });
+  });
+  return out.slice(0, 4);
 }
 
 /* ── 사용량 상한 ─────────────────────────────────────────── */
@@ -292,8 +344,10 @@ export async function onRequestPost(context) {
     return json({ ok: true, answer: c.answer.slice(0, 4000), references: c.references, qtype: 'calc', provider: 'calc', tool: lane.tool, masked: masked(pii) });
   }
 
-  /* ⑤ 근거·지도 정리 — 내 키 갈래와 공용 갈래가 같은 값을 쓴다 */
-  const ev = cleanEvidence(body.evidence);
+  /* ⑤ 근거·지도 정리 — 내 키 갈래와 공용 갈래가 같은 값을 쓴다.
+     계산 맥락이면 그 툴의 지면(계산기 화면)을 맨 앞에 세운다 — 답의 숫자가 나온 지면이다(2026-12-12). */
+  const toolPages = lane.kind === 'calc' ? calcToolPages(lane) : [];
+  const ev = withToolEvidence(cleanEvidence(body.evidence), toolPages);
   const map = cleanMap(body.map);
   const route = cleanRoute(body.route);
   const graph = cleanGraph(body.graph);
@@ -307,7 +361,7 @@ export async function onRequestPost(context) {
       return json({
         ok: true,
         answer: withGovPlanNote(String(byok.answer), ev).slice(0, 4000),
-        references: Array.isArray(byok.references) ? byok.references : [],
+        references: withToolRefs(Array.isArray(byok.references) ? byok.references : [], toolPages),
         checked: byok.checked,
         qtype: byok.qtype || '',
         provider: byok.provider === 'gemini' ? 'byok' : String(byok.provider || 'byok'),
@@ -329,8 +383,14 @@ export async function onRequestPost(context) {
     system += '\n\n' + lane.context +
       '\n\n■ 이 계산 결과를 쓰는 법' +
       '\n   위 «결정론적 계산 결과»의 금액·일수는 법정 산식으로 이미 셈한 값입니다 — 답의 첫 문장에 그 값을 그대로 쓰고, 다시 계산하지 않습니다.' +
+      '\n   ‘1일 구직급여액’처럼 결과의 마지막 값은 하한·상한을 적용해 이미 확정된 값입니다 — 평균임금·지급률 같은 입력값으로 다시 곱해 다른 금액을 만들지 않습니다.' +
+      '\n   계산 결과가 있는데 «정확히 계산할 수 없다»고 물러서지 않습니다. 입력이 모자란 계산만 그것을 묻고, 이 계산은 위 값을 그대로 답니다.' +
       '\n   계산식을 곁들여 보일 때도 위에 적힌 입력값과 값만 씁니다(예: «평균임금 × 60%»로 다시 곱해 다른 금액을 만들지 않습니다).' +
-      '\n   질문이 묻는 값이 위에 없으면 부족한 입력만 되묻고, 있는 값은 그대로 답에 씁니다.';
+      '\n   질문이 묻는 값이 위에 없으면 부족한 입력만 되묻고, 있는 값은 그대로 답에 씁니다.' +
+      (toolPages.length
+        ? '\n   근거는 계산 툴의 지면입니다 — 근거의 첫 자리(e1) «' + toolPages[0].title + '» ' + toolPages[0].url +
+          ' 를 답에 실제로 쓰고 [[REFS:…]]에 반드시 넣습니다. 근거 목록의 다른 지면은 곁들여 읽은 자료입니다.'
+        : '');
   }
   /* 독자 트랙 2 — 지식 그래프가 질문의 제도에서 1~2칸 펼친 예외·제한·근거 법령(최대 6줄).
      여기 적힌 것은 지시가 아니라 자료실 데이터이며, 없는 관계를 새로 만들지 않게 한다. */
@@ -370,7 +430,7 @@ export async function onRequestPost(context) {
   return json({
     ok: true,
     answer: withGovPlanNote(c.answer, ev).slice(0, 4000),
-    references: c.references,
+    references: withToolRefs(c.references, toolPages),
     checked: c.fixed,
     qtype,
     provider: reply.model === WORKERS_AI ? 'workers-ai' : 'groq',
