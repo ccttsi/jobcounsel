@@ -206,11 +206,17 @@
          순위가 낮아도 근거에 서야 한다(«흥미 코드 R-I-A» 질문의 흥미 코드 대화 가이드 — 검색 11위). */
       rows.push({ kind: 'hit', title: h.title, sector: h.sector, url: h.url, snippet: h.snippet || '', sid: h.sid || s, seen: s, far: i >= 6 });
     });
-    /* 차례 — ① 실무 지면(선참조 지도 순서 → 원래 차례) ② 배경 이론·용어. 같은 자리면 조각이 검색보다 앞.
-       Array.prototype.sort 는 안정 정렬이라 같은 무게끼리는 원래 차례가 그대로 남는다. */
+    /* 차례 — 자리(seat) 셋으로 나뉜다.
+       ① 실무 지면 ② 검색 6위 밖의 실무 지면 ③ 배경 이론·용어.
+       ① 안에서는 선참조 지도 순서 → 원래 차례(조각이 검색보다 앞). 지도가 집은 섹터는 검색 6위 밖이어도
+       ① 에 선다(흥미 코드 질문의 «흥미 코드 대화 가이드» — 검색 11위).
+       Array.prototype.sort 는 안정 정렬이라 같은 자리끼리는 원래 차례가 그대로 남는다. */
+    rows.forEach(function (r) {
+      var concept = CONCEPT[r.seen] ? 1 : 0;
+      r.seat = concept ? 3 : (r.far && rank[r.seen] == null ? 2 : 1);
+    });
     rows.sort(function (a, b) {
-      var ca = CONCEPT[a.seen] ? 1 : 0, cb = CONCEPT[b.seen] ? 1 : 0;
-      if (ca !== cb) return ca - cb;
+      if (a.seat !== b.seat) return a.seat - b.seat;
       var ra = rank[a.seen] == null ? 99 : rank[a.seen], rb = rank[b.seen] == null ? 99 : rank[b.seen];
       return ra - rb;
     });
@@ -227,7 +233,6 @@
          조문 문서 둘이·노선도 두 장이 앞자리를 채우면 정작 답에 쓸 다른 지면(계산기·기사 조각)이 밀려난다
          (일다리 dk-u03 — «자발적 퇴사» 정부안 기사 조각이 6번째 밖으로 밀렸다). */
       if (took[r.seen]) return;
-      if (r.far && rank[r.seen] == null) return;   /* 검색 6위 밖 — 지도가 집은 섹터만 */
       if (r.kind === 'chunk') {
         if (nchunk >= 2) return;
         if (nallow && !allow[r.seen] && r.score < OFF_MIN) return;
