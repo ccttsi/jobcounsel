@@ -1,6 +1,6 @@
 {
  "schema_version": "1.4.0",
- "updated_at": "2026-12-11T07:12:00+09:00",
+ "updated_at": "2026-12-11T23:09:00+09:00",
  "edition": {
   "date": "2026-12-11",
   "weekday": "금",
@@ -1417,6 +1417,120 @@
    "run_id": "br-20261211-0712",
    "labor_walk": true,
    "labor_walk_topic": "임금·물가"
+  },
+  {
+   "id": "c09",
+   "order": 9,
+   "track": "A",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "issue_id": "iss-us-h1b-wage-rule-2026",
+   "category": "해외 노동시장",
+   "title": "미국 H-1B 임금 하한 34퍼센타일로 — 2027년 2월 시행",
+   "kicker": "1단계 17→34퍼센타일 · 4단계 67→88 · 직종 임금 격차 1만9,000달러",
+   "three_step": {
+    "what": "미국 노동부가 H-1B·H-1B1·E-3 비자와 영주 노동인증(PERM, EB-2·EB-3)에 적용되는 직종 임금(prevailing wage) 산정 방식을 20여 년 만에 바꾸는 최종 규칙을 12월 10일 확정해 11일 연방관보에 게재했다. 4단계 임금 수준의 백분위를 모두 끌어올려, 고용주가 외국인 근로자에게 반드시 지급해야 하는 최저선을 같은 직종·지역의 미국인 근로자 임금에 가깝게 맞춘다.",
+    "evidence": "임금 수준별 하한은 1단계 17→34, 2단계 34→52, 3단계 50→70, 4단계 67→88퍼센타일로 올라간다(91 FR 82032, DOL Docket ETA-2026-0001, RIN 1205-AC30). 시행일은 2027년 2월 9일이며 그 전에 접수된 임금결정(PWD)·LCA·PERM은 기존 방식을 따르고 이미 승인된 건도 소급하지 않는다. 노동부는 LCA 신청자에게 부여된 임금과 같은 직종·지역 미국인 근로자 임금의 격차가 근로자 1인당 평균 약 1만9,000달러, 제시임금이 하한보다 평균 약 1만 달러 높다고 분석했고, 연간 이전지출을 최대 66억5,000만 달러(10년 466억9,000만 달러, 7% 할인·2025년 달러)로 추계했다.",
+    "implication": "미국 취업이나 스폰서십을 준비하는 내담자에게는 2027년 2월 9일 전에 고용주가 임금결정(PWD)을 받았는지가 임금 조건을 가른다고 안내하고, 그 전에 고용주와 임금·개시일 협의를 마치도록 일정을 앞당기게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "1단계 임금 하한",
+     "value": "34퍼센타일",
+     "delta": "17→34",
+     "period": "2027년 2월 9일 시행"
+    },
+    {
+     "label": "4단계 임금 하한",
+     "value": "88퍼센타일",
+     "delta": "67→88",
+     "period": "2027년 2월 9일 시행"
+    },
+    {
+     "label": "미국인 근로자와 격차",
+     "value": "1만9,000달러",
+     "delta": "근로자 1인당 평균",
+     "period": "DOL LCA·OEWS 분석"
+    },
+    {
+     "label": "연간 이전지출(최대)",
+     "value": "66억5,000만 달러",
+     "delta": "10년 466억9,000만 달러",
+     "period": "7% 할인·2025년 달러"
+    }
+   ],
+   "chart_data": {
+    "type": "grouped_bar",
+    "unit": "퍼센타일",
+    "labels": [
+     "1단계",
+     "2단계",
+     "3단계",
+     "4단계"
+    ],
+    "series": [
+     {
+      "name": "기존(2005년 방식)",
+      "values": [
+       17,
+       34,
+       50,
+       67
+      ],
+      "emphasis": false
+     },
+     {
+      "name": "2027년 2월 9일부터",
+      "values": [
+       34,
+       52,
+       70,
+       88
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "임금 수준별 OEWS 백분위. 미국 노동부 최종 규칙(91 FR 82032, 2026-12-11).",
+    "source_id": "src_dol_h1b_wage_202612"
+   },
+   "counselor_question": "미국 취업을 목표로 한다면, 지원할 회사가 임금결정(PWD)을 언제 받았고 어떤 임금 수준으로 접수했는지 확인해 본 적이 있나요?",
+   "tags": [
+    "해외취업",
+    "비자",
+    "임금"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_dol_h1b_wage_202612",
+    "source_id": "src_dol_h1b_wage_202612",
+    "source_name": "미국 노동부(DOL) 고용훈련청(ETA)",
+    "source_title": "US Department of Labor publishes final H-1B wage rule, protecting American workers from cheap foreign labor",
+    "source_url": "https://www.dol.gov/newsroom/releases/eta/eta20261210-1",
+    "published_at": "2026-12-10",
+    "license": {
+     "type": "PUBLIC-DOMAIN",
+     "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
+     "url": "https://www.dol.gov/general/aboutdol/copyright",
+     "scope": "보도자료 본문 텍스트(사진·로고·제3자 저작물 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-11",
+     "evidence": "미국 노동부 「Public Domain Copyright Trademark & Patent Information Schedule」 직접 확인(2026-12-11): \"Materials created by the federal government are generally part of the public domain and may be used, reproduced and distributed without permission.\" 제3자 저작물은 별도 표시가 있으므로 사진·로고는 쓰지 않고 본문 텍스트만 사용. 연방관보(Federal Register, 91 FR 82032)도 같은 이유로 퍼블릭 도메인.",
+     "attribution_text": "Source: U.S. Department of Labor, Employment and Training Administration, “US Department of Labor publishes final H-1B wage rule, protecting American workers from cheap foreign labor” (Release 25-1626-NAT, December 10, 2026); final rule at 91 FR 82032 (December 11, 2026)."
+    },
+    "usage": "보도자료 본문과 연방관보 최종 규칙의 수치를 한국어로 번역·요약. 원문 문장 복제 없음."
+   },
+   "edition": "global-2300",
+   "updated_at": "2026-12-11T23:09:00+09:00",
+   "run_id": "br-20261211-2309",
+   "labor_walk": true,
+   "labor_walk_topic": "해외 노동시장"
   }
  ],
  "radar": null,
@@ -1429,9 +1543,9 @@
   },
   "global-2300": {
    "status": "ok",
-   "updated_at": "2026-12-10T23:11:00+09:00",
-   "last_ok": "2026-12-10",
-   "run_id": "br-20261210-2311"
+   "updated_at": "2026-12-11T23:09:00+09:00",
+   "last_ok": "2026-12-11",
+   "run_id": "br-20261211-2309"
   }
  },
  "sources": [
@@ -1610,6 +1724,28 @@
     "attribution_text": "출처: 고용노동부 「산단 행복일터 프로젝트 성과 공유회 개최」(2026.12.10) — 공공누리 미부착 자료로 사실·수치만 인용했습니다."
    },
    "usage": "사실·수치만 새로 써서 카드로 구성. 본문 복제·번역 없음."
+  },
+  {
+   "id": "src_dol_h1b_wage_202612",
+   "source_id": "src_dol_h1b_wage_202612",
+   "source_name": "미국 노동부(DOL) 고용훈련청(ETA)",
+   "source_title": "US Department of Labor publishes final H-1B wage rule, protecting American workers from cheap foreign labor",
+   "source_url": "https://www.dol.gov/newsroom/releases/eta/eta20261210-1",
+   "published_at": "2026-12-10",
+   "license": {
+    "type": "PUBLIC-DOMAIN",
+    "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
+    "url": "https://www.dol.gov/general/aboutdol/copyright",
+    "scope": "보도자료 본문 텍스트(사진·로고·제3자 저작물 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-11",
+    "evidence": "미국 노동부 「Public Domain Copyright Trademark & Patent Information Schedule」 직접 확인(2026-12-11): \"Materials created by the federal government are generally part of the public domain and may be used, reproduced and distributed without permission.\" 제3자 저작물은 별도 표시가 있으므로 사진·로고는 쓰지 않고 본문 텍스트만 사용. 연방관보(Federal Register, 91 FR 82032)도 같은 이유로 퍼블릭 도메인.",
+    "attribution_text": "Source: U.S. Department of Labor, Employment and Training Administration, “US Department of Labor publishes final H-1B wage rule, protecting American workers from cheap foreign labor” (Release 25-1626-NAT, December 10, 2026); final rule at 91 FR 82032 (December 11, 2026)."
+   },
+   "usage": "보도자료 본문과 연방관보 최종 규칙의 수치를 한국어로 번역·요약. 원문 문장 복제 없음."
   }
  ],
  "copyright_policy": {
