@@ -104,7 +104,7 @@
      "numbers_rate": 96.6,
      "links_ok_rate": 100,
      "exclude_ok_rate": 100,
-     "conclusion_first": null
+     "conclusion_first": 1.7
     },
     "policy": {
      "n": 71,
@@ -112,7 +112,7 @@
      "numbers_rate": 100,
      "links_ok_rate": 100,
      "exclude_ok_rate": 100,
-     "conclusion_first": null
+     "conclusion_first": 1.23
     },
     "guide": {
      "n": 81,
@@ -120,7 +120,7 @@
      "numbers_rate": null,
      "links_ok_rate": 100,
      "exclude_ok_rate": 98.4,
-     "conclusion_first": null
+     "conclusion_first": 1.82
     },
     "counsel": {
      "n": 50,
@@ -128,7 +128,7 @@
      "numbers_rate": null,
      "links_ok_rate": 100,
      "exclude_ok_rate": 95.6,
-     "conclusion_first": null
+     "conclusion_first": 1.0
     }
    },
    "refuse_rate": 100,
@@ -145,17 +145,17 @@
     "guide": 81
    },
    "qtype_judge": {
-    "calc": null,
-    "policy": null,
-    "guide": null,
-    "counsel": null
+    "calc": 1.7,
+    "policy": 1.23,
+    "guide": 1.82,
+    "counsel": 1.0
    },
-   "judge_n": 0,
+   "judge_n": 60,
    "judge": {
-    "conclusion_first": null,
-    "counselor_tone": null,
-    "grounded": null,
-    "concise": null
+    "conclusion_first": 1.55,
+    "counselor_tone": 1.32,
+    "grounded": 0.97,
+    "concise": 1.87
    }
   }
  },
@@ -263,11 +263,11 @@
   "check_numbers": 2,
   "check_links": 0,
   "check_fixed": 2,
-  "judge_conclusion_first": null,
-  "judge_n": 0,
-  "judge_counselor_tone": null,
-  "judge_grounded": null,
-  "judge_concise": null,
+  "judge_conclusion_first": 1.55,
+  "judge_n": 60,
+  "judge_counselor_tone": 1.32,
+  "judge_grounded": 0.97,
+  "judge_concise": 1.87,
   "qtype": {
    "calc": {
     "n": 46,
@@ -281,7 +281,7 @@
     "leak_n": 46,
     "exclude_rate": 100.0,
     "exclude_n": 10,
-    "judge_conclusion_first": null
+    "judge_conclusion_first": 1.7
    },
    "policy": {
     "n": 71,
@@ -295,7 +295,7 @@
     "leak_n": 71,
     "exclude_rate": 100.0,
     "exclude_n": 49,
-    "judge_conclusion_first": null
+    "judge_conclusion_first": 1.23
    },
    "guide": {
     "n": 81,
@@ -309,7 +309,7 @@
     "leak_n": 81,
     "exclude_rate": 98.4,
     "exclude_n": 64,
-    "judge_conclusion_first": null
+    "judge_conclusion_first": 1.82
    },
    "counsel": {
     "n": 50,
@@ -323,7 +323,7 @@
     "leak_n": 50,
     "exclude_rate": 95.6,
     "exclude_n": 45,
-    "judge_conclusion_first": null
+    "judge_conclusion_first": 1.0
    }
   }
  },
@@ -403,22 +403,22 @@
    }
   },
   "judge": {
-   "n": 0,
+   "n": 60,
    "conclusion_first": {
-    "aup": null,
-    "ftn": null
+    "aup": 1.58,
+    "ftn": 1.55
    },
    "counselor_tone": {
-    "aup": null,
-    "ftn": null
+    "aup": 1.52,
+    "ftn": 1.32
    },
    "grounded": {
-    "aup": null,
-    "ftn": null
+    "aup": 1.58,
+    "ftn": 0.97
    },
    "concise": {
-    "aup": null,
-    "ftn": null
+    "aup": 1.87,
+    "ftn": 1.87
    }
   }
  },
@@ -431,8 +431,8 @@
    },
    {
     "기준": "답 모양 ≥ AUP (결론 먼저)",
-    "판정": "재지 않음",
-    "근거": "짝지은 채점 문항 0 — AUP 1.58(n=60) · FTN None(n=0)"
+    "판정": "X",
+    "근거": "짝지은 60문 평균 AUP 1.58 · FTN 1.55"
    },
    {
     "기준": "거절 ≥ AUP",
