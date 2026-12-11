@@ -222,7 +222,7 @@ PROBES = {
         return {ok: tools >= 10 && entries >= 1, detail: `섹터 장부 ${tools} · 대문 항목 ${entries}`};
     }""",
     "/briefing/": """() => {
-        // 카드는 하루 1~9장이다(SCHEMA v1.3). 여기서는 'JS가 살아 카드가 그려졌는가'만 본다 —
+        // 카드는 하루 1~19장이다(SCHEMA §6 · 2026-12-12 상한 완화). 여기서는 'JS가 살아 카드가 그려졌는가'만 본다 —
         // 장수는 수집량에 따라 달라지므로 게이트로 삼지 않는다.
         const cards = document.querySelectorAll('[data-card]').length;
         const tabs = document.querySelectorAll('[data-tab]').length;
@@ -434,31 +434,41 @@ MEASURE = """() => {
 }"""
 
 
-# ---------------------------------------------------------------- 색인 44px 게이트 (2026-12-02)
-#   오늘 지면의 장수만 재면 9장인 날에만 깨지는 색인 칸을 놓친다. 마지막 칸을 복제해 9장으로 재고 되돌린다.
+# ---------------------------------------------------------------- 색인 44px 게이트 (2026-12-02 · 19장 2026-12-12)
+#   오늘 지면의 장수만 재면 그날 장수에서만 깨지는 색인 칸을 놓친다. 마지막 칸을 복제해 19장까지 늘려 가며
+#   9~19장 각각에서 44px·가로 넘침·마지막 줄 외로운 칸을 재고, 재자마자 되돌린다(자료는 건드리지 않는다).
 BRIEF_INDEX_JS = r"""() => {
   const ol = document.querySelector('.idx');
   const lis = ol ? [...ol.children] : [];
   if (!ol || !lis.length) return {skip: true};
   const n = lis.length;
-  const box = () => [...ol.querySelectorAll('button')].map(b => b.getBoundingClientRect());
-  const before = box().map(q => Math.round(q.top));       /* 지금 장수에서의 줄 배치 */
   const add = document.createDocumentFragment();
-  for (let i = n; i < 9; i++) {
+  for (let i = n; i < 19; i++) {
     const c = lis[lis.length - 1].cloneNode(true);
     const b = c.querySelector('button');
     if (b) { b.setAttribute('data-card', 'x' + i); b.removeAttribute('aria-current'); b.classList.remove('jc-pop'); }
     add.appendChild(c);
   }
   ol.appendChild(add);
-  const cells = box();
-  const small = cells.filter(q => q.width < 43.5 || q.height < 43.5)
-    .map(q => Math.round(q.width) + 'x' + Math.round(q.height));
-  const overflow = document.documentElement.scrollWidth - innerWidth;
-  const rows = new Set(cells.map(q => Math.round(q.top))).size;
+  const out = [];
+  for (let k = 19; k >= n; k--) {
+    while (ol.children.length > k) ol.lastElementChild.remove();
+    const cells = [...ol.querySelectorAll('button')].map(b => b.getBoundingClientRect());
+    const small = cells.filter(q => q.width < 43.5 || q.height < 43.5);
+    const cs = getComputedStyle(ol);
+    /* 칸 배치를 읽어 마지막 줄(또는 마지막 칸)에 하나만 남았는지 본다.
+       큰 화면 두 칸 색인은 위에서 아래로 채우므로(grid-auto-flow:column) 세로 칸을, 그 밖에는 가로 줄을 센다. */
+    const colMode = cs.gridAutoFlow.indexOf('column') >= 0;
+    const groups = new Map();
+    cells.forEach(q => { const key = Math.round(colMode ? q.left : q.top); groups.set(key, (groups.get(key) || 0) + 1); });
+    const counts = [...groups.entries()].sort((a, b) => a[0] - b[0]).map(e => e[1]);
+    const tracks = String(cs.gridTemplateColumns || '').split(' ').length;
+    out.push({n: k, smallCount: small.length, small: small.slice(0, 3).map(q => Math.round(q.width) + 'x' + Math.round(q.height)),
+              overflow: document.documentElement.scrollWidth - innerWidth,
+              lone: tracks > 1 && counts.length > 1 && counts[counts.length - 1] === 1});
+  }
   [...ol.children].slice(n).forEach(c => c.remove());
-  return {skip: false, n, cells: cells.length, small: small.slice(0, 4), smallCount: small.length,
-          overflow, rows, restored: ol.children.length, beforeRows: new Set(before).size};
+  return {skip: false, n, out, restored: ol.children.length};
 }"""
 
 # ---------------------------------------------------------------- 7종 기초 결함 게이트 (2026-11-19)
@@ -1207,20 +1217,27 @@ def check_brief_links(page):
 
 
 def check_brief_index(page):
-    """색인 번호 칸이 하루 최대 장수(9장)에서도 44px 규격을 지키는가(2026-12-02).
+    """색인 번호 칸이 하루 최대 장수(19장)까지 44px 규격을 지키는가(2026-12-02 · 상한 19장 2026-12-12).
 
-    카드는 하루 1~9장인데 오늘 지면은 8장이라, 9장인 날에만 드러나는 결함은 이 게이트가 놓친다.
+    카드는 하루 1~19장이다. 오늘 지면의 장수만 재면 그날 장수에서만 드러나는 결함을 놓치므로,
+    마지막 칸을 복제해 9~19장 각각에서 재고, 재자마자 되돌린다(자료는 건드리지 않는다).
     2026-12-01 07시 브리핑이 9장을 실으려다 390px에서 색인 칸이 38×44px로 44px에 걸려 8장으로 줄였다.
-    그래서 마지막 칸을 복제해 9장으로 만든 뒤 재고, 재자마자 되돌린다(자료는 건드리지 않는다).
+    2026-12-12 상한을 19장으로 넓히면서, 큰 화면은 11장부터 색인이 두 칸으로 접히고(grid-auto-flow:column)
+    휴대폰은 11·16장에서 6칸으로 접혀 마지막 줄에 한 칸만 남지 않는지까지 함께 잰다.
     """
     r = page.evaluate(BRIEF_INDEX_JS)
     if r["skip"]:
         return []
     issues = []
-    if r["smallCount"]:
-        issues.append(f"색인 칸 — 9장이면 44px 미달 {r['smallCount']}개({' · '.join(r['small'])})")
-    if r["overflow"] > 1:
-        issues.append(f"색인 칸 — 9장이면 가로 넘침 {r['overflow']}px")
+    for m in r["out"]:
+        if m["n"] < 9:                     # 9장 미만은 한 줄 flex — 마지막 줄이라는 것이 없다
+            continue
+        if m["smallCount"]:
+            issues.append(f"색인 칸 — {m['n']}장이면 44px 미달 {m['smallCount']}개({' · '.join(m['small'])})")
+        if m["overflow"] > 1:
+            issues.append(f"색인 칸 — {m['n']}장이면 가로 넘침 {m['overflow']}px")
+        if m["lone"]:
+            issues.append(f"색인 칸 — {m['n']}장이면 마지막 줄에 한 칸만 남는다")
     if r["restored"] != r["n"]:
         issues.append(f"색인 칸 시험 뒤 칸 수가 {r['restored']}개 — {r['n']}개로 돌아오지 않았다")
     return issues

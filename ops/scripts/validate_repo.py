@@ -197,8 +197,8 @@ def check_briefing(document, path):
         fail("json", f"{label}: headline_metrics는 4개 이하여야 한다(지금 {len(metrics) if isinstance(metrics, list) else '없음'})")
 
     cards = document.get("cards")
-    if not isinstance(cards, list) or not 1 <= len(cards) <= 9:
-        fail("json", f"{label}: cards는 1~9개여야 한다(지금 {len(cards) if isinstance(cards, list) else '없음'})")
+    if not isinstance(cards, list) or not 1 <= len(cards) <= 19:
+        fail("json", f"{label}: cards는 1~19개여야 한다(지금 {len(cards) if isinstance(cards, list) else '없음'})")
         cards = cards if isinstance(cards, list) else []
     orders = []
     for card in cards:
