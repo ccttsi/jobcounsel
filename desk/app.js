@@ -492,7 +492,8 @@
     var hits = [];
     var S = window.JCAssistSearch;
     if (S && S.ready()) {
-      var opt = { limit: 6 };
+      /* 후보 12개까지 받고 근거는 6칸 — 검색 6위 밖은 선참조 지도가 집은 섹터만 근거에 든다(chunks.js field 차례). */
+      var opt = { limit: 12 };
       if (prev && prev.length) opt.ctx = prev;
       try {
         hits = S.search(sq, opt).map(function (x) {
