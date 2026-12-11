@@ -24,12 +24,22 @@
      · 2026-11-30 부터 그 파일에는 섹터 벡터만 싣는다 — 조각 벡터는 AUP-7 실측에서 이득이 없었고(붙는 문항 31% → 31%),
        조각을 242개로 늘리면 휴대폰 상한(200KB)을 넘었다(`python3 ops/scripts/build_semantic_vectors.py --with-chunks` 로 다시 켤 수 있다).
 
-   evidence(q, hits) — 조각 상위 몇 개를 앞에, 기존 검색 결과를 뒤에 붙여 5개로 맞춘다.
-   같은 주소·같은 조각은 한 번만. 결과 모양은 assets/assistant.js 의 evidence() 와 같다({title, sector, url, snippet}). */
+   evidence(q, hits, total, opt) — 조각과 검색 결과를 «현장에서 그 상황에 여는 지면» 순으로 맞춘다.
+   같은 주소·같은 조각은 한 번만. 결과 모양은 assets/assistant.js 의 evidence() 와 같다({title, sector, url, snippet}).
+
+   「실무 지면 먼저」(2026-12-12 — 일다리 30문)
+     부르는 쪽이 opt.field=true 를 주면(일다리 화면·일다리 러너) 근거의 앞자리는 그 상황에서 현장 실무자가 여는
+     «도구 지면»(공고문 법령 점검대·흥미 코드 대화 가이드·실무 상담 HUD·계산기…)이 갖는다. 배경 이론·용어 사전
+     (이론 위키·내담자 언어 번역기) 조각은 답을 설명할 때만 쓰이는 자료라 근거 앞자리를 차지하지 않게 뒤로 보낸다.
+     그대로 두면 «공고 문장 점검» 질문에 재직 첫해·계산 조각이, «흥미 코드로 직무 제안» 질문에 이론·검사 조각이
+     앞자리를 차지해 모델이 그것을 인용하고 실무 지면은 인용되지 않는다(12-10 실측: dk-v02 인용 theory·vpi ·
+     dk-v03 인용 first-year·pay-calc). opt.lead(선참조 지도 route 결과의 섹터 id)가 오면 그 순서를 따른다 —
+     지도가 «먼저 보라»고 집은 섹터의 지면이 근거 첫 자리다.
+     opt.field 가 없으면(자료실 비서 화면·AUP 성적표) 종전 차례 그대로다 — 그 화면의 적중률 기준선을 흔들지 않는다. */
 (function (root) {
   'use strict';
 
-  var VERSION = 'witw-chunks-find/1.2.0';
+  var VERSION = 'witw-chunks-find/1.3.0';
   var data = null, grams = null, df = null, N = 0;
 
   /* AUP-7 — 조각 벡터와 질문 벡터. 없으면 null 로 두고 글자 규칙만 쓴다. */
@@ -150,8 +160,10 @@
     var m = /^\.?\/([a-z0-9-]+)\//.exec(String(u || ''));
     return m ? m[1] : '';
   }
-  function evidence(q, hits, total) {
-    total = total || 5;
+  /* 배경 이론·용어 사전 — 근거 앞자리를 차지하지 않는 섹터(2026-12-12). */
+  var CONCEPT = { theory: 1, translator: 1 };
+  /* 종전 규칙 그대로 — 조각(최대 2) + 검색 결과. 자료실 비서 화면·AUP 성적표가 쓰는 차례. */
+  function evidencePlain(q, hits, total) {
     var out = [], urls = {}, allow = {}, nallow = 0, took = {};
     (hits || []).forEach(function (h) {
       var s = secOf(h.url) || h.sector;
@@ -172,6 +184,59 @@
       if (dup || urls[h.url + '|' + h.title]) return;
       urls[h.url + '|' + h.title] = 1;
       out.push({ title: h.title, sector: h.sector, url: h.url, snippet: h.snippet || '' });
+    });
+    return out.slice(0, total);
+  }
+  function evidence(q, hits, total, opt) {
+    total = total || 5;
+    opt = opt || {};
+    if (!opt.field) return evidencePlain(q, hits, total);   // 자료실 비서·AUP 성적표는 종전 차례 그대로
+    var lead = Array.isArray(opt.lead) ? opt.lead : [];
+    var rank = {}, out = [], urls = {}, allow = {}, nallow = 0, took = {}, nchunk = 0;
+    lead.forEach(function (s, i) { s = String(s == null ? '' : s); if (s && rank[s] == null) rank[s] = i; });
+    var rows = [];
+    /* 후보를 8개까지 넓게 받는다 — 뒤로 밀리는 조각이 생겨도 «서로 다른 지면» 둘은 남게. */
+    find(q, 8).forEach(function (c) {
+      rows.push({ kind: 'chunk', title: c.title, sector: c.sector, url: c.url, snippet: c.snippet, score: c.score, seen: c.sector });
+    });
+    (hits || []).forEach(function (h) {
+      var s = secOf(h.url) || h.sector;
+      if (s && !allow[s]) { allow[s] = 1; nallow++; }
+      rows.push({ kind: 'hit', title: h.title, sector: h.sector, url: h.url, snippet: h.snippet || '', sid: h.sid || s, seen: s });
+    });
+    /* 차례 — ① 실무 지면(선참조 지도 순서 → 원래 차례) ② 배경 이론·용어. 같은 자리면 조각이 검색보다 앞.
+       Array.prototype.sort 는 안정 정렬이라 같은 무게끼리는 원래 차례가 그대로 남는다. */
+    rows.sort(function (a, b) {
+      var ca = CONCEPT[a.seen] ? 1 : 0, cb = CONCEPT[b.seen] ? 1 : 0;
+      if (ca !== cb) return ca - cb;
+      var ra = rank[a.seen] == null ? 99 : rank[a.seen], rb = rank[b.seen] == null ? 99 : rank[b.seen];
+      return ra - rb;
+    });
+    /* 채우기 — 한 지면이 근거를 다 차지하지 않는다.
+       ① 같은 섹터는 한 칸만(2026-12-12) — 지도가 «법전»을 먼저 집었다고 조문 문서 둘이·노선도 두 장이
+          앞자리를 채우면 정작 답에 쓸 다른 지면(계산기·정부안 기사 조각)이 목록 밖으로 밀려난다
+          (일다리 dk-u03 «자발적 퇴사» 정부안 기사 조각).
+       ② 조각은 최대 2개·서로 다른 지면(2026-12-10) — 같은 지면 조각이 둘을 다 차지하면 답에 필요한 숫자
+          조각이 밀려난다(일다리 dk-u02 «권고사직 실업급여 얼마»의 구직급여 일액 상한·하한).
+       ③ 검색이 찾은 섹터 «밖»의 조각은 더 높은 문턱(OFF_MIN)을 넘어야 한다(종전 규칙 그대로). */
+    rows.forEach(function (r) {
+      if (out.length >= total) return;
+      /* 한 지면이 근거를 다 차지하지 않게 — 같은 섹터는 한 칸만(2026-12-12). 지도가 «법전»을 먼저 집었다고
+         조문 문서 둘이·노선도 두 장이 앞자리를 채우면 정작 답에 쓸 다른 지면(계산기·기사 조각)이 밀려난다
+         (일다리 dk-u03 — «자발적 퇴사» 정부안 기사 조각이 6번째 밖으로 밀렸다). */
+      if (took[r.seen]) return;
+      if (r.kind === 'chunk') {
+        if (nchunk >= 2) return;
+        if (nallow && !allow[r.seen] && r.score < OFF_MIN) return;
+        nchunk++;
+      }
+      var key = r.url + '|' + r.title;
+      if (urls[key]) return;
+      urls[key] = 1;
+      took[r.seen] = 1;
+      out.push(r.kind === 'chunk'
+        ? { title: r.title, sector: r.sector, url: r.url, snippet: r.snippet, kind: 'chunk' }
+        : { title: r.title, sector: r.sector, url: r.url, snippet: r.snippet, sid: r.sid });
     });
     return out.slice(0, total);
   }

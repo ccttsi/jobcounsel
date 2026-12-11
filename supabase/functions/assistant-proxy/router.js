@@ -422,6 +422,19 @@
     return out;
   }
 
+  /* 계산 밖의 조건 이름 — 계산 툴 이름 대신 현장 말로(2026-12-12). */
+  var BLOCK_LABEL = {
+    'unemployment-benefit': '이직 사유·수급 자격',
+    'severance': '중간정산·퇴직연금',
+    'four-insurance': '실수령 계산',
+    'kukchwi-allowance': 'Ⅱ유형·참여수당',
+    'weekly-holiday': '교대·탄력 근무',
+    'annual-leave': '회계연도·소멸',
+    'net-pay': '연말정산·비과세',
+    'training-allowance': '자부담·중복 수급',
+    'kukchwi-participation': '특화 프로그램·중복'
+  };
+
   /* 계산 보조 맥락 — LLM 에 넘길 짧은 글. 숫자는 계산 툴이 낸 것만 쓴다. */
   function buildContext(results, blocked, p) {
     var C = calcApi();
@@ -441,8 +454,17 @@
       lines.push('마지막 줄에 금액을 계산하려면 무엇이 필요한지 한 줄로 덧붙입니다(계산기를 가리키는 것으로 충분합니다).');
     }
     if (blocked.length) {
-      lines.push('이 질문에는 계산 밖의 조건(' + blocked.join('·') + ')이 얽혀 있습니다. 계산 결과는 «금액»만 정확히 말하고,');
-      lines.push('수급 자격·이직 사유·피보험 자격 같은 조건은 근거에 있는 대로만 보충합니다. 근거에 없으면 지어내지 말고 확인할 곳을 안내합니다.');
+      /* 계산 밖의 조건을 «툴 이름»(unemployment-benefit)이 아니라 현장 말로 적는다 — 모델·사람이 같은 뜻으로 읽는다.
+         그리고 «계산할 수 없다»로 물러서지 않게 한다 — 금액이 이미 셈해졌으면 그것이 답이다(2026-12-12 일다리 dk-u02). */
+      var labels = blocked.map(function (t) { return BLOCK_LABEL[t] || t; });
+      lines.push('이 질문에는 계산 밖의 조건(' + labels.join('·') + ')이 얽혀 있습니다.');
+      if (anyOk) {
+        lines.push('그래도 위 계산 결과의 «금액»은 이미 법정 산식으로 셈해 확정된 값입니다 — «정확히 계산할 수 없다»고 물러서지 말고');
+        lines.push('그 금액을 첫 문장에 그대로 써야 합니다. 수급 자격·이직 사유 같은 조건만 근거에 있는 대로 보충합니다.');
+      } else {
+        lines.push('계산 결과는 «금액»만 정확히 말하고, 수급 자격·이직 사유 같은 조건은 근거에 있는 대로만 보충합니다.');
+      }
+      lines.push('근거에 없는 조건은 지어내지 말고 확인할 곳을 안내합니다.');
     }
     if (p && p.assumeMonthly) lines.push('(사용자가 이름표 없이 적은 금액을 월급으로 보았습니다.)');
     if (p && p.assumeMonthlyFromAnnual) lines.push('(연봉을 12로 나눠 월급으로 보았습니다.)');
