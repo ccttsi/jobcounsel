@@ -1,6 +1,6 @@
 # 🛡️ 자가 면역 수리 큐
 
-> 2026-12-09T02:22:21+09:00 · **live** · 자료 89개 파일 · URL 499곳(정상 442 · 넘김 2 · 죽음 0 · 실패 0 · 느림 0 · 차단 0 · 봇차단(열림) 8 · TLS체인 5 · 미확인 0) · 마감 572건(열림 266 · 임박 261 · 마감 45) · 기준연도 8곳(노후 0) · 수리 큐 0건 · 확인함(조치 없음) 4건
+> 2026-12-12T03:42:18+09:00 · **live** · 자료 89개 파일 · URL 499곳(정상 440 · 넘김 2 · 죽음 0 · 실패 0 · 느림 0 · 차단 0 · 봇차단(열림) 8 · TLS체인 5 · 미확인 0) · 마감 550건(열림 260 · 임박 229 · 마감 61) · 기준연도 8곳(노후 0) · 수리 큐 0건 · 확인함(조치 없음) 4건
 >
 > 이 파일은 `python3 ops/scripts/immune_check.py --live --apply` 가 만든다. 손으로 고치지 말고 원천을 고친 뒤 다시 돌린다.
 > 「마감」 표시는 `ops/immune/state.json` 에 남는다(원본 수집 파일은 건드리지 않는다 — 매일 갱신되는 수집과 충돌하지 않게).
@@ -13,7 +13,7 @@
 
 - `기준연도 6곳 — 2026년 판` — 해가 바뀌기 전에 다음 해 판을 받아야 한다: data/legal-constants.json · first-year/data/first-year.json · kdt-calc/data/rules-2026.json · policy-match/data/policy.json · posting/data/meta.json · triage/data/triage.json  
       출처 `data/legal-constants.json, first-year/data/first-year.json, kdt-calc/data/rules-2026.json, policy-match/data/policy.json, posting/data/meta.json, triage/data/triage.json` · 해 말 알림 — 올해 판이 아직 정상이다. 다음 해 공식 고시·공고가 나온 뒤에 바꾸고, 1월 1일이 지나면 같은 줄이 year_stale 로 큐에 오른다.
-- `data/openapi/alio/recruitment.json` — 마감 45건 · 7일 안 마감 261건 · 열림 266건 · 수집 정상(1일 전 갱신)  
+- `data/openapi/alio/recruitment.json` — 마감 61건 · 7일 안 마감 229건 · 열림 260건 · 수집 정상(1일 전 갱신)  
       출처 `data/openapi/alio/recruitment.json` · 자동 갱신 수집 — 마감된 지난 공고가 섞이는 것이 정상이다. 수집이 deadline_feed_max_age_days 보다 오래 멈췄거나 기준일을 읽지 못했을 때만 큐에 오른다.
 - `http://www.kaits.or.kr` — 지금도 열리지만 최종 주소를 그대로 저장할 수 없다 — 넘겨 주는 최종 주소에 세션 ID(jsessionid=…)가 붙는다 — 그대로 저장하면 다음 방문이 남의 세션으로 열려 오류가 난다. 원래 주소는 지금도 열린다(2026-12-03 실측).  
       출처 `cert/data/certifications.json` · 넘겨 주는 최종 주소에 세션 ID(jsessionid=…)가 붙는다 — 그대로 저장하면 다음 방문이 남의 세션으로 열려 오류가 난다. 원래 주소는 지금도 열린다(2026-12-03 실측).
@@ -27,20 +27,20 @@
 - `https://dart.fss.or.kr/` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://jeju.work.go.kr/` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://job.cleaneye.go.kr/` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
-- `https://kosis.kr/index/index.do` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://kr.indeed.com/` — HTTP 403 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://local.gosi.go.kr/` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://www.catch.co.kr/` — HTTP 403 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://www.chungbuk.go.kr/jobinfo/index.do` — 연결 거부·끊김 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://www.cleaneye.go.kr/` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://www.comwel.or.kr/comwel/main.jsp` — HTTP 400 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://www.gamejob.co.kr/main/home` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://www.jobgb.co.kr/` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://www.jobkorea.co.kr/` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://www.jobplanet.co.kr/` — HTTP 403 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://www.linkedin.com/jobs/` — HTTP 429 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://www.rocketpunch.com/` — HTTP 403 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://www.superookie.com/` — HTTP 403 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://www.work.go.kr/cyberedu/main.do` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
-- `https://www.busan.go.kr/woman/whintern` — TLS 인증서 오류 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `http://builder.kr` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `http://www.kcaa.or.kr` — HTTP 403 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://alok.co.kr` — HTTP 403 (허용표 — 조치 없음) (config.json allowlist_hosts)
@@ -48,6 +48,7 @@
 - `https://counselor.ccrs.or.kr/ccedu/main/main.do` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://www.cica.or.kr` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://www.hanja.re.kr` — 연결 거부·끊김 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://www.hankyung.com/` — HTTP 403 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://www.icqa.or.kr` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://www.in.or.kr` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://www.kamsw.or.kr` — HTTP 403 (허용표 — 조치 없음) (config.json allowlist_hosts)
@@ -57,6 +58,7 @@
 - `https://www.ncmh.go.kr:2450` — 연결 거부·끊김 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://www.hrdive.com/news/executives-get-more-ai-training-than-other-workers-hurting-adoption/875395/` — HTTP 403 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://kssc.mods.go.kr:8443/` — 연결 거부·끊김 (허용표 — 조치 없음) (config.json allowlist_hosts)
+- `https://www.hankyung.com/article/2026090819681` — HTTP 403 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://www.yulchon.com/ko/resources/publications/legal-update-view/37582/page.do` — 시간 초과 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://www.e-unwto.org/doi/abs/10.18111/wtobarometereng.2026.24.1.3` — HTTP 403 (허용표 — 조치 없음) (config.json allowlist_hosts)
 - `https://www.iso.org` — HTTP 403 (허용표 — 조치 없음) (config.json allowlist_hosts)
