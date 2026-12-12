@@ -83,9 +83,9 @@ BACKGROUND = tuple(citation.EXCLUDE_SECTORS)
 # v25 — 안내 55% → 35%(안내 답이 배경을 함께 인용한 `INT-TR-002` — §21-4·§21-6).
 RATE = {"guide": 0.30, "counsel": 0.50, "policy": 0.10, "calc": 0.05}
 DEFAULT_RATE = 0.05
-# v27 — «정답이 배경 섢터인 문답»(43건 — 이론·원전·서재·대학원·데이컴)에 주는 잠음 비율. v25~v26 은
+# v27 — «정답이 배경 섹터인 문답»(43건 — 이론·원전·서재·대학원·데이컴)에 주는 잡음 비율. v25~v26 은
 #   이 자리를 통째로 건너뛰어 «배경 조각 여럿 중 정답 조각 고르기» 를 배울 표본이 0건이었고, theory 정답
-#   `FW-040` 이 theory 를 잃었다(§25-4 ③). 정답 섢터는 후보에서 제외하므로 이 잠음은 «정답이 아닌 조각» 이다.
+#   `FW-040` 이 theory 를 잃었다(§25-4 ③). 정답 섹터는 후보에서 제외하므로 이 잡음은 «정답이 아닌 조각» 이다.
 BG_ANSWER_RATE = 0.60
 # 조각 수 분포(v23) — 서빙 29문: 1조각 12 · 2조각 9 · 3조각 7 · 5조각 1.
 COUNT_WEIGHTS = {1: 0.55, 2: 0.30, 3: 0.15}
@@ -341,7 +341,7 @@ def inject(record, rate=None, salt=SALT, count=None, tool_rate=None, with_tool=T
     seed = int(digest[:16], 16)
 
     # ① 배경 조각(v21~v22 그대로 + v23 은 1~3조각 + v25 는 안내 상한 2)
-    #    v27 — 정답이 배경 섢터인 문답은 `BG_ANSWER_RATE` 로 따로 잰다(아래 ①).
+    #    v27 — 정답이 배경 섹터인 문답은 `BG_ANSWER_RATE` 로 따로 잰다(아래 ①).
     rate_here = rate if rate is not None else (BG_ANSWER_RATE if expect & set(BACKGROUND)
                                              else RATE.get(qtype, DEFAULT_RATE))
     info["rate"] = round(rate_here, 2)
