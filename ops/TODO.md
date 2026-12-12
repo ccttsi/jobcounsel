@@ -17,7 +17,7 @@
   - [x] **넣지 않은 것** — 관세청 12월 1~10일 수출입 잠정치(12-11 · 수출 377억 달러 +83.4% · 반도체 +243.8%)는 10일 단기 통계라 월간 축과 섞지 않았다(11-28·12-05와 같은 기준). 국가데이터처 11월 산업활동동향·고용노동부 11월 사업체노동력조사(12-30), 산업통상부 11월 자동차산업 동향·한국은행 3/4분기 기업경영분석(12-16), 관세청 11월 확정치(12-15), SIA 11월·클락슨 12월·FAO 12월(1월 초), worldsteel 11월 조강(12월 하순)은 공표 전.
   - [x] **파생물 동기(새 결합)** — `assistant/data/chunks.json`(#885에서 산업 온도계 조각이 처음 들어옴)이 `thermometer/data/indicators.json`을 읽어 만들어져, 이번 갱신으로 근거 조각의 `as_of`(2026-10→2026-11)와 브렌트유 값이 바뀌었다. `build_chunks.py` → `ops/ftn/collect.py` → `ops/ftn/split.py`를 같은 커밋에서 다시 돌려 `chunks.json`·`candidates.jsonl`·`mlc/qa/preview/*.jsonl`을 맞췄다. **앞으로 온도계 주간 갱신은 이 세 파생물을 함께 재생성해야 `static-checks`가 선다.**
   - [x] **검증** — `build_thermometer.py`(산업 24 · 출처 17곳 A4/B13) · `validate_repo.py` **전체 통과**(node 22 PATH) · `/thermometer/` 실화면 스모크 390·1280 통과. 화면 코드·다른 섹터 무변경(`thermometer/data/` 3파일 + 파생물 4파일).
-  - [x] **PR #950** — 머지·라이브 확인은 이 PR 뒤 보고에 남긴다.
+  - [x] **PR #950 스쿼시 머지 `f23185a7`** — CI 7칸 초록(static-checks 57초 · smoke-tests 4분12초 · Cloudflare Pages witw·ildari·durumodu·landofy·albarush) · 라이브 `https://witw.pages.dev/thermometer/data/thermometer.json` HTTP 200 · SHA-256 `7c10fb4c…` 저장소본 일치(generated_at 2026-12-12T09:14:37+09:00) · `/thermometer/` 200(실화면 2026.12.12 측정 칸 확인) · 원격 브랜치 `feat/thermometer-20261212` 삭제.
 
 - **2026-12-12 [브리핑 카드 상한 완화] 9장(10건 미만) → 19장(20건 미만) (누가: 피클)** — 「브리핑 카드 상한을 20장 미만으로 완화 — 07:00 한국판과 23:00 해외판이 둘 다 충분히 수집해 싣도록」.
   - [x] **규격** — `briefing/data/SCHEMA.md` `cards` 5~9 → **5~19장**(§6 머리에 완화 까닭 한 줄 · 1.4.1 이력 · §12-2 · §13 체크리스트). 필드·타입·enum은 그대로(기존 지면 전부 유효) → `schema_version` 1.4.0 유지.
