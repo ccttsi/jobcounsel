@@ -202,7 +202,9 @@
       replace: '직무 수행 역량 중심 평가(성별·연령·외모·출신 무관)'
     },
     'contract': {
-      find: /근로계약서.{0,10}(생략|구두|미작성|추후)/g,
+      /* 「근로계약서 추후 작성」처럼 «추후 + 작성»이 함께 온 구절은 한 덩어리로 바꾼다 —
+         꼬리의 「작성」이 남아 「…1부 교부 작성」이 되던 결함(2026-12-13 헬스 점검). */
+      find: /근로계약서.{0,10}(?:생략|구두|미작성|추후(?:에)?\s*작성?)/g,
       replace: '근로 개시 전 서면 근로계약서 작성 및 1부 교부'
     },
     'overtime': {
@@ -210,6 +212,26 @@
       replace: '연장·야간·휴일 근로 시 근로기준법 제56조에 따른 가산수당 지급'
     }
   };
+
+  /* 적법 교체 한 번 — 같은 대체 문장이 한 줄에 두 번 들어가지 않게 한다.
+     「용모 단정, 만 30세 이하 여성 우대」처럼 위반 표현이 한 줄에 여럿이면 정규식이 그때마다
+     같은 대체 문장을 넣어 「직무 수행 역량 중심 평가(…)」가 3번 반복되던 결함(2026-12-13 헬스 점검).
+     줄마다 한 번만 넣고, 남은 쉼표만 정리한다. */
+  function applySafeFix(text, fix) {
+    if (!fix) return text;
+    return String(text == null ? '' : text).split('\n').map(function (line) {
+      var used = false;
+      var out = line.replace(fix.find, function () {
+        if (used) return '';
+        used = true;
+        return fix.replace;
+      });
+      return out
+        .replace(/(?:\s*,\s*){2,}/g, ', ')
+        .replace(/\s+,/g, ',')
+        .replace(/(?:,\s*)+$/, '');
+    }).join('\n');
+  }
 
   var SAMPLE_DRAFT = [
     '모집 직무: 주니어 운영 매니저 (정규직)',
@@ -588,7 +610,7 @@
       btn.addEventListener('click', function () {
         var fix = SAFE_FIXES[btn.getAttribute('data-fix-id')];
         if (!fix) return;
-        ta.value = ta.value.replace(fix.find, fix.replace);
+        ta.value = applySafeFix(ta.value, fix);
         runComplianceCheck();
       });
     });
@@ -772,7 +794,7 @@
       fixAllBtn.addEventListener('click', function () {
         var next = draft.value || '';
         Object.keys(SAFE_FIXES).forEach(function (k) {
-          next = next.replace(SAFE_FIXES[k].find, SAFE_FIXES[k].replace);
+          next = applySafeFix(next, SAFE_FIXES[k]);
         });
         draft.value = next;
         runComplianceCheck();
