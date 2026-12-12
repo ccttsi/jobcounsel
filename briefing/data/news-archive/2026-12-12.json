@@ -1,6 +1,6 @@
 {
  "schema_version": "1.2.0",
- "updated_at": "2026-12-12T07:23:00+09:00",
+ "updated_at": "2026-12-12T23:15:12+09:00",
  "date": "2026-12-12",
  "data_status": "ok",
  "data_status_note": null,
@@ -13,9 +13,9 @@
   },
   "global-2300": {
    "status": "ok",
-   "updated_at": "2026-12-11T23:09:00+09:00",
-   "last_ok": "2026-12-11",
-   "run_id": "br-20261211-2309"
+   "updated_at": "2026-12-12T23:15:12+09:00",
+   "last_ok": "2026-12-12",
+   "run_id": "br-20261212-2315"
   }
  },
  "main_themes": [
@@ -23,8 +23,32 @@
    "theme_id": "th-ai-job-restructuring",
    "title": "AI 직무 재편",
    "summary": "AI가 일을 없애는가보다 일을 다시 묶는 쪽으로 움직인다. 직무 단위가 흔들리면 상담에서 묻는 것도 직업명이 아니라 \"어떤 일 묶음을 할 수 있는가\"로 바뀐다.",
-   "updated_at": "2026-12-12T07:23:00+09:00",
+   "updated_at": "2026-12-12T23:15:12+09:00",
    "items": [
+    {
+     "issue_id": "iss-uk-fde-2026",
+     "title": "포워드 디프로이드 엔지니어 — 영국 2,800명, 런던 700명 부족",
+     "source": {
+      "source_name": "CNBC",
+      "source_url": "https://www.cnbc.com/2026/12/11/forward-deployed-engineer-ai-jobs.html"
+     },
+     "license": {
+      "name": "언론사 기사(저작권자 보유)",
+      "type": "PRESS",
+      "url": null,
+      "scope": "본문 복제·번역 금지, 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-12",
+      "evidence": "원문 기사 페이지를 직접 열람(2026-12-12). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다. 트랙 B 규칙에 따라 본문 문장을 옮기지 않고 수치·사실만 정리했으며, 인용 표시를 하지 않았다.",
+      "attribution_text": "사실·수치 인용: CNBC, “Forward-deployed engineers: The six-figure AI job companies can’t fill” (2026.12.11)"
+     },
+     "first_seen": "2026-12-12",
+     "last_updated": "2026-12-12",
+     "track": "B"
+    },
     {
      "issue_id": "iss-kr-game-dev-hiring-ai-2026",
      "title": "게임 7대사 중 5곳, 내년 개발자 신규 채용 없음",
@@ -129,23 +153,6 @@
      },
      "first_seen": "2026-12-04",
      "last_updated": "2026-12-04",
-     "track": "B"
-    },
-    {
-     "issue_id": "iss-us-challenger-ai-cuts-2026",
-     "title": "미국 11월 감원 7만5,321건 — AI를 이유로 든 감원 2만992건(28%)",
-     "source": {
-      "source_name": "Challenger, Gray & Christmas",
-      "source_url": "https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf"
-     },
-     "license": {
-      "type": "PRESS",
-      "name": "민간 기업 보도자료(사실·수치 요약·원문 링크만)",
-      "verified": true,
-      "verified_at": "2026-12-03"
-     },
-     "first_seen": "2026-12-03",
-     "last_updated": "2026-12-03",
      "track": "B"
     },
     {
@@ -347,8 +354,32 @@
    "theme_id": "th-employment-indicators-ui",
    "title": "고용 지표·실업급여 변화",
    "summary": "구인·실업·고용보험·임금 지표와 실업급여 수급 조건이 함께 움직인다. 수치 하나가 아니라 지표 간 방향이 어긋나는 지점을 읽어야 상담에서 \"지금 지원해도 되는가\"를 판단할 수 있다.",
-   "updated_at": "2026-12-08T23:13:15+09:00",
+   "updated_at": "2026-12-12T23:15:12+09:00",
    "items": [
+    {
+     "issue_id": "iss-us-ui-cyberattack-2026",
+     "title": "AI 기반 공격으로 미 17개 주 실업보험 시스템 중단 — 감찰국 형사수사",
+     "source": {
+      "source_name": "The Record (Recorded Future News)",
+      "source_url": "https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident"
+     },
+     "license": {
+      "name": "언론사 기사(저작권자 보유)",
+      "type": "PRESS",
+      "url": null,
+      "scope": "본문 복제·번역 금지, 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-12",
+      "evidence": "원문 기사 페이지를 직접 열람(2026-12-12). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다. 트랙 B 규칙(본문 복제·번역 금지, 직접인용 15단어 이내)에 따라 직접인용 없이 수치만 정리했다.",
+      "attribution_text": "사실·수치 인용: The Record (Recorded Future News), “US Labor Department coordinating with states after cyberattacks on unemployment systems” (2026.12.11)"
+     },
+     "first_seen": "2026-12-12",
+     "last_updated": "2026-12-12",
+     "track": "B"
+    },
     {
      "issue_id": "iss-us-productivity-labor-share-2026q3",
      "title": "미국 3분기 생산성 +4.9% — 노동소득분배율 52.7%, 1947년 이후 최저",
@@ -419,23 +450,6 @@
      },
      "first_seen": "2026-12-06",
      "last_updated": "2026-12-06",
-     "track": "B"
-    },
-    {
-     "issue_id": "iss-uk-hiring-freeze-2026",
-     "title": "영국 채용·분리율 4.0→3.3·3.5 — ONS 'AI 확산이 초기 채용 누른다'",
-     "source": {
-      "source_name": "The Guardian",
-      "source_url": "https://www.theguardian.com/business/2026/nov/29/anxious-workers-financial-insecurity-uk-labour-market-risks-entering-deep-freeze"
-     },
-     "license": {
-      "type": "PRESS",
-      "name": "언론사 기사(사실·수치 요약·원문 링크만)",
-      "verified": true,
-      "verified_at": "2026-11-30"
-     },
-     "first_seen": "2026-11-30",
-     "last_updated": "2026-11-30",
      "track": "B"
     },
     {
@@ -510,34 +524,288 @@
  "keywords": [
   {
    "word": "일자리",
-   "count": 12
+   "count": 16
   },
   {
    "word": "미국",
-   "count": 10
-  },
-  {
-   "word": "청년 고용",
-   "count": 7
+   "count": 11
   },
   {
    "word": "직업훈련",
-   "count": 9
+   "count": 7
+  },
+  {
+   "word": "청년 고용",
+   "count": 5
+  },
+  {
+   "word": "유럽",
+   "count": 2
   },
   {
    "word": "AI 인재",
    "count": 2
   },
   {
-   "word": "전직",
-   "count": 1
-  },
-  {
-   "word": "창업",
+   "word": "실업급여",
    "count": 1
   }
  ],
  "items": [
+  {
+   "id": "n20261212-05",
+   "issue_id": "iss-ilo-nev-tvet-2026",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-12T23:15:12+09:00",
+   "run_id": "br-20261212-2315",
+   "headline": false,
+   "published_at": "2026-12-12",
+   "source": {
+    "source_name": "국제노동기구(ILO)",
+    "source_url": "https://www.ilo.org/resource/news/cambodia-and-indonesia-build-vocational-training-capacity-emerging-green",
+    "country": "CH",
+    "license": {
+     "type": "CC-BY-4.0",
+     "name": "CC BY 4.0 (ILO 지식생산물 기본 라이선스)",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "ILO 지식생산물 본문 텍스트·사진 설명(사진·영상·ILO 엠블럼 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-12",
+     "evidence": "ILO 「Rights and permissions」 직접 확인(2026-12-12): 2023년 5월 3일 이후 ILO 지식생산물은 별도 표시가 없으면 CC BY 4.0으로 복제·배포·번역(adapt 포함)이 허용되며, 번역물 앞부분에 ILO가 준비·검토·승인하지 않았다는 정해진 고지를 넣어야 한다. ILO 엠블럼 사용은 금지. 사진은 CC BY-NC-ND라 쓰지 않음.",
+     "attribution_text": "출처: International Labour Organization, “Cambodia and Indonesia build vocational training capacity for emerging green industries” (12 December 2026), CC BY 4.0. This is a translation of a copyrighted work of the ILO. This translation has not been prepared, reviewed or endorsed by the ILO and should not be considered an official ILO translation. The ILO disclaims all responsibility for its content and accuracy."
+    }
+   },
+   "title_original": "Cambodia and Indonesia build vocational training capacity for emerging green industries",
+   "title_ko": "ILO, 캄보디아·인도네시아 직업훈련 교사 20명에 전기차 정비 교육",
+   "body_original": "Phnom Penh (ILO News) – As the transition towards greener economies generates new skills demands, vocational trainers from Cambodia and Indonesia are strengthening their technical and teaching competencies through South-South Cooperation to prepare a skilled workforce for the growing electric vehicle industry. Supported by the International Labour Organization (ILO) through the ILO/China Partnership Programme on Skills Development, in collaboration with Cambodia’s Skills Development Fund and Hainan Technician College, 20 technical and vocational education and training (TVET) trainers from Cambodia and Indonesia participated in a two-week training programme on New Energy Vehicle (NEV) Inspection and Maintenance in Hainan, China, from 29 November to 12 December 2026.\n\nCombining theoretical instruction with hands-on practice, the programme covers high-voltage safety, battery management systems, electric drive motors, charging systems, intelligent vehicle technologies, fault diagnosis and maintenance. Participants also gain exposure to competency-based teaching methodologies, skills assessment and school–enterprise collaboration.\n\n“The rapid growth of emerging industries, including the new energy vehicle industry, is generating increasing demand for workers with stronger technical and vocational skills, practical competencies and the capacity for lifelong learning. This training also serves as an excellent example of putting the ILO’s technical tools on promoting green jobs and digital skills into practice,” said Tian Feng, Manager of the ILO/China Partnership Programme on Skills Development.\n\nThe programme emphasizes the multiplier effect of investing in trainers, enabling them to transfer newly acquired knowledge and skills to students, fellow trainers and workers.\n\n“By bringing advanced technical competencies back to Cambodia in New Energy Vehicle inspection, maintenance, and after-sales service, we directly support our national agenda to attract automotive manufacturing investments, enhance national competitiveness, and create high-quality employment opportunities for our youth,” said Leang Sokhuong, representative of the Cambodian trainees.\n\nThe participation of Indonesian trainers for the first time in this type of training marks an important milestone in expanding regional cooperation under the South–South Cooperation Skills Development Network.\n\nEstablished in November 2021, the Network brings together 40 vocational training institutions from China and ASEAN countries, facilitating trainer development, curriculum improvement, technical exchanges and institutional partnerships. In 2026, a total of 139 Cambodian trainers received advanced technology training in China under the Programme. Through this initiative, the ILO, with support from the Government of China through the Ministry of Human Resources and Social Security, continues to strengthen vocational training systems, promote a just transition towards greener economies and expand opportunities for decent and productive employment across the region.",
+   "body_ko_ai": "프놈펜(ILO 뉴스) — 녹색경제로의 전환이 새로운 숙련 수요를 만들어 내면서, 캄보디아와 인도네시아의 직업훈련 교사들이 남남협력(South-South Cooperation)을 통해 기술·교수 역량을 강화하고 있다. 성장하는 전기차 산업에 숙련 인력을 공급하기 위해서다. 국제노동기구(ILO)가 ILO·중국 기술개발 파트너십 프로그램을 통해, 캄보디아 기술개발기금(Skills Development Fund)과 하이난직업기술대학(Hainan Technician College)과 협력해 마련한 이번 과정에는 캄보디아·인도네시아의 직업기술교육훈련(TVET) 교사 20명이 참여했다. 이들은 2026년 11월 29일부터 12월 12일까지 2주간 중국 하이난에서 신에너지차(NEV) 점검·정비 훈련 프로그램에 참가했다.\n\n이론 수업과 실습을 결합한 이 프로그램은 고전압 안전, 배터리관리시스템, 전기 구동모터, 충전시스템, 지능형 차량기술, 고장진단과 정비를 다룬다. 참가자들은 역량기반 교수법, 기술 평가, 학교-기업 협력도 접한다.\n\n티안 펑 ILO·중국 기술개발 파트너십 프로그램 매니저는 \"신에너지차 산업을 비롯한 신산업의 빠른 성장은 더 높은 기술·직업 숙련, 실무 역량, 평생학습 능력을 갖춘 근로자에 대한 수요를 키우고 있다. 이번 훈련은 녹색 일자리와 디지털 숙련을 촉진하는 ILO의 기술 도구를 실제로 적용한 좋은 사례\"라고 말했다.\n\n이 프로그램은 교사에 대한 투자가 갖는 파급 효과를 강조한다. 교사들이 새로 익힌 지식과 숙련을 학생, 동료 교사, 근로자에게 전수할 수 있게 하기 위해서다.\n\n레앙 소쿠옹 캄보디아 연수자 대표는 \"이 프로그램은 단순한 훈련 과정이 아니라 우리 국가 발전의 중요한 촉진제\"라며 \"신에너지차 점검·정비·애프터서비스 분야의 첨단 기술 역량을 캄보디아로 가져옴으로써 자동차 제조 투자 유치, 국가 경쟁력 강화, 청년의 양질 일자리 창출이라는 국가 과제를 직접 뒷받침한다\"고 말했다.\n\n인도네시아 교사들이 이런 유형의 훈련에 처음 참여한 것은 남남협력 기술개발 네트워크 아래 지역 협력을 넓히는 중요한 이정표다.\n\n2021년 11월 설립된 이 네트워크에는 중국과 아세안 국가의 직업훈련 기관 40곳이 참여해 교사 개발, 교육과정 개선, 기술 교류, 기관 간 협력을 촉진한다. 2026년에는 캄보디아 교사 139명이 이 프로그램으로 중국에서 첨단기술 교육을 받았다. ILO는 중국 정부(인적자원사회보장부)의 지원을 받아 이 사업을 통해 직업훈련 체계를 강화하고, greener economies로의 정의로운 전환을 촉진하며, 지역 전반의 양질의 생산적 고용 기회를 넓히고 있다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "AI 한국어 번역",
+    "translated_at": "2026-12-12T23:15:12+09:00"
+   },
+   "topics": [
+    "글로벌"
+   ],
+   "keywords": [
+    "직업훈련",
+    "일자리"
+   ],
+   "related_jobs": [
+    "직업훈련교사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261212-06",
+   "issue_id": "iss-us-ui-cyberattack-2026",
+   "theme_id": "th-employment-indicators-ui",
+   "edition": "global-2300",
+   "updated_at": "2026-12-12T23:15:12+09:00",
+   "run_id": "br-20261212-2315",
+   "headline": true,
+   "published_at": "2026-12-11",
+   "source": {
+    "source_name": "미국 노동부(DOL) 장관실",
+    "source_url": "https://www.dol.gov/newsroom/releases/osec/osec20261211-0",
+    "country": "US",
+    "license": {
+     "type": "PUBLIC-DOMAIN",
+     "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
+     "url": "https://www.dol.gov/general/aboutdol/copyright",
+     "scope": "보도자료 본문 텍스트(사진·로고·제3자 저작물 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-12",
+     "evidence": "미국 노동부 「Public Domain Copyright Trademark & Patent Information Schedule」 직접 확인(2026-12-12): \"Materials created by the federal government are generally part of the public domain and may be used, reproduced and distributed without permission.\" 사진·로고는 쓰지 않고 본문 텍스트만 사용.",
+     "attribution_text": "Source: U.S. Department of Labor, “US Department of Labor issues statement on cyber incident targeting state unemployment insurance systems” (Release 26-1866-NAT, December 11, 2026)."
+    }
+   },
+   "title_original": "US Department of Labor issues statement on cyber incident targeting state unemployment insurance systems",
+   "title_ko": "미국 노동부, 주 실업보험 시스템 사이버공격에 성명 — 감찰국 형사수사",
+   "body_original": "WASHINGTON – The U.S. Department of Labor and its Office of Inspector General are coordinating with state workforce agencies and federal law enforcement in response to cyberattacks targeting state-administered unemployment insurance systems. No federal cyber infrastructure has been compromised or made vulnerable. The Office of Inspector General is now leading an active criminal investigation.\n\n“The Department of Labor continues to coordinate with our partners across the federal government to assess the breadth of the cyberattacks. This underscores the need for states to fully utilize the cybersecurity resources and technical assistance provided by the department to protect taxpayer dollars,” said U.S. Secretary of Labor Keith Sonderling. “We will continue to support state efforts to get their systems back online.”\n\n“The Department of Labor Office of Inspector General and our law enforcement partners are actively engaged in investigating cyber incidents affecting state workforce agencies. Investigators are working to determine the full scope of these incidents and identify those involved,” said Inspector General Anthony D’Esposito.\n\nWhile securing these systems is the responsibility of individual states, the department continues to provide cybersecurity resources and technical assistance through Unemployment.gov and the UI Integrity Center.\n\nAnyone with information regarding this fraudulent activity should contact the Office of Inspector General’s Hotline.",
+   "body_ko_ai": "워싱턴 — 미국 노동부와 노동부 감찰국(OIG)은 주(州) 정부가 운영하는 실업보험 시스템을 겨냥한 사이버공격에 대응해 주 인력기관, 연방 법집행기관과 공조하고 있다. 연방 사이버 인프라는 침해되거나 취약해지지 않았다. 감찰국이 현재 진행 중인 형사수사를 주도하고 있다.\n\n키스 손덜링 미국 노동부 장관은 \"노동부는 사이버공격의 범위를 평가하기 위해 연방정부 전반의 파트너와 계속 공조하고 있다. 이번 사안은 납세자의 돈을 보호하기 위해 주들이 노동부가 제공하는 사이버보안 자원과 기술 지원을 충분히 활용해야 한다는 점을 보여준다\"며 \"주들이 시스템을 다시 가동하도록 계속 지원하겠다\"고 말했다.\n\n앤서니 드에스포지토 감찰국장은 \"노동부 감찰국과 법집행 파트너들은 주 인력기관에 영향을 준 사이버 사건을 적극적으로 조사하고 있다. 수사관들은 이들 사건의 전체 범위를 파악하고 관련자를 특정하기 위해 작업하고 있다\"고 말했다.\n\n이들 시스템을 안전하게 지키는 일은 개별 주의 책임이지만, 노동부는 Unemployment.gov와 UI Integrity Center를 통해 사이버보안 자원과 기술 지원을 계속 제공하고 있다.\n\n이번 사기 활동에 관한 정보가 있는 사람은 감찰국 핫라인으로 연락하면 된다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "AI 한국어 번역",
+    "translated_at": "2026-12-12T23:15:12+09:00"
+   },
+   "topics": [
+    "고용·정책"
+   ],
+   "keywords": [
+    "실업급여",
+    "미국"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261212-07",
+   "issue_id": "iss-eu-lfs-2026q3-employment",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-12T23:15:12+09:00",
+   "run_id": "br-20261212-2315",
+   "headline": false,
+   "published_at": "2026-12-11",
+   "source": {
+    "source_name": "유로스타트(Eurostat)",
+    "source_url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261211-4",
+    "country": "EU",
+    "license": {
+     "type": "CC-BY-4.0",
+     "name": "CC BY 4.0 (Eurostat 편집 콘텐츠)",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "Eurostat 편집 콘텐츠(설명문·통계표). 사진·제3자 저작물·로고 제외",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-12",
+     "evidence": "Eurostat 「Copyright notice and free re-use of data」(https://ec.europa.eu/eurostat/web/main/help/copyright-notice) 직접 확인(2026-12-12): 편집 콘텐츠의 저작권은 EU에 있으며 Creative Commons Attribution 4.0 International 라이선스로 제공되어 출처 표시와 변경 사실 명시 조건으로 재사용 가능. 통계데이터·발간물도 출처 표기 시 상업·비상업 재사용 허용(집행위 결정 2011/833/EU). 번역 시 원문 표기·번역자 명시·불일치 시 원문 우선 문구를 넣어야 함.",
+     "attribution_text": "출처: Eurostat, “Employment rate stable in Q3 2026” / “Labour market flows in Q3 2026” (11 December 2026), CC BY 4.0. AI 한국어 번역: 이 번역은 번역자의 책임이며, 원문과 불일치가 있으면 원문이 우선한다."
+    }
+   },
+   "title_original": "Employment rate stable in Q3 2026",
+   "title_ko": "유로스타트, 2026년 3분기 EU 고용률 76.4% — 노동시장 유휴 11.2%",
+   "body_original": "In the third quarter of 2026, the employment rate of people aged 20-64 in the EU stood at 76.4%, stable compared with the previous quarter.\n\nLabour market slack - which measures the share of persons with an unmet need for employment, including those who are unemployed - stood at 11.2% of the extended labour force aged 20-64 in the third quarter of 2026, up from 11.0% in the second quarter of 2026.\n\nThese figures are based on data on the labour market in the third quarter of 2026, published today by Eurostat. This article presents only a handful of findings from the more detailed Statistics Explained article.\n\nBetween the second and the third quarter of 2026, Malta (+1.6 percentage points (pp)), Slovenia (+0.9 pp), and Ireland and Romania (+0.8 pp each) registered the largest increases in the employment rate among the 18 EU countries where employment rose.\n\nThe employment rate remained stable in 2 EU countries and decreased in 7 EU countries, with the largest decreases in Estonia (-0.8 pp), Portugal (-0.5 pp), and Austria (-0.3 pp).",
+   "body_ko_ai": "2026년 3분기 EU의 20~64세 고용률은 76.4%로 직전 분기와 같은 수준이었다.\n\n노동시장 유휴(labour market slack)는 실업자를 포함해 고용에 대한 충족되지 않은 욕구를 가진 사람의 비중을 뜻한다. 2026년 3분기 20~64세 확장노동력 기준 유휴율은 11.2%로, 2026년 2분기 11.0%에서 올랐다.\n\n이 수치는 유로스타트가 이날 발표한 2026년 3분기 노동시장 자료에 근거한다. 이 글은 더 자세한 '통계 설명(Statistics Explained)' 글의 일부 결과만 소개한다.\n\n2026년 2분기에서 3분기 사이 고용률이 오른 EU 18개국 가운데 상승폭이 큰 나라는 몰타(+1.6%p), 슬로베니아(+0.9%p), 아일랜드와 루마니아(각 +0.8%p)였다.\n\n고용률은 EU 2개국에서 변동이 없었고 7개국에서 하락했으며, 하락폭은 에스토니아(-0.8%p), 포르투갈(-0.5%p), 오스트리아(-0.3%p) 순으로 컸다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "AI 한국어 번역",
+    "translated_at": "2026-12-12T23:15:12+09:00"
+   },
+   "topics": [
+    "글로벌"
+   ],
+   "keywords": [
+    "유럽",
+    "일자리"
+   ],
+   "related_jobs": [],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261212-08",
+   "issue_id": "iss-eu-lfs-2026q3-flows",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-12T23:15:12+09:00",
+   "run_id": "br-20261212-2315",
+   "headline": false,
+   "published_at": "2026-12-11",
+   "source": {
+    "source_name": "유로스타트(Eurostat)",
+    "source_url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261211-2",
+    "country": "EU",
+    "license": {
+     "type": "CC-BY-4.0",
+     "name": "CC BY 4.0 (Eurostat 편집 콘텐츠)",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "Eurostat 편집 콘텐츠(설명문·통계표). 사진·제3자 저작물·로고 제외",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-12",
+     "evidence": "Eurostat 「Copyright notice and free re-use of data」(https://ec.europa.eu/eurostat/web/main/help/copyright-notice) 직접 확인(2026-12-12): 편집 콘텐츠의 저작권은 EU에 있으며 Creative Commons Attribution 4.0 International 라이선스로 제공되어 출처 표시와 변경 사실 명시 조건으로 재사용 가능. 통계데이터·발간물도 출처 표기 시 상업·비상업 재사용 허용(집행위 결정 2011/833/EU). 번역 시 원문 표기·번역자 명시·불일치 시 원문 우선 문구를 넣어야 함.",
+     "attribution_text": "출처: Eurostat, “Employment rate stable in Q3 2026” / “Labour market flows in Q3 2026” (11 December 2026), CC BY 4.0. AI 한국어 번역: 이 번역은 번역자의 책임이며, 원문과 불일치가 있으면 원문이 우선한다."
+    }
+   },
+   "title_original": "Labour market flows in Q3 2026",
+   "title_ko": "유로스타트, 3분기 노동시장 이동 — 실업자 22.5%가 취업",
+   "body_original": "Between the second and the third quarter of 2026, 3.1 million unemployed persons aged 15-74 in the EU moved into employment, representing 22.5% of all unemployed in the second quarter of 2026. Over the same period, 7.3 million (53.6%) remained unemployed and 3.2 million (23.9%) moved out of the labour force.\n\nThese figures are taken from recently published data on labour market flows in the third quarter of 2026. This article presents selected findings from the more detailed Statistics Explained article.\n\nOf all people in employment in the second quarter of 2026, 2.5 million (1.2%) became unemployed in the third quarter of 2026, and 4.6 million (2.2%) moved out of the labour force.\n\nOf those out of the labour force in the second quarter of 2026, 4.3 million (3.8%) entered employment in the third quarter of 2026 and 4.2 million (3.7%) became unemployed.",
+   "body_ko_ai": "2026년 2분기에서 3분기 사이 EU의 15~74세 실업자 310만명이 고용으로 이동했으며, 이는 2026년 2분기 전체 실업자의 22.5%에 해당한다. 같은 기간 730만명(53.6%)은 실업 상태로 남았고 320만명(23.9%)은 노동력 밖으로 이동했다.\n\n이 수치는 최근 발표된 2026년 3분기 노동시장 이동(flows) 자료에서 나온 것이다. 이 글은 더 자세한 '통계 설명' 글의 일부 결과를 소개한다.\n\n2026년 2분기 취업자 가운데 250만명(1.2%)은 3분기에 실업자가 됐고, 460만명(2.2%)은 노동력 밖으로 이동했다.\n\n2026년 2분기 노동력 밖에 있던 사람 가운데 430만명(3.8%)이 3분기에 고용으로 들어왔고 420만명(3.7%)이 실업자가 됐다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "AI 한국어 번역",
+    "translated_at": "2026-12-12T23:15:12+09:00"
+   },
+   "topics": [
+    "글로벌"
+   ],
+   "keywords": [
+    "유럽",
+    "일자리"
+   ],
+   "related_jobs": [],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261212-09",
+   "issue_id": "iss-us-ted-payroll-nov-2026",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-12T23:15:12+09:00",
+   "run_id": "br-20261212-2315",
+   "headline": false,
+   "published_at": "2026-12-11",
+   "source": {
+    "source_name": "미국 노동통계국(BLS)",
+    "source_url": "https://www.bls.gov/opub/ted/2026/payroll-employment-essentially-unchanged-in-november-2026.htm",
+    "country": "US",
+    "license": {
+     "type": "PUBLIC-DOMAIN",
+     "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
+     "url": "https://www.bls.gov/opub/copyright-information.htm",
+     "scope": "BLS 발간물 본문 텍스트·통계표(사진·삽화·BLS 엠블럼 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-12",
+     "evidence": "미국 노동통계국 「BLS Copyright Information」 직접 확인(2026-12-12): \"The Bureau of Labor Statistics (BLS) is a Federal government agency and everything that we publish, both in hard copy and electronically, is in the public domain, except for previously copyrighted photographs and illustrations.\" BLS 엠블럼은 상표여서 쓰지 않음.",
+     "attribution_text": "Source: U.S. Bureau of Labor Statistics, “Payroll employment essentially unchanged in November 2026,” The Economics Daily (December 11, 2026)."
+    }
+   },
+   "title_original": "Payroll employment essentially unchanged in November 2026",
+   "title_ko": "미국 11월 총고용 제자리(-6,000) — 제조업은 6개월 새 12만명 증가",
+   "body_original": "Total nonfarm payroll employment was essentially unchanged in November (−6,000), following an average monthly gain of 67,000 over the prior 12 months.\n\nHealth care employment continued to trend up in November (+17,000) but at a slower pace than the average monthly gain of 30,000 over the prior 12 months. Within health care, hospitals added 8,000 jobs over the month.\n\nEmployment in manufacturing also continued its upward trend in November (+13,000). The industry has added 120,000 jobs over the last 6 months. The growth in manufacturing has been driven by durable goods, which edged up in November (+14,000) and added 104,000 jobs over the last 6 months.\n\nEmployment in all other major industries showed little or no change over the month.\n\nThese data are from the Current Employment Statistics program and are seasonally adjusted. The most recent two months are preliminary.",
+   "body_ko_ai": "미국 11월 비농업 임금노동자 수는 사실상 변동이 없었다(-6,000명). 직전 12개월 동안의 월평균 증가는 67,000명이었다.\n\n보건의료 고용은 11월에도 증가세를 이어갔지만(+17,000명) 직전 12개월 월평균 증가폭(30,000명)보다는 느려졌다. 보건의료 안에서 병원은 8,000명 늘었다.\n\n제조업 고용도 11월에 증가세를 이어갔다(+13,000명). 이 산업은 최근 6개월 동안 120,000명을 늘렸다. 제조업 증가는 내구재가 이끌었는데, 내구재는 11월에 14,000명 늘었고 최근 6개월 동안 104,000명을 더했다.\n\n그 밖의 주요 산업 고용은 이번 달 거의 또는 전혀 변하지 않았다.\n\n이 자료는 현재고용통계(CES) 프로그램에서 나온 계절조정 값이다. 가장 최근 두 달은 잠정치다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "AI 한국어 번역",
+    "translated_at": "2026-12-12T23:15:12+09:00"
+   },
+   "topics": [
+    "글로벌"
+   ],
+   "keywords": [
+    "미국",
+    "일자리"
+   ],
+   "related_jobs": [],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
   {
    "id": "n20261212-01",
    "issue_id": "iss-kr-youth-policy-2026",
@@ -1691,270 +1959,6 @@
    }
   },
   {
-   "id": "n20261207-01",
-   "issue_id": "iss-ilo-quality-jobs-eu-2026",
-   "theme_id": null,
-   "edition": "global-2300",
-   "updated_at": "2026-12-07T23:09:45+09:00",
-   "run_id": "br-20261207-2309",
-   "headline": true,
-   "published_at": "2026-12-07",
-   "source": {
-    "source_name": "국제노동기구(ILO)",
-    "source_url": "https://www.ilo.org/resource/news/quality-jobs-are-key-europe%E2%80%99s-competitiveness-ilo-tells-eu-conference",
-    "country": "BE",
-    "license": {
-     "name": "CC BY 4.0 (ILO Open Access 기본 라이선스)",
-     "type": "CC-BY-4.0",
-     "url": "https://www.ilo.org/rights-and-permissions",
-     "scope": "보도자료 본문 텍스트(사진·영상·ILO 엠블럼 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-07",
-     "evidence": "ILO 「Rights and permissions」 직접 확인(2026-12-07): 2023년 5월 3일 이후 ILO 지식생산물은 별도 표시가 없으면 CC BY 4.0으로 복제·배포·번역이 허용되고, 같은 문서에 'ILO 웹사이트의 보도자료·프레스킷 자료는 자유롭게 재생산할 수 있고 ILO를 출처로 밝혀 달라'고 적혀 있다. 번역물 앞부분에 ILO가 검토·승인하지 않았다는 고지를 넣었다.",
-     "attribution_text": "Source: International Labour Organization, “Quality jobs are key to Europe’s competitiveness, ILO tells EU conference” (7 December 2026), CC BY 4.0. AI 한국어 번역, 내용 변경 없음. 이 번역은 ILO가 준비·검토·승인한 공식 번역이 아니다."
-    }
-   },
-   "title_original": "Quality jobs are key to Europe’s competitiveness, ILO tells EU conference",
-   "title_ko": "품질 좋은 일자리가 경쟁력 — ILO, EU 회의에 5대 우선순위 제시",
-   "body_original": "Quality jobs are key to Europe’s competitiveness, ILO tells EU conference\n\nAt a high-level conference organized by the Irish Presidency of the Council of the EU, the ILO urged policy makers to place job quality at the heart of economic strategies. 7 December 2026\n\nDUBLIN / BRUSSELS (ILO News) – Creating quality jobs must be at the heart of national and European Union economic strategies to strengthen competitiveness, boost productivity and ensure shared prosperity, the ILO emphasized at a High-level conference on the future of work, organized by the Irish EU Presidency.\n\nSpeaking at a panel on Decent work and quality jobs, Peter van Rooij, ILO Regional Director for Europe and Central Asia, stressed that decent work and economic competitiveness go hand-in-hand.\n\n“Europe’s future competitiveness must be built on innovation, skills, productivity, strong enterprises, and a workforce that is protected and able to thrive,” said van Rooij.\n\nThe world of work is going through profound transformations, including the rise of artificial intelligence (AI), the green transition and demographic change. Geopolitical uncertainty, economic pressures and persistent labour and skills shortages are testing countries’ economic and social resilience.\n\nWhile employment in the EU reached a historically high rate of 76.1 per cent in 2025, significant decent work deficits persist globally. Around 2.1 billion workers are in informal employment, and 284 million workers live in extreme poverty. Despite stable global unemployment rates and resilient economic growth, progress in improving job quality stalled in 2026.\n\nVan Rooij stressed that policy makers must not only ask how many jobs are created, but what kind of jobs they are. Do they provide fair wages, economic security, safe and healthy working conditions, opportunities for career development and a meaningful voice for workers?\n\n“Job quality is not only a social goal. It is an economic asset,” he said, highlighting how better working conditions increase productivity, improve staff retention, and help address labour shortages in sectors such as healthcare, care services, construction and hospitality.\n\nShaping a fair and inclusive future of work\n\nTechnological and economic transformation must lead to greater opportunity, productivity and shared prosperity. The Regional Director outlined five priorities for action:\n\n- making quality job creation an explicit objective of economic policy;\n- guaranteeing social protection throughout labour market transitions;\n- investing in lifelong learning and supporting workers moving between jobs;\n- ensuring that technological innovation improves job quality; and\n- placing social dialogue – in which EU countries have a major comparative advantage – at the centre of transformation\n\nVan Rooij also underscored the importance of a human-centred approach to AI, requiring human oversight and the meaningful involvement of workers and their representatives in decisions concerning its introduction and use.\n\nHe highlighted the ILO’s Decent Work in the Platform Economy Convention, 2026 (No. 193), noting that its ratification by EU Member States would complement the EU Platform Work Directive and contribute to a more level international playing field.\n\nStrong social dialogue, collective bargaining and effective wage-setting mechanisms can ensure that productivity gains translate into better wages, greater security and improved living standards. In this context, he referred to the EU’s Quality Jobs Roadmap and ongoing work towards a Quality Jobs Act.\n\nVan Rooij reaffirmed the ILO’s close partnership with the EU in advancing social rights and inclusive development. “The future of work is not something that simply happens to us. Together, we can shape this future,” he concluded.",
-   "body_ko_ai": "[번역 고지] 이 번역은 국제노동기구(ILO)의 저작물을 AI(Pickle)가 한국어로 옮긴 것으로, ILO가 준비·검토·승인한 공식 번역이 아닙니다. ILO는 번역의 내용과 정확성에 대해 책임지지 않으며, 원문과 번역이 다를 경우 원문이 우선합니다.\n\n품질 좋은 일자리가 유럽의 경쟁력 — ILO, EU 회의에 전한다\n\n아일랜드 EU 의장국이 주최한 고위급 회의에서 ILO는 일자리의 질을 경제전략의 중심에 둘 것을 정책 입안자들에게 촉구했다. 2026년 12월 7일\n\n더블린 / 브뤼셀(ILO 뉴스) – 국제노동기구(ILO)는 아일랜드 EU 의장국이 주최한 노동의 미래 고위급 회의에서 양질의 일자리 창출이 경쟁력을 높이고 생산성을 끌어올리며 공동 번영을 보장하려면 각국과 유럽연합의 경제전략 중심에 있어야 한다고 강조했다.\n\n피터 판 로이(Peter van Rooij) ILO 유럽·중앙아시아 지역국장은 양질의 노동과 일자리 패널에서 양질의 노동과 경제적 경쟁력이 함께 간다고 강조했다.\n\n“유럽의 미래 경쟁력은 혁신, 숙련, 생산성, 강한 기업, 그리고 보호받으며 성장할 수 있는 노동력 위에 세워져야 합니다”라고 판 로이 국장은 말했다.\n\n노동의 세계는 인공지능(AI)의 부상, 녹색 전환, 인구 변화 같은 깊은 변화를 겪고 있다. 지정학적 불확실성과 경제적 압박, 지속되는 노동력·숙련 부족이 각국의 경제·사회 회복력을 시험하고 있다.\n\nEU 고용률은 2025년 76.1%로 역사적 최고치를 기록했지만 세계적으로는 양질의 노동 적자가 여전히 크다. 약 21억 명의 근로자가 비공식 고용에 있고 2억8,400만 명의 근로자가 극빈 상태에 있다. 세계 실업률이 안정적이고 경제 성장이 견조했는데도 2026년에는 일자리의 질을 높이는 진전이 멈췄다.\n\n판 로이 국장은 정책 입안자들이 일자리가 얼마나 많이 만들어지는지만이 아니라 어떤 일자리인지를 물어야 한다고 강조했다. 공정한 임금, 경제적 안정, 안전하고 건강한 노동조건, 경력 개발 기회, 근로자의 실질적인 목소리를 제공하는지 말이다.\n\n“일자리의 질은 사회적 목표만이 아닙니다. 경제적 자산입니다”라고 그는 말하며, 더 나은 노동조건이 생산성을 높이고 인력 유지를 개선하며 보건·돌봄·건설·숙박업 같은 분야의 인력 부족을 푸는 데 도움이 된다고 짚었다.\n\n공정하고 포용적인 노동의 미래 만들기\n\n기술·경제 전환은 더 큰 기회와 생산성, 공동 번영으로 이어져야 한다. 지역국장은 다섯 가지 행동 우선순위를 제시했다.\n\n- 양질의 일자리 창출을 경제정책의 명시적 목표로 삼는다\n- 노동시장 전환 전 과정에서 사회보장을 보장한다\n- 평생학습에 투자하고 일자리를 옮기는 근로자를 지원한다\n- 기술 혁신이 일자리의 질을 높이도록 한다\n- 변혁의 중심에 사회적 대화를 둔다. 이는 EU 국가들이 지닌 큰 비교우위다\n\n판 로이 국장은 AI에 대한 인간 중심 접근, 곧 인간의 감독과 AI 도입·활용 결정에 근로자와 근로자 대표가 실질적으로 참여하는 것의 중요성도 강조했다.\n\n그는 ILO의 「2026년 플랫폼 경제의 양질의 노동 협약」(제193호)을 언급하며, EU 회원국의 비준이 EU 플랫폼 노동 지침을 보완하고 국제적으로 더 공평한 경쟁의 장에 기여할 것이라고 말했다.\n\n강한 사회적 대화와 단체교섭, 효과적인 임금 결정 체계는 생산성 향상이 더 나은 임금과 더 큰 안정, 향상된 생활수준으로 이어지게 할 수 있다. 이와 관련해 그는 EU의 「양질 일자리 로드맵」과 「양질 일자리 법」 제정 작업을 언급했다.\n\n판 로이 국장은 사회적 권리와 포용적 발전을 위해 EU와의 긴밀한 동반관계를 재확인했다. “노동의 미래는 우리에게 그저 일어나는 일이 아닙니다. 우리가 함께 이 미래를 만들 수 있습니다”라고 그는 마무리했다.",
-   "translation": {
-    "mode": "ai",
-    "engine": "pickle-ai-translation",
-    "translated_at": "2026-12-07T23:09:45+09:00"
-   },
-   "topics": [
-    "고용·정책",
-    "글로벌"
-   ],
-   "keywords": [
-    "직업훈련"
-   ],
-   "related_jobs": [
-    "직업상담사"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
-  },
-  {
-   "id": "n20261205-02",
-   "issue_id": "iss-canada-lfs-2026m11",
-   "theme_id": null,
-   "edition": "global-2300",
-   "updated_at": "2026-12-05T23:09:00+09:00",
-   "run_id": "br-20261205-2309",
-   "headline": true,
-   "published_at": "2026-12-04T08:30:00-05:00",
-   "source": {
-    "source_name": "캐나다 통계청(Statistics Canada)",
-    "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm",
-    "country": "CA",
-    "license": {
-     "name": "Open Government Licence – Canada 2.0 (CC BY 4.0 호환)",
-     "type": "CC-BY-4.0",
-     "url": "https://open.canada.ca/en/open-government-licence-canada",
-     "scope": "보도자료·표의 텍스트와 수치(사진·도표 이미지·정부 상징 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-05",
-     "evidence": "캐나다 정부 「Open Government Licence – Canada 2.0」 원문 직접 확인(2026-12-05): 복제·수정·발행·번역·적응·배포를 상업적 목적 포함해 허용하고 출처 표시를 조건으로 한다. 캐나다 정부는 이 라이선스가 CC BY 4.0과 호환된다고 밝히고 있어, 스키마 허용 유형(CC-BY-4.0)으로 적고 이름에 원 라이선스를 함께 표기했습니다. 통계청 자체 약관 페이지는 자동 접근이 차단(HTTP 403)되어, 라이선스 원문으로 판정했습니다.",
-     "attribution_text": "Source: Statistics Canada, “The Daily — Labour Force Survey, November 2026” (2026-12-04), Open Government Licence – Canada 2.0. AI 한국어 번역, 내용 변경 없음."
-    }
-   },
-   "title_original": "The Daily — Labour Force Survey, November 2026",
-   "title_ko": "캐나다 11월 노동력조사 — 취업자 2만4,000명 증가, 실업률 6.4%, 청년 13.4%",
-   "body_original": "Labour Force Survey, November 2026\nReleased: 2026-12-04\n\nHighlights\n\nEmployment edged up in November (+24,000; +0.1%) and the employment rate was unchanged at 60.5%.\n\nThe unemployment rate fell 0.3 percentage points to 6.4%, as fewer people searched for work.\n\nThe unemployment rate fell among core-aged men (25 to 54 years old) (-0.4 percentage points to 5.4%) and among people aged 55 and older (-0.2 percentage points to 5.3%). The rate was little changed among core-aged women (5.2%) as well as youth aged 15 to 24 (13.4%).\n\nEmployment was up in finance, insurance, real estate, rental and leasing (+24,000; +1.6%), construction (+17,000; +1.0%) and utilities (+9,800; +6.4%). On the other hand, employment declined in information, culture and recreation (-18,000; -2.1%) as well as manufacturing (-15,000; -0.8%).\n\nEmployment edged up in Quebec (+16,000; +0.3%) and it increased in British Columbia (+14,000; +0.5%), New Brunswick (+3,100; +0.8%) and Prince Edward Island (+1,600; +1.7%). Employment was little changed in the remaining provinces.\n\nAverage hourly wages among employees rose 2.4% (+$0.88 to $37.88) on a year-over-year basis in November, following growth of 2.2% in October (not seasonally adjusted).\n\nEmployment edges up, driven by full-time work\n\nEmployment edged up in November (+24,000; +0.1%), following little variation in October (-4,700; 0.0%). In November, full-time employment rose by 47,000 (+0.3%) while part-time employment edged down (-23,000; -0.6%).\n\nThe employment rate—the proportion of the population aged 15 and older who is employed—was unchanged at 60.5% in November. On a year-over-year basis, the employment rate was down 0.4 percentage points. In the 12 months to November 2026, the population aged 15 and older in the Labour Force Survey (LFS) increased (+200,000; +0.6%) while there was virtually no net change in the number of employed people (-12,000; -0.1%).\n\nGrowth in the number of private sector employees\n\nThe number of employees in the private sector increased by 70,000 (+0.5%) in November, more than offsetting the decline in October (-53,000; -0.4%). Relative to the recent low recorded in February, employment in the private sector was up by 178,000 (+1.3%) in November.\n\nIn the public sector, the number of employees fell by 27,000 (-0.6%) in November. The number of employees in the public sector has generally trended down since May, with a net decline of 125,000 (-2.7%) over the period. This was mostly driven by a decrease in the number of employees in public administration and educational services.\n\nSelf-employment was little changed in November and up slightly compared with a year earlier (+44,000; +1.6%).\n\nUnemployment rate falls to 6.4%\n\nThe unemployment rate fell 0.3 percentage points to 6.4% in November, as employment edged up (+24,000; +0.1%) and fewer people searched for work (-57,000; -3.8%). This decline in the unemployment rate offset a cumulative increase of the same magnitude from August to October. On a year-over-year basis, the unemployment rate was down 0.2 percentage points in November.\n\nAmong unemployed people, just under one-quarter (23.5%) had been continuously searching for work for 27 weeks or more, which is considered long-term unemployment. This was little changed in November and on a year-over-year basis, but up from the pre-COVID-19 pandemic average from 2017 to 2019 (17.2%).\n\nThe participation rate—the proportion of the population aged 15 and older who was employed or looking for work—decreased by 0.1 percentage points to 64.7% in November.\n\nOn a year-over-year basis, the labour force participation rate was down 0.5 percentage points in November. Year-over-year declines were recorded for youth aged 15 to 24 years old (-0.8 percentage points to 62.5%) as well as for people aged 55 and older (-0.7 percentage points to 34.9%). Among core-aged people (25 to 54 years old), the participation rate in November (88.4%) was little changed both in the month and on a year-over-year basis.\n\nYouth unemployment rate little changed\n\nThe unemployment rate among youth aged 15 to 24 was little changed at 13.4% in November. This follows an increase of 0.7 percentage points in October. Since October 2023, the unemployment rate for youth has remained consistently above the pre-pandemic average of 10.8% (observed from 2017 to 2019).\n\nWhile employment was little changed for youth in November, it was down by 91,000 (-3.3%) compared with the same month in 2025. This contributed to lowering the employment rate for this age group by 1.1 percentage points year over year to 54.1%.\n\nIn the spotlight: Fewer workers participated in training and upskilling in the previous 12 months\n\nIn November 2026, under 3 in 10 (27.9%) workers aged 25 to 54 had participated in training outside the regular education system during the previous 12 months. This includes training provided by their employer, as well as other courses, conferences and online learning.\n\nParticipation in training was lower in November 2026 compared with November 2022 (32.9%) and November 2024 (32.3%)—the last time the LFS collected data on this topic. Participation fell for both women (-4.8 percentage points to 29.5%) and men (-4.0 percentage points to 26.5%) from November 2024 to November 2026.\n\nNearly three-quarters (73.2%) of workers who participated in training in the 12 months ending in November 2026 took training that was specific to their job, while 15.2% took occupational health and safety training, 13.9% took personal development training (such as time or stress management), and 10.0% took general computer training.\n\nAmong core-aged workers who did not participate in training in the 12 months ending in November 2026, nearly three-quarters (71.8%) reported having no need for training. Other reasons given for not participating in training included being too busy (20.1%), followed by personal or family responsibilities (10.3%) and the cost of training (10.2%). Women (12.3%) were more likely than men (8.6%) to cite personal or family responsibilities as a reason for not participating in training.\n\nAcross industries, participation in training was highest for core-aged workers in utilities (42.7%), public administration (39.3%) and health care and social assistance (39.0%), while it was lowest among those in accommodation and food services (11.9%), wholesale and retail trade (18.0%), as well as transportation and warehousing (18.0%).\n\nNote to readers\n\nThe Labour Force Survey (LFS) estimates for November reflect labour market conditions during the reference week of November 8 to 14, 2026.\n\nThe sample size of the LFS is approximately 65,000 households, representing over 100,000 respondents each month.\n\nUnless otherwise stated, estimates presented in this release are seasonally adjusted, which facilitates comparisons by removing the effects of typical seasonal variations.\n",
-   "body_ko_ai": "노동력조사, 2026년 11월\n발표: 2026-12-04\n\n요약\n\n11월 취업자는 2만4,000명(+0.1%) 늘었고 고용률은 60.5%로 변동이 없었다.\n\n구직자가 줄어 실업률은 0.3%포인트 내린 6.4%였다.\n\n핵심연령 남성(25~54세) 실업률은 0.4%포인트 내린 5.4%, 55세 이상은 0.2%포인트 내린 5.3%였다. 핵심연령 여성(5.2%)과 청년 15~24세(13.4%)는 큰 변화가 없었다.\n\n금융·보험·부동산·임대(+2만4,000; +1.6%), 건설(+1만7,000; +1.0%), 공공요업(+9,800; +6.4%)에서 고용이 늘었다. 반대로 정보·문화·여가(-1만8,000; -2.1%)와 제조업(-1만5,000; -0.8%)에서는 줄었다.\n\n퀘벡(+1만6,000; +0.3%)에서 소폭 늘고 브리티시컬럼비아(+1만4,000; +0.5%), 뉴브런즈윅(+3,100; +0.8%), 프린스에드워드아일랜드(+1,600; +1.7%)에서 늘었다. 나머지 주는 큰 변화가 없었다.\n\n직원 평균 시간당 임금은 전년동월 대비 2.4% 올라 37.88달러가 됐다(10월 +2.2%, 계절조정 안 함).\n\n전일제가 이끌어 고용 소폭 증가\n\n11월 고용은 2만4,000명(+0.1%) 늘었고, 10월에는 거의 변동이 없었다(-4,700; 0.0%). 11월 전일제 고용은 4만7,000명(+0.3%) 늘고 시간제 고용은 2만3,000명(-0.6%) 줄었다.\n\n15세 이상 인구 중 취업자 비율인 고용률은 11월에 60.5%로 변동이 없었다. 전년동월 대비로는 0.4%포인트 낮다. 2026년 11월까지 12개월 동안 노동력조사(LFS) 대상 15세 이상 인구는 20만 명(+0.6%) 늘었지만 취업자 수는 순증이 거의 없었다(-1만2,000; -0.1%).\n\n민간부문 임금근로자 증가\n\n민간부문 임금근로자는 11월에 7만 명(+0.5%) 늘어 10월 감소(-5만3,000; -0.4%)를 상쇄했다. 2월의 최근 저점과 비교하면 11월 민간부문 고용은 17만8,000명(+1.3%) 늘었다.\n\n공공부문 임금근로자는 11월에 2만7,000명(-0.6%) 줄었다. 공공부문 고용은 5월 이후 전반적으로 감소세여서 이 기간 순감소가 12만5,000명(-2.7%)이다. 주로 공공행정과 교육서비스에서 줄었다.\n\n자영업은 11월에 큰 변화가 없었고 전년보다 소폭 늘었다(+4만4,000; +1.6%).\n\n실업률 6.4%로 하락\n\n11월 실업률은 0.3%포인트 내린 6.4%였다. 고용이 소폭 늘고(+2만4,000; +0.1%) 구직자가 5만7,000명(-3.8%) 줄어든 영향이다. 이번 하락은 8~10월에 같은 폭으로 누적 상승했던 것을 상쇄했다. 전년동월 대비로는 0.2%포인트 낮다.\n\n실업자 가운데 4분의 1에 조금 못 미치는 23.5%가 27주 이상 계속 구직한 장기실업자였다. 11월과 전년동월 대비 모두 큰 변화가 없었지만, 코로나19 이전인 2017~2019년 평균(17.2%)보다는 높다.\n\n15세 이상 인구 중 취업자와 구직자를 합한 비율인 경제활동참가율은 11월에 0.1%포인트 내린 64.7%였다.\n\n전년동월 대비 경제활동참가율은 0.5%포인트 낮았다. 청년 15~24세(-0.8%포인트, 62.5%)와 55세 이상(-0.7%포인트, 34.9%)에서 전년 대비 하락했다. 핵심연령(25~54세) 참가율은 11월에 88.4%로 전월과 전년동월 모두 큰 변화가 없었다.\n\n청년 실업률 큰 변화 없어\n\n15~24세 청년 실업률은 11월에 13.4%로 큰 변화가 없었다. 10월에 0.7%포인트 오른 데 이은 것이다. 2023년 10월 이후 청년 실업률은 코로나19 이전 평균(2017~2019년 10.8%)을 꾸준히 웃돈다.\n\n11월 청년 고용은 큰 변화가 없었지만 2025년 같은 달보다 9만1,000명(-3.3%) 줄었다. 이 때문에 이 연령대 고용률은 전년 대비 1.1%포인트 내린 54.1%가 됐다.\n\n조명: 지난 12개월 훈련·향상 참여 근로자 감소\n\n2026년 11월, 25~54세 근로자 가운데 정규 교육과정 밖 훈련을 지난 12개월 안에 받은 사람은 10명 중 3명에 못 미치는 27.9%였다. 회사가 제공한 훈련과 다른 과정·회의·온라인 학습을 모두 포함한다.\n\n훈련 참여율은 2022년 11월(32.9%)과 2024년 11월(32.3%)보다 낮았다. 여성(-4.8%포인트, 29.5%)과 남성(-4.0%포인트, 26.5%) 모두 2024년 11월에서 2026년 11월 사이 참여가 줄었다.\n\n2026년 11월까지 12개월 안에 훈련을 받은 근로자의 약 4분의 3(73.2%)이 직무 특화 훈련을 받았고, 15.2%는 산업안전보건 훈련, 13.9%는 자기계발 훈련(시간·스트레스 관리 등), 10.0%는 일반 컴퓨터 훈련을 받았다.\n\n같은 기간 훈련을 받지 않은 핵심연령 근로자의 약 4분의 3(71.8%)은 훈련이 필요 없다고 답했다. 그 밖의 이유는 너무 바빠서(20.1%), 개인·가족 책임(10.3%), 훈련 비용(10.2%) 순이었다. 개인·가족 책임을 이유로 든 비율은 여성(12.3%)이 남성(8.6%)보다 높았다.\n\n업종별로는 공공요업(42.7%), 공공행정(39.3%), 보건·사회복지(39.0%)에서 훈련 참여율이 가장 높았고, 숙박·음식점(11.9%), 도소매(18.0%), 운수·창고(18.0%)에서 가장 낮았다.\n\n독자 안내\n\n11월 노동력조사(LFS) 추정치는 2026년 11월 8~14일 기준주간의 노동시장 상황을 반영한다.\n\nLFS 표본은 약 6만5,000가구로 매달 10만 명이 넘는 응답자를 대표한다.\n\n별도 표시가 없으면 이 자료의 추정치는 계절조정치이며, 계절적 변동을 제거해 비교를 쉽게 한 값이다.\n",
-   "translation": {
-    "mode": "ai",
-    "engine": "pickle-ai-translation",
-    "translated_at": "2026-12-05T23:09:00+09:00"
-   },
-   "topics": [
-    "고용·정책",
-    "글로벌"
-   ],
-   "keywords": [
-    "청년 고용",
-    "직업훈련"
-   ],
-   "related_jobs": [
-    "직업상담사"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
-  },
-  {
-   "id": "n20261204-04",
-   "issue_id": "iss-us-employment-2026m11",
-   "theme_id": null,
-   "edition": "global-2300",
-   "updated_at": "2026-12-04T23:12:00+09:00",
-   "run_id": "br-20261204-2312",
-   "headline": true,
-   "published_at": "2026-12-04T08:30:00-05:00",
-   "source": {
-    "source_name": "미국 노동통계국(BLS)",
-    "source_url": "https://www.bls.gov/news.release/empsit.nr0.htm",
-    "country": "US",
-    "license": {
-     "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
-     "type": "PUBLIC-DOMAIN",
-     "url": "https://www.bls.gov/opub/copyright-information.htm",
-     "scope": "보도자료 텍스트와 표의 수치(사진·일러스트·BLS 엠블럼 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-04",
-     "evidence": "미국 노동통계국 저작권 안내(https://www.bls.gov/opub/copyright-information.htm, 2026-12-04 직접 확인): 'BLS가 발간하는 모든 자료는 퍼블릭 도메인이며 특별한 허가 없이 자유롭게 쓸 수 있고, 출처로 BLS를 밝혀 달라. BLS 엠블럼은 등록상표로 사용 금지.' 원문 재게시·AI 한국어 번역 허용으로 판정했습니다.",
-     "attribution_text": "Source: U.S. Bureau of Labor Statistics, “The Employment Situation — November 2026,” USDL-26-1747 (December 4, 2026)."
-    }
-   },
-   "title_original": "The Employment Situation — November 2026 (USDL-26-1747)",
-   "title_ko": "미국 11월 비농업 취업자 6,000명 감소 — 실업률 4.0%",
-   "body_original": "THE EMPLOYMENT SITUATION - NOVEMBER 2026\n\nTotal nonfarm payroll employment was essentially unchanged in November (-6,000), and the unemployment rate changed little at 4.0 percent, the U.S. Bureau of Labor Statistics reported today. Employment in all major industries showed little or no change over the month.\n\nThis news release presents statistics from two monthly surveys. The household survey measures labor force status, including unemployment, by demographic characteristics. The establishment survey measures nonfarm employment, hours, and earnings by industry. For more information about the concepts and statistical methodology used in these two surveys, see the Technical Note.\n\nHousehold Survey Data\n\nBoth the unemployment rate, at 4.0 percent, and the number of unemployed people, at 6.9 million, changed little in November. These measures are lower than a year earlier, when the jobless rate was 4.5 percent and the number of unemployed people was 7.8 million. (See table A-1.)\n\nAmong the major worker groups, the unemployment rate for people who are White (3.5 percent) edged down in November. The jobless rates for adult men (3.7 percent), adult women (3.6 percent), teenagers (13.5 percent), and people who are Black (6.4 percent), Asian (3.5 percent), or Hispanic (4.5 percent) showed little or no change over the month. (See tables A-1, A-2, and A-3.)\n\nThe number of people jobless less than 5 weeks declined by 253,000 to 1.9 million in November and is down by 623,000 over the year. The number of long-term unemployed (those jobless for 27 weeks or more) changed little over the month at 1.9 million and accounted for 28.0 percent of all unemployed people. (See table A-12.)\n\nIn November, the labor force participation rate changed little at 61.8 percent, and the employment-population ratio was unchanged at 59.3 percent. Both measures have shown little net change since January. (See table A-1.)\n\nThe number of people employed part time for economic reasons decreased by 384,000 to 4.5 million in November, more than offsetting an increase in the prior month. These individuals would have preferred full-time employment but were working part time because their hours had been reduced or they were unable to find full-time jobs. (See table A-8.)\n\nIn November, the number of people not in the labor force who currently want a job decreased by 547,000 to 5.5 million. These individuals were not counted as unemployed because they were not actively looking for work during the 4 weeks preceding the survey or were unavailable to take a job. (See table A-1.)\n\nAmong those not in the labor force who wanted a job, the number of people marginally attached to the labor force changed little at 1.5 million in November. These individuals wanted and were available for work and had looked for a job sometime in the prior 12 months but had not looked for work in the 4 weeks preceding the survey. The number of discouraged workers, a subset of the marginally attached who believed that no jobs were available for them, decreased by 120,000 in November to 328,000. (See Summary table A.)\n\nEstablishment Survey Data\n\nTotal nonfarm payroll employment was essentially unchanged in November (-6,000), following an average monthly gain of 67,000 over the prior 12 months. Employment in all major industries showed little or no change over the month. (See table B-1.)\n\nHealth care employment continued to trend up in November (+17,000) but at a slower pace than the average monthly gain over the prior 12 months (+30,000). Over the month, hospitals added 8,000 jobs.\n\nEmployment in manufacturing continued to trend up in November (+13,000) and has increased by 117,000 since a recent low in December 2025. Over the month, employment continued to trend up in semiconductor and other electronic component manufacturing (+3,000), primary metal manufacturing (+2,000), and machinery manufacturing (+2,000). Furniture and related product manufacturing lost 3,000 jobs.\n\nTransportation and warehousing employment was little changed in November (-13,000). Couriers and messengers lost 22,000 jobs, following an increase of 18,000 in October.\n\nIn November, employment in retail trade changed little (-6,000). A job loss in sporting goods, hobby, musical instrument, book, and miscellaneous retailers (-17,000) was mostly offset by job gains in general merchandise retailers (+10,000) and in electronics and appliance retailers (+5,000).\n\nEmployment in financial activities changed little in November (-5,000). Credit intermediation and related activities lost 6,000 jobs over the month. Employment in financial activities is down by 129,000 since reaching a peak in May 2025.\n\nEmployment also showed little or no change over the month in other major industries, including mining, quarrying, and oil and gas extraction; construction; wholesale trade; information; professional and business services; social assistance; leisure and hospitality; other services; and government.\n\nIn November, average hourly earnings for all employees on private nonfarm payrolls increased by 8 cents, or 0.2 percent, to $38.10. Over the past 12 months, average hourly earnings have increased by 3.0 percent. In November, average hourly earnings of private-sector production and nonsupervisory employees rose by 8 cents, or 0.2 percent, to $32.86. (See tables B-3 and B-8.)\n\nThe average workweek for all employees on private nonfarm payrolls remained at 34.4 hours in November. In manufacturing, the average workweek was unchanged at 40.5 hours, and overtime edged up by 0.1 hour to 3.2 hours. The average workweek for production and nonsupervisory employees on private nonfarm payrolls was unchanged at 33.8 hours. (See tables B-2 and B-7.)\n\nThe change in total nonfarm payroll employment for September was revised down by 57,000, from +60,000 to +3,000, and the change for October was revised down by 21,000, from +165,000 to +144,000. With these revisions, employment in September and October combined is 78,000 lower than previously reported. (Monthly revisions result from additional reports received from businesses and government agencies since the last published estimates and from the recalculation of seasonal factors.)",
-   "body_ko_ai": "2026년 11월 고용동향\n\n11월 비농업 취업자는 6,000명 줄어 사실상 변화가 없었고, 실업률은 4.0%로 거의 변동이 없었다고 미국 노동통계국이 오늘 발표했다. 모든 주요 산업의 고용은 이번 달 큰 변화가 없거나 거의 없었다.\n\n이 보도자료는 두 가지 월간 조사 통계를 담고 있다. 가구조사는 인구 특성별 실업을 포함한 경제활동 상태를 측정한다. 사업체조사는 산업별 비농업 고용·노동시간·임금을 측정한다. 두 조사에 쓰인 개념과 통계 방법은 기술설명서(Technical Note)을 참고하라.\n\n가구조사 자료\n\n11월 실업률 4.0%와 실업자 690만 명은 모두 큰 변화가 없었다. 두 수치는 1년 전(실업률 4.5%, 실업자 780만 명)보다 낮다. (표 A-1 참고)\n\n주요 노동자 집단 가운데 백인의 실업률(3.5%)은 11월에 소폭 하락했다. 성인 남성(3.7%), 성인 여성(3.6%), 청소년(13.5%), 흑인(6.4%), 아시아인(3.5%), 히스패닉(4.5%)의 실업률은 이번 달 큰 변화가 없거나 거의 없었다. (표 A-1, A-2, A-3 참고)\n\n실업 기간이 5주 미만인 사람은 11월에 25만3,000명 줄어 190만 명이 됐고, 1년 사이 62만3,000명 줄었다. 장기실업자(27주 이상 실업)는 이번 달 큰 변화 없이 190만 명이었고 전체 실업자의 28.0%를 차지했다. (표 A-12 참고)\n\n11월 경제활동참가율은 61.8%로 큰 변화가 없었고, 고용률(15세 이상 인구 대비 취업자)은 59.3%로 변동이 없었다. 두 지표 모두 1월 이후 순변화가 거의 없었다. (표 A-1 참고)\n\n경제적 이유로 시간제로 일하는 사람은 11월에 38만4,000명 줄어 450만 명이 됐다. 지난달 증가분을 충분히 상쇄한 규모다. 이들은 전일제 일자리를 원했지만 노동시간이 줄거나 전일제 일자리를 구하지 못해 시간제로 일하고 있다. (표 A-8 참고)\n\n11월에 현재 일자리를 원하는 비경제활동인구는 54만7,000명 줄어 550만 명이 됐다. 이들은 조사 전 4주 동안 적극적으로 구직하지 않았거나 일할 수 없는 상태여서 실업자로 집계되지 않았다. (표 A-1 참고)\n\n일자리를 원하는 비경제활동인구 가운데 노동력에 부분적으로 붙어 있는 사람(marginally attached)은 11월에 150만 명으로 큰 변화가 없었다. 이들은 일을 원하고 일할 수 있으며 지난 12개월 안에 구직한 적이 있지만 조사 전 4주 동안은 구직하지 않았다. 이들 중 '일자리가 없다고 생각해' 구직을 포기한 구직단념자는 11월에 12만 명 줄어 32만8,000명이 됐다. (요약표 A 참고)\n\n사업체조사 자료\n\n11월 비농업 취업자는 6,000명 감소해 사실상 변화가 없었으며, 직전 12개월 월평균 증가는 6만7,000명이었다. 모든 주요 산업의 고용은 이번 달 큰 변화가 없거나 거의 없었다. (표 B-1 참고)\n\n보건의료 고용은 11월에 1만7,000명 늘며 증가세를 이어갔지만, 직전 12개월 월평균 증가(3만 명)보다는 느린 속도였다. 이번 달 병원은 8,000명 늘었다.\n\n제조업 고용은 11월에 1만3,000명 늘며 증가세를 이어갔고, 2025년 12월 최근 저점 이후 11만7,000명 늘었다. 이번 달 반도체·기타 전자부품 제조업(+3,000), 1차 금속 제조업(+2,000), 기계 제조업(+2,000)이 증가세를 이어갔다. 가구·관련 제품 제조업은 3,000명 줄었다.\n\n운수·창고업 고용은 11월에 큰 변화가 없었다(-1만3,000). 택배·메신저는 10월 1만8,000명 늘었으나 11월에는 2만2,000명 줄었다.\n\n11월 소매업 고용은 큰 변화가 없었다(-6,000). 스포츠용품·취미·악기·도서·기타 소매업의 감소(-1만7,000)를 종합소매업(+1만)과 전자·가전 소매업(+5,000)의 증가가 대부분 상쇄했다.\n\n금융업 고용은 11월에 큰 변화가 없었다(-5,000). 여신 중개 및 관련 업무는 이번 달 6,000명 줄었다. 금융업 고용은 2025년 5월 정점 이후 12만9,000명 줄어 있다.\n\n광업·채석업·석유가스 채굴업, 건설업, 도매업, 정보업, 전문·사업서비스업, 사회복지서비스업, 숙박·음식점업, 기타 서비스업, 정부 부문 등 다른 주요 산업도 이번 달 큰 변화가 없거나 거의 없었다.\n\n11월 민간 비농업 부문 전 직원의 시간당 평균임금은 8센트(0.2%) 올라 38.10달러가 됐다. 지난 12개월 동안 시간당 평균임금은 3.0% 올랐다. 11월 민간 부문 생산직·비관리직의 시간당 평균임금은 8센트(0.2%) 올라 32.86달러였다. (표 B-3, B-8 참고)\n\n11월 민간 비농업 부문 전 직원의 주당 평균 노동시간은 34.4시간으로 유지됐다. 제조업의 주당 평균 노동시간은 40.5시간으로 변동이 없었고, 초과근로는 0.1시간 늘어 3.2시간이 됐다. 민간 비농업 부문 생산직·비관리직의 주당 평균 노동시간은 33.8시간으로 변동이 없었다. (표 B-2, B-7 참고)\n\n9월 비농업 취업자 변동은 5만7,000명 하향 수정돼 +6만 명에서 +3,000명이 됐고, 10월은 2만1,000명 하향 수정돼 +16만5,000명에서 +14만4,000명이 됐다. 이 수정으로 9월과 10월을 합치면 직전 발표보다 7만8,000명 적다. (월간 수정은 직전 발표 이후 사업체와 정부기관이 보내 온 추가 보고서와 계절조정 요인 재계산에서 비롯된다.)",
-   "translation": {
-    "mode": "ai",
-    "engine": "pickle-ai-translation",
-    "translated_at": "2026-12-04T23:12:00+09:00"
-   },
-   "topics": [
-    "고용·정책",
-    "글로벌"
-   ],
-   "keywords": [
-    "미국",
-    "고용동향"
-   ],
-   "related_jobs": [
-    "직업상담사"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
-  },
-  {
-   "id": "n20261205-03",
-   "issue_id": "iss-oecd-ai-adoption-2026",
-   "theme_id": null,
-   "edition": "global-2300",
-   "updated_at": "2026-12-05T23:09:00+09:00",
-   "run_id": "br-20261205-2309",
-   "headline": true,
-   "published_at": "2026-12-04T10:00:00+00:00",
-   "source": {
-    "source_name": "경제협력개발기구(OECD)",
-    "source_url": "https://www.oecd.org/en/publications/oecd-economic-outlook-volume-2026-issue-2_7d1b78b8-en/full-report/adopting-artificial-intelligence-from-technological-promise-to-economic-gains_0eaa0e7c.html",
-    "country": "FR",
-    "license": {
-     "name": "CC BY 4.0 (Creative Commons Attribution 4.0)",
-     "type": "CC-BY-4.0",
-     "url": "https://creativecommons.org/licenses/by/4.0/",
-     "scope": "2024-07-01 이후 발간 OECD 집필 콘텐츠(보고서 본문 텍스트)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-05",
-     "evidence": "OECD 이용약관(https://www.oecd.org/en/about/terms-conditions.html, 2026-12-05 직접 확인) §1.1: 2024-07-01 이후 발간된 OECD 집필 콘텐츠는 대부분 CC BY 4.0이며 복제·배포·번역(adapt 포함)이 허용된다. 출처를 [OECD (연도), 제목, URL]로 표기하고, 번역본에는 '원문과 번역이 다를 경우 원문만 유효' 문구를 넣어야 한다. 2026-12-04 발간 보고서라 CC BY 4.0 적용으로 판정했습니다.",
-     "attribution_text": "OECD (2026), “Adopting Artificial Intelligence: From technological promise to economic gains”, OECD Economic Outlook, Volume 2026 Issue 2, https://www.oecd.org/en/publications/oecd-economic-outlook-volume-2026-issue-2_7d1b78b8-en/full-report/adopting-artificial-intelligence-from-technological-promise-to-economic-gains_0eaa0e7c.html — In the event of any discrepancy between the original work and the translation, only the text of the original work should be considered valid."
-    }
-   },
-   "title_original": "Adopting Artificial Intelligence: From technological promise to economic gains — OECD Economic Outlook, Volume 2026 Issue 2",
-   "title_ko": "OECD 「경제전망」 2장 — AI 도입이 고용에 미친 영향: 총고용은 아직, 신입 채용은 먼저",
-   "body_original": "OECD Economic Outlook, Volume 2026 Issue 2 — 2. Adopting Artificial Intelligence: From technological promise to economic gains (excerpts)\n\n[Summary]\n\nBroader and durable effects of AI on economic growth will depend on how widely and effectively it is adopted across firms, whether this brings productivity gains, and what the impact will be on labour markets. The new OECD Global Economic Survey on AI (henceforth, the Survey), covering 62 countries, provides detailed evidence on current adoption patterns: generative AI is already used by 60-75% of the adult population in most OECD and G20 countries, but daily use for work remains limited, typically below 10%. Still, current adoption intensities may already have the potential to generate meaningful aggregate productivity gains.\n\nThe growth impacts of AI also depend on the adjustment it generates in the labour market. At the aggregate level, there is no evidence yet that the adoption of AI negatively affects employment levels, which is consistent with the limited depth of workplace integration. At the more disaggregate level, though, some emerging evidence suggests that certain occupations and skill groups are affected, including entry-level jobs in highly AI-exposed sectors, although these effects are relatively small and there is no consensus across studies. Going forward, the effects of AI on employment will depend critically on the extent to which it substitutes or complements workers and to which it generates new jobs. Even in the case where AI is compatible with a higher level of employment in the long run, adjusting to widespread AI adoption could require large-scale reallocation of workers across occupations and sectors, and policies to facilitate such transitions.\n\n[Box 2.4. The 2026 OECD AI Surveys of Employers and Workers suggest that AI-driven job displacement remains limited]\nEvidence from 2026 OECD AI Surveys of Employers and Workers suggests that AI has not been a major driver of job loss. Among AI-adopting employers, 11% report reducing headcount over the past year and only 9% of those employers say AI played a major role in the reduction, while another 24% said that AI played a minor role, but that it was mostly other factors. AI-adopting employers are more than three times as likely to report increasing headcount (39%) as reducing it (11%) and are no more likely to report reductions than non-adopting employers.\n\nWhile rare, when AI-related headcount reductions do occur, they appear to disproportionately impact early-career and low-skilled workers. Where AI played either a major or minor role in headcount reductions, 47% of employers say that early-career employees have been more impacted than advanced-career employees, compared to just 9% that say the opposite. However, this is still only 1.7% of all AI-adopting employers.\n\nAt the same time, concerns about job security remain widespread. 16% of workers are extremely or very worried about losing their job due to AI within the next year and a further 40% are moderately or slightly worried. Concerns are greatest among younger workers, workers with lower educational attainment and workers who do not use AI in their jobs.\n\nOverall, these findings suggest that AI's effects on employment are currently concentrated among labour market entrants and younger workers rather than widespread.\n\n[Adapting policies]\n\nRecent developments in the labour market and results from the 2026 OECD AI Surveys of Employers and Workers do not point to widespread AI-driven job displacement at the current juncture, but emerging risks require policymakers to prepare for supporting labour market transitions (OECD, 2026c). Particular attention should be paid to early-career and lower-skilled workers, who may face greater risks of task automation and labour-market disruption, as suggested by survey results. Ensuring that the benefits of AI are widely shared will require close monitoring of labour-market developments and timely responses from firms, workers, and education and adult-learning institutions as AI deployment changes skills demand (Box 2.7). The range of skills demanded is broad. While only a small fraction of workers need advanced AI skills, a range of less specialised skills are sought after, including digital competences, data analysis, management, problem-solving, creativity and innovation skills (OECD, 2026p). To facilitate transitions and enhance resilience, targeted and timely upskilling and reskilling support may be needed for workers with lower levels of educational attainment, who typically participate less in training than higher-skilled employees. Improving job matching will be essential to facilitate workers’ adjustment. AI provides new tools for public employment services to enhance jobseekers profiling, to help employers refine job vacancies and to improve the design, targeting and delivery of training programmes (Brioscú et al., 2024).\n\n[발췌 이어짐] […] Policymakers could also explore ways to help young people to build workplace experience and professional expertise if AI leads to permanently lower hiring of early-career workers. This could include expanded access to work-based learning pathways, such as apprenticeships, inter-generational mentoring, portfolio-based CVs built around freelance experience and targeted credential programmes, and enhanced focus within formal education on the skills accumulated through workplace experience (OECD, 2026c).\n",
-   "body_ko_ai": "OECD 「경제전망」 2026년 2호 — 2장 인공지능 도입: 기술적 가능성에서 경제적 성과로 (발췌)\n\n※ 이 번역은 AI가 원문을 옮긴 것으로, 원문과 번역이 다를 경우 원문(영어)만 유효합니다.\n\n[요약]\n\nAI가 경제성장에 미치는 효과가 더 넓고 오래가려면 기업 전반에 얼마나 폭넓고 효과적으로 도입되는지, 그것이 생산성 향상으로 이어지는지, 노동시장에는 어떤 영향이 있는지에 달려 있다. 62개국을 대상으로 한 새로운 OECD 「AI에 관한 세계경제 설문」(이하 설문)은 현재 도입 양상에 관한 자세한 근거를 제공한다. 대부분의 OECD·G20 국가에서 성인 인구의 60~75%가 이미 생성형 AI를 쓰지만, 업무에 매일 쓰는 비율은 대개 10% 미만으로 제한적이다. 그래도 현재의 도입 강도만으로도 의미 있는 총생산성 향상을 낼 잠재력이 있을 수 있다.\n\nAI의 성장 효과는 노동시장에서 만들어지는 조정에도 달려 있다. 총량 수준에서는 AI 도입이 고용 수준에 부정적 영향을 준다는 근거가 아직 없다. 이는 업무 통합의 깊이가 제한적이라는 점과 맞아떨어진다. 그러나 더 세분화된 수준에서는 일부 직업과 숙련 집단, 특히 AI 노출이 큰 업종의 신입 일자리가 영향을 받는다는 새로운 근거가 나오고 있다. 다만 그 효과는 상대적으로 작고 연구 간 합의도 없다. 앞으로 AI가 고용에 미치는 영향은 AI가 근로자를 대체하는지 보완하는지, 새 일자리를 만드는지에 크게 달려 있다. 장기적으로 AI가 더 높은 고용 수준과 양립하더라도, AI가 널리 퍼지는 데 적응하려면 직업·업종 간 대규모 인력 재배치가 필요할 수 있고, 그 전환을 돕는 정책이 필요하다.\n\n[상자 2.4. 2026년 OECD AI 고용주·근로자 설문: AI로 인한 일자리 상실은 아직 제한적]\n\n2026년 OECD AI 고용주·근로자 설문에 따르면 AI는 일자리 상실의 주된 원인이 아니었다. AI를 도입한 고용주 가운데 11%가 지난 1년간 인력을 줄였다고 답했고, 그중 AI가 감원에 주된 역할을 했다고 답한 곳은 9%뿐이었다. 24%는 AI가 부분적 역할을 했지만 대부분 다른 요인이었다고 답했다. AI 도입 고용주는 인력을 늘렸다고 답할 확률(39%)이 줄였다고 답할 확률(11%)보다 3배 이상 높았고, AI를 도입하지 않은 고용주보다 감원을 보고할 가능성도 높지 않았다.\n\n드물지만 AI 관련 감원이 실제로 일어날 때는 초년생과 저숙련 근로자에게 불균형적으로 영향을 주는 것으로 보인다. 감원에 AI가 주된 또는 부분적 역할을 한 경우, 47%의 고용주가 초년생이 경력자보다 더 영향을 받았다고 답했고 반대라고 답한 곳은 9%에 그쳤다. 다만 이는 전체 AI 도입 고용주의 1.7%에 불과하다.\n\n동시에 일자리 안정성에 대한 우려는 여전히 넓게 퍼져 있다. 근로자의 16%가 1년 안에 AI 때문에 일자리를 잃을까 '매우' 또는 '극히' 걱정한다고 답했고, 40%가 '다소' 또는 '약간' 걱정한다고 답했다. 우려는 젊은 근로자, 학력이 낮은 근로자, 업무에 AI를 쓰지 않는 근로자에게서 가장 컸다.\n\n종합하면, AI의 고용 효과는 현재 광범위하기보다 노동시장에 새로 들어오는 사람과 젊은 근로자에게 집중되어 있다.\n\n[정책 적응]\n\n최근 노동시장 흐름과 2026년 OECD AI 고용주·근로자 설문 결과는 현재 시점에서 AI로 인한 광범위한 일자리 상실을 가리키지 않는다. 그러나 새로 나타나는 위험 때문에 정책당국은 노동시장 전환을 지원할 준비를 해야 한다(OECD, 2026c). 설문 결과가 보여주듯 과업 자동화와 노동시장 교란 위험이 더 클 수 있는 초년생과 저숙련 근로자에게 특히 주의를 기울여야 한다. AI의 혜택이 널리 공유되게 하려면 노동시장 변화를 면밀히 지켜보고, AI 도입이 기술 수요를 바꿀 때 기업·근로자·교육 및 성인학습 기관이 때맞춰 대응하도록 해야 한다(상자 2.7).\n\n정책당국은 AI로 초년생 채용이 영구적으로 줄어들 경우 청년이 직장 경험과 전문성을 쌓도록 돕는 방법도 살펴볼 수 있다. 도제·세대 간 멘토링처럼 일하면서 배우는 경로를 넓히고, 프리랜서 경험을 중심으로 한 포트폴리오형 이력서와 목표형 자격 과정을 지원하며, 정규 교육에서 직장 경험으로 쌓는 역량에 더 무게를 두는 방안이 여기에 포함된다(OECD, 2026c).\n",
-   "translation": {
-    "mode": "ai",
-    "engine": "pickle-ai-translation",
-    "translated_at": "2026-12-05T23:09:00+09:00"
-   },
-   "topics": [
-    "AI·직무",
-    "고용·정책"
-   ],
-   "keywords": [
-    "청년 고용",
-    "직업훈련"
-   ],
-   "related_jobs": [
-    "직업상담사"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
-  },
-  {
-   "id": "n20261204-05",
-   "issue_id": "iss-oecd-economic-outlook-2026-2",
-   "theme_id": null,
-   "edition": "global-2300",
-   "updated_at": "2026-12-04T23:12:00+09:00",
-   "run_id": "br-20261204-2312",
-   "headline": true,
-   "published_at": "2026-12-04T10:00:00+00:00",
-   "source": {
-    "source_name": "경제협력개발기구(OECD)",
-    "source_url": "https://www.oecd.org/en/about/news/press-releases/2026/12/oecd-economic-outlook-growth-holds-but-buffers-are-wearing-thin.html",
-    "country": "FR",
-    "license": {
-     "name": "CC BY 4.0 (Creative Commons Attribution 4.0)",
-     "type": "CC-BY-4.0",
-     "url": "https://creativecommons.org/licenses/by/4.0/",
-     "scope": "2024-07-01 이후 발간 OECD 집필 콘텐츠(보도자료 텍스트)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-04",
-     "evidence": "OECD 이용약관(https://www.oecd.org/en/about/terms-conditions.html, 2026-12-04 직접 확인) §1.1: 2024-07-01 이후 발간된 OECD 집필 콘텐츠는 대부분 CC BY 4.0으로 복제·배포·번역이 허용된다. 출처는 [OECD (연도), 제목, URL]로 표기하고, 번역본에는 '원문과 번역이 다를 경우 원문만 유효하다'는 문구를 넣어야 한다. 2026-12-04 발간 보도자료라 CC BY 4.0 적용으로 판정했고, 번역문 끝에 해당 문구를 넣었습니다.",
-     "attribution_text": "OECD (2026), “OECD Economic Outlook: Growth holds, but buffers are wearing thin”, https://www.oecd.org/en/about/news/press-releases/2026/12/oecd-economic-outlook-growth-holds-but-buffers-are-wearing-thin.html — 원문과 번역이 다를 경우 원문(영어)만 유효합니다."
-    }
-   },
-   "title_original": "OECD Economic Outlook: Growth holds, but buffers are wearing thin",
-   "title_ko": "OECD 「경제전망」 — 세계 성장 3.2%, AI 투자가 버팀목이지만 완충은 얇아져",
-   "body_original": "OECD Economic Outlook: Growth holds, but buffers are wearing thin\n\nThe global economy has held up better than expected through the energy shock, supported by strong investment in AI, but the buffers that cushioned the impact are wearing thin and risks remain tilted to the downside, according to the OECD's latest Economic Outlook.\n\nIncreased alternative energy supply, inventory drawdowns, adaptation by firms and fiscal support have cushioned the energy shock from the conflict in the Middle East. High AI investment has lifted growth by boosting production and trade across international supply chains. However, higher energy prices have pushed up inflation, while rising longer-term interest rates have increased debt-servicing and borrowing costs.\n\nAgainst this backdrop, the OECD projects global growth at 3.2% in 2026 and 3.3% in both 2027 and 2028, after growth of 3.4% in 2025. This is an upward revision of 0.4 percentage points for 2026 and 0.2 percentage points for 2027 as compared to the June Economic Outlook. GDP growth in the United States is projected at 2.5% in 2026 before easing to 2.4% in 2027 and 2.2% in 2028. In the euro area, growth is projected at 1.0% in 2026, 1.1% in 2027 and 1.3% in 2028. China's growth is projected at 4.6% this year, 4.3% in 2027 and 4.1% in 2028.\n\nInflation is expected to rise in the near term, due to higher energy and food prices, but then ease gradually as these factors fade and restrictive monetary policy helps contain broader and more persistent price pressures. Annual consumer price inflation in the G20 countries is projected to rise to 3.9% in 2026, from 3.4% in 2025, before easing to 3.7% in 2027 and 2.8% in 2028.\n\n\"The global economy has held up through the energy shock, as energy markets have adapted and AI-related investment has provided powerful momentum,\" OECD Secretary-General Mathias Cormann said. \"But growth remains slower than last year, inflation has risen, and the buffers available to absorb the next shock are wearing thin. Governments need to rebuild fiscal buffers, strengthen energy security by diversifying supplies, keep markets open and competitive, and turn AI investment into broad productivity gains.\"\n\nFurther escalation of the ongoing conflict in the Middle East could intensify price pressures and increase the risk of energy supply shortfalls that weigh on growth.\n\nPerceived risks for AI firms have risen, including of a more extensive repricing in financial markets than seen so far, if the anticipated strong future returns on AI investment do not materialise as expected. Growing debt issuance to finance AI-related investment and increased use of complex financing arrangements could amplify a potential market correction and increase spillovers to the broader financial system.\n\nFiscal risks remain significant. High and rising public debt, elevated borrowing costs and growing spending pressures could lead to a sharper-than-anticipated increase in sovereign risk premiums in some countries. High debt levels also leave governments with less room to respond to further adverse shocks.\n\nThese risks could compound. Simulations show that persistently high energy prices combined with an additional correction in global equity prices and higher risk premiums could lower global growth by around 0.7 percentage points in 2027 and 0.6 percentage points in 2028. On the upside, Gulf energy supply could be restored faster than assumed.\n\nFaced with this outlook, central banks need to ensure inflationary pressures remain contained. Public debt is set to increase significantly without strong policy action, so more decisive efforts are needed to ensure fiscal sustainability. Governments can take further action to limit risks - including financial sector risks - from the ongoing rollout of AI, and more can be done to enable widespread and beneficial adoption.",
-   "body_ko_ai": "OECD 경제전망: 성장은 버티지만 완충은 얇아지고 있다\n\n세계 경제는 AI에 대한 강한 투자에 힘입어 에너지 충격을 예상보다 잘 견뎌 냈지만, 그 충격을 완화해 주던 완충 장치가 얇아지고 있고 위험은 여전히 하방에 치우쳐 있다고 OECD의 최신 「경제전망」이 밝혔다.\n\n대체 에너지 공급 확대, 재고 축소, 기업의 적응, 재정 지원이 중동 분쟁에서 비롯된 에너지 충격을 완화했다. 높은 AI 투자는 국제 공급망 전반의 생산과 교역을 늘려 성장을 끌어올렸다. 그러나 에너지 가격 상승이 물가를 밀어 올렸고, 장기 금리 상승은 부채 상환 부담과 차입 비용을 키웠다.\n\n이런 배경에서 OECD는 2025년 3.4% 성장에 이어 세계 성장률이 2026년 3.2%, 2027년과 2028년 각각 3.3%가 될 것으로 전망했다. 이는 6월 경제전망보다 2026년 0.4%포인트, 2027년 0.2%포인트 상향한 것이다. 미국 GDP 성장률은 2026년 2.5%에서 2027년 2.4%, 2028년 2.2%로 낮아질 전망이다. 유로지역 성장률은 2026년 1.0%, 2027년 1.1%, 2028년 1.3%로 전망된다. 중국 성장률은 올해 4.6%, 2027년 4.3%, 2028년 4.1%로 전망된다.\n\n물가는 에너지와 식품 가격 상승으로 단기적으로 오르겠지만, 이런 요인이 사라지고 제약적인 통화정책이 더 광범위하고 고질적인 물가 압력을 억제하면서 점차 낮아질 것으로 예상된다. G20 국가의 연간 소비자물가 상승률은 2025년 3.4%에서 2026년 3.9%로 높아졌다가 2027년 3.7%, 2028년 2.8%로 낮아질 전망이다.\n\n\"세계 경제는 에너지 시장이 적응하고 AI 관련 투자가 강력한 추진력을 제공하면서 에너지 충격을 견뎌 냈습니다\"라고 마티아스 코르만 OECD 사무총장은 말했다. \"그러나 성장은 지난해보다 여전히 느리고, 물가는 올랐으며, 다음 충격을 흡수할 완충 장치는 얇아지고 있습니다. 각국 정부는 재정 완충을 다시 쌓고, 공급원을 다변화해 에너지 안보를 강화하고, 시장을 개방적이고 경쟁적으로 유지하며, AI 투자를 폭넓은 생산성 향상으로 연결해야 합니다.\"\n\n중동 분쟁이 더 확대되면 물가 압력이 커지고 에너지 공급 부족 위험이 높아져 성장을 짓누를 수 있다.\n\nAI 투자에 대한 기대 수익이 예상대로 실현되지 않으면 지금까지보다 더 광범위한 금융시장 재평가가 일어날 수 있다는 등 AI 기업에 대한 위험 인식이 높아졌다. AI 관련 투자를 위해 늘어나는 채무 발행과 복잡한 금융기법 사용 확대는 잠재적 시장 조정을 증폭시키고 금융 시스템 전반으로 파급을 키울 수 있다.\n\n재정 위험도 여전히 크다. 공공부채가 높고 계속 늘어나는 데다 차입 비용과 지출 압력이 커지면서 일부 국가에서는 국채 위험 프리미엄이 예상보다 크게 오를 수 있다. 부채 수준이 높으면 정부가 추가 악재에 대응할 여력도 줄어든다.\n\n이런 위험은 겹칠 수 있다. 시뮬레이션에 따르면 에너지 가격이 높은 상태가 이어지면서 세계 주가가 추가로 조정되고 위험 프리미엄이 오르면 세계 성장률이 2027년 약 0.7%포인트, 2028년 0.6%포인트 낮아질 수 있다. 반대로 걸프 지역 에너지 공급이 예상보다 빨리 회복되면 상방 요인이 된다.\n\n이런 전망을 앞두고 중앙은행은 물가 압력이 억제된 상태로 유지되도록 해야 한다. 강한 정책 대응이 없으면 공공부채는 크게 늘어날 예정이므로 재정 지속가능성을 확보하려면 더 단호한 노력이 필요하다. 각국 정부는 AI 도입이 이어지면서 생기는 위험(금융 부문 위험 포함)을 줄이기 위한 추가 조치를 취할 수 있고, 폭넓고 유익한 활용을 가능하게 하기 위해 더 많은 일을 할 수 있다.\n\n[번역] 이 번역본은 원문과 다를 경우 원문(영어)만 유효합니다. 출처: OECD (2026), \"OECD Economic Outlook: Growth holds, but buffers are wearing thin\".",
-   "translation": {
-    "mode": "ai",
-    "engine": "pickle-ai-translation",
-    "translated_at": "2026-12-04T23:12:00+09:00"
-   },
-   "topics": [
-    "글로벌",
-    "고용·정책"
-   ],
-   "keywords": [
-    "세계경제",
-    "물가"
-   ],
-   "related_jobs": [
-    "직업상담사"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
-  },
-  {
    "id": "n20261205-01",
    "issue_id": "iss-ai-talent-univ-2026",
    "theme_id": null,
@@ -2003,7 +2007,7 @@
   }
  ],
  "excluded": {
-  "count": 155,
+  "count": 174,
   "reasons": [
    {
     "reason": "12-12 한국판 — 공공누리 미부착·제2유형 공공자료 4건(과기정통부 「전 국민 AI 경진대회·페스티벌」·산림청 「산림기술자 자격증 불대여 캠페인」은 미부착·제2유형, 법무부 「지역 맞춤형 외국인정책」·방송미디어통신위원회 자료는 제2유형) — 원문 재게시 불가로 원문 수록에서 제외(과기정통부 자료는 카드로도 싣지 않음)",
@@ -2228,6 +2232,10 @@
    {
     "reason": "12-11 해외판 — 미국 BLS 신규 통계 없음: 12월 발표 일정 직접 확인 결과 12-10 CPI·실질임금 이후 12-11 발표가 없고 다음은 12-15 생산자물가(PPI). 이번 회차 Track A 원문은 DOL 1건·BLS 1건·ILO 1건",
     "count": 1
+   },
+   {
+    "reason": "12-12 해외판 — 30건 상한 유지를 위해 오래된 해외 원문 5건 내림(n20261204-04, n20261204-05, n20261205-02, n20261205-03, n20261207-01) — 아카이브에 보존(한국판 원문은 그대로 둠)",
+    "count": 5
    }
   ]
  },

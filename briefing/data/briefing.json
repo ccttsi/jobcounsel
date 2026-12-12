@@ -1,6 +1,6 @@
 {
  "schema_version": "1.4.0",
- "updated_at": "2026-12-12T07:23:00+09:00",
+ "updated_at": "2026-12-12T23:15:12+09:00",
  "edition": {
   "date": "2026-12-12",
   "weekday": "토",
@@ -137,8 +137,32 @@
    "theme_id": "th-ai-job-restructuring",
    "title": "AI 직무 재편",
    "summary": "AI가 일을 없애는가보다 일을 다시 묶는 쪽으로 움직인다. 직무 단위가 흔들리면 상담에서 묻는 것도 직업명이 아니라 \"어떤 일 묶음을 할 수 있는가\"로 바뀐다.",
-   "updated_at": "2026-12-12T07:23:00+09:00",
+   "updated_at": "2026-12-12T23:15:12+09:00",
    "items": [
+    {
+     "issue_id": "iss-uk-fde-2026",
+     "title": "포워드 디프로이드 엔지니어 — 영국 2,800명, 런던 700명 부족",
+     "source": {
+      "source_name": "CNBC",
+      "source_url": "https://www.cnbc.com/2026/12/11/forward-deployed-engineer-ai-jobs.html"
+     },
+     "license": {
+      "name": "언론사 기사(저작권자 보유)",
+      "type": "PRESS",
+      "url": null,
+      "scope": "본문 복제·번역 금지, 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-12",
+      "evidence": "원문 기사 페이지를 직접 열람(2026-12-12). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다. 트랙 B 규칙에 따라 본문 문장을 옮기지 않고 수치·사실만 정리했으며, 인용 표시를 하지 않았다.",
+      "attribution_text": "사실·수치 인용: CNBC, “Forward-deployed engineers: The six-figure AI job companies can’t fill” (2026.12.11)"
+     },
+     "first_seen": "2026-12-12",
+     "last_updated": "2026-12-12",
+     "track": "B"
+    },
     {
      "issue_id": "iss-kr-game-dev-hiring-ai-2026",
      "title": "게임 7대사 중 5곳, 내년 개발자 신규 채용 없음",
@@ -243,23 +267,6 @@
      },
      "first_seen": "2026-12-04",
      "last_updated": "2026-12-04",
-     "track": "B"
-    },
-    {
-     "issue_id": "iss-us-challenger-ai-cuts-2026",
-     "title": "미국 11월 감원 7만5,321건 — AI를 이유로 든 감원 2만992건(28%)",
-     "source": {
-      "source_name": "Challenger, Gray & Christmas",
-      "source_url": "https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf"
-     },
-     "license": {
-      "type": "PRESS",
-      "name": "민간 기업 보도자료(사실·수치 요약·원문 링크만)",
-      "verified": true,
-      "verified_at": "2026-12-03"
-     },
-     "first_seen": "2026-12-03",
-     "last_updated": "2026-12-03",
      "track": "B"
     },
     {
@@ -461,8 +468,32 @@
    "theme_id": "th-employment-indicators-ui",
    "title": "고용 지표·실업급여 변화",
    "summary": "구인·실업·고용보험·임금 지표와 실업급여 수급 조건이 함께 움직인다. 수치 하나가 아니라 지표 간 방향이 어긋나는 지점을 읽어야 상담에서 \"지금 지원해도 되는가\"를 판단할 수 있다.",
-   "updated_at": "2026-12-08T23:13:15+09:00",
+   "updated_at": "2026-12-12T23:15:12+09:00",
    "items": [
+    {
+     "issue_id": "iss-us-ui-cyberattack-2026",
+     "title": "AI 기반 공격으로 미 17개 주 실업보험 시스템 중단 — 감찰국 형사수사",
+     "source": {
+      "source_name": "The Record (Recorded Future News)",
+      "source_url": "https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident"
+     },
+     "license": {
+      "name": "언론사 기사(저작권자 보유)",
+      "type": "PRESS",
+      "url": null,
+      "scope": "본문 복제·번역 금지, 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-12",
+      "evidence": "원문 기사 페이지를 직접 열람(2026-12-12). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다. 트랙 B 규칙(본문 복제·번역 금지, 직접인용 15단어 이내)에 따라 직접인용 없이 수치만 정리했다.",
+      "attribution_text": "사실·수치 인용: The Record (Recorded Future News), “US Labor Department coordinating with states after cyberattacks on unemployment systems” (2026.12.11)"
+     },
+     "first_seen": "2026-12-12",
+     "last_updated": "2026-12-12",
+     "track": "B"
+    },
     {
      "issue_id": "iss-us-productivity-labor-share-2026q3",
      "title": "미국 3분기 생산성 +4.9% — 노동소득분배율 52.7%, 1947년 이후 최저",
@@ -533,23 +564,6 @@
      },
      "first_seen": "2026-12-06",
      "last_updated": "2026-12-06",
-     "track": "B"
-    },
-    {
-     "issue_id": "iss-uk-hiring-freeze-2026",
-     "title": "영국 채용·분리율 4.0→3.3·3.5 — ONS 'AI 확산이 초기 채용 누른다'",
-     "source": {
-      "source_name": "The Guardian",
-      "source_url": "https://www.theguardian.com/business/2026/nov/29/anxious-workers-financial-insecurity-uk-labour-market-risks-entering-deep-freeze"
-     },
-     "license": {
-      "type": "PRESS",
-      "name": "언론사 기사(사실·수치 요약·원문 링크만)",
-      "verified": true,
-      "verified_at": "2026-11-30"
-     },
-     "first_seen": "2026-11-30",
-     "last_updated": "2026-11-30",
      "track": "B"
     },
     {
@@ -1753,6 +1767,826 @@
    "run_id": "br-20261211-2309",
    "labor_walk": true,
    "labor_walk_topic": "해외 노동시장"
+  },
+  {
+   "id": "c12",
+   "order": 12,
+   "track": "A",
+   "theme_key": "th-macro-economy",
+   "theme_label": "거시경제와 고용",
+   "region": "global",
+   "issue_id": "iss-eu-lfs-2026q3-employment",
+   "category": "해외 노동시장",
+   "title": "유럽 고용률 76.4%, 2분기와 같은 수준 — 유휴인력은 11.2%로 늘어",
+   "kicker": "EU 20~64세 고용률 76.4% · 노동시장 유휴 11.2%",
+   "three_step": {
+    "what": "유로스타트가 2026년 3분기 EU 노동력조사(EU-LFS) 결과를 12월 11일 발표했다. 20~64세 고용률은 직전 분기와 같은 76.4%로 멈췄지만, 일자리를 원하면서도 채워지지 않은 '노동시장 유휴'는 2분기 11.0%에서 11.2%로 늘었다.",
+    "evidence": "3분기 20~64세 고용률은 76.4%로 2분기와 같은 수준이다(계절조정). 확장노동력 기준 노동시장 유휴율은 11.0%에서 11.2%로 0.2%p 올랐다. 고용률이 오른 18개국 가운데 몰타 +1.6%p, 슬로베니아 +0.9%p, 아일랜드·루마니아가 각 +0.8%p였고, 내린 7개국은 에스토니아 -0.8%p, 포르투갈 -0.5%p, 오스트리아 -0.3%p 순이었다.",
+    "implication": "고용률이 제자리여도 유휴가 늘면 일하고 싶어도 일자리에 닿지 못하는 사람이 늘고 있다는 뜻이므로, 상담에서는 취업자 수보다 근무시간과 구직단념 여부를 먼저 확인해 지원 강도를 정하게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "EU 20~64세 고용률",
+     "value": "76.4%",
+     "delta": "2분기와 동일",
+     "period": "2026년 3분기"
+    },
+    {
+     "label": "노동시장 유휴율",
+     "value": "11.2%",
+     "delta": "+0.2%p",
+     "period": "2026년 3분기"
+    },
+    {
+     "label": "고용률 하락국",
+     "value": "7개국",
+     "delta": "에스토니아 -0.8%p",
+     "period": "2분기 대비"
+    }
+   ],
+   "chart_data": {
+    "type": "diverging_bar",
+    "unit": "%p",
+    "labels": [
+     "몰타",
+     "슬로베니아",
+     "아일랜드",
+     "루마니아",
+     "에스토니아",
+     "포르투갈",
+     "오스트리아"
+    ],
+    "series": [
+     {
+      "name": "2분기 대비 고용률 증감",
+      "values": [
+       1.6,
+       0.9,
+       0.8,
+       0.8,
+       -0.8,
+       -0.5,
+       -0.3
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": 0,
+    "note": "EU-LFS 계절조정, 20~64세. 유로스타트 2026-12-11.",
+    "source_id": "src_eurostat_lfs_2026q3_rate"
+   },
+   "counselor_question": "일을 원하는데 지금 일하지 못하고 있다면, 원하는 근무시간과 직무를 함께 적어 볼 수 있을까요?",
+   "tags": [
+    "EU",
+    "고용률",
+    "유휴"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_eurostat_lfs_2026q3_rate",
+    "source_id": "src_eurostat_lfs_2026q3_rate",
+    "source_name": "유로스타트(Eurostat)",
+    "source_title": "Employment rate stable in Q3 2026",
+    "source_url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261211-4",
+    "published_at": "2026-12-11",
+    "license": {
+     "type": "CC-BY-4.0",
+     "name": "CC BY 4.0 (Eurostat 편집 콘텐츠)",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "Eurostat 편집 콘텐츠(설명문·통계표). 사진·제3자 저작물·로고 제외",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-12",
+     "evidence": "Eurostat 「Copyright notice and free re-use of data」(https://ec.europa.eu/eurostat/web/main/help/copyright-notice) 직접 확인(2026-12-12): 편집 콘텐츠의 저작권은 EU에 있으며 Creative Commons Attribution 4.0 International 라이선스로 제공되어 출처 표시와 변경 사실 명시 조건으로 재사용 가능. 통계데이터·발간물도 출처 표기 시 상업·비상업 재사용 허용(집행위 결정 2011/833/EU). 번역 시 원문 표기·번역자 명시·불일치 시 원문 우선 문구를 넣어야 함.",
+     "attribution_text": "출처: Eurostat, “Employment rate stable in Q3 2026” / “Labour market flows in Q3 2026” (11 December 2026), CC BY 4.0. AI 한국어 번역: 이 번역은 번역자의 책임이며, 원문과 불일치가 있으면 원문이 우선한다."
+    },
+    "usage": "본문을 한국어로 번역·요약하고 카드 3단으로 재구성. 원문 문장 복제 없음."
+   },
+   "edition": "global-2300",
+   "updated_at": "2026-12-12T23:15:12+09:00",
+   "run_id": "br-20261212-2315",
+   "labor_walk": true,
+   "labor_walk_topic": "거시경제와 고용"
+  },
+  {
+   "id": "c13",
+   "order": 13,
+   "track": "A",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "issue_id": "iss-eu-lfs-2026q3-flows",
+   "category": "해외 노동시장",
+   "title": "유럽 실업자 4명 중 1명은 석 달 안에 일자리를 얻었다",
+   "kicker": "310만명(22.5%) 취업 · 730만명(53.6%) 실업 지속",
+   "three_step": {
+    "what": "유로스타트가 2026년 3분기 EU 노동시장 이동(flows) 통계를 12월 11일 공개했다. 2분기 실업자 가운데 22.5%가 3분기에 취업했고, 절반 남짓은 실업 상태로 남았다.",
+    "evidence": "2분기 15~74세 실업자 가운데 310만명(22.5%)이 3분기에 취업했고 730만명(53.6%)은 실업 상태로 남았으며 320만명(23.9%)은 노동력 밖으로 나갔다. 2분기 취업자 가운데 250만명(1.2%)이 실업자가 됐고 460만명(2.2%)이 노동력 밖으로 이동했다. 노동력 밖에 있던 사람 중 430만명(3.8%)이 3분기에 취업했다.",
+    "implication": "실업자의 4분의 1만 한 분기 안에 취업한다는 기준을 내담자에게 그대로 보여 주고, 석 달 단위로 재취업 목표를 세우며 노동력 이탈 위험군은 4주 안에 첫 활동을 정하게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "실업→취업",
+     "value": "310만명",
+     "delta": "22.5%",
+     "period": "2026년 3분기"
+    },
+    {
+     "label": "실업 지속",
+     "value": "730만명",
+     "delta": "53.6%",
+     "period": "2026년 3분기"
+    },
+    {
+     "label": "실업→노동력 밖",
+     "value": "320만명",
+     "delta": "23.9%",
+     "period": "2026년 3분기"
+    },
+    {
+     "label": "취업→실업",
+     "value": "250만명",
+     "delta": "1.2%",
+     "period": "2026년 3분기"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "%",
+    "labels": [
+     "취업으로",
+     "실업 지속",
+     "노동력 밖으로"
+    ],
+    "series": [
+     {
+      "name": "2분기 실업자의 3분기 상태",
+      "values": [
+       22.5,
+       53.6,
+       23.9
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "EU-LFS 계절조정, 15~74세. 유로스타트 2026-12-11.",
+    "source_id": "src_eurostat_lfs_2026q3_flows"
+   },
+   "counselor_question": "지금부터 석 달 안에 취업·훈련·구직활동 중 어디까지 가고 싶은지 하나만 정해 볼까요?",
+   "tags": [
+    "EU",
+    "실업",
+    "재취업"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_eurostat_lfs_2026q3_flows",
+    "source_id": "src_eurostat_lfs_2026q3_flows",
+    "source_name": "유로스타트(Eurostat)",
+    "source_title": "Labour market flows in Q3 2026",
+    "source_url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261211-2",
+    "published_at": "2026-12-11",
+    "license": {
+     "type": "CC-BY-4.0",
+     "name": "CC BY 4.0 (Eurostat 편집 콘텐츠)",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "Eurostat 편집 콘텐츠(설명문·통계표). 사진·제3자 저작물·로고 제외",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-12",
+     "evidence": "Eurostat 「Copyright notice and free re-use of data」(https://ec.europa.eu/eurostat/web/main/help/copyright-notice) 직접 확인(2026-12-12): 편집 콘텐츠의 저작권은 EU에 있으며 Creative Commons Attribution 4.0 International 라이선스로 제공되어 출처 표시와 변경 사실 명시 조건으로 재사용 가능. 통계데이터·발간물도 출처 표기 시 상업·비상업 재사용 허용(집행위 결정 2011/833/EU). 번역 시 원문 표기·번역자 명시·불일치 시 원문 우선 문구를 넣어야 함.",
+     "attribution_text": "출처: Eurostat, “Employment rate stable in Q3 2026” / “Labour market flows in Q3 2026” (11 December 2026), CC BY 4.0. AI 한국어 번역: 이 번역은 번역자의 책임이며, 원문과 불일치가 있으면 원문이 우선한다."
+    },
+    "usage": "본문을 한국어로 번역·요약하고 카드 3단으로 재구성. 원문 문장 복제 없음."
+   },
+   "edition": "global-2300",
+   "updated_at": "2026-12-12T23:15:12+09:00",
+   "run_id": "br-20261212-2315",
+   "labor_walk": true,
+   "labor_walk_topic": "해외 노동시장"
+  },
+  {
+   "id": "c14",
+   "order": 14,
+   "track": "A",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "issue_id": "iss-us-ted-payroll-nov-2026",
+   "category": "해외 노동시장",
+   "title": "미국 총고용은 제자리인데 제조업은 6개월 새 12만명 늘었다",
+   "kicker": "11월 비농업 -6,000명 · 제조업 +13,000명",
+   "three_step": {
+    "what": "미국 노동통계국(BLS)이 12월 11일 '더 이코노믹스 데일리'에서 11월 산업별 고용 증감을 정리했다. 전체 고용은 제자리였지만 제조업과 보건의료는 늘었다.",
+    "evidence": "11월 비농업 취업자는 -6,000명으로 사실상 변동이 없었고, 직전 12개월 월평균 증가는 +67,000명이었다. 제조업은 11월 +13,000명, 최근 6개월 +120,000명(내구재 +104,000명) 늘었다. 보건의료는 11월 +17,000명으로 직전 12개월 평균 +30,000명보다 증가 속도가 둔해졌고 병원은 +8,000명이었다.",
+    "implication": "총량만 보면 채용이 멈춘 것처럼 보이지만 산업별로는 계속 뽑는 곳이 있으므로, 지원 범위를 정할 때 최근 6개월 산업별 증감을 함께 보게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "비농업 취업자",
+     "value": "-6,000명",
+     "delta": "직전 12개월 월평균 +67,000명",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "제조업",
+     "value": "+13,000명",
+     "delta": "최근 6개월 +120,000명",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "내구재",
+     "value": "+14,000명",
+     "delta": "최근 6개월 +104,000명",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "보건의료",
+     "value": "+17,000명",
+     "delta": "12개월 평균 +30,000명",
+     "period": "2026년 11월"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "명",
+    "labels": [
+     "제조업",
+     "내구재",
+     "보건의료",
+     "병원"
+    ],
+    "series": [
+     {
+      "name": "11월 산업별 고용 증감",
+      "values": [
+       13000,
+       14000,
+       17000,
+       8000
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "계절조정, 가장 최근 두 달은 잠정치. BLS The Economics Daily 2026-12-11.",
+    "source_id": "src_bls_ted_payroll_20261211"
+   },
+   "counselor_question": "지원하려는 산업이 최근 6개월 동안 늘었는지 줄었는지 확인해 본 적 있나요?",
+   "tags": [
+    "미국",
+    "고용지표",
+    "제조업"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_bls_ted_payroll_20261211",
+    "source_id": "src_bls_ted_payroll_20261211",
+    "source_name": "미국 노동통계국(BLS)",
+    "source_title": "Payroll employment essentially unchanged in November 2026 (The Economics Daily)",
+    "source_url": "https://www.bls.gov/opub/ted/2026/payroll-employment-essentially-unchanged-in-november-2026.htm",
+    "published_at": "2026-12-11",
+    "license": {
+     "type": "PUBLIC-DOMAIN",
+     "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
+     "url": "https://www.bls.gov/opub/copyright-information.htm",
+     "scope": "BLS 발간물 본문 텍스트·통계표(사진·삽화·BLS 엠블럼 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-12",
+     "evidence": "미국 노동통계국 「BLS Copyright Information」 직접 확인(2026-12-12): \"The Bureau of Labor Statistics (BLS) is a Federal government agency and everything that we publish, both in hard copy and electronically, is in the public domain, except for previously copyrighted photographs and illustrations.\" BLS 엠블럼은 상표여서 쓰지 않음.",
+     "attribution_text": "Source: U.S. Bureau of Labor Statistics, “Payroll employment essentially unchanged in November 2026,” The Economics Daily (December 11, 2026)."
+    },
+    "usage": "본문을 한국어로 번역·요약하고 산업별 수치만 도표화. 원문 문장 복제 없음."
+   },
+   "edition": "global-2300",
+   "updated_at": "2026-12-12T23:15:12+09:00",
+   "run_id": "br-20261212-2315",
+   "labor_walk": true,
+   "labor_walk_topic": "해외 노동시장"
+  },
+  {
+   "id": "c15",
+   "order": 15,
+   "track": "B",
+   "theme_key": "th-pension-social",
+   "theme_label": "퇴직과 사회안전망",
+   "region": "global",
+   "issue_id": "iss-us-ui-cyberattack-2026",
+   "category": "해외 노동시장",
+   "title": "AI 공격에 17개 주 실업보험 시스템 멈춰 — 7개 주 전면 중단",
+   "kicker": "실업보험 시스템 17개 주 · 전면 중단 7개 주",
+   "three_step": {
+    "what": "미국에서 주(州) 정부가 운영하는 실업보험(UI) 신청·주간 인증 시스템이 사이버공격으로 잇따라 멈췄다. 연방 노동부 감찰국(OIG)이 형사수사에 들어갔다.",
+    "evidence": "정부 관계자가 AP에 전한 내용을 인용한 12월 11일 보도에 따르면 AI 기반 공격이 지난 한 주 17개 주 실업보험 시스템에 영향을 줬고 최소 7개 주가 시스템을 전면 중단했다. 최초 보도는 12월 9일(AP·워싱턴포스트)이며, 메릴랜드는 12월 11일 비상사태를 선포하고 BEACON 시스템을 오프라인으로 전환했다. 코네티컷·펜실베이니아·테네시는 장애 공지를, 루이지애나·캔자스는 사이트 중단 상태를 안내했다.",
+    "implication": "실업급여 신청이 막힌 내담자를 만나면 개인 오류로 단정하지 말고, 주 노동청이 안내하는 대체 신청·인증 경로를 함께 확인하고 첫 급여일이 밀리지 않도록 일정을 다시 잡게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "영향받은 주",
+     "value": "17개 주",
+     "delta": "AP 보도 기준",
+     "period": "2026년 12월 2주"
+    },
+    {
+     "label": "시스템 전면 중단",
+     "value": "7개 주",
+     "delta": "최소",
+     "period": "2026년 12월 2주"
+    },
+    {
+     "label": "메릴랜드 비상사태",
+     "value": "12월 11일",
+     "delta": "BEACON 오프라인",
+     "period": "2026-12-11"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "개 주",
+    "labels": [
+     "영향받은 주",
+     "전면 중단",
+     "접속 불가(로이터)"
+    ],
+    "series": [
+     {
+      "name": "주(州) 수",
+      "values": [
+       17,
+       7,
+       8
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "AP·워싱턴포스트(2026-12-09)·로이터(2026-12-10) 보도 수치. The Record 2026-12-11 정리.",
+    "source_id": "src_therecord_ui_cyber_20261211"
+   },
+   "counselor_question": "실업급여 신청이 막혔다면, 지금 시도한 경로 말고 주 노동청이 안내하는 다른 신청 방법을 확인해 보셨나요?",
+   "tags": [
+    "미국",
+    "실업급여",
+    "사이버공격"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_therecord_ui_cyber_20261211",
+    "source_id": "src_therecord_ui_cyber_20261211",
+    "source_name": "The Record (Recorded Future News)",
+    "source_title": "US Labor Department coordinating with states after cyberattacks on unemployment systems",
+    "source_url": "https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident",
+    "published_at": "2026-12-11",
+    "license": {
+     "name": "언론사 기사(저작권자 보유)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "본문 복제·번역 금지, 사실·수치만",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-12",
+     "evidence": "원문 기사 페이지를 직접 열람(2026-12-12). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다. 트랙 B 규칙(본문 복제·번역 금지, 직접인용 15단어 이내)에 따라 직접인용 없이 수치만 정리했다.",
+     "attribution_text": "사실·수치 인용: The Record (Recorded Future News), “US Labor Department coordinating with states after cyberattacks on unemployment systems” (2026.12.11)"
+    },
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
+   },
+   "edition": "global-2300",
+   "updated_at": "2026-12-12T23:15:12+09:00",
+   "run_id": "br-20261212-2315",
+   "labor_walk": true,
+   "labor_walk_topic": "퇴직·사회안전망"
+  },
+  {
+   "id": "c16",
+   "order": 16,
+   "track": "A",
+   "theme_key": "th-skills-training",
+   "theme_label": "재취업과 직업훈련",
+   "region": "global",
+   "issue_id": "iss-ilo-nev-tvet-2026",
+   "category": "해외 노동시장",
+   "title": "캄보디아·인도네시아 직업훈련 교사 20명, 전기차 정비 2주 교육",
+   "kicker": "TVET 교사 20명 · 2026년 캄보디아 교사 139명",
+   "three_step": {
+    "what": "국제노동기구(ILO)가 캄보디아·인도네시아 직업기술교육훈련(TVET) 교사 20명을 중국 하이난의 신에너지차(NEV) 점검·정비 과정에 참여시켰다. 교사를 먼저 훈련해 학생과 동료에게 옮기게 하는 방식이다.",
+    "evidence": "교육은 2026년 11월 29일~12월 12일 2주간 진행됐고 고전압 안전, 배터리관리시스템, 구동모터, 충전시스템, 지능형 차량기술, 고장진단·정비를 다뤘다. 캄보디아는 2026년에만 교사 139명이 이 프로그램으로 중국에서 첨단기술 교육을 받았다. 남남협력 기술개발 네트워크에는 중국·아세안 40개 훈련기관이 참여한다.",
+    "implication": "신산업 훈련을 권할 때는 과정 이름보다 강사 양성과 평가체계가 함께 갖춰졌는지를 확인 항목으로 넣게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "이번 과정 참여 교사",
+     "value": "20명",
+     "delta": "캄보디아·인도네시아",
+     "period": "2026년 11월 29일~12월 12일"
+    },
+    {
+     "label": "교육 기간",
+     "value": "2주",
+     "delta": "이론+실습",
+     "period": "2026년 12월"
+    },
+    {
+     "label": "캄보디아 교사(2026)",
+     "value": "139명",
+     "delta": "프로그램 참여",
+     "period": "2026년"
+    },
+    {
+     "label": "네트워크 훈련기관",
+     "value": "40곳",
+     "delta": "중국·아세안",
+     "period": "2021년 설립"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "명",
+    "labels": [
+     "캄보디아 교사(2026년)",
+     "이번 과정 교사"
+    ],
+    "series": [
+     {
+      "name": "훈련받은 교사 수",
+      "values": [
+       139,
+       20
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "ILO·캄보디아 기술개발기금·하이난직업기술대학 공동 과정(2026-12-12).",
+    "source_id": "src_ilo_nev_tvet_2026"
+   },
+   "counselor_question": "신산업 훈련을 알아볼 때 강사가 누구에게 배웠고 수료를 어떻게 평가하는지까지 확인해 보시겠어요?",
+   "tags": [
+    "직업훈련",
+    "전기차",
+    "ILO"
+   ],
+   "ncs": [
+    "직업훈련교사"
+   ],
+   "source": {
+    "id": "src_ilo_nev_tvet_2026",
+    "source_id": "src_ilo_nev_tvet_2026",
+    "source_name": "국제노동기구(ILO)",
+    "source_title": "Cambodia and Indonesia build vocational training capacity for emerging green industries",
+    "source_url": "https://www.ilo.org/resource/news/cambodia-and-indonesia-build-vocational-training-capacity-emerging-green",
+    "published_at": "2026-12-12",
+    "license": {
+     "type": "CC-BY-4.0",
+     "name": "CC BY 4.0 (ILO 지식생산물 기본 라이선스)",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "ILO 지식생산물 본문 텍스트·사진 설명(사진·영상·ILO 엠블럼 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-12",
+     "evidence": "ILO 「Rights and permissions」 직접 확인(2026-12-12): 2023년 5월 3일 이후 ILO 지식생산물은 별도 표시가 없으면 CC BY 4.0으로 복제·배포·번역(adapt 포함)이 허용되며, 번역물 앞부분에 ILO가 준비·검토·승인하지 않았다는 정해진 고지를 넣어야 한다. ILO 엠블럼 사용은 금지. 사진은 CC BY-NC-ND라 쓰지 않음.",
+     "attribution_text": "출처: International Labour Organization, “Cambodia and Indonesia build vocational training capacity for emerging green industries” (12 December 2026), CC BY 4.0. This is a translation of a copyrighted work of the ILO. This translation has not been prepared, reviewed or endorsed by the ILO and should not be considered an official ILO translation. The ILO disclaims all responsibility for its content and accuracy."
+    },
+    "usage": "본문을 한국어로 번역·요약하고 카드 3단으로 재구성. 사진은 쓰지 않음."
+   },
+   "edition": "global-2300",
+   "updated_at": "2026-12-12T23:15:12+09:00",
+   "run_id": "br-20261212-2315",
+   "labor_walk": true,
+   "labor_walk_topic": "훈련·재취업"
+  },
+  {
+   "id": "c17",
+   "order": 17,
+   "track": "B",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "global",
+   "issue_id": "iss-uk-fde-2026",
+   "category": "AI·직무",
+   "title": "AI를 고객사에 붙이는 새 직무 — 영국 2,800명, 런던 700명 부족",
+   "kicker": "FDE 구인공고 6,940%↑ · 평균 연봉 10만 파운드",
+   "three_step": {
+    "what": "AI를 고객 조직의 시스템과 데이터에 실제로 붙여 작동하게 만드는 '포워드 디프로이드 엔지니어(FDE)'가 영국에서 빠르게 늘고 있다. 구인 수요가 공급을 앞선다.",
+    "evidence": "구인 사이트 Indeed의 직함 검색에서 FDE 공고는 2025년 1월~2026년 11월 세계적으로 6,940% 늘었다. 인재정보업체 드라우프는 영국 FDE를 약 2,800명으로 추정했고, 런던은 종사자 1,600명 대비 수요가 2,300명으로 700명 부족하다. Indeed 기준 영국 평균 연봉은 10만 파운드(13만500달러)를 넘고, 영국 총리실 공고는 연 20만 파운드까지 제시했다.",
+    "implication": "AI 직무로 진입하려는 내담자에게는 모델 지식보다 고객 문제와 기존 시스템을 이해해 현장에서 작동시키는 경험이 채용 기준이라고 안내하고, 지금 하는 일을 AI로 개선한 사례를 포트폴리오로 만들게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "FDE 구인공고",
+     "value": "6,940%↑",
+     "delta": "2025.1→2026.11",
+     "period": "Indeed 집계"
+    },
+    {
+     "label": "영국 FDE",
+     "value": "2,800명",
+     "delta": "드라우프 추정",
+     "period": "2026년"
+    },
+    {
+     "label": "런던",
+     "value": "1,600명",
+     "delta": "수요 2,300명(700명 부족)",
+     "period": "2026년"
+    },
+    {
+     "label": "영국 평균 연봉",
+     "value": "10만 파운드",
+     "delta": "약 13만500달러",
+     "period": "Indeed 기준"
+    }
+   ],
+   "chart_data": {
+    "type": "slope",
+    "unit": "배(2025년 1월=1)",
+    "labels": [
+     "2025년 1월",
+     "2026년 11월"
+    ],
+    "series": [
+     {
+      "name": "FDE 구인공고 지수",
+      "values": [
+       1,
+       70.4
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "Indeed 직함 검색 기준 공고 6,940% 증가를 배수로 환산. CNBC 2026-12-11.",
+    "source_id": "src_cnbc_fde_2026"
+   },
+   "counselor_question": "AI를 활용하는 직무로 옮기려면, 지금 하는 일에서 AI로 개선해 본 사례를 하나 만들 수 있을까요?",
+   "tags": [
+    "AI",
+    "새 직무",
+    "영국"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_cnbc_fde_2026",
+    "source_id": "src_cnbc_fde_2026",
+    "source_name": "CNBC",
+    "source_title": "Forward-deployed engineers: The six-figure AI job companies can't fill",
+    "source_url": "https://www.cnbc.com/2026/12/11/forward-deployed-engineer-ai-jobs.html",
+    "published_at": "2026-12-11",
+    "license": {
+     "name": "언론사 기사(저작권자 보유)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "본문 복제·번역 금지, 사실·수치만",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-12",
+     "evidence": "원문 기사 페이지를 직접 열람(2026-12-12). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다. 트랙 B 규칙에 따라 본문 문장을 옮기지 않고 수치·사실만 정리했으며, 인용 표시를 하지 않았다.",
+     "attribution_text": "사실·수치 인용: CNBC, “Forward-deployed engineers: The six-figure AI job companies can’t fill” (2026.12.11)"
+    },
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
+   },
+   "edition": "global-2300",
+   "updated_at": "2026-12-12T23:15:12+09:00",
+   "run_id": "br-20261212-2315",
+   "labor_walk": true,
+   "labor_walk_topic": "AI와 직무"
+  },
+  {
+   "id": "c18",
+   "order": 18,
+   "track": "B",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "global",
+   "issue_id": "iss-in-naukri-jobspeak-2026",
+   "category": "채용시장",
+   "title": "인도 AI·ML 채용 20% 늘 때 IT서비스는 5% 줄었다",
+   "kicker": "AI/ML +20% · IT서비스 -5% · 전체 +2%",
+   "three_step": {
+    "what": "인도 화이트칼라 채용이 10~11월 총량으로는 2% 늘었지만 속은 갈렸다. AI·ML과 자동차, 글로벌역량센터(GCC)는 늘고 전통 IT서비스는 줄었다.",
+    "evidence": "나우크리 잡스픽 10~11월 자료에서 전체 화이트칼라 채용은 전년동기 대비 +2%였다. AI/ML +20%, 자동차 +16%, GCC와 BPO/ITES가 각 +7%, 은행·금융 +4%인 반면 IT·소프트웨어는 -5%였다. 신입 채용은 보합이었고 13~16년 경력 +10%, 8~12년 경력 +3%였다.",
+    "implication": "신입 내담자에게는 IT서비스 대신 GCC·제조·비IT 기업의 AI 활용 직무로 지원 범위를 넓히고, 경력자는 자기 경력 연차 구간의 채용 증감을 확인해 지원 포지션을 정하게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "전체 채용",
+     "value": "+2%",
+     "delta": "전년동기 대비",
+     "period": "2026년 10~11월"
+    },
+    {
+     "label": "AI/ML",
+     "value": "+20%",
+     "delta": "전년동기 대비",
+     "period": "2026년 10~11월"
+    },
+    {
+     "label": "IT·소프트웨어",
+     "value": "-5%",
+     "delta": "전년동기 대비",
+     "period": "2026년 10~11월"
+    },
+    {
+     "label": "13~16년 경력",
+     "value": "+10%",
+     "delta": "신입은 보합",
+     "period": "2026년 10~11월"
+    }
+   ],
+   "chart_data": {
+    "type": "diverging_bar",
+    "unit": "%",
+    "labels": [
+     "AI/ML",
+     "자동차",
+     "GCC",
+     "BPO/ITES",
+     "은행·금융",
+     "IT서비스"
+    ],
+    "series": [
+     {
+      "name": "전년동기 대비 채용 증감",
+      "values": [
+       20,
+       16,
+       7,
+       7,
+       4,
+       -5
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": 0,
+    "note": "나우크리 잡스픽 2026년 10~11월. India Today 2026-12-11.",
+    "source_id": "src_indiatoday_naukri_2026"
+   },
+   "counselor_question": "지원하려는 직무가 IT서비스처럼 줄어드는 쪽인지, GCC·제조처럼 늘어나는 쪽인지 확인해 보셨나요?",
+   "tags": [
+    "인도",
+    "채용시장",
+    "AI"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_indiatoday_naukri_2026",
+    "source_id": "src_indiatoday_naukri_2026",
+    "source_name": "India Today",
+    "source_title": "AI jobs rise 20%, auto hiring jumps 16% as India's job market shifts gears: Report",
+    "source_url": "https://www.indiatoday.in/jobs/story/ai-jobs-india-rise-20-auto-hiring-grows-16-it-recruitment-falls-5-per-cent-report-educ-3058523-2026-12-11",
+    "published_at": "2026-12-11",
+    "license": {
+     "name": "언론사 기사(저작권자 보유)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "본문 복제·번역 금지, 사실·수치만",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-12",
+     "evidence": "원문 기사 페이지를 직접 열람(2026-12-12). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다. 트랙 B 규칙에 따라 본문 문장을 옮기지 않고 수치·사실만 정리했으며, 인용 표시를 하지 않았다.",
+     "attribution_text": "사실·수치 인용: India Today, “AI jobs rise 20%, auto hiring jumps 16% as India's job market shifts gears: Report” (2026.12.11)"
+    },
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
+   },
+   "edition": "global-2300",
+   "updated_at": "2026-12-12T23:15:12+09:00",
+   "run_id": "br-20261212-2315",
+   "labor_walk": true,
+   "labor_walk_topic": "AI와 직무"
+  },
+  {
+   "id": "c19",
+   "order": 19,
+   "track": "B",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "issue_id": "iss-us-labor-demand-2026q4",
+   "category": "해외 노동시장",
+   "title": "미국 구인공고 팬데믹 전의 98.3% — AI 거버넌스 언급 공고 139% 늘어",
+   "kicker": "구인지수 98.3(2020년 2월=100) · AI 역량 언급 +139%",
+   "three_step": {
+    "what": "미국 구인 수요가 팬데믹 전 수준에 거의 닿았지만 업종·직무별 온도차가 크다. AI 관련 역량을 요구하는 공고가 1년 새 크게 늘었다.",
+    "evidence": "SHRM이 라이트캐스트 자료로 12월 11일 내놓은 4분기 분석에서 활성 구인 12개월 평균 지수는 2026년 7월 97.7%에서 10월 98.3%로 올랐다(2020년 2월=100). 12개월 구인 수요는 +3.9%였고 AI 전략·거버넌스·윤리를 언급한 공고는 +139%, 국제화물 운송 +60.1%, 머신러닝 +48.3%, 채용 +45.6%였다. 구직자 대 구인 배율(UJOR)은 4~10월 평균 0.96으로 구인이 구직자보다 많았다.",
+    "implication": "구인이 없다기보다 경력·직무 경험이 맞지 않는다는 뜻이므로, 상담에서는 내담자 경력을 직무 경험 단위로 쪼개 구인 요건과 맞춰 보는 표를 함께 만들게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "구인지수",
+     "value": "98.3",
+     "delta": "7월 97.7",
+     "period": "2026년 10월(2020년 2월=100)"
+    },
+    {
+     "label": "12개월 구인 수요",
+     "value": "+3.9%",
+     "delta": "직종 편차 큼",
+     "period": "2025.11~2026.10"
+    },
+    {
+     "label": "AI 거버넌스 역량",
+     "value": "+139%",
+     "delta": "머신러닝 +48.3%",
+     "period": "최근 12개월"
+    },
+    {
+     "label": "구직자/구인 배율",
+     "value": "0.96",
+     "delta": "4~10월 평균",
+     "period": "2026년"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "%",
+    "labels": [
+     "AI 전략·거버넌스",
+     "국제화물 운송",
+     "머신러닝",
+     "경영 리더십",
+     "채용"
+    ],
+    "series": [
+     {
+      "name": "공고 언급 증가율(12개월)",
+      "values": [
+       139,
+       60.1,
+       48.3,
+       46.7,
+       45.6
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "라이트캐스트 활성 구인 분석. SHRM 2026-12-11.",
+    "source_id": "src_shrm_labor_demand_2026q4"
+   },
+   "counselor_question": "지원 공고 5개에서 요구하는 경험을 뽑아 보면, 내 경력과 겹치는 항목이 몇 개인가요?",
+   "tags": [
+    "미국",
+    "구인",
+    "AI 역량"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_shrm_labor_demand_2026q4",
+    "source_id": "src_shrm_labor_demand_2026q4",
+    "source_name": "SHRM",
+    "source_title": "Q4 2026 Labor Demand and Shortage Review: Mixed Signals in a Shifting Market",
+    "source_url": "https://www.shrm.org/topics-tools/news/q4-2026-labor-demand-shortage-review-mixed-signals-shifting",
+    "published_at": "2026-12-11",
+    "license": {
+     "name": "언론사 기사(저작권자 보유)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "본문 복제·번역 금지, 사실·수치만",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-12",
+     "evidence": "원문 기사 페이지를 직접 열람(2026-12-12). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다. 트랙 B 규칙에 따라 본문 문장을 옮기지 않고 수치·사실만 정리했으며, 인용 표시를 하지 않았다.",
+     "attribution_text": "사실·수치 인용: SHRM, “Q4 2026 Labor Demand and Shortage Review: Mixed Signals in a Shifting Market” (2026.12.11)"
+    },
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
+   },
+   "edition": "global-2300",
+   "updated_at": "2026-12-12T23:15:12+09:00",
+   "run_id": "br-20261212-2315",
+   "labor_walk": true,
+   "labor_walk_topic": "해외 노동시장"
   }
  ],
  "radar": null,
@@ -1765,9 +2599,9 @@
   },
   "global-2300": {
    "status": "ok",
-   "updated_at": "2026-12-11T23:09:00+09:00",
-   "last_ok": "2026-12-11",
-   "run_id": "br-20261211-2309"
+   "updated_at": "2026-12-12T23:15:12+09:00",
+   "last_ok": "2026-12-12",
+   "run_id": "br-20261212-2315"
   }
  },
  "sources": [
@@ -2012,6 +2846,204 @@
     "attribution_text": "Source: U.S. Department of Labor, Employment and Training Administration, “US Department of Labor publishes final H-1B wage rule, protecting American workers from cheap foreign labor” (Release 25-1626-NAT, December 10, 2026); final rule at 91 FR 82032 (December 11, 2026)."
    },
    "usage": "보도자료 본문과 연방관보 최종 규칙의 수치를 한국어로 번역·요약. 원문 문장 복제 없음."
+  },
+  {
+   "id": "src_eurostat_lfs_2026q3_rate",
+   "source_id": "src_eurostat_lfs_2026q3_rate",
+   "source_name": "유로스타트(Eurostat)",
+   "source_title": "Employment rate stable in Q3 2026",
+   "source_url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261211-4",
+   "published_at": "2026-12-11",
+   "license": {
+    "type": "CC-BY-4.0",
+    "name": "CC BY 4.0 (Eurostat 편집 콘텐츠)",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "scope": "Eurostat 편집 콘텐츠(설명문·통계표). 사진·제3자 저작물·로고 제외",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-12",
+    "evidence": "Eurostat 「Copyright notice and free re-use of data」(https://ec.europa.eu/eurostat/web/main/help/copyright-notice) 직접 확인(2026-12-12): 편집 콘텐츠의 저작권은 EU에 있으며 Creative Commons Attribution 4.0 International 라이선스로 제공되어 출처 표시와 변경 사실 명시 조건으로 재사용 가능. 통계데이터·발간물도 출처 표기 시 상업·비상업 재사용 허용(집행위 결정 2011/833/EU). 번역 시 원문 표기·번역자 명시·불일치 시 원문 우선 문구를 넣어야 함.",
+    "attribution_text": "출처: Eurostat, “Employment rate stable in Q3 2026” / “Labour market flows in Q3 2026” (11 December 2026), CC BY 4.0. AI 한국어 번역: 이 번역은 번역자의 책임이며, 원문과 불일치가 있으면 원문이 우선한다."
+   },
+   "usage": "본문을 한국어로 번역·요약하고 카드 3단으로 재구성. 원문 문장 복제 없음."
+  },
+  {
+   "id": "src_eurostat_lfs_2026q3_flows",
+   "source_id": "src_eurostat_lfs_2026q3_flows",
+   "source_name": "유로스타트(Eurostat)",
+   "source_title": "Labour market flows in Q3 2026",
+   "source_url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261211-2",
+   "published_at": "2026-12-11",
+   "license": {
+    "type": "CC-BY-4.0",
+    "name": "CC BY 4.0 (Eurostat 편집 콘텐츠)",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "scope": "Eurostat 편집 콘텐츠(설명문·통계표). 사진·제3자 저작물·로고 제외",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-12",
+    "evidence": "Eurostat 「Copyright notice and free re-use of data」(https://ec.europa.eu/eurostat/web/main/help/copyright-notice) 직접 확인(2026-12-12): 편집 콘텐츠의 저작권은 EU에 있으며 Creative Commons Attribution 4.0 International 라이선스로 제공되어 출처 표시와 변경 사실 명시 조건으로 재사용 가능. 통계데이터·발간물도 출처 표기 시 상업·비상업 재사용 허용(집행위 결정 2011/833/EU). 번역 시 원문 표기·번역자 명시·불일치 시 원문 우선 문구를 넣어야 함.",
+    "attribution_text": "출처: Eurostat, “Employment rate stable in Q3 2026” / “Labour market flows in Q3 2026” (11 December 2026), CC BY 4.0. AI 한국어 번역: 이 번역은 번역자의 책임이며, 원문과 불일치가 있으면 원문이 우선한다."
+   },
+   "usage": "본문을 한국어로 번역·요약하고 카드 3단으로 재구성. 원문 문장 복제 없음."
+  },
+  {
+   "id": "src_bls_ted_payroll_20261211",
+   "source_id": "src_bls_ted_payroll_20261211",
+   "source_name": "미국 노동통계국(BLS)",
+   "source_title": "Payroll employment essentially unchanged in November 2026 (The Economics Daily)",
+   "source_url": "https://www.bls.gov/opub/ted/2026/payroll-employment-essentially-unchanged-in-november-2026.htm",
+   "published_at": "2026-12-11",
+   "license": {
+    "type": "PUBLIC-DOMAIN",
+    "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
+    "url": "https://www.bls.gov/opub/copyright-information.htm",
+    "scope": "BLS 발간물 본문 텍스트·통계표(사진·삽화·BLS 엠블럼 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-12",
+    "evidence": "미국 노동통계국 「BLS Copyright Information」 직접 확인(2026-12-12): \"The Bureau of Labor Statistics (BLS) is a Federal government agency and everything that we publish, both in hard copy and electronically, is in the public domain, except for previously copyrighted photographs and illustrations.\" BLS 엠블럼은 상표여서 쓰지 않음.",
+    "attribution_text": "Source: U.S. Bureau of Labor Statistics, “Payroll employment essentially unchanged in November 2026,” The Economics Daily (December 11, 2026)."
+   },
+   "usage": "본문을 한국어로 번역·요약하고 산업별 수치만 도표화. 원문 문장 복제 없음."
+  },
+  {
+   "id": "src_dol_ui_cyber_20261211",
+   "source_id": "src_dol_ui_cyber_20261211",
+   "source_name": "미국 노동부(DOL) 장관실",
+   "source_title": "US Department of Labor issues statement on cyber incident targeting state unemployment insurance systems",
+   "source_url": "https://www.dol.gov/newsroom/releases/osec/osec20261211-0",
+   "published_at": "2026-12-11",
+   "license": {
+    "type": "PUBLIC-DOMAIN",
+    "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
+    "url": "https://www.dol.gov/general/aboutdol/copyright",
+    "scope": "보도자료 본문 텍스트(사진·로고·제3자 저작물 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-12",
+    "evidence": "미국 노동부 「Public Domain Copyright Trademark & Patent Information Schedule」 직접 확인(2026-12-12): \"Materials created by the federal government are generally part of the public domain and may be used, reproduced and distributed without permission.\" 사진·로고는 쓰지 않고 본문 텍스트만 사용.",
+    "attribution_text": "Source: U.S. Department of Labor, “US Department of Labor issues statement on cyber incident targeting state unemployment insurance systems” (Release 26-1866-NAT, December 11, 2026)."
+   },
+   "usage": "보도자료 본문을 한국어로 번역해 17-1 원문으로 수록. 카드는 별도 트랙 B(보도 사실·수치)로 씀."
+  },
+  {
+   "id": "src_ilo_nev_tvet_2026",
+   "source_id": "src_ilo_nev_tvet_2026",
+   "source_name": "국제노동기구(ILO)",
+   "source_title": "Cambodia and Indonesia build vocational training capacity for emerging green industries",
+   "source_url": "https://www.ilo.org/resource/news/cambodia-and-indonesia-build-vocational-training-capacity-emerging-green",
+   "published_at": "2026-12-12",
+   "license": {
+    "type": "CC-BY-4.0",
+    "name": "CC BY 4.0 (ILO 지식생산물 기본 라이선스)",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "scope": "ILO 지식생산물 본문 텍스트·사진 설명(사진·영상·ILO 엠블럼 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-12",
+    "evidence": "ILO 「Rights and permissions」 직접 확인(2026-12-12): 2023년 5월 3일 이후 ILO 지식생산물은 별도 표시가 없으면 CC BY 4.0으로 복제·배포·번역(adapt 포함)이 허용되며, 번역물 앞부분에 ILO가 준비·검토·승인하지 않았다는 정해진 고지를 넣어야 한다. ILO 엠블럼 사용은 금지. 사진은 CC BY-NC-ND라 쓰지 않음.",
+    "attribution_text": "출처: International Labour Organization, “Cambodia and Indonesia build vocational training capacity for emerging green industries” (12 December 2026), CC BY 4.0. This is a translation of a copyrighted work of the ILO. This translation has not been prepared, reviewed or endorsed by the ILO and should not be considered an official ILO translation. The ILO disclaims all responsibility for its content and accuracy."
+   },
+   "usage": "본문을 한국어로 번역·요약하고 카드 3단으로 재구성. 사진은 쓰지 않음."
+  },
+  {
+   "id": "src_therecord_ui_cyber_20261211",
+   "source_id": "src_therecord_ui_cyber_20261211",
+   "source_name": "The Record (Recorded Future News)",
+   "source_title": "US Labor Department coordinating with states after cyberattacks on unemployment systems",
+   "source_url": "https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident",
+   "published_at": "2026-12-11",
+   "license": {
+    "name": "언론사 기사(저작권자 보유)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "본문 복제·번역 금지, 사실·수치만",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-12",
+    "evidence": "원문 기사 페이지를 직접 열람(2026-12-12). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다. 트랙 B 규칙(본문 복제·번역 금지, 직접인용 15단어 이내)에 따라 직접인용 없이 수치만 정리했다.",
+    "attribution_text": "사실·수치 인용: The Record (Recorded Future News), “US Labor Department coordinating with states after cyberattacks on unemployment systems” (2026.12.11)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
+  },
+  {
+   "id": "src_cnbc_fde_2026",
+   "source_id": "src_cnbc_fde_2026",
+   "source_name": "CNBC",
+   "source_title": "Forward-deployed engineers: The six-figure AI job companies can't fill",
+   "source_url": "https://www.cnbc.com/2026/12/11/forward-deployed-engineer-ai-jobs.html",
+   "published_at": "2026-12-11",
+   "license": {
+    "name": "언론사 기사(저작권자 보유)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "본문 복제·번역 금지, 사실·수치만",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-12",
+    "evidence": "원문 기사 페이지를 직접 열람(2026-12-12). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다. 트랙 B 규칙에 따라 본문 문장을 옮기지 않고 수치·사실만 정리했으며, 인용 표시를 하지 않았다.",
+    "attribution_text": "사실·수치 인용: CNBC, “Forward-deployed engineers: The six-figure AI job companies can’t fill” (2026.12.11)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
+  },
+  {
+   "id": "src_indiatoday_naukri_2026",
+   "source_id": "src_indiatoday_naukri_2026",
+   "source_name": "India Today",
+   "source_title": "AI jobs rise 20%, auto hiring jumps 16% as India's job market shifts gears: Report",
+   "source_url": "https://www.indiatoday.in/jobs/story/ai-jobs-india-rise-20-auto-hiring-grows-16-it-recruitment-falls-5-per-cent-report-educ-3058523-2026-12-11",
+   "published_at": "2026-12-11",
+   "license": {
+    "name": "언론사 기사(저작권자 보유)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "본문 복제·번역 금지, 사실·수치만",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-12",
+    "evidence": "원문 기사 페이지를 직접 열람(2026-12-12). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다. 트랙 B 규칙에 따라 본문 문장을 옮기지 않고 수치·사실만 정리했으며, 인용 표시를 하지 않았다.",
+    "attribution_text": "사실·수치 인용: India Today, “AI jobs rise 20%, auto hiring jumps 16% as India's job market shifts gears: Report” (2026.12.11)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
+  },
+  {
+   "id": "src_shrm_labor_demand_2026q4",
+   "source_id": "src_shrm_labor_demand_2026q4",
+   "source_name": "SHRM",
+   "source_title": "Q4 2026 Labor Demand and Shortage Review: Mixed Signals in a Shifting Market",
+   "source_url": "https://www.shrm.org/topics-tools/news/q4-2026-labor-demand-shortage-review-mixed-signals-shifting",
+   "published_at": "2026-12-11",
+   "license": {
+    "name": "언론사 기사(저작권자 보유)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "본문 복제·번역 금지, 사실·수치만",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-12",
+    "evidence": "원문 기사 페이지를 직접 열람(2026-12-12). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다. 트랙 B 규칙에 따라 본문 문장을 옮기지 않고 수치·사실만 정리했으며, 인용 표시를 하지 않았다.",
+    "attribution_text": "사실·수치 인용: SHRM, “Q4 2026 Labor Demand and Shortage Review: Mixed Signals in a Shifting Market” (2026.12.11)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
   }
  ],
  "copyright_policy": {
