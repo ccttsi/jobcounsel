@@ -37,6 +37,8 @@ const OPT = {
   out: arg('--out', ''),
   merge: (arg('--merge', '') || '').split(',').filter(Boolean),
   dry: flag('--dry'),
+  evidence: flag('--evidence'),   // 라이브 호출 없이 근거 차례만 잰다(«앞 1칸» 지표 — 2026-12-13)
+  leadMin: arg('--lead-min', '') === '' ? null : Number(arg('--lead-min', '')),   // 문턱 값 바꿔 재기(0 = 문턱 없음)
 };
 
 const DATA = JSON.parse(fs.readFileSync(CASES_PATH, 'utf8'));
@@ -112,20 +114,20 @@ function graphBrief(ctx) {                  /* desk/app.js graphBrief — 예외
     return seen[r.k] <= (cap[r.k] || 1);
   }).slice(0, 6).map((r) => r.k + ' · ' + r.t);
 }
-function evidenceOf(sq, prev, ctx, lead) {  /* desk/app.js evidence — 검색 6 + 근거 조각 + 그래프 섹터 */
+function evidenceOf(sq, prev, ctx, lead, leadMin) {  /* desk/app.js evidence — 검색 6 + 근거 조각 + 그래프 섹터 */
   let hits = [];
   if (SEARCH && SEARCH.ready()) {
     /* 후보 12개까지 — 검색 6위 밖은 선참조 지도가 집은 섹터만 근거에 든다(화면과 같은 차례). */
     const opt = { limit: 12 };
     if (prev && prev.length) opt.ctx = prev;
     try {
-      hits = SEARCH.search(sq, opt).map((x) => ({ title: x.title, sector: x.sectorTitle || x.sector, sid: x.sector, url: x.url, snippet: x.snippet || '' }));
+      hits = SEARCH.search(sq, opt).map((x) => ({ title: x.title, sector: x.sectorTitle || x.sector, sid: x.sector, url: x.url, snippet: x.snippet || '', score: x.score }));
     } catch { hits = []; }
   }
   let list = hits;
   if (CHUNKS && CHUNKS.ready && CHUNKS.ready()) {
     /* 일다리 화면과 같은 차례 — 실무 지면 먼저(field) + 선참조 지도 순서(lead), 근거 여섯까지(2026-12-12). */
-    try { list = CHUNKS.evidence(sq, hits, 6, { field: true, lead: lead || [] }); } catch { list = hits; }
+    try { list = CHUNKS.evidence(sq, hits, 6, { field: true, lead: lead || [], leadMin: (typeof leadMin === 'number' && !Number.isNaN(leadMin)) ? leadMin : undefined }); } catch { list = hits; }
   }
   if (ctx && GRAPH && GRAPH.merge) {
     try { list = GRAPH.merge(list, ctx, 6); } catch { /* 그대로 */ }
@@ -265,6 +267,49 @@ function summarize(rows) {
   };
 }
 
+/* ---------------------------------------------------------------- ④ 근거 차례만 재기 — «앞 1칸» 지표 */
+/* 라이브 호출 0 — 화면(desk/app.js)과 같은 차례로 근거 6개를 고르고, 기대 섹터가 몇 번째 칸에 서는지 센다.
+   hit@1(앞 1칸) · hit@2 · hit@3 · 근거 안(in) 네 지표. DESK_EVAL.md §10-4 가 남긴 «앞 1칸 51.9%»를
+   다시 재고, 문턱을 넣은 뒤의 값을 견주는 자다(2026-12-13). 뜻 벡터는 --embed(기본)로 화면과 같은 /api/embed 를 받는다. */
+async function evidenceMode(cases) {
+  const rows = [];
+  for (const c of cases) {
+    const prev = Array.isArray(c.prev) ? c.prev : [];
+    const sq = prev.length ? (REWRITE.rewrite(c.q, prev).q || c.q) : c.q;
+    await queryVector(sq);
+    const gctx = graphCtx(sq);
+    let lead = [];
+    if (SEARCH && SEARCH.route) { try { lead = SEARCH.route(sq, { limit: 4 }).map((x) => x.id || ''); } catch { lead = []; } }
+    const ev = evidenceOf(sq, prev, gctx, lead, OPT.leadMin);
+    try { SEARCH.setQueryVector(sq, null); } catch { /* 그대로 */ }
+    if (CHUNKS && CHUNKS.setQueryVector) CHUNKS.setQueryVector(null, '');
+    const exp = (c.expect && c.expect.sectors) || [];
+    const sectors = ev.map((e) => e.sid || sectorOf(e.url)).filter(Boolean);
+    rows.push({
+      idx: c.idx, id: c.id, part: c.part, q: c.q, lead,
+      expect: exp,
+      evidence: ev.map((e) => ({ sector: e.sid || sectorOf(e.url), title: e.title, url: e.url })),
+      sectors,
+      hit1: exp.length ? (!!sectors[0] && exp.includes(sectors[0])) : null,
+      hit2: exp.length ? exp.some((s) => sectors.slice(0, 2).includes(s)) : null,
+      hit3: exp.length ? exp.some((s) => sectors.slice(0, 3).includes(s)) : null,
+      within: exp.length ? exp.some((s) => sectors.includes(s)) : null,
+    });
+    const mark = rows[rows.length - 1].hit1 === null ? '·' : rows[rows.length - 1].hit1 ? 'O' : 'X';
+    console.log(`${String(c.idx).padStart(2)} ${c.id.padEnd(9)} ${mark}  기대 ${exp.join(',') || '-'}  근거 ${sectors.join(',')}`);
+    if (OPT.embed) await sleep(600);
+  }
+  const w = rows.filter((r) => r.expect.length);
+  const rate = (k) => (w.length ? `${w.filter((r) => r[k]).length}/${w.length} (${Math.round((w.filter((r) => r[k]).length / w.length) * 1000) / 10}%)` : '-');
+  const summary = { n: w.length, hit1: rate('hit1'), hit2: rate('hit2'), hit3: rate('hit3'), within: rate('within') };
+  console.log('\n근거 «앞 1칸» — hit@1 ' + summary.hit1 + ' · hit@2 ' + summary.hit2 + ' · hit@3 ' + summary.hit3 + ' · 근거 안 ' + summary.within + `  (${w.length}문, 라이브 호출 0)`);
+  if (OPT.out) {
+    const p = path.isAbsolute(OPT.out) ? OPT.out : path.join(ROOT, OPT.out);
+    fs.writeFileSync(p, JSON.stringify({ v: DATA.v, generated_at: new Date().toISOString(), mode: 'evidence', embed: !!OPT.embed, summary, rows }, null, 1) + '\n', 'utf8');
+    console.log(`근거 차례: ${p}`);
+  }
+}
+
 /* ---------------------------------------------------------------- 실행 */
 async function main() {
   if (OPT.merge.length) {
@@ -291,6 +336,7 @@ async function main() {
   if (!cases.length) { console.error('문항이 없다 — --start/--end/--ids 를 확인한다'); process.exit(2); }
 
   await warm();
+  if (OPT.evidence) { await evidenceMode(cases); return; }
   const rows = [];
   let first = true;
   for (const c of cases) {
@@ -311,7 +357,7 @@ async function main() {
     /* 선참조 지도 순서를 먼저 구해 근거 고르기에 넘긴다 — 화면(desk/app.js)과 같은 차례(2026-12-12). */
     let map = [], route = [], lead = [];
     if (SEARCH && SEARCH.route) { try { lead = SEARCH.route(sq, { limit: 4 }).map((x) => x.id || ''); } catch { lead = []; } }
-    const ev = evidenceOf(sq, prev, gctx, lead);
+    const ev = evidenceOf(sq, prev, gctx, lead, OPT.leadMin);
     const body = { q: c.q, prev, evidence: ev.map((e) => ({ title: e.title, sector: e.sector, url: e.url, snippet: e.snippet })) };
     const gl = graphBrief(gctx);
     if (gl.length) body.graph = gl;
