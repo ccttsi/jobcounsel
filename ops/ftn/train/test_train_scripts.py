@@ -392,11 +392,12 @@ class DistractorTest(unittest.TestCase):
                              cited)                                               # 잡음은 인용에 없다
 
     def test_record_with_background_evidence_is_untouched(self):
+        """정답이 아닌 배경 조각이 이미 근거에 있으면 잡음을 더 넣지 않는다(v27 — D-9 의 짝)."""
         base = self._three(ident="D-2")
         base["input"] = base["input"].replace(
             "【고용 사이트 안내판】 고용24. (화면: ./portals/)",
             "【직업상담 이론 위키】 직무특성모형. (화면: ./theory/)")
-        base["expect_sectors"] = ["theory"]
+        base["expect_sectors"] = ["pay-calc"]
         shaped, info = distractors.inject(base, rate=1.0)
         self.assertFalse(info["injected"])
         self.assertEqual(shaped["input"], base["input"])
@@ -524,15 +525,31 @@ class DistractorTest(unittest.TestCase):
         self.assertGreater(int(multi.get("guide", 0)), 0)
         self.assertGreaterEqual(int((block.get("by_count") or {}).get("2", 0)), 1)
 
-    def test_record_whose_correct_sector_is_background_is_untouched(self):
-        """v25 — 정답이 배경 섹터인 문답(`INT-CS-003`·`FW-038` 모양)에는 배경 잡음을 넣지 않는다."""
+    def test_record_whose_correct_sector_is_background_gets_only_foreign_noise(self):
+        """v27 — 정답이 배경 섹터인 문답도 이제 «정답이 아닌 배경 조각» 잡음을 본다(FTN4 §25-4 ③).
+
+        v25~v26 은 이 자리를 통째로 건너뛰어 «배경 조각 여럿 중 정답 고르기» 를 배울 표본이 0건이었고,
+        theory 정답 `FW-040` 이 `transit` 만 인용하며 theory 를 잃었다. 다만 **정답 섹터 조각은 절대
+        잡음으로 넣지 않는다**(고르는 것이 뒤집힌다) — 그 선은 그대로 지킨다.
+        """
         base = self._three(ident="D-9", qtype="guide")
         base["expect_sectors"] = ["parsons", "theory"]
         base["q"] = "파슨스의 특성-요인 상담 절차를 원문 기준으로 다시 읽고 싶습니다."
         shaped, info = distractors.inject(base, rate=1.0, with_tool=False)
+        self.assertTrue(info["injected"], info)
+        self.assertFalse(set(info.get("sectors") or []) & {"parsons", "theory"}, info)
+        self.assertEqual(shaped["answer"], base["answer"])
+        self.assertEqual(self._cited(shaped), self._cited(base))
+
+    def test_record_whose_evidence_already_has_foreign_background_is_skipped(self):
+        """정답이 아닌 배경 조각이 이미 근거에 있으면 잡음을 또 넣지 않는다(v27 — 위 테스트의 짝)."""
+        base = self._three(ident="D-11", qtype="guide")
+        base["expect_sectors"] = ["portals"]
+        base["input"] = (base["input"].replace("</evidence>",
+                         "</evidence>\n<evidence id=\"e9\">【이론 위키】 홀랜드 육각형. (화면: ./theory/)</evidence>", 1))
+        shaped, info = distractors.inject(base, rate=1.0, with_tool=False)
         self.assertFalse(info["injected"], info)
         self.assertEqual(shaped["input"], base["input"])
-        self.assertIn("배경", info.get("skip", ""))
 
     def test_guide_background_rate_is_lower_than_counsel(self):
         """v25 — 안내 배경 주입 55% → 35%(안내 답이 배경을 함께 인용한 `INT-TR-002` — §21-4)."""
@@ -698,6 +715,82 @@ class GuideV26Test(unittest.TestCase):
             self.assertIn(phrase, source)
         self.assertIn("off_scope_ids", source)
         self.assertIn('a["id"] not in REFUSE_IDS', source)
+
+
+class GuideV27Test(unittest.TestCase):
+    """v27 — v26 이 한꺼번에 바꾼 두 축을 갈라 «함정 수» 만 되돌리고, 계산형 «자료 없음» 표본을 뺐다.
+
+    FTN4_COMPARISON.md §25-6 의 다섯 자리를 겨냥했다 — ① 안내 «다른 도구» 함정 74 → v25 수준
+    ② 계산형 «자료 없음» 답 제외(`NUM-010`·`FW-001` 모양) ③ 배경 금지 강화(상담 배경 50%)와 theory
+    정답 표본 보강 ④ 상담 회귀(배경 주입 되돌리기) ⑤ `off_scope_open` 문구 두 개(«범위 박스»·
+    «직접적으로 언급되지 않았»). 지침 문구는 0자(2,475자 그대로)이고 검사기 3파일·평가 248문은 그대로다.
+    """
+
+    def test_trap_rate_goes_back_to_v25(self):
+        """안내 «다른 도구» 함정 50% → 35%(v25 값). v26 은 함정과 인용 규칙을 함께 바꿔 갈라 볼 수 없었다."""
+        self.assertEqual(distractors.TOOL_RATE["guide"], 0.35)
+        self.assertEqual(distractors.TOOL_RATE["counsel"], 0.15)     # 상담 함정도 v25 그대로
+        _rows, report = prepare_sft.prepare(check_leak=False)
+        tool = (report.get("distractors") or {}).get("tool") or {}
+        self.assertLessEqual(tool.get("injected", 999), 70)          # v26 74 → v25 63 수준
+        self.assertGreaterEqual(tool.get("injected", 0), 40)
+
+    def test_counsel_background_rate_goes_back_to_v24(self):
+        """상담 배경 주입 35% → 50%(v24 값) — 상담 80.0 → 72.0 회귀의 자리(§25-6 ④)."""
+        self.assertEqual(distractors.RATE["counsel"], 0.50)
+        self.assertEqual(distractors.RATE["guide"], 0.30)
+        _rows, report = prepare_sft.prepare(check_leak=False)
+        by_qtype = (report.get("distractors") or {}).get("by_qtype") or {}
+        self.assertGreaterEqual(int(by_qtype.get("counsel", 0)), 35)   # v26 28건 → 40건대
+
+    def test_calc_closure_answers_are_dropped(self):
+        """계산형 «자료 없음» 답 네 건은 학습에서 빠진다 — `NUM-010`·`FW-001` 모양의 원인."""
+        rows, report = prepare_sft.prepare(check_leak=False)
+        ids = {r["id"] for r in rows}
+        for ident in prepare_sft.CALC_CLOSURE_IDS:
+            self.assertNotIn(ident, ids)
+        self.assertEqual(report["kept"], 486)
+        self.assertEqual(report["split"], {"train": 434, "valid": 52})
+        self.assertEqual(report["why_dropped"].get("계산형 «자료 없음» 답"), 4)
+
+    def test_calc_closure_keeps_baseline_value_and_calculator_guidance(self):
+        """«다만 최저임금 기준(10,320원)으로는…»(`0047`)과 «계산기 화면에서 직접»(`0104`·`0107`)은 남긴다."""
+        for ident in ("FTN1-CS-0047", "FTN1-CS-0104", "FTN1-CS-0107", "FTN1-CS-0108", "FTN1-CS-0089"):
+            self.assertNotIn(ident, prepare_sft.CALC_CLOSURE_IDS)
+        answer = next(r["answer"] for r in prepare_sft.load_jsonl(os.path.join(ROOT, "mlc", "qa", "train.jsonl"))
+                      if r["id"] == "FTN1-CS-0047")
+        self.assertIn("10,320", answer)          # 기준 값을 답에 쓴다 — FW-001 모양의 좋은 표본
+        self.assertIn("찾지 못했", answer)
+
+    def test_long_records_skip_noise_so_84_steps_hold(self):
+        """잡음 상한이 살아 있어야 3,072 토큰을 넘는 문답이 늘지 않는다(84스텝 = train 433 이상)."""
+        self.assertLessEqual(prepare_sft.INJECT_PROMPT_LIMIT, 3800)
+        self.assertGreaterEqual(prepare_sft.INJECT_PROMPT_LIMIT, 3600)
+        rows, report = prepare_sft.prepare(check_leak=False)
+        self.assertEqual(report["split"]["train"], 434)   # 3,072 초과 1건이 빠져 433 → 28스텝/에폭 → 84스텝
+        guide = sft_format.guide_text()
+        long_body = "가" * prepare_sft.INJECT_PROMPT_LIMIT
+        rec = record("L-27", q="최저임금이 얼마예요?", qtype="guide",
+                     evidence=(f"【고용24】 {long_body} (화면: ./portals/)",), refs=(1,),
+                     expect_sectors=["portals"])
+        _shaped, info = distractors.inject(rec, rate=1.0, tool_rate=1.0)
+        self.assertTrue(info["injected"] or info["tool_injected"])
+        self.assertGreater(len(guide), 2000)              # 지침은 v25 그대로(문구 0자 추가)
+
+    def test_off_scope_phrases_cover_the_two_missing_shapes(self):
+        """`off_scope_open` 이 «자료실 범위 박스»·«직접적으로 언급되지 않았» 까지 센다(§25-4 ④)."""
+        path = os.path.join(ROOT, "ops", "ftn", "eval", "build_ftn4_notebook.py")
+        with open(path, encoding="utf-8") as fh:
+            source = fh.read()
+        for phrase in ("범위 박스", "직접적으로 언급되지 않았"):
+            self.assertIn(phrase, source)
+        with open(os.path.join(ROOT, "ops", "ftn", "eval", "ftn4_infer.ipynb"), encoding="utf-8") as fh:
+            notebook = fh.read()
+        self.assertIn("ftn3b-v27", notebook)
+
+    def test_guide_text_is_unchanged(self):
+        """지침은 2,475자 그대로 — v27 은 문구를 한 자도 더하지 않는다."""
+        self.assertEqual(len(sft_format.guide_text()), 2475)
 
 
 class TextNormTest(unittest.TestCase):

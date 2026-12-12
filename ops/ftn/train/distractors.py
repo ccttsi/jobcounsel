@@ -14,6 +14,22 @@
   것» 을 고르는 법만 배운 셈입니다. 그래서 v23 은 **«낱말은 겹치지만 답이 아닌 다른 도구» 조각**을
   안내 근거에 섞는다(`kind: "tool"`, `build_distractor_pool.py` 가 색인에서 만든다).
 
+무엇을 하나(v27):
+  · **«다른 도구» 함정을 되돌린다** — 안내 주입 50% → **35%**(74 → 약 63건). v26 은 «인용 자리 세는 규칙»과
+    «함정 수»를 **함께** 늘려 어느 쪽이 안내 90.1(91.4 → 90.1)을 만들었는지 가를 수 없었습니다(§25-6).
+    v27 은 함정만 v25 수준으로 되돌려, v26 의 «기대 센터 인용 채우기» 규칙 하나만 남기고 잰다.
+  · **상담에 «배경 금지»를 더 세게** — 상담 배경 주입 35% → **50%**(v24 수준으로 복귀). v26 은 상담을 35% 로
+    낮췄는데 상담이 80.0 → **72.0** 으로 내려앉았고, 실패 넷이 모두 «상담 밖 근거로 채운» 자리였습니다
+    (`INT-YTH-008`·`INT-YTH-020`·`INT-CB-020`·`INT-DC-003`, §25-6 ④). 배경이 근거에 있어도 인용하지 않는
+    표본을 상담에서 다시 늘린다(`INT-YTH-016`·`INT-CR-003` 모양).
+  · **상담에 «상담 밖 도구» 함정은 그대로** — 상담 «다른 도구» 주입 15%(v25 그대로). 상담이 `surgery`·`company`·
+    `law` 를 고른 자리(§25-2)는 **배경을 보여 주지 않아서** 생긴 것으로 보고, 배경 주입(v24 수준 50%)으로
+    먼저 되돌린다. «함정 수» 와 «배경 주입» 을 같이 올리면 v26 처럼 어느 쪽 효과인지 가를 수 없다.
+  · **정답이 배경 섹터인 문답도 이제 잡음을 본다** — v25~v26 은 `expect_sectors` 에 배경이 있으면 주입을
+    통째로 건너뛰었다. 그 결과 «배경 조각 여럿 중 정답 theory 고르기» 를 배울 표본이 0건이었고,
+    theory 정답 `FW-040` 이 `transit` 만 인용하며 theory 를 잃었다(§25-4 ③). 이제 **정답 센터가 아닌**
+    배경·도구 조각만 곁들여, 정답 theory 인용은 그대로 두고 «옆 조각을 고르지 않기» 를 가르친다.
+
 무엇을 하나(v25):
   · **안내 배경 주입을 줄인다** — v24 안내 91.4(7문) 가운데 `INT-TR-002` 는 안내 답에서 `taxonomy`(정답)와
     함께 배경 `dacum` 을 인용한 자리였습니다(§21-4). 안내는 배경 셋까지 보여 주면 «배경도 골라도 된다»를
@@ -65,8 +81,12 @@ POOL_PATH = os.path.join(HERE, "distractors.jsonl")
 BACKGROUND = tuple(citation.EXCLUDE_SECTORS)
 # 유형별 주입 비율 — 서빙에서 배경 조각이 섞여 오는 비율(안내 21%·상담 18%·제도 3%·계산 2%)의 2~3배.
 # v25 — 안내 55% → 35%(안내 답이 배경을 함께 인용한 `INT-TR-002` — §21-4·§21-6).
-RATE = {"guide": 0.30, "counsel": 0.35, "policy": 0.10, "calc": 0.05}
+RATE = {"guide": 0.30, "counsel": 0.50, "policy": 0.10, "calc": 0.05}
 DEFAULT_RATE = 0.05
+# v27 — «정답이 배경 섢터인 문답»(43건 — 이론·원전·서재·대학원·데이컴)에 주는 잠음 비율. v25~v26 은
+#   이 자리를 통째로 건너뛰어 «배경 조각 여럿 중 정답 조각 고르기» 를 배울 표본이 0건이었고, theory 정답
+#   `FW-040` 이 theory 를 잃었다(§25-4 ③). 정답 섢터는 후보에서 제외하므로 이 잠음은 «정답이 아닌 조각» 이다.
+BG_ANSWER_RATE = 0.60
 # 조각 수 분포(v23) — 서빙 29문: 1조각 12 · 2조각 9 · 3조각 7 · 5조각 1.
 COUNT_WEIGHTS = {1: 0.55, 2: 0.30, 3: 0.15}
 # 유형별 조각 수 상한(v24 → v25) — 상담은 1조각만(§19-6), 안내는 2조각(v25 — 배경도 골라도 된다를 줄인다).
@@ -75,7 +95,9 @@ DEFAULT_CAP = 1
 # «다른 도구» 조각 주입 비율 — 안내가 가장 자주 틀린 자리라 안내에 가장 많이 보여 준다.
 # v26 — 안내 35% → 50%: 안내 실패 7문이 모두 «정답 센터가 아닌 확인 화면·이웃 도구» 를 골랐고(§23-4),
 #   학습 안내 122건의 근거에는 기대 센터 밖 실제 자료가 드물게만 섞여 있었다 —— 단어 함정 표본을 늘린다.
-TOOL_RATE = {"guide": 0.50, "counsel": 0.15, "policy": 0.10, "calc": 0.05}
+TOOL_RATE = {"guide": 0.35, "counsel": 0.15, "policy": 0.10, "calc": 0.05}
+# v27 — 안내 50% → 35%(v25 값). 74건짜리 함정과 «기대 센터 인용 채우기» 를 동시에 바꾼 v26 이 안내를
+#   91.4 → 90.1 로 내렸으니(§25-6), 함정만 v25 수준으로 되돌려 규칙 하나만 남기고 잰다.
 TOOL_DEFAULT_RATE = 0.05
 # «낱말은 겹치지만 답이 아닌 이웃 도구» — 섹터마다 헷갈리는 이웃을 적어 둔다(v23).
 #   v22 안내 3문의 모양을 그대로 따른다: 제도 매칭(policy-match) ↔ 고용24 안내판(portals) · 자격증 도감(cert) ↔
@@ -124,8 +146,8 @@ CONFUSABLE = {
 SECTOR_WEIGHT = {"theory": 6, "dacum": 8, "library": 8, "grad": 5, "parsons": 3}
 # v26 — theory 11 → 6(비중 39% → 20%): 주입 128조각 중 theory 가 52조각이었고, 「뻐야 할 자료」 세 문 중
 #   둘이 배경 theory 인용이었다(§23-6). 다른 넷을 올려 합은 30 으로 맞춘다(배경은 계속 보여 준다 — 부재가 아니다).
-# v26 — theory 11 → 4: 주입 128조각 중 theory 가 52조각(41%)이었고, 「뻐야 할 자료」 세 문 중 둘이
-#   배경 theory 인용이었다(§23-6). 나머지 넷을 올려 합은 32 로 맞춘다.
+# v27 — 그대로(6). 다만 «정답이 theory 인 문답» 에도 잡음이 들어가므로(위 v27 ③) 이 무게가 그 표본에서
+#   «정답이 아닌 조각» 으로만 쓰인다 — theory 정답을 잃지 않게 하는 자리다.
 SALT = "ftn4-v23-distract"      # v24 에서도 같은 소금 — 같은 레코드는 같은 자리·같은 조각(v23 과 조각 차이만 남긴다)
 TOOL_SALT = "ftn4-v23-tool"
 
@@ -307,21 +329,24 @@ def inject(record, rate=None, salt=SALT, count=None, tool_rate=None, with_tool=T
         return dict(record), info
 
     sectors = block_sectors(record, blocks)
-    if any(sector in BACKGROUND for sector in sectors):
+    expect = {str(s) for s in (record.get("expect_sectors") or [])}
+    # v27 — «정답이 배경 섹터인 문답» 은 이제 건너뛰지 않는다(아래 ①). 정답이 아닌 배경 조각이 이미
+    #   섞여 있는 문답만 그대로 둔다(같은 잡음을 두 번 넣을 이유가 없다).
+    if any(sector in BACKGROUND and sector not in expect for sector in sectors):
         info["skip"] = "이미 배경 섹터가 근거에 있다"
         return dict(record), info
 
     ident = str(record.get("id", "?"))
-    expect = {str(s) for s in (record.get("expect_sectors") or [])}
     digest = hashlib.sha256((ident + "|" + salt).encode("utf-8")).hexdigest()
     seed = int(digest[:16], 16)
 
     # ① 배경 조각(v21~v22 그대로 + v23 은 1~3조각 + v25 는 안내 상한 2)
+    #    v27 — 정답이 배경 섢터인 문답은 `BG_ANSWER_RATE` 로 따로 잰다(아래 ①).
+    rate_here = rate if rate is not None else (BG_ANSWER_RATE if expect & set(BACKGROUND)
+                                             else RATE.get(qtype, DEFAULT_RATE))
+    info["rate"] = round(rate_here, 2)
     chosen = []
-    if expect & set(BACKGROUND):
-        # v25 — 정답이 배경 섹터인 문답(이론·원전을 묻는 질문)에는 배경 잡음을 넣지 않는다.
-        info["skip"] = "정답이 배경 섹터다"
-    elif should_inject(ident, qtype, rate):
+    if should_inject(ident, qtype, rate_here):
         if count is None:
             want = pieces_for(ident, salt=salt, cap=COUNT_CAP.get(qtype, DEFAULT_CAP))
         else:

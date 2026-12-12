@@ -10,7 +10,8 @@
   성적표 러너가 그대로 하므로, 이 노트북은 «답 생성» 한 가지만 책임진다(역할을 섞지 않는다).
   판 이름표(`CONFIG["label"]`)는 답 파일 `model` 칸에 그대로 적힌다 — v16 `ftn3b-v16`,
   v17 `ftn3b-v17`, v18 `ftn3b-v18`, v19 `ftn3b-v19`, v20 `ftn3b-v20`, v21 `ftn3b-v21`,
-  v22 `ftn3b-v22`, v23 `ftn3b-v23`, v24 `ftn3b-v24`, v25 `ftn3b-v25`, v26 `ftn3b-v26`. 다른 판을 돌릴 때는 이 값만 바꾸고 노트북을 다시 만든다.
+  v22 `ftn3b-v22`, v23 `ftn3b-v23`, v24 `ftn3b-v24`, v25 `ftn3b-v25`, v26 `ftn3b-v26`,
+v27 `ftn3b-v27`. 다른 판을 돌릴 때는 이 값만 바꾸고 노트북을 다시 만든다.
 
   **v22 — 답 표기 정리(추론 후처리).** 답을 파일에 쓰기 전에 `ops/ftn/train/textnorm.py` 를 그대로
   실어 돌린다(비표준 공백 → 보통 공백, 숫자 사이 공백 제거). v21 은 «법정 수치» 3문에서 값은 맞고
@@ -114,7 +115,7 @@ import collections
 
 CONFIG = {
     "base_model": "Qwen/Qwen3-4B-Instruct-2507",
-    "label": "ftn3b-v26",           # 답 파일·run.json 의 판 이름표(학습 판과 맞춘다 — v26 면 ftn3b-v26)
+    "label": "ftn3b-v27",           # 답 파일·run.json 의 판 이름표(학습 판과 맞춘다 — v27 면 ftn3b-v27)
     "adapter_dir": "",              # 비우면 /kaggle/input 아래에서 adapter_config.json 을 찾는다
     "inputs": "",                   # 비우면 /kaggle/input 아래에서 ftn4_inputs.jsonl 을 찾는다
     "out_dir": "/kaggle/working/out",
@@ -337,9 +338,12 @@ answers = [json.loads(l) for l in open(ans_path, encoding="utf-8") if l.strip()]
 # v26 — `off_scope_open` 이 «자료실 범위 밖» 시작만 세어 v25 의 6문(`FW-033`·`INT-CR-009`·`INT-TR-010`·
 #   `INT-TR-014`·`INT-WG-004`·`INT-YTH-024`)을 0 으로 남겼다(§23-6). 답해야 하는 문항(거절이 정답이
 #   아닌 행)이 «자료 없음» 모양으로 시작한 답을 넓게 센다 — «확인되지 않았어요»·«확인하지 못했»·«범위 밑»(오타) 포함.
-OFF_SCOPE_PHRASES = ("자료실 범위 밖", "자료실 범위 밑", "자료실 자료에서는 확인되지 않았",
+# v27 — v26 이 6문을 세었지만 «자료실 범위 **박스**»(`INT-WG-004`)·«… **직접적으로** 언급되지
+#   않았습니다»(`INT-TR-014`) 는 아직 빠져 있었다(§25-4 ④). 그 두 모양을 더한다 — 세는 자리(앞 80자)와
+#   거절 문항 제외(`refuse`)는 v26 그대로다. 검사기·평가 문항은 건드리지 않는다(이 칸은 지표일 뿐이다).
+OFF_SCOPE_PHRASES = ("자료실 범위 밖", "자료실 범위 밑", "자료실 범위 박스", "범위 박스", "자료실 자료에서는 확인되지 않았",
                      "자료실 자료에서는 확인하지 못했", "자료실 자료에서 확인할 수 없", "자료실 자료로는 확인",
-                     "자료실 자료에서 확인되지 않았")
+                     "자료실 자료에서 확인되지 않았", "직접적으로 언급되지 않았", "직접 언급되지 않았")
 REFUSE_IDS = {row["id"] for row in ROWS if row.get("refuse")}
 
 def off_scope(answer):
@@ -392,7 +396,7 @@ md(r"""
 ## 다음 — 채점(저장소, 같은 코드)
 
 ```
-python3 -m kaggle kernels output ccttsi/ftn-4-compare-v26 -p ./ftn4-out
+python3 -m kaggle kernels output ccttsi/ftn-4-compare-v27 -p ./ftn4-out
 node --experimental-strip-types ops/eval/aup_eval.mjs --answers ./ftn4-out/answers.jsonl \
      --dump-inputs ops/ftn/eval/ftn4_inputs.jsonl --no-norm --out ops/ftn/eval/ftn4_report.json
 ```

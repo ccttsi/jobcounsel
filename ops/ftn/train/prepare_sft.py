@@ -38,7 +38,20 @@ MAX_CHARS_DEFAULT = 4600          # 지침+근거+질문 글자 상한(넘으면
                                   # v24 — 지침 2,239자 · 4,400자(최대 FTN1-CS-0062 4,288자).
                                   # v25 — 지침이 2,494자로 늘어 같은 문장이 4,543자 — 4,600 으로 올려 490건을 그대로 둔다.
                                   #        (그 1건은 학습 3,072토큰 상한에서 노트북이 빼는 자리 — v24 와 같다)
-INJECT_PROMPT_LIMIT = 99999      # 지침+입력이 이보다 긴 레코드에는 잡음을 안 넣는다(v23 — 토큰 상한 3,072 를 넘기지 않게)
+INJECT_PROMPT_LIMIT = 3720       # 잡음을 넣기 **전** 프롬프트(지침+근거+질문)가 이 글자 수를 넘는 레코드에는 잡음을 안 넣는다
+                                  # v27 — v23 이 99,999 로 사실상 꺼 두었는데, 그래서 가장 긴 다섯 건이 잡음을 맞아
+                                  #        3,072 토큰을 넘겼고(3,079~3,204) 그 다섯이 train 에서 빠져 84스텝(28스텝/에폭)이
+                                  #        깨졌다. 긴 문답만 잡음을 건너뛰게 해 길이와 스텝을 같이 지킨다.
+CALC_CLOSURE = re.compile(r"찾지 못했|명시된 내용이 없|명시되어 있지 않|적혀 있지 않|제시되지 않")
+                                  # v27 — 계산형 답이 «그 값은 자료에 없다» 로 닫는 자리. 아래 `calc_closure()` 참고.
+CALC_CLOSURE_IDS = ("FTN1-CS-0081", "FTN1-CS-0372", "FTN1-CS-0373", "FTN1-CS-0376")
+                                  # v27 — 490건 calc 62건을 전수로 읽어 고른 네 건. `0047` 은 «찾지 못했» 으로 시작하지만
+                                  #        „다만 최저임금 기준(10,320원)으로는…” 으로 **기준 값을 써서 답하는** 답이라 남겼다
+                                  #        (FW-001 모양 — 기준 값을 안 쓰는 자리 — 를 가르치는 좋은 표본이다).
+                                  #        `0104`·`0107`·`0108`·`0089` 는 «계산기 화면에서 직접» 도구 안내가 첫 자리라 남겼다.
+                                  #        네 건인 이유는 길이·스텝 산수다 — 5건을 빼면 train 433 이 되고, 그 상태에서
+                                  #        3,072 토큰을 넘는 유일한 문답(`FTN1-CS-0368` · 3,204토큰 · 잡음·앞 화면 없음)이
+                                  #        빠져 432 → 27스텝/에폭 → 81스텝이 된다(FTN4 §26-2 ②).
 PII = re.compile(r"01[016789][-\s]?\d{3,4}[-\s]?\d{4}|\d{6}[-\s]?[1-4]\d{6}|[\w.+-]+@[\w-]+\.[\w.]+")
 KEEP_STATUS = {"train", "valid"}
 # FTN-4 v26 — «앞 화면»(따라오는 질문) 표본. 평가 248문 중 20문이 followup 이고 프롬프트에
@@ -148,6 +161,24 @@ def detach_page(record):
     return shaped
 
 
+def calc_closure(record):
+    """계산형(calc) 문답 가운데 답이 «자료에 그 값이 없다» 로 닫는 것 — v27 제외 대상(§26-2 ②).
+
+    v26 법정 수치 93.8 의 두 문항이 이 모양에서 나왔다 — `NUM-010` 은 계산형을 «자료실 자료에서는
+    확인되지 않았어요» 로 닫아 버렸고, `FW-001` 은 «시급 만 원» 이라만 해 기준 값 `10,320` 을 안 썼다.
+    학습 490건의 calc 62건 중 네 건(`FTN1-CS-0081`·`0372`·`0373`·`0376`)이 «자료실/제공된
+    자료에 그 값이 없다» 고 단정한다. 그중 `0372`·`0373`·`0376` 은 **최저임금 값이 자료에 없다**고
+    적어 두었는데 이는 사실과 다르고(자료실에 `10,320` 이 있다), `FW-001` 이 «그 값을 쓰지 않고
+    자료 없음으로 가는» 모양을 그대로 가르친다. 그래서 이 네 건을 학습에서 뺀다.
+    """
+    if record.get("qtype") != "calc" or record.get("id") not in CALC_CLOSURE_IDS:
+        return False
+    answer = record.get("answer") or ""
+    if "자료" not in answer:          # «자료실/제공된 자료» 를 근거로 «없다» 고 말하는 답만
+        return False
+    return bool(CALC_CLOSURE.search(answer))
+
+
 def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, check_leak=True,
             shape_citations=True, inject_distractors=True, inject_tool=True, attach_pages=True):
     """(조립된 레코드, 보고서) — 파일은 쓰지 않는다. 노트북·시험이 이 함수를 부른다.
@@ -200,6 +231,9 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
             if status == "needs-fix":
                 dropped.append((ident, "검사기가 고칠 것을 남김"))
                 continue
+            if calc_closure(record):
+                dropped.append((ident, "계산형 «자료 없음» 답 — v27 제외"))
+                continue
             answer = (record.get("answer") or "").strip()
             norm_infos.append(textnorm.normalize(answer)[1])
             if len(answer) < MIN_ANSWER:
@@ -221,9 +255,12 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
                 if page:
                     record = attach_page(record, page)
                     page_infos.append({"id": ident, "qtype": record.get("qtype", ""), "page": page})
-            if inject_distractors and len(record.get("input") or "") + len(guide) <= INJECT_PROMPT_LIMIT:
-                record, dinfo = distractors.inject(record, with_tool=inject_tool)
-                distractor_infos.append(dinfo)
+            if inject_distractors:
+                base_inputs = sft_format.to_serve_inputs(record)
+                base_size = len(guide) + len(base_inputs["evidence"]) + len(base_inputs["question"]) + 20
+                if base_size <= INJECT_PROMPT_LIMIT:
+                    record, dinfo = distractors.inject(record, with_tool=inject_tool)
+                    distractor_infos.append(dinfo)
             if shape_citations:
                 record, info = citation.apply(record)
                 shaped["permuted" if info["permuted"] else "unchanged"] += 1
