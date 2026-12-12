@@ -34,9 +34,11 @@ async function run() {
       await page.goto(`${BASE_URL}/albarush/?splash=0`, { waitUntil: 'networkidle' });
 
       if (vp.name.includes('portrait')) {
-        const guardVisible = await page.locator('#portraitGuard').isVisible();
-        if (!guardVisible) errors.push(`[${vp.name}] portrait guard not visible`);
-        await page.locator('#forcePortraitBtn').click();
+        // 2026-12-13: 세로 안내판(#portraitGuard)은 «네이티브 세로 무스크롤 레이아웃»으로 바뀌며
+        // CSS에서 display:none !important 로 꺼 두었다(albarush.css 「Disable legacy rotate-nag overlay」).
+        // 안내판이 실제로 떠 있을 때만 단추를 누른다 — 늘 누르면 검사가 클릭 타임아웃으로 통째로 죽는다.
+        const guardVisible = await page.locator('#portraitGuard').isVisible().catch(() => false);
+        if (guardVisible) await page.locator('#forcePortraitBtn').click();
       }
 
       // Check 0 horizontal overflow

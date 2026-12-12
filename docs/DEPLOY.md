@@ -14,8 +14,8 @@ GitHub  ccttsi/jobcounsel  (Public · 기본 브랜치 main)
 ├─ Cloudflare Pages ×5   같은 저장소를 «빌드 없이 그대로» 올린다(출력 폴더 /)
 │    witw      → https://witw.pages.dev        위트(WITW) 자료실 — 대문·모든 섹터
 │    ildari    → https://ildari.pages.dev      일다리(ILDARI) 업무 데스크
-│    durumodu  → https://durumodu.pages.dev    두루모두 — «준비 중» 한 장
-│    landofy   → https://landofy.pages.dev     랜도파이 — «준비 중» 한 장
+│    durumodu  → https://durumodu.pages.dev    두루모두 — 중소기업 인사·노무 사전 검수 + 인건비 원장(5탭)
+│    landofy   → https://landofy.pages.dev     랜도파이 — 구직자 6트랙 합격 준비 스튜디오
 │    albarush  → https://albarush.pages.dev    알바러시 — 8비트 도트 하이브리드 타이쿤 웹게임 v1
 │      └ Pages Functions: functions/_middleware.js(모든 요청) + functions/api/*.js
 │
