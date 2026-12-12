@@ -497,7 +497,7 @@
       if (prev && prev.length) opt.ctx = prev;
       try {
         hits = S.search(sq, opt).map(function (x) {
-          return { title: x.title, sector: x.sectorTitle || x.sector, sid: x.sector, url: x.url, snippet: x.snippet || '' };
+          return { title: x.title, sector: x.sectorTitle || x.sector, sid: x.sector, url: x.url, snippet: x.snippet || '', score: x.score };
         });
       } catch (e) { hits = []; }
     }

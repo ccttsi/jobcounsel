@@ -2469,6 +2469,59 @@ def run_router_checks():
          f"계산 값이 법정 수치와 같음 · 서버 사본 동기·index.ts 배선 확인")
 
 
+# ---------------------------------------------------------------- 3-8h) 근거 첫자리 문턱 (2026-12-13)
+#   assistant/chunks.js 의 evidence(field: true — 일다리 화면·실측 러너)가 «선참조 지도가 집은 섹터»를
+#   언제 근거 1번 자리에 세우고 언제 내리는지 시험한다.
+#     · 지도 1순위는 지도의 판단으로 존중한다.
+#     · 2순위 이하는 검색 1위 점수의 절반 이상일 때만 지도 순위를 따른다(훨씬 낮으면 검색 차례).
+#     · 검색 결과가 아예 없는 섹터는 «검색이 반대한 것»이 아니므로 지도 순위를 지킨다.
+#     · 배경 개념 조각(theory·translator·labor)은 앞자리를 갖지 않는다.
+#   시험 문항 assistant/test/chunks-cases.json — 라이브 없이 글자 규칙만 돈다(네트워크 0).
+CHUNKS_CASES = "assistant/test/chunks-cases.json"
+CHUNKS_PROBE = "ops/scripts/chunks_probe.mjs"
+
+
+def run_chunks_checks():
+    import shutil
+    document, error = load_json(os.path.join(ROOT, CHUNKS_CASES))
+    if error:
+        fail("chunks", f"{CHUNKS_CASES}: {error}")
+        return
+    cases = (document or {}).get("cases", [])
+    if len(cases) < 3:
+        fail("chunks", f"근거 첫자리 시험 문항이 {len(cases)}개뿐이다 — 3개 이상이어야 문턱을 지킬 수 있다")
+    seen, dup = set(), []
+    for case in cases:
+        cid = str(case.get("id") or "")
+        if not cid or cid in seen:
+            dup.append(cid or "(빈 값)")
+        seen.add(cid)
+        if not isinstance(case.get("q"), str) or len(case.get("q", "")) < 2:
+            fail("chunks", f"문항 {cid}: 질문이 비어 있다")
+        if not (case.get("expect_first") or case.get("expect_within")):
+            fail("chunks", f"문항 {cid}: expect_first 나 expect_within 중 하나는 있어야 한다")
+    if dup:
+        fail("chunks", f"문항 id 가 없거나 겹친다: {', '.join(dup[:3])}")
+
+    try:
+        result = subprocess.run([shutil.which("node") or "node", os.path.join(ROOT, CHUNKS_PROBE), ROOT],
+                                capture_output=True, text=True, timeout=240)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        fail("chunks", f"시험을 돌리지 못했다 ({exc})")
+        return
+    if result.returncode != 0:
+        fail("chunks", f"시험 실행 오류 — {result.stderr.strip()[:200]}")
+        return
+    try:
+        got = json.loads(result.stdout or "{}")
+    except json.JSONDecodeError:
+        fail("chunks", f"시험 출력을 읽지 못했다 — {result.stdout[:120]}")
+        return
+    for case_id, q, why in got.get("cases", []):
+        fail("chunks", f"문항 {case_id} «{q[:32]}» — {why}")
+    note(f"근거 첫자리 문턱 — 시험 {len(cases)}문(지도 1순위 존중·2순위 이하 검색 절반 문턱·검색에 없는 섹터 유지·배경 개념 조각 뒤로)")
+
+
 # ---------------------------------------------------------------- 3-8d) AUP-2 성적표 문항 (2026-11-25)
 #   assistant/eval/items.jsonl — 비서 주간 시험 문항. 모델 호출 없이 모양만 본다(CI 무료).
 #     ① 원천(사연셋·seed·범위/보안 시험)에서 다시 만든 것과 같은가(ops/eval/build_items.py --check)
@@ -3786,6 +3839,8 @@ def main():
         run_anchor_checks()   # 자동 정렬이 단축 선언에 덮이는 곳(보조 액션이 좌우로 흔들리는 원인)
     if "json" in selected or "sectors" in selected:
         run_sector_checks()   # 섹터 장부·색·폴더·연결 짝이 한 몸으로 맞는지
+    if "js" in selected or "chunks" in selected:
+        run_chunks_checks()   # 근거 첫자리 문턱 — 지도가 집은 섹터를 언제 앞세우나(일다리 evidence)
     if "json" in selected or "flow" in selected:
         run_flow_checks()     # 27번 플로우의 시너지 지도와 마이덱·DIY 여섯 요소
     if "role" in selected:
@@ -3803,8 +3858,8 @@ def main():
         print(f"· {line}")
     print("-" * 72)
     if problems:
-        labels = {"json": "데이터·스키마", "license": "저작권 가드레일", "js": "JS·CSS 문법", "css": "CSS 문법", "numflow": "숫자 칸 줄바꿈", "ecg": "심전도 60분 표", "shell": "공통 셸(전 지면)", "motion": "금지 모션 속성", "anchor": "보조 액션 정렬 기준점", "presets": "상담 프리셋 장부", "gate": "수집 게이트·동기화 단위 검사", "sectors": "섹터 장부·색", "flow": "27번 플로우·마이덱", "text": "화면 문구(맞춤법·중복)", "count": "자료 개수 수치", "dates": "법령 시행일", "legal": "공용 법정 수치", "scope": "비서 질문 범위", "guard": "비서 주입·탈옥 분류기", "pii": "개인정보 마스킹", "eval": "AUP-2 성적표 문항", "answercheck": "AUP-5 답 검사기", "qtype": "AUP-6 질문 유형 판정기", "router": "앞단 라우터·계산 툴", "gaup": "G-AUP 판정기", "ftn": "FTN-1 문답집 후보", "graph": "제도·법령 지식 그래프", "preload": "섹터 연관 지도·미리 받기", "immune": "죽은 링크·마감 자가 면역", "ildari": "일다리 자동 편입", "role": "역할 가드레일", "expose": "내부 문서 노출 차단"}
-        for check in ("json", "license", "js", "css", "numflow", "ecg", "shell", "motion", "anchor", "presets", "gate", "sectors", "flow", "text", "count", "dates", "legal", "scope", "guard", "pii", "eval", "answercheck", "qtype", "router", "gaup", "ftn", "graph", "preload", "immune", "ildari", "role", "expose"):
+        labels = {"json": "데이터·스키마", "license": "저작권 가드레일", "js": "JS·CSS 문법", "css": "CSS 문법", "numflow": "숫자 칸 줄바꿈", "ecg": "심전도 60분 표", "shell": "공통 셸(전 지면)", "motion": "금지 모션 속성", "anchor": "보조 액션 정렬 기준점", "presets": "상담 프리셋 장부", "gate": "수집 게이트·동기화 단위 검사", "sectors": "섹터 장부·색", "flow": "27번 플로우·마이덱", "text": "화면 문구(맞춤법·중복)", "count": "자료 개수 수치", "dates": "법령 시행일", "legal": "공용 법정 수치", "scope": "비서 질문 범위", "guard": "비서 주입·탈옥 분류기", "pii": "개인정보 마스킹", "eval": "AUP-2 성적표 문항", "answercheck": "AUP-5 답 검사기", "qtype": "AUP-6 질문 유형 판정기", "router": "앞단 라우터·계산 툴", "chunks": "근거 첫자리 문턱", "gaup": "G-AUP 판정기", "ftn": "FTN-1 문답집 후보", "graph": "제도·법령 지식 그래프", "preload": "섹터 연관 지도·미리 받기", "immune": "죽은 링크·마감 자가 면역", "ildari": "일다리 자동 편입", "role": "역할 가드레일", "expose": "내부 문서 노출 차단"}
+        for check in ("json", "license", "js", "css", "numflow", "ecg", "shell", "motion", "anchor", "presets", "gate", "sectors", "flow", "text", "count", "dates", "legal", "scope", "guard", "pii", "eval", "answercheck", "qtype", "router", "chunks", "gaup", "ftn", "graph", "preload", "immune", "ildari", "role", "expose"):
             if check not in by_check:
                 continue
             print(f"✗ {labels[check]} — {len(by_check[check])}건")

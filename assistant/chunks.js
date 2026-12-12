@@ -35,11 +35,19 @@
      앞자리를 차지해 모델이 그것을 인용하고 실무 지면은 인용되지 않는다(12-10 실측: dk-v02 인용 theory·vpi ·
      dk-v03 인용 first-year·pay-calc). opt.lead(선참조 지도 route 결과의 섹터 id)가 오면 그 순서를 따른다 —
      지도가 «먼저 보라»고 집은 섹터의 지면이 근거 첫 자리다.
-     opt.field 가 없으면(자료실 비서 화면·AUP 성적표) 종전 차례 그대로다 — 그 화면의 적중률 기준선을 흔들지 않는다. */
+     opt.field 가 없으면(자료실 비서 화면·AUP 성적표) 종전 차례 그대로다 — 그 화면의 적중률 기준선을 흔들지 않는다.
+
+   「근거 첫자리 문턱」(2026-12-13 — 일다리 앞 1칸 지표)
+     지도(선참조)가 집은 섹터를 무조건 앞세우면, 사전 낱말에 걸린 약한 섹터가 검색 1위 도구 지면을 밀어낸다
+     (dk-c01 transit · dk-c03 kdt-calc). 그래서 ① 지도 1순위는 지키고 ② 2순위 이하는 그 섹터의 가장 센
+     검색 결과가 검색 1위 점수의 절반 이상일 때만 앞세우며 ③ 검색에 없는 섹터는 반대가 아니므로 지킨다.
+     함께, labor(「노동시장 산책」)는 조각 21개가 모두 노동경제 **개념**이라 theory·translator 와 같이
+     배경 자리로 내렸다 — «세전 월급은 350만원이에요» 에 «월급은 올랐는데 왜 빠듯할까»(실질임금)가
+     첫 자리를 차지해 모델이 실질임금 답을 하던 dk-p03a 를 막는다. */
 (function (root) {
   'use strict';
 
-  var VERSION = 'witw-chunks-find/1.3.0';
+  var VERSION = 'witw-chunks-find/1.4.0';
   var data = null, grams = null, df = null, N = 0;
 
   /* AUP-7 — 조각 벡터와 질문 벡터. 없으면 null 로 두고 글자 규칙만 쓴다. */
@@ -160,8 +168,11 @@
     var m = /^\.?\/([a-z0-9-]+)\//.exec(String(u || ''));
     return m ? m[1] : '';
   }
-  /* 배경 이론·용어 사전 — 근거 앞자리를 차지하지 않는 섹터(2026-12-12). */
-  var CONCEPT = { theory: 1, translator: 1 };
+  /* 배경 이론·용어 사전 — 근거 앞자리를 차지하지 않는 섹터(2026-12-12).
+     labor(«노동시장 산책»)는 조각 21개가 모두 노동경제 개념(data/concepts.json — 명목/실질임금·수요공급·
+     베버리지 곡선…)이라 같은 성격이다(2026-12-13). «세전 월급은 350만원이에요» 한 줄에 «월급은 올랐는데
+     왜 빠듯할까»(실질임금) 조각이 1번 자리를 차지해 모델이 실질임금 답을 하고 pay-calc 를 인용하지 않았다(일다리 dk-p03a). */
+  var CONCEPT = { theory: 1, translator: 1, labor: 1 };
   /* 종전 규칙 그대로 — 조각(최대 2) + 검색 결과. 자료실 비서 화면·AUP 성적표가 쓰는 차례. */
   function evidencePlain(q, hits, total) {
     var out = [], urls = {}, allow = {}, nallow = 0, took = {};
@@ -194,6 +205,37 @@
     var lead = Array.isArray(opt.lead) ? opt.lead : [];
     var rank = {}, out = [], urls = {}, allow = {}, nallow = 0, took = {}, nchunk = 0;
     lead.forEach(function (s, i) { s = String(s == null ? '' : s); if (s && rank[s] == null) rank[s] = i; });
+    /* 근거 첫자리 문턱(2026-12-13) — 선참조 지도가 집은 섹터라도 근거를 앞세우는 데에는 문턱을 둔다.
+       지도(route)는 낱말 사전 점수만 보므로 «경력단절·월급» 같은 흔한 말에 섹터가 잡힌다. 그 섹터가
+       검색 1위보다 훨씬 낮은 점수인데도 근거 1번 자리에 서면 답이 그 지면으로 간다(12-12 실측: dk-c01 은
+       지도 1순위 translator(배경) 아래 transit 이 첫 자리를, dk-c03 은 kdt-calc 이 첫 자리를 차지해
+       정작 intake·triage 가 2번째로 밀렸다). 문턱 셋:
+         ① 지도 1순위 섹터는 지도의 판단으로 존중한다.
+         ② 2순위 이하는 그 섹터의 가장 센 검색 결과가 **검색 1위 점수의 절반(LEAD_MIN)** 이상일 때만
+            지도 순위를 따른다 — 모자라면 원래 차례(조각 먼저·검색 순서)로 선다.
+         ③ 검색 결과에 그 섹터가 아예 없으면 검색은 «반대하지 않는» 것이다 — 지도 순위를 지킨다
+            (dk-k02~k04 의 hud 는 «국취 Ⅱ유형» 사전 낱말로 지도가 집었고 검색 결과에는 없지만
+             그 조각이 4번째로 세다).
+       검색 점수를 안 넘겨주는 옛 호출(topScore==0)은 종전대로 지도 순위를 따른다. */
+    var topScore = 0, bestScore = {};
+    (hits || []).forEach(function (h) {
+      var s = secOf(h.url) || h.sid || h.sector;
+      var sc = Number(h.score) || 0;
+      if (s && (bestScore[s] == null || sc > bestScore[s])) bestScore[s] = sc;
+      if (sc > topScore) topScore = sc;
+    });
+    var LEAD_MIN = typeof opt.leadMin === 'number' ? opt.leadMin : 0.5;
+    var LEAD_TOP = opt.leadTop !== false;                   // 지도 1순위는 지도의 판단으로 존중
+    function leadRank(id) {
+      if (rank[id] == null) return null;
+      if (LEAD_TOP && rank[id] === 0) return 0;
+      if (!topScore) return rank[id];                       // 검색 점수가 없는 호출 — 종전대로
+      var b = bestScore[id];
+      /* 검색에 그 섹터의 결과가 아예 없으면 검색은 «반대하지 않는» 것이다 — 지도의 판단을 그대로 둔다
+         (dk-k02~k04 의 hud 는 «국취 Ⅱ유형» 사전 낱말로 지도가 집었고 검색 결과에는 없지만, 그 섹터 조각이
+         12점으로 4번째라 실무 HUD 가 답의 근거다). 검색이 그 섹터를 더 낮게 본 때만 내린다. */
+      return (b == null || b >= LEAD_MIN * topScore) ? rank[id] : null;
+    }
     var rows = [];
     /* 후보를 8개까지 넓게 받는다 — 뒤로 밀리는 조각이 생겨도 «서로 다른 지면» 둘은 남게. */
     find(q, 8).forEach(function (c) {
@@ -207,17 +249,19 @@
       rows.push({ kind: 'hit', title: h.title, sector: h.sector, url: h.url, snippet: h.snippet || '', sid: h.sid || s, seen: s, far: i >= 6 });
     });
     /* 차례 — 자리(seat) 셋으로 나뉜다.
-       ① 실무 지면 ② 검색 6위 밖의 실무 지면 ③ 배경 이론·용어.
-       ① 안에서는 선참조 지도 순서 → 원래 차례(조각이 검색보다 앞). 지도가 집은 섹터는 검색 6위 밖이어도
-       ① 에 선다(흥미 코드 질문의 «흥미 코드 대화 가이드» — 검색 11위).
+       ① 실무 지면 ② 검색 6위 밖의 실무 지면 ③ 배경 이론·용어·개념.
+       ① 안에서는 선참조 지도 순서(문턱을 넘은 순위만) → 원래 차례(조각이 검색보다 앞). 지도가 집은 섹터는
+       검색 6위 밖이어도 ① 에 선다(흥미 코드 질문의 «흥미 코드 대화 가이드» — 검색 11위).
        Array.prototype.sort 는 안정 정렬이라 같은 자리끼리는 원래 차례가 그대로 남는다. */
     rows.forEach(function (r) {
       var concept = CONCEPT[r.seen] ? 1 : 0;
-      r.seat = concept ? 3 : (r.far && rank[r.seen] == null ? 2 : 1);
+      var lr = leadRank(r.seen);
+      r.lead = lr;
+      r.seat = concept ? 3 : (r.far && lr == null ? 2 : 1);
     });
     rows.sort(function (a, b) {
       if (a.seat !== b.seat) return a.seat - b.seat;
-      var ra = rank[a.seen] == null ? 99 : rank[a.seen], rb = rank[b.seen] == null ? 99 : rank[b.seen];
+      var ra = a.lead == null ? 99 : a.lead, rb = b.lead == null ? 99 : b.lead;
       return ra - rb;
     });
     /* 채우기 — 한 지면이 근거를 다 차지하지 않는다.
