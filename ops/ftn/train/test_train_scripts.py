@@ -763,19 +763,32 @@ class GuideV27Test(unittest.TestCase):
         self.assertIn("찾지 못했", answer)
 
     def test_long_records_skip_noise_so_84_steps_hold(self):
-        """잡음 상한이 살아 있어야 3,072 토큰을 넘는 문답이 늘지 않는다(84스텝 = train 433 이상)."""
+        """잡음 상한이 살아 있어야 3,072 토큰을 넘는 문답이 늘지 않는다(84스텝 = train 433 이상).
+
+        상한은 `prepare()` 가 «잡음을 넣기 전 프롬프트 글자 수» 로 건다(`inject()` 자체는 길이를 보지 않는다).
+        긴 근거 하나만 든 가짜 문답을 임시 입력에 넣어, 긴 문답은 잡음 자리(`eligible`)에서 빠지는지 본다.
+        """
         self.assertLessEqual(prepare_sft.INJECT_PROMPT_LIMIT, 3800)
         self.assertGreaterEqual(prepare_sft.INJECT_PROMPT_LIMIT, 3600)
-        rows, report = prepare_sft.prepare(check_leak=False)
+        _rows, report = prepare_sft.prepare(check_leak=False)
         self.assertEqual(report["split"]["train"], 434)   # 3,072 초과 1건이 빠져 433 → 28스텝/에폭 → 84스텝
-        guide = sft_format.guide_text()
-        long_body = "가" * prepare_sft.INJECT_PROMPT_LIMIT
-        rec = record("L-27", q="최저임금이 얼마예요?", qtype="guide",
-                     evidence=(f"【고용24】 {long_body} (화면: ./portals/)",), refs=(1,),
-                     expect_sectors=["portals"])
-        _shaped, info = distractors.inject(rec, rate=1.0, tool_rate=1.0)
-        self.assertTrue(info["injected"] or info["tool_injected"])
-        self.assertGreater(len(guide), 2000)              # 지침은 v25 그대로(문구 0자 추가)
+        long_body = "가" * 1400          # 지침(2,475자)과 합쳐 상한 3,720자를 넘되 4,600자 상한 안
+        short = record("L-27S", q="고용24에서 채용 신청은 어디서 하나요?", qtype="guide", refs=(1,),
+                       expect_sectors=["portals"])
+        long = record("L-27L", q="중견기업 확인서는 어디서 보나요?", qtype="guide", refs=(1,),
+                      evidence=(f"【중견기업정보마당】 {long_body} (화면: ./company/)",),
+                      expect_sectors=["company"])
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            src = os.path.join(tmp, "in")
+            os.makedirs(src)
+            for name, rows in (("train.jsonl", [short, long]), ("valid.jsonl", [])):
+                with open(os.path.join(src, name), "w", encoding="utf-8") as fh:
+                    for row in rows:
+                        fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+            kept, rep = prepare_sft.prepare([src], check_leak=False)
+            self.assertEqual(len(kept), 2)
+            self.assertEqual(rep["distractors"]["eligible"], 1)   # 긴 문답은 잡음 자리에서 빠진다
 
     def test_off_scope_phrases_cover_the_two_missing_shapes(self):
         """`off_scope_open` 이 «자료실 범위 박스»·«직접적으로 언급되지 않았» 까지 센다(§25-4 ④)."""
