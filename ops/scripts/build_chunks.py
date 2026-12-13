@@ -434,12 +434,20 @@ def kdt_chunks():
     al = d.get("allowance") or {}
     if al:
         sp, ge = al.get("special") or {}, al.get("general") or {}
-        text = (f"훈련수당: 훈련시간 {al.get('minHours')}시간 이상·출석 {round(al.get('attendance', 0) * 100):g}% 이상일 때 "
-                f"특별훈련 하루 {comma(sp.get('day5'))}원(월 {comma(sp.get('cap5'))}원 상한)·일반훈련 하루 {comma(ge.get('day5'))}원"
-                f"(월 {comma(ge.get('cap5'))}원 상한), 단시간 과정은 하루 {comma(sp.get('dayShort'))}원·{comma(ge.get('dayShort'))}원.")
+        # 과정 종류로 단가가 갈린다는 것을 조각 안에서 분명히 한다(2026-12-14) — 종전 문장은 «특별훈련/일반훈련»
+        # 만 적어, «국비 KDT 과정을 다니고 출석 18일» 질문에 일반 과정 단가(5,800원)로 답하는 일이 있었다.
+        # KDT 가 특별훈련이라는 사실은 processes 의 kind·specialAllowance 가 정본이다(운영규정 제49조·제49조의2).
+        spec = "·".join([p.get("label") for p in (d.get("processes") or [])
+                         if p.get("kind") == "special" and p.get("specialAllowance")]) or "특별훈련"
+        text = (f"훈련수당(훈련장려금): 총 {al.get('minHours')}시간 이상·단위기간 출석률 {round(al.get('attendance', 0) * 100):g}% 이상 "
+                f"요건을 채운 사람에게 출석일수만큼 지급합니다. 단가는 과정 종류로 갈립니다 — {spec} 같은 특별훈련은 "
+                f"하루 {comma(sp.get('day5'))}원(월 {comma(sp.get('cap5'))}원 상한), 일반 과정은 하루 {comma(ge.get('day5'))}원"
+                f"(월 {comma(ge.get('cap5'))}원 상한), 단시간 과정은 하루 {comma(sp.get('dayShort'))}원·{comma(ge.get('dayShort'))}원. "
+                f"{al.get('exclusions', '')} 과정이 {spec} 같은 특별훈련인지 먼저 확인합니다.").strip()
         out.append({"s": "kdt-calc", "t": "훈련수당 — 지급 조건과 금액", "x": clip(text),
                     "u": "./kdt-calc/", "k": kw("훈련수당", "특별훈련수당", "훈련장려금", "장려금", "출석", "출석률", "출석일", "80%",
-                                                "훈련시간", "140시간", "수당", "KDT", "국비", "한 달", "얼마"),
+                                                "훈련시간", "140시간", "수당", "KDT", "국비", "한 달", "얼마", "단위기간", "출석일수",
+                                                "수급 중", "원격훈련", "특별훈련", "일반 과정", "과정 종류"),
                     "src": "kdt-calc/data/rules-2026.json#allowance", "as_of": when})
     return out
 
