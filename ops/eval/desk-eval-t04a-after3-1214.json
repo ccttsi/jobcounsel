@@ -1,0 +1,139 @@
+{
+ "v": "desk-cases/1.0.0",
+ "generated_at": "2026-12-13T16:55:14.001Z",
+ "endpoint": "https://ildari.pages.dev/api/desk-ask",
+ "summary": {
+  "n": 1,
+  "pass": 1,
+  "lane": {
+   "ok": 1,
+   "n": 1,
+   "pct": 100
+  },
+  "tool": {
+   "ok": 1,
+   "n": 1,
+   "pct": 100
+  },
+  "sector": {
+   "ok": 1,
+   "n": 1,
+   "pct": 100
+  },
+  "numbers": {
+   "ok": 1,
+   "n": 1,
+   "pct": 100
+  },
+  "facts": {
+   "ok": 0,
+   "n": 0,
+   "pct": null
+  },
+  "start": {
+   "ok": 0,
+   "n": 0,
+   "pct": null
+  },
+  "refusal": {
+   "expect": 0,
+   "correct": 0,
+   "false_refusal": 0
+  },
+  "ms": {
+   "avg": 1578,
+   "median": 1578,
+   "p95": 1578,
+   "min": 1578,
+   "max": 1578
+  },
+  "providers": {
+   "groq": 1
+  },
+  "by_part": {
+   "훈련장려금": {
+    "n": 1,
+    "pass": 1
+   }
+  }
+ },
+ "rows": [
+  {
+   "idx": 11,
+   "id": "dk-t04a",
+   "part": "훈련장려금",
+   "q": "국비 KDT 과정을 다니고 있어요. 한 달 출석은 18일쯤 됩니다.",
+   "prev": [],
+   "expect": {
+    "lane": "consult",
+    "tool": null,
+    "sectors": [
+     "kdt-calc"
+    ],
+    "numbers": [
+     "180,000원"
+    ]
+   },
+   "status": 200,
+   "ms": 1578,
+   "provider": "groq",
+   "tool": "",
+   "qtype": "guide",
+   "scope": "in",
+   "sectors": [
+    "kdt-calc"
+   ],
+   "references": [
+    {
+     "title": "훈련수당 — 지급 조건과 금액",
+     "url": "./kdt-calc/",
+     "sector": "kdt-calc",
+     "id": "kdt-calc"
+    }
+   ],
+   "error": "",
+   "answer_head": "KDT 과정은 특별훈련에 해당하므로, 월 상한인 200,000원까지 훈련수당을 받을 수 있습니다. 하루 단가는 10,000원이며, 총 140시간 이상 훈련과 단위기간 출석률 80% 이상 요건을 충족해야 합니다. 한 달 18일 출석 시 180,000원이므로 월 상한을 넘지 않아 전액 지급",
+   "evidence_sectors": [
+    "kdt-calc",
+    "transit",
+    "policy-match",
+    "portals",
+    "preset",
+    "library"
+   ],
+   "graph_lines": 0,
+   "local": {
+    "kind": "consult",
+    "tool": "",
+    "complete": false
+   },
+   "judge": {
+    "ok": true,
+    "lane_ok": true,
+    "tool_ok": true,
+    "sector_ok": true,
+    "numbers_ok": true,
+    "facts_ok": null,
+    "start_ok": null,
+    "numbers": [
+     {
+      "want": "180,000원",
+      "ok": true
+     }
+    ],
+    "facts": [],
+    "notStart": [],
+    "refused": false,
+    "provider": "groq",
+    "refs": [
+     {
+      "title": "훈련수당 — 지급 조건과 금액",
+      "url": "./kdt-calc/",
+      "sector": "kdt-calc",
+      "id": "kdt-calc"
+     }
+    ]
+   }
+  }
+ ]
+}
