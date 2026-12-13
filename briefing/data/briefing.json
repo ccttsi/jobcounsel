@@ -1,129 +1,87 @@
 {
  "schema_version": "1.4.0",
- "updated_at": "2026-12-13T23:22:00+09:00",
+ "updated_at": "2026-12-14T07:16:00+09:00",
  "edition": {
-  "date": "2026-12-13",
-  "weekday": "일",
-  "title": "일자리 70% 서비스업 멈췄다, 이직 줄기는 반도체로",
-  "subtitle": "서비스업 성장기여도 0.0%p·지방노동감독관 3명·미지정 회계사 636명·이직 선호 역전을 한 장으로.",
+  "date": "2026-12-14",
+  "weekday": "월",
+  "title": "정년은 65세로, 승진은 AI로 — 청년 자리는 어디에",
+  "subtitle": "한은 정년연장 보고서·10대 그룹 AI 인사 기준·AI 엔지니어 경력직 85.9%·일본 취업 2,257명을 한 장으로.",
   "reading_minutes": 3,
   "data_status": "ok",
   "data_status_note": null
  },
  "headline_metrics": [
   {
-   "id": "hm_kr_service_share",
-   "label": "서비스업 취업자 비중",
-   "value": 70.7,
+   "id": "hm_kr_ai_engineer_exp",
+   "label": "AI 엔지니어 공고 경력직",
+   "value": 85.9,
    "unit": "%",
-   "value_text": "70.7%",
-   "base_value": null,
-   "base_unit": null,
+   "value_text": "85.9%",
+   "base_value": 128,
+   "base_unit": "건",
    "direction": "flat",
-   "period": "2023년",
-   "delta_from": "전체 취업자 대비",
-   "source_id": "src_newsis_service_20261213",
+   "period": "2026년 7월",
+   "delta_from": "전체 공고 대비",
+   "source_id": "src_ajunews_ai_engineer_20261213",
    "track": "B",
    "edition": "kr-0700",
-   "updated_at": "2026-12-13T07:16:00+09:00",
-   "run_id": "br-20261213-0716",
+   "updated_at": "2026-12-14T07:16:00+09:00",
+   "run_id": "br-20261214-0716",
    "spark": null
   },
   {
-   "id": "hm_kr_service_growth",
-   "label": "서비스업 성장기여도",
-   "value": 0.0,
-   "unit": "%p",
-   "value_text": "0.0%p",
+   "id": "hm_kr_restructure_hope",
+   "label": "희망퇴직 계획·추진",
+   "value": 19.8,
+   "unit": "%",
+   "value_text": "19.8%",
+   "base_value": 1000,
+   "base_unit": "명",
+   "direction": "flat",
+   "period": "2026년 9월 조사",
+   "delta_from": "직장인 응답",
+   "source_id": "src_yna_restructure_survey_20261213",
+   "track": "B",
+   "edition": "kr-0700",
+   "updated_at": "2026-12-14T07:16:00+09:00",
+   "run_id": "br-20261214-0716",
+   "spark": null
+  },
+  {
+   "id": "hm_kr_japan_jobs",
+   "label": "해외 취업자 중 일본",
+   "value": 2257,
+   "unit": "명",
+   "value_text": "2,257명",
+   "base_value": 6607,
+   "base_unit": "명",
+   "direction": "flat",
+   "period": "2025년",
+   "delta_from": "전체의 34.2%",
+   "source_id": "src_yna_japan_jobs_20261213",
+   "track": "B",
+   "edition": "kr-0700",
+   "updated_at": "2026-12-14T07:16:00+09:00",
+   "run_id": "br-20261214-0716",
+   "spark": null
+  },
+  {
+   "id": "hm_kr_voc_employment",
+   "label": "직업계고 졸업자 취업률",
+   "value": 55.2,
+   "unit": "%",
+   "value_text": "55.2%",
    "base_value": null,
    "base_unit": null,
    "direction": "down",
-   "period": "2026년 3분기",
-   "delta_from": "2분기 0.6%p",
-   "source_id": "src_newsis_service_20261213",
+   "period": "2025년",
+   "delta_from": "2020년 이후 최저",
+   "source_id": "src_newsis_kosa_voc_20261213",
    "track": "B",
    "edition": "kr-0700",
-   "updated_at": "2026-12-13T07:16:00+09:00",
-   "run_id": "br-20261213-0716",
-   "spark": {
-    "labels": [
-     "2분기",
-     "3분기"
-    ],
-    "values": [
-     0.6,
-     0.0
-    ],
-    "unit": "%p"
-   }
-  },
-  {
-   "id": "hm_kr_job_move",
-   "label": "삼전닉스 이직 언급",
-   "value": 67.9,
-   "unit": "%",
-   "value_text": "67.9%",
-   "base_value": null,
-   "base_unit": null,
-   "direction": "up",
-   "period": "2026년",
-   "delta_from": "2021년 34.7%",
-   "source_id": "src_yna_jobmove_20261213",
-   "track": "B",
-   "edition": "kr-0700",
-   "updated_at": "2026-12-13T07:16:00+09:00",
-   "run_id": "br-20261213-0716",
-   "spark": {
-    "labels": [
-     "2021년",
-     "2026년"
-    ],
-    "values": [
-     34.7,
-     67.9
-    ],
-    "unit": "%"
-   }
-  },
-  {
-   "id": "hm_kr_acct_unassigned",
-   "label": "미지정 회계사",
-   "value": 636,
-   "unit": "명",
-   "value_text": "636명",
-   "base_value": null,
-   "base_unit": null,
-   "direction": "up",
-   "period": "2026년 11월 30일",
-   "delta_from": "2026년 합격자 339명",
-   "source_id": "src_yna_cpa_exam_ai_20261213",
-   "track": "B",
-   "edition": "kr-0700",
-   "updated_at": "2026-12-13T07:16:00+09:00",
-   "run_id": "br-20261213-0716",
-   "spark": {
-    "labels": [
-     "2019",
-     "2020",
-     "2021",
-     "2022",
-     "2023",
-     "2024",
-     "2025",
-     "2026"
-    ],
-    "values": [
-     9,
-     17,
-     11,
-     13,
-     20,
-     61,
-     166,
-     339
-    ],
-    "unit": "명"
-   }
+   "updated_at": "2026-12-14T07:16:00+09:00",
+   "run_id": "br-20261214-0716",
+   "spark": null
   }
  ],
  "main_themes": [
@@ -633,592 +591,271 @@
   {
    "id": "c01",
    "order": 1,
-   "theme_key": "th-macro-economy",
-   "theme_label": "거시경제와 고용",
-   "region": "kr",
-   "track": "B",
-   "category": "국내 고용지표",
-   "title": "일자리 70% 서비스업, 3분기 성장기여도 0.0%p",
-   "kicker": "취업자 비중 70.7% · 성장기여도 2분기 0.6%p→3분기 0.0%p",
-   "three_step": {
-    "what": "취업자 10명 중 7명이 일하는 서비스업이 2026년 3분기에는 성장에 보탠 몫이 0이 됐다. 이를 뒷받침할 서비스산업발전기본법(서발법)은 2011년 12월 국회에 제출된 뒤 15년째 제정되지 못하고 있다.",
-    "evidence": "2023년 기준 서비스업 취업자 비중 70.7%, 부가가치 비중 63.4%. 2026년 3분기 실질 국내총생산이 전 분기보다 1.1% 늘었지만 서비스업 성장기여도는 2분기 0.6%p에서 3분기 0.0%p로 떨어졌다. 같은 기간 제조업 0.8%p(컴퓨터·전자·광학기기 0.6%p)와 대비되며, 성장률이 1%를 넘은 분기에 서비스업 기여도가 0 이하로 내려간 것은 1987년 4분기 이후 처음이다.",
-    "implication": "서비스 직무로 취업을 준비하는 내담자와는 업종별 채용 온도를 먼저 확인시키고, 사업서비스·정보통신·운수처럼 성장기여도가 플러스인 업종을 지원 후보에 함께 넣게 하라."
-   },
-   "key_numbers": [
-    {
-     "label": "서비스업 취업자 비중",
-     "value": "70.7%",
-     "delta": "",
-     "period": "2023년"
-    },
-    {
-     "label": "3분기 성장기여도",
-     "value": "0.0%p",
-     "delta": "-0.6%p",
-     "period": "2026년 3분기"
-    },
-    {
-     "label": "서비스업 부가가치 비중",
-     "value": "63.4%",
-     "delta": "",
-     "period": "2023년"
-    },
-    {
-     "label": "서발법 최초 제출",
-     "value": "2011년 12월",
-     "delta": "",
-     "period": "2026년 현재 15년째 계류"
-    }
-   ],
-   "chart_data": {
-    "type": "bar",
-    "unit": "%p",
-    "labels": [
-     "서비스업",
-     "제조업",
-     "컴퓨터·전자·광학"
-    ],
-    "series": [
-     {
-      "name": "2026년 3분기 성장기여도",
-      "values": [
-       0.0,
-       0.8,
-       0.6
-      ],
-      "emphasis": true
-     }
-    ],
-    "reference_value": 0,
-    "note": "2026년 3분기 실질 국내총생산 성장기여도. 한국은행 국민계정(뉴시스 2026-12-13 보도).",
-    "source_id": "src_newsis_service_20261213"
-   },
-   "tags": [
-    "서비스업",
-    "성장기여도",
-    "서발법"
-   ],
-   "ncs": [
-    "직업상담서비스"
-   ],
-   "source": {
-    "id": "src_newsis_service_20261213",
-    "source_id": "src_newsis_service_20261213",
-    "source_name": "뉴시스",
-    "source_title": "일자리 70% 책임지는 서비스업, 성장기여도 '0'…서발법은 15년째 표류 [세쓸통]",
-    "source_url": "https://www.newsis.com/view/NISX20261212_0003906491",
-    "published_at": "2026-12-13",
-    "license": {
-     "name": "언론사 기사(저작권자 보유)",
-     "type": "PRESS",
-     "url": null,
-     "scope": "본문 복제·번역 금지, 사실·수치만",
-     "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
-     "verified": true,
-     "verified_at": "2026-12-13",
-     "evidence": "원문 기사 페이지를 직접 열람(2026-12-13). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-     "attribution_text": "사실·수치 인용: 뉴시스 「일자리 70% 책임지는 서비스업, 성장기여도 '0'…서발법은 15년째 표류」[세쓸통](2026.12.13)"
-    },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
-   },
-   "edition": "kr-0700",
-   "updated_at": "2026-12-13T07:16:00+09:00",
-   "run_id": "br-20261213-0716",
-   "counselor_question": "지금 지원하시는 업종은 지난 1년 새 뽑는 인원이 늘었나요, 줄었나요?",
-   "labor_walk": true,
-   "labor_walk_topic": "거시경제와 고용"
-  },
-  {
-   "id": "c02",
-   "order": 2,
-   "theme_key": "th-employment-service",
-   "theme_label": "고용서비스와 상담",
-   "region": "kr",
-   "track": "B",
-   "category": "채용시장",
-   "title": "'네카라쿠배' 대신 '삼전닉스' — 이직 언급 34.7%→67.9%",
-   "kicker": "삼전닉스 67.9% · 네카라쿠배 19.6%(2026년)",
-   "three_step": {
-    "what": "직장인 익명 커뮤니티 블라인드가 2021년부터 2026년 12월 8일까지 이직 관련 게시글을 분석한 결과, 직장인들이 이직을 논하는 대상이 플랫폼 빅테크에서 반도체 두 회사로 옮겨갔다.",
-    "evidence": "직장인 5,581명이 쓴 게시글 7,849건 분석. 삼성전자·SK하이닉스(삼전닉스) 언급 비중은 2021년 34.7%에서 2026년 67.9%로, 네이버·카카오·라인·쿠팡·배달의민족(네카라쿠배)은 53.7%에서 19.6%로 바뀌었다. 2025년에는 네카라쿠배 45.2%가 삼전닉스 35.3%를 앞섰으나 2026년에는 48.3%p 역전됐다. SK하이닉스 56.6%(2년 연속 1위), 삼성전자 41.1%, 카카오 8.1%.",
-    "implication": "이직 상담에서는 “어느 회사가 좋은가”보다 성과급·직무 경험이 어떻게 쌓이는지를 기준으로 적게 하고, 반도체 쏠림이 업황에 따라 뒤집힐 수 있다는 점을 함께 짚어라."
-   },
-   "key_numbers": [
-    {
-     "label": "삼전닉스 언급 비중",
-     "value": "67.9%",
-     "delta": "+33.2%p",
-     "period": "2026년(2021년 대비)"
-    },
-    {
-     "label": "네카라쿠배 언급 비중",
-     "value": "19.6%",
-     "delta": "-34.1%p",
-     "period": "2026년(2021년 대비)"
-    },
-    {
-     "label": "SK하이닉스 언급 비중",
-     "value": "56.6%",
-     "delta": "+38.8%p",
-     "period": "2026년(2021년 대비)"
-    },
-    {
-     "label": "카카오 언급 비중",
-     "value": "8.1%",
-     "delta": "-14.7%p",
-     "period": "2026년(2021년 대비)"
-    }
-   ],
-   "chart_data": {
-    "type": "slope",
-    "unit": "%",
-    "labels": [
-     "2021년",
-     "2026년"
-    ],
-    "series": [
-     {
-      "name": "삼전닉스(삼성전자·SK하이닉스)",
-      "values": [
-       34.7,
-       67.9
-      ],
-      "emphasis": true
-     },
-     {
-      "name": "네카라쿠배(네이버·카카오 등 5곳)",
-      "values": [
-       53.7,
-       19.6
-      ],
-      "emphasis": false
-     }
-    ],
-    "reference_value": null,
-    "note": "블라인드 이직 관련 게시글 7,849건의 기업 언급 비중(연합뉴스 2026-12-13 보도).",
-    "source_id": "src_yna_jobmove_20261213"
-   },
-   "tags": [
-    "이직",
-    "반도체",
-    "플랫폼"
-   ],
-   "ncs": [
-    "직업상담서비스"
-   ],
-   "source": {
-    "id": "src_yna_jobmove_20261213",
-    "source_id": "src_yna_jobmove_20261213",
-    "source_name": "연합뉴스",
-    "source_title": "'네카라쿠배' 지고 '삼전닉스' 뜬다…직장인 이직 선호 역전",
-    "source_url": "https://www.yna.co.kr/view/AKR20261211134300017",
-    "published_at": "2026-12-13",
-    "license": {
-     "name": "언론사 기사(저작권자 보유)",
-     "type": "PRESS",
-     "url": null,
-     "scope": "본문 복제·번역 금지, 사실·수치만",
-     "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
-     "verified": true,
-     "verified_at": "2026-12-13",
-     "evidence": "원문 기사 페이지를 직접 열람(2026-12-13). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-     "attribution_text": "사실·수치 인용: 연합뉴스 「'네카라쿠배' 지고 '삼전닉스' 뜬다…직장인 이직 선호 역전」(2026.12.13)"
-    },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
-   },
-   "edition": "kr-0700",
-   "updated_at": "2026-12-13T07:16:00+09:00",
-   "run_id": "br-20261213-0716",
-   "counselor_question": "지금 이직을 생각하는 이유는 회사 이름 때문인가요, 하고 싶은 일 때문인가요?",
-   "labor_walk": true,
-   "labor_walk_topic": "고용서비스·채용"
-  },
-  {
-   "id": "c03",
-   "order": 3,
    "theme_key": "th-pension-social",
    "theme_label": "퇴직과 사회안전망",
    "region": "kr",
    "track": "B",
-   "category": "채용시장",
-   "title": "음료·주류·유통 희망퇴직 도미노 — 45세·근속 10년이 기준",
-   "kicker": "롯데칠성 영업이익 -37.9% · 코카콜라음료 3년 연속 희망퇴직",
+   "category": "국내 고용지표",
+   "title": "정년 65세, 한은은 후생·재정 모두 개선이라 했다",
+   "kicker": "정년 60→65세 · 85세까지 산다면 퇴직 후 생활 25년→20년",
    "three_step": {
-    "what": "소비 부진과 경기 불확실성이 길어지며 음료·주류·유통 기업이 잇달아 희망퇴직을 받고 있다. 신청 대상은 40~50대와 장기근속자에 몰려 있다.",
-    "evidence": "코카콜라음료는 만 45세 이상 영업·물류·생산·스태프 전 직군에서 신청을 받으며 3년 연속 희망퇴직을 실시했다. 롯데칠성음료는 45세 이상(1981년 이전 출생) 또는 근속 10년 이상, 하이트진로는 근속 15년 이상(2022년 이후 4년 만), 오비맥주는 2021년 11월 1일 이전 입사자, 골든블루는 근속 5년 이상 또는 과장급 이상이 대상이었다. 롯데온(근속 3년 이상)·롯데하이마트·이마트24도 퇴직 프로그램을 운영했다. 롯데칠성음료 3분기 매출은 전년동기비 2.7% 줄고 영업이익은 37.9% 줄었으며, LG생활건강 리프레시먼트는 매출 3.1%·영업이익 19.9% 감소했다.",
-    "implication": "40~50대 내담자와는 퇴직금·전직지원금·재취업 훈련 선택지를 한 표로 정리해 주고, 같은 업종 안 이동과 업종 전환을 나눠 일정을 세우게 하라."
+    "what": "한국은행이 12월 14일 국회에 제출한 「정년 연장이 재정 건전성과 근로자 및 은퇴자의 후생에 미치는 영향」 보고서에서 법정 정년을 60세에서 65세로 늘리면 근로자와 은퇴자의 후생, 재정 건전성이 모두 개선된다고 결론 내렸다. 국회에 제출된 미공개 공동 연구다.",
+    "evidence": "정년을 5년에 걸쳐 매년 1세씩 65세로 올리는 경우가 60세로 유지하는 경우보다 국내총생산(GDP) 대비 정부부채 비율이 낮게 추산됐다. 85세까지 산다고 가정하면 퇴직 후 생활 기간이 60세 퇴직 시 25년에서 65세 퇴직 시 20년으로 줄어 소비 여력이 커진다. 다만 청년 신규 채용 축소 가능성과 연공형 임금체계는 분석에 넣지 않았고, 2025년 4월 한은 연구는 고령 근로자 1명이 늘 때 청년 근로자가 0.4~1.5명 줄었다고 추정했다.",
+    "implication": "정년 연장을 「청년 자리 감소」로만 설명하지 말고, 50대 후반 내담자에게는 65세까지 일한다는 전제로 재고용 기준과 직무 전환 조건을 회사에 먼저 확인하라고 안내하라."
    },
    "key_numbers": [
     {
-     "label": "코카콜라음료 신청 대상",
-     "value": "만 45세 이상",
-     "delta": "",
-     "period": "2026년 하반기"
+     "label": "정년 연장 폭",
+     "value": "5년",
+     "delta": "60세→65세",
+     "period": "올 12월 발의안 기준 2029~2037년"
     },
     {
-     "label": "롯데칠성음료 3분기 영업이익",
-     "value": "-37.9%",
-     "delta": "",
-     "period": "2026년 3분기 전년동기비"
+     "label": "퇴직 후 생활",
+     "value": "25년→20년",
+     "delta": "-5년",
+     "period": "85세까지 산다고 가정"
     },
     {
-     "label": "LG생활건강 리프레시먼트 영업이익",
-     "value": "-19.9%",
+     "label": "고령 1명당 청년 감소",
+     "value": "0.4~1.5명",
      "delta": "",
-     "period": "2026년 3분기 전년동기비"
+     "period": "2025년 한은 연구"
     },
     {
-     "label": "하이트진로 신청 대상",
-     "value": "근속 15년 이상",
-     "delta": "",
-     "period": "2026년 11월"
-    }
-   ],
-   "chart_data": {
-    "type": "grouped_bar",
-    "unit": "%",
-    "labels": [
-     "LG생활건강 리프레시먼트",
-     "롯데칠성음료"
-    ],
-    "series": [
-     {
-      "name": "매출 증감률",
-      "values": [
-       -3.1,
-       -2.7
-      ],
-      "emphasis": false
-     },
-     {
-      "name": "영업이익 증감률",
-      "values": [
-       -19.9,
-       -37.9
-      ],
-      "emphasis": true
-     }
-    ],
-    "reference_value": 0,
-    "note": "2026년 3분기 전년동기 대비 증감률(뉴시스 2026-12-12 보도).",
-    "source_id": "src_newsis_retire_20261212"
-   },
-   "tags": [
-    "희망퇴직",
-    "구조조정",
-    "중장년"
-   ],
-   "ncs": [
-    "직업상담서비스"
-   ],
-   "source": {
-    "id": "src_newsis_retire_20261212",
-    "source_id": "src_newsis_retire_20261212",
-    "source_name": "뉴시스",
-    "source_title": "술도, 음료도 안마시더니…롯데칠성·코카콜라 등 도미노 희망퇴직[얼어붙은 유통가①]",
-    "source_url": "https://www.newsis.com/view/NISX20261211_0003905943",
-    "published_at": "2026-12-12",
-    "license": {
-     "name": "언론사 기사(저작권자 보유)",
-     "type": "PRESS",
-     "url": null,
-     "scope": "본문 복제·번역 금지, 사실·수치만",
-     "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
-     "verified": true,
-     "verified_at": "2026-12-13",
-     "evidence": "원문 기사 페이지를 직접 열람(2026-12-13). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-     "attribution_text": "사실·수치 인용: 뉴시스 「술도, 음료도 안마시더니…롯데칠성·코카콜라 등 도미노 희망퇴직」[얼어붙은 유통가①](2026.12.12)"
-    },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
-   },
-   "edition": "kr-0700",
-   "updated_at": "2026-12-13T07:16:00+09:00",
-   "run_id": "br-20261213-0716",
-   "counselor_question": "사내에서 희망퇴직 안내를 받으셨다면, 남을 때와 나갈 때 각각 1년 뒤 생활을 한 줄씩 적어 볼 수 있을까요?",
-   "labor_walk": true,
-   "labor_walk_topic": "퇴직·사회안전망"
-  },
-  {
-   "id": "c04",
-   "order": 4,
-   "theme_key": "th-labor-policy",
-   "theme_label": "고용정책과 감독",
-   "region": "kr",
-   "track": "B",
-   "category": "국내 고용행정",
-   "title": "지방노동감독관 30명 출범 — 전남광주는 3명뿐",
-   "kicker": "5개 시범지역 30명 · 전남광주 3명이 사업장 38곳 관할",
-   "three_step": {
-    "what": "지방자치단체가 30인 미만 사업장을 직접 감독하는 지방노동감독관 제도가 12월 8일 시행됐다. 시범 5개 지역에 30명이 투입됐지만 지역별 인력 격차가 크다.",
-    "evidence": "노동감독관 직무집행법이 시행된 12월 8일부터 서울·경기·경남·제주·전남광주에서 지방노동감독관 30명이 현장에 나섰다. 지역별로 경기 9명, 제주 9명, 서울 5명, 경남 4명, 전남광주 3명이며 전남광주 3명이 지역 사업장 38곳을 맡는다. 전남광주는 인건비 국비 예산이 따로 없고 노동정책관 자리도 공석이다.",
-    "implication": "30인 미만 사업장에서 일했거나 일하는 내담자가 임금 체불·근로계약 문제를 겪으면, 관할 지자체 지방노동감독관과 고용노동부 지방노동청 가운데 어디에 먼저 진정할지 안내하라."
-   },
-   "key_numbers": [
-    {
-     "label": "시범 운영 지역",
-     "value": "5개",
-     "delta": "",
-     "period": "2026년 12월 8일 시행"
-    },
-    {
-     "label": "투입 인원",
-     "value": "30명",
-     "delta": "",
-     "period": "2026년 12월 8일"
-    },
-    {
-     "label": "전남광주 배치",
-     "value": "3명",
-     "delta": "",
-     "period": "5개 지역 중 최저"
-    },
-    {
-     "label": "전남광주 관할 사업장",
-     "value": "38곳",
-     "delta": "",
-     "period": "2026년 12월"
-    }
-   ],
-   "chart_data": {
-    "type": "bar",
-    "unit": "명",
-    "labels": [
-     "경기",
-     "제주",
-     "서울",
-     "경남",
-     "전남광주"
-    ],
-    "series": [
-     {
-      "name": "지방노동감독관 배치 인원",
-      "values": [
-       9,
-       9,
-       5,
-       4,
-       3
-      ],
-      "emphasis": true
-     }
-    ],
-    "reference_value": null,
-    "note": "2026년 12월 8일 기준 시범 5개 지역 지방노동감독관 배치 인원(뉴시스 2026-12-13 보도).",
-    "source_id": "src_newsis_labor_inspector_20261213"
-   },
-   "tags": [
-    "근로감독",
-    "지방정부",
-    "30인 미만"
-   ],
-   "ncs": [
-    "직업상담서비스"
-   ],
-   "source": {
-    "id": "src_newsis_labor_inspector_20261213",
-    "source_id": "src_newsis_labor_inspector_20261213",
-    "source_name": "뉴시스",
-    "source_title": "지방노동감독관 배치됐지만…전남광주 고작 3명 '최저'",
-    "source_url": "https://www.newsis.com/view/NISX20261210_0003903479",
-    "published_at": "2026-12-13",
-    "license": {
-     "name": "언론사 기사(저작권자 보유)",
-     "type": "PRESS",
-     "url": null,
-     "scope": "본문 복제·번역 금지, 사실·수치만",
-     "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
-     "verified": true,
-     "verified_at": "2026-12-13",
-     "evidence": "원문 기사 페이지를 직접 열람(2026-12-13). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-     "attribution_text": "사실·수치 인용: 뉴시스 「지방노동감독관 배치됐지만…전남광주 고작 3명 '최저'」(2026.12.13)"
-    },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
-   },
-   "edition": "kr-0700",
-   "updated_at": "2026-12-13T07:16:00+09:00",
-   "run_id": "br-20261213-0716",
-   "counselor_question": "일하시는 곳이 30인 미만 사업장이라면, 임금·계약 문제를 어디에 이야기할 수 있는지 알고 계신가요?",
-   "labor_walk": true,
-   "labor_walk_topic": "고용정책·감독"
-  },
-  {
-   "id": "c05",
-   "order": 5,
-   "theme_key": "th-labor-policy",
-   "theme_label": "고용정책과 감독",
-   "region": "kr",
-   "track": "B",
-   "category": "국내 고용행정",
-   "title": "계약직 2년 뒤 정규직, 수습 평가 66·61점이면 해고 정당",
-   "kicker": "취업규칙 기준 70점 · 울산지법 원고 패소",
-   "three_step": {
-    "what": "대학 산학협력단에서 2년 계약직으로 일한 뒤 기술지주회사 정규직으로 옮긴 근로자가 수습기간 평가 미달로 해고된 사건에서 법원이 해고를 유효로 판단했다.",
-    "evidence": "울산지법 민사합의11부는 2026년 7월 23일 해고무효확인·임금 청구 소송에서 원고 패소 판결을 했다. 근로자는 2022년 6월부터 2024년 5월까지 계약직으로 일한 뒤 2024년 5월 정규직 계약(수습 6개월)을 맺었고, 7월·8월 두 차례 평가에서 66점과 61점을 받아 8월 30일 해고됐다. 법원은 취업규칙이 정한 70점 미만 기준에 미달했고, 산학협력단(상시 420명)과 기술지주회사(3명)를 같은 사업체로 보기 어려워 기간제법상 무기계약 전환 의무도 없다고 봤다.",
-    "implication": "계약직에서 정규직으로 옮기려는 내담자에게 수습기간·평가 기준·본채용 거부 조건을 계약서에서 확인하게 하고, 평가 점수와 피드백을 기록으로 남기라고 안내하라."
-   },
-   "key_numbers": [
-    {
-     "label": "수습기간",
-     "value": "6개월",
-     "delta": "",
-     "period": "2024년 5월 계약"
-    },
-    {
-     "label": "1차 평가",
-     "value": "66점",
-     "delta": "",
-     "period": "2024년 7월"
-    },
-    {
-     "label": "2차 평가",
-     "value": "61점",
-     "delta": "",
-     "period": "2024년 8월"
-    },
-    {
-     "label": "취업규칙 기준",
-     "value": "70점",
-     "delta": "",
-     "period": "본채용 거부 기준"
-    }
-   ],
-   "chart_data": {
-    "type": "bar",
-    "unit": "점",
-    "labels": [
-     "1차 평가",
-     "2차 평가"
-    ],
-    "series": [
-     {
-      "name": "수습 근무평가 점수",
-      "values": [
-       66,
-       61
-      ],
-      "emphasis": true
-     }
-    ],
-    "reference_value": 70,
-    "note": "울산지법 민사합의11부 판결(2026-07-23)의 수습 평가 점수와 취업규칙 기준선(뉴시스 2026-12-12 보도).",
-    "source_id": "src_newsis_probation_dismissal_20261212"
-   },
-   "tags": [
-    "수습",
-    "해고",
-    "기간제법"
-   ],
-   "ncs": [
-    "직업상담서비스"
-   ],
-   "source": {
-    "id": "src_newsis_probation_dismissal_20261212",
-    "source_id": "src_newsis_probation_dismissal_20261212",
-    "source_name": "뉴시스",
-    "source_title": "계약직 2년 버텨 정규직 됐는데…'수습 중 해고' 정당할까[법대로]",
-    "source_url": "https://www.newsis.com/view/NISX20261211_0003905874",
-    "published_at": "2026-12-12",
-    "license": {
-     "name": "언론사 기사(저작권자 보유)",
-     "type": "PRESS",
-     "url": null,
-     "scope": "본문 복제·번역 금지, 사실·수치만",
-     "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
-     "verified": true,
-     "verified_at": "2026-12-13",
-     "evidence": "원문 기사 페이지를 직접 열람(2026-12-13). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-     "attribution_text": "사실·수치 인용: 뉴시스 「계약직 2년 버텨 정규직 됐는데…'수습 중 해고' 정당할까」[법대로](2026.12.12)"
-    },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
-   },
-   "edition": "kr-0700",
-   "updated_at": "2026-12-13T07:16:00+09:00",
-   "run_id": "br-20261213-0716",
-   "counselor_question": "지금 다니는 곳의 수습기간과 평가 기준이 계약서에 어떻게 적혀 있는지 함께 확인해 볼까요?",
-   "labor_walk": true,
-   "labor_walk_topic": "고용정책·감독"
-  },
-  {
-   "id": "c06",
-   "order": 6,
-   "theme_key": "th-labor-policy",
-   "theme_label": "고용정책과 감독",
-   "region": "kr",
-   "track": "B",
-   "category": "국내 고용행정",
-   "title": "초광역특구 52시간 예외·기간제 2년→4년, 먼저 따질 것",
-   "kicker": "주 52시간제 적용 제외 · 기간제 사용기간 2년→4년 논의",
-   "three_step": {
-    "what": "국회입법조사처가 초광역특구에 주 52시간제 적용 제외와 기간제 사용기간 2년→4년 연장 같은 노동특례를 넣기 전에, 현행 제도로 해결할 수 없는 문제인지부터 확인해야 한다고 제언했다.",
-    "evidence": "차동욱 입법조사관이 낸 보고서 「초광역특구 노동 특례 논의의 쟁점과 과제」의 진단이다. 근로자 개별 동의만으로 장시간 근로의 건강 위험이 해소되지는 않으며, 특별연장근로 인가 요건·반복 자료 제출·처리 기간이 걸림돌이라면 법률상 상한을 바꾸지 않고 행정 기준을 명확히 하는 방식으로 대응할 여지가 있다고 봤다. 국회에는 노동특례를 포함한 박상혁 의원안, 특례가 없는 최기상·윤준병·안호영 의원안, 특례 자체를 막는 서왕진 의원안 등 5건이 발의돼 있다.",
-    "implication": "특구나 노동특례 적용 기업에 지원하려는 내담자에게 근로시간·계약기간 조건이 법 개정 전후로 달라질 수 있음을 알리고, 지금 계약서에 적힌 조건을 기준으로 판단하게 하라."
-   },
-   "key_numbers": [
-    {
-     "label": "논의 중인 근로시간 특례",
-     "value": "주 52시간제 예외",
-     "delta": "",
-     "period": "2026년 12월"
-    },
-    {
-     "label": "기간제 사용기간",
-     "value": "2년→4년",
-     "delta": "",
-     "period": "개정 논의안"
-    },
-    {
-     "label": "국회 발의 법안",
-     "value": "5건",
-     "delta": "",
-     "period": "2026년 12월 국회 계류"
+     "label": "GDP 대비 정부부채",
+     "value": "낮아짐",
+     "delta": "60세 유지 대비",
+     "period": "65세 연장 시 추계"
     }
    ],
    "chart_data": {
     "type": "bar",
     "unit": "년",
     "labels": [
-     "현행 기간제 사용기간 상한",
-     "특구 개정 논의안"
+     "60세 정년",
+     "65세 정년"
     ],
     "series": [
      {
-      "name": "기간제 사용기간 상한",
+      "name": "퇴직 후 남은 생활(85세까지 산다고 가정)",
       "values": [
-       2,
-       4
+       25,
+       20
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "국회입법조사처 보고서가 다룬 기간제 사용기간 상한(연합뉴스 2026-12-13 보도).",
-    "source_id": "src_yna_megaregion_labor_20261213"
+    "note": "한국은행·학계 공동 연구(2026-12-14 국회 제출)의 예시. 85세까지 사는 경우 60세 퇴직은 25년, 65세 퇴직은 20년.",
+    "source_id": "src_yna_bok_retirement_20261214"
    },
    "tags": [
-    "노동특례",
-    "초광역특구",
-    "근로시간"
+    "정년연장",
+    "고령고용",
+    "재정"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_yna_megaregion_labor_20261213",
-    "source_id": "src_yna_megaregion_labor_20261213",
+    "id": "src_yna_bok_retirement_20261214",
+    "source_id": "src_yna_bok_retirement_20261214",
     "source_name": "연합뉴스",
-    "source_title": "입법조사처 \"초광역특구 노동특례, 현행 제도로 대응 가능한지 봐야\"",
-    "source_url": "https://www.yna.co.kr/view/AKR20261212036600530",
+    "source_title": "\"정년 65세로 늘리면 근로자·은퇴자 모두 이득\"…한은 연구",
+    "source_url": "https://www.yna.co.kr/view/AKR20261212049900002",
+    "published_at": "2026-12-14",
+    "license": {
+     "name": "언론사 기사(저작권자 보유)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "본문 복제·번역 금지, 사실·수치만",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-14",
+     "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
+     "attribution_text": "사실·수치 인용: 연합뉴스 「\"정년 65세로 늘리면 근로자·은퇴자 모두 이득\"…한은 연구」(2026.12.14)"
+    },
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
+   },
+   "edition": "kr-0700",
+   "updated_at": "2026-12-14T07:16:00+09:00",
+   "run_id": "br-20261214-0716",
+   "counselor_question": "지금 다니는 회사에서 65세까지 일한다면, 그때까지 어떤 직무와 자격을 더 갖추고 싶으세요?",
+   "labor_walk": true,
+   "labor_walk_topic": "퇴직·사회안전망"
+  },
+  {
+   "id": "c02",
+   "order": 2,
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "kr",
+   "track": "B",
+   "category": "AI·직무",
+   "title": "10대 그룹 7곳, AI 못 쓰면 승진이 어렵다",
+   "kicker": "삼성 임원 MBO 최대 20점 · HD현대 2027년 승진부터 AI 리터러시 의무",
+   "three_step": {
+    "what": "중앙일보가 삼성·SK·현대차·LG·한화 등 국내 주요 10개 그룹을 설문한 결과 7곳이 인사에 AI 역량을 반영했거나 반영할 예정이라고 12월 14일 보도했다. 한화에어로스페이스는 스타트업 출신인 1990년생 김도균 상무를 AI 전환(AX) 책임자로 영입했다.",
+    "evidence": "삼성전자는 임원 목표관리(MBO) 평가에 「AX 역량 제고」 항목을 넣고 배점을 최대 20점으로 확대했고, LG전자는 연구개발·생산·품질 직군에서 AX 역량인증을 진급 최소자격으로 쓴다. 포스코는 정보기술(IT) 역량 시험을 승진 필수 요건으로 지정했고, HD현대는 2027년 승진 심사부터 AI 리터러시 교육 이수를 의무화한다. GS는 전무 이상 승진 자기소개서에 AI 활용 역량과 성과를 적게 했다.",
+    "implication": "구직자·재직자에게 AI 교육 이수를 이력서의 한 줄로 남기게 하고, 지원하는 회사의 승진·평가 기준에 AI 역량 항목이 있는지 함께 확인시켜라."
+   },
+   "key_numbers": [
+    {
+     "label": "AI 역량 인사 반영",
+     "value": "10곳 중 7곳",
+     "delta": "",
+     "period": "2026년 12월 설문"
+    },
+    {
+     "label": "삼성 임원 MBO 배점",
+     "value": "최대 20점",
+     "delta": "AX 역량 제고 항목",
+     "period": "2026년"
+    },
+    {
+     "label": "HD현대 승진 요건",
+     "value": "AI 리터러시 교육",
+     "delta": "의무화",
+     "period": "2027년 승진 심사부터"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "곳",
+    "labels": [
+     "AI 역량 반영·예정",
+     "미반영"
+    ],
+    "series": [
+     {
+      "name": "주요 10개 그룹",
+      "values": [
+       7,
+       3
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "중앙일보 2026-12-14 설문(삼성·SK·현대차·LG·한화 등 10개 그룹).",
+    "source_id": "src_joongang_ai_promotion_20261214"
+   },
+   "tags": [
+    "AI",
+    "승진",
+    "인사평가"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_joongang_ai_promotion_20261214",
+    "source_id": "src_joongang_ai_promotion_20261214",
+    "source_name": "중앙일보",
+    "source_title": "[단독] 36세 AI임원 등판…10대 그룹 7곳, AI 못쓰면 승진 못한다",
+    "source_url": "https://www.joongang.co.kr/article/25487208",
+    "published_at": "2026-12-14",
+    "license": {
+     "name": "언론사 기사(저작권자 보유)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "본문 복제·번역 금지, 사실·수치만",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-14",
+     "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
+     "attribution_text": "사실·수치 인용: 중앙일보 「[단독] 36세 AI임원 등판…10대 그룹 7곳, AI 못쓰면 승진 못한다」(2026.12.14)"
+    },
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
+   },
+   "edition": "kr-0700",
+   "updated_at": "2026-12-14T07:16:00+09:00",
+   "run_id": "br-20261214-0716",
+   "counselor_question": "지금 회사나 지원하려는 회사의 승진·평가 기준에 AI 활용 역량이 들어 있는지 확인해 보셨나요?",
+   "labor_walk": true,
+   "labor_walk_topic": "AI와 직무"
+  },
+  {
+   "id": "c03",
+   "order": 3,
+   "theme_key": "th-skills-training",
+   "theme_label": "재취업과 직업훈련",
+   "region": "kr",
+   "track": "B",
+   "category": "채용시장",
+   "title": "AI 엔지니어 공고 128건 중 110건이 경력직",
+   "kicker": "경력직 85.9% · 신입 14.1% · 3년 이상 요구 64.9%",
+   "three_step": {
+    "what": "한국직업능력연구원이 12월 13일 공개한 「AI 엔지니어 인력 양성 방안: 표준훈련과정 개발을 중심으로」 보고서에 따르면, 올해 7월 원티드·점핏·사람인에 올라온 AI 엔지니어 채용공고 128건 가운데 110건(85.9%)이 경력직을 요구했고 신입 지원이 가능한 공고는 18건(14.1%)이었다.",
+    "evidence": "원티드·점핏 공고 94건을 분석하면 3년 이상 경력을 요구한 공고가 61건(64.9%)이고, 5년 이상만 32건(34.0%)이었다. 산업계·학계·교육훈련기관 전문가 55명 가운데 85.5%는 향후 3년 AI 엔지니어 수요가 늘 것으로, 76.4%는 인력 확보가 어렵다고 답했다. 그 원인은 「전문성·복합 실무역량 부족」 57.1%가 「교육·양성체계 미흡」 26.2%를 앞섰다.",
+    "implication": "AI 직무를 준비하는 내담자에게는 수료증보다 배포·운영까지 담은 프로젝트 결과물을 먼저 만들게 하고, 신입 공고가 적다는 전제로 인턴·계약직 우회 경로를 함께 설계하라."
+   },
+   "key_numbers": [
+    {
+     "label": "AI 엔지니어 공고",
+     "value": "128건",
+     "delta": "",
+     "period": "2026년 7월 3개 플랫폼"
+    },
+    {
+     "label": "경력직 요구",
+     "value": "85.9%",
+     "delta": "110건",
+     "period": "2026년 7월"
+    },
+    {
+     "label": "3년 이상 경력 요구",
+     "value": "64.9%",
+     "delta": "94건 중 61건",
+     "period": "2026년 7월"
+    },
+    {
+     "label": "표준훈련과정 제안",
+     "value": "1,000시간",
+     "delta": "30%는 현장 프로젝트",
+     "period": "연구진 제언"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "건",
+    "labels": [
+     "경력직",
+     "신입"
+    ],
+    "series": [
+     {
+      "name": "AI 엔지니어 채용공고 128건",
+      "values": [
+       110,
+       18
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "2026년 7월 원티드·점핏·사람인 게시 공고. 한국직업능력연구원 보고서(2026-12-13 보도).",
+    "source_id": "src_ajunews_ai_engineer_20261213"
+   },
+   "tags": [
+    "AI 엔지니어",
+    "경력직",
+    "직업훈련"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_ajunews_ai_engineer_20261213",
+    "source_id": "src_ajunews_ai_engineer_20261213",
+    "source_name": "아주경제",
+    "source_title": "AI 인재 부족하다는데…채용공고 5건 중 4건은 ‘경력직’ 요구",
+    "source_url": "https://www.ajunews.com/view/20261213140439220",
     "published_at": "2026-12-13",
     "license": {
      "name": "언론사 기사(저작권자 보유)",
@@ -1229,18 +866,325 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-13",
-     "evidence": "원문 기사 페이지를 직접 열람(2026-12-13). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-     "attribution_text": "사실·수치 인용: 연합뉴스 「입법조사처 \"초광역특구 노동특례, 현행 제도로 대응 가능한지 봐야\"」(2026.12.13)"
+     "verified_at": "2026-12-14",
+     "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
+     "attribution_text": "사실·수치 인용: 아주경제 「AI 인재 부족하다는데…채용공고 5건 중 4건은 ‘경력직’ 요구」(2026.12.13)"
     },
     "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
    },
    "edition": "kr-0700",
-   "updated_at": "2026-12-13T07:16:00+09:00",
-   "run_id": "br-20261213-0716",
-   "counselor_question": "특구 기업 공고를 보고 계시다면, 계약기간과 근로시간이 어떻게 적혀 있는지 먼저 확인하셨나요?",
+   "updated_at": "2026-12-14T07:16:00+09:00",
+   "run_id": "br-20261214-0716",
+   "counselor_question": "지원하려는 AI 직무가 요구하는 경력 연차와 지금의 프로젝트 경험을 나란히 놓으면 무엇이 비어 있나요?",
    "labor_walk": true,
-   "labor_walk_topic": "고용정책·감독"
+   "labor_walk_topic": "훈련·재취업"
+  },
+  {
+   "id": "c04",
+   "order": 4,
+   "theme_key": "th-macro-economy",
+   "theme_label": "거시경제와 고용",
+   "region": "kr",
+   "track": "B",
+   "category": "국내 고용지표",
+   "title": "직장인 5명 중 1명, 회사가 희망퇴직 추진 중",
+   "kicker": "희망퇴직 19.8% · 권고사직 19.5% · 채용 축소 28%",
+   "three_step": {
+    "what": "직장갑질119가 여론조사기관 글로벌리서치에 의뢰해 19세 이상 직장인 1,000명을 2026년 9월 1~7일 조사한 결과를 12월 13일 발표했다. 자기 회사에서 희망퇴직이 계획되거나 추진되고 있다는 응답이 19.8%, 권고사직은 19.5%, 정리해고는 16.2%였다.",
+    "evidence": "신규 채용 중단·축소가 계획되거나 추진 중이라는 응답은 28.0%였다. 월급 500만원 이상 직장인의 희망퇴직·권고사직 응답률(31.7%)은 150만원 미만(10.1%)의 3배였고, 300인 이상 사업장(31.0%)은 5인 미만(6.6%)의 4.7배였다. 향후 1년 안에 자신이 구조조정 대상이 될 가능성이 있다고 본 응답은 32.8%로, 30~300인 사업장이 41.4%로 가장 높았다.",
+    "implication": "구조조정 우려를 말하는 내담자에게는 남을지 옮길지를 먼저 정하게 하고, 실업급여·전직 지원 제도를 확인하는 동시에 지금 회사 안에서 옮길 수 있는 직무를 한 가지 적게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "희망퇴직 계획·추진",
+     "value": "19.8%",
+     "delta": "",
+     "period": "2026년 9월 조사"
+    },
+    {
+     "label": "권고사직",
+     "value": "19.5%",
+     "delta": "",
+     "period": "2026년 9월 조사"
+    },
+    {
+     "label": "채용 중단·축소",
+     "value": "28.0%",
+     "delta": "",
+     "period": "2026년 9월 조사"
+    },
+    {
+     "label": "1년 내 대상 가능성",
+     "value": "32.8%",
+     "delta": "30~300인 41.4%",
+     "period": "2026년 9월 조사"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "%",
+    "labels": [
+     "희망퇴직",
+     "권고사직",
+     "정리해고",
+     "채용 축소"
+    ],
+    "series": [
+     {
+      "name": "회사에서 계획·추진 중이라는 응답(복수응답)",
+      "values": [
+       19.8,
+       19.5,
+       16.2,
+       28.0
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "직장갑질119·글로벌리서치, 19세 이상 직장인 1,000명 대상 2026년 9월 1~7일 조사(2026-12-13 발표).",
+    "source_id": "src_yna_restructure_survey_20261213"
+   },
+   "tags": [
+    "구조조정",
+    "희망퇴직",
+    "고용불안"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_yna_restructure_survey_20261213",
+    "source_id": "src_yna_restructure_survey_20261213",
+    "source_name": "연합뉴스",
+    "source_title": "직장인 5명 중 1명 \"회사서 희망퇴직·권고사직 추진 중\"",
+    "source_url": "https://www.yna.co.kr/view/AKR20261213016100004",
+    "published_at": "2026-12-13",
+    "license": {
+     "name": "언론사 기사(저작권자 보유)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "본문 복제·번역 금지, 사실·수치만",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-14",
+     "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
+     "attribution_text": "사실·수치 인용: 연합뉴스 「직장인 5명 중 1명 \"회사서 희망퇴직·권고사직 추진 중\"」(2026.12.13)"
+    },
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
+   },
+   "edition": "kr-0700",
+   "updated_at": "2026-12-14T07:16:00+09:00",
+   "run_id": "br-20261214-0716",
+   "counselor_question": "회사에서 구조조정 이야기가 나올 때, 남을지 옮길지 판단하는 기준은 무엇인가요?",
+   "labor_walk": true,
+   "labor_walk_topic": "거시경제와 고용"
+  },
+  {
+   "id": "c05",
+   "order": 5,
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "kr",
+   "track": "B",
+   "category": "채용시장",
+   "title": "일본 취업 2,257명, 해외 취업자 셋 중 하나",
+   "kicker": "해외 취업자 6,607명 중 34.2% · 미국 958명의 2배",
+   "three_step": {
+    "what": "한국산업인력공단 통계를 보면 지난해 해외 취업자 6,607명 가운데 일본 취업자가 2,257명(34.2%)으로 가장 많았다. 미국(958명)의 두 배가 넘는 규모로, 국내에서 원하는 일자리를 찾지 못한 청년들이 신입 채용 문이 넓은 일본으로 눈을 돌리고 있다고 연합뉴스가 12월 13일 보도했다.",
+    "evidence": "한국경영자총협회에 따르면 2023년 기준 10인 이상 사업장 대졸 초임은 구매력평가(PPP) 환율 기준 한국이 4만5,401달러(약 6,030만원)로 일본 3만4,794달러(약 4,620만원)보다 1,400만원 이상 높다. 그런데도 일본행이 늘어나는 것은 일본 기업이 신입에게 3~4개월, 길게는 6개월의 연수를 제공하고 잠재력과 인품을 보는 「포텐셜 채용」을 하기 때문으로 분석됐다.",
+    "implication": "해외 취업을 저울질하는 내담자에게는 임금 차이(약 1,400만원)와 언어·정착 비용을 함께 계산하게 하고, 일본 기업이 요구하는 일본어 수준과 직무 경험을 확인해 6개월 단위 준비 계획을 세우게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "일본 취업자",
+     "value": "2,257명",
+     "delta": "해외 취업자의 34.2%",
+     "period": "2025년"
+    },
+    {
+     "label": "미국 취업자",
+     "value": "958명",
+     "delta": "일본의 2배 이상 규모",
+     "period": "2025년"
+    },
+    {
+     "label": "해외 취업자 전체",
+     "value": "6,607명",
+     "delta": "",
+     "period": "2025년"
+    },
+    {
+     "label": "대졸 초임 격차",
+     "value": "1,400만원",
+     "delta": "한국이 높음",
+     "period": "2023년 PPP 기준"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "명",
+    "labels": [
+     "일본",
+     "미국",
+     "그 밖의 국가"
+    ],
+    "series": [
+     {
+      "name": "2025년 해외 취업자 6,607명",
+      "values": [
+       2257,
+       958,
+       3392
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "한국산업인력공단 해외 취업 통계(2025년). 그 밖의 국가는 전체에서 일본·미국을 뺀 값.",
+    "source_id": "src_yna_japan_jobs_20261213"
+   },
+   "tags": [
+    "해외취업",
+    "일본",
+    "청년"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_yna_japan_jobs_20261213",
+    "source_id": "src_yna_japan_jobs_20261213",
+    "source_name": "연합뉴스",
+    "source_title": "\"일본은 신입 채용 선호\"…취업난에 눈돌리는 한국 청년들",
+    "source_url": "https://www.yna.co.kr/view/AKR20261212046600004",
+    "published_at": "2026-12-13",
+    "license": {
+     "name": "언론사 기사(저작권자 보유)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "본문 복제·번역 금지, 사실·수치만",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-14",
+     "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
+     "attribution_text": "사실·수치 인용: 연합뉴스 「\"일본은 신입 채용 선호\"…취업난에 눈돌리는 한국 청년들」(2026.12.13)"
+    },
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
+   },
+   "edition": "kr-0700",
+   "updated_at": "2026-12-14T07:16:00+09:00",
+   "run_id": "br-20261214-0716",
+   "counselor_question": "해외 취업을 생각한다면 언어·자격·생활비 가운데 무엇부터 준비할 수 있나요?",
+   "labor_walk": true,
+   "labor_walk_topic": "청년·중장년 고용"
+  },
+  {
+   "id": "c06",
+   "order": 6,
+   "theme_key": "th-employment-service",
+   "theme_label": "고용서비스와 상담",
+   "region": "kr",
+   "track": "B",
+   "category": "국내 고용행정",
+   "title": "월 500만원 검증 피하려 499만9999원 공고 270건",
+   "kicker": "499만원대까지 1,994건 · 399만원대는 35건뿐",
+   "three_step": {
+    "what": "개정 직업안정법이 12월 10일 시행돼 온라인 채용 플랫폼이 고액 구인 광고를 미리 검증해야 하지만, 기준선인 월 500만원을 1원 밑으로 적어 검증을 피하는 공고가 쏟아졌다. 국민일보가 12월 13일 알바몬 공고 9만여 건을 확인한 결과다.",
+    "evidence": "급여를 499만9999원으로 적은 공고는 270건, 499만원대까지 넓히면 1,994건이었다. 다른 금액대에서는 보이지 않는 쏠림으로 399만원대는 35건, 399만9999원과 299만9999원은 각각 0건이었다. 1원 깎은 270건 가운데 220건은 근무요일과 시간을 모두 「협의」로 적었고, 43건은 고용형태에 프리랜서를 포함했다.",
+    "implication": "구직자에게 고액 월급 공고를 볼 때 근무시간·고용형태·기본급 산출 기준을 먼저 확인하게 하고, 지원 전에 근로계약서와 4대보험 가입 여부를 확인하라고 안내하라."
+   },
+   "key_numbers": [
+    {
+     "label": "499만9999원 공고",
+     "value": "270건",
+     "delta": "",
+     "period": "2026년 12월 13일 알바몬"
+    },
+    {
+     "label": "499만원대 전체",
+     "value": "1,994건",
+     "delta": "",
+     "period": "2026년 12월 13일 알바몬"
+    },
+    {
+     "label": "399만원대 공고",
+     "value": "35건",
+     "delta": "",
+     "period": "2026년 12월 13일 알바몬"
+    },
+    {
+     "label": "근무시간 「협의」",
+     "value": "220건",
+     "delta": "270건 중",
+     "period": "2026년 12월 13일"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "건",
+    "labels": [
+     "499만원대",
+     "399만원대",
+     "399만9999원",
+     "299만9999원"
+    ],
+    "series": [
+     {
+      "name": "알바몬 공고 9만여 건 중 급여 표기",
+      "values": [
+       1994,
+       35,
+       0,
+       0
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "개정 직업안정법 시행(2026-12-10) 이후 알바몬 공고 확인. 국민일보 2026-12-13 보도.",
+    "source_id": "src_kmib_posting_loophole_20261213"
+   },
+   "tags": [
+    "구인광고",
+    "허위공고",
+    "구직자보호"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_kmib_posting_loophole_20261213",
+    "source_id": "src_kmib_posting_loophole_20261213",
+    "source_name": "국민일보",
+    "source_title": "구인사이트 ‘월 500만원’ 검증에⋯ 499만9999원 수두룩",
+    "source_url": "https://www.kmib.co.kr/article/20261213501445",
+    "published_at": "2026-12-13",
+    "license": {
+     "name": "언론사 기사(저작권자 보유)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "본문 복제·번역 금지, 사실·수치만",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-14",
+     "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
+     "attribution_text": "사실·수치 인용: 국민일보 「구인사이트 ‘월 500만원’ 검증에⋯ 499만9999원 수두룩」(2026.12.13)"
+    },
+    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
+   },
+   "edition": "kr-0700",
+   "updated_at": "2026-12-14T07:16:00+09:00",
+   "run_id": "br-20261214-0716",
+   "counselor_question": "월급이 눈에 띄게 높은 공고를 볼 때 근로시간과 고용형태를 어디까지 확인하고 지원하세요?",
+   "labor_walk": true,
+   "labor_walk_topic": "고용서비스·채용"
   },
   {
    "id": "c07",
@@ -1250,86 +1194,74 @@
    "region": "kr",
    "track": "B",
    "category": "국내 고용행정",
-   "title": "회계사시험 스마트기기 금지 검토 — 미지정 회계사 636명",
-   "kicker": "2027년 2월 28일 1차 시험 · 응시제한 5→10년 검토",
+   "title": "직업계고 AI 교과로 바꾼다 — 취업률 55.2%",
+   "kicker": "서울인공지능고·덕일전자공고 4개 교과 개편 · 2025년 취업률 55.2%",
    "three_step": {
-    "what": "금융위원회가 AI를 이용한 시험 부정을 막기 위해 2027년 2월 28일 공인회계사 1차 시험에서 스마트기기 반입을 금지하고 부정행위 응시제한을 5년에서 10년으로 늘리는 방안을 검토하고 있다.",
-    "evidence": "서일준 의원실이 금융위원회에서 받은 자료에 따르면 스마트기기 반입 금지·강제 수거, AI 부정행위 제보센터 운영, 감독 인력 보강이 검토 대상이다. 수습처를 구하지 못한 미지정 회계사는 2026년 11월 30일 기준 636명으로, 2026년 합격자 339명·2025년 166명·2024년 61명 순으로 쌓였다. 2025년 5월 만든 수습처 배정 제도는 대상자 90명 중 신청 2명, 실제 배정 0건이었다. 2027년 공인회계사 최소 선발 인원은 1,100명으로 올해보다 50명 줄었다.",
-    "implication": "회계사·세무사 같은 국가자격을 준비하는 내담자에게 시험장 반입 금지 물품과 응시제한 강화를 미리 알리고, 합격 뒤 수습처를 어떻게 구할지까지 함께 계획하게 하라."
+    "what": "한국인공지능·소프트웨어산업협회(KOSA)가 생성형 AI와 AI 에이전트 확산에 맞춰 직업계고 교육과정 개편안을 내놨다. 고용노동부와 한국산업인력공단이 지원하는 「직업계고 교과편성 지원 사업」으로 서울인공지능고 AI컴퓨터과와 덕일전자공고 AI로봇과의 개편안을 마련했다고 12월 13일 밝혔다.",
+    "evidence": "서울인공지능고에는 「AIoT 클라우드 서비스 구축」과 「AI 에이전트 엔지니어링」, 덕일전자공고에는 「AI 에이전트 엔지니어링」과 「로봇과 운영체제」 교과 개편을 지원해 모두 4개 교과를 바꿨다. 교육부·한국교육개발원에 따르면 2025년 직업계고 졸업자 취업률은 55.2%로 2020년 이후 5년 만에 가장 낮았다.",
+    "implication": "특성화고·직업계고 출신 내담자와는 전공 교과가 현장 직무와 얼마나 맞는지 확인하게 하고, AI 에이전트·로봇 운영처럼 새로 들어온 교과를 자기 경험으로 정리해 면접에서 말하게 하라."
    },
    "key_numbers": [
     {
-     "label": "미지정 회계사",
-     "value": "636명",
-     "delta": "",
-     "period": "2026년 11월 30일 기준"
+     "label": "개편 교과",
+     "value": "4개",
+     "delta": "2개 학교",
+     "period": "2026년 12월"
     },
     {
-     "label": "2026년 합격자 중 미지정",
-     "value": "339명",
-     "delta": "",
-     "period": "2026년 합격"
+     "label": "서울인공지능고",
+     "value": "2개 교과",
+     "delta": "AIoT·AI 에이전트",
+     "period": "AI컴퓨터과"
     },
     {
-     "label": "2027년 최소 선발 인원",
-     "value": "1,100명",
-     "delta": "-50명",
-     "period": "2027년도"
+     "label": "덕일전자공고",
+     "value": "2개 교과",
+     "delta": "AI 에이전트·로봇 OS",
+     "period": "AI로봇과"
     },
     {
-     "label": "부정행위 응시제한",
-     "value": "5년→10년",
-     "delta": "",
-     "period": "검토 중"
+     "label": "직업계고 취업률",
+     "value": "55.2%",
+     "delta": "2020년 이후 최저",
+     "period": "2025년"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "명",
+    "unit": "개 교과",
     "labels": [
-     "2019",
-     "2020",
-     "2021",
-     "2022",
-     "2023",
-     "2024",
-     "2025",
-     "2026"
+     "서울인공지능고 AI컴퓨터과",
+     "덕일전자공고 AI로봇과"
     ],
     "series": [
      {
-      "name": "합격연도별 미지정 회계사",
+      "name": "AI·SW 교과 개편 과목 수",
       "values": [
-       9,
-       17,
-       11,
-       13,
-       20,
-       61,
-       166,
-       339
+       2,
+       2
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "합격연도별 수습처 미배정 인원. 한국공인회계사회·서일준 의원실(2026-11-30 기준, 연합뉴스 2026-12-13 보도).",
-    "source_id": "src_yna_cpa_exam_ai_20261213"
+    "note": "KOSA 「직업계고 교과편성 지원 사업」 결과(2026-12-13 발표). 두 학교 각 2개 교과 개편.",
+    "source_id": "src_newsis_kosa_voc_20261213"
    },
    "tags": [
-    "국가자격",
-    "회계사",
-    "시험감독"
+    "직업계고",
+    "AI 교과",
+    "특성화고"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_yna_cpa_exam_ai_20261213",
-    "source_id": "src_yna_cpa_exam_ai_20261213",
-    "source_name": "연합뉴스",
-    "source_title": "회계사시험 AI 부정 차단…스마트기기 금지·10년 응시제한 검토",
-    "source_url": "https://www.yna.co.kr/view/AKR20261212044000002",
+    "id": "src_newsis_kosa_voc_20261213",
+    "source_id": "src_newsis_kosa_voc_20261213",
+    "source_name": "뉴시스",
+    "source_title": "KOSA, AI 시대 맞춘 직업계고 교과 개편안 제시",
+    "source_url": "https://www.newsis.com/view/NISX20261213_0003906610",
     "published_at": "2026-12-13",
     "license": {
      "name": "언론사 기사(저작권자 보유)",
@@ -1340,16 +1272,18 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-13",
-     "evidence": "원문 기사 페이지를 직접 열람(2026-12-13). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-     "attribution_text": "사실·수치 인용: 연합뉴스 「회계사시험 AI 부정 차단…스마트기기 금지·10년 응시제한 검토」(2026.12.13)"
+     "verified_at": "2026-12-14",
+     "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
+     "attribution_text": "사실·수치 인용: 뉴시스 「KOSA, AI 시대 맞춘 직업계고 교과 개편안 제시」(2026.12.13)"
     },
     "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
    },
    "edition": "kr-0700",
-   "updated_at": "2026-12-13T07:16:00+09:00",
-   "run_id": "br-20261213-0716",
-   "counselor_question": "자격증을 준비하신다면, 합격 뒤 수습·실무 경로까지 함께 그려 두셨나요?"
+   "updated_at": "2026-12-14T07:16:00+09:00",
+   "run_id": "br-20261214-0716",
+   "counselor_question": "전공 교과에서 배운 것 중 실제 직무에서 바로 쓸 수 있는 것은 무엇이라고 설명할 수 있나요?",
+   "labor_walk": true,
+   "labor_walk_topic": "훈련·재취업"
   },
   {
    "id": "c08",
@@ -1964,9 +1898,9 @@
  "runs": {
   "kr-0700": {
    "status": "ok",
-   "updated_at": "2026-12-13T07:16:00+09:00",
-   "last_ok": "2026-12-13",
-   "run_id": "br-20261213-0716"
+   "updated_at": "2026-12-14T07:16:00+09:00",
+   "last_ok": "2026-12-14",
+   "run_id": "br-20261214-0716"
   },
   "global-2300": {
    "status": "ok",
@@ -1977,33 +1911,55 @@
  },
  "sources": [
   {
-   "id": "src_newsis_service_20261213",
-   "source_id": "src_newsis_service_20261213",
-   "source_name": "뉴시스",
-   "source_title": "일자리 70% 책임지는 서비스업, 성장기여도 '0'…서발법은 15년째 표류 [세쓸통]",
-   "source_url": "https://www.newsis.com/view/NISX20261212_0003906491",
-   "published_at": "2026-12-13",
-   "license": {
-    "name": "언론사 기사(저작권자 보유)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "본문 복제·번역 금지, 사실·수치만",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-13",
-    "evidence": "원문 기사 페이지를 직접 열람(2026-12-13). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-    "attribution_text": "사실·수치 인용: 뉴시스 「일자리 70% 책임지는 서비스업, 성장기여도 '0'…서발법은 15년째 표류」[세쓸통](2026.12.13)"
-   },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
-  },
-  {
-   "id": "src_yna_jobmove_20261213",
-   "source_id": "src_yna_jobmove_20261213",
+   "id": "src_yna_bok_retirement_20261214",
+   "source_id": "src_yna_bok_retirement_20261214",
    "source_name": "연합뉴스",
-   "source_title": "'네카라쿠배' 지고 '삼전닉스' 뜬다…직장인 이직 선호 역전",
-   "source_url": "https://www.yna.co.kr/view/AKR20261211134300017",
+   "source_title": "\"정년 65세로 늘리면 근로자·은퇴자 모두 이득\"…한은 연구",
+   "source_url": "https://www.yna.co.kr/view/AKR20261212049900002",
+   "published_at": "2026-12-14",
+   "license": {
+    "name": "언론사 기사(저작권자 보유)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "본문 복제·번역 금지, 사실·수치만",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-14",
+    "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
+    "attribution_text": "사실·수치 인용: 연합뉴스 「\"정년 65세로 늘리면 근로자·은퇴자 모두 이득\"…한은 연구」(2026.12.14)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
+  },
+  {
+   "id": "src_joongang_ai_promotion_20261214",
+   "source_id": "src_joongang_ai_promotion_20261214",
+   "source_name": "중앙일보",
+   "source_title": "[단독] 36세 AI임원 등판…10대 그룹 7곳, AI 못쓰면 승진 못한다",
+   "source_url": "https://www.joongang.co.kr/article/25487208",
+   "published_at": "2026-12-14",
+   "license": {
+    "name": "언론사 기사(저작권자 보유)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "본문 복제·번역 금지, 사실·수치만",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-14",
+    "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
+    "attribution_text": "사실·수치 인용: 중앙일보 「[단독] 36세 AI임원 등판…10대 그룹 7곳, AI 못쓰면 승진 못한다」(2026.12.14)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
+  },
+  {
+   "id": "src_ajunews_ai_engineer_20261213",
+   "source_id": "src_ajunews_ai_engineer_20261213",
+   "source_name": "아주경제",
+   "source_title": "AI 인재 부족하다는데…채용공고 5건 중 4건은 ‘경력직’ 요구",
+   "source_url": "https://www.ajunews.com/view/20261213140439220",
    "published_at": "2026-12-13",
    "license": {
     "name": "언론사 기사(저작권자 보유)",
@@ -2014,84 +1970,18 @@
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-13",
-    "evidence": "원문 기사 페이지를 직접 열람(2026-12-13). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-    "attribution_text": "사실·수치 인용: 연합뉴스 「'네카라쿠배' 지고 '삼전닉스' 뜬다…직장인 이직 선호 역전」(2026.12.13)"
+    "verified_at": "2026-12-14",
+    "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
+    "attribution_text": "사실·수치 인용: 아주경제 「AI 인재 부족하다는데…채용공고 5건 중 4건은 ‘경력직’ 요구」(2026.12.13)"
    },
    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
   },
   {
-   "id": "src_newsis_retire_20261212",
-   "source_id": "src_newsis_retire_20261212",
-   "source_name": "뉴시스",
-   "source_title": "술도, 음료도 안마시더니…롯데칠성·코카콜라 등 도미노 희망퇴직[얼어붙은 유통가①]",
-   "source_url": "https://www.newsis.com/view/NISX20261211_0003905943",
-   "published_at": "2026-12-12",
-   "license": {
-    "name": "언론사 기사(저작권자 보유)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "본문 복제·번역 금지, 사실·수치만",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-13",
-    "evidence": "원문 기사 페이지를 직접 열람(2026-12-13). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-    "attribution_text": "사실·수치 인용: 뉴시스 「술도, 음료도 안마시더니…롯데칠성·코카콜라 등 도미노 희망퇴직」[얼어붙은 유통가①](2026.12.12)"
-   },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
-  },
-  {
-   "id": "src_newsis_labor_inspector_20261213",
-   "source_id": "src_newsis_labor_inspector_20261213",
-   "source_name": "뉴시스",
-   "source_title": "지방노동감독관 배치됐지만…전남광주 고작 3명 '최저'",
-   "source_url": "https://www.newsis.com/view/NISX20261210_0003903479",
-   "published_at": "2026-12-13",
-   "license": {
-    "name": "언론사 기사(저작권자 보유)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "본문 복제·번역 금지, 사실·수치만",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-13",
-    "evidence": "원문 기사 페이지를 직접 열람(2026-12-13). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-    "attribution_text": "사실·수치 인용: 뉴시스 「지방노동감독관 배치됐지만…전남광주 고작 3명 '최저'」(2026.12.13)"
-   },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
-  },
-  {
-   "id": "src_newsis_probation_dismissal_20261212",
-   "source_id": "src_newsis_probation_dismissal_20261212",
-   "source_name": "뉴시스",
-   "source_title": "계약직 2년 버텨 정규직 됐는데…'수습 중 해고' 정당할까[법대로]",
-   "source_url": "https://www.newsis.com/view/NISX20261211_0003905874",
-   "published_at": "2026-12-12",
-   "license": {
-    "name": "언론사 기사(저작권자 보유)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "본문 복제·번역 금지, 사실·수치만",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-13",
-    "evidence": "원문 기사 페이지를 직접 열람(2026-12-13). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-    "attribution_text": "사실·수치 인용: 뉴시스 「계약직 2년 버텨 정규직 됐는데…'수습 중 해고' 정당할까」[법대로](2026.12.12)"
-   },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
-  },
-  {
-   "id": "src_yna_megaregion_labor_20261213",
-   "source_id": "src_yna_megaregion_labor_20261213",
+   "id": "src_yna_restructure_survey_20261213",
+   "source_id": "src_yna_restructure_survey_20261213",
    "source_name": "연합뉴스",
-   "source_title": "입법조사처 \"초광역특구 노동특례, 현행 제도로 대응 가능한지 봐야\"",
-   "source_url": "https://www.yna.co.kr/view/AKR20261212036600530",
+   "source_title": "직장인 5명 중 1명 \"회사서 희망퇴직·권고사직 추진 중\"",
+   "source_url": "https://www.yna.co.kr/view/AKR20261213016100004",
    "published_at": "2026-12-13",
    "license": {
     "name": "언론사 기사(저작권자 보유)",
@@ -2102,18 +1992,18 @@
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-13",
-    "evidence": "원문 기사 페이지를 직접 열람(2026-12-13). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-    "attribution_text": "사실·수치 인용: 연합뉴스 「입법조사처 \"초광역특구 노동특례, 현행 제도로 대응 가능한지 봐야\"」(2026.12.13)"
+    "verified_at": "2026-12-14",
+    "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
+    "attribution_text": "사실·수치 인용: 연합뉴스 「직장인 5명 중 1명 \"회사서 희망퇴직·권고사직 추진 중\"」(2026.12.13)"
    },
    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
   },
   {
-   "id": "src_yna_cpa_exam_ai_20261213",
-   "source_id": "src_yna_cpa_exam_ai_20261213",
+   "id": "src_yna_japan_jobs_20261213",
+   "source_id": "src_yna_japan_jobs_20261213",
    "source_name": "연합뉴스",
-   "source_title": "회계사시험 AI 부정 차단…스마트기기 금지·10년 응시제한 검토",
-   "source_url": "https://www.yna.co.kr/view/AKR20261212044000002",
+   "source_title": "\"일본은 신입 채용 선호\"…취업난에 눈돌리는 한국 청년들",
+   "source_url": "https://www.yna.co.kr/view/AKR20261212046600004",
    "published_at": "2026-12-13",
    "license": {
     "name": "언론사 기사(저작권자 보유)",
@@ -2124,9 +2014,53 @@
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-13",
-    "evidence": "원문 기사 페이지를 직접 열람(2026-12-13). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-    "attribution_text": "사실·수치 인용: 연합뉴스 「회계사시험 AI 부정 차단…스마트기기 금지·10년 응시제한 검토」(2026.12.13)"
+    "verified_at": "2026-12-14",
+    "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
+    "attribution_text": "사실·수치 인용: 연합뉴스 「\"일본은 신입 채용 선호\"…취업난에 눈돌리는 한국 청년들」(2026.12.13)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
+  },
+  {
+   "id": "src_kmib_posting_loophole_20261213",
+   "source_id": "src_kmib_posting_loophole_20261213",
+   "source_name": "국민일보",
+   "source_title": "구인사이트 ‘월 500만원’ 검증에⋯ 499만9999원 수두룩",
+   "source_url": "https://www.kmib.co.kr/article/20261213501445",
+   "published_at": "2026-12-13",
+   "license": {
+    "name": "언론사 기사(저작권자 보유)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "본문 복제·번역 금지, 사실·수치만",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-14",
+    "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
+    "attribution_text": "사실·수치 인용: 국민일보 「구인사이트 ‘월 500만원’ 검증에⋯ 499만9999원 수두룩」(2026.12.13)"
+   },
+   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
+  },
+  {
+   "id": "src_newsis_kosa_voc_20261213",
+   "source_id": "src_newsis_kosa_voc_20261213",
+   "source_name": "뉴시스",
+   "source_title": "KOSA, AI 시대 맞춘 직업계고 교과 개편안 제시",
+   "source_url": "https://www.newsis.com/view/NISX20261213_0003906610",
+   "published_at": "2026-12-13",
+   "license": {
+    "name": "언론사 기사(저작권자 보유)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "본문 복제·번역 금지, 사실·수치만",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-14",
+    "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
+    "attribution_text": "사실·수치 인용: 뉴시스 「KOSA, AI 시대 맞춘 직업계고 교과 개편안 제시」(2026.12.13)"
    },
    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
   },
@@ -2272,6 +2206,7 @@
  },
  "disclaimer": "이 브리핑은 직업상담과 구직 준비를 돕기 위한 사실·수치 요약이며 투자·법률 조언이 아닙니다. 수치는 발표 기관의 기준 시점 값이고 이후 개정될 수 있습니다.",
  "archive_dates": [
+  "2026-12-14",
   "2026-12-13",
   "2026-12-12",
   "2026-12-11",
