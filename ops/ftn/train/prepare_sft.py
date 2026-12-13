@@ -53,6 +53,17 @@ CALC_CLOSURE_IDS = ("FTN1-CS-0081", "FTN1-CS-0372", "FTN1-CS-0373", "FTN1-CS-037
                                   #        3,072 토큰을 넘는 유일한 문답(`FTN1-CS-0368` · 3,204토큰 · 잡음·앞 화면 없음)이
                                   #        빠져 432 → 27스텝/에폭 → 81스텝이 된다(FTN4 §26-2 ②).
 PII = re.compile(r"01[016789][-\s]?\d{3,4}[-\s]?\d{4}|\d{6}[-\s]?[1-4]\d{6}|[\w.+-]+@[\w-]+\.[\w.]+")
+# FTN-4 v28 — «정답 센터가 근거에 없을 때 인용 비우기» 표본(FTN4 §28-1 ①).
+#   v27 의 마지막 «빼야 할 자료» 위반 1문 `INT-CR-003` 은 서빙 근거에 **상담(`talk`) 조각이 하나도 없고**
+#   `triage`·`translator`(이웃 도구)와 `dacum`·`theory`(배경)만 있는 자리인데, 모델은 `triage`+`theory` 를
+#   인용했습니다. 학습 490건 가운데 **기대 센터가 근거에 없는 문답은 거절 120건뿐**(그것도 근거 0)이라
+#   «답할 센터가 없으면 다른 섹터로 채우지 않고 인용을 비운다»(v24 지침 문구)를 배울 표본이 0건이었습니다.
+#   그래서 잡음을 넣은 상담 문답 일부에서 **기대 센터 조각만 빼고** `refs` 를 비워 그 모양을 만듭니다.
+#   답·질문 글자는 한 자도 고치지 않고(뺄 조각 이름을 답이 부르는 문답은 건너뜁니다), 배경·이웃 도구 조각은
+#   그대로 남겨 «다른 근거가 있다고 해서 인용하지는 않는다» 를 함께 가르칩니다.
+ABSENT_SALT = "ftn4-v28-absent"
+ABSENT_RATE = 0.50               # 모양이 잡힌 상담 문답 가운데 절반 — 77건 전부를 비우면 «상담이면 인용 없음»을 배운다
+ABSENT_QTYPES = ("counsel",)
 KEEP_STATUS = {"train", "valid"}
 # FTN-4 v26 — «앞 화면»(따라오는 질문) 표본. 평가 248문 중 20문이 followup 이고 프롬프트에
 # `[앞 화면] …` 줄이 들어 있는데(CTX-011 등), 학습 490건에는 그 줄이 **한 건도** 없었다. 그래서
@@ -179,8 +190,74 @@ def calc_closure(record):
     return bool(CALC_CLOSURE.search(answer))
 
 
+def center_absent(record, rate=ABSENT_RATE, salt=ABSENT_SALT):
+    """기대 센터 조각을 근거에서 빼고 `refs` 를 비운 사본 — v28 표본(FTN4 §28-1 ①).
+
+    상담(`counsel`) 문답에만 쓴다. `distractors.inject()` **뒤**에 부르는 것을 전제하므로, 남는 것은
+    배경(plus 잡음)과 이웃 도구 조각이다 — 서빙 `INT-CR-003`(상담 조각 0 · `triage`·`translator`·
+    `dacum`·`theory`)과 같은 모양이다.
+
+    건너뛰는 자리
+      · 상담이 아니거나 기대 센터(`expect_sectors`)가 없을 때
+      · 빼고 나면 근거가 0 이 될 때(거절 문답을 만드는 셈이다)
+      · 뺄 조각의 자료 이름을 답이 부르고 있을 때(근거와 답이 어긌나는 표본이 된다)
+      · 해시로 고른 `rate` 밖일 때 — 상담 77건을 전부 비우면 «상담이면 인용 없음»을 배운다.
+
+    돌려주는 값 — (사본, info). `info["removed"]` 는 뺀 조각 수 · `info["kept"]` 는 남은 조각 수 ·
+    `info["reason"]` 은 건너뛴 까닭(넣었으면 비었다).
+    """
+    info = {"applied": False, "removed": 0, "kept": 0, "reason": ""}
+    if record.get("qtype") not in ABSENT_QTYPES:
+        info["reason"] = "상담 문답이 아니다"
+        return record, info
+    blocks = citation.evidence_blocks(record.get("input") or "")
+    expect = {str(s) for s in (record.get("expect_sectors") or [])}
+    if len(blocks) < 2 or not expect:
+        info["reason"] = "근거·기대 센터가 없다"
+        return record, info
+    sectors = citation.expected_sectors(record, blocks)
+    keep = [(n, body) for (n, body), s in zip(blocks, sectors) if s not in expect]
+    drop = [(n, body) for (n, body), s in zip(blocks, sectors) if s in expect]
+    if not keep:
+        info["reason"] = "기대 센터가 아닌 조각이 없다"
+        return record, info
+    if not drop:
+        info["reason"] = "기대 센터 조각이 근거에 없다"
+        return record, info
+    answer = record.get("answer") or ""
+    if any(citation.title_name(body) and citation.title_name(body) in answer for _n, body in drop):
+        info["reason"] = "답이 뺄 조각의 이름을 부른다"
+        return record, info
+    digest = hashlib.sha256((str(record.get("id", "?")) + "|" + salt).encode("utf-8")).hexdigest()
+    if int(digest[:8], 16) % 1000 >= int(round(rate * 1000)):
+        info["reason"] = "해시 자리 밖"
+        return record, info
+
+    shaped = dict(record)
+    shaped["input"] = _renumber(record.get("input") or "", keep)
+    shaped["refs"] = []               # 답할 센터가 없으니 인용을 비운다(지침 10번)
+    listed = record.get("evidence")
+    if isinstance(listed, list) and len(listed) == len(blocks):
+        shaped["evidence"] = [entry for entry, s in zip(listed, sectors) if s not in expect]
+    info.update({"applied": True, "removed": len(drop), "kept": len(keep),
+                 "dropped_sectors": sorted({s for s in sectors if s in expect})})
+    return shaped, info
+
+
+def _renumber(text, kept):
+    """근거 블록을 `kept`([(옛 번호, 본문)]) 만 남기고 e1… 로 다시 번호를 매긴 입력 — 본문 글자는 그대로."""
+    first = citation.EVIDENCE_BLOCK.search(text)
+    span_end = 0
+    for match in citation.EVIDENCE_BLOCK.finditer(text):
+        span_end = match.end()
+    rebuilt = "\n".join(f'<evidence id="e{new}">{body}</evidence>'
+                        for new, (_old, body) in enumerate(kept, 1))
+    return text[:first.start()] + rebuilt + text[span_end:]
+
+
 def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, check_leak=True,
-            shape_citations=True, inject_distractors=True, inject_tool=True, attach_pages=True):
+            shape_citations=True, inject_distractors=True, inject_tool=True, attach_pages=True,
+            absent_centers=True):
     """(조립된 레코드, 보고서) — 파일은 쓰지 않는다. 노트북·시험이 이 함수를 부른다.
 
     `shape_citations`(기본 켬) — `citation.apply()` 로 ① 근거 순서 섞기 ② 답이 부른 자료를
@@ -204,6 +281,7 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
     distractor_infos = []
     norm_infos = []
     page_infos = []
+    absent_infos = []
 
     peers = []
     if attach_pages:
@@ -261,6 +339,13 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
                 if base_size <= INJECT_PROMPT_LIMIT:
                     record, dinfo = distractors.inject(record, with_tool=inject_tool)
                     distractor_infos.append(dinfo)
+            if absent_centers:
+                # v28 — 잡음 주입 **뒤**에 기대 센터 조각만 뺀다(서밍 `INT-CR-003` 모양 — §28-1 ①).
+                record, ainfo = center_absent(record)
+                if ainfo.get("applied"):
+                    absent_infos.append({"id": ident, "qtype": record.get("qtype", ""),
+                                         "removed": ainfo["removed"], "kept": ainfo["kept"],
+                                         "sectors": ainfo.get("dropped_sectors", [])})
             if shape_citations:
                 record, info = citation.apply(record)
                 shaped["permuted" if info["permuted"] else "unchanged"] += 1
@@ -335,6 +420,10 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
         "pages": {"attached": len(page_infos), "enabled": bool(attach_pages),
                   "by_qtype": histogram(info["qtype"] for info in page_infos),
                   "samples": page_infos[:5]},
+        "absent_centers": {"applied": len(absent_infos), "enabled": bool(absent_centers),
+                           "rate": ABSENT_RATE,
+                           "removed": sum(info["removed"] for info in absent_infos),
+                           "samples": absent_infos[:5]},
         "refusal_share": round(
             sum(1 for r in out if r["meta"]["style"] == "거절") / len(out), 3) if out else 0.0,
         "drafts_included": sum(1 for r in out if r["meta"]["status"] == "draft"),
@@ -425,6 +514,8 @@ def main(argv=None):
                     help="배경 자료 잡음 주입을 끈다(v20 과 같은 근거 목록으로 재현할 때)")
     ap.add_argument("--no-tool-noise", action="store_true",
                     help="«다른 도구» 조각 주입을 끈다(v22 와 같은 배경 잡음만 남길 때)")
+    ap.add_argument("--no-absent-centers", action="store_true",
+                    help="«정답 센터가 근거에 없을 때 인용 비우기» 변형을 끈다(v27 과 같은 근거 목록으로 재현할 때)")
     ap.add_argument("--dry-run", action="store_true", help="세어 보기만(파일 안 씀)")
     ap.add_argument("--check", action="store_true", help="커밋된 산출물이 지금 입력과 같은지(CI)")
     args = ap.parse_args(argv)
@@ -434,7 +525,7 @@ def main(argv=None):
                            limit=args.limit, check_leak=not args.no_leak_check,
                            shape_citations=not args.no_citation_shape,
                            inject_distractors=not args.no_distractors,
-                           inject_tool=not args.no_tool_noise)
+                           inject_tool=not args.no_tool_noise, absent_centers=not args.no_absent_centers)
     report["fingerprint"] = digest(rows)
     if args.tokenizer:
         report["tokens"] = token_lengths(rows, args.tokenizer, args.max_seq_len)

@@ -175,7 +175,10 @@ CONFIG = {
     # ── 자리 ─────────────────────────────────────────────
     "input_root": "/kaggle/input",  # Dataset 을 붙이면 여기 아래에 풀린다
     "out_dir": "/kaggle/working/out",
-    "merge_after_train": True,      # 병합본까지 만들어 둔다(ZeroGPU 서빙용)
+    "merge_after_train": False,     # v28 — 병합본(7.49GB·21조각)은 매 판 Kaggle 산출물에 남지만 이 작업장의
+                                    #   512MiB 파일 한도(`Errno 27`) 때문에 받을 수 없고, 추론·서빙은 어댑터만 쓴다
+                                    #   (`ops/serve/zerogpu/space/app.py` 가 `WITW_LORA_ADAPTER` 로 병합). 그래서 v28 은
+                                    #   병합 셀을 끄고, 학습 루프(300분·84스텝)와 어댑터 산출만 남긴다(FTN4 §28-1 ⑤).
 }
 print(json.dumps(CONFIG, ensure_ascii=False, indent=2))
 ''')
