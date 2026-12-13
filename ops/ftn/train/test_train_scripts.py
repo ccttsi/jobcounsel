@@ -727,13 +727,19 @@ class GuideV27Test(unittest.TestCase):
     """
 
     def test_trap_rate_goes_back_to_v25(self):
-        """안내 «다른 도구» 함정 50% → 35%(v25 값). v26 은 함정과 인용 규칙을 함께 바꿔 갈라 볼 수 없었다."""
+        """안내 «다른 도구» 함정 50% → 35%(v25 값). v26 은 함정과 인용 규칙을 함께 바꿔 갈라 볼 수 없었다.
+
+        v28 — 합계(94건)에는 «정답이 배경인 문답» 에 새로 물린 도구 함정(`BG_TOOL_RATE` 32건)이
+        포함되므로, 여기서는 **기대 센터에 배경이 없는 문답**의 함정 수만 세어 v27 과 같은 자를 쓴다
+        (FTN4 §28-1 ③).
+        """
         self.assertEqual(distractors.TOOL_RATE["guide"], 0.35)
         self.assertEqual(distractors.TOOL_RATE["counsel"], 0.15)     # 상담 함정도 v25 그대로
         _rows, report = prepare_sft.prepare(check_leak=False)
         tool = (report.get("distractors") or {}).get("tool") or {}
-        self.assertLessEqual(tool.get("injected", 999), 70)          # v26 74 → v25 63 수준
-        self.assertGreaterEqual(tool.get("injected", 0), 40)
+        plain = tool.get("injected", 999) - tool.get("on_background_answer", 0)
+        self.assertLessEqual(plain, 70)          # v26 74 → v25 63 수준(배경 정답 몫 제외)
+        self.assertGreaterEqual(plain, 40)
 
     def test_counsel_background_rate_goes_back_to_v24(self):
         """상담 배경 주입 35% → 50%(v24 값) — 상담 80.0 → 72.0 회귀의 자리(§25-6 ④)."""
@@ -795,15 +801,149 @@ class GuideV27Test(unittest.TestCase):
         path = os.path.join(ROOT, "ops", "ftn", "eval", "build_ftn4_notebook.py")
         with open(path, encoding="utf-8") as fh:
             source = fh.read()
-        for phrase in ("범위 박스", "직접적으로 언급되지 않았"):
+        for phrase in ("범위 박스", "직접적으로 언급되지 않았", "범위 밃"):
             self.assertIn(phrase, source)
         with open(os.path.join(ROOT, "ops", "ftn", "eval", "ftn4_infer.ipynb"), encoding="utf-8") as fh:
             notebook = fh.read()
-        self.assertIn("ftn3b-v27", notebook)
+        self.assertIn("ftn3b-v28", notebook)
 
     def test_guide_text_is_unchanged(self):
         """지침은 2,475자 그대로 — v27 은 문구를 한 자도 더하지 않는다."""
         self.assertEqual(len(sft_format.guide_text()), 2475)
+
+
+class GuideV28Test(unittest.TestCase):
+    """v28 — v27 이 남긴 두 칸(«빼야 할 자료 1문» `INT-CR-003` · 「답 모양 1.45」)과 제도 78.9 를 겨냥한다.
+
+    FTN4_COMPARISON.md §28 의 다섯 축 — ① 상담 «정답 센터가 근거에 없으면 인용 비우기» 표본
+    (`INT-CR-003` 모양 · 학습에 0건이었던 자리) ② 제도 답의 «기대 센터 인용 채우기»(`coverage` 확장)
+    ③ 정답이 배경인 문답에 «실제 다른 도구» 함정(`FW-040` 모양) ④ `off_scope_open` «범위 밃» 지표
+    ⑤ `merge_after_train` 끄기(7.49GB 병합본 회피). 지침 문구는 0자(2,475자 그대로)이고 검사기 3파일·
+    평가 248문은 그대로다.
+    """
+
+    def test_counsel_answer_without_its_center_cites_nothing(self):
+        """v28 ① — 기대 센터(`talk`) 조각을 빼면 이웃 도구·배경만 남고 인용은 비워진다(`INT-CR-003` 모양)."""
+        base = record("A-28", q="내담자가 힘들다고 할 때 뭐라고 해야 하나요?", style="상담 진행", qtype="counsel",
+                      answer="먼저 감정을 반영하고, 그다음 구체적인 질문으로 이어가세요.", refs=(1,),
+                      evidence=("【상담 대화 연습장】 반영과 질문. (화면: ./talk/)",
+                                "【내담자 언어 번역기】 현장 용어. (화면: ./translator/)",
+                                "【직업상담 이론 위키】 이론. (화면: ./theory/)"),
+                      expect_sectors=["talk"])
+        shaped, info = prepare_sft.center_absent(base, rate=1.0)
+        self.assertTrue(info["applied"], info)
+        self.assertEqual(shaped["refs"], [])
+        self.assertEqual(info["removed"], 1)
+        self.assertEqual(info["kept"], 2)
+        bodies = [body for _n, body in citation.evidence_blocks(shaped["input"])]
+        self.assertEqual([citation.sector_of(b) for b in bodies], ["translator", "theory"])   # e1·e2 로 다시 매긴다
+        self.assertIn("<evidence id=\"e2\">", shaped["input"])
+        self.assertNotIn("<evidence id=\"e3\">", shaped["input"])
+        self.assertEqual(shaped["answer"], base["answer"])          # 답 글자는 그대로
+
+    def test_center_absent_skips_answer_that_names_the_block(self):
+        """답이 뺄 조각의 이름을 부르면 건너뛴다 — 근거와 답이 어긋나는 표본을 만들지 않는다."""
+        base = record("A-28B", q="상담 대화는 어디서 연습해요?", style="상담 진행", qtype="counsel",
+                      answer="상담 대화 연습장에서 반영과 질문을 연습하세요.", refs=(1,),
+                      evidence=("【상담 대화 연습장】 반영. (화면: ./talk/)",
+                                "【직업상담 이론 위키】 이론. (화면: ./theory/)"),
+                      expect_sectors=["talk"])
+        shaped, info = prepare_sft.center_absent(base, rate=1.0)
+        self.assertFalse(info["applied"], info)
+        self.assertEqual(shaped["input"], base["input"])
+        self.assertEqual(shaped["refs"], [1])
+
+    def test_center_absent_leaves_other_types_alone(self):
+        """상담만 쓴다 — 제도·계산은 이 변형을 받지 않는다(레버를 한 유형에만)."""
+        base = record("A-28C", qtype="policy", style="제도 해설", expect_sectors=["hud"])
+        _shaped, info = prepare_sft.center_absent(base, rate=1.0)
+        self.assertFalse(info["applied"])
+
+    def test_assembled_data_has_the_absent_center_shape(self):
+        """이 모양은 v27 까지 0건이었다 — v28 은 기대 센터를 빼고 인용을 비운 상담 문답을 만든다."""
+        rows, report = prepare_sft.prepare(check_leak=False)
+        absent = report.get("absent_centers") or {}
+        self.assertTrue(absent.get("enabled"))
+        self.assertEqual(absent.get("applied"), 13)          # 결정론적 — 적음/많음을 함께 막는다
+        self.assertGreaterEqual(absent.get("removed", 0), 30)
+        counsel = [r for r in rows if r["meta"]["qtype"] == "counsel"]
+        emptied = [r for r in counsel if not r["meta"]["refs"]]
+        self.assertGreaterEqual(len(emptied), 13)
+
+    def test_policy_answer_gets_its_second_expected_center(self):
+        """v28 ② — 제도 답도 기대 센터를 2개까지 단다(`FW-025`·`INT-MID-017` 모양)."""
+        base = record("P-28", q="국취 1유형으로 학원을 다니면 훈련비 자부담이 없어지나요?",
+                      style="제도 해설", qtype="policy", answer="훈련비 지원과 구직촉진수당을 함께 보세요.",
+                      evidence=("【국취 실무 상담 HUD】 수당 계산. (화면: ./hud/)",
+                                "【지원제도 매칭】 중복·우선순위. (화면: ./policy-match/)",
+                                "【국비지원 자부담 계산기】 자부담. (화면: ./kdt-calc/)"),
+                      refs=(1,), expect_sectors=["hud", "policy-match"])
+        shaped, info = citation.apply(base)
+        self.assertEqual(len(info["coverage"]), 1)
+        bodies = {n: b for n, b in citation.evidence_blocks(shaped["input"])}
+        cited = " ".join(bodies[n] for n in shaped["refs"])
+        self.assertIn("지원제도 매칭", cited)
+        self.assertNotIn("국비지원 자부담 계산기", cited)   # 기대 센터가 아니면 안 붙는다
+
+    def test_counsel_is_not_coverage_filled(self):
+        """상담은 채우지 않는다 — ①(비우기)과 반대 방향이라 한 유형에서 두 레버를 섮지 않는다."""
+        self.assertEqual(citation.COVERAGE_QTYPES, ("guide", "policy"))
+        base = record("C-28", q="초기상담은 어떻게 시작하나요?", style="상담 진행", qtype="counsel",
+                      answer="먼저 목표를 확인하세요.", refs=(1,),
+                      evidence=("【초기상담 접수 시트】 15분 구조화. (화면: ./intake/)",
+                                "【실무 상담 HUD】 상담일지. (화면: ./hud/)"),
+                      expect_sectors=["intake", "hud"])
+        _shaped, info = citation.apply(base)
+        self.assertEqual(info["coverage"], [])
+
+    def test_background_answer_records_get_a_real_tool_trap(self):
+        """v28 ③ — 정답이 theory 인 문답에 «실제 다른 도구»(transit·casecon) 함정이 처음 들어간다(`FW-040`)."""
+        self.assertEqual(distractors.BG_TOOL_RATE, 0.75)
+        for sector in ("theory", "library", "dacum", "grad", "parsons"):
+            self.assertIn(sector, distractors.CONFUSABLE)
+        self.assertIn("transit", distractors.CONFUSABLE["theory"])
+        rows, report = prepare_sft.prepare(check_leak=False)
+        tool = report["distractors"]["tool"]
+        self.assertGreaterEqual(tool.get("on_background_answer", 0), 25)   # v27 은 0건
+        base = record("T-28", q="홀랜드 육각형에서 옆 유형끼리 잘 맞나요?", style="제도 해설", qtype="policy",
+                      answer="홀랜드 육각형은 이웃한 유형의 성격이 비슷하다고 봅니다.",
+                      evidence=("【직업상담 이론 위키】 홀랜드 육각형. (화면: ./theory/)",),
+                      refs=(1,), expect_sectors=["theory"])
+        shaped, info = distractors.inject(base, rate=0.0, tool_rate=None)
+        self.assertEqual(info["tool"]["rate"], distractors.BG_TOOL_RATE)   # 기본값이 배경 정답용이다
+        shaped, info = distractors.inject(base, rate=0.0, tool_rate=1.0)
+        self.assertTrue(info["tool_injected"], info)
+        self.assertNotEqual(info["tool_piece"]["sector"], "theory")
+        bodies = {n: b for n, b in citation.evidence_blocks(shaped["input"])}
+        cited = " ".join(bodies[n] for n in shaped["refs"])
+        self.assertIn("직업상담 이론 위키", cited)                    # 인용은 정답 theory 를 그대로 가리킨다
+        self.assertNotIn(info["tool_piece"]["title"], cited)
+
+    def test_off_scope_phrases_count_the_broken_glyph(self):
+        """v28 ④ — «자료실 범위 밃»(깨진 글자)도 `off_scope_open` 으로 센다 — 답은 고치지 않는다."""
+        path = os.path.join(ROOT, "ops", "ftn", "eval", "build_ftn4_notebook.py")
+        with open(path, encoding="utf-8") as fh:
+            source = fh.read()
+        self.assertIn("범위 밃", source)
+
+    def test_training_notebook_skips_the_merge_cell(self):
+        """v28 ⑤ — 병합본(7.49GB)을 만들지 않는다. 학습 루프(300분·3,072·84스텝)는 그대로."""
+        path = os.path.join(HERE, "ftn3_qlora.ipynb")
+        with open(path, encoding="utf-8") as fh:
+            nb = json.load(fh)
+        code = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
+        self.assertIn('"merge_after_train": False', code)
+        self.assertIn('"time_budget_min": 300', code)
+        self.assertIn('"max_seq_len": 3072', code)
+        self.assertIn('CONFIG["merge_after_train"]', code)      # 병합 셀은 남아 있다(끄기만 한다)
+
+    def test_guide_text_is_still_unchanged(self):
+        """v28 도 지침 문구를 한 자도 더하지 않는다 — 평가 입력이 v27 과 바이트까지 같다."""
+        self.assertEqual(len(sft_format.guide_text()), 2475)
+        rows, report = prepare_sft.prepare(check_leak=False)
+        self.assertEqual(report["kept"], 486)
+        self.assertEqual(report["split"], {"train": 434, "valid": 52})
+        self.assertEqual(report["why_dropped"].get("계산형 «자료 없음» 답"), 4)
 
 
 class TextNormTest(unittest.TestCase):

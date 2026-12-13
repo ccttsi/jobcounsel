@@ -14,6 +14,14 @@
   것» 을 고르는 법만 배운 셈입니다. 그래서 v23 은 **«낱말은 겹치지만 답이 아닌 다른 도구» 조각**을
   안내 근거에 섞는다(`kind: "tool"`, `build_distractor_pool.py` 가 색인에서 만든다).
 
+무엇을 하나(v28):
+  · **정답이 배경인 문답에 «실제 다른 도구» 함정을 물린다** — `CONFUSABLE` 에 배경 다섯 센터(理論·서재·데이컴·
+    대학원·파슨스)의 이웃을 더하고 그런 문답에만 `BG_TOOL_RATE`(0.75)로 도구 조각을 넣는다. v27 이 그 자리에
+    넣은 것은 배경 잡음뿐이었고 도구 함정은 0건이었다 — theory 정답 `FW-040` 의 서밍 근거(theory 셋 + casecon +
+    transit)와 다른 모양이라 `transit` 만 인용하는 습관을 못 고쳤다(§27-4 ③).
+  · **나머지 레버는 v27 그대로** — 안내 도구 함정 35% · 안내 배경 30% · 상담 배경 50% · 상담 도구 15% ·
+    배경 무게 6:8:8:5:3 · 상담 배경 1조각. 이번 판에서 잡음 수를 또 바꾸면 함정 효과를 가를 수 없다.
+
 무엇을 하나(v27):
   · **«다른 도구» 함정을 되돌린다** — 안내 주입 50% → **35%**(74 → 약 63건). v26 은 «인용 자리 세는 규칙»과
     «함정 수»를 **함께** 늘려 어느 쪽이 안내 90.1(91.4 → 90.1)을 만들었는지 가를 수 없었습니다(§25-6).
@@ -99,6 +107,12 @@ TOOL_RATE = {"guide": 0.35, "counsel": 0.15, "policy": 0.10, "calc": 0.05}
 # v27 — 안내 50% → 35%(v25 값). 74건짜리 함정과 «기대 센터 인용 채우기» 를 동시에 바꾼 v26 이 안내를
 #   91.4 → 90.1 로 내렸으니(§25-6), 함정만 v25 수준으로 되돌려 규칙 하나만 남기고 잰다.
 TOOL_DEFAULT_RATE = 0.05
+# v28 — «정답이 배경 섹터인 문답»(43건)에는 **실제 다른 도구** 함정을 따로 물린다(FTN4 §28-1 ③).
+#   v27 은 그 자리에 배경 잡음만 넣었고(`BG_ANSWER_RATE`), 도구 함정은 `CONFUSABLE` 에 배경 센터 항목이
+#   없어 **0건**이었습니다. theory 정답 `FW-040` 의 서빙 근거는 theory 셋 + `casecon` + `transit` 인데
+#   모델이 `transit` 만 인용한 자리라, «정답 theory 옆 에 실제 다른 도구가 있는» 표본을 처음 만듭니다.
+#   (기본 `TOOL_RATE` 는 그대로 — 안내 함정 수가 안내 점수를 흔드는 자리라 안내는 건드리지 않습니다.)
+BG_TOOL_RATE = 0.75
 # «낱말은 겹치지만 답이 아닌 이웃 도구» — 섹터마다 헷갈리는 이웃을 적어 둔다(v23).
 #   v22 안내 3문의 모양을 그대로 따른다: 제도 매칭(policy-match) ↔ 고용24 안내판(portals) · 자격증 도감(cert) ↔
 #   환승노선도(transit) · 통계(reality) ↔ 노동시장 산책(labor). 자료실 색인(assistant/data/index.json)의
@@ -141,6 +155,13 @@ CONFUSABLE = {
     "portfolio": ["interview", "surgery", "trait-flip"],
     "trait-flip": ["interview", "surgery", "values"],
     "layer-merge": ["surgery", "interview", "posting"],
+    # v28 — 정답이 배경 섹터인 문답용 이웃(§28-1 ③). 배경이 정답일 때 모델이 고른 자리는 «질문 낱말과 겹치는
+    #   실제 도구» 였다(`FW-040` theory + `transit` · 사례개념화 `casecon`). 그 자리를 학습 근거에 세워 둔다.
+    "theory": ["transit", "casecon", "talk"],
+    "library": ["transit", "portals", "labor"],
+    "dacum": ["transit", "portals", "hud"],
+    "grad": ["univ", "careernet", "transit"],
+    "parsons": ["taxonomy", "careernet", "transit"],
 }
 # 섹터 고르는 무게 — v20 서빙 입력 29문에 섞여 온 배경 조각 수(theory 11 · dacum 6 · library 6 · grad 4 · parsons 1).
 SECTOR_WEIGHT = {"theory": 6, "dacum": 8, "library": 8, "grad": 5, "parsons": 3}
@@ -324,7 +345,8 @@ def inject(record, rate=None, salt=SALT, count=None, tool_rate=None, with_tool=T
     qtype = record.get("qtype", "")
     info = {"injected": False, "sector": "", "title": "", "position": 0, "count": 0, "qtype": qtype,
             "rate": RATE.get(qtype, DEFAULT_RATE) if rate is None else rate,
-            "tool": {}, "tool_injected": False}
+            "tool": {}, "tool_injected": False,
+            "bg_answer": bool({str(s) for s in (record.get("expect_sectors") or [])} & set(BACKGROUND))}
     if len(blocks) < 1:
         return dict(record), info
 
@@ -366,11 +388,14 @@ def inject(record, rate=None, salt=SALT, count=None, tool_rate=None, with_tool=T
             used.add(row["title"])
             chosen.append(row)
 
-    # ② «다른 도구» 조각(v23) — 낱말이 겹치는 것 하나
+    # ② «다른 도구» 조각(v23) — 낱말이 겹치는 것 하나. v28 — 정답이 배경인 문답은 `BG_TOOL_RATE`
     tool_row = None
-    if with_tool and should_inject_tool(ident, qtype, tool_rate):
+    rate_tool = tool_rate
+    if rate_tool is None:
+        rate_tool = BG_TOOL_RATE if expect & set(BACKGROUND) else TOOL_RATE.get(qtype, TOOL_DEFAULT_RATE)
+    if with_tool and should_inject_tool(ident, qtype, rate_tool):
         tool_row = pick_tool(record, blocks, expect, seed)
-    info["tool"] = {"rate": TOOL_RATE.get(qtype, TOOL_DEFAULT_RATE) if tool_rate is None else tool_rate,
+    info["tool"] = {"rate": round(rate_tool, 2),
                     "picked": bool(tool_row),
                     "sector": tool_row["sector"] if tool_row else "",
                     "title": tool_row["title"] if tool_row else ""}
@@ -456,4 +481,6 @@ def stats(infos):
                                                                if i.get("qtype") == q and int(i.get("count") or 0) > 1)
                                                         for q in sorted({i.get("qtype", "") for i in injected})},
             "tool": {"injected": len(tools), "by_sector": dict(sorted(by_tool_sector.items())),
+                     "on_background_answer": sum(1 for i in tools if i.get("bg_answer")),
+                     "bg_rate": BG_TOOL_RATE,
                      "rate": dict(TOOL_RATE)}}

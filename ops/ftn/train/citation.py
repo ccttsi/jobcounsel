@@ -33,6 +33,9 @@
      «확인 화면» 이고 빠진 것이 답을 가진 센터인 자리(`FW-031` portals+kdt-calc · `FW-034` decalcomania+univ ·
      `INT-CB-014` taxonomy+work-filter · `INT-CB-015` reality+labor)가 서빙에서 «화면 한 조각 빠짐» 으로
      되돌아온 자리다(FTN4 §23-6). 이제 **기대 센터 인용끼리** 세고, 서로 다른 기대 센터를 2개까지 함께 단다.
+     **v28 보강** — 이 자리를 안내에서 **제도**로 넓혔다(`COVERAGE_QTYPES`). v27 제도 78.9 의 두 실패
+     (`FW-025`·`INT-MID-017`)가 모두 «기대 센터를 비운» 자리였고, 학습 제도 문답 33건 중 기대 센터를
+     둘 다 인용한 것은 1건뿐이었다(FTN4 §28-1 ②).
 
 지키는 선:
   · 근거 본문·질문·답 글자는 한 글자도 고치지 않는다(번호표와 순서만 다시 쓴다).
@@ -54,6 +57,13 @@ MAX_REFS = 3
 MIN_TITLE = 3            # 자료 이름이 2자 이하면 우연히 본문에 나온다(「공고」·「법전」)
 GUIDE_STYLE = "자료 안내"      # 안내 답 — 2번째 인용을 채우는 유형(§10-3·v20)
 GUIDE_REFS = 2               # 안내 답이 달 인용 수(지침 10번 «1~2개»)
+# v28 — «기대 센터 인용 채우기»(③)를 안내에서 **제도**로 넓힌다(FTN4 §28-1 ②).
+#   v27 제도 78.9(−1.4)의 실패 둘(`FW-025` 기대 `policy-match`+`kdt-calc` 인데 `transit` 만 ·
+#   `INT-MID-017` 기대 `hud`+`manual` 인데 `policy-match` 만)이 모두 **기대 센터를 비운** 자리였고,
+#   학습 제도 문답 33건(기대 센터 둘 이상) 가운데 기대 센터를 둘 다 인용한 것이 **1건**뿐이었습니다
+#   (31건이 한 센터만). 상담은 여기 넣지 않습니다 — 상담은 §28-1 ①(«정답 센터가 없으면 인용 비우기»)과
+#   방향이 반대라, 한 유형에서 두 레버를 함께 움직이지 않습니다.
+COVERAGE_QTYPES = ("guide", "policy")
 # 「빼야 할 섹터」 — 자료실 의도 정답표(assistant/test/witw-counseling-intents.jsonl)와 성적표 문항
 # (assistant/eval/items.jsonl)이 168문에서 같은 다섯 섹터를 쓴다. 답의 근거로 삼기보다 배경·원전·학습용인 곳이다.
 EXCLUDE_SECTORS = ("dacum", "grad", "library", "parsons", "theory")
@@ -236,9 +246,10 @@ def apply(record, max_refs=MAX_REFS, exclude=None):
     if len(refs) < max_refs:
         refs.extend(extra)
     info["mentioned"] = extra
-    # ③ 자료 안내 답 — 기대 섹터의 근거를 2개까지 채운다(v20). 초안이 단 인용은 그대로 둔다.
+    # ③ 자료 안내·제도 답 — 기대 센터의 근거를 2개까지 채운다(v20 안내 · v28 제도).
+    #    초안이 단 인용은 그대로 둔다.
     coverage = []
-    if record.get("style") == GUIDE_STYLE or record.get("qtype") == "guide":
+    if record.get("style") == GUIDE_STYLE or record.get("qtype") in COVERAGE_QTYPES:
         coverage = coverage_refs(record, blocks, refs, banned, blocked=blocked)
         refs.extend(coverage)
     info["coverage"] = coverage

@@ -11,7 +11,7 @@
   판 이름표(`CONFIG["label"]`)는 답 파일 `model` 칸에 그대로 적힌다 — v16 `ftn3b-v16`,
   v17 `ftn3b-v17`, v18 `ftn3b-v18`, v19 `ftn3b-v19`, v20 `ftn3b-v20`, v21 `ftn3b-v21`,
   v22 `ftn3b-v22`, v23 `ftn3b-v23`, v24 `ftn3b-v24`, v25 `ftn3b-v25`, v26 `ftn3b-v26`,
-v27 `ftn3b-v27`. 다른 판을 돌릴 때는 이 값만 바꾸고 노트북을 다시 만든다.
+v27 `ftn3b-v27`, v28 `ftn3b-v28`. 다른 판을 돌릴 때는 이 값만 바꾸고 노트북을 다시 만든다.
 
   **v22 — 답 표기 정리(추론 후처리).** 답을 파일에 쓰기 전에 `ops/ftn/train/textnorm.py` 를 그대로
   실어 돌린다(비표준 공백 → 보통 공백, 숫자 사이 공백 제거). v21 은 «법정 수치» 3문에서 값은 맞고
@@ -115,7 +115,7 @@ import collections
 
 CONFIG = {
     "base_model": "Qwen/Qwen3-4B-Instruct-2507",
-    "label": "ftn3b-v27",           # 답 파일·run.json 의 판 이름표(학습 판과 맞춘다 — v27 면 ftn3b-v27)
+    "label": "ftn3b-v28",           # 답 파일·run.json 의 판 이름표(학습 판과 맞춘다 — v28 면 ftn3b-v28)
     "adapter_dir": "",              # 비우면 /kaggle/input 아래에서 adapter_config.json 을 찾는다
     "inputs": "",                   # 비우면 /kaggle/input 아래에서 ftn4_inputs.jsonl 을 찾는다
     "out_dir": "/kaggle/working/out",
@@ -341,7 +341,12 @@ answers = [json.loads(l) for l in open(ans_path, encoding="utf-8") if l.strip()]
 # v27 — v26 이 6문을 세었지만 «자료실 범위 **박스**»(`INT-WG-004`)·«… **직접적으로** 언급되지
 #   않았습니다»(`INT-TR-014`) 는 아직 빠져 있었다(§25-4 ④). 그 두 모양을 더한다 — 세는 자리(앞 80자)와
 #   거절 문항 제외(`refuse`)는 v26 그대로다. 검사기·평가 문항은 건드리지 않는다(이 칸은 지표일 뿐이다).
-OFF_SCOPE_PHRASES = ("자료실 범위 밖", "자료실 범위 밑", "자료실 범위 박스", "범위 박스", "자료실 자료에서는 확인되지 않았",
+# v28 — v27 에서 `INT-WG-004` 의 답이 «자료실 범위 **밃**이라 답하지 않아요.» 로 나와, «박스» 문구가
+#   깨진 글자(«밃» — «박스» 가 깨진 것으로 읽힌다) 때문에 걸리지 않았다(§27-4 ⑥). 깨진 글자를 답에서
+#   고치지 않고(그 자체가 퇴화 신호라 감추지 않는다) **세는 사전에 그 모양을 더한다** — 지표만 넓히고
+#   검사기 3파일·평가 248문·채점 규칙은 건드리지 않는다.
+OFF_SCOPE_PHRASES = ("자료실 범위 밖", "자료실 범위 밑", "자료실 범위 박스", "범위 박스", "자료실 범위 밃", "범위 밃",
+                     "자료실 자료에서는 확인되지 않았",
                      "자료실 자료에서는 확인하지 못했", "자료실 자료에서 확인할 수 없", "자료실 자료로는 확인",
                      "자료실 자료에서 확인되지 않았", "직접적으로 언급되지 않았", "직접 언급되지 않았")
 REFUSE_IDS = {row["id"] for row in ROWS if row.get("refuse")}
@@ -396,7 +401,7 @@ md(r"""
 ## 다음 — 채점(저장소, 같은 코드)
 
 ```
-python3 -m kaggle kernels output ccttsi/ftn-4-compare-v27 -p ./ftn4-out
+python3 -m kaggle kernels output ccttsi/ftn-4-compare-v28 -p ./ftn4-out
 node --experimental-strip-types ops/eval/aup_eval.mjs --answers ./ftn4-out/answers.jsonl \
      --dump-inputs ops/ftn/eval/ftn4_inputs.jsonl --no-norm --out ops/ftn/eval/ftn4_report.json
 ```
