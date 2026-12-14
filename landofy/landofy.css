@@ -372,7 +372,8 @@ html[data-jc-tone="sepia"] .lf-brand-sub {
 .lf-console {
   max-width: 1520px;
   margin: 0 auto;
-  padding: 1.5rem clamp(1rem, 2.5vw, 2rem) 5.5rem;
+  /* 하단 도크(bottom 10px+safe-area) 위로 마지막 본문이 올라오게 safe-area만큼 더 비운다(2026-12-14 하단 가림 점검) */
+  padding: 1.5rem clamp(1rem, 2.5vw, 2rem) calc(5.5rem + env(safe-area-inset-bottom));
   display: grid;
   grid-template-columns: 336px minmax(0, 1fr);
   gap: 1.5rem;
@@ -1081,7 +1082,7 @@ html[data-jc-tone="sepia"] .lf-track-row[aria-selected="true"] {
   .lf-bento { grid-template-columns: 1fr; }
 }
 @media (max-width: 899px) {
-  .lf-console { grid-template-columns: 1fr; padding: 0.85rem 0.9rem 5.8rem; gap: 1rem; }
+  .lf-console { grid-template-columns: 1fr; padding: 0.85rem 0.9rem calc(5.8rem + env(safe-area-inset-bottom)); gap: 1rem; }
   .lf-deck { position: static; min-height: 0; padding: 1rem; }
   .lf-turntable { flex-direction: row; text-align: left; padding: 0.8rem 0.95rem; }
   .lf-vinyl-wrap { width: 4.4rem; height: 4.4rem; }

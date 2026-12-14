@@ -122,7 +122,8 @@ body.a-root{background:var(--bg);color:var(--ink);font-family:var(--sans);font-s
     linear-gradient(rgba(40,42,48,.4) 1px,transparent 1px) 0 0/100% 32px,
     linear-gradient(90deg,rgba(40,42,48,.4) 1px,transparent 1px) 0 0/32px 100%;
   -webkit-mask-image:linear-gradient(#000 0,#000 30%,transparent 85%);mask-image:linear-gradient(#000 0,#000 30%,transparent 85%)}
-.a-shell{position:relative;z-index:1;max-width:1680px;margin:0 auto;padding:0 clamp(14px,3vw,40px) 56px}
+/* 하단 고정 요소(도구함 단추 52px+여백 16px, 안내 띠)가 마지막 본문을 가리지 않게 아래 여백을 그 높이보다 크게 둔다(2026-12-14 하단 가림 점검) */
+.a-shell{position:relative;z-index:1;max-width:1680px;margin:0 auto;padding:0 clamp(14px,3vw,40px) calc(88px + env(safe-area-inset-bottom))}
 
 /* 머리말. 스크롤하는 동안 매 프레임 다시 흐리게 만들던 backdrop-filter는 뺀다(휴대폰 GPU 부담).
    색은 그대로 두고 불투명도만 97%로 올린다. 뒤에 지나가는 글이 비치지 않을 만큼만 바꾼다. */
@@ -864,7 +865,7 @@ html[data-jc-auth="in"] [data-auth="out"]{display:none!important}
 
 .a-foot-note{margin-top:clamp(32px,4vw,56px);padding-top:18px;border-top-width:1px;color:var(--dim);font-size:13px;line-height:1.7;display:grid;gap:6px;max-width:80em}
 /* 큰 화면: 안내 한 줄과 「기준 개정·저작권 안내」 접이를 한 줄에 — 첫 화면 아래로 의미 없이 길어지던 끝자락을 줄인다(1280 화면 1.58 → 1.5 이하, C1-33) */
-@media (min-width:900px){.a-foot-note{margin-top:24px;grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:24px;max-width:none}.a-foot-note>p{margin:12px 0 0}.a-foot-more[open]{grid-column:1/-1}.a-shell{padding-bottom:28px}}
+@media (min-width:900px){.a-foot-note{margin-top:24px;grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:24px;max-width:none}.a-foot-note>p{margin:12px 0 0}.a-foot-more[open]{grid-column:1/-1}.a-shell{padding-bottom:calc(88px + env(safe-area-inset-bottom))}}
 .a-foot-more summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-weight:650;color:var(--muted)}
 .a-foot-more[open] p{margin-top:4px}
 
