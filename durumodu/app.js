@@ -403,6 +403,7 @@
   function initTabs() {
     var tabs = document.querySelectorAll('.dm-folder-tab');
     var panels = document.querySelectorAll('.dm-panel');
+    var scoreCell = document.querySelector('.dm-score-cell');
     var ink = document.getElementById('dm-tab-ink');
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -418,6 +419,11 @@
         var target = tab.getAttribute('data-tab');
         tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
         panels.forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + target); });
+        if (scoreCell) {
+          var showScore = target === 'compliance';
+          scoreCell.style.visibility = showScore ? '' : 'hidden';
+          scoreCell.setAttribute('aria-hidden', showScore ? 'false' : 'true');
+        }
         moveTabInk(tab);
       });
     });
