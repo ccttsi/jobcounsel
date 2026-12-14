@@ -1,86 +1,116 @@
 {
  "schema_version": "1.4.0",
- "updated_at": "2026-12-14T23:08:03+09:00",
+ "updated_at": "2026-12-15T07:16:40+09:00",
  "edition": {
-  "date": "2026-12-14",
-  "weekday": "월",
-  "title": "정년은 65세로, 승진은 AI로 — 청년 자리는 어디에",
-  "subtitle": "한은 정년연장 보고서·10대 그룹 AI 인사 기준·AI 엔지니어 경력직 85.9%·일본 취업 2,257명을 한 장으로.",
+  "date": "2026-12-15",
+  "weekday": "화",
+  "title": "고용은 늘고 청년은 빠졌다 — 소득으로 바뀌는 고용보험",
+  "subtitle": "11월 고용보험 +27만8천명·29세 이하 51개월째 감소·2027년 소득기준 전환·전 국민 AI 개시를 한 장으로.",
   "reading_minutes": 3,
   "data_status": "ok",
   "data_status_note": null
  },
  "headline_metrics": [
   {
-   "id": "hm_kr_ai_engineer_exp",
-   "label": "AI 엔지니어 공고 경력직",
-   "value": 85.9,
-   "unit": "%",
-   "value_text": "85.9%",
-   "base_value": 128,
-   "base_unit": "건",
-   "direction": "flat",
-   "period": "2026년 7월",
-   "delta_from": "전체 공고 대비",
-   "source_id": "src_ajunews_ai_engineer_20261213",
+   "id": "hm_kr_insured",
+   "label": "고용보험 상시가입자",
+   "value": 27.8,
+   "unit": "만명",
+   "value_text": "+27.8만명",
+   "base_value": 1593.4,
+   "base_unit": "만명",
+   "direction": "up",
+   "period": "2026년 11월",
+   "delta_from": "전년동월",
+   "source_id": "src_moel_insured_202611",
    "track": "B",
    "edition": "kr-0700",
-   "updated_at": "2026-12-14T07:16:00+09:00",
-   "run_id": "br-20261214-0716",
-   "spark": null
+   "updated_at": "2026-12-15T07:16:40+09:00",
+   "run_id": "br-20261215-0716",
+   "spark": {
+    "labels": [
+     "7월",
+     "8월",
+     "9월",
+     "10월",
+     "11월"
+    ],
+    "values": [
+     27.8,
+     27.8,
+     28.8,
+     28.7,
+     27.8
+    ],
+    "unit": "만명"
+   }
   },
   {
-   "id": "hm_kr_restructure_hope",
-   "label": "희망퇴직 계획·추진",
-   "value": 19.8,
-   "unit": "%",
-   "value_text": "19.8%",
-   "base_value": 1000,
-   "base_unit": "명",
-   "direction": "flat",
-   "period": "2026년 9월 조사",
-   "delta_from": "직장인 응답",
-   "source_id": "src_yna_restructure_survey_20261213",
-   "track": "B",
-   "edition": "kr-0700",
-   "updated_at": "2026-12-14T07:16:00+09:00",
-   "run_id": "br-20261214-0716",
-   "spark": null
-  },
-  {
-   "id": "hm_kr_japan_jobs",
-   "label": "해외 취업자 중 일본",
-   "value": 2257,
-   "unit": "명",
-   "value_text": "2,257명",
-   "base_value": 6607,
-   "base_unit": "명",
-   "direction": "flat",
-   "period": "2025년",
-   "delta_from": "전체의 34.2%",
-   "source_id": "src_yna_japan_jobs_20261213",
-   "track": "B",
-   "edition": "kr-0700",
-   "updated_at": "2026-12-14T07:16:00+09:00",
-   "run_id": "br-20261214-0716",
-   "spark": null
-  },
-  {
-   "id": "hm_kr_voc_employment",
-   "label": "직업계고 졸업자 취업률",
-   "value": 55.2,
-   "unit": "%",
-   "value_text": "55.2%",
+   "id": "hm_kr_youth_insured",
+   "label": "29세 이하 가입자",
+   "value": -5.2,
+   "unit": "만명",
+   "value_text": "-5.2만명",
    "base_value": null,
    "base_unit": null,
    "direction": "down",
-   "period": "2025년",
-   "delta_from": "2020년 이후 최저",
-   "source_id": "src_newsis_kosa_voc_20261213",
+   "period": "2026년 11월",
+   "delta_from": "전년동월",
+   "source_id": "src_moel_insured_202611",
    "track": "B",
    "edition": "kr-0700",
-   "updated_at": "2026-12-14T07:16:00+09:00",
-   "run_id": "br-20261214-0716",
+   "updated_at": "2026-12-15T07:16:40+09:00",
+   "run_id": "br-20261215-0716",
+   "spark": null
+  },
+  {
+   "id": "hm_kr_jobseeker_ratio",
+   "label": "고용24 구인배수",
+   "value": 0.46,
+   "unit": "배",
+   "value_text": "0.46",
+   "base_value": null,
+   "base_unit": null,
+   "direction": "up",
+   "period": "2026년 11월",
+   "delta_from": "전년동월(0.43)",
+   "source_id": "src_moel_insured_202611",
+   "track": "B",
+   "edition": "kr-0700",
+   "updated_at": "2026-12-15T07:16:40+09:00",
+   "run_id": "br-20261215-0716",
+   "spark": {
+    "labels": [
+     "2023.11",
+     "2024.11",
+     "2025.11",
+     "2026.11"
+    ],
+    "values": [
+     0.63,
+     0.46,
+     0.43,
+     0.46
+    ],
+    "unit": "배"
+   }
+  },
+  {
+   "id": "hm_kr_youth_pension",
+   "label": "청년 첫 연금보험료 사전신청",
+   "value": 100101,
+   "unit": "명",
+   "value_text": "10만101명",
+   "base_value": null,
+   "base_unit": null,
+   "direction": "up",
+   "period": "2026년 12월 14일",
+   "delta_from": "접수 75일",
+   "source_id": "src_mohw_youth_pension_20261214",
+   "track": "A",
+   "edition": "kr-0700",
+   "updated_at": "2026-12-15T07:16:40+09:00",
+   "run_id": "br-20261215-0716",
    "spark": null
   }
  ],
@@ -251,8 +281,32 @@
    "theme_id": "th-youth-employment-gap",
    "title": "청년 고용 사각지대",
    "summary": "취업자 총수는 늘어도 청년층만 빠지는 구조가 이어진다. 청년 고용률·구직단념·첫 일자리 정책을 한 묶음으로 보고, 상담에서는 \"몇 살이라서\"가 아니라 \"어느 업종·직무에서 빠졌는지\"를 먼저 확인한다.",
-   "updated_at": "2026-12-14T23:08:03+09:00",
+   "updated_at": "2026-12-15T07:16:40+09:00",
    "items": [
+    {
+     "issue_id": "iss-kr-youth-playground-2026",
+     "title": "청년 플레이그라운드 — 훈련 수료 뒤 전형 단계별 탈락을 진단하는 6개 거점 공모",
+     "source": {
+      "source_name": "고용노동부(정책브리핑 전재)",
+      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793633"
+     },
+     "license": {
+      "name": "공공누리 미부착(고용노동부 보도자료 전재)",
+      "type": "KOGL-NONE",
+      "url": "https://www.kogl.or.kr/info/license.do",
+      "scope": "본문 복제·번역 금지, 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-15",
+      "evidence": "정책브리핑 해당 페이지 하단 고지가 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」이고 본문은 「고용노동부의 보도자료를 전재하여 제공함을 알려드립니다」다(2026-12-15 직접 확인). 공공누리 표지가 없어 트랙 A에서 빼고 트랙 B로 내렸다.",
+      "attribution_text": "사실·수치 인용: 고용노동부 「훈련 수료 청년의 마지막 취업 빈틈, 청년 플레이그라운드에서 끝까지 지원」(2026.12.14)"
+     },
+     "first_seen": "2026-12-15",
+     "last_updated": "2026-12-15",
+     "track": "B"
+    },
     {
      "issue_id": "iss-uk-cbi-employment-trends-2026",
      "title": "영국 기업 44%, 신입보다 경력직 — 채용 자신감은 15%로",
@@ -396,30 +450,6 @@
      "first_seen": "2026-12-01",
      "last_updated": "2026-12-06",
      "track": "B"
-    },
-    {
-     "issue_id": "iss-de-entry-level-2026",
-     "title": "독일 인사담당 29% \"신입 안 뽑는다\" — 이유는 AI가 아니라 비용·경력 선호",
-     "source": {
-      "source_name": "The Local (독일)",
-      "source_url": "https://www.thelocal.de/20261201/why-german-employers-say-theyre-not-hiring-beginners"
-     },
-     "license": {
-      "name": "언론사 기사(본문 재게시·번역 불가, 사실·수치만 인용)",
-      "type": "PRESS",
-      "url": null,
-      "scope": "사실·수치 요약만. 원문 문장 복제·번역 없음(직접인용 15단어 이내)",
-      "attribution_required": true,
-      "commercial_use": "unknown",
-      "modification": "not_allowed",
-      "verified": true,
-      "verified_at": "2026-12-01",
-      "evidence": "The Local 기사 페이지에 재사용 허락 표시 없음(2026-12-01 직접 확인) — 트랙 B로 내려 사실·수치만 새로 썼다. 원자료는 ifo연구소·스텝스톤(Stepstone) 조사 보도자료(2026-12-01).",
-      "attribution_text": "자료: The Local, \"Why German employers say they're not hiring beginners\"(2026-12-01), 원자료 ifo Institut·Stepstone"
-     },
-     "first_seen": "2026-12-01",
-     "last_updated": "2026-12-01",
-     "track": "B"
     }
    ]
   },
@@ -427,8 +457,32 @@
    "theme_id": "th-employment-indicators-ui",
    "title": "고용 지표·실업급여 변화",
    "summary": "구인·실업·고용보험·임금 지표와 실업급여 수급 조건이 함께 움직인다. 수치 하나가 아니라 지표 간 방향이 어긋나는 지점을 읽어야 상담에서 \"지금 지원해도 되는가\"를 판단할 수 있다.",
-   "updated_at": "2026-12-12T23:22:48+09:00",
+   "updated_at": "2026-12-15T07:16:40+09:00",
    "items": [
+    {
+     "issue_id": "iss-kr-income-based-ui-2027",
+     "title": "2027년 1월 소득기반 고용보험 시행 — 월 80만원이 가입 기준, 보수 합산 허용",
+     "source": {
+      "source_name": "뉴스핌",
+      "source_url": "https://www.newspim.com/news/view/20261214001170"
+     },
+     "license": {
+      "name": "언론사 기사(저작권자 보유)",
+      "type": "PRESS",
+      "url": null,
+      "scope": "본문 복제·번역 금지, 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-15",
+      "evidence": "원문 기사 페이지를 직접 열람(2026-12-15). 기사 문장을 옮기지 않고 사실·수치만 새로 썼다(직접인용 0).",
+      "attribution_text": "사실·수치 인용: 뉴스핌 「[60초 노동정책] 내년부터 '월 80만원' 소득 있으면 고용보험 가입」(2026.12.15)"
+     },
+     "first_seen": "2026-12-15",
+     "last_updated": "2026-12-15",
+     "track": "B"
+    },
     {
      "issue_id": "iss-us-ui-cyberattack-2026",
      "title": "AI 기반 공격으로 미 17개 주 실업보험 시스템 중단 — 감찰국 형사수사",
@@ -572,24 +626,6 @@
      "first_seen": "2026-11-18",
      "last_updated": "2026-11-18",
      "track": "A"
-    },
-    {
-     "issue_id": "iss-kr-wage-stagnation",
-     "title": "KDI 「기업 생산성 분석으로 살펴본 실질임금 정체의 배경과 시사점」",
-     "source": {
-      "source_name": "재정경제부·한국개발연구원(KDI)",
-      "source_url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156789396"
-     },
-     "license": {
-      "type": "KOGL-1",
-      "name": "공공누리 제1유형(출처표시)",
-      "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
-      "verified": true,
-      "verified_at": "2026-11-17"
-     },
-     "first_seen": "2026-11-17",
-     "last_updated": "2026-11-17",
-     "track": "A"
     }
    ]
   }
@@ -598,579 +634,580 @@
   {
    "id": "c01",
    "order": 1,
-   "theme_key": "th-pension-social",
-   "theme_label": "퇴직과 사회안전망",
-   "region": "kr",
-   "track": "B",
-   "category": "국내 고용지표",
-   "title": "정년 65세, 한은은 후생·재정 모두 개선이라 했다",
-   "kicker": "정년 60→65세 · 85세까지 산다면 퇴직 후 생활 25년→20년",
-   "three_step": {
-    "what": "한국은행이 12월 14일 국회에 제출한 「정년 연장이 재정 건전성과 근로자 및 은퇴자의 후생에 미치는 영향」 보고서에서 법정 정년을 60세에서 65세로 늘리면 근로자와 은퇴자의 후생, 재정 건전성이 모두 개선된다고 결론 내렸다. 국회에 제출된 미공개 공동 연구다.",
-    "evidence": "정년을 5년에 걸쳐 매년 1세씩 65세로 올리는 경우가 60세로 유지하는 경우보다 국내총생산(GDP) 대비 정부부채 비율이 낮게 추산됐다. 85세까지 산다고 가정하면 퇴직 후 생활 기간이 60세 퇴직 시 25년에서 65세 퇴직 시 20년으로 줄어 소비 여력이 커진다. 다만 청년 신규 채용 축소 가능성과 연공형 임금체계는 분석에 넣지 않았고, 2025년 4월 한은 연구는 고령 근로자 1명이 늘 때 청년 근로자가 0.4~1.5명 줄었다고 추정했다.",
-    "implication": "정년 연장을 「청년 자리 감소」로만 설명하지 말고, 50대 후반 내담자에게는 65세까지 일한다는 전제로 재고용 기준과 직무 전환 조건을 회사에 먼저 확인하라고 안내하라."
-   },
-   "key_numbers": [
-    {
-     "label": "정년 연장 폭",
-     "value": "5년",
-     "delta": "60세→65세",
-     "period": "올 12월 발의안 기준 2029~2037년"
-    },
-    {
-     "label": "퇴직 후 생활",
-     "value": "25년→20년",
-     "delta": "-5년",
-     "period": "85세까지 산다고 가정"
-    },
-    {
-     "label": "고령 1명당 청년 감소",
-     "value": "0.4~1.5명",
-     "delta": "",
-     "period": "2025년 한은 연구"
-    },
-    {
-     "label": "GDP 대비 정부부채",
-     "value": "낮아짐",
-     "delta": "60세 유지 대비",
-     "period": "65세 연장 시 추계"
-    }
-   ],
-   "chart_data": {
-    "type": "bar",
-    "unit": "년",
-    "labels": [
-     "60세 정년",
-     "65세 정년"
-    ],
-    "series": [
-     {
-      "name": "퇴직 후 남은 생활(85세까지 산다고 가정)",
-      "values": [
-       25,
-       20
-      ],
-      "emphasis": true
-     }
-    ],
-    "reference_value": null,
-    "note": "한국은행·학계 공동 연구(2026-12-14 국회 제출)의 예시. 85세까지 사는 경우 60세 퇴직은 25년, 65세 퇴직은 20년.",
-    "source_id": "src_yna_bok_retirement_20261214"
-   },
-   "tags": [
-    "정년연장",
-    "고령고용",
-    "재정"
-   ],
-   "ncs": [
-    "직업상담서비스"
-   ],
-   "source": {
-    "id": "src_yna_bok_retirement_20261214",
-    "source_id": "src_yna_bok_retirement_20261214",
-    "source_name": "연합뉴스",
-    "source_title": "\"정년 65세로 늘리면 근로자·은퇴자 모두 이득\"…한은 연구",
-    "source_url": "https://www.yna.co.kr/view/AKR20261212049900002",
-    "published_at": "2026-12-14",
-    "license": {
-     "name": "언론사 기사(저작권자 보유)",
-     "type": "PRESS",
-     "url": null,
-     "scope": "본문 복제·번역 금지, 사실·수치만",
-     "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
-     "verified": true,
-     "verified_at": "2026-12-14",
-     "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-     "attribution_text": "사실·수치 인용: 연합뉴스 「\"정년 65세로 늘리면 근로자·은퇴자 모두 이득\"…한은 연구」(2026.12.14)"
-    },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
-   },
-   "edition": "kr-0700",
-   "updated_at": "2026-12-14T07:16:00+09:00",
-   "run_id": "br-20261214-0716",
-   "counselor_question": "지금 다니는 회사에서 65세까지 일한다면, 그때까지 어떤 직무와 자격을 더 갖추고 싶으세요?",
-   "labor_walk": true,
-   "labor_walk_topic": "퇴직·사회안전망"
-  },
-  {
-   "id": "c02",
-   "order": 2,
-   "theme_key": "th-ai-labor",
-   "theme_label": "AI와 직무 재편",
-   "region": "kr",
-   "track": "B",
-   "category": "AI·직무",
-   "title": "10대 그룹 7곳, AI 못 쓰면 승진이 어렵다",
-   "kicker": "삼성 임원 MBO 최대 20점 · HD현대 2027년 승진부터 AI 리터러시 의무",
-   "three_step": {
-    "what": "중앙일보가 삼성·SK·현대차·LG·한화 등 국내 주요 10개 그룹을 설문한 결과 7곳이 인사에 AI 역량을 반영했거나 반영할 예정이라고 12월 14일 보도했다. 한화에어로스페이스는 스타트업 출신인 1990년생 김도균 상무를 AI 전환(AX) 책임자로 영입했다.",
-    "evidence": "삼성전자는 임원 목표관리(MBO) 평가에 「AX 역량 제고」 항목을 넣고 배점을 최대 20점으로 확대했고, LG전자는 연구개발·생산·품질 직군에서 AX 역량인증을 진급 최소자격으로 쓴다. 포스코는 정보기술(IT) 역량 시험을 승진 필수 요건으로 지정했고, HD현대는 2027년 승진 심사부터 AI 리터러시 교육 이수를 의무화한다. GS는 전무 이상 승진 자기소개서에 AI 활용 역량과 성과를 적게 했다.",
-    "implication": "구직자·재직자에게 AI 교육 이수를 이력서의 한 줄로 남기게 하고, 지원하는 회사의 승진·평가 기준에 AI 역량 항목이 있는지 함께 확인시켜라."
-   },
-   "key_numbers": [
-    {
-     "label": "AI 역량 인사 반영",
-     "value": "10곳 중 7곳",
-     "delta": "",
-     "period": "2026년 12월 설문"
-    },
-    {
-     "label": "삼성 임원 MBO 배점",
-     "value": "최대 20점",
-     "delta": "AX 역량 제고 항목",
-     "period": "2026년"
-    },
-    {
-     "label": "HD현대 승진 요건",
-     "value": "AI 리터러시 교육",
-     "delta": "의무화",
-     "period": "2027년 승진 심사부터"
-    }
-   ],
-   "chart_data": {
-    "type": "bar",
-    "unit": "곳",
-    "labels": [
-     "AI 역량 반영·예정",
-     "미반영"
-    ],
-    "series": [
-     {
-      "name": "주요 10개 그룹",
-      "values": [
-       7,
-       3
-      ],
-      "emphasis": true
-     }
-    ],
-    "reference_value": null,
-    "note": "중앙일보 2026-12-14 설문(삼성·SK·현대차·LG·한화 등 10개 그룹).",
-    "source_id": "src_joongang_ai_promotion_20261214"
-   },
-   "tags": [
-    "AI",
-    "승진",
-    "인사평가"
-   ],
-   "ncs": [
-    "직업상담서비스"
-   ],
-   "source": {
-    "id": "src_joongang_ai_promotion_20261214",
-    "source_id": "src_joongang_ai_promotion_20261214",
-    "source_name": "중앙일보",
-    "source_title": "[단독] 36세 AI임원 등판…10대 그룹 7곳, AI 못쓰면 승진 못한다",
-    "source_url": "https://www.joongang.co.kr/article/25487208",
-    "published_at": "2026-12-14",
-    "license": {
-     "name": "언론사 기사(저작권자 보유)",
-     "type": "PRESS",
-     "url": null,
-     "scope": "본문 복제·번역 금지, 사실·수치만",
-     "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
-     "verified": true,
-     "verified_at": "2026-12-14",
-     "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-     "attribution_text": "사실·수치 인용: 중앙일보 「[단독] 36세 AI임원 등판…10대 그룹 7곳, AI 못쓰면 승진 못한다」(2026.12.14)"
-    },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
-   },
-   "edition": "kr-0700",
-   "updated_at": "2026-12-14T07:16:00+09:00",
-   "run_id": "br-20261214-0716",
-   "counselor_question": "지금 회사나 지원하려는 회사의 승진·평가 기준에 AI 활용 역량이 들어 있는지 확인해 보셨나요?",
-   "labor_walk": true,
-   "labor_walk_topic": "AI와 직무"
-  },
-  {
-   "id": "c03",
-   "order": 3,
-   "theme_key": "th-skills-training",
-   "theme_label": "재취업과 직업훈련",
-   "region": "kr",
-   "track": "B",
-   "category": "채용시장",
-   "title": "AI 엔지니어 공고 128건 중 110건이 경력직",
-   "kicker": "경력직 85.9% · 신입 14.1% · 3년 이상 요구 64.9%",
-   "three_step": {
-    "what": "한국직업능력연구원이 12월 13일 공개한 「AI 엔지니어 인력 양성 방안: 표준훈련과정 개발을 중심으로」 보고서에 따르면, 올해 7월 원티드·점핏·사람인에 올라온 AI 엔지니어 채용공고 128건 가운데 110건(85.9%)이 경력직을 요구했고 신입 지원이 가능한 공고는 18건(14.1%)이었다.",
-    "evidence": "원티드·점핏 공고 94건을 분석하면 3년 이상 경력을 요구한 공고가 61건(64.9%)이고, 5년 이상만 32건(34.0%)이었다. 산업계·학계·교육훈련기관 전문가 55명 가운데 85.5%는 향후 3년 AI 엔지니어 수요가 늘 것으로, 76.4%는 인력 확보가 어렵다고 답했다. 그 원인은 「전문성·복합 실무역량 부족」 57.1%가 「교육·양성체계 미흡」 26.2%를 앞섰다.",
-    "implication": "AI 직무를 준비하는 내담자에게는 수료증보다 배포·운영까지 담은 프로젝트 결과물을 먼저 만들게 하고, 신입 공고가 적다는 전제로 인턴·계약직 우회 경로를 함께 설계하라."
-   },
-   "key_numbers": [
-    {
-     "label": "AI 엔지니어 공고",
-     "value": "128건",
-     "delta": "",
-     "period": "2026년 7월 3개 플랫폼"
-    },
-    {
-     "label": "경력직 요구",
-     "value": "85.9%",
-     "delta": "110건",
-     "period": "2026년 7월"
-    },
-    {
-     "label": "3년 이상 경력 요구",
-     "value": "64.9%",
-     "delta": "94건 중 61건",
-     "period": "2026년 7월"
-    },
-    {
-     "label": "표준훈련과정 제안",
-     "value": "1,000시간",
-     "delta": "30%는 현장 프로젝트",
-     "period": "연구진 제언"
-    }
-   ],
-   "chart_data": {
-    "type": "bar",
-    "unit": "건",
-    "labels": [
-     "경력직",
-     "신입"
-    ],
-    "series": [
-     {
-      "name": "AI 엔지니어 채용공고 128건",
-      "values": [
-       110,
-       18
-      ],
-      "emphasis": true
-     }
-    ],
-    "reference_value": null,
-    "note": "2026년 7월 원티드·점핏·사람인 게시 공고. 한국직업능력연구원 보고서(2026-12-13 보도).",
-    "source_id": "src_ajunews_ai_engineer_20261213"
-   },
-   "tags": [
-    "AI 엔지니어",
-    "경력직",
-    "직업훈련"
-   ],
-   "ncs": [
-    "직업상담서비스"
-   ],
-   "source": {
-    "id": "src_ajunews_ai_engineer_20261213",
-    "source_id": "src_ajunews_ai_engineer_20261213",
-    "source_name": "아주경제",
-    "source_title": "AI 인재 부족하다는데…채용공고 5건 중 4건은 ‘경력직’ 요구",
-    "source_url": "https://www.ajunews.com/view/20261213140439220",
-    "published_at": "2026-12-13",
-    "license": {
-     "name": "언론사 기사(저작권자 보유)",
-     "type": "PRESS",
-     "url": null,
-     "scope": "본문 복제·번역 금지, 사실·수치만",
-     "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
-     "verified": true,
-     "verified_at": "2026-12-14",
-     "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-     "attribution_text": "사실·수치 인용: 아주경제 「AI 인재 부족하다는데…채용공고 5건 중 4건은 ‘경력직’ 요구」(2026.12.13)"
-    },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
-   },
-   "edition": "kr-0700",
-   "updated_at": "2026-12-14T07:16:00+09:00",
-   "run_id": "br-20261214-0716",
-   "counselor_question": "지원하려는 AI 직무가 요구하는 경력 연차와 지금의 프로젝트 경험을 나란히 놓으면 무엇이 비어 있나요?",
-   "labor_walk": true,
-   "labor_walk_topic": "훈련·재취업"
-  },
-  {
-   "id": "c04",
-   "order": 4,
-   "theme_key": "th-macro-economy",
-   "theme_label": "거시경제와 고용",
-   "region": "kr",
-   "track": "B",
-   "category": "국내 고용지표",
-   "title": "직장인 5명 중 1명, 회사가 희망퇴직 추진 중",
-   "kicker": "희망퇴직 19.8% · 권고사직 19.5% · 채용 축소 28%",
-   "three_step": {
-    "what": "직장갑질119가 여론조사기관 글로벌리서치에 의뢰해 19세 이상 직장인 1,000명을 2026년 9월 1~7일 조사한 결과를 12월 13일 발표했다. 자기 회사에서 희망퇴직이 계획되거나 추진되고 있다는 응답이 19.8%, 권고사직은 19.5%, 정리해고는 16.2%였다.",
-    "evidence": "신규 채용 중단·축소가 계획되거나 추진 중이라는 응답은 28.0%였다. 월급 500만원 이상 직장인의 희망퇴직·권고사직 응답률(31.7%)은 150만원 미만(10.1%)의 3배였고, 300인 이상 사업장(31.0%)은 5인 미만(6.6%)의 4.7배였다. 향후 1년 안에 자신이 구조조정 대상이 될 가능성이 있다고 본 응답은 32.8%로, 30~300인 사업장이 41.4%로 가장 높았다.",
-    "implication": "구조조정 우려를 말하는 내담자에게는 남을지 옮길지를 먼저 정하게 하고, 실업급여·전직 지원 제도를 확인하는 동시에 지금 회사 안에서 옮길 수 있는 직무를 한 가지 적게 하라."
-   },
-   "key_numbers": [
-    {
-     "label": "희망퇴직 계획·추진",
-     "value": "19.8%",
-     "delta": "",
-     "period": "2026년 9월 조사"
-    },
-    {
-     "label": "권고사직",
-     "value": "19.5%",
-     "delta": "",
-     "period": "2026년 9월 조사"
-    },
-    {
-     "label": "채용 중단·축소",
-     "value": "28.0%",
-     "delta": "",
-     "period": "2026년 9월 조사"
-    },
-    {
-     "label": "1년 내 대상 가능성",
-     "value": "32.8%",
-     "delta": "30~300인 41.4%",
-     "period": "2026년 9월 조사"
-    }
-   ],
-   "chart_data": {
-    "type": "bar",
-    "unit": "%",
-    "labels": [
-     "희망퇴직",
-     "권고사직",
-     "정리해고",
-     "채용 축소"
-    ],
-    "series": [
-     {
-      "name": "회사에서 계획·추진 중이라는 응답(복수응답)",
-      "values": [
-       19.8,
-       19.5,
-       16.2,
-       28.0
-      ],
-      "emphasis": true
-     }
-    ],
-    "reference_value": null,
-    "note": "직장갑질119·글로벌리서치, 19세 이상 직장인 1,000명 대상 2026년 9월 1~7일 조사(2026-12-13 발표).",
-    "source_id": "src_yna_restructure_survey_20261213"
-   },
-   "tags": [
-    "구조조정",
-    "희망퇴직",
-    "고용불안"
-   ],
-   "ncs": [
-    "직업상담서비스"
-   ],
-   "source": {
-    "id": "src_yna_restructure_survey_20261213",
-    "source_id": "src_yna_restructure_survey_20261213",
-    "source_name": "연합뉴스",
-    "source_title": "직장인 5명 중 1명 \"회사서 희망퇴직·권고사직 추진 중\"",
-    "source_url": "https://www.yna.co.kr/view/AKR20261213016100004",
-    "published_at": "2026-12-13",
-    "license": {
-     "name": "언론사 기사(저작권자 보유)",
-     "type": "PRESS",
-     "url": null,
-     "scope": "본문 복제·번역 금지, 사실·수치만",
-     "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
-     "verified": true,
-     "verified_at": "2026-12-14",
-     "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-     "attribution_text": "사실·수치 인용: 연합뉴스 「직장인 5명 중 1명 \"회사서 희망퇴직·권고사직 추진 중\"」(2026.12.13)"
-    },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
-   },
-   "edition": "kr-0700",
-   "updated_at": "2026-12-14T07:16:00+09:00",
-   "run_id": "br-20261214-0716",
-   "counselor_question": "회사에서 구조조정 이야기가 나올 때, 남을지 옮길지 판단하는 기준은 무엇인가요?",
-   "labor_walk": true,
-   "labor_walk_topic": "거시경제와 고용"
-  },
-  {
-   "id": "c05",
-   "order": 5,
    "theme_key": "th-youth-employment",
    "theme_label": "청년 고용",
    "region": "kr",
    "track": "B",
-   "category": "채용시장",
-   "title": "일본 취업 2,257명, 해외 취업자 셋 중 하나",
-   "kicker": "해외 취업자 6,607명 중 34.2% · 미국 958명의 2배",
+   "category": "국내 고용지표",
+   "title": "고용보험 27만8천명 늘었지만 29세 이하는 51개월째 줄었다",
+   "kicker": "상시가입자 1,593만4천명(+1.8%) · 29세 이하 -5만2천명",
    "three_step": {
-    "what": "한국산업인력공단 통계를 보면 지난해 해외 취업자 6,607명 가운데 일본 취업자가 2,257명(34.2%)으로 가장 많았다. 미국(958명)의 두 배가 넘는 규모로, 국내에서 원하는 일자리를 찾지 못한 청년들이 신입 채용 문이 넓은 일본으로 눈을 돌리고 있다고 연합뉴스가 12월 13일 보도했다.",
-    "evidence": "한국경영자총협회에 따르면 2023년 기준 10인 이상 사업장 대졸 초임은 구매력평가(PPP) 환율 기준 한국이 4만5,401달러(약 6,030만원)로 일본 3만4,794달러(약 4,620만원)보다 1,400만원 이상 높다. 그런데도 일본행이 늘어나는 것은 일본 기업이 신입에게 3~4개월, 길게는 6개월의 연수를 제공하고 잠재력과 인품을 보는 「포텐셜 채용」을 하기 때문으로 분석됐다.",
-    "implication": "해외 취업을 저울질하는 내담자에게는 임금 차이(약 1,400만원)와 언어·정착 비용을 함께 계산하게 하고, 일본 기업이 요구하는 일본어 수준과 직무 경험을 확인해 6개월 단위 준비 계획을 세우게 하라."
+    "what": "고용노동부가 12월 14일 「2026년 11월 고용행정 통계로 본 노동시장 동향」을 발표했다. 고용보험 상시가입자는 11개월 연속 20만명대 후반 증가를 이어갔지만, 29세 이하 가입자만 다시 줄었다.",
+    "evidence": "11월 말 기준 고용보험 상시가입자는 1,593만4천명으로 전년 동월보다 27만8천명(1.8%) 늘었다. 늘어난 27만8천명 가운데 60세 이상이 19만3천명이고, 29세 이하는 5만2천명 줄어 51개월 연속 감소다. 34세 이하(417만2천명)도 2만명 줄어 33개월 연속 감소다. 제조업은 1만7천명 늘어 4개월 연속 증가했고, 건설업은 8천명 줄어 40개월 연속 감소했다. 고용24 신규구인은 17만2천명으로 9.0% 늘어 구인배수가 0.46(전년 0.43)으로 올랐고, 구직급여 지급액은 8,598억원으로 8.6% 늘었다.",
+    "implication": "29세 이하 내담자에게는 「경력 채용과 AI 확산으로 주니어 자리가 줄었다」는 이번 통계를 근거로, 직무 폭이 넓고 경력으로 이어지는 첫 자리를 먼저 정하도록 안내하라."
    },
    "key_numbers": [
     {
-     "label": "일본 취업자",
-     "value": "2,257명",
-     "delta": "해외 취업자의 34.2%",
-     "period": "2025년"
+     "label": "고용보험 상시가입자",
+     "value": "1,593만4천명",
+     "delta": "+27만8천명(+1.8%)",
+     "period": "2026년 11월 말"
     },
     {
-     "label": "미국 취업자",
-     "value": "958명",
-     "delta": "일본의 2배 이상 규모",
-     "period": "2025년"
+     "label": "29세 이하 가입자 증감",
+     "value": "-5만2천명",
+     "delta": "51개월 연속 감소",
+     "period": "2026년 11월"
     },
     {
-     "label": "해외 취업자 전체",
-     "value": "6,607명",
-     "delta": "",
-     "period": "2025년"
+     "label": "60세 이상 증가",
+     "value": "+19만3천명",
+     "delta": "전체 증가분의 약 70%",
+     "period": "2026년 11월"
     },
     {
-     "label": "대졸 초임 격차",
-     "value": "1,400만원",
-     "delta": "한국이 높음",
-     "period": "2023년 PPP 기준"
+     "label": "고용24 구인배수",
+     "value": "0.46",
+     "delta": "+0.03(전년 0.43)",
+     "period": "2026년 11월"
+    }
+   ],
+   "chart_data": {
+    "type": "diverging_bar",
+    "unit": "만명",
+    "labels": [
+     "29세 이하",
+     "40대",
+     "50대",
+     "30대",
+     "60세 이상"
+    ],
+    "series": [
+     {
+      "name": "연령별 고용보험 가입자 증감",
+      "values": [
+       -5.2,
+       0.3,
+       4.5,
+       9.0,
+       19.3
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": 0,
+    "note": "전년 동월비. 원표는 천명 단위(29세 이하 -52 · 40대 3 · 50대 45 · 30대 90 · 60세 이상 193). 고용노동부 2026년 11월 고용행정 통계.",
+    "source_id": "src_moel_insured_202611"
+   },
+   "tags": [
+    "고용보험",
+    "청년",
+    "고령층",
+    "제조업"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_moel_insured_202611",
+    "source_id": "src_moel_insured_202611",
+    "source_name": "고용노동부(정책브리핑 전재)",
+    "source_title": "2026년 11월 고용행정 통계로 본 노동시장 동향",
+    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793632",
+    "published_at": "2026-12-14",
+    "license": {
+     "name": "공공누리 미부착(고용노동부 보도자료 전재)",
+     "type": "KOGL-NONE",
+     "url": "https://www.kogl.or.kr/info/license.do",
+     "scope": "본문 복제·번역 금지, 사실·수치만",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-15",
+     "evidence": "정책브리핑 해당 페이지 하단 고지가 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」이고 본문은 「고용노동부의 보도자료를 전재하여 제공함을 알려드립니다」다(2026-12-15 직접 확인). 공공누리 표지가 없어 트랙 A에서 빼고 트랙 B로 내렸다.",
+     "attribution_text": "사실·수치 인용: 고용노동부 「2026년 11월 고용행정 통계로 본 노동시장 동향」(2026.12.14)"
+    },
+    "usage": "보도자료·통계표의 수치만 추려 새로 쓴 3줄 요약과 도표. 본문 복제·번역 없음."
+   },
+   "edition": "kr-0700",
+   "updated_at": "2026-12-15T07:16:40+09:00",
+   "run_id": "br-20261215-0716",
+   "issue_id": "iss-kr-insured-nov2026",
+   "counselor_question": "지금 노린 일자리가 5년 뒤에도 남아 있을 직무인지, 그 직무에서 경력으로 쌓이는 게 무엇인지 함께 적어 볼까요?",
+   "labor_walk": true,
+   "labor_walk_topic": "청년·중장년 고용"
+  },
+  {
+   "id": "c02",
+   "order": 2,
+   "theme_key": "th-employment-service",
+   "theme_label": "고용서비스와 상담",
+   "region": "kr",
+   "track": "B",
+   "category": "국내 고용행정",
+   "title": "훈련 마치고도 막힌 취업 — 청년 플레이그라운드 6개 거점",
+   "kicker": "오프라인 5·온라인 1개소 내외 · 2027년 1월 18일까지 공모",
+   "three_step": {
+    "what": "고용노동부가 12월 14일부터 2027년 1월 18일까지 취업지원 프로그램을 수료한 청년의 취업을 돕는 「청년 플레이그라운드」 운영기관을 공모한다. 서류·인적성·AI 면접·임원 면접까지 전형 단계별로 왜 탈락하는지 기업 관점에서 진단해 보완한다.",
+    "evidence": "오프라인 거점 5개소 내외와 온라인 거점 1개소 내외를 특정 권역에 치우치지 않게 고른다. K-뉴딜 아카데미·청년도약 부트캠프·미래내일 일경험·KDT를 수료한 청년은 선발형으로, 그 밖의 청년은 거점 공간과 강연형 멘토링·커뮤니티를 자율형으로 이용한다. 12월 21일 서울고용노동청에서 사업 설명회를 열고, 서류·인터뷰 심사를 거쳐 1월 중 최종 선정한다.",
+    "implication": "훈련을 수료하고도 구직이 길어지는 내담자에게 이 사업을 먼저 알리고, 지역 훈련기관·취업컨설팅 기관에는 1월 18일 17시 공모 마감을 안내하라."
+   },
+   "key_numbers": [
+    {
+     "label": "선정 거점",
+     "value": "6개소 내외",
+     "delta": "오프라인 5·온라인 1",
+     "period": "2027년 사업"
+    },
+    {
+     "label": "공모 마감",
+     "value": "2027-01-18",
+     "delta": "17시 직접 제출",
+     "period": "2026년 12월 14일 공고"
+    },
+    {
+     "label": "선발형 대상 훈련",
+     "value": "4개",
+     "delta": "K-뉴딜·청년도약 부트캠프·미래내일 일경험·KDT",
+     "period": "수료 후 취업 준비 청년"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "개소",
+    "labels": [
+     "오프라인 거점",
+     "온라인 거점"
+    ],
+    "series": [
+     {
+      "name": "청년 플레이그라운드 거점(내외)",
+      "values": [
+       5,
+       1
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "고용노동부 「청년 플레이그라운드 운영기관 공모」(2026-12-14). 5개소 내외·1개소 내외로 공고된 계획값.",
+    "source_id": "src_moel_youth_playground_2026"
+   },
+   "tags": [
+    "청년",
+    "취업지원",
+    "훈련수료",
+    "면접"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_moel_youth_playground_2026",
+    "source_id": "src_moel_youth_playground_2026",
+    "source_name": "고용노동부(정책브리핑 전재)",
+    "source_title": "훈련 수료 청년의 마지막 취업 빈틈, 청년 플레이그라운드에서 끝까지 지원",
+    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793633",
+    "published_at": "2026-12-14",
+    "license": {
+     "name": "공공누리 미부착(고용노동부 보도자료 전재)",
+     "type": "KOGL-NONE",
+     "url": "https://www.kogl.or.kr/info/license.do",
+     "scope": "본문 복제·번역 금지, 사실·수치만",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-15",
+     "evidence": "정책브리핑 해당 페이지 하단 고지가 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」이고 본문은 「고용노동부의 보도자료를 전재하여 제공함을 알려드립니다」다(2026-12-15 직접 확인). 공공누리 표지가 없어 트랙 A에서 빼고 트랙 B로 내렸다.",
+     "attribution_text": "사실·수치 인용: 고용노동부 「훈련 수료 청년의 마지막 취업 빈틈, 청년 플레이그라운드에서 끝까지 지원」(2026.12.14)"
+    },
+    "usage": "사업 개요·거점 수·공모 일정 등 사실만 추려 새로 쓴 3줄 요약. 본문 복제·번역 없음."
+   },
+   "edition": "kr-0700",
+   "updated_at": "2026-12-15T07:16:40+09:00",
+   "run_id": "br-20261215-0716",
+   "issue_id": "iss-kr-youth-playground-2026",
+   "counselor_question": "훈련은 마쳤는데 서류·면접에서 계속 막힌다면, 어느 단계에서 왜 떨어지는지 스스로 진단해 본 적이 있나요?",
+   "labor_walk": true,
+   "labor_walk_topic": "고용서비스·채용"
+  },
+  {
+   "id": "c03",
+   "order": 3,
+   "theme_key": "th-pension-social",
+   "theme_label": "퇴직과 사회안전망",
+   "region": "kr",
+   "track": "B",
+   "category": "국내 고용행정",
+   "title": "2027년 1월부터 고용보험, 근로시간 대신 소득 — 월 80만원",
+   "kicker": "월 보수 80만원 이상이면 가입 · 여러 일 소득 합산도 가능",
+   "three_step": {
+    "what": "고용노동부가 12월 15일 내년 1월부터 고용보험 가입 기준을 근로시간에서 소득으로 바꾼다고 밝혔다. 김영훈 장관이 유튜브 채널로 공개한 정책 설명 영상에서 밝힌 내용으로, 프리랜서와 N잡러도 보호 범위에 들어온다.",
+    "evidence": "현행 기준은 월 60시간 이상(60시간 미만이라도 3개월 이상) 근로다. 2027년 1월부터는 근로시간과 관계없이 월 보수 80만원 이상이면 가입할 수 있고, 80만원에 못 미치는 일을 2개 이상 해도 모든 소득을 합산해 80만원을 넘으면 가입된다. 사업주는 국세청에만 신고하면 보험료 산정까지 처리된다. 80만원 기준은 주 15시간 일하는 신규 가입자의 월 보수 평균이 79만원이던 점을 고려해 정해졌다.",
+    "implication": "프리랜서·N잡러·단시간 내담자가 실업급여 사각지대에 있는지 확인하고, 2027년 1월부터 달라지는 소득 기준 가입과 보수 합산 신청을 함께 안내하라."
+   },
+   "key_numbers": [
+    {
+     "label": "새 가입 기준",
+     "value": "월 80만원",
+     "delta": "현행 월 60시간 → 소득",
+     "period": "2027년 1월 시행"
+    },
+    {
+     "label": "보수 합산",
+     "value": "가능",
+     "delta": "합산 80만원 이상이면 가입",
+     "period": "2027년 1월 시행"
+    },
+    {
+     "label": "기준 설정 근거",
+     "value": "79만원",
+     "delta": "주 15시간 신규 가입자 월 보수 평균",
+     "period": "고용노동부 입법예고(2026.7.10)"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "만원",
+    "labels": [
+     "주 15시간 신규 가입자 평균 월보수",
+     "2027년 소득 기준"
+    ],
+    "series": [
+     {
+      "name": "월 보수(만원)",
+      "values": [
+       79,
+       80
+      ],
+      "emphasis": false
+     }
+    ],
+    "reference_value": null,
+    "note": "고용노동부 「소득기반 고용보험 하위법령 입법예고」(2026-07-10)가 밝힌 기준 설정 근거. 80만원은 새 가입 기준, 79만원은 주 15시간 신규 가입자의 월 보수 평균.",
+    "source_id": "src_moel_income_ui_20260710"
+   },
+   "tags": [
+    "고용보험",
+    "프리랜서",
+    "N잡러",
+    "실업급여"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_newspim_income_ui_20261215",
+    "source_id": "src_newspim_income_ui_20261215",
+    "source_name": "뉴스핌",
+    "source_title": "[60초 노동정책] 내년부터 '월 80만원' 소득 있으면 고용보험 가입",
+    "source_url": "https://www.newspim.com/news/view/20261214001170",
+    "published_at": "2026-12-15",
+    "license": {
+     "name": "언론사 기사(저작권자 보유)",
+     "type": "PRESS",
+     "url": null,
+     "scope": "본문 복제·번역 금지, 사실·수치만",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-15",
+     "evidence": "원문 기사 페이지를 직접 열람(2026-12-15). 기사 문장을 옮기지 않고 사실·수치만 새로 썼다(직접인용 0).",
+     "attribution_text": "사실·수치 인용: 뉴스핌 「[60초 노동정책] 내년부터 '월 80만원' 소득 있으면 고용보험 가입」(2026.12.15)"
+    },
+    "usage": "기사가 전한 고용노동부 발표 내용의 사실·수치만 추출해 새로 쓴 3줄 요약."
+   },
+   "edition": "kr-0700",
+   "updated_at": "2026-12-15T07:16:40+09:00",
+   "run_id": "br-20261215-0716",
+   "issue_id": "iss-kr-income-based-ui-2027",
+   "counselor_question": "지금 소득이 여러 곳에서 들어온다면, 그 소득을 합쳐 고용보험에 가입할 수 있다는 걸 알고 계셨나요?",
+   "labor_walk": true,
+   "labor_walk_topic": "퇴직·사회안전망"
+  },
+  {
+   "id": "c04",
+   "order": 4,
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "kr",
+   "track": "A",
+   "category": "AI·직무",
+   "title": "전화·카톡·TV로 AI — 구직자는 채용공고 탐색까지",
+   "kicker": "12월 15일 오전 10시 시작 · SKT·카카오·KT 3사",
+   "three_step": {
+    "what": "과학기술정보통신부가 12월 14일 SKT·카카오·KT와 함께 「모두의 AI」 출시 행사를 열고, 15일 오전 10시부터 앱·웹이 없어도 전화·문자·카카오톡·TV로 쓰는 전 국민 AI 서비스를 시작한다고 밝혔다.",
+    "evidence": "SKT 에이닷올은 전화·문자(1532-1000), 카카오 톡톡박사는 카카오톡, KT 이음큐브는 전화(100번)·TV·앱에서 쓸 수 있다. KTX 예매·증명서 발급·한글 문서 편집·공공시설 예약을 지원하고, 채용 공고 탐색과 공공입찰 정보 검색 같은 대상별 맞춤형 서비스도 제공할 예정이다. 15일부터 30일까지 국민체험단을 운영하고, AI디지털배움터·평생학습관에 고령층·장애인을 위한 'AI 국민교실'을 연다.",
+    "implication": "전화·카톡만 쓰는 중장년·고령 내담자에게 구직정보 검색 통로로 이 서비스를 알려 주고, AI 활용이 어려운 내담자는 AI 국민교실·AI디지털배움터 교육을 먼저 연결하라."
+   },
+   "key_numbers": [
+    {
+     "label": "서비스 개시",
+     "value": "12월 15일 10시",
+     "delta": "전 국민 무료",
+     "period": "2026년 12월"
+    },
+    {
+     "label": "참여 사업자",
+     "value": "3개사",
+     "delta": "SKT·카카오·KT",
+     "period": "2026년 12월"
+    },
+    {
+     "label": "국민체험단",
+     "value": "16일",
+     "delta": "12월 15~30일",
+     "period": "감정사·칭찬왕"
+    },
+    {
+     "label": "출시 행사 참석",
+     "value": "300여 명",
+     "delta": "교육생·경진대회 수상자 포함",
+     "period": "2026년 12월 14일"
     }
    ],
    "chart_data": {
     "type": "bar",
     "unit": "명",
     "labels": [
-     "일본",
-     "미국",
-     "그 밖의 국가"
+     "AI안전지킴이(감정사 참여)",
+     "출시 행사 참석"
     ],
     "series": [
      {
-      "name": "2025년 해외 취업자 6,607명",
+      "name": "참여 규모(명)",
       "values": [
-       2257,
-       958,
-       3392
+       80,
+       300
       ],
-      "emphasis": true
+      "emphasis": false
      }
     ],
     "reference_value": null,
-    "note": "한국산업인력공단 해외 취업 통계(2025년). 그 밖의 국가는 전체에서 일본·미국을 뺀 값.",
-    "source_id": "src_yna_japan_jobs_20261213"
+    "note": "과기정통부 「모두의 AI」 출시 자료(2026-12-14). AI안전지킴이는 지난달 발족한 80명, 행사 참석은 300여 명(내외).",
+    "source_id": "src_msit_ai4all_20261215"
    },
    "tags": [
-    "해외취업",
-    "일본",
-    "청년"
+    "AI",
+    "디지털접근성",
+    "구직정보",
+    "중장년"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_yna_japan_jobs_20261213",
-    "source_id": "src_yna_japan_jobs_20261213",
-    "source_name": "연합뉴스",
-    "source_title": "\"일본은 신입 채용 선호\"…취업난에 눈돌리는 한국 청년들",
-    "source_url": "https://www.yna.co.kr/view/AKR20261212046600004",
-    "published_at": "2026-12-13",
+    "id": "src_msit_ai4all_20261215",
+    "source_id": "src_msit_ai4all_20261215",
+    "source_name": "과학기술정보통신부(정책브리핑)",
+    "source_title": "전화·문자·메신저·TV로 AI 쓴다…'모두의 AI' 15일 첫 선",
+    "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977912",
+    "published_at": "2026-12-14",
     "license": {
-     "name": "언론사 기사(저작권자 보유)",
-     "type": "PRESS",
-     "url": null,
-     "scope": "본문 복제·번역 금지, 사실·수치만",
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
      "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
+     "commercial_use": "allowed",
+     "modification": "allowed",
      "verified": true,
-     "verified_at": "2026-12-14",
-     "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-     "attribution_text": "사실·수치 인용: 연합뉴스 「\"일본은 신입 채용 선호\"…취업난에 눈돌리는 한국 청년들」(2026.12.13)"
+     "verified_at": "2026-12-15",
+     "evidence": "정책브리핑 해당 페이지 하단(2026-12-15 열람)에서 「이 자료는 (보도자료를 전재하여 제공함을 알려드립니다)」와 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지를 직접 확인. 사진·이미지·인포그래픽은 제외.",
+     "attribution_text": "출처: 과학기술정보통신부 「전화·문자·메신저·TV로 AI 쓴다…'모두의 AI' 15일 첫 선」(2026.12.14), 공공누리 제1유형. 텍스트만 이용했습니다."
     },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
+    "usage": "정책뉴스 원문을 17-1에 그대로 싣고, 카드에는 수치·서비스 범위만 추려 새로 썼다."
    },
    "edition": "kr-0700",
-   "updated_at": "2026-12-14T07:16:00+09:00",
-   "run_id": "br-20261214-0716",
-   "counselor_question": "해외 취업을 생각한다면 언어·자격·생활비 가운데 무엇부터 준비할 수 있나요?",
+   "updated_at": "2026-12-15T07:16:40+09:00",
+   "run_id": "br-20261215-0716",
+   "issue_id": "iss-kr-ai4all-2026",
+   "counselor_question": "스마트폰에서 앱을 새로 깔지 않고 전화나 카톡으로 구직정보를 찾는 방법을 한 번 같이 해 볼까요?",
    "labor_walk": true,
-   "labor_walk_topic": "청년·중장년 고용"
+   "labor_walk_topic": "AI와 직무"
+  },
+  {
+   "id": "c05",
+   "order": 5,
+   "theme_key": "th-pension-social",
+   "theme_label": "퇴직과 사회안전망",
+   "region": "kr",
+   "track": "A",
+   "category": "국내 고용행정",
+   "title": "18세 첫 연금보험료 4만2천원, 75일 만에 10만명 신청",
+   "kicker": "사전신청 100,101명 · 부모 신청이 87,513명",
+   "three_step": {
+    "what": "보건복지부와 국민연금공단이 2027년 1월 시행하는 「청년 생애 첫 연금보험료 지원」 사전신청이 접수 75일 만인 12월 14일 10만명을 돌파했다고 밝혔다.",
+    "evidence": "12월 14일 낮 12시 기준 사전신청은 100,101명으로 본인 신청 12,588명, 부모 신청 87,513명이다. 18세 청년(2027년은 2009년생)에게 기준소득월액 하한액에 해당하는 연금보험료 1개월분 4만2천원을 국가가 전액 지원한다. 가입 이력이 생기면 학업·군 복무·구직으로 보험료를 못 낸 기간을 추후 납부로 채울 수 있고, 저소득 지역가입자 보험료 지원·실업 크레딧과도 이어진다.",
+    "implication": "18세 자녀를 둔 부모와 첫 취업을 준비하는 청년에게 「가입 이력의 시작」이 갖는 의미를 설명하고, 국민연금 누리집·앱에서 지금 신청할 수 있다고 안내하라."
+   },
+   "key_numbers": [
+    {
+     "label": "사전신청",
+     "value": "100,101명",
+     "delta": "접수 75일 만",
+     "period": "2026년 12월 14일 12시"
+    },
+    {
+     "label": "부모 신청",
+     "value": "87,513명",
+     "delta": "전체의 87.4%",
+     "period": "2026년 12월 14일"
+    },
+    {
+     "label": "본인 신청",
+     "value": "12,588명",
+     "delta": "전체의 12.6%",
+     "period": "2026년 12월 14일"
+    },
+    {
+     "label": "지원 금액",
+     "value": "월 4만2천원",
+     "delta": "1개월분 전액",
+     "period": "2027년 1월 시행"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "명",
+    "labels": [
+     "부모 신청",
+     "본인 신청"
+    ],
+    "series": [
+     {
+      "name": "청년 첫 연금보험료 사전신청",
+      "values": [
+       87513,
+       12588
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "보건복지부·국민연금공단, 2026-12-14 12시 기준 사전신청 100,101명(본인 12,588명·부모 87,513명).",
+    "source_id": "src_mohw_youth_pension_20261214"
+   },
+   "tags": [
+    "국민연금",
+    "청년",
+    "사회안전망",
+    "자산형성"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_mohw_youth_pension_20261214",
+    "source_id": "src_mohw_youth_pension_20261214",
+    "source_name": "보건복지부(정책브리핑 전재)",
+    "source_title": "「청년 생애 첫 연금보험료 지원」 \"사전신청 10만 명\" 돌파!",
+    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793679",
+    "published_at": "2026-12-14",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-15",
+     "evidence": "정책브리핑 해당 페이지 하단(2026-12-15 열람)에서 「이 자료는 (보도자료를 전재하여 제공함을 알려드립니다)」와 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지를 직접 확인. 사진·이미지·인포그래픽은 제외.",
+     "attribution_text": "출처: 보건복지부 「「청년 생애 첫 연금보험료 지원」 \"사전신청 10만 명\" 돌파!」(2026.12.14), 공공누리 제1유형. 텍스트만 이용했습니다."
+    },
+    "usage": "보도참고자료 원문을 17-1에 그대로 싣고, 카드에는 신청 인원·지원 금액만 추려 새로 썼다."
+   },
+   "edition": "kr-0700",
+   "updated_at": "2026-12-15T07:16:40+09:00",
+   "run_id": "br-20261215-0716",
+   "issue_id": "iss-kr-youth-pension-first-2026",
+   "counselor_question": "첫 직장을 구하기 전에 연금 가입 이력을 먼저 쌓는 게 왜 유리한지, 함께 계산해 볼까요?",
+   "labor_walk": true,
+   "labor_walk_topic": "퇴직·사회안전망"
   },
   {
    "id": "c06",
    "order": 6,
-   "theme_key": "th-employment-service",
-   "theme_label": "고용서비스와 상담",
+   "theme_key": "th-labor-policy",
+   "theme_label": "고용정책과 감독",
    "region": "kr",
    "track": "B",
    "category": "국내 고용행정",
-   "title": "월 500만원 검증 피하려 499만9999원 공고 270건",
-   "kicker": "499만원대까지 1,994건 · 399만원대는 35건뿐",
+   "title": "경제6단체 \"정년연장이 청년 자리 뺏는다\" — 연 30조2천억",
+   "kicker": "경총 추산 추가 인건비 연 30조2천억 · 29세 이하 51개월째 감소",
    "three_step": {
-    "what": "개정 직업안정법이 12월 10일 시행돼 온라인 채용 플랫폼이 고액 구인 광고를 미리 검증해야 하지만, 기준선인 월 500만원을 1원 밑으로 적어 검증을 피하는 공고가 쏟아졌다. 국민일보가 12월 13일 알바몬 공고 9만여 건을 확인한 결과다.",
-    "evidence": "급여를 499만9999원으로 적은 공고는 270건, 499만원대까지 넓히면 1,994건이었다. 다른 금액대에서는 보이지 않는 쏠림으로 399만원대는 35건, 399만9999원과 299만9999원은 각각 0건이었다. 1원 깎은 270건 가운데 220건은 근무요일과 시간을 모두 「협의」로 적었고, 43건은 고용형태에 프리랜서를 포함했다.",
-    "implication": "구직자에게 고액 월급 공고를 볼 때 근무시간·고용형태·기본급 산출 기준을 먼저 확인하게 하고, 지원 전에 근로계약서와 4대보험 가입 여부를 확인하라고 안내하라."
+    "what": "경제6단체가 12월 14일 국회 소통관에서 정년연장 입법 반대 공동성명을 냈다. 보완책 없는 법정 정년연장이 청년 일자리를 빼앗고 노동시장 이중구조를 심화시킨다는 것이다.",
+    "evidence": "더불어민주당 정년연장특별위원회가 발의한 고령자고용법 개정안은 2028년 1월 정년 도달자부터 재고용을 적용하고, 법정 정년을 2029년 61세부터 2년마다 1세씩 올린다. 경제6단체는 정년 60세 의무화 이후 고령 근로자 1명이 늘 때 청년 근로자가 최대 1.5명 줄었다는 한국은행 분석을 근거로 들었고, 한국경영자총협회는 65세 일괄 연장 시 추가 인건비를 연 30조2천억원으로 추산했다. 같은 날 고용노동부 통계에서 29세 이하 고용보험 가입자는 51개월 연속 감소했다.",
+    "implication": "50~60대 내담자에게는 재고용·임금피크 조건을 회사에 확인하도록, 20대 내담자에게는 신입 채용 문이 좁아지는 구조와 청년 지원제도를 함께 짚어 주고, 정년연장 확정 여부를 전제로 경력을 설계하지 않게 하라."
    },
    "key_numbers": [
     {
-     "label": "499만9999원 공고",
-     "value": "270건",
-     "delta": "",
-     "period": "2026년 12월 13일 알바몬"
+     "label": "추가 인건비(경총 추산)",
+     "value": "연 30조2천억원",
+     "delta": "65세 일괄 연장 시",
+     "period": "2026년 12월 14일 공동성명"
     },
     {
-     "label": "499만원대 전체",
-     "value": "1,994건",
-     "delta": "",
-     "period": "2026년 12월 13일 알바몬"
+     "label": "고령 1명당 청년 감소",
+     "value": "최대 1.5명",
+     "delta": "한국은행 분석",
+     "period": "경제6단체 인용"
     },
     {
-     "label": "399만원대 공고",
-     "value": "35건",
-     "delta": "",
-     "period": "2026년 12월 13일 알바몬"
+     "label": "개정안 정년 경로",
+     "value": "2029년 61세",
+     "delta": "2년마다 1세씩",
+     "period": "고령자고용법 개정안"
     },
     {
-     "label": "근무시간 「협의」",
-     "value": "220건",
-     "delta": "270건 중",
-     "period": "2026년 12월 13일"
+     "label": "29세 이하 가입자",
+     "value": "-5만2천명",
+     "delta": "51개월 연속 감소",
+     "period": "2026년 11월"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "건",
+    "unit": "명",
     "labels": [
-     "499만원대",
-     "399만원대",
-     "399만9999원",
-     "299만9999원"
+     "고령 근로자 증가",
+     "청년 근로자 감소(최대)"
     ],
     "series": [
      {
-      "name": "알바몬 공고 9만여 건 중 급여 표기",
+      "name": "고령 근로자 1명 증가에 따른 청년 근로자 변화",
       "values": [
-       1994,
-       35,
-       0,
-       0
+       1,
+       1.5
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "개정 직업안정법 시행(2026-12-10) 이후 알바몬 공고 확인. 국민일보 2026-12-13 보도.",
-    "source_id": "src_kmib_posting_loophole_20261213"
+    "note": "경제6단체 공동성명이 인용한 한국은행 분석(고령 근로자 1명 증가 시 청년 근로자 최대 1.5명 감소). 정년 60세 의무화 이후 구간 추정.",
+    "source_id": "src_dt_retirement_6biz_20261214"
    },
    "tags": [
-    "구인광고",
-    "허위공고",
-    "구직자보호"
+    "정년연장",
+    "청년고용",
+    "인건비",
+    "입법"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_kmib_posting_loophole_20261213",
-    "source_id": "src_kmib_posting_loophole_20261213",
-    "source_name": "국민일보",
-    "source_title": "구인사이트 ‘월 500만원’ 검증에⋯ 499만9999원 수두룩",
-    "source_url": "https://www.kmib.co.kr/article/20261213501445",
-    "published_at": "2026-12-13",
+    "id": "src_dt_retirement_6biz_20261214",
+    "source_id": "src_dt_retirement_6biz_20261214",
+    "source_name": "디지털타임스",
+    "source_title": "AI에 정년연장까지… 국회로 달려간 경제6단체, 청년고용 '이중절벽' 경고",
+    "source_url": "https://www.dt.co.kr/article/12100593",
+    "published_at": "2026-12-14",
     "license": {
      "name": "언론사 기사(저작권자 보유)",
      "type": "PRESS",
@@ -1180,121 +1217,23 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-14",
-     "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-     "attribution_text": "사실·수치 인용: 국민일보 「구인사이트 ‘월 500만원’ 검증에⋯ 499만9999원 수두룩」(2026.12.13)"
+     "verified_at": "2026-12-15",
+     "evidence": "원문 기사 페이지를 직접 열람(2026-12-15). 기사 문장을 옮기지 않고 사실·수치만 새로 썼다(직접인용 0).",
+     "attribution_text": "사실·수치 인용: 디지털타임스 「AI에 정년연장까지… 국회로 달려간 경제6단체, 청년고용 '이중절벽' 경고」(2026.12.14)"
     },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
+    "usage": "경제6단체 공동성명과 개정안 내용·추산 수치 등 사실만 추출해 새로 쓴 3줄 요약."
    },
    "edition": "kr-0700",
-   "updated_at": "2026-12-14T07:16:00+09:00",
-   "run_id": "br-20261214-0716",
-   "counselor_question": "월급이 눈에 띄게 높은 공고를 볼 때 근로시간과 고용형태를 어디까지 확인하고 지원하세요?",
+   "updated_at": "2026-12-15T07:16:40+09:00",
+   "run_id": "br-20261215-0716",
+   "issue_id": "iss-kr-retirement-age-6biz-2026",
+   "counselor_question": "정년이 늘어나면 지금 다니는 회사에서 내 자리와 다음 세대 자리가 어떻게 달라질까요?",
    "labor_walk": true,
-   "labor_walk_topic": "고용서비스·채용"
+   "labor_walk_topic": "고용정책·감독"
   },
   {
    "id": "c07",
    "order": 7,
-   "theme_key": "th-skills-training",
-   "theme_label": "재취업과 직업훈련",
-   "region": "kr",
-   "track": "B",
-   "category": "국내 고용행정",
-   "title": "직업계고 AI 교과로 바꾼다 — 취업률 55.2%",
-   "kicker": "서울인공지능고·덕일전자공고 4개 교과 개편 · 2025년 취업률 55.2%",
-   "three_step": {
-    "what": "한국인공지능·소프트웨어산업협회(KOSA)가 생성형 AI와 AI 에이전트 확산에 맞춰 직업계고 교육과정 개편안을 내놨다. 고용노동부와 한국산업인력공단이 지원하는 「직업계고 교과편성 지원 사업」으로 서울인공지능고 AI컴퓨터과와 덕일전자공고 AI로봇과의 개편안을 마련했다고 12월 13일 밝혔다.",
-    "evidence": "서울인공지능고에는 「AIoT 클라우드 서비스 구축」과 「AI 에이전트 엔지니어링」, 덕일전자공고에는 「AI 에이전트 엔지니어링」과 「로봇과 운영체제」 교과 개편을 지원해 모두 4개 교과를 바꿨다. 교육부·한국교육개발원에 따르면 2025년 직업계고 졸업자 취업률은 55.2%로 2020년 이후 5년 만에 가장 낮았다.",
-    "implication": "특성화고·직업계고 출신 내담자와는 전공 교과가 현장 직무와 얼마나 맞는지 확인하게 하고, AI 에이전트·로봇 운영처럼 새로 들어온 교과를 자기 경험으로 정리해 면접에서 말하게 하라."
-   },
-   "key_numbers": [
-    {
-     "label": "개편 교과",
-     "value": "4개",
-     "delta": "2개 학교",
-     "period": "2026년 12월"
-    },
-    {
-     "label": "서울인공지능고",
-     "value": "2개 교과",
-     "delta": "AIoT·AI 에이전트",
-     "period": "AI컴퓨터과"
-    },
-    {
-     "label": "덕일전자공고",
-     "value": "2개 교과",
-     "delta": "AI 에이전트·로봇 OS",
-     "period": "AI로봇과"
-    },
-    {
-     "label": "직업계고 취업률",
-     "value": "55.2%",
-     "delta": "2020년 이후 최저",
-     "period": "2025년"
-    }
-   ],
-   "chart_data": {
-    "type": "bar",
-    "unit": "개 교과",
-    "labels": [
-     "서울인공지능고 AI컴퓨터과",
-     "덕일전자공고 AI로봇과"
-    ],
-    "series": [
-     {
-      "name": "AI·SW 교과 개편 과목 수",
-      "values": [
-       2,
-       2
-      ],
-      "emphasis": true
-     }
-    ],
-    "reference_value": null,
-    "note": "KOSA 「직업계고 교과편성 지원 사업」 결과(2026-12-13 발표). 두 학교 각 2개 교과 개편.",
-    "source_id": "src_newsis_kosa_voc_20261213"
-   },
-   "tags": [
-    "직업계고",
-    "AI 교과",
-    "특성화고"
-   ],
-   "ncs": [
-    "직업상담서비스"
-   ],
-   "source": {
-    "id": "src_newsis_kosa_voc_20261213",
-    "source_id": "src_newsis_kosa_voc_20261213",
-    "source_name": "뉴시스",
-    "source_title": "KOSA, AI 시대 맞춘 직업계고 교과 개편안 제시",
-    "source_url": "https://www.newsis.com/view/NISX20261213_0003906610",
-    "published_at": "2026-12-13",
-    "license": {
-     "name": "언론사 기사(저작권자 보유)",
-     "type": "PRESS",
-     "url": null,
-     "scope": "본문 복제·번역 금지, 사실·수치만",
-     "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
-     "verified": true,
-     "verified_at": "2026-12-14",
-     "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-     "attribution_text": "사실·수치 인용: 뉴시스 「KOSA, AI 시대 맞춘 직업계고 교과 개편안 제시」(2026.12.13)"
-    },
-    "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
-   },
-   "edition": "kr-0700",
-   "updated_at": "2026-12-14T07:16:00+09:00",
-   "run_id": "br-20261214-0716",
-   "counselor_question": "전공 교과에서 배운 것 중 실제 직무에서 바로 쓸 수 있는 것은 무엇이라고 설명할 수 있나요?",
-   "labor_walk": true,
-   "labor_walk_topic": "훈련·재취업"
-  },
-  {
-   "id": "c08",
-   "order": 8,
    "track": "A",
    "theme_key": "th-wage-income",
    "theme_label": "임금과 소득",
@@ -1395,8 +1334,8 @@
    "labor_walk_topic": "임금·물가"
   },
   {
-   "id": "c09",
-   "order": 9,
+   "id": "c08",
+   "order": 8,
    "track": "B",
    "theme_key": "th-youth-employment",
    "theme_label": "청년 고용",
@@ -1500,8 +1439,8 @@
    "labor_walk_topic": "청년·중장년 고용"
   },
   {
-   "id": "c10",
-   "order": 10,
+   "id": "c09",
+   "order": 9,
    "track": "B",
    "theme_key": "th-youth-employment",
    "theme_label": "청년 고용",
@@ -1609,8 +1548,8 @@
    "labor_walk_topic": "청년·중장년 고용"
   },
   {
-   "id": "c11",
-   "order": 11,
+   "id": "c10",
+   "order": 10,
    "track": "B",
    "theme_key": "th-ai-labor",
    "theme_label": "AI와 직무 재편",
@@ -1710,8 +1649,8 @@
    "labor_walk_topic": "AI와 직무"
   },
   {
-   "id": "c12",
-   "order": 12,
+   "id": "c11",
+   "order": 11,
    "track": "B",
    "theme_key": "th-ai-labor",
    "theme_label": "AI와 직무 재편",
@@ -1819,8 +1758,8 @@
    "labor_walk_topic": "AI와 직무"
   },
   {
-   "id": "c13",
-   "order": 13,
+   "id": "c12",
+   "order": 12,
    "track": "B",
    "theme_key": "th-ai-labor",
    "theme_label": "AI와 직무 재편",
@@ -1922,8 +1861,8 @@
    "labor_walk_topic": "AI와 직무"
   },
   {
-   "id": "c14",
-   "order": 14,
+   "id": "c13",
+   "order": 13,
    "track": "B",
    "theme_key": "th-youth-employment",
    "theme_label": "청년 고용",
@@ -2017,8 +1956,8 @@
    "labor_walk_topic": "청년·중장년 고용"
   },
   {
-   "id": "c15",
-   "order": 15,
+   "id": "c14",
+   "order": 14,
    "track": "B",
    "theme_key": "th-ai-labor",
    "theme_label": "AI와 직무 재편",
@@ -2112,8 +2051,8 @@
    "labor_walk_topic": "AI와 직무"
   },
   {
-   "id": "c16",
-   "order": 16,
+   "id": "c15",
+   "order": 15,
    "track": "B",
    "theme_key": "th-ai-labor",
    "theme_label": "AI와 직무 재편",
@@ -2218,9 +2157,9 @@
  "runs": {
   "kr-0700": {
    "status": "ok",
-   "updated_at": "2026-12-14T07:16:00+09:00",
-   "last_ok": "2026-12-14",
-   "run_id": "br-20261214-0716"
+   "updated_at": "2026-12-15T07:16:40+09:00",
+   "last_ok": "2026-12-15",
+   "run_id": "br-20261215-0716"
   },
   "global-2300": {
    "status": "ok",
@@ -2231,12 +2170,56 @@
  },
  "sources": [
   {
-   "id": "src_ajunews_ai_engineer_20261213",
-   "source_id": "src_ajunews_ai_engineer_20261213",
-   "source_name": "아주경제",
-   "source_title": "AI 인재 부족하다는데…채용공고 5건 중 4건은 ‘경력직’ 요구",
-   "source_url": "https://www.ajunews.com/view/20261213140439220",
-   "published_at": "2026-12-13",
+   "id": "src_moel_insured_202611",
+   "source_id": "src_moel_insured_202611",
+   "source_name": "고용노동부(정책브리핑 전재)",
+   "source_title": "2026년 11월 고용행정 통계로 본 노동시장 동향",
+   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793632",
+   "published_at": "2026-12-14",
+   "license": {
+    "name": "공공누리 미부착(고용노동부 보도자료 전재)",
+    "type": "KOGL-NONE",
+    "url": "https://www.kogl.or.kr/info/license.do",
+    "scope": "본문 복제·번역 금지, 사실·수치만",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-15",
+    "evidence": "정책브리핑 해당 페이지 하단 고지가 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」이고 본문은 「고용노동부의 보도자료를 전재하여 제공함을 알려드립니다」다(2026-12-15 직접 확인). 공공누리 표지가 없어 트랙 A에서 빼고 트랙 B로 내렸다.",
+    "attribution_text": "사실·수치 인용: 고용노동부 「2026년 11월 고용행정 통계로 본 노동시장 동향」(2026.12.14)"
+   },
+   "usage": "보도자료·통계표의 수치만 추려 새로 쓴 3줄 요약과 도표. 본문 복제·번역 없음."
+  },
+  {
+   "id": "src_moel_youth_playground_2026",
+   "source_id": "src_moel_youth_playground_2026",
+   "source_name": "고용노동부(정책브리핑 전재)",
+   "source_title": "훈련 수료 청년의 마지막 취업 빈틈, 청년 플레이그라운드에서 끝까지 지원",
+   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793633",
+   "published_at": "2026-12-14",
+   "license": {
+    "name": "공공누리 미부착(고용노동부 보도자료 전재)",
+    "type": "KOGL-NONE",
+    "url": "https://www.kogl.or.kr/info/license.do",
+    "scope": "본문 복제·번역 금지, 사실·수치만",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-15",
+    "evidence": "정책브리핑 해당 페이지 하단 고지가 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」이고 본문은 「고용노동부의 보도자료를 전재하여 제공함을 알려드립니다」다(2026-12-15 직접 확인). 공공누리 표지가 없어 트랙 A에서 빼고 트랙 B로 내렸다.",
+    "attribution_text": "사실·수치 인용: 고용노동부 「훈련 수료 청년의 마지막 취업 빈틈, 청년 플레이그라운드에서 끝까지 지원」(2026.12.14)"
+   },
+   "usage": "사업 개요·거점 수·공모 일정 등 사실만 추려 새로 쓴 3줄 요약. 본문 복제·번역 없음."
+  },
+  {
+   "id": "src_newspim_income_ui_20261215",
+   "source_id": "src_newspim_income_ui_20261215",
+   "source_name": "뉴스핌",
+   "source_title": "[60초 노동정책] 내년부터 '월 80만원' 소득 있으면 고용보험 가입",
+   "source_url": "https://www.newspim.com/news/view/20261214001170",
+   "published_at": "2026-12-15",
    "license": {
     "name": "언론사 기사(저작권자 보유)",
     "type": "PRESS",
@@ -2246,77 +2229,99 @@
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-14",
-    "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-    "attribution_text": "사실·수치 인용: 아주경제 「AI 인재 부족하다는데…채용공고 5건 중 4건은 ‘경력직’ 요구」(2026.12.13)"
+    "verified_at": "2026-12-15",
+    "evidence": "원문 기사 페이지를 직접 열람(2026-12-15). 기사 문장을 옮기지 않고 사실·수치만 새로 썼다(직접인용 0).",
+    "attribution_text": "사실·수치 인용: 뉴스핌 「[60초 노동정책] 내년부터 '월 80만원' 소득 있으면 고용보험 가입」(2026.12.15)"
    },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
+   "usage": "기사가 전한 고용노동부 발표 내용의 사실·수치만 추출해 새로 쓴 3줄 요약."
   },
   {
-   "id": "src_cbi_pertemps_2026_1214",
-   "source_id": "src_cbi_pertemps_2026_1214",
-   "source_name": "CBI(영국산업연합회)/Pertemps",
-   "source_title": "CBI/Pertemps Employment Trends Survey 2026",
-   "source_url": "https://www.cbi.org.uk/articles/cbi-pertemps-employment-trends-survey-2026/",
-   "published_at": "2026-12-14",
+   "id": "src_moel_income_ui_20260710",
+   "source_id": "src_moel_income_ui_20260710",
+   "source_name": "고용노동부",
+   "source_title": "모든 일하는 사람을 위한 고용보험의 첫걸음, 소득기반 고용보험으로 시작한다(하위법령 입법예고)",
+   "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19649",
+   "published_at": "2026-07-10",
    "license": {
-    "name": "언론사 기사·보도자료(저작권자 보유)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "본문 복제·번역 금지, 사실·수치만 요약",
+    "name": "공공누리 미부착(고용노동부 보도자료)",
+    "type": "KOGL-NONE",
+    "url": "https://www.kogl.or.kr/info/license.do",
+    "scope": "본문 복제·번역 금지, 사실·수치만",
     "attribution_required": true,
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-14",
-    "evidence": "원문 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 15단어 이내.",
-    "attribution_text": "사실·수치 인용: CBI, “CBI/Pertemps Employment Trends Survey 2026”(14 Dec 2026)"
+    "verified_at": "2026-12-15",
+    "evidence": "고용노동부 누리집 보도자료 본문(2026-12-15 열람)에 공공누리 표지가 없어 트랙 B로 다뤘다. 도표에 쓴 값(주 15시간 신규 가입자 월 보수 평균 79만원, 새 기준 80만원)은 이 보도자료 본문에서 직접 확인했다.",
+    "attribution_text": "사실·수치 인용: 고용노동부 「모든 일하는 사람을 위한 고용보험의 첫걸음, 소득기반 고용보험으로 시작한다」(2026.7.10)"
    },
-   "usage": "수치·사실만 한국어로 새로 요약. 본문 복제·번역 없음."
+   "usage": "기준 설정 근거 수치(79만원·80만원)만 도표로 재구성."
   },
   {
-   "id": "src_cityam_accenture_20261214",
-   "source_id": "src_cityam_accenture_20261214",
-   "source_name": "시티AM(City AM) / 액센츄어 AI 진행 지수",
-   "source_title": "UK retains European AI crown as transatlantic divide widens",
-   "source_url": "https://www.cityam.com/uk-retains-european-ai-crown-as-transatlantic-divide-widens/",
+   "id": "src_msit_ai4all_20261215",
+   "source_id": "src_msit_ai4all_20261215",
+   "source_name": "과학기술정보통신부(정책브리핑)",
+   "source_title": "전화·문자·메신저·TV로 AI 쓴다…'모두의 AI' 15일 첫 선",
+   "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977912",
    "published_at": "2026-12-14",
    "license": {
-    "name": "언론사 기사·보도자료(저작권자 보유)",
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-15",
+    "evidence": "정책브리핑 해당 페이지 하단(2026-12-15 열람)에서 「이 자료는 (보도자료를 전재하여 제공함을 알려드립니다)」와 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지를 직접 확인. 사진·이미지·인포그래픽은 제외.",
+    "attribution_text": "출처: 과학기술정보통신부 「전화·문자·메신저·TV로 AI 쓴다…'모두의 AI' 15일 첫 선」(2026.12.14), 공공누리 제1유형. 텍스트만 이용했습니다."
+   },
+   "usage": "정책뉴스 원문을 17-1에 그대로 싣고, 카드에는 수치·서비스 범위만 추려 새로 썼다."
+  },
+  {
+   "id": "src_mohw_youth_pension_20261214",
+   "source_id": "src_mohw_youth_pension_20261214",
+   "source_name": "보건복지부(정책브리핑 전재)",
+   "source_title": "「청년 생애 첫 연금보험료 지원」 \"사전신청 10만 명\" 돌파!",
+   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793679",
+   "published_at": "2026-12-14",
+   "license": {
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-15",
+    "evidence": "정책브리핑 해당 페이지 하단(2026-12-15 열람)에서 「이 자료는 (보도자료를 전재하여 제공함을 알려드립니다)」와 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지를 직접 확인. 사진·이미지·인포그래픽은 제외.",
+    "attribution_text": "출처: 보건복지부 「「청년 생애 첫 연금보험료 지원」 \"사전신청 10만 명\" 돌파!」(2026.12.14), 공공누리 제1유형. 텍스트만 이용했습니다."
+   },
+   "usage": "보도참고자료 원문을 17-1에 그대로 싣고, 카드에는 신청 인원·지원 금액만 추려 새로 썼다."
+  },
+  {
+   "id": "src_dt_retirement_6biz_20261214",
+   "source_id": "src_dt_retirement_6biz_20261214",
+   "source_name": "디지털타임스",
+   "source_title": "AI에 정년연장까지… 국회로 달려간 경제6단체, 청년고용 '이중절벽' 경고",
+   "source_url": "https://www.dt.co.kr/article/12100593",
+   "published_at": "2026-12-14",
+   "license": {
+    "name": "언론사 기사(저작권자 보유)",
     "type": "PRESS",
     "url": null,
-    "scope": "본문 복제·번역 금지, 사실·수치만 요약",
+    "scope": "본문 복제·번역 금지, 사실·수치만",
     "attribution_required": true,
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-14",
-    "evidence": "원문 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 15단어 이내.",
-    "attribution_text": "사실·수치 인용: City AM, “UK retains European AI crown as transatlantic divide widens”(14 Dec 2026), Accenture AI Progress Barometer"
+    "verified_at": "2026-12-15",
+    "evidence": "원문 기사 페이지를 직접 열람(2026-12-15). 기사 문장을 옮기지 않고 사실·수치만 새로 썼다(직접인용 0).",
+    "attribution_text": "사실·수치 인용: 디지털타임스 「AI에 정년연장까지… 국회로 달려간 경제6단체, 청년고용 '이중절벽' 경고」(2026.12.14)"
    },
-   "usage": "수치·사실만 한국어로 새로 요약. 본문 복제·번역 없음."
-  },
-  {
-   "id": "src_computerworld_comptia_20261214",
-   "source_id": "src_computerworld_comptia_20261214",
-   "source_name": "컴퓨터월드(Computerworld) / 컴프티아(CompTIA) 분석",
-   "source_title": "Semiconductor and tech infrastructure jobs boost US tech employment in November",
-   "source_url": "https://www.computerworld.com/article/4260397/semiconductor-and-tech-infrastructure-jobs-boost-us-tech-employment-in-november.html",
-   "published_at": "2026-12-14",
-   "license": {
-    "name": "언론사 기사·보도자료(저작권자 보유)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "본문 복제·번역 금지, 사실·수치만 요약",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-14",
-    "evidence": "원문 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 15단어 이내.",
-    "attribution_text": "사실·수치 인용: Computerworld, “Semiconductor and tech infrastructure jobs boost US tech employment in November”(14 Dec 2026), CompTIA·BLS 자료 분석"
-   },
-   "usage": "수치·사실만 한국어로 새로 요약. 본문 복제·번역 없음."
+   "usage": "경제6단체 공동성명과 개정안 내용·추산 수치 등 사실만 추출해 새로 쓴 3줄 요약."
   },
   {
    "id": "src_ilo_agri_income_20261214",
@@ -2341,77 +2346,11 @@
    "usage": "CC BY 4.0 범위 안에서 한국어로 요약·재구성. 원문 문장 복제 없음."
   },
   {
-   "id": "src_joongang_ai_promotion_20261214",
-   "source_id": "src_joongang_ai_promotion_20261214",
-   "source_name": "중앙일보",
-   "source_title": "[단독] 36세 AI임원 등판…10대 그룹 7곳, AI 못쓰면 승진 못한다",
-   "source_url": "https://www.joongang.co.kr/article/25487208",
-   "published_at": "2026-12-14",
-   "license": {
-    "name": "언론사 기사(저작권자 보유)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "본문 복제·번역 금지, 사실·수치만",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-14",
-    "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-    "attribution_text": "사실·수치 인용: 중앙일보 「[단독] 36세 AI임원 등판…10대 그룹 7곳, AI 못쓰면 승진 못한다」(2026.12.14)"
-   },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
-  },
-  {
-   "id": "src_kmib_posting_loophole_20261213",
-   "source_id": "src_kmib_posting_loophole_20261213",
-   "source_name": "국민일보",
-   "source_title": "구인사이트 ‘월 500만원’ 검증에⋯ 499만9999원 수두룩",
-   "source_url": "https://www.kmib.co.kr/article/20261213501445",
-   "published_at": "2026-12-13",
-   "license": {
-    "name": "언론사 기사(저작권자 보유)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "본문 복제·번역 금지, 사실·수치만",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-14",
-    "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-    "attribution_text": "사실·수치 인용: 국민일보 「구인사이트 ‘월 500만원’ 검증에⋯ 499만9999원 수두룩」(2026.12.13)"
-   },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
-  },
-  {
-   "id": "src_newsis_kosa_voc_20261213",
-   "source_id": "src_newsis_kosa_voc_20261213",
-   "source_name": "뉴시스",
-   "source_title": "KOSA, AI 시대 맞춘 직업계고 교과 개편안 제시",
-   "source_url": "https://www.newsis.com/view/NISX20261213_0003906610",
-   "published_at": "2026-12-13",
-   "license": {
-    "name": "언론사 기사(저작권자 보유)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "본문 복제·번역 금지, 사실·수치만",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-14",
-    "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-    "attribution_text": "사실·수치 인용: 뉴시스 「KOSA, AI 시대 맞춘 직업계고 교과 개편안 제시」(2026.12.13)"
-   },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
-  },
-  {
-   "id": "src_revelio_2026review_20261214",
-   "source_id": "src_revelio_2026review_20261214",
-   "source_name": "레벨리오 랩스(Revelio Labs)",
-   "source_title": "2026 year in review: layoffs, AI and the job market",
-   "source_url": "https://www.reveliolabs.com/blog/2026-year-in-review-layoffs-ai-job-market",
+   "id": "src_cbi_pertemps_2026_1214",
+   "source_id": "src_cbi_pertemps_2026_1214",
+   "source_name": "CBI(영국산업연합회)/Pertemps",
+   "source_title": "CBI/Pertemps Employment Trends Survey 2026",
+   "source_url": "https://www.cbi.org.uk/articles/cbi-pertemps-employment-trends-survey-2026/",
    "published_at": "2026-12-14",
    "license": {
     "name": "언론사 기사·보도자료(저작권자 보유)",
@@ -2424,7 +2363,7 @@
     "verified": true,
     "verified_at": "2026-12-14",
     "evidence": "원문 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 15단어 이내.",
-    "attribution_text": "사실·수치 인용: Revelio Labs, “2026 year in review: layoffs, AI and the job market”(14 Dec 2026)"
+    "attribution_text": "사실·수치 인용: CBI, “CBI/Pertemps Employment Trends Survey 2026”(14 Dec 2026)"
    },
    "usage": "수치·사실만 한국어로 새로 요약. 본문 복제·번역 없음."
   },
@@ -2473,11 +2412,11 @@
    "usage": "수치·사실만 한국어로 새로 요약. 본문 복제·번역 없음."
   },
   {
-   "id": "src_toi_kurien_20261214",
-   "source_id": "src_toi_kurien_20261214",
-   "source_name": "타임스오브인디아(The Times of India)",
-   "source_title": "AI could affect 20% of IT workforce in 3-4 years: Kurien",
-   "source_url": "https://timesofindia.indiatimes.com/business/india-business/ai-could-affect-20-of-it-workforce-in-3-4-years-kurien/articleshow/136706960.cms",
+   "id": "src_computerworld_comptia_20261214",
+   "source_id": "src_computerworld_comptia_20261214",
+   "source_name": "컴퓨터월드(Computerworld) / 컴프티아(CompTIA) 분석",
+   "source_title": "Semiconductor and tech infrastructure jobs boost US tech employment in November",
+   "source_url": "https://www.computerworld.com/article/4260397/semiconductor-and-tech-infrastructure-jobs-boost-us-tech-employment-in-november.html",
    "published_at": "2026-12-14",
    "license": {
     "name": "언론사 기사·보도자료(저작권자 보유)",
@@ -2490,7 +2429,29 @@
     "verified": true,
     "verified_at": "2026-12-14",
     "evidence": "원문 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 15단어 이내.",
-    "attribution_text": "사실·수치 인용: The Times of India, “AI could affect 20% of IT workforce in 3-4 years: Kurien”(14 Dec 2026)"
+    "attribution_text": "사실·수치 인용: Computerworld, “Semiconductor and tech infrastructure jobs boost US tech employment in November”(14 Dec 2026), CompTIA·BLS 자료 분석"
+   },
+   "usage": "수치·사실만 한국어로 새로 요약. 본문 복제·번역 없음."
+  },
+  {
+   "id": "src_revelio_2026review_20261214",
+   "source_id": "src_revelio_2026review_20261214",
+   "source_name": "레벨리오 랩스(Revelio Labs)",
+   "source_title": "2026 year in review: layoffs, AI and the job market",
+   "source_url": "https://www.reveliolabs.com/blog/2026-year-in-review-layoffs-ai-job-market",
+   "published_at": "2026-12-14",
+   "license": {
+    "name": "언론사 기사·보도자료(저작권자 보유)",
+    "type": "PRESS",
+    "url": null,
+    "scope": "본문 복제·번역 금지, 사실·수치만 요약",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-14",
+    "evidence": "원문 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 15단어 이내.",
+    "attribution_text": "사실·수치 인용: Revelio Labs, “2026 year in review: layoffs, AI and the job market”(14 Dec 2026)"
    },
    "usage": "수치·사실만 한국어로 새로 요약. 본문 복제·번역 없음."
   },
@@ -2517,70 +2478,48 @@
    "usage": "수치·사실만 한국어로 새로 요약. 본문 복제·번역 없음(직접인용 없음)."
   },
   {
-   "id": "src_yna_bok_retirement_20261214",
-   "source_id": "src_yna_bok_retirement_20261214",
-   "source_name": "연합뉴스",
-   "source_title": "\"정년 65세로 늘리면 근로자·은퇴자 모두 이득\"…한은 연구",
-   "source_url": "https://www.yna.co.kr/view/AKR20261212049900002",
+   "id": "src_toi_kurien_20261214",
+   "source_id": "src_toi_kurien_20261214",
+   "source_name": "타임스오브인디아(The Times of India)",
+   "source_title": "AI could affect 20% of IT workforce in 3-4 years: Kurien",
+   "source_url": "https://timesofindia.indiatimes.com/business/india-business/ai-could-affect-20-of-it-workforce-in-3-4-years-kurien/articleshow/136706960.cms",
    "published_at": "2026-12-14",
    "license": {
-    "name": "언론사 기사(저작권자 보유)",
+    "name": "언론사 기사·보도자료(저작권자 보유)",
     "type": "PRESS",
     "url": null,
-    "scope": "본문 복제·번역 금지, 사실·수치만",
+    "scope": "본문 복제·번역 금지, 사실·수치만 요약",
     "attribution_required": true,
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
     "verified_at": "2026-12-14",
-    "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-    "attribution_text": "사실·수치 인용: 연합뉴스 「\"정년 65세로 늘리면 근로자·은퇴자 모두 이득\"…한은 연구」(2026.12.14)"
+    "evidence": "원문 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 15단어 이내.",
+    "attribution_text": "사실·수치 인용: The Times of India, “AI could affect 20% of IT workforce in 3-4 years: Kurien”(14 Dec 2026)"
    },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
+   "usage": "수치·사실만 한국어로 새로 요약. 본문 복제·번역 없음."
   },
   {
-   "id": "src_yna_japan_jobs_20261213",
-   "source_id": "src_yna_japan_jobs_20261213",
-   "source_name": "연합뉴스",
-   "source_title": "\"일본은 신입 채용 선호\"…취업난에 눈돌리는 한국 청년들",
-   "source_url": "https://www.yna.co.kr/view/AKR20261212046600004",
-   "published_at": "2026-12-13",
+   "id": "src_cityam_accenture_20261214",
+   "source_id": "src_cityam_accenture_20261214",
+   "source_name": "시티AM(City AM) / 액센츄어 AI 진행 지수",
+   "source_title": "UK retains European AI crown as transatlantic divide widens",
+   "source_url": "https://www.cityam.com/uk-retains-european-ai-crown-as-transatlantic-divide-widens/",
+   "published_at": "2026-12-14",
    "license": {
-    "name": "언론사 기사(저작권자 보유)",
+    "name": "언론사 기사·보도자료(저작권자 보유)",
     "type": "PRESS",
     "url": null,
-    "scope": "본문 복제·번역 금지, 사실·수치만",
+    "scope": "본문 복제·번역 금지, 사실·수치만 요약",
     "attribution_required": true,
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
     "verified_at": "2026-12-14",
-    "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-    "attribution_text": "사실·수치 인용: 연합뉴스 「\"일본은 신입 채용 선호\"…취업난에 눈돌리는 한국 청년들」(2026.12.13)"
+    "evidence": "원문 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 15단어 이내.",
+    "attribution_text": "사실·수치 인용: City AM, “UK retains European AI crown as transatlantic divide widens”(14 Dec 2026), Accenture AI Progress Barometer"
    },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
-  },
-  {
-   "id": "src_yna_restructure_survey_20261213",
-   "source_id": "src_yna_restructure_survey_20261213",
-   "source_name": "연합뉴스",
-   "source_title": "직장인 5명 중 1명 \"회사서 희망퇴직·권고사직 추진 중\"",
-   "source_url": "https://www.yna.co.kr/view/AKR20261213016100004",
-   "published_at": "2026-12-13",
-   "license": {
-    "name": "언론사 기사(저작권자 보유)",
-    "type": "PRESS",
-    "url": null,
-    "scope": "본문 복제·번역 금지, 사실·수치만",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-14",
-    "evidence": "원문 기사 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다.",
-    "attribution_text": "사실·수치 인용: 연합뉴스 「직장인 5명 중 1명 \"회사서 희망퇴직·권고사직 추진 중\"」(2026.12.13)"
-   },
-   "usage": "사실·수치만 추출해 새로 쓴 3줄 요약. 본문 복제·번역 없음(직접인용 0)."
+   "usage": "수치·사실만 한국어로 새로 요약. 본문 복제·번역 없음."
   }
  ],
  "copyright_policy": {
@@ -2592,6 +2531,7 @@
  },
  "disclaimer": "이 브리핑은 직업상담과 구직 준비를 돕기 위한 사실·수치 요약이며 투자·법률 조언이 아닙니다. 수치는 발표 기관의 기준 시점 값이고 이후 개정될 수 있습니다.",
  "archive_dates": [
+  "2026-12-15",
   "2026-12-14",
   "2026-12-13",
   "2026-12-12",
