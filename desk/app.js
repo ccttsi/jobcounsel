@@ -595,7 +595,7 @@
     var yyyy = now.getFullYear(), mm = String(now.getMonth() + 1).padStart(2, '0'), dd = String(now.getDate()).padStart(2, '0');
     var lines = ['[IAP·상담일지 메모] ' + yyyy + '/' + mm + '/' + dd];
     if (st.c || st.w) lines.push('상담 조합: ' + (st.c ? st.c.label : '미선택') + ' × ' + (st.w ? st.w.label : '미선택'));
-    lines.push('질문: ' + (t.q || ''));
+    lines.push('질문: ' + (t.q || '') + (t.sample ? ' (예시)' : ''));
     if (t.a) lines.push('', '답변 요약:', String(t.a).replace(/\*\*([^*\n]+)\*\*/g, '$1'));
     if (t.graph && t.graph.length) {
       lines.push('', '연관 제도·법령:');
@@ -609,6 +609,7 @@
   }
   function turnHtml(t, idx) {
     var h = '<div class="qb">' + esc(t.q) + '</div>';
+    if (t.sample) h += '<div class="sample-tag"><span>예시</span> 예시 질문으로 돌린 답이에요. 내 상황을 적으면 내 답으로 바뀌어요.</div>';
     if (t.mask) h += '<div class="mask-tag">' + esc(t.mask) + '</div>';
     if (t.wait) {
       return h + '<div class="ab wait" role="status"><span>' + esc(t.stage || '자료 찾는 중') + '</span><div class="bar' + (t.go ? ' go' : '') + '"><i></i></div></div>';
@@ -698,12 +699,12 @@
       return j && j.token ? String(j.token) : '';
     } catch (e) { return ''; }
   }
-  function ask(raw) {
+  function ask(raw, sample) {
     raw = String(raw || '').trim();
     if (raw.length < 2 || st.busy) return;
     var m = maskInfo(raw);
     showMode('chat');
-    var turn = { q: m.q, mask: m.note, wait: true, stage: '자료 찾는 중' };
+    var turn = { q: m.q, mask: m.note, sample: !!sample, wait: true, stage: '자료 찾는 중' };
     st.thread.push(turn);
     st.busy = true;
     $('send').disabled = true;
@@ -820,19 +821,19 @@
     });
     $('asks').addEventListener('click', function (e) {
       var b = e.target.closest('button');
-      if (b) ask(b.textContent);
+      if (b) ask(b.textContent, true);
     });
     var qc = $('quickChips');
     if (qc) qc.addEventListener('click', function (e) {
       var b = e.target.closest('.qchip');
-      if (b) ask(b.getAttribute('data-q') || b.textContent);
+      if (b) ask(b.getAttribute('data-q') || b.textContent, true);
     });
     var sr = $('sampleRun');
     if (sr) sr.addEventListener('click', function () {
       var firstAsk = $('asks').querySelector('button');
       var firstChip = qc && qc.querySelector('.qchip');
-      if (firstAsk) ask(firstAsk.textContent);
-      else if (firstChip) ask(firstChip.getAttribute('data-q') || firstChip.textContent);
+      if (firstAsk) ask(firstAsk.textContent, true);
+      else if (firstChip) ask(firstChip.getAttribute('data-q') || firstChip.textContent, true);
     });
     var sb = $('shareBridge');
     if (sb) sb.addEventListener('click', function () {
