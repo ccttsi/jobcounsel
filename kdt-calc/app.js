@@ -346,16 +346,25 @@
     document.querySelectorAll('#region .chip').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-region') === state.region));
     });
+    var matched = null;
     document.querySelectorAll('#presets .pchip').forEach(function (b) {
       var id = b.getAttribute('data-preset');
       var hit = false;
       for (var i = 0; i < R.presets.length; i++) if (R.presets[i].id === id) {
         var s = R.presets[i].state, same = true;
         for (var k in s) if (s[k] !== state[k]) { same = false; break; }
-        hit = same; break;
+        hit = same;
+        if (hit) matched = R.presets[i];
+        break;
       }
       b.setAttribute('aria-pressed', String(hit));
     });
+    /* 예시 시나리오 값이 그대로면 조건 머리에 안내를 띄우고, 값을 바꾸면 사라진다 */
+    var note = $('presetNote');
+    if (note) {
+      note.hidden = !matched;
+      if (matched) note.textContent = '예시 시나리오 「' + matched.label + '」 값이 들어 있습니다. 내 조건으로 바꾸면 이 안내가 사라집니다.';
+    }
   }
 
   function schedule(force) {
