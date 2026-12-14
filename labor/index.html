@@ -395,6 +395,57 @@ h3.st::before{display:none}
 @keyframes lbPen{from{transform:scaleX(0)}to{transform:none}}
 @keyframes lbBump{0%,100%{transform:none}40%{transform:translateY(-4px)}}
 </style>
+<style id="labor-notices">
+/* 제도 예고(2026-12-14): 고용노동부 행정예고 2건을 사실·수치만 적어 두는 자리.
+   물성은 이 지면 그대로 «신문 지면 + 빨간 펜» — 게시문처럼 위아래 이중 괘선, 번호는 여백에, 확정 전 표시는 빨간 펜.
+   확정 전 초안이라 화면에서 «확정 전»을 지우지 않는다(값이 아니라 상태다). */
+.nb{margin:6px 0 0;max-width:900px}
+.nb-hd{margin:0 0 14px}
+.nb-hd .lead{max-width:640px}
+.nb-top{margin:10px 0 0;font-size:13px;font-weight:650;color:var(--dim)}
+.nb-art{position:relative;margin:0 0 26px;padding:18px 0 20px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line-2)}
+.nb-art:first-of-type{border-bottom:0;padding-bottom:6px}
+.nb-head{display:flex;align-items:flex-start;gap:12px}
+.nb-idx{flex:none;width:38px;white-space:nowrap;font-family:var(--head);font-size:30px;line-height:1.05;font-weight:800;color:var(--line-2);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.nb-main{flex:1;min-width:0}
+.nb-no{display:block;font-size:13px;font-weight:750;color:var(--dim);font-variant-numeric:tabular-nums;letter-spacing:0}
+.nb-ti{font-family:var(--head);margin:2px 0 0;font-size:clamp(19px,1.2vw + 13.5px,24px);line-height:1.34;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+.nb-state{margin:8px 0 0;font-size:12.5px;font-weight:800;line-height:1.5;color:var(--pen);letter-spacing:0}
+.nb-facts{display:grid;grid-template-columns:minmax(0,1fr);margin:12px 0 0;border-top:1px solid var(--line)}
+@media (min-width:640px){.nb-facts{grid-template-columns:1fr 1fr;column-gap:28px}}
+.nb-facts div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
+.nb-facts dt{color:var(--muted);font-weight:650;white-space:nowrap}
+.nb-facts dd{margin:0;font-weight:750;font-variant-numeric:tabular-nums}
+.nb-why{margin:14px 0 10px;font-size:15.5px;line-height:1.7}
+.nb-pts{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.nb-pts li{position:relative;padding-left:18px;font-size:15.5px;line-height:1.68}
+.nb-pts li::before{content:"";position:absolute;left:2px;top:.68em;width:7px;height:7px;border-radius:1px;background:var(--acc);transform:rotate(45deg)}
+.nb-pts em{display:block;font-style:normal;margin:0 0 1px;font-size:12.5px;font-weight:750;color:var(--acc);letter-spacing:0}
+.nb-use{margin:12px 0 0;padding:10px 12px;border-radius:2px 10px 10px 10px;background:var(--soft);font-size:14.5px;line-height:1.65}
+.nb-use b{margin-right:6px;font-weight:800}
+.nb-src{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin:8px 0 0;font-size:13px;color:var(--dim)}
+.nb-src a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;font-size:13.5px;font-weight:800;color:var(--acc);text-decoration:none}
+.nb-src a:hover{text-decoration:underline}
+/* 좁은 화면: 탭 네 칸이 360px에서도 한 줄에 서도록 글자·여백만 줄인다. 더 좁으면 다음 줄로 내린다(가로 넘침 0) */
+@media (max-width:520px){
+  .tabs{flex-wrap:wrap;gap:2px}
+  .tab{padding:6px 9px;font-size:14px}
+  .tab small{font-size:11.5px}
+  .tab.sm{padding:6px 6px;font-size:13px}
+}
+/* 360px대: 개수 표시를 접어 네 칸을 한 줄에 둔다(개수는 각 지면 첫머리에 그대로 있다) */
+@media (max-width:380px){.tab small{display:none}}
+/* 넓은 화면: 신문 경제면처럼 두 건을 두 단으로 나란히 둔다(오른쪽 빈 자리 0, 한 줄 길이 유지).
+   단 안에서는 「라벨-값」 표를 한 칸으로 세운다(좁은 칸에서 현행 고시 번호가 두 줄로 끊기지 않게). */
+@media (min-width:1000px){
+  .nb{max-width:none}
+  .nb .fine,.nb .pnote{max-width:900px}
+  .nb-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:44px}
+  .nb-art{margin:0;border-bottom:0;padding-bottom:0}
+  .nb-body > .nb-art + .nb-art{border-left:1px solid var(--line-2);padding-left:44px}
+  .nb .nb-facts{grid-template-columns:minmax(0,1fr)}
+}
+</style>
 <style id="labor-wide">
 /* 큰 화면 한 화면 안에(2026-12-09): 개념 산책 첫 장(목록)은 왼쪽 차례와 같은 목록이라 차례를 접고, 장 다섯을 신문 지면처럼 세 단으로 흘린다 */
 @media (min-width:1200px){
@@ -439,6 +490,7 @@ h3.st::before{display:none}
       <li><b>시험 정답을 외우는 곳이 아닙니다.</b> 뉴스와 상담 장면에서 노동시장을 이해하도록 돕는 상식·참고 도구입니다. 경제학 안에서도 해석이 갈리는 대목은 갈린다고 적었습니다.</li>
       <li><b>그래프의 숫자는 원리를 보여 주는 지수입니다.</b> 실제 통계는 '사람을 나누는 세 칸'과 '뉴스 읽기'의 공식 수치(2026년 10월 기준, 2026년 11월 14일 확인)만 씁니다.</li>
       <li><b>실기사는 데일리 브리핑의 카드에서 가져옵니다.</b> 카드의 「무슨 일·수치·근거」는 사실·수치만 새로 쓴 우리 말이며, 원문 문장을 옮기지 않았습니다. 기사마다 「그날 지면」과 원문 링크를 붙였습니다.</li>
+      <li><b>제도 예고는 확정 전 초안입니다.</b> 고용노동부 행정예고는 조문 위치와 사실·수치만 요약했고, 확정 전이라는 표시를 지우지 않습니다. 확정 고시가 나오면 그때 값을 다시 확인합니다.</li>
     </ul></div></div>
   </section>
 
@@ -467,6 +519,7 @@ h3.st::before{display:none}
   <nav class="tabs" aria-label="화면 고르기">
     <a class="tab" href="#concepts" data-tab="concepts">개념 산책 <small id="nC"></small></a>
     <a class="tab" href="#news" data-tab="news">뉴스 읽기 <small id="nN"></small></a>
+    <a class="tab" href="#notices" data-tab="notices">제도 예고 <small id="nP"></small></a>
     <a class="tab sm" href="#about" data-tab="about">안내·출처</a>
   </nav>
 

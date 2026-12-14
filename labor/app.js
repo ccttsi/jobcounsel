@@ -37,13 +37,13 @@ $('pvT').addEventListener('click',function(){var o=!$('pv').classList.contains('
 var toastT=0;function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on');},2200);}
 
 /* ───────── 데이터 불러오기 ───────── */
-var C=null,N=null,BYC={},BYI={},GROUP={},ORDER=[];
+var C=null,N=null,NB=null,BYC={},BYI={},GROUP={},ORDER=[];
 /* 데일리 브리핑 실기사 (briefing/data/labor-walk.json — briefing/data/tools/build_index.py가 만든다) */
 var LW=null,LWBY={},lwDate='',lwCur=null,lwApplied=false;
 var newsText='',checked={};/* 메모리에만 둔다 */
 function load(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return r.json();});}
-Promise.all([load('./data/concepts.json'),load('./data/news.json'),load('../briefing/data/labor-walk.json').catch(function(){return null;})]).then(function(a){
-  C=a[0];N=a[1];LW=a[2];
+Promise.all([load('./data/concepts.json'),load('./data/news.json'),load('../briefing/data/labor-walk.json').catch(function(){return null;}),load('./data/notices.json').catch(function(){return null;})]).then(function(a){
+  C=a[0];N=a[1];LW=a[2];NB=a[3];
   if(LW&&LW.articles){LW.articles.forEach(function(x){LWBY[x.date+'|'+x.card_id]=x;});if(LW.dates&&LW.dates.length)lwDate=LW.dates[0];}
   C.groups.forEach(function(g){GROUP[g.id]=g;});
   C.groups.forEach(function(g){C.concepts.forEach(function(c){if(c.group===g.id)ORDER.push(c);});});
@@ -52,6 +52,7 @@ Promise.all([load('./data/concepts.json'),load('./data/news.json'),load('../brie
   N.indicators.forEach(function(x){x.rx=new RegExp(x.re);});
   N.patterns.forEach(function(x){x.rx=new RegExp(x.re);});
   $('nC').textContent=ORDER.length;$('nN').textContent=N.indicators.length;
+  $('nP').textContent=NB&&NB.notices?NB.notices.length:0;
   route();
   d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)navFwd=true;},true);
   window.addEventListener('hashchange',function(){if(lastView)seenY[lastView]=window.pageYOffset;navBack=!navFwd;navFwd=false;route();});
@@ -67,6 +68,7 @@ function route(){
   if(h.indexOf('c-')===0&&BYC[h.slice(2)]){view='concept';arg=h.slice(2);}
   else if(h==='news'||h.indexOf('news-')===0){view='news';arg=h.slice(5);}
   else if(!h&&/\bcard=/.test(location.search))view='news';   /* 브리핑에서 실기사 딥링크로 들어올 때 */
+  else if(h==='notices')view='notices';
   else if(h==='about')view='about';
   else view='concepts';
   var tab=view==='concept'?'concepts':view;
@@ -75,6 +77,7 @@ function route(){
   $('main').onclick=null;$('main').onchange=null;
   if(view==='concept')renderConcept(arg);
   else if(view==='news')renderNews(arg);
+  else if(view==='notices')renderNotices();
   else if(view==='about')renderAbout();
   else renderOverview();
   /* 다른 개념·화면으로 넘어가면 새 내용의 첫 줄부터 — 본문(#main) 첫 줄을 위에 붙어 다니는 탭 줄 바로 아래로 올린다.
@@ -89,7 +92,7 @@ function route(){
   }
   navBack=false;
   lastView=key;
-  d.title=(view==='concept'?BYC[arg].title+' · ':view==='news'?'뉴스 읽기 · ':view==='about'?'안내·출처 · ':'')+'노동시장 산책';
+  d.title=(view==='concept'?BYC[arg].title+' · ':view==='news'?'뉴스 읽기 · ':view==='notices'?'제도 예고 · ':view==='about'?'안내·출처 · ':'')+'노동시장 산책';
 }
 
 /* ───────── 개념: 차례 ───────── */
@@ -634,6 +637,46 @@ function onNewsClick(e){
   if(mk){var k=mk.getAttribute('data-go').replace(':','-'),el=$('k-'+k);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.animate&&el.animate([{boxShadow:'0 0 0 3px var(--pen)'},{boxShadow:'0 0 0 0 transparent'}],{duration:1200});}}
 }
 
+/* ───────── 제도 예고 ─────────
+   고용노동부 행정예고를 «확정 전 초안» 상태 그대로 적어 두는 자리.
+   원문 문장·첨부는 싣지 않고 조문 위치와 사실·수치만 우리 말로 요약한다(공공누리 미표기 자료).
+   자료를 못 받아도 화면을 비우지 않고, 그 사실을 그대로 적는다. */
+function ymd(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v||''));return m?(m[1]+'. '+m[2]+'. '+m[3]+'.'):String(v||'');}
+function nbRow(k,v){return '<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>';}
+function renderNotices(){
+  var D=NB;
+  if(!D||!D.notices||!D.notices.length){
+    $('main').innerHTML='<div class="nb"><h2 class="tt">제도 예고</h2>'+
+      '<p class="empty">제도 예고 자료를 불러오지 못했습니다. 원문은 <a href="https://www.moel.go.kr/info/lawinfo/lawmaking/list.do" target="_blank" rel="noopener">고용노동부 입법·행정예고</a>에서 직접 확인할 수 있습니다.</p></div>';
+    return;
+  }
+  var html='<div class="nb"><div class="nb-hd"><h2 class="tt">제도 예고</h2>'+
+    '<p class="lead">확정 전 초안을 먼저 읽어 둡니다. '+esc(D.agency)+'가 '+esc(ymd(D.notices[0].postedOn))+'에 게시한 행정예고 '+D.notices.length+'건입니다.</p>'+
+    '<p class="nb-top">담당 '+esc(D.agency)+' '+esc(D.dept)+' · 확인일 '+esc(ymd(D.checked))+'</p></div>'+
+    '<p class="pnote"><b>확정 전 초안</b>'+esc(D.note)+'</p>'+
+    '<div class="nb-body">'+D.notices.map(function(n,i){
+      return '<article class="nb-art" id="'+esc(n.id)+'">'+
+        '<div class="nb-head"><span class="nb-idx" aria-hidden="true">'+(i+1<10?'0':'')+(i+1)+'</span><div class="nb-main">'+
+          '<span class="nb-no">'+esc(D.agency)+' 공고 '+esc(n.no)+'</span>'+
+          '<h3 class="nb-ti">'+esc(n.title)+'</h3>'+
+          '<p class="nb-state">'+esc(D.stageLabel)+'</p>'+
+        '</div></div>'+
+        '<dl class="nb-facts">'+
+          nbRow('현행 고시',n.current)+nbRow('공고일',ymd(n.postedOn))+
+          nbRow('의견제출',ymd(n.commentDeadline)+'까지')+nbRow('시행 예정',ymd(n.plannedFrom))+
+        '</dl>'+
+        '<p class="nb-why">'+esc(n.why)+'</p>'+
+        '<ul class="nb-pts">'+n.points.map(function(p){return '<li><em>'+esc(p.ref)+'</em>'+esc(p.text)+'</li>';}).join('')+'</ul>'+
+        '<p class="nb-use"><b>달라지는 것</b>'+esc(n.effect)+'</p>'+
+        '<p class="nb-src"><span>공공누리 미표기 · 원문 전재 없이 요약</span>'+
+          '<a href="'+esc(n.url)+'" target="_blank" rel="noopener">'+esc(D.agency)+' 원문 보기</a></p>'+
+      '</article>';
+    }).join('')+'</div>'+
+    '<p class="fine">'+esc(D.rights)+' 원문 확인일 '+esc(ymd(D.checked))+'. 확정 전 초안이라 확정 고시가 게시되면 수치와 문구를 다시 맞춥니다. 개정안 전문과 신구조문 대비표는 각 게시물의 첨부에서 내려받습니다 · '+
+      '<a href="'+esc(D.listUrl)+'" target="_blank" rel="noopener">입법·행정예고 목록</a></p></div>';
+  $('main').innerHTML=html;
+}
+
 /* ───────── 안내·출처 ───────── */
 function renderAbout(){
   var deep=ORDER.filter(function(c){return c.deep;});
@@ -642,13 +685,14 @@ function renderAbout(){
     '<p>노동시장 산책은 직업상담 실무자와 경제학을 따로 공부하지 않은 분들이 고용 뉴스와 노동시장의 기본 원리를 편하게 이해하도록 돕는 상식·참고 도구입니다. 시험 문제의 정답을 외우는 곳이 아니며, 경제학 안에서도 해석이 갈리는 대목은 갈린다고 적었습니다.</p>'+
     '<p>설명 수준은 경제학 학부 과정의 핵심 원리에 맞췄고, 뉴스를 제대로 읽는 데 꼭 필요한 대학원 수준 개념 '+deep.length+'개('+deep.map(function(c){return c.title;}).join(', ')+')에는 「깊이 보기」 표시를 달았습니다.</p>'+
     '<p>뉴스 읽기 도우미는 외부 AI나 서버를 쓰지 않습니다. 이 화면에 들어 있는 지표 사전과 표현 규칙만으로 붙여 넣은 문장을 바로 살펴보며, 문장은 저장하거나 보내지 않습니다. 규칙으로 찾는 방식이라 문맥을 완전히 이해하지는 못하므로, 짚어 준 점은 스스로 확인할 출발점으로 써 주세요.</p>'+
-    '<p>연습에 쓰는 기사는 <a href="../briefing/">데일리 브리핑</a>이 매일 쓰는 카드 중 고용·임금·직무·정책을 다룬 것('+((LW&&LW.articles)?LW.articles.length:0)+'건)입니다. 카드의 「무슨 일·수치·근거」를 그대로 가져오며, 원문 문장을 옮기지 않고 사실·수치만 새로 쓴 글입니다. 기사마다 「그날 지면」과 원문 링크를 붙였습니다. 브리핑에 새 지면이 쌓이면 이 목록도 함께 늘어납니다.</p></div>'+
+    '<p>연습에 쓰는 기사는 <a href="../briefing/">데일리 브리핑</a>이 매일 쓰는 카드 중 고용·임금·직무·정책을 다룬 것('+((LW&&LW.articles)?LW.articles.length:0)+'건)입니다. 카드의 「무슨 일·수치·근거」를 그대로 가져오며, 원문 문장을 옮기지 않고 사실·수치만 새로 쓴 글입니다. 기사마다 「그날 지면」과 원문 링크를 붙였습니다. 브리핑에 새 지면이 쌓이면 이 목록도 함께 늘어납니다.</p>'+
+    '<p>제도 예고는 고용노동부 입법·행정예고 게시물에서 조문 위치와 사실·수치만 확인해 이 자료실에서 새로 쓴 요약입니다. 고른 공고는 모두 공공누리 표시가 없어 원문 문장과 첨부를 옮기지 않았고, 확정 전 초안이라는 표시를 화면에 그대로 두었습니다.</p></div>'+
     '<h3 class="st">숫자의 출처</h3><ul>'+Object.keys(N.srcs).map(function(k){return '<li><a href="'+esc(N.srcs[k].url)+'" target="_blank" rel="noopener">'+esc(N.srcs[k].name)+'</a></li>';}).join('')+
       (LEGAL.minimumWage&&LEGAL.minimumWage.hourly?'<li>'+LEGAL.baseYear.year+'년 최저임금 시간당 '+Number(LEGAL.minimumWage.hourly).toLocaleString('ko-KR')+'원: 최저임금위원회 결정, 고용노동부 고시</li>':'')+'</ul>'+
     '<p class="muted" style="font-size:15px">최근 수치는 '+esc(N.checked)+'에 확인했습니다. 통계청은 2025년 10월부터 국가데이터처로 이름이 바뀌었습니다. 수치는 사실만 옮겨 적었고 보도자료 문장은 싣지 않았습니다.</p>'+
     '<h3 class="st">바탕 이론</h3><ul>'+C.sources.map(function(s){return '<li>'+esc(s.name)+' <span class="muted">— '+esc(s.use)+'</span></li>';}).join('')+'</ul>'+
     '<p class="muted" style="font-size:15px">이론은 이름과 요지만 소개했고, 설명·예시는 모두 이 자료실에서 새로 쓴 문장입니다. 그래프는 원리를 보이기 위해 단순한 식으로 새로 그렸으며 실제 추정치가 아닙니다.</p>'+
-    '<h3 class="st">함께 보면 좋은 자료실 꼭지</h3><div class="rel"><a href="../briefing/">데일리 브리핑</a><a href="../library/">국회 미래고용 디지털 서재</a><a href="../transit/">환승노선도</a><a href="../hud/">국취 실무 상담 HUD</a><a href="../theory/">직업상담 이론 위키</a></div>'+
+    '<h3 class="st">함께 보면 좋은 자료실 꼭지</h3><div class="rel"><a href="#notices">제도 예고</a><a href="../briefing/">데일리 브리핑</a><a href="../library/">국회 미래고용 디지털 서재</a><a href="../transit/">환승노선도</a><a href="../hud/">국취 실무 상담 HUD</a><a href="../theory/">직업상담 이론 위키</a><a href="../kdt-calc/">국비지원 자부담 계산기</a></div>'+
   '</div>';
 }
 })();
