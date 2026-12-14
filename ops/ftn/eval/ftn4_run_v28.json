@@ -1,0 +1,68 @@
+{
+ "schema": "witw-ftn4-infer/1.0.0",
+ "at": "2026-12-14T05:48:55",
+ "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+ "label": "ftn3b-v28",
+ "adapter": "witw-ftn4-eval-v28",
+ "inputs": {
+  "file": "ftn4_inputs.jsonl",
+  "sha256_16": "281f1c8ad2f8579e",
+  "rows": 248
+ },
+ "answers": 248,
+ "empty": 0,
+ "truncated": 1,
+ "tokens": {
+  "sum": 41930,
+  "median": 160,
+  "max": 900
+ },
+ "prompt_tokens": {
+  "p50": 2705,
+  "p90": 3153,
+  "p99": 3463,
+  "max": 3667,
+  "over_train_max": 37,
+  "over_model_max": 0
+ },
+ "textnorm": {
+  "answers": 248,
+  "changed": 1,
+  "spaces": 0,
+  "gaps": 1
+ },
+ "numcopy": {
+  "answers": 248,
+  "changed": 16,
+  "checked": 197,
+  "snapped": 17,
+  "loose": 1,
+  "ambiguous": 0
+ },
+ "degenerate": 0,
+ "degenerate_ids": [],
+ "off_scope_open": 6,
+ "off_scope_ids": [
+  "INT-YTH-024",
+  "FW-033",
+  "INT-MID-023",
+  "INT-CR-009",
+  "INT-WG-004",
+  "INT-WG-020"
+ ],
+ "gen": {
+  "max_new_tokens": 900,
+  "do_sample": false,
+  "repetition_penalty": 1.12,
+  "no_repeat_ngram_size": 8
+ },
+ "finish_reason": "완주",
+ "minutes": 114.0,
+ "env": {
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "peft": "0.21.2",
+  "gpu": "Tesla T4"
+ },
+ "missing": []
+}
