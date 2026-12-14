@@ -803,6 +803,8 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
 }
 .qb::before { content: "Q"; font: 700 var(--t12)/1 var(--mono); color: var(--acc); }
 .mask-tag { margin-left: 32px; font: 600 var(--t12)/1.3 var(--sans); color: var(--warn); }
+.sample-tag { margin-left: 32px; font: 600 var(--t12)/1.5 var(--sans); color: var(--ink); }
+.sample-tag span { display: inline-block; padding: 1px 7px; border: 1px solid var(--acc); border-radius: 999px; color: var(--acc); font-weight: 700; line-height: 1.5; }
 
 .ab {
   margin-left: 12px; padding: 16px 18px; border-radius: 14px;
@@ -967,7 +969,7 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
   .pier b { font-size: var(--t14); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rows.freq > .row:nth-child(n+4) { display: none; }
   .ab { margin-left: 0; }
-  .mask-tag { margin-left: 0; }
+  .mask-tag, .sample-tag { margin-left: 0; }
 }
 @media (max-width: 899px) {
   .bank.picked:not(.open) .piers > li:not(.sel) { display: none; }
