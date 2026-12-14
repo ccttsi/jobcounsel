@@ -1074,7 +1074,7 @@ html[data-theme="dark"] .dm-btn.primary {
   .dm-seal-box { padding: 0.55rem 0.65rem; }
   .dm-stamp { padding: 0.36rem 0.62rem; font-size: 0.82rem; }
   .dm-folder-bar { gap: 0.15rem; }
-  .dm-folder-tab { padding: 0.5rem 0.7rem; font-size: 0.86rem; }
+  .dm-folder-tab { padding: 0.5rem 0.7rem; font-size: 0.86rem; flex: 1 1 30%; text-align: center; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   .jc-ibtn, .jc-ibtn.fold svg, .dm-btn, .dm-folder-tab, .dm-folder-tab::before, .dm-tab-ink, .dm-chip, .dm-ratio-fill, .dm-gauge-arc, .dm-gauge-wrap, .dm-doc-h1, .dm-stamp, .dm-issue, .dm-issue::before { transition: none; }

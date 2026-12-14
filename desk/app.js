@@ -217,7 +217,7 @@
       html = '<div class="lane"><span class="lbl">' + (c ? 'A' : 'B') + '</span><span>' + esc(p.lead) + '</span></div>' +
         '<div class="rows stagger' + (rows.length > 3 ? ' two' : '') + '">' +
         rows.map(function (r) { return rowHtml(r, c ? 'A' : 'B'); }).join('') + '</div>' +
-        '<p class="guide-s next">' + (c ? '오른쪽 B에서 사업을 고르면 두 쪽에 함께 걸리는 도구가 위로 모입니다.' : 'A에서 내담자를 고르면 두 쪽에 함께 걸리는 도구가 위로 모입니다.') + '</p>';
+        '<p class="guide-s next">' + (c ? 'B에서 사업을 고르면 두 쪽에 함께 걸리는 도구가 위로 모입니다.' : 'A에서 내담자를 고르면 두 쪽에 함께 걸리는 도구가 위로 모입니다.') + '</p>';
       n = rows.length;
     } else {
       /* 아무것도 안 골랐을 때 — 안내 + 여러 파트에 걸치는 도구(많이 걸리는 순) */
@@ -228,7 +228,7 @@
       var top = order.slice().sort(function (a, b) { return cnt[b] - cnt[a] || order.indexOf(a) - order.indexOf(b); }).slice(0, 6)
         .map(function (id) { return { id: id, when: st.board.tools[id] || '' }; });
       html = '<div class="guide"><p class="guide-t">사람과 일을 연결하면 그 상담에 쓸 도구가 모입니다</p>' +
-        '<p class="guide-s">오른쪽 패널에서 내담자와 사업을 고르거나, 위 입력칸에 상황을 바로 적어 질문하세요.</p></div>' +
+        '<p class="guide-s">패널(휴대폰에서는 아래)에서 내담자와 사업을 고르거나, 위 입력칸에 상황을 바로 적어 질문하세요.</p></div>' +
         '<div class="lane"><span class="lbl">자주 쓰는 도구</span><span>여러 상담 영역에 공통으로 쓰이는 실무 도구</span></div>' +
         '<div class="rows stagger two freq">' + top.map(function (r) {
           return rowHtml(r, '×' + cnt[r.id]);
