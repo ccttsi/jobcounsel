@@ -36,7 +36,8 @@ md(r"""
 
 - 무엇을 배우나: **사실이 아니라 일하는 방식** — 근거를 읽고 답하는 법, 답 모양, 자료 안내, 거절, 말투.
 - 데이터: `ops/ftn/train/prepare_sft.py` 가 만든 `train.jsonl`·`valid.jsonl`(ChatML `messages`). 눈검수 통과분만.
-- 결과물: `adapter/`(LoRA 덧붙임 층) · `merged/`(병합본) · `run.json`(학습 기록).
+- 결과물: `adapter/`(LoRA 덧붙임 층) · `run.json`(학습 기록) · `samples.json`(표본 답 3건).
+  병합본(`merged/`)은 `merge_after_train` 이 켜졌을 때만 만듭니다 — 끄면 산출물이 132MB 어댑터만 남습니다(FTN-4 v28~).
   보관은 비공개 저장소/Drive `WITW-ML-Center/ftn/` — 노션 「FTN-3」 규칙 그대로.
 
 ## 미리 할 일 (로컬 PC)
@@ -716,6 +717,10 @@ valid 에서 몇 건을 골라 ① 원래 모범 답 ② 학습본 답을 나란
   «같은 문장을 다시 쓰는» 퇴화를 누룹니다(v14 표본 3번). greedy(`do_sample=False`)라 판끼리 같은 질문에 같은 답을 냅니다.
 - `rep` 칸은 답을 문장으로 나눠 **되풀이된 문장 수**를 센 것입니다 — 0 이면 퇴화 없음.
 - 숫자(법정 수치)가 답에 살아 있는지도 기계로 확인합니다.
+- **검사 대상은 «학습이 끝난 모델» 그 자체**입니다 — `merge_after_train` 이 켜져 있으면 병합본(`out/merged`)으로,
+  꺼져 있으면(권장 · 저장 공간) 방금 학습한 **어댑터를 그대로 단 모델**로 돌립니다. 두 길이 같은 생성기를 쓰므로 답을
+  견줄 수 있습니다. v28 은 병합을 끈 판인데도 이 셀이 `out/merged` 만 열려다
+  `OSError: Repo id must be in the form ...` 로 죽었습니다 — 84/84 학습은 이미 끝난 뒤였고 커널 상태만 `ERROR` 가 됐습니다.
 """)
 
 code(r'''
@@ -753,12 +758,29 @@ for row in sample_rows:
 ''')
 
 code(r'''
-# 병합본으로 같은 세 건을 다시 돌려 «학습 뒤» 답을 본다
-from transformers import AutoModelForCausalLM
-ft_model = load_model_dtype(
-    os.path.join(CONFIG["out_dir"], "merged"), compute_dtype, device_map={"": 0},
-)
-ft_tok = AutoTokenizer.from_pretrained(os.path.join(CONFIG["out_dir"], "merged"))
+# 학습이 끝난 모델로 같은 세 건을 다시 돌려 «학습 뒤» 답을 본다.
+# v29 — 병합을 끈 판(`merge_after_train: False`)에서도 이 셀이 살아 있게 두 길을 둔다:
+#   ① 병합본이 있으면 그걸 연다(서빙과 같은 모양). ② 없으면 **방금 학습한 어댑터를 단 모델**을 그대로 쓴다.
+# v28 은 길을 하나만 두어 `out/merged` 를 열다 `OSError: Repo id must be in the form ...` 로 죽었다
+#   (학습 84/84 는 이미 끝난 뒤 — 커널 상태만 ERROR 가 됐고 어댑터는 정상이었다).
+merged_dir = os.path.join(CONFIG["out_dir"], "merged")
+use_merged = (CONFIG["merge_after_train"] and os.path.isdir(merged_dir)
+              and any(name.endswith(".safetensors") for name in os.listdir(merged_dir)))
+if use_merged:
+    ft_model = load_model_dtype(merged_dir, compute_dtype, device_map={"": 0})
+    ft_tok = AutoTokenizer.from_pretrained(merged_dir)
+    print("검사 대상: 병합본", merged_dir)
+else:
+    # 7절이 학습한 모델이 메모리에 그대로 있다(병합하지 않았으니 어댑터가 붙은 상태).
+    #   노트북을 중간부터 다시 돌려 그 자리가 비었으면 기저 모델 + 어댑터로 다시 세운다.
+    if "model" not in globals():
+        from peft import PeftModel
+        base_for_test = load_model_dtype(CONFIG["base_model"], compute_dtype, device_map={"": 0},
+                                         token=token or None)
+        model = PeftModel.from_pretrained(base_for_test, adapter_dir)
+    ft_model = model
+    ft_tok = tokenizer
+    print("검사 대상: 어댑터", adapter_dir, "| 병합본 없음(CONFIG.merge_after_train=False) — 어댑터로 잰다")
 ft_model.eval()
 
 answer_log = []
@@ -775,7 +797,8 @@ for row in sample_rows:
     print("되풀이 문장:", rep["repeated"], "/", rep["sentences"])
 
 with open(os.path.join(CONFIG["out_dir"], "samples.json"), "w", encoding="utf-8") as fh:
-    json.dump(answer_log, fh, ensure_ascii=False, indent=2)
+    json.dump({"source": "merged" if use_merged else "adapter", "samples": answer_log},
+              fh, ensure_ascii=False, indent=2)
 
 # 화면·서빙에 보일 때는 인용 줄을 뗀다(자료실 파이프라인과 같은 규칙)
 print("\n인용 줄 뗀 예시:", sft_format.strip_refs(answer_log[0]["answer"])[0][:160])
@@ -787,9 +810,9 @@ md(r"""
 | 파일 | 쓰임 |
 |---|---|
 | `out/adapter/` | LoRA 덧붙임 층 — 재학습·이어학습에 씀 |
-| `out/merged/` | 병합본 — 400MB 조각 여러 개(`model-0000x-of-0000y.safetensors`)로 나뉘어 저장됨(FTN-3b). ZeroGPU 스페이스에 올릴 것 |
+| `out/merged/` | 병합본 — `merge_after_train` 이 켜졌을 때만. 400MB 조각 여러 개(`model-0000x-of-0000y.safetensors`)로 나뉘어 저장됨(FTN-3b) |
 | `out/run.json` | FTN-3 기록(데이터 지문·하이퍼파라미터·손실·시간·손실 자리·생성 파라미터·병합본 조각) |
-| `out/samples.json` | 눈으로 본 표본 답 3건 |
+| `out/samples.json` | 눈으로 본 표본 답 3건(어느 모델로 쟀는지도 함께) |
 
 보관: 비공개 저장소 또는 Drive `WITW-ML-Center/ftn/v1/`. **Kaggle 노트북은 공개하지 않는다**(학습 입력이 들어 있음).
 """)

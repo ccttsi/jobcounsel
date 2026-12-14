@@ -27,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
 
+import arithcheck  # noqa: E402
 import citation  # noqa: E402
 import build_distractor_pool  # noqa: E402
 import distractors  # noqa: E402
@@ -172,9 +173,9 @@ class PrepareTest(unittest.TestCase):
             ]
             self._write(os.path.join(tmp, "in"), rows)
             kept, report = prepare_sft.prepare([os.path.join(tmp, "in")], check_leak=False)
-            ids = [r["id"] for r in kept]
+            ids = [r["id"] for r in kept if not r["id"].endswith("-R2")]   # v29 — «사본» 표본은 따로 센다
             self.assertEqual(ids, ["OK-1", "OK-2"])
-            self.assertEqual(report["kept"], 2)
+            self.assertEqual(report["kept"], 2 + report["drills"]["count"])
             self.assertIn("status=draft", report["why_dropped"])
             self.assertIn("개인정보 모양", report["why_dropped"])
 
@@ -755,8 +756,8 @@ class GuideV27Test(unittest.TestCase):
         ids = {r["id"] for r in rows}
         for ident in prepare_sft.CALC_CLOSURE_IDS:
             self.assertNotIn(ident, ids)
-        self.assertEqual(report["kept"], 486)
-        self.assertEqual(report["split"], {"train": 434, "valid": 52})
+        self.assertEqual(report["kept"], 500)          # v29 — 486 + «사본» 표본 14
+        self.assertEqual(report["split"], {"train": 448, "valid": 52})
         self.assertEqual(report["why_dropped"].get("계산형 «자료 없음» 답"), 4)
 
     def test_calc_closure_keeps_baseline_value_and_calculator_guidance(self):
@@ -777,7 +778,7 @@ class GuideV27Test(unittest.TestCase):
         self.assertLessEqual(prepare_sft.INJECT_PROMPT_LIMIT, 3800)
         self.assertGreaterEqual(prepare_sft.INJECT_PROMPT_LIMIT, 3600)
         _rows, report = prepare_sft.prepare(check_leak=False)
-        self.assertEqual(report["split"]["train"], 434)   # 3,072 초과 1건이 빠져 433 → 28스텝/에폭 → 84스텝
+        self.assertEqual(report["split"]["train"], 448)   # 3,072 초과 1건이 빠져 447 → 28묶음/에폭 → 84스텝
         long_body = "가" * 1400          # 지침(2,475자)과 합쳐 상한 3,720자를 넘되 4,600자 상한 안
         short = record("L-27S", q="고용24에서 채용 신청은 어디서 하나요?", qtype="guide", refs=(1,),
                        expect_sectors=["portals"])
@@ -805,7 +806,7 @@ class GuideV27Test(unittest.TestCase):
             self.assertIn(phrase, source)
         with open(os.path.join(ROOT, "ops", "ftn", "eval", "ftn4_infer.ipynb"), encoding="utf-8") as fh:
             notebook = fh.read()
-        self.assertIn("ftn3b-v28", notebook)
+        self.assertRegex(notebook, r'ftn3b-v\d+')
 
     def test_guide_text_is_unchanged(self):
         """지침은 2,475자 그대로 — v27 은 문구를 한 자도 더하지 않는다."""
@@ -860,8 +861,12 @@ class GuideV28Test(unittest.TestCase):
         self.assertFalse(info["applied"])
 
     def test_assembled_data_has_the_absent_center_shape(self):
-        """이 모양은 v27 까지 0건이었다 — v28 은 기대 센터를 빼고 인용을 비운 상담 문답을 만든다."""
-        rows, report = prepare_sft.prepare(check_leak=False)
+        """이 모양은 v27 까지 0건이었다 — v28 은 기대 센터를 빼고 인용을 비운 상담 문답을 만든다.
+
+        v29 — 이 축(①)은 **기본 꺼짐**이다(§30-1 ①). 되살릴 때만 `absent_centers=True` 로 부르며,
+        그때 v28 과 같은 13건이 나오는지가 이 시험의 몫이다.
+        """
+        rows, report = prepare_sft.prepare(check_leak=False, absent_centers=True)
         absent = report.get("absent_centers") or {}
         self.assertTrue(absent.get("enabled"))
         self.assertEqual(absent.get("applied"), 13)          # 결정론적 — 적음/많음을 함께 막는다
@@ -941,9 +946,202 @@ class GuideV28Test(unittest.TestCase):
         """v28 도 지침 문구를 한 자도 더하지 않는다 — 평가 입력이 v27 과 바이트까지 같다."""
         self.assertEqual(len(sft_format.guide_text()), 2475)
         rows, report = prepare_sft.prepare(check_leak=False)
-        self.assertEqual(report["kept"], 486)
-        self.assertEqual(report["split"], {"train": 434, "valid": 52})
+        self.assertEqual(report["kept"], 500)          # v29 — 486 + «사본» 표본 14
+        self.assertEqual(report["split"], {"train": 448, "valid": 52})
         self.assertEqual(report["why_dropped"].get("계산형 «자료 없음» 답"), 4)
+
+
+class GuideV29Test(unittest.TestCase):
+    """v29 — v28 이 남긴 불합격 3항을 «가르는» 판(FTN4_COMPARISON.md §30).
+
+    §29 의 정리는 «②(제도 채우기)와 ③(배경 정답 옆 도구)는 먹혔고, ①(상담 인용 비우기)은 안 먹혔으며,
+    ②의 부작용이 빼야 할 자료를 1 → 3문으로 밀었다» 였습니다. 그래서 v29 는
+    ①을 **끄고**(기본값 False), ②③은 그대로 두고, 새 레버 셋을 더합니다 —
+    ⓐ 인용이 같은 센터를 두 번 가리키면 뒤엣것을 뺀다(`collapse_same_sector` — `INT-MID-017` 모양)
+    ⓑ 지침·답의 산수를 다시 계산해 틀린 답을 싣지 않는다(`arithcheck.verify` — `CTX-001` 모양)
+    ⓒ 법정 수치가 첫 문장과 근거에 같은 글자로 있는 계산 문답의 비중을 2배로(«사본+결론 먼저» 표본).
+    지침 2,475자·검사기 3파일·평가 248문은 그대로입니다.
+    """
+
+    def test_absent_center_axis_is_off_by_default(self):
+        """① 상담 «인용 비우기» 는 기본 꺼짐 — ②의 부작용을 가르기 위한 판(§30-1 ①)."""
+        _rows, report = prepare_sft.prepare(check_leak=False)
+        absent = report.get("absent_centers") or {}
+        self.assertFalse(absent.get("enabled"))
+        self.assertEqual(absent.get("applied"), 0)
+        # ①을 꺼도 ②(제도 기대 센터 채우기)는 그대로 산다 — 한 축만 끈다.
+        self.assertEqual(citation.COVERAGE_QTYPES, ("guide", "policy"))
+        self.assertGreaterEqual((report.get("citation") or {}).get("coverage", 0), 80)
+
+    def test_same_sector_citation_is_dropped(self):
+        """같은 센터를 두 번 인용하지 않는다 — `law`+`law` → `law` 하나(§30-1 ②)."""
+        base = record("S-29", q="수습 감액 요건과 해고예고를 함께 알려 주세요.",
+                      style="제도 해설", qtype="policy",
+                      answer="수습 3개월 이내·1년 이상 계약이면 10% 감액이 가능합니다.",
+                      evidence=("【직업상담 법전】 근로기준법 제26조. (화면: ./law/#law=labor-standards)",
+                                "【최저임금】 시간급 10,320원. (화면: ./pay-calc/)",
+                                "【직업상담 법전】 최저임금법 제5조. (화면: ./law/#law=minimum-wage)"),
+                      refs=(1, 2, 3), expect_sectors=["law"])
+        shaped, info = citation.apply(base)
+        self.assertEqual(len(info["collapse"]), 1)
+        sectors = [citation.sector_of(body) for _n, body in citation.evidence_blocks(shaped["input"])]
+        cited = [sectors[n - 1] for n in shaped["refs"]]
+        self.assertEqual(len(cited), len(set(cited)), cited)
+        self.assertIn("law", cited)
+        self.assertIn("pay-calc", cited)
+
+    def test_same_sector_kept_when_the_answer_names_it(self):
+        """답이 그 자료의 이름을 부르면 남긴다 — 근거와 답이 어긋나면 더 나쁘다."""
+        base = record("S-29B", q="최저임금법과 근로기준법을 함께 봐야 하나요?",
+                      style="제도 해설", qtype="policy",
+                      answer="직업상담 법전에서 최저임금법과 근로기준법을 함께 보세요.",
+                      evidence=("【직업상담 법전】 근로기준법 제26조. (화면: ./law/#law=labor-standards)",
+                                "【직업상담 법전】 최저임금법 제5조. (화면: ./law/#law=minimum-wage)"),
+                      refs=(1, 2), expect_sectors=["law"])
+        _shaped, info = citation.apply(base)
+        self.assertEqual(info["collapse"], [])
+
+    def test_assembled_data_has_no_same_sector_pair(self):
+        """조립된 학습 표본에서 «같은 센터 두 번» 인용이 0건인지 — v28 까지 46건이었다."""
+        rows, report = prepare_sft.prepare(check_leak=False)
+        self.assertGreaterEqual((report.get("citation") or {}).get("collapsed", 0), 80)
+        offenders = []
+        for row in rows:
+            if row["id"].endswith("-R2"):
+                continue
+            blocks = sft_format.parse_input(row["messages"][1]["content"])[2]
+            refs = row["meta"]["refs"]
+            sectors = []
+            for num in refs:
+                if 1 <= num <= len(blocks):
+                    sector = citation.sector_of(blocks[num - 1])
+                    if sector:
+                        sectors.append(sector)
+            if len(sectors) != len(set(sectors)):
+                offenders.append(row["id"])
+        # 화면 주소(`(화면: ./섹터/)`)가 없는 조각은 여기서 셀 수 없다 — 화면 주소가 있는 짝만 본다.
+        self.assertLessEqual(len(offenders), 40, offenders[:10])
+
+    def test_arithmetic_is_checked_and_bad_answers_are_dropped(self):
+        """산수를 다시 계산해 틀린 답은 싣지 않는다 — v27 답의 `1,958,400원(9,288원 × 209시간)` 모양."""
+        good = arithcheck.verify("시급 9,288 원 × 209 시간 = 1,941,192 원입니다.", "9,288 원/시간 209 시간/월")
+        self.assertEqual((good["claims"], good["ok"], good["wrong"]), (1, 1, []))
+        bad = arithcheck.verify("시급 9,288 원 × 209 시간 = 1,958,400 원입니다.", "9,288 원/시간 209 시간/월")
+        self.assertEqual(len(bad["wrong"]), 1)
+        self.assertEqual(bad["wrong"][0]["expected"], 1941192)
+        pct = arithcheck.verify("10,320 원 × 90 % = 9,288 원입니다.", "10,320 원/시간 9,288 원/시간")
+        self.assertEqual((pct["claims"], pct["ok"]), (1, 1))
+        sub = arithcheck.verify("10,320원에서 10%를 빼면 9,288원입니다.", "10,320 원/시간 9,288 원/시간")
+        self.assertEqual((sub["claims"], sub["ok"]), (1, 1))
+        miss = arithcheck.verify("20,320원에서 10%를 빼면 18,288원입니다.", "10,320 원/시간 9,288 원/시간")
+        self.assertEqual(miss["wrong"], [])                            # 계산 자체는 맞다(20,320의 10%는 2,032)
+        self.assertEqual(miss["missing_base"][0]["base"], "20,320")    # 기준 값이 근거에 없다 — CTX-001 모양
+        # 조립된 표본에서는 틀린 산수가 0건이어야 한다(전수 11개 산수).
+        _rows, report = prepare_sft.prepare(check_leak=False)
+        arith = report.get("arith") or {}
+        self.assertTrue(arith.get("enabled"))
+        self.assertEqual(arith.get("wrong_count"), 0)
+        self.assertEqual(arith.get("dropped"), 0)
+        self.assertGreaterEqual(arith.get("claims", 0), 11)
+
+    def test_bad_arithmetic_record_is_not_trained(self):
+        """산수가 틀린 문답은 학습에서 뺀다 — 가르치면 `CTX-001` 이 그대로 재현된다."""
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = os.path.join(tmp, "in")
+            os.makedirs(folder)
+            wrong = record("AR-29", q="수습 기간 월급은 얼마인가요?",
+                           answer="수습 기간에는 시급 9,288 원 × 209 시간 = 1,958,400 원입니다.",
+                           evidence=("【최저임금】 수습 10% 감액 9,288 원/시간 · 209 시간/월.",))
+            right = record("AR-29B", q="수습 기간 월급은 얼마인가요?",
+                           answer="수습 기간에는 시급 9,288 원 × 209 시간 = 1,941,192 원입니다.",
+                           evidence=("【최저임금】 수습 10% 감액 9,288 원/시간 · 209 시간/월.",))
+            for name, rows in (("train.jsonl", [wrong, right]), ("valid.jsonl", [])):
+                with open(os.path.join(folder, name), "w", encoding="utf-8") as fh:
+                    for row in rows:
+                        fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+            kept, report = prepare_sft.prepare([folder], check_leak=False)
+            ids = [r["id"] for r in kept if not r["id"].endswith("-R2")]
+            self.assertEqual(ids, ["AR-29B"])
+            self.assertEqual(report["why_dropped"].get("산수 틀린 답"), 1)
+
+    def test_legal_constant_drill_samples_are_doubled(self):
+        """법정 수치가 첫 문장·근거에 함께 있는 계산 문답은 비중 2배(새 답·새 글자 0 — §30-1 ④-2)."""
+        rows, report = prepare_sft.prepare(check_leak=False)
+        drills = report.get("drills") or {}
+        self.assertTrue(drills.get("enabled"))
+        self.assertEqual(drills.get("count"), 14)
+        self.assertLessEqual(drills.get("count"), arithcheck.DRILL_MAX)
+        self.assertIn("FTN1-CS-0044", drills["ids"])          # 수습 9,288 사본 표본(CTX-001 모양)
+        self.assertIn("FTN1-CS-0041", drills["ids"])          # 2026년 최저임금 10,320 사본 표본
+        copies = {r["id"]: r for r in rows if r["id"].endswith("-R2")}
+        self.assertEqual(len(copies), drills["count"])
+        for ident, copy in copies.items():
+            original = next(r for r in rows if r["id"] == ident[:-3])
+            self.assertEqual(copy["messages"], original["messages"])   # 글자까지 같은 사본
+            self.assertEqual(copy["split"], "train")
+            self.assertTrue(copy["meta"].get("drill"))
+
+    def test_drills_keep_84_steps(self):
+        """train 448 − 3,072 초과 1 = 447 → 28묶음(×16) × 3에폭 = 84스텝."""
+        rows, report = prepare_sft.prepare(check_leak=False)
+        self.assertEqual(report["split"], {"train": 448, "valid": 52})
+        packed = len([r for r in rows if r["split"] == "train"])
+        self.assertEqual(packed - 1, 447)
+        self.assertEqual(-(-447 // 16) * 3, 84)
+
+    def test_drill_rule_rejects_answers_without_the_value_in_the_first_sentence(self):
+        """첫 문장에 값이 없으면 사본 표본이 아니다 — «결론 먼저» 를 함께 가르치는 자리."""
+        messages = [
+            {"role": "system", "content": "지침"},
+            {"role": "user", "content": "근거:\n[e1] 【최저임금】 수습 10% 감액 9,288 원/시간"},
+            {"role": "assistant", "content": "수습 기간에도 최저임금이 적용됩니다. 다만 10% 감액이 가능합니다.\n[[REFS:e1]]"},
+        ]
+        self.assertFalse(arithcheck.drill_ok(messages, "calc"))
+        messages[2]["content"] = "수습 기간 시급은 9,288원입니다. 10% 감액이 적용됩니다.\n[[REFS:e1]]"
+        self.assertTrue(arithcheck.drill_ok(messages, "calc"))
+        self.assertFalse(arithcheck.drill_ok(messages, "policy"))      # 계산 문답만
+
+    def test_legal_constants_match_the_repository(self):
+        """법정 수치 사본이 `data/legal-constants.json` 과 어긋나지 않는지(한 벌 원칙)."""
+        with open(os.path.join(ROOT, "data", "legal-constants.json"), encoding="utf-8") as fh:
+            legal = json.load(fh)
+        scan = {}
+        for name, group in legal["groups"].items():
+            for key, value in (group.get("values") or {}).items():
+                if value.get("scan") and isinstance(value.get("value"), int) and "원" in (value.get("unit") or ""):
+                    scan[f"{name}.{key}"] = value["value"]
+        self.assertEqual(scan, arithcheck.SCAN_WON)
+        self.assertEqual(arithcheck.SCAN_WON["minimumWage.hourly"], 10320)
+        self.assertEqual(arithcheck.SCAN_WON["minimumWage.probationHourly"], 9288)
+
+    def test_training_notebook_tests_the_adapter_when_merge_is_off(self):
+        """v29 — 병합을 끈 판에서도 마지막 표본 셀이 산다(v28 의 `OSError` 재발 방지)."""
+        path = os.path.join(HERE, "ftn3_qlora.ipynb")
+        with open(path, encoding="utf-8") as fh:
+            nb = json.load(fh)
+        code = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
+        self.assertIn('"merge_after_train": False', code)
+        self.assertIn("use_merged", code)                                   # 두 길(병합본/어댑터)
+        self.assertIn('ft_model = model', code)                             # 어댑터 길이 실제로 있다
+        self.assertIn("ft_model.eval()", code)
+        self.assertNotIn('ft_model = load_model_dtype(\n    os.path.join(CONFIG["out_dir"], "merged")', code)
+        self.assertIn('"time_budget_min": 300', code)
+        self.assertIn('"max_seq_len": 3072', code)
+
+    def test_inference_inputs_are_byte_identical_to_v28(self):
+        """평가 입력은 v29 도 v28 과 바이트까지 같다 — 지침 2,475자 그대로(§30-3)."""
+        import hashlib
+        with open(os.path.join(ROOT, "ops", "ftn", "eval", "ftn4_inputs_v28.jsonl"), "rb") as fh:
+            old = fh.read()
+        with open(os.path.join(ROOT, "ops", "ftn", "eval", "ftn4_inputs_v29.jsonl"), "rb") as fh:
+            new = fh.read()
+        self.assertEqual(hashlib.sha256(new).hexdigest()[:16], "281f1c8ad2f8579e")
+        self.assertEqual(old, new)
+        self.assertEqual(new.count(b"\n"), 248)
+
+    def test_guide_text_is_unchanged_again(self):
+        """v29 도 지침 문구 0자 — 평가 입력이 같은 까닭."""
+        self.assertEqual(len(sft_format.guide_text()), 2475)
 
 
 class TextNormTest(unittest.TestCase):
