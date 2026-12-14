@@ -1028,7 +1028,8 @@ html[data-jc-auth="in"] [data-auth="out"]{display:none!important}
 /* 모드 고르기 시트가 열려 있는 동안에는 안내 띠를 감춘다(2026-11-21) — 시트 발치의
    「전체 보기 · 닫기」와 겹쳐 글자를 가리지 않게. */
 html[data-jc-modeov] .a-toast{visibility:hidden}
-.a-toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate3d(-50%,10px,0);z-index:70;
+/* 안내 띠는 하단 다이얼과 플로팅 단추(도구함 16+52px)를 가리지 않게 그 위(84px)에 띄운다(2026-12-14 QA) */
+.a-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate3d(-50%,10px,0);z-index:70;
   width:max-content;max-width:calc(100% - 32px);text-align:center;text-wrap:balance;
   background:color-mix(in srgb,var(--toast-bg) 92%,transparent);color:var(--toast-ink);
   font-size:14px;font-weight:600;line-height:1.5;letter-spacing:-.01em;padding:12px 18px;border-radius:14px;
@@ -2292,9 +2293,11 @@ function layout(){
     var d=j-pos;d=d-Math.round(d/N)*N;var ad=Math.abs(d);
     if(ad>=1.7){el.style.visibility='hidden';return;}
     el.style.visibility='';
-    var sc=1-Math.min(1,ad)*.5,y=d*itemH*.8;
+    var sc=1-Math.min(1,ad)*.5,y=d*itemH*.95;
     el.style.transform='translateY('+y.toFixed(2)+'px) scale('+sc.toFixed(3)+')';
-    el.style.opacity=Math.max(0,1-ad*.9).toFixed(3);
+    /* 이웃 문구는 제자리(한 칸 옆)에서 완전히 사라진다 — 흐린 잔상이 버그로 읽히지 않게(2026-12-14 QA).
+       예전 1-ad*.9는 한 칸 옆에서도 .1이 남아 이전 문구가 계속 겹쳐 보였다. */
+    el.style.opacity=Math.pow(Math.max(0,1-ad),1.6).toFixed(3);
     el.classList.toggle('a-cur',ad<.5);
   });
   var idx=mod(Math.round(pos),N);if(idx!==shown)show(idx);

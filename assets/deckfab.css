@@ -92,7 +92,7 @@ html[data-jc-tone="sepia"][data-theme="light"] .jcf-panel {
   letter-spacing: -.01em;
   cursor: pointer;
   overflow: hidden;
-  transform: translateY(30px);
+  transform: translateY(12px); /* 보이는 띠 44px — 반쯤 잘려 보이지 않게(2026-12-14 QA) */
   transform-origin: 50% 100%;
   opacity: .26;
   transition: transform .24s cubic-bezier(.2, .9, .3, 1), opacity .18s ease,
@@ -141,8 +141,8 @@ html[data-jc-tone="sepia"][data-theme="light"] .jcf-panel {
   height: 21px;
   display: block;
   flex: none;
-  /* 걸쳐 있을 때는 보이는 26px 띠 안에 아이콘이 다 들어오게 위로 17px 올려 둔다 */
-  transform: translateY(-17px);
+  /* 걸쳐 있을 때는 보이는 44px 띠 가운데에 아이콘이 오게 위로 6px 올려 둔다 */
+  transform: translateY(-6px);
   transition: transform .24s cubic-bezier(.2, .9, .3, 1);
 }
 .jcf-launch:hover svg,
