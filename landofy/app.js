@@ -1344,6 +1344,10 @@
     var myExp = ((document.getElementById('lf-my-exp') || {}).value || '').trim();
     var parsed = parsedOverride || parsePosting(rawText);
     var sample = ROLE_SAMPLES[roleKey] || ROLE_SAMPLES.dev;
+    var isSamplePosting = Object.keys(ROLE_SAMPLES).some(function (k) { return ROLE_SAMPLES[k].text === rawText; });
+    var samplePostingNote = isSamplePosting
+      ? '<div class="lf-q-empty" style="margin-bottom:0.75rem">지금 보이는 결과는 <strong>샘플 공고</strong> 기준입니다. 내 공고를 붙여 넣으면 내 결과로 바뀝니다.</div>'
+      : '';
     var summaryEl = document.getElementById('lf-parsed-summary');
     if (summaryEl) {
       summaryEl.textContent = (parsedOverride && parsedOverride.summary)
@@ -1360,7 +1364,7 @@
         { k: '핵심 키워드', v: Math.min(100, parsed.keywords.length * 18) },
         { k: '협업·성과', v: /협업|지표|개선|상담|리서치/i.test(parsed.text || rawText) ? 88 : 35 }
       ];
-      breakdownEl.innerHTML =
+      breakdownEl.innerHTML = samplePostingNote +
         '<div class="lf-bars">' +
           bars.map(function (b) {
             return '<div class="lf-bar-row"><span>' + b.k + '</span><div class="lf-bar-track"><div class="lf-bar-fill" style="transform:scaleX(' + (b.v / 100).toFixed(2) + ')"></div></div><span class="num">' + b.v + '%</span></div>';
