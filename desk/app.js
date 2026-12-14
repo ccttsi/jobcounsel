@@ -228,7 +228,7 @@
       var top = order.slice().sort(function (a, b) { return cnt[b] - cnt[a] || order.indexOf(a) - order.indexOf(b); }).slice(0, 6)
         .map(function (id) { return { id: id, when: st.board.tools[id] || '' }; });
       html = '<div class="guide"><p class="guide-t">사람과 일을 연결하면 그 상담에 쓸 도구가 모입니다</p>' +
-        '<p class="guide-s">패널(휴대폰에서는 아래)에서 내담자와 사업을 고르거나, 위 입력칸에 상황을 바로 적어 질문하세요.</p></div>' +
+        '<p class="guide-s">패널<span class="only-narrow">(휴대폰에서는 아래)</span>에서 내담자와 사업을 고르거나, 위 입력칸에 상황을 바로 적어 질문하세요.</p></div>' +
         '<div class="lane"><span class="lbl">자주 쓰는 도구</span><span>여러 상담 영역에 공통으로 쓰이는 실무 도구</span></div>' +
         '<div class="rows stagger two freq">' + top.map(function (r) {
           return rowHtml(r, '×' + cnt[r.id]);
