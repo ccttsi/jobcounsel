@@ -1,6 +1,6 @@
 /* onboard.js — 대문 첫 화면 안내(온보딩) · 2026-11-22
  *
- * 세 장짜리 안내를 띄우고 닫는다. 겉모습은 assets/onboard.css, 내용은 index.html의 #onb 안에 있다.
+ * 네 장짜리 안내를 띄우고 닫는다. 겉모습은 assets/onboard.css, 내용은 index.html의 #onb 안에 있다.
  *
  * 뜨는 조건(태화님 지시 2026-11-22)
  *   · 로그인 상태(이 기기의 세션 열쇠 jc-sync-session 유지)면 뜨지 않는다 — <head>가 html[data-jc-onb]로 정한다.

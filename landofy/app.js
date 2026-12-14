@@ -1232,6 +1232,7 @@
     ];
 
     out.innerHTML =
+      (raw === AI_SAMPLE_DRAFT ? '<div class="lf-q-empty" style="margin-bottom:0.75rem">지금 보이는 수치는 <strong>예시 초안</strong> 기준입니다. 내 초안을 붙여 넣으면 내 결과로 바뀝니다.</div>' : '') +
       '<div class="lf-stat-grid">' +
         '<div class="lf-stat-box"><div class="lf-stat-k">글자수 (공백 포함/제외)</div><div class="lf-stat-v num ' + lenClass + '">' + withSpace + ' / ' + noSpace + '자</div></div>' +
         '<div class="lf-stat-box"><div class="lf-stat-k">공고 키워드 반영률</div><div class="lf-stat-v num ' + (kwRate >= 40 ? 'ok' : 'warn') + '">' + kwRate + '% (' + hitKws.length + '/' + reqKws.length + ')</div></div>' +
