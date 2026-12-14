@@ -672,23 +672,12 @@
     });
   }
 
-  function getSubsidyMeta(s) {
-    var hay = ((s.name || '') + ' ' + (s.who || '') + ' ' + (s.summary || '') + ' ' + (s.id || '')).toLowerCase();
-    if (hay.indexOf('청년') >= 0 || s.id === 'youth' || s.id === 'exp') {
-      return { timing: '채용 전 사전 참여신청 필수', pre: true, annualWon: 7200000, note: '월 60만 원 × 최대 12개월 기준 (유형별 상이)' };
-    }
-    if (hay.indexOf('새일') >= 0 || hay.indexOf('여성') >= 0 || s.id === 'saeil') {
-      return { timing: '채용 전 새일센터 연계 필수', pre: true, annualWon: 3800000, note: '인턴 채용지원금 + 정규직 전환 장려금 합산 추정' };
-    }
-    if (hay.indexOf('중장년') >= 0 || hay.indexOf('고령') >= 0 || s.id === 'mid') {
-      return { timing: '채용 전·후 요건 확인 (고용24)', pre: false, annualWon: 3600000, note: '계속고용·고령자 고용지원금 분기별 신청' };
-    }
-    if (hay.indexOf('배움') >= 0 || hay.indexOf('훈련') >= 0 || s.id === 'card') {
-      return { timing: '훈련 개시 전 사전 신청 필수', pre: true, annualWon: 3000000, note: '직무훈련비 지원 (재직자·채용예정자 과정별 상이)' };
-    }
-    return { timing: '채용 후 요건 충족 시 신청', pre: false, annualWon: 2400000, note: '고용24 세부 지원 단가 및 예산 소진 여부 확인' };
-  }
-
+  /* 태그·금액·근거는 policy.json 의 dm 블록(원문 대조값)에서만 읽는다.
+     2026-12-14 이전에는 이름·요건 문장에 «청년»·«훈련» 이 들어 있는지만 보고 갈래를
+     정했기에, 요건 문장에 «청년» 이 있는 국민취업지원제도 Ⅰ·Ⅱ유형이 «청년 채용» 에
+     묶이고 «훈련» 언급만 있는 중장년·청년도전이 «직무훈련» 에 딸려 들어왔다. 금액도
+     갈래마다 같은 값(청년 720만·새일 380만·중장년 360만·훈련 300만)을 돌려주는
+     추정치여서 원문에 적힌 제도별 금액과 어긋났다. */
   function renderSubsidies() {
     var activeTags = [];
     document.querySelectorAll('#dm-sub-chips .dm-chip[aria-pressed="true"]').forEach(function (c) {
@@ -702,48 +691,56 @@
     if (!out) return;
 
     var matched = POLICIES.filter(function (s) {
+      var tags = (s.dm && Array.isArray(s.dm.tags)) ? s.dm.tags : [];
       if (activeTags.length === 0) return true;
-      var hay = ((s.name || '') + ' ' + (s.who || '') + ' ' + (s.summary || '') + ' ' + (s.id || '')).toLowerCase();
-      return activeTags.some(function (t) {
-        if (t === 'youth') return hay.indexOf('청년') >= 0 || s.id === 'exp' || s.id === 'youth';
-        if (t === 'mid') return hay.indexOf('중장년') >= 0 || s.id === 'mid';
-        if (t === 'woman') return hay.indexOf('여성') >= 0 || hay.indexOf('새일') >= 0 || s.id === 'saeil';
-        if (t === 'train') return hay.indexOf('배움') >= 0 || hay.indexOf('훈련') >= 0 || s.id === 'card';
-        return true;
-      });
+      return activeTags.some(function (t) { return tags.indexOf(t) >= 0; });
+    });
+
+    /* 사업주가 직접 받는 지원금을 먼저, 채용하는 사람이 받는 제도를 뒤에 둔다. */
+    matched.sort(function (a, b) {
+      var ao = a.dm.audience === '사업주' ? 0 : 1;
+      var bo = b.dm.audience === '사업주' ? 0 : 1;
+      if (ao !== bo) return ao - bo;
+      return (b.dm.maxWon || 0) - (a.dm.maxWon || 0);
     });
 
     if (kpiSub) kpiSub.textContent = '매칭 ' + matched.length + '개 제도';
 
     var preCount = 0;
-    var maxAnnual = 0;
+    var maxWonPer = 0;
     matched.forEach(function (s) {
-      var m = getSubsidyMeta(s);
-      if (m.pre) preCount += 1;
-      if (m.annualWon > maxAnnual) maxAnnual = m.annualWon;
+      if (s.dm.pre) preCount += 1;
+      if (s.dm.maxWon && s.dm.maxWon > maxWonPer) maxWonPer = s.dm.maxWon;
     });
 
     if (sumEl) {
       sumEl.innerHTML =
+        '<p class="dm-issue-desc" style="margin-top:0">사업주가 직접 받는 지원금과, 채용하는 사람이 받는 제도를 함께 적었습니다. 금액은 1인 기준 최대치이며 실제 수급은 요건 심사와 예산 상황으로 정해집니다.</p>' +
         '<div class="dm-sub-banner">' +
           '<div><div class="dm-sub-kpi-k">매칭된 공식 제도</div><div class="dm-sub-kpi-v num">' + matched.length + '건</div></div>' +
           '<div><div class="dm-sub-kpi-k">채용 전 사전신청 필수</div><div class="dm-sub-kpi-v num" style="color:var(--warn)">' + preCount + '건 주의</div></div>' +
-          '<div><div class="dm-sub-kpi-k">최대 예상 지원금 (' + cnt + '명/연)</div><div class="dm-sub-kpi-v num">최대 ' + fmtWon(maxAnnual * cnt) + '</div></div>' +
+          '<div><div class="dm-sub-kpi-k">1인 최대 지원액</div><div class="dm-sub-kpi-v num">' + (maxWonPer ? '최대 ' + fmtWon(maxWonPer) : '제도별 상이') + '</div></div>' +
         '</div>';
     }
 
+    if (!matched.length) {
+      out.innerHTML = '<div class="dm-issue"><p class="dm-issue-desc">이 채용 조건에 해당하는 제도가 확인되지 않았습니다. 조건을 바꾸거나 고용24에서 직접 확인하세요.</p></div>';
+      return;
+    }
+
     out.innerHTML = '<ul class="dm-list">' + matched.map(function (s, idx) {
-      var url = s.official_url || s.url || 'https://www.work24.go.kr/';
-      var meta = getSubsidyMeta(s);
+      var m = s.dm;
+      var total = m.maxWon ? ' · ' + cnt + '명이면 최대 <span class="num">' + fmtWon(m.maxWon * cnt) + '</span>' : '';
       return (
-        '<li class="dm-issue ' + (meta.pre ? 'warn' : 'ok') + '" style="animation-delay:' + Math.min(idx * 35, 280) + 'ms">' +
+        '<li class="dm-issue ' + (m.pre ? 'warn' : 'ok') + '" style="animation-delay:' + Math.min(idx * 35, 280) + 'ms">' +
           '<div class="dm-issue-top">' +
-            '<span class="dm-issue-title">' + esc(s.name || s.title || s.id) + '</span>' +
-            '<span class="dm-badge ' + (meta.pre ? 'warn' : 'ok') + '">' + meta.timing + '</span>' +
+            '<span class="dm-issue-title">' + esc(s.name || s.short || s.id) + '</span>' +
+            '<span class="dm-badge ' + (m.pre ? 'warn' : 'ok') + '">' + esc(m.apply) + '</span>' +
           '</div>' +
-          '<p class="dm-issue-desc">' + esc(s.summary || s.oneLine || s.who || '고용24 공식 안내에서 최신 지원 요건을 확인하세요.') + '</p>' +
-          '<p class="dm-issue-desc"><strong>예상 지원 규모(' + cnt + '명):</strong> 최대 <span class="num">' + fmtWon(meta.annualWon * cnt) + '</span> · ' + meta.note + '</p>' +
-          '<a class="dm-btn" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">고용24 공식 안내 열기</a>' +
+          '<p class="dm-issue-desc">' + esc(s.who || '') + '</p>' +
+          '<p class="dm-issue-desc"><strong>' + esc(m.audience) + ' 지원:</strong> <span class="num">' + esc(m.amount) + '</span>' + total + ' · ' + esc(m.payer) + '</p>' +
+          '<p class="dm-issue-desc"><strong>근거:</strong> ' + esc(m.basis) + '</p>' +
+          '<a class="dm-btn" href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer">공식 원문 열기</a>' +
         '</li>'
       );
     }).join('') + '</ul>';
@@ -979,8 +976,12 @@
       fetch('/policy-match/data/policy.json').then(function (r) { return r.json(); }).catch(function () { return { systems: [] }; })
     ]).then(function (res) {
       SIGNALS = (res[0] && res[0].types) ? res[0].types : [];
+      /* 두루모두는 사업주 화면이라, 원문 대조값(dm)이 붙은 제도만 보여 준다.
+         실업급여처럼 채용과 무관한 퇴직자 급여는 이 목록에서 빼되, 원자료(policy.json)에는
+         구직자용 정책매칭 화면이 그대로 쓰도록 남겨 둔다. */
       var rawSys = res[1] && res[1].systems ? res[1].systems : [];
-      POLICIES = Array.isArray(rawSys) ? rawSys : Object.keys(rawSys).map(function (k) { return rawSys[k]; });
+      var rawSup = res[1] && res[1].support ? res[1].support : [];
+      POLICIES = [].concat(rawSys, rawSup).filter(function (s) { return s && s.dm; });
       runComplianceCheck();
       renderSubsidies();
     });
