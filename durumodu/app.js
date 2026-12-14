@@ -540,6 +540,9 @@
     if (!ta || !out) return;
 
     var raw = ta.value || '';
+    var sampleNote = (raw === SAMPLE_DRAFT)
+      ? '<div class="dm-issue"><p class="dm-issue-desc">지금 보이는 결과는 <strong>샘플 공고</strong> 기준입니다. 내 공고문을 붙여 넣으면 내 결과로 바뀝니다.</p></div>'
+      : '';
     var text = (window.JCPiiMask && typeof window.JCPiiMask.mask === 'function')
       ? window.JCPiiMask.mask(raw).text
       : raw;
@@ -625,7 +628,7 @@
     }
 
     if (hits.length === 0) {
-      out.innerHTML =
+      out.innerHTML = sampleNote +
         '<div class="dm-issue ok">' +
           '<div class="dm-issue-top"><span class="dm-issue-title">법 위반 의심 문구가 모두 해소되었습니다</span><span class="dm-badge ok">100점 적법</span></div>' +
           '<p class="dm-issue-desc">12개 노동법·채용절차법 감지기 기준 위험 표현이 없습니다. 최종 게시 전 실제 지급 시급(2026년 10,320원 이상)을 한 번 더 확인하세요.</p>' +
@@ -633,7 +636,7 @@
       return;
     }
 
-    out.innerHTML = '<ul class="dm-list">' + hits.map(function (h, idx) {
+    out.innerHTML = sampleNote + '<ul class="dm-list">' + hits.map(function (h, idx) {
       var fix = SAFE_FIXES[h.sig.id];
       var lvlClass = h.sig.level === '위험' ? 'bad' : 'warn';
       var delay = Math.min(idx * 40, 300);
