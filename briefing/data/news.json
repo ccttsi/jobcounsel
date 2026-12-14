@@ -1,6 +1,6 @@
 {
  "schema_version": "1.2.0",
- "updated_at": "2026-12-14T07:16:00+09:00",
+ "updated_at": "2026-12-14T23:08:03+09:00",
  "date": "2026-12-14",
  "data_status": "ok",
  "data_status_note": null,
@@ -13,9 +13,9 @@
   },
   "global-2300": {
    "status": "ok",
-   "updated_at": "2026-12-13T23:22:00+09:00",
-   "last_ok": "2026-12-13",
-   "run_id": "br-20261213-2322"
+   "updated_at": "2026-12-14T23:08:03+09:00",
+   "last_ok": "2026-12-14",
+   "run_id": "br-20261214-2308"
   }
  },
  "main_themes": [
@@ -23,8 +23,32 @@
    "theme_id": "th-ai-job-restructuring",
    "title": "AI 직무 재편",
    "summary": "AI가 일을 없애는가보다 일을 다시 묶는 쪽으로 움직인다. 직무 단위가 흔들리면 상담에서 묻는 것도 직업명이 아니라 \"어떤 일 묶음을 할 수 있는가\"로 바뀐다.",
-   "updated_at": "2026-12-12T23:22:48+09:00",
+   "updated_at": "2026-12-14T23:08:03+09:00",
    "items": [
+    {
+     "issue_id": "iss-au-deloitte-ai-occupations-2026",
+     "title": "호주 86개 직업 성장률 1.3→0.6% — 5년 새 14만7,000명 적다",
+     "source": {
+      "source_name": "브리즈번타임스·시드니모닝헤럴드(Shane Wright) / 델로이트 액세스 이코노믹스 분석",
+      "source_url": "https://www.brisbanetimes.com.au/politics/federal/ai-undercutting-a-quarter-of-australian-jobs-the-top-10-at-risk-revealed-20261214-p61m7q.html"
+     },
+     "license": {
+      "name": "언론사 기사·보도자료(저작권자 보유)",
+      "type": "PRESS",
+      "url": null,
+      "scope": "본문 복제·번역 금지, 사실·수치만 요약",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-14",
+      "evidence": "원문 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 15단어 이내.",
+      "attribution_text": "사실·수치 인용: The Sydney Morning Herald / Brisbane Times, “AI undercutting a quarter of Australian jobs”(14 Dec 2026), 델로이트 액세스 이코노믹스 분석"
+     },
+     "first_seen": "2026-12-14",
+     "last_updated": "2026-12-14",
+     "track": "B"
+    },
     {
      "issue_id": "iss-uk-fde-2026",
      "title": "포워드 디프로이드 엔지니어 — 영국 2,800명, 런던 700명 부족",
@@ -154,30 +178,6 @@
      "first_seen": "2026-12-04",
      "last_updated": "2026-12-04",
      "track": "B"
-    },
-    {
-     "issue_id": "iss-oecd-ai-employment-2026",
-     "title": "OECD 「AI의 고용 영향」 — 감원 주범은 아니지만 신입·저숙련에 먼저 온다",
-     "source": {
-      "source_name": "OECD",
-      "source_url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en.html"
-     },
-     "license": {
-      "name": "CC BY 4.0 (Attribution 4.0 International)",
-      "type": "CC-BY-4.0",
-      "url": "https://creativecommons.org/licenses/by/4.0/",
-      "scope": "보고서 본문 텍스트·수치(제3자 저작물·OECD 로고·표지 이미지 제외)",
-      "attribution_required": true,
-      "commercial_use": "allowed",
-      "modification": "allowed",
-      "verified": true,
-      "verified_at": "2026-12-01",
-      "evidence": "정책브리프 'Disclaimers' 절에 '© OECD 2026'과 'Attribution 4.0 International (CC BY 4.0)' 표기, 번역·변경 시 원문 표기·변경 사실 명시·불일치 시 원문 우선 문구를 직접 확인(2026-12-01). 해당 조건에 따라 한국어 번역본에 원문·변경 사실을 표기했다.",
-      "attribution_text": "OECD (2026), \"The employment impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers\", OECD Publishing, Paris, CC BY 4.0. AI 한국어 번역, 내용 변경 없음. 원문과 번역이 다를 경우 원문이 우선한다."
-     },
-     "first_seen": "2026-12-01",
-     "last_updated": "2026-12-01",
-     "track": "A"
     }
    ]
   },
@@ -185,8 +185,32 @@
    "theme_id": "th-youth-employment-gap",
    "title": "청년 고용 사각지대",
    "summary": "취업자 총수는 늘어도 청년층만 빠지는 구조가 이어진다. 청년 고용률·구직단념·첫 일자리 정책을 한 묶음으로 보고, 상담에서는 \"몇 살이라서\"가 아니라 \"어느 업종·직무에서 빠졌는지\"를 먼저 확인한다.",
-   "updated_at": "2026-12-12T23:22:48+09:00",
+   "updated_at": "2026-12-14T23:08:03+09:00",
    "items": [
+    {
+     "issue_id": "iss-uk-cbi-employment-trends-2026",
+     "title": "영국 기업 44%, 신입보다 경력직 — 채용 자신감은 15%로",
+     "source": {
+      "source_name": "CBI(영국산업연합회)/Pertemps",
+      "source_url": "https://www.cbi.org.uk/articles/cbi-pertemps-employment-trends-survey-2026/"
+     },
+     "license": {
+      "name": "언론사 기사·보도자료(저작권자 보유)",
+      "type": "PRESS",
+      "url": null,
+      "scope": "본문 복제·번역 금지, 사실·수치만 요약",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-14",
+      "evidence": "원문 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 15단어 이내.",
+      "attribution_text": "사실·수치 인용: CBI, “CBI/Pertemps Employment Trends Survey 2026”(14 Dec 2026)"
+     },
+     "first_seen": "2026-12-14",
+     "last_updated": "2026-12-14",
+     "track": "B"
+    },
     {
      "issue_id": "iss-kr-job-admin-stats-2025",
      "title": "2025년 일자리행정통계 — 20대 일자리 3년 연속 감소",
@@ -329,23 +353,6 @@
      },
      "first_seen": "2026-12-01",
      "last_updated": "2026-12-01",
-     "track": "B"
-    },
-    {
-     "issue_id": "iss-cl-youth-unemployment-2026",
-     "title": "칠레 청년 실업 25.4% — 1년 새 5.0%p 상승, 장기실업 19만4,000명(OCEC UDP 분석)",
-     "source": {
-      "source_name": "Periodismo2 (INE·OCEC UDP 분석 인용)",
-      "source_url": "https://periodismo2.cl/en/article/8fffcbb9-a10d-4728-91c5-1427c3982777"
-     },
-     "license": {
-      "type": "PRESS",
-      "name": "언론사 기사(사실·수치 요약·원문 링크만)",
-      "verified": true,
-      "verified_at": "2026-11-29"
-     },
-     "first_seen": "2026-11-29",
-     "last_updated": "2026-11-29",
      "track": "B"
     }
    ]
@@ -524,19 +531,23 @@
  "keywords": [
   {
    "word": "일자리",
-   "count": 17
+   "count": 18
   },
   {
    "word": "미국",
-   "count": 10
+   "count": 8
   },
   {
    "word": "직업훈련",
-   "count": 8
+   "count": 9
   },
   {
    "word": "청년 고용",
    "count": 5
+  },
+  {
+   "word": "임금",
+   "count": 1
   },
   {
    "word": "유럽",
@@ -545,13 +556,116 @@
   {
    "word": "AI 인재",
    "count": 2
-  },
-  {
-   "word": "실업급여",
-   "count": 1
   }
  ],
  "items": [
+  {
+   "id": "n20261214-01",
+   "issue_id": "iss-ilo-agri-labour-income-2026",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-14T23:08:03+09:00",
+   "run_id": "br-20261214-2308",
+   "headline": true,
+   "published_at": "2026-12-14",
+   "source": {
+    "source_name": "국제노동기구(ILO)",
+    "source_url": "https://www.ilo.org/resource/news/agricultural-workers-face-significant-gaps-labour-income-and-working",
+    "country": "CH",
+    "license": {
+     "type": "CC-BY-4.0",
+     "name": "CC BY 4.0 (ILO 지식생산물 기본 라이선스)",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "ILO 지식생산물 본문 텍스트·보도자료(사진·영상·ILO 엠블럼 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-14",
+     "evidence": "ILO 「Rights and permissions」 확인(2026-12-14): 2023년 5월 3일 이후 ILO 지식생산물은 별도 표시가 없으면 CC BY 4.0으로 복제·배포·번역이 허용되며, 같은 페이지가 보도자료·보도키트는 자유 재게시(ILO 출처 표기)로 안내한다. 번역물 앞부분에 ILO가 준비·검토·승인하지 않았다는 정해진 고지를 넣었다. 사진은 CC BY-NC-ND라 쓰지 않음.",
+     "attribution_text": "출처: International Labour Organization, “Agricultural workers face significant gaps in labour income and working conditions, new ILO study finds” (14 December 2026), CC BY 4.0. This is a translation of a copyrighted work of the ILO. This translation has not been prepared, reviewed or endorsed by the ILO and should not be considered an official ILO translation. The ILO disclaims all responsibility for its content and accuracy."
+    }
+   },
+   "title_original": "Agricultural workers face significant gaps in labour income and working conditions, new ILO study finds",
+   "title_ko": "ILO, 농업 노동소득 보고서 — 임금 중위가 전체 경제보다 38% 낮다",
+   "body_original": "GENEVA (ILO News) – Agricultural workers continue to earn significantly less than the economy-wide median, even though the sector accounts for more than a quarter of global employment, according to a new report by the International Labour Organization (ILO).\n\nThe report, Labour income in the agricultural sector: Analysis of wage and non-wage employment, examines wages across 42 countries and income from self-employment across 31 countries in Africa, Asia and Latin America. Together, these regions account for nearly 96 per cent of the world's agricultural workforce.\n\nAccording to ILO estimates, 915.7 million people worked in agriculture in 2023, representing 26.1 per cent of global employment. In low-income countries, the sector accounts for more than half of all employment.\n\nYet, agricultural employment remains characterized by low and unstable incomes, poor working conditions and limited access to social protection. Globally, more than nine in ten agricultural workers are in informal employment.\n\nLow incomes and persistent inequalities\n\nThe report finds that median wages in agriculture are substantially lower than those in the overall economy across all three regions studied, with a pay gap of 38 per cent, with respect to the economy-wide median, even after accounting for differences in working hours and purchasing power.\n\nSelf-employed workers, who account for 78.5 per cent of agricultural employment worldwide, tend to earn less than wage employees. Many are smallholder farmers with limited access to finance, technology and markets, and the vast majority operate in informal employment.\n\nLabour income inequality is also pronounced in agriculture. Workers at the top of the labour income distribution earn almost ten times more than those at the bottom.\n\nIn practice, many agricultural workers earn even less than workers in other sectors because they are unable to secure sufficient work hours. Nearly half of all workers across the three regions who work insufficient hours and are willing and available to work more hours, are employed in agriculture.\n\nWomen are particularly disadvantaged. Unequal access to land, financial resources and agricultural inputs, coupled with persistent gender norms and a disproportionate share of unpaid care responsibilities, contribute to their overrepresentation among low-paid agricultural workers. While women account for just over one-third of agricultural workers across the three regions, they represent almost half of all low-paid workers in agriculture.\n\nImproving incomes and working conditions\n\nThe report identifies increasing agricultural productivity and ensuring that the gains are fairly distributed as key to improving the incomes of both wage employees and self-employed workers.\n\nExpanding domestic capacity to process agricultural products can increase value added, create more job opportunities and raise earnings. The analysis shows that wage employees in food and beverage manufacturing benefit generally from higher remuneration and are less likely to be in informal employment, compared to their counterparts in primary agriculture.\n\nThe report calls for comprehensive policy measures to strengthen minimum wage systems and ensure effective enforcement of labour legislation, extend social protection, and facilitate the transition to the formal economy, in line with ILO Recommendation 204.\n\nIt also highlights the need for measures to improve the incomes of smallholder farmers, including mechanisms to ensure more stable and adequate prices for agricultural commodities.\n\nStrengthening data collection on both wages and income from self-employment is essential to designing effective policies, reducing rural poverty and advancing decent work for all agricultural workers.\n\nThe report was produced with financial support from the German Federal Ministry of Economic Cooperation and Development (BMZ) under the ILO's Setting Adequate Wages – A Focus on Agriculture (SAW-A) project.",
+   "body_ko_ai": "[AI 한국어 번역 — 이 번역은 ILO가 준비·검토·승인하지 않았으며 공식 ILO 번역으로 간주될 수 없습니다.]\n\n제네바(ILO 뉴스) – 농업 부문이 세계 고용의 4분의 1을 넘는데도 농업 노동자는 여전히 전체 경제 중위소득보다 크게 적게 번다고, 국제노동기구(ILO)의 새 보고서가 밝혔다.\n\n보고서 「농업 부문의 노동소득: 임금·비임금 고용 분석」은 아프리카·아시아·라틴아메리카 42개국의 임금과 31개국의 자영업 소득을 살폈다. 이 지역을 합치면 세계 농업 노동력의 거의 96%다.\n\nILO 추계에 따르면 2023년 9억1,570만명이 농업에 종사해 세계 고용의 26.1%를 차지했다. 저소득국에서는 이 부문이 전체 고용의 절반을 넘는다.\n\n그러나 농업 고용은 낮고 불안정한 소득, 열악한 노동조건, 제한된 사회보장 접근이라는 특징이 이어진다. 전 세계적으로 농업 노동자 10명 중 9명이 넘게 비공식 고용 상태다.\n\n낮은 소득과 고질적 불평등\n\n보고서는 조사한 세 지역 모두에서 농업의 임금 중위가 전체 경제보다 크게 낮다고 밝혔다. 근로시간과 구매력의 차이를 고려한 뒤에도 전체 경제 중위 대비 임금 격차는 38%다.\n\n전 세계 농업 고용의 78.5%를 차지하는 자영업 노동자는 임금근로자보다 적게 버는 경향이 있다. 상당수는 금융·기술·시장 접근이 제한된 소규모 농가이며, 대다수가 비공식 고용에서 일한다.\n\n농업의 노동소득 불평등도 뚜렷하다. 노동소득 분포 상위의 노동자는 하위보다 거의 열 배를 번다.\n\n실제로 많은 농업 노동자는 충분한 노동시간을 확보하지 못해 다른 부문 노동자보다 더 적게 버는 경우가 있다. 세 지역에서 노동시간이 모자라고 더 일할 의사와 가용성이 있는 노동자의 거의 절반이 농업에 종사한다.\n\n여성은 특히 불리하다. 토지·금융자원·농업 투입재에 대한 불평등한 접근, 지속된 성 규범, 무급 돌봄 책임의 과도한 분담이 겹쳐 여성은 저임금 농업 노동자 가운데 과대 대표된다. 세 지역에서 여성은 농업 노동자의 3분의 1을 조금 넘지만, 저임금 농업 노동자의 거의 절반을 차지한다.\n\n소득과 노동조건 개선\n\n보고서는 농업 생산성을 높이고 그 성과를 공정하게 배분하는 것이 임금근로자와 자영업 노동자 모두의 소득을 올리는 관건이라고 본다.\n\n농산물을 가공할 국내 역량을 확대하면 부가가치가 커지고 일자리 기회가 늘며 소득이 올라갈 수 있다. 분석에 따르면 식품·음료 제조업의 임금근로자는 1차 농업 종사자보다 대체로 보수가 높고 비공식 고용에 있을 가능성이 낮다.\n\n보고서는 ILO 권고 제204호에 맞춰 최저임금 제도를 강화하고 노동법 집행을 실효화하며 사회보장을 확대하고 공식경제로의 전환을 촉진하는 포괄적 정책조치를 촉구한다.\n\n또 소규모 농가 소득을 높이기 위한 조치, 특히 농산물 가격이 더 안정적이고 적정하게 유지되도록 하는 장치가 필요하다고 강조한다.\n\n임금과 자영업 소득 모두에 대한 데이터 수집을 강화하는 것은 효과적인 정책을 설계하고 농촌 빈곤을 줄이며 모든 농업 노동자의 양질의 노동(decent work)을 앞당기는 데 필수적이다.\n\n이 보고서는 독일 연방경제협력개발부(BMZ)의 재정 지원으로 ILO의 '적정임금 확보 – 농업에 주목(SAW-A)' 사업 아래에서 제작됐다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "Pickle (LLM) — 원문 대조 검수",
+    "translated_at": "2026-12-14T23:08:03+09:00"
+   },
+   "topics": [
+    "고용·정책",
+    "글로벌"
+   ],
+   "keywords": [
+    "임금",
+    "일자리"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261214-02",
+   "issue_id": "iss-ilo-vn-electronics-2026",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-14T23:08:03+09:00",
+   "run_id": "br-20261214-2308",
+   "headline": false,
+   "published_at": "2026-12-14",
+   "source": {
+    "source_name": "국제노동기구(ILO)",
+    "source_url": "https://www.ilo.org/resource/news/responsible-business-practices-can-strengthen-viet-nam%E2%80%99s-electronics",
+    "country": "CH",
+    "license": {
+     "type": "CC-BY-4.0",
+     "name": "CC BY 4.0 (ILO 지식생산물 기본 라이선스)",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "ILO 지식생산물 본문 텍스트·보도자료(사진·영상·ILO 엠블럼 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-14",
+     "evidence": "ILO 「Rights and permissions」 확인(2026-12-14): 2023년 5월 3일 이후 ILO 지식생산물은 별도 표시가 없으면 CC BY 4.0으로 복제·배포·번역이 허용되며, 같은 페이지가 보도자료·보도키트는 자유 재게시(ILO 출처 표기)로 안내한다. 번역물 앞부분에 ILO가 준비·검토·승인하지 않았다는 정해진 고지를 넣었다. 사진은 CC BY-NC-ND라 쓰지 않음.",
+     "attribution_text": "출처: International Labour Organization, “Responsible business practices can strengthen Viet Nam’s electronics industry” (14 December 2026), CC BY 4.0. This is a translation of a copyrighted work of the ILO. This translation has not been prepared, reviewed or endorsed by the ILO and should not be considered an official ILO translation. The ILO disclaims all responsibility for its content and accuracy."
+    }
+   },
+   "title_original": "Responsible business practices can strengthen Viet Nam’s electronics industry",
+   "title_ko": "ILO, 베트남 전자산업 협의 — 수출 2,400억 달러, 과제는 인력 역량과 책임 있는 구매",
+   "body_original": "Hanoi (ILO News) – With exports of key electronics products reaching US$240 billion in the first 11 months of 2026, Viet Nam’s electronics industry faces significant opportunities alongside evolving international requirements on labour standards, trade and human rights due diligence.\n\nStrengthening responsible business practices, investing in workforce skills and improving productivity can help enterprises, particularly smaller suppliers, respond to these requirements and remain competitive in global supply chains.\n\nThese issues were at the centre of an ILO stakeholder consultation held in Hanoi on 10 December 2026. The consultation brought together government representatives, the Viet Nam Chamber of Commerce and Industry (VCCI), the Viet Nam Electronic Industries Association (VEIA), trade unions, international brands and electronics manufacturers.\n\n“Responsible business conduct, productivity and skills development must go hand in hand. Supporting small and medium-sized enterprises to strengthen their management practices, invest in their workforce and move up the value chain is essential to the sustainable development of Viet Nam’s electronics industry,” said Tran Thi Lan Anh, Secretary General of VCCI.\n\nShared responsibility across supply chains\n\nAdvancing responsible business conduct requires coordinated action across enterprises, supply chains and the wider policy environment.\n\n“Addressing these challenges requires coordinated efforts across enterprises, throughout supply chains and within the broader institutional and policy environment. It also requires shared responsibility and constructive engagement among suppliers, international brands and other industry stakeholders,” said Sinwon Park, Director of the ILO Country Office for Viet Nam.\n\nResponsible purchasing practices are an important part of this effort. Commercial decisions, including pricing, production lead times and order predictability, can significantly influence suppliers’ ability to meet labour standards and invest in their workforce.\n\nGary Rynhart, ILO Senior Specialist in Employers’ Activities, highlighted the importance of responsible purchasing practices, noting that commercial decisions, including pricing, production lead times and order predictability, can significantly influence suppliers’ ability to meet labour standards and invest in their workforce. Greater cooperation between buyers and suppliers, including a more equitable sharing of the costs associated with implementing responsible business practices, is particularly important given the resource constraints facing smaller enterprises.\n\nBuilding sustainable industry-wide solutions\n\nEmployers’ organizations and industry associations, including VCCI and VEIA, have an important role to play in coordinating policy engagement, supporting skills development and providing practical assistance to enterprises, particularly smaller suppliers.\n\nBuilding on nearly a decade of ILO–VCCI collaboration in the electronics sector, the consultation sought to identify shared priorities for 2027 and beyond, with an emphasis on national ownership, social dialogue and sustainable mechanisms to advance decent work and enterprise competitiveness.",
+   "body_ko_ai": "[AI 한국어 번역 — 이 번역은 ILO가 준비·검토·승인하지 않았으며 공식 ILO 번역으로 간주될 수 없습니다.]\n\n하노이(ILO 뉴스) – 2026년 11월까지 주요 전자제품 수출이 2,400억 달러에 이른 베트남 전자산업은 노동기준·무역·인권 실사에 관한 국제 요구가 변하는 가운데 큰 기회를 맞고 있다.\n\n책임 있는 기업 관행을 강화하고 인력 역량에 투자하며 생산성을 높이면, 특히 규모가 작은 협력사가 이런 요구에 대응하고 세계 공급망에서 경쟁력을 유지하는 데 도움이 된다.\n\n이런 문제가 2026년 12월 10일 하노이에서 열린 ILO 이해관계자 협의의 중심 의제였다. 협의에는 정부 대표, 베트남상공회의소(VCCI), 베트남전자산업협회(VEIA), 노동조합, 국제 브랜드, 전자제품 제조사가 참여했다.\n\n“책임 있는 기업 행동과 생산성, 역량 개발은 함께 가야 합니다. 중소기업이 경영 관행을 강화하고 인력에 투자해 가치사슬 위로 올라가도록 돕는 것이 베트남 전자산업의 지속가능한 발전에 필수적입니다.”라고 VCCI 사무총장 쩐 티 란 아잉은 말했다.\n\n공급망 전반의 공동 책임\n\n책임 있는 기업 행동을 앞당기려면 기업과 공급망, 더 넓은 정책 환경에 걸친 협조된 행동이 필요하다.\n\n“이 과제를 해결하려면 기업과 공급망 전반, 그리고 제도·정책 환경 안에서 협조된 노력이 필요합니다. 공급사와 국제 브랜드, 업계 이해관계자 사이의 공동 책임과 건설적 참여도 필요합니다.”라고 ILO 베트남 사무소장 신원 박은 말했다.\n\n책임 있는 구매 관행도 이 노력의 중요한 부분이다. 가격, 생산 리드타임, 주문 예측 가능성 같은 상업적 결정은 공급사가 노동기준을 지키고 인력에 투자할 능력에 큰 영향을 미칠 수 있다.\n\nILO 사용자활동 선임전문가 게리 린하트는 책임 있는 구매 관행의 중요성을 강조하며, 가격·생산 리드타임·주문 예측 가능성 같은 상업적 결정이 공급사의 노동기준 준수와 인력 투자 능력에 큰 영향을 준다고 지적했다. 규모가 작은 기업의 자원 제약을 고려하면 구매자와 공급사 간 협력, 특히 책임 있는 기업 관행 이행 비용을 더 공평하게 나누는 것이 특히 중요하다.\n\n지속가능한 업계 차원의 해법\n\nVCCI와 VEIA를 비롯한 사용자단체와 업계 협회는 정책 참여를 조율하고 역량 개발을 지원하며 특히 소규모 협력사에 실질적 도움을 주는 데 중요한 역할을 맡는다.\n\n전자 부문에서 거의 10년에 걸친 ILO–VCCI 협력을 바탕으로, 이번 협의는 국가 주인의식과 사회적 대화, 양질의 노동과 기업 경쟁력을 함께 앞당기는 지속가능한 기제를 강조하며 2027년 이후의 공동 우선순위를 찾으려 했다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "Pickle (LLM) — 원문 대조 검수",
+    "translated_at": "2026-12-14T23:08:03+09:00"
+   },
+   "topics": [
+    "고용·정책",
+    "글로벌"
+   ],
+   "keywords": [
+    "직업훈련",
+    "일자리"
+   ],
+   "related_jobs": [
+    "직업상담사",
+    "고용서비스"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
   {
    "id": "n20261213-01",
    "issue_id": "iss-ilo-afd-employment-finance-2026",
@@ -1227,59 +1341,6 @@
    }
   },
   {
-   "id": "n20261211-05",
-   "issue_id": "iss-us-unemployment-duration-202611",
-   "theme_id": null,
-   "edition": "global-2300",
-   "updated_at": "2026-12-11T23:09:00+09:00",
-   "run_id": "br-20261211-2309",
-   "headline": false,
-   "published_at": "2026-12-10",
-   "source": {
-    "source_name": "미국 노동통계국(BLS)",
-    "source_url": "https://www.bls.gov/opub/ted/2026/number-of-people-unemployed-for-less-than-5-weeks-declined-by-253000-in-november-2026.htm",
-    "country": "US",
-    "license": {
-     "type": "PUBLIC-DOMAIN",
-     "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
-     "url": "https://www.bls.gov/opub/copyright-information.htm",
-     "scope": "보도자료·기사 텍스트와 표의 수치(사진·일러스트·BLS 엠블럼 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-11",
-     "evidence": "미국 노동통계국(BLS) 저작권 안내 직접 확인(2026-12-11): \"The Bureau of Labor Statistics (BLS) is a Federal government agency and everything that we publish ... is in the public domain, except for previously copyrighted photographs and illustrations. You are free to use our public domain material without specific permission, although we do ask that you cite the Bureau of Labor Statistics as the source.\" 원문 재게시·AI 한국어 번역 허용으로 판정.",
-     "attribution_text": "Source: U.S. Bureau of Labor Statistics, “Number of people unemployed for less than 5 weeks declined by 253,000 in November 2026,” The Economics Daily (December 10, 2026)."
-    }
-   },
-   "title_original": "Number of people unemployed for less than 5 weeks declined by 253,000 in November 2026",
-   "title_ko": "미국 단기 실업자 25만3,000명 감소 — 장기 실업자는 전체의 28.0%",
-   "body_original": "In November, the number of people unemployed for less than 5 weeks fell by 253,000 to 1.9 million, a decrease of 623,000 from a year earlier. The numbers of people unemployed for 5 to 14 weeks (1.9 million) and 15 to 26 weeks (1.2 million) changed little over the month.\n\nIn November, 1.9 million people were unemployed for 27 weeks or more, little changed over the month. These long-term unemployed people accounted for 28.0 percent of all unemployed people.\n\nThese data are from the Current Population Survey and are seasonally adjusted. Data for October 2025 were not collected due to the federal government shutdown. For more information, see The Employment Situation — November 2026.\n\n[Table: unemployed persons by duration of unemployment, seasonally adjusted, November 2026 — less than 5 weeks 1,917,000; 5 to 14 weeks 1,866,000; 15 to 26 weeks 1,161,000; 27 weeks and over 1,921,000]",
-   "body_ko_ai": "2026년 11월에 실업 기간이 5주 미만인 사람은 25만3,000명 줄어 190만 명이 됐고, 1년 전보다는 62만3,000명 줄었다. 5~14주(190만 명)와 15~26주(120만 명) 실업자 수는 지난달과 거의 변하지 않았다.\n\n11월에 27주 이상 실업자는 190만 명으로 전월과 거의 같았다. 이 장기 실업자는 전체 실업자의 28.0%를 차지했다.\n\n이 자료는 현재인구조사(CPS)에서 나왔으며 계절조정 수치다. 2025년 10월 자료는 연방정부 셧다운으로 수집되지 않았다. 자세한 내용은 「고용상황 — 2026년 11월」을 참고하라.\n\n[표: 실업 기간별 실업자 수(계절조정), 2026년 11월 — 5주 미만 191만7,000명 · 5~14주 186만6,000명 · 15~26주 116만1,000명 · 27주 이상 192만1,000명]",
-   "translation": {
-    "mode": "ai",
-    "engine": "AI 한국어 번역",
-    "translated_at": "2026-12-11T23:09:00+09:00"
-   },
-   "topics": [
-    "취업시장",
-    "글로벌"
-   ],
-   "keywords": [
-    "미국",
-    "일자리"
-   ],
-   "related_jobs": [
-    "직업상담사"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
-  },
-  {
    "id": "n20261211-06",
    "issue_id": "iss-ilo-digital-age-rights-2026",
    "theme_id": null,
@@ -1679,57 +1740,6 @@
    }
   },
   {
-   "id": "n20261208-06",
-   "issue_id": "iss-youth-llm-use-2026",
-   "theme_id": null,
-   "edition": "global-2300",
-   "updated_at": "2026-12-08T23:13:15+09:00",
-   "run_id": "br-20261208-2313",
-   "headline": false,
-   "published_at": "2026-12-07T16:59:58Z",
-   "source": {
-    "source_name": "arXiv (Eve Spiro·Sahar Kapasi·Arin Connell·Alexis E. Block)",
-    "source_url": "https://arxiv.org/abs/2612.11487",
-    "license": {
-     "name": "CC BY 4.0 (Attribution 4.0 International)",
-     "type": "CC-BY-4.0",
-     "url": "https://creativecommons.org/licenses/by/4.0/",
-     "scope": "논문 초록·본문 텍스트(사진·이미지 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-08",
-     "evidence": "arXiv 초록 페이지(arXiv:2612.11487) 라이선스 링크 'creativecommons.org/licenses/by/4.0/' 직접 확인(2026-12-08).",
-     "attribution_text": "Spiro, E., Kapasi, S., Connell, A., & Block, A. E., “Useful to Me, Harmful to Society: Young Adults' LLM Use, Purpose Repertoires, and Assessments of Societal Impact,” arXiv:2612.11487 (2026), CC BY 4.0. AI 한국어 번역, 내용 변경 없음."
-    },
-    "country": "US"
-   },
-   "title_original": "Useful to Me, Harmful to Society: Young Adults' LLM Use, Purpose Repertoires, and Assessments of Societal Impact",
-   "title_ko": "AI 쓰는 미국 청년 231명 중 45%도 '사회에 해롭다' — 18~26세 357명 설문",
-   "body_original": "Large language models (LLMs) have become embedded in young adults' academic, professional, and personal lives, yet using these systems does not necessarily mean endorsing their broader impact on society. We conducted a cross-sectional, mixed-methods survey of 357 U.S.-based young adults (ages 18-26) to characterize their self-reported use across intensity, breadth of access, and purpose to examine how these characteristics relate to their perceptions of LLMs' impact on society. Of the 357 participants, 231 reported using LLMs. An exploratory factor analysis suggested two broad purpose dimensions: task-oriented use and personal-oriented use. Nearly half of all LLM users reported purposes spanning both dimensions, indicating that task- and personal-oriented uses commonly coexist. LLM users evaluated LLMs' impact on society more favorably than non-users, although 45% of users still rated LLMs as harmful to society. Among LLM users, societal impact evaluation ratings were associated with gender, relative use intensity, and reported purpose dimension. Of the 113 participants who provided an optional open-ended reflection, many expressed both positive and negative views, describing personal benefits alongside concerns about overreliance, epistemic risk, educational consequences, environmental costs, and institutional power. These findings demonstrate the importance of measuring LLM use, personal usefulness, and societal impact evaluation as related but distinct constructs.",
-   "body_ko_ai": "대규모 언어모델(LLM)은 청년의 학업·직업·개인 생활에 깊이 들어와 있지만, 이 체계를 쓴다는 것이 사회 전반에 미치는 영향까지 긍정한다는 뜻은 아니다. 우리는 미국 거주 18~26세 청년 357명을 대상으로 횡단·혼합방법 설문을 해, 사용 강도·접근 범위·목적별로 자기보고 사용 실태를 정리하고 이런 특성이 LLM의 사회적 영향에 대한 인식과 어떻게 연결되는지 살폈다. 357명 중 231명이 LLM을 쓴다고 답했다. 탐색적 요인분석에서는 과업 지향 사용과 개인 지향 사용이라는 두 가지 목적 축이 나왔다. LLM 사용자의 절반 가까이가 두 축에 걸친 목적을 보고해, 과업형과 개인형 사용이 흔히 함께 나타남을 보여 줬다. LLM 사용자는 비사용자보다 LLM의 사회적 영향을 더 긍정적으로 평가했지만, 사용자의 45%는 여전히 LLM이 사회에 해롭다고 평가했다. 사용자 가운데 사회적 영향 평가는 성별, 상대적 사용 강도, 보고된 목적 축과 연관됐다. 선택형 자유응답에 113명이 답했고, 이 가운데 많은 이가 개인적 이점과 함께 과의존, 인식론적 위험, 교육적 결과, 환경 비용, 기관 권력에 대한 우려를 함께 표현했다. 이 결과는 LLM 사용, 개인적 유용성, 사회적 영향 평가를 서로 연결돼 있지만 구별되는 구성개념으로 측정해야 함을 보여 준다.",
-   "translation": {
-    "mode": "ai",
-    "engine": "pickle-ai-translation",
-    "translated_at": "2026-12-08T23:13:15+09:00"
-   },
-   "topics": [
-    "AI·직무"
-   ],
-   "keywords": [
-    "미국"
-   ],
-   "related_jobs": [
-    "직업상담사"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
-  },
-  {
    "id": "n20261209-01",
    "issue_id": "iss-kr-citizen-proposals-2026",
    "theme_id": "th-youth-employment-gap",
@@ -2010,7 +2020,7 @@
   }
  ],
  "excluded": {
-  "count": 214,
+  "count": 238,
   "reasons": [
    {
     "reason": "12-14 한국판 — 트랙 A(공공누리 제1유형) 원문 신규 0건: 12-12(토)~12-14(월) 정책브리핑 보도자료는 고용노동부·국토부·재정경제부·기후에너지환경부·해수부·보훈부 자료로, 고용노동부 「위험성평가 안내서」(12-13)·국토부 「생활물류 기본계획 공청회」(12-14) 모두 페이지 하단이 「전재 제공」 고지뿐이고 공공누리 표지가 없어 원문 재게시 불가(KOGL-NONE)",
@@ -2299,6 +2309,34 @@
    {
     "reason": "12-13 해외판 — 30건 상한 유지를 위해 오래된 해외 원문 1건 내림(n20261208-05) — 아카이브에 보존",
     "count": 1
+   },
+   {
+    "reason": "12-14 해외판 — 미국 BLS·DOL 신규 발표 없음: BLS 12월 발표 일정에 12-14 발표가 없고 다음은 12-15 생산자물가·12-16 대졸자 진학·고용 통계다. 노동부 newsroom 최신 보도자료도 12-11(주 실업보험 시스템 사이버공격)로 48시간 안에 새 원문이 없다",
+    "count": 1
+   },
+   {
+    "reason": "12-14 해외판 — arXiv 신규 공개 없음: cs.CY 최신 제출이 12-11 17:04(UTC)로 48시간 밖이고 12-12~12-13 공개 목록이 없다(일요일 밤 공지는 12-15 10:00 KST)",
+    "count": 1
+   },
+   {
+    "reason": "12-14 해외판 — 48시간 밖 공표: OECD 「Global Investment Outlook」(12-08 발표, 12-13 보도), WEF 「일자리의 미래 2027」(12-03), 챌린저 11월 감원(12-03), Canva 1,271명 감원(11월)·Cora 공개(12-08), 호주 BSBDIG AI 단원(12-08), 랜드스태드 캐나다 2027 전망(12-10) — 이번 회차 신규 수록 제외",
+    "count": 6
+   },
+   {
+    "reason": "12-14 해외판 — 재조명·재유통: Block 4,000명 감원(2026-02-26 8-K), 아마존 1만6,000명(2026-01-28), TechEquity·What We Will 「Tech Workers and AI」(12-07 발표) — 12-14 보도는 재보도라 카드·원문 모두에서 제외",
+    "count": 3
+   },
+   {
+    "reason": "12-14 해외판 — 언론·보도자료 9건(CBI·레졸루션 파운데이션·SMH/델로이트·컴퓨터월드·레벨리오·UZUZ(PR TIMES)·타임스오브인디아·시티AM): 원문 재게시·번역 불가로 카드(트랙 B) 사실·수치 요약과 원문 링크로만 수록",
+    "count": 8
+   },
+   {
+    "reason": "12-14 해외판 — 관련성·확인 부족으로 카드에서 제외 3건: 핸델스블라트 독일 인디드 공고 -37%(12-14)는 본문이 유료 장벽 뒤라 확인된 수치가 1개뿐이어서 도표 카드로 만들지 않았고, 인디애나 AI 노동시장 모니터(12-14)는 지표 서술뿐이며, 인텔 오리건 2,400명 감원(12-14)은 1차 보도자료를 확인하지 못해 제외",
+    "count": 3
+   },
+   {
+    "reason": "12-14 해외판 — 30건 상한 유지를 위해 오래된 해외 원문 2건 내림(n20261208-06, n20261211-05) — 아카이브에 보존",
+    "count": 2
    }
   ]
  },
