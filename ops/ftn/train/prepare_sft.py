@@ -27,6 +27,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "ops", "ftn"))
 
 import citation  # noqa: E402
+import arithcheck  # noqa: E402
 import distractors  # noqa: E402
 import sft_format  # noqa: E402
 import textnorm  # noqa: E402
@@ -64,6 +65,23 @@ PII = re.compile(r"01[016789][-\s]?\d{3,4}[-\s]?\d{4}|\d{6}[-\s]?[1-4]\d{6}|[\w.
 ABSENT_SALT = "ftn4-v28-absent"
 ABSENT_RATE = 0.50               # 모양이 잡힌 상담 문답 가운데 절반 — 77건 전부를 비우면 «상담이면 인용 없음»을 배운다
 ABSENT_QTYPES = ("counsel",)
+# FTN-4 v29 — ①(«정답 센터가 없으면 인용 비우기»)은 **기본 끔**이다. v28 은 이 축과 ②(제도 기대 센터
+#   채우기)를 같은 판에서 켜, «빼야 할 자료» 위반이 1 → 3문으로 늘어난 까닭을 가를 수 없었습니다
+#   (`INT-CR-003` 은 그대로였고 새 위반은 `INT-YTH-016`·`INT-SL-010` — 둘 다 ②가 배경 센터를 붙인 자리,
+#   FTN4 §29-4 ①·⑦). v29 는 **②③은 두고 ①만 꺼서** 배경 인용이 어느 레버에서 왔는지 가릅니다.
+#   되살릴 때는 `--absent-centers`(= `absent_centers=True`) — v28 과 같은 13건이 재현됩니다.
+ABSENT_DEFAULT = False
+# FTN-4 v29 — «법정 수치 사본 + 감액 산수» 두 안전판(§30-1 ④).
+#   ④-1 `arithcheck.verify()` — 「A × B% = C」·「A 에서 B% 를 빼면 C」·「A 원 × B 시간 = C 원」 산수를
+#        정확히 다시 계산해 **틀린 답을 학습에서 뺍니다**(v27 답의 «1,958,400원(9,288원 × 209시간)» 모양을
+#        학습이 가르치지 않게). 490건 전수 검사에서 **11개 산수 모두 맞았고 틀린 답 0건**이라 이 판에서
+#        빼지는 답은 없습니다 — 앞으로 들어올 답을 막는 안전판입니다.
+#   ④-2 `arithcheck.drill_ok()` — 법정 수치가 **첫 문장**과 **근거**에 같은 글자로 있는 계산 문답을 한 번 더
+#        싣어 비중을 2배로(새 답·새 글자 0). `DRILL_MAX` 15 는 train 433 + 15 = 448 = 28묶음 × 16 로
+#        **84스텝을 그대로 지키는** 상한입니다.
+ARITH_GATE = True
+DRILLS = True
+DRILL_SALT = "ftn4-v29-drill"
 KEEP_STATUS = {"train", "valid"}
 # FTN-4 v26 — «앞 화면»(따라오는 질문) 표본. 평가 248문 중 20문이 followup 이고 프롬프트에
 # `[앞 화면] …` 줄이 들어 있는데(CTX-011 등), 학습 490건에는 그 줄이 **한 건도** 없었다. 그래서
@@ -257,7 +275,7 @@ def _renumber(text, kept):
 
 def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, check_leak=True,
             shape_citations=True, inject_distractors=True, inject_tool=True, attach_pages=True,
-            absent_centers=True):
+            absent_centers=False, arith_gate=True, drills=True):
     """(조립된 레코드, 보고서) — 파일은 쓰지 않는다. 노트북·시험이 이 함수를 부른다.
 
     `shape_citations`(기본 켬) — `citation.apply()` 로 ① 근거 순서 섞기 ② 답이 부른 자료를
@@ -277,11 +295,12 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
     guide = sft_format.guide_text()
     pool, check_line = (leak_pool() if check_leak else (None, None))
     out, dropped, seen_ids, seen_q = [], [], set(), set()
-    shaped = {"permuted": 0, "mentioned": 0, "coverage": 0, "unchanged": 0}
+    shaped = {"permuted": 0, "mentioned": 0, "coverage": 0, "collapsed": 0, "unchanged": 0}
     distractor_infos = []
     norm_infos = []
     page_infos = []
     absent_infos = []
+    arith = {"enabled": bool(arith_gate), "claims": 0, "ok": 0, "wrong": [], "missing_base": []}
 
     peers = []
     if attach_pages:
@@ -320,6 +339,16 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
             if PII.search(answer) or PII.search(record.get("q", "") or ""):
                 dropped.append((ident, "개인정보 모양"))
                 continue
+            if arith_gate:
+                # v29 — 산수를 다시 계산해 «틀린 답»은 싣지 않는다(§30-1 ④-1).
+                check = arithcheck.verify(answer, (record.get("input") or "") + " " + (record.get("q") or ""))
+                arith["claims"] += check["claims"]
+                arith["ok"] += check["ok"]
+                arith["wrong"].extend({"id": ident, **item} for item in check["wrong"])
+                arith["missing_base"].extend({"id": ident, **item} for item in check["missing_base"])
+                if check["wrong"]:
+                    dropped.append((ident, "산수 틀린 답 — v29 제외"))
+                    continue
             if ident in seen_ids:
                 dropped.append((ident, "번호 중복"))
                 continue
@@ -353,6 +382,8 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
                     shaped["mentioned"] += 1
                 if info.get("coverage"):
                     shaped["coverage"] += 1
+                if info.get("collapse"):
+                    shaped["collapsed"] += len(info["collapse"])
             messages = sft_format.build_messages(record, guide=guide)
             inputs = sft_format.to_serve_inputs(record)
             if not inputs["question"]:
@@ -399,6 +430,25 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
         if limit and len(out) >= limit:
             break
 
+    # FTN-4 v29 — «법정 수치 사본» 표본의 몫만 2배로(§30-1 ④-2). 새 답·새 글자 0.
+    #   법정 수치가 **첫 문장**과 **근거**에 같은 글자로 있는 계산 문답을 고른다(`arithcheck.drill_ok`).
+    drill_ids = []
+    if drills and not limit:
+        pool = [index for index, row in enumerate(out)
+                if row["split"] == "train" and arithcheck.drill_ok(row["messages"], row["meta"].get("qtype", ""))]
+        order = sorted(pool, key=lambda index: hashlib.sha256(
+            (str(out[index]["id"]) + "|" + DRILL_SALT).encode("utf-8")).hexdigest())
+        chosen = order[:arithcheck.DRILL_MAX]
+        # 사본은 원본 **바로 뒤**에 넣는다(뒤에서부터 넣어야 앞의 자리가 밀리지 않는다).
+        #   비중을 2배로 하는 것이 목적이라 순서를 흔들 필요가 없고, 산출물이 결정적이다.
+        for index in sorted(chosen, reverse=True):
+            row = out[index]
+            copy = dict(row)
+            copy["id"] = row["id"] + "-R2"
+            copy["meta"] = dict(row["meta"], drill=True)
+            out.insert(index + 1, copy)
+            drill_ids.append(row["id"])
+
     report = {
         "schema": SCHEMA,
         "source": os.path.relpath(root, ROOT),
@@ -424,6 +474,12 @@ def prepare(base=None, allow_draft=False, max_chars=MAX_CHARS_DEFAULT, limit=0, 
                            "rate": ABSENT_RATE,
                            "removed": sum(info["removed"] for info in absent_infos),
                            "samples": absent_infos[:5]},
+        "arith": {"enabled": bool(arith_gate), "claims": arith["claims"], "ok": arith["ok"],
+                  "wrong": arith["wrong"][:5], "wrong_count": len(arith["wrong"]),
+                  "missing_base_count": len(arith["missing_base"]),
+                  "dropped": sum(1 for _i, reason in dropped if reason.startswith("산수 틀린 답"))},
+        "drills": {"enabled": bool(drills), "count": len(drill_ids), "weight": 2,
+                   "ids": drill_ids, "max": arithcheck.DRILL_MAX},
         "refusal_share": round(
             sum(1 for r in out if r["meta"]["style"] == "거절") / len(out), 3) if out else 0.0,
         "drafts_included": sum(1 for r in out if r["meta"]["status"] == "draft"),
@@ -515,7 +571,12 @@ def main(argv=None):
     ap.add_argument("--no-tool-noise", action="store_true",
                     help="«다른 도구» 조각 주입을 끈다(v22 와 같은 배경 잡음만 남길 때)")
     ap.add_argument("--no-absent-centers", action="store_true",
-                    help="«정답 센터가 근거에 없을 때 인용 비우기» 변형을 끈다(v27 과 같은 근거 목록으로 재현할 때)")
+                    help="«정답 센터가 근거에 없을 때 인용 비우기» 변형을 끈다(v29 의 기본 — 그대로 두는 인자)")
+    ap.add_argument("--absent-centers", action="store_true",
+                    help="v28 의 «상담 인용 비우기» 표본 13건을 되살린다(같은 판을 재현할 때만)")
+    ap.add_argument("--no-arith-gate", action="store_true",
+                    help="산수 점검(«A × B% = C» · «A 에서 B% 를 빼면 C»)을 끈다")
+    ap.add_argument("--no-drills", action="store_true", help="법정 수치 사본 표본의 비중 2배를 끈다")
     ap.add_argument("--dry-run", action="store_true", help="세어 보기만(파일 안 씀)")
     ap.add_argument("--check", action="store_true", help="커밋된 산출물이 지금 입력과 같은지(CI)")
     args = ap.parse_args(argv)
@@ -525,7 +586,9 @@ def main(argv=None):
                            limit=args.limit, check_leak=not args.no_leak_check,
                            shape_citations=not args.no_citation_shape,
                            inject_distractors=not args.no_distractors,
-                           inject_tool=not args.no_tool_noise, absent_centers=not args.no_absent_centers)
+                           inject_tool=not args.no_tool_noise,
+                           absent_centers=args.absent_centers and not args.no_absent_centers,
+                           arith_gate=not args.no_arith_gate, drills=not args.no_drills)
     report["fingerprint"] = digest(rows)
     if args.tokenizer:
         report["tokens"] = token_lengths(rows, args.tokenizer, args.max_seq_len)

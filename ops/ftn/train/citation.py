@@ -36,6 +36,11 @@
      **v28 보강** — 이 자리를 안내에서 **제도**로 넓혔다(`COVERAGE_QTYPES`). v27 제도 78.9 의 두 실패
      (`FW-025`·`INT-MID-017`)가 모두 «기대 센터를 비운» 자리였고, 학습 제도 문답 33건 중 기대 센터를
      둘 다 인용한 것은 1건뿐이었다(FTN4 §28-1 ②).
+  ④ **«서로 다른 센터 두 개»(FTN-4 v29)** — 인용이 **같은 센터를 두 번** 가리키면 뒤엣것을 뺀다
+     (`collapse_same_sector`). v28 의 제도 실패 `INT-MID-017` 은 `policy-match` 를 **두 번** 인용한 모양이고,
+     학습 490건 가운데 **46건**이 같은 센터(`law`+`law` · `pay-calc`+`pay-calc` · `talk`+`talk`)를 두 번
+     가리키고 있었다 — 데이터가 «같은 센터를 두 번 달아도 된다»를 가르친 셈이다(FTN4 §30-1 ②).
+     답이 그 조각의 자료 이름을 부르면(근거와 답이 어긋나므로) 그 자리는 건너뛴다.
 
 지키는 선:
   · 근거 본문·질문·답 글자는 한 글자도 고치지 않는다(번호표와 순서만 다시 쓴다).
@@ -177,6 +182,41 @@ def coverage_refs(record, blocks, refs, banned, target=GUIDE_REFS, blocked=()):
     return added
 
 
+def collapse_same_sector(record, blocks, refs, sectors=None):
+    """같은 센터를 두 번 가리키는 인용에서 **뒤엣것을 뺀다** — FTN-4 v29(§30-1 ②).
+
+    v28 은 제도 답에 «기대 센터 채우기» 를 넣었지만(`COVERAGE_QTYPES`), 학습 표본 490건 중 **46건**이
+    `law`+`law`·`pay-calc`+`pay-calc` 처럼 같은 센터를 두 조각 인용하고 있었습니다. 서빙 `INT-MID-017` 이
+    기대 센터(`hud`·`manual`)를 비우고 `policy-match` 를 **두 번** 고른 모양은 바로 이 표본에서 배운 것입니다.
+
+    규칙
+      · 인용 순서대로 보며 센터를 하나씩만 남긴다(센터가 빈 조각은 세지 않는다 — 화면 주소가 없는 근거).
+      · 답이 뺄 조각의 **자료 이름을 부르고 있으면** 그 자리는 건너뛴다(근거와 답이 어긋난다).
+      · 남는 인용이 하나도 없게 되는 경우는 없다(첫 조각은 언제나 남는다).
+
+    돌려주는 값 — (남길 번호들, 뺀 번호들).
+    """
+    if len(refs) < 2:
+        return list(refs), []
+    sectors = sectors if sectors is not None else expected_sectors(record, blocks)
+    bodies = {num: body for num, body in blocks}
+    answer = record.get("answer") or ""
+    kept, dropped, seen = [], [], set()
+    for num in refs:
+        sector = sectors[num - 1] if 1 <= num <= len(sectors) else ""
+        if not sector or sector not in seen:
+            kept.append(num)
+            if sector:
+                seen.add(sector)
+            continue
+        name = title_name(bodies.get(num, ""))
+        if len(name) >= MIN_TITLE and name in answer:      # 답이 이 자료를 부른다 — 빼면 근거와 어긋난다
+            kept.append(num)
+            continue
+        dropped.append(num)
+    return kept, dropped
+
+
 def plan_order(ident, n, refs=()):
     """레코드마다 정해지는 근거 순서 — `order[i]` 는 새 i번째 자리에 올 **옛 0-based 자리**.
 
@@ -220,7 +260,7 @@ def apply(record, max_refs=MAX_REFS, exclude=None):
         banned = EXCLUDE_SECTORS
     banned = {str(s) for s in (banned or ())}
     info = {"permuted": False, "refs_before": list(record.get("refs") or []), "mentioned": [],
-            "coverage": [], "skipped": [], "order": [], "exclude": sorted(banned)}
+            "coverage": [], "collapse": [], "skipped": [], "order": [], "exclude": sorted(banned)}
     if len(blocks) < 2:
         return dict(record), info
 
@@ -254,6 +294,10 @@ def apply(record, max_refs=MAX_REFS, exclude=None):
         refs.extend(coverage)
     info["coverage"] = coverage
     info["skipped"] = [num for num, body in blocks if sector_of(body) in banned]
+    # ④ v29 — «서로 다른 센터 두 개»: 같은 센터를 두 번 가리키면 뒤엣것을 뺀다(§30-1 ②).
+    #    안내·제도 채우기(③)가 끝난 뒤에 본다 — 채우기가 «서로 다른 센터» 를 고르는 규칙은 그대로다.
+    refs, collapsed = collapse_same_sector(record, blocks, refs)
+    info["collapse"] = collapsed
 
 
     order = plan_order(record.get("id", "?"), len(blocks), refs)
