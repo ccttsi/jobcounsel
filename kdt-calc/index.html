@@ -99,6 +99,9 @@ body[data-jc-tool="kdt-calc"]{--jc-acc:var(--acc)}
 .pchip svg{width:14px;height:14px;flex:none;opacity:.65}
 .pchip[aria-pressed="true"]{border-color:var(--acc-line);background:var(--acc-soft);color:var(--acc);font-weight:750}
 .pchip[aria-pressed="true"] svg{opacity:1}
+.preset-note{margin:0 0 12px;padding:8px 10px;border:1px solid var(--acc-line);border-radius:11px;
+  background:var(--acc-soft);font-size:12.5px;font-weight:650;color:var(--acc);line-height:1.45}
+.preset-note[hidden]{display:none}
 
 /* ---------- 탭(휴대폰) ---------- */
 .tabs{display:none;gap:6px;padding:12px 0 0}
@@ -422,6 +425,7 @@ html[data-jc-imm] .kd-beam,html[data-jc-imm] .kd-pan{transition:none}
   <main id="main" data-jc-content>
     <div class="grid">
       <section class="panel stage" id="stage-in" data-stage="in" aria-label="계산 조건">
+        <p class="preset-note" id="presetNote" hidden></p>
         <div class="grp">
           <h2 class="gl">과정 유형 <span class="gh">고용24 훈련유형 표시와 같습니다</span></h2>
           <div class="chips c3" id="proc" role="group" aria-label="과정 유형"></div>

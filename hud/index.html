@@ -490,7 +490,9 @@ function triage(){
     }
   }
   const o=$('#tOut');o.className='card verdict '+cls;
-  o.innerHTML='<p class="text-[12.5px] font-semibold text-mute m-0">판정 결과 · 가구소득 중위 <span class="num">'+P+'</span> · '+(youth?'청년':'청년 아님')+'</p><h2 class="text-[22px] font-bold my-1">'+title+'</h2><p class="m-0 text-[14px]">'+sub+'</p>'
+  /* 예시 기본값 그대로면 결과 카드에도 배지를 띄우고, 값을 바꾸면 사라진다 */
+  const isExample=age===27&&mil===0&&n===2&&inc===230*1e4&&self===0&&asset===1.2&&days===40&&!FLAGS.some(f=>c(f[0]));
+  o.innerHTML='<p class="text-[12.5px] font-semibold text-mute m-0">판정 결과 · 가구소득 중위 <span class="num">'+P+'</span> · '+(youth?'청년':'청년 아님')+(isExample?' <span class="law">예시 값 기준</span>':'')+'</p><h2 class="text-[22px] font-bold my-1">'+title+'</h2><p class="m-0 text-[14px]">'+sub+'</p>'
    +'<details class="hd-why"'+(whyOpen?' open':'')+'><summary><h3 class="text-[13px] font-bold mt-3 mb-1">판정 근거 <b class="num">'+why.length+'</b></h3></summary><ul class="m-0 pl-5 text-[14px]">'+why.map(x=>'<li>'+x+'</li>').join('')+'</ul></details>'
    +(next.length?'<h3 class="text-[13px] font-bold mt-3 mb-1">바로 안내할 것</h3><ul class="m-0 pl-5 text-[14px]">'+next.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'');
   const s=$('#tScore');
