@@ -23,6 +23,15 @@
   보통 근거 값과 앞자리부터 다르므로(예: 4대보험료) 그대로 둡니다. v24 답 248문에 적용해 바뀐 답은
   **3문(CTX-001·FW-002·INT-WG-009)** 뿐이고 셋 다 근거 값을 베끼다 어긋난 자리였습니다.
 
+v30 — 두 자리를 더 맡는다(FTN4 §32-2 ②③). 둘 다 «근거에 적힌 것만 고르기» 이고 글자를 만들지 않는다.
+  ① **기준 값 사본** — v29 `CTX-001` 은 결과(9,288원)는 근거 값이었는데 기준 값을 `20,320원`(근거는 `10,320원`)으로
+     베끼고 틀린 산수를 적었다. 산수가 맞는 근거 값이 **하나뿐일** 때만 그 값으로 되돌린다(`align_base`).
+     v29 답 248문에 걸어 바뀐 답은 **1문(`CTX-001`)** 이고, 바뀐 뒤에는 «10,320원에서 10%를 빼면 9,288원» 이다.
+  ② **주소 사본** — v29 `INT-MID-023` 은 근거의 250자 인코딩 주소(`./library/?q=%EC%A4…`)를 베끼다 900토큰
+     반복으로 퇴화했다(`loop` 100 · `%EC%A4%%EC%9E%A5…`). 근거에 **없는** 인코딩 주소는 근거의 기본 경로로
+     줄인다(`align_addresses`). v29 답 248문에 걸어 바뀐 답은 **2문(`INT-MID-023`·`INT-YTH-009`)** — 둘 다
+     근거에 없는 주소를 모델이 만들어 낸 자리다(지침 6 «근거에 적힌 주소만»).
+
 지키는 선:
   · **계산하지 않는다** — 새 값을 만들지 않고, 근거에 이미 적힌 값 중 하나를 고를 뿐이다.
   · **근거에 없는 값은 그대로 둔다** — 계산으로 얻은 값(예: 4대보험료 291,517원)은 근거 값과
@@ -48,6 +57,26 @@ LOOSE_TOL = 3e-3          # 0.3% — v25 «앞 두 자리는 같은데 뒤가 �
 LOOSE_PREFIX = 2          # 앞자리 몇 개까지 같은 값을 «같은 수의 사본»으로 보는가(원 단위만)
 MIN_VALUE = {"원": 1000, "%": 1}
 
+# ── FTN-4 v30 ① 기준 값 사본(`CTX-001`) ───────────────────────────────
+#   «A원에서 B%를 빼면 C원» 의 **기준 값 A** 가 근거 값이 아닌 자리. v29 `CTX-001` 은 결과(9,288원)는
+#   근거 값 그대로였는데 기준 값을 `20,320원`(근거는 `10,320원`)으로 베끼고 «20,320 − 10% = 9,288» 이라는
+#   틀린 산수를 적었습니다(FTN4 §31-4 ③). 숫자 하나를 베끼다 어긋난 자리라 `align()` 의 «자릿수·비슷한 값»
+#   규칙으로는 못 잡습니다(20,320 과 10,320 은 97% 차이). 그래서 **산수가 맞는 근거 값**을 기준 값으로
+#   되돌립니다 — 조건이 셋 다 맞을 때만: ① 기준 값이 근거에 없다 ② 결과 값은 근거에 있다
+#   ③ 근거 값 둘레에서 `V − round(V×B/100) == C` 를 만족하는 값이 **꼭 하나**다. 새 값을 만들지 않고
+#   근거 값 하나를 고를 뿐이며(계산은 «고르는 자»로만 쓴다), 조건이 어긋나면 손대지 않습니다.
+PCT_CLAIM = r"(?<![\d,])({num})\s*원?\s*에서\s*({num})\s*%\s*를?\s*(?:빼면|감액하면|제외하면|줄이면)\s*({num})\s*원"
+NUM = r"\d{1,3}(?:,\d{3})+|\d+"
+SUB_CLAIM = re.compile(PCT_CLAIM.format(num=NUM))
+
+# ── FTN-4 v30 ② 주소 사본(`INT-MID-023`) ───────────────────────
+#   ?q=%EC%A4… 처럼 긴 인코딩 질의가 붙은 근거 주소를 모델이 그대로 베끼려다 900토큰 반복으로 퇴화한 자리입니다
+#   (v29 `INT-MID-023` — `loop` 100 · `loop_ratio` 0.73 · `%EC%A4%%EC%9E%A5…` 로 깨져 되풀이). 근거에 **그 주소**가
+#   없고 질의에 인코딩 문자가 있으며 **기본 경로**(`./library/`)는 근거에 있을 때, 기본 경로로 줄입니다 —
+#   세 조건을 다 지켜야 하고 실패하면 손대지 않습니다(글자를 만들지 않음).
+ADDRESS = re.compile(r"(?:\.{0,2}/)+(?:[A-Za-z0-9._~%?=&#/+\-])*")
+ADDRESS_TAIL = ".,;:!?)]}>\"'」』〉】"
+
 
 def _numbers(text):
     """글 → [(숫자글자, 단위, 값, 시작, 끝)] — 시작·끝은 «숫자 글자»의 자리(단위는 뺀다)."""
@@ -71,18 +100,89 @@ def source_values(text):
     return values
 
 
+def align_base(text, values):
+    """«A원에서 B%를 빼면 C원» 의 기준 값이 근거 값이 아니면 산수가 맞는 근거 값으로 되돌린다(v30 ①).
+
+    `values` 는 `source_values()` 가 돌려준 {(단위, 값): 근거 표기} 다. 조건 셋이 다 맞을 때만 바꿉니다 —
+    ① 기준 값이 근거에 없다 ② 결과 값은 근거에 있다 ③ `V − round(V×B/100) == C` 를 만족하는 근거 값이 하나뿐이다.
+    돌려주는 값 — (바뀜 목록, 바뀐 횟수).
+    """
+    items = []
+    if not text:
+        return items, 0
+    won_values = {value: shown for (unit, value), shown in values.items() if unit == "원"}
+    if not won_values:
+        return items, 0
+    for match in SUB_CLAIM.finditer(text):
+        base = int(match.group(1).replace(",", ""))
+        rate = int(match.group(2).replace(",", ""))
+        result = int(match.group(3).replace(",", ""))
+        if base in won_values or result not in won_values:
+            continue                       # 기준 값이 이미 근거 값이거나 결과가 근거 값이 아니다
+        if not 0 < rate < 100:
+            continue
+        fits = [value for value in won_values
+                if value > 0 and value - round(value * rate / 100) == result]
+        if len(fits) != 1:
+            continue                       # 산수가 맞는 근거 값이 없거나 둘 이상 — 가릴 수 없다
+        shown = won_values[fits[0]]
+        items.append({"start": match.start(1), "end": match.end(1), "from": match.group(1),
+                      "to": shown, "unit": "원", "value": fits[0], "rule": "base"})
+    return items, len(items)
+
+
+def align_addresses(text, source):
+    """근거에 없는 «인코딩된 긴 주소» 를 근거의 기본 경로로 줄인다(v30 ②).
+
+    조건 셋 — ① 인용한 주소에 `%`(인코딩 문자)가 있다 ② 그 주소가 근거에 **그대로** 있지는 않다
+    ③ 물음표 앞의 기본 경로(`./library/`)는 근거에 있다. 셋이 다 맞을 때만 줄입니다(글자를 만들지 않음).
+    """
+    items = []
+    if not text or not source or "%" not in text:
+        return items, 0
+    for match in ADDRESS.finditer(text):
+        addr = match.group(0).rstrip(ADDRESS_TAIL)
+        if "%" not in addr or addr in source:
+            continue
+        base = addr.split("?", 1)[0]
+        if base == addr or base not in source:
+            continue
+        items.append({"start": match.start(), "end": match.start() + len(addr),
+                      "from": addr, "to": base, "unit": "address", "value": 0, "rule": "address"})
+    return items, len(items)
+
+
 def align(answer, source):
     """답 → (근거 값으로 맞춘 답, 무엇을 바꿨는지).
 
     `source` 는 «근거 + 앞 화면 + 질문» 글자다(서빙은 근거와 질문을 이어 붙여 넘긴다).
     """
     text = "" if answer is None else str(answer)
-    info = {"checked": 0, "snapped": 0, "ambiguous": 0, "loose": 0, "changed": False, "items": []}
+    info = {"checked": 0, "snapped": 0, "ambiguous": 0, "loose": 0, "base": 0, "address": 0,
+            "changed": False, "items": []}
     if not text or not source:
         return text, info
     values = source_values(source)
     if not values:
         return text, info
+
+    # v30 ②·① — 숫자 사본보다 먼저 본다. 주소를 줄이면 본문 숫자 자리가 움직이므로 앞에 둔다.
+    original = text
+    base_items, info["base"] = align_base(text, values)
+    addr_items, info["address"] = align_addresses(text, source)
+    early = sorted([item for item in base_items + addr_items], key=lambda item: item["start"])
+    if early:
+        pieces, cursor = [], 0
+        for item in early:
+            if item["start"] < cursor:          # 앞의 바꿈과 겹치면 뒤엣것을 건너뛴다(주소 안의 숫자)
+                continue
+            pieces.append(text[cursor:item["start"]])
+            pieces.append(item["to"])
+            cursor = item["end"]
+            info["items"].append({"from": item["from"], "to": item["to"], "unit": item["unit"],
+                                  "value": item["value"], "rule": item["rule"]})
+        pieces.append(text[cursor:])
+        text = "".join(pieces)
 
     replacements = []
     for raw, unit, value, start, end in _numbers(text):
@@ -116,6 +216,8 @@ def align(answer, source):
         replacements.append((start, end, best[2], raw, best[1], best[3]))
 
     if not replacements:
+        info["snapped"] = int(info["base"])
+        info["changed"] = text != original
         return text, info
 
     # 여러 자리를 한 번에 바꾼다 — 같은 숫자가 여러 번 나와도 자리마다 정확히 바꾼다.
@@ -128,8 +230,8 @@ def align(answer, source):
                               "value": value, "rule": rule})
     pieces.append(text[cursor:])
     out = "".join(pieces)
-    info["snapped"] = len(replacements)
-    info["changed"] = out != text
+    info["snapped"] = int(info["base"]) + len(replacements)
+    info["changed"] = out != original
     return out, info
 
 
@@ -139,5 +241,7 @@ def stats(infos):
     return {"answers": len(infos), "changed": sum(1 for i in infos if i.get("changed")),
             "checked": sum(int(i.get("checked") or 0) for i in infos),
             "snapped": sum(int(i.get("snapped") or 0) for i in infos),
+            "base": sum(int(i.get("base") or 0) for i in infos),
+            "address": sum(int(i.get("address") or 0) for i in infos),
             "loose": sum(int(i.get("loose") or 0) for i in infos),
             "ambiguous": sum(int(i.get("ambiguous") or 0) for i in infos)}
