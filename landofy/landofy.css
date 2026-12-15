@@ -1112,6 +1112,8 @@ html[data-jc-tone="sepia"] .lf-track-row[aria-selected="true"] {
   border: 1px solid var(--border-strong);
   border-radius: 12px;
 }
+/* 대결을 시작하면 시작 버튼을 감춘다. .lf-btn이 display를 정하고 있어 hidden 속성만으로는 감춰지지 않는다(사이트의 .lf-deck[hidden]·.lf-egg-card[hidden]과 같은 처리). */
+#lf-duel-start[hidden] { display: none; }
 .lf-duel-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 0.9rem; }
 .lf-duel-progress { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
 .lf-duel-ask { margin: 0.7rem 0 0.6rem; font-weight: 800; letter-spacing: -.02em; }
