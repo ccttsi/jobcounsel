@@ -11,7 +11,8 @@
   판 이름표(`CONFIG["label"]`)는 답 파일 `model` 칸에 그대로 적힌다 — v16 `ftn3b-v16`,
   v17 `ftn3b-v17`, v18 `ftn3b-v18`, v19 `ftn3b-v19`, v20 `ftn3b-v20`, v21 `ftn3b-v21`,
   v22 `ftn3b-v22`, v23 `ftn3b-v23`, v24 `ftn3b-v24`, v25 `ftn3b-v25`, v26 `ftn3b-v26`,
-v27 `ftn3b-v27`, v28 `ftn3b-v28`, v29 `ftn3b-v29`. 다른 판을 돌릴 때는 이 값만 바꾸고 노트북을 다시 만든다.
+v27 `ftn3b-v27`, v28 `ftn3b-v28`, v29 `ftn3b-v29`,
+  v30 `ftn3b-v30`. 다른 판을 돌릴 때는 이 값만 바꾸고 노트북을 다시 만든다.
 
   **v22 — 답 표기 정리(추론 후처리).** 답을 파일에 쓰기 전에 `ops/ftn/train/textnorm.py` 를 그대로
   실어 돌린다(비표준 공백 → 보통 공백, 숫자 사이 공백 제거). v21 은 «법정 수치» 3문에서 값은 맞고
@@ -115,7 +116,7 @@ import collections
 
 CONFIG = {
     "base_model": "Qwen/Qwen3-4B-Instruct-2507",
-    "label": "ftn3b-v29",           # 답 파일·run.json 의 판 이름표(학습 판과 맞춘다 — v29 면 ftn3b-v29)
+    "label": "ftn3b-v30",           # 답 파일·run.json 의 판 이름표(학습 판과 맞춘다 — v30 면 ftn3b-v30)
     "adapter_dir": "",              # 비우면 /kaggle/input 아래에서 adapter_config.json 을 찾는다
     "inputs": "",                   # 비우면 /kaggle/input 아래에서 ftn4_inputs.jsonl 을 찾는다
     "out_dir": "/kaggle/working/out",

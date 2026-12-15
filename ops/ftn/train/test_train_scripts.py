@@ -1002,12 +1002,19 @@ class GuideV29Test(unittest.TestCase):
         self.assertEqual(info["collapse"], [])
 
     def test_assembled_data_has_no_same_sector_pair(self):
-        """조립된 학습 표본에서 «같은 센터 두 번» 인용이 0건인지 — v28 까지 46건이었다."""
+        """«같은 센터 두 번» 은 **제도 답에서 0건** — v30 이 범위를 좁혔다(§32-2 ①).
+
+        v29 는 이 규칙을 안내·계산·상담까지 걸어, 표본의 «두 번째 인용» 이 167 → 82건으로 줄었고
+        서빙에서도 두 번째 인용 일반이 줄었다(인용 88.3 → 81.5 · 안내 96.3 → 86.4). v30 은 제도 답에만 건다.
+        """
         rows, report = prepare_sft.prepare(check_leak=False)
-        self.assertGreaterEqual((report.get("citation") or {}).get("collapsed", 0), 80)
+        self.assertEqual(citation.COLLAPSE_QTYPES, ("policy",))
+        collapsed = (report.get("citation") or {}).get("collapsed", 0)
+        self.assertGreaterEqual(collapsed, 40, collapsed)       # 제도 답에서 뺀 인용(v29 는 전 유행 108)
+        self.assertLessEqual(collapsed, 60, collapsed)
         offenders = []
         for row in rows:
-            if row["id"].endswith("-R2"):
+            if row["id"].endswith("-R2") or row["meta"]["qtype"] != "policy":
                 continue
             blocks = sft_format.parse_input(row["messages"][1]["content"])[2]
             refs = row["meta"]["refs"]
@@ -1020,7 +1027,7 @@ class GuideV29Test(unittest.TestCase):
             if len(sectors) != len(set(sectors)):
                 offenders.append(row["id"])
         # 화면 주소(`(화면: ./섹터/)`)가 없는 조각은 여기서 셀 수 없다 — 화면 주소가 있는 짝만 본다.
-        self.assertLessEqual(len(offenders), 40, offenders[:10])
+        self.assertEqual(offenders, [], offenders[:10])
 
     def test_arithmetic_is_checked_and_bad_answers_are_dropped(self):
         """산수를 다시 계산해 틀린 답은 싣지 않는다 — v27 답의 `1,958,400원(9,288원 × 209시간)` 모양."""
@@ -1142,6 +1149,88 @@ class GuideV29Test(unittest.TestCase):
     def test_guide_text_is_unchanged_again(self):
         """v29 도 지침 문구 0자 — 평가 입력이 같은 까닭."""
         self.assertEqual(len(sft_format.guide_text()), 2475)
+
+
+class GuideV30Test(unittest.TestCase):
+    """v30 — v29 가 «두 번째 인용» 을 함께 끊은 자리를 좁힌 판(FTN4_COMPARISON.md §32).
+
+    §31 의 정리는 «③④(법정 수치)는 먹혔고 ①(상담 인용 비우기 끄기)도 절반 먹혔지만, ②(같은 센터 두 번 끊기)가
+    서빙에서 «두 번째 인용» 일반을 끊어 인용 88.3 → 81.5 · 안내 96.3 → 86.4 로 끌어내렸다» 였습니다.
+    그래서 v30 은
+    ⓐ `collapse_same_sector` 의 범위를 **제도 답으로 좁히고**(`COLLAPSE_QTYPES` — 겨눌 실패도
+       학습에서 문제였던 자리도 제도였습니다. 안내 답의 두 번째 추천은 «다른 자료» 이고,
+       같은 센터의 다른 조각이 정답인 자리가 많습니다)
+    ⓑ 기준 값이 근거에 없는 감액 산수는 «산수가 맞는 근거 값» 으로 되돌리고(`numcopy.align_base` — `CTX-001`),
+    ⓒ 근거에 없는 인코딩 주소는 근거의 기본 경로로 줄입니다(`numcopy.align_addresses` — `INT-MID-023`).
+    지침 2,475자·검사기 3파일·평가 248문은 그대로입니다.
+    """
+
+    def test_same_sector_collapse_is_scoped_to_policy(self):
+        """같은 센터 두 번은 **제도 답에서만** 끊는다(§32-2 ①)."""
+        evidence = ("【고용 사이트 안내판】 고용24 화면. (화면: ./portals/#p=work24)",
+                    "【고용 사이트 안내판】 새일센터 화면. (화면: ./portals/#p=saeil)")
+        answer = "고용24와 새일센터 화면을 보시면 됩니다."
+        guide = record("G-30", q="어디서 확인해요?", style="자료 안내", qtype="guide",
+                       answer=answer, evidence=evidence, refs=(1, 2), expect_sectors=["portals"])
+        _shaped, info = citation.apply(guide)
+        self.assertEqual(info["collapse"], [])              # 안내 답의 두 번째 추천은 그대로 둔다
+        policy = record("P-30", q="어디서 확인해요?", style="제도 해설", qtype="policy",
+                        answer=answer, evidence=evidence, refs=(1, 2), expect_sectors=["portals"])
+        _shaped, info = citation.apply(policy)
+        self.assertEqual(len(info["collapse"]), 1)           # 제도 답은 같은 센터 두 번을 끊는다
+
+    def test_assembled_data_restores_second_citations(self):
+        """두 번째 인용 밀도를 되돌렸는지 — v29 82건보다 많고 v28 167건과 같은 결(§32-3)."""
+        rows, report = prepare_sft.prepare(check_leak=False)
+        self.assertEqual(report["split"], {"train": 448, "valid": 52})
+        self.assertGreaterEqual(report["refs"]["two_or_more"], 120, report["refs"])
+        by_qtype = {}
+        for row in rows:
+            if len(row["meta"]["refs"]) > 1:
+                by_qtype[row["meta"]["qtype"]] = by_qtype.get(row["meta"]["qtype"], 0) + 1
+        self.assertGreaterEqual(by_qtype.get("guide", 0), 60, by_qtype)   # v29 는 28건
+        self.assertGreaterEqual(by_qtype.get("policy", 0), 30, by_qtype)
+
+    def test_base_value_is_copied_from_the_source(self):
+        """산수가 맞는 근거 값이 하나뿐일 때만 기준 값을 되돌린다 — `CTX-001` 모양(§32-2 ②)."""
+        source = "시간급 최저임금 10,320 원/시간; 수습 하한(10% 감액) 9,288 원/시간."
+        fixed, info = numcopy.align("2026년 최고 시간급 최저임금 20,320원에서 10%를 빼면 9,288원/시간입니다.", source)
+        self.assertEqual(info["base"], 1)
+        self.assertIn("10,320원에서 10%를 빼면 9,288원", fixed)
+        self.assertNotIn("20,320", fixed)
+        # 근거에 그 값이 있으면 건드리지 않는다.
+        _fixed, info = numcopy.align("10,320원에서 10%를 빼면 9,288원입니다.", source)
+        self.assertEqual(info["base"], 0)
+        # 결과가 근거 값이 아니면(계산값) 건드리지 않는다.
+        _fixed, info = numcopy.align("20,000원에서 10%를 빼면 18,000원입니다.", source)
+        self.assertEqual(info["base"], 0)
+
+    def test_encoded_address_falls_back_to_the_source_base(self):
+        """근거에 없는 인코딩 주소는 근거의 기본 경로로 — `INT-MID-023` 의 900토큰 퇴화(§32-2 ③)."""
+        source = "[e1] 【국회 미래고용 디지털 서재】 (화면: ./library/?q=%EC%A4%91%EC%9E%A5%EB%85%84)"
+        looped = '가장 가까운 자료는 “국회 미래고용 디지를털 서재”이고 주소는 “./library/?q=%EC%A4%%EC%9E%A5%20%EA%B3%20%EB%85%8C 입니다.'
+        fixed, info = numcopy.align(looped, source)
+        self.assertEqual(info["address"], 1)
+        self.assertIn("./library/", fixed)
+        self.assertNotIn("%EC%A4%%", fixed)
+        self.assertLess(len(fixed), 80)
+        # 근거에 그대로 있는 주소는 건드리지 않는다.
+        clean = "주소는 ./library/?q=%EC%A4%91%EC%9E%A5%EB%85%84 입니다."
+        _fixed, info = numcopy.align(clean, source)
+        self.assertEqual(info["address"], 0)
+        # 기본 경로가 근거에 없으면 건드리지 않는다(주소를 만들지 않는다).
+        stray = "주소는 ./nowhere/?q=%EC%A4%%EC%9E%A5 입니다."
+        _fixed, info = numcopy.align(stray, source)
+        self.assertEqual(info["address"], 0)
+
+    def test_inference_notebook_label_is_v30(self):
+        """추론 노트북 라벨과 입력 지문 — 답 파일의 `model` 칸과 «같은 자» 확인(§32-3)."""
+        with open(os.path.join(ROOT, "ops", "ftn", "eval", "ftn4_infer.ipynb"), encoding="utf-8") as fh:
+            nb = json.load(fh)
+        code = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
+        self.assertIn('"label": "ftn3b-v30"', code)
+        self.assertIn("def align_base", code)               # v30 기준 값 사본이 함께 실려 있다
+        self.assertIn("def align_addresses", code)          # v30 주소 사본
 
 
 class TextNormTest(unittest.TestCase):
