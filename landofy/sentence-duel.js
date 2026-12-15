@@ -67,13 +67,13 @@
     var hit = results.filter(function (r) { return r.correct; });
     var missed = results.filter(function (r) { return !r.correct; });
     if (hit.length === ROUNDS) {
-      return '문장 감각이 날카로워요. 특히 ' + hit.map(function (r) { return r.pair.sense; }).join(', ') + '를 보는 눈이 좋습니다.';
+      return '문장 감각이 날카로워요. ' + hit.map(function (r) { return r.pair.sense; }).join(', ') + '까지, 보는 눈이 좋습니다.';
     }
     if (hit.length === 2) {
-      return '좋은 감각이에요. ' + missed[0].pair.sense + '만 챙기면 문장이 한층 단단해져요.';
+      return '좋은 감각이에요. 문장이 한층 단단해지려면 ' + missed[0].pair.sense + '만 더 챙기면 돼요.';
     }
     if (hit.length === 1) {
-      return '기준을 잡아 가는 중이에요. ' + missed[0].pair.sense + '부터 보면 달라져요.';
+      return '기준을 잡아 가는 중이에요. 달라지려면 ' + missed[0].pair.sense + '부터 보면 돼요.';
     }
     return '괜찮아요, 여기서부터가 시작이에요. 선언보다 장면, 형용사보다 숫자를 기억해 보세요.';
   }
@@ -83,7 +83,7 @@
     body.textContent = '';
 
     var head = el('div', 'lf-duel-head');
-    head.appendChild(el('span', 'lf-pill', '체험 결과'));
+    head.appendChild(el('span', 'lf-pill', '문장 대결'));
     head.appendChild(el('span', 'lf-duel-progress num', (state.index + 1) + ' / ' + ROUNDS + '판'));
     body.appendChild(head);
     body.appendChild(el('p', 'lf-duel-ask', '두 문장 중, 자소서에 더 나은 쪽은?'));
@@ -106,7 +106,6 @@
           node.disabled = true;
           if (round.options[k].correct) node.classList.add('is-answer');
           if (k === i && !correct) node.classList.add('is-missed');
-          if (k === i && correct) node.classList.add('is-hit');
         });
         feedbackBox.textContent = '';
         feedbackBox.appendChild(el('p', 'lf-duel-verdict', (correct ? '정답이에요. ' : '아쉬워요. ') + round.pair.feedback));
