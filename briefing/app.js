@@ -347,24 +347,33 @@
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9.4 14.6l5.2-5.2"/><path d="M8.1 17.7l-1.5 1.5a3.7 3.7 0 0 1-5.2-5.2l3.1-3.1a3.7 3.7 0 0 1 5.2 0"/><path d="M15.9 6.3l1.5-1.5a3.7 3.7 0 0 1 5.2 5.2l-3.1 3.1a3.7 3.7 0 0 1-5.2 0"/></svg><span>연결고리</span></button>';
   }
   /* ---------- 신산업 지면으로 잇기 ----------
-     카드의 태그·제목·주제에서 /emerging/ 이 실제로 결과를 내는 검색어만 고른다(없는 말은 링크를 걸지 않는다). */
+     카드의 태그·제목·주제를 신산업 지면의 **세부분류(category id)** 로 바로 잇는다.
+     2026-12-15 이전에는 분야 낱말을 ?q=로만 보내서 ① 지면에 없는 말(훈련·배터리·로봇·의료)은 아무것도 열리지 않고
+     ② AI·반도체·우주·데이터는 직무 이름 부분일치가 먼저 걸려 직무 하나만 팝업으로 열렸다.
+     이제 칩의 이름도 목적지 분류 이름('교육·재교육')을 그대로 쓰고, 세부분류가 없는 주제(연금·데이터)만 제목 검색(?q=)으로 보낸다.
+     categories id는 emerging/data/emerging.json 의 categories[].id 와 같다(없는 말은 링크를 걸지 않는다). */
   var EMG_TAGS = [
-    [/반도체/, '반도체', '반도체'], [/배터리|이차전지/, '배터리', '배터리'], [/로봇/, '로봇', '로봇'],
-    [/돌봄/, '돌봄', '돌봄'], [/의료|보건|헬스/, '의료', '디지털헬스'], [/연금/, '연금', '연금'],
-    [/훈련/, '훈련', '직업훈련'], [/콘텐츠/, '콘텐츠', '콘텐츠'], [/보안/, '보안', '보안'],
-    [/양자/, '양자', '양자'], [/우주/, '우주', '우주'], [/수소/, '수소', '수소'],
-    [/전력|에너지/, '에너지', '에너지'], [/데이터/, '데이터', '데이터'], [/(^|\s|·)AI(\s|$|·)|인공지능/, 'AI', 'AI']
+    [/반도체|HBM|패키징/, 'semicon', '반도체·패키징'], [/배터리|이차전지/, 'battery', '이차전지'],
+    [/로봇|로보틱스|휴머노이드/, 'robotics', '로보틱스'], [/스마트팜/, 'smartfarm', '스마트팜'],
+    [/의료|보건|헬스|돌봄|간호/, 'health', '디지털헬스'], [/훈련|재교육|직업훈련/, 'edu', '교육·재교육'],
+    [/콘텐츠|게임|미디어/, 'content', '콘텐츠'], [/보안/, 'security', '보안'],
+    [/양자/, 'quantum', '양자'], [/우주|위성|발사체/, 'space', '우주'],
+    [/수소|전력|에너지|원전/, 'energy', '에너지'], [/바이오|제약|CDMO/, 'bio-mfg', '바이오 제조'],
+    [/물류|모빌리티|운송/, 'logistics', '물류·모빌리티'], [/핀테크/, 'fintech', '핀테크'],
+    [/(^|\s|·)AI(\s|$|·)|인공지능/, 'ai', 'AI'], [/데이터/, '', '데이터'],
+    [/연금/, '', '연금']
   ];
-  var EMG_THEME = { 'th-ai-labor': ['AI', 'AI'], 'th-skills-training': ['훈련', '직업훈련'], 'th-pension-social': ['연금', '연금'] };
+  var EMG_THEME = { 'th-ai-labor': ['ai', 'AI'], 'th-skills-training': ['edu', '교육·재교육'], 'th-pension-social': ['', '연금'] };
   function emgOf(c) {
     var bag = arr(c.tags).join(' ') + ' ' + (c.title || '') + ' ' + (c.category || '');
-    for (var i = 0; i < EMG_TAGS.length; i++) if (EMG_TAGS[i][0].test(bag)) return { q: EMG_TAGS[i][1], label: EMG_TAGS[i][2] };
+    for (var i = 0; i < EMG_TAGS.length; i++) if (EMG_TAGS[i][0].test(bag)) return { cat: EMG_TAGS[i][1], label: EMG_TAGS[i][2] };
     var t = EMG_THEME[c.theme_key];
-    return t ? { q: t[0], label: t[1] } : null;
+    return t ? { cat: t[0], label: t[1] } : null;
   }
   function emgLink(c) {
     var e = emgOf(c); if (!e) return '';
-    return '<a class="emg" href="../emerging/?q=' + encodeURIComponent(e.q) + '" title="신산업 지면에서 「' + esc(e.label) + '」 찾기"><span>신산업</span> <b>' + esc(e.label) + '</b> <i aria-hidden="true">↗</i></a>';
+    var href = e.cat ? '../emerging/?cat=' + encodeURIComponent(e.cat) : '../emerging/?q=' + encodeURIComponent(e.label);
+    return '<a class="emg" href="' + href + '" title="신산업 지면에서 「' + esc(e.label) + '」 기사 모아 보기"><span>신산업</span> <b>' + esc(e.label) + '</b> <i aria-hidden="true">↗</i></a>';
   }
   /* ---------- 노동시장 산책으로 잇기 ----------
      카드가 노동시장 산책 실기사로 표시(labor_walk: true)된 경우에만 칩을 붙인다.

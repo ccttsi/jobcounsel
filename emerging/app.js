@@ -393,7 +393,7 @@
     content: ['콘텐츠', '게임', '미디어'], health: ['의료', '보건', '돌봄', '간호', '건강'],
     smartfarm: ['농업', '스마트팜'], 'agri-robot': ['농업', '농기계'], space: ['우주', '위성'],
     quantum: ['양자'], fintech: ['핀테크', '금융'], edu: ['직업훈련', '재교육', '교육'],
-    material: ['소재'], 'bio-mfg': ['바이오'], security: ['보안'],
+    material: ['소재'], 'bio-mfg': ['바이오'], security: ['보안'], telecom: ['통신', '네트워크', '5G', '6G'],
     logistics: ['물류', '운송', '모빌리티'], resource: ['식량', '자원']
   };
   function loadBrief() {
@@ -416,7 +416,8 @@
   function briefChip(it) {
     var c = briefFor(it);
     if (!c) return '';
-    return '<a class="bl" href="../briefing/' + (BRIEF.date ? '?date=' + esc(BRIEF.date) : '') + '">' +
+    /* 브리핑 지면을 열 뿐 아니라 매칭된 **그 카드**까지 딥링크한다(briefing/app.js는 #<카드 id>로 그 카드를 펌) */
+    return '<a class="bl" href="../briefing/' + (BRIEF.date ? '?date=' + encodeURIComponent(BRIEF.date) : '') + (c.id ? '#' + encodeURIComponent(c.id) : '') + '">' +
       '<span>Today’s Briefing</span><b>' + esc(c.theme_label || c.category || '') + '</b><i aria-hidden="true">↗</i></a>';
   }
 
@@ -572,10 +573,11 @@
   }
   function sectorResults(sec, cat) {
     var out = [];
+    var byCat = cat && cat !== 'all';     /* 세부분류를 골랐을 때: 분류가 대분류보다 정확하다 — 분류의 대분류가 다른 기사 2건(2026-12-15 SDV 등)도 빠지지 않게 한다 */
     arr(DATA.archive_index).forEach(function (d) {
       d.items.forEach(function (it) {
-        if (sec !== 'all' && it.sector !== sec) return;
-        if (cat && cat !== 'all' && it.cat !== cat) return;
+        if (byCat) { if (it.cat !== cat) return; }
+        else if (sec !== 'all' && it.sector !== sec) return;
         out.push({ date: d.date, wd: d.weekday, no: d.no, item: it });
       });
     });
@@ -881,46 +883,117 @@
   /* ───────── 시작 ───────── */
   function boot(d) {
     DATA = d; cache[(d.edition || {}).date] = d;
-    var ask = readQ();                 /* render 가 주소를 ?date=… 로 바꾸기 전에 받아 둔다 */
-    var want = new URLSearchParams(location.search).get('date');
+    /* render 가 주소를 ?date=… 로 바꾸기 전에 받아 둔다 — cat·sector·q 세 가지를 함께 받는다 */
+    var p = {};
+    try { var sp = new URLSearchParams(location.search); p = { q: (sp.get('q') || '').trim(), cat: (sp.get('cat') || '').trim(), sector: (sp.get('sector') || '').trim() }; } catch (e) { p = {}; }
+    var want = '';
+    try { want = new URLSearchParams(location.search).get('date') || ''; } catch (e) {}
     var h = (location.hash || '').replace('#', '');
     var d0 = validDate(want) && arr(d.archive_dates).indexOf(want) >= 0 ? want : (d.edition || {}).date;
     UI.ym = ymOf(d0);
     var it = /^i([1-9])$/.test(h) ? +h.slice(1) - 1 : 0;
     if (d0 === (d.edition || {}).date) { DAY = d; UI.date = d0; UI.item = it; render(); }
     else loadDay(d0, it);
-    urlQuery(ask);
+    urlQuery(p.q, p.cat, p.sector);
   }
-  /* 다른 섹터에서 ?q=로 들어오면: 직무 이름이면 그 직무분석을, 아니면 제목에 그 말이 듣 지면을 보여 준다. */
+  /* ───────── 밖에서 들어온 링크 고르기 ─────────
+     받는 주소
+       ?cat=edu        세부분류로 바로 열기(브리핑 카드의 「신산업」 칩)
+       ?sector=s2      대분류(1~4차 산업)로 열기 — s1~s4·1차 산업·2 모두 받는다
+       ?q=반도체        낱말 하나로 찾기(옛 링크·다른 지면). 아래 순서대로 해석한다.
+     예전에는 ?q= 하나만 있었고 순서도 직무 이름 부분일치가 먼저였어서, 분야 낱말(AI·반도체·우주·데이터)이
+     직무 하나만 팝업으로 열거나(훈련·배터리·로봇·의료처럼 지면에 없는 말은 아무것도 열지 않고) 헛방이 났다. */
+  var CAT_ALIAS = {   /* 다른 지면이 보내는 낱말 → categories[].id */
+    '훈련': 'edu', '직업훈련': 'edu', '재교육': 'edu', '교육': 'edu', '교육훈련': 'edu', '내일배움카드': 'edu',
+    '배터리': 'battery', '이차전지': 'battery', '2차전지': 'battery', '양극재': 'battery',
+    '로봇': 'robotics', '로보틱스': 'robotics', '휴머노이드': 'robotics', '협동로봇': 'robotics',
+    '농업로봇': 'agri-robot', '농기계': 'agri-robot', '농업': 'smartfarm', '스마트팜': 'smartfarm', '스마트농업': 'smartfarm',
+    '의료': 'health', '보건': 'health', '헬스': 'health', '디지털헬스': 'health', '돌봄': 'health', '간호': 'health',
+    '반도체': 'semicon', 'hbm': 'semicon', '패키징': 'semicon', '웨이퍼': 'semicon',
+    'ai': 'ai', '인공지능': 'ai', '생성형ai': 'ai', '자동화': 'ai',
+    '우주': 'space', '위성': 'space', '발사체': 'space', '양자': 'quantum',
+    '보안': 'security', '사이버보안': 'security',
+    '콘텐츠': 'content', '게임': 'content', '미디어': 'content',
+    '물류': 'logistics', '모빌리티': 'logistics', '운송': 'logistics', '유통': 'logistics',
+    '핀테크': 'fintech', '금융': 'fintech',
+    '바이오': 'bio-mfg', '바이오제조': 'bio-mfg', 'cdmo': 'bio-mfg', '제약': 'bio-mfg',
+    '소재': 'material', '첨단소재': 'material', '신소재': 'material',
+    '에너지': 'energy', '전력': 'energy', '원전': 'energy', '수소': 'energy', '재생에너지': 'energy',
+    '기후': 'climate', '탄소': 'climate', '클린테크': 'climate', 'ccus': 'climate',
+    '자원': 'resource', '식량': 'resource',
+    '통신': 'telecom', '네트워크': 'telecom', '5g': 'telecom', '6g': 'telecom'
+  };
   function nq0(s) { return String(s || '').toLowerCase().replace(/[\s·・ㆍ._\-()]/g, ''); }
-  function readQ() {
-    try { return (new URLSearchParams(location.search).get('q') || '').trim(); } catch (e) { return ''; }
+  function catOf(key) {
+    var nq = nq0(key);
+    if (!nq || !DATA) return null;
+    var id = CAT_ALIAS[nq] || nq;
+    var hit = arr(DATA.categories).filter(function (c) { return nq0(c.id) === nq0(id); })[0];
+    if (hit) return hit;
+    return arr(DATA.categories).filter(function (c) {
+      var n = nq0(c.name); return n === nq || (nq.length > 1 && n.indexOf(nq) === 0);
+    })[0] || null;
   }
-  function urlQuery(q) {
-    if (!q || !DATA) return;
-    var nq = nq0(q);
-    var hit = arr(DATA.jobs).filter(function (j) { var n = nq0(j.name); return n === nq || n.indexOf(nq) >= 0 || (nq.length > 2 && nq.indexOf(n) === 0); })[0];
-    if (hit) { openJob(hit.id, hit.kind); return; }
-    /* 세부분류·대분류 이름이면 그 기사 모음을 바로 연다(예: ?q=반도체·?q=4차) */
-    var cat = arr(DATA.categories).filter(function (c) {
-      var n = nq0(c.name); return n === nq || (nq.length > 1 && n.indexOf(nq) === 0) || (nq.length > 1 && nq.indexOf(n) === 0);
-    })[0];
-    if (cat) { UI.sector = cat.sector; UI.filterSector = cat.sector; UI.filterCat = cat.id; renderFilters(); openFilter(); return; }
-    var sec = arr(DATA.sectors).filter(function (s) {
+  function sectorOf(key) {
+    var nq = nq0(key);
+    if (!nq || !DATA) return null;
+    return arr(DATA.sectors).filter(function (s) {
       var n = nq0(s.name), sn = nq0(s.sub);
-      return n === nq || n.replace('산업', '') === nq || (nq.length > 1 && sn.indexOf(nq) >= 0);
-    })[0];
-    if (sec) { UI.sector = sec.id; UI.filterSector = sec.id; UI.filterCat = 'all'; renderFilters(); openFilter(); return; }
-    var res = [];
+      return nq0(s.id) === nq || (s.no && nq0(s.no) === nq) || n === nq || n.replace('산업', '') === nq ||
+        (nq.length > 1 && sn.indexOf(nq) >= 0);
+    })[0] || null;
+  }
+  function jobByName(q, exact) {
+    var nq = nq0(q);
+    if (!nq) return null;
+    return arr(DATA.jobs).filter(function (j) {
+      var n = nq0(j.name);
+      return exact ? n === nq : (n === nq || n.indexOf(nq) >= 0 || (nq.length > 2 && nq.indexOf(n) === 0));
+    })[0] || null;
+  }
+  function titleHits(q) {
+    var nq = nq0(q), out = [];
+    if (!nq) return out;
     arr(DATA.archive_index).forEach(function (d) {
-      arr(d.items).forEach(function (it) { if (nq0(it.title).indexOf(nq) >= 0) res.push({ date: d.date, it: it }); });
+      arr(d.items).forEach(function (it) { if (nq0(it.title).indexOf(nq) >= 0) out.push({ date: d.date, it: it }); });
     });
-    if (!res.length) return;
-    var rows = res.slice(0, 30).map(function (r) {
+    return out;
+  }
+  function openCat(cat) { UI.sector = cat.sector; UI.filterSector = cat.sector; UI.filterCat = cat.id; renderFilters(); openFilter(); }
+  function openSector(sec) { UI.sector = sec.id; UI.filterSector = sec.id; UI.filterCat = 'all'; renderFilters(); openFilter(); }
+  /* ?q= 하나로 들어온 경우 — 정확한 직무만 직무분석으로 바로 열고, 분야 낱말은 기사 모음(세부분류)으로 연다.
+     기사 제목에 걸리는 말이면 직무가 함께 걸려도 「찾기」 시트로 직무·기사를 나란히 보여 준다(직무 하나로 가두지 않는다). */
+  function urlQuery(q, catKey, secKey) {
+    if (!DATA) return;
+    if (catKey) { var c0 = catOf(catKey); if (c0) { openCat(c0); return; } }
+    if (secKey) { var s0 = sectorOf(secKey); if (s0) { openSector(s0); return; } }
+    q = String(q || '').trim();
+    if (!q) return;
+    var job = jobByName(q, true); if (job) { openJob(job.id, job.kind); return; }
+    var cat = catOf(q); if (cat) { openCat(cat); return; }
+    var sec = sectorOf(q); if (sec) { openSector(sec); return; }
+    var hits = titleHits(q), loose = jobByName(q, false);
+    if (hits.length || loose) { openSearch(q, hits, loose); return; }
+    openSearch(q, [], null);   /* 아무것도 못 찾아도 빈 화면에 두지 않는다 — 아래에 갈래 20가지를 띄운다 */
+  }
+  function openSearch(q, hits, job) {
+    var rows = hits.slice(0, 30).map(function (r) {
       var s = arr(DATA.sectors).filter(function (x) { return x.id === r.it.sector; })[0] || {};
       return '<li><button type="button" data-open="' + esc(r.date) + '" data-oi="' + esc(r.it.id) + '"><b class="num">' + esc(r.date.slice(5)) + '</b><span class="tw"><span class="tt">' + esc(r.it.title) + '</span><em>' + esc(s.no) + '차</em></span></button></li>';
     }).join('');
-    openSheet('<p class="note">「' + esc(q) + '」이 제목에 든 지면입니다. 누르면 그 지면으로 갑니다.</p><ol class="res">' + rows + '</ol>', '지면 찾기 · ' + q, null);
+    var head = job ? '<p class="note">이 낱말이 든 직무분석입니다.</p><ol class="res"><li><button type="button" data-job="' + esc(job.id) + '" data-kind="' + esc(job.kind) + '"><b class="num">직무</b><span class="tw"><span class="tt">' + esc(job.name) + '</span><em>' + (job.kind === 'new' ? '신직무' : '기존 직무') + '</em></span></button></li></ol>' : '';
+    var body;
+    if (rows) body = head + '<p class="note">「' + esc(q) + '」이 제목에 든 지면입니다. 누르면 그 지면으로 갑니다.</p><ol class="res">' + rows + '</ol>';
+    else body = head + '<p class="note">「' + esc(q) + '」로는 아직 기사가 없습니다. 아래 갈래에서 골라 보세요.</p>' +
+      '<div class="flt cats">' + arr(DATA.categories).map(function (c) {
+        return '<button type="button" data-fc0="' + esc(c.id) + '"><span>' + esc(c.name) + '</span></button>';
+      }).join('') + '</div>';
+    openSheet(body, (job || rows.length) ? '지면 찾기 · ' + q : '찾지 못했습니다 · ' + q, function (e) {
+      var jb = e.target.closest('[data-job]');
+      if (jb) { closeSheet(); openJob(jb.getAttribute('data-job'), jb.getAttribute('data-kind')); return; }
+      var cb = e.target.closest('[data-fc0]');
+      if (cb) { var c = catOf(cb.getAttribute('data-fc0')); if (c) { closeSheet(); openCat(c); } }
+    });
   }
   Promise.all([get(BASE + 'emerging.json'), get(BASE + 'links.json').catch(function () { return null; })]).then(function (a) {
     LINKS = a[1] || {};

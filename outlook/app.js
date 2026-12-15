@@ -119,6 +119,53 @@
     }).join('') + '</ul>';
   }
 
+  /* ───────── 이어 읽기 ─────────
+     이 칼럼의 동인과 같은 주제를 다룬 오늘의 브리핑 카드·신산업 세부분류·노동시장 산책으로 잇는다.
+     지면 뿌리(../briefing/)로만 보내면 어느 카드를 읽어야 할지 독자가 다시 찾아야 한다 — 카드까지 딥링크(#카드 id)한다.
+     짝을 못 찾은 동인에는 칩을 달지 않는다(없는 주제로 보내지 않는다). */
+  var BRIEF = null;
+  var DKEY = {
+    d1: { brief: ['신혼', '혼인', '출산', '고령', '저출산', '인구', '돌봄'], xl: '' },
+    d2: { brief: ['고용', '취업자', '청년', '노동', '실업', '구인', '비경제'], xl: 'labor' },
+    d3: { brief: ['플랫폼', '프리랜서', '근무', '워라밸', '유연', '근로'], xl: '' },
+    d4: { brief: ['AI', '인공지능', '자동화', '디지털', '반도체', '로봇', '데이터'], xl: 'emg:ai' },
+    d5: { brief: ['물가', '경기', '성장', '금리', '소비', '수출', '고용'], xl: 'labor' },
+    d6: { brief: ['채용', '투자', '구조조정', '고용', '감원'], xl: '' },
+    d7: { brief: ['반도체', '배터리', '이차전지', '로봇', '산업', '수출', '공장'], xl: 'emg:semicon' },
+    d8: { brief: ['에너지', '전력', '원전', '탄소', '기후', '재생', '온실'], xl: 'emg:energy' },
+    d9: { brief: ['최저임금', '정책', '제도', '법', '지원', '고용보험'], xl: '' }
+  };
+  var EMG_NAME = { ai: 'AI', semicon: '반도체·패키징', energy: '에너지', battery: '이차전지', robotics: '로보틱스', edu: '교육·재교육', health: '디지털헬스', space: '우주', quantum: '양자', climate: '클린테크', security: '보안', logistics: '물류·모빌리티', fintech: '핀테크', content: '콘텐츠', material: '첨단소재', 'bio-mfg': '바이오 제조', smartfarm: '스마트팜', 'agri-robot': '농업 로봇', resource: '자원·식량', telecom: '통신·네트워크' };
+  function loadBrief() {
+    get('../briefing/data/briefing.json').then(function (b) {
+      BRIEF = { date: String((b.edition || {}).date || ''), cards: arr(b.cards) };
+      if (DAY) renderArticle();            /* 브리핑이 늦게 도착해도 지금 칼럼에 칩만 더한다 */
+    }).catch(function () { BRIEF = null; });
+  }
+  function briefFor(it) {
+    if (!BRIEF) return null;
+    var keys = (DKEY[it.driver] || {}).brief || [];
+    for (var i = 0; i < BRIEF.cards.length; i++) {
+      var c = BRIEF.cards[i];
+      var text = [c.category, c.theme_label, c.title].concat(arr(c.tags)).join(' ');
+      for (var k = 0; k < keys.length; k++) if (text.indexOf(keys[k]) >= 0) return c;
+    }
+    return null;
+  }
+  function xlinks(it) {
+    var out = [], c = briefFor(it);
+    if (c) out.push('<a class="xl" href="../briefing/' + (BRIEF.date ? '?date=' + encodeURIComponent(BRIEF.date) : '') + (c.id ? '#' + encodeURIComponent(c.id) : '') + '">' +
+      '<span>Today’s Briefing</span><b>' + esc(c.theme_label || c.category || '') + '</b><i aria-hidden="true">↗</i></a>');
+    var x = (DKEY[it.driver] || {}).xl || '';
+    if (x.indexOf('emg:') === 0) {
+      var id = x.slice(4);
+      out.push('<a class="xl" href="../emerging/?cat=' + encodeURIComponent(id) + '"><span>신산업</span><b>' + esc(EMG_NAME[id] || id) + '</b><i aria-hidden="true">↗</i></a>');
+    } else if (x === 'labor') {
+      out.push('<a class="xl" href="../labor/#news"><span>노동시장 산책</span><b>지표로 읽기</b><i aria-hidden="true">↗</i></a>');
+    }
+    return out.length ? '<div class="xlr" aria-label="이어 읽기">' + out.join('') + '</div>' : '';
+  }
+
   function renderArticle() {
     var its = items(), el = $('art');
     if (!its.length) { el.innerHTML = '<p class="empty">이 날의 지면이 없습니다.</p>'; return; }
@@ -148,6 +195,7 @@
         var l = lens(it.outlook), q = it.question ? '<p class="ask"><b>상담에서 물어볼 것</b>' + esc(it.question) + '</p>' : '';
         return (l || q) ? '<div class="after' + (l && q ? ' two' : '') + '">' + l + q + '</div>' : '';
       })() +
+      xlinks(it) +
       '<div class="art-f">' + sources(it) + '<span class="pn"><button type="button" data-go="-1" aria-label="이전 칼럼"' + (UI.item ? '' : ' disabled') + '>←</button><button type="button" data-go="1" aria-label="다음 칼럼"' + (UI.item < its.length - 1 ? '' : ' disabled') + '>다음 칼럼 →</button></span></div>';
   }
 
@@ -223,6 +271,8 @@
     requestAnimationFrame(function () { s.classList.add('open'); var x = s.querySelector('[data-close]'); if (x) x.focus(); });
     s.addEventListener('click', function (e) {
       if (e.target === s || e.target.closest('[data-close]')) { closeSheet(); return; }
+      var dr = e.target.closest('[data-driver]');
+      if (dr) { closeSheet(); sheetDriver(dr.getAttribute('data-driver')); return; }
       var o = e.target.closest('[data-open]');
       if (o) { var date = o.getAttribute('data-open'), oi = o.getAttribute('data-oi'); closeSheet(); openAt(date, oi); }
     });
@@ -289,10 +339,17 @@
     if (d) { sheetDriver(d.id); return; }
     var rows = [];
     arr(DATA.archive_index).slice().reverse().forEach(function (day) { arr(day.items).forEach(function (x) { if (nq(x.title).indexOf(k) >= 0) rows.push({ date: day.date, x: x }); }); });
-    if (!rows.length) return;
+    if (!rows.length) { sheetNotFound(q); return; }
     openSheet('칼럼 찾기 · ' + q, '<ul class="res">' + rows.slice(0, 30).map(function (r) {
       return '<li><button type="button" data-open="' + esc(r.date) + '" data-oi="' + esc(r.x.id) + '"><b class="num">' + esc(slash(r.date)) + '</b><span class="tw"><span class="tt">' + esc(r.x.title) + '</span><em>' + esc(driverOf(r.x.driver).name) + '</em></span></button></li>';
     }).join('') + '</ul>');
+  }
+  /* 밖에서 보낸 낱말(?q=)로 아무것도 못 찾으면 화면을 그대로 두지 않고, 동인 아홉을 골라 보게 한다. */
+  function sheetNotFound(q) {
+    openSheet('찾지 못했습니다 · ' + q, '<p class="note">「' + esc(q) + '」가 제목에 든 칼럼이 아직 없습니다. 아래 동인에서 골라 보세요.</p>' +
+      '<div class="res-drv">' + drivers().map(function (d) {
+        return '<button type="button" data-driver="' + esc(d.id) + '"><b>' + esc(d.no) + '</b><span>' + esc(d.name) + '</span><em>' + esc(d.sub || '') + '</em></button>';
+      }).join('') + '</div>');
   }
 
   function boot(d) {
@@ -304,7 +361,7 @@
     else loadDay(d0, it);
     urlQuery(q);
   }
-  get(BASE + 'outlook.json').then(boot).catch(function () {
+  get(BASE + 'outlook.json').then(function (d) { boot(d); loadBrief(); }).catch(function () {
     $('art').innerHTML = '<p class="empty">지면을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>';
   });
 })();
