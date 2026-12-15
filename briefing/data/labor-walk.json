@@ -1,6 +1,6 @@
 {
  "schema_version": "1.4.0",
- "generated_at": "2026-12-15T07:17:46+09:00",
+ "generated_at": "2026-12-15T23:21:24+09:00",
  "note": "briefing.json·archive/*.json의 카드 중 labor_walk:true(고용·임금·직무·정책 등)를 모은 실기사 색인. 본문은 카드의 「무슨 일·수치·근거」를 그대로 옮긴 우리 말 요약이며 원문 문장이 아니다.",
  "dates": [
   "2026-12-15",
@@ -410,7 +410,7 @@
   "2025-01-02"
  ],
  "counts": {
-  "2026-12-15": 15,
+  "2026-12-15": 14,
   "2026-12-14": 16,
   "2026-12-13": 12,
   "2026-12-12": 19,
@@ -1079,394 +1079,361 @@
    "date": "2026-12-15",
    "card_id": "c07",
    "order": 7,
-   "title": "농업 취업자 9억1,570만명 — 임금은 중위보다 38% 낮다",
-   "kicker": "세계 고용의 26.1% · 자영업 78.5% · 10명 중 9명 넘게 비공식",
-   "category": "해외 노동시장",
-   "topic": "임금·물가",
-   "theme_key": "th-wage-income",
-   "theme_label": "임금과 소득",
+   "title": "EU 기업 32.5%가 AI를 쓴다 — 2년 만에 2.4배로 늘었다",
+   "kicker": "2026년 32.5% · 2025년 20.0% · 2024년 13.5%",
+   "category": "AI·직무",
+   "topic": "AI와 직무",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
    "region": "global",
    "track": "A",
-   "source_name": "국제노동기구(ILO)",
-   "source_title": "Labour income in the agricultural sector: Analysis of wage and non-wage employment (보도자료 「Agricultural workers face significant gaps in labour income and working conditions, new ILO study finds」)",
-   "source_url": "https://www.ilo.org/resource/news/agricultural-workers-face-significant-gaps-labour-income-and-working",
-   "published_at": "2026-12-14",
+   "source_name": "유로스타트(Eurostat)",
+   "source_title": "1 in 3 EU businesses used AI in 2026",
+   "source_url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+   "published_at": "2026-12-15",
    "license_type": "CC-BY-4.0",
    "key_numbers": [
     {
-     "label": "농업 취업자",
-     "value": "9억1,570만명",
-     "delta": "",
-     "period": "2023년"
+     "label": "AI를 쓰는 기업",
+     "value": "32.5%",
+     "delta": "전년 +12.5%p",
+     "period": "2026년 EU"
     },
     {
-     "label": "전체 고용 중 비중",
-     "value": "26.1%",
+     "label": "2년 전 같은 조사",
+     "value": "13.5%",
      "delta": "",
-     "period": "2023년"
+     "period": "2024년 EU"
     },
     {
-     "label": "임금 격차(중위 대비)",
-     "value": "-38%",
-     "delta": "근로시간·구매력 보정 후",
-     "period": "2026년 보고서"
+     "label": "가장 높은 나라(덴마크·네덜란드)",
+     "value": "58.8%",
+     "delta": "핀란드 55.1%",
+     "period": "2026년 EU"
     },
     {
-     "label": "자영업 비중",
-     "value": "78.5%",
-     "delta": "",
-     "period": "2026년 보고서"
+     "label": "가장 낮은 나라(루마니아)",
+     "value": "12.0%",
+     "delta": "폴란드·헝가리 17.5%",
+     "period": "2026년 EU"
     }
    ],
-   "text": "국제노동기구(ILO)가 12월 14일 보고서 「농업 부문의 노동소득: 임금·비임금 고용 분석」을 공표했다. 아시아·아프리카·라틴아메리카 42개국의 임금과 31개국의 자영업 소득을 분석했고, 이 지역이 세계 농업 노동력의 96%를 차지한다.\n\nILO 추계로 2023년 세계 농업 취업자는 9억1,570만명으로 전체 고용의 26.1%이며 저소득국에서는 절반을 넘는다. 농업 임금 중위는 근로시간과 구매력을 보정한 뒤에도 전체 경제 중위보다 38% 낮고, 자영업이 78.5%이며 농업 노동자 10명 중 9명이 넘게 비공식 고용이다. 소득 상위는 하위보다 약 10배를 번다."
+   "text": "유로스타트가 12월 15일 2026년 EU 기업 정보통신기술(ICT) 활용 조사 결과를 발표했다. 종사자 10명 이상 기업 가운데 AI 기술을 쓰는 곳이 3분의 1을 넘었다.\n\nAI를 쓰는 기업 비율은 2024년 13.5%에서 2025년 20.0%, 2026년 32.5%로 올랐다. 국가별로는 덴마크·네덜란드가 58.8%로 가장 높고 핀란드 55.1%, 벨기에 50.3%였으며 루마니아 12.0%, 불가리아 17.2%, 폴란드·헝가리 17.5%가 낮았다. 1년 새 오른 폭은 네덜란드 25.5%p, 오스트리아 18.2%p, 체코 17.8%p 순이다. 가장 많이 쓰는 기술은 문자 분석 20.8%, 이미지·영상·음성 생성 18.6%, 글·코드 생성 15.2%, 음성인식 12.1%였다."
   },
   {
    "date": "2026-12-15",
    "card_id": "c08",
    "order": 8,
-   "title": "영국 기업 44%, 신입보다 경력직 — 채용 자신감은 15%로",
-   "kicker": "682개 기업 조사 · 인력 유지 51% · AI 전면 도입 11%",
+   "title": "스위스 실업률 3.7→5.2% — 0.8%p는 생성AI 몫",
+   "kicker": "대졸 실업자 +129% · 소프트웨어 개발자 실업자 약 4배",
    "category": "해외 노동시장",
    "topic": "청년·중장년 고용",
    "theme_key": "th-youth-employment",
    "theme_label": "청년 고용",
    "region": "global",
    "track": "B",
-   "source_name": "CBI(영국산업연합회)/Pertemps",
-   "source_title": "CBI/Pertemps Employment Trends Survey 2026",
-   "source_url": "https://www.cbi.org.uk/articles/cbi-pertemps-employment-trends-survey-2026/",
-   "published_at": "2026-12-14",
+   "source_name": "SWI swissinfo.ch(Keystone-SDA)",
+   "source_title": "Study: AI is driving up unemployment in Switzerland",
+   "source_url": "https://www.swissinfo.ch/eng/future-of-work/study-ai-is-driving-up-unemployment-in-switzerland/92544490",
+   "published_at": "2026-12-15",
    "license_type": "PRESS",
    "key_numbers": [
     {
-     "label": "채용 자신감",
-     "value": "15%",
-     "delta": "2025년 24%",
-     "period": "2026년 조사"
+     "label": "실업률(11개 산업)",
+     "value": "5.2%",
+     "delta": "3.7%에서 상승",
+     "period": "2022년 가을~2026년"
     },
     {
-     "label": "경력직 선호",
-     "value": "44%",
-     "delta": "신입 채용·교육 비용 때문",
-     "period": "2026년 조사"
-    },
-    {
-     "label": "인력 유지 계획",
-     "value": "51%",
+     "label": "실업률 상승분 중 생성AI 몫",
+     "value": "0.8%p",
      "delta": "",
-     "period": "2026년 조사"
+     "period": "2026년 연구"
     },
     {
-     "label": "AI 전면 도입",
-     "value": "11%",
-     "delta": "",
-     "period": "2026년 조사"
+     "label": "대졸 실업자",
+     "value": "+129%",
+     "delta": "고등직업자격 +65%",
+     "period": "2022년 가을 이후"
+    },
+    {
+     "label": "소프트웨어 개발자 실업자",
+     "value": "약 4배",
+     "delta": "마케팅·기계 엔지니어 2배 이상",
+     "period": "2022년 가을 이후"
     }
    ],
-   "text": "영국 CBI와 퍼텐프스가 12월 14일 「2026 고용동향 조사」를 발표했다. 8~9월에 영국 기업 682곳을 조사한 결과, 수요 부진과 인건비·규제 부담으로 채용 자신감이 떨어지고 그 충격이 신입·초임 자리에 먼저 간다.\n\n채용에 자신 있다는 기업은 15%로 지난해 24%에서 줄었고, 51%는 인력 규모를 그대로 두겠다고 했다. 45%는 추가 채용을 정당화할 수요가 없다고 답했으며, 44%는 신입 채용·교육 비용 때문에 경력직을 선호한다고 했다. 비대졸 신입에서 자격(27%)보다 태도·적성(70%)을 본다는 응답이 많았고 디지털 역량 요구는 32%에서 42%로 늘었다. AI는 11%만 '전면 도입' 단계이고 58%가 현 직무에서 쓰도록 교육 중이며, 23%는 AI 도입에 따라 채용을 줄인다고 답했다."
+   "text": "스위스 KOF 경제연구소와 취리히대 연구진이 12월 15일 스위스 노동시장 분석 결과를 발표했다. 2022년 가을 이후 민간부문 실업 증가의 절반 남짓을 생성AI로 설명한다.\n\nChatGPT가 나온 2022년 11월 이후 스위스 등록 실업자는 약 40% 늘었다. 조사한 11개 산업의 실업률은 3.7%에서 5.2%로 올랐고 이 가운데 0.8%p가 생성AI 기여분으로 추정됐다. 학력별로는 대졸 실업자 증가율이 129%로 가장 높았고 고등직업자격 65%, 저학력은 40% 미만이었다. 소프트웨어 개발자 실업자는 거의 4배, 마케팅 전문가와 기계 엔지니어는 2배 이상 늘었다. AI 노출 직업의 추가 실업 증가분 중 3분의 2는 해고 증가에서 나왔고, 그 직업군의 재취업은 더 어려워졌다."
   },
   {
    "date": "2026-12-15",
    "card_id": "c09",
    "order": 9,
-   "title": "영국 청년 고용률 55→52% — 최저임금보다 공석 44% 감소",
-   "kicker": "16~24세 급여근로자 6만3,000명 감소 · 소매·접객 공석 21→17%",
+   "title": "영국 실업률 4.7%, 공석 70만4,000개 — 실질임금은 0.2% 줄었다",
+   "kicker": "공석 전분기 -3,000 · 정규임금 +3.4% · 실질 정규임금 -0.2%",
    "category": "해외 노동시장",
-   "topic": "청년·중장년 고용",
-   "theme_key": "th-youth-employment",
-   "theme_label": "청년 고용",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
    "region": "global",
    "track": "B",
-   "source_name": "레졸루션 파운데이션(Resolution Foundation)",
-   "source_title": "Labour market outlook Q4 2026",
-   "source_url": "https://www.resolutionfoundation.org/publications/labour-market-outlook-q4-2026/",
-   "published_at": "2026-12-14",
+   "source_name": "영국 통계청(ONS)",
+   "source_title": "Labour market overview, UK: December 2026",
+   "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/uklabourmarket/december2026",
+   "published_at": "2026-12-15",
    "license_type": "PRESS",
    "key_numbers": [
     {
-     "label": "청년(16~24세) 고용률",
-     "value": "52%",
-     "delta": "2022년 55%에서 -3%p",
-     "period": "2026년 추계"
+     "label": "실업률",
+     "value": "4.7%",
+     "delta": "전분기 -0.3%p",
+     "period": "2026년 8~10월"
     },
     {
-     "label": "전체 공석 감소",
-     "value": "-44%",
-     "delta": "2022년 대비",
-     "period": "2026년 10월까지 1년"
+     "label": "공석",
+     "value": "70만4,000개",
+     "delta": "전분기 -3,000",
+     "period": "2026년 9~11월"
     },
     {
-     "label": "16~17세 고용률",
-     "value": "-7%p",
-     "delta": "2022년 대비",
-     "period": "2026년 추계"
+     "label": "정규임금 상승률",
+     "value": "+3.4%",
+     "delta": "직전 3개월 3.6%",
+     "period": "2026년 8~10월"
     },
     {
-     "label": "소매·접객 공석 비중",
-     "value": "17%",
-     "delta": "2022년 21%",
-     "period": "2026년 10월까지 1년"
+     "label": "실질 정규임금",
+     "value": "-0.2%",
+     "delta": "CPIH 기준",
+     "period": "2026년 8~10월"
     }
    ],
-   "text": "영국 싱크탱크 레졸루션 파운데이션이 12월 14일 「2026년 4분기 노동시장 전망」에서 청년 고용 부진의 원인을 세 가설(인건비·업종 축소·전반적 채용 둔화)로 나눠 검증했다. 결론은 노동시장 전체의 채용 둔화다.\n\n2022년 여름 이후 16~24세 급여 근로자는 6만3,000명(2%) 줄었고, 인구 변화를 반영한 청년 고용률은 55%에서 52%로 3%p 내렸다(25~64세는 68.5%에서 69%로 소폭 상승). 전체 공석은 2022년 대비 44% 줄었고, 소매·접객업 공석 비중은 21%에서 17%로 낮아졌다. 16~17세 최저임금은 실질 33% 올랐지만 이 연령대 고용률은 7%p 떨어져, 비용만으로는 설명되지 않는다."
+   "text": "영국 통계청(ONS)이 12월 15일 12월 노동시장 통계를 발표했다. 급여 노동자 수는 최근 몇 달 거의 평평했고 공석은 소폭 줄었으며, 조사 기준 실업률은 전분기보다 내렸다.\n\n8~10월 실업률은 4.7%로 전분기보다 0.3%p, 전년보다 0.4%p 내렸고 고용률은 75.3%, 경제활동정지율은 20.9%였다. 11월 급여 노동자는 3,030만명으로 전년보다 3만4,000명 줄었다. 9~11월 공석은 70만4,000개로 전분기보다 3,000개(-0.4%), 전년보다 2만7,000개 줄었고 구직자 1명당 공석은 2.4개였다. 정규임금 상승률은 3.4%로 직전 3개월(3.6%)보다 둔화했고, 물가를 반영한 실질 정규임금은 0.2% 줄었다."
   },
   {
    "date": "2026-12-15",
    "card_id": "c10",
    "order": 10,
-   "title": "호주 86개 직업 성장률 1.3→0.6% — 5년 새 14만7,000명 적다",
-   "kicker": "사무·행정 6만6,000명 감소 · 판매 1만명 · AI 영향권 신입 -0.3%/년",
-   "category": "AI·직무",
-   "topic": "AI와 직무",
-   "theme_key": "th-ai-labor",
-   "theme_label": "AI와 직무 재편",
+   "title": "생성AI 노출 큰 직무, 새 일자리 시작임금 6~9% 낮아졌다",
+   "kicker": "노출 10→90분위 · 시작임금 -6%(2023) → -9%(2026 초)",
+   "category": "해외 노동시장",
+   "topic": "임금·물가",
+   "theme_key": "th-wage-income",
+   "theme_label": "임금과 소득",
    "region": "global",
    "track": "B",
-   "source_name": "브리즈번타임스·시드니모닝헤럴드(Shane Wright) / 델로이트 액세스 이코노믹스 분석",
-   "source_title": "AI undercutting a quarter of Australian jobs – the top 10 at risk revealed",
-   "source_url": "https://www.brisbanetimes.com.au/politics/federal/ai-undercutting-a-quarter-of-australian-jobs-the-top-10-at-risk-revealed-20261214-p61m7q.html",
-   "published_at": "2026-12-14",
+   "source_name": "CEPR 토론논문(DP22287)",
+   "source_title": "The Wage Effects of Generative AI (José Azar, Mireia Giné, Javier Sanz Espín)",
+   "source_url": "https://cepr.org/publications/dp22287",
+   "published_at": "2026-12-15",
    "license_type": "PRESS",
    "key_numbers": [
     {
-     "label": "AI로 수요 감소 직업",
-     "value": "86개",
-     "delta": "",
-     "period": "2026년 분석"
+     "label": "시작임금 변화(노출 10→90분위)",
+     "value": "-6%",
+     "delta": "ChatGPT 출시 후",
+     "period": "2023년"
     },
     {
-     "label": "5년 일자리 증가율",
-     "value": "0.6%",
-     "delta": "연 1.3%에서 하락",
-     "period": "2027~2031년"
+     "label": "시작임금 변화",
+     "value": "-9%",
+     "delta": "같은 비교",
+     "period": "2026년 초"
     },
     {
-     "label": "AI가 없을 때보다 적은 일자리",
-     "value": "-14만7,000명",
-     "delta": "5년 누적",
-     "period": "델로이트 추계"
+     "label": "하락 시작 시점",
+     "value": "2023년 1월",
+     "delta": "도입 지표 상승 전",
+     "period": "2026년 논문"
     },
     {
-     "label": "사무·행정 감소",
-     "value": "-6만6,000명",
-     "delta": "",
-     "period": "5년 누적"
+     "label": "이직 가능성",
+     "value": "낮아짐",
+     "delta": "비취업 이동 증가 없음",
+     "period": "2026년 논문"
     }
    ],
-   "text": "호주 델로이트 액세스 이코노믹스가 12월 14일 공개한 분석에 따르면, AI로 수요가 줄어들 86개 직업에서 향후 5년 일자리 증가율이 연 1.3%에서 0.6%로 낮아진다. 타자·키보드 운영, 회계, 콜센터, 인사 사무가 대표적 위험 직군으로 꼽혔다.\n\n이들 직업의 5년 뒤 일자리는 AI가 없을 때보다 약 14만7,000명 적을 것으로 추정된다. 사무·행정직이 약 6만6,000명으로 가장 크게 줄고 판매직도 1만 명 이상 줄어든다. 최근 3년간 AI 영향권 직군의 초기 경력 고용은 연 0.3% 감소한 반면 AI 수혜 직군은 연 0.3% 늘었다. 같은 기사가 인용한 OECD 62개국 조사에서는 성인의 60~75%가 AI를 써 봤지만 업무에 매일 쓰는 사람은 6%였다."
+   "text": "CEPR이 12월 15일 공개한 토론논문(DP22287)이 생성AI 노출도와 신규 채용 임금의 관계를 고용주-근로자 연결 자료와 구인공고로 분석했다.\n\n생성AI 노출도를 10분위에서 90분위로 올려 잡으면 새 일자리의 상대 시작임금이 ChatGPT 출시 뒤 약 6%, 2026년 초에는 약 9% 낮아졌다. 하락은 2023년 1월, 기업의 도입 지표가 오르기 전에 시작됐고 생성AI를 도입한 흔적이 없는 기업에서도 나타났다. 노출 직무 근로자는 이직 가능성이 낮아졌으나 비취업으로 옮겨 가는 증가는 없었다. 나중에 생성AI를 도입한 기업은 채용을 줄이고 상대임금을 더 낮췄다."
   },
   {
    "date": "2026-12-15",
    "card_id": "c11",
    "order": 11,
-   "title": "미 기술직 713만명 — 반도체·데이터센터가 뽑고 개발 공고는 줄었다",
-   "kicker": "11월 기술직 +4,900 · AI 역량 요구 공고 34만4,924건(+87%)",
+   "title": "중국 신규 채용 5건 중 2건이 AI 직무 — AI 공고 173% 늘었다",
+   "kicker": "AI 공고 +173.1% · 비중 19.2→41.6% · AI 월급 6만691위안",
    "category": "채용시장",
    "topic": "AI와 직무",
    "theme_key": "th-ai-labor",
    "theme_label": "AI와 직무 재편",
    "region": "global",
    "track": "B",
-   "source_name": "컴퓨터월드(Computerworld) / 컴프티아(CompTIA) 분석",
-   "source_title": "Semiconductor and tech infrastructure jobs boost US tech employment in November",
-   "source_url": "https://www.computerworld.com/article/4260397/semiconductor-and-tech-infrastructure-jobs-boost-us-tech-employment-in-november.html",
-   "published_at": "2026-12-14",
+   "source_name": "新浪科技(마이마이 보고서 보도)",
+   "source_title": "脉脉发布2026年度人才洞察：AI岗位量增长173.1%",
+   "source_url": "https://finance.sina.com.cn/jjxw/2026-12-15/doc-inkefhip9592628.shtml",
+   "published_at": "2026-12-15",
    "license_type": "PRESS",
    "key_numbers": [
     {
-     "label": "미국 기술직 종사자",
-     "value": "713만명",
-     "delta": "전년 대비 +50만명",
-     "period": "2026년 11월"
+     "label": "AI 직무 신규 공고",
+     "value": "+173.1%",
+     "delta": "전체 신경제 +26.2%",
+     "period": "2026년 1~10월"
     },
     {
-     "label": "기술직 실업률",
-     "value": "2.9%",
-     "delta": "2025년 11월 4.0%",
-     "period": "2026년 11월"
+     "label": "AI 직무 비중",
+     "value": "41.6%",
+     "delta": "2025년 19.2%",
+     "period": "2026년 1~10월"
     },
     {
-     "label": "AI 역량 요구 공고",
-     "value": "34만4,924건",
-     "delta": "전년 대비 +87%",
-     "period": "2026년 11월"
+     "label": "AI 직무 평균 월급",
+     "value": "6만691위안",
+     "delta": "전체 평균 5만1,742위안",
+     "period": "2026년 1~10월"
     },
     {
-     "label": "반도체 공고 충원 기간",
-     "value": "74일",
-     "delta": "IT 전체 60일",
-     "period": "2026년 11월"
+     "label": "베이징 AI 직무 비중",
+     "value": "52.1%",
+     "delta": "선전 +262.7%",
+     "period": "2026년 1~10월"
     }
    ],
-   "text": "미국 IT업계 단체 컴프티아가 12월 14일(현지) 노동통계국 11월 자료를 분석해 발표했다. 전체 고용이 6,000명 줄어든 달에 기술직은 늘었고, 증가분은 반도체·데이터센터 같은 인프라 쪽에 몰렸다.\n\n11월 기술직 고용은 4,900명 늘었고 PC·반도체·부품 제조가 3,300명, 클라우드·데이터 처리·호스팅이 1,600명 증가했다. 기술직 종사자는 713만 명으로 전년보다 50만 명 늘고 실업률은 4.0%에서 2.9%로 내렸다. AI 역량을 요구한 채용공고는 34만4,924건으로 1년 새 87% 늘었고, 반도체 공고는 99% 늘었지만 채우는 데 약 74일이 걸린다. 같은 기사에서 인력업체 엑스페리스의 실시간 추적은 소프트웨어 개발자 공고가 15% 줄었다고 전했다."
+   "text": "중국 커리어 플랫폼 마이마이(脉脉)가 2026년 1~10월 신경제 분야 채용공고를 분석한 연례 보고서를 냈고, 12월 15일 중국 언론이 이를 보도했다.\n\n1~10월 신경제 분야 신규 공고는 전년 같은 기간보다 26.2% 늘었고 그중 AI 직무가 173.1% 늘었다. 전체 공고에서 AI 직무 비중은 2025년 같은 기간 19.2%에서 41.6%로 뛰었다. AI 직무 평균 월급은 6만691위안으로 전체 평균 5만1,742위안보다 높다. 베이징은 지역 공고의 52.1%가 AI 직무였고 선전 262.7%, 상하이 251.8% 늘었다. 구직자 74.1%가 AI 도구에 스스로 비용을 냈고, 채용 담당자 74.1%가 AI 역량을 채용에서 고려한다고 답했다."
   },
   {
    "date": "2026-12-15",
    "card_id": "c12",
    "order": 12,
-   "title": "AI 도입 기업 고용 +27% — 단 선임 31%, 주니어는 6%",
-   "kicker": "AI 노출 직군 성장은 4%p 낮아 · 업무 변화 90%는 기존 직무 안",
-   "category": "AI·직무",
-   "topic": "AI와 직무",
-   "theme_key": "th-ai-labor",
-   "theme_label": "AI와 직무 재편",
+   "title": "일본 전직 구인배수 IT 11.90 vs 사무 0.66 — 18배 벌어졌다",
+   "kicker": "2026년 10월 · AI 들어간 직종 78→305개 · 업무개선 67.5%",
+   "category": "채용시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
    "region": "global",
    "track": "B",
-   "source_name": "레벨리오 랩스(Revelio Labs)",
-   "source_title": "2026 year in review: layoffs, AI and the job market",
-   "source_url": "https://www.reveliolabs.com/blog/2026-year-in-review-layoffs-ai-job-market",
-   "published_at": "2026-12-14",
+   "source_name": "요리소이(YORISOI) 분석·PR TIMES",
+   "source_title": "AI時代の中途採用で求められる職能を需給から独自分析",
+   "source_url": "https://prtimes.jp/main/html/rd/p/000000121.000175265.html",
+   "published_at": "2026-12-15",
    "license_type": "PRESS",
    "key_numbers": [
     {
-     "label": "AI 도입 기업 고용",
-     "value": "+27%",
-     "delta": "미도입 기업 대비",
-     "period": "2026년 트래커"
-    },
-    {
-     "label": "선임 직무 증가",
-     "value": "+31%",
+     "label": "IT·통신 엔지니어 구인배수",
+     "value": "11.90",
      "delta": "",
-     "period": "2026년 트래커"
+     "period": "2026년 10월"
     },
     {
-     "label": "주니어 직무 증가",
-     "value": "+6%",
-     "delta": "",
-     "period": "2026년 트래커"
+     "label": "사무·어시스턴트 구인배수",
+     "value": "0.66",
+     "delta": "IT의 1/18",
+     "period": "2026년 10월"
     },
     {
-     "label": "AI 노출 직군 성장",
-     "value": "-4%p",
-     "delta": "최저 노출 직군 대비",
-     "period": "2026년 트래커"
+     "label": "AI 관련 구인이 있는 직종 수",
+     "value": "305개",
+     "delta": "2022년 상반기 78개",
+     "period": "2026년 상반기"
+    },
+    {
+     "label": "업무개선 스킬 요구",
+     "value": "67.5%",
+     "delta": "AI 기초 이해 41.2%",
+     "period": "2026년도 조사"
     }
    ],
-   "text": "미국 인력분석업체 레벨리오 랩스가 12월 14일 2026년 결산 글에서 자사 AI 노동시장 트래커의 한 해 결과를 정리했다. AI를 도입한 기업은 사람을 줄이기보다 늘렸지만, 늘어난 자리는 선임 쪽에 집중됐다.\n\nAI를 도입한 기업은 그렇지 않은 기업보다 고용이 27% 더 늘었고, 선임 직무는 31%, 주니어 직무는 6% 증가했다. AI 노출도가 높은 직군의 고용 증가는 가장 낮은 직군보다 약 4% 적었다. 회사는 업무 변화의 90%가 기존 직무 안에서 일어난다고 밝혔다. AI를 감원 이유로 든 기업들은 2년간 AI 인력을 11% 늘리면서 비AI 직무를 3% 넘게 줄였고, 그런 기업의 절반 가까이는 AI 이야기에 맞지 않았다."
+   "text": "일본 인재서비스 기업 요리소이(YORISOI)가 12월 15일 공개자료 12건을 다시 계산해 AI 시대 중도채용의 직종별 수요와 요구 역량을 정리한 분석을 발표했다.\n\n2026년 10월 중도 채용 구인배수는 IT·통신 엔지니어 11.90, 건축·부동산 전문직 6.23, 기획·관리 3.38, 영업 3.26, 사무·어시스턴트 0.66이었다. 후생노동성 2026년도 조사에서 DX를 경영과제로 든 구인 6,916건이 요구한 역량은 업무개선 67.5%, 보안 51.7%, 기초 IT 리터러시 50.5%, AI·에이전트 기초 이해 41.2% 순이었다. AI 관련 단어가 들어간 구인이 있는 직종 수는 2022년 상반기 78개에서 2026년 상반기 305개로 늘었다."
   },
   {
    "date": "2026-12-15",
    "card_id": "c13",
    "order": 13,
-   "title": "일본 20대 구직자 42.6% 'AI가 내 일자리를' — 1위는 사무직",
-   "kicker": "472명 응답 · 사무직 59.2% · IT엔지니어 21.9%",
+   "title": "캐나다 AI 인턴 21자리에 1,000명 지원 — 교내 공고는 37% 줄어",
+   "kicker": "지원 최대 300대 1 · 교내 공고 -37% · AI 쓰는 중소기업 30%",
    "category": "채용시장",
    "topic": "청년·중장년 고용",
    "theme_key": "th-youth-employment",
    "theme_label": "청년 고용",
    "region": "global",
    "track": "B",
-   "source_name": "UZUZ홀딩스(일본 취업지원)",
-   "source_title": "【調査リリース】20代求職者の4割超が「AIに仕事を奪われる不安」／不安を抱く人の約6割が「事務職」を挙げる",
-   "source_url": "https://prtimes.jp/main/html/rd/p/000000142.000022432.html",
-   "published_at": "2026-12-14",
+   "source_name": "The Logic(캐나다)",
+   "source_title": "These tech grads are trading Silicon Valley for hard hats",
+   "source_url": "https://thelogic.co/news/the-big-read/artificial-intelligence-jobs-students-waterloo/",
+   "published_at": "2026-12-15",
    "license_type": "PRESS",
    "key_numbers": [
     {
-     "label": "일상적 AI 대체 불안",
-     "value": "42.6%",
-     "delta": "201명/472명",
-     "period": "2026년 10~12월"
+     "label": "프로그램 경쟁",
+     "value": "21자리·1,000명+",
+     "delta": "자리당 최대 300명 지원",
+     "period": "2026년"
     },
     {
-     "label": "불안 1위 직종",
-     "value": "사무직 59.2%",
-     "delta": "119명",
-     "period": "불안 응답 201명 중"
+     "label": "교내 채용공고",
+     "value": "-37%",
+     "delta": "2026년 3월 전년 대비",
+     "period": "2026년"
     },
     {
-     "label": "불안 2위 직종",
-     "value": "IT·프로그래머 21.9%",
-     "delta": "44명",
-     "period": "불안 응답 201명 중"
+     "label": "AI 쓰는 중소기업",
+     "value": "30%",
+     "delta": "BDC 조사",
+     "period": "2025년"
+    },
+    {
+     "label": "도입 기업 생산성",
+     "value": "+24%",
+     "delta": "미도입 대비",
+     "period": "2025년"
     }
    ],
-   "text": "일본 20대 취업지원 기업 UZUZ가 12월 14일 자사 커리어 상담을 예약한 20대 구직자 472명의 'AI 대체 불안' 조사 결과를 발표했다. 조사 기간은 10월 19일부터 12월 14일까지다.\n\n응답자 472명 중 201명(42.6%)이 AI에 일자리를 빼앗길 불안을 일상적으로 느낀다고 답했다. 불안을 느끼는 201명이 꼽은 직종은 사무직 119명(59.2%)이 가장 많고 IT 엔지니어·프로그래머 44명(21.9%)이 뒤를 이었다. 회사는 지원 현장에서 정형 사무와 무경력 개발자 공고는 줄고 인프라 엔지니어 수요는 견조하다고 밝혔다."
+   "text": "캐나다 매체 더로직이 12월 15일 워털루 지역의 'AI at Work' 코업 프로그램을 보도했다. 생성AI로 기술직 신입 자리가 줄어든 학생들이 전통 산업 중소기업에 AI 도구를 만들어 주는 방식이다.\n\n이 프로그램은 7개 기업 21자리에 1,000명 넘게 지원했다. 학생이 본 코업 자리마다 지원자가 최대 300명이었다. 캐나다 CEWIL에 따르면 2025년 대학 여름 코업 인원은 팬데믹 이후 최저였고, 교내 채용공고는 2026년 3월 전년보다 37% 줄었다. 캐나다개발은행(BDC) 조사에서는 중소기업 30%가 2025년 생성AI를 썼고, 쓴 기업은 생산성이 24% 높았다."
   },
   {
    "date": "2026-12-15",
    "card_id": "c14",
    "order": 14,
-   "title": "인도 IT 인력 20%, 3~4년 안에 AI 영향권 — '하단이 빈다'",
-   "kicker": "구조화된 코딩은 기계로 · 사이버보안 매출 비중 5→10%",
-   "category": "AI·직무",
-   "topic": "AI와 직무",
-   "theme_key": "th-ai-labor",
-   "theme_label": "AI와 직무 재편",
+   "title": "미 노동부 6,500만달러 — 조선·원자력·양자 훈련에 우선권",
+   "kicker": "커뮤니티칼리지 훈련 보조금 7차 · 개별 최대 약 1,000만달러",
+   "category": "해외 노동시장",
+   "topic": "훈련·재취업",
+   "theme_key": "th-skills-training",
+   "theme_label": "재취업과 직업훈련",
    "region": "global",
-   "track": "B",
-   "source_name": "타임스오브인디아(The Times of India)",
-   "source_title": "AI could affect 20% of IT workforce in 3-4 years: Kurien",
-   "source_url": "https://timesofindia.indiatimes.com/business/india-business/ai-could-affect-20-of-it-workforce-in-3-4-years-kurien/articleshow/136706960.cms",
+   "track": "A",
+   "source_name": "미국 노동부(U.S. Department of Labor)",
+   "source_title": "US Department of Labor announces availability of $65M in grants to help community colleges build Workforce Pell programs (Release 26-1718-NAT)",
+   "source_url": "https://www.dol.gov/newsroom/releases/eta/eta20261214",
    "published_at": "2026-12-14",
-   "license_type": "PRESS",
+   "license_type": "PUBLIC-DOMAIN",
    "key_numbers": [
     {
-     "label": "AI 영향권 IT 인력",
-     "value": "20%",
-     "delta": "향후 3~4년",
-     "period": "2026년 발언"
+     "label": "보조금 총액",
+     "value": "6,500만달러",
+     "delta": "7차 공고",
+     "period": "2026년 12월"
     },
     {
-     "label": "사이버보안 매출 비중",
-     "value": "5%→10%",
-     "delta": "전망",
-     "period": "2026년 발언"
+     "label": "개별 최대 지원",
+     "value": "약 1,000만달러",
+     "delta": "",
+     "period": "2026년 12월"
     },
     {
-     "label": "영향 시점",
-     "value": "3~4년",
-     "delta": "전망",
-     "period": "2026년 발언"
-    }
-   ],
-   "text": "인도 투자사 프렘지 인베스트의 TK 쿠리엔 최고경영자가 12월 14일 인터뷰에서 향후 3~4년 안에 인도 IT 인력의 최대 20%가 AI의 영향을 받을 수 있다고 말했다. 조직 서열이 아니라 기술 기반의 '하단'이 비는 변화라는 설명이다.\n\n그는 구조화된 코딩 업무 상당 부분이 기계로 넘어가고, 레거시와 신기술을 함께 다루며 도메인 지식을 붙일 수 있는 인력으로 수요가 옮겨간다고 했다. 새 수요는 AI 정렬과 사이버보안에서 생기며, 사이버보안의 매출 비중은 현재 5% 안팎에서 10% 수준으로 오를 수 있다고 전망했다. 한 기술에 머문 인력은 사라지고, 경계를 넘는 인력은 살아남는다는 진단이다."
-  },
-  {
-   "date": "2026-12-15",
-   "card_id": "c15",
-   "order": 15,
-   "title": "영국 AI 준비도 44.7점 — 6개월 상승 0.2점, 북미는 2.4점",
-   "kicker": "유럽 상승폭 1.6→0.4점 · 북미 2.4점 · 영국 기업 62% '투자 성과 못 봐'",
-   "category": "AI·직무",
-   "topic": "AI와 직무",
-   "theme_key": "th-ai-labor",
-   "theme_label": "AI와 직무 재편",
-   "region": "global",
-   "track": "B",
-   "source_name": "시티AM(City AM) / 액센츄어 AI 진행 지수",
-   "source_title": "UK retains European AI crown as transatlantic divide widens",
-   "source_url": "https://www.cityam.com/uk-retains-european-ai-crown-as-transatlantic-divide-widens/",
-   "published_at": "2026-12-14",
-   "license_type": "PRESS",
-   "key_numbers": [
-    {
-     "label": "영국 AI 준비도",
-     "value": "44.7점",
-     "delta": "6개월 +0.2점",
-     "period": "2026년 하반기"
+     "label": "우선순위 산업",
+     "value": "조선·원자력·양자",
+     "delta": "이번 회차 처음",
+     "period": "2026년 12월"
     },
     {
-     "label": "유럽 상승폭",
-     "value": "+0.4점",
-     "delta": "상반기 1.6점",
-     "period": "2026년 하반기"
-    },
-    {
-     "label": "북미 상승폭",
-     "value": "+2.4점",
-     "delta": "상반기 1.1점",
-     "period": "2026년 하반기"
-    },
-    {
-     "label": "영국 기업 기대 미달",
-     "value": "62%",
-     "delta": "IBM 조사",
+     "label": "6차 지원",
+     "value": "2026년 9월",
+     "delta": "",
      "period": "2026년"
     }
    ],
-   "text": "액센츄어가 12월 14일 공개한 AI 진행 지수에서 영국이 유럽에서 가장 AI 준비가 된 시장(100점 만점 44.7점)으로 나왔지만, 6개월 상승폭이 0.2점에 그쳤다. 유럽 전체도 상승 속도가 떨어졌다.\n\n유럽의 AI 준비도는 6개월 새 0.4점 오르는 데 그쳐 상반기 1.6점에서 둔화했고, 북미는 1.1점에서 2.4점으로 두 배 넘게 빨라졌다. 두 지역 격차는 7.8점으로 벌어졌다. 액센츄어는 업무 프로세스 개편, 흩어진 데이터 연결, 인력의 역량 확보를 병목으로 지목했다. 시티AM이 함께 인용한 IBM 조사에서는 영국 조직 62%가 AI 투자에서 기대한 성과를 보지 못한다고 답했다."
+   "text": "미국 노동부가 12월 14일 커뮤니티칼리지 훈련 보조금(Strengthening Community Colleges) 7차 공고를 내고 6,500만달러를 배정한다고 밝혔다. Workforce Pell 장학금 대상이 되는 단기 훈련과정을 늘리는 사업이다.\n\n총 6,500만달러 규모로 주 단위 커뮤니티칼리지 시스템이나 컨소시엄이 신청하며, 개별 과제는 최대 약 1,000만달러까지 받을 수 있다. 이번에 처음으로 조선, 원자력 발전, 양자정보과학기술을 겨냥한 신청에 우선순위를 준다. 훈련과정은 경력경로를 따라 이동·적층이 가능해야 하고 고용주의 채용 요건을 충족해야 한다. 6차 사업은 2026년 9월에 지원됐다."
   },
   {
    "date": "2026-12-14",
