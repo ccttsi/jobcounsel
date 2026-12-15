@@ -142,6 +142,17 @@
 
   <main class="lf-workstage">
     <section class="lf-panel active" id="lf-step-1" role="tabpanel">
+      <div class="lf-duel" id="lf-duel">
+        <div class="lf-entry-top">
+          <div>
+            <h2 class="lf-card-title">문장 대결 한 판</h2>
+            <p class="lf-item-desc">자소서 문장 두 개 중 나은 쪽을 고르면 바로 피드백이 나와요. 입력 없이 3판, 10초면 끝납니다.</p>
+          </div>
+          <button type="button" class="lf-btn lime" id="lf-duel-start">문장 대결 한 판</button>
+        </div>
+        <div id="lf-duel-body" hidden></div>
+      </div>
+
       <div class="lf-entry-hero">
         <div class="lf-entry-top">
           <div>
@@ -505,6 +516,7 @@
 <script src="/assets/tools.js"></script>
 <script src="/assets/pii-mask.js"></script>
 <script src="/landofy/app.js"></script>
+<script src="/landofy/sentence-duel.js"></script>
 <script src="/landofy/studio-tools.js"></script>
 </body>
 </html>

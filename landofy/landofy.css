@@ -1103,3 +1103,41 @@ html[data-jc-tone="sepia"] .lf-track-row[aria-selected="true"] {
   .jc-ibtn, .jc-ibtn.fold svg, .lf-btn, .lf-btn.lime::after, .lf-jet-svg, .lf-vinyl-wrap, .lf-vinyl, .lf-track-row, .lf-tool-card, .lf-bar-fill, .lf-flip-inner, .lf-preset-btn, .lf-entry-hero .lf-card-title { transition: none; }
   .jc-ibtn.t.sw svg, .lf-panel.active, .lf-btn.pulse, .lf-vinyl, .lf-vinyl-wrap.nudge, .lf-eq i, .lf-rec-led, .lf-track-row[aria-selected="true"] .lf-track-state, .lf-entry-hero .lf-card-title { animation: none; }
 }
+
+/* ── 문장 대결 한 판 (비로그인 3초 체험) ─────────────── */
+.lf-duel {
+  margin-bottom: 1.1rem;
+  padding: 1.1rem 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+}
+.lf-duel-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 0.9rem; }
+.lf-duel-progress { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+.lf-duel-ask { margin: 0.7rem 0 0.6rem; font-weight: 800; letter-spacing: -.02em; }
+.lf-duel-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.lf-duel-choice {
+  display: flex; gap: 0.6rem; align-items: flex-start; text-align: left;
+  min-height: 44px; padding: 0.85rem 0.95rem;
+  background: var(--surface-2); color: var(--ink);
+  border: 1px solid var(--border-strong); border-bottom: 3px solid var(--border-strong);
+  border-radius: 8px; font: inherit; font-size: 0.92rem; line-height: 1.55;
+  word-break: keep-all; cursor: pointer; touch-action: manipulation;
+}
+.lf-duel-choice:hover:not(:disabled) { border-color: var(--lime); }
+.lf-duel-choice:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+.lf-duel-choice:disabled { cursor: default; }
+.lf-duel-choice.is-answer { border-color: var(--lime); background: var(--lime-soft); }
+.lf-duel-choice.is-missed { opacity: 0.55; }
+.lf-duel-letter { font-weight: 800; color: var(--lime); }
+.lf-duel-feedback { margin-top: 0.8rem; }
+.lf-duel-feedback:empty { margin-top: 0; }
+.lf-duel-verdict { margin: 0 0 0.45rem; font-size: 0.92rem; line-height: 1.55; word-break: keep-all; }
+.lf-duel-tag { font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-right: 0.8rem; }
+.lf-duel-next { vertical-align: middle; }
+.lf-duel-result-title { margin: 0.7rem 0 0.4rem; font-size: 1.06rem; font-weight: 800; letter-spacing: -.02em; }
+.lf-duel-summary { margin: 0 0 0.5rem; font-size: 0.95rem; line-height: 1.55; word-break: keep-all; }
+.lf-duel-actions { margin-top: 0.9rem; }
+@media (max-width: 720px) {
+  .lf-duel-choices { grid-template-columns: 1fr; }
+}
