@@ -705,12 +705,12 @@ function paintRegion(){
   var maxNeg=Math.max.apply(null,vals.map(function(v){return Math.max(0,-v);}));
   if(maxPos+maxNeg<=0)maxPos=1;
   var W=720,rowH=26,top=34,H=top+(rows.length+1)*rowH+14;
-  var x0=76,x1=556,pw=x1-x0,scale=pw/(maxPos+maxNeg),zero=x0+maxNeg*scale;
+  var x0=76,x1=540,pw=x1-x0,scale=pw/(maxPos+maxNeg),zero=x0+maxNeg*scale;
   svg.setAttribute('viewBox','0 0 '+W+' '+H);
   svg.setAttribute('aria-label','2026년 3분기 지역별 '+lab+' '+(key==='employment'?'증감(%p)':'증감률(%)')+' 막대그래프');
   var s='';
   s+='<text x="62" y="18" text-anchor="end" font-size="12" font-weight="750" fill="var(--muted)">시도</text>';
-  s+='<text x="630" y="18" text-anchor="end" font-size="12" font-weight="750" fill="var(--muted)">'+(key==='employment'?'증감(%p)':'증감률(%)')+'</text>';
+  s+='<text x="600" y="18" text-anchor="end" font-size="12" font-weight="750" fill="var(--muted)">'+(key==='employment'?'증감(%p)':'증감률(%)')+'</text>';
   s+='<text x="712" y="18" text-anchor="end" font-size="12" font-weight="750" fill="var(--muted)">'+(key==='employment'?'고용률(%)':'지수(2020=100)')+'</text>';
   s+='<path d="M'+zero.toFixed(1)+' 26 V'+(H-8)+'" stroke="var(--line-2)" stroke-width="1"/>';
   function row(y,label,obj,bold){
@@ -721,7 +721,7 @@ function paintRegion(){
     out+='<text x="62" y="'+(y+4.5).toFixed(1)+'" text-anchor="end" font-size="'+(bold?13.5:13)+'" font-weight="'+(bold?800:600)+'" fill="var(--ink)">'+esc(label)+'</text>';
     if(w>0.8)out+='<rect x="'+x.toFixed(1)+'" y="'+(y-5)+'" width="'+Math.max(1.5,w).toFixed(1)+'" height="10" rx="2" fill="'+col+'" opacity="'+(bold?'.95':'.82')+'"/>';
     else out+='<rect x="'+(zero-1).toFixed(1)+'" y="'+(y-5)+'" width="2" height="10" fill="var(--line-2)"/>';
-    out+='<text x="630" y="'+(y+4.5).toFixed(1)+'" text-anchor="end" font-size="12.5" font-weight="750" fill="'+col+'" style="font-variant-numeric:tabular-nums">'+rgFmt(v)+'</text>';
+    out+='<text x="600" y="'+(y+4.5).toFixed(1)+'" text-anchor="end" font-size="12.5" font-weight="750" fill="'+col+'" style="font-variant-numeric:tabular-nums">'+rgFmt(v)+'</text>';
     out+='<text x="712" y="'+(y+4.5).toFixed(1)+'" text-anchor="end" font-size="11.5" fill="var(--muted)" style="font-variant-numeric:tabular-nums">'+(key==='employment'?idx.toFixed(1)+'%':idx.toFixed(1))+'</text>';
     return out;
   }
