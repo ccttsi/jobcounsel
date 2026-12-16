@@ -446,6 +446,36 @@ h3.st::before{display:none}
   .nb .nb-facts{grid-template-columns:minmax(0,1fr)}
 }
 </style>
+<style id="labor-region">
+/* 지역 동향(2026-12-17): 2026년 3분기 지역경제동향 — 전국·16개 시도(전남광주 통합) 수치만 구조화, 그래프는 자체 SVG */
+.rg{margin:6px 0 0;max-width:980px}
+.rg-hd{margin:0 0 14px}
+.rg-hd .lead{max-width:660px}
+.rg-top{margin:10px 0 0;font-size:13px;font-weight:650;color:var(--dim)}
+.rg-hl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.rg-hl li{position:relative;padding-left:16px;font-size:15px;line-height:1.62}
+.rg-hl li::before{content:"";position:absolute;left:1px;top:.66em;width:6px;height:6px;border-radius:1px;background:var(--acc);transform:rotate(45deg)}
+.rg-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
+.rg-tabs button{min-height:44px;padding:0 14px;border:1px solid var(--line-2);border-radius:999px;background:var(--panel);font-family:var(--sans);font-size:14.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.rg-tabs button[aria-pressed="true"]{border-color:var(--acc);background:var(--acc);color:#fff}
+.rg-nat{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin:10px 0 2px;font-size:15px;font-weight:750;font-variant-numeric:tabular-nums}
+.rg-nat em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--dim);letter-spacing:0}
+.rg-chart{margin:4px 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rg-chart svg{display:block;width:100%;height:auto;min-width:560px}
+.rg-det{margin:16px 0 0;border-top:1px solid var(--line);padding-top:10px}
+.rg-det summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14.5px;font-weight:750;color:var(--muted)}
+.rg-tw{overflow-x:auto;margin:6px 0 0}
+.rg-tw table{border-collapse:collapse;min-width:640px;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+.rg-tw th,.rg-tw td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.rg-tw th:first-child,.rg-tw td:first-child{text-align:left}
+.rg-tw thead th{font-weight:750;color:var(--muted);border-bottom:1.5px solid var(--ink)}
+.rg-tw tbody tr:first-child td{font-weight:800}
+.rg-tw td small{font-size:11.5px;color:var(--dim);font-weight:600}
+.rg-src{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin:8px 0 0;font-size:13px;color:var(--dim)}
+.rg-src a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;font-size:13.5px;font-weight:800;color:var(--acc);text-decoration:none}
+.rg-src a:hover{text-decoration:underline}
+@media (max-width:520px){.rg-hl li{font-size:14.5px}.rg-tabs button{padding:0 11px;font-size:13.5px}}
+</style>
 <style id="labor-wide">
 /* 큰 화면 한 화면 안에(2026-12-09): 개념 산책 첫 장(목록)은 왼쪽 차례와 같은 목록이라 차례를 접고, 장 다섯을 신문 지면처럼 세 단으로 흘린다 */
 @media (min-width:1200px){
@@ -488,9 +518,10 @@ h3.st::before{display:none}
     <div class="pv-b" id="pvB" inert><div><ul>
       <li><b>붙여 넣은 기사 문장은 어디에도 저장하거나 보내지 않습니다.</b> 이 화면 안에서만 바로 분석하고, 창을 닫으면 사라집니다. 외부 AI도 쓰지 않습니다.</li>
       <li><b>시험 정답을 외우는 곳이 아닙니다.</b> 뉴스와 상담 장면에서 노동시장을 이해하도록 돕는 상식·참고 도구입니다. 경제학 안에서도 해석이 갈리는 대목은 갈린다고 적었습니다.</li>
-      <li><b>그래프의 숫자는 원리를 보여 주는 지수입니다.</b> 실제 통계는 '사람을 나누는 세 칸'과 '뉴스 읽기'의 공식 수치(2026년 10월 기준, 2026년 11월 14일 확인)만 씁니다.</li>
+      <li><b>그래프의 숫자는 원리를 보여 주는 지수입니다.</b> 실제 통계는 '사람을 나누는 세 칸', '지역 동향'과 '뉴스 읽기'의 공식 수치(2026년 11월 기준, 2026년 12월 17일 확인)만 씁니다.</li>
       <li><b>실기사는 데일리 브리핑의 카드에서 가져옵니다.</b> 카드의 「무슨 일·수치·근거」는 사실·수치만 새로 쓴 우리 말이며, 원문 문장을 옮기지 않았습니다. 기사마다 「그날 지면」과 원문 링크를 붙였습니다.</li>
       <li><b>제도 예고는 확정 전 초안입니다.</b> 고용노동부 행정예고는 조문 위치와 사실·수치만 요약했고, 확정 전이라는 표시를 지우지 않습니다. 확정 고시가 나오면 그때 값을 다시 확인합니다.</li>
+      <li><b>지역 동향은 수치만 구조화했습니다.</b> 국가데이터처 「2026년 3분기 지역경제동향」(공공누리 제1유형·텍스트 한정)의 전국·16개 시도 수치만 옮기고, 표 디자인·이미지는 쓰지 않았습니다. 그래프는 이 화면의 자체 SVG입니다.</li>
     </ul></div></div>
   </section>
 
@@ -520,12 +551,13 @@ h3.st::before{display:none}
     <a class="tab" href="#concepts" data-tab="concepts">개념 산책 <small id="nC"></small></a>
     <a class="tab" href="#news" data-tab="news">뉴스 읽기 <small id="nN"></small></a>
     <a class="tab" href="#notices" data-tab="notices">제도 예고 <small id="nP"></small></a>
+    <a class="tab" href="#region" data-tab="region">지역 동향 <small id="nR"></small></a>
     <a class="tab sm" href="#about" data-tab="about">안내·출처</a>
   </nav>
 
   <main id="main"><p class="loading">자료를 불러오고 있습니다…</p></main>
 
-  <p class="foot">고용 지표 수치는 국가데이터처 고용동향(2026년 10월, 2026.11.11 발표)과 고용노동부 고용행정 통계(2026.11.9 발표)에서 확인해 요약했습니다. 원문을 옮겨 싣지 않았으며, 기관명은 출처를 밝히기 위해서만 씁니다. 이 화면은 어떤 기관의 공식 자료도 아닌 참고·실습용 도구입니다. 상담 실무와 이어지는 내용은 <a href="../transit/">환승노선도</a>, <a href="../library/">국회 미래고용 디지털 서재</a>, <a href="../talk/">상담 대화 연습장</a>에서, 오늘의 지면은 <a href="../briefing/">데일리 브리핑</a>에서 이어서 볼 수 있습니다.</p>
+  <p class="foot">고용 지표 수치는 국가데이터처 고용동향(2026년 11월, 2026.12.16 발표)과 고용노동부 고용행정 통계(2026.12.14 발표)에서 확인해 요약했습니다. 고용동향 수치는 공공누리 제2유형(출처표시·상업적 이용 금지) 조건입니다. 원문을 옮겨 싣지 않았으며, 기관명은 출처를 밝히기 위해서만 씁니다. 이 화면은 어떤 기관의 공식 자료도 아닌 참고·실습용 도구입니다. 상담 실무와 이어지는 내용은 <a href="../transit/">환승노선도</a>, <a href="../library/">국회 미래고용 디지털 서재</a>, <a href="../talk/">상담 대화 연습장</a>에서, 오늘의 지면은 <a href="../briefing/">데일리 브리핑</a>에서 이어서 볼 수 있습니다.</p>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../assets/legal-constants.js" defer></script>
