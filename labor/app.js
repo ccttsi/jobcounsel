@@ -41,9 +41,10 @@ var C=null,N=null,NB=null,BYC={},BYI={},GROUP={},ORDER=[];
 /* 데일리 브리핑 실기사 (briefing/data/labor-walk.json — briefing/data/tools/build_index.py가 만든다) */
 var LW=null,LWBY={},lwDate='',lwCur=null,lwApplied=false;
 var newsText='',checked={};/* 메모리에만 둔다 */
+var RG=null;/* 지역경제동향(2026년 3분기) — 전국·16개 시도 수치만 구조화 */
 function load(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return r.json();});}
-Promise.all([load('./data/concepts.json'),load('./data/news.json'),load('../briefing/data/labor-walk.json').catch(function(){return null;}),load('./data/notices.json').catch(function(){return null;})]).then(function(a){
-  C=a[0];N=a[1];LW=a[2];NB=a[3];
+Promise.all([load('./data/concepts.json'),load('./data/news.json'),load('../briefing/data/labor-walk.json').catch(function(){return null;}),load('./data/notices.json').catch(function(){return null;}),load('./data/region.json').catch(function(){return null;})]).then(function(a){
+  C=a[0];N=a[1];LW=a[2];NB=a[3];RG=a[4];
   if(LW&&LW.articles){LW.articles.forEach(function(x){LWBY[x.date+'|'+x.card_id]=x;});if(LW.dates&&LW.dates.length)lwDate=LW.dates[0];}
   C.groups.forEach(function(g){GROUP[g.id]=g;});
   C.groups.forEach(function(g){C.concepts.forEach(function(c){if(c.group===g.id)ORDER.push(c);});});
@@ -53,6 +54,7 @@ Promise.all([load('./data/concepts.json'),load('./data/news.json'),load('../brie
   N.patterns.forEach(function(x){x.rx=new RegExp(x.re);});
   $('nC').textContent=ORDER.length;$('nN').textContent=N.indicators.length;
   $('nP').textContent=NB&&NB.notices?NB.notices.length:0;
+  if($('nR'))$('nR').textContent=RG&&RG.regions?RG.regions.length:0;
   route();
   d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)navFwd=true;},true);
   window.addEventListener('hashchange',function(){if(lastView)seenY[lastView]=window.pageYOffset;navBack=!navFwd;navFwd=false;route();});
@@ -69,6 +71,7 @@ function route(){
   else if(h==='news'||h.indexOf('news-')===0){view='news';arg=h.slice(5);}
   else if(!h&&/\bcard=/.test(location.search))view='news';   /* 브리핑에서 실기사 딥링크로 들어올 때 */
   else if(h==='notices')view='notices';
+  else if(h==='region')view='region';
   else if(h==='about')view='about';
   else view='concepts';
   var tab=view==='concept'?'concepts':view;
@@ -78,6 +81,7 @@ function route(){
   if(view==='concept')renderConcept(arg);
   else if(view==='news')renderNews(arg);
   else if(view==='notices')renderNotices();
+  else if(view==='region')renderRegion();
   else if(view==='about')renderAbout();
   else renderOverview();
   /* 다른 개념·화면으로 넘어가면 새 내용의 첫 줄부터 — 본문(#main) 첫 줄을 위에 붙어 다니는 탭 줄 바로 아래로 올린다.
@@ -92,7 +96,7 @@ function route(){
   }
   navBack=false;
   lastView=key;
-  d.title=(view==='concept'?BYC[arg].title+' · ':view==='news'?'뉴스 읽기 · ':view==='notices'?'제도 예고 · ':view==='about'?'안내·출처 · ':'')+'노동시장 산책';
+  d.title=(view==='concept'?BYC[arg].title+' · ':view==='news'?'뉴스 읽기 · ':view==='notices'?'제도 예고 · ':view==='region'?'지역 동향 · ':view==='about'?'안내·출처 · ':'')+'노동시장 산책';
 }
 
 /* ───────── 개념: 차례 ───────── */
@@ -175,13 +179,13 @@ function out(host,id,t){var e=host.querySelector('#'+id+'o');if(e)e.textContent=
 
 var W={};
 
-/* ① 사람을 나누는 세 칸: 실제 2026년 10월 수치(만 명)에서 출발해 사람을 칸 사이로 옮긴다 */
+/* ① 사람을 나누는 세 칸: 실제 2026년 11월 수치(만 명)에서 출발해 사람을 칸 사이로 옮긴다 */
 W.census=function(host){
-  var B={E:2917.9,U:60.2,N:1629.9};
+  var B={E:2913.9,U:60.7,N:1636.5};
   host.innerHTML='<span class="clip">직접 옮겨 보기</span><h4>사람을 칸 사이로 옮기면 세 지표는 어떻게 움직일까</h4>'+
-    '<p class="hint">출발점은 2026년 10월 실제 수치입니다(국가데이터처). 막대를 움직여 만 명 단위로 사람을 옮겨 보세요.</p>'+
+    '<p class="hint">출발점은 2026년 11월 실제 수치입니다(국가데이터처). 막대를 움직여 만 명 단위로 사람을 옮겨 보세요.</p>'+
     '<div class="two"><svg class="g" id="cs" viewBox="0 0 360 236" role="img" aria-label="취업자·실업자·비경제활동인구 사이 이동 그림"></svg>'+
-    '<div><div class="pre"><button type="button" data-p="0,0,20,0">구직을 멈추는 사람이 늘면</button><button type="button" data-p="30,0,0,0">쉬던 사람이 구직에 나서면</button><button type="button" data-p="10,20,0,0">진짜 고용 회복</button><button type="button" data-p="0,0,0,0">2026년 10월 그대로</button></div>'+
+    '<div><div class="pre"><button type="button" data-p="0,0,20,0">구직을 멈추는 사람이 늘면</button><button type="button" data-p="30,0,0,0">쉬던 사람이 구직에 나서면</button><button type="button" data-p="10,20,0,0">진짜 고용 회복</button><button type="button" data-p="0,0,0,0">2026년 11월 그대로</button></div>'+
     '<div class="ctrl">'+slider('ca','쉬던 사람이 구직 시작',0,60,1,0,'비경제활동인구 → 실업자')+slider('cb','구직자가 취업',0,30,1,0,'실업자 → 취업자')+slider('cc','구직을 멈춤',0,30,1,0,'실업자 → 비경제활동인구')+slider('cd','일을 그만두고 쉼',0,60,1,0,'취업자 → 비경제활동인구')+'</div></div></div>'+
     '<div class="read" id="crd"></div><p class="say" id="csay"></p>';
   function upd(){
@@ -213,7 +217,7 @@ W.census=function(host){
     function cell(k,v,v0){var dv=v-v0,cl=Math.abs(dv)<0.005?'eq':dv>0?'up':'dn';return '<div><small>'+k+'</small><b>'+fx(v,1)+'%</b><em class="'+cl+'">'+sgn(dv,2,'%p')+'</em></div>';}
     host.querySelector('#crd').innerHTML=cell('실업률',ur,ur0)+cell('고용률',er,er0)+cell('경제활동참가율',pr,pr0);
     var dU=ur-ur0,dE=er-er0,dP=pr-pr0,msg,warn=false;
-    if(a+b+c+dd===0)msg='지금은 2026년 10월 실제 수치입니다. 실업률 2.0%는 경제활동인구(약 2,978만 명) 가운데 실업자 비율이고, 고용률 63.3%는 15세 이상 인구(약 4,608만 명) 가운데 취업자 비율입니다. 분모가 다릅니다.';
+    if(a+b+c+dd===0)msg='지금은 2026년 11월 실제 수치입니다. 실업률 2.0%는 경제활동인구(약 2,975만 명) 가운데 실업자 비율이고, 고용률 63.2%는 15세 이상 인구(약 4,611만 명) 가운데 취업자 비율입니다. 분모가 다릅니다.';
     else if(dU<-0.01&&dE<=0.001){msg='실업률은 내려갔지만 고용률은 그대로이거나 내려갔습니다. 일하는 사람이 늘어서가 아니라 구직을 멈춘 사람이 늘어 생긴 \'좋아 보이는\' 숫자일 수 있습니다.';warn=true;}
     else if(dU>0.01&&dP>0.01&&dE>=-0.001)msg='실업률은 올랐지만 참가율도 올랐습니다. 쉬던 사람이 다시 일을 찾아 나섰다는 뜻일 수 있어 나쁜 신호로만 볼 수 없습니다.';
     else if(dE>0.01&&dU<=0)msg='고용률이 오르고 실업률은 내려갔습니다. 실제로 일하는 사람이 늘어난, 비교적 분명한 개선입니다.';
@@ -449,6 +453,7 @@ function analyze(text){
   return {html:html.replace(/\n/g,'<br>'),order:order,num:num};
 }
 function latestFor(id){return N.latest.items.filter(function(x){return x.see===id;});}
+function latestLabel(){var s=(N&&N.latest&&N.latest.asOf)||'';s=s.split('·')[0].trim();return s||'최근 수치';}
 
 /* 어림셈 자리(#nReal)를 기사·지표와 잇는다.
    지표 → 개념(see) → 그 개념의 위젯(widget)을 따라가고, 위젯이 없는 개념은
@@ -516,7 +521,7 @@ function indCard(x,n){
     '<p>'+esc(x.def)+'</p><span class="fx">'+esc(x.formula)+'</span>'+
     '<div class="trap"><b>흔한 함정</b>'+esc(x.trap)+'</div>'+
     '<ul class="ck">'+x.checks.map(function(c,i){var k=x.id+':'+i;return '<li><label><input type="checkbox" data-ck="'+esc(k)+'"'+(checked[k]?' checked':'')+'><span>'+esc(c)+'</span></label></li>';}).join('')+'</ul>'+
-    (lt.length?'<div class="lt">'+lt.map(function(l){return '<span>'+esc(l.k)+' <b>'+esc(l.v)+'</b> <span class="muted">('+esc(l.d)+')</span></span>';}).join('')+'<span class="muted">· 2026년 10월 기준</span></div>':'')+
+    (lt.length?'<div class="lt">'+lt.map(function(l){return '<span>'+esc(l.k)+' <b>'+esc(l.v)+'</b> <span class="muted">('+esc(l.d)+')</span></span>';}).join('')+'<span class="muted">· '+esc(latestLabel())+'</span></div>':'')+
     (x.see&&BYC[x.see]?'<a class="go" href="#c-'+x.see+'">개념으로 이해하기: '+esc(BYC[x.see].title)+' ›</a>':'')+'</article>';
 }
 function patNote(x,n){return '<div class="pnote" id="k-p-'+x.id+'"><b>'+n+'. '+esc(x.title)+'</b>'+esc(x.note)+'</div>';}
@@ -677,6 +682,91 @@ function renderNotices(){
   $('main').innerHTML=html;
 }
 
+/* ───────── 지역 동향 ─────────
+   2026년 3분기 지역경제동향(국가데이터처)의 전국·16개 시도 수치만 구조화한 자료(labor/data/region.json).
+   공공누리 제1유형(텍스트 한정)이라 수치만 쓰고, 그래프는 이 화면의 자체 SVG로 그린다. */
+var rgCur='industry';
+var RG_IND=[['industry','광공업생산'],['service','서비스업생산'],['retail','소매판매'],['cpi','소비자물가'],['employment','고용률']];
+function rgFmt(v){var n=Number(v);return (n>0?'+':'')+n.toFixed(1);}
+function rgGet(o,k){return k==='employment'?o.employment.change:o[k].change;}
+function rgIdx(o,k){return k==='employment'?o.employment.rate:o[k].index;}
+function rgCell(o,k){
+  if(k==='employment')return o.employment.rate.toFixed(1)+'% <small>('+rgFmt(o.employment.change)+'%p)</small>';
+  return o[k].index.toFixed(1)+' <small>('+rgFmt(o[k].change)+'%)</small>';
+}
+function paintRegion(){
+  if(!RG||!RG.regions)return;
+  var svg=$('rgSvg');if(!svg)return;
+  var key=rgCur,nat=RG.national;
+  var lab=(RG_IND.filter(function(x){return x[0]===key;})[0]||['',''])[1];
+  var rows=RG.regions.slice().sort(function(a,b){return rgGet(b,key)-rgGet(a,key);});
+  var vals=[rgGet(nat,key)].concat(rows.map(function(r){return rgGet(r,key);}));
+  var maxPos=Math.max.apply(null,vals.map(function(v){return Math.max(0,v);}));
+  var maxNeg=Math.max.apply(null,vals.map(function(v){return Math.max(0,-v);}));
+  if(maxPos+maxNeg<=0)maxPos=1;
+  var W=720,rowH=26,top=34,H=top+(rows.length+1)*rowH+14;
+  var x0=76,x1=540,pw=x1-x0,scale=pw/(maxPos+maxNeg),zero=x0+maxNeg*scale;
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  svg.setAttribute('aria-label','2026년 3분기 지역별 '+lab+' '+(key==='employment'?'증감(%p)':'증감률(%)')+' 막대그래프');
+  var s='';
+  s+='<text x="62" y="18" text-anchor="end" font-size="12" font-weight="750" fill="var(--muted)">시도</text>';
+  s+='<text x="600" y="18" text-anchor="end" font-size="12" font-weight="750" fill="var(--muted)">'+(key==='employment'?'증감(%p)':'증감률(%)')+'</text>';
+  s+='<text x="712" y="18" text-anchor="end" font-size="12" font-weight="750" fill="var(--muted)">'+(key==='employment'?'고용률(%)':'지수(2020=100)')+'</text>';
+  s+='<path d="M'+zero.toFixed(1)+' 26 V'+(H-8)+'" stroke="var(--line-2)" stroke-width="1"/>';
+  function row(y,label,obj,bold){
+    var v=rgGet(obj,key),idx=rgIdx(obj,key);
+    var x=Math.min(zero,zero+v*scale),w=Math.abs(v*scale);
+    var col=v>0?'var(--acc)':(v<0?'var(--pen)':'var(--line-2)');
+    var out='';
+    out+='<text x="62" y="'+(y+4.5).toFixed(1)+'" text-anchor="end" font-size="'+(bold?13.5:13)+'" font-weight="'+(bold?800:600)+'" fill="var(--ink)">'+esc(label)+'</text>';
+    if(w>0.8)out+='<rect x="'+x.toFixed(1)+'" y="'+(y-5)+'" width="'+Math.max(1.5,w).toFixed(1)+'" height="10" rx="2" fill="'+col+'" opacity="'+(bold?'.95':'.82')+'"/>';
+    else out+='<rect x="'+(zero-1).toFixed(1)+'" y="'+(y-5)+'" width="2" height="10" fill="var(--line-2)"/>';
+    out+='<text x="600" y="'+(y+4.5).toFixed(1)+'" text-anchor="end" font-size="12.5" font-weight="750" fill="'+col+'" style="font-variant-numeric:tabular-nums">'+rgFmt(v)+'</text>';
+    out+='<text x="712" y="'+(y+4.5).toFixed(1)+'" text-anchor="end" font-size="11.5" fill="var(--muted)" style="font-variant-numeric:tabular-nums">'+(key==='employment'?idx.toFixed(1)+'%':idx.toFixed(1))+'</text>';
+    return out;
+  }
+  var y=top+rowH/2;
+  s+=row(y,'전국',nat,true);
+  s+='<path d="M0 '+(top+rowH)+' H'+W+'" stroke="var(--line)" stroke-width="1"/>';
+  rows.forEach(function(r,i){s+=row(top+(i+1)*rowH+rowH/2,r.name,r,false);});
+  svg.innerHTML=s;
+  var natEl=$('rgNat');
+  if(natEl)natEl.innerHTML='<span>전국 '+esc(lab)+' <b>'+rgFmt(rgGet(nat,key))+(key==='employment'?'%p':'%')+'</b></span><span>'+(key==='employment'?'고용률':'지수')+' <b>'+rgIdx(nat,key).toFixed(1)+(key==='employment'?'%':'')+'</b></span><em>막대는 전년동기대비 증감('+(key==='employment'?'%p':'%')+')</em>';
+}
+function renderRegion(){
+  var D=RG;
+  if(!D||!D.regions||!D.regions.length){
+    $('main').innerHTML='<div class="rg"><h2 class="tt">지역 동향</h2><p class="empty">지역 동향 자료를 불러오지 못했습니다. 원문은 <a href="https://mods.go.kr/board.es?act=view&bid=12031&list_no=447967&mid=a10301010000" target="_blank" rel="noopener">국가데이터처 보도자료</a>에서 직접 확인할 수 있습니다.</p></div>';
+    return;
+  }
+  var n=D.national;
+  var all=[{name:'전국',obj:n}].concat(D.regions.map(function(r){return {name:r.name,obj:r};}));
+  var tr=all.map(function(row){
+    return '<tr><td>'+esc(row.name)+'</td>'+RG_IND.map(function(x){return '<td>'+rgCell(row.obj,x[0])+'</td>';}).join('')+'</tr>';
+  }).join('');
+  $('main').innerHTML='<div class="rg"><div class="rg-hd"><h2 class="tt">지역 동향</h2>'+
+    '<p class="lead">'+esc(D.title)+' — 국가데이터처가 '+esc(ymd(D.published))+'에 게시한 자료의 전국·16개 시도 수치입니다. 2026년 7월 1일 전남광주통합특별시 출범으로 이번 분기부터 전남·광주는 ‘전남광주’ 하나예요.</p>'+
+    '<p class="rg-top">국가데이터처 · '+esc(D.asOf)+' 기준 · '+esc(D.licence)+' · 확인 '+esc(ymd(D.checked))+'</p></div>'+
+    '<p class="pnote"><b>수치 읽기</b>'+esc(D.note)+'</p>'+
+    '<ul class="rg-hl">'+D.highlights.map(function(h){return '<li>'+esc(h)+'</li>';}).join('')+'</ul>'+
+    '<div class="rg-tabs" role="group" aria-label="지표 고르기">'+RG_IND.map(function(x){return '<button type="button" data-rg="'+x[0]+'" aria-pressed="'+(x[0]===rgCur?'true':'false')+'">'+esc(x[1])+'</button>';}).join('')+'</div>'+
+    '<p class="rg-nat" id="rgNat"></p>'+
+    '<div class="rg-chart"><svg id="rgSvg" viewBox="0 0 720 480" role="img" aria-label=""></svg></div>'+
+    '<details class="rg-det"><summary>16개 시도 수치를 표로 보기</summary><div class="rg-tw"><table><thead><tr><th scope="col">시도</th>'+
+      RG_IND.map(function(x){return '<th scope="col">'+esc(x[1])+'</th>';}).join('')+
+      '</tr></thead><tbody>'+tr+'</tbody></table></div><p class="fine">증감률은 전년동기대비 %, 지수는 2020=100입니다. 고용률 칸은 비율(%)과 전년동기대비 증감(%p)을 함께 적었습니다. ‘p’는 잠정치입니다.</p></details>'+
+    '<p class="rg-src"><span>출처: '+esc(D.source.name)+'</span><a href="'+esc(D.source.url)+'" target="_blank" rel="noopener">원문 보기</a></p>'+
+    '<p class="fine">'+esc(D.rights)+'</p></div>';
+  paintRegion();
+  var tabs=d.querySelector('.rg-tabs');
+  if(tabs)tabs.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-rg]');if(!b)return;
+    rgCur=b.getAttribute('data-rg');
+    Array.prototype.forEach.call(tabs.querySelectorAll('button[data-rg]'),function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-rg')===rgCur));});
+    paintRegion();
+  });
+}
+
 /* ───────── 안내·출처 ───────── */
 function renderAbout(){
   var deep=ORDER.filter(function(c){return c.deep;});
@@ -686,13 +776,14 @@ function renderAbout(){
     '<p>설명 수준은 경제학 학부 과정의 핵심 원리에 맞췄고, 뉴스를 제대로 읽는 데 꼭 필요한 대학원 수준 개념 '+deep.length+'개('+deep.map(function(c){return c.title;}).join(', ')+')에는 「깊이 보기」 표시를 달았습니다.</p>'+
     '<p>뉴스 읽기 도우미는 외부 AI나 서버를 쓰지 않습니다. 이 화면에 들어 있는 지표 사전과 표현 규칙만으로 붙여 넣은 문장을 바로 살펴보며, 문장은 저장하거나 보내지 않습니다. 규칙으로 찾는 방식이라 문맥을 완전히 이해하지는 못하므로, 짚어 준 점은 스스로 확인할 출발점으로 써 주세요.</p>'+
     '<p>연습에 쓰는 기사는 <a href="../briefing/">데일리 브리핑</a>이 매일 쓰는 카드 중 고용·임금·직무·정책을 다룬 것('+((LW&&LW.articles)?LW.articles.length:0)+'건)입니다. 카드의 「무슨 일·수치·근거」를 그대로 가져오며, 원문 문장을 옮기지 않고 사실·수치만 새로 쓴 글입니다. 기사마다 「그날 지면」과 원문 링크를 붙였습니다. 브리핑에 새 지면이 쌓이면 이 목록도 함께 늘어납니다.</p>'+
-    '<p>제도 예고는 고용노동부 입법·행정예고 게시물에서 조문 위치와 사실·수치만 확인해 이 자료실에서 새로 쓴 요약입니다. 고른 공고는 모두 공공누리 표시가 없어 원문 문장과 첨부를 옮기지 않았고, 확정 전 초안이라는 표시를 화면에 그대로 두었습니다.</p></div>'+
+    '<p>제도 예고는 고용노동부 입법·행정예고 게시물에서 조문 위치와 사실·수치만 확인해 이 자료실에서 새로 쓴 요약입니다. 고른 공고는 모두 공공누리 표시가 없어 원문 문장과 첨부를 옮기지 않았고, 확정 전 초안이라는 표시를 화면에 그대로 두었습니다.</p>'+
+    '<p>지역 동향은 국가데이터처 「2026년 3분기 지역경제동향」(공공누리 제1유형·텍스트 한정)의 전국·16개 시도 수치만 구조화한 것입니다. 표 디자인과 이미지는 쓰지 않았고 그래프는 이 화면의 자체 SVG로 그렸습니다. 고용동향 수치는 공공누리 제2유형(출처표시·상업적 이용 금지) 조건이라 출처를 밝히고 수치만 옮겼습니다.</p></div>'+
     '<h3 class="st">숫자의 출처</h3><ul>'+Object.keys(N.srcs).map(function(k){return '<li><a href="'+esc(N.srcs[k].url)+'" target="_blank" rel="noopener">'+esc(N.srcs[k].name)+'</a></li>';}).join('')+
       (LEGAL.minimumWage&&LEGAL.minimumWage.hourly?'<li>'+LEGAL.baseYear.year+'년 최저임금 시간당 '+Number(LEGAL.minimumWage.hourly).toLocaleString('ko-KR')+'원: 최저임금위원회 결정, 고용노동부 고시</li>':'')+'</ul>'+
     '<p class="muted" style="font-size:15px">최근 수치는 '+esc(N.checked)+'에 확인했습니다. 통계청은 2025년 10월부터 국가데이터처로 이름이 바뀌었습니다. 수치는 사실만 옮겨 적었고 보도자료 문장은 싣지 않았습니다.</p>'+
     '<h3 class="st">바탕 이론</h3><ul>'+C.sources.map(function(s){return '<li>'+esc(s.name)+' <span class="muted">— '+esc(s.use)+'</span></li>';}).join('')+'</ul>'+
     '<p class="muted" style="font-size:15px">이론은 이름과 요지만 소개했고, 설명·예시는 모두 이 자료실에서 새로 쓴 문장입니다. 그래프는 원리를 보이기 위해 단순한 식으로 새로 그렸으며 실제 추정치가 아닙니다.</p>'+
-    '<h3 class="st">함께 보면 좋은 자료실 꼭지</h3><div class="rel"><a href="#notices">제도 예고</a><a href="../briefing/">데일리 브리핑</a><a href="../library/">국회 미래고용 디지털 서재</a><a href="../transit/">환승노선도</a><a href="../hud/">국취 실무 상담 HUD</a><a href="../theory/">직업상담 이론 위키</a><a href="../kdt-calc/">국비지원 자부담 계산기</a></div>'+
+    '<h3 class="st">함께 보면 좋은 자료실 꼭지</h3><div class="rel"><a href="#notices">제도 예고</a><a href="#region">지역 동향</a><a href="../briefing/">데일리 브리핑</a><a href="../library/">국회 미래고용 디지털 서재</a><a href="../transit/">환승노선도</a><a href="../hud/">국취 실무 상담 HUD</a><a href="../theory/">직업상담 이론 위키</a><a href="../kdt-calc/">국비지원 자부담 계산기</a></div>'+
   '</div>';
 }
 })();
