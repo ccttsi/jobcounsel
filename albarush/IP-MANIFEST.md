@@ -58,3 +58,11 @@
 - ⛔ `easings.net` 소스코드(GPL-3.0): **복사 0건** (표준 수학 이징 수식 직접 작성)
 - ⛔ Liberated Pixel Cup(CC BY-SA 3.0 + GPL 3.0) 및 Freesound NC 음원: **사용 0건**
 - ℹ️ Kenney Roguelike Characters (CC0): 실화면 QA 결과 중세 판타지(방패·갑옷) 화풍이 현대 도심 알바 콘셉트와 어긋나 제외하고 자체 제작 현대 도트 주인공·6인 사장님 스프라이트 유지
+
+
+## 2026-12-17 — Hi-Bit 16/32-bit Pixel Art Overhaul (`/albarush/assets/pixel/*.png`)
+- **자산 목록 (22개 PNG · 총 ~212.8 KB)**:
+  - 플레이어 스프라이트(2): `player_male.png`, `player_female.png` (`48×64` RGBA, 48색 양자화)
+  - 사장님 스프라이트(6) & 초상화(6): `boss_r/i/a/s/e/c.png` (`48×64`), `portrait_boss_r/i/a/s/e/c.png` (`48×48`)
+  - 배경·디오라마(8): `locker_bg.png` (`180×180`), `street_diorama.png` (`480×240`), `interior_store_1~6.png` (`320×170`)
+- **출처·권리**: 100% 자체 생성(Antigravity 내장 Nano Banana `image-generator` 11종 + Python Pillow 정밀 픽셀 양자화·크로마키 정제 및 `interior_store_4.png` 핸드크래프트 제작). 제3자 저작물·캐릭터·로고·트레이싱 0건, 상업적 이용 가능.
