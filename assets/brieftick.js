@@ -27,6 +27,9 @@
   }
 
   function build(d) {
+    /* 대문 브리핑 드럼 연동·오늘의 상담 숫자 카드에 동일 응답을 공유(중복 fetch 0) */
+    window.JC_BRIEFING_DATA = d;
+    try { window.dispatchEvent(new CustomEvent('jc-briefing-ready', { detail: d })); } catch (e) {}
     /* 브리핑 지면이 실제로 보여 주는 카드만 흘린다 — 지면은 출처(source_id)가 sources에 없는 카드를 감추므로,
        같은 기준으로 거르지 않으면 띠의 제목을 눌렀을 때 없는 카드로 간다(2026-11-24 결함). 기준은 briefing/app.js render()와 같다. */
     var src = {};

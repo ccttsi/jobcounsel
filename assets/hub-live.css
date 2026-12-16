@@ -1,0 +1,310 @@
+/* ==========================================================================
+   assets/hub-live.css — 위트 대문 «오늘의 상담 숫자 카드» + 브리핑 드럼 연동 스타일
+   물성: 도록·자기 흰빛(#fbfbf9) + 잉크 남색 + 황동(hub-polish 톤 완전 일치)
+   규범: DESIGN §-2(AI Slop 0) · §2(GPU transform/opacity 전용) · 44px 터치 · 0px 흔들림
+   ========================================================================== */
+
+/* 데스크톱 2단 무대: 오른쪽 열을 틱(1) · 오늘의 상담 숫자(2) · 통찰(3)으로 배치 */
+@media (min-width: 900px) {
+  .a-stage {
+    grid-template-rows: auto auto 1fr;
+    row-gap: 12px;
+  }
+  .a-stage > .a-nav {
+    grid-row: 1 / span 3;
+  }
+  .a-stage > .a-tk {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .a-stage > .a-cnum {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .a-stage > .a-insight {
+    grid-column: 2;
+    grid-row: 3;
+  }
+}
+
+/* 드럼 안 실시간 브리핑 점 */
+.a-drum-live {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--hp-brass, #9a7130);
+  vertical-align: middle;
+  margin-right: 7px;
+  transform: translateY(-2px);
+}
+
+/* ── 오늘의 상담 숫자 카드 ── */
+.a-cnum {
+  position: relative;
+  border: 1px solid var(--line, #e2ded6);
+  border-radius: 14px;
+  background: var(--panel, #fffdf9);
+  padding: 10px 14px 8px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  contain: layout paint;
+}
+
+:root[data-theme="dark"] .a-cnum {
+  background: var(--panel, #111318);
+  border-color: var(--line, #232833);
+}
+
+.a-cnum-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line, #e2ded6);
+}
+
+.a-cnum-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink, #17263b);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.a-cnum-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--hp-brass, #9a7130);
+  flex: none;
+}
+
+.a-cnum-dday {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid var(--hp-brass, #9a7130);
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--hp-brass, #9a7130);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.a-cnum-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.a-cnum-idx {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--dim, #6b655c);
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+.a-cnum-ib {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--line, #e2ded6);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink, #17263b);
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(.2, .9, .3, 1), opacity 140ms ease;
+}
+
+.a-cnum-ib svg {
+  width: 16px;
+  height: 16px;
+}
+
+.a-cnum-ib:active {
+  transform: translate3d(0, 1px, 0) scale(0.96);
+}
+
+.a-cnum-ib .cn-pl {
+  display: none;
+}
+
+.a-cnum-ib[aria-pressed="true"] .cn-ps {
+  display: none;
+}
+
+.a-cnum-ib[aria-pressed="true"] .cn-pl {
+  display: block;
+}
+
+/* 고정 높이 스왑 무대 — 카드 전환 시 아래 #insight 흔들림 0px */
+.a-cnum-stage {
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+@keyframes cnSwap {
+  0% { opacity: 0; transform: translate3d(0, 6px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.a-cnum-stage.is-swap {
+  animation: cnSwap 220ms cubic-bezier(.2, .9, .3, 1) both;
+}
+
+.a-cnum-main {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 8px;
+  row-gap: 2px;
+}
+
+.a-cnum-k {
+  grid-column: 1 / -1;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--muted, #5c574f);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.a-cnum-v {
+  font-family: var(--hp-serif, Georgia, serif);
+  font-size: clamp(21px, 2vw, 27px);
+  font-weight: 700;
+  line-height: 1.15;
+  min-height: 31px;
+  letter-spacing: -0.03em;
+  color: var(--ink, #17263b);
+  white-space: nowrap;
+}
+
+.a-cnum-delta {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--hp-brass, #9a7130);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.a-cnum-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.44;
+  color: var(--ink, #17263b);
+  opacity: 0.88;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.88em;
+  max-height: 2.88em;
+}
+
+.a-cnum-ft {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+  padding-top: 2px;
+}
+
+@media (max-width: 440px) {
+  .a-cnum-hd {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .a-cnum-ctrl {
+    margin-left: auto;
+  }
+  .a-cnum-ft {
+    flex-wrap: wrap;
+  }
+}
+
+.a-cnum-src {
+  font-size: 11.5px;
+  color: var(--dim, #6b655c);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1 1 120px;
+}
+
+.a-cnum-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.a-cnum-act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line, #e2ded6);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink, #17263b);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(.2, .9, .3, 1), opacity 140ms ease;
+}
+
+.a-cnum-act:active {
+  transform: translate3d(0, 1px, 0) scale(0.97);
+}
+
+.a-cnum-go {
+  border-color: var(--ink, #17263b);
+  font-weight: 800;
+}
+
+/* 정지 · 집중 보기 · OS 모션 줄이기 */
+html[data-jc-imm] .a-cnum-stage.is-swap {
+  animation: none;
+  transform: none;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a-cnum-stage.is-swap {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+  .a-cnum-ib,
+  .a-cnum-act {
+    transition: none;
+  }
+}
