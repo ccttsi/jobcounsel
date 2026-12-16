@@ -128,18 +128,272 @@
     body.appendChild(feedbackBox);
   }
 
+  var BEST_KEY = 'lf_duel_best_v1';
+
+  var BADGE_PROFILES = [
+    {
+      id: 'master',
+      title: '합격 문장 마스터',
+      sub: '장면·숫자·행동 세 박자를 모두 짚어낸 눈',
+      tags: [],
+      tip: '이미 기준이 선명해요. 내 자소서 첫 문단에서 ‘형용사 1개’를 오늘 바로 숫자로 바꿔 보세요.',
+      svg: '<svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h16v6a8 8 0 0 1-16 0V6Z"/><path d="M8 9H5a2 2 0 0 0 0 4h3M24 9h3a2 2 0 0 1 0 4h-3"/><path d="M16 20v5M11 25h10"/></svg>'
+    },
+    {
+      id: 'number',
+      title: '숫자 사냥꾼',
+      sub: '모호한 ‘크게·오래’를 근거 숫자로 바꾸는 감각',
+      tags: ['수치', '비교', '시간'],
+      tip: '자소서 문장마다 ‘몇 명·몇 %·전후 차이’ 중 딱 하나만 넣어도 설득력이 두 배 올라갑니다.',
+      svg: '<svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="4"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4"/></svg>'
+    },
+    {
+      id: 'verb',
+      title: '동사 장인',
+      sub: '‘담당했다’ 대신 바꾼 행동을 세우는 감각',
+      tags: ['동사', '구체성', '결과', '마무리'],
+      tip: '‘담당·참여·노력’ 세 단어만 검색해 지우고, 내가 직접 바꾼 행동 동사로 고쳐 쓰세요.',
+      svg: '<svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 4 7 18h8l-1 10 11-14h-8l1-10Z"/></svg>'
+    },
+    {
+      id: 'architect',
+      title: '구조 설계자',
+      sub: '판단 기준·내 몫·회사 연결을 엮는 감각',
+      tags: ['과정', '책임', '회사 연결', '협업', '고객 관점'],
+      tip: '문단 첫 줄에 ‘무엇을 기준으로 결정했는지’ 한 줄만 세우면 면접관이 질문하기 쉬워집니다.',
+      svg: '<svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><rect x="18" y="5" width="9" height="9" rx="1.5"/><rect x="11.5" y="18" width="9" height="9" rx="1.5"/><path d="M14 9.5h4M16 14v4"/></svg>'
+    },
+    {
+      id: 'trimmer',
+      title: '군더더기 절단기',
+      sub: '추상어·서론을 걷어내고 증거만 남기는 감각',
+      tags: ['군더더기', '추상어', '실패'],
+      tip: '초안 첫 문장(‘어렸을 때부터…’)을 과감히 지우고 두 번째 문장부터 시작해 보세요.',
+      svg: '<svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="10" r="3.5"/><circle cx="9" cy="22" r="3.5"/><path d="M12 12.2 25 22M12 19.8 25 10"/></svg>'
+    },
+    {
+      id: 'warmup',
+      title: '첫 감각 워밍업',
+      sub: '좋은 문장의 기준을 막 잡기 시작한 단계',
+      tags: [],
+      tip: '‘열심히·다양한·원활한’ 대신 내가 한 행동 하나와 숫자 하나를 짝지어 적는 것부터 시작하세요.',
+      svg: '<svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5v6M16 21v6M5 16h6M21 16h6"/><circle cx="16" cy="16" r="4"/></svg>'
+    }
+  ];
+
+  function pickBadge(results) {
+    var hit = results.filter(function (r) { return r.correct; });
+    var missed = results.filter(function (r) { return !r.correct; });
+    var score = hit.length;
+    var chosen = null;
+
+    if (score === ROUNDS) {
+      chosen = BADGE_PROFILES[0];
+    } else if (score === 0) {
+      chosen = BADGE_PROFILES[5];
+    } else {
+      for (var i = 1; i <= 4; i++) {
+        var prof = BADGE_PROFILES[i];
+        var matched = hit.some(function (r) { return prof.tags.indexOf(r.pair.tag) >= 0; });
+        if (matched) { chosen = prof; break; }
+      }
+      if (!chosen) chosen = BADGE_PROFILES[2];
+    }
+
+    var tip = missed.length
+      ? ('다음 한 줄 팁: #' + missed[0].pair.tag + ' — ' + missed[0].pair.feedback)
+      : ('다음 한 줄 팁: ' + chosen.tip);
+
+    return {
+      profile: chosen,
+      score: score,
+      tip: tip,
+      weakestTag: missed.length ? missed[0].pair.tag : ''
+    };
+  }
+
+  function updateBest(score) {
+    var best = score;
+    try {
+      var prev = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0;
+      best = Math.max(prev, score);
+      localStorage.setItem(BEST_KEY, String(best));
+    } catch (e) {}
+    return best;
+  }
+
+  function buildSharePngDataUrl(badgeObj, results, best) {
+    var canvas = document.createElement('canvas');
+    canvas.width = 800;
+    canvas.height = 460;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return '';
+
+    /* 배경 — 랜도파이 옵시디언 스튜디오 */
+    ctx.fillStyle = '#0c0e12';
+    ctx.fillRect(0, 0, 800, 460);
+
+    /* 미세 격자 */
+    ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+    ctx.lineWidth = 1;
+    for (var x = 40; x < 800; x += 40) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 460); ctx.stroke();
+    }
+    for (var y = 40; y < 460; y += 40) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(800, y); ctx.stroke();
+    }
+
+    /* 외곽 프레임 */
+    ctx.strokeStyle = '#2a303c';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(24, 24, 752, 412);
+
+    /* 상단 볼트 라임 띠 */
+    ctx.fillStyle = '#c8ff2e';
+    ctx.fillRect(24, 24, 752, 6);
+
+    /* 헤더 */
+    ctx.fillStyle = '#c8ff2e';
+    ctx.font = '700 16px "Space Mono", monospace';
+    ctx.fillText('LANDOFY · SENTENCE DUEL BADGE', 52, 72);
+
+    ctx.fillStyle = '#eef2f7';
+    ctx.font = '700 22px "Space Mono", monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText(badgeObj.score + ' / ' + ROUNDS + '  (BEST ' + best + '/' + ROUNDS + ')', 748, 72);
+    ctx.textAlign = 'left';
+
+    /* 배지 타이틀 */
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 46px "Gothic A1", "Malgun Gothic", sans-serif';
+    ctx.fillText(badgeObj.profile.title, 52, 152);
+
+    ctx.fillStyle = '#9aa4b2';
+    ctx.font = '500 20px "Gothic A1", "Malgun Gothic", sans-serif';
+    ctx.fillText(badgeObj.profile.sub, 52, 192);
+
+    /* 3판 태그 칩 */
+    var cx = 52;
+    results.forEach(function (r) {
+      var label = '#' + r.pair.tag + (r.correct ? ' ✓' : ' ✗');
+      ctx.font = '700 16px "Gothic A1", "Malgun Gothic", sans-serif';
+      var w = ctx.measureText(label).width + 28;
+      ctx.fillStyle = r.correct ? 'rgba(200,255,46,0.14)' : 'rgba(248,113,113,0.14)';
+      ctx.fillRect(cx, 224, w, 36);
+      ctx.strokeStyle = r.correct ? '#c8ff2e' : '#f87171';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(cx, 224, w, 36);
+      ctx.fillStyle = r.correct ? '#c8ff2e' : '#fca5a5';
+      ctx.fillText(label, cx + 14, 248);
+      cx += w + 12;
+    });
+
+    /* 한 줄 팁 박스 */
+    ctx.fillStyle = '#151922';
+    ctx.fillRect(52, 286, 696, 92);
+    ctx.strokeStyle = '#2d3545';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(52, 286, 696, 92);
+
+    ctx.fillStyle = '#eef2f7';
+    ctx.font = '600 18px "Gothic A1", "Malgun Gothic", sans-serif';
+    var tipText = badgeObj.tip;
+    var maxChars = 42;
+    if (tipText.length <= maxChars) {
+      ctx.fillText(tipText, 72, 338);
+    } else {
+      ctx.fillText(tipText.slice(0, maxChars), 72, 326);
+      ctx.fillText(tipText.slice(maxChars, maxChars * 2), 72, 356);
+    }
+
+    /* 하단 워터마크 */
+    ctx.fillStyle = '#64748b';
+    ctx.font = '500 14px "Space Mono", monospace';
+    ctx.fillText('landofy.pages.dev · 구직자 합격 스튜디오 (체험용 문장 결과)', 52, 414);
+
+    return canvas.toDataURL('image/png');
+  }
+
   function renderResult(body) {
     body.textContent = '';
-    var score = state.results.filter(function (r) { return r.correct; }).length;
+    var badgeObj = pickBadge(state.results);
+    var score = badgeObj.score;
+    var best = updateBest(score);
+
+    var card = el('div', 'lf-duel-card');
 
     var head = el('div', 'lf-duel-head');
-    head.appendChild(el('span', 'lf-pill', '체험 결과'));
-    head.appendChild(el('span', 'lf-duel-progress num', score + ' / ' + ROUNDS));
-    body.appendChild(head);
-    body.appendChild(el('h3', 'lf-duel-result-title', '문장 대결 한 판, 끝!'));
-    body.appendChild(el('p', 'lf-duel-summary', summaryText(state.results)));
-    body.appendChild(el('p', 'lf-item-desc', '이 결과는 체험용 문장으로 본 감각 요약이에요. 실제 자소서 진단은 내 문장을 넣어야 정확해집니다.'));
+    head.appendChild(el('span', 'lf-pill', 'SENTENCE DUEL · 결과 배지'));
+    head.appendChild(el('span', 'lf-duel-progress num', score + ' / ' + ROUNDS + ' · 최고 ' + best + '/' + ROUNDS));
+    card.appendChild(head);
 
+    var hero = el('div', 'lf-duel-badge-hero');
+    var emblem = el('span', 'lf-duel-emblem');
+    emblem.innerHTML = badgeObj.profile.svg;
+    var meta = el('div', 'lf-duel-badge-meta');
+    meta.appendChild(el('h3', 'lf-duel-result-title', badgeObj.profile.title));
+    meta.appendChild(el('p', 'lf-duel-badge-sub', badgeObj.profile.sub));
+    hero.appendChild(emblem);
+    hero.appendChild(meta);
+    card.appendChild(hero);
+
+    var chips = el('div', 'lf-duel-chips');
+    state.results.forEach(function (r) {
+      var chip = el('span', 'lf-duel-chip ' + (r.correct ? 'is-ok' : 'is-miss'), '#' + r.pair.tag + (r.correct ? ' ✓' : ' ✗'));
+      chips.appendChild(chip);
+    });
+    card.appendChild(chips);
+
+    card.appendChild(el('p', 'lf-duel-summary', summaryText(state.results)));
+
+    var tipBox = el('div', 'lf-duel-tip');
+    tipBox.textContent = badgeObj.tip;
+    card.appendChild(tipBox);
+
+    card.appendChild(el('p', 'lf-item-desc', '체험용 문장으로 본 감각 배지예요. 실제 자소서 진단은 내 문장을 넣어 확인하세요.'));
+    body.appendChild(card);
+
+    /* 공유·저장 액션 */
+    var shareRow = el('div', 'lf-action-row lf-duel-share-row');
+    var savePngBtn = el('button', 'lf-btn', '결과 카드 PNG 저장');
+    savePngBtn.type = 'button';
+    savePngBtn.id = 'lf-duel-save-png';
+    savePngBtn.addEventListener('click', function () {
+      var url = buildSharePngDataUrl(badgeObj, state.results, best);
+      if (!url) return;
+      savePngBtn.setAttribute('data-last-png-len', String(url.length));
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'landofy-duel-' + badgeObj.profile.id + '.png';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      savePngBtn.textContent = 'PNG 저장 완료 ✓';
+      setTimeout(function () { savePngBtn.textContent = '결과 카드 PNG 저장'; }, 2200);
+    });
+
+    var copyBtn = el('button', 'lf-btn', '결과 문구 복사');
+    copyBtn.type = 'button';
+    copyBtn.id = 'lf-duel-copy';
+    copyBtn.addEventListener('click', function () {
+      var tagLine = state.results.map(function (r) { return '#' + r.pair.tag + (r.correct ? '✓' : '✗'); }).join(' ');
+      var shareText = '[랜도파이 문장 대결] ' + badgeObj.profile.title + ' (' + score + '/' + ROUNDS + ')\n' +
+        tagLine + '\n' + badgeObj.tip + '\nhttps://landofy.pages.dev/';
+      var done = function () {
+        copyBtn.textContent = '복사 완료 ✓';
+        setTimeout(function () { copyBtn.textContent = '결과 문구 복사'; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareText).then(done).catch(done);
+      } else {
+        done();
+      }
+    });
+    shareRow.appendChild(savePngBtn);
+    shareRow.appendChild(copyBtn);
+    body.appendChild(shareRow);
+
+    /* 다음 단계 액션 */
     var row = el('div', 'lf-action-row lf-duel-actions');
     var mine = el('button', 'lf-btn lime', '내 자소서로 해보기');
     mine.type = 'button';
@@ -148,6 +402,9 @@
       if (track) track.click();
       var draft = document.getElementById('lf-draft-text');
       if (draft) {
+        if (badgeObj.weakestTag && !draft.value.trim()) {
+          draft.setAttribute('placeholder', '방금 놓친 #' + badgeObj.weakestTag + ' 포인트를 중심으로 내 자소서 문단을 붙여 넣어 보세요.');
+        }
         draft.scrollIntoView({ behavior: 'smooth', block: 'center' });
         draft.focus({ preventScroll: true });
       }
