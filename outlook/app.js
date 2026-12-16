@@ -197,6 +197,7 @@
       })() +
       xlinks(it) +
       '<div class="art-f">' + sources(it) + '<span class="pn"><button type="button" data-go="-1" aria-label="이전 칼럼"' + (UI.item ? '' : ' disabled') + '>←</button><button type="button" data-go="1" aria-label="다음 칼럼"' + (UI.item < its.length - 1 ? '' : ' disabled') + '>다음 칼럼 →</button></span></div>';
+    if (window.JCSectorMotion) window.JCSectorMotion.enhance('outlook', el, it);
   }
 
   function renderSide() {
