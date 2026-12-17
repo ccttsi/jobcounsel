@@ -1,5 +1,5 @@
 import { PALETTE } from './palette.js';
-import { isSheetReady, drawSheetTile } from './sprite-loader.js';
+import { isSheetReady, drawSheetTile, isPixelAssetReady, drawPixelAsset } from './sprite-loader.js';
 
 /**
  * ALBARUSH (알바러시) — 100% Original Commercial-Safe Procedural Pixel-Art Asset Library
@@ -101,15 +101,6 @@ function drawRealWallClock(ctx, cx, cy, r) {
 export function drawBossPortrait(ctx, x, y, px, spriteId = 'boss_r', frame = 0, talking = false) {
   const r = (gx, gy, w, h, col) => pxRect(ctx, x, y, px, gx, gy, w, h, col);
   const bob = talking && frame % 2 === 1 ? -1 : 0;
-  const mouthOpen = talking && frame % 2 === 1;
-  const blink = !talking && frame % 16 === 0;
-  const isFemaleBoss = spriteId === 'boss_a' || spriteId === 'boss_s';
-  const skin = isFemaleBoss ? '#f7d4b8' : '#e6b892';
-  const skinHi = isFemaleBoss ? '#ffebd9' : '#f5d2b0';
-  const skinSh = isFemaleBoss ? '#d4a17e' : '#c28e67';
-  const skinDeep = '#915f44';
-  const ink = '#2d2233';
-
   const bgMap = {
     boss_r: ['#ffe8df', '#ffd4c4', '#fff5f0', '#ea4f36'],
     boss_i: ['#dcf5f2', '#bceae5', '#f0fbf9', '#0eaf9b'],
@@ -118,6 +109,27 @@ export function drawBossPortrait(ctx, x, y, px, spriteId = 'boss_r', frame = 0, 
     boss_e: ['#fff0d1', '#ffe0a3', '#fffaf0', '#f79617'],
     boss_c: ['#e0ecff', '#c2d8fc', '#f2f7ff', '#4d65b4'],
   };
+  const portKey = 'portrait_' + spriteId;
+  if (isPixelAssetReady(portKey)) {
+    const bg = bgMap[spriteId] || bgMap.boss_r;
+    r(0, 0, 48, 48, bg[0]);
+    r(2, 2, 44, 44, bg[1]);
+    r(4, 4, 40, 40, bg[2]);
+    drawPixelAsset(ctx, portKey, x + 2 * px, y + (2 + bob) * px, 44 * px, 44 * px);
+    ctx.strokeStyle = bg[3];
+    ctx.lineWidth = Math.max(2, px);
+    ctx.strokeRect(Math.round(x + px * 0.5), Math.round(y + px * 0.5), Math.round(47 * px), Math.round(47 * px));
+    return;
+  }
+
+  const mouthOpen = talking && frame % 2 === 1;
+  const blink = !talking && frame % 16 === 0;
+  const isFemaleBoss = spriteId === 'boss_a' || spriteId === 'boss_s';
+  const skin = isFemaleBoss ? '#f7d4b8' : '#e6b892';
+  const skinHi = isFemaleBoss ? '#ffebd9' : '#f5d2b0';
+  const skinSh = isFemaleBoss ? '#d4a17e' : '#c28e67';
+  const skinDeep = '#915f44';
+  const ink = '#2d2233';
   const [bgOut, bgMid, bgIn, bgAcc] = bgMap[spriteId] || bgMap.boss_r;
   r(0, 0, 48, 48, ink);
   r(1, 1, 46, 46, bgOut);
@@ -274,6 +286,14 @@ export function drawBossPortrait(ctx, x, y, px, spriteId = 'boss_r', frame = 0, 
  */
 export function drawLockerBackdrop(ctx, W, H, animTime = 0) {
   ctx.imageSmoothingEnabled = false;
+  if (isPixelAssetReady('locker_bg')) {
+    drawPixelAsset(ctx, 'locker_bg', 0, 0, W, H);
+    // Subtle warm lamp pulse shimmer
+    const pulse = 0.04 + 0.03 * Math.sin(animTime * 2.4);
+    ctx.fillStyle = `rgba(255, 240, 180, ${pulse.toFixed(3)})`;
+    ctx.fillRect(0, 0, W, Math.round(H * 0.42));
+    return;
+  }
   const g = Math.max(1, Math.round(W / 180));
   const p = (gx, gy, gw, gh, col) => {
     ctx.fillStyle = col;
@@ -394,6 +414,17 @@ export function drawStoreInterior(ctx, W, H, store, animTime = 0, skyMode = 'aut
   ctx.imageSmoothingEnabled = false;
   const sid = (store && store.id) || 'store-1';
   const accent = (store && store.accent) || '#ea4f36';
+  const interiorKey = 'interior_' + sid.replace('-', '_');
+  if (isPixelAssetReady(interiorKey)) {
+    drawPixelAsset(ctx, interiorKey, 0, 0, W, H);
+    // Subtle warm store atmosphere tint + crisp dark floor vignette for high readability
+    const phase = getSkyPhase(skyMode);
+    if (phase === 'night') {
+      ctx.fillStyle = 'rgba(18, 22, 46, 0.08)';
+      ctx.fillRect(0, 0, W, H);
+    }
+    return;
+  }
   const wallH = Math.round(H * 0.27);
   const frame = Math.floor(animTime * 4);
   const fr = (x, y, w, h, col) => {
@@ -708,9 +739,9 @@ export function drawZoneStation(ctx, storeId, zoneId, zx, zy, zw, zh, animTime =
 
   // Grounded 2.5D architectural floor bay mat + soft contact shadow
   const bayH = Math.max(44, zh - 30);
-  fr(zx + 6, zy + 6, zw - 12, bayH, 'rgba(24, 38, 48, 0.12)');
-  fr(zx + 4, zy + 4, zw - 8, bayH - 2, 'rgba(255, 253, 247, 0.42)');
-  ctx.strokeStyle = isFocused ? 'rgba(234, 79, 54, 0.45)' : 'rgba(41, 64, 75, 0.22)';
+  fr(zx + 6, zy + 6, zw - 12, bayH, 'rgba(20, 24, 34, 0.22)');
+  fr(zx + 4, zy + 4, zw - 8, bayH - 2, 'rgba(255, 251, 242, 0.26)');
+  ctx.strokeStyle = isFocused ? 'rgba(244, 184, 41, 0.85)' : 'rgba(255, 253, 247, 0.45)';
   ctx.lineWidth = 2;
   ctx.strokeRect(Math.round(zx + 5), Math.round(zy + 5), Math.round(zw - 10), Math.round(bayH - 4));
 
@@ -723,6 +754,11 @@ export function drawZoneStation(ctx, storeId, zoneId, zx, zy, zw, zh, animTime =
     fr(zx + zw - bl - 2, zy + 2, bl, 3, brCol); fr(zx + zw - 5, zy + 2, 3, bl, brCol);
     fr(zx + 2, zy + bayH + 1, bl, 3, brCol); fr(zx + 2, zy + bayH + 4 - bl, 3, bl, brCol);
     fr(zx + zw - bl - 2, zy + bayH + 1, bl, 3, brCol); fr(zx + zw - 5, zy + bayH + 4 - bl, 3, bl, brCol);
+  }
+
+  // When Hi-Bit illustrated store interior is loaded, keep the lush interior unobstructed
+  if (isPixelAssetReady('interior_' + String(storeId || '').replace('-', '_'))) {
+    return;
   }
 
   // Scale all 24 bespoke 16-bit workstations cleanly (~1.45x on desktop = 2.1x area!)
@@ -2083,6 +2119,110 @@ export function drawDowntownStreet(ctx, W, H, stores, selectedStoreId, hoveredSt
   const phase = getSkyPhase(skyMode);
   const isLit = phase === 'night' || phase === 'sunset';
   const frame = Math.floor(animTime * 4);
+
+  // Hi-Bit 480x240 Twilight Shopping Street Diorama fast path
+  if (isPixelAssetReady('street_diorama')) {
+    drawPixelAsset(ctx, 'street_diorama', 0, 0, W, H);
+
+    // Real-time sky/time-of-day atmospheric glaze
+    if (phase === 'day') {
+      ctx.fillStyle = 'rgba(255, 248, 224, 0.14)';
+      ctx.fillRect(0, 0, W, H);
+    } else if (phase === 'dawn') {
+      ctx.fillStyle = 'rgba(242, 130, 150, 0.12)';
+      ctx.fillRect(0, 0, W, H);
+    } else if (phase === 'sunset') {
+      ctx.fillStyle = 'rgba(249, 148, 66, 0.12)';
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    // Twinkling pixel stars in top twilight strip
+    if (isLit) {
+      const starCoords = [[32, 10], [88, 16], [176, 8], [292, 14], [430, 10], [568, 12], [690, 9], [820, 14], [912, 10]];
+      starCoords.forEach(([sx, sy], idx) => {
+        const bright = ((frame + idx) % 5) === 0;
+        ctx.fillStyle = bright ? '#fff8b8' : 'rgba(255, 240, 180, 0.55)';
+        ctx.fillRect(sx, sy, bright ? 4 : 2, bright ? 4 : 2);
+      });
+    }
+
+    // 6 exact 2x3 clickable storefront hitboxes aligned to street_diorama.png
+    const shopList = Array.isArray(stores) ? stores : [];
+    const shopRects = [];
+    const colW = Math.round(W * 0.30);
+    const colXs = [Math.round(W * 0.03), Math.round(W * 0.35), Math.round(W * 0.67)];
+    const rowYs = [Math.round(H * 0.08), Math.round(H * 0.57)];
+    const rowH = Math.round(H * 0.37);
+
+    shopList.slice(0, 6).forEach((st, i) => {
+      const col = i % 3;
+      const row = Math.floor(i / 3);
+      const rx = colXs[col];
+      const ry = rowYs[row];
+      const rw = colW;
+      const rh = rowH;
+      const isSel = st.id === selectedStoreId;
+      const isHov = st.id === hoveredStoreId;
+
+      shopRects.push({
+        storeId: st.id,
+        x: rx,
+        y: ry,
+        w: rw,
+        h: rh,
+        anchorX: (rx + rw / 2) / W,
+        anchorY: ry / H,
+      });
+
+      // Live Hi-Bit Boss standing proudly at storefront entrance
+      if (drawBossFn && st.boss) {
+        drawBossFn(ctx, rx + rw - 66, ry + rh - 62, 3, st.boss.spriteId, (frame + i) % 2);
+      }
+
+      // Crisp Korean pixel signboard pill at top of storefront
+      const signW = Math.min(rw - 24, 158);
+      const signH = 24;
+      const signX = Math.round(rx + (rw - signW) / 2);
+      const signY = ry + 6;
+      ctx.fillStyle = 'rgba(20, 18, 30, 0.86)';
+      ctx.fillRect(signX, signY, signW, signH);
+      ctx.strokeStyle = isSel || isHov ? '#f9c22b' : (st.accent || '#f4b829');
+      ctx.lineWidth = 2;
+      ctx.strokeRect(signX + 1, signY + 1, signW - 2, signH - 2);
+      ctx.fillStyle = '#fffdf7';
+      ctx.font = 'bold 13px "DungGeunMo", "Galmuri14", "Galmuri11", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(st.shortName || st.name, signX + Math.round(signW / 2), signY + 13, signW - 10);
+
+      // Career stamp badge if cleared
+      if (careerStores && careerStores[st.id] && careerStores[st.id].clears > 0) {
+        ctx.fillStyle = '#0f766e';
+        ctx.fillRect(rx + 8, ry + 8, 22, 20);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 12px monospace';
+        ctx.fillText('★', rx + 19, ry + 19);
+      }
+
+      // Crisp golden selection / hover pixel highlight border
+      if (isSel || isHov) {
+        ctx.strokeStyle = isSel ? '#f9c22b' : '#ffffff';
+        ctx.lineWidth = isSel ? 4 : 2;
+        ctx.strokeRect(rx + 2, ry + 2, rw - 4, rh - 4);
+      }
+    });
+
+    // Animated Kenney pedestrians strolling along the center crosswalk sidewalk
+    if (isSheetReady('rpg_urban')) {
+      const roadY = Math.round(H * 0.485);
+      for (let pi = 0; pi < 3; pi++) {
+        const pxPos = ((animTime * (22 + pi * 7) + pi * 310) % (W + 40)) - 20;
+        drawSheetTile(ctx, 'rpg_urban', 24, (pi % 6) * 3 + (frame % 3), pxPos, roadY, 24, 24, false);
+      }
+    }
+
+    return shopRects;
+  }
 
   const p = (gx, gy, gw, gh, col) => {
     ctx.fillStyle = col;

@@ -2699,7 +2699,7 @@ function bindEvents() {
           const curX = Math.round(startX + (endX - startX) * ease);
           const curY = Math.round(stY + stH - 16 * pPx + 2) - (atStation ? 0 : Math.round(Math.sin(moveNorm * Math.PI) * 5));
           const walkFrame = atStation ? 0 : Math.floor(paceDemoPhase * 8) % 4;
-          drawPlayerSprite(ctx, curX, curY, pPx, st.profile || {}, walkFrame);
+          drawPlayerSprite(ctx, curX, curY, pPx, st.profile || {}, walkFrame, !goingRight);
 
           if (atStation) {
             const popY = Math.round(stY - 4 - stationProgress * 14);

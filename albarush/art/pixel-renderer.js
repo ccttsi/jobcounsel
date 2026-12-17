@@ -19,6 +19,7 @@ import {
   drawStoreMiniGameArena,
   drawDeckStoreDiorama,
 } from './pixel-assets.js';
+import { isPixelAssetReady, drawPixelAsset, getRecoloredPlayerCanvas } from './sprite-loader.js';
 
 export {
   drawBossPortrait,
@@ -80,7 +81,7 @@ const BOSS_PALETTES = {
  *  - Male: broader shoulders, sculpted jaw, sharp brows & realistic eyes (NO eye glint, NO blush), 4 male hairstyles.
  *  - Female: narrower shoulders, softer chin, cinched waist, eyelashes + eye glint + soft blush, 4 female hairstyles + optional pleated skirt.
  */
-export function drawPlayerSprite(ctx, x, y, px, profile = {}, frame = 0) {
+export function drawPlayerSprite(ctx, x, y, px, profile = {}, frame = 0, flipX = false) {
   const skin = SKIN_RAMPS[profile.skinTone != null ? profile.skinTone : 1] || SKIN_RAMPS[1];
   const hair = HAIR_RAMPS[profile.hair || 0] || HAIR_RAMPS[0];
   const outfit = OUTFIT_RAMPS[profile.outfit || 0] || OUTFIT_RAMPS[0];
@@ -91,15 +92,61 @@ export function drawPlayerSprite(ctx, x, y, px, profile = {}, frame = 0) {
   const outfitIdx = profile.outfit || 0;
   const accessory = profile.accessory || 0;
 
-  const ink = '#2a1f36';
-  const faceOut = skin.deep;
-
   const u = Math.max(1, px * 0.25);
   const f4 = Math.abs(frame) % 4;
   const bob = f4 === 1 || f4 === 3 ? -1 : 0;
-  const sway = f4 === 1 ? -1 : f4 === 3 ? 1 : 0;
   const ox = x + 8 * px - 24 * u;
   const oy = y + 16 * px - 62 * u;
+
+  // Hi-Bit 48x64 JRPG Pixel-Art Sprite fast path
+  const pKey = isFemale ? 'player_female' : 'player_male';
+  if (isPixelAssetReady(pKey)) {
+    const sw = Math.round(48 * u);
+    const sh = Math.round(64 * u);
+    const sx = Math.round(ox);
+    const sy = Math.round(oy + bob * u);
+    // Grounded soft contact shadow
+    ctx.fillStyle = 'rgba(28, 22, 42, 0.28)';
+    ctx.fillRect(Math.round(ox + 12 * u), Math.round(oy + 59 * u), Math.round(24 * u), Math.round(4 * u));
+    ctx.fillRect(Math.round(ox + 15 * u), Math.round(oy + 58 * u), Math.round(18 * u), Math.round(6 * u));
+
+    const rec = getRecoloredPlayerCanvas(isFemale ? 'female' : 'male', profile, hair.base, outfit.base, bottom.base);
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    if (flipX) {
+      ctx.translate(sx + sw, sy);
+      ctx.scale(-1, 1);
+    } else {
+      ctx.translate(sx, sy);
+    }
+    if (rec) {
+      ctx.drawImage(rec, 0, 0, rec.width, rec.height, 0, 0, sw, sh);
+    } else {
+      drawPixelAsset(ctx, pKey, 0, 0, sw, sh);
+    }
+
+    // Crisp pixel accessory overlays (glasses / sunglasses / headphones)
+    const ar = (gx, gy, gw, gh, col) => {
+      ctx.fillStyle = col;
+      ctx.fillRect(Math.round(gx * u), Math.round(gy * u), Math.max(1, Math.round(gw * u)), Math.max(1, Math.round(gh * u)));
+    };
+    if (accessory === 1) {
+      ar(16, 17, 7, 5, '#1d1626'); ar(25, 17, 7, 5, '#1d1626'); ar(23, 19, 2, 1, '#1d1626');
+      ar(17, 18, 5, 3, 'rgba(220,245,255,0.45)'); ar(26, 18, 5, 3, 'rgba(220,245,255,0.45)');
+    } else if (accessory === 2) {
+      ar(15, 17, 8, 5, '#14121d'); ar(25, 17, 8, 5, '#14121d'); ar(23, 18, 2, 2, '#14121d');
+      ar(17, 18, 2, 1, '#8fd3ff'); ar(27, 18, 2, 1, '#8fd3ff');
+    } else if (profile.commuteItem === 2) {
+      ar(12, 14, 3, 7, '#24182b'); ar(33, 14, 3, 7, '#24182b');
+      ar(13, 15, 2, 5, '#ea4f36'); ar(33, 15, 2, 5, '#ea4f36');
+    }
+    ctx.restore();
+    return;
+  }
+
+  const ink = '#2a1f36';
+  const faceOut = skin.deep;
+  const sway = f4 === 1 ? -1 : f4 === 3 ? 1 : 0;
 
   const r = (gx, gy, w, h, col) => {
     ctx.fillStyle = col;
@@ -537,16 +584,24 @@ export function drawPlayerSprite(ctx, x, y, px, profile = {}, frame = 0) {
  * Distinct silhouettes, expressive faces, bespoke layered clothing & held signature props!
  */
 export function drawBossSprite(ctx, x, y, px, spriteId = 'boss_r', frame = 0) {
+  const u = Math.max(1, px * 0.25);
+  const bob = Math.abs(frame) % 2 === 0 ? 0 : -1;
+  const ox = x + 8 * px - 24 * u;
+  const oy = y + 16 * px - 62 * u;
+
+  if (isPixelAssetReady(spriteId)) {
+    ctx.fillStyle = 'rgba(28, 22, 42, 0.28)';
+    ctx.fillRect(Math.round(ox + 12 * u), Math.round(oy + 59 * u), Math.round(24 * u), Math.round(4 * u));
+    drawPixelAsset(ctx, spriteId, ox, oy + bob * u, 48 * u, 64 * u);
+    return;
+  }
+
   const pal = BOSS_PALETTES[spriteId] || BOSS_PALETTES.boss_r;
   const skin = pal.female ? '#f7d4b8' : '#e6b892';
   const skinHi = pal.female ? '#ffebd9' : '#f5d2b0';
   const skinSh = pal.female ? '#d4a17e' : '#c28e67';
   const skinDeep = '#915f44';
   const ink = '#2a1f36';
-  const u = Math.max(1, px * 0.25);
-  const bob = Math.abs(frame) % 2 === 0 ? 0 : -1;
-  const ox = x + 8 * px - 24 * u;
-  const oy = y + 16 * px - 62 * u;
 
   const r = (gx, gy, w, h, col) => {
     ctx.fillStyle = col;
