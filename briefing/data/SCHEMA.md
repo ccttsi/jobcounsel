@@ -22,7 +22,7 @@
 | `briefing/data/briefing.json` | 피클 | 엔진 | **오늘 자** 데이터. 항상 최신 1건. |
 | `briefing/data/archive/YYYY-MM-DD.json` | 피클 | 엔진(지난 브리핑) | 그날의 `briefing.json`을 **그대로 복사한 스냅샷**. 형식은 `briefing.json`과 100% 동일. |
 | `briefing/data/chain.json` | `build_index.py` | 엔진(연결고리) | 날짜별 카드에서 만든 파생 색인. 「연결고리」 시트가 이 파일 하나만 받습니다. |
-| `briefing/data/labor-walk.json` | `build_index.py` | `/labor/` | `labor_walk: true` 카드만 모은 실기사 색인(날짜·제목·갈래·출처·본문 `text`·`key_numbers`). `/labor/`는 이 파일 하나로 날짜 고르기·실기사 목록·출처를 그립니다. |
+| `briefing/data/labor-walk.json` | `build_index.py` | `/labor/` | `labor_walk: true` 카드만 모은 실기사 색인(날짜·제목·갈래·출처·본문 `text`·`key_numbers`). `/labor/`는 이 파일 하나로 날짜 고르기·실기사 목록·출처를 그립니다. 07:00 지면이 23:00 해외판 카드를 보존해 같은 기사가 두 날짜에 실리면, 뒤 날짜 사본에는 `carried_from`(`{date, card_id}`)을 달고 `dates`·`counts`·목록에서 뺍니다 — 기사는 처음 실린 날짜에 한 번만 서고, 딥링크(`?date=&card=`)는 그 사본으로도 열립니다. |
 | `briefing/data/SCHEMA.md` | 사람·피클 | 엔진 구현자 | 이 문서. |
 
 - 엔진 진입점은 **항상 `briefing/data/briefing.json`** 하나입니다. `fetch('data/briefing.json')` (엔진이 `/briefing/index.html`이면 상대경로 `../briefing/data/briefing.json` 또는 `data/../briefing/data/...`가 아니라 **`briefing/data/briefing.json`을 사이트 루트 기준으로** 지정).
