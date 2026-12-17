@@ -121,6 +121,11 @@ body {
   font: var(--t16)/1.62 var(--sans); letter-spacing: -.012em;
   word-break: keep-all; overflow-wrap: anywhere;
 }
+html[data-theme="light"]:not([data-jc-tone="sepia"]) body {
+  background-image: url("/desk/assets/mist-mat.webp");
+  background-size: 320px 320px;
+  background-repeat: repeat;
+}
 button, textarea, input, select { font: inherit; color: inherit; letter-spacing: inherit; }
 a { color: inherit; }
 ul { list-style: none; margin: 0; padding: 0; }
