@@ -224,7 +224,11 @@ def main():
     save(os.path.join(ROOT, "chain.json"), out)
 
     # labor-walk.json — 노동시장 산책(/labor/)이 한 번에 받는 실기사 색인
+    # 07:00 지면은 23:00 해외판 카드를 그대로 보존하므로(SCHEMA 실행 규칙 1항) 같은 기사가 두 날짜에
+    # 실린다. 같은 자료는 처음 실린 날짜에 한 번만 목록에 세우고, 뒤 날짜의 사본은 `carried_from`으로
+    # 표시해 둔다(딥링크·xlink_sim은 그대로 찾을 수 있게 남긴다).
     seen, articles = set(), []
+    first_seen = {}   # (제목, 원문 URL) -> 처음 실린 (날짜, 카드 ID)
     for p in sorted(bfiles) + ([bp] if os.path.exists(bp) else []):
         d = load(p)
         date = (d.get("edition") or {}).get("date") or os.path.basename(p)[:10]
@@ -242,6 +246,10 @@ def main():
             text = what + ("\n\n" + ev if ev else "")
             if not text:
                 continue
+            item_key = (c.get("title"), src.get("source_url"))
+            carried = first_seen.get(item_key) if src.get("source_url") else None
+            if carried is None and src.get("source_url"):
+                first_seen[item_key] = (date, c.get("id"))
             articles.append({
                 "date": date,
                 "card_id": c.get("id"),
@@ -261,16 +269,19 @@ def main():
                 "license_type": (src.get("license") or {}).get("type"),
                 "key_numbers": c.get("key_numbers") or [],
                 "text": text,
+                **({"carried_from": {"date": carried[0], "card_id": carried[1]}} if carried else {}),
             })
     articles.sort(key=lambda a: (a["order"] or 0))
     articles.sort(key=lambda a: a["date"], reverse=True)
-    ldates = sorted({a["date"] for a in articles}, reverse=True)
-    counts = {x: sum(1 for a in articles if a["date"] == x) for x in ldates}
+    shown = [a for a in articles if "carried_from" not in a]   # 목록·건수는 처음 실린 날짜만 센다
+    ldates = sorted({a["date"] for a in shown}, reverse=True)
+    counts = {x: sum(1 for a in shown if a["date"] == x) for x in ldates}
     lw = {
         "schema_version": SCHEMA,
         "generated_at": NOW.replace(microsecond=0).isoformat(),
         "note": "briefing.json·archive/*.json의 카드 중 labor_walk:true(고용·임금·직무·정책 등)를 모은 실기사 색인. "
-                "본문은 카드의 「무슨 일·수치·근거」를 그대로 옮긴 우리 말 요약이며 원문 문장이 아니다.",
+                "본문은 카드의 「무슨 일·수치·근거」를 그대로 옮긴 우리 말 요약이며 원문 문장이 아니다. "
+                "07:00 지면이 23:00 해외판 카드를 보존해 두 날짜에 같은 기사가 실리면, 뒤 날짜 사본에는 carried_from을 달고 목록·건수에서 뺀다(처음 실린 날짜에 한 번만).",
         "dates": ldates,
         "counts": counts,
         "articles": articles,
@@ -280,7 +291,8 @@ def main():
     print("briefing dates:", len(bdates), bdates[-1] if bdates else "-", "~", bdates[0] if bdates else "-")
     print("news dates:", len(ndates), ndates[-1] if ndates else "-", "~", ndates[0] if ndates else "-")
     print("themes:", {k: len(v["items"]) for k, v in themes.items()})
-    print("labor-walk:", len(articles), "articles on", len(ldates), "dates")
+    print("labor-walk:", len(shown), "articles on", len(ldates), "dates",
+          f"(다른 날 지면 사본 {len(articles) - len(shown)}건은 carried_from)")
 
 
 if __name__ == "__main__":

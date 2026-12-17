@@ -539,12 +539,13 @@ function lwBlock(){
     '<div class="lwpick"><label for="lwDate">날짜</label><select id="lwDate">'+LW.dates.map(function(x){
       return '<option value="'+esc(x)+'"'+(x===d?' selected':'')+'>'+esc(lwLabel(x))+' · '+(LW.counts&&LW.counts[x]||0)+'건</option>';
     }).join('')+'</select></div>'+
+    '<p class="fine">같은 기사가 여러 지면에 실리면 처음 실린 날짜에 한 번만 보여 줍니다.</p>'+
     '<ul class="samples lw" id="lwList"></ul>';
 }
 function renderLWList(date){
   var box=$('lwList');if(!box||!LW)return;
   lwDate=date||lwDate||LW.dates[0];
-  var list=(LW.articles||[]).filter(function(a){return a.date===lwDate;});
+  var list=(LW.articles||[]).filter(function(a){return a.date===lwDate&&!a.carried_from;});
   box.innerHTML=list.map(function(a){
     var on=!!(lwCur&&lwCur.date===a.date&&lwCur.card_id===a.card_id);
     return '<li><button type="button" data-lw="'+esc(a.date+'|'+a.card_id)+'" aria-pressed="'+on+'">'+
@@ -553,9 +554,11 @@ function renderLWList(date){
       '<span class="mt">'+esc(a.source_name||'')+(a.published_at?' · '+esc(a.published_at):'')+'</span></button></li>';
   }).join('');
 }
+function lwHome(a){return (a.carried_from&&a.carried_from.date)||a.date;}   /* 처음 실린 날짜 */
 function lwsrc(a){
-  var tr=a.track==='B'?'B · 사실만':'A · 재가공';
-  return '<div class="lwsrc"><span class="k">데일리 브리핑 · <b class="num">'+esc(lwLabel(a.date))+'</b></span>'+
+  var tr=a.track==='B'?'B · 사실만':'A · 재가공', home=lwHome(a);
+  return '<div class="lwsrc"><span class="k">데일리 브리핑 · <b class="num">'+esc(lwLabel(home))+'</b>'+
+    (a.carried_from?'<span class="muted"> · '+esc(lwLabel(a.date))+' 지면에도 함께 실림</span>':'')+'</span>'+
     '<span class="tr" title="데일리 브리핑 카드의 저작권 트랙">'+tr+'</span>'+
     '<span class="t">'+esc(a.title)+'</span>'+
     '<span class="acts"><a href="../briefing/?date='+encodeURIComponent(a.date)+'#'+encodeURIComponent(a.card_id)+'">그날 지면 →</a>'+
@@ -565,7 +568,8 @@ function pickLW(key){
   var a=LWBY[key];if(!a)return;
   lwCur=a;newsText=a.text;
   var ta=$('nt');if(ta)ta.value=a.text;
-  if(a.date!==lwDate){lwDate=a.date;var sel=$('lwDate');if(sel)sel.value=a.date;renderLWList(a.date);}
+  var hd=lwHome(a);   /* 다른 지면에 함께 실린 사본은 처음 실린 날짜 목록으로 간다 */
+  if(hd!==lwDate){lwDate=hd;var sel=$('lwDate');if(sel)sel.value=hd;renderLWList(hd);}
   try{history.replaceState(null,'','?date='+a.date+'&card='+a.card_id+'#news');}catch(e){}
   showResult(true);
   toast('빨간 펜으로 읽을 실기사를 넣었습니다.');
