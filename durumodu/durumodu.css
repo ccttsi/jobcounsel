@@ -91,6 +91,22 @@ body {
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
 }
+html:not([data-theme="dark"]) body {
+  background-image: url("/durumodu/assets/gazette-grain.webp");
+  background-size: 320px 320px;
+  background-repeat: repeat;
+}
+.dm-ed-seal {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex: none;
+  vertical-align: middle;
+}
+html[data-theme="dark"] .dm-ed-seal {
+  filter: brightness(1.35) saturate(1.1);
+}
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 @keyframes dmRise {
