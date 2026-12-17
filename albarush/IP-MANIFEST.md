@@ -61,8 +61,8 @@
 
 
 ## 2026-12-17 — Hi-Bit 16/32-bit Pixel Art Overhaul (`/albarush/assets/pixel/*.png`)
-- **자산 목록 (22개 PNG · 총 ~212.8 KB)**:
-  - 플레이어 스프라이트(2): `player_male.png`, `player_female.png` (`48×64` RGBA, 48색 양자화)
-  - 사장님 스프라이트(6) & 초상화(6): `boss_r/i/a/s/e/c.png` (`48×64`), `portrait_boss_r/i/a/s/e/c.png` (`48×48`)
-  - 배경·디오라마(8): `locker_bg.png` (`180×180`), `street_diorama.png` (`480×240`), `interior_store_1~6.png` (`320×170`)
-- **출처·권리**: 100% 자체 생성(Antigravity 내장 Nano Banana `image-generator` 11종 + Python Pillow 정밀 픽셀 양자화·크로마키 정제 및 `interior_store_4.png` 핸드크래프트 제작). 제3자 저작물·캐릭터·로고·트레이싱 0건, 상업적 이용 가능.
+- **자산 목록 (22개 PNG · 총 ~380.5 KB)**:
+  - 플레이어 스프라이트(2): `player_male.png`, `player_female.png` (`64×84` RGBA, 64색 양자화)
+  - 사장님 개별 스프라이트(6) & 초상화(6): `boss_r/i/a/s/e/c.png` (`64×84` RGBA), `portrait_boss_r/i/a/s/e/c.png` (`64×64` RGBA)
+  - 배경·디오라마(8): `locker_bg.png` (`240×240`), `street_diorama.png` (`480×240`), `interior_store_1~6.png` (`400×212`, 96색 인덱스 PNG — 4번 가게 동네 북&펫라운지 포함 전 6매장 완성)
+- **출처·권리**: 100% 자체 생성(Antigravity 내장 Nano Banana `image-generator` 16종 개별 원화 + Python Pillow 코너 플러드필 크로마키·마젠타 프린지 제거·정밀 픽셀 양자화, 폴백 0건). 제3자 저작물·캐릭터·로고·트레이싱 0건, 상업적 이용 가능.
