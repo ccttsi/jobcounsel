@@ -391,6 +391,29 @@ html[data-jc-tone="sepia"] .lf-brand-sub {
   border: 1px solid var(--border-strong);
   border-radius: 12px;
   min-height: auto;
+  overflow: hidden;
+}
+.lf-deck::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: url("/landofy/assets/rack-panel-tex.webp") center/256px repeat;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 0;
+}
+html[data-theme="light"] .lf-deck::before {
+  opacity: 0.05;
+  filter: invert(1);
+}
+html[data-theme="sepia"] .lf-deck::before {
+  opacity: 0.05;
+  filter: sepia(0.5) invert(0.85);
+}
+.lf-deck > * {
+  position: relative;
+  z-index: 1;
 }
 .lf-deck[hidden] { display: none; }
 .lf-turntable {
@@ -447,6 +470,7 @@ html[data-jc-tone="sepia"] .lf-brand-sub {
   100% { transform: scale(1) rotate(0deg); }
 }
 .lf-vinyl { width: 100%; height: 100%; animation: lfVinylSpin 24s linear infinite; }
+.lf-vinyl-img { display: block; border-radius: 50%; object-fit: cover; }
 .lf-ring-svg { position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); transform: rotate(-90deg); pointer-events: none; }
 .lf-ring-bg { fill: none; stroke: var(--border); stroke-width: 2.5; }
 .lf-ring-fg { fill: none; stroke: var(--lime); stroke-width: 3; stroke-linecap: round; transition: stroke-dashoffset 420ms cubic-bezier(.2, .9, .3, 1); }
