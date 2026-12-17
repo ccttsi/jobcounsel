@@ -3645,7 +3645,7 @@ v27 과 설정·토큰·마이크로배치가 사실상 같고(프롬프트 909,
 
 | # | 확인 | 결과 |
 | --- | --- | --- |
-| ① | 평가 데이터셋 파일 | 원격 `ccttsi/witw-ftn4-eval-v30` = **7파일**. `ftn4_inputs.jsonl` 을 내려받아 **248행 · 2,322,441B · sha256_16 `281f1c8ad2f8579e`** — 로컬 판과 바이트까지 같음. 모델이 답하는 문항이 **248**이고 **54문은 거절**이라 앞단 거르개가 답합니다(성적표 302문 = 248 + 54) |
+| ① | 평가 데이터셋 파일 | 원격 `ccttsi/witw-ftn4-eval-v30` = **7파일**. `ftn4_inputs.jsonl` 을 내려받아 **248행 · 2,322,441B · sha256_16 `281f1c8ad2f8579e`** — 로컬 판과 바이트까지 같음. 모델이 답하는 문항이 **248**이고 **54문은 거절**이라 앞단 거르개가 답합니다(성적표 302문 = 248 + 54). **필수 키 13개**(`id`·`system`·`user`·`qtype`·`type`·`evidence`·`exclude`·`expect_sectors`·`gate`·`must`·`refuse`·`schema`·`split`)가 **248행 모두**에 있고, `system` 은 **2,475자 한 가지**(지침 불변) · `qtype` 은 guide **81** · policy **71** · counsel **50** · calc **46** · `evidence` 5조각 · `user` 424~2,455자(중앙 1,337) |
 | ② | 어댑터 | 원격 `adapter_config.json` = 로컬 `out/adapter` 판과 바이트 같음(r16 · α32 · `Qwen/Qwen3-4B-Instruct-2507` · `inference_mode true`) · `adapter_model.safetensors` **132,187,888B** · `tokenizer.json`·`tokenizer_config.json`·`chat_template.jinja` 도 데이터셋에 있음 |
 | ③ | 학습 커널 | `ccttsi/ftn-3-qlora-v1` 상태 **`COMPLETE`**(버전 32 — 어댑터를 만든 그 판) |
 | ④ | 추론 커널 폴더 | `kernel-metadata.json` = `ccttsi/ftn-4-compare-v30` · `FTN-4 compare v30` · private · **GPU** · internet · `dataset_sources: [ccttsi/witw-ftn4-eval-v30]` · `code_file: ftn4_infer.ipynb`. `ccttsi/ftn-4-compare-v30` 은 **Kaggle 에 아직 없습니다** — 푸시가 새로 만들고 v29 처럼 «버전 1» 이 됩니다 |
