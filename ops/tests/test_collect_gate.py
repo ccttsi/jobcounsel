@@ -300,6 +300,140 @@ class MetadataTest(unittest.TestCase):
         self.assertTrue(any("2028-01-01" in line for line in result.blocked), result.blocked)
 
 
+class BriefingCarryoverTest(unittest.TestCase):
+    """브리핑 회차·이월 가드(2026-12-19 시행) — SCHEMA §10-4.
+
+    07:00 실행은 전날 23:00 해외판 카드를 보존하므로 아침 상태의 해외판 카드는 하루 전
+    회차가 정상이다. 이틀 이상 전이거나 한 호에 회차가 섞이면 막고, 시행일 전 보관본은
+    참고만 남겨 기존 아카이브를 깨지 않는지 함께 본다.
+    """
+    ISSUE = "2026-12-20"
+    KR = "br-20261220-0712"
+    GLOBAL_TODAY = "br-20261220-2310"
+    GLOBAL_YESTERDAY = "br-20261219-2305"
+    GLOBAL_OLD = "br-20261218-2308"
+
+    def _card(self, card_id, order, edition, run_id, **overrides):
+        day = f"{run_id[3:7]}-{run_id[7:9]}-{run_id[9:11]}"
+        stamp = f"{day}T{run_id[12:14]}:{run_id[14:16]}:00+09:00"
+        card = briefing_card(
+            id=card_id,
+            order=order,
+            edition=edition,
+            run_id=run_id,
+            updated_at=stamp,
+            title=f"기사 {card_id}",
+            source=briefing_card()["source"] | {
+                "source_id": f"src_{card_id}",
+                "source_url": f"https://www.korea.kr/briefing/{card_id}",
+            },
+        )
+        card.update(overrides)
+        return card
+
+    def _doc(self, cards, runs=None, issue=None):
+        issue = issue or self.ISSUE
+        doc = briefing(cards, updated_at=f"{issue}T23:30:00+09:00", edition={"date": issue})
+        if runs is not None:
+            doc["runs"] = runs
+        return doc
+
+    def _runs(self, global_status="ok", global_last_ok="2026-12-20"):
+        return {
+            "kr-0700": {"status": "ok", "last_ok": self.ISSUE, "run_id": self.KR},
+            "global-2300": {
+                "status": global_status,
+                "last_ok": global_last_ok,
+                "run_id": self.GLOBAL_TODAY if global_last_ok == self.ISSUE else "br-20261219-2305",
+            },
+        }
+
+    def test_morning_state_with_yesterdays_global_passes(self):
+        cards = [self._card("c01", 1, "kr-0700", self.KR),
+                 self._card("c02", 2, "global-2300", self.GLOBAL_YESTERDAY)]
+        result = check_document(self._doc(cards, self._runs(global_last_ok="2026-12-19")))
+        self.assertTrue(result.ok, result.blocked)
+
+    def test_evening_state_with_todays_global_passes(self):
+        cards = [self._card("c01", 1, "kr-0700", self.KR),
+                 self._card("c02", 2, "global-2300", self.GLOBAL_TODAY)]
+        result = check_document(self._doc(cards, self._runs()))
+        self.assertTrue(result.ok, result.blocked)
+
+    def test_carried_over_global_two_days_old_is_blocked(self):
+        cards = [self._card("c01", 1, "kr-0700", self.KR),
+                 self._card("c02", 2, "global-2300", self.GLOBAL_OLD)]
+        result = check_document(self._doc(cards, self._runs(global_last_ok="2026-12-19")))
+        self.assertFalse(result.ok)
+        self.assertTrue(any("이월된 옛 global-2300 카드" in line for line in result.blocked), result.blocked)
+
+    def test_mixed_global_run_ids_are_blocked(self):
+        cards = [self._card("c01", 1, "kr-0700", self.KR),
+                 self._card("c02", 2, "global-2300", self.GLOBAL_YESTERDAY),
+                 self._card("c03", 3, "global-2300", self.GLOBAL_TODAY)]
+        result = check_document(self._doc(cards, self._runs()))
+        self.assertFalse(result.ok)
+        self.assertTrue(any("이전 회차가 섞여" in line or "이전 회차 잔존" in line for line in result.blocked),
+                        result.blocked)
+
+    def test_yesterdays_global_left_after_todays_success_is_blocked(self):
+        cards = [self._card("c01", 1, "kr-0700", self.KR),
+                 self._card("c02", 2, "global-2300", self.GLOBAL_YESTERDAY)]
+        result = check_document(self._doc(cards, self._runs()))
+        self.assertFalse(result.ok)
+        self.assertTrue(any("이전 회차 잔존" in line for line in result.blocked), result.blocked)
+
+    def test_runs_ok_with_stale_last_ok_is_blocked(self):
+        cards = [self._card("c01", 1, "kr-0700", self.KR),
+                 self._card("c02", 2, "global-2300", self.GLOBAL_YESTERDAY)]
+        result = check_document(self._doc(cards, self._runs(global_last_ok="2026-12-18")))
+        self.assertFalse(result.ok)
+        self.assertTrue(any("status는 ok인데 last_ok" in line for line in result.blocked), result.blocked)
+
+    def test_failed_global_run_with_old_global_is_noted_not_blocked(self):
+        cards = [self._card("c01", 1, "kr-0700", self.KR),
+                 self._card("c02", 2, "global-2300", self.GLOBAL_OLD)]
+        result = check_document(self._doc(cards, self._runs(global_status="failed", global_last_ok="2026-12-18")))
+        self.assertTrue(result.ok, result.blocked)
+        self.assertTrue(any("failed" in line for line in result.noted), result.noted)
+
+    def test_kr_card_from_another_day_is_blocked(self):
+        cards = [self._card("c01", 1, "kr-0700", "br-20261219-0711"),
+                 self._card("c02", 2, "global-2300", self.GLOBAL_YESTERDAY)]
+        result = check_document(self._doc(cards, self._runs()))
+        self.assertFalse(result.ok)
+        self.assertTrue(any("kr-0700 카드" in line for line in result.blocked), result.blocked)
+
+    def test_duplicate_article_card_is_blocked(self):
+        first = self._card("c01", 1, "kr-0700", self.KR)
+        second = self._card("c02", 2, "kr-0700", self.KR, title=first["title"],
+                            source=dict(first["source"]) | {"source_id": "src_c02"})
+        result = check_document(self._doc([first, second]))
+        self.assertFalse(result.ok)
+        self.assertTrue(any("같은 기사" in line for line in result.blocked), result.blocked)
+
+    def test_unknown_edition_value_is_blocked(self):
+        cards = [self._card("c01", 1, "eu-1200", self.KR)]
+        result = check_document(self._doc(cards))
+        self.assertFalse(result.ok)
+        self.assertTrue(any("알 수 없는 권역" in line for line in result.blocked), result.blocked)
+
+    def test_run_id_updated_at_mismatch_is_blocked(self):
+        card = self._card("c01", 1, "kr-0700", self.KR, updated_at="2026-12-19T07:12:00+09:00")
+        result = check_document(self._doc([card]))
+        self.assertFalse(result.ok)
+        self.assertTrue(any("updated_at" in line for line in result.blocked), result.blocked)
+
+    def test_historical_archive_before_cutoff_is_noted_only(self):
+        """2026-12-19 전 보관본(11-24·12-12형)은 기존 자료라 차단하지 않는다."""
+        cards = [self._card("c04", 4, "global-2300", "br-20261122-2309"),
+                 self._card("c01", 1, "kr-0700", "br-20261124-0705")]
+        result = check_document(self._doc(cards, issue="2026-11-24"))
+        self.assertTrue(result.ok, result.blocked)
+        self.assertTrue(any("과거 보관본" in line and "이월된 옛 global-2300 카드" in line
+                            for line in result.noted), result.noted)
+
+
 class CollectorHookTest(unittest.TestCase):
     def test_check_items_passes_with_clean_items(self):
         result = check_items(
