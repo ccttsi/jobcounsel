@@ -1,0 +1,118 @@
+/* ==========================================================================
+   assets/family-usability.css — WITW 패밀리 5개 사이트 공통 사용성 규격
+   원칙: 각 사이트 고유 물성(색·서체·질감)은 절대 덮지 않으며(@layer jc-usability),
+         사용성 규격(샘플 배지·하단 가림 방지·44px 터치·줄바꿈·빈/로딩/오류 상태)만 공통화한다.
+   ========================================================================== */
+
+@layer jc-usability {
+  :root {
+    --jc-tap-min: 44px;
+    --jc-bottom-safe: calc(76px + env(safe-area-inset-bottom, 0px));
+    --jc-ease-std: cubic-bezier(.2, .9, .3, 1);
+  }
+
+  /* 1. 터치 최소 44x44px · 안전한 한글 줄바꿈 · 숫자 흔들림 방지 */
+  .jc-tap {
+    min-width: var(--jc-tap-min);
+    min-height: var(--jc-tap-min);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .jc-wrap-safe {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .jc-num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* 2. 하단 플로팅 바 가림 방지 */
+  .jc-safe-bottom {
+    padding-bottom: var(--jc-bottom-safe);
+  }
+
+  /* 3. 샘플 / 체험 데이터 공통 배지 (각 사이트 강조색을 상속) */
+  .jc-sample-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    color: var(--acc, var(--lime, var(--seal, currentColor)));
+    opacity: 0.92;
+  }
+
+  /* 4. 빈 / 로딩 / 오류 공통 상태 카드 */
+  @keyframes jcStatePulse {
+    0%, 100% { opacity: 0.62; }
+    50% { opacity: 1; }
+  }
+
+  .jc-state {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    border: 1px dashed var(--line, var(--rule, var(--border, currentColor)));
+    background: var(--panel, var(--surface, transparent));
+    color: var(--ink, inherit);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .jc-state-title {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .jc-state-desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    opacity: 0.82;
+  }
+
+  .jc-state[data-kind="loading"] .jc-state-title {
+    animation: jcStatePulse 1.4s ease-in-out infinite;
+  }
+
+  .jc-state[data-kind="error"] {
+    border-style: solid;
+    border-color: var(--warn, var(--seal, #c81e1e));
+  }
+
+  .jc-state[data-kind="error"] .jc-state-title {
+    color: var(--warn, var(--seal, #c81e1e));
+  }
+
+  /* 5. 가로 넘침 차단 & 포커스 링 안전망 */
+  .jc-clip-x {
+    overflow-x: clip;
+  }
+
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--acc, var(--lime, #1e56c5));
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .jc-state[data-kind="loading"] .jc-state-title {
+      animation: none;
+      opacity: 1;
+    }
+  }
+}
