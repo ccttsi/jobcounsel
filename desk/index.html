@@ -53,6 +53,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 <link rel="stylesheet" href="/desk/desk.css">
+<link rel="stylesheet" href="/desk/qual-check.css">
 </head>
 <body>
 <div class="win">
@@ -263,6 +264,81 @@
       </div>
     </div>
 
+    <section class="qc" id="qualCheck" aria-labelledby="qcTitle">
+      <div class="qc-card">
+        <div class="qc-hd">
+          <div class="qc-hd-l">
+            <h2 class="qc-h" id="qcTitle">기술사·기능장 응시 가능 체크</h2>
+            <span class="qc-pill">2027 시행령 -1년</span>
+          </div>
+          <button type="button" class="qc-toggle" id="qcToggle" aria-expanded="true" aria-controls="qcBody">접기</button>
+        </div>
+
+        <div class="qc-body" id="qcBody">
+          <div class="qc-grid">
+            <div class="qc-form">
+              <div class="qc-field">
+                <span class="qc-lbl" id="qcGradeLbl">목표 등급</span>
+                <div class="qc-seg" role="group" aria-labelledby="qcGradeLbl">
+                  <button type="button" class="qc-seg-btn" data-grade="기술사" aria-pressed="true">기술사</button>
+                  <button type="button" class="qc-seg-btn" data-grade="기능장" aria-pressed="false">기능장</button>
+                </div>
+              </div>
+
+              <div class="qc-field">
+                <label class="qc-lbl" for="qcTrack">학력·자격 조건</label>
+                <select class="qc-sel" id="qcTrack"></select>
+              </div>
+
+              <div class="qc-field">
+                <span class="qc-lbl" id="qcDurLbl">현재 관련 실무 경력</span>
+                <div class="qc-dur" role="group" aria-labelledby="qcDurLbl">
+                  <div class="qc-step">
+                    <button type="button" class="qc-step-btn" id="qcYearMinus" aria-label="경력 연수 1년 줄이기">-</button>
+                    <output class="qc-step-val" id="qcYearVal" aria-live="polite">5년</output>
+                    <button type="button" class="qc-step-btn" id="qcYearPlus" aria-label="경력 연수 1년 늘리기">+</button>
+                  </div>
+                  <div class="qc-step">
+                    <button type="button" class="qc-step-btn" id="qcMonthMinus" aria-label="경력 개월수 1개월 줄이기">-</button>
+                    <output class="qc-step-val" id="qcMonthVal" aria-live="polite">0개월</output>
+                    <button type="button" class="qc-step-btn" id="qcMonthPlus" aria-label="경력 개월수 1개월 늘리기">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="qc-res" aria-live="polite">
+              <div class="qc-res-top">
+                <span class="qc-badge" id="qcBadge" data-tone="ok">개정 혜택 · 1년 단축</span>
+                <span class="qc-req" id="qcReq">개정 5년 (종전 6년)</span>
+              </div>
+              <p class="qc-verdict" id="qcVerdict" data-tone="ok">2027년 1월 시험부터 가능</p>
+              <p class="qc-sub" id="qcSub">시행령 개정(종전 6년→5년)으로 경력 1년을 더 채우지 않고 2027년 첫 시험에 바로 응시합니다.</p>
+              <p class="qc-round" id="qcRound">기술사 제141회 · 접수 2027/01/05~01/08 · 필기 2027/01/30</p>
+              <div class="qc-meter-wrap">
+                <div class="qc-meter" aria-hidden="true">
+                  <span class="qc-meter-fill" id="qcMeterFill" data-tone="ok" style="--p:1"></span>
+                </div>
+                <div class="qc-meter-meta">
+                  <span id="qcMeterCur">현재 5년 0개월</span>
+                  <span id="qcMeterGoal">필요 5년 (100%)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="qc-ft">
+            <p class="qc-src">근거: 고용노동부 2026/12/15 「국가기술자격법 시행령」 개정안 · 2027 검정시행계획(공고 제2026-518호) · 최종 심사는 큐넷 자가진단 기준</p>
+            <div class="qc-acts">
+              <button type="button" class="qc-act is-pri" id="qcAskBtn">상담 질문에 넣기</button>
+              <a class="qc-act" href="/cert/">2027 시험일정</a>
+              <a class="qc-act" id="qcBriefLink" href="/briefing/?date=2026-12-16#c01">개정 브리핑</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div class="modes" role="tablist" aria-label="작업 보기">
       <button type="button" role="tab" id="modeTools" aria-selected="true" aria-controls="tools">
         <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -346,6 +422,7 @@
 <script src="/assets/pii-mask.js" defer></script>
 <script src="/desk/settings.js" defer></script>
 <script src="/desk/app.js" defer></script>
+<script src="/desk/qual-check.js" defer></script>
 <script src="/desk/account.js" defer></script>
 </body>
 </html>
