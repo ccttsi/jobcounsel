@@ -48,6 +48,7 @@
 | 라이선스 | 레코드마다 `license.type`·`license.name`의 **재가공 허용 여부** | 표기 없음·빈 칸, 판정할 수 없는 표기, All Rights Reserved·무단 복제 금지, 재가공 불허(공공누리 2~4유형·미부착·언론·CC BY-NC/ND·FACTS-ONLY)를 **Track A로** 실은 경우, Track B인데 원문 몸통(`body`·`body_original`)을 담은 경우 |
 | 시행일 | `efYd`·`effective`·`effective_date`·`enforced_at`·`시행일자` | 날짜 모양이 아님, **오늘(KST)보다 뒤**(아직 시행되지 않은 개정본) |
 | 형식·메타 | 출처 URL, 기준일, 문서 종류별 필수 항목 | URL 없음, 기준일 없음, `count` 불일치, 브리핑 `three_step` 빈 칸, 원문 뉴스의 Track A·`rights.full_text_allowed`·`body_original`, 법전 `law_url`·`effective`·`articles[].paras`, 신산업 `edition.date`·`items[].source_id`, 아웃룩 `edition.date`·`items[].source_ids`(배열의 id가 모두 `sources`에 있는지) |
+| 브리핑 회차·이월 (2026-12-19~) | `edition.date`와 카드의 `run_id`·`updated_at`·`runs` | 23:00 해외판(`global-2300`) 수집이 빠진 사이 옛 카드가 다음 호로 넘어가는 **이월**(호 날짜보다 2일 이상 전 회차), 한 권역에 회차(`run_id`) 혼재·오늘 23:00 성공 뒤 전날 회차 잔존, 다른 날 `kr-0700` 카드, `runs.status=ok`인데 `last_ok`가 오래됨, 같은 기사 중복 사본, `edition`·`run_id` 모양 오류. `status=failed`로 선언한 해외판 이월과 2026-12-19 전 보관본은 참고만 — 자세한 규칙은 `briefing/data/SCHEMA.md` §10-4 |
 
 **허용 표기(A)** — 공공누리 제0·1유형, 퍼블릭 도메인, CC BY 3.0·4.0, 공공데이터포털 이용허락범위 제한 없음,
 OpenDART 공식 OpenAPI, 법령 원문(저작권법 제7조).
