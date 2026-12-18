@@ -131,6 +131,35 @@ function withGovPlanNote(answer, evidence) {
   return a + GOVPLAN_NOTE;
 }
 
+/* KDT 훈련수당 — 출석일수가 있는데 총액이 답에 없으면 첫 문장에 받쳐 준다(2026-12-19).
+   dk-t04a(«국비 KDT 과정을 다니고 있어요. 한 달 출석은 18일쯤 됩니다.»)는 계산 툴이 서지 않는 상담 갈래라
+   모델이 답합니다. 지침(DESK «훈련수당·훈련장려금» 절)이 «출석일수가 있으면 첫 문장에 총액»을 말하지만,
+   2026-12-18 라이브에서 모델이 하루 단가·월 상한만 적고 180,000원을 빠뜨린 회차가 3회 중 2회 있었습니다.
+   계산 툴(training-allowance)이 법정 산식으로 셈한 총액을, 답에 그 금액이 없을 때만 첫 문장으로 붙입니다.
+   조건: 질문이 KDT 과정을 말하고 출석일수가 있으며 근거에 kdt-calc 지면이 있을 때. 금액은 계산 툴이 낸 값만 씁니다. */
+const TRAIN_KDT = /(?:KDT|케이디\s*트레이닝|K-?\s*디지털)/i;
+const wonStr = (n) => String(Math.round(Number(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원';
+const noComma = (s) => String(s || '').replace(/\s+/g, '').replace(/,/g, '');
+function withTrainingTotal(answer, q, evidence) {
+  const a = String(answer || '');
+  if (!a || !TRAIN_KDT.test(String(q || ''))) return a;
+  if (!Array.isArray(evidence) || !evidence.some((e) => e && (e.sector === 'kdt-calc' || /\/kdt-calc\b/.test(String(e.url || ''))))) return a;
+  if (!ROUTER || typeof ROUTER.parse !== 'function' || !CALC || typeof CALC.run !== 'function') return a;
+  const p = ROUTER.parse(q) || {};
+  if (p.program !== 'kdt' || p.trainingDays == null) return a;
+  const r = CALC.run('training-allowance', {
+    days: p.trainingDays, program: p.program, hours: p.trainingHours, attend: p.attendRate,
+    region: p.region, selfEmployed: p.selfEmployed, onUi: p.onUi, day5: p.day5,
+  });
+  if (!r || !r.ok || !r.values || !(r.values.total > 0)) return a;
+  const total = r.values.total;
+  if (noComma(a).includes(String(total))) return a;                 // 모델이 이미 총액을 썼다
+  const capped = r.values.days != null && r.values.dayRate > 0 && r.values.days * r.values.dayRate > r.values.cap;
+  const lead = 'KDT 훈련수당은 출석 ' + r.values.days + '일 기준 한 달 ' + wonStr(total) + '입니다'
+    + (capped ? '(월 상한 ' + wonStr(r.values.cap) + ' 적용)' : '') + '.';
+  return lead + ' ' + a;
+}
+
 /* ── 계산 맥락의 툴 지면 ──────────────────────────────────────
    앞단 라우터가 «계산이지만 완결되지 않은» 갈래(complete=false — 입력이 모자라거나 이직 사유 같은 조건이
    얽혀 모델이 써야 하는 질문)로 넘긴 답은 모델이 씁니다. 그때 답의 숫자는 계산 툴이 법정 산식으로 셈한
@@ -360,7 +389,7 @@ export async function onRequestPost(context) {
     if (byok) {
       return json({
         ok: true,
-        answer: withGovPlanNote(String(byok.answer), ev).slice(0, 4000),
+        answer: withTrainingTotal(withGovPlanNote(String(byok.answer), ev), q, ev).slice(0, 4000),
         references: withToolRefs(Array.isArray(byok.references) ? byok.references : [], toolPages),
         checked: byok.checked,
         qtype: byok.qtype || '',
@@ -429,7 +458,7 @@ export async function onRequestPost(context) {
   const c = CHECK.check(answer, picked.map((e) => ({ title: e.title, sector: e.sector, url: e.url, snippet: e.snippet })));
   return json({
     ok: true,
-    answer: withGovPlanNote(c.answer, ev).slice(0, 4000),
+    answer: withTrainingTotal(withGovPlanNote(c.answer, ev), q, ev).slice(0, 4000),
     references: withToolRefs(c.references, toolPages),
     checked: c.fixed,
     qtype,

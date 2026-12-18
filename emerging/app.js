@@ -903,10 +903,13 @@
        ?q=반도체        낱말 하나로 찾기(옛 링크·다른 지면). 아래 순서대로 해석한다.
      예전에는 ?q= 하나만 있었고 순서도 직무 이름 부분일치가 먼저였어서, 분야 낱말(AI·반도체·우주·데이터)이
      직무 하나만 팝업으로 열거나(훈련·배터리·로봇·의료처럼 지면에 없는 말은 아무것도 열지 않고) 헛방이 났다. */
+  /* 산업 온도계의 산업 이름(2026-12-19 보강) — 지면에 같은 이름의 세부분류가 없는 산업은
+     실제 기사가 있는 가장 가까운 세부분류로 잇는다. 일반기계→로보틱스(제조현장 휴머노이드·AI팩토리·스마트제조),
+     관광→물류·모빌리티(제주 관광 UAM 시연·K-MaaS 숙소·여행 예약), 부동산→핀테크(전세사기 AI·부동산 금융서비스·프롭테크). */
   var CAT_ALIAS = {   /* 다른 지면이 보내는 낱말 → categories[].id */
     '훈련': 'edu', '직업훈련': 'edu', '재교육': 'edu', '교육': 'edu', '교육훈련': 'edu', '내일배움카드': 'edu',
     '배터리': 'battery', '이차전지': 'battery', '2차전지': 'battery', '양극재': 'battery',
-    '로봇': 'robotics', '로보틱스': 'robotics', '휴머노이드': 'robotics', '협동로봇': 'robotics',
+    '로봇': 'robotics', '로보틱스': 'robotics', '휴머노이드': 'robotics', '협동로봇': 'robotics', '일반기계': 'robotics',
     '농업로봇': 'agri-robot', '농기계': 'agri-robot', '농업': 'smartfarm', '스마트팜': 'smartfarm', '스마트농업': 'smartfarm',
     '의료': 'health', '보건': 'health', '헬스': 'health', '디지털헬스': 'health', '돌봄': 'health', '간호': 'health',
     '반도체': 'semicon', 'hbm': 'semicon', '패키징': 'semicon', '웨이퍼': 'semicon',
@@ -914,8 +917,8 @@
     '우주': 'space', '위성': 'space', '발사체': 'space', '양자': 'quantum',
     '보안': 'security', '사이버보안': 'security',
     '콘텐츠': 'content', '게임': 'content', '미디어': 'content',
-    '물류': 'logistics', '모빌리티': 'logistics', '운송': 'logistics', '유통': 'logistics',
-    '핀테크': 'fintech', '금융': 'fintech',
+    '물류': 'logistics', '모빌리티': 'logistics', '운송': 'logistics', '유통': 'logistics', '관광': 'logistics',
+    '핀테크': 'fintech', '금융': 'fintech', '부동산': 'fintech',
     '바이오': 'bio-mfg', '바이오제조': 'bio-mfg', 'cdmo': 'bio-mfg', '제약': 'bio-mfg',
     '소재': 'material', '첨단소재': 'material', '신소재': 'material',
     '에너지': 'energy', '전력': 'energy', '원전': 'energy', '수소': 'energy', '재생에너지': 'energy',
