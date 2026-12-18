@@ -87,7 +87,9 @@
       <div class="ar-hero-head">
         <div class="ar-hero-title-row">
           <h1 class="ar-h1">대타 캐릭터 설정</h1>
+          <span id="inputModePill" class="ar-mode-pill" aria-live="polite">클릭·키보드 모드</span>
         </div>
+        <p class="ar-hero-sub">6개 가게 · 105초 알바 체험 · 정산서 &amp; 흥미 리포트</p>
       </div>
 
       <div id="wardrobeTabs" class="ar-wtab-bar" role="tablist" aria-label="캐릭터 꾸미기 분류">
@@ -223,7 +225,10 @@
   <!-- 2) Interactive Pixel-Art Downtown Street Map -->
   <section id="secStreet" class="hidden" aria-label="도트 번화가 가게 선택">
     <div class="ar-street-head">
-      <h2 class="ar-h1">번화가 · 가게 선택</h2>
+      <div class="ar-street-title-wrap">
+        <h2 class="ar-h1">번화가 · 가게 선택</h2>
+        <span id="streetGuideHint" class="ar-street-hint">가게 클릭 또는 아래 카드로 바로 출근</span>
+      </div>
       <div class="ar-street-actions">
         <button type="button" id="skyModeBtn" class="ar-btn ar-btn-sm" aria-label="번화가 시간대 하늘 전환"><svg class="ar-px-ico-svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="2" width="8" height="2" fill="currentColor"/><rect x="4" y="12" width="8" height="2" fill="currentColor"/><rect x="2" y="4" width="2" height="8" fill="currentColor"/><rect x="12" y="4" width="2" height="8" fill="currentColor"/><rect x="7" y="4" width="2" height="5" fill="currentColor"/><rect x="9" y="7" width="2" height="2" fill="currentColor"/></svg> 실시간</button>
         <button type="button" id="backCustomizeBtn" class="ar-btn ar-btn-sm">캐릭터</button>

@@ -2463,6 +2463,18 @@ function bindEvents() {
     audio.playSfx('tap');
     engine.setState(STATES.STREET);
   });
+  function syncAdaptiveHints() {
+    const coarse = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+      ('ontouchstart' in window && window.innerWidth < 900);
+    const pill = $('inputModePill');
+    if (pill) pill.textContent = coarse ? '터치 최적화 모드' : '클릭·키보드 모드';
+    const hint = $('streetGuideHint');
+    if (hint) hint.textContent = coarse
+      ? '가게를 탭하거나 아래 카드로 바로 출근'
+      : '가게 클릭 또는 아래 카드로 바로 출근';
+  }
+  syncAdaptiveHints();
+  window.addEventListener('resize', syncAdaptiveHints, { passive: true });
   $('backCustomizeBtn').addEventListener('click', () => engine.setState(STATES.CUSTOMIZE));
   const skyModeBtn = $('skyModeBtn');
   if (skyModeBtn) {
