@@ -1925,8 +1925,12 @@ async function renderReceipt(payload) {
   const stampEl = $('rcGradeStamp');
   if (stampEl) {
     const gi = careerOutcome.gradeInfo;
+    const gKey = String(gi.grade || '').toLowerCase();
+    const hasPxStamp = ['s', 'a', 'b', 'c'].includes(gKey);
     stampEl.className = `ar-grade-stamp is-grade-${gi.grade}`;
-    stampEl.innerHTML = `<span class="ar-stamp-grade">${gi.grade}</span><span class="ar-stamp-lbl">${gi.label}</span>`;
+    stampEl.innerHTML = hasPxStamp
+      ? `<img class="ar-stamp-px" src="/albarush/assets/pixel/stamp_${gKey}.png" alt="${gi.grade} 등급 도장" width="44" height="44" decoding="async"><span class="ar-stamp-lbl">${gi.label}</span>`
+      : `<span class="ar-stamp-grade">${gi.grade}</span><span class="ar-stamp-lbl">${gi.label}</span>`;
     stampEl.classList.remove('hidden');
   }
   const gainBar = $('rcCareerGain');
