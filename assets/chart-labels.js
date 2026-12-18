@@ -10,7 +10,18 @@
   var FONT = '"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif';
   var cvs = null, mcache = {};
 
-  function font(f) { if (f) FONT = String(f); }
+  /* 계측 캐시 무효화 — 캔버스 글자 폭은 «지금 실제로 그려지는 글꼴»에 따라 달라진다.
+     글꼴이 오기 전에 잰 대체 글꼴 폭을 그대로 쓰면 글꼴 도착 뒤 다시 그려도(repaint) 라벨이 최대 1.8px 안쪽으로 붙는다
+     (2026-12-18 PR #1035가 남긴 화면 쪽 결함). 캐시 키에 글꼴 얼굴을 넣고, 얼굴·글꼴 로드·뷰포트가 바뀔 때 비운다. */
+  function invalidate() { mcache = {}; }
+
+  function font(f) {
+    if (!f) return;
+    f = String(f);
+    if (f === FONT) return;
+    FONT = f;
+    invalidate();                /* 글꼴 목록이 바뀌면 같은 글자라도 폭이 달라진다 */
+  }
   /* canvas 글꼴 문자열은 «첫 글꼴 이름»만 준다.
      "Pretendard Variable",Pretendard,-apple-system,… 같은 목록을 통째로 주면 엔진이 문자열을 버리고
      앞서 있던 기본 글꼴로 재어 폭이 15%쯤 작게 나온다 — 그래서 이름표가 접히지 않고 한 줄에 겹쳤다
@@ -21,7 +32,7 @@
   }
   function measure(text, px, weight) {
     var t = String(text == null ? '' : text);
-    var key = px + '/' + (weight || 600) + '/' + t;
+    var key = face() + '|' + px + '/' + (weight || 600) + '/' + t;
     var v = mcache[key];
     if (v != null) return v;
     if (cvs === null) {
@@ -309,9 +320,17 @@
     close();
   }, true);
   document.addEventListener('scroll', function () { if (openState) close(); }, { passive: true, capture: true });
-  window.addEventListener('resize', function () { if (openState) close(); });
+  /* 글꼴 준비·로드 완료, 뷰포트 변경 때 계측 캐시를 비운다.
+     이 파일은 app.js보다 먼저 실행되므로 fonts.ready의 then(무효화)이 app.js의 재그리기보다 먼저 돈다 —
+     재그리기가 대체 글꼴 폭이 남은 캐시를 다시 쓰지 않는다. 동적 서브셋 글꼴은 화면 글자가 생길 때마다 늦게 더 오므로
+     loadingdone도 듣는다(도표를 다시 그리는 일은 지면 쪽 repaint가 맡는다). */
+  if (document.fonts) {
+    if (document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(invalidate);
+    if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', invalidate);
+  }
+  window.addEventListener('resize', function () { invalidate(); if (openState) close(); });
 
   window.JC_AXL = { font: font, measure: measure, fit: fit, unwrap: unwrap, plan: plan, icon: icon, bind: bind, close: close,
-    num: num, numW: numW, hitSeg: hitSeg, hitDot: hitDot, hitBox: hitBox,
+    num: num, numW: numW, hitSeg: hitSeg, hitDot: hitDot, hitBox: hitBox, invalidate: invalidate,
     open: function () { return !!openState; } };
 })();
