@@ -66,3 +66,4 @@
   - 사장님 개별 스프라이트(6) & 초상화(6): `boss_r/i/a/s/e/c.png` (`64×84` RGBA), `portrait_boss_r/i/a/s/e/c.png` (`64×64` RGBA)
   - 배경·디오라마(8): `locker_bg.png` (`240×240`), `street_diorama.png` (`480×240`), `interior_store_1~6.png` (`400×212`, 96색 인덱스 PNG — 4번 가게 동네 북&펫라운지 포함 전 6매장 완성)
 - **출처·권리**: 100% 자체 생성(Antigravity 내장 Nano Banana `image-generator` 16종 개별 원화 + Python Pillow 코너 플러드필 크로마키·마젠타 프린지 제거·정밀 픽셀 양자화, 폴백 0건). 제3자 저작물·캐릭터·로고·트레이싱 0건, 상업적 이용 가능.
+- **2026-12-18 보강 에셋**: 정산 영수증 도트 등급 인장 4종(`albarush/assets/pixel/stamp_s/a/b/c.png`, `64×64` RGBA, 내장 나노바나나 자체 생성) 및 전용 도트 공유 카드(`albarush/assets/og-card.png`, `1200×630`).
