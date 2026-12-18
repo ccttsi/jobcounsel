@@ -1,108 +1,116 @@
 {
  "schema_version": "1.4.0",
- "updated_at": "2026-12-18T23:17:00+09:00",
+ "updated_at": "2026-12-19T07:21:00+09:00",
  "edition": {
-  "date": "2026-12-18",
-  "weekday": "금",
-  "title": "구직촉진수당 65만원, 아빠 육아휴직 33.7% — 돌봄과 구직의 문턱",
-  "subtitle": "구직촉진수당 60→65만원·아빠 육아휴직 비중 30% 첫 돌파·복지시설 1호봉 244만원·민간고용서비스 35곳 인증·자율주행 3,000대 직무전환을 한 장으로.",
+  "date": "2026-12-19",
+  "weekday": "토",
+  "title": "장애인 고용 명단 267곳, 청년 일경험 4.2만명 — 2027년 채용 지형",
+  "subtitle": "장애인 고용의무 명단 267개소·청년 일경험 예산 2,533억 원(4.2만명)·고용노동 AX '잡프롬'·AI기본법 채용 고지 의무·인천 제물포구 산업위기 지정을 한 장으로.",
   "reading_minutes": 3,
   "data_status": "ok",
   "data_status_note": null
  },
  "headline_metrics": [
   {
-   "id": "hm_kr_jobseeker_allowance",
-   "label": "구직촉진수당(월)",
-   "value": 65,
-   "unit": "만원",
-   "value_text": "65만원(60→65)",
-   "base_value": 60,
-   "base_unit": "만원",
-   "direction": "up",
-   "period": "2027년 1월부터",
-   "delta_from": "2026년 60만원",
-   "source_id": "src_moel_jobseeker_allowance_20261217",
+   "id": "hm_kr_disabled_list",
+   "label": "장애인 고용 명단공표",
+   "value": 267,
+   "unit": "개소",
+   "value_text": "267개소(-16.3%)",
+   "base_value": 319,
+   "base_unit": "개소",
+   "direction": "down",
+   "period": "2026년 12월 18일 공표",
+   "delta_from": "전년 319개소",
+   "source_id": "src_moel_disabled_list_20261218",
    "track": "B",
    "edition": "kr-0700",
-   "updated_at": "2026-12-18T07:16:00+09:00",
-   "run_id": "br-20261218-0716",
+   "updated_at": "2026-12-19T07:21:00+09:00",
+   "run_id": "br-20261219-0721",
    "spark": {
     "labels": [
-     "2021년 도입",
+     "전년",
+     "올해"
+    ],
+    "values": [
+     319,
+     267
+    ],
+    "unit": "개소"
+   }
+  },
+  {
+   "id": "hm_kr_disabled_newhire",
+   "label": "장애인 신규 채용",
+   "value": 3793,
+   "unit": "명",
+   "value_text": "3,793명(+32%)",
+   "base_value": 2873,
+   "base_unit": "명",
+   "direction": "up",
+   "period": "이행지도 기간(509개소)",
+   "delta_from": "전년 2,873명",
+   "source_id": "src_moel_disabled_list_20261218",
+   "track": "B",
+   "edition": "kr-0700",
+   "updated_at": "2026-12-19T07:21:00+09:00",
+   "run_id": "br-20261219-0721",
+   "spark": {
+    "labels": [
+     "전년",
+     "올해"
+    ],
+    "values": [
+     2873,
+     3793
+    ],
+    "unit": "명"
+   }
+  },
+  {
+   "id": "hm_kr_youth_experience_budget",
+   "label": "청년 일경험 예산",
+   "value": 2533,
+   "unit": "억원",
+   "value_text": "2,533억원(+457)",
+   "base_value": 2076,
+   "base_unit": "억원",
+   "direction": "up",
+   "period": "2027년",
+   "delta_from": "2026년 2,076억원",
+   "source_id": "src_moel_youth_experience_20261218",
+   "track": "B",
+   "edition": "kr-0700",
+   "updated_at": "2026-12-19T07:21:00+09:00",
+   "run_id": "br-20261219-0721",
+   "spark": {
+    "labels": [
      "2026년",
      "2027년"
     ],
     "values": [
-     50,
-     60,
-     65
+     2076,
+     2533
     ],
-    "unit": "만원"
+    "unit": "억원"
    }
   },
   {
-   "id": "hm_kr_parental_leave",
-   "label": "육아휴직자",
-   "value": 27.9,
+   "id": "hm_kr_youth_experience_people",
+   "label": "청년 일경험 지원",
+   "value": 4.2,
    "unit": "만명",
-   "value_text": "27만9,499명",
-   "base_value": 20.8,
-   "base_unit": "만명",
-   "direction": "up",
-   "period": "2025년",
-   "delta_from": "전년 대비 +34.2%",
-   "source_id": "src_mods_parental_leave_2025",
-   "track": "A",
-   "edition": "kr-0700",
-   "updated_at": "2026-12-18T07:16:00+09:00",
-   "run_id": "br-20261218-0716",
-   "spark": {
-    "labels": [
-     "2024년",
-     "2025년"
-    ],
-    "values": [
-     20.8,
-     27.9
-    ],
-    "unit": "만명"
-   }
-  },
-  {
-   "id": "hm_kr_leave_father_share",
-   "label": "아빠 육아휴직 비중",
-   "value": 33.7,
-   "unit": "%",
-   "value_text": "33.7%(+4.7%p)",
-   "base_value": 29.0,
-   "base_unit": "%",
-   "direction": "up",
-   "period": "2025년",
-   "delta_from": "2024년 29.0%",
-   "source_id": "src_mods_parental_leave_2025",
-   "track": "A",
-   "edition": "kr-0700",
-   "updated_at": "2026-12-18T07:16:00+09:00",
-   "run_id": "br-20261218-0716",
-   "spark": null
-  },
-  {
-   "id": "hm_kr_welfare_pay",
-   "label": "사회복지사 1호봉",
-   "value": 244,
-   "unit": "만원",
-   "value_text": "244만원(228→244)",
-   "base_value": 228,
-   "base_unit": "만원",
+   "value_text": "4.2만명",
+   "base_value": null,
+   "base_unit": null,
    "direction": "up",
    "period": "2027년",
-   "delta_from": "2026년 228만원",
-   "source_id": "src_mohw_facility_pay_20261217",
-   "track": "A",
+   "delta_from": "2027년 목표",
+   "source_id": "src_moel_youth_experience_20261218",
+   "track": "B",
    "edition": "kr-0700",
-   "updated_at": "2026-12-18T07:16:00+09:00",
-   "run_id": "br-20261218-0716",
+   "updated_at": "2026-12-19T07:21:00+09:00",
+   "run_id": "br-20261219-0721",
    "spark": null
   }
  ],
@@ -111,8 +119,32 @@
    "theme_id": "th-ai-job-restructuring",
    "title": "AI 직무 재편",
    "summary": "AI가 일을 없애는가보다 일을 다시 묶는 쪽으로 움직인다. 직무 단위가 흔들리면 상담에서 묻는 것도 직업명이 아니라 \"어떤 일 묶음을 할 수 있는가\"로 바뀐다.",
-   "updated_at": "2026-12-18T23:17:00+09:00",
+   "updated_at": "2026-12-19T07:21:00+09:00",
    "items": [
+    {
+     "issue_id": "iss-kr-ai-basic-law-hiring-2026",
+     "title": "AI기본법 제도개선 — 채용기업 등 고영향AI 운용자 고지·사람의 감독 의무 추진",
+     "source": {
+      "source_name": "과학기술정보통신부(정책브리핑)",
+      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794479"
+     },
+     "license": {
+      "name": "공공누리 미부착(과기정통부 보도자료)",
+      "type": "KOGL-NONE",
+      "url": "https://www.kogl.or.kr/info/license.do",
+      "scope": "본문 복제·번역 금지, 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-19",
+      "evidence": "정책브리핑 전재 페이지(2026-12-19 열람)에 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」라고 고지되어 있고 공공누리 1유형 표지가 없어 트랙 B(사실·수치만)로 분류했다. 첨부 보도자료(HWPX) 원문을 대조했다.",
+      "attribution_text": "사실·수치 인용: 과학기술정보통신부 「인공지능 기본법 제도개선 방안 공청회 개최」(2026.12.18)"
+     },
+     "first_seen": "2026-12-19",
+     "last_updated": "2026-12-19",
+     "track": "B"
+    },
     {
      "issue_id": "iss-ilo-skills-digital-2026",
      "title": "ILO — 기술 역량만으론 부족, 문제해결·소통·디지털 문해력이 고용 가른다",
@@ -256,30 +288,6 @@
      "first_seen": "2026-12-15",
      "last_updated": "2026-12-15",
      "track": "B"
-    },
-    {
-     "issue_id": "iss-au-deloitte-ai-occupations-2026",
-     "title": "호주 86개 직업 성장률 1.3→0.6% — 5년 새 14만7,000명 적다",
-     "source": {
-      "source_name": "브리즈번타임스·시드니모닝헤럴드(Shane Wright) / 델로이트 액세스 이코노믹스 분석",
-      "source_url": "https://www.brisbanetimes.com.au/politics/federal/ai-undercutting-a-quarter-of-australian-jobs-the-top-10-at-risk-revealed-20261214-p61m7q.html"
-     },
-     "license": {
-      "name": "언론사 기사·보도자료(저작권자 보유)",
-      "type": "PRESS",
-      "url": null,
-      "scope": "본문 복제·번역 금지, 사실·수치만 요약",
-      "attribution_required": true,
-      "commercial_use": "unknown",
-      "modification": "not_allowed",
-      "verified": true,
-      "verified_at": "2026-12-14",
-      "evidence": "원문 페이지를 직접 열람(2026-12-14). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 15단어 이내.",
-      "attribution_text": "사실·수치 인용: The Sydney Morning Herald / Brisbane Times, “AI undercutting a quarter of Australian jobs”(14 Dec 2026), 델로이트 액세스 이코노믹스 분석"
-     },
-     "first_seen": "2026-12-14",
-     "last_updated": "2026-12-14",
-     "track": "B"
     }
    ]
   },
@@ -287,8 +295,32 @@
    "theme_id": "th-youth-employment-gap",
    "title": "청년 고용 사각지대",
    "summary": "취업자 총수는 늘어도 청년층만 빠지는 구조가 이어진다. 청년 고용률·구직단념·첫 일자리 정책을 한 묶음으로 보고, 상담에서는 \"몇 살이라서\"가 아니라 \"어느 업종·직무에서 빠졌는지\"를 먼저 확인한다.",
-   "updated_at": "2026-12-18T23:17:00+09:00",
+   "updated_at": "2026-12-19T07:21:00+09:00",
    "items": [
+    {
+     "issue_id": "iss-kr-youth-work-experience-2027",
+     "title": "청년 일경험 2027년 예산 2,533억·4.2만명 — 6개월 장기 인턴·ESG맞춤지원형 신설",
+     "source": {
+      "source_name": "고용노동부",
+      "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20438"
+     },
+     "license": {
+      "name": "공공누리 미부착(고용노동부 보도자료)",
+      "type": "KOGL-NONE",
+      "url": "https://www.kogl.or.kr/info/license.do",
+      "scope": "본문 복제·번역 금지, 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-19",
+      "evidence": "고용노동부 보도자료 원문(2026-12-18 등록, 2026-12-19 열람)에는 공공누리 표지가 없고, 정책브리핑 전재 페이지에도 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」라고 고지되어 있어 트랙 A에서 빼고 트랙 B(사실·수치만)로 분류했다.",
+      "attribution_text": "사실·수치 인용: 고용노동부 「청년이 원하는 일경험 민·관이 함께 늘려간다」(2026.12.18)"
+     },
+     "first_seen": "2026-12-19",
+     "last_updated": "2026-12-19",
+     "track": "B"
+    },
     {
      "issue_id": "iss-us-strada-entry-level-2026",
      "title": "Strada 고용주 설문 — AI로 신입 채용 늘었다 56% vs 줄었다 11%",
@@ -431,30 +463,6 @@
      },
      "first_seen": "2026-12-12",
      "last_updated": "2026-12-12",
-     "track": "A"
-    },
-    {
-     "issue_id": "iss-kr-population-projection-2026",
-     "title": "장래인구추계 2025~2075 — 생산연령 10년 새 381만명 감소, 청년인구 465만명(2075년)",
-     "source": {
-      "source_name": "국가데이터처",
-      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793131"
-     },
-     "license": {
-      "name": "공공누리 제1유형(출처표시)",
-      "type": "KOGL-1",
-      "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
-      "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
-      "attribution_required": true,
-      "commercial_use": "allowed",
-      "modification": "allowed",
-      "verified": true,
-      "verified_at": "2026-12-11",
-      "evidence": "정책브리핑 전재 페이지(2026-12-11 열람)에서 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지와 공공누리 1유형 배지를 확인. 사진·이미지는 제외.",
-      "attribution_text": "출처: 국가데이터처 「장래인구추계: 2025~2075년」(2026.12.10), 공공누리 제1유형. 텍스트만 이용했습니다."
-     },
-     "first_seen": "2026-12-11",
-     "last_updated": "2026-12-11",
      "track": "A"
     }
    ]
@@ -643,78 +651,76 @@
    "region": "kr",
    "track": "B",
    "category": "국내 고용행정",
-   "title": "구직촉진수당 60→65만원 — 청년 첫취업까지 확대",
-   "kicker": "울산 남구 고용위기 1년 연장 · 기존 참여자도 1월부터 인상",
+   "title": "장애인 고용 명단 267곳 공표 — 신규 채용은 3,793명",
+   "kicker": "전년 319→267개소(-16.3%) · 이행지도로 3,793명 채용(+32%)",
    "three_step": {
-    "what": "고용노동부가 12월 14일부터 17일까지 2026년 제8차 고용정책심의회를 서면으로 열고, 국민취업지원제도 구직촉진수당 인상안과 울산 남구 고용위기 선제대응지역 지정기간 연장안을 의결했다.",
-    "evidence": "2027년 1월부터 구직촉진수당이 월 60만 원에서 65만 원으로 오르고, 기존 참여자도 남은 지급기간 동안 인상된 금액을 받는다. 수당은 최대 6개월 지급이며 2021년 도입 당시 50만 원, 올해 60만 원이었다. 2027년 국민취업지원제도에서 분리해 신설하는 청년 첫취업지원제도 대상자에게도 같은 금액을 준다. 울산 남구는 2027년 1월 12일부터 2028년 1월 11일까지 1년 더 지정돼 고용유지지원금·국민내일배움카드 자부담·생활안정자금 융자에서 우대를 받고, 올해는 버팀이음지역고용프로젝트로 60억 원이 투입됐다.",
-    "implication": "저소득 구직자와 첫 취업 청년에게는 1월부터 달라지는 월 65만 원과 6개월 한도를 함께 계산해 생활비 계획을 세우게 하고, 울산 남구 거주자는 훈련 자부담·융자 한도 같은 지역 우대를 신청서에 함께 챙기게 하라."
+    "what": "고용노동부가 12월 18일 '25년 장애인 고용이 저조한 기관·기업 267개소의 명단을 공표했다. 4월 사전예고(1,197개소) 뒤 6개월 이행지도를 거쳐 최종 확정한 대상이다.",
+    "evidence": "올해 공표 사업체는 267개소로 전년 319개소보다 52개소(16.3%) 줄었다. 국가·지자체 16개소, 공공기관 11개소, 민간기업 240개소이며, 공공은 의무고용률(3.8%)에 미달, 민간은 의무고용률(3.1%)의 절반(1.55%)에 미달한 곳이 대상이다. 상시근로자 1,000명 이상 기업은 42개소에서 28개소로, 10년 이상 연속 공표는 51개소에서 30개소로 줄었다. 이행지도로 509개소에서 장애인 3,793명을 새로 채용해 전년(2,873명)보다 920명(32.0%) 늘었다.",
+    "implication": "장애인 구직자·사업주 상담에서는 공공 3.8%·민간 3.1% 의무고용률과 민간 명단공표 기준(1.55%)을 함께 짚고, 부산광역시교육청·현대모비스처럼 맞춤훈련·자회사형 표준사업장으로 채용을 늘린 사례를 들어 직무 발굴부터 제안하라."
    },
    "key_numbers": [
     {
-     "label": "구직촉진수당(월)",
-     "value": "65만원",
-     "delta": "60만→65만원",
-     "period": "2027년 1월부터"
+     "label": "명단공표 사업체",
+     "value": "267개소",
+     "delta": "-52개소(-16.3%)",
+     "period": "2026년 12월 18일 공표"
     },
     {
-     "label": "지급기간",
-     "value": "최대 6개월",
-     "delta": "기존 참여자도 인상 적용",
-     "period": "2027년 1월부터"
+     "label": "장애인 신규 채용",
+     "value": "3,793명",
+     "delta": "+920명(+32.0%)",
+     "period": "이행지도 기간(509개소)"
     },
     {
-     "label": "울산 남구 지정",
-     "value": "1년 연장",
-     "delta": "2028년 1월 11일까지",
-     "period": "2027년 1월 12일~"
+     "label": "사전예고 → 공표",
+     "value": "1,197→267개소",
+     "delta": "이행지도 6개월",
+     "period": "2026년"
     },
     {
-     "label": "버팀이음지역고용",
-     "value": "60억원",
-     "delta": "울산 남구 투입",
+     "label": "민간 의무고용률",
+     "value": "3.1%",
+     "delta": "명단공표 기준 1.55%",
      "period": "2026년"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "만원",
+    "unit": "개소",
     "labels": [
-     "2021년 도입",
-     "2026년",
-     "2027년"
+     "전년",
+     "올해"
     ],
     "series": [
      {
-      "name": "구직촉진수당 월 지급액",
+      "name": "장애인 고용의무 불이행 명단공표 사업체",
       "values": [
-       50,
-       60,
-       65
+       319,
+       267
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "국민취업지원제도 구직촉진수당 월 지급액. 고용노동부 제8차 고용정책심의회 서면 심의(2026-12-17).",
-    "source_id": "src_moel_jobseeker_allowance_20261217"
+    "note": "명단공표 사업체 수 전년 319개소 → 2026년 267개소. 고용노동부(2026-12-18).",
+    "source_id": "src_moel_disabled_list_20261218"
    },
    "tags": [
-    "국민취업지원제도",
-    "구직촉진수당",
-    "고용위기지역",
-    "청년"
+    "장애인 고용",
+    "명단공표",
+    "의무고용률",
+    "맞춤훈련"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_moel_jobseeker_allowance_20261217",
-    "source_id": "src_moel_jobseeker_allowance_20261217",
+    "id": "src_moel_disabled_list_20261218",
+    "source_id": "src_moel_disabled_list_20261218",
     "source_name": "고용노동부",
-    "source_title": "울산 남구 고용위기 선제대응지역 1년 연장, 국민취업지원제도 구직촉진수당 인상",
-    "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20433",
-    "published_at": "2026-12-17",
+    "source_title": "장애인 고용의무 불이행 사업체 267개소 명단 공표",
+    "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20437",
+    "published_at": "2026-12-18",
     "license": {
      "name": "공공누리 미부착(고용노동부 보도자료)",
      "type": "KOGL-NONE",
@@ -724,215 +730,100 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-18",
-     "evidence": "고용노동부 보도자료 원문(2026-12-17 등록)과 정책브리핑 전재 페이지를 직접 열람했다. 해당 페이지 하단은 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」로 공공누리 표지가 없어 트랙 A에서 빼고 트랙 B(사실·수치만)로 분류했다.",
-     "attribution_text": "사실·수치 인용: 고용노동부 「울산 남구 고용위기 선제대응지역 1년 연장, 국민취업지원제도 구직촉진수당 인상」(2026.12.17)"
+     "verified_at": "2026-12-19",
+     "evidence": "고용노동부 보도자료 원문(2026-12-18 등록, 2026-12-19 열람)에는 공공누리 표지가 없고, 정책브리핑 전재 페이지에도 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」라고 고지되어 있어 트랙 A에서 빼고 트랙 B(사실·수치만)로 분류했다.",
+     "attribution_text": "사실·수치 인용: 고용노동부 「장애인 고용의무 불이행 사업체 267개소 명단 공표」(2026.12.18)"
     },
     "usage": "보도자료 수치만 추려 새로 쓴 3줄 요약과 도표. 본문 복제·번역 없음."
    },
-   "issue_id": "iss-kr-job-seeker-allowance-2027",
-   "counselor_question": "구직촉진수당을 받는 6개월 동안 어떤 구직활동을 몇 건 할지, 함께 정해 볼까요?",
+   "issue_id": "iss-kr-disabled-quota-list-2026",
+   "counselor_question": "장애인 고용의무가 있는 사업장이라면 어떤 직무를 발굴하거나 조정할 수 있을지 함께 살펴볼까요?",
    "id": "c01",
    "order": 1,
    "edition": "kr-0700",
-   "updated_at": "2026-12-18T07:16:00+09:00",
-   "run_id": "br-20261218-0716",
+   "updated_at": "2026-12-19T07:21:00+09:00",
+   "run_id": "br-20261219-0721",
    "labor_walk": true,
    "labor_walk_topic": "고용정책·감독"
   },
   {
-   "theme_key": "th-pension-social",
-   "theme_label": "퇴직과 사회안전망",
-   "region": "kr",
-   "track": "A",
-   "category": "국내 고용지표",
-   "title": "아빠 육아휴직 9만4,328명 — 비중 첫 30% 돌파",
-   "kicker": "전체 육아휴직자 27만9,499명(+34.2%) · 출생아 부모 사용률 38.9%",
-   "three_step": {
-    "what": "국가데이터처가 12월 17일 발표한 「2025년 육아휴직통계 결과(잠정)」에서 지난해 육아휴직을 시작한 사람이 27만 9,499명으로 전년보다 34.2% 늘어 27만 명을 넘었다. 늘어난 인원의 절반 가까이가 아빠여서 전체에서 차지하는 비중이 처음으로 30%를 넘었다.",
-    "evidence": "아빠 육아휴직자는 9만 4,328명으로 1년 새 3만 3,860명(56.0%) 늘었고, 엄마는 18만 5,171명으로 3만 7,391명(25.3%) 증가했다. 비중은 엄마 66.3%, 아빠 33.7%로 1년 전(71.0%·29.0%)보다 아빠가 4.7%p 올랐다. 지난해 출생아 부모의 육아휴직 사용률은 38.9%(+4.9%p)로 아빠 14.3%, 엄마 73.3%였고, 출생아 100명당 육아휴직자는 48.2명으로 7.2명 늘었다. 지난해 출산한 엄마 가운데 출산일 기준 취업자는 65.5%로, 출산 360일 전(71.3%)보다 5.8%p 줄었다.",
-    "implication": "경력 단절을 걱정하는 30~40대 내담자에게는 아빠 육아휴직자 수가 1년 새 56% 늘고 사용률이 14.3%까지 올랐다는 점을 근거로, 남성도 휴직을 전제로 경력 계획을 세울 수 있다고 안내하고, 출산 전후 복귀 계획은 출산 1년 전 취업률(71.3%)과 출산 시점(65.5%)의 5.8%p 격차를 함께 짚어 세우게 하라."
-   },
-   "key_numbers": [
-    {
-     "label": "전체 육아휴직자",
-     "value": "27만9,499명",
-     "delta": "+34.2%",
-     "period": "2025년"
-    },
-    {
-     "label": "아빠 육아휴직자",
-     "value": "9만4,328명",
-     "delta": "+56.0%",
-     "period": "2025년"
-    },
-    {
-     "label": "아빠 비중",
-     "value": "33.7%",
-     "delta": "+4.7%p",
-     "period": "2025년"
-    },
-    {
-     "label": "출생아 부모 사용률",
-     "value": "38.9%",
-     "delta": "+4.9%p",
-     "period": "2025년 출생아"
-    }
-   ],
-   "chart_data": {
-    "type": "grouped_bar",
-    "unit": "만명",
-    "labels": [
-     "2024년",
-     "2025년"
-    ],
-    "series": [
-     {
-      "name": "엄마 육아휴직자",
-      "values": [
-       14.8,
-       18.5
-      ],
-      "emphasis": true
-     },
-     {
-      "name": "아빠 육아휴직자",
-      "values": [
-       6.0,
-       9.4
-      ],
-      "emphasis": false
-     }
-    ],
-    "reference_value": null,
-    "note": "육아휴직 시작자 수. 2024년 20만8,248명(엄마 14만7,780명·아빠 6만468명) → 2025년 27만9,499명(18만5,171명·9만4,328명). 국가데이터처(2026-12-17).",
-    "source_id": "src_mods_parental_leave_2025"
-   },
-   "tags": [
-    "육아휴직",
-    "아빠 육아휴직",
-    "출산",
-    "경력단절"
-   ],
-   "ncs": [
-    "직업상담서비스"
-   ],
-   "source": {
-    "id": "src_mods_parental_leave_2025",
-    "source_id": "src_mods_parental_leave_2025",
-    "source_name": "국가데이터처",
-    "source_title": "2025년 육아휴직통계 결과(잠정)",
-    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794244",
-    "published_at": "2026-12-17",
-    "license": {
-     "name": "공공누리 제1유형(출처표시)",
-     "type": "KOGL-1",
-     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
-     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-18",
-     "evidence": "정책브리핑 전재 페이지(2026-12-18 열람) 하단에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지와 공공누리 1유형 배지를 직접 확인. 사진·이미지는 제외.",
-     "attribution_text": "출처: 국가데이터처 「2025년 육아휴직통계 결과(잠정)」(2026.12.17), 공공누리 제1유형. 텍스트만 이용했습니다."
-    },
-    "usage": "정책브리핑 전재본 원문을 17-1에 그대로 싣고, 카드에는 수치만 추려 새로 썼다."
-   },
-   "issue_id": "iss-kr-parental-leave-2025",
-   "counselor_question": "육아휴직을 쓰고 돌아왔을 때 경력이 어떻게 이어지는지, 회사 규모와 직무별로 함께 따져 볼까요?",
-   "id": "c02",
-   "order": 2,
-   "edition": "kr-0700",
-   "updated_at": "2026-12-18T07:16:00+09:00",
-   "run_id": "br-20261218-0716",
-   "labor_walk": true,
-   "labor_walk_topic": "퇴직·사회안전망"
-  },
-  {
-   "theme_key": "th-wage-income",
-   "theme_label": "임금과 소득",
+   "theme_key": "th-labor-policy",
+   "theme_label": "고용정책과 감독",
    "region": "kr",
    "track": "A",
    "category": "국내 고용행정",
-   "title": "사회복지사 1호봉 244만원 — 저연차 기본급 최대 7%↑",
-   "kicker": "조리직 220→238만원 · 청년인턴 1,000명, 월 232만4,000원",
+   "title": "인구구조 변화와 일자리 — 18대 시민제안 나왔다",
+   "kicker": "6대 과제 → 64개 실행방안 · 특위 2027년 4월까지 연장",
    "three_step": {
-    "what": "보건복지부가 12월 16일 2026년 제2차 처우개선위원회에서 「2027년 사회복지시설 종사자 보수에 관한 지침」 개정안을 의결했다. 저연차 종사자 기본급 권고기준이 최대 7% 오르고, 돌봄 종사자 자산형성 통장이 새로 생긴다.",
-    "evidence": "사회복지사 1호봉 월 기본급 권고액은 228만 원에서 244만 원(7.0%), 조리직 1호봉은 220만 원에서 238만 원(8.2%)으로 오른다. 내년 인건비 예산은 9,847억 원에서 1조 568억 원(7.3%↑)으로 늘고 지원 시설 유형은 10개에서 12개로 확대된다. 대체인력 정원은 274명에서 511명(86.5%↑), 청년인턴(돌봄보조인력)은 479명에서 1,000명으로 늘고 월 기본급은 215만 원에서 232만 4,000원(8.1%↑), 근무기간은 8개월에서 9개월이 된다. 10월부터는 매월 5만 원을 저축하면 정부가 5·10·15만 원을 더해 3년 만기 540만 원과 이자를 주는 돌봄이음통장이 3만 명 규모로 시작된다.",
-    "implication": "요양보호·사회복지·조리 직종을 저임금이라며 피하는 내담자에게는 1호봉 기본급과 청년인턴 월 232만 4,000원을 함께 제시해 임금을 다시 비교하게 하고, 사회복지 분야 첫 진입을 고민하는 청년에게는 9개월 인턴 뒤 정규 진입 경로를 함께 설계하라."
+    "what": "경제사회노동위원회 「인구구조 변화와 일자리 공론화 특별위원회」가 12월 17일 제5차 전체회의에서 3·4단계 공론화 결과물인 '인구구조 변화와 일자리 18대 시민제안서'를 보고받고 운영기간을 3개월 연장했다.",
+    "evidence": "1단계 공론에서 6대 과제(상생일자리 3·평생일자리 3)를 고르고, 2단계에서 64개 실행방안, 3·4단계에서 18대 시민제안을 정리했다. 시민참여단은 1단계 277명(수도권 136명·비수도권 141명), 2단계 100명, 3단계 60명(31명·29명), 4단계 101명이 참여했다. 특위 운영기간은 3개월 연장해 2027년 4월 15일까지로 의결하고 '(가칭)시민제안실무협의체'를 구성·운영한다. 시민제안에는 직무 중심 임금체계 전환, 국민내일배움카드 전 연령 확대, 고용보험 미적용자 육아휴직 지원 등이 담겼다.",
+    "implication": "상담에서 '인구구조 변화'를 막연한 전망으로 말하기보다, 직무·보상체계 재설계나 국민내일배움카드 전 연령 확대처럼 시민제안에 담긴 구체 과제를 훈련·일자리 상담 의제로 연결해 쓰라."
    },
    "key_numbers": [
     {
-     "label": "사회복지사 1호봉",
-     "value": "244만원",
-     "delta": "228만→244만원",
-     "period": "2027년"
+     "label": "시민제안",
+     "value": "18대",
+     "delta": "3단계 공론 결과",
+     "period": "2026년 12월 17일"
     },
     {
-     "label": "조리직 1호봉",
-     "value": "238만원",
-     "delta": "220만→238만원",
-     "period": "2027년"
+     "label": "실행방안",
+     "value": "64개",
+     "delta": "2단계 공론",
+     "period": "2026년"
     },
     {
-     "label": "인건비 예산",
-     "value": "1조568억원",
-     "delta": "+7.3%",
-     "period": "2027년"
+     "label": "1단계 과제",
+     "value": "6대",
+     "delta": "상생일자리 3·평생일자리 3",
+     "period": "2026년"
     },
     {
-     "label": "청년인턴",
-     "value": "1,000명",
-     "delta": "479→1,000명",
-     "period": "2027년"
+     "label": "특위 운영",
+     "value": "2027년 4월 15일까지",
+     "delta": "3개월 연장",
+     "period": "2026년 12월 17일 의결"
     }
    ],
    "chart_data": {
-    "type": "grouped_bar",
-    "unit": "만원",
+    "type": "bar",
+    "unit": "개",
     "labels": [
-     "사회복지사 1호봉",
-     "조리직 1호봉"
+     "1단계 과제",
+     "2단계 실행방안",
+     "3단계 시민제안"
     ],
     "series": [
      {
-      "name": "2026년 권고액",
+      "name": "인구구조 변화와 일자리 공론화 단계별 산출",
       "values": [
-       228,
-       220
-      ],
-      "emphasis": false
-     },
-     {
-      "name": "2027년 권고액",
-      "values": [
-       244,
-       238
+       6,
+       64,
+       18
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "국고지원 사회복지시설 종사자 월 기본급 권고기준. 보건복지부 처우개선위원회(2026-12-16).",
-    "source_id": "src_mohw_facility_pay_20261217"
+    "note": "1단계 6대 과제 → 2단계 64개 실행방안 → 3단계 18대 시민제안. 경사노위(2026-12-18).",
+    "source_id": "src_kesco_demography_jobs_20261218"
    },
    "tags": [
-    "사회복지",
-    "임금",
-    "돌봄",
-    "청년인턴"
+    "인구구조",
+    "일자리",
+    "사회적 대화",
+    "시민제안"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_mohw_facility_pay_20261217",
-    "source_id": "src_mohw_facility_pay_20261217",
-    "source_name": "보건복지부(정책브리핑)",
-    "source_title": "내년 사회복지시설 저연차 종사자 기본급 최대 7% 인상",
-    "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978218",
-    "published_at": "2026-12-17",
+    "id": "src_kesco_demography_jobs_20261218",
+    "source_id": "src_kesco_demography_jobs_20261218",
+    "source_name": "경제사회노동위원회(정책브리핑)",
+    "source_title": "「인구구조 변화와 일자리 공론화 특별위원회」 운영 기간 연장 등 '사회적 대화 2.0' 본격 추진",
+    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794503",
+    "published_at": "2026-12-18",
     "license": {
      "name": "공공누리 제1유형(출처표시)",
      "type": "KOGL-1",
@@ -942,98 +833,199 @@
      "commercial_use": "allowed",
      "modification": "allowed",
      "verified": true,
-     "verified_at": "2026-12-18",
-     "evidence": "정책뉴스 페이지(2026-12-18 열람) 상단의 공공누리 제1유형(출처표시) 배지와 하단 이용조건 고지를 직접 확인. 사진·이미지는 제외.",
-     "attribution_text": "출처: 보건복지부 「내년 사회복지시설 저연차 종사자 기본급 최대 7% 인상」(2026.12.17), 공공누리 제1유형. 텍스트만 이용했습니다."
+     "verified_at": "2026-12-19",
+     "evidence": "정책브리핑 전재 페이지(2026-12-19 열람)에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지와 공공누리 1유형 배지를 직접 확인했다. 사진·이미지는 제외.",
+     "attribution_text": "출처: 경제사회노동위원회 「「인구구조 변화와 일자리 공론화 특별위원회」 운영 기간 연장 등 '사회적 대화 2.0' 본격 추진」(2026.12.18), 공공누리 제1유형. 텍스트만 이용했습니다."
     },
-    "usage": "정책뉴스 원문을 17-1에 그대로 싣고, 카드에는 수치만 추려 새로 썼다."
+    "usage": "정책브리핑 전재 보도자료(첨부 HWP)를 대조해 수치만 추려 새로 썼고, 원문은 17-1에 실었다."
    },
-   "issue_id": "iss-kr-welfare-facility-pay-2027",
-   "counselor_question": "돌봄 직종의 1호봉 기본급과 3년 뒤 통장 만기액을 알면 지원 순위가 달라질까요? 함께 계산해 볼까요?",
+   "issue_id": "iss-kr-demography-jobs-dialogue-2026",
+   "counselor_question": "내담자의 연령대에 직결되는 시민제안(직무·보상 재설계, 평생 직업교육, 유연근무 등)은 어느 것인지 함께 골라볼까요?",
+   "id": "c02",
+   "order": 2,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-19T07:21:00+09:00",
+   "run_id": "br-20261219-0721",
+   "labor_walk": true,
+   "labor_walk_topic": "고용정책·감독"
+  },
+  {
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "kr",
+   "track": "B",
+   "category": "국내 고용행정",
+   "title": "청년 일경험 2,533억·4.2만명 — 6개월 장기 인턴 신설",
+   "kicker": "청년 일자리 예산 3조5천억(+8천억) · ESG맞춤지원형 3,000명",
+   "three_step": {
+    "what": "고용노동부가 12월 18일 대한상공회의소에서 SK하이닉스·삼성전자·카카오 등이 참여한 '2026년 제2차 청년 일경험 민관협의회'를 열고 2027년 사업 확대 방안을 논의했다.",
+    "evidence": "2027년 청년 일자리 예산은 약 3조 5천억 원으로 전년보다 약 8천억 원 늘고, 그중 청년 일경험 사업예산은 457억 원 증액한 2,533억 원으로 청년 4.2만 명을 지원한다. 2023년부터 올해까지 약 18만 명이 일경험을 거쳤다. 2027년에는 직무훈련을 마친 청년이 최대 6개월까지 기업에서 일하는 장기 인턴 유형(경력성형형)과 고립·은둔·장애 등 취업취약 청년 3,000명을 위한 'ESG맞춤지원형'을 신설하고, 사업명을 'K-청년 뉴딜 일경험'으로 바꾼다.",
+    "implication": "청년 구직자에게는 2027년부터 '미래내일 일경험'이 'K-청년 뉴딜 일경험'으로 바뀌고 6개월 장기 인턴이 생긴다는 점을 안내하며, 고립·은둔·장애 등 취업취약 청년 3,000명 몫의 맞춤 지원부터 확인해 신청하게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "청년 일경험 예산",
+     "value": "2,533억원",
+     "delta": "+457억원",
+     "period": "2027년"
+    },
+    {
+     "label": "지원 청년",
+     "value": "4.2만명",
+     "delta": "장기 인턴 최대 6개월",
+     "period": "2027년"
+    },
+    {
+     "label": "청년 일자리 예산",
+     "value": "3조5천억원",
+     "delta": "+8천억원",
+     "period": "2027년"
+    },
+    {
+     "label": "취업취약 맞춤지원",
+     "value": "3,000명",
+     "delta": "ESG맞춤지원형 신설",
+     "period": "2027년"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "억원",
+    "labels": [
+     "2026년",
+     "2027년"
+    ],
+    "series": [
+     {
+      "name": "청년 일경험 사업예산",
+      "values": [
+       2076,
+       2533
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "청년 일경험 사업예산. 2026년은 2027년 예산 2,533억 원에서 증액분 457억 원을 뺀 값. 고용노동부(2026-12-18).",
+    "source_id": "src_moel_youth_experience_20261218"
+   },
+   "tags": [
+    "청년",
+    "일경험",
+    "인턴",
+    "직무훈련"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_moel_youth_experience_20261218",
+    "source_id": "src_moel_youth_experience_20261218",
+    "source_name": "고용노동부",
+    "source_title": "청년이 원하는 일경험 민·관이 함께 늘려간다",
+    "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20438",
+    "published_at": "2026-12-18",
+    "license": {
+     "name": "공공누리 미부착(고용노동부 보도자료)",
+     "type": "KOGL-NONE",
+     "url": "https://www.kogl.or.kr/info/license.do",
+     "scope": "본문 복제·번역 금지, 사실·수치만",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-19",
+     "evidence": "고용노동부 보도자료 원문(2026-12-18 등록, 2026-12-19 열람)에는 공공누리 표지가 없고, 정책브리핑 전재 페이지에도 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」라고 고지되어 있어 트랙 A에서 빼고 트랙 B(사실·수치만)로 분류했다.",
+     "attribution_text": "사실·수치 인용: 고용노동부 「청년이 원하는 일경험 민·관이 함께 늘려간다」(2026.12.18)"
+    },
+    "usage": "보도자료 수치만 추려 새로 쓴 3줄 요약과 도표. 본문 복제·번역 없음."
+   },
+   "issue_id": "iss-kr-youth-work-experience-2027",
+   "counselor_question": "청년 내담자가 2027년 일경험(6개월 장기 인턴·ESG맞춤지원형) 중 어느 유형에 해당하는지 함께 짚어 볼까요?",
    "id": "c03",
    "order": 3,
    "edition": "kr-0700",
-   "updated_at": "2026-12-18T07:16:00+09:00",
-   "run_id": "br-20261218-0716",
+   "updated_at": "2026-12-19T07:21:00+09:00",
+   "run_id": "br-20261219-0721",
    "labor_walk": true,
-   "labor_walk_topic": "임금·물가"
+   "labor_walk_topic": "청년·중장년 고용"
   },
   {
    "theme_key": "th-employment-service",
    "theme_label": "고용서비스와 상담",
    "region": "kr",
    "track": "B",
-   "category": "국내 고용행정",
-   "title": "민간고용서비스 102곳 신청, 35곳 인증 — 취업률 42→58%",
-   "kicker": "대전YWCA 대상 · 구직자 858명 중 603명 취업(70.3%)",
+   "category": "AI·직무",
+   "title": "고용노동 AX — 직업상담 AI '잡프롬' 프롬프트 302건",
+   "kicker": "AI 성과 포상 22점 · 메타데이터 12월 23일 공개",
    "three_step": {
-    "what": "고용노동부와 한국고용정보원이 12월 17일 서울YWCA 대강당에서 2026년 고용서비스 우수기관 인증수여식을 열고 민간고용서비스 35곳을 인증했다. 지역 산업 수요에 맞춘 직종 발굴과 취업 뒤 정착까지 맡은 기관들이 상위 상을 받았다.",
-    "evidence": "올해는 102개 기관이 신청해 35곳이 인증됐고, 심사 성적이 좋은 7곳에 대상 1곳·최우수상 2곳·우수상 4곳이 돌아갔다. 대상인 대전YWCA 여성인력개발센터는 결혼이민여성을 상담·훈련·취업·자립까지 잇는 원스톱 서비스를 만들고 경력보유여성 창업자를 8명에서 21명으로 늘렸다. 구로여성인력개발센터는 소규모 기업 컨설팅으로 취업률을 2023년 42%에서 지난해 58%로 올렸고, 대신능력개발취업센터는 구직자 858명 가운데 603명(70.3%)을 취업시키고 1·3·6개월에 사후관리를 했다.",
-    "implication": "내담자를 민간 위탁기관에 보낼 때는 인증기관 목록(고용서비스 통합시스템 certi.keis.or.kr)에서 지역·직종 특화 여부를 먼저 확인하고, 취업 뒤 3~6개월 사후관리를 하는 기관을 우선 연결하라."
+    "what": "고용노동부가 12월 18일 서울 페럼타워에서 「고용노동행정 AX SUMMIT 2026」을 열고 AI 업무혁신 성과를 공유했다.",
+    "evidence": "AI 혁신분야 특별성과 포상 22점(프로그램 개발 6건, 활용·확산 16건)과 유공자 10명 표창이 있었다. 최우수상에는 현장 프롬프트 302건을 모은 직업상담 AI 도구 '잡프롬'(서울고용센터 김정규 책임상담원 등 5명), 증거 분석 프로그램 6종을 담은 'Let's IA', 기업정보 탐색 플랫폼 '기업성장브릿지 MAP'이 뽑혔다. 2부에서는 AI 국민취업지원제도 시범사업, AI 판례검색시스템 'MOELaw' 등이 소개됐다. 고용노동부는 칼럼 단위 메타데이터를 중앙부처 최초로 개방하고, 전체 메타데이터를 12월 23일 공공데이터포털(data.go.kr)에 등재할 예정이다.",
+    "implication": "직업상담 현장에서는 고용센터가 직접 만든 AI 상담 도구 '잡프롬'과 AI 국민취업지원제도 시범사업의 확산을 주시하고, 12월 23일 공개되는 고용노동 메타데이터를 구인·직무 분석에 활용하도록 안내하라."
    },
    "key_numbers": [
     {
-     "label": "인증 신청·선정",
-     "value": "102곳→35곳",
-     "delta": "인증 유효 3년",
+     "label": "AI 성과 포상",
+     "value": "22점",
+     "delta": "프로그램 개발 6·활용·확산 16",
+     "period": "2026년 12월 18일"
+    },
+    {
+     "label": "'잡프롬' 프롬프트",
+     "value": "302건",
+     "delta": "서울고용센터 등 5명",
      "period": "2026년"
     },
     {
-     "label": "수상 기관",
-     "value": "7곳",
-     "delta": "대상1·최우수2·우수4",
-     "period": "2026년 12월 17일"
+     "label": "메타데이터 공개",
+     "value": "12월 23일",
+     "delta": "중앙부처 최초",
+     "period": "2026년"
     },
     {
-     "label": "구로여성인력개발센터",
-     "value": "58%",
-     "delta": "2023년 42%→2025년 58%",
-     "period": "2025년"
-    },
-    {
-     "label": "대신능력개발취업센터",
-     "value": "70.3%",
-     "delta": "858명 중 603명",
-     "period": "2025년"
+     "label": "포상 유공자",
+     "value": "10명",
+     "delta": "민간 8·공무원 2",
+     "period": "2026년 12월 18일"
     }
    ],
    "chart_data": {
-    "type": "slope",
-    "unit": "곳",
+    "type": "bar",
+    "unit": "점",
     "labels": [
-     "인증 신청",
-     "최종 인증"
+     "프로그램 개발",
+     "활용·확산"
     ],
     "series": [
      {
-      "name": "민간고용서비스 기관 수",
+      "name": "AI 혁신분야 특별성과 포상",
       "values": [
-       102,
-       35
+       6,
+       16
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "2026년 고용서비스 우수기관 인증제 신청·인증 기관 수. 고용노동부·한국고용정보원(2026-12-17).",
-    "source_id": "src_moel_employment_service_20261217"
+    "note": "AI 혁신분야 특별성과 포상 22점의 분야별 수. 고용노동부(2026-12-18).",
+    "source_id": "src_moel_ax_summit_20261218"
    },
    "tags": [
-    "고용서비스",
-    "민간위탁",
-    "인증",
-    "취업률"
+    "AI",
+    "고용행정",
+    "직업상담",
+    "잡프롬"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_moel_employment_service_20261217",
-    "source_id": "src_moel_employment_service_20261217",
+    "id": "src_moel_ax_summit_20261218",
+    "source_id": "src_moel_ax_summit_20261218",
     "source_name": "고용노동부",
-    "source_title": "원스톱 취업 지원·지역 일자리 발굴에 앞장선 민간고용서비스 우수기관 35개소 선정",
-    "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20435",
-    "published_at": "2026-12-17",
+    "source_title": "현장이 함께 만들고 국민께 성과로 답하는 고용노동행정 AX를 이어가겠습니다.",
+    "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20441",
+    "published_at": "2026-12-18",
     "license": {
      "name": "공공누리 미부착(고용노동부 보도자료)",
      "type": "KOGL-NONE",
@@ -1043,19 +1035,19 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-18",
-     "evidence": "고용노동부 보도자료 원문(2026-12-17 등록)과 정책브리핑 전재 페이지를 직접 열람했다. 해당 페이지 하단은 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」로 공공누리 표지가 없어 트랙 A에서 빼고 트랙 B(사실·수치만)로 분류했다.",
-     "attribution_text": "사실·수치 인용: 고용노동부 「원스톱 취업 지원·지역 일자리 발굴에 앞장선 민간고용서비스 우수기관 35개소 선정」(2026.12.17)"
+     "verified_at": "2026-12-19",
+     "evidence": "고용노동부 보도자료 원문(2026-12-18 등록, 2026-12-19 열람)에는 공공누리 표지가 없고, 정책브리핑 전재 페이지에도 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」라고 고지되어 있어 트랙 A에서 빼고 트랙 B(사실·수치만)로 분류했다.",
+     "attribution_text": "사실·수치 인용: 고용노동부 「현장이 함께 만들고 국민께 성과로 답하는 고용노동행정 AX를 이어가겠습니다.」(2026.12.18)"
     },
     "usage": "보도자료 수치만 추려 새로 쓴 3줄 요약과 도표. 본문 복제·번역 없음."
    },
-   "issue_id": "iss-kr-employment-service-cert-2026",
-   "counselor_question": "지금 연결하려는 기관이 인증기관인지, 취업 뒤 사후관리까지 하는지 함께 확인해 볼까요?",
+   "issue_id": "iss-kr-labor-admin-ax-2026",
+   "counselor_question": "내담자 상담에서 AI가 초안을 돕고 최종 판단은 상담사가 하는 방식이 어떤 업무에 맞을지 함께 정리해 볼까요?",
    "id": "c04",
    "order": 4,
    "edition": "kr-0700",
-   "updated_at": "2026-12-18T07:16:00+09:00",
-   "run_id": "br-20261218-0716",
+   "updated_at": "2026-12-19T07:21:00+09:00",
+   "run_id": "br-20261219-0721",
    "labor_walk": true,
    "labor_walk_topic": "고용서비스·채용"
   },
@@ -1063,101 +1055,100 @@
    "theme_key": "th-ai-labor",
    "theme_label": "AI와 직무 재편",
    "region": "kr",
-   "track": "A",
+   "track": "B",
    "category": "AI·직무",
-   "title": "자율주행차 3,000대 — 운수종사자 직무전환 지원한다",
-   "kicker": "2027년 무인화 Lv.4 · 실증도시 운영비 324억 일부는 청년 고용",
+   "title": "AI로 채용하면 고지 의무 — AI기본법 개선안 공청회",
+   "kicker": "고영향AI 운용자 의무 신설 · 전문가 49명·49차례 논의",
    "three_step": {
-    "what": "국토교통부가 12월 17일 광주 실증도시에서 지역 택시 노사 등 14개 기관과 상생협약을 맺고 「자율주행 AI 실증 및 상용화 로드맵」을 발표했다. 광주와 추가 실증도시에 자율주행차 3,000대를 투입하고 운수 종사자의 직무전환을 함께 지원한다.",
-    "evidence": "광주에 1,000대를 넣어 2027년 무인화(Lv.4) 기술을 확보하고, 실증도시 4~5곳을 더 지정해 2,000대를 투입한다. 2028년부터 실증차량을 로보택시 등으로 전환해 2029년까지 누적 5억km 이상 운행실적을 쌓는다. 2027년 실증도시 운영비 324억 원 가운데 일부로 시험운전자 등 청년층 고용을 지원하고, 운수업계는 차량정비·안전·현장관리 등 실증사업 참여 분야를 발굴한다. 추가 도시 공모는 12월 29일 설명회를 거쳐 내년 3월 선정, 2분기 협약 순서다.",
-    "implication": "택시·버스 운전직 내담자에게는 2027~2028년 무인화 전환이 직무 소멸이 아니라 정비·관제·안전관리로 옮겨가는 경로임을 설명하고, 내년 3월 실증도시 선정에 맞춰 시험운전자·관제 인력 채용 공고를 함께 찾아보라."
+    "what": "과학기술정보통신부가 12월 18일 서울 포스트타워에서 「AI기본법 제도개선 방안」 공청회를 열고 'AI기본법 제도개선 연구반'의 개선안을 공개했다.",
+    "evidence": "3월부터 10월까지 학계·산업계·시민사회 전문가 49명이 참여한 연구반이 49차례 논의해 4대 원칙과 5개 개선과제를 냈다. 병원·은행·채용기업 등 고영향AI 운용자에게 AI 활용 사실 고지와 사람의 관리·감독 의무를 새로 부과하고, 개발사와 서비스 제공사의 책임을 역할별로 나누며, 딥페이크 'AI 생성' 표시와 고성능 AI 중대 안전사고 정부 보고 의무, 중소기업 이행지원(AI지원센터·표준양식·비용 지원)을 담았다. 과기정통부는 내년 상반기 추가 공청회와 개정안 발의를 국회와 협의할 계획이다.",
+    "implication": "AI로 서류·면접을 거르는 기업이 늘는 상황에서, 구직자에게 채용이 고영향AI에 해당하면 AI 활용 고지와 사람의 관리·감독 의무가 추진된다는 점을 설명하고, AI 평가 여부와 이의 창구를 확인하게 하라."
    },
    "key_numbers": [
     {
-     "label": "자율주행차 투입",
-     "value": "3,000대",
-     "delta": "광주 1,000+추가 2,000",
-     "period": "2027년까지"
+     "label": "연구반 전문가",
+     "value": "49명",
+     "delta": "학계·산업계·시민사회",
+     "period": "2026년 3~10월"
     },
     {
-     "label": "무인화 수준",
-     "value": "Lv.4",
-     "delta": "2027년 기술 확보",
-     "period": "2027년"
+     "label": "연구반 논의",
+     "value": "49차례",
+     "delta": "3개 분과 협의",
+     "period": "2026년 3~10월"
     },
     {
-     "label": "누적 운행실적",
-     "value": "5억km",
-     "delta": "2029년까지",
-     "period": "2026~2029년"
+     "label": "제도개선 과제",
+     "value": "5개",
+     "delta": "4대 원칙",
+     "period": "2026년 12월 18일"
     },
     {
-     "label": "실증도시 운영비",
-     "value": "324억원",
-     "delta": "일부를 청년 고용에",
-     "period": "2027년"
+     "label": "고영향AI 고지",
+     "value": "채용기업 포함",
+     "delta": "운용자 의무 신설",
+     "period": "2026년 12월 18일"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "대",
+    "unit": "개",
     "labels": [
-     "광주 실증도시",
-     "추가 실증도시(4~5곳)"
+     "4대 원칙",
+     "5대 개선과제"
     ],
     "series": [
      {
-      "name": "자율주행차 투입 대수",
+      "name": "AI기본법 제도개선 연구반 제안",
       "values": [
-       1000,
-       2000
+       4,
+       5
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "자율주행 AI 실증 및 상용화 로드맵의 도시별 투입 계획. 국토교통부(2026-12-17).",
-    "source_id": "src_molit_autonomous_roadmap_20261217"
+    "note": "AI기본법 제도개선 연구반이 제시한 4대 원칙과 5개 개선과제. 과기정통부(2026-12-18).",
+    "source_id": "src_msit_ai_basic_law_20261218"
    },
    "tags": [
-    "자율주행",
-    "직무전환",
-    "운수",
-    "청년 고용"
+    "AI기본법",
+    "채용",
+    "고영향AI",
+    "제도개선"
    ],
    "ncs": [
-    "직업상담서비스",
-    "직업정보분석"
+    "직업상담서비스"
    ],
    "source": {
-    "id": "src_molit_autonomous_roadmap_20261217",
-    "source_id": "src_molit_autonomous_roadmap_20261217",
-    "source_name": "국토교통부(정책브리핑)",
-    "source_title": "자율주행차 3000대 투입…2028년부터 로보택시로 순차 전환",
-    "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978229",
-    "published_at": "2026-12-17",
+    "id": "src_msit_ai_basic_law_20261218",
+    "source_id": "src_msit_ai_basic_law_20261218",
+    "source_name": "과학기술정보통신부(정책브리핑)",
+    "source_title": "인공지능 기본법 제도개선 방안 공청회 개최",
+    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794479",
+    "published_at": "2026-12-18",
     "license": {
-     "name": "공공누리 제1유형(출처표시)",
-     "type": "KOGL-1",
-     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
-     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "name": "공공누리 미부착(과기정통부 보도자료)",
+     "type": "KOGL-NONE",
+     "url": "https://www.kogl.or.kr/info/license.do",
+     "scope": "본문 복제·번역 금지, 사실·수치만",
      "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-18",
-     "evidence": "정책뉴스 페이지(2026-12-18 열람) 상단의 공공누리 제1유형(출처표시) 배지와 하단 이용조건 고지를 직접 확인. 사진·이미지는 제외.",
-     "attribution_text": "출처: 국토교통부 「자율주행차 3000대 투입…2028년부터 로보택시로 순차 전환」(2026.12.17), 공공누리 제1유형. 텍스트만 이용했습니다."
+     "verified_at": "2026-12-19",
+     "evidence": "정책브리핑 전재 페이지(2026-12-19 열람)에 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」라고 고지되어 있고 공공누리 1유형 표지가 없어 트랙 B(사실·수치만)로 분류했다. 첨부 보도자료(HWPX) 원문을 대조했다.",
+     "attribution_text": "사실·수치 인용: 과학기술정보통신부 「인공지능 기본법 제도개선 방안 공청회 개최」(2026.12.18)"
     },
-    "usage": "정책뉴스 원문을 17-1에 그대로 싣고, 카드에는 수치만 추려 새로 썼다."
+    "usage": "보도자료 수치만 추려 새로 쓴 3줄 요약과 도표. 본문 복제·번역 없음."
    },
-   "issue_id": "iss-kr-autonomous-roadmap-2026",
-   "counselor_question": "운전직을 오래 해 온 내담자라면 정비·관제·안전관리 가운데 어떤 일이 본인 경험과 가장 가까운지 함께 짚어 볼까요?",
+   "issue_id": "iss-kr-ai-basic-law-hiring-2026",
+   "counselor_question": "AI가 서류나 면접을 평가한다고 느낀 내담자가 결과에 이의를 제기할 때 어디에 물어야 하는지 함께 찾아볼까요?",
    "id": "c05",
    "order": 5,
    "edition": "kr-0700",
-   "updated_at": "2026-12-18T07:16:00+09:00",
-   "run_id": "br-20261218-0716",
+   "updated_at": "2026-12-19T07:21:00+09:00",
+   "run_id": "br-20261219-0721",
    "labor_walk": true,
    "labor_walk_topic": "AI와 직무"
   },
@@ -1166,80 +1157,77 @@
    "theme_label": "거시경제와 고용",
    "region": "kr",
    "track": "A",
-   "category": "국내 고용지표",
-   "title": "수출은 두 배, 취업자는 9.4만 — 소비·고용은 뒷걸음",
-   "kicker": "11월 수출 +100.2% · 소매판매 -4.2%, 청년 취업자 -14.6만",
+   "category": "국내 고용행정",
+   "title": "인천 제물포구, 산업위기 선제대응지역 2년 지정",
+   "kicker": "철강 매출 3조3,201억(-8.8%) · 기업당 이차보전 최대 15억",
    "three_step": {
-    "what": "재정경제부가 12월 17일 「2026년 12월 최근 경제동향(그린북)」에서 수출·투자 중심의 견조한 성장세는 이어지지만 소비는 주춤하고 고용·물가 부담은 남아 있다고 진단했다.",
-    "evidence": "11월 수출은 1,216억 4,000만 달러로 전년 동월보다 100.2% 늘었고(컴퓨터 +410%, 반도체 +265%), 일평균 수출도 52억 9,000만 달러로 95.9% 증가했다. 반면 10월 소매판매는 전월보다 4.2% 줄어 2020년 7월 이후 가장 큰 낙폭이었고 전산업생산도 2.1% 감소했다. 11월 취업자는 9만 4,000명 늘어 5개월 만에 가장 작은 증가 폭이었고 청년(15~29세) 취업자는 14만 6,000명 줄었다. 소비자물가는 2.7% 올라 상승 폭이 줄었지만 식료품·에너지 제외 근원물가는 2.9%로 높아졌다.",
-    "implication": "수출 호조를 체감하지 못하는 내담자에게는 늘어난 업종(반도체·컴퓨터 등 수출 품목)과 줄어든 업종(건설 -5.9만·청년 -14.6만)을 나눠 보여 주고, 지원 직무가 내수 쪽이라면 소비 회복 시점을 전제로 훈련 기간을 길게 잡게 하라."
+    "what": "산업통상부가 12월 18일 산업위기대응 심의위원회 서면 심의를 거쳐 인천 제물포구를 2026년 12월 18일부터 2028년 12월 17일까지 2년간 산업위기선제대응지역으로 신규 지정·공고했다.",
+    "evidence": "인천시에 따르면 제물포구 1차 철강 제조업의 2025년 매출액은 3조 3,201억 원으로 전년 대비 8.8%, 2023년 대비 33.1% 줄었다. 현대제철·동국제강 인천공장 등 철강기업과 협력업체가 산업의 상당 부분을 차지해 건설경기 부진과 철강 시황 악화가 생산·고용으로 번졌고, 인천시는 9월 21일 지정을 신청해 심의(12.16~18.)를 거쳐 확정됐다. 정부는 긴급경영안정자금, 정책자금 대출 이차보전(기업당 최대 15억 원), 만기연장·상환유예와 전문인력 양성사업 등을 지원한다.",
+    "implication": "인천 제물포구 철강·협력업체 구직자에게는 2년 지정 기간에 풀리는 이차보전·경영안정자금과 전문인력 양성, 인천시의 고용위기선제대응지역(2026년 7월 지정) 연계를 함께 확인해 지역 내 직무 전환·재취업 경로로 연결하라."
    },
    "key_numbers": [
     {
-     "label": "11월 수출(전년비)",
-     "value": "+100.2%",
-     "delta": "컴퓨터 +410%",
-     "period": "2026년 11월"
+     "label": "지정 기간",
+     "value": "2년",
+     "delta": "2026.12.18~2028.12.17",
+     "period": "2026년 12월 18일"
     },
     {
-     "label": "소매판매(전월비)",
-     "value": "-4.2%",
-     "delta": "2020년 7월 이후 최대",
-     "period": "2026년 10월"
+     "label": "철강 매출(2025)",
+     "value": "3조3,201억원",
+     "delta": "전년 대비 -8.8%",
+     "period": "2025년"
     },
     {
-     "label": "취업자 증감",
-     "value": "+9.4만명",
-     "delta": "5개월 만에 최소",
-     "period": "2026년 11월"
+     "label": "2023년 대비 매출",
+     "value": "-33.1%",
+     "delta": "2025년 기준",
+     "period": "2025년"
     },
     {
-     "label": "청년 취업자",
-     "value": "-14.6만명",
-     "delta": "15~29세",
-     "period": "2026년 11월"
+     "label": "이차보전 한도",
+     "value": "최대 15억원",
+     "delta": "기업당 신규 대출",
+     "period": "지정 기간 중"
     }
    ],
    "chart_data": {
     "type": "diverging_bar",
     "unit": "%",
     "labels": [
-     "11월 수출(전년동월)",
-     "10월 소매판매(전월)",
-     "10월 전산업생산(전월)"
+     "2023년 대비",
+     "전년 대비"
     ],
     "series": [
      {
-      "name": "증감률",
+      "name": "제물포구 1차 철강 제조업 매출 증감률(2025년)",
       "values": [
-       100.2,
-       -4.2,
-       -2.1
+       -33.1,
+       -8.8
       ],
       "emphasis": true
      }
     ],
     "reference_value": 0,
-    "note": "수출은 전년 동월 대비, 소매판매·전산업생산은 전월 대비 증감률. 재정경제부 「2026년 12월 최근 경제동향」(2026-12-17).",
-    "source_id": "src_moef_greenbook_20261217"
+    "note": "제물포구 1차 철강 제조업 매출액(2025년 3조 3,201억 원) 증감률. 인천광역시(2026-12-18).",
+    "source_id": "src_incheon_jeolmpo_crisis_20261218"
    },
    "tags": [
-    "수출",
-    "소비",
-    "고용",
-    "물가"
+    "인천",
+    "철강",
+    "산업위기",
+    "지역고용"
    ],
    "ncs": [
-    "직업상담서비스",
-    "직업정보분석"
+    "직업상담서비스"
    ],
    "source": {
-    "id": "src_moef_greenbook_20261217",
-    "source_id": "src_moef_greenbook_20261217",
-    "source_name": "재정경제부(정책브리핑)",
-    "source_title": "[보도참고] 2026년 12월 최근 경제동향",
-    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794209",
-    "published_at": "2026-12-17",
+    "id": "src_motir_jeolmpo_crisis_20261218",
+    "source_id": "src_motir_jeolmpo_crisis_20261218",
+    "source_name": "산업통상부(정책브리핑)",
+    "source_title": "철강산업 위기 확산 방지를 위해 인천 제물포구를 '산업위기 선제대응지역'으로 신규 지정",
+    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794543",
+    "published_at": "2026-12-18",
     "license": {
      "name": "공공누리 제1유형(출처표시)",
      "type": "KOGL-1",
@@ -1249,100 +1237,203 @@
      "commercial_use": "allowed",
      "modification": "allowed",
      "verified": true,
-     "verified_at": "2026-12-18",
-     "evidence": "정책브리핑 전재 페이지(2026-12-18 열람) 하단에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지와 공공누리 1유형 배지를 직접 확인. 사진·이미지는 제외.",
-     "attribution_text": "출처: 재정경제부 「2026년 12월 최근 경제동향」(2026.12.17), 공공누리 제1유형. 텍스트만 이용했습니다."
+     "verified_at": "2026-12-19",
+     "evidence": "정책브리핑 전재 페이지(2026-12-19 열람)에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지와 공공누리 1유형 배지를 직접 확인했다. 사진·이미지는 제외.",
+     "attribution_text": "출처: 산업통상부 「철강산업 위기 확산 방지를 위해 인천 제물포구를 '산업위기 선제대응지역'으로 신규 지정」(2026.12.18), 공공누리 제1유형. 텍스트만 이용했습니다."
     },
-    "usage": "보도참고의 수치만 추려 새로 쓴 3줄 요약과 도표. 원문 본문은 첨부 PDF에만 있어 17-1에는 싣지 않았다."
+    "usage": "정책브리핑 전재 보도자료(PDF)를 대조해 수치만 추려 새로 썼고, 원문은 17-1에 실었다."
    },
-   "issue_id": "iss-kr-greenbook-202612",
-   "counselor_question": "지금 지원하려는 직무가 수출 품목 쪽인지 내수 쪽인지에 따라 준비 기간을 어떻게 다르게 잡을까요?",
+   "issue_id": "iss-kr-jeolmpo-crisis-2026",
+   "counselor_question": "철강·건설자재 경력 내담자라면 제물포구 지정으로 새로 열리는 지원(이차보전·전문인력 양성) 중 무엇이 해당되는지 함께 확인해 볼까요?",
    "id": "c06",
    "order": 6,
    "edition": "kr-0700",
-   "updated_at": "2026-12-18T07:16:00+09:00",
-   "run_id": "br-20261218-0716",
+   "updated_at": "2026-12-19T07:21:00+09:00",
+   "run_id": "br-20261219-0721",
    "labor_walk": true,
    "labor_walk_topic": "거시경제와 고용"
   },
   {
-   "theme_key": "th-wage-income",
-   "theme_label": "임금과 소득",
+   "theme_key": "th-skills-training",
+   "theme_label": "재취업과 직업훈련",
    "region": "kr",
-   "track": "B",
+   "track": "A",
    "category": "국내 고용행정",
-   "title": "연공 대신 직무·성과 — 임금체계 바꾼 기업 6곳",
-   "kicker": "우수기업 6곳 · 숙련수당 단기 20만~40만원, 기본급 인상률 5~30%",
+   "title": "AI·디지털 미디어 인재 242명 — 콘텐츠 62편 배출",
+   "kicker": "미취업 청년 94명·100시간 · 특성화고 98명 · 대학 50명",
    "three_step": {
-    "what": "고용노동부가 12월 17일 업종별 임금체계 개선 우수사례 확산 성과공유회를 열고, 조선·석유화학·바이오·자동차부품·IT 등 5개 업종에서 임금체계를 직무·성과 중심으로 바꾼 기업 6곳에 장관 명의 선정서를 줬다. 철강업 표준임금체계 모델도 처음 소개됐다.",
-    "evidence": "조선업 삼정이엔지는 도장 작업자 숙련도를 4등급으로 나눠 상위 등급에 단기 20만~40만 원, 중기 40만~80만 원의 숙련수당을 주는 안을 설계했고, IT기업 핑거는 직원이 직접 승급 심사를 신청하는 직무레벨·셀프레벨업 제도를 도입했다. 엔텔스는 부장급이 전체의 54.6%였던 단일 연봉표를 직무·직군별로 나눴고, 제이에스테크랩은 평가에 따라 기본급 인상률을 5~30%로 차등화했다. 대동시스템은 외부 핵심인재 채용 때 시장임금의 110%를 적용하고 과장급 이상 성과연봉제로 전환 중이다.",
-    "implication": "직무급으로 바꾸는 기업에 지원하는 내담자에게는 직무등급·평가 기준이 공개돼 있는지 면접에서 확인하게 하고, 연공형 임금을 전제로 연봉 협상을 준비해 온 경력자에게는 시장임금·직무별 밴드로 협상 기준을 다시 세우게 하라."
+    "what": "방송미디어통신위원회와 한국전파진흥협회가 12월 18일 경기도 고양시 빛마루 방송지원센터에서 2026년 'AI·디지털 기반 미래 인재 양성' 사업 성과공유회를 열고 우수 영상 콘텐츠 6편을 시상했다.",
+    "evidence": "미취업 청년(만 19~34세) 대상 미디어 아카데미는 7~11월 20개 팀 94명이 100시간 교육을 거쳐 영상 20편을 만들었고, 미디어 캠프는 특성화고 5개교 98명이 32시간 교육으로 27편, 대학 3개교 50명이 45시간 학점 연계 교육으로 15편을 제작했다. 세 과정을 합쳐 242명이 콘텐츠 62편을 냈고 그중 6편을 시상했다. 최우수작은 미디어 아카데미 '벌꿀오소리는 절대 지지 않아', 미디어 캠프 서울예술대학교 '시발점(始發點)'이다.",
+    "implication": "미디어·영상 분야 진로를 고민하는 청년에게는 AI·버추얼 프로덕션 실습이 포함된 미디어 아카데미 같은 직무훈련을 소개하고, 수료작 포트폴리오(94명·20편)를 구직 서류에 어떻게 쓸지 정리하게 하라."
    },
    "key_numbers": [
     {
-     "label": "우수기업",
-     "value": "6곳",
-     "delta": "5개 업종",
-     "period": "2026년 12월 17일"
+     "label": "미디어 아카데미",
+     "value": "94명·20편",
+     "delta": "20개 팀·100시간",
+     "period": "2026년 7~11월"
     },
     {
-     "label": "숙련수당(단기)",
-     "value": "20만~40만원",
-     "delta": "중기 40만~80만원",
-     "period": "삼정이엔지"
+     "label": "특성화고 캠프",
+     "value": "98명·27편",
+     "delta": "5개교·32시간",
+     "period": "2026년 5~10월"
     },
     {
-     "label": "기본급 인상률",
-     "value": "5~30%",
-     "delta": "평가 결과에 따라",
-     "period": "제이에스테크랩"
+     "label": "대학 캠프",
+     "value": "50명·15편",
+     "delta": "3개교·45시간",
+     "period": "2026년 8~12월"
     },
     {
-     "label": "핵심인재 임금",
-     "value": "시장임금 110%",
-     "delta": "대동시스템",
-     "period": "2026년"
+     "label": "우수작 시상",
+     "value": "6편",
+     "delta": "콘텐츠 62편 중",
+     "period": "2026년 12월 18일"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "만원",
+    "unit": "명",
     "labels": [
-     "단기 숙련수당 하한",
-     "단기 숙련수당 상한",
-     "중기 숙련수당 상한"
+     "미디어 아카데미(청년)",
+     "특성화고 캠프",
+     "대학 캠프"
     ],
     "series": [
      {
-      "name": "삼정이엔지 숙련수당",
+      "name": "과정별 수료 인원",
       "values": [
-       20,
-       40,
-       80
+       94,
+       98,
+       50
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "조선업 삼정이엔지가 설계한 숙련등급별 수당. 고용노동부 임금체계 개선 성과공유회(2026-12-17).",
-    "source_id": "src_moel_wage_system_20261217"
+    "note": "2026년 AI·디지털 기반 미래 인재 양성 사업 과정별 수료 인원. 방송미디어통신위원회(2026-12-18).",
+    "source_id": "src_bmc_ai_digital_talent_20261218"
    },
    "tags": [
-    "임금체계",
-    "직무급",
-    "성과급",
-    "숙련"
+    "AI",
+    "미디어",
+    "청년",
+    "직업훈련"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_moel_wage_system_20261217",
-    "source_id": "src_moel_wage_system_20261217",
+    "id": "src_bmc_ai_digital_talent_20261218",
+    "source_id": "src_bmc_ai_digital_talent_20261218",
+    "source_name": "방송미디어통신위원회(정책브리핑)",
+    "source_title": "인공지능·디지털 인재 양성으로 미디어의 미래를 밝힌다",
+    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794420",
+    "published_at": "2026-12-18",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-19",
+     "evidence": "정책브리핑 전재 페이지(2026-12-19 열람)에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지와 공공누리 1유형 배지를 직접 확인했다. 사진·이미지는 제외.",
+     "attribution_text": "출처: 방송미디어통신위원회 「인공지능·디지털 인재 양성으로 미디어의 미래를 밝힌다」(2026.12.18), 공공누리 제1유형. 텍스트만 이용했습니다."
+    },
+    "usage": "정책브리핑 전재 보도자료(PDF)를 대조해 수치만 추려 새로 썼고, 원문은 17-1에 실었다."
+   },
+   "issue_id": "iss-kr-ai-digital-media-talent-2026",
+   "counselor_question": "영상·미디어 분야 진로 희망자에게 AI 활용 제작 실습으로 만든 포트폴리오를 어떻게 채용 서류에 연결할지 함께 정리해 볼까요?",
+   "id": "c07",
+   "order": 7,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-19T07:21:00+09:00",
+   "run_id": "br-20261219-0721",
+   "labor_walk": true,
+   "labor_walk_topic": "훈련·재취업"
+  },
+  {
+   "theme_key": "th-labor-policy",
+   "theme_label": "고용정책과 감독",
+   "region": "kr",
+   "track": "B",
+   "category": "국내 고용행정",
+   "title": "고용허가제 우수사례 22건 — 숙련기능인력 전환도",
+   "kicker": "사업장 11개사·외국인노동자 11명 시상 · 캄보디아 출신 최우수",
+   "three_step": {
+    "what": "고용노동부와 한국산업인력공단이 12월 18일 경기 광명시에서 「2026년 고용허가제 우수사례 공모전 시상식 및 소통간담회」를 열었다.",
+    "evidence": "사업장 11개사와 외국인노동자 11명 등 22건이 우수사례로 뽑혀 부문별 최우수 1건·우수 2건·장려 8건씩 시상했다. 외국인노동자 부문 최우수상은 캄보디아 출신 메츠라띠 씨가 받았다. 버섯농장 폐업으로 귀국했다가 특별한국어시험에 합격해 제조업 노동자로 재입국했고, 사내 통역사와 울산 울주군 글로벌리더 단장으로 활동했다. 사업장 부문 최우수상 기남금속은 숙련기능인력(E-7-4) 전환을 지원하고 숙련노동자가 신규 노동자를 돕는 구조를 정착시켰다.",
+    "implication": "중소기업·외국인 노동자 상담에서는 고용허가제 사업장의 장기근속·숙련기능인력(E-7-4) 전환 경로를 안내하고, 사내 통역·멘토링처럼 상담에서 제안할 수 있는 정착 지원책을 함께 설계하라."
+   },
+   "key_numbers": [
+    {
+     "label": "우수사례",
+     "value": "22건",
+     "delta": "사업장 11·노동자 11",
+     "period": "2026년 12월 18일"
+    },
+    {
+     "label": "부문별 시상",
+     "value": "최우수 1·우수 2·장려 8",
+     "delta": "부문마다",
+     "period": "2026년"
+    },
+    {
+     "label": "참석자",
+     "value": "40여명",
+     "delta": "수상 사업장·노동자 등",
+     "period": "2026년 12월 18일"
+    },
+    {
+     "label": "숙련기능인력",
+     "value": "E-7-4",
+     "delta": "기남금속 전환 지원",
+     "period": "2026년"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "건",
+    "labels": [
+     "최우수",
+     "우수",
+     "장려"
+    ],
+    "series": [
+     {
+      "name": "고용허가제 우수사례(사업장+외국인노동자)",
+      "values": [
+       2,
+       4,
+       16
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "부문(사업장·외국인노동자)별 최우수 1·우수 2·장려 8건씩, 합계 22건. 고용노동부·한국산업인력공단(2026-12-18).",
+    "source_id": "src_moel_e9_visa_awards_20261218"
+   },
+   "tags": [
+    "고용허가제",
+    "외국인노동자",
+    "숙련기능인력",
+    "E-7-4"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_moel_e9_visa_awards_20261218",
+    "source_id": "src_moel_e9_visa_awards_20261218",
     "source_name": "고용노동부",
-    "source_title": "일의 가치에 맞는 보상, 임금체계 개선에서 길을 찾다",
-    "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20434",
-    "published_at": "2026-12-17",
+    "source_title": "함께 만드는 '상생일터' 고용허가제 우수사례 시상식 개최",
+    "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20439",
+    "published_at": "2026-12-18",
     "license": {
      "name": "공공누리 미부착(고용노동부 보도자료)",
      "type": "KOGL-NONE",
@@ -1352,123 +1443,21 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-18",
-     "evidence": "고용노동부 보도자료 원문(2026-12-17 등록)과 정책브리핑 전재 페이지를 직접 열람했다. 해당 페이지 하단은 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」로 공공누리 표지가 없어 트랙 A에서 빼고 트랙 B(사실·수치만)로 분류했다.",
-     "attribution_text": "사실·수치 인용: 고용노동부 「일의 가치에 맞는 보상, 임금체계 개선에서 길을 찾다」(2026.12.17)"
+     "verified_at": "2026-12-19",
+     "evidence": "고용노동부 보도자료 원문(2026-12-18 등록, 2026-12-19 열람)에는 공공누리 표지가 없고, 정책브리핑 전재 페이지에도 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」라고 고지되어 있어 트랙 A에서 빼고 트랙 B(사실·수치만)로 분류했다.",
+     "attribution_text": "사실·수치 인용: 고용노동부 「함께 만드는 '상생일터' 고용허가제 우수사례 시상식 개최」(2026.12.18)"
     },
     "usage": "보도자료 수치만 추려 새로 쓴 3줄 요약과 도표. 본문 복제·번역 없음."
    },
-   "issue_id": "iss-kr-wage-system-2026",
-   "counselor_question": "지원하려는 기업이 연공형인지 직무형인지에 따라 무엇을 준비해야 할지 함께 살펴볼까요?",
-   "id": "c07",
-   "order": 7,
-   "edition": "kr-0700",
-   "updated_at": "2026-12-18T07:16:00+09:00",
-   "run_id": "br-20261218-0716",
-   "labor_walk": true,
-   "labor_walk_topic": "임금·물가"
-  },
-  {
-   "theme_key": "th-macro-economy",
-   "theme_label": "거시경제와 고용",
-   "region": "kr",
-   "track": "A",
-   "category": "국내 고용지표",
-   "title": "건설업 종사자 16만명 줄어 159만9천 — 매출도 10%↓",
-   "kicker": "기업체는 89,590개(+0.5%) · 해외건설 매출 -22.7%",
-   "three_step": {
-    "what": "국가데이터처가 12월 17일 발표한 「2025년 건설업조사 결과(잠정)」에서 건설업 종사자 수가 159만 9,000명으로 1년 전보다 16만 명 줄었다. 기업체 수는 늘었지만 매출과 부가가치는 함께 줄었다.",
-    "evidence": "기업체 수는 89,590개로 489개(0.5%) 늘었으나 종사자 수는 9.1% 감소했고, 매출액은 438조 7,000억 원으로 49조 원(-10.0%) 줄었다. 국내건설 매출은 401조 3,000억 원(-8.6%), 해외건설은 37조 4,000억 원(-22.7%)이었고, 건설비용 426조 1,000억 원(-10.8%), 부가가치 135조 2,000억 원(-5.6%)이다. 종합건설업 종사자는 58만 6,000명(-6.8%), 전문직별 공사업은 101만 2,000명(-10.4%)으로 전문직별 감소가 더 컸다.",
-    "implication": "건설·플랜트 경력 내담자에게는 국내 매출(-8.6%)보다 해외(-22.7%)와 전문직별 공사업(-10.4%) 감소가 크다는 점을 보여 주고, 신규 착공에 덜 매인 유지·보수·안전관리 직무나 인접 업종으로 옮기는 훈련을 우선 배치하라."
-   },
-   "key_numbers": [
-    {
-     "label": "건설업 종사자",
-     "value": "159만9천명",
-     "delta": "-16만명(-9.1%)",
-     "period": "2025년"
-    },
-    {
-     "label": "기업체 수",
-     "value": "89,590개",
-     "delta": "+489개(+0.5%)",
-     "period": "2025년"
-    },
-    {
-     "label": "매출액",
-     "value": "438조7천억원",
-     "delta": "-49조원(-10.0%)",
-     "period": "2025년"
-    },
-    {
-     "label": "해외건설 매출",
-     "value": "37조4천억원",
-     "delta": "-22.7%",
-     "period": "2025년"
-    }
-   ],
-   "chart_data": {
-    "type": "bar",
-    "unit": "만명",
-    "labels": [
-     "2024년",
-     "2025년(잠정)"
-    ],
-    "series": [
-     {
-      "name": "건설업 종사자 수",
-      "values": [
-       175.9,
-       159.9
-      ],
-      "emphasis": true
-     }
-    ],
-    "reference_value": null,
-    "note": "건설업 종사자 수 1,759천명(2024) → 1,599천명(2025p). 국가데이터처 「2025년 건설업조사 결과(잠정)」(2026-12-17).",
-    "source_id": "src_mods_construction_survey_2025"
-   },
-   "tags": [
-    "건설업",
-    "고용감소",
-    "해외건설",
-    "종사자"
-   ],
-   "ncs": [
-    "직업상담서비스",
-    "직업정보분석"
-   ],
-   "source": {
-    "id": "src_mods_construction_survey_2025",
-    "source_id": "src_mods_construction_survey_2025",
-    "source_name": "국가데이터처",
-    "source_title": "2025년 건설업조사 결과(잠정) [기업실적 부문]",
-    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794243",
-    "published_at": "2026-12-17",
-    "license": {
-     "name": "공공누리 제1유형(출처표시)",
-     "type": "KOGL-1",
-     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
-     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-18",
-     "evidence": "정책브리핑 전재 페이지(2026-12-18 열람) 하단에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지와 공공누리 1유형 배지를 직접 확인. 사진·이미지는 제외.",
-     "attribution_text": "출처: 국가데이터처 「2025년 건설업조사 결과(잠정) [기업실적 부문]」(2026.12.17), 공공누리 제1유형. 텍스트만 이용했습니다."
-    },
-    "usage": "정책브리핑 전재본과 첨부 보도자료(PDF)를 대조해 수치만 추려 새로 썼고, 원문 요약부를 17-1에 실었다."
-   },
-   "issue_id": "iss-kr-construction-survey-2025",
-   "counselor_question": "건설 경력이 있다면 국내·해외 어느 쪽 경험이 있는지, 어떤 인접 직무로 옮길 수 있을지 함께 정리해 볼까요?",
+   "issue_id": "iss-kr-e9-visa-awards-2026",
+   "counselor_question": "외국인 구직자의 체류 자격·숙련 정도에 따라 어떤 취업 경로(E-7-4 전환 등)를 안내할 수 있을지 함께 짚어 볼까요?",
    "id": "c08",
    "order": 8,
    "edition": "kr-0700",
-   "updated_at": "2026-12-18T07:16:00+09:00",
-   "run_id": "br-20261218-0716",
+   "updated_at": "2026-12-19T07:21:00+09:00",
+   "run_id": "br-20261219-0721",
    "labor_walk": true,
-   "labor_walk_topic": "거시경제와 고용"
+   "labor_walk_topic": "고용정책·감독"
   },
   {
    "id": "c09",
@@ -2614,9 +2603,9 @@
  "runs": {
   "kr-0700": {
    "status": "ok",
-   "updated_at": "2026-12-18T07:16:00+09:00",
-   "last_ok": "2026-12-18",
-   "run_id": "br-20261218-0716"
+   "updated_at": "2026-12-19T07:21:00+09:00",
+   "last_ok": "2026-12-19",
+   "run_id": "br-20261219-0721"
   },
   "global-2300": {
    "status": "ok",
@@ -2627,12 +2616,12 @@
  },
  "sources": [
   {
-   "id": "src_moel_jobseeker_allowance_20261217",
-   "source_id": "src_moel_jobseeker_allowance_20261217",
+   "id": "src_moel_disabled_list_20261218",
+   "source_id": "src_moel_disabled_list_20261218",
    "source_name": "고용노동부",
-   "source_title": "울산 남구 고용위기 선제대응지역 1년 연장, 국민취업지원제도 구직촉진수당 인상",
-   "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20433",
-   "published_at": "2026-12-17",
+   "source_title": "장애인 고용의무 불이행 사업체 267개소 명단 공표",
+   "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20437",
+   "published_at": "2026-12-18",
    "license": {
     "name": "공공누리 미부착(고용노동부 보도자료)",
     "type": "KOGL-NONE",
@@ -2642,19 +2631,19 @@
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-18",
-    "evidence": "고용노동부 보도자료 원문(2026-12-17 등록)과 정책브리핑 전재 페이지를 직접 열람했다. 해당 페이지 하단은 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」로 공공누리 표지가 없어 트랙 A에서 빼고 트랙 B(사실·수치만)로 분류했다.",
-    "attribution_text": "사실·수치 인용: 고용노동부 「울산 남구 고용위기 선제대응지역 1년 연장, 국민취업지원제도 구직촉진수당 인상」(2026.12.17)"
+    "verified_at": "2026-12-19",
+    "evidence": "고용노동부 보도자료 원문(2026-12-18 등록, 2026-12-19 열람)에는 공공누리 표지가 없고, 정책브리핑 전재 페이지에도 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」라고 고지되어 있어 트랙 A에서 빼고 트랙 B(사실·수치만)로 분류했다.",
+    "attribution_text": "사실·수치 인용: 고용노동부 「장애인 고용의무 불이행 사업체 267개소 명단 공표」(2026.12.18)"
    },
    "usage": "보도자료 수치만 추려 새로 쓴 3줄 요약과 도표. 본문 복제·번역 없음."
   },
   {
-   "id": "src_mods_parental_leave_2025",
-   "source_id": "src_mods_parental_leave_2025",
-   "source_name": "국가데이터처",
-   "source_title": "2025년 육아휴직통계 결과(잠정)",
-   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794244",
-   "published_at": "2026-12-17",
+   "id": "src_kesco_demography_jobs_20261218",
+   "source_id": "src_kesco_demography_jobs_20261218",
+   "source_name": "경제사회노동위원회(정책브리핑)",
+   "source_title": "「인구구조 변화와 일자리 공론화 특별위원회」 운영 기간 연장 등 '사회적 대화 2.0' 본격 추진",
+   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794503",
+   "published_at": "2026-12-18",
    "license": {
     "name": "공공누리 제1유형(출처표시)",
     "type": "KOGL-1",
@@ -2664,41 +2653,19 @@
     "commercial_use": "allowed",
     "modification": "allowed",
     "verified": true,
-    "verified_at": "2026-12-18",
-    "evidence": "정책브리핑 전재 페이지(2026-12-18 열람) 하단에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지와 공공누리 1유형 배지를 직접 확인. 사진·이미지는 제외.",
-    "attribution_text": "출처: 국가데이터처 「2025년 육아휴직통계 결과(잠정)」(2026.12.17), 공공누리 제1유형. 텍스트만 이용했습니다."
+    "verified_at": "2026-12-19",
+    "evidence": "정책브리핑 전재 페이지(2026-12-19 열람)에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지와 공공누리 1유형 배지를 직접 확인했다. 사진·이미지는 제외.",
+    "attribution_text": "출처: 경제사회노동위원회 「「인구구조 변화와 일자리 공론화 특별위원회」 운영 기간 연장 등 '사회적 대화 2.0' 본격 추진」(2026.12.18), 공공누리 제1유형. 텍스트만 이용했습니다."
    },
-   "usage": "정책브리핑 전재본 원문을 17-1에 그대로 싣고, 카드에는 수치만 추려 새로 썼다."
+   "usage": "정책브리핑 전재 보도자료(첨부 HWP)를 대조해 수치만 추려 새로 썼고, 원문은 17-1에 실었다."
   },
   {
-   "id": "src_mohw_facility_pay_20261217",
-   "source_id": "src_mohw_facility_pay_20261217",
-   "source_name": "보건복지부(정책브리핑)",
-   "source_title": "내년 사회복지시설 저연차 종사자 기본급 최대 7% 인상",
-   "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978218",
-   "published_at": "2026-12-17",
-   "license": {
-    "name": "공공누리 제1유형(출처표시)",
-    "type": "KOGL-1",
-    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
-    "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
-    "attribution_required": true,
-    "commercial_use": "allowed",
-    "modification": "allowed",
-    "verified": true,
-    "verified_at": "2026-12-18",
-    "evidence": "정책뉴스 페이지(2026-12-18 열람) 상단의 공공누리 제1유형(출처표시) 배지와 하단 이용조건 고지를 직접 확인. 사진·이미지는 제외.",
-    "attribution_text": "출처: 보건복지부 「내년 사회복지시설 저연차 종사자 기본급 최대 7% 인상」(2026.12.17), 공공누리 제1유형. 텍스트만 이용했습니다."
-   },
-   "usage": "정책뉴스 원문을 17-1에 그대로 싣고, 카드에는 수치만 추려 새로 썼다."
-  },
-  {
-   "id": "src_moel_employment_service_20261217",
-   "source_id": "src_moel_employment_service_20261217",
+   "id": "src_moel_youth_experience_20261218",
+   "source_id": "src_moel_youth_experience_20261218",
    "source_name": "고용노동부",
-   "source_title": "원스톱 취업 지원·지역 일자리 발굴에 앞장선 민간고용서비스 우수기관 35개소 선정",
-   "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20435",
-   "published_at": "2026-12-17",
+   "source_title": "청년이 원하는 일경험 민·관이 함께 늘려간다",
+   "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20438",
+   "published_at": "2026-12-18",
    "license": {
     "name": "공공누리 미부착(고용노동부 보도자료)",
     "type": "KOGL-NONE",
@@ -2708,63 +2675,19 @@
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-18",
-    "evidence": "고용노동부 보도자료 원문(2026-12-17 등록)과 정책브리핑 전재 페이지를 직접 열람했다. 해당 페이지 하단은 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」로 공공누리 표지가 없어 트랙 A에서 빼고 트랙 B(사실·수치만)로 분류했다.",
-    "attribution_text": "사실·수치 인용: 고용노동부 「원스톱 취업 지원·지역 일자리 발굴에 앞장선 민간고용서비스 우수기관 35개소 선정」(2026.12.17)"
+    "verified_at": "2026-12-19",
+    "evidence": "고용노동부 보도자료 원문(2026-12-18 등록, 2026-12-19 열람)에는 공공누리 표지가 없고, 정책브리핑 전재 페이지에도 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」라고 고지되어 있어 트랙 A에서 빼고 트랙 B(사실·수치만)로 분류했다.",
+    "attribution_text": "사실·수치 인용: 고용노동부 「청년이 원하는 일경험 민·관이 함께 늘려간다」(2026.12.18)"
    },
    "usage": "보도자료 수치만 추려 새로 쓴 3줄 요약과 도표. 본문 복제·번역 없음."
   },
   {
-   "id": "src_molit_autonomous_roadmap_20261217",
-   "source_id": "src_molit_autonomous_roadmap_20261217",
-   "source_name": "국토교통부(정책브리핑)",
-   "source_title": "자율주행차 3000대 투입…2028년부터 로보택시로 순차 전환",
-   "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978229",
-   "published_at": "2026-12-17",
-   "license": {
-    "name": "공공누리 제1유형(출처표시)",
-    "type": "KOGL-1",
-    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
-    "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
-    "attribution_required": true,
-    "commercial_use": "allowed",
-    "modification": "allowed",
-    "verified": true,
-    "verified_at": "2026-12-18",
-    "evidence": "정책뉴스 페이지(2026-12-18 열람) 상단의 공공누리 제1유형(출처표시) 배지와 하단 이용조건 고지를 직접 확인. 사진·이미지는 제외.",
-    "attribution_text": "출처: 국토교통부 「자율주행차 3000대 투입…2028년부터 로보택시로 순차 전환」(2026.12.17), 공공누리 제1유형. 텍스트만 이용했습니다."
-   },
-   "usage": "정책뉴스 원문을 17-1에 그대로 싣고, 카드에는 수치만 추려 새로 썼다."
-  },
-  {
-   "id": "src_moef_greenbook_20261217",
-   "source_id": "src_moef_greenbook_20261217",
-   "source_name": "재정경제부(정책브리핑)",
-   "source_title": "[보도참고] 2026년 12월 최근 경제동향",
-   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794209",
-   "published_at": "2026-12-17",
-   "license": {
-    "name": "공공누리 제1유형(출처표시)",
-    "type": "KOGL-1",
-    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
-    "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
-    "attribution_required": true,
-    "commercial_use": "allowed",
-    "modification": "allowed",
-    "verified": true,
-    "verified_at": "2026-12-18",
-    "evidence": "정책브리핑 전재 페이지(2026-12-18 열람) 하단에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지와 공공누리 1유형 배지를 직접 확인. 사진·이미지는 제외.",
-    "attribution_text": "출처: 재정경제부 「2026년 12월 최근 경제동향」(2026.12.17), 공공누리 제1유형. 텍스트만 이용했습니다."
-   },
-   "usage": "보도참고의 수치만 추려 새로 쓴 3줄 요약과 도표. 원문 본문은 첨부 PDF에만 있어 17-1에는 싣지 않았다."
-  },
-  {
-   "id": "src_moel_wage_system_20261217",
-   "source_id": "src_moel_wage_system_20261217",
+   "id": "src_moel_ax_summit_20261218",
+   "source_id": "src_moel_ax_summit_20261218",
    "source_name": "고용노동부",
-   "source_title": "일의 가치에 맞는 보상, 임금체계 개선에서 길을 찾다",
-   "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20434",
-   "published_at": "2026-12-17",
+   "source_title": "현장이 함께 만들고 국민께 성과로 답하는 고용노동행정 AX를 이어가겠습니다.",
+   "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20441",
+   "published_at": "2026-12-18",
    "license": {
     "name": "공공누리 미부착(고용노동부 보도자료)",
     "type": "KOGL-NONE",
@@ -2774,19 +2697,41 @@
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-18",
-    "evidence": "고용노동부 보도자료 원문(2026-12-17 등록)과 정책브리핑 전재 페이지를 직접 열람했다. 해당 페이지 하단은 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」로 공공누리 표지가 없어 트랙 A에서 빼고 트랙 B(사실·수치만)로 분류했다.",
-    "attribution_text": "사실·수치 인용: 고용노동부 「일의 가치에 맞는 보상, 임금체계 개선에서 길을 찾다」(2026.12.17)"
+    "verified_at": "2026-12-19",
+    "evidence": "고용노동부 보도자료 원문(2026-12-18 등록, 2026-12-19 열람)에는 공공누리 표지가 없고, 정책브리핑 전재 페이지에도 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」라고 고지되어 있어 트랙 A에서 빼고 트랙 B(사실·수치만)로 분류했다.",
+    "attribution_text": "사실·수치 인용: 고용노동부 「현장이 함께 만들고 국민께 성과로 답하는 고용노동행정 AX를 이어가겠습니다.」(2026.12.18)"
    },
    "usage": "보도자료 수치만 추려 새로 쓴 3줄 요약과 도표. 본문 복제·번역 없음."
   },
   {
-   "id": "src_mods_construction_survey_2025",
-   "source_id": "src_mods_construction_survey_2025",
-   "source_name": "국가데이터처",
-   "source_title": "2025년 건설업조사 결과(잠정) [기업실적 부문]",
-   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794243",
-   "published_at": "2026-12-17",
+   "id": "src_msit_ai_basic_law_20261218",
+   "source_id": "src_msit_ai_basic_law_20261218",
+   "source_name": "과학기술정보통신부(정책브리핑)",
+   "source_title": "인공지능 기본법 제도개선 방안 공청회 개최",
+   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794479",
+   "published_at": "2026-12-18",
+   "license": {
+    "name": "공공누리 미부착(과기정통부 보도자료)",
+    "type": "KOGL-NONE",
+    "url": "https://www.kogl.or.kr/info/license.do",
+    "scope": "본문 복제·번역 금지, 사실·수치만",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-19",
+    "evidence": "정책브리핑 전재 페이지(2026-12-19 열람)에 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」라고 고지되어 있고 공공누리 1유형 표지가 없어 트랙 B(사실·수치만)로 분류했다. 첨부 보도자료(HWPX) 원문을 대조했다.",
+    "attribution_text": "사실·수치 인용: 과학기술정보통신부 「인공지능 기본법 제도개선 방안 공청회 개최」(2026.12.18)"
+   },
+   "usage": "보도자료 수치만 추려 새로 쓴 3줄 요약과 도표. 본문 복제·번역 없음."
+  },
+  {
+   "id": "src_motir_jeolmpo_crisis_20261218",
+   "source_id": "src_motir_jeolmpo_crisis_20261218",
+   "source_name": "산업통상부(정책브리핑)",
+   "source_title": "철강산업 위기 확산 방지를 위해 인천 제물포구를 '산업위기 선제대응지역'으로 신규 지정",
+   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794543",
+   "published_at": "2026-12-18",
    "license": {
     "name": "공공누리 제1유형(출처표시)",
     "type": "KOGL-1",
@@ -2796,11 +2741,77 @@
     "commercial_use": "allowed",
     "modification": "allowed",
     "verified": true,
-    "verified_at": "2026-12-18",
-    "evidence": "정책브리핑 전재 페이지(2026-12-18 열람) 하단에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지와 공공누리 1유형 배지를 직접 확인. 사진·이미지는 제외.",
-    "attribution_text": "출처: 국가데이터처 「2025년 건설업조사 결과(잠정) [기업실적 부문]」(2026.12.17), 공공누리 제1유형. 텍스트만 이용했습니다."
+    "verified_at": "2026-12-19",
+    "evidence": "정책브리핑 전재 페이지(2026-12-19 열람)에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지와 공공누리 1유형 배지를 직접 확인했다. 사진·이미지는 제외.",
+    "attribution_text": "출처: 산업통상부 「철강산업 위기 확산 방지를 위해 인천 제물포구를 '산업위기 선제대응지역'으로 신규 지정」(2026.12.18), 공공누리 제1유형. 텍스트만 이용했습니다."
    },
-   "usage": "정책브리핑 전재본과 첨부 보도자료(PDF)를 대조해 수치만 추려 새로 썼고, 원문 요약부를 17-1에 실었다."
+   "usage": "정책브리핑 전재 보도자료(PDF)를 대조해 수치만 추려 새로 썼고, 원문은 17-1에 실었다."
+  },
+  {
+   "id": "src_bmc_ai_digital_talent_20261218",
+   "source_id": "src_bmc_ai_digital_talent_20261218",
+   "source_name": "방송미디어통신위원회(정책브리핑)",
+   "source_title": "인공지능·디지털 인재 양성으로 미디어의 미래를 밝힌다",
+   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794420",
+   "published_at": "2026-12-18",
+   "license": {
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-19",
+    "evidence": "정책브리핑 전재 페이지(2026-12-19 열람)에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지와 공공누리 1유형 배지를 직접 확인했다. 사진·이미지는 제외.",
+    "attribution_text": "출처: 방송미디어통신위원회 「인공지능·디지털 인재 양성으로 미디어의 미래를 밝힌다」(2026.12.18), 공공누리 제1유형. 텍스트만 이용했습니다."
+   },
+   "usage": "정책브리핑 전재 보도자료(PDF)를 대조해 수치만 추려 새로 썼고, 원문은 17-1에 실었다."
+  },
+  {
+   "id": "src_moel_e9_visa_awards_20261218",
+   "source_id": "src_moel_e9_visa_awards_20261218",
+   "source_name": "고용노동부",
+   "source_title": "함께 만드는 '상생일터' 고용허가제 우수사례 시상식 개최",
+   "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20439",
+   "published_at": "2026-12-18",
+   "license": {
+    "name": "공공누리 미부착(고용노동부 보도자료)",
+    "type": "KOGL-NONE",
+    "url": "https://www.kogl.or.kr/info/license.do",
+    "scope": "본문 복제·번역 금지, 사실·수치만",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-19",
+    "evidence": "고용노동부 보도자료 원문(2026-12-18 등록, 2026-12-19 열람)에는 공공누리 표지가 없고, 정책브리핑 전재 페이지에도 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」라고 고지되어 있어 트랙 A에서 빼고 트랙 B(사실·수치만)로 분류했다.",
+    "attribution_text": "사실·수치 인용: 고용노동부 「함께 만드는 '상생일터' 고용허가제 우수사례 시상식 개최」(2026.12.18)"
+   },
+   "usage": "보도자료 수치만 추려 새로 쓴 3줄 요약과 도표. 본문 복제·번역 없음."
+  },
+  {
+   "id": "src_incheon_jeolmpo_crisis_20261218",
+   "source_id": "src_incheon_jeolmpo_crisis_20261218",
+   "source_name": "인천광역시",
+   "source_title": "인천 제물포구,'산업위기선제대응지역'지정… 2년간 맞춤형 지원",
+   "source_url": "https://www.incheon.go.kr/IC010205/view?repDt=2026-12-18&repSeq=DOM_0000000016248245",
+   "published_at": "2026-12-18",
+   "license": {
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2026-12-19",
+    "evidence": "인천광역시 누리집 게시물(2026-12-19 열람) 하단의 「이 게시물은 \"공공누리\"의 자유이용허락 표시제도에 따라 이용할 수 있습니다」 문구와 공공누리 출처표시 배지를 직접 확인했다. 사진은 제외.",
+    "attribution_text": "출처: 인천광역시 「인천 제물포구,'산업위기선제대응지역'지정… 2년간 맞춤형 지원」(2026.12.18), 공공누리 제1유형. 텍스트만 이용했습니다."
+   },
+   "usage": "인천시 보도자료의 철강 매출·지원 한도 수치만 인용해 카드·도표에 반영. 원문 문장 복제 없음."
   },
   {
    "id": "src_eurostat_lci_2026q3",
@@ -3054,6 +3065,7 @@
  },
  "disclaimer": "이 브리핑은 직업상담과 구직 준비를 돕기 위한 사실·수치 요약이며 투자·법률 조언이 아닙니다. 수치는 발표 기관의 기준 시점 값이고 이후 개정될 수 있습니다.",
  "archive_dates": [
+  "2026-12-19",
   "2026-12-18",
   "2026-12-17",
   "2026-12-16",
