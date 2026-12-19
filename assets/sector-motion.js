@@ -12,6 +12,8 @@
   var STORE_KEY = 'jc-sector-motion';
   var root = document.documentElement;
   var activeRaf = 0;
+  var activeCountEl = null;
+  var activeCountText = '';
   var scrollCleanup = null;
 
   function esc(s) {
@@ -56,21 +58,33 @@
     });
   }
 
+  /* 카운트업 도중 정지/탭 숨김으로 rAF를 끊으면 화면 숫자가 중간값에 멈춘다 — 원래 값으로 되돌린다 */
+  function restoreCount() {
+    if (activeCountEl) activeCountEl.textContent = activeCountText;
+    activeCountEl = null;
+    activeCountText = '';
+  }
+
+  function stopCount() {
+    if (activeRaf) {
+      cancelAnimationFrame(activeRaf);
+      activeRaf = 0;
+    }
+    restoreCount();
+  }
+
   function setStill(flag) {
     try {
       localStorage.setItem(STORE_KEY, flag ? 'still' : 'on');
     } catch (e) {}
-    if (flag && activeRaf) {
-      cancelAnimationFrame(activeRaf);
-      activeRaf = 0;
-    }
+    if (flag) stopCount();
     syncRootAttr();
   }
 
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {
       root.setAttribute('data-jc-sm-hidden', '1');
-      if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf = 0; }
+      stopCount();
     } else {
       root.removeAttribute('data-jc-sm-hidden');
     }
@@ -134,10 +148,13 @@
   function animateCount(el, text) {
     var meta = parseFirstNumber(text);
     if (!meta || isStill() || document.hidden) {
+      stopCount();
       el.textContent = String(text);
       return;
     }
-    if (activeRaf) cancelAnimationFrame(activeRaf);
+    stopCount();
+    activeCountEl = el;
+    activeCountText = String(text);
     var start = 0;
     var dur = 360;
     var from = meta.target > 100 ? meta.target * 0.72 : 0;
@@ -146,6 +163,8 @@
       if (isStill() || document.hidden) {
         el.textContent = meta.original;
         activeRaf = 0;
+        activeCountEl = null;
+        activeCountText = '';
         return;
       }
       var p = Math.min(1, (ts - start) / dur);
@@ -156,6 +175,8 @@
         activeRaf = requestAnimationFrame(step);
       } else {
         activeRaf = 0;
+        activeCountEl = null;
+        activeCountText = '';
       }
     }
     activeRaf = requestAnimationFrame(step);
