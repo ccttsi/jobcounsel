@@ -523,6 +523,9 @@
     paintCharts();
     countChains();
     linkNews(d);
+    if (window.JCSectorMotion && cards[UI.card]) {
+      window.JCSectorMotion.enhance('briefing', document.getElementById(cards[UI.card].id), cards[UI.card]);
+    }
     if (location.hash === '#themes' && $('themes')) $('themes').scrollIntoView({ block: 'start' });
   }
 
@@ -546,6 +549,9 @@
     Array.prototype.forEach.call(main.querySelectorAll('[data-card]'), function (b) { b.setAttribute('aria-current', String(+b.getAttribute('data-card') === UI.card)); });
     var el = document.getElementById(cs[UI.card].id);
     paintCharts();
+    if (window.JCSectorMotion && el) {
+      window.JCSectorMotion.enhance('briefing', el, cs[UI.card]);
+    }
     var top = main.querySelector('.tabs'); if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView({ block: 'start' });
     if (focus && el) { var h = el.querySelector('h3'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
     setHash();

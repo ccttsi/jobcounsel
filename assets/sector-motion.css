@@ -1,0 +1,464 @@
+/* ==========================================================================
+   assets/sector-motion.css — 세 섹터 기법 템플릿 엔진 공용 스타일
+   대상: 데일리브리핑(타이포 슬램) · 잡아웃룩(연도 데이터 스크럽) · 이머징(키네틱 마퀴+스포트라이트)
+   규범: DESIGN.md §-2(AI Slop 금지 · 90:10) · §2(GPU 합성 transform/opacity 전용 · 60fps+)
+   ========================================================================== */
+
+/* ── 공통: 하단 플로팅 버튼 가림 방지 (390px~899px 모바일·폴더블) ── */
+  @media (max-width: 899px) {
+    body[data-jc-tool="briefing"] .wrap,
+    body[data-jc-tool="outlook"] .wrap,
+    body[data-jc-tool="emerging"] .wrap {
+      padding-bottom: max(88px, calc(72px + env(safe-area-inset-bottom, 0px)));
+    }
+  }
+
+  /* ── 공통: 정지 모드 토글 + 기법 상태 띠 (44px 터치 · 1px 헤어라인) ── */
+  .sm-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    flex-wrap: wrap;
+    margin: 0 0 12px;
+    padding: 6px 0 8px;
+    border-top: 1px solid var(--line, #e9e0d2);
+    border-bottom: 1px solid var(--line, #e9e0d2);
+    max-width: 100%;
+  }
+
+  .sm-strip-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted, #655c53);
+    letter-spacing: -0.01em;
+  }
+
+  .sm-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--acc, #a33a1f);
+    flex: none;
+  }
+
+  html[data-jc-sm="still"] .sm-dot,
+  html[data-jc-imm] .sm-dot {
+    background: var(--dim, #6e645b);
+  }
+
+  .sm-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--line-2, #d8ccb9);
+    border-radius: 10px;
+    background: var(--panel, #fffdf8);
+    color: var(--ink, #2a2521);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+    flex: none;
+    transition: transform 140ms cubic-bezier(.2, .9, .3, 1), opacity 140ms ease;
+  }
+
+  .sm-toggle:active {
+    transform: translate3d(0, 1px, 0) scale(0.98);
+  }
+
+  .sm-toggle[aria-pressed="true"] {
+    background: var(--soft, #f5efe4);
+    border-color: var(--ink, #2a2521);
+    color: var(--ink, #2a2521);
+  }
+
+  .sm-toggle-ico {
+    width: 14px;
+    height: 14px;
+    flex: none;
+  }
+
+  /* ========================================================================
+     1. 데일리브리핑 — 타이포 슬램 (Typo Slam) + 숫자 없는 활판 리빌 예비 연출
+     ======================================================================== */
+  .sm-slam-head {
+    margin: 0 0 10px;
+    padding: 8px 0 10px;
+    border-bottom: 1px solid var(--line, #e9e0d2);
+    contain: layout paint;
+  }
+
+  .sm-slam-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 14px;
+    flex-wrap: wrap;
+  }
+
+  .sm-slam-hero {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .sm-slam-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted, #655c53);
+  }
+
+  .sm-slam-value {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 850;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--acc, #a33a1f);
+    font-variant-numeric: tabular-nums;
+    display: inline-block;
+    transform-origin: left bottom;
+  }
+
+  .sm-slam-delta {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink, #2a2521);
+    background: var(--acc-soft, rgba(163, 58, 31, .08));
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sm-slam-rule {
+    display: block;
+    height: 2px;
+    margin-top: 8px;
+    background: var(--ink, #2a2521);
+    transform-origin: left center;
+    opacity: 0.85;
+  }
+
+  .sm-slam-note {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--muted, #655c53);
+    line-height: 1.5;
+  }
+
+  @keyframes smTypoSlam {
+    0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(1.03); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+
+  @keyframes smNumPop {
+    0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(1.08); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+
+  @keyframes smRuleDraw {
+    0% { opacity: 0.2; transform: scaleX(0); }
+    100% { opacity: 0.85; transform: scaleX(1); }
+  }
+
+  @keyframes smEditorialReveal {
+    0% { opacity: 0; transform: translate3d(-10px, 0, 0); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  .sm-active-slam .sm-slam-value {
+    animation: smNumPop 300ms cubic-bezier(.2, .9, .3, 1) both;
+  }
+
+  .sm-active-slam .sm-slam-rule {
+    animation: smRuleDraw 340ms cubic-bezier(.2, .9, .3, 1) 60ms both;
+  }
+
+  .sm-active-slam h3 {
+    animation: smTypoSlam 280ms cubic-bezier(.2, .9, .3, 1) 40ms both;
+  }
+
+  .sm-active-slam[data-sm-fallback="editorial-reveal"] h3 {
+    animation: smEditorialReveal 300ms cubic-bezier(.2, .9, .3, 1) both;
+  }
+
+  /* ========================================================================
+     2. 잡아웃룩 — 연도 데이터 스크럽 (Year Data Scrub) + 전망 트랙 예비 연출
+     ======================================================================== */
+  .sm-scrub {
+    margin: 10px 0 14px;
+    padding: 12px 14px;
+    border-top: 2px solid var(--ink, #2a2521);
+    border-bottom: 1px solid var(--line-2, #d8ccb9);
+    background: var(--soft, #f5efe4);
+    overflow-x: clip;
+    contain: layout paint;
+  }
+
+  .sm-scrub-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .sm-scrub-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink, #2a2521);
+    letter-spacing: -0.01em;
+  }
+
+  .sm-scrub-span {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--acc, #a33a1f);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sm-scrub-track-wrap {
+    position: relative;
+    height: 4px;
+    background: var(--line-2, #d8ccb9);
+    border-radius: 2px;
+    margin: 6px 0 10px;
+    overflow: hidden;
+  }
+
+  .sm-scrub-needle {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--acc, #a33a1f);
+    transform-origin: left center;
+    transform: scaleX(0.15);
+    transition: transform 220ms cubic-bezier(.2, .9, .3, 1);
+  }
+
+  .sm-scrub-nodes {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 0 0 10px;
+  }
+
+  .sm-scrub-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 58px;
+    padding: 0 12px;
+    border: 1px solid var(--line-2, #d8ccb9);
+    border-radius: 8px;
+    background: var(--panel, #fffdf8);
+    color: var(--ink, #2a2521);
+    font-size: 13.5px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    transition: transform 140ms cubic-bezier(.2, .9, .3, 1), opacity 140ms ease;
+  }
+
+  .sm-scrub-btn:active {
+    transform: translate3d(0, 1px, 0) scale(0.98);
+  }
+
+  .sm-scrub-btn[aria-pressed="true"] {
+    background: var(--ink, #2a2521);
+    border-color: var(--ink, #2a2521);
+    color: var(--panel, #fffdf8);
+  }
+
+  .sm-scrub-readout {
+    padding: 10px 12px;
+    border-left: 2px solid var(--acc, #a33a1f);
+    background: var(--panel, #fffdf8);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink, #2a2521);
+  }
+
+  .sm-scrub-readout b {
+    display: inline-block;
+    margin-right: 6px;
+    color: var(--acc, #a33a1f);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @keyframes smReadoutSwap {
+    0% { opacity: 0; transform: translate3d(0, 6px, 0); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  .sm-scrub-readout.sm-swap {
+    animation: smReadoutSwap 220ms cubic-bezier(.2, .9, .3, 1) both;
+  }
+
+  .sm-horizon-labels {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted, #655c53);
+    margin-bottom: 4px;
+  }
+
+  /* ========================================================================
+     3. 이머징 인더스트리 — 키네틱 마퀴 + 스포트라이트 (Patent Blueprint 톤)
+     ======================================================================== */
+  .sm-marquee-box {
+    margin: 8px 0 14px;
+    padding: 8px 0 10px;
+    border-top: 1px solid var(--line-2, #d8ccb9);
+    border-bottom: 1px solid var(--line-2, #d8ccb9);
+    overflow-x: clip;
+    contain: layout paint;
+  }
+
+  .sm-marquee-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .sm-marquee-viewport {
+    overflow: hidden;
+    width: 100%;
+    position: relative;
+  }
+
+  @keyframes smMarqueeRun {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+  }
+
+  .sm-marquee-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    gap: 10px;
+    will-change: transform;
+    animation: smMarqueeRun 22s linear infinite;
+  }
+
+  .sm-marquee-box:hover .sm-marquee-track,
+  .sm-marquee-box:focus-within .sm-marquee-track {
+    animation-play-state: paused;
+  }
+
+  .sm-marquee-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 5px 11px;
+    border: 1px solid var(--line-2, #d8ccb9);
+    background: var(--panel, #fffdf8);
+    font-size: 13px;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .sm-marquee-item b {
+    font-weight: 850;
+    color: var(--acc, #a33a1f);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sm-marquee-item span {
+    color: var(--muted, #655c53);
+    font-weight: 600;
+  }
+
+  /* Optical Spotlight — GPU transform/opacity only (zero neon glow / zero blur) */
+  .sm-spot-zone > li {
+    transition: transform 180ms cubic-bezier(.2, .9, .3, 1), opacity 180ms ease;
+    cursor: pointer;
+  }
+
+  .sm-spot-zone.sm-has-spot > li {
+    opacity: 0.68;
+  }
+
+  .sm-spot-zone.sm-has-spot > li.sm-spot-on {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0);
+    border-color: var(--acc, #a33a1f);
+  }
+
+  /* ── 정지 모드 / 집중 보기 / OS 모션 줄이기: 모든 모션 즉시 정지 ── */
+  html[data-jc-sm="still"] .sm-active-slam .sm-slam-value,
+  html[data-jc-sm="still"] .sm-active-slam .sm-slam-rule,
+  html[data-jc-sm="still"] .sm-active-slam h3,
+  html[data-jc-sm="still"] .sm-scrub-readout.sm-swap,
+  html[data-jc-imm] .sm-active-slam .sm-slam-value,
+  html[data-jc-imm] .sm-active-slam .sm-slam-rule,
+  html[data-jc-imm] .sm-active-slam h3,
+  html[data-jc-imm] .sm-scrub-readout.sm-swap {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+
+  html[data-jc-sm="still"] .sm-marquee-track,
+  html[data-jc-imm] .sm-marquee-track,
+  html[data-jc-sm-hidden="1"] .sm-marquee-track {
+    animation: none;
+    transform: none;
+    flex-wrap: wrap;
+    width: 100%;
+    will-change: auto;
+  }
+
+  html[data-jc-sm="still"] .sm-marquee-dup,
+  html[data-jc-imm] .sm-marquee-dup {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sm-active-slam .sm-slam-value,
+    .sm-active-slam .sm-slam-rule,
+    .sm-active-slam h3,
+    .sm-scrub-readout.sm-swap {
+      animation: none;
+      transform: none;
+      opacity: 1;
+    }
+    .sm-marquee-track {
+      animation: none;
+      transform: none;
+      flex-wrap: wrap;
+      width: 100%;
+      will-change: auto;
+    }
+    .sm-marquee-dup {
+      display: none;
+    }
+    .sm-toggle,
+    .sm-scrub-btn,
+    .sm-scrub-needle,
+    .sm-spot-zone > li {
+      transition: none;
+    }
+  }

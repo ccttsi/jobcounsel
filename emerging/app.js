@@ -466,6 +466,7 @@
       chainBtn(it) +
       '<div class="art-f">' + sourceLine(it) + '<span class="pn"><button type="button" data-go="-1" aria-label="이전 기사"' + (UI.item ? '' : ' disabled') + '>←</button><button type="button" data-go="1" aria-label="다음 기사"' + (UI.item < items.length - 1 ? '' : ' disabled') + '>다음 →</button></span></div>';
     paintCharts($('art'), it);
+    if (window.JCSectorMotion) window.JCSectorMotion.enhance('emerging', $('art'), it, { sector: sec, cat: cat });
   }
 
   function renderSide() {
