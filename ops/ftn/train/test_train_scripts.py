@@ -1374,27 +1374,42 @@ class NumCopyTest(unittest.TestCase):
         self.assertEqual(changed, 0)
 
     def test_serving_space_uses_the_same_function(self):
-        """서빙 스페이스의 `align_numbers` 가 `numcopy.align` 과 같은 글자를 낸다(두 벌 갈라짐 방지)."""
+        """서빙 스페이스의 `align_numbers` 가 `numcopy.align` 과 같은 글자를 낸다(두 벌 갈라짐 방지).
+
+        v31-prep — 스페이스 `app.py` 는 저장소 모듈을 못 실어 `numcopy` 본문을 그대로 옮겨 둔다(v23 → v25 →
+        v30 `align_base`·`align_addresses` → v31-prep 감액 문형). 감액 문형(`CTX-001` v30 모양)과 주소 사본까지
+        같은 글자를 내는지 여기서 대조한다.
+        """
         import ast
         path = os.path.join(ROOT, "ops", "serve", "zerogpu", "space", "app.py")
         tree = ast.parse(open(path, encoding="utf-8").read())
-        wanted = {"NUMBER_UNIT", "REL_TOL", "LOOSE_TOL", "LOOSE_PREFIX", "MIN_VALUE", "align_numbers"}
+        wanted_funcs = {"_numbers", "_int", "source_values", "align_base", "align_addresses",
+                        "align", "align_numbers"}
+        wanted_names = {"NUMBER_UNIT", "REL_TOL", "LOOSE_TOL", "LOOSE_PREFIX", "MIN_VALUE", "NUM",
+                        "SUB_VERBS", "SUB_CLAIM", "DEDUCT_VERBS", "DEDUCT_TAIL", "MULT_CLAIM", "MULT_NO_D",
+                        "ADDRESS", "ADDRESS_TAIL"}
         nodes = []
         for node in tree.body:
-            if isinstance(node, ast.FunctionDef) and node.name == "align_numbers":
+            if isinstance(node, ast.FunctionDef) and node.name in wanted_funcs:
                 nodes.append(node)
-            elif isinstance(node, ast.Assign) and any(getattr(t, "id", "") in wanted for t in node.targets):
+            elif isinstance(node, ast.Assign) and any(getattr(t, "id", "") in wanted_names for t in node.targets):
                 nodes.append(node)
         namespace = {"re": re}
         exec(compile(ast.Module(body=nodes, type_ignores=[]), path, "exec"), namespace)
+        ctx_source = "시간급 최저임금 10,320 원/시간; 수습 하한(10% 감액) 9,288 원/시간."
         cases = [("월 환산은 2,156,080원입니다.", self.SOURCE),
                  ("부담액은 291,517원입니다.", self.SOURCE),
                  ("값은 2,156,881원입니다.", "2,156,880 원 · 2,156,882 원"),
                  ("10321원입니다.", self.SOURCE),
-                 ("최고임금 10,300원 × 90% = 9,270원입니다.", self.SOURCE)]
+                 ("최고임금 10,300원 × 90% = 9,270원입니다.", self.SOURCE),
+                 ("2026년 최고 시간급 최저임금 20,320원에서 10%를 빼면 9,288원/시간입니다.", ctx_source),
+                 ("2026년 시간급 최저임금 20,320원 × 10% = 2,032원을 차감해 9,288원/시간입니다.", ctx_source),
+                 ("주소는 “./library/?q=%EC%A4%%EC%9E%A5”입니다.",
+                  "[e1] 【국회 미래고용 디지털 서재】 (화면: ./library/?q=%EC%A4%91%EC%9E%A5%EB%85%84)")]
         for answer, source in cases:
             self.assertEqual(namespace["align_numbers"](answer, source),
                              numcopy.align(answer, source)[0], answer)
+        self.assertIn("def align_base", open(path, encoding="utf-8").read())
 
     def test_inference_notebook_carries_the_module(self):
         nb = json.load(open(os.path.join(ROOT, "ops", "ftn", "eval", "ftn4_infer.ipynb"), encoding="utf-8"))
@@ -1407,6 +1422,156 @@ class NumCopyTest(unittest.TestCase):
         self.assertIn("def word_loop(", text)
         self.assertIn('"degenerate_ids"', text)
         self.assertIn('"train_max_seq_len": 3072', text)
+
+
+class V31PrepTest(unittest.TestCase):
+    """v31 준비 — v30 채점(FTN4 §33)이 드러낸 서빙 후처리 미발화 지점과 새 실패 두 곳의 분석.
+
+    ① `numcopy.align_base()` 를 감액 문형으로 넓힌다 — v30 `CTX-001` 은 «20,320원 × 10% = 2,032원을
+       차감해 9,288원» 모양이라 v30 의 «A원에서 B%를 빼면 C원» 한 문형을 비켜 갔다(`base` 0).
+       v29·v30 답 248문 전수에서 `align_base` 가 바뀌는 답은 `CTX-001` 뿐이고 다른 문항 오탐은 0건이다.
+    ② `FW-001` — 답이 «시급 만 원» 이라고만 하고 근거의 법정 수치 `10,320원` 을 빼고 답했다.
+       근거에 없는 수는 후처리로 만들 수 없으므로(`numcopy` 가 그대로 둔다) v31 에서는 프롬프트·표본 몫.
+    ③ `INT-YTH-016`·`INT-YTH-025`·`INT-CR-003` — 인용에 배경 센터(theory·dacum)가 붙어 `exclude` 위반.
+       학습 표본(`citation.apply`)은 배경을 더하지 않지만 서빙 답이 두 번째 인용으로 붙였다.
+    """
+
+    SOURCE = "시간급 최저임금 10,320 원/시간; 수습 하한(10% 감액) 9,288 원/시간."
+
+    @staticmethod
+    def _rows(version):
+        def load(name):
+            path = os.path.join(ROOT, "ops", "ftn", "eval", name)
+            with open(path, encoding="utf-8") as fh:
+                return [json.loads(line) for line in fh if line.strip()]
+        answers = {row["id"]: row for row in load(f"ftn4_answers_{version}.jsonl")}
+        inputs = {row["id"]: row for row in load(f"ftn4_inputs_{version}.jsonl")}
+        return answers, inputs
+
+    @staticmethod
+    def _exclude_offenders(version):
+        answers, inputs = V31PrepTest._rows(version)
+        out = {}
+        for ident in sorted(answers):
+            _body, nums = sft_format.strip_refs(answers[ident]["answer"])
+            row = inputs[ident]
+            banned = set(row.get("exclude") or [])
+            chunks = dict(re.findall(r"\[e(\d+)\]\s*(.*?)(?=\n\[e\d+\]|\n\n|\Z)", row["user"], re.S))
+            sectors = [citation.sector_of(chunks.get(str(n), "")) for n in nums]
+            hit = [s for s in sectors if s in banned]
+            if hit:
+                out[ident] = hit
+        return out
+
+    def test_mult_form_fixes_base_and_deduction(self):
+        """v30 `CTX-001` 문형 — 기준 값 20,320 → 10,320 과 차감액 2,032 → 1,032 를 함께 맞춘다."""
+        fixed, info = numcopy.align(
+            "즉, 2026년 시간급 최저임금 20,320원 × 10% = 2,032원을 차감해 9,288원/시간이 적용됩니다.", self.SOURCE)
+        self.assertIn("10,320원 × 10% = 1,032원을 차감해 9,288원/시간", fixed)
+        self.assertNotIn("20,320", fixed)
+        self.assertNotIn("2,032", fixed)
+        self.assertEqual(info["base"], 1)
+        self.assertEqual(info["snapped"], 2)
+        self.assertEqual([item["rule"] for item in info["items"]], ["base", "base_deduct"])
+
+    def test_sub_form_and_natural_variants(self):
+        """자연스러운 감액 문형 — «빼면» 말고도 차감·감액·공제 철과 «A × B%» 모양을 읽는다."""
+        cases = [
+            "20,320원에서 10%를 빼면 9,288원입니다.",
+            "20,320원에서 10%를 차감하면 9,288원입니다.",
+            "20,320원에서 10%를 공제하면 9,288원입니다.",
+            "20,320원 × 10% = 2,032원을 감액해 9,288원입니다.",
+            "20,320원 × 10% = 2,032원을 공제한 금액은 9,288원입니다.",
+            "20,320원 × 10% = 2,032원을 빼면 9,288원입니다.",
+            "20,320원의 10% = 2,032원을 차감해 9,288원입니다.",
+            "20,320원 × 10%를 차감해 9,288원입니다.",
+        ]
+        for answer in cases:
+            fixed, info = numcopy.align(answer, self.SOURCE)
+            self.assertIn("10,320원", fixed, answer)
+            self.assertIn("9,288원", fixed, answer)
+            self.assertNotIn("20,320", fixed, answer)
+            self.assertEqual(info["base"], 1, answer)
+
+    def test_safety_conditions_still_hold_for_the_new_forms(self):
+        """안전 원칙 셋 — 기준 값이 근거에 있을 때 · 결과가 근거 밖일 때 · 산수가 맞는 값이 둘일 때는 손대지 않는다."""
+        same = "10,320원 × 10% = 9,999원을 차감해 9,288원입니다."
+        out, info = numcopy.align(same, self.SOURCE)
+        self.assertEqual(out, same)                        # 기준 값이 이미 근거 값 — 차감액이 틀려도 그대로
+        self.assertEqual(info["base"], 0)
+        other = "20,320원 × 10% = 2,032원을 차감해 18,288원입니다."
+        out, info = numcopy.align(other, self.SOURCE)
+        self.assertEqual(out, other)                       # 결과가 근거 값이 아니다
+        self.assertEqual(info["base"], 0)
+        out, info = numcopy.align("100원 × 50% = 50원을 차감해 5원입니다.", "10 원 · 11 원 · 5 원")
+        self.assertEqual(out, "100원 × 50% = 50원을 차감해 5원입니다.")   # 10·11 둘 다 산수가 맞다 — 가릴 수 없다
+        self.assertEqual(info["base"], 0)
+        num = "감액된 금액은 시간당 10,320원 × 10% = 1,032원이며, 실제 지급액은 9,288원입니다."
+        out, info = numcopy.align(num, self.SOURCE)
+        self.assertEqual(out, num)                         # 감액 문형이 아니다(NUM-004 모양)
+        self.assertEqual(info["base"], 0)
+
+    def test_v29_and_v30_answer_files_only_touch_ctx001(self):
+        """v29·v30 답 248문 전수 — `align_base` 가 발화하는 답은 `CTX-001` 하나뿐(오탐 0건)."""
+        expected = {
+            "v29": {"changed": {"CTX-001", "INT-YTH-009", "INT-MID-023"},
+                    "snippet": "10,320원에서 10%를 빼면 9,288원"},
+            "v30": {"changed": {"CTX-001"},
+                    "snippet": "10,320원 × 10% = 1,032원을 차감해 9,288원"},
+        }
+        for version, want in expected.items():
+            answers, inputs = self._rows(version)
+            self.assertEqual(len(answers), 248, version)
+            changed, base_ids, fixed_ctx = [], [], ""
+            for ident in sorted(answers):
+                out, info = numcopy.align(answers[ident]["answer"], inputs[ident]["user"])
+                if info["changed"]:
+                    changed.append(ident)
+                if info["base"]:
+                    base_ids.append(ident)
+                if ident == "CTX-001":
+                    fixed_ctx = out
+            self.assertEqual(set(changed), want["changed"], version)
+            self.assertEqual(base_ids, ["CTX-001"], version)
+            self.assertIn(want["snippet"], fixed_ctx, version)
+            self.assertNotIn("20,320", fixed_ctx, version)
+            if version == "v30":
+                self.assertNotIn("2,032", fixed_ctx)
+
+    def test_fw001_answer_has_no_legal_figure_to_copy(self):
+        """FW-001 분석 — 답은 «시급 만 원» 만 말하고 근거의 10,320원을 빼먹었다(후처리로 만들 수 없다)."""
+        answers, inputs = self._rows("v30")
+        answer = answers["FW-001"]["answer"]
+        self.assertNotIn("10,320", answer)
+        self.assertIn("만 원", answer)
+        self.assertIn("10,320 원/시간", inputs["FW-001"]["user"])      # 근거 e1 에는 있다
+        out, info = numcopy.align(answer, inputs["FW-001"]["user"])
+        self.assertEqual(out, answer)                                 # 새 수를 지어 넣지 않는다
+        self.assertFalse(info["changed"])
+        self.assertEqual(arithcheck.stated(answer), [])
+        self.assertEqual(inputs["FW-001"]["must"], ["minimumWage.hourly"])
+        answers29, _inputs29 = self._rows("v29")
+        self.assertIn("10,320원", answers29["FW-001"]["answer"])     # v29 에는 «최저임금(10,320원)» 이 있었다
+        # «사본 표본» 은 계산 답만 고른다 — 제도 답 FW-001 은 표본 대상이 아니었다.
+        self.assertEqual(arithcheck.DRILL_QTYPES, ("calc",))
+
+    def test_exclusion_violations_are_background_second_citations(self):
+        """v30 «빼야 할 자료» 3문 — 첫 인용은 정상 섹터, 배경 센터(theory·dacum)가 뒤 인용으로 붙었다."""
+        self.assertEqual(self._exclude_offenders("v29"), {"INT-YTH-016": ["theory"]})
+        self.assertEqual(self._exclude_offenders("v30"),
+                         {"INT-YTH-016": ["theory"], "INT-YTH-025": ["dacum"], "INT-CR-003": ["theory"]})
+        answers, inputs = self._rows("v30")
+        for ident in ("INT-YTH-016", "INT-YTH-025", "INT-CR-003"):
+            _body, nums = sft_format.strip_refs(answers[ident]["answer"])
+            row = inputs[ident]
+            banned = set(row["exclude"])
+            chunks = dict(re.findall(r"\[e(\d+)\]\s*(.*?)(?=\n\[e\d+\]|\n\n|\Z)", row["user"], re.S))
+            sectors = [citation.sector_of(chunks.get(str(n), "")) for n in nums]
+            self.assertNotIn(sectors[0], banned, ident)      # 첫 인용은 정상 섹터
+            self.assertIn(sectors[-1], banned, ident)        # 배경 센터는 뒤 인용
+        # 학습 표본은 배경 센터를 인용으로 더하지 않는다 — 서빙과 갈린 자리.
+        self.assertEqual(set(citation.EXCLUDE_SECTORS), {"dacum", "grad", "library", "parsons", "theory"})
+        self.assertEqual(citation.COLLAPSE_QTYPES, ("policy",))   # 안내·상담의 두 번째 인용은 v30 에서 살아났다
 
 
 class MeasureTest(unittest.TestCase):

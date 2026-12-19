@@ -32,8 +32,20 @@ v30 — 두 자리를 더 맡는다(FTN4 §32-2 ②③). 둘 다 «근거에 적
      줄인다(`align_addresses`). v29 답 248문에 걸어 바뀐 답은 **2문(`INT-MID-023`·`INT-YTH-009`)** — 둘 다
      근거에 없는 주소를 모델이 만들어 낸 자리다(지침 6 «근거에 적힌 주소만»).
 
+v31 준비 — `align_base` 문형 확장(FTN4 §33-4 ⑤ · §33-6).
+  v30 `CTX-001` 은 «2026년 시간급 최저임금 **20,320원 × 10% = 2,032원**을 차감해 9,288원/시간이 적용됩니다» 모양이라
+  v30 의 «A원에서 B%를 빼면 C원» 한 문형을 비켜 갔다(§33-3 `base` 0). 그래서 `align_base` 가 감액 문형을 넓혀
+  ① «A원에서 B%를 빼면·차감하면·공제하면·감액하면·제외하면·줄이면 C원» ② «A원 × B% = D원을 차감·감액·공제해 C원»
+  ③ «A원 × B%를 차감·감액·공제해 C원» 을 읽는다. 조건은 그대로 셋이다 — ① 기준 값이 근거에 없다
+  ② 결과 값은 근거에 있다 ③ `V − round(V×B/100) == C` 를 만족하는 근거 값이 **꼭 하나**다.
+  ②처럼 차감액 D 를 문장에 함께 적은 문형에서는 **유일하게 고른 기준 값 V 와 문장의 비율 B 로 정해지는
+  차감액 `round(V×B/100)`** 도 함께 맞춘다(v30 `CTX-001` 2,032 → 1,032). D 는 새로 지어낸 값이 아니라
+  «고른 근거 값 V» 로만 정해지는 산수이고, V 가 하나로 정해진 뒤에만 쓴다. v29 답 248문에서는 `CTX-001` 이
+  기존 문형 그대로고, v30 답 248문에서는 `CTX-001` 한 문항만 바뀐다(오탐 0 — `V31PrepTest` 가 잠근다).
+
 지키는 선:
-  · **계산하지 않는다** — 새 값을 만들지 않고, 근거에 이미 적힌 값 중 하나를 고를 뿐이다.
+  · **새 값을 지어내지 않는다** — 기준 값은 근거에 이미 적힌 값 중 하나를 고를 뿐이다(계산은 «고르는 자»로만 쓴다).
+    v31-prep 의 차감액 D 는 «고른 기준 값 V × 문장의 비율 B» 로만 정해지는 산수이고, V 가 하나로 정해진 뒤에만 쓴다.
   · **근거에 없는 값은 그대로 둔다** — 계산으로 얻은 값(예: 4대보험료 291,517원)은 근거 값과
     가깝지 않으므로 손대지 않는다. 질문(내담자가 준 금액)에 적힌 수도 «출처» 로 보고 건드리지 않는다.
   · **검사기 규칙을 바꾸지 않는다** — `answer-check.js`·`check-data.js`·성적표 러너는 그대로다.
@@ -65,9 +77,26 @@ MIN_VALUE = {"원": 1000, "%": 1}
 #   되돌립니다 — 조건이 셋 다 맞을 때만: ① 기준 값이 근거에 없다 ② 결과 값은 근거에 있다
 #   ③ 근거 값 둘레에서 `V − round(V×B/100) == C` 를 만족하는 값이 **꼭 하나**다. 새 값을 만들지 않고
 #   근거 값 하나를 고를 뿐이며(계산은 «고르는 자»로만 쓴다), 조건이 어긋나면 손대지 않습니다.
-PCT_CLAIM = r"(?<![\d,])({num})\s*원?\s*에서\s*({num})\s*%\s*를?\s*(?:빼면|감액하면|제외하면|줄이면)\s*({num})\s*원"
 NUM = r"\d{1,3}(?:,\d{3})+|\d+"
-SUB_CLAIM = re.compile(PCT_CLAIM.format(num=NUM))
+# v30 ① «A원에서 B%를 빼면 C원» · v31-prep — 감액 동사를 넓힌다(«차감하면·공제하면·차감해·공제해 …»).
+SUB_VERBS = r"(?:빼면|감액하면|제외하면|줄이면|차감하면|공제하면|차감해|감액해|공제해|빼고|줄여|감액한|차감한|공제한|뺀)"
+SUB_CLAIM = re.compile(
+    rf"(?<![\d,])({NUM})\s*원?\s*에서\s*({NUM})\s*%\s*를?\s*{SUB_VERBS}\s*({NUM})\s*원"
+)
+# v31-prep — «A원 × B% = D원을 차감/감액/공제해 C원»(곱셈으로 차감액을 밝힌 문형 · FTN4 §33-4 ⑤).
+#   `×` 자리에는 `x`·`X`·`*`·`의` 도 읽는다(«20,320원의 10% = 2,032원을 차감해 9,288원»).
+#   차감액 D 를 적은 꼴(MULT_CLAIM)과 적지 않은 꼴(MULT_NO_D)을 나눠 읽는다.
+DEDUCT_VERBS = r"(?:차감|감액|공제|할인|삭감|덜어|빼|제외|줄이)"
+DEDUCT_TAIL = r"(?:하여|해|하면|한다면|하고|되면|되어|되고|한|된|후|뒤|시|여|면)?"
+MULT_CLAIM = re.compile(
+    rf"(?<![\d,])({NUM})\s*원?\s*(?:[×xX*]|의)\s*({NUM})\s*%\s*(?:=|은|는|인|으로|,)?\s*"
+    rf"({NUM})\s*원\s*(?:을|를|이|가)?\s*{DEDUCT_VERBS}{DEDUCT_TAIL}\s*"
+    rf"(?:금액|값|금|결과|나머지|잔액)?\s*(?:은|는|이|가)?\s*({NUM})\s*원"
+)
+MULT_NO_D = re.compile(
+    rf"(?<![\d,])({NUM})\s*원?\s*(?:[×xX*]|의)\s*({NUM})\s*%\s*(?:를|을)?\s*{DEDUCT_VERBS}{DEDUCT_TAIL}\s*"
+    rf"(?:금액|값|금|결과|나머지|잔액)?\s*(?:은|는|이|가)?\s*({NUM})\s*원"
+)
 
 # ── FTN-4 v30 ② 주소 사본(`INT-MID-023`) ───────────────────────
 #   ?q=%EC%A4… 처럼 긴 인코딩 질의가 붙은 근거 주소를 모델이 그대로 베끼려다 900토큰 반복으로 퇴화한 자리입니다
@@ -92,6 +121,10 @@ def _numbers(text):
     return out
 
 
+def _int(raw):
+    return int(str(raw).replace(",", ""))
+
+
 def source_values(text):
     """출처(근거·질문)의 값 집합 — {(단위, 값): 그 글자}. 같은 값이 여러 표기면 처음 것을 쓴다."""
     values = {}
@@ -101,34 +134,80 @@ def source_values(text):
 
 
 def align_base(text, values):
-    """«A원에서 B%를 빼면 C원» 의 기준 값이 근거 값이 아니면 산수가 맞는 근거 값으로 되돌린다(v30 ①).
+    """감액 산수의 기준 값이 근거 값이 아니면 산수가 맞는 근거 값으로 되돌린다(v30 ① → v31-prep 확장).
 
-    `values` 는 `source_values()` 가 돌려준 {(단위, 값): 근거 표기} 다. 조건 셋이 다 맞을 때만 바꿉니다 —
-    ① 기준 값이 근거에 없다 ② 결과 값은 근거에 있다 ③ `V − round(V×B/100) == C` 를 만족하는 근거 값이 하나뿐이다.
-    돌려주는 값 — (바뀜 목록, 바뀐 횟수).
+    `values` 는 `source_values()` 가 돌려준 {(단위, 값): 근거 표기} 다. 문형은 셋을 읽는다 —
+      · «A원에서 B%를 빼면/차감하면/공제하면/감액하면/제외하면/줄이면 C원» (SUB_CLAIM)
+      · «A원 × B% = D원을 차감/감액/공제해 C원» (MULT_CLAIM · 차감액 D 를 함께 적은 꼴)
+      · «A원 × B%를 차감/감액/공제해 C원» (MULT_NO_D)
+    조건 셋이 다 맞을 때만 바꿉니다 — ① 기준 값이 근거에 없다 ② 결과 값은 근거에 있다
+    ③ `V − round(V×B/100) == C` 를 만족하는 근거 값이 하나뿐이다.
+    MULT_CLAIM 처럼 차감액 D 를 함께 적었으면 **유일하게 고른 근거 값 V 와 문장의 비율 B 로 정해지는**
+    `round(V×B/100)` 로 D 도 맞춘다(v30 `CTX-001`: 2,032 → 1,032). V 가 정해진 뒤에만 쓰며,
+    원래 D 가 이미 맞으면 건드리지 않는다.
+    돌려주는 값 — (바뀜 목록, 기준 값을 되돌린 횟수).
     """
-    items = []
     if not text:
-        return items, 0
+        return [], 0
     won_values = {value: shown for (unit, value), shown in values.items() if unit == "원"}
     if not won_values:
-        return items, 0
-    for match in SUB_CLAIM.finditer(text):
-        base = int(match.group(1).replace(",", ""))
-        rate = int(match.group(2).replace(",", ""))
-        result = int(match.group(3).replace(",", ""))
-        if base in won_values or result not in won_values:
-            continue                       # 기준 값이 이미 근거 값이거나 결과가 근거 값이 아니다
+        return [], 0
+
+    def unique_base(rate, result):
         if not 0 < rate < 100:
-            continue
+            return None
         fits = [value for value in won_values
                 if value > 0 and value - round(value * rate / 100) == result]
-        if len(fits) != 1:
-            continue                       # 산수가 맞는 근거 값이 없거나 둘 이상 — 가릴 수 없다
-        shown = won_values[fits[0]]
-        items.append({"start": match.start(1), "end": match.end(1), "from": match.group(1),
-                      "to": shown, "unit": "원", "value": fits[0], "rule": "base"})
-    return items, len(items)
+        return fits[0] if len(fits) == 1 else None
+
+    fixes, claims = [], 0            # (시작, 끝, 원글자, 새글자, 값, 규칙, 주장 번호)
+    for match in SUB_CLAIM.finditer(text):
+        base, rate, result = (_int(match.group(k)) for k in (1, 2, 3))
+        if base in won_values or result not in won_values:
+            continue                   # 기준 값이 이미 근거 값이거나 결과가 근거 값이 아니다
+        picked = unique_base(rate, result)
+        if picked is None:
+            continue                   # 산수가 맞는 근거 값이 없거나 둘 이상 — 가릴 수 없다
+        fixes.append((match.start(1), match.end(1), match.group(1), won_values[picked],
+                      picked, "base", claims))
+        claims += 1
+
+    for match in MULT_CLAIM.finditer(text):
+        base, rate, deduct, result = (_int(match.group(k)) for k in (1, 2, 3, 4))
+        if base in won_values or result not in won_values:
+            continue
+        picked = unique_base(rate, result)
+        if picked is None:
+            continue
+        fixes.append((match.start(1), match.end(1), match.group(1), won_values[picked],
+                      picked, "base", claims))
+        expected = round(picked * rate / 100)
+        if deduct != expected:
+            fixes.append((match.start(3), match.end(3), match.group(3), f"{expected:,}",
+                          expected, "base_deduct", claims))
+        claims += 1
+
+    for match in MULT_NO_D.finditer(text):
+        base, rate, result = (_int(match.group(k)) for k in (1, 2, 3))
+        if base in won_values or result not in won_values:
+            continue
+        picked = unique_base(rate, result)
+        if picked is None:
+            continue
+        fixes.append((match.start(1), match.end(1), match.group(1), won_values[picked],
+                      picked, "base", claims))
+        claims += 1
+
+    fixes.sort(key=lambda fix: fix[0])
+    items, cursor, touched = [], 0, set()
+    for start, end, raw, shown, value, rule, claim in fixes:
+        if start < cursor:             # 앞의 바꿈과 겹치면 건너뛴다
+            continue
+        items.append({"start": start, "end": end, "from": raw, "to": shown,
+                      "unit": "원", "value": value, "rule": rule})
+        touched.add(claim)
+        cursor = end
+    return items, len(touched)
 
 
 def align_addresses(text, source):
@@ -216,7 +295,7 @@ def align(answer, source):
         replacements.append((start, end, best[2], raw, best[1], best[3]))
 
     if not replacements:
-        info["snapped"] = int(info["base"])
+        info["snapped"] = len(base_items)
         info["changed"] = text != original
         return text, info
 
@@ -230,7 +309,7 @@ def align(answer, source):
                               "value": value, "rule": rule})
     pieces.append(text[cursor:])
     out = "".join(pieces)
-    info["snapped"] = int(info["base"]) + len(replacements)
+    info["snapped"] = len(base_items) + len(replacements)
     info["changed"] = out != original
     return out, info
 
