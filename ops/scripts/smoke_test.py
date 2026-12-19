@@ -214,6 +214,37 @@ CHART_TIPS_JS = """async () => {
 }
 """
 
+# 도표가 있는 지면 — 값 라벨 자리·도표 숫자·ⓘ 말풍선을 함께 잰다(아래 FONT_GATE_JS 도 이 두 지면에만 건다).
+CHART_PAGES = ("/briefing/", "/emerging/")
+
+# 글꼴 준비 게이트 — 도표 값 라벨의 «자리»는 그릴 때 잰 글자 폭(assets/chart-labels.js의 JC_AXL)으로 정해지고,
+#   그 위에 실제 글자가 그려진다. Pretendard는 CDN에서 오므로 도표가 글꼴보다 먼저 그려지면 대체 글꼴 폭으로
+#   자리를 잡고, 글꼴이 늦게 도착해 글자가 넓어지면서 라벨이 꺾은선·점 쪽으로 밀려 들어간다(「6.3」은 폭이 13.1→16.7px).
+#   그래서 도표 화면은 «글꼴이 준비된 뒤» 자료를 넘겨 첫 그리기부터 실제 글꼴 폭으로 자리를 잡게 한다 —
+#   재는 상태를 글꼴 도착 시각에 맡기지 않는다(2026-12-17 CI 오탐: 「6.3」이 꺾은선에 걸림·「10.8」이 점에 닿음,
+#   같은 커밋 재실행은 통과 — 캔버스 계측 폭이 글꼴 로드 전후로 「6.3」 15→18px·「10.8」 21→23px로 달랐다).
+FONT_GATE_JS = """(() => {
+  if (!window.fetch || !document.fonts || !document.fonts.load) return;
+  const LIMIT = 12000;                      /* 글꼴을 못 받는 환경에서도 게이트가 검사를 붙잡지 않게 */
+  const ready = (async () => {
+    const t0 = Date.now();
+    while (Date.now() - t0 < LIMIT) {       /* ① 글꼴 CSS(<link>)가 문서에 붙을 때까지 — CDN이 늦으면 그만큼 */
+      let has = false;
+      try { has = [...document.styleSheets].some(s => /pretendard/i.test(s.href || '')); } catch (e) {}
+      if (has) break;
+      await new Promise(r => setTimeout(r, 50));
+    }
+    /* ② 도표 숫자에 쓰는 얼굴(700·10.5px)을 실제로 불러온다 — subset은 넘긴 글자에 맞춰 온다 */
+    try { await document.fonts.load('700 10.5px "Pretendard Variable"', '0123456789.-'); } catch (e) {}
+    try { await document.fonts.ready; } catch (e) {}
+  })();
+  const orig = window.fetch;
+  window.fetch = function () {                /* 응답은 그대로 두고 «건네는 시점»만 글꼴 뒤로 미룬다 */
+    const p = orig.apply(this, arguments);
+    return Promise.all([p, ready]).then(r => r[0]);
+  };
+})()"""
+
 # 페이지마다 「이게 없으면 화면이 안 그려진 것」을 하나씩 정한다.
 PROBES = {
     "/": """() => {
@@ -405,7 +436,7 @@ PROBES = {
 }
 
 # 도표가 있는 두 지면은 probe 안에 도표 숫자·라벨 점검을 심어 함께 잰다.
-for _p in ("/briefing/", "/emerging/"):
+for _p in CHART_PAGES:
     PROBES[_p] = PROBES[_p].replace("() => {", "() => {" + CHART_NUMBERS_JS + CHART_LABELS_JS, 1)
 
 # 섹터마다 화면이 «실제로 그려졌는가»를 재는 개별 지시가 없을 때 쓰는 공통 지시.
@@ -1382,6 +1413,10 @@ def measure_page(browser, base, page_path, width, height, args):
     돌려주는 값: [(화면, 폭, 문제 목록, 참고 상세)] — 문제 목록이 비면 통과다.
     """
     context = browser.new_context(viewport={"width": width, "height": height})
+    if page_path in CHART_PAGES:
+        # 도표는 «그릴 때 잰 글자 폭»으로 값 라벨 자리를 잡는다 — 글꼴이 늦게 오면 자리가 어긋나므로
+        # 자료를 글꼴 뒤에 건넨다(글꼴 도착 시각에 판정이 흔들리지 않게).
+        context.add_init_script(FONT_GATE_JS)
     page = context.new_page()
     issues, console_errors, broken_assets = [], [], []
 
@@ -1414,9 +1449,19 @@ def measure_page(browser, base, page_path, width, height, args):
         return [(page_path, f"{width}×{height}", issues, "")]
 
     page.wait_for_timeout(args.settle)
+    if page_path in CHART_PAGES:
+        # 글꼴 게이트를 지나 자료가 조금 늦게 도착한다 — «글꼴이 다 온 뒤 화면이 그려졌는가»까지 기다리고 잰다.
+        # 그려지지 않았으면 probe가 「화면이 그려지지 않았다」로 잡는다(기다림은 최대 15초).
+        for js in ("() => document.fonts.status === 'loaded'",
+                   "() => document.querySelectorAll('[data-card], [data-sector]').length > 0"):
+            try:
+                page.wait_for_function(js, timeout=15000)
+            except Exception:                     # noqa: BLE001 — 그려지지 않았으면 probe가 잡는다
+                pass
+        page.wait_for_timeout(300)
     measured = page.evaluate(MEASURE)
     probe = page.evaluate(PROBES.get(page_path, GENERIC_PROBE))
-    if page_path in ("/briefing/", "/emerging/"):
+    if page_path in CHART_PAGES:
         # 도표 ⓘ 말풍선이 값 라벨을 가리는가 — 누를 칸을 실제로 열어 잰다
         tip_bad = page.evaluate(CHART_TIPS_JS)
         if tip_bad:
@@ -1693,9 +1738,13 @@ def run(args):
 
     # 비서 검색 회귀 — 같은 게이트에서 같이 돈다(약어·쓰다 만 앞부분·선참조 지도).
     # 별도 워크플로 단계를 둘 수 없는 환경(워크플로 수정 권한 없음)에서도 매번 검사되게 여기에 붙였다.
+    #   판정은 «이 검사가 돌려준 실패 수»로만 한다 — 화면 검사에서 넘어온 failed를 물려받으면
+    #   실패 0건인데도 ✗로 찍힌다(2026-12-17 CI 오탐: 「37질문 · 실패 0건」 바로 아래 「✗ 비서 검색 회귀 실패」).
     if args.assistant:
-        failed += run_assistant_checks(args)
-        print("✓ 비서 검색 회귀 통과" if not failed else "✗ 비서 검색 회귀 실패 — 위 항목을 고친 뒤 다시 잰다")
+        assistant_failed = run_assistant_checks(args)
+        failed += assistant_failed
+        print("✓ 비서 검색 회귀 통과" if not assistant_failed
+              else f"✗ 비서 검색 회귀 실패 {assistant_failed}건 — 위 항목을 고친 뒤 다시 잰다")
 
     # 공통 UI·모션 실증(제5조 5-7·5-8) — 로고 방치 모션·대표 섹터의 공통 셸·보조 액션 좌표.
     if args.shared_ui:

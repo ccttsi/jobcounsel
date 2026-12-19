@@ -1,0 +1,437 @@
+{
+ "version": "1.0.0",
+ "checked": "2026-12-17",
+ "title": "2026년 3분기 지역경제동향",
+ "asOf": "2026년 3분기",
+ "published": "2026-11-18",
+ "publisher": "국가데이터처",
+ "licence": "공공누리 제1유형(출처표시) · 텍스트 한정",
+ "rights": "국가데이터처 「2026년 3분기 지역경제동향」(2026-11-18)의 수치만 구조화했습니다. 공공누리 제1유형(텍스트 한정)이라 출처를 밝히고 수치를 텍스트로만 씁니다. 원문의 사진·이미지·표 디자인은 옮기지 않았고, 그래프는 이 화면의 자체 SVG로 그렸습니다.",
+ "source": {
+  "name": "국가데이터처, 2026년 3분기 지역경제동향(2026. 11. 18. 게시)",
+  "url": "https://mods.go.kr/board.es?act=view&bid=12031&list_no=447967&mid=a10301010000"
+ },
+ "note": "수치는 전년동분기대비입니다(지수는 2020=100). 2026년 7월 1일 전남광주통합특별시 출범으로 이번 분기부터 전남·광주를 ‘전남광주’ 하나로 합쳐 16개 시도입니다. 광공업생산·서비스업생산·소매판매·소비자물가는 증감률(%), 고용률은 비율(%)과 증감(%p)을 함께 싣습니다. ‘p’는 잠정치입니다.",
+ "units": {
+  "industry": "% (2020=100)",
+  "service": "% (2020=100)",
+  "retail": "% (2020=100)",
+  "cpi": "% (2020=100)",
+  "employment": "% · 증감 %p"
+ },
+ "national": {
+  "industry": {
+   "index": 118.9,
+   "change": 1.3
+  },
+  "service": {
+   "index": 123.5,
+   "change": 3.4
+  },
+  "retail": {
+   "index": 102.5,
+   "change": -0.5
+  },
+  "cpi": {
+   "index": 120.1,
+   "change": 2.9
+  },
+  "employment": {
+   "rate": 63.4,
+   "change": -0.1
+  }
+ },
+ "regions": [
+  {
+   "id": "서울",
+   "name": "서울",
+   "industry": {
+    "index": 82.3,
+    "change": -4.0
+   },
+   "service": {
+    "index": 133.9,
+    "change": 5.3
+   },
+   "retail": {
+    "index": 94.8,
+    "change": 0.7
+   },
+   "cpi": {
+    "index": 119.0,
+    "change": 2.7
+   },
+   "employment": {
+    "rate": 62.1,
+    "change": -0.2
+   }
+  },
+  {
+   "id": "부산",
+   "name": "부산",
+   "industry": {
+    "index": 112.6,
+    "change": 6.4
+   },
+   "service": {
+    "index": 118.8,
+    "change": 2.5
+   },
+   "retail": {
+    "index": 110.0,
+    "change": -1.2
+   },
+   "cpi": {
+    "index": 119.9,
+    "change": 2.7
+   },
+   "employment": {
+    "rate": 59.2,
+    "change": 0.5
+   }
+  },
+  {
+   "id": "대구",
+   "name": "대구",
+   "industry": {
+    "index": 123.9,
+    "change": 5.8
+   },
+   "service": {
+    "index": 111.5,
+    "change": 1.0
+   },
+   "retail": {
+    "index": 93.4,
+    "change": -5.5
+   },
+   "cpi": {
+    "index": 119.6,
+    "change": 2.6
+   },
+   "employment": {
+    "rate": 58.6,
+    "change": 0.5
+   }
+  },
+  {
+   "id": "인천",
+   "name": "인천",
+   "industry": {
+    "index": 152.9,
+    "change": 9.5
+   },
+   "service": {
+    "index": 135.2,
+    "change": 3.8
+   },
+   "retail": {
+    "index": 106.0,
+    "change": 0.3
+   },
+   "cpi": {
+    "index": 120.3,
+    "change": 2.6
+   },
+   "employment": {
+    "rate": 63.3,
+    "change": -0.4
+   }
+  },
+  {
+   "id": "대전",
+   "name": "대전",
+   "industry": {
+    "index": 92.6,
+    "change": -3.5
+   },
+   "service": {
+    "index": 117.0,
+    "change": -1.3
+   },
+   "retail": {
+    "index": 104.6,
+    "change": -4.0
+   },
+   "cpi": {
+    "index": 119.6,
+    "change": 2.9
+   },
+   "employment": {
+    "rate": 62.1,
+    "change": -0.6
+   }
+  },
+  {
+   "id": "울산",
+   "name": "울산",
+   "industry": {
+    "index": 100.7,
+    "change": -9.1
+   },
+   "service": {
+    "index": 116.4,
+    "change": -0.8
+   },
+   "retail": {
+    "index": 98.4,
+    "change": 0.0
+   },
+   "cpi": {
+    "index": 119.9,
+    "change": 2.9
+   },
+   "employment": {
+    "rate": 60.9,
+    "change": 0.7
+   }
+  },
+  {
+   "id": "세종",
+   "name": "세종",
+   "industry": {
+    "index": 104.4,
+    "change": -0.5
+   },
+   "service": {
+    "index": 119.4,
+    "change": 3.6
+   },
+   "retail": {
+    "index": 103.2,
+    "change": -10.0
+   },
+   "cpi": {
+    "index": 120.4,
+    "change": 3.0
+   },
+   "employment": {
+    "rate": 66.0,
+    "change": 1.3
+   }
+  },
+  {
+   "id": "경기",
+   "name": "경기",
+   "industry": {
+    "index": 148.7,
+    "change": -2.4
+   },
+   "service": {
+    "index": 128.1,
+    "change": 6.2
+   },
+   "retail": {
+    "index": 95.5,
+    "change": -1.0
+   },
+   "cpi": {
+    "index": 120.3,
+    "change": 3.0
+   },
+   "employment": {
+    "rate": 63.9,
+    "change": -0.1
+   }
+  },
+  {
+   "id": "강원",
+   "name": "강원",
+   "industry": {
+    "index": 99.0,
+    "change": -7.9
+   },
+   "service": {
+    "index": 115.2,
+    "change": 1.5
+   },
+   "retail": {
+    "index": 105.2,
+    "change": -1.0
+   },
+   "cpi": {
+    "index": 122.0,
+    "change": 3.3
+   },
+   "employment": {
+    "rate": 66.8,
+    "change": 0.3
+   }
+  },
+  {
+   "id": "충북",
+   "name": "충북",
+   "industry": {
+    "index": 159.9,
+    "change": 29.8
+   },
+   "service": {
+    "index": 111.6,
+    "change": -0.4
+   },
+   "retail": {
+    "index": 103.9,
+    "change": -3.4
+   },
+   "cpi": {
+    "index": 121.2,
+    "change": 3.4
+   },
+   "employment": {
+    "rate": 67.1,
+    "change": -1.0
+   }
+  },
+  {
+   "id": "충남",
+   "name": "충남",
+   "industry": {
+    "index": 108.9,
+    "change": -4.5
+   },
+   "service": {
+    "index": 114.0,
+    "change": 0.5
+   },
+   "retail": {
+    "index": 101.0,
+    "change": -1.7
+   },
+   "cpi": {
+    "index": 120.5,
+    "change": 3.0
+   },
+   "employment": {
+    "rate": 67.5,
+    "change": 1.0
+   }
+  },
+  {
+   "id": "전북",
+   "name": "전북",
+   "industry": {
+    "index": 97.2,
+    "change": -4.4
+   },
+   "service": {
+    "index": 112.6,
+    "change": 1.4
+   },
+   "retail": {
+    "index": 97.5,
+    "change": -1.4
+   },
+   "cpi": {
+    "index": 120.6,
+    "change": 3.4
+   },
+   "employment": {
+    "rate": 64.0,
+    "change": -0.9
+   }
+  },
+  {
+   "id": "경북",
+   "name": "경북",
+   "industry": {
+    "index": 104.2,
+    "change": 1.2
+   },
+   "service": {
+    "index": 112.6,
+    "change": -0.4
+   },
+   "retail": {
+    "index": 99.8,
+    "change": -2.1
+   },
+   "cpi": {
+    "index": 121.0,
+    "change": 3.2
+   },
+   "employment": {
+    "rate": 65.0,
+    "change": -1.3
+   }
+  },
+  {
+   "id": "경남",
+   "name": "경남",
+   "industry": {
+    "index": 116.4,
+    "change": -2.4
+   },
+   "service": {
+    "index": 111.2,
+    "change": 0.8
+   },
+   "retail": {
+    "index": 96.3,
+    "change": -6.5
+   },
+   "cpi": {
+    "index": 120.6,
+    "change": 3.1
+   },
+   "employment": {
+    "rate": 63.2,
+    "change": -0.4
+   }
+  },
+  {
+   "id": "전남광주",
+   "name": "전남광주",
+   "industry": {
+    "index": 114.7,
+    "change": 3.6
+   },
+   "service": {
+    "index": 108.9,
+    "change": -2.4
+   },
+   "retail": {
+    "index": 95.1,
+    "change": -0.8
+   },
+   "cpi": {
+    "index": 120.6,
+    "change": 2.9
+   },
+   "employment": {
+    "rate": 64.6,
+    "change": 0.6
+   }
+  },
+  {
+   "id": "제주",
+   "name": "제주",
+   "industry": {
+    "index": 107.3,
+    "change": -2.1
+   },
+   "service": {
+    "index": 109.5,
+    "change": -3.2
+   },
+   "retail": {
+    "index": 95.8,
+    "change": -0.2
+   },
+   "cpi": {
+    "index": 119.4,
+    "change": 2.9
+   },
+   "employment": {
+    "rate": 71.9,
+    "change": 2.0
+   }
+  }
+ ],
+ "highlights": [
+  "광공업생산은 충북(29.8%), 인천(9.5%) 등 6개 시도에서 늘고 울산(-9.1%), 강원(-7.9%) 등 10개 시도에서 줄었습니다(전국 +1.3%).",
+  "서비스업생산은 경기(6.2%), 서울(5.3%) 등 10개 시도에서 늘고 제주(-3.2%), 전남광주(-2.4%) 등 6개 시도에서 줄었습니다(전국 +3.4%).",
+  "소매판매는 서울(0.7%), 인천(0.3%) 두 곳만 늘고 세종(-10.0%), 경남(-6.5%) 등 13개 시도에서 줄었습니다(전국 -0.5%).",
+  "소비자물가는 모든 시도에서 올랐고 충북·전북(3.4%), 강원(3.3%)이 높았습니다(전국 +2.9%).",
+  "고용률은 제주(+2.0%p), 세종(+1.3%p) 등 8개 시도에서 오르고 경북(-1.3%p), 충북(-1.0%p) 등 8개 시도에서 내렸습니다(전국 -0.1%p)."
+ ]
+}

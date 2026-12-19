@@ -1,8 +1,11 @@
 {
- "generated_at": "2026-12-16T07:15:40+09:00",
+ "generated_at": "2026-12-19T07:21:32+09:00",
  "schema_version": "1.4.0",
  "note": "날짜별 카드에서 만든 파생 색인. 날짜 JSON을 고친 뒤 이 도구를 다시 돌린다.",
  "dates": [
+  "2026-12-19",
+  "2026-12-18",
+  "2026-12-17",
   "2026-12-16",
   "2026-12-15",
   "2026-12-14",
@@ -1502,6 +1505,28 @@
      "source_name": "고용노동부",
      "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20421",
      "published_at": "2026-12-15"
+    },
+    {
+     "date": "2026-12-18",
+     "card_id": "c04",
+     "title": "민간고용서비스 102곳 신청, 35곳 인증 — 취업률 42→58%",
+     "kicker": "대전YWCA 대상 · 구직자 858명 중 603명 취업(70.3%)",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20435",
+     "published_at": "2026-12-17"
+    },
+    {
+     "date": "2026-12-19",
+     "card_id": "c04",
+     "title": "고용노동 AX — 직업상담 AI '잡프롬' 프롬프트 302건",
+     "kicker": "AI 성과 포상 22점 · 메타데이터 12월 23일 공개",
+     "category": "AI·직무",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20441",
+     "published_at": "2026-12-18"
     }
    ]
   },
@@ -3047,6 +3072,105 @@
      "source_name": "고용노동부",
      "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20420",
      "published_at": "2026-12-15"
+    },
+    {
+     "date": "2026-12-17",
+     "card_id": "c08",
+     "title": "AI가 신입 업무 먼저 대신한다 — 통계에 안 잡히는 '사라진 채용'",
+     "kicker": "한국 일자리 9.8% 자동화 가능 · 세계 평균의 4.3배",
+     "category": "AI·직무",
+     "region": "kr",
+     "source_name": "헤럴드경제",
+     "source_url": "https://biz.heraldcorp.com/article/10971468",
+     "published_at": "2026-12-16"
+    },
+    {
+     "date": "2026-12-17",
+     "card_id": "c10",
+     "title": "AI는 감원보다 ‘조용한 채용 동결’ — 서비스나우는 9,500명 안 뽑았다",
+     "kicker": "서비스나우 9,500명분 미채용 · 앤트로픽 설문 3분의 2가 채용 축소 · 메타 공석 6,000개 취소",
+     "category": "AI·직무",
+     "region": "global",
+     "source_name": "The Wall Street Journal",
+     "source_url": "https://www.wsj.com/tech/ai/ai-job-market-3f8b974b",
+     "published_at": "2026-12-16"
+    },
+    {
+     "date": "2026-12-17",
+     "card_id": "c18",
+     "title": "AI 인터뷰로 직무 과업 202개 — O*NET에 없던 과업 79개",
+     "kicker": "근로자 132명 인터뷰 · 과업 202개 · O*NET에 없던 과업 79개",
+     "category": "AI·직무",
+     "region": "global",
+     "source_name": "arXiv (cs.CY)",
+     "source_url": "https://arxiv.org/abs/2612.25483",
+     "published_at": "2026-12-17"
+    },
+    {
+     "date": "2026-12-18",
+     "card_id": "c05",
+     "title": "자율주행차 3,000대 — 운수종사자 직무전환 지원한다",
+     "kicker": "2027년 무인화 Lv.4 · 실증도시 운영비 324억 일부는 청년 고용",
+     "category": "AI·직무",
+     "region": "kr",
+     "source_name": "국토교통부(정책브리핑)",
+     "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978229",
+     "published_at": "2026-12-17"
+    },
+    {
+     "date": "2026-12-18",
+     "card_id": "c15",
+     "title": "AI 노출 큰 직업 취업자 -0.9% — 22~25세는 -3.1%로 역대 최대 감소",
+     "kicker": "고노출 -0.9% vs 저노출 +0.1% · 22~25세 고노출 -4.2% · 26~30세 -3.6%",
+     "category": "AI·직무",
+     "region": "global",
+     "source_name": "ADP 리서치(ADP Research) · 스탠퍼드 디지털경제연구소",
+     "source_url": "https://www.adpresearch.com/research/canaries-dashboard-employment-in-ai-exposed-occupations-shrank-2",
+     "published_at": "2026-12-17"
+    },
+    {
+     "date": "2026-12-18",
+     "card_id": "c16",
+     "title": "골드만삭스 “AI 고용 충격, 해고보다 채용 둔화로 온다”",
+     "kicker": "월 5,000개 적게 증가 · 실직자 재취업 1개월 이상 길어 · 사무직 AI 도입률 25%",
+     "category": "AI·직무",
+     "region": "global",
+     "source_name": "비즈니스 인사이더(Business Insider)",
+     "source_url": "https://www.businessinsider.com/goldman-sachs-ai-layoffs-job-market-impact-economy-tech-2026-12",
+     "published_at": "2026-12-18"
+    },
+    {
+     "date": "2026-12-18",
+     "card_id": "c17",
+     "title": "오라클 인력 21,000명 감소 — “AI가 직무 재편, 먼저 재교육하라”",
+     "kicker": "162,000→141,000명(-13%) · 구조조정 비용 18억달러 · 포워드 디플로이드 엔지니어 육성",
+     "category": "AI·직무",
+     "region": "global",
+     "source_name": "리브민트(Livemint)",
+     "source_url": "https://www.livemint.com/companies/news/oracle-layoffs-mike-sicilia-explains-which-jobs-the-company-will-cut-and-add-amid-ai-push-11797577053583.html",
+     "published_at": "2026-12-18"
+    },
+    {
+     "date": "2026-12-18",
+     "card_id": "c19",
+     "title": "중국 AI 관련 채용공고 173% 급증 — 신경제 공고의 41.6%",
+     "kicker": "1~10월 AI 공고 +173.1% vs 전체 +26.2% · 평균 월급 6만691위안 · 에이전트 개발자 +397.7%",
+     "category": "해외 노동시장",
+     "region": "global",
+     "source_name": "차이나데일리(China Daily)",
+     "source_url": "https://www.chinadaily.com.cn/a/202612/18/WS6b24e79fe4b03ebf851a32a0.html",
+     "published_at": "2026-12-18"
+    },
+    {
+     "date": "2026-12-19",
+     "card_id": "c05",
+     "title": "AI로 채용하면 고지 의무 — AI기본법 개선안 공청회",
+     "kicker": "고영향AI 운용자 의무 신설 · 전문가 49명·49차례 논의",
+     "category": "AI·직무",
+     "region": "kr",
+     "source_name": "과학기술정보통신부(정책브리핑)",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794479",
+     "published_at": "2026-12-18"
     }
    ]
   },
@@ -5417,6 +5541,94 @@
      "source_name": "디지털타임스",
      "source_url": "https://www.dt.co.kr/article/12100593",
      "published_at": "2026-12-14"
+    },
+    {
+     "date": "2026-12-17",
+     "card_id": "c02",
+     "title": "국민일자리 프로젝트 연내 발표 — 해외에만 있는 직무도 공모한다",
+     "kicker": "청년·퇴직 중장년·고령층 겨냥 · 제14차 일자리전담반",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20425",
+     "published_at": "2026-12-16"
+    },
+    {
+     "date": "2026-12-17",
+     "card_id": "c07",
+     "title": "석탄발전 60기 2040년까지 모두 폐지 — 노동자 직무전환 지원",
+     "kicker": "2027~2032년 23기 폐지 · 최대 9기 안보전원 · 직무교육",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "기후에너지환경부(정책브리핑)",
+     "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978145",
+     "published_at": "2026-12-16"
+    },
+    {
+     "date": "2026-12-17",
+     "card_id": "c09",
+     "title": "미 노동부 첫 AI 노동시장 보고서 — 감원보다 직무 변화",
+     "kicker": "SI 인프라 공고 370만건 · 데이터센터 임금 +42% · 감원 보고 2%",
+     "category": "AI·직무",
+     "region": "global",
+     "source_name": "미국 노동부 · SI Workforce Hub",
+     "source_url": "https://siworkforcehub.gov/takeaway-2.html",
+     "published_at": "2026-12-16"
+    },
+    {
+     "date": "2026-12-18",
+     "card_id": "c01",
+     "title": "구직촉진수당 60→65만원 — 청년 첫취업까지 확대",
+     "kicker": "울산 남구 고용위기 1년 연장 · 기존 참여자도 1월부터 인상",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20433",
+     "published_at": "2026-12-17"
+    },
+    {
+     "date": "2026-12-18",
+     "card_id": "c13",
+     "title": "ILO “이주노동자 모집수수료 금지” — 양자협정 32건 검토, 모델 조항 내놨다",
+     "kicker": "양자협정 32건 검토 · 모집수수료·계약·구제절차 등 7개 분야 모델 조항",
+     "category": "해외 노동시장",
+     "region": "global",
+     "source_name": "국제노동기구(ILO)",
+     "source_url": "https://www.ilo.org/resource/news/ilo-calls-strengthened-implementation-labour-standards-protect-migrant",
+     "published_at": "2026-12-18"
+    },
+    {
+     "date": "2026-12-19",
+     "card_id": "c01",
+     "title": "장애인 고용 명단 267곳 공표 — 신규 채용은 3,793명",
+     "kicker": "전년 319→267개소(-16.3%) · 이행지도로 3,793명 채용(+32%)",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20437",
+     "published_at": "2026-12-18"
+    },
+    {
+     "date": "2026-12-19",
+     "card_id": "c02",
+     "title": "인구구조 변화와 일자리 — 18대 시민제안 나왔다",
+     "kicker": "6대 과제 → 64개 실행방안 · 특위 2027년 4월까지 연장",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "경제사회노동위원회(정책브리핑)",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794503",
+     "published_at": "2026-12-18"
+    },
+    {
+     "date": "2026-12-19",
+     "card_id": "c08",
+     "title": "고용허가제 우수사례 22건 — 숙련기능인력 전환도",
+     "kicker": "사업장 11개사·외국인노동자 11명 시상 · 캄보디아 출신 최우수",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20439",
+     "published_at": "2026-12-18"
     }
    ]
   },
@@ -6555,6 +6767,83 @@
      "source_name": "행정안전부(정책브리핑)",
      "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978002",
      "published_at": "2026-12-15"
+    },
+    {
+     "date": "2026-12-17",
+     "card_id": "c01",
+     "title": "취업자 9.4만명 늘었지만, 청년 고용률 43.2%로 1.1%p 하락",
+     "kicker": "15~64세 고용률 70.5% 역대 1위 · 청년 쉬었음 10개월째 감소",
+     "category": "국내 고용지표",
+     "region": "kr",
+     "source_name": "재정경제부(정책브리핑)",
+     "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978123",
+     "published_at": "2026-12-16"
+    },
+    {
+     "date": "2026-12-17",
+     "card_id": "c03",
+     "title": "사회적기업 285곳서 청년 507명 일경험 — 40명 이상 정규직 채용",
+     "kicker": "청년 1,372명·기업 376곳 지원 · 첫해 사업 마무리",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20424",
+     "published_at": "2026-12-16"
+    },
+    {
+     "date": "2026-12-17",
+     "card_id": "c06",
+     "title": "대기업 72.4% vs 중소 37.1% — 워라밸 보장되면 74.9%",
+     "kicker": "한경협, 19~34세 미취업 청년 1,000명 조사",
+     "category": "채용시장",
+     "region": "kr",
+     "source_name": "연합뉴스",
+     "source_url": "https://www.yna.co.kr/view/AKR20261216100900003",
+     "published_at": "2026-12-17"
+    },
+    {
+     "date": "2026-12-17",
+     "card_id": "c12",
+     "title": "미 고교졸업생 65.3% 대학 진학 — 미진학자는 실업률 21.3%",
+     "kicker": "진학 65.3% · 미진학 실업률 21.3% · 학사 졸업자 취업 70.1%",
+     "category": "해외 노동시장",
+     "region": "global",
+     "source_name": "미국 노동통계국(BLS)",
+     "source_url": "https://www.bls.gov/news.release/hsgec.nr0.htm",
+     "published_at": "2026-12-16"
+    },
+    {
+     "date": "2026-12-17",
+     "card_id": "c13",
+     "title": "뉴욕주 AI 보고서 — 초기 경력 공고 20% 줄고 컴퓨터직 41%↓",
+     "kicker": "AI 노출 큰 초기 직무 -20%(2022~2025) · 컴퓨터·수학 -41% · 권고 21개",
+     "category": "해외 노동시장",
+     "region": "global",
+     "source_name": "뉴욕주지사실(Governor Kathy Hochul)",
+     "source_url": "https://www.governor.ny.gov/news/governor-hochul-releases-futureworks-report-outlines-potential-actions-address-ais-impact-new",
+     "published_at": "2026-12-16"
+    },
+    {
+     "date": "2026-12-18",
+     "card_id": "c14",
+     "title": "AI 쓰는 고용주 60% “신입 채용 늘었다” — 줄였다는 곳은 12%",
+     "kicker": "고용주 3,510곳 설문 · 56% 증가 vs 11% 감소 · 신입 지원자 증가 44%",
+     "category": "AI·직무",
+     "region": "global",
+     "source_name": "스트라다 교육재단(Strada Education Foundation)",
+     "source_url": "https://www.strada.org/stories/entry-level-hiring-in-the-ai-era-from-ai-agents-to-a-shifting-career-ladder",
+     "published_at": "2026-12-17"
+    },
+    {
+     "date": "2026-12-19",
+     "card_id": "c03",
+     "title": "청년 일경험 2,533억·4.2만명 — 6개월 장기 인턴 신설",
+     "kicker": "청년 일자리 예산 3조5천억(+8천억) · ESG맞춤지원형 3,000명",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20438",
+     "published_at": "2026-12-18"
     }
    ]
   },
@@ -7561,6 +7850,50 @@
      "source_name": "연합뉴스",
      "source_url": "https://www.yna.co.kr/view/AKR20261213016100004",
      "published_at": "2026-12-13"
+    },
+    {
+     "date": "2026-12-17",
+     "card_id": "c11",
+     "title": "미 신규 실업수당 청구 18만1,000건 — 4주 평균도 18만7,000건",
+     "kicker": "12월 12일 주 18만1,000건 · 전주 대비 -1만4,000 · 수급 168만3,000명",
+     "category": "해외 노동시장",
+     "region": "global",
+     "source_name": "미국 노동부 고용훈련청(ETA)",
+     "source_url": "https://oui.doleta.gov/press/2026/121726.pdf",
+     "published_at": "2026-12-17"
+    },
+    {
+     "date": "2026-12-18",
+     "card_id": "c06",
+     "title": "수출은 두 배, 취업자는 9.4만 — 소비·고용은 뒷걸음",
+     "kicker": "11월 수출 +100.2% · 소매판매 -4.2%, 청년 취업자 -14.6만",
+     "category": "국내 고용지표",
+     "region": "kr",
+     "source_name": "재정경제부(정책브리핑)",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794209",
+     "published_at": "2026-12-17"
+    },
+    {
+     "date": "2026-12-18",
+     "card_id": "c08",
+     "title": "건설업 종사자 16만명 줄어 159만9천 — 매출도 10%↓",
+     "kicker": "기업체는 89,590개(+0.5%) · 해외건설 매출 -22.7%",
+     "category": "국내 고용지표",
+     "region": "kr",
+     "source_name": "국가데이터처",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794243",
+     "published_at": "2026-12-17"
+    },
+    {
+     "date": "2026-12-19",
+     "card_id": "c06",
+     "title": "인천 제물포구, 산업위기 선제대응지역 2년 지정",
+     "kicker": "철강 매출 3조3,201억(-8.8%) · 기업당 이차보전 최대 15억",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "산업통상부(정책브리핑)",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794543",
+     "published_at": "2026-12-18"
     }
    ]
   },
@@ -8908,6 +9241,50 @@
      "source_name": "고용노동부",
      "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20414",
      "published_at": "2026-12-15"
+    },
+    {
+     "date": "2026-12-17",
+     "card_id": "c04",
+     "title": "과제·자료에 AI 활용 사실 밝힌다 — 교육분야 AI 윤리원칙 개정",
+     "kicker": "3대 핵심가치·9대 기본원칙 · 신학기 전 최종안",
+     "category": "AI·직무",
+     "region": "kr",
+     "source_name": "교육부(정책브리핑)",
+     "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978135",
+     "published_at": "2026-12-16"
+    },
+    {
+     "date": "2026-12-17",
+     "card_id": "c16",
+     "title": "일본 2040년 사무직 437만명 남고 AI 인재 339만명 부족",
+     "kicker": "사무직 과잉 437만명 · AI·로봇 인재 부족 339만명 · 2040년 추계",
+     "category": "해외 노동시장",
+     "region": "global",
+     "source_name": "닛케이비즈니스(日経ビジネス)",
+     "source_url": "https://business.nikkei.com/atcl/gen/19/00800/120700057/",
+     "published_at": "2026-12-17"
+    },
+    {
+     "date": "2026-12-18",
+     "card_id": "c11",
+     "title": "ILO “기술 역량만으론 부족” — 문제해결·소통·디지털 문해력이 고용을 가른다",
+     "kicker": "69개국 하위지역 1,015곳 분석 · 디지털 기술 40종 · 2014~2019년",
+     "category": "AI·직무",
+     "region": "global",
+     "source_name": "국제노동기구(ILO)",
+     "source_url": "https://www.ilo.org/resource/news/tech-skills-alone-are-not-enough-job-growth-ilo-finds",
+     "published_at": "2026-12-18"
+    },
+    {
+     "date": "2026-12-19",
+     "card_id": "c07",
+     "title": "AI·디지털 미디어 인재 242명 — 콘텐츠 62편 배출",
+     "kicker": "미취업 청년 94명·100시간 · 특성화고 98명 · 대학 50명",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "방송미디어통신위원회(정책브리핑)",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794420",
+     "published_at": "2026-12-18"
     }
    ]
   },
@@ -9617,6 +9994,39 @@
      "source_name": "건설근로자공제회(고용노동부 보도자료)",
      "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20417",
      "published_at": "2026-12-15"
+    },
+    {
+     "date": "2026-12-17",
+     "card_id": "c17",
+     "title": "몰도바 일용근로자 1만8,419명 등록 — 사회보험료 135% 늘었다",
+     "kicker": "전자등록 6개월 · 등록 기업 1,638곳 · 일용증서 19만9,369장",
+     "category": "해외 노동시장",
+     "region": "global",
+     "source_name": "국제노동기구(ILO)",
+     "source_url": "https://www.ilo.org/resource/news/harnessing-digital-technology-formalize-agricultural-employment-republic",
+     "published_at": "2026-12-17"
+    },
+    {
+     "date": "2026-12-18",
+     "card_id": "c02",
+     "title": "아빠 육아휴직 9만4,328명 — 비중 첫 30% 돌파",
+     "kicker": "전체 육아휴직자 27만9,499명(+34.2%) · 출생아 부모 사용률 38.9%",
+     "category": "국내 고용지표",
+     "region": "kr",
+     "source_name": "국가데이터처",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794244",
+     "published_at": "2026-12-17"
+    },
+    {
+     "date": "2026-12-18",
+     "card_id": "c12",
+     "title": "조지아 운송업 근로자 40%가 비공식 — 법률 상담 161명·일자리 유지 14명",
+     "kicker": "전체 근로자 30%·운송업 40% 비공식 · 법률 상담 161명 · 초과근무 할증 50%",
+     "category": "해외 노동시장",
+     "region": "global",
+     "source_name": "국제노동기구(ILO)",
+     "source_url": "https://www.ilo.org/resource/news/work-comes-rights-formalization-campaign-brings-results-georgia%E2%80%99s",
+     "published_at": "2026-12-17"
     }
    ]
   },
@@ -10491,6 +10901,61 @@
      "source_name": "CEPR 토론논문(DP22287)",
      "source_url": "https://cepr.org/publications/dp22287",
      "published_at": "2026-12-15"
+    },
+    {
+     "date": "2026-12-17",
+     "card_id": "c05",
+     "title": "공무직 정액급여 316.8만원 — 지방 347.0만, 중앙 270.9만",
+     "kicker": "공무직 23.2만명·기간제 10.6만명 · 기관별 임금격차",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20429",
+     "published_at": "2026-12-16"
+    },
+    {
+     "date": "2026-12-17",
+     "card_id": "c15",
+     "title": "미 민간 시간당 인건비 47.39달러 — 임금 33.17, 복지 14.22",
+     "kicker": "민간 47.39달러 · 주·지방정부 67.79달러 · 복지 비중 30.0%",
+     "category": "해외 노동시장",
+     "region": "global",
+     "source_name": "미국 노동통계국(BLS)",
+     "source_url": "https://www.bls.gov/news.release/ecec.nr0.htm",
+     "published_at": "2026-12-16"
+    },
+    {
+     "date": "2026-12-18",
+     "card_id": "c03",
+     "title": "사회복지사 1호봉 244만원 — 저연차 기본급 최대 7%↑",
+     "kicker": "조리직 220→238만원 · 청년인턴 1,000명, 월 232만4,000원",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "보건복지부(정책브리핑)",
+     "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978218",
+     "published_at": "2026-12-17"
+    },
+    {
+     "date": "2026-12-18",
+     "card_id": "c07",
+     "title": "연공 대신 직무·성과 — 임금체계 바꾼 기업 6곳",
+     "kicker": "우수기업 6곳 · 숙련수당 단기 20만~40만원, 기본급 인상률 5~30%",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20434",
+     "published_at": "2026-12-17"
+    },
+    {
+     "date": "2026-12-18",
+     "card_id": "c09",
+     "title": "유로존 시간당 노동비용 3.5%↑ — 불가리아 10.3%, 오스트리아 2.1%",
+     "kicker": "유로존 +3.5%·EU +3.6% · 건설 4.0% 최고 · 불가리아 +10.3% vs 오스트리아 +2.1%",
+     "category": "해외 노동시장",
+     "region": "global",
+     "source_name": "유로스타트(Eurostat)",
+     "source_url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-17122026-bp",
+     "published_at": "2026-12-17"
     }
    ]
   },
@@ -11002,6 +11467,39 @@
      "source_name": "요리소이(YORISOI) 분석·PR TIMES",
      "source_url": "https://prtimes.jp/main/html/rd/p/000000121.000175265.html",
      "published_at": "2026-12-15"
+    },
+    {
+     "date": "2026-12-17",
+     "card_id": "c14",
+     "title": "유로존 구인율 2.0% — 1년 전보다 0.1%p 내렸다",
+     "kicker": "유로존 2.0% · EU 1.9% · 네덜란드 4.0% vs 루마니아 0.5%",
+     "category": "해외 노동시장",
+     "region": "global",
+     "source_name": "유로스타트(Eurostat)",
+     "source_url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-16122026-bp",
+     "published_at": "2026-12-16"
+    },
+    {
+     "date": "2026-12-18",
+     "card_id": "c10",
+     "title": "호주 11월 실업률 4.8% — 늘어난 1만7,900명은 전부 시간제",
+     "kicker": "취업 +1만7,900명 · 시간제 +5만9,700·풀타임 -4만1,800 · 실업률 4.8%",
+     "category": "해외 노동시장",
+     "region": "global",
+     "source_name": "호주 통계청(ABS)",
+     "source_url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/latest-release",
+     "published_at": "2026-12-17"
+    },
+    {
+     "date": "2026-12-18",
+     "card_id": "c18",
+     "title": "영국 민간 관리자 29% “채용 줄이는 이유가 AI” — 공공은 11%",
+     "kicker": "관리자 1,049명 설문 · 전체 18%가 AI 꼽아 · 구조조정 58%·예산 54%",
+     "category": "해외 노동시장",
+     "region": "global",
+     "source_name": "영국 경영자협회(CMI, Chartered Management Institute)",
+     "source_url": "https://www.managers.org.uk/about-cmi/media-centre/press-releases/almost-one-third-of-private-sector-managers-cutting-recruitment-point-to-ai-new-cmi-research-finds/",
+     "published_at": "2026-12-17"
     }
    ]
   }

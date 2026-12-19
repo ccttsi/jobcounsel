@@ -12,6 +12,15 @@
 <title>ALBARUSH — 알바러시</title>
 <meta name="description" content="여섯 가게의 105초 러시를 버티는 8비트 도트 하이브리드 타이쿤 알바러시(ALBARUSH). 2026 최저시급 10,320원 기준 정산서와 흥미·역량 체험 리포트를 만나 보세요.">
 <link rel="canonical" href="https://albarush.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ALBARUSH — 알바러시">
+<meta property="og:description" content="여섯 가게의 105초 러시를 버티는 16/32비트 도트 하이브리드 타이쿤 알바러시. 2026 최저시급 10,320원 정산서와 흥미·역량 체험 리포트">
+<meta property="og:url" content="https://albarush.pages.dev/">
+<meta property="og:image" content="https://albarush.pages.dev/albarush/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://albarush.pages.dev/albarush/assets/og-card.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/albarush/albarush-icon-48.png?v=2">
 <link rel="icon" type="image/png" sizes="96x96" href="/albarush/albarush-icon-96.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="/albarush/albarush-icon-192.png?v=2">
@@ -22,7 +31,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/family-usability.css">
 <link rel="stylesheet" href="/albarush/albarush.css">
+<link rel="stylesheet" href="/assets/family-stamp.css">
 <script src="/albarush/launch.js"></script>
 </head>
 <body>
@@ -78,7 +89,9 @@
       <div class="ar-hero-head">
         <div class="ar-hero-title-row">
           <h1 class="ar-h1">대타 캐릭터 설정</h1>
+          <span id="inputModePill" class="ar-mode-pill" aria-live="polite">클릭·키보드 모드</span>
         </div>
+        <p class="ar-hero-sub">6개 가게 · 105초 알바 체험 · 정산서 &amp; 흥미 리포트</p>
       </div>
 
       <div id="wardrobeTabs" class="ar-wtab-bar" role="tablist" aria-label="캐릭터 꾸미기 분류">
@@ -214,7 +227,10 @@
   <!-- 2) Interactive Pixel-Art Downtown Street Map -->
   <section id="secStreet" class="hidden" aria-label="도트 번화가 가게 선택">
     <div class="ar-street-head">
-      <h2 class="ar-h1">번화가 · 가게 선택</h2>
+      <div class="ar-street-title-wrap">
+        <h2 class="ar-h1">번화가 · 가게 선택</h2>
+        <span id="streetGuideHint" class="ar-street-hint">가게 클릭 또는 아래 카드로 바로 출근</span>
+      </div>
       <div class="ar-street-actions">
         <button type="button" id="skyModeBtn" class="ar-btn ar-btn-sm" aria-label="번화가 시간대 하늘 전환"><svg class="ar-px-ico-svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="2" width="8" height="2" fill="currentColor"/><rect x="4" y="12" width="8" height="2" fill="currentColor"/><rect x="2" y="4" width="2" height="8" fill="currentColor"/><rect x="12" y="4" width="2" height="8" fill="currentColor"/><rect x="7" y="4" width="2" height="5" fill="currentColor"/><rect x="9" y="7" width="2" height="2" fill="currentColor"/></svg> 실시간</button>
         <button type="button" id="backCustomizeBtn" class="ar-btn ar-btn-sm">캐릭터</button>
@@ -596,5 +612,6 @@
 
 <script src="/assets/pii-mask.js"></script>
 <script type="module" src="/albarush/app.js"></script>
+<script src="/assets/family-stamp.js" defer></script>
 </body>
 </html>

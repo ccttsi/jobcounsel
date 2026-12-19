@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0.0",
- "generated_at": "2026-12-12T09:14:37+09:00",
+ "generated_at": "2026-12-19T09:13:19+09:00",
  "industry_count": 24,
  "method": {
   "baseline": {
@@ -141,19 +141,34 @@
    "usage": "업종별 매출액증가율·매출액영업이익률(2025년, 비금융 영리법인기업). 표는 옮기지 않고 업종별 수치만 인용."
   },
   {
-   "source_id": "src_motie_auto_2610",
+   "source_id": "src_bok_biz_2603",
+   "name": "한국은행",
+   "title": "2026년 3/4분기 기업경영분석 결과",
+   "url": "https://www.bok.or.kr/portal/bbs/B0000501/view.do?menuNo=201264&nttId=11067855",
+   "published": "2026-12-16",
+   "license": {
+    "type": "FACTS-ONLY",
+    "name": "공공누리 표시 미확인 — 사실·수치만 인용",
+    "verified": true,
+    "verified_at": "2026-12-19"
+   },
+   "track": "B",
+   "usage": "업종별 매출액증가율(2026년 3분기, 전년동기대비). 표는 옮기지 않고 업종별 수치만 인용."
+  },
+  {
+   "source_id": "src_motie_auto_2611",
    "name": "산업통상부",
-   "title": "2026년 10월 자동차산업 동향",
-   "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172411/view",
-   "published": "2026-11-16",
+   "title": "2026년 11월 자동차산업 동향",
+   "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172552/view",
+   "published": "2026-12-17",
    "license": {
     "type": "KOGL-1",
     "name": "공공누리 제1유형(출처표시)",
     "verified": true,
-    "verified_at": "2026-11-19"
+    "verified_at": "2026-12-19"
    },
    "track": "A",
-   "usage": "자동차 생산·내수·수출 증감률(2026-10)."
+   "usage": "자동차 수출·생산·내수 증감률과 친환경차 수출(2026-11)."
   },
   {
    "source_id": "src_worldsteel_2610",
@@ -438,18 +453,18 @@
       ]
      },
      "rev": {
-      "score": 0.993,
+      "score": 1.0,
       "items": [
        {
         "label": "전자·영상·통신장비 매출액증가율",
-        "yoy": 14.2,
-        "value": "14.2%",
-        "period": "2025",
-        "source_id": "src_bok_biz_2025",
-        "note": "업종 합산(반도체만 따로 공표되지 않음)",
+        "yoy": 130.3,
+        "value": "130.3%",
+        "period": "2026 3분기",
+        "source_id": "src_bok_biz_2603",
+        "note": "업종 합산(반도체만 따로 공표되지 않음). 2026년 3분기 기업경영분석(전년동기대비)",
         "dir": 1,
-        "ratio": 2.84,
-        "score": 0.993
+        "ratio": 26.06,
+        "score": 1.0
        }
       ]
      },
@@ -470,8 +485,8 @@
       ]
      }
     },
-    "composite": 0.873,
-    "temperature": 34.9,
+    "composite": 0.875,
+    "temperature": 35.0,
     "band": "폭염",
     "band_raw": "폭염",
     "axes_used": 4,
@@ -542,7 +557,7 @@
     "axes_total": 4,
     "weight_covered": 0.8
    },
-   "gap": 4.2,
+   "gap": 4.3,
    "info": [
     {
      "label": "메모리 시장",
@@ -628,18 +643,18 @@
       ]
      },
      "rev": {
-      "score": 0.993,
+      "score": 1.0,
       "items": [
        {
         "label": "전자·영상·통신장비 매출액증가율",
-        "yoy": 14.2,
-        "value": "14.2%",
-        "period": "2025",
-        "source_id": "src_bok_biz_2025",
-        "note": "업종 합산",
+        "yoy": 130.3,
+        "value": "130.3%",
+        "period": "2026 3분기",
+        "source_id": "src_bok_biz_2603",
+        "note": "업종 합산. 2026년 3분기 기업경영분석(전년동기대비)",
         "dir": 1,
-        "ratio": 2.84,
-        "score": 0.993
+        "ratio": 26.06,
+        "score": 1.0
        }
       ]
      },
@@ -660,7 +675,7 @@
       ]
      }
     },
-    "composite": 0.774,
+    "composite": 0.775,
     "temperature": 31.0,
     "band": "폭염",
     "band_raw": "폭염",
@@ -789,7 +804,7 @@
         "value": "-4.6%",
         "period": "2025",
         "source_id": "src_bok_biz_2025",
-        "note": "",
+        "note": "2026년 3분기 분기 표는 전기·기타기계장비로 묶어 공표돼 2025년 연간값 유지",
         "dir": 1,
         "ratio": -0.92,
         "score": -0.726
@@ -820,7 +835,7 @@
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 8
+    "rank": 11
    },
    "global": {
     "axes": {
@@ -961,7 +976,7 @@
         "value": "1.7%",
         "period": "2025",
         "source_id": "src_bok_biz_2025",
-        "note": "",
+        "note": "2026년 3분기 분기 표는 운송장비로 묶어 공표돼 2025년 연간값 유지",
         "dir": 1,
         "ratio": 0.34,
         "score": 0.327
@@ -969,30 +984,30 @@
       ]
      },
      "trend": {
-      "score": 0.836,
+      "score": -0.185,
       "items": [
        {
         "label": "자동차 수출",
-        "yoy": 18.1,
-        "value": "65.5억 달러",
-        "period": "2026-10",
-        "source_id": "src_motie_auto_2610",
-        "note": "전년동월비. 2026년 10월 자동차산업 동향(신차 기준). 11월분은 12월 중순 발표 — 같은 달 수출입 동향의 자동차(중고차 포함)와 기준이 달라 섞지 않는다.",
+        "yoy": -2.8,
+        "value": "62.3억 달러",
+        "period": "2026-11",
+        "source_id": "src_motie_auto_2611",
+        "note": "전년동월비. 2026년 11월 자동차산업 동향(신차 기준) — 수출액 62.3억 달러, 수출 대수 24.7만 대(+4.2%). 중동전쟁에 따른 물류 차질·주요국 수입규제에 따른 중고차 수출 감소로 금액은 줄었다.",
         "dir": 1,
-        "ratio": 1.21,
-        "score": 0.836
+        "ratio": -0.19,
+        "score": -0.185
        }
       ]
      }
     },
-    "composite": 0.3,
-    "temperature": 12.0,
-    "band": "더움",
-    "band_raw": "더움",
+    "composite": 0.096,
+    "temperature": 3.8,
+    "band": "따뜻함",
+    "band_raw": "따뜻함",
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 18
+    "rank": 22
    },
    "global": {
     "axes": {
@@ -1057,7 +1072,7 @@
     "axes_total": 4,
     "weight_covered": 0.8
    },
-   "gap": 8.4,
+   "gap": 0.2,
    "info": [
     {
      "label": "세계 자동차 판매",
@@ -1068,10 +1083,10 @@
     },
     {
      "label": "친환경차 수출",
-     "value": "31억 달러",
-     "period": "2026-10",
-     "source_id": "src_motie_auto_2610",
-     "note": "전년동월비 49% 증가"
+     "value": "29.9억 달러",
+     "period": "2026-11",
+     "source_id": "src_motie_auto_2611",
+     "note": "전년동월비 23.3% 증가. 1~11월 누적 286.4억 달러로 2025년 연간 실적(261.9억 달러) 상회"
     }
    ]
   },
@@ -1151,7 +1166,7 @@
         "value": "13.1%",
         "period": "2025",
         "source_id": "src_bok_biz_2025",
-        "note": "",
+        "note": "2026년 3분기 분기 표는 운송장비로 묶어 공표돼 2025년 연간값 유지",
         "dir": 1,
         "ratio": 2.62,
         "score": 0.989
@@ -1329,7 +1344,7 @@
         "value": "1.8%",
         "period": "2025",
         "source_id": "src_bok_biz_2025",
-        "note": "",
+        "note": "2026년 3분기 분기 표는 금속제품으로 묶어 공표돼 2025년 연간값 유지",
         "dir": 1,
         "ratio": 0.36,
         "score": 0.345
@@ -1360,7 +1375,7 @@
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 13
+    "rank": 15
    },
    "global": {
     "axes": {
@@ -1507,29 +1522,18 @@
       ]
      },
      "rev": {
-      "score": -0.685,
+      "score": 1.0,
       "items": [
        {
-        "label": "코크스·석유정제품 매출액증가율",
-        "yoy": -7.6,
-        "value": "-7.6%",
-        "period": "2025",
-        "source_id": "src_bok_biz_2025",
-        "note": "",
+        "label": "석유·화학 매출액증가율",
+        "yoy": 27.5,
+        "value": "27.5%",
+        "period": "2026 3분기",
+        "source_id": "src_bok_biz_2603",
+        "note": "코크스·석유정제품과 화학물질·제품을 합친 한국은행 분기 업종 구분(전년동기대비). 정제마진 확대로 상승",
         "dir": 1,
-        "ratio": -1.52,
-        "score": -0.909
-       },
-       {
-        "label": "화학물질·제품 매출액증가율",
-        "yoy": -2.5,
-        "value": "-2.5%",
-        "period": "2025",
-        "source_id": "src_bok_biz_2025",
-        "note": "",
-        "dir": 1,
-        "ratio": -0.5,
-        "score": -0.462
+        "ratio": 5.5,
+        "score": 1.0
        }
       ]
      },
@@ -1561,14 +1565,14 @@
       ]
      }
     },
-    "composite": 0.316,
-    "temperature": 12.6,
-    "band": "더움",
-    "band_raw": "더움",
+    "composite": 0.653,
+    "temperature": 26.1,
+    "band": "폭염",
+    "band_raw": "폭염",
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 17
+    "rank": 8
    },
    "global": {
     "axes": {
@@ -1621,7 +1625,7 @@
     "axes_total": 4,
     "weight_covered": 0.5
    },
-   "gap": 16.0,
+   "gap": 29.5,
    "info": [
     {
      "label": "브렌트유",
@@ -1739,7 +1743,7 @@
     "axes_used": 3,
     "axes_total": 4,
     "weight_covered": 0.8,
-    "rank": 15
+    "rank": 17
    },
    "global": {
     "axes": {
@@ -1869,7 +1873,7 @@
         "value": "-0.5%",
         "period": "2025",
         "source_id": "src_bok_biz_2025",
-        "note": "",
+        "note": "2026년 3분기 분기 표는 전기·기타기계장비로 묶어 공표돼 2025년 연간값 유지",
         "dir": 1,
         "ratio": -0.1,
         "score": -0.1
@@ -1900,7 +1904,7 @@
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 11
+    "rank": 14
    },
    "global": {
     "axes": {
@@ -2170,7 +2174,7 @@
         "value": "4.0%",
         "period": "2025",
         "source_id": "src_bok_biz_2025",
-        "note": "",
+        "note": "2026년 3분기 분기 표는 식음료·담배로 묶어 공표돼 2025년 연간값 유지",
         "dir": 1,
         "ratio": 0.8,
         "score": 0.664
@@ -2332,7 +2336,7 @@
         "value": "-2.5%",
         "period": "2025",
         "source_id": "src_bok_biz_2025",
-        "note": "화장품만 따로 공표되지 않음",
+        "note": "화장품만 따로 공표되지 않음. 2026년 3분기 분기 표는 석유·화학으로 합산 공표돼 2025년 연간값 유지",
         "dir": 1,
         "ratio": -0.5,
         "score": -0.462
@@ -2363,7 +2367,7 @@
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 9
+    "rank": 12
    },
    "global": {
     "axes": {
@@ -2477,18 +2481,18 @@
       ]
      },
      "rev": {
-      "score": 0.808,
+      "score": 0.77,
       "items": [
        {
         "label": "정보통신업 매출액증가율",
-        "yoy": 5.6,
-        "value": "5.6%",
-        "period": "2025",
-        "source_id": "src_bok_biz_2025",
-        "note": "",
+        "yoy": 5.1,
+        "value": "5.1%",
+        "period": "2026 3분기",
+        "source_id": "src_bok_biz_2603",
+        "note": "2026년 3분기 기업경영분석(전년동기대비)",
         "dir": 1,
-        "ratio": 1.12,
-        "score": 0.808
+        "ratio": 1.02,
+        "score": 0.77
        }
       ]
      },
@@ -2509,8 +2513,8 @@
       ]
      }
     },
-    "composite": 0.763,
-    "temperature": 30.5,
+    "composite": 0.756,
+    "temperature": 30.2,
     "band": "폭염",
     "band_raw": "폭염",
     "axes_used": 4,
@@ -2569,7 +2573,7 @@
     "axes_total": 4,
     "weight_covered": 0.5
    },
-   "gap": 32.1,
+   "gap": 31.8,
    "info": []
   },
   {
@@ -2652,18 +2656,18 @@
       ]
      },
      "rev": {
-      "score": 0.808,
+      "score": 0.77,
       "items": [
        {
         "label": "정보통신업 매출액증가율",
-        "yoy": 5.6,
-        "value": "5.6%",
-        "period": "2025",
-        "source_id": "src_bok_biz_2025",
-        "note": "",
+        "yoy": 5.1,
+        "value": "5.1%",
+        "period": "2026 3분기",
+        "source_id": "src_bok_biz_2603",
+        "note": "2026년 3분기 기업경영분석(전년동기대비)",
         "dir": 1,
-        "ratio": 1.12,
-        "score": 0.808
+        "ratio": 1.02,
+        "score": 0.77
        }
       ]
      },
@@ -2672,14 +2676,14 @@
       "items": []
      }
     },
-    "composite": 0.658,
-    "temperature": 26.3,
+    "composite": 0.649,
+    "temperature": 26.0,
     "band": "폭염",
     "band_raw": "폭염",
     "axes_used": 3,
     "axes_total": 4,
     "weight_covered": 0.8,
-    "rank": 7
+    "rank": 9
    },
    "global": {
     "axes": {
@@ -2720,7 +2724,7 @@
     "axes_total": 4,
     "weight_covered": 0.3
    },
-   "gap": 35.7,
+   "gap": 35.4,
    "info": []
   },
   {
@@ -2802,18 +2806,18 @@
       ]
      },
      "rev": {
-      "score": 0.808,
+      "score": 0.77,
       "items": [
        {
         "label": "정보통신업 매출액증가율",
-        "yoy": 5.6,
-        "value": "5.6%",
-        "period": "2025",
-        "source_id": "src_bok_biz_2025",
-        "note": "",
+        "yoy": 5.1,
+        "value": "5.1%",
+        "period": "2026 3분기",
+        "source_id": "src_bok_biz_2603",
+        "note": "2026년 3분기 기업경영분석(전년동기대비)",
         "dir": 1,
-        "ratio": 1.12,
-        "score": 0.808
+        "ratio": 1.02,
+        "score": 0.77
        }
       ]
      },
@@ -2834,14 +2838,14 @@
       ]
      }
     },
-    "composite": 0.475,
-    "temperature": 19.0,
+    "composite": 0.467,
+    "temperature": 18.7,
     "band": "더움",
     "band_raw": "더움",
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 14
+    "rank": 16
    },
    "global": {
     "axes": {
@@ -2882,7 +2886,7 @@
     "axes_total": 4,
     "weight_covered": 0.3
    },
-   "gap": 28.4,
+   "gap": 28.1,
    "info": []
   },
   {
@@ -3089,18 +3093,18 @@
       ]
      },
      "rev": {
-      "score": 0.793,
+      "score": 0.998,
       "items": [
        {
-        "label": "도매·소매 매출액증가율",
-        "yoy": 5.4,
-        "value": "5.4%",
-        "period": "2025",
-        "source_id": "src_bok_biz_2025",
-        "note": "",
+        "label": "도매 및 소매업 매출액증가율",
+        "yoy": 17.3,
+        "value": "17.3%",
+        "period": "2026 3분기",
+        "source_id": "src_bok_biz_2603",
+        "note": "2026년 3분기 기업경영분석(전년동기대비)",
         "dir": 1,
-        "ratio": 1.08,
-        "score": 0.793
+        "ratio": 3.46,
+        "score": 0.998
        }
       ]
      },
@@ -3121,14 +3125,14 @@
       ]
      }
     },
-    "composite": 0.088,
-    "temperature": 3.5,
+    "composite": 0.129,
+    "temperature": 5.2,
     "band": "따뜻함",
     "band_raw": "따뜻함",
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 22
+    "rank": 21
    },
    "global": {
     "axes": {
@@ -3169,7 +3173,7 @@
     "axes_total": 4,
     "weight_covered": 0.3
    },
-   "gap": 1.7,
+   "gap": 3.4,
    "info": []
   },
   {
@@ -3240,18 +3244,18 @@
       ]
      },
      "rev": {
-      "score": 0.478,
+      "score": 1.0,
       "items": [
        {
         "label": "운수·창고 매출액증가율",
-        "yoy": 2.6,
-        "value": "2.6%",
-        "period": "2025",
-        "source_id": "src_bok_biz_2025",
-        "note": "2024년 11.6%에서 둔화",
+        "yoy": 23.3,
+        "value": "23.3%",
+        "period": "2026 3분기",
+        "source_id": "src_bok_biz_2603",
+        "note": "2026년 3분기 기업경영분석(전년동기대비). 분기 표의 운수업(대분류 H 운수 및 창고업)",
         "dir": 1,
-        "ratio": 0.52,
-        "score": 0.478
+        "ratio": 4.66,
+        "score": 1.0
        }
       ]
      },
@@ -3260,14 +3264,14 @@
       "items": []
      }
     },
-    "composite": 0.534,
-    "temperature": 21.4,
+    "composite": 0.651,
+    "temperature": 26.0,
     "band": "폭염",
     "band_raw": "폭염",
     "axes_used": 3,
     "axes_total": 4,
     "weight_covered": 0.8,
-    "rank": 12
+    "rank": 10
    },
    "global": {
     "axes": {
@@ -3308,7 +3312,7 @@
     "axes_total": 4,
     "weight_covered": 0.3
    },
-   "gap": 15.0,
+   "gap": 19.6,
    "info": []
   },
   {
@@ -3379,18 +3383,18 @@
       ]
      },
      "rev": {
-      "score": -0.909,
+      "score": 0.8,
       "items": [
        {
         "label": "건설업 매출액증가율",
-        "yoy": -7.6,
-        "value": "-7.6%",
-        "period": "2025",
-        "source_id": "src_bok_biz_2025",
-        "note": "2024년 -2.8%에서 감소폭 확대",
+        "yoy": 5.5,
+        "value": "5.5%",
+        "period": "2026 3분기",
+        "source_id": "src_bok_biz_2603",
+        "note": "2026년 3분기 기업경영분석(전년동기대비). 2025년 -7.6%에서 증가 전환",
         "dir": 1,
-        "ratio": -1.52,
-        "score": -0.909
+        "ratio": 1.1,
+        "score": 0.8
        }
       ]
      },
@@ -3411,14 +3415,14 @@
       ]
      }
     },
-    "composite": 0.317,
-    "temperature": 12.7,
-    "band": "더움",
-    "band_raw": "더움",
+    "composite": 0.659,
+    "temperature": 26.4,
+    "band": "폭염",
+    "band_raw": "폭염",
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 16
+    "rank": 7
    },
    "global": {
     "axes": {
@@ -3459,7 +3463,7 @@
     "axes_total": 4,
     "weight_covered": 0.3
    },
-   "gap": 4.9,
+   "gap": 18.6,
    "info": []
   },
   {
@@ -3536,7 +3540,7 @@
         "value": "-2.6%",
         "period": "2025",
         "source_id": "src_bok_biz_2025",
-        "note": "",
+        "note": "분기 기업경영분석은 부동산업을 다루지 않아 2025년 연간값 유지",
         "dir": 1,
         "ratio": -0.52,
         "score": -0.478
@@ -3683,7 +3687,7 @@
     "axes_used": 2,
     "axes_total": 4,
     "weight_covered": 0.6,
-    "rank": 10
+    "rank": 13
    },
    "global": {
     "axes": {
@@ -4076,18 +4080,18 @@
       ]
      },
      "rev": {
-      "score": 0.1,
+      "score": 0.617,
       "items": [
        {
         "label": "전기가스업 매출액증가율",
-        "yoy": 0.5,
-        "value": "0.5%",
-        "period": "2025",
-        "source_id": "src_bok_biz_2025",
-        "note": "",
+        "yoy": 3.6,
+        "value": "3.6%",
+        "period": "2026 3분기",
+        "source_id": "src_bok_biz_2603",
+        "note": "2026년 3분기 기업경영분석(전년동기대비)",
         "dir": 1,
-        "ratio": 0.1,
-        "score": 0.1
+        "ratio": 0.72,
+        "score": 0.617
        }
       ]
      },
@@ -4108,14 +4112,14 @@
       ]
      }
     },
-    "composite": 0.144,
-    "temperature": 5.8,
-    "band": "따뜻함",
-    "band_raw": "따뜻함",
+    "composite": 0.247,
+    "temperature": 9.9,
+    "band": "더움",
+    "band_raw": "더움",
     "axes_used": 4,
     "axes_total": 4,
     "weight_covered": 1.0,
-    "rank": 21
+    "rank": 18
    },
    "global": {
     "axes": {
@@ -4180,7 +4184,7 @@
     "axes_total": 4,
     "weight_covered": 0.8
    },
-   "gap": 1.8,
+   "gap": 5.9,
    "info": [
     {
      "label": "브렌트유",

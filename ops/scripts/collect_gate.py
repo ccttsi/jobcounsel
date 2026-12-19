@@ -19,6 +19,12 @@
      (openapi `count`·`source`, briefing `cards[].three_step`, news Track A·`rights`,
      law `laws[].effective`·`articles[].paras`, emerging `edition.date`와
      `items[].source_id`, outlook `items[].source_ids` — 가리킨 출처 id가 `sources`에 있는지).
+  4) 브리핑 회차·이월(2026-12-19부터) — `edition.date`(호 날짜)와 카드의 `run_id`·`updated_at`·
+     `runs`를 대조해 **23:00 해외판(`global-2300`) 수집이 빠진 사이 옛 카드가 다음 호로
+     넘어가는 이월**과 **이전 회차 잔존**을 막는다. 07:00 한국판(`kr-0700`)은 전날 23:00
+     해외판 카드를 그대로 보존하므로(SCHEMA §10-3 1항) 해외판 카드는 호 날짜보다 하루 전
+     회차까지가 정상이고, 이틀 이상 전이거나 한 호에 여러 회차가 섞이면 차단한다.
+     이 날짜 이전의 과거 보관본은 차단하지 않고 참고만 남긴다(기존 아카이브 회귀 보호).
 
 왜 CI와 따로 두나
 ----------------
@@ -53,7 +59,7 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 
 KST = timezone(timedelta(hours=9))
-GATE_VERSION = "1.0.0"
+GATE_VERSION = "1.1.0"
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # ------------------------------------------------------------------ 라이선스 정책
@@ -129,6 +135,18 @@ EFFECTIVE_FORMATS = (
     re.compile(r"^(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\.?$"),
     re.compile(r"^(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})$"),
 )
+
+# 브리핑 회차·이월 가드 (2026-12-19)
+#   브리핑은 하루 두 회차로 쓴다 — 07:00 한국판(`kr-0700`)과 23:00 해외판(`global-2300`).
+#   07:00 실행은 전날 23:00 해외판 카드를 그대로 보존하므로(SCHEMA §10-3 1항), 아침 상태의
+#   briefing.json에 있는 해외판 카드는 호 날짜보다 **하루 전** 회차가 정상이다. 그런데 23:00
+#   수집이 빠진 날이 겹치면 그 이전 회차의 해외판 카드가 다음 호 이후로 계속 이월돼 보관본에
+#   같은 카드 사본이 쌓인다(2026-11-23·11-24 실측: 11-22 23:09 회차 카드가 11-24까지 남음).
+BRIEFING_EDITIONS = ("kr-0700", "global-2300")
+RUN_ID_RE = re.compile(r"^br-(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})$")
+GLOBAL_CARRYOVER_MAX_DAYS = 1
+# 이월 가드 시행일 — 이 날짜 이후 호는 차단한다. 그 전 보관본은 손대지 않고 참고(경고)만 남긴다.
+CARRYOVER_GUARD_SINCE = date(2026, 12, 19)
 
 
 class GateRejected(RuntimeError):
@@ -394,6 +412,201 @@ def _check_effective_dates(result: GateResult, doc, today: date):
                 result.note(field, f"시행 {(-(day - today).days)}일 지난 시행본이다 — 최신 개정이 있는지 확인한다")
 
 
+# ------------------------------------------------------------------ 검사: 브리핑 회차·이월
+def _edition_values(value) -> list[str]:
+    """항목의 `edition`을 목록으로 — 문자열 하나거나 배열(레이더 행처럼 양 권역)."""
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, list):
+        return [item for item in value if isinstance(item, str)]
+    return []
+
+
+def _run_id_day(run_id):
+    """`br-YYYYMMDD-HHMM` → date. 모양이 틀리면 None."""
+    if not isinstance(run_id, str):
+        return None
+    match = RUN_ID_RE.match(run_id.strip())
+    if not match:
+        return None
+    try:
+        return date(int(match.group(1)), int(match.group(2)), int(match.group(3)))
+    except ValueError:
+        return None
+
+
+def _item_run_day(item):
+    """항목이 쓰인 회차 날짜 — `run_id` 우선, 없으면 `updated_at`의 날짜."""
+    day = _run_id_day(item.get("run_id"))
+    if day is not None:
+        return day
+    updated = item.get("updated_at")
+    match = re.match(r"^(\d{4})-(\d{2})-(\d{2})", str(updated or ""))
+    if match:
+        try:
+            return date(int(match.group(1)), int(match.group(2)), int(match.group(3)))
+        except ValueError:
+            return None
+    return None
+
+
+def _check_briefing_carryover(result: GateResult, doc):
+    """브리핑 한 호의 회차 섞임·이월을 본다(SCHEMA §10-4).
+
+    · `edition`이 `kr-0700`·`global-2300`(또는 그 배열) 밖이면 막는다.
+    · `run_id`가 `br-YYYYMMDD-HHMM` 형식이 아니거나 `updated_at` 날짜와 다르면 막는다.
+    · kr-0700 카드는 호 날짜와 같은 날 회차여야 한다.
+    · global-2300 카드는 호 날짜 또는 하루 전 회차까지가 정상(07:00 보존). 이틀 이상 전이면
+      이월된 옛 카드다. `runs.global-2300`이 오늘 성공(`status ok`·`last_ok == edition.date`)한
+      뒤에는 전날 회차 카드가 한 장이라도 남아 있으면 이전 회차 잔존이다.
+    · 한 권역 카드에 서로 다른 `run_id`가 섞여 있으면 이전 회차 잔존이다.
+    · 같은 기사(제목·원문 URL 같음) 카드가 한 파일에 두 번 있으면 중복 사본이다.
+    · `runs[권역].status`가 ok인데 `last_ok`가 호 날짜보다 이틀 이상(한국판은 하루 이상) 전이면
+      수집이 빠진 것을 ok로 덮은 것이다. status가 failed면 직전 정상 값을 유지하는 계약이므로
+      카드 이월도 차단하지 않고 참고만 남긴다.
+
+    2026-12-19 이전 호(과거 보관본)는 차단하지 않고 참고만 남겨 기존 아카이브를 깨지 않는다.
+    형식 오류(edition 값·run_id 모양·같은 기사 중복)는 기존 자료에 한 건도 없으므로 시행일과
+    무관하게 항상 막는다.
+    """
+    edition = doc.get("edition") if isinstance(doc.get("edition"), dict) else {}
+    try:
+        issue_day = date.fromisoformat(str(edition.get("date")))
+    except ValueError:
+        return  # edition.date 모양 오류는 _check_meta가 이미 막는다
+    strict = issue_day >= CARRYOVER_GUARD_SINCE
+
+    def flag(where: str, message: str, *, always: bool = False):
+        if always or strict:
+            result.block(where, message)
+        else:
+            result.note(where, f"과거 보관본(참고) — {message}")
+
+    cards = [card for card in doc.get("cards") or [] if isinstance(card, dict)]
+    runs = doc.get("runs") if isinstance(doc.get("runs"), dict) else {}
+
+    # 1) edition·run_id·updated_at 모양 — 카드·핵심 수치·레이더 행
+    items = [(f"cards[{index}]", card) for index, card in enumerate(cards)]
+    for index, metric in enumerate(doc.get("headline_metrics") or []):
+        if isinstance(metric, dict):
+            items.append((f"headline_metrics[{index}]", metric))
+    radar = doc.get("radar") if isinstance(doc.get("radar"), dict) else {}
+    for index, row in enumerate(radar.get("rows") or []):
+        if isinstance(row, dict):
+            items.append((f"radar.rows[{index}]", row))
+
+    for where, item in items:
+        if item.get("edition") is not None:
+            editions = _edition_values(item.get("edition"))
+            raw = item.get("edition")
+            unknown = [value for value in editions if value not in BRIEFING_EDITIONS]
+            malformed = isinstance(raw, list) and len(editions) != len(raw)
+            if not editions or unknown or malformed:
+                result.block(where, f"edition 「{str(raw)[:40]}」은 알 수 없는 권역이다"
+                                    " — kr-0700·global-2300(또는 그 배열)만 적는다")
+        run_id = item.get("run_id")
+        if run_id is not None:
+            day = _run_id_day(run_id)
+            if day is None:
+                result.block(where, f"run_id 「{str(run_id)[:24]}」가 br-YYYYMMDD-HHMM 형식이 아니다")
+                continue
+            updated = item.get("updated_at")
+            if isinstance(updated, str) and re.match(r"^\d{4}-\d{2}-\d{2}", updated):
+                if updated[:10] != day.isoformat():
+                    result.block(where, f"run_id 「{run_id}」의 날짜({day.isoformat()})와 "
+                                        f"updated_at 「{updated[:10]}」의 날짜가 다르다")
+
+    # 2) 권역별 카드 묶음 — 회차 혼재·이월
+    global_run = runs.get("global-2300") if isinstance(runs.get("global-2300"), dict) else {}
+    global_failed = global_run.get("status") == "failed"
+    groups = {edition_name: [] for edition_name in BRIEFING_EDITIONS}
+    for index, card in enumerate(cards):
+        for edition_name in _edition_values(card.get("edition")):
+            if edition_name in groups:
+                groups[edition_name].append((f"cards[{index}]", card))
+
+    for edition_name in BRIEFING_EDITIONS:
+        group = groups[edition_name]
+        if not group:
+            continue
+        run_ids = sorted({str(card["run_id"]) for _where, card in group if card.get("run_id")})
+        if len(run_ids) > 1:
+            flag("cards", f"{edition_name} 카드에 이전 회차가 섞여 있다(run_id {', '.join(run_ids[:4])}"
+                          f"{' …' if len(run_ids) > 4 else ''}) — 이전 회차 잔존을 뺀다")
+        for where, card in group:
+            day = _item_run_day(card)
+            if day is None:
+                continue  # 17-2 이전(2026-11-19 전) 카드에는 회차 표시가 없다 — 전방 호환
+            lag = (issue_day - day).days
+            if lag < 0:
+                flag(where, f"카드 {card.get('id')}의 회차({day.isoformat()})가 호 날짜"
+                            f"({issue_day.isoformat()})보다 {-lag}일 뒤다 — 미래 회차다")
+            elif edition_name == "global-2300":
+                if lag > GLOBAL_CARRYOVER_MAX_DAYS:
+                    message = (f"이월된 옛 global-2300 카드 {card.get('id')} — 회차가 "
+                               f"{day.isoformat()}로 호 날짜({issue_day.isoformat()})보다 {lag}일 전이다."
+                               " 23:00 해외판 수집이 빠진 동안 옛 카드가 다음 호로 넘어갔다")
+                    if global_failed:
+                        # 갱신 실패를 status=failed로 알린 상태면 직전 정상 값 유지가 계약이다(§10-3 4항).
+                        result.note(where, message + " — 다만 runs.global-2300.status가 failed로 선언돼 있어 "
+                                                      "참고만 남긴다")
+                    else:
+                        flag(where, message)
+            elif lag > 0:
+                flag(where, f"kr-0700 카드 {card.get('id')}의 회차가 {day.isoformat()}로 호 날짜"
+                            f"({issue_day.isoformat()})보다 {lag}일 전이다 — 07:00 한국판이 새 카드를 쓰지 않았다")
+
+    # 오늘 23:00 해외판이 성공했는데 전날 회차 해외판 카드가 남아 있으면 이전 회차 잔존(12-12형)
+    if global_run.get("status") == "ok" and global_run.get("last_ok") == issue_day.isoformat():
+        for where, card in groups["global-2300"]:
+            day = _item_run_day(card)
+            if day is not None and day < issue_day:
+                flag(where, f"이전 회차 잔존 — 오늘 23:00 해외판이 성공(last_ok {global_run.get('last_ok')})"
+                            f"했는데 card {card.get('id')}는 {day.isoformat()} 회차다. 새 회차 카드로 바꾸거나 뺀다")
+
+    # 3) runs 메타 — status가 ok인데 last_ok가 오래됐으면 수집 누락을 ok로 덮은 것
+    for edition_name in BRIEFING_EDITIONS:
+        run = runs.get(edition_name) if isinstance(runs.get(edition_name), dict) else None
+        if not run:
+            continue
+        last_ok = run.get("last_ok")
+        if not isinstance(last_ok, str) or not re.match(r"^\d{4}-\d{2}-\d{2}$", last_ok):
+            continue
+        try:
+            last_ok_day = date.fromisoformat(last_ok)
+        except ValueError:
+            continue
+        lag = (issue_day - last_ok_day).days
+        if run.get("status") == "ok":
+            max_lag = GLOBAL_CARRYOVER_MAX_DAYS if edition_name == "global-2300" else 0
+            if lag > max_lag:
+                flag(f"runs.{edition_name}", f"status는 ok인데 last_ok가 {last_ok}로 호 날짜보다 "
+                                              f"{lag}일 전이다 — 수집 누락을 ok로 덮었다. status를 failed로 "
+                                              "남기거나 새 회차로 갱신한다")
+        else:
+            result.note(f"runs.{edition_name}", f"status가 failed다(last_ok {last_ok}) — 직전 정상 값을 "
+                                                 "유지하는 계약이므로 이월로 보지 않고 참고만 남긴다")
+
+    # 4) 해외판 카드가 통째로 사라진 아침 상태(07:00이 전날 해외판을 보존하지 않은 경우)
+    if (cards and any(card.get("edition") for card in cards) and not groups["global-2300"]
+            and global_run.get("status") == "ok" and global_run.get("last_ok")):
+        result.note("cards", "global-2300 카드가 한 장도 없다 — 07:00 한국판이 전날 23:00 해외판을 "
+                             "보존하지 않았는지 확인한다")
+
+    # 5) 한 파일 안의 중복 사본 — 같은 기사(제목·원문 URL 같음)가 두 번 실리면
+    seen = {}
+    for index, card in enumerate(cards):
+        source = card.get("source") if isinstance(card.get("source"), dict) else {}
+        key = (str(card.get("title") or "").strip(), str(source.get("source_url") or "").strip())
+        if not key[0] or not key[1]:
+            continue
+        if key in seen:
+            result.block(f"cards[{index}]", f"카드 {card.get('id')}가 cards[{seen[key]}]와 같은 기사"
+                                              "(제목·원문 URL 같음)다 — 중복 사본을 뺀다")
+        else:
+            seen[key] = index
+
+
 # ------------------------------------------------------------------ 검사: 레코드(라이선스·출처)
 def _record_nodes(doc):
     """라이선스 칸을 가진 레코드만 — 목록 원소와 뿌리."""
@@ -494,6 +707,7 @@ def _check_meta(result: GateResult, doc, kind: str):
                 isinstance(steps.get(key), str) and steps[key].strip() for key in ("what", "evidence", "implication")
             ):
                 result.block(where, "three_step의 what·evidence·implication이 비었다")
+        _check_briefing_carryover(result, doc)
 
     elif kind == "news":
         items = doc.get("items")

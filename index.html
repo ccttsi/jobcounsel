@@ -17,14 +17,14 @@
 <meta property="og:url" content="https://witw.pages.dev/">
 <meta property="og:locale" content="ko_KR">
 <!-- og-card.png를 바꿀 때는 아래 ?v= 값을 하나 올린다 — 카카오톡·메신저가 주소별로 그림을 오래 담아 두기 때문이다. -->
-<meta property="og:image" content="https://witw.pages.dev/assets/og-card.png?v=3">
+<meta property="og:image" content="https://witw.pages.dev/assets/og-card.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Walk into Work">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Walk into Work">
 <meta name="twitter:description" content="직업상담 공부·아이디어 정리하기">
-<meta name="twitter:image" content="https://witw.pages.dev/assets/og-card.png?v=3">
+<meta name="twitter:image" content="https://witw.pages.dev/assets/og-card.png?v=4">
 <meta name="theme-color" content="#faf6ef" id="metaTheme">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/app-icon-48.png?v=2">
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/app-icon-96.png?v=2">
@@ -92,6 +92,7 @@ try{var ju=new URLSearchParams(location.search).get('mode'),jcM=(ju==='seed'||ju
 *,*::before,*::after{box-sizing:border-box;border:0 solid var(--line)}
 .a-root *,.a-root *::before,.a-root *::after{border-color:var(--line)}
 html,body{margin:0;overflow-x:clip;max-width:100%}@supports not (overflow-x:clip){body{overflow-x:hidden}}
+:root:not([data-theme="dark"]) body{background-image:url("./assets/paper-grain.webp");background-size:320px 320px;background-repeat:repeat}
 html{-webkit-text-size-adjust:100%;background:var(--bg);overflow-anchor:none}
 /* 2026-11-20(태화님 IMG_7804) — 첫 로딩에 머리말이 「이용 안내」 띠를 덮고, 한 번 조작하면 제자리로 돌아오던 문제.
    화면 설정 단추(prefs.js)가 늦게 붙으면서 머리말 키가 40px 커졌고, 그 순간 브라우저의 스크롤 고정(앵커링)이
@@ -1064,6 +1065,8 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
 <link rel="stylesheet" href="./assets/modes.css">
 <link rel="stylesheet" href="./assets/deck.css">
 <link rel="stylesheet" href="./assets/brand.css">
+<link rel="stylesheet" href="./assets/family-usability.css">
+<link rel="stylesheet" href="./assets/family-stamp.css">
 <link rel="stylesheet" href="./assets/onboard.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/300.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/600.css">
@@ -1319,6 +1322,7 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
   @keyframes hpTick{0%,100%{transform:none}50%{transform:scaleY(1.7)}}
 }
 </style>
+<link rel="stylesheet" href="./assets/hub-live.css">
 </head>
 <body class="a-root">
 <div class="a-backdrop" aria-hidden="true"></div>
@@ -1559,6 +1563,36 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
     <a class="a-tk-bug" href="./briefing/" data-visit="briefing" aria-label="데일리 브리핑 열기" title="데일리 브리핑 열기"><svg class="a-tk-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 5.5h11.5v12.8a1.7 1.7 0 0 1-1.7 1.7H6.2a1.7 1.7 0 0 1-1.7-1.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 9h3.5v9.3a1.7 1.7 0 0 1-3.4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.6 9h5.3M7.6 12.2h5.3M7.6 15.4h3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="a-tk-edge" viewBox="0 0 20 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="e-fill" d="M0 0H16C12.2 0 11.1 4 10.5 9L5.5 39C4.9 44 3.8 48 0 48Z"/><path class="e-line" d="M19.6 0C15.8 0 14.7 4 14.1 9L9.1 39C8.5 44 7.4 48 3.6 48"/></svg></a>
     <div class="a-tk-vp" id="tkVp"><ul class="a-tk-track" id="tkTrack"></ul></div>
     <button type="button" class="a-ib a-tk-pz" id="tkPause" aria-pressed="false" aria-label="소식 흐름 멈추기" title="소식 흐름 멈추기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g class="tk-ps"><rect x="7.4" y="6.5" width="3" height="11" rx="1.1" fill="currentColor"/><rect x="13.6" y="6.5" width="3" height="11" rx="1.1" fill="currentColor"/></g><path class="tk-pl" d="M8.6 6.6v10.8a.7.7 0 0 0 1.05.6l8.7-5.4a.7.7 0 0 0 0-1.2l-8.7-5.4a.7.7 0 0 0-1.05.6z" fill="currentColor"/></svg></button>
+  </section>
+  <section class="a-cnum" id="counselNums" aria-labelledby="cnumLabel" hidden>
+    <div class="a-cnum-hd">
+      <div class="a-cnum-title">
+        <span class="a-cnum-dot" aria-hidden="true"></span>
+        <b id="cnumLabel">오늘의 상담 숫자</b>
+        <span class="a-cnum-dday a-num" id="cnumBadge" hidden></span>
+      </div>
+      <div class="a-cnum-ctrl">
+        <span class="a-cnum-idx a-num" id="cnumIdx" aria-hidden="true">1 / 1</span>
+        <button type="button" class="a-cnum-ib" id="cnumPrev" aria-label="이전 상담 숫자"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 5 7.5 10l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="a-cnum-ib" id="cnumNext" aria-label="다음 상담 숫자"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5 12.5 10l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="a-cnum-ib" id="cnumPause" aria-pressed="false" aria-label="자동 회전 멈추기"><svg viewBox="0 0 20 20" aria-hidden="true"><g class="cn-ps"><rect x="6" y="5" width="2.8" height="10" rx="1" fill="currentColor"/><rect x="11.2" y="5" width="2.8" height="10" rx="1" fill="currentColor"/></g><path class="cn-pl" d="M7 5.2v9.6a.6.6 0 0 0 .9.5l7.4-4.8a.6.6 0 0 0 0-1L7.9 4.7a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg></button>
+      </div>
+    </div>
+    <div class="a-cnum-stage" id="cnumStage" aria-live="polite">
+      <div class="a-cnum-main">
+        <span class="a-cnum-k" id="cnumK"></span>
+        <strong class="a-cnum-v a-num" id="cnumV"></strong>
+        <span class="a-cnum-delta a-num" id="cnumDelta" hidden></span>
+      </div>
+      <p class="a-cnum-note" id="cnumNote"></p>
+      <div class="a-cnum-ft">
+        <span class="a-cnum-src" id="cnumSrc"></span>
+        <div class="a-cnum-links">
+          <button type="button" class="a-cnum-act" id="cnumDrumBtn">드럼 브리핑</button>
+          <a class="a-cnum-act a-cnum-go" id="cnumLink" href="./briefing/" data-visit="briefing">자세히 보기</a>
+        </div>
+      </div>
+    </div>
   </section>
       <section class="a-card a-insight a-c1 a-live" id="insight" aria-labelledby="insightLabel">
         <div class="a-sec"><b id="insightLabel">오늘의 직업상담 통찰</b><span id="insightTag"></span></div>
@@ -1817,8 +1851,8 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
       <ul class="a-vfo-facts">
         <li><b>기업 명함첩</b><span class="a-num">9,137곳</span><em>공정거래위원회 공시대상기업집단 · 중견기업 확인서 · 행정안전부 지방공공기관(2026.6.30)</em></li>
         <li><b>자격증 도감</b><span class="a-num">830건</span><em>공공데이터·법령 기준. 원자료에 없는 항목은 비우고 시행기관 안내로 안내</em></li>
-        <li><b>직업상담 법전</b><span class="a-num">법령·조례 21건 · 조문 202개</span><em>국가법령정보센터 원문(2026-12-16 확인)</em></li>
-        <li><b>산업 온도계</b><span class="a-num">24개 산업</span><em>공식 출처 16곳. 고용·생산·매출·트렌드 값마다 기준시점</em></li>
+        <li><b>직업상담 법전</b><span class="a-num">법령·조례 34건 · 조문 292개</span><em>국가법령정보센터 원문(2026-12-17 확인)</em></li>
+        <li><b>산업 온도계</b><span class="a-num">24개 산업</span><em>공식 출처 17곳. 고용·생산·매출·트렌드 값마다 기준시점</em></li>
         <li><b>취업 현위치</b><span class="a-num">착시 점검 10종</span><em>공식 통계 출처 8건, 기준시점 표기</em></li>
         <li><b>Today’s Briefing</b><span class="a-num">매일 새 지면</span><em>카드마다 출처·라이선스</em></li>
       </ul>
@@ -1856,7 +1890,7 @@ var $=function(id){return document.getElementById(id);};
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
 
 /* ---------- 데이터 ---------- */
-var TOOLS=window.JC_TOOLS||[];   /* 자료 장부는 assets/tools.js 한곳에서 관리한다(01~42) */
+var TOOLS=window.JC_TOOLS||[];   /* 자료 장부는 assets/tools.js 한곳에서 관리한다(01~43) */
 var APPS=window.JC_APPS||[];     /* 자료가 아닌 «앱»(상담 플로우) — 목록·롤링에서는 빼고 찾기·「이어 보기」에만 쓴다 */
 var ALL=TOOLS.concat(APPS);       /* 찾기·주소 대조용 전체 목록. 목록을 세는 곳은 늘 TOOLS만 센다 */
 
@@ -2003,7 +2037,7 @@ var NAV={
  surgery:['서류를 해부해','공고 문구의 숨은 의도와 감점 문장의 원인을 한 겹씩 열고, 단어 하나로 자소서 문장 예시를 조립합니다.'],
  interview:['면접을 연습해','질문 카드 한 장씩 숨은 의도를 보고, 함정·방어·카운터 카드와 구간 타이머로 답의 뼈대와 리듬을 잡습니다.'],
  portfolio:['포트폴리오를 엮어','90초 스캔으로 채용 담당자의 시선을 재현하고, 소재를 3~5개로 컷해 6트랙으로 엮습니다.'],
- law:['조문을 펼쳐','상담 상황 키워드로 법령·조례 21건을 찾아, 쉬운 풀이와 조문 전문을 책처럼 넘겨 읽습니다.'],
+ law:['조문을 펼쳐','상담 상황 키워드로 법령·조례 34건을 찾아, 쉬운 풀이와 조문 전문을 책처럼 넘겨 읽습니다.'],
  translator:['내담자 말을 풀어','상담실에서 나온 약어·전문용어를 한 줄 뜻과 실제 맥락, 이어 물을 질문, 연계 자료로 옮깁니다.'],
  triage:['위기를 나눠','다섯 축을 체크하면 5단계 위기 등급과 먼저 붙일 제도가 판정됩니다.'],
  valuechain:['공정을 이어','산업 12개의 밸류체인을 단계로 잇고 단계마다 직무·기업·상담 팁을 봅니다.'],
@@ -2727,10 +2761,109 @@ function spin(k,dur,idle){
   }
   spinT=requestAnimationFrame(run);
 }
+var briefCycle={list:[],idx:0,toolIdx:-1};
+function shortDrumPhrase(raw){
+  var s=String(raw||'').trim();
+  var dash=s.indexOf(' — ');
+  if(dash>4)s=s.slice(0,dash);
+  s=s.replace(/\s+/g,' ').trim();
+  if(s.length>12)s=s.slice(0,11)+'…';
+  return s;
+}
+function applyBriefCycle(step){
+  if(briefCycle.toolIdx<0||!briefCycle.list.length)return;
+  if(step)briefCycle.idx=(briefCycle.idx+1)%briefCycle.list.length;
+  var curItem=briefCycle.list[briefCycle.idx];
+  var t=TOOLS[briefCycle.toolIdx];
+  if(!t||!curItem)return;
+  t.title=curItem.title;
+  t.lead=curItem.lead;
+  t.path=curItem.path;
+  t.phrase=curItem.phrase;
+  var drumEl=items[briefCycle.toolIdx];
+  if(drumEl){
+    var tx=drumEl.querySelector('.a-tx');
+    if(tx){
+      tx.innerHTML='<span class="a-drum-live" aria-hidden="true"></span>'+esc(curItem.phrase);
+    }
+  }
+  if(shown===briefCycle.toolIdx){
+    $('sayTitle').textContent=t.title;
+    $('sayLead').textContent=t.lead;
+    $('sayOpen').setAttribute('href',t.path);
+    $('drum').setAttribute('aria-valuetext','오늘은 '+t.phrase+' 보고 싶어요. '+t.title);
+  }
+}
+function syncBriefing(d){
+  if(!d)return false;
+  var bIdx=-1;
+  for(var k=0;k<TOOLS.length;k++){if(TOOLS[k].id==='briefing'){bIdx=k;break;}}
+  if(bIdx<0)return false;
+  var ed=d.edition||{},src={};
+  (d.sources||[]).forEach(function(s){var id=s&&(s.id||s.source_id);if(id)src[id]=1;});
+  var valid=(d.cards||[]).filter(function(c){
+    if(!c||!c.id||!c.title)return false;
+    var sid=c.source&&c.source.source_id;
+    return !!(sid&&src[sid]);
+  }).sort(function(a,b){return (a.order||0)-(b.order||0);});
+  var slashDate=String(ed.date||'').replace(/-/g,'/');
+  var mmdd=slashDate.length>=10?slashDate.slice(5):'오늘';
+  var entries=[];
+  if(ed.title){
+    entries.push({
+      phrase:mmdd+' 브리핑',
+      title:'오늘의 브리핑 · '+(slashDate||'최신 호'),
+      lead:ed.title+(ed.subtitle?' — '+ed.subtitle:''),
+      path:'./briefing/'
+    });
+  }
+  valid.slice(0,3).forEach(function(c){
+    entries.push({
+      phrase:shortDrumPhrase(c.title),
+      title:'오늘의 브리핑 · '+(slashDate||'최신 호'),
+      lead:c.title+(c.kicker?' · '+c.kicker:''),
+      path:'./briefing/#'+encodeURIComponent(c.id)
+    });
+  });
+  if(!entries.length)return false;
+  briefCycle.toolIdx=bIdx;
+  briefCycle.list=entries;
+  briefCycle.idx=0;
+  applyBriefCycle(false);
+  return true;
+}
+function goTo(id){
+  var idx=-1;
+  for(var k=0;k<TOOLS.length;k++){if(TOOLS[k].id===id){idx=k;break;}}
+  if(idx<0)return false;
+  if(listOpen)setList(false);
+  if(hintBase!==null)hintRollEnd();
+  var navEl=$('nav');
+  if(navEl&&navEl.scrollIntoView){
+    var nr=navEl.getBoundingClientRect();
+    if(nr.top<0||nr.top>window.innerHeight*0.6)navEl.scrollIntoView({behavior:reduce()?'auto':'smooth',block:'start'});
+  }
+  var base=Math.round(pos),curIdx=mod(base,N);
+  if(idx===briefCycle.toolIdx&&curIdx===idx){hold(8000);applyBriefCycle(true);return true;}
+  var diff=idx-curIdx;
+  if(diff>N/2)diff-=N;
+  if(diff<-N/2)diff+=N;
+  if(diff===0||reduce()){
+    if(spinT){cancelAnimationFrame(spinT);spinT=0;}
+    if(raf){cancelAnimationFrame(raf);raf=0;}
+    pos=target=base+diff;hold(8000);layout();show(idx);restartFill();schedule();
+    return true;
+  }
+  pos=base;
+  spin(diff,360,8000);
+  return true;
+}
 window.JC_NAV={
   getMode:function(){return mode;},
   applyMode:applyMode,
   spin:spin,
+  goTo:goTo,
+  syncBriefing:syncBriefing,
   hintRollBegin:hintRollBegin,
   hintRollTo:hintRollTo,
   hintRollEnd:hintRollEnd,
@@ -3139,6 +3272,7 @@ window.addEventListener('jc-sync-change',function(){
 <script src="./assets/deck.js" defer></script>
 <script src="./assets/modes.js" defer></script>
 <script src="./assets/brieftick.js" defer></script>
+<script src="./assets/hub-live.js" defer></script>
 <script>/* 화면 설정의 「글자 크기」가 로고까지 키우면 머리말이 터진다 — 로고는 자기 크기 규칙(container query)만 따른다. */
 window.JC_FS_SKIP = ((window.JC_FS_SKIP ? window.JC_FS_SKIP + ',' : '') + '.cctt-lockup');</script>
 <script src="./assets/prefs.js" defer></script>
@@ -4187,5 +4321,6 @@ window.addEventListener('jc-sync-change',function(){
   });
 })();
 </script>
+<script src="./assets/family-stamp.js" defer></script>
 </body>
 </html>

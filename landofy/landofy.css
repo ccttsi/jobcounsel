@@ -391,6 +391,29 @@ html[data-jc-tone="sepia"] .lf-brand-sub {
   border: 1px solid var(--border-strong);
   border-radius: 12px;
   min-height: auto;
+  overflow: hidden;
+}
+.lf-deck::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: url("/landofy/assets/rack-panel-tex.webp") center/256px repeat;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 0;
+}
+html[data-theme="light"] .lf-deck::before {
+  opacity: 0.05;
+  filter: invert(1);
+}
+html[data-theme="sepia"] .lf-deck::before {
+  opacity: 0.05;
+  filter: sepia(0.5) invert(0.85);
+}
+.lf-deck > * {
+  position: relative;
+  z-index: 1;
 }
 .lf-deck[hidden] { display: none; }
 .lf-turntable {
@@ -447,6 +470,7 @@ html[data-jc-tone="sepia"] .lf-brand-sub {
   100% { transform: scale(1) rotate(0deg); }
 }
 .lf-vinyl { width: 100%; height: 100%; animation: lfVinylSpin 24s linear infinite; }
+.lf-vinyl-img { display: block; border-radius: 50%; object-fit: cover; }
 .lf-ring-svg { position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); transform: rotate(-90deg); pointer-events: none; }
 .lf-ring-bg { fill: none; stroke: var(--border); stroke-width: 2.5; }
 .lf-ring-fg { fill: none; stroke: var(--lime); stroke-width: 3; stroke-linecap: round; transition: stroke-dashoffset 420ms cubic-bezier(.2, .9, .3, 1); }
@@ -1142,4 +1166,131 @@ html[data-jc-tone="sepia"] .lf-track-row[aria-selected="true"] {
 .lf-duel-actions { margin-top: 0.9rem; }
 @media (max-width: 720px) {
   .lf-duel-choices { grid-template-columns: 1fr; }
+}
+
+
+/* ==========================================================================
+   네온작업 #6: 문장 대결 결과 배지 · 실전 한 줄 팁 · 공유 카드
+   ========================================================================== */
+@keyframes lfBadgeIn {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.lf-duel-card {
+  border: 1px solid var(--border-strong, var(--border));
+  border-top: 3px solid var(--lime);
+  border-radius: 14px;
+  background: var(--surface-2, var(--surface));
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: lfBadgeIn 240ms cubic-bezier(.2, .9, .3, 1) both;
+}
+
+.lf-duel-badge-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.lf-duel-emblem {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--lime);
+  color: var(--lime-ink, #0a0b0d);
+}
+
+.lf-duel-badge-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lf-duel-badge-meta .lf-duel-result-title {
+  margin: 0;
+  font-size: clamp(20px, 2.4vw, 24px);
+  line-height: 1.2;
+}
+
+.lf-duel-badge-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted, var(--ink));
+  opacity: 0.85;
+}
+
+.lf-duel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lf-duel-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.lf-duel-chip.is-ok {
+  border-color: var(--lime);
+  color: var(--lime);
+  background: rgba(200, 255, 46, 0.1);
+}
+
+html[data-theme="light"] .lf-duel-chip.is-ok {
+  color: #2f5700;
+  border-color: #4d7c0f;
+  background: rgba(132, 204, 22, 0.14);
+}
+
+.lf-duel-chip.is-miss {
+  border-color: #ef4444;
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+html[data-theme="light"] .lf-duel-chip.is-miss {
+  color: #b91c1c;
+}
+
+.lf-duel-tip {
+  padding: 11px 14px;
+  border-radius: 10px;
+  border-left: 3px solid var(--lime);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.lf-duel-share-row {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lf-duel-share-row .lf-btn,
+.lf-duel-actions .lf-btn {
+  min-height: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lf-duel-card {
+    animation: none;
+  }
 }

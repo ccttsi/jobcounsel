@@ -309,6 +309,13 @@
     paintCharts();
   }
   if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(repaintAll);
+  /* 동적 서브셋 글꼴은 화면 글자가 생길 때마다 늦게 더 온다(도표 이름표의 한글 등).
+     로드가 끝나면 한 번만 다시 그려 실제 글꼴 폭으로 자리를 잡는다 — 연달아 오는 이벤트는 묶는다. */
+  var fontRepaintTimer = 0;
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () {
+    clearTimeout(fontRepaintTimer);
+    fontRepaintTimer = setTimeout(repaintAll, 80);
+  });
   window.addEventListener('resize', paintCharts);
 
   function spark(sp) {
