@@ -1,6 +1,6 @@
 {
  "schema_version": "1.2.0",
- "updated_at": "2026-12-20T07:14:00+09:00",
+ "updated_at": "2026-12-20T23:00:00+09:00",
  "date": "2026-12-20",
  "data_status": "ok",
  "data_status_note": null,
@@ -13,9 +13,9 @@
   },
   "global-2300": {
    "status": "ok",
-   "updated_at": "2026-12-19T23:00:00+09:00",
-   "last_ok": "2026-12-19",
-   "run_id": "br-20261219-2300"
+   "updated_at": "2026-12-20T23:00:00+09:00",
+   "last_ok": "2026-12-20",
+   "run_id": "br-20261220-2300"
   }
  },
  "main_themes": [
@@ -563,7 +563,7 @@
   },
   {
    "word": "AI",
-   "count": 7
+   "count": 8
   },
   {
    "word": "임금",
@@ -579,6 +579,116 @@
   }
  ],
  "items": [
+  {
+   "id": "n20261220-01",
+   "issue_id": "iss-oecd-ai-employment-impact-2026",
+   "theme_id": "th-ai-job-restructuring",
+   "edition": "global-2300",
+   "updated_at": "2026-12-20T23:00:00+09:00",
+   "run_id": "br-20261220-2300",
+   "headline": true,
+   "published_at": "2026-12-01",
+   "source": {
+    "source_name": "경제협력개발기구(OECD)",
+    "source_url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+    "country": "GLOBAL",
+    "license": {
+     "name": "CC BY 4.0",
+     "type": "CC-BY-4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "OECD 간행물 본문(사진·로고·제3자 자료 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-20",
+     "evidence": "OECD 보고서 전문(2026-12-01)을 직접 열람(2026-12-20)해 설문 규모와 수치를 확인했다. OECD 간행물은 CC BY 4.0으로 제공되며 번역 시 원문 우선 고지가 필요하다. 사진·로고는 싣지 않았다.",
+     "attribution_text": "Source: OECD, “The employment impact of AI” (1 December 2026), CC BY 4.0"
+    },
+    "attribution_text": "Source: OECD, “The employment impact of AI” (1 December 2026), CC BY 4.0"
+   },
+   "title_original": "The employment impact of AI",
+   "title_ko": "AI의 고용 영향 (OECD)",
+   "body_original": "New OECD survey evidence suggests that AI has not been a major driver of job loss. Among AI-adopting employers, 11% report reducing headcount over the past year and only 9% of those employers say AI played a major role in the reduction, while another 24% said that AI played a minor role, but that it was mostly other factors. AI-adopting employers are more than three times as likely to report increasing headcount (39%) as reducing it (11%) and are no more likely to report reductions than non-adopting employers.\n\nWhile rare, when AI-related headcount reductions occur, they disproportionately impact early-career and low-skilled workers. Where AI played either a major or minor role in headcount reductions, 47% of employers say that early-career employees have been more impacted than advanced-career employees, compared to just 9% that say the opposite. However, this is still only 1.7% of all AI-adopting employers.",
+   "body_ko_ai": "새 OECD 설문 증거는 AI가 일자리 감소의 주요 동인은 아니었음을 시사한다. AI 도입 기업 중 지난 1년 인원을 줄였다고 답한 곳은 11%였고, 그중 AI가 주요 역할을 했다고 답한 곳은 9%였으며, 24%는 AI 역할이 부차적이고 주로 다른 요인 때문이라고 했다. AI 도입 기업은 인원이 늘었다고 답한 비율(39%)이 줄었다고 답한 비율(11%)의 세 배가 넘었고, AI를 도입하지 않은 기업보다 감축 가능성이 높지도 않았다.\n\n드물지만 AI 관련 인원 감축이 일어날 때는 초기 경력자와 저숙련 근로자가 불균형하게 타격받는다. AI가 주요 또는 부차 역할을 한 감축에서 고용주의 47%는 초기 경력자가 숙련 경력자보다 더 타격받았다고 했고, 반대라고 답한 곳은 9%에 그쳤다. 다만 이는 전체 AI 도입 기업의 1.7%에 불과하다.\n\n번역 고지: 원문과 번역이 다르면 원문이 우선한다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "Muse (LLM) — 원문 대조 검수",
+    "translated_at": "2026-12-20T23:00:00+09:00"
+   },
+   "topics": [
+    "AI·직무",
+    "고용·정책"
+   ],
+   "keywords": [
+    "AI",
+    "일자리",
+    "청년 고용"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261220-02",
+   "issue_id": "iss-ilo-latam-labour-overview-2026",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-20T23:00:00+09:00",
+   "run_id": "br-20261220-2300",
+   "headline": false,
+   "published_at": "2026-12-09",
+   "source": {
+    "source_name": "국제노동기구(ILO)",
+    "source_url": "https://www.ilo.org/resource/news/employment-gains-lose-momentum-latin-america-and-caribbean-ilo-warns",
+    "country": "GLOBAL",
+    "license": {
+     "name": "CC BY 4.0",
+     "type": "CC-BY-4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "ILO 뉴스 기사 본문(사진·제3자 자료 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-20",
+     "evidence": "ILO 뉴스 기사(2026-12-09)를 직접 열람(2026-12-20)해 수치를 확인했다. ILO Open Access 정책에 따라 별도 표기가 없으면 CC BY 4.0이며 사진은 싣지 않았다.",
+     "attribution_text": "Source: International Labour Organization, “Employment gains lose momentum in Latin America and the Caribbean, ILO warns” (9 December 2026), CC BY 4.0"
+    },
+    "attribution_text": "Source: International Labour Organization, “Employment gains lose momentum in Latin America and the Caribbean, ILO warns” (9 December 2026), CC BY 4.0"
+   },
+   "title_original": "Employment gains lose momentum in Latin America and the Caribbean, ILO warns",
+   "title_ko": "중남미·카리브 고용 개선 둔화, ILO 경고",
+   "body_original": "Labour markets in Latin America and the Caribbean are showing some signs of deterioration in 2026. Although unemployment continues to decline, it is falling at its slowest pace in recent years. At the same time, the share of the working-age population in employment has decreased, while progress in reducing informality has virtually stalled.\n\nThe data show that, in the second quarter of 2026, approximately 60 out of every 100 working-age people were employed, a slightly lower proportion than a year earlier. Meanwhile, the regional unemployment rate edged down from 5.3 per cent to 5.2 per cent.\n\nProgress in reducing informality virtually stalled in 2026. During the first half of the year, 46.9 per cent of employed people were in informal employment, a proportion almost identical to that recorded a year earlier.",
+   "body_ko_ai": "중남미·카리브 노동시장은 2026년 악화 조짐을 보이고 있다. 실업률은 계속 내리고 있지만 하락 속도는 최근 몇 년 중 가장 느리다. 동시에 생산가능인구 중 취업자 비율은 낮아졌고, 비공식 고용을 줄이는 진전은 사실상 멈췄다.\n\n자료에 따르면 2026년 2분기 생산가능인구 100명당 약 60명이 취업해 전년보다 비율이 조금 낮아졌다. 같은 기간 지역 실업률은 5.3%에서 5.2%로 소폭 내렸다.\n\n2026년 비공식 고용 축소 진전은 사실상 멈췄다. 상반기 취업자의 46.9%가 비공식 고용 상태로, 전년과 거의 같은 비율이었다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "Muse (LLM) — 원문 대조 검수",
+    "translated_at": "2026-12-20T23:00:00+09:00"
+   },
+   "topics": [
+    "고용·정책",
+    "글로벌"
+   ],
+   "keywords": [
+    "일자리",
+    "비공식 고용"
+   ],
+   "related_jobs": [
+    "직업상담사",
+    "해외취업 상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
   {
    "id": "n20261219-01",
    "issue_id": "iss-kr-demography-jobs-dialogue-2026",
@@ -1936,96 +2046,6 @@
    ],
    "keywords": [
     "직업훈련",
-    "일자리"
-   ],
-   "related_jobs": [
-    "직업상담사"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
-  },
-  {
-   "id": "n20261212-04",
-   "issue_id": "iss-kr-job-admin-stats-2025",
-   "theme_id": "th-youth-employment-gap",
-   "edition": "kr-0700",
-   "updated_at": "2026-12-12T07:23:00+09:00",
-   "run_id": "br-20261212-0723",
-   "headline": true,
-   "published_at": "2026-12-11T12:00:00+09:00",
-   "source": {
-    "source_name": "국가데이터처",
-    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793334",
-    "country": "KR",
-    "license": {
-     "name": "공공누리 제1유형(출처표시)",
-     "type": "KOGL-1",
-     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
-     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-12",
-     "evidence": "정책브리핑 전재 페이지(2026-12-12 열람)에서 「이 자료는 국가데이터처의 보도자료를 전재하여 제공함을 알려드립니다」와 「텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지를 직접 확인. 사진·이미지는 제외.",
-     "attribution_text": "출처: 국가데이터처 「2025년 일자리행정통계 결과」(2026.12.11), 공공누리 제1유형. 텍스트만 이용했습니다."
-    }
-   },
-   "title_original": "2025년 일자리행정통계 결과",
-   "body_original": "2025년 일자리행정통계 결과(요약)\n\n1. 일자리 규모 및 증감\n□ '25년 일자리는 2,695만개로 전년 대비 24만개(0.9%) 증가\nㅇ 전년과 동일한 근로자가 점유한 지속일자리는 2,120만개(78.6%), 퇴직·이직 등으로 근로자가 대체된 일자리는 296만개(11.0%)\n- 기업 생성, 사업 확장으로 생긴 신규일자리는 280만개(10.4%), 기업 소멸, 사업 축소로 사라진 소멸일자리는 256만개\n\n2. 기업 특성별 일자리\n□ (조직형태) 회사법인 1,259만개(46.7%), 개인기업체 836만개(31.0%) 등의 순으로 많고, 회사 이외 법인에서 가장 많이 증가(9만개)\n□ (기업규모) 중소기업 1,655만개(61.4%), 비영리기업 598만개(22.2%), 대기업 442만개(16.4%) 순으로 많고, 비영리기업(14만개), 중소기업(6만개), 대기업(4만개) 증가\n□ (산업) 제조업 518만개(19.2%), 도소매 315만개(11.7%), 보건·사회복지 290만개(10.8%) 등의 순으로 많음\nㅇ 보건·사회복지(13만개), 협회·수리·개인(5만개), 금융·보험(4만개) 등 증가, 건설업(-11만개), 정보통신(-1만개) 등 감소\n\n3. 근로자 특성별 일자리\n□ (성별) 남자 1,502만개(55.7%)로 여자 1,193만개(44.3%)의 1.3배\nㅇ 전년 대비 여자 23만개(1.9%), 남자 1만개(0.1%) 증가\n□ (연령) 50대(645만개), 40대(595만개), 30대(541만개), 60대(423만개) 순\nㅇ 전년 대비 70세 이상(19만개), 60대(14만개) 등은 증가, 20대(-13만개), 40대(-8만개) 등은 감소\nㅇ 20대 일자리 중 지속일자리 비중은 62.0%로 30대(78.8%), 40·50대(83.1%), 60대(79.2%)보다 낮음\n□ (종사상지위) 임금근로 2,194만개(81.4%), 비임금근로 501만개(18.6%)로, 전년 대비 임금근로 19만개(0.9%), 비임금근로 5만개(1.1%) 증가\n\n4. 기업-근로자 연계 특성 분석\n□ (조직형태·성별) 남자는 회사법인(66.3%), 개인기업체(52.2%), 여자는 정부·비법인단체(62.8%), 회사이외법인(60.1%) 일자리를 많이 점유\nㅇ 전년 대비 여자 일자리가 모든 조직형태에서 남자보다 상대적으로 많이 증가\n□ (조직형태·연령) 회사법인(40대 23.3%)을 제외하고 정부·비법인단체, 개인기업체 등에서 50대(각각 25.5%, 25.3%)가 가장 많이 점유\nㅇ 전년 대비 30대, 60대 및 70세 이상은 모든 조직형태에서 일자리 증가\n□ (기업규모·성별) 대기업과 중소기업은 남자(각각 64.0%, 59.8%), 비영리기업은 여자(61.6%)가 많이 점유\nㅇ 전년 대비 여자가 모든 기업규모에서 남자보다 일자리를 많이 늘림\n□ (기업규모·연령) 대기업은 30대(28.4%), 중소기업과 비영리기업은 50대(각각 24.5%, 24.0%)가 많이 점유\nㅇ 전년 대비 중소기업, 비영리기업은 70세 이상(각각 12만개, 6만개), 60대(각각 9만개, 5만개) 등에서 증가\n\n※ 일자리행정통계의 '일자리'는 근로자가 점유한 고용 위치로, 취업자 수와 다르게 계산합니다. 행정자료에 신고되지 않는 무급가족종사자·농림어업 생산활동 경영인 등은 제외되며, 채용을 위해 비어 있는 '빈 일자리'는 파악되지 않습니다.",
-   "topics": [
-    "고용·정책"
-   ],
-   "keywords": [
-    "일자리",
-    "청년 고용"
-   ],
-   "related_jobs": [
-    "직업상담사"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
-  },
-  {
-   "id": "n20261211-01",
-   "issue_id": "iss-kr-just-transition-2026",
-   "theme_id": null,
-   "edition": "kr-0700",
-   "updated_at": "2026-12-11T07:12:00+09:00",
-   "run_id": "br-20261211-0712",
-   "headline": false,
-   "published_at": "2026-12-10T16:30:00+09:00",
-   "source": {
-    "source_name": "국가기후위기대응위원회·국무조정실(정책브리핑)",
-    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793239",
-    "country": "KR",
-    "license": {
-     "name": "공공누리 제1유형(출처표시)",
-     "type": "KOGL-1",
-     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
-     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-11",
-     "evidence": "정책브리핑 전재 페이지(2026-12-11 열람)에서 '이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다' 고지와 공공누리 1유형 배지 확인. 사진·이미지는 제외.",
-     "attribution_text": "출처: 국가기후위기대응위원회 「2026 기후위기대응 정의로운 전환 포럼 개최」(2026.12.10), 공공누리 제1유형. 텍스트만 이용했습니다."
-    }
-   },
-   "title_original": "2026 기후위기대응 정의로운 전환 포럼 개최",
-   "body_original": "국가 기후대응위, ‘정의로운 전환’ 실행력 높일 해법 모색\n\n- ｢2026 기후위기대응 정의로운 전환 포럼｣ 개최로 정부·노동계·전문가 등 정의로운 전환의 이행력과 성과 확보방안 논의\n\n□ 국가기후위기대응위원회(공동위원장 : 한성숙 국무총리, 이창훈 민간위원장, 이하 ‘기후대응위’)는 12월 10일(목) 여의도 전경련회관 다이아몬드홀에서 ‘정의로운 전환으로 여는 탄소중립의 미래’라는 주제로「2026 기후위기대응 정의로운 전환 포럼」을 개최했다.\n\nㅇ 이번 포럼은 정의로운 전환을 위한 주요 정책수단을 점검하고, 정책 이행력과 성과 확보를 위한 소통의 장을 마련하기 위해 개최되었으며, 행사에는 이창훈 민간위원장과 박지혜 국회의원을 비롯해 정부·노동계·전문가 등 150여 명이 참석했다.\n\n□ ‘정의로운 전환’은 탄소중립 이행과정에서 직·간접적 피해를 받을 수 있는 지역, 산업 노동자 등을 보호하여 전환에 따른 부담을 사회적으로 분담하고 취약계층의 피해를 최소화하는 정책 방향을 말한다.\n\nㅇ 이를 위해, 내년 상반기에는 기후대응위 심의를 거쳐 ‘정의로운 전환 특별지구’가 지정될 계획이다. 특히, 석탄발전 폐지*가 ‘27년부터 본격화됨에 따라 발전소 소재지의 지역경제와 고용에 미치는 영향을 최소화할 수 있도록 산업부·노동부 및 기후부를 중심으로 특별지구 지정 및 지원 대책을 마련할 예정이며 포럼에서는 이와 관련한 주제가 중점적으로 논의되었다.\n\n* ‘27년 7기(하동#1·2·3, 보령#5·6, 삼천포#3·4), ’28년 4기, ‘29년 6기\n\n□ 주제 발표에서는 탄소중립을 위한 정의로운 전환 정책 방향, 2040 석탄발전 폐지 로드맵과 특별법 추진현황, 정의로운 전환 특별지구 지정 및 지원 방안을 다뤘다.\n\nㅇ 첫 번째 발표에서 기후대응위 여형범 정의로운 전환 전문위원장은 국가 정의로운 전환 거버넌스와 추진체계의 개선과 지역의 전환 역량 강화를 통한 정의로운 전환 정책 방향을 제시했다.\n\nㅇ 두 번째 발표에서 기후에너지환경부 강부영 청정전력전환과장은 2040년까지 추진되는 석탄발전의 폐지 로드맵 수립현황과 ’27년 9월 시행 예정인 ｢석탄화력발전소 노동자 및 폐지지역 지원 특별법｣ 준비상황을 공유했다.\n\nㅇ 세 번째 발표에서는 고용노동부 어일천 산업전환일자리지원단 과장이 내년 상반기 지정 예정인 ｢정의로운 전환 특별지구｣와 관련한 지방정부 모집 등 준비상황과 지원 방안 등을 소개했다.\n\n□ 이어진 패널토론에서는 기후대응위 박정연 기후적응·소통협력 분과위원장이 좌장을 맡고 정부, 노동계, 제도·거버넌스·도시재생 분야 전문가들이 참여하여 정의로운 전환의 이행력과 성과 확보방안에 대해 논의했다.\n\nㅇ 토론에서는 정의로운 전환을 위한 재원의 확보와 활용, 지속 가능한 전환을 위한 모니터링과 성과 평가, 발전소 노동자 고용승계와 유휴부지 활용방안 등을 중심으로 의견을 나누고, 현장 참석자 질의응답을 통해 소외되는 지역과 이해관계자가 없는 정의로운 전환이 강조되었다.\n\n□ 축사를 맡은 박지혜 국회의원은 “발전소 폐지 과정에서는 특히 노동자의 고용충격 완화가 중요하다”고 강조하면서, “전환 과정에서 소외될 수 있는 2차 이하 하청 노동자들에 대한 면밀한 영향 조사와 지원대책이 마련되어야 할 것”을 강조했다.\n\n□ 이창훈 기후대응위 민간위원장은 “탄소중립 이행과정에서 다양한 이해관계자들과 긴밀히 협력하여 현장의 목소리가 정책에 충실히 반영되어야 한다” 면서, “그 성과가 우리 모두의 전환으로 이어질 수 있도록 노력하겠다”고 밝혔다.\n\n담당 부서\n\n국무조정실\n\n국가기후위기대응위원회\n\n책임자\n\n과 장\n\n김승현\n\n(044-200-1948)\n\n담당자\n\n사무관\n\n박경환\n\n(044-200-1954)\n\n공정전환과\n\n참고\n\n포럼 홍보물",
-   "topics": [
-    "고용·정책"
-   ],
-   "keywords": [
-    "전직",
     "일자리"
    ],
    "related_jobs": [

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T09:42:22+09:00",
+ "generated_at": "2026-12-20T22:53:07+09:00",
  "schema_version": "1.4.0",
  "note": "날짜별 카드에서 만든 파생 색인. 날짜 JSON을 고친 뒤 이 도구를 다시 돌린다.",
  "dates": [
@@ -3306,14 +3306,36 @@
     },
     {
      "date": "2026-12-20",
-     "card_id": "c17",
-     "title": "숙련 인력 수요는 사내가 아니라 공급업체에서 늘었다 — 고학력 STEM +50%",
-     "kicker": "벨기에 기업 2003~2020년 · 사내 채용 증가는 3~5%에 그쳐",
+     "card_id": "c09",
+     "title": "AI 때문에 줄였다는 기업은 1% — OECD, 해고보다 채용 동결이 먼저",
+     "kicker": "AI 도입 기업 39%는 인원 증가 · 초기 경력 타격 47% · 채용 동결 38% vs 정리해고 28%",
      "category": "AI·직무",
      "region": "global",
-     "source_name": "시카고 부스 리뷰(Chicago Booth Review)",
-     "source_url": "https://www.chicagobooth.edu/review/is-skilled-ai-work-being-outsourced",
+     "source_name": "경제협력개발기구(OECD)",
+     "source_url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+     "published_at": "2026-12-01"
+    },
+    {
+     "date": "2026-12-20",
+     "card_id": "c10",
+     "title": "오라클 인력 16만2,000명→14만1,000명 — 줄이면서 AI 현장 엔지니어는 뽑는다",
+     "kicker": "1년 새 약 13% 감소 · 구조조정 비용 최대 21억 달러 · 재교육 우선 원칙",
+     "category": "AI·직무",
+     "region": "global",
+     "source_name": "NDTV Profit",
+     "source_url": "https://www.ndtvprofit.com/business/oracle-layoffs-which-jobs-are-safe-in-2-1-billion-ai-reset-ceo-max-silica-spells-it-out-12483105/amp/1",
      "published_at": "2026-12-18"
+    },
+    {
+     "date": "2026-12-20",
+     "card_id": "c12",
+     "title": "미국 대형은행, 뽑으면서 줄인다 — 뱅크오브아메리카 순감 3,000명·외부 채용 1만3,000명",
+     "kicker": "웰스파고 약 19만4,000명 · AI 프로그램 150개 이상 · 내부 이동 1만4,000명",
+     "category": "AI·직무",
+     "region": "global",
+     "source_name": "Credit Union Daily",
+     "source_url": "https://thecudaily.com/citing-ai-efficiencies-two-of-the-nations-biggest-banks-say-more-jobs-cuts-are-coming/",
+     "published_at": "2026-12-15"
     }
    ]
   },
@@ -5882,17 +5904,6 @@
      "source_name": "연합뉴스",
      "source_url": "https://www.yna.co.kr/view/AKR20261219029700530",
      "published_at": "2026-12-19"
-    },
-    {
-     "date": "2026-12-20",
-     "card_id": "c12",
-     "title": "해사노동협약 20년 — 선원 유기 409건 중 185건은 재정 보증도 없었다",
-     "kicker": "비준 113개국·세계 상선대 96.6% 포괄 · 임금 2개월 이상 미지급 약 40%",
-     "category": "해외 노동시장",
-     "region": "global",
-     "source_name": "국제노동기구(ILO)",
-     "source_url": "https://www.ilo.org/publications/general-observation-matters-arising-application-maritime-labour-convention-0",
-     "published_at": "2026-12-18"
     }
    ]
   },
@@ -7166,14 +7177,25 @@
     },
     {
      "date": "2026-12-20",
-     "card_id": "c09",
-     "title": "청년 신입 일자리, AI 노출 직종부터 줄었다 — 미국 -19%·프랑스 채용 -28%",
-     "kicker": "인도 IT 채용 10~50% 감소 추정 · 한국 청년 일자리 28.5만 개 감소 인용 · 인과 확정은 아님",
+     "card_id": "c11",
+     "title": "골드만삭스, 주니어 뱅커 채용 최소 10% 축소 검토 — 확정은 아니다",
+     "kicker": "2028년 여름 인턴·경력직 이동 대상 · 트레이딩 제외 · 2027년 거래량에 좌우",
      "category": "AI·직무",
      "region": "global",
-     "source_name": "로이터(Reuters)",
-     "source_url": "https://www.reuters.com/business/world-at-work/young-people-fear-ai-is-taking-their-jobs-mounting-evidence-suggests-theyre-2026-12-19/",
-     "published_at": "2026-12-19"
+     "source_name": "Zacks",
+     "source_url": "https://www.zacks.com/stock/news/3046504/goldman-sachs-eyes-fewer-junior-bankers-can-ai-fill-the-gap",
+     "published_at": "2026-12-16"
+    },
+    {
+     "date": "2026-12-20",
+     "card_id": "c17",
+     "title": "중국 청년 실업률 16.7%로 3개월 연속 하락 — 내년 졸업생 1,299만명 대기",
+     "kicker": "16~24세 재학생 제외 · 25~29세 7.4% · 도시 전체 5.1%",
+     "category": "해외 노동시장",
+     "region": "global",
+     "source_name": "Lianhe Zaobao",
+     "source_url": "https://www.zaobao.com.sg/en/news/china/chinas-youth-unemployment-rate-falls-third-straight-month-16-7-november",
+     "published_at": "2026-12-18"
     }
    ]
   },
@@ -11454,25 +11476,14 @@
     },
     {
      "date": "2026-12-20",
-     "card_id": "c13",
-     "title": "일본 월평균 총노동비용 45만 9,587엔 — 5년 전보다 12.6% 늘었다",
-     "kicker": "현금급여 36만 9,440엔 · 현금 외 비용 비중 19.6% · 연차휴가 취득률 68.5%",
+     "card_id": "c15",
+     "title": "일본 실질임금 10개월 연속 상승, 폭은 0.9%로 둔화",
+     "kicker": "명목임금 31만699엔 +3.6% · 물가 지표 +2.8% · 잠정치",
      "category": "해외 노동시장",
      "region": "global",
-     "source_name": "일본 후생노동성",
-     "source_url": "https://www.mhlw.go.jp/toukei/itiran/roudou/jikan/syurou/26/dl/gaikyou.pdf",
-     "published_at": "2026-12-18"
-    },
-    {
-     "date": "2026-12-20",
-     "card_id": "c14",
-     "title": "도요타 노조, 기본급 1만 5,000엔 인상 목표 — 구체 수치 제시는 7년 만",
-     "kicker": "조합원 36만 명 이상 · 전년 합의 11,945엔 · 보너스 5개월분 요구 계획",
-     "category": "해외 노동시장",
-     "region": "global",
-     "source_name": "닛케이 아시아(Nikkei Asia)",
-     "source_url": "https://asia.nikkei.com/spotlight/work/toyota-workers-union-sets-1st-group-wide-pay-raise-target-in-7-years",
-     "published_at": "2026-12-19"
+     "source_name": "Kyodo News",
+     "source_url": "https://english.kyodonews.net/articles/-/93769",
+     "published_at": "2026-12-08"
     }
    ]
   },
@@ -12020,47 +12031,36 @@
     },
     {
      "date": "2026-12-20",
-     "card_id": "c10",
-     "title": "미국 11월 실업률 4.0% — 고용 늘어난 주는 아칸소 한 곳뿐",
-     "kicker": "실업률 하락 6개 주+DC · 최저 사우스다코타 2.0% · 펜실베이니아 3.4% 역대 최저",
+     "card_id": "c13",
+     "title": "미국 민간 고용, 주평균 1,250명까지 둔화 — ADP 4주 연속 하락",
+     "kicker": "10월 말 2만3,000명→11월 28일 주 1,250명 · 잠정치 · 다음 발표 12월 22일",
      "category": "해외 노동시장",
      "region": "global",
-     "source_name": "미국 노동통계국(BLS)",
-     "source_url": "https://www.bls.gov/news.release/pdf/laus.pdf",
-     "published_at": "2026-12-18"
+     "source_name": "ADP",
+     "source_url": "https://mediacenter.adp.com/ADP-National-Employment-Report-Preliminary-Estimate-for-November-28,-2026",
+     "published_at": "2026-12-15"
     },
     {
      "date": "2026-12-20",
-     "card_id": "c11",
-     "title": "미국 2025년 한 번이라도 일한 사람 1억 7,420만 명 — 구직만 한 사람은 늘었다",
-     "kicker": "근로 경험 비율 63.4%(-0.5%p) · 실업 경험 1,420만 명 · 전일제·연중 70.7%",
+     "card_id": "c14",
+     "title": "일본 기업 인력 부족 지수 -38 — 내년 3월 -42로 더 깊어진다",
+     "kicker": "대기업 -30 · 중소기업 -42 · 소규모 비제조 -47 · 조사 9,067곳",
      "category": "해외 노동시장",
      "region": "global",
-     "source_name": "미국 노동통계국(BLS)",
-     "source_url": "https://www.bls.gov/news.release/pdf/work.pdf",
-     "published_at": "2026-12-18"
-    },
-    {
-     "date": "2026-12-20",
-     "card_id": "c15",
-     "title": "퀄컴, 전 세계 인력 감축 확인 — 인수한 Alphawave 직원 약 5% 대상",
-     "kicker": "전사 감축 규모는 비공개 · 스마트폰 칩 수요 둔화가 배경",
-     "category": "해외 노동시장",
-     "region": "global",
-     "source_name": "비즈니스 타임스(The Business Times)",
-     "source_url": "https://www.businesstimes.com.sg/companies-markets/telcos-media-tech/qualcomm-confirms-job-cuts-amid-smartphone-chip-slump",
-     "published_at": "2026-12-18"
+     "source_name": "CEO Magazine Poland",
+     "source_url": "https://ceo.com.pl/en/japan-tankan-business-sentiment-investment-december-2026/",
+     "published_at": "2026-12-14"
     },
     {
      "date": "2026-12-20",
      "card_id": "c16",
-     "title": "IBM 코스타리카 230명 감축 — 소프트웨어 중심 구조조정의 연장선",
-     "kicker": "인력관리 150명·글로벌관리 80명 · 현지 매체 보도 뒤 확산",
+     "title": "중남미 실업률 5.2%로 내렸지만 비공식 고용 46.9%는 제자리",
+     "kicker": "취업자 비율 약 60% · 비공식 고용 130만명 증가 · 성장 전망 2.0~2.3%",
      "category": "해외 노동시장",
      "region": "global",
-     "source_name": "테크긱(TechGig)",
-     "source_url": "https://techgig.com/amp/news/jobs-layoffs/ibm-cuts-230-jobs-in-costa-rica-amid-consulting-visa-changes/136866151",
-     "published_at": "2026-12-19"
+     "source_name": "국제노동기구(ILO)",
+     "source_url": "https://www.ilo.org/resource/news/employment-gains-lose-momentum-latin-america-and-caribbean-ilo-warns",
+     "published_at": "2026-12-09"
     }
    ]
   }
