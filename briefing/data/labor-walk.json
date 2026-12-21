@@ -1,8 +1,9 @@
 {
  "schema_version": "1.4.0",
- "generated_at": "2026-12-22T02:36:10+09:00",
+ "generated_at": "2026-12-22T07:25:59+09:00",
  "note": "briefing.json·archive/*.json의 카드 중 labor_walk:true(고용·임금·직무·정책 등)를 모은 실기사 색인. 본문은 카드의 「무슨 일·수치·근거」를 그대로 옮긴 우리 말 요약이며 원문 문장이 아니다. 07:00 지면이 23:00 해외판 카드를 보존해 두 날짜에 같은 기사가 실리면, 뒤 날짜 사본에는 carried_from을 달고 목록·건수에서 뺀다(처음 실린 날짜에 한 번만).",
  "dates": [
+  "2026-12-22",
   "2026-12-21",
   "2026-12-20",
   "2026-12-19",
@@ -446,6 +447,7 @@
   "2025-01-02"
  ],
  "counts": {
+  "2026-12-22": 8,
   "2026-12-21": 17,
   "2026-12-20": 17,
   "2026-12-19": 8,
@@ -889,6 +891,771 @@
   "2025-01-02": 1
  },
  "articles": [
+  {
+   "date": "2026-12-22",
+   "card_id": "c01",
+   "order": 1,
+   "title": "청년 5명 중 1명, 8년째 저소득 — 고소득 진입률 9.7%",
+   "kicker": "동일 청년 1,149만 명 8년 추적 · 저소득 지속률 18.9% · 고소득 진입률 9.7%",
+   "category": "국내 고용지표",
+   "topic": "청년·중장년 고용",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "kr",
+   "track": "A",
+   "source_name": "국가데이터처",
+   "source_title": "2017~2024년 소득이동통계 청년층 노동시장 이행기 분석 결과",
+   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794709",
+   "published_at": "2026-12-21",
+   "license_type": "KOGL-1",
+   "key_numbers": [
+    {
+     "label": "저소득계층 8년 지속률",
+     "value": "18.9%",
+     "delta": "여성 23.9%·남성 14.7%",
+     "period": "2017→2024년"
+    },
+    {
+     "label": "고소득계층 진입률",
+     "value": "9.7%",
+     "delta": "2017→2018년 9.9%",
+     "period": "2023→2024년"
+    },
+    {
+     "label": "등록미취업 탈출률",
+     "value": "37.1%",
+     "delta": "2018년 35.1%",
+     "period": "2024년"
+    },
+    {
+     "label": "등록취업 8년 지속률",
+     "value": "77.1%",
+     "delta": "고소득 지속 50.5%",
+     "period": "2017→2024년"
+    }
+   ],
+   "text": "국가데이터처는 소득이동통계와 취업활동통계등록부를 연계해 2017년부터 2024년까지 같은 청년(만 22~39세→29~46세)의 노동시장 진입·성장·정착 과정을 8년간 추적한 분석 결과를 12월 21일 발표했다. 국세청 기록상 노동 관련 소득 유무로 등록취업자·등록미취업자를 나눈 패널 분석이다.\n\n2017년 저소득계층 청년 가운데 18.9%가 2024년까지 8년 연속 저소득층에 머물렀고(여성 23.9%, 남성 14.7%), 2017년 등록미취업자 중 16.2%는 8년 뒤에도 등록미취업 상태였다. 고소득계층 진입률은 2023→2024년 9.7%로 2017→2018년 9.9%보다 낮아졌고, 등록미취업상태 탈출률은 2018년 35.1%에서 2024년 37.1%로 올랐다. 2017년 등록취업자의 77.1%는 8년간 취업 상태를 유지했고, 고소득계층 지속률은 50.5%, 양질의 일자리계층 지속률은 51.0%였다. 비수도권에서 수도권으로 이동한 청년의 미취업 탈출률은 61.9%로 가장 높았고 비수도권 비이동자는 35.7%로 가장 낮았다."
+  },
+  {
+   "date": "2026-12-22",
+   "card_id": "c02",
+   "order": 2,
+   "title": "대학생 6만 명에 월 230만 원 — 첫 경력 현장실습 4,650억",
+   "kicker": "대학 4만·전문대 2만 명 · 최대 12개월·학점 인정 · 첫 경력 인증서",
+   "category": "국내 고용행정",
+   "topic": "청년·중장년 고용",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "kr",
+   "track": "A",
+   "source_name": "교육부(정책브리핑)",
+   "source_title": "대학생 6만 명, 월 230만 원 지원받고 첫 경력 쌓는다",
+   "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978416",
+   "published_at": "2026-12-21",
+   "license_type": "KOGL-1",
+   "key_numbers": [
+    {
+     "label": "2027년 지원 규모",
+     "value": "6만 명",
+     "delta": "대학 4만·전문대 2만",
+     "period": "2027년"
+    },
+    {
+     "label": "사업 예산",
+     "value": "4,650억원",
+     "delta": "대학 운영비 540억원 별도",
+     "period": "2027년"
+    },
+    {
+     "label": "학생 월 지원",
+     "value": "230만원 내외",
+     "delta": "참여비 월 10만원 추가",
+     "period": "실습기간"
+    },
+    {
+     "label": "실습 기간",
+     "value": "1~12개월",
+     "delta": "학점 인정·첫 경력 인증서",
+     "period": "2027년"
+    }
+   ],
+   "text": "교육부와 한국산업기술진흥원은 12월 21일 '2027년 대학생 첫 경력 지원 사업(프로젝트)'을 공고하고 참여 대학을 모집했다. 대학 재학 중 현장실습으로 첫 직무 경험을 쌓게 하고 취업 때 활용할 '첫 경력 인증서'를 발급한다.\n\n2027년 총 4,650억 원을 투입해 대학생 4만 명, 전문대학생 2만 명 등 6만 명의 현장실습을 지원한다. 대상은 만 15세 이상 34세 이하 미취업 청년이고 실습 기간은 최소 1개월에서 최대 12개월이며, 이수하면 소속 대학 기준에 따라 학점을 인정받는다. 참여 학생은 월 230만 원 내외(최저임금 이상)의 실습지원비와 월 10만 원의 학생 참여비를 받는다. 정부의 실습지원비 지원 한도는 최저임금의 25%에서 50%로 확대하고 학생 1인당 월 10만 원의 현장지도비를 추가 지원한다. 대학에는 운영비 540억 원을 지원하며, 참여 대학은 1월 18~22일 사업계획서를 제출하고 3월부터 현장실습을 지원한다."
+  },
+  {
+   "date": "2026-12-22",
+   "card_id": "c03",
+   "order": 3,
+   "title": "나만의 AI 고용센터 — 1인당 상담시간 18분에서 72분으로",
+   "kicker": "전국 103개 고용센터 · 특화센터 취업 9,062명 · 서비스 연계 36만2,000건",
+   "category": "국내 고용행정",
+   "topic": "고용서비스·채용",
+   "theme_key": "th-employment-service",
+   "theme_label": "고용서비스와 상담",
+   "region": "kr",
+   "track": "B",
+   "source_name": "고용노동부",
+   "source_title": "(참고)고용복지+센터, 사람과 산업을 잇고일자리 기회를 넓힌다 — 고용센터 소장회의 개최",
+   "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20452",
+   "published_at": "2026-12-21",
+   "license_type": "KOGL-NONE",
+   "key_numbers": [
+    {
+     "label": "1인당 상담시간",
+     "value": "18분→72분",
+     "delta": "4배",
+     "period": "2026년 국민취업지원제도 AI 시범센터"
+    },
+    {
+     "label": "전국 고용센터",
+     "value": "103개소",
+     "delta": "구직자 250만명·기업 65만개",
+     "period": "2026년"
+    },
+    {
+     "label": "특화 고용센터 취업",
+     "value": "9,062명",
+     "delta": "7개소",
+     "period": "2026년 1~11월"
+    },
+    {
+     "label": "고용·복지·서민금융 연계",
+     "value": "36만2,000건",
+     "delta": "",
+     "period": "2026년 1~11월"
+    }
+   ],
+   "text": "고용노동부는 12월 21일 정부세종청사에서 고용센터 소장회의를 열고 구직자 지원 방식을 논의했다. 스스로 구직활동을 할 수 있는 사람은 '나만의 AI 고용센터'로, 심층 상담이 필요한 사람은 커리어 매니저가 맡는 이원 체계를 도입한다.\n\n전국 고용센터는 103개소로 약 250만 명의 구직자와 65만 개의 기업이 찾는다. 올해 11월 말까지 고용·복지·서민금융 등 서비스 연계는 36만 2,000건이었고, 지역·산업 특화 고용센터 7개소를 통한 취업은 9,062명이었다. 국민취업지원제도 AI 시범센터에서는 참여자 1인당 상담시간이 18분에서 72분으로 4배 늘었다. 고용센터에 기업지원전담팀을 두어 임금·복지 수준이 좋은 기업을 발굴하고 컨설팅·장려금으로 노동환경 개선을 지원하는 방안도 논의됐다."
+  },
+  {
+   "date": "2026-12-22",
+   "card_id": "c04",
+   "order": 4,
+   "title": "공공부문 200곳 중 162곳 노동법 위반 — 시정 459건",
+   "kicker": "364일 계약 345건 · 채용 사전심사 83.9% · 2027년 250곳으로 확대",
+   "category": "국내 고용행정",
+   "topic": "고용정책·감독",
+   "theme_key": "th-labor-policy",
+   "theme_label": "고용정책과 감독",
+   "region": "kr",
+   "track": "B",
+   "source_name": "고용노동부",
+   "source_title": "공공부문 비정규직 집중감독 결과 발표",
+   "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20448",
+   "published_at": "2026-12-21",
+   "license_type": "KOGL-NONE",
+   "key_numbers": [
+    {
+     "label": "노동관계법 위반 기관",
+     "value": "162개소",
+     "delta": "감독 200개소 중 81%",
+     "period": "2026년 8~10월 감독"
+    },
+    {
+     "label": "시정지시",
+     "value": "459건",
+     "delta": "과태료 5건·사법처리 3건",
+     "period": "2026년"
+    },
+    {
+     "label": "364일 계약",
+     "value": "345건",
+     "delta": "24개 기관",
+     "period": "2026년"
+    },
+    {
+     "label": "채용 사전심사 비율",
+     "value": "83.9%",
+     "delta": "1만8,771명/2만2,380명",
+     "period": "2026년"
+    }
+   ],
+   "text": "고용노동부는 8월 18일부터 10월 30일까지 공공기관·지방공기업·지방정부 출연·출자기관·중앙부처 등 공공부문 200개소의 비정규직 근로조건을 집중 감독한 결과를 12월 21일 발표했다.\n\n감독 대상 200개소 중 162개소에서 노동관계법 위반이 적발됐다. 근로계약서·임금명세서의 필수사항을 적지 않은 사례가 167건(35.8%)으로 가장 많았고, 임금·퇴직급여를 적게 주거나 주지 않은 사례가 132건(28.3%)이었다. 고용노동부는 459건을 시정지시하고 5건에 과태료를 부과했으며 3건은 사법처리했다. 24개 기관에서 364일 계약이 345건 확인됐고, 10개 기관은 그 뒤 퇴직한 노동자 124명에게 퇴직금을 스스로 지급했다. 기간제 노동자 2만 2,380명 중 1만 8,771명(83.9%)이 채용 사전심사를 거쳤고, 30개 기관은 제도를 두지 않았으며 16개 기관은 일부 인원을 사전심사 없이 채용했다. 2027년에는 감독 대상을 250개소로 늘린다."
+  },
+  {
+   "date": "2026-12-22",
+   "card_id": "c05",
+   "order": 5,
+   "title": "외국인 취업자 118만 명 — 고용률 65.5%, 실업률 5.6%",
+   "kicker": "상주 외국인 180만2,000명(+6.5%) · 광·제조업 44.3% · 월 200~300만원 49.5%",
+   "category": "국내 고용지표",
+   "topic": "거시경제와 고용",
+   "theme_key": "th-macro-economy",
+   "theme_label": "거시경제와 고용",
+   "region": "kr",
+   "track": "B",
+   "source_name": "국가데이터처",
+   "source_title": "2026년 이민자체류실태및고용조사 결과",
+   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794708",
+   "published_at": "2026-12-21",
+   "license_type": "KOGL-2",
+   "key_numbers": [
+    {
+     "label": "외국인 취업자",
+     "value": "118만명",
+     "delta": "+7만1,000명(+6.4%)",
+     "period": "2026년 5월 기준"
+    },
+    {
+     "label": "외국인 고용률",
+     "value": "65.5%",
+     "delta": "전년과 동일",
+     "period": "2026년 5월 기준"
+    },
+    {
+     "label": "광·제조업 취업자",
+     "value": "52만3,000명",
+     "delta": "44.3%",
+     "period": "2026년 5월 기준"
+    },
+    {
+     "label": "월 200~300만원 미만",
+     "value": "55만3,000명",
+     "delta": "임금근로자의 49.5%",
+     "period": "2026년 5월 기준"
+    }
+   ],
+   "text": "국가데이터처와 법무부는 2026년 5월 15일 기준으로 조사한 2026년 이민자체류실태및고용조사 결과를 12월 21일 발표했다. 국내에 91일 이상 상주하는 15세 이상 외국인과 최근 5년 이내 귀화허가자가 대상이다.\n\n15세 이상 상주 외국인은 180만 2,000명으로 전년보다 6.5%(11만 명) 늘었고, 외국인 취업자는 7만 1,000명(6.4%) 증가한 118만 명이었다. 고용률은 65.5%로 전년과 같았고 실업률은 5.6%로 0.8%p 내렸다. 체류자격별 취업자는 비전문취업(E-9) 33만 2,000명, 재외동포 27만 3,000명, 영주 13만 7,000명 순이었고 유학생 취업자는 6만 8,000명으로 22.5% 늘었다. 산업별로는 광·제조업 52만 3,000명(44.3%), 도소매·숙박·음식점업 24만 1,000명 순이었다. 임금근로자는 111만 7,000명(94.6%)이고 월평균 임금은 200~300만 원 미만이 55만 3,000명(49.5%), 300만 원 이상이 41만 3,000명이었다."
+  },
+  {
+   "date": "2026-12-22",
+   "card_id": "c06",
+   "order": 6,
+   "title": "AI 전환 직업 139개 — 25~29세는 5개 유형 중 4개서 감소",
+   "kicker": "클로드 사용 7만105건 · 상위 30개 과업 집중 50.7% · 고용보험 54개월 분석",
+   "category": "AI·직무",
+   "topic": "AI와 직무",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "kr",
+   "track": "B",
+   "source_name": "한국지능정보사회진흥원(NIA)",
+   "source_title": "생성형 AI 이용 데이터 및 직업 유형별 고용 추이 분석 (AI Policy Insights 2026-10)",
+   "source_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?bcIdx=30290&cbIdx=90549",
+   "published_at": "2026-12-21",
+   "license_type": "KOGL-NONE",
+   "key_numbers": [
+    {
+     "label": "분석 직업 수",
+     "value": "139개",
+     "delta": "5개 유형",
+     "period": "2022년 1월~2026년 6월"
+    },
+    {
+     "label": "클로드 사용 데이터",
+     "value": "7만105건",
+     "delta": "한국 지역",
+     "period": "앤트로픽 공개 데이터"
+    },
+    {
+     "label": "상위 30개 과업 집중도",
+     "value": "50.7%",
+     "delta": "업무 47.2%·개인·학업 52.7%",
+     "period": "한국 지역 클로드 사용량"
+    },
+    {
+     "label": "25~29세 감소 유형",
+     "value": "4개/5개",
+     "delta": "단기 변화 적은 일자리만 증가",
+     "period": "2026년 6월 기준"
+    }
+   ],
+   "text": "한국지능정보사회진흥원(NIA)은 12월 21일 한국 지역 생성형 AI 이용 양상과 AI 전환 특성에 따른 직업 유형별 고용 추이를 분석한 보고서를 발간했다. 오픈AI의 AI 일자리 전환 프레임워크로 국내 139개 직업을 5개 유형으로 나눴다.\n\n앤트로픽이 공개한 한국 지역 클로드(Claude) 사용 데이터 7만 105건을 한국고용직업분류와 연계해 보니 사용량의 50.7%가 상위 30개 과업에 집중됐고, 사용 목적은 업무 47.2%, 개인 및 학업 52.7%로 추정됐다. 2022년 1월부터 2026년 6월까지 54개월간 고용보험 피보험자 수 변화를 보면 전체 연령에서는 5개 직업 유형 모두 늘었지만, 25~29세 이하에서는 '단기 변화가 적은 일자리'를 제외한 4개 유형에서 줄었다. NIA는 이 수치만으로 AI 확산이 청년 고용 감소를 일으켰다고 단정할 수 없으며, 한국형 AI 노출도 지표와 고용 모니터링 체계가 필요하다고 제안했다."
+  },
+  {
+   "date": "2026-12-22",
+   "card_id": "c07",
+   "order": 7,
+   "title": "재직자 20만 명에 AI 직업훈련 — 기업 3,350곳 현장 맞춤",
+   "kicker": "기초 13만·실무 7만2,000명 · 기업훈련 탄력운영 500곳·27만 명 · 2030년 100만 명 목표",
+   "category": "국내 고용행정",
+   "topic": "훈련·재취업",
+   "theme_key": "th-skills-training",
+   "theme_label": "재취업과 직업훈련",
+   "region": "kr",
+   "track": "B",
+   "source_name": "뉴시스",
+   "source_title": "\"AI 배워서 실무에 활용하세요\"…재직자 20만명 직업훈련 지원 (고홍주, 2026-12-22 06:00)",
+   "source_url": "https://www.newsis.com/view/NISX20261221_0003917864",
+   "published_at": "2026-12-22",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "2027년 AI 직업훈련",
+     "value": "20만 명",
+     "delta": "기초 13만·실무 7만2,000명",
+     "period": "2027년"
+    },
+    {
+     "label": "현장 맞춤형 훈련 기업",
+     "value": "3,350곳",
+     "delta": "",
+     "period": "2027년"
+    },
+    {
+     "label": "기업훈련 탄력운영제",
+     "value": "500곳·27만 명",
+     "delta": "",
+     "period": "2027년"
+    },
+    {
+     "label": "2030년 AI 훈련 목표",
+     "value": "100만 명 이상",
+     "delta": "",
+     "period": "2030년까지"
+    }
+   ],
+   "text": "한국산업인력공단은 12월 15일 공고한 '2027년도 사업주 직업능력개발훈련 사업계획'을 12월 22일 밝혔다. 재직자 20만여 명에게 AI 기초부터 실무까지 단계별 훈련을 지원한다.\n\nAI를 처음 접하는 노동자 13만 명에는 온라인 기초훈련을, 7만 2,000여 명에는 업무에 AI를 접목하는 실무 중심 훈련을 제공한다. 기업 3,350곳에는 현장 맞춤형 훈련을 실시하고, 인력·일정 문제로 정해진 시간에 훈련하기 어려운 기업 500곳의 노동자 27만 명에는 '기업훈련 탄력운영제'를 지원한다. 사업주 직업능력개발훈련은 매년 기업 10만여 곳과 노동자 200만여 명이 이용하며, 정부는 2030년까지 100만 명 이상에게 AI 직업훈련을 지원하겠다는 목표를 세웠다."
+  },
+  {
+   "date": "2026-12-22",
+   "card_id": "c08",
+   "order": 8,
+   "title": "AI 코딩도구 도입 기업, 기술직 신규채용 29% 줄었다",
+   "kicker": "초급 개발자 분기 채용 -40% · 경력·인프라 변화 없음 · 다국적 기업 5천여곳",
+   "category": "AI·직무",
+   "topic": "AI와 직무",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "kr",
+   "track": "B",
+   "source_name": "연합뉴스",
+   "source_title": "AI코딩도구 도입했더니…글로벌기업 기술직 신규채용 29% 감소 (임수정 특파원, 2026-12-22 05:34)",
+   "source_url": "https://www.yna.co.kr/view/AKR20261222006800072",
+   "published_at": "2026-12-22",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "기술직 신규채용",
+     "value": "-29%",
+     "delta": "코파일럿 도입 기업",
+     "period": "MIT·MS 분석"
+    },
+    {
+     "label": "초급 개발자 분기 채용",
+     "value": "-40%",
+     "delta": "경력 개발자 변화 없음",
+     "period": "논문 분석"
+    },
+    {
+     "label": "분석 대상 기업",
+     "value": "5천여 곳",
+     "delta": "고용 4,500만 명",
+     "period": "2026년"
+    }
+   ],
+   "text": "뉴욕타임스가 12월 21일(현지시간) 보도한 MIT·마이크로소프트 연구진 분석에 따르면, AI 코딩 도구 '깃허브 코파일럿'을 도입한 다국적 기업의 기술직 신규 채용이 29% 줄었다. 연합뉴스가 12월 22일 이 내용을 전했다.\n\n연구진은 총 4,500만 명을 고용한 다국적 기업 5천여 곳을 대상으로 코파일럿 도입이 채용에 미친 영향을 분석했다. 초급 소프트웨어 개발자의 분기별 채용은 약 40% 감소했지만 경력 개발자와 시스템·인프라 엔지니어 채용에는 뚜렷한 변화가 없었다. AI 도구 도입 뒤 기존 직원 해고가 늘었다는 증거도 발견되지 않았다. 미 인구조사국 경제학자들의 9월 연구에서도 컴퓨터과학·통계학·금융학 등 AI 노출도가 높은 전공 대졸자는 2022년 챗GPT 출시 이후 취업난과 소득 감소를 겪었고, 그 폭은 대규모 경기침체기 졸업자에 맞먹는 수준이었다."
+  },
+  {
+   "date": "2026-12-22",
+   "card_id": "c09",
+   "order": 9,
+   "title": "싱가포르 AI 도입 기업 19.9% 채용 축소 — 1분기 8.5%에서 두 배 넘게",
+   "kicker": "인원 감축 16.1% · 직무 재설계 23.5% · AI 도입 기업 26.6%",
+   "category": "AI·직무",
+   "topic": "AI와 직무",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "global",
+   "track": "B",
+   "source_name": "싱가포르 인력부(MOM)",
+   "source_title": "Labour Market Report – Third Quarter 2026",
+   "source_url": "https://www.mom.gov.sg/newsroom/press-releases/2026/1221-labour-market-report-3q-2026",
+   "published_at": "2026-12-21",
+   "license_type": "FACTS-ONLY",
+   "key_numbers": [
+    {
+     "label": "채용 축소 기업",
+     "value": "19.9%",
+     "delta": "1분기 8.5%",
+     "period": "2026년 3분기"
+    },
+    {
+     "label": "인원 감축 기업",
+     "value": "16.1%",
+     "delta": "1분기 6.2%",
+     "period": "2026년 3분기"
+    },
+    {
+     "label": "직무 재설계",
+     "value": "23.5%",
+     "delta": "1분기 18.9%",
+     "period": "2026년 3분기"
+    },
+    {
+     "label": "AI 도입 기업",
+     "value": "26.6%",
+     "delta": "1분기 21.1%",
+     "period": "2026년 3분기"
+    }
+   ],
+   "text": "싱가포르 인력부가 12월 21일 2026년 3분기 노동시장 보고서를 발표했다.\n\nAI를 도입한 기업 중 채용을 줄였다고 답한 비율은 3분기 19.9%로 1분기 8.5%보다 11.4%포인트 올랐고, 인원을 줄인 기업도 6.2%에서 16.1%로 늘었다. 직무 재설계는 23.5%로 가장 흔한 변화였고 AI 관련 직무 신설 17.5%, 인력 재배치 17.4%가 뒤를 이었다. 전체 취업자는 3분기에 2만5,100명 늘었지만 정리해고는 4,890명으로 2분기보다 늘었다.",
+   "carried_from": {
+    "date": "2026-12-21",
+    "card_id": "c09"
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "card_id": "c10",
+   "order": 10,
+   "title": "AI 노출 산업 생산성 20% 넘게 올랐지만 실업·임금은 아직 그대로",
+   "kicker": "저노출 산업 3% · 채용 둔화 체감 34% vs 25% · 컴퓨팅 전공 등록 -20%",
+   "category": "AI·직무",
+   "topic": "AI와 직무",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "global",
+   "track": "B",
+   "source_name": "앤트로픽(Anthropic)",
+   "source_title": "Anthropic Economic Index report: Undercurrents",
+   "source_url": "https://www.anthropic.com/document/economic-index-december-2026-report",
+   "published_at": "2026-12-15",
+   "license_type": "FACTS-ONLY",
+   "key_numbers": [
+    {
+     "label": "고노출 산업 생산성",
+     "value": "20% 초과 상승",
+     "delta": "2022년 말 이후",
+     "period": "2026년 12월 보고"
+    },
+    {
+     "label": "저노출 산업 생산성",
+     "value": "3% 상승",
+     "delta": "2022년 말 이후",
+     "period": "2026년 12월 보고"
+    },
+    {
+     "label": "채용 둔화 체감",
+     "value": "34%",
+     "delta": "기타 직무 25%",
+     "period": "최근 3개월"
+    },
+    {
+     "label": "컴퓨팅 전공 등록",
+     "value": "약 -20%",
+     "delta": "2024년 이후",
+     "period": "미국 4년제 대학"
+    }
+   ],
+   "text": "앤트로픽이 12월 15일 12월 경제지표 보고서 「Undercurrents」를 발표했다.\n\nAI 노출이 큰 미국 산업의 시간당 생산성은 2022년 말 이후 20% 넘게 올라 노출이 작은 산업의 3%와 격차가 컸다. 그러나 AI 노출 직무와 그렇지 않은 직무 사이 실업·임금 차이는 팬데믹 이후 대체로 유지됐다. 노출이 큰 직무 종사자 34%는 최근 3개월 채용 둔화를 체감해 다른 직무의 25%보다 높았고, 4년제 대학 컴퓨팅 전공 등록은 2024년 이후 약 20% 줄었다.",
+   "carried_from": {
+    "date": "2026-12-21",
+    "card_id": "c10"
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "card_id": "c11",
+   "order": 11,
+   "title": "미국 11월 감축 발표 7만5,321건 중 AI 사유 28% — 2만992건",
+   "kicker": "10월 AI 사유 1,265건 · 올해 누적 14만2,393건 · 전체 감축은 전년보다 -41%",
+   "category": "AI·직무",
+   "topic": "AI와 직무",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "global",
+   "track": "B",
+   "source_name": "챌린저, 그레이 앤드 크리스마스",
+   "source_title": "Challenger Report: November 2026 Job Cut Plans Rise 71%",
+   "source_url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/",
+   "published_at": "2026-12-03",
+   "license_type": "FACTS-ONLY",
+   "key_numbers": [
+    {
+     "label": "11월 감축 발표",
+     "value": "7만5,321건",
+     "delta": "10월 대비 +71%",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "AI 사유 감축",
+     "value": "2만992건",
+     "delta": "전체의 28%",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "AI 사유 누적",
+     "value": "14만2,393건",
+     "delta": "전체의 약 21%",
+     "period": "2026년 1~11월"
+    }
+   ],
+   "text": "챌린저, 그레이 앤드 크리스마스가 12월 3일 11월 감축 발표 집계를 냈다.\n\n미국 기업이 11월 발표한 감축은 7만5,321건으로 10월 4만3,994건보다 71% 늘었고, 이 중 AI를 사유로 든 감축은 2만992건으로 전체의 28%였다. 10월 AI 사유는 1,265건에 그쳤다. 올해 누적 AI 사유 감축은 14만2,393건으로 전체의 약 21%지만, 전체 감축 발표는 전년 동기보다 41% 적다. 이는 기업이 밝힌 사유 집계이지 AI가 원인으로 검증된 수치는 아니다.",
+   "carried_from": {
+    "date": "2026-12-21",
+    "card_id": "c11"
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "card_id": "c12",
+   "order": 12,
+   "title": "미국 11월 고용 -6,000명, 실업률 4.0% — 장기실업이 28.0%",
+   "kicker": "실업자 690만명 · 27주 이상 실업 190만명 · 시간당 임금 전년 대비 +3.0%",
+   "category": "해외 노동시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "track": "A",
+   "source_name": "미국 노동통계국(BLS)",
+   "source_title": "The Employment Situation — November 2026",
+   "source_url": "https://www.bls.gov/news.release/empsit.nr0.htm",
+   "published_at": "2026-12-04",
+   "license_type": "PUBLIC-DOMAIN",
+   "key_numbers": [
+    {
+     "label": "비농업 고용 변화",
+     "value": "-6,000명",
+     "delta": "사실상 제자리",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "실업률",
+     "value": "4.0%",
+     "delta": "실업자 690만명",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "장기실업 비중",
+     "value": "28.0%",
+     "delta": "27주 이상 190만명",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "시간당 임금",
+     "value": "38.10달러",
+     "delta": "전년 대비 +3.0%",
+     "period": "2026년 11월"
+    }
+   ],
+   "text": "미국 노동통계국이 12월 4일 11월 고용상황을 발표했다.\n\n비농업 고용은 11월 6,000명 줄어 사실상 제자리였고 실업률은 4.0%, 실업자는 690만명이었다. 27주 이상 장기실업자는 190만명으로 전체 실업자의 28.0%를 차지했다. 민간 비농업 시간당 평균임금은 38.10달러로 전년보다 3.0% 올랐다.",
+   "carried_from": {
+    "date": "2026-12-21",
+    "card_id": "c12"
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "card_id": "c13",
+   "order": 13,
+   "title": "영국 실업률 4.7%로 내렸지만 빈자리 70만4,000개로 줄었다",
+   "kicker": "고용률 75.3% · 정규임금 +3.4% · 실업자 168만7,000명",
+   "category": "해외 노동시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "track": "B",
+   "source_name": "영국 통계청(ONS)",
+   "source_title": "Labour market overview, UK: December 2026",
+   "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/uklabourmarket/december2026/pdf",
+   "published_at": "2026-12-15",
+   "license_type": "FACTS-ONLY",
+   "key_numbers": [
+    {
+     "label": "실업률",
+     "value": "4.7%",
+     "delta": "직전 3개월 대비 -0.3%포인트",
+     "period": "2026년 8~10월"
+    },
+    {
+     "label": "빈자리",
+     "value": "70만4,000개",
+     "delta": "전년 대비 -2만7,000개",
+     "period": "2026년 9~11월"
+    },
+    {
+     "label": "정규임금 상승률",
+     "value": "3.4%",
+     "delta": "이전 3.6%",
+     "period": "2026년 8~10월"
+    }
+   ],
+   "text": "영국 통계청이 12월 15일 12월 노동시장 개관을 발표했다.\n\n8~10월 실업률은 4.7%로 직전 3개월보다 0.3%포인트, 전년보다 0.4%포인트 내렸고 고용률은 75.3%였다. 9~11월 빈자리는 70만4,000개로 직전 기간보다 3,000개, 전년보다 2만7,000개 줄었다. 보너스를 뺀 정규임금 상승률은 3.4%로 이전 3.6%에서 둔화했다.",
+   "carried_from": {
+    "date": "2026-12-21",
+    "card_id": "c13"
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "card_id": "c14",
+   "order": 14,
+   "title": "호주 취업자 +1만7,900명, 속은 시간제 +5만9,700·전일제 -4만1,800",
+   "kicker": "실업률 4.8% · 청년 실업률 11.2% · 과소취업률 6.3%",
+   "category": "해외 노동시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "track": "A",
+   "source_name": "호주 통계청(ABS)",
+   "source_title": "Labour Force, Australia, November 2026",
+   "source_url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/nov-2026",
+   "published_at": "2026-12-17",
+   "license_type": "CC-BY-4.0",
+   "key_numbers": [
+    {
+     "label": "취업자 변화",
+     "value": "+1만7,900명",
+     "delta": "전월 대비",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "전일제 변화",
+     "value": "-4만1,800명",
+     "delta": "전월 대비",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "시간제 변화",
+     "value": "+5만9,700명",
+     "delta": "전월 대비",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "실업률",
+     "value": "4.8%",
+     "delta": "청년 11.2%",
+     "period": "2026년 11월"
+    }
+   ],
+   "text": "호주 통계청이 12월 17일 11월 노동력 통계를 발표했다.\n\n계절조정 취업자는 11월 1만7,900명 늘어 1,473만1,100명이 됐고 실업률은 4.8%로 소폭 내렸다. 그러나 전일제는 4만1,800명 줄고 시간제가 5만9,700명 늘어 증가분은 시간제가 이끌었다. 청년 실업률은 11.2%, 과소취업률은 6.3%였다.",
+   "carried_from": {
+    "date": "2026-12-21",
+    "card_id": "c14"
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "card_id": "c15",
+   "order": 15,
+   "title": "캐나다 실업률 6.4%로 내렸지만 청년은 13.4% 그대로",
+   "kicker": "취업자 +2만4,000명 · 구직자 -5만7,000명 · 전일제 +4만7,000명",
+   "category": "해외 노동시장",
+   "topic": "청년·중장년 고용",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "global",
+   "track": "B",
+   "source_name": "로이터(Reuters)",
+   "source_title": "Canada's economy swings back to job growth after three months of losses",
+   "source_url": "https://www.kitco.com/news/off-the-wire/2026-12-04/canadas-economy-swings-back-job-growth-after-three-months-losses",
+   "published_at": "2026-12-04",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "실업률",
+     "value": "6.4%",
+     "delta": "10월 6.7%",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "청년 실업률",
+     "value": "13.4%",
+     "delta": "거의 변동 없음",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "취업자 변화",
+     "value": "+2만4,000명",
+     "delta": "전일제 +4만7,000명",
+     "period": "2026년 11월"
+    }
+   ],
+   "text": "캐나다 통계청의 11월 노동력조사가 12월 4일 발표됐다.\n\n취업자는 11월 2만4,000명 늘었고 실업률은 6.7%에서 6.4%로 내렸지만, 이는 구직자가 5만7,000명 줄어든 영향이 컸다. 전일제는 4만7,000명 늘고 시간제는 2만3,000명 줄었다. 15~24세 청년 실업률은 13.4%로 거의 변하지 않았다.",
+   "carried_from": {
+    "date": "2026-12-21",
+    "card_id": "c15"
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "card_id": "c16",
+   "order": 16,
+   "title": "유로존 실업률 6.6%로 올랐고 청년은 15.7% — 254만2,000명",
+   "kicker": "EU 실업률 6.2% · 유로존 실업자 1,163만2,000명 · 청년 전년 대비 +12만5,000명",
+   "category": "해외 노동시장",
+   "topic": "청년·중장년 고용",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "global",
+   "track": "A",
+   "source_name": "유로스타트(Eurostat)",
+   "source_title": "Euro area unemployment at 6.6%",
+   "source_url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-02122026-ap",
+   "published_at": "2026-12-02",
+   "license_type": "CC-BY-4.0",
+   "key_numbers": [
+    {
+     "label": "유로존 실업률",
+     "value": "6.6%",
+     "delta": "9월 6.5%",
+     "period": "2026년 10월"
+    },
+    {
+     "label": "유로존 청년 실업률",
+     "value": "15.7%",
+     "delta": "9월 15.6%",
+     "period": "2026년 10월"
+    },
+    {
+     "label": "EU 청년 실업률",
+     "value": "15.9%",
+     "delta": "9월 15.8%",
+     "period": "2026년 10월"
+    }
+   ],
+   "text": "유로스타트가 12월 2일 10월 실업 통계를 발표했다.\n\n유로존 계절조정 실업률은 10월 6.6%로 9월 6.5%, 전년 6.3%보다 올랐고 실업자는 1,163만2,000명이었다. 25세 미만 청년 실업률은 유로존 15.7%, EU 15.9%였고 유로존 청년 실업자는 254만2,000명으로 전년보다 12만5,000명 늘었다.",
+   "carried_from": {
+    "date": "2026-12-21",
+    "card_id": "c16"
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "card_id": "c17",
+   "order": 17,
+   "title": "미국 16개 주 최저임금 1월 1일 인상 — 660만명 넘게 오른다",
+   "kicker": "인상폭 시간당 0.26~1.27달러 · 미시간 15.00달러 도달 · 연방은 7.25달러 그대로",
+   "category": "해외 노동시장",
+   "topic": "임금·물가",
+   "theme_key": "th-wage-income",
+   "theme_label": "임금과 소득",
+   "region": "global",
+   "track": "B",
+   "source_name": "경제정책연구소(EPI)",
+   "source_title": "Sixteen states will raise their minimum wages on January 1, lifting pay for over 6.6 million workers",
+   "source_url": "https://www.epi.org/blog/sixteen-states-will-raise-their-minimum-wages-on-january-1-lifting-pay-for-over-6-6-million-workers/?utm_source=cision&utm_medium=email",
+   "published_at": "2026-12-10",
+   "license_type": "FACTS-ONLY",
+   "key_numbers": [
+    {
+     "label": "인상 주",
+     "value": "16개 주",
+     "delta": "2027년 1월 1일 시행",
+     "period": "2027년"
+    },
+    {
+     "label": "영향 근로자",
+     "value": "660만명 초과",
+     "delta": "임금 증가 약 43억달러",
+     "period": "2027년"
+    },
+    {
+     "label": "최대 인상폭",
+     "value": "시간당 1.27달러",
+     "delta": "미시간 15.00달러 도달",
+     "period": "2027년"
+    }
+   ],
+   "text": "경제정책연구소(EPI)가 16개 주의 2027년 1월 1일 최저임금 인상을 분석했다.\n\n16개 주가 2027년 1월 1일 최저임금을 올려 660만명이 넘는 근로자의 임금이 오르고 전체 임금 증가액은 약 43억달러로 추정된다. 인상폭은 네브래스카 시간당 0.26달러부터 미시간 1.27달러까지이며 미시간은 15.00달러에 도달한다. 연방 최저임금은 7.25달러로 그대로다.",
+   "carried_from": {
+    "date": "2026-12-21",
+    "card_id": "c17"
+   }
+  },
   {
    "date": "2026-12-21",
    "card_id": "c01",
