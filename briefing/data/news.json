@@ -1,6 +1,6 @@
 {
  "schema_version": "1.1.0",
- "updated_at": "2026-12-21T07:18:00+09:00",
+ "updated_at": "2026-12-21T23:00:00+09:00",
  "date": "2026-12-21",
  "data_status": "ok",
  "data_status_note": null,
@@ -13,9 +13,9 @@
   },
   "global-2300": {
    "status": "ok",
-   "updated_at": "2026-12-20T23:00:00+09:00",
-   "last_ok": "2026-12-20",
-   "run_id": "br-20261220-2300"
+   "updated_at": "2026-12-21T23:00:00+09:00",
+   "last_ok": "2026-12-21",
+   "run_id": "br-20261221-2300"
   }
  },
  "main_themes": [
@@ -579,6 +579,171 @@
   }
  ],
  "items": [
+  {
+   "id": "n20261221-01",
+   "issue_id": "iss-us-bls-employment-202611",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-21T23:00:00+09:00",
+   "run_id": "br-20261221-2300",
+   "headline": true,
+   "published_at": "2026-12-04",
+   "source": {
+    "source_name": "미국 노동통계국(BLS)",
+    "source_url": "https://www.bls.gov/news.release/empsit.nr0.htm",
+    "country": "US",
+    "license": {
+     "name": "미국 연방정부 저작물 · 퍼블릭 도메인",
+     "type": "PUBLIC-DOMAIN",
+     "url": null,
+     "scope": "미국 연방정부 간행물 본문",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-21",
+     "evidence": "BLS 보도자료(2026-12-04)를 직접 열람해 수치를 확인했다. 미국 연방정부 저작물로 퍼블릭 도메인이며 사진은 싣지 않았다.",
+     "attribution_text": "Source: U.S. Bureau of Labor Statistics, “The Employment Situation — November 2026” (4 December 2026)"
+    },
+    "attribution_text": "Source: U.S. Bureau of Labor Statistics, “The Employment Situation — November 2026” (4 December 2026)"
+   },
+   "title_original": "The Employment Situation — November 2026",
+   "title_ko": "고용상황 — 2026년 11월 (미국 노동통계국)",
+   "body_original": "Total nonfarm payroll employment was essentially unchanged in November (-6,000), and the unemployment rate changed little at 4.0 percent, the U.S. Bureau of Labor Statistics reported today. Employment in all major industries showed little or no change over the month.\n\nBoth the unemployment rate, at 4.0 percent, and the number of unemployed people, at 6.9 million, changed little in November. These measures are lower than a year earlier, when the jobless rate was 4.5 percent and the number of unemployed people was 7.8 million.\n\nThe number of people jobless less than 5 weeks declined by 253,000 to 1.9 million in November and is down by 623,000 over the year. The number of long-term unemployed (those jobless for 27 weeks or more) changed little over the month at 1.9 million and accounted for 28.0 percent of all unemployed people.",
+   "body_ko_ai": "비농업 고용은 11월 6,000명 줄어 사실상 제자리였고 실업률은 4.0%로 거의 변하지 않았다고 미국 노동통계국이 발표했다. 모든 주요 산업의 고용은 한 달 동안 거의 변하지 않았다.\n\n실업률 4.0%와 실업자 690만명은 11월에 거의 변하지 않았다. 이는 실업률 4.5%, 실업자 780만명이던 1년 전보다 낮은 수준이다.\n\n5주 미만 실업자는 25만3,000명 줄어 190만명이 됐고 전년보다 62만3,000명 적었다. 27주 이상 장기실업자는 190만명으로 거의 변하지 않았으며 전체 실업자의 28.0%를 차지했다.\n\n번역 고지: 원문과 번역이 다르면 원문이 우선한다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "Muse (LLM) — 원문 대조 검수",
+    "translated_at": "2026-12-21T23:00:00+09:00"
+   },
+   "topics": [
+    "고용·정책",
+    "글로벌"
+   ],
+   "keywords": [
+    "실업률",
+    "장기실업"
+   ],
+   "related_jobs": [
+    "직업상담사",
+    "해외취업 상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261221-02",
+   "issue_id": "iss-australia-abs-labour-202611",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-21T23:00:00+09:00",
+   "run_id": "br-20261221-2300",
+   "headline": false,
+   "published_at": "2026-12-17",
+   "source": {
+    "source_name": "호주 통계청(ABS)",
+    "source_url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/nov-2026",
+    "country": "AU",
+    "license": {
+     "name": "CC BY 4.0",
+     "type": "CC-BY-4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "ABS 웹사이트 본문(로고·상표·제3자 자료 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-21",
+     "evidence": "ABS 발표(2026-12-17)를 직접 열람해 수치를 확인했다. ABS 웹사이트 자료는 로고·제3자 자료 등을 빼고 CC BY 4.0으로 제공되며 사진·로고는 싣지 않았다.",
+     "attribution_text": "Source: Australian Bureau of Statistics, “Labour Force, Australia, November 2026” (17 December 2026), CC BY 4.0"
+    },
+    "attribution_text": "Source: Australian Bureau of Statistics, “Labour Force, Australia, November 2026” (17 December 2026), CC BY 4.0"
+   },
+   "title_original": "Labour Force, Australia, November 2026",
+   "title_ko": "호주 노동력, 2026년 11월 (호주 통계청)",
+   "body_original": "In November 2026, employment increased by 17,900 people (0.1%) to 14,731,100 people in seasonally adjusted terms. Full-time employment decreased by 41,800 to 10,165,500 people, and part-time employment increased by 59,700 to 4,565,600 people.\n\nIn November 2026, the unemployment rate marginally decreased to 4.8% in seasonally adjusted terms, with the number of unemployed people decreasing by 4,200 to 747,800 people. The youth unemployment rate marginally decreased to 11.2%.\n\nIn November 2026, the underemployment rate increased by 0.1pts to 6.3% and the underutilisation rate remained at 11.1% in seasonally adjusted terms.",
+   "body_ko_ai": "2026년 11월 취업자는 계절조정 기준 1만7,900명(0.1%) 늘어 1,473만1,100명이 됐다. 전일제 취업자는 4만1,800명 줄어 1,016만5,500명이 됐고, 시간제 취업자는 5만9,700명 늘어 456만5,600명이 됐다.\n\n2026년 11월 실업률은 계절조정 기준 4.8%로 소폭 내렸고 실업자는 4,200명 줄어 74만7,800명이 됐다. 청년 실업률은 11.2%로 소폭 내렸다.\n\n2026년 11월 과소취업률은 0.1%포인트 올라 6.3%가 됐고 노동력 미활용률은 계절조정 기준 11.1%로 그대로였다.\n\n번역 고지: 원문과 번역이 다르면 원문이 우선한다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "Muse (LLM) — 원문 대조 검수",
+    "translated_at": "2026-12-21T23:00:00+09:00"
+   },
+   "topics": [
+    "고용·정책",
+    "글로벌"
+   ],
+   "keywords": [
+    "실업률",
+    "시간제"
+   ],
+   "related_jobs": [
+    "직업상담사",
+    "해외취업 상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261221-03",
+   "issue_id": "iss-eurostat-unemployment-202610",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-21T23:00:00+09:00",
+   "run_id": "br-20261221-2300",
+   "headline": false,
+   "published_at": "2026-12-02",
+   "source": {
+    "source_name": "유로스타트(Eurostat)",
+    "source_url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-02122026-ap",
+    "country": "GLOBAL",
+    "license": {
+     "name": "CC BY 4.0",
+     "type": "CC-BY-4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "유로스타트 웹사이트 편집 콘텐츠(제3자 자료·로고 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-21",
+     "evidence": "유로스타트 발표(2026-12-02)를 직접 열람해 수치를 확인했다. EU 소유 편집 콘텐츠는 CC BY 4.0으로 제공되며 제3자 사진·로고는 싣지 않았다.",
+     "attribution_text": "Source: Eurostat, “Euro area unemployment at 6.6%” (2 December 2026), CC BY 4.0"
+    },
+    "attribution_text": "Source: Eurostat, “Euro area unemployment at 6.6%” (2 December 2026), CC BY 4.0"
+   },
+   "title_original": "Euro area unemployment at 6.6%",
+   "title_ko": "유로존 실업률 6.6% (유로스타트)",
+   "body_original": "In October 2026, the euro area seasonally adjusted unemployment rate was 6.6%, up from 6.5% in September 2026 and from 6.3% in October 2025. The EU unemployment rate was 6.2% in October 2026, stable compared with September 2026 and up from 6.0% in October 2025.\n\nEurostat estimates that 13.870 million persons in the EU, of whom 11.632 million in the euro area, were unemployed in October 2026.\n\nIn October 2026, 3.122 million young persons (under 25) were unemployed in the EU, of whom 2.542 million were in the euro area. In October 2026, the youth unemployment rate was 15.9% in the EU, up from 15.8% in the previous month, and 15.7% in the euro area, also up from 15.6% in September 2026.",
+   "body_ko_ai": "2026년 10월 유로존 계절조정 실업률은 6.6%로 2026년 9월 6.5%, 2025년 10월 6.3%보다 올랐다. EU 실업률은 2026년 10월 6.2%로 2026년 9월과 같았고 2025년 10월 6.0%보다 올랐다.\n\n유로스타트는 2026년 10월 EU 실업자가 1,387만명, 그중 유로존 실업자가 1,163만2,000명으로 추정한다.\n\n2026년 10월 25세 미만 청년 실업자는 EU 312만2,000명, 그중 유로존 254만2,000명이었다. 2026년 10월 청년 실업률은 EU 15.9%로 전월 15.8%보다 올랐고, 유로존은 15.7%로 2026년 9월 15.6%보다 올랐다.\n\n번역 고지: 원문과 번역이 다르면 원문이 우선한다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "Muse (LLM) — 원문 대조 검수",
+    "translated_at": "2026-12-21T23:00:00+09:00"
+   },
+   "topics": [
+    "고용·정책",
+    "글로벌"
+   ],
+   "keywords": [
+    "실업률",
+    "청년 고용"
+   ],
+   "related_jobs": [
+    "직업상담사",
+    "해외취업 상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
   {
    "id": "n20261220-01",
    "issue_id": "iss-oecd-ai-employment-impact-2026",
@@ -1921,140 +2086,6 @@
    "rights": {
     "full_text_allowed": true,
     "ai_translation_allowed": false
-   }
-  },
-  {
-   "id": "n20261212-01",
-   "issue_id": "iss-kr-youth-policy-2026",
-   "theme_id": null,
-   "edition": "kr-0700",
-   "updated_at": "2026-12-12T07:23:00+09:00",
-   "run_id": "br-20261212-0723",
-   "headline": false,
-   "published_at": "2026-12-11T16:46:39+09:00",
-   "source": {
-    "source_name": "국무조정실(정책브리핑)",
-    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793428",
-    "country": "KR",
-    "license": {
-     "name": "공공누리 제1유형(출처표시)",
-     "type": "KOGL-1",
-     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
-     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-12",
-     "evidence": "정책브리핑 전재 페이지(2026-12-12 열람)에서 「이 자료는 국무조정실의 보도자료를 전재하여 제공함을 알려드립니다」와 「텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지를 직접 확인. 사진·이미지는 제외.",
-     "attribution_text": "출처: 국무조정실 「결혼 페널티, 청년적금, 학자금 제도 개선한다」(2026.12.11), 공공누리 제1유형. 텍스트만 이용했습니다."
-    }
-   },
-   "title_original": "결혼 페널티, 청년적금, 학자금 제도 개선한다",
-   "body_original": "결혼 페널티, 청년적금, 학자금 제도 개선한다\n\n□ 한성숙 국무총리는 12월 11일(금) 오후 정부서울청사에서 제4차 청년정책 관계장관회의 겸 제20차 청년정책조정위원회를 주재하고, 결혼 페널티, 청년적금, 학자금 제도 개선방안 등 6건을 논의하였다.\n\n❶ 정부는 지난 6월 결혼 페널티 해소과제 10건을 발표한 데 이어, 이번에 2차로 11건의 해소과제를 발표하였다. 이 중 4건은 지난 8월 13일 부동산 대책 때 이미 발표했고, 이번 회의에서 신규 7건을 내놓았다.\nㅇ 신생아 특별공급 등을 받았더라도 추가 출산 시 특별공급(신생아·다자녀·신혼부부·노부모) 신청 기회를 추가로 받는다(비수도권의 비규제지역에 한정).\nㅇ 결혼 전 각자 소형 주택을 1채씩 가진 남녀가 혼인신고 후 청약을 신청해도 무주택 세대로 간주한다(청약 당첨 주택 취득 전 1채 이상 처분 필요).\nㅇ 배우자가 결혼 당시 주택을 소유했더라도 본인의 생애최초 주택 취득일 이전에 처분했다면 본인에 대해 취득세를 감면하고, 부부 군인이 동일 세대에 동거하는 경우 주택수당(월 16만원)을 확대 지급(예: 1.5배)할 계획이다.\n\n❷ 각 부처가 운영 중인 5개 청년적금사업(청년내일저축계좌·병 내일준비적금·청년미래적금·청년주택드림청약통장·청년형 ISA)도 개선하고 적금 간 연계를 추진한다. 가입·유지요건 완화, 혼인·출산 등 특별중도해지 사유 확대, 지원대상 확대 등을 검토하고, 내년 3월 구체적 개선방안을 발표할 계획이다.\n\n❸ 내년 1월부터 취업 후 상환 학자금 대출(ICL)의 의무상환 개시 기준이 되는 상환기준소득(올해 3,037만원)을 기준 중위소득 인상률과 동일하게 6.7% 인상된 3,240만원으로 상향한다. 상환 개시 후 군 복무나 산업재해로 인한 휴직 등으로 소득이 감소하면 상환유예 대상에 포함한다.\n\n❹ 내년부터 청년정책 체감도평가를 도입해 체감도가 높은 사업은 확대하고 낮은 사업은 정비하며, AI 전환 등 청년의 삶에 큰 영향을 미치는 주요 정책에 대한 청년영향평가도 도입한다.\n\n❺ 내년부터 수능 이후 고3 학생들을 대상으로 전국 고교(2,398개교)의 70%인 1,678개교를 찾아가 청년인턴제도, 청년일자리도약장려금, 국가장학금, 청년미래적금, 청년문화패스 등 40여 개 핵심사업과 근로·주거계약 등 생활 필수정보를 '사회 첫출발 교육'으로 안내한다. 2026년 12월 현재 충남·경북·제주 등 64개 고교, 6,000여명을 대상으로 시범사업을 하고 있다.\n\n❻ 청년정책조정위원회 산하 6개 전문위원회(일자리·교육·주거·생활·참여·권리·기획·균형발전, 60명)가 7개월간 활동해 8개의 청년정책 제안을 발표하였다.",
-   "topics": [
-    "고용·정책",
-    "취업시장"
-   ],
-   "keywords": [
-    "청년 고용"
-   ],
-   "related_jobs": [
-    "직업상담사"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
-  },
-  {
-   "id": "n20261212-02",
-   "issue_id": null,
-   "theme_id": null,
-   "edition": "kr-0700",
-   "updated_at": "2026-12-12T07:23:00+09:00",
-   "run_id": "br-20261212-0723",
-   "headline": false,
-   "published_at": "2026-12-11T13:25:10+09:00",
-   "source": {
-    "source_name": "국무조정실(정책브리핑)",
-    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793372",
-    "country": "KR",
-    "license": {
-     "name": "공공누리 제1유형(출처표시)",
-     "type": "KOGL-1",
-     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
-     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-12",
-     "evidence": "정책브리핑 전재 페이지(2026-12-12 열람)에서 「이 자료는 국무조정실의 보도자료를 전재하여 제공함을 알려드립니다」와 「텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지를 직접 확인. 사진·이미지는 제외.",
-     "attribution_text": "출처: 국무조정실 「전 부처 역량 결집해 국가시험 공정성 확보 총력」(2026.12.11), 공공누리 제1유형. 텍스트만 이용했습니다."
-    }
-   },
-   "title_original": "전 부처 역량 결집해 국가시험 공정성 확보 총력",
-   "body_original": "전 부처 역량 결집해 국가시험 공정성 확보 총력\n\n□ 한성숙 국무총리는 12월 11일(금) 정부서울청사에서 '국가시험 공정성 확보 TF' 2차 회의를 개최하였다.\n※ 참석 : 재경·과기정통·교육·법무·국방·행안·복지·노동·국토부, 금융·권익위, 인사·법제·지재처, 경찰청, 산업인력공단\n\n□ 한 총리는 시험 부문별 담당부처가 책임감을 가지고 국가시험 공정성 확보 대책 마련에 더욱 속도를 내달라고 당부했다.\nㅇ 고용노동부(국가자격시험), 교육부(학교·입학시험), 인사혁신처(공무원시험), 재정경제부(공공기관 채용시험), 행정안전부(지방공무원·지방공기업)가 각 부문별 시험을 총괄해 국민 눈높이에 맞는 대책을 수립할 예정이다.\nㅇ 고용노동부는 교육부·인사혁신처 등과 협의해 금속탐지기 등 감독장비와 전문 감독인력 현황을 파악하고, 국가시험에서 이를 효율적으로 공유할 수 있는 방안을 마련할 예정이다.\n\n□ 한 총리는 국가시험 부정행위자에 대해 강력한 불이익을 부과하는 방안도 적극적으로 마련할 것을 지시하였다.\nㅇ AI와 첨단장비를 활용한 부정행위자의 응시제한 기간은 수능과 같이 최대 10년으로 상향하고, 처벌도 강화하는 방안을 검토한다.\nㅇ 한 국가시험에서 부정행위를 저지르면 유사한 다른 국가시험에도 응시할 수 없도록 응시제한 범위 확대도 추진할 예정이다.\n\n□ 한 총리는 다양한 기술적 대응방안 검토와 기업과의 협력체계 구축도 강조하였다.\nㅇ 과학기술정보통신부는 부정행위에 대응할 기술적 방안을 검토하고, 통신 3사와 해외 AI 빅테크 기업과의 공조를 통한 부정행위 방지 대책 마련 등 정부가 할 수 있는 모든 방안을 강구할 예정이다.\n\n※ 그동안의 조치 : 전 부처·지방정부·공공기관에 '부정행위 방지 가이드라인' 배포(12.1~3), 시험장 감독 강화, 전담 감독인력 및 장비 예산 증액, 고등교육법 개정(수능 부정행위 응시제한기간 최대 10년 상향), 부정행위 의심사례 제보 접수·조사 및 사후조치 등",
-   "topics": [
-    "고용·정책"
-   ],
-   "keywords": [
-    "직업훈련"
-   ],
-   "related_jobs": [
-    "직업상담사"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
-  },
-  {
-   "id": "n20261212-03",
-   "issue_id": "iss-kr-futurecar-supplychain-2026",
-   "theme_id": null,
-   "edition": "kr-0700",
-   "updated_at": "2026-12-12T07:23:00+09:00",
-   "run_id": "br-20261212-0723",
-   "headline": false,
-   "published_at": "2026-12-11T13:07:54+09:00",
-   "source": {
-    "source_name": "산업통상부·중소벤처기업부(정책브리핑)",
-    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793345",
-    "country": "KR",
-    "license": {
-     "name": "공공누리 제1유형(출처표시)",
-     "type": "KOGL-1",
-     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
-     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-12",
-     "evidence": "정책브리핑 전재 페이지(2026-12-12 열람)에서 「이 자료는 산업통상부의 보도자료를 전재하여 제공함을 알려드립니다」와 「텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지를 직접 확인. 사진·이미지는 제외.",
-     "attribution_text": "출처: 산업통상부·중소벤처기업부 「미래차 전환 산업 생태계 상생협력 방안」(2026.12.11), 공공누리 제1유형. 텍스트만 이용했습니다."
-    }
-   },
-   "title_original": "산업부·중기부, 현대차그룹과 함께 8.5조원 규모 미래차 전환·협력사 상생협력 추진",
-   "body_original": "산업부·중기부, 현대차그룹과 함께 8.5조원 규모 미래차 전환·협력사 상생협력 추진\n\n- 현대차그룹, 향후 5년간 금융·기술개발·사업전환 등 협력사 지원 확대\n- 중기부, 상생형 R&D·스마트공장·공동사업전환 등 정책 연계 및 지역 상생협력 신규사업 추진\n- 산업부, 미래차 R&D·금융·인력·공정혁신 등 부품기업 미래차 전환 집중 지원\n\n산업통상부(장관 김정관)와 중소벤처기업부(장관 이소영)는 12월 11일(금) 현대자동차그룹 본사에서 현대차그룹과 함께 「미래차 전환 산업 생태계 상생협력 방안」을 발표하고 현대차그룹과 자동차 유관기관 간 업무협약을 체결한다고 밝혔다. 이번 상생협력 방안은 지난 12월 2일 정부가 발표한 「전기차 산업 경쟁력 강화방안」의 후속 조치 성격이다.\n\n현대차그룹은 협력사의 미래차·로봇 전환 등 사업 다각화를 위해 8.5조원 규모의 상생협력 방안을 추진하고, 정부는 관련 정책과 지원사업을 연계할 계획이다. 스마트공장 구축, 안전설비·보안 개선 등 지원은 2·3차 협력사까지 확대하고, 지역 중소기업과 소상공인까지 상생협력 범위를 넓힌다.\n\n첫째, 미래 모빌리티 상생금융(3.38조원)을 통해 미래차 전환펀드, 저금리 대출 및 정책금융기관 연계 보증 등을 지원한다. 정부는 한국벤처투자와 한국성장금융을 통해 미래차 스타트업 육성과 협력사 미래차 전환을 위한 펀드를 각각 조성하고, 기술보증기금의 대출보증 등을 연계한다.\n둘째, 성장 기반 구축 및 미래차 전환(0.17조원)을 위해 스마트공장 구축·고도화, 탄소감축·ESG 대응, 산업안전·보안 및 전문인력 양성 등을 지원한다.\n셋째, 협력기업 경쟁력 강화(0.49조원)를 위해 미래차 신기술 개발, 핵심부품 국산화, 해외 판로 확대 및 스타트업 육성을 추진한다.\n넷째, 손익·유동성 지원(4.5조원)을 통해 일부 납품대금의 지급 시점을 최대 15일 앞당기고, 납품대금 연동제가 2·3차 협력사까지 확산되도록 제도를 개선한다.\n\n중기부와 현대차그룹은 지역 특화산업 중소기업 경쟁력 강화를 위한 지역 대·중소기업 상생협력사업, 피지컬 AI·미래차 등 신산업 분야 전환을 지원하는 대·중소기업 공동사업전환사업 등 4개 신규 협력사업을 공동 발굴·추진한다.\n\n산업부는 부품기업이 미래차와 로봇, 방산 등 새로운 영역으로 전환할 수 있도록 R&D, 인프라, 자금, 인력, 공정혁신을 패키지로 지원한다. 「미래 모빌리티 아카데미」를 신설하는 등 2030년까지 미래차 전문인력 5.1만명을 산업현장에 공급하기 위한 인력 양성을 본격 추진하고, 부품기업의 공정혁신을 위한 제조 AX(M.AX)와 원가절감 R&D를 지원한다. 권역별 전환 DESK도 구축할 계획이다.",
-   "topics": [
-    "고용·정책"
-   ],
-   "keywords": [
-    "직업훈련",
-    "일자리"
-   ],
-   "related_jobs": [
-    "직업상담사"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
    }
   }
  ],

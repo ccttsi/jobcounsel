@@ -1,6 +1,6 @@
 {
  "schema_version": "1.4.0",
- "generated_at": "2026-12-21T07:18:06+09:00",
+ "generated_at": "2026-12-21T22:48:07+09:00",
  "note": "briefing.json·archive/*.json의 카드 중 labor_walk:true(고용·임금·직무·정책 등)를 모은 실기사 색인. 본문은 카드의 「무슨 일·수치·근거」를 그대로 옮긴 우리 말 요약이며 원문 문장이 아니다. 07:00 지면이 23:00 해외판 카드를 보존해 두 날짜에 같은 기사가 실리면, 뒤 날짜 사본에는 carried_from을 달고 목록·건수에서 뺀다(처음 실린 날짜에 한 번만).",
  "dates": [
   "2026-12-21",
@@ -436,7 +436,7 @@
   "2025-01-02"
  ],
  "counts": {
-  "2026-12-21": 8,
+  "2026-12-21": 17,
   "2026-12-20": 17,
   "2026-12-19": 8,
   "2026-12-18": 19,
@@ -1233,400 +1233,376 @@
    "date": "2026-12-21",
    "card_id": "c09",
    "order": 9,
-   "title": "AI 때문에 줄였다는 기업은 1% — OECD, 해고보다 채용 동결이 먼저",
-   "kicker": "AI 도입 기업 39%는 인원 증가 · 초기 경력 타격 47% · 채용 동결 38% vs 정리해고 28%",
+   "title": "싱가포르 AI 도입 기업 19.9% 채용 축소 — 1분기 8.5%에서 두 배 넘게",
+   "kicker": "인원 감축 16.1% · 직무 재설계 23.5% · AI 도입 기업 26.6%",
    "category": "AI·직무",
    "topic": "AI와 직무",
    "theme_key": "th-ai-labor",
    "theme_label": "AI와 직무 재편",
    "region": "global",
-   "track": "A",
-   "source_name": "경제협력개발기구(OECD)",
-   "source_title": "The employment impact of AI",
-   "source_url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
-   "published_at": "2026-12-01",
-   "license_type": "CC-BY-4.0",
+   "track": "B",
+   "source_name": "싱가포르 인력부(MOM)",
+   "source_title": "Labour Market Report – Third Quarter 2026",
+   "source_url": "https://www.mom.gov.sg/newsroom/press-releases/2026/1221-labour-market-report-3q-2026",
+   "published_at": "2026-12-21",
+   "license_type": "FACTS-ONLY",
    "key_numbers": [
     {
-     "label": "AI 주요 요인 감축 기업",
-     "value": "약 1%",
-     "delta": "AI 도입 기업 전체",
-     "period": "2026년 조사"
+     "label": "채용 축소 기업",
+     "value": "19.9%",
+     "delta": "1분기 8.5%",
+     "period": "2026년 3분기"
     },
     {
-     "label": "인원 증가 기업",
-     "value": "39%",
-     "delta": "AI 도입 기업",
-     "period": "지난 1년"
+     "label": "인원 감축 기업",
+     "value": "16.1%",
+     "delta": "1분기 6.2%",
+     "period": "2026년 3분기"
     },
     {
-     "label": "인원 감소 기업",
-     "value": "11%",
-     "delta": "AI 도입 기업",
-     "period": "지난 1년"
+     "label": "직무 재설계",
+     "value": "23.5%",
+     "delta": "1분기 18.9%",
+     "period": "2026년 3분기"
     },
     {
-     "label": "초기 경력 타격 우세",
-     "value": "47%",
-     "delta": "AI 관련 감축 기업",
-     "period": "2026년 조사"
+     "label": "AI 도입 기업",
+     "value": "26.6%",
+     "delta": "1분기 21.1%",
+     "period": "2026년 3분기"
     }
    ],
-   "text": "OECD가 12월 1일 13개국 고용주 8,000곳·근로자 22,000명의 2026년 AI 설문을 발표했다.\n\nAI 도입 기업 중 지난 1년 인원을 줄인 곳은 11%였고, 그중 AI가 주요 요인이라고 답한 곳은 9%여서 전체로는 약 1%다. 인원이 늘었다는 기업은 39%로 줄었다는 기업의 세 배가 넘었다. 다만 AI가 주요·부차 요인인 감축에서는 47%가 초기 경력자가 더 타격받았다고 했고, 감축 방식은 채용 동결 38%가 정리해고 28%보다 많았다.",
-   "carried_from": {
-    "date": "2026-12-20",
-    "card_id": "c09"
-   }
+   "text": "싱가포르 인력부가 12월 21일 2026년 3분기 노동시장 보고서를 발표했다.\n\nAI를 도입한 기업 중 채용을 줄였다고 답한 비율은 3분기 19.9%로 1분기 8.5%보다 11.4%포인트 올랐고, 인원을 줄인 기업도 6.2%에서 16.1%로 늘었다. 직무 재설계는 23.5%로 가장 흔한 변화였고 AI 관련 직무 신설 17.5%, 인력 재배치 17.4%가 뒤를 이었다. 전체 취업자는 3분기에 2만5,100명 늘었지만 정리해고는 4,890명으로 2분기보다 늘었다."
   },
   {
    "date": "2026-12-21",
    "card_id": "c10",
    "order": 10,
-   "title": "오라클 인력 16만2,000명→14만1,000명 — 줄이면서 AI 현장 엔지니어는 뽑는다",
-   "kicker": "1년 새 약 13% 감소 · 구조조정 비용 최대 21억 달러 · 재교육 우선 원칙",
+   "title": "AI 노출 산업 생산성 20% 넘게 올랐지만 실업·임금은 아직 그대로",
+   "kicker": "저노출 산업 3% · 채용 둔화 체감 34% vs 25% · 컴퓨팅 전공 등록 -20%",
    "category": "AI·직무",
    "topic": "AI와 직무",
    "theme_key": "th-ai-labor",
    "theme_label": "AI와 직무 재편",
    "region": "global",
    "track": "B",
-   "source_name": "NDTV Profit",
-   "source_title": "Oracle Layoffs: Which Jobs Are Safe In $2.1 Billion AI Reset?",
-   "source_url": "https://www.ndtvprofit.com/business/oracle-layoffs-which-jobs-are-safe-in-2-1-billion-ai-reset-ceo-max-silica-spells-it-out-12483105/amp/1",
-   "published_at": "2026-12-18",
-   "license_type": "PRESS",
+   "source_name": "앤트로픽(Anthropic)",
+   "source_title": "Anthropic Economic Index report: Undercurrents",
+   "source_url": "https://www.anthropic.com/document/economic-index-december-2026-report",
+   "published_at": "2026-12-15",
+   "license_type": "FACTS-ONLY",
    "key_numbers": [
     {
-     "label": "전일제 인력",
-     "value": "약 14.1만명",
-     "delta": "1년 전 약 16.2만명",
-     "period": "2026년 5월 31일"
+     "label": "고노출 산업 생산성",
+     "value": "20% 초과 상승",
+     "delta": "2022년 말 이후",
+     "period": "2026년 12월 보고"
     },
     {
-     "label": "인력 감소",
-     "value": "약 13%",
-     "delta": "약 2.1만명",
-     "period": "2026 회계연도"
+     "label": "저노출 산업 생산성",
+     "value": "3% 상승",
+     "delta": "2022년 말 이후",
+     "period": "2026년 12월 보고"
     },
     {
-     "label": "구조조정 비용",
-     "value": "18억 달러",
-     "delta": "계획 총액 최대 21억 달러",
-     "period": "2026 회계연도"
+     "label": "채용 둔화 체감",
+     "value": "34%",
+     "delta": "기타 직무 25%",
+     "period": "최근 3개월"
+    },
+    {
+     "label": "컴퓨팅 전공 등록",
+     "value": "약 -20%",
+     "delta": "2024년 이후",
+     "period": "미국 4년제 대학"
     }
    ],
-   "text": "오라클 공동 CEO 마이크 시실리아가 12월 18일 보도된 인터뷰에서 감축과 채용을 동시에 설명했다.\n\n2026년 5월 31일 기준 전일제 인력은 약 14만1,000명으로 1년 전 약 16만2,000명에서 약 2만1,000명, 13% 가까이 줄었다. 공시에서는 AI 도입·배치가 인력 감소에 기여했고 추가 감축 가능성도 언급됐다. 구조조정 비용은 2026 회계연도 18억 달러, 계획 총액은 최대 21억 달러다. 채용 우선순위는 고객 현장에서 AI를 배포하는 포워드 디플로이드 엔지니어이며, 외부 채용 전에 내부 재교육 가능성을 먼저 본다고 했다.",
-   "carried_from": {
-    "date": "2026-12-20",
-    "card_id": "c10"
-   }
+   "text": "앤트로픽이 12월 15일 12월 경제지표 보고서 「Undercurrents」를 발표했다.\n\nAI 노출이 큰 미국 산업의 시간당 생산성은 2022년 말 이후 20% 넘게 올라 노출이 작은 산업의 3%와 격차가 컸다. 그러나 AI 노출 직무와 그렇지 않은 직무 사이 실업·임금 차이는 팬데믹 이후 대체로 유지됐다. 노출이 큰 직무 종사자 34%는 최근 3개월 채용 둔화를 체감해 다른 직무의 25%보다 높았고, 4년제 대학 컴퓨팅 전공 등록은 2024년 이후 약 20% 줄었다."
   },
   {
    "date": "2026-12-21",
    "card_id": "c11",
    "order": 11,
-   "title": "골드만삭스, 주니어 뱅커 채용 최소 10% 축소 검토 — 확정은 아니다",
-   "kicker": "2028년 여름 인턴·경력직 이동 대상 · 트레이딩 제외 · 2027년 거래량에 좌우",
-   "category": "AI·직무",
-   "topic": "청년·중장년 고용",
-   "theme_key": "th-youth-employment",
-   "theme_label": "청년 고용",
-   "region": "global",
-   "track": "B",
-   "source_name": "Zacks",
-   "source_title": "Goldman Sachs Eyes Fewer Junior Bankers: Can AI Fill the Gap?",
-   "source_url": "https://www.zacks.com/stock/news/3046504/goldman-sachs-eyes-fewer-junior-bankers-can-ai-fill-the-gap",
-   "published_at": "2026-12-16",
-   "license_type": "PRESS",
-   "key_numbers": [
-    {
-     "label": "주니어 채용 축소 검토",
-     "value": "최소 10%",
-     "delta": "연간 채용 기준",
-     "period": "검토 단계"
-    },
-    {
-     "label": "효율성 비율",
-     "value": "59.4%",
-     "delta": "전년 동기 62.1%",
-     "period": "2026년 1~9월"
-    }
-   ],
-   "text": "블룸버그 보도를 전한 12월 16일 기사에 따르면 골드만삭스가 연간 주니어 투자은행 채용 축소를 검토 중이다.\n\n검토 폭은 최소 10%로, 다른 회사에서 옮겨 오는 경력 채용과 2028년 여름 인턴십 자리를 줄이는 방안이 거론됐다. 대상은 자문·금융 부서이며 트레이딩은 제외됐다. 최종 결정은 없었고 2027년 거래 활동에 따라 달라질 수 있다. 회사 측은 여름 채용 궤도에 실질적 변화는 없다고 밝혔다.",
-   "carried_from": {
-    "date": "2026-12-20",
-    "card_id": "c11"
-   }
-  },
-  {
-   "date": "2026-12-21",
-   "card_id": "c12",
-   "order": 12,
-   "title": "미국 대형은행, 뽑으면서 줄인다 — 뱅크오브아메리카 순감 3,000명·외부 채용 1만3,000명",
-   "kicker": "웰스파고 약 19만4,000명 · AI 프로그램 150개 이상 · 내부 이동 1만4,000명",
+   "title": "미국 11월 감축 발표 7만5,321건 중 AI 사유 28% — 2만992건",
+   "kicker": "10월 AI 사유 1,265건 · 올해 누적 14만2,393건 · 전체 감축은 전년보다 -41%",
    "category": "AI·직무",
    "topic": "AI와 직무",
    "theme_key": "th-ai-labor",
    "theme_label": "AI와 직무 재편",
    "region": "global",
    "track": "B",
-   "source_name": "Credit Union Daily",
-   "source_title": "Citing AI, Efficiencies, Two of the Nation's Biggest Banks Say More Jobs Cuts are Coming",
-   "source_url": "https://thecudaily.com/citing-ai-efficiencies-two-of-the-nations-biggest-banks-say-more-jobs-cuts-are-coming/",
-   "published_at": "2026-12-15",
-   "license_type": "PRESS",
+   "source_name": "챌린저, 그레이 앤드 크리스마스",
+   "source_title": "Challenger Report: November 2026 Job Cut Plans Rise 71%",
+   "source_url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/",
+   "published_at": "2026-12-03",
+   "license_type": "FACTS-ONLY",
    "key_numbers": [
     {
-     "label": "뱅크오브아메리카 순감",
-     "value": "3,000명",
-     "delta": "올해 전망",
-     "period": "2026년"
+     "label": "11월 감축 발표",
+     "value": "7만5,321건",
+     "delta": "10월 대비 +71%",
+     "period": "2026년 11월"
     },
     {
-     "label": "외부 채용",
-     "value": "1만3,000명",
-     "delta": "같은 기간",
-     "period": "2026년"
+     "label": "AI 사유 감축",
+     "value": "2만992건",
+     "delta": "전체의 28%",
+     "period": "2026년 11월"
     },
     {
-     "label": "내부 직무 이동",
-     "value": "1만4,000명",
-     "delta": "같은 기간",
-     "period": "2026년"
-    },
-    {
-     "label": "웰스파고 인력",
-     "value": "약 19.4만명",
-     "delta": "2019년 약 27.5만명",
-     "period": "2026년 12월"
+     "label": "AI 사유 누적",
+     "value": "14만2,393건",
+     "delta": "전체의 약 21%",
+     "period": "2026년 1~11월"
     }
    ],
-   "text": "뱅크오브아메리카와 웰스파고 CEO가 12월 9일 금융서비스 콘퍼런스에서 인력 계획을 밝혔다.\n\n뱅크오브아메리카는 올해 인력이 순기준 3,000명 줄지만 외부에서 1만3,000명을 채용했고 내부에서 1만4,000명을 새 직무로 옮겼다고 했다. AI 프로그램은 150개 이상 가동 중이며 내년 AI 투자를 두 배로 늘릴 계획이다. 웰스파고는 인력이 2019년 약 27만5,000명에서 약 19만4,000명으로 줄었고 4분기 퇴직 비용 증가를 예상했다.",
-   "carried_from": {
-    "date": "2026-12-20",
-    "card_id": "c12"
-   }
+   "text": "챌린저, 그레이 앤드 크리스마스가 12월 3일 11월 감축 발표 집계를 냈다.\n\n미국 기업이 11월 발표한 감축은 7만5,321건으로 10월 4만3,994건보다 71% 늘었고, 이 중 AI를 사유로 든 감축은 2만992건으로 전체의 28%였다. 10월 AI 사유는 1,265건에 그쳤다. 올해 누적 AI 사유 감축은 14만2,393건으로 전체의 약 21%지만, 전체 감축 발표는 전년 동기보다 41% 적다. 이는 기업이 밝힌 사유 집계이지 AI가 원인으로 검증된 수치는 아니다."
+  },
+  {
+   "date": "2026-12-21",
+   "card_id": "c12",
+   "order": 12,
+   "title": "미국 11월 고용 -6,000명, 실업률 4.0% — 장기실업이 28.0%",
+   "kicker": "실업자 690만명 · 27주 이상 실업 190만명 · 시간당 임금 전년 대비 +3.0%",
+   "category": "해외 노동시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "track": "A",
+   "source_name": "미국 노동통계국(BLS)",
+   "source_title": "The Employment Situation — November 2026",
+   "source_url": "https://www.bls.gov/news.release/empsit.nr0.htm",
+   "published_at": "2026-12-04",
+   "license_type": "PUBLIC-DOMAIN",
+   "key_numbers": [
+    {
+     "label": "비농업 고용 변화",
+     "value": "-6,000명",
+     "delta": "사실상 제자리",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "실업률",
+     "value": "4.0%",
+     "delta": "실업자 690만명",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "장기실업 비중",
+     "value": "28.0%",
+     "delta": "27주 이상 190만명",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "시간당 임금",
+     "value": "38.10달러",
+     "delta": "전년 대비 +3.0%",
+     "period": "2026년 11월"
+    }
+   ],
+   "text": "미국 노동통계국이 12월 4일 11월 고용상황을 발표했다.\n\n비농업 고용은 11월 6,000명 줄어 사실상 제자리였고 실업률은 4.0%, 실업자는 690만명이었다. 27주 이상 장기실업자는 190만명으로 전체 실업자의 28.0%를 차지했다. 민간 비농업 시간당 평균임금은 38.10달러로 전년보다 3.0% 올랐다."
   },
   {
    "date": "2026-12-21",
    "card_id": "c13",
    "order": 13,
-   "title": "미국 민간 고용, 주평균 1,250명까지 둔화 — ADP 4주 연속 하락",
-   "kicker": "10월 말 2만3,000명→11월 28일 주 1,250명 · 잠정치 · 다음 발표 12월 22일",
+   "title": "영국 실업률 4.7%로 내렸지만 빈자리 70만4,000개로 줄었다",
+   "kicker": "고용률 75.3% · 정규임금 +3.4% · 실업자 168만7,000명",
    "category": "해외 노동시장",
    "topic": "해외 노동시장",
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
    "track": "B",
-   "source_name": "ADP",
-   "source_title": "ADP National Employment Report Preliminary Estimate for November 28, 2026",
-   "source_url": "https://mediacenter.adp.com/ADP-National-Employment-Report-Preliminary-Estimate-for-November-28,-2026",
+   "source_name": "영국 통계청(ONS)",
+   "source_title": "Labour market overview, UK: December 2026",
+   "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/uklabourmarket/december2026/pdf",
    "published_at": "2026-12-15",
-   "license_type": "PRESS",
+   "license_type": "FACTS-ONLY",
    "key_numbers": [
     {
-     "label": "주간 고용 증가",
-     "value": "1,250명",
-     "delta": "4주 평균",
-     "period": "11월 28일 주"
+     "label": "실업률",
+     "value": "4.7%",
+     "delta": "직전 3개월 대비 -0.3%포인트",
+     "period": "2026년 8~10월"
     },
     {
-     "label": "직전 주 지표",
-     "value": "1만2,000명",
-     "delta": "4주 평균",
-     "period": "11월 21일 주"
+     "label": "빈자리",
+     "value": "70만4,000개",
+     "delta": "전년 대비 -2만7,000개",
+     "period": "2026년 9~11월"
     },
     {
-     "label": "10월 말 지표",
-     "value": "2만3,000명",
-     "delta": "4주 평균",
-     "period": "10월 31일 주"
+     "label": "정규임금 상승률",
+     "value": "3.4%",
+     "delta": "이전 3.6%",
+     "period": "2026년 8~10월"
     }
    ],
-   "text": "ADP가 12월 15일 11월 28일로 끝난 4주의 주간 고용 추정치를 발표했다.\n\n미국 민간 고용주는 4주 평균 주당 1,250명을 늘리는 데 그쳐 4주 연속 둔화했다. 같은 지표는 10월 31일 주 2만3,000명, 11월 7일 주 2만1,000명, 11월 14일 주 1만6,500명, 11월 21일 주 1만2,000명으로 내려왔다. ADP는 잠정치라 새 자료가 들어오면 바뀔 수 있다고 밝혔다.",
-   "carried_from": {
-    "date": "2026-12-20",
-    "card_id": "c13"
-   }
+   "text": "영국 통계청이 12월 15일 12월 노동시장 개관을 발표했다.\n\n8~10월 실업률은 4.7%로 직전 3개월보다 0.3%포인트, 전년보다 0.4%포인트 내렸고 고용률은 75.3%였다. 9~11월 빈자리는 70만4,000개로 직전 기간보다 3,000개, 전년보다 2만7,000개 줄었다. 보너스를 뺀 정규임금 상승률은 3.4%로 이전 3.6%에서 둔화했다."
   },
   {
    "date": "2026-12-21",
    "card_id": "c14",
    "order": 14,
-   "title": "일본 기업 인력 부족 지수 -38 — 내년 3월 -42로 더 깊어진다",
-   "kicker": "대기업 -30 · 중소기업 -42 · 소규모 비제조 -47 · 조사 9,067곳",
+   "title": "호주 취업자 +1만7,900명, 속은 시간제 +5만9,700·전일제 -4만1,800",
+   "kicker": "실업률 4.8% · 청년 실업률 11.2% · 과소취업률 6.3%",
    "category": "해외 노동시장",
    "topic": "해외 노동시장",
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
-   "track": "B",
-   "source_name": "CEO Magazine Poland",
-   "source_title": "Japan Tankan sentiment hits highest since 1991",
-   "source_url": "https://ceo.com.pl/en/japan-tankan-business-sentiment-investment-december-2026/",
-   "published_at": "2026-12-14",
-   "license_type": "PRESS",
+   "track": "A",
+   "source_name": "호주 통계청(ABS)",
+   "source_title": "Labour Force, Australia, November 2026",
+   "source_url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/nov-2026",
+   "published_at": "2026-12-17",
+   "license_type": "CC-BY-4.0",
    "key_numbers": [
     {
-     "label": "전 기업 고용조건 지수",
-     "value": "-38",
-     "delta": "9월과 동일",
-     "period": "2026년 12월"
+     "label": "취업자 변화",
+     "value": "+1만7,900명",
+     "delta": "전월 대비",
+     "period": "2026년 11월"
     },
     {
-     "label": "내년 3월 전망",
-     "value": "-42",
-     "delta": "전 기업",
-     "period": "2027년 3월"
+     "label": "전일제 변화",
+     "value": "-4만1,800명",
+     "delta": "전월 대비",
+     "period": "2026년 11월"
     },
     {
-     "label": "중소기업",
-     "value": "-42",
-     "delta": "전망 -46",
-     "period": "2026년 12월"
+     "label": "시간제 변화",
+     "value": "+5만9,700명",
+     "delta": "전월 대비",
+     "period": "2026년 11월"
     },
     {
-     "label": "소규모 비제조업",
-     "value": "-47",
-     "delta": "전망 -51",
-     "period": "2026년 12월"
+     "label": "실업률",
+     "value": "4.8%",
+     "delta": "청년 11.2%",
+     "period": "2026년 11월"
     }
    ],
-   "text": "일본은행이 12월 14일 12월 단칸 조사를 발표했다.\n\n전 기업 고용조건 지수는 -38로 9월과 같았다. 음수는 인력이 부족하다는 기업이 과잉이라는 기업보다 많다는 뜻이다. 대기업 -30, 중견기업 -38, 중소기업 -42였고 소규모 비제조업은 -47이었다. 내년 3월 전망은 전 기업 -42, 중소기업 -46으로 부족이 더 깊어질 것으로 봤다. 조사는 11월 10일부터 12월 11일까지 9,067곳을 대상으로 했다.",
-   "carried_from": {
-    "date": "2026-12-20",
-    "card_id": "c14"
-   }
+   "text": "호주 통계청이 12월 17일 11월 노동력 통계를 발표했다.\n\n계절조정 취업자는 11월 1만7,900명 늘어 1,473만1,100명이 됐고 실업률은 4.8%로 소폭 내렸다. 그러나 전일제는 4만1,800명 줄고 시간제가 5만9,700명 늘어 증가분은 시간제가 이끌었다. 청년 실업률은 11.2%, 과소취업률은 6.3%였다."
   },
   {
    "date": "2026-12-21",
    "card_id": "c15",
    "order": 15,
-   "title": "일본 실질임금 10개월 연속 상승, 폭은 0.9%로 둔화",
-   "kicker": "명목임금 31만699엔 +3.6% · 물가 지표 +2.8% · 잠정치",
+   "title": "캐나다 실업률 6.4%로 내렸지만 청년은 13.4% 그대로",
+   "kicker": "취업자 +2만4,000명 · 구직자 -5만7,000명 · 전일제 +4만7,000명",
+   "category": "해외 노동시장",
+   "topic": "청년·중장년 고용",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "global",
+   "track": "B",
+   "source_name": "로이터(Reuters)",
+   "source_title": "Canada's economy swings back to job growth after three months of losses",
+   "source_url": "https://www.kitco.com/news/off-the-wire/2026-12-04/canadas-economy-swings-back-job-growth-after-three-months-losses",
+   "published_at": "2026-12-04",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "실업률",
+     "value": "6.4%",
+     "delta": "10월 6.7%",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "청년 실업률",
+     "value": "13.4%",
+     "delta": "거의 변동 없음",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "취업자 변화",
+     "value": "+2만4,000명",
+     "delta": "전일제 +4만7,000명",
+     "period": "2026년 11월"
+    }
+   ],
+   "text": "캐나다 통계청의 11월 노동력조사가 12월 4일 발표됐다.\n\n취업자는 11월 2만4,000명 늘었고 실업률은 6.7%에서 6.4%로 내렸지만, 이는 구직자가 5만7,000명 줄어든 영향이 컸다. 전일제는 4만7,000명 늘고 시간제는 2만3,000명 줄었다. 15~24세 청년 실업률은 13.4%로 거의 변하지 않았다."
+  },
+  {
+   "date": "2026-12-21",
+   "card_id": "c16",
+   "order": 16,
+   "title": "유로존 실업률 6.6%로 올랐고 청년은 15.7% — 254만2,000명",
+   "kicker": "EU 실업률 6.2% · 유로존 실업자 1,163만2,000명 · 청년 전년 대비 +12만5,000명",
+   "category": "해외 노동시장",
+   "topic": "청년·중장년 고용",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "global",
+   "track": "A",
+   "source_name": "유로스타트(Eurostat)",
+   "source_title": "Euro area unemployment at 6.6%",
+   "source_url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-02122026-ap",
+   "published_at": "2026-12-02",
+   "license_type": "CC-BY-4.0",
+   "key_numbers": [
+    {
+     "label": "유로존 실업률",
+     "value": "6.6%",
+     "delta": "9월 6.5%",
+     "period": "2026년 10월"
+    },
+    {
+     "label": "유로존 청년 실업률",
+     "value": "15.7%",
+     "delta": "9월 15.6%",
+     "period": "2026년 10월"
+    },
+    {
+     "label": "EU 청년 실업률",
+     "value": "15.9%",
+     "delta": "9월 15.8%",
+     "period": "2026년 10월"
+    }
+   ],
+   "text": "유로스타트가 12월 2일 10월 실업 통계를 발표했다.\n\n유로존 계절조정 실업률은 10월 6.6%로 9월 6.5%, 전년 6.3%보다 올랐고 실업자는 1,163만2,000명이었다. 25세 미만 청년 실업률은 유로존 15.7%, EU 15.9%였고 유로존 청년 실업자는 254만2,000명으로 전년보다 12만5,000명 늘었다."
+  },
+  {
+   "date": "2026-12-21",
+   "card_id": "c17",
+   "order": 17,
+   "title": "미국 16개 주 최저임금 1월 1일 인상 — 660만명 넘게 오른다",
+   "kicker": "인상폭 시간당 0.26~1.27달러 · 미시간 15.00달러 도달 · 연방은 7.25달러 그대로",
    "category": "해외 노동시장",
    "topic": "임금·물가",
    "theme_key": "th-wage-income",
    "theme_label": "임금과 소득",
    "region": "global",
    "track": "B",
-   "source_name": "Kyodo News",
-   "source_title": "Japan's real wages rise 0.9% in October, up for 10th consecutive month",
-   "source_url": "https://english.kyodonews.net/articles/-/93769",
-   "published_at": "2026-12-08",
-   "license_type": "PRESS",
+   "source_name": "경제정책연구소(EPI)",
+   "source_title": "Sixteen states will raise their minimum wages on January 1, lifting pay for over 6.6 million workers",
+   "source_url": "https://www.epi.org/blog/sixteen-states-will-raise-their-minimum-wages-on-january-1-lifting-pay-for-over-6-6-million-workers/?utm_source=cision&utm_medium=email",
+   "published_at": "2026-12-10",
+   "license_type": "FACTS-ONLY",
    "key_numbers": [
     {
-     "label": "실질임금",
-     "value": "0.9%",
-     "delta": "10개월 연속 상승",
-     "period": "2026년 10월"
+     "label": "인상 주",
+     "value": "16개 주",
+     "delta": "2027년 1월 1일 시행",
+     "period": "2027년"
     },
     {
-     "label": "명목임금",
-     "value": "31만699엔",
-     "delta": "전년 대비 +3.6%",
-     "period": "2026년 10월"
+     "label": "영향 근로자",
+     "value": "660만명 초과",
+     "delta": "임금 증가 약 43억달러",
+     "period": "2027년"
     },
     {
-     "label": "물가 지표",
-     "value": "2.8%",
-     "delta": "실질임금 계산 기준",
-     "period": "2026년 10월"
-    }
-   ],
-   "text": "일본 후생노동성이 12월 8일 10월 매월근로통계 잠정치를 발표했다.\n\n실질임금은 전년 동월보다 0.9% 올라 10개월 연속 증가했지만 9월 수정치 2.0%에서 둔화해 1월 이후 가장 작은 폭이었다. 명목임금은 31만699엔으로 3.6% 올랐고, 실질임금 계산에 쓰는 물가 지표는 2.8% 올랐다. 3% 이상 명목임금 상승은 9개월 연속으로 34년여 만에 가장 길었다.",
-   "carried_from": {
-    "date": "2026-12-20",
-    "card_id": "c15"
-   }
-  },
-  {
-   "date": "2026-12-21",
-   "card_id": "c16",
-   "order": 16,
-   "title": "중남미 실업률 5.2%로 내렸지만 비공식 고용 46.9%는 제자리",
-   "kicker": "취업자 비율 약 60% · 비공식 고용 130만명 증가 · 성장 전망 2.0~2.3%",
-   "category": "해외 노동시장",
-   "topic": "해외 노동시장",
-   "theme_key": "th-global-labor",
-   "theme_label": "해외 노동시장",
-   "region": "global",
-   "track": "A",
-   "source_name": "국제노동기구(ILO)",
-   "source_title": "Employment gains lose momentum in Latin America and the Caribbean, ILO warns",
-   "source_url": "https://www.ilo.org/resource/news/employment-gains-lose-momentum-latin-america-and-caribbean-ilo-warns",
-   "published_at": "2026-12-09",
-   "license_type": "CC-BY-4.0",
-   "key_numbers": [
-    {
-     "label": "실업률",
-     "value": "5.2%",
-     "delta": "전년 5.3%",
-     "period": "2026년 2분기"
-    },
-    {
-     "label": "비공식 고용 비율",
-     "value": "46.9%",
-     "delta": "전년과 거의 동일",
-     "period": "2026년 상반기"
-    },
-    {
-     "label": "비공식 고용자 증가",
-     "value": "약 130만명",
-     "delta": "12개국 분석",
-     "period": "전년 동기 대비"
-    }
-   ],
-   "text": "ILO가 12월 9일 2026년 중남미·카리브 노동 개관을 발표했다.\n\n2026년 2분기 실업률은 5.3%에서 5.2%로 내렸지만 생산가능인구 중 취업자 비율은 100명당 약 60명으로 전년보다 낮아졌다. 상반기 비공식 고용 비율은 46.9%로 전년과 거의 같았고, 분석 대상 12개국 비공식 고용자는 약 130만명 늘었다. ILO는 2026년 성장 전망 2.0~2.3%로는 구조적 고용 과제를 넘기 어렵다고 봤다.",
-   "carried_from": {
-    "date": "2026-12-20",
-    "card_id": "c16"
-   }
-  },
-  {
-   "date": "2026-12-21",
-   "card_id": "c17",
-   "order": 17,
-   "title": "중국 청년 실업률 16.7%로 3개월 연속 하락 — 내년 졸업생 1,299만명 대기",
-   "kicker": "16~24세 재학생 제외 · 25~29세 7.4% · 도시 전체 5.1%",
-   "category": "해외 노동시장",
-   "topic": "청년·중장년 고용",
-   "theme_key": "th-youth-employment",
-   "theme_label": "청년 고용",
-   "region": "global",
-   "track": "B",
-   "source_name": "Lianhe Zaobao",
-   "source_title": "China’s youth unemployment rate falls for third straight month to 16.7% in November",
-   "source_url": "https://www.zaobao.com.sg/en/news/china/chinas-youth-unemployment-rate-falls-third-straight-month-16-7-november",
-   "published_at": "2026-12-18",
-   "license_type": "PRESS",
-   "key_numbers": [
-    {
-     "label": "16~24세 실업률",
-     "value": "16.7%",
-     "delta": "10월 17.2%",
-     "period": "2026년 11월"
-    },
-    {
-     "label": "25~29세 실업률",
-     "value": "7.4%",
-     "delta": "전월 대비 +0.1%포인트",
-     "period": "2026년 11월"
-    },
-    {
-     "label": "내년 졸업생",
-     "value": "1,299만명",
-     "delta": "올해보다 +29만명",
+     "label": "최대 인상폭",
+     "value": "시간당 1.27달러",
+     "delta": "미시간 15.00달러 도달",
      "period": "2027년"
     }
    ],
-   "text": "중국 국가통계국이 12월 17일 11월 고용 지표를 발표했다.\n\n재학생을 제외한 도시 16~24세 실업률은 11월 16.7%로 10월 17.2%에서 0.5%포인트 내렸고 전년보다도 0.2%포인트 낮았다. 25~29세는 7.4%로 소폭 올랐고 도시 전체 조사 실업률은 5.1%로 전월과 같았다. 내년 대학 졸업생은 올해보다 29만명 많은 1,299만명으로 예상돼 청년 구직 압력이 이어질 전망이다.",
-   "carried_from": {
-    "date": "2026-12-20",
-    "card_id": "c17"
-   }
+   "text": "경제정책연구소(EPI)가 16개 주의 2027년 1월 1일 최저임금 인상을 분석했다.\n\n16개 주가 2027년 1월 1일 최저임금을 올려 660만명이 넘는 근로자의 임금이 오르고 전체 임금 증가액은 약 43억달러로 추정된다. 인상폭은 네브래스카 시간당 0.26달러부터 미시간 1.27달러까지이며 미시간은 15.00달러에 도달한다. 연방 최저임금은 7.25달러로 그대로다."
   },
   {
    "date": "2026-12-20",
