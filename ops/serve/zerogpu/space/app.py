@@ -320,7 +320,11 @@ model = AutoModelForCausalLM.from_pretrained(MODEL_ID, torch_dtype=torch.bfloat1
 if ADAPTER_ID:
     from peft import PeftModel
     print(f"[witw] LoRA 어댑터 병합: {ADAPTER_ID}")
-    model = PeftModel.from_pretrained(model, ADAPTER_ID).merge_and_unload()
+    # ZeroGPU 스페이스에서는 torch.cuda.is_available() 가 참으로 에뮬레이션돼 peft 의 infer_device() 가
+    # "cuda" 를 고른다 → @spaces.GPU 밖(모듈 적재 시점)에서 safetensors 가 어댑터를 CUDA 로 올리려다
+    # `RuntimeError: No CUDA GPUs are available` 로 죽는다(2026-12-22 실측). CPU 에서 읽어 병합한 뒤
+    # 바로 아래 `.to("cuda")` 로 넘긴다. 토큰은 스페이스 Secret `HF_TOKEN` 을 huggingface_hub 이 환경변수에서 읽는다.
+    model = PeftModel.from_pretrained(model, ADAPTER_ID, torch_device="cpu").merge_and_unload()
 # ZeroGPU 규칙: 모델은 모듈 범위에서 .to("cuda") 로 올린다(문자열 "cuda" 고정 — 기기 번호 금지).
 # spaces 가 심은 CUDA 에뮬레이션 덕에 GPU 없이도 통과하고, 첫 GPU 호출 때 VRAM으로 흘러든다.
 model = model.to("cuda")
