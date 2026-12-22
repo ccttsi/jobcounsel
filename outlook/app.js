@@ -11,6 +11,8 @@
   function safeUrl(u) { return /^https?:\/\//i.test(String(u || '')) ? String(u) : ''; }
   function validDate(s) { return /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')); }
   function slash(d) { return String(d || '').replace(/-/g, '/'); }
+  function md(d) { return String(d || '').slice(5).replace('-', '/'); }
+  function todayKst() { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); }
   function fmt(v) { return Number(v).toLocaleString('ko-KR', { maximumFractionDigits: 2 }); }
   function reduced() { return document.documentElement.hasAttribute('data-jc-imm') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
 
@@ -27,8 +29,14 @@
     var its = items(), cur = its[UI.item] || {};
     var on = {}; its.forEach(function (it, i) { if (on[it.driver] == null) on[it.driver] = i; });
     var n = Object.keys(on).length;
+    /* 「오늘」은 지면을 연 날과 어긋난다 — 지면 날짜 기준으로 적고, 최신 지면과 오늘의 관계를 한 줄로 푼다. */
+    var ds = datesAsc(), latest = ds[ds.length - 1] || UI.date, today = todayKst();
+    var rel = '';
+    if (latest && UI.date === latest && today > latest) rel = '최신 지면 ' + md(latest) + ' · 오늘 지면 준비 중';
+    else if (latest && UI.date && UI.date !== latest) rel = '보고 있는 지면 ' + md(UI.date) + ' · 최신 지면 ' + md(latest);
     return '<section class="compass" aria-label="아홉 동인">' +
-      '<div class="cp-h"><b>아홉 동인</b><span class="num">오늘 ' + n + ' / ' + drivers().length + '</span></div>' +
+      '<div class="cp-h"><b>아홉 동인</b><span class="num">이 지면 ' + n + ' / ' + drivers().length + '</span></div>' +
+      (rel ? '<p class="cp-rel num">' + esc(rel) + '</p>' : '') +
       '<div class="cp-g">' + drivers().map(function (d) {
         var has = on[d.id] != null;
         if (!has) return '<button type="button" class="cp off" disabled aria-label="' + esc(d.name) + ' — 이 날은 칼럼이 없습니다"><i class="num">' + esc(d.no) + '</i><b>' + esc(d.short) + '</b></button>';
@@ -52,22 +60,30 @@
     var e = (DAY && DAY.edition) || {};
     return '<div class="mstrip">' +
       '<button type="button" class="ms-b" data-day="-1" aria-label="이전 지면"' + (i > 0 ? '' : ' disabled') + '>‹</button>' +
-      '<button type="button" class="ms-c" data-sheet="days" aria-haspopup="dialog"><b class="num">' + esc(slash(UI.date)) + ' ' + esc(e.weekday || '') + '</b><span>지난 지면 ' + ds.length + '일 · 누르면 목록</span></button>' +
+      '<button type="button" class="ms-c" data-sheet="days" aria-haspopup="dialog"><b class="num">' + esc(slash(UI.date)) + ' ' + esc(e.weekday || '') + '</b><span>전체 지면 ' + ds.length + '일치(최신 포함) · 누르면 목록</span></button>' +
       '<button type="button" class="ms-b" data-day="1" aria-label="다음 지면"' + (i >= 0 && i < ds.length - 1 ? '' : ' disabled') + '>›</button>' +
       '</div>';
   }
 
+  function dayBtn(d, latest) {
+    var cur = d.date === UI.date, isLatest = d.date === latest;
+    var bdg = cur ? (isLatest ? '최신 · 현재' : '현재 지면') : (isLatest ? '최신' : '');
+    return '<li><button type="button" data-open="' + esc(d.date) + '" aria-current="' + cur + '">' +
+      '<b class="num">' + esc(md(d.date)) + ' ' + esc(d.weekday || '') + '</b>' +
+      '<span>' + (bdg ? '<em class="bdg' + (cur ? ' cur' : '') + '">' + bdg + '</em> ' : '') + esc(d.title) + '</span>' +
+      '</button></li>';
+  }
   function dayList(limit) {
     var idx = indexDesc();
     if (limit) idx = idx.slice(0, limit);
-    return idx.map(function (d) {
-      return '<li><button type="button" data-open="' + esc(d.date) + '" aria-current="' + (d.date === UI.date) + '"><b class="num">' + esc(d.date.slice(5).replace('-', '/')) + ' ' + esc(d.weekday || '') + '</b><span>' + esc(d.title) + '</span></button></li>';
-    }).join('');
+    var ds = datesAsc(), latest = ds[ds.length - 1] || '';
+    return idx.map(function (d) { return dayBtn(d, latest); }).join('');
   }
 
   function renderRail() {
+    var n = arr(DATA && DATA.archive_dates).length;
     $('rail').innerHTML = compass() + strip() +
-      '<div class="rail-h"><b>지난 지면</b><button type="button" data-sheet="days" aria-haspopup="dialog">모두 보기</button></div>' +
+      '<div class="rail-h"><b>전체 지면 <span class="rail-c num">' + n + '일치(최신 포함)</span></b><button type="button" data-sheet="days" aria-haspopup="dialog">모두 보기</button></div>' +
       '<ul class="days">' + dayList(8) + '</ul>';
   }
 
@@ -217,7 +233,7 @@
       '<section class="card"><h4>이 지면의 칼럼</h4><ol class="toc">' + its.map(function (it, i) {
         return '<li><button type="button" data-item="' + i + '" aria-current="' + (i === UI.item) + '"><b class="num">' + pad(i + 1) + '</b><span>' + esc(it.title) + '</span></button></li>';
       }).join('') + '</ol></section>' +
-      '<section class="card"><h4>동인별 칼럼 · ' + arr(DATA.archive_dates).length + '일</h4><ul class="bars">' + drivers().map(function (d) {
+      '<section class="card"><h4>동인별 칼럼 · 지면 ' + arr(DATA.archive_dates).length + '일치(최신 포함)</h4><ul class="bars">' + drivers().map(function (d) {
         var v = counts[d.id] || 0;
         return '<li><span>' + esc(d.short) + '</span><span class="tr"><i style="transform:scaleX(' + (v / mx).toFixed(3) + ')"></i></span><b class="num">' + v + '</b></li>';
       }).join('') + '</ul><p class="note" style="margin-top:6px">칼럼 ' + total + '편. 자료가 없던 날의 동인은 세지 않았습니다.</p></section>' +
@@ -226,7 +242,7 @@
 
   function renderMast() {
     var e = (DAY && DAY.edition) || {}, its = items(), it = its[UI.item] || {};
-    $('mDate').textContent = slash(e.date) + ' ' + (e.weekday || '');
+    $('mDate').textContent = slash(e.date) + ' ' + (e.weekday || '') + (e.no ? ' · 제' + e.no + '호' : '');
     $('mRead').textContent = (e.reading_minutes || 5) + '분 읽기';
     $('mDekNo').textContent = its.length ? pad(UI.item + 1) : '';
     var tx = $('mDek'), sub = it.subtitle || it.title || '';
@@ -280,7 +296,8 @@
     s.setAttribute('role', 'dialog');
     s.setAttribute('aria-modal', 'true');
     s.setAttribute('aria-label', title);
-    s.innerHTML = '<div class="sheet-in"><div class="sh-h"><b>' + esc(title) + '</b><button type="button" class="sh-x" data-close>닫기</button></div>' + html + '</div>';
+    /* 머리(제목·닫기)는 스크롤 밖에 고정하고 본문(.sh-bd)만 굴린다 — 목록이 길어도 닫기 단추가 화면을 벗어나지 않는다. */
+    s.innerHTML = '<div class="sheet-in"><div class="sh-h"><b>' + esc(title) + '</b><button type="button" class="sh-x" data-close>닫기</button></div><div class="sh-bd">' + html + '</div></div>';
     document.body.appendChild(s);
     document.documentElement.style.setProperty('--sw', (window.innerWidth - document.documentElement.clientWidth) + 'px');
     document.documentElement.classList.add('is-locked');
@@ -290,8 +307,33 @@
       var dr = e.target.closest('[data-driver]');
       if (dr) { closeSheet(); sheetDriver(dr.getAttribute('data-driver')); return; }
       var o = e.target.closest('[data-open]');
-      if (o) { var date = o.getAttribute('data-open'), oi = o.getAttribute('data-oi'); closeSheet(); openAt(date, oi); }
+      if (o) { var date = o.getAttribute('data-open'), oi = o.getAttribute('data-oi'); closeSheet(); openAt(date, oi); return; }
+      var jp = e.target.closest('[data-mon]');
+      if (jp) {
+        var sec = s.querySelector('[data-mg="' + jp.getAttribute('data-mon') + '"]');
+        Array.prototype.forEach.call(s.querySelectorAll('.mchip'), function (c) {
+          if (c === jp) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
+        });
+        if (sec) sec.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
+      }
     });
+    /* 월 구간을 손으로 굴려도 지금 보고 있는 달 칩이 켜지게 한다. */
+    var bd0 = s.querySelector('.sh-bd');
+    if (bd0 && bd0.querySelector('.mg')) {
+      var chips0 = s.querySelectorAll('.mchip'), raf = 0;
+      bd0.addEventListener('scroll', function () {
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = 0;
+          var bdR = bd0.getBoundingClientRect(), curKey = '', secs = bd0.querySelectorAll('.mg');
+          Array.prototype.forEach.call(secs, function (m) { if (m.getBoundingClientRect().top <= bdR.top + 58) curKey = m.getAttribute('data-mg'); });
+          if (!curKey && secs.length) curKey = secs[0].getAttribute('data-mg');
+          Array.prototype.forEach.call(chips0, function (c) {
+            if (c.getAttribute('data-mon') === curKey) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
+          });
+        });
+      }, { passive: true });
+    }
   }
   function openAt(date, itemId) {
     var idx = arr(DATA.archive_index).filter(function (d) { return d.date === date; })[0];
@@ -300,7 +342,31 @@
     if (date === UI.date) { UI.dir = order >= UI.item ? 1 : -1; UI.item = order; UI.open = false; render(true); }
     else loadDay(date, order);
   }
-  function sheetDays() { openSheet('지난 지면 · ' + arr(DATA.archive_dates).length + '일', '<ul class="res days">' + dayList(0) + '</ul>'); }
+  function monthsDesc() {
+    var groups = [], map = {};
+    indexDesc().forEach(function (d) {
+      var key = d.date.slice(0, 7);
+      if (!map[key]) { map[key] = { key: key, y: d.date.slice(0, 4), m: +d.date.slice(5, 7), days: [] }; groups.push(map[key]); }
+      map[key].days.push(d);
+    });
+    return groups;
+  }
+  function sheetDays() {
+    var idx = indexDesc(), gs = monthsDesc(), ds = datesAsc(), latest = ds[ds.length - 1] || '';
+    var years = {}; gs.forEach(function (g) { years[g.y] = 1; });
+    var multiYear = Object.keys(years).length > 1;
+    var chips = gs.map(function (g) {
+      var label = (multiYear ? g.y + '년 ' : '') + g.m + '월';
+      return '<button type="button" class="mchip" data-mon="' + g.key + '"' + (g === gs[0] ? ' aria-current="true"' : '') +
+        ' aria-label="' + g.y + '년 ' + g.m + '월 · ' + g.days.length + '개 지면으로 이동"><span>' + esc(label) + '</span> <span class="n num">· ' + g.days.length + '</span></button>';
+    }).join('');
+    var sections = gs.map(function (g) {
+      return '<section class="mg" id="mg-' + g.key + '" data-mg="' + g.key + '" aria-labelledby="mg-h-' + g.key + '">' +
+        '<h4 class="mg-h" id="mg-h-' + g.key + '"><span>' + g.y + '년 ' + g.m + '월</span><em class="num">' + g.days.length + '개 지면</em></h4>' +
+        '<ul class="res days">' + g.days.map(function (d) { return dayBtn(d, latest); }).join('') + '</ul></section>';
+    }).join('');
+    openSheet('전체 지면 · ' + idx.length + '일치(최신 포함)', '<div class="mchips" aria-label="월별 구간으로 이동">' + chips + '</div>' + sections);
+  }
   function sheetDriver(id) {
     var d = driverOf(id), rows = [];
     indexDesc().forEach(function (day) {
