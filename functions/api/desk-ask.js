@@ -452,11 +452,15 @@ export async function onRequestPost(context) {
   if (/^[A-Za-z0-9._-]{20,}$/.test(token)) {
     const byok = await byokAsk(token, q, ev, map, route, graph, prev);
     if (byok) {
+      /* 근거 없음 가드는 내 키(BYOK) 응답에도 같은 자리에서 건다 — 비서 서버가 한 번, 여기서 한 번 더. */
+      const cb = CHECK.check(String(byok.answer), Array.isArray(byok.references) ? byok.references : [],
+        { evidenceCount: ev.length });
       return json({
         ok: true,
-        answer: withTrainingTotal(withGovPlanNote(String(byok.answer), ev), q, ev).slice(0, 4000),
-        references: withToolRefs(Array.isArray(byok.references) ? byok.references : [], toolPages),
-        checked: byok.checked,
+        answer: withTrainingTotal(withGovPlanNote(cb.answer, ev), q, ev).slice(0, 4000),
+        references: cb.evidenceGuard === 'blocked' ? [] : withToolRefs(cb.references, toolPages),
+        checked: cb.fixed,
+        evidenceGuard: cb.evidenceGuard || undefined,
         qtype: byok.qtype || '',
         provider: byok.provider === 'gemini' ? 'byok' : String(byok.provider || 'byok'),
         model: String(byok.model || ''),
@@ -531,12 +535,14 @@ export async function onRequestPost(context) {
   const { answer, refs } = splitRefs(reply.text);
   if (!answer) return fallback('empty');
   const picked = refs.length ? ev.filter((e) => refs.includes(e.id)) : ev.slice(0, 2);
-  const c = CHECK.check(answer, picked.map((e) => ({ title: e.title, sector: e.sector, url: e.url, snippet: e.snippet })));
+  const c = CHECK.check(answer, picked.map((e) => ({ title: e.title, sector: e.sector, url: e.url, snippet: e.snippet })),
+    { evidenceCount: ev.length });
   return json({
     ok: true,
     answer: withTrainingTotal(withGovPlanNote(c.answer, ev), q, ev).slice(0, 4000),
-    references: withToolRefs(c.references, toolPages),
+    references: c.evidenceGuard === 'blocked' ? [] : withToolRefs(c.references, toolPages),
     checked: c.fixed,
+    evidenceGuard: c.evidenceGuard || undefined,
     qtype,
     provider: reply.model === WORKERS_AI ? 'workers-ai' : (reply.model === ZEROGPU_MODEL ? 'zerogpu' : 'groq'),
     model: reply.model,

@@ -33,6 +33,76 @@
    "expect_first": ["triage", "manual"],
    "forbid_first": ["kdt-calc"],
    "why": "지도 2순위 kdt-calc 이 검색 1위 triage 보다 낮은데도 앞자리를 갖고 있었다 — 상담 근거(triage·manual)가 앞에 선다."
+  },
+  {
+   "id": "chk-law-01",
+   "q": "주휴수당 제도 설명해 줘",
+   "expect_first": ["law"],
+   "expect_find": ["근로기준법 제55조", "근로기준법 제18조", "주휴수당 — 15시간 기준"],
+   "expect_evidence_title": ["주휴수당 — 15시간 기준"],
+   "why": "2026-12-22 — 상담 갈래로 가는 주휴수당 질문에도 근로기준법 제55조(휴일)와 제18조(15시간 기준) 조각이 찾기 결과에 있어야 한다."
+  },
+  {
+   "id": "chk-law-02",
+   "q": "근로기준법 제18조 단시간근로자 15시간 미만",
+   "expect_first": ["law"],
+   "expect_find": ["근로기준법 제18조"],
+   "expect_evidence_title": ["근로기준법 제18조"],
+   "why": "법전에 새로 넣은 단시간근로자 조문이 실제 근거 1번 자리로 잡히는지 본다."
+  },
+  {
+   "id": "chk-law-03",
+   "q": "실업급여 기초일액 상한 11만3500원",
+   "expect_within": { "sectors": ["law", "pay-calc"], "top": 2 },
+   "expect_find": ["고용보험법 영 제68조", "고용보험법 제45조", "고용보험법 제46조"],
+   "expect_evidence_title": ["고용보험법 영 제68조"],
+   "why": "근거 조각에 빠져 있던 고용보험법 기초일액 조문·시행령 상한액이 검색과 근거에 닿는지 본다."
+  },
+  {
+   "id": "chk-law-04",
+   "q": "직장 내 괴롭힘 신고 조사",
+   "expect_within": { "sectors": ["law"], "top": 2 },
+   "expect_find": ["근로기준법 제76조의3", "근로기준법 제76조의2"],
+   "expect_evidence_title": ["근로기준법 제76조의3"],
+   "why": "직장 내 괴롭힘 금지·조치 조문이 새로 들어와 상담 질문의 근거 제목에 잡히는지 본다."
+  },
+  {
+   "id": "chk-law-05",
+   "q": "주휴수당은 주 몇 시간 이상 일하면 받나요?",
+   "expect_first": ["law"],
+   "expect_find": ["근로기준법 제18조", "근로기준법 제55조"],
+   "why": "«몇 시간 이상» 질문의 찾기 결과에 15시간 기준을 가진 제18조 조각이 포함되는지 본다(계산 툴과 상담 갈래 양쪽의 근거)."
+  },
+  {
+   "id": "chk-new-01",
+   "q": "공고문에 수습 3개월 80% 지급이라고 되어 있어요",
+   "expect_first": ["posting"],
+   "expect_find": ["공고 점검 — 수습 감액 범위 초과"],
+   "why": "공고문 법령 점검대의 신호 조각이 새로 커버리지에 들어와 찾기 결과에 보인다."
+  },
+  {
+   "id": "chk-new-02",
+   "q": "흥미 코드 R형 상담 질문",
+   "expect_within": { "sectors": ["typetalk"], "top": 2 },
+   "expect_evidence_title": ["흥미·성격 대화 가이드"],
+   "expect_find": ["흥미 유형 — R 현실형"],
+   "why": "흥미·성격 대화 가이드 섹터가 근거 조각으로 답해질 수 있는지 본다."
+  },
+  {
+   "id": "chk-new-03",
+   "q": "장점 단점 바꿔 말하기",
+   "expect_first": ["trait-flip"],
+   "expect_evidence_title": ["장점 ↔ 단점 뒤집기"],
+   "expect_find": ["장점 ↔ 단점 뒤집기"],
+   "why": "장점·단점 뒤집기 섹터의 개요 조각이 대표 질문에 닿는지 본다."
+  },
+  {
+   "id": "chk-new-04",
+   "q": "대학원 등록금 지원 BK21",
+   "expect_first": ["grad"],
+   "expect_evidence_title": ["대학원 재정 — BK21"],
+   "expect_find": ["대학원 재정 — BK21"],
+   "why": "대학원 탐구생활 섹터의 재정 조각이 질문에 근거로 붙는지 본다."
   }
  ]
 }

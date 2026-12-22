@@ -13,9 +13,13 @@ const CHECK = require(path.join(ROOT, 'supabase', 'functions', 'assistant-proxy'
 const input = JSON.parse(fs.readFileSync(0, 'utf8'));
 const caseBad = [];
 for (const c of input.cases || []) {
-  const r = CHECK.check(c.answer, c.references || []);
+  const opts = c.evidenceCount != null ? { evidenceCount: c.evidenceCount } : undefined;
+  const r = CHECK.check(c.answer, c.references || [], opts);
   const e = c.expect || {};
   const bad = [];
+  if (e.evidenceGuard != null && (r.evidenceGuard || '') !== e.evidenceGuard) {
+    bad.push('근거 가드 ' + JSON.stringify(r.evidenceGuard || '') + ' ≠ ' + JSON.stringify(e.evidenceGuard));
+  }
   if (e.unchanged && r.answer !== c.answer) bad.push('답이 바뀌었다');
   if (e.exact != null && r.answer !== e.exact) bad.push('답이 다르다: ' + JSON.stringify(r.answer.slice(0, 120)));
   for (const s of e.contains || []) if (r.answer.indexOf(s) < 0) bad.push('빠짐: ' + s);

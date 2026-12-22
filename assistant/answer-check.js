@@ -26,8 +26,17 @@
 (function (root) {
   'use strict';
 
-  var VERSION = 'witw-assist-check/1.0.0';
+  var VERSION = 'witw-assist-check/1.1.0';
   var MAX_ANSWER = 4000;          // 서버·기록함이 받는 답 길이(넘으면 저장 때 잘린다)
+
+  /* ── 0. 근거 없음 가드 (2026-12-22) ──────────────────────────────
+     화면이 보낸 <evidence> 가 비었는데 모델이 법령·수치를 말하면 그대로 내보내지 않는다.
+     확실한 숫자·조문·법령 이름·자료실 링크가 하나라도 있으면 답을 보류하고, 그 밖의
+     일반 안내에는 «근거 없음» 주의 한 줄만 붙인다. 계산 툴·거절·정상 근거 호출은
+     options.evidenceCount 가 없거나 0이 아니므로 이 갇를 지나지 않는다. */
+  var NO_EVIDENCE_ANSWER = '자료실에서 이 질문에 맞는 근거를 찾지 못했어요. 근거 없이 금액·기간·법령을 지어낼 수 없어 답을 보류합니다. 질문을 조금 더 구체적으로 적거나 자료실 검색에서 관련 조문·도구를 확인해 주세요.';
+  var NO_EVIDENCE_NOTE = '\n\n※ 연결된 자료실 근거가 없는 답입니다 — 금액·기간·법령은 자료실이나 관할 기관에서 확인하세요.';
+  var RISKY_NO_EVIDENCE = /(?:\d[\d,]*(?:\.\d+)?\s*(?:원|시간|일|주|개월|년|%|퍼센트|명|회|만원|천원|세|살|쪽|페이지)|\d{4}\s*년|제\s*\d+\s*조(?:의\s*\d+)?|(?:법률|대통령령|고용노동부령|고시|시행령|시행규칙)\s*제?\s*\d+|(?:근로기준법|최저임금법|고용보험법|근로자퇴직급여\s*보장법|남녀고용평등|기간제\s*및\s*단시간|산업재해보상보험법|채용절차의\s*공정화|직업안정법|구직자\s*취업촉진)|(?:^|[\s(])\.\/[a-z0-9-]+\/)/;
 
   /* 금액·요율·시간 한 덩이 — 10,320 / 1,234,567 / 215만 / 215만 6,880 / 4.75% / 209시간 */
   var NUM = '((?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\s*만(?:\\s*(?:\\d{1,3}(?:,\\d{3})+|\\d+))?)?)';
@@ -236,9 +245,19 @@
 
   /* ── 공개 API ────────────────────────────────────────────── */
 
-  function check(answer, references) {
+  function check(answer, references, options) {
     var text = String(answer == null ? '' : answer);
     var refs = Array.isArray(references) ? references.slice(0, 3) : [];
+    /* ⓪ 근거 없음 — 법령·수치를 지어내는 응답을 막는다. */
+    if (options && Number(options.evidenceCount) === 0) {
+      if (RISKY_NO_EVIDENCE.test(text)) {
+        return { v: VERSION, answer: NO_EVIDENCE_ANSWER, references: [],
+          fixed: { numbers: 0, links: 0 }, groups: [], evidenceGuard: 'blocked' };
+      }
+      var noted = /근거가 없는 답/.test(text) ? text : (text ? text + NO_EVIDENCE_NOTE : NO_EVIDENCE_ANSWER);
+      return { v: VERSION, answer: noted, references: [],
+        fixed: { numbers: 0, links: 0 }, groups: [], evidenceGuard: 'noted' };
+    }
     var d = data();
     if (!d) return { v: VERSION, answer: text, references: refs, fixed: { numbers: 0, links: 0 }, groups: [] };
 
@@ -252,6 +271,7 @@
       references: kept,
       fixed: { numbers: numbers.fixed, links: links.removed + dropped },
       groups: numbers.groups,
+      evidenceGuard: '',
     };
   }
 

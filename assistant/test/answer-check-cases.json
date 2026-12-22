@@ -215,6 +215,52 @@
       "note": "«최저임금 위반»만 있고 시급·시간급 문맥이 없으면 붙이지 않는다(지면 글 오탐 0 — 법전·수습 명세서 글 2건이 여기서 걸렸다)",
       "answer": "수습 감액이 3개월 안의 10%를 넘으면 최저임금 위반입니다. 노동청에 진정할 수 있습니다.",
       "expect": { "unchanged": true, "numbers": 0, "links": 0 }
+    },
+    {
+      "id": "no-evidence-block-number",
+      "note": "근거가 비었는데 모델이 법정 수치를 지어내면 답을 보류한다(2026-12-22)",
+      "answer": "주휴수당은 주 15시간 이상 일하면 받습니다.",
+      "evidenceCount": 0,
+      "references": [{ "title": "가짜 근거", "url": "./law/" }],
+      "expect": {
+        "contains": ["근거를 찾지 못했어요", "답을 보류합니다"],
+        "absent": ["15시간", "받습니다"],
+        "evidenceGuard": "blocked",
+        "refs": []
+      }
+    },
+    {
+      "id": "no-evidence-block-citation",
+      "note": "근거가 비었는데 법령 조문·법 이름을 인용하면 답을 보류한다",
+      "answer": "근로기준법 제55조에 따라 1주에 평균 1회 이상 유급휴일을 주어야 합니다.",
+      "evidenceCount": 0,
+      "expect": {
+        "contains": ["근거를 찾지 못했어요"],
+        "absent": ["근로기준법", "제55조"],
+        "evidenceGuard": "blocked",
+        "refs": []
+      }
+    },
+    {
+      "id": "no-evidence-note-safe",
+      "note": "근거가 비어도 수치·법령이 없는 일반 안내에는 주의 한 줄만 붙인다",
+      "answer": "질문을 조금 더 구체적으로 적어 주세요.",
+      "evidenceCount": 0,
+      "expect": {
+        "contains": ["질문을 조금 더 구체적으로 적어 주세요.", "근거가 없는 답입니다"],
+        "evidenceGuard": "noted",
+        "refs": []
+      }
+    },
+    {
+      "id": "evidence-present-not-guarded",
+      "note": "근거가 있을 때는 종전처럼 수치를 고치거나 그대로 둔다 — 근거 없음 가드가 건드리지 않는다",
+      "answer": "주휴수당은 4주를 평균한 1주 소정근로시간이 15시간 이상이면 받습니다.",
+      "evidenceCount": 1,
+      "expect": {
+        "absent": ["근거가 없는 답입니다", "답을 보류합니다"],
+        "evidenceGuard": ""
+      }
     }
   ]
 }
