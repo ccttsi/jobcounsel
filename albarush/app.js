@@ -2819,8 +2819,8 @@ function bindEvents() {
     const p = engine.getState().pace || 'normal';
     const paused = Boolean(engine.getState().paused);
     if ($('hudPaceBtn')) $('hudPaceBtn').textContent = compact ? (PACE_SHORT[p] || '보통') : `속도: ${PACE_LABELS[p] || '보통'}`;
-    if ($('bgmBtn')) $('bgmBtn').textContent = compact ? (bgmMutedUi ? '♪NO' : '♪ON') : (bgmMutedUi ? '음악 끔' : '음악 켬');
-    if ($('sfxBtn')) $('sfxBtn').textContent = compact ? (sfxMutedUi ? 'FX×' : 'FXO') : (sfxMutedUi ? '효과음 끔' : '효과음 켬');
+    if ($('bgmBtn')) $('bgmBtn').textContent = compact ? (bgmMutedUi ? '♪꺼짐' : '♪켜짐') : (bgmMutedUi ? '음악 꺼짐' : '음악 켜짐');
+    if ($('sfxBtn')) $('sfxBtn').textContent = compact ? (sfxMutedUi ? 'FX꺼짐' : 'FX켜짐') : (sfxMutedUi ? '효과음 꺼짐' : '효과음 켜짐');
     if ($('pauseBtn')) $('pauseBtn').textContent = compact ? (paused ? '▶' : '⏸') : (paused ? '계속하기' : '일시정지');
     if ($('saveBtn')) $('saveBtn').textContent = '저장';
     if ($('accountBtn')) $('accountBtn').textContent = compact ? '계정' : '저장 계정';
