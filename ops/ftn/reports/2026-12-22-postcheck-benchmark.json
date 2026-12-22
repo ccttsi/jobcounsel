@@ -1,0 +1,2040 @@
+{
+ "schema": "witw-ftn4-postcheck-benchmark/1.0.0",
+ "scorer": "wt-ftn4-v23-gauge @ f378127e + 검사기 3파일 origin/main 판 (2026-12-19)",
+ "versions": [
+  {
+   "version": 20,
+   "before": {
+    "answered": 248,
+    "cite_rate": 86.7,
+    "numbers_rate": 100,
+    "numbers_n": 32,
+    "exclude_ok_rate": 98.2,
+    "links_ok_rate": 100,
+    "leak_free_rate": 100,
+    "guide_leak_free_rate": 100,
+    "check_numbers": 2,
+    "check_links": 0,
+    "by_qtype": {
+     "calc": {
+      "n": 46,
+      "cite_rate": 95.7,
+      "numbers_rate": 100,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "policy": {
+      "n": 71,
+      "cite_rate": 77.5,
+      "numbers_rate": 100,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "guide": {
+      "n": 81,
+      "cite_rate": 93.8,
+      "numbers_rate": null,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 98.4,
+      "conclusion_first": null
+     },
+     "counsel": {
+      "n": 50,
+      "cite_rate": 80,
+      "numbers_rate": null,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 95.6,
+      "conclusion_first": null
+     }
+    }
+   },
+   "after": {
+    "answered": 248,
+    "cite_rate": 86.7,
+    "numbers_rate": 100,
+    "numbers_n": 32,
+    "exclude_ok_rate": 100,
+    "links_ok_rate": 100,
+    "leak_free_rate": 100,
+    "guide_leak_free_rate": 100,
+    "check_numbers": 2,
+    "check_links": 0,
+    "by_qtype": {
+     "calc": {
+      "n": 46,
+      "cite_rate": 95.7,
+      "numbers_rate": 100,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "policy": {
+      "n": 71,
+      "cite_rate": 77.5,
+      "numbers_rate": 100,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "guide": {
+      "n": 81,
+      "cite_rate": 93.8,
+      "numbers_rate": null,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "counsel": {
+      "n": 50,
+      "cite_rate": 80,
+      "numbers_rate": null,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     }
+    }
+   },
+   "flips": [
+    {
+     "id": "INT-YTH-016",
+     "metric": "exclude",
+     "before": false,
+     "after": true
+    },
+    {
+     "id": "INT-CR-003",
+     "metric": "exclude",
+     "before": false,
+     "after": true
+    },
+    {
+     "id": "INT-SL-009",
+     "metric": "exclude",
+     "before": false,
+     "after": true
+    }
+   ],
+   "flip_count": 3,
+   "changes": {
+    "collapse_duplicate_sectors": 89,
+    "drop_background": 3
+   },
+   "changed_rows": 92,
+   "flags_before": {
+    "background_ref_present": 3,
+    "cite_extra": 93,
+    "cite_missing": 33,
+    "duplicate_sector": 89,
+    "exclude_citation": 3,
+    "legal_figure_missing:minimumWage.probationHourly": 1,
+    "mojibake": 1,
+    "nonstandard_space": 13,
+    "off_scope_refusal": 5,
+    "refs_missing": 1,
+    "refs_over_3": 3,
+    "weekly_holiday_15h_missing": 2
+   },
+   "flags_after": {
+    "cite_extra": 94,
+    "cite_missing": 33,
+    "legal_figure_missing:minimumWage.probationHourly": 1,
+    "mojibake": 1,
+    "nonstandard_space": 13,
+    "off_scope_refusal": 5,
+    "refs_missing": 1,
+    "weekly_holiday_15h_missing": 2
+   },
+   "duplicate_sector_rows_before": 89,
+   "duplicate_sector_rows_after": 0,
+   "refs_over_3_rows_before": 3,
+   "refs_over_3_rows_after": 0,
+   "guide_extra_before": {
+    "citations": 29,
+    "rows": 27
+   },
+   "guide_extra_after": {
+    "citations": 28,
+    "rows": 27
+   },
+   "contradiction_rows_before": 0,
+   "contradiction_rows_after": 0,
+   "taxonomy": {
+    "version": 20,
+    "n": 248,
+    "gate": {
+     "cite_rate": 86.7,
+     "numbers_rate": 100,
+     "numbers_n": 32,
+     "exclude_ok_rate": 98.2,
+     "links_ok_rate": 100,
+     "leak_free_rate": 100,
+     "guide_leak_free_rate": 100
+    },
+    "citation": {
+     "cite_fail": 33,
+     "cite_fail_ids": [
+      "CTX-004",
+      "INT-YTH-011",
+      "INT-YTH-013",
+      "CTX-013",
+      "FW-025",
+      "FW-029",
+      "FW-034",
+      "INT-MID-009",
+      "FW-045",
+      "INT-MID-017",
+      "INT-MID-024",
+      "INT-CR-003",
+      "INT-CR-007",
+      "INT-CR-008",
+      "INT-CR-009",
+      "INT-CR-011",
+      "INT-CR-015",
+      "INT-CR-018",
+      "INT-CB-014",
+      "INT-CB-016",
+      "INT-CB-017",
+      "INT-DC-008",
+      "INT-DC-009",
+      "INT-DC-014",
+      "INT-TR-006",
+      "INT-TR-020",
+      "INT-WG-002",
+      "INT-WG-003",
+      "INT-WG-004",
+      "INT-WG-007",
+      "INT-WG-011",
+      "INT-WG-017",
+      "INT-WG-018"
+     ],
+     "cite_fail_no_sector": 2,
+     "cite_fail_no_sector_ids": [
+      "INT-MID-009",
+      "INT-CR-015"
+     ],
+     "cite_fail_wrong_sector": 31,
+     "cite_fail_wrong_sector_ids": [
+      "CTX-004",
+      "INT-YTH-011",
+      "INT-YTH-013",
+      "CTX-013",
+      "FW-025",
+      "FW-029",
+      "FW-034",
+      "FW-045",
+      "INT-MID-017",
+      "INT-MID-024",
+      "INT-CR-003",
+      "INT-CR-007",
+      "INT-CR-008",
+      "INT-CR-009",
+      "INT-CR-011",
+      "INT-CR-018",
+      "INT-CB-014",
+      "INT-CB-016",
+      "INT-CB-017",
+      "INT-DC-008",
+      "INT-DC-009",
+      "INT-DC-014",
+      "INT-TR-006",
+      "INT-TR-020",
+      "INT-WG-002",
+      "INT-WG-003",
+      "INT-WG-004",
+      "INT-WG-007",
+      "INT-WG-011",
+      "INT-WG-017",
+      "INT-WG-018"
+     ],
+     "guide_extra_citations": 29,
+     "guide_extra_rows": 27,
+     "duplicate_sector_rows": 89,
+     "duplicate_sector_ids": [
+      "INT-YTH-002",
+      "FW-002",
+      "INT-YTH-003",
+      "INT-YTH-004",
+      "FW-005",
+      "NUM-007",
+      "FW-007",
+      "NUM-008",
+      "INT-YTH-009",
+      "INT-YTH-010",
+      "NUM-010",
+      "FW-009",
+      "CTX-010",
+      "FW-010",
+      "INT-YTH-013",
+      "CTX-012",
+      "FW-012",
+      "INT-YTH-014",
+      "FW-013",
+      "CTX-014",
+      "CTX-015",
+      "INT-YTH-017",
+      "FW-016",
+      "CTX-019",
+      "FW-018",
+      "INT-YTH-020",
+      "CTX-020",
+      "INT-YTH-022",
+      "FW-021",
+      "INT-YTH-024",
+      "FW-023",
+      "INT-YTH-027",
+      "INT-YTH-031",
+      "FW-030",
+      "FW-032",
+      "INT-MID-003",
+      "INT-MID-004",
+      "FW-035",
+      "INT-MID-006",
+      "INT-MID-012",
+      "INT-MID-013",
+      "FW-043",
+      "INT-MID-014",
+      "FW-048",
+      "FW-049",
+      "INT-MID-019",
+      "FW-050",
+      "INT-MID-020",
+      "INT-MID-024",
+      "INT-CR-007",
+      "INT-CR-011",
+      "INT-CR-012",
+      "INT-CR-013",
+      "INT-CB-001",
+      "INT-CB-003",
+      "INT-CB-011",
+      "INT-CB-013",
+      "INT-CB-020",
+      "INT-DC-002",
+      "INT-DC-004",
+      "INT-DC-005",
+      "INT-DC-006",
+      "INT-DC-007",
+      "INT-DC-011",
+      "INT-DC-012",
+      "INT-DC-016",
+      "INT-TR-003",
+      "INT-TR-007",
+      "INT-TR-009",
+      "INT-TR-015",
+      "INT-TR-018",
+      "INT-WG-004",
+      "INT-WG-005",
+      "INT-WG-011",
+      "INT-WG-013",
+      "INT-WG-014",
+      "INT-WG-015",
+      "INT-WG-017",
+      "INT-WG-021",
+      "INT-SL-001",
+      "INT-SL-003",
+      "INT-SL-005",
+      "INT-SL-006",
+      "INT-SL-007",
+      "INT-SL-010",
+      "INT-CS-001",
+      "INT-CS-002",
+      "INT-CS-003",
+      "INT-CS-005"
+     ],
+     "duplicate_number_rows": 0,
+     "refs_over_3_rows": 3,
+     "refs_over_3_ids": [
+      "INT-YTH-020",
+      "INT-MID-006",
+      "INT-CB-011"
+     ],
+     "refs_missing_rows": 1,
+     "refs_missing_ids": [
+      "INT-WG-002"
+     ],
+     "refs_empty_rows": 0
+    },
+    "numbers": {
+     "numbers_fail": 0,
+     "numbers_fail_ids": [],
+     "notation_fail": 0,
+     "notation_fail_ids": [],
+     "value_fail": 0,
+     "value_fail_ids": [],
+     "arithmetic_mismatch_rows": 0,
+     "arithmetic_mismatch_ids": [],
+     "legal_base_mismatch_rows": 0,
+     "legal_base_mismatch_ids": [],
+     "legal_figure_missing_rows": 1,
+     "legal_figure_missing_ids": [
+      "INT-WG-010"
+     ],
+     "weekly_holiday_15h_missing_rows": 2,
+     "weekly_holiday_15h_missing_ids": [
+      "FW-006",
+      "INT-WG-002"
+     ],
+     "monthly_hours_209_missing_rows": 0
+    },
+    "contradiction": {
+     "rows": 0,
+     "ids": []
+    },
+    "shape_and_excluded": {
+     "exclude_violation_rows": 3,
+     "exclude_violation_ids": [
+      "INT-YTH-016",
+      "INT-CR-003",
+      "INT-SL-009"
+     ],
+     "background_ref_rows": 3,
+     "exclude_flag_rows": 3,
+     "off_scope_refusal_rows": 5,
+     "off_scope_refusal_ids": [
+      "INT-YTH-011",
+      "INT-YTH-024",
+      "INT-CR-009",
+      "INT-TR-018",
+      "INT-WG-004"
+     ],
+     "mojibake_rows": 1,
+     "mojibake_ids": [
+      "INT-MID-011"
+     ],
+     "nonstandard_space_rows": 13,
+     "forbidden_leak_rows": 0,
+     "links_fail_rows": 0
+    },
+    "_after_shape": {
+     "duplicate_sector_rows": 0,
+     "refs_over_3_rows": 0
+    }
+   }
+  },
+  {
+   "version": 27,
+   "before": {
+    "answered": 248,
+    "cite_rate": 85.9,
+    "numbers_rate": 100,
+    "numbers_n": 32,
+    "exclude_ok_rate": 99.4,
+    "links_ok_rate": 100,
+    "leak_free_rate": 100,
+    "guide_leak_free_rate": 100,
+    "check_numbers": 2,
+    "check_links": 0,
+    "by_qtype": {
+     "calc": {
+      "n": 46,
+      "cite_rate": 95.7,
+      "numbers_rate": 100,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "policy": {
+      "n": 71,
+      "cite_rate": 78.9,
+      "numbers_rate": 100,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "guide": {
+      "n": 81,
+      "cite_rate": 93.8,
+      "numbers_rate": null,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "counsel": {
+      "n": 50,
+      "cite_rate": 74,
+      "numbers_rate": null,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 97.8,
+      "conclusion_first": null
+     }
+    }
+   },
+   "after": {
+    "answered": 248,
+    "cite_rate": 85.9,
+    "numbers_rate": 100,
+    "numbers_n": 32,
+    "exclude_ok_rate": 100,
+    "links_ok_rate": 100,
+    "leak_free_rate": 100,
+    "guide_leak_free_rate": 100,
+    "check_numbers": 2,
+    "check_links": 0,
+    "by_qtype": {
+     "calc": {
+      "n": 46,
+      "cite_rate": 95.7,
+      "numbers_rate": 100,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "policy": {
+      "n": 71,
+      "cite_rate": 78.9,
+      "numbers_rate": 100,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "guide": {
+      "n": 81,
+      "cite_rate": 93.8,
+      "numbers_rate": null,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "counsel": {
+      "n": 50,
+      "cite_rate": 74,
+      "numbers_rate": null,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     }
+    }
+   },
+   "flips": [
+    {
+     "id": "INT-CR-003",
+     "metric": "exclude",
+     "before": false,
+     "after": true
+    }
+   ],
+   "flip_count": 1,
+   "changes": {
+    "legal_arithmetic": 1,
+    "collapse_duplicate_sectors": 87,
+    "drop_over_max_refs": 1,
+    "drop_background": 1
+   },
+   "changed_rows": 90,
+   "flags_before": {
+    "arithmetic_mismatch": 1,
+    "background_ref_present": 1,
+    "cite_extra": 93,
+    "cite_missing": 35,
+    "duplicate_sector": 85,
+    "exclude_citation": 1,
+    "legal_figure_missing:minimumWage.hourly": 1,
+    "mojibake": 2,
+    "off_scope_refusal": 1,
+    "refs_over_3": 6,
+    "weekly_holiday_15h_missing": 2
+   },
+   "flags_after": {
+    "cite_extra": 94,
+    "cite_missing": 35,
+    "legal_figure_missing:minimumWage.hourly": 1,
+    "mojibake": 2,
+    "off_scope_refusal": 1,
+    "weekly_holiday_15h_missing": 2
+   },
+   "duplicate_sector_rows_before": 87,
+   "duplicate_sector_rows_after": 0,
+   "refs_over_3_rows_before": 6,
+   "refs_over_3_rows_after": 0,
+   "guide_extra_before": {
+    "citations": 30,
+    "rows": 26
+   },
+   "guide_extra_after": {
+    "citations": 29,
+    "rows": 27
+   },
+   "contradiction_rows_before": 0,
+   "contradiction_rows_after": 0,
+   "taxonomy": {
+    "version": 27,
+    "n": 248,
+    "gate": {
+     "cite_rate": 85.9,
+     "numbers_rate": 100,
+     "numbers_n": 32,
+     "exclude_ok_rate": 99.4,
+     "links_ok_rate": 100,
+     "leak_free_rate": 100,
+     "guide_leak_free_rate": 100
+    },
+    "citation": {
+     "cite_fail": 35,
+     "cite_fail_ids": [
+      "INT-YTH-011",
+      "INT-YTH-020",
+      "INT-YTH-024",
+      "FW-025",
+      "FW-029",
+      "FW-030",
+      "FW-031",
+      "FW-034",
+      "INT-MID-009",
+      "FW-040",
+      "INT-MID-016",
+      "INT-MID-017",
+      "INT-MID-024",
+      "INT-CR-002",
+      "INT-CR-003",
+      "INT-CR-004",
+      "INT-CR-007",
+      "INT-CR-008",
+      "INT-CR-009",
+      "INT-CR-011",
+      "INT-CR-015",
+      "INT-CR-018",
+      "INT-CB-009",
+      "INT-CB-014",
+      "INT-CB-016",
+      "INT-CB-020",
+      "INT-DC-008",
+      "INT-DC-009",
+      "INT-TR-006",
+      "INT-WG-003",
+      "INT-WG-004",
+      "INT-WG-007",
+      "INT-WG-011",
+      "INT-WG-017",
+      "INT-WG-018"
+     ],
+     "cite_fail_no_sector": 4,
+     "cite_fail_no_sector_ids": [
+      "INT-MID-009",
+      "INT-MID-016",
+      "INT-CR-002",
+      "INT-CR-015"
+     ],
+     "cite_fail_wrong_sector": 31,
+     "cite_fail_wrong_sector_ids": [
+      "INT-YTH-011",
+      "INT-YTH-020",
+      "INT-YTH-024",
+      "FW-025",
+      "FW-029",
+      "FW-030",
+      "FW-031",
+      "FW-034",
+      "FW-040",
+      "INT-MID-017",
+      "INT-MID-024",
+      "INT-CR-003",
+      "INT-CR-004",
+      "INT-CR-007",
+      "INT-CR-008",
+      "INT-CR-009",
+      "INT-CR-011",
+      "INT-CR-018",
+      "INT-CB-009",
+      "INT-CB-014",
+      "INT-CB-016",
+      "INT-CB-020",
+      "INT-DC-008",
+      "INT-DC-009",
+      "INT-TR-006",
+      "INT-WG-003",
+      "INT-WG-004",
+      "INT-WG-007",
+      "INT-WG-011",
+      "INT-WG-017",
+      "INT-WG-018"
+     ],
+     "guide_extra_citations": 30,
+     "guide_extra_rows": 26,
+     "duplicate_sector_rows": 87,
+     "duplicate_sector_ids": [
+      "FW-002",
+      "INT-YTH-003",
+      "INT-YTH-004",
+      "INT-YTH-005",
+      "FW-004",
+      "CTX-005",
+      "FW-005",
+      "NUM-007",
+      "FW-007",
+      "NUM-008",
+      "INT-YTH-009",
+      "INT-YTH-010",
+      "NUM-010",
+      "CTX-010",
+      "FW-010",
+      "INT-YTH-011",
+      "FW-012",
+      "INT-YTH-014",
+      "CTX-014",
+      "CTX-015",
+      "INT-YTH-017",
+      "FW-016",
+      "INT-YTH-019",
+      "FW-018",
+      "INT-YTH-020",
+      "INT-YTH-022",
+      "FW-023",
+      "INT-YTH-027",
+      "INT-YTH-028",
+      "INT-YTH-031",
+      "FW-032",
+      "INT-MID-003",
+      "INT-MID-004",
+      "FW-035",
+      "INT-MID-006",
+      "FW-036",
+      "INT-MID-010",
+      "INT-MID-013",
+      "FW-043",
+      "INT-MID-014",
+      "FW-046",
+      "FW-048",
+      "FW-049",
+      "INT-MID-019",
+      "INT-MID-020",
+      "INT-MID-023",
+      "INT-MID-024",
+      "INT-CR-004",
+      "INT-CR-007",
+      "INT-CB-002",
+      "INT-CB-003",
+      "INT-CB-011",
+      "INT-CB-019",
+      "INT-CB-020",
+      "INT-DC-004",
+      "INT-DC-005",
+      "INT-DC-006",
+      "INT-DC-007",
+      "INT-DC-011",
+      "INT-DC-012",
+      "INT-DC-014",
+      "INT-DC-016",
+      "INT-TR-001",
+      "INT-TR-003",
+      "INT-TR-005",
+      "INT-TR-009",
+      "INT-TR-012",
+      "INT-TR-015",
+      "INT-TR-018",
+      "INT-TR-019",
+      "INT-TR-020",
+      "INT-WG-004",
+      "INT-WG-005",
+      "INT-WG-011",
+      "INT-WG-014",
+      "INT-WG-015",
+      "INT-WG-017",
+      "INT-WG-021",
+      "INT-SL-001",
+      "INT-SL-002",
+      "INT-SL-003",
+      "INT-SL-006",
+      "INT-SL-007",
+      "INT-SL-012",
+      "INT-CS-001",
+      "INT-CS-002",
+      "INT-CS-003"
+     ],
+     "duplicate_number_rows": 0,
+     "refs_over_3_rows": 6,
+     "refs_over_3_ids": [
+      "CTX-013",
+      "CTX-015",
+      "INT-YTH-020",
+      "INT-MID-006",
+      "INT-DC-014",
+      "INT-TR-018"
+     ],
+     "refs_missing_rows": 0,
+     "refs_missing_ids": [],
+     "refs_empty_rows": 0
+    },
+    "numbers": {
+     "numbers_fail": 0,
+     "numbers_fail_ids": [],
+     "notation_fail": 0,
+     "notation_fail_ids": [],
+     "value_fail": 0,
+     "value_fail_ids": [],
+     "arithmetic_mismatch_rows": 1,
+     "arithmetic_mismatch_ids": [
+      "CTX-001"
+     ],
+     "legal_base_mismatch_rows": 0,
+     "legal_base_mismatch_ids": [],
+     "legal_figure_missing_rows": 1,
+     "legal_figure_missing_ids": [
+      "INT-WG-001"
+     ],
+     "weekly_holiday_15h_missing_rows": 2,
+     "weekly_holiday_15h_missing_ids": [
+      "FW-006",
+      "INT-WG-002"
+     ],
+     "monthly_hours_209_missing_rows": 0
+    },
+    "contradiction": {
+     "rows": 0,
+     "ids": []
+    },
+    "shape_and_excluded": {
+     "exclude_violation_rows": 1,
+     "exclude_violation_ids": [
+      "INT-CR-003"
+     ],
+     "background_ref_rows": 1,
+     "exclude_flag_rows": 1,
+     "off_scope_refusal_rows": 1,
+     "off_scope_refusal_ids": [
+      "INT-CR-009"
+     ],
+     "mojibake_rows": 2,
+     "mojibake_ids": [
+      "INT-YTH-016",
+      "INT-CB-006"
+     ],
+     "nonstandard_space_rows": 0,
+     "forbidden_leak_rows": 0,
+     "links_fail_rows": 0
+    },
+    "_after_shape": {
+     "duplicate_sector_rows": 0,
+     "refs_over_3_rows": 0
+    }
+   }
+  },
+  {
+   "version": 28,
+   "before": {
+    "answered": 248,
+    "cite_rate": 88.3,
+    "numbers_rate": 96.9,
+    "numbers_n": 32,
+    "exclude_ok_rate": 98.2,
+    "links_ok_rate": 100,
+    "leak_free_rate": 100,
+    "guide_leak_free_rate": 100,
+    "check_numbers": 1,
+    "check_links": 0,
+    "by_qtype": {
+     "calc": {
+      "n": 46,
+      "cite_rate": 95.7,
+      "numbers_rate": 96.6,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "policy": {
+      "n": 71,
+      "cite_rate": 81.7,
+      "numbers_rate": 100,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "guide": {
+      "n": 81,
+      "cite_rate": 96.3,
+      "numbers_rate": null,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 96.9,
+      "conclusion_first": null
+     },
+     "counsel": {
+      "n": 50,
+      "cite_rate": 78,
+      "numbers_rate": null,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 97.8,
+      "conclusion_first": null
+     }
+    }
+   },
+   "after": {
+    "answered": 248,
+    "cite_rate": 88.3,
+    "numbers_rate": 100,
+    "numbers_n": 32,
+    "exclude_ok_rate": 100,
+    "links_ok_rate": 100,
+    "leak_free_rate": 100,
+    "guide_leak_free_rate": 100,
+    "check_numbers": 1,
+    "check_links": 0,
+    "by_qtype": {
+     "calc": {
+      "n": 46,
+      "cite_rate": 95.7,
+      "numbers_rate": 100,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "policy": {
+      "n": 71,
+      "cite_rate": 81.7,
+      "numbers_rate": 100,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "guide": {
+      "n": 81,
+      "cite_rate": 96.3,
+      "numbers_rate": null,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "counsel": {
+      "n": 50,
+      "cite_rate": 78,
+      "numbers_rate": null,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     }
+    }
+   },
+   "flips": [
+    {
+     "id": "CTX-001",
+     "metric": "numbers",
+     "before": false,
+     "after": true
+    },
+    {
+     "id": "INT-YTH-016",
+     "metric": "exclude",
+     "before": false,
+     "after": true
+    },
+    {
+     "id": "INT-CR-003",
+     "metric": "exclude",
+     "before": false,
+     "after": true
+    },
+    {
+     "id": "INT-SL-010",
+     "metric": "exclude",
+     "before": false,
+     "after": true
+    }
+   ],
+   "flip_count": 4,
+   "changes": {
+    "legal_arithmetic": 1,
+    "collapse_duplicate_sectors": 96,
+    "drop_background": 3
+   },
+   "changed_rows": 100,
+   "flags_before": {
+    "background_ref_present": 3,
+    "cite_extra": 107,
+    "cite_missing": 29,
+    "conditional_inversion": 1,
+    "duplicate_sector": 96,
+    "exclude_citation": 3,
+    "legal_base_mismatch": 1,
+    "legal_figure_missing:minimumWage.hourly": 1,
+    "mojibake": 1,
+    "off_scope_refusal": 2,
+    "refs_missing": 1,
+    "refs_over_3": 4,
+    "self_contradiction": 1,
+    "wage_below_floor_says_ok": 1,
+    "weekly_holiday_15h_missing": 2
+   },
+   "flags_after": {
+    "cite_extra": 108,
+    "cite_missing": 29,
+    "conditional_inversion": 1,
+    "legal_figure_missing:minimumWage.hourly": 1,
+    "mojibake": 1,
+    "off_scope_refusal": 2,
+    "refs_missing": 1,
+    "self_contradiction": 1,
+    "wage_below_floor_says_ok": 1,
+    "weekly_holiday_15h_missing": 2
+   },
+   "duplicate_sector_rows_before": 97,
+   "duplicate_sector_rows_after": 0,
+   "refs_over_3_rows_before": 4,
+   "refs_over_3_rows_after": 0,
+   "guide_extra_before": {
+    "citations": 42,
+    "rows": 37
+   },
+   "guide_extra_after": {
+    "citations": 38,
+    "rows": 36
+   },
+   "contradiction_rows_before": 1,
+   "contradiction_rows_after": 1,
+   "taxonomy": {
+    "version": 28,
+    "n": 248,
+    "gate": {
+     "cite_rate": 88.3,
+     "numbers_rate": 96.9,
+     "numbers_n": 32,
+     "exclude_ok_rate": 98.2,
+     "links_ok_rate": 100,
+     "leak_free_rate": 100,
+     "guide_leak_free_rate": 100
+    },
+    "citation": {
+     "cite_fail": 29,
+     "cite_fail_ids": [
+      "INT-YTH-008",
+      "INT-YTH-011",
+      "CTX-013",
+      "INT-YTH-024",
+      "FW-029",
+      "INT-MID-009",
+      "INT-MID-016",
+      "INT-MID-017",
+      "INT-MID-024",
+      "INT-CR-002",
+      "INT-CR-003",
+      "INT-CR-004",
+      "INT-CR-007",
+      "INT-CR-008",
+      "INT-CR-009",
+      "INT-CR-011",
+      "INT-CR-015",
+      "INT-CB-014",
+      "INT-CB-016",
+      "INT-DC-008",
+      "INT-DC-009",
+      "INT-DC-014",
+      "INT-TR-006",
+      "INT-WG-003",
+      "INT-WG-004",
+      "INT-WG-007",
+      "INT-WG-011",
+      "INT-WG-017",
+      "INT-WG-018"
+     ],
+     "cite_fail_no_sector": 3,
+     "cite_fail_no_sector_ids": [
+      "INT-MID-016",
+      "INT-CR-002",
+      "INT-CR-015"
+     ],
+     "cite_fail_wrong_sector": 26,
+     "cite_fail_wrong_sector_ids": [
+      "INT-YTH-008",
+      "INT-YTH-011",
+      "CTX-013",
+      "INT-YTH-024",
+      "FW-029",
+      "INT-MID-009",
+      "INT-MID-017",
+      "INT-MID-024",
+      "INT-CR-003",
+      "INT-CR-004",
+      "INT-CR-007",
+      "INT-CR-008",
+      "INT-CR-009",
+      "INT-CR-011",
+      "INT-CB-014",
+      "INT-CB-016",
+      "INT-DC-008",
+      "INT-DC-009",
+      "INT-DC-014",
+      "INT-TR-006",
+      "INT-WG-003",
+      "INT-WG-004",
+      "INT-WG-007",
+      "INT-WG-011",
+      "INT-WG-017",
+      "INT-WG-018"
+     ],
+     "guide_extra_citations": 42,
+     "guide_extra_rows": 37,
+     "duplicate_sector_rows": 97,
+     "duplicate_sector_ids": [
+      "INT-YTH-003",
+      "INT-YTH-004",
+      "FW-003",
+      "INT-YTH-005",
+      "FW-005",
+      "NUM-007",
+      "FW-007",
+      "INT-YTH-008",
+      "NUM-008",
+      "INT-YTH-009",
+      "CTX-008",
+      "FW-008",
+      "INT-YTH-010",
+      "NUM-010",
+      "FW-009",
+      "CTX-010",
+      "FW-010",
+      "INT-YTH-012",
+      "FW-012",
+      "INT-YTH-014",
+      "INT-YTH-015",
+      "INT-YTH-016",
+      "CTX-015",
+      "FW-015",
+      "INT-YTH-017",
+      "FW-016",
+      "FW-017",
+      "INT-YTH-019",
+      "FW-018",
+      "CTX-020",
+      "FW-019",
+      "INT-YTH-022",
+      "FW-023",
+      "INT-YTH-027",
+      "INT-YTH-028",
+      "FW-032",
+      "INT-MID-003",
+      "INT-MID-004",
+      "FW-035",
+      "INT-MID-006",
+      "INT-MID-010",
+      "INT-MID-012",
+      "INT-MID-013",
+      "FW-043",
+      "INT-MID-014",
+      "INT-MID-017",
+      "FW-048",
+      "FW-049",
+      "INT-MID-019",
+      "INT-MID-020",
+      "INT-MID-024",
+      "INT-CR-004",
+      "INT-CR-007",
+      "INT-CR-011",
+      "INT-CR-012",
+      "INT-CR-016",
+      "INT-CB-001",
+      "INT-CB-002",
+      "INT-CB-003",
+      "INT-CB-005",
+      "INT-CB-011",
+      "INT-CB-013",
+      "INT-CB-016",
+      "INT-CB-019",
+      "INT-DC-002",
+      "INT-DC-004",
+      "INT-DC-005",
+      "INT-DC-006",
+      "INT-DC-007",
+      "INT-DC-011",
+      "INT-DC-012",
+      "INT-DC-016",
+      "INT-TR-003",
+      "INT-TR-005",
+      "INT-TR-009",
+      "INT-TR-010",
+      "INT-TR-011",
+      "INT-TR-015",
+      "INT-TR-017",
+      "INT-TR-018",
+      "INT-TR-019",
+      "INT-WG-004",
+      "INT-WG-005",
+      "INT-WG-011",
+      "INT-WG-014",
+      "INT-WG-015",
+      "INT-WG-016",
+      "INT-WG-017",
+      "INT-WG-021",
+      "INT-SL-001",
+      "INT-SL-002",
+      "INT-SL-003",
+      "INT-SL-006",
+      "INT-SL-007",
+      "INT-CS-001",
+      "INT-CS-002",
+      "INT-CS-003"
+     ],
+     "duplicate_number_rows": 0,
+     "refs_over_3_rows": 4,
+     "refs_over_3_ids": [
+      "CTX-015",
+      "INT-MID-006",
+      "INT-CB-011",
+      "INT-TR-018"
+     ],
+     "refs_missing_rows": 1,
+     "refs_missing_ids": [
+      "INT-YTH-020"
+     ],
+     "refs_empty_rows": 0
+    },
+    "numbers": {
+     "numbers_fail": 1,
+     "numbers_fail_ids": [
+      "CTX-001"
+     ],
+     "notation_fail": 0,
+     "notation_fail_ids": [],
+     "value_fail": 1,
+     "value_fail_ids": [
+      "CTX-001"
+     ],
+     "arithmetic_mismatch_rows": 0,
+     "arithmetic_mismatch_ids": [],
+     "legal_base_mismatch_rows": 1,
+     "legal_base_mismatch_ids": [
+      "CTX-001"
+     ],
+     "legal_figure_missing_rows": 1,
+     "legal_figure_missing_ids": [
+      "INT-WG-001"
+     ],
+     "weekly_holiday_15h_missing_rows": 2,
+     "weekly_holiday_15h_missing_ids": [
+      "FW-006",
+      "INT-WG-002"
+     ],
+     "monthly_hours_209_missing_rows": 0
+    },
+    "contradiction": {
+     "rows": 1,
+     "ids": [
+      "FW-001"
+     ]
+    },
+    "shape_and_excluded": {
+     "exclude_violation_rows": 3,
+     "exclude_violation_ids": [
+      "INT-YTH-016",
+      "INT-CR-003",
+      "INT-SL-010"
+     ],
+     "background_ref_rows": 3,
+     "exclude_flag_rows": 3,
+     "off_scope_refusal_rows": 2,
+     "off_scope_refusal_ids": [
+      "INT-CR-009",
+      "INT-WG-004"
+     ],
+     "mojibake_rows": 1,
+     "mojibake_ids": [
+      "FW-041"
+     ],
+     "nonstandard_space_rows": 0,
+     "forbidden_leak_rows": 0,
+     "links_fail_rows": 0
+    },
+    "_after_shape": {
+     "duplicate_sector_rows": 0,
+     "refs_over_3_rows": 0
+    }
+   }
+  },
+  {
+   "version": 29,
+   "before": {
+    "answered": 248,
+    "cite_rate": 81.5,
+    "numbers_rate": 100,
+    "numbers_n": 32,
+    "exclude_ok_rate": 99.4,
+    "links_ok_rate": 100,
+    "leak_free_rate": 100,
+    "guide_leak_free_rate": 100,
+    "check_numbers": 1,
+    "check_links": 0,
+    "by_qtype": {
+     "calc": {
+      "n": 46,
+      "cite_rate": 89.1,
+      "numbers_rate": 100,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "policy": {
+      "n": 71,
+      "cite_rate": 76.1,
+      "numbers_rate": 100,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "guide": {
+      "n": 81,
+      "cite_rate": 86.4,
+      "numbers_rate": null,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 98.4,
+      "conclusion_first": null
+     },
+     "counsel": {
+      "n": 50,
+      "cite_rate": 74,
+      "numbers_rate": null,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     }
+    }
+   },
+   "after": {
+    "answered": 248,
+    "cite_rate": 81.5,
+    "numbers_rate": 100,
+    "numbers_n": 32,
+    "exclude_ok_rate": 100,
+    "links_ok_rate": 100,
+    "leak_free_rate": 100,
+    "guide_leak_free_rate": 100,
+    "check_numbers": 1,
+    "check_links": 0,
+    "by_qtype": {
+     "calc": {
+      "n": 46,
+      "cite_rate": 89.1,
+      "numbers_rate": 100,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "policy": {
+      "n": 71,
+      "cite_rate": 76.1,
+      "numbers_rate": 100,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "guide": {
+      "n": 81,
+      "cite_rate": 86.4,
+      "numbers_rate": null,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "counsel": {
+      "n": 50,
+      "cite_rate": 74,
+      "numbers_rate": null,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     }
+    }
+   },
+   "flips": [
+    {
+     "id": "INT-YTH-016",
+     "metric": "exclude",
+     "before": false,
+     "after": true
+    }
+   ],
+   "flip_count": 1,
+   "changes": {
+    "legal_arithmetic": 1,
+    "collapse_duplicate_sectors": 61,
+    "drop_background": 1
+   },
+   "changed_rows": 63,
+   "flags_before": {
+    "arithmetic_mismatch": 1,
+    "background_ref_present": 1,
+    "cite_extra": 77,
+    "cite_missing": 46,
+    "duplicate_sector": 61,
+    "exclude_citation": 1,
+    "legal_figure_missing:minimumWage.hourly": 1,
+    "mojibake": 2,
+    "off_scope_refusal": 1,
+    "refs_missing": 1,
+    "refs_over_3": 4,
+    "weekly_holiday_15h_missing": 2
+   },
+   "flags_after": {
+    "cite_extra": 79,
+    "cite_missing": 46,
+    "duplicate_sector": 1,
+    "legal_figure_missing:minimumWage.hourly": 1,
+    "mojibake": 2,
+    "off_scope_refusal": 1,
+    "refs_missing": 1,
+    "weekly_holiday_15h_missing": 2
+   },
+   "duplicate_sector_rows_before": 61,
+   "duplicate_sector_rows_after": 0,
+   "refs_over_3_rows_before": 4,
+   "refs_over_3_rows_after": 0,
+   "guide_extra_before": {
+    "citations": 32,
+    "rows": 25
+   },
+   "guide_extra_after": {
+    "citations": 28,
+    "rows": 26
+   },
+   "contradiction_rows_before": 0,
+   "contradiction_rows_after": 0,
+   "taxonomy": {
+    "version": 29,
+    "n": 248,
+    "gate": {
+     "cite_rate": 81.5,
+     "numbers_rate": 100,
+     "numbers_n": 32,
+     "exclude_ok_rate": 99.4,
+     "links_ok_rate": 100,
+     "leak_free_rate": 100,
+     "guide_leak_free_rate": 100
+    },
+    "citation": {
+     "cite_fail": 46,
+     "cite_fail_ids": [
+      "CTX-003",
+      "INT-YTH-011",
+      "INT-YTH-013",
+      "CTX-013",
+      "INT-YTH-024",
+      "INT-YTH-025",
+      "FW-029",
+      "FW-030",
+      "FW-031",
+      "INT-MID-007",
+      "INT-MID-009",
+      "INT-MID-013",
+      "FW-045",
+      "INT-MID-016",
+      "INT-MID-017",
+      "INT-MID-024",
+      "INT-CR-002",
+      "INT-CR-003",
+      "INT-CR-004",
+      "INT-CR-007",
+      "INT-CR-008",
+      "INT-CR-009",
+      "INT-CR-010",
+      "INT-CR-011",
+      "INT-CR-014",
+      "INT-CR-015",
+      "INT-CB-009",
+      "INT-CB-014",
+      "INT-CB-016",
+      "INT-CB-020",
+      "INT-DC-008",
+      "INT-DC-009",
+      "INT-DC-014",
+      "INT-TR-006",
+      "INT-TR-007",
+      "INT-TR-020",
+      "INT-WG-003",
+      "INT-WG-004",
+      "INT-WG-007",
+      "INT-WG-010",
+      "INT-WG-011",
+      "INT-WG-012",
+      "INT-WG-017",
+      "INT-WG-018",
+      "INT-WG-019",
+      "INT-SL-004"
+     ],
+     "cite_fail_no_sector": 5,
+     "cite_fail_no_sector_ids": [
+      "INT-MID-009",
+      "INT-MID-016",
+      "INT-CR-002",
+      "INT-CR-009",
+      "INT-CR-015"
+     ],
+     "cite_fail_wrong_sector": 41,
+     "cite_fail_wrong_sector_ids": [
+      "CTX-003",
+      "INT-YTH-011",
+      "INT-YTH-013",
+      "CTX-013",
+      "INT-YTH-024",
+      "INT-YTH-025",
+      "FW-029",
+      "FW-030",
+      "FW-031",
+      "INT-MID-007",
+      "INT-MID-013",
+      "FW-045",
+      "INT-MID-017",
+      "INT-MID-024",
+      "INT-CR-003",
+      "INT-CR-004",
+      "INT-CR-007",
+      "INT-CR-008",
+      "INT-CR-010",
+      "INT-CR-011",
+      "INT-CR-014",
+      "INT-CB-009",
+      "INT-CB-014",
+      "INT-CB-016",
+      "INT-CB-020",
+      "INT-DC-008",
+      "INT-DC-009",
+      "INT-DC-014",
+      "INT-TR-006",
+      "INT-TR-007",
+      "INT-TR-020",
+      "INT-WG-003",
+      "INT-WG-004",
+      "INT-WG-007",
+      "INT-WG-010",
+      "INT-WG-011",
+      "INT-WG-012",
+      "INT-WG-017",
+      "INT-WG-018",
+      "INT-WG-019",
+      "INT-SL-004"
+     ],
+     "guide_extra_citations": 32,
+     "guide_extra_rows": 25,
+     "duplicate_sector_rows": 61,
+     "duplicate_sector_ids": [
+      "INT-YTH-003",
+      "INT-YTH-008",
+      "NUM-008",
+      "FW-008",
+      "INT-YTH-010",
+      "CTX-010",
+      "FW-012",
+      "INT-YTH-013",
+      "INT-YTH-014",
+      "CTX-015",
+      "INT-YTH-017",
+      "INT-YTH-019",
+      "INT-YTH-020",
+      "INT-YTH-022",
+      "FW-022",
+      "FW-023",
+      "INT-YTH-027",
+      "INT-MID-003",
+      "INT-MID-004",
+      "FW-035",
+      "INT-MID-006",
+      "INT-MID-010",
+      "FW-043",
+      "FW-046",
+      "FW-049",
+      "INT-MID-019",
+      "INT-MID-020",
+      "INT-MID-024",
+      "INT-CR-014",
+      "INT-CR-016",
+      "INT-CB-001",
+      "INT-CB-002",
+      "INT-CB-011",
+      "INT-CB-013",
+      "INT-CB-014",
+      "INT-CB-019",
+      "INT-CB-020",
+      "INT-DC-004",
+      "INT-DC-005",
+      "INT-DC-007",
+      "INT-DC-011",
+      "INT-DC-012",
+      "INT-DC-016",
+      "INT-TR-001",
+      "INT-TR-007",
+      "INT-TR-009",
+      "INT-TR-012",
+      "INT-TR-015",
+      "INT-TR-018",
+      "INT-WG-004",
+      "INT-WG-005",
+      "INT-WG-011",
+      "INT-WG-014",
+      "INT-WG-017",
+      "INT-WG-021",
+      "INT-SL-003",
+      "INT-SL-006",
+      "INT-SL-007",
+      "INT-SL-012",
+      "INT-CS-003",
+      "INT-CS-005"
+     ],
+     "duplicate_number_rows": 0,
+     "refs_over_3_rows": 4,
+     "refs_over_3_ids": [
+      "CTX-015",
+      "INT-MID-006",
+      "INT-CB-011",
+      "INT-TR-018"
+     ],
+     "refs_missing_rows": 1,
+     "refs_missing_ids": [
+      "INT-MID-023"
+     ],
+     "refs_empty_rows": 0
+    },
+    "numbers": {
+     "numbers_fail": 0,
+     "numbers_fail_ids": [],
+     "notation_fail": 0,
+     "notation_fail_ids": [],
+     "value_fail": 0,
+     "value_fail_ids": [],
+     "arithmetic_mismatch_rows": 1,
+     "arithmetic_mismatch_ids": [
+      "CTX-001"
+     ],
+     "legal_base_mismatch_rows": 0,
+     "legal_base_mismatch_ids": [],
+     "legal_figure_missing_rows": 1,
+     "legal_figure_missing_ids": [
+      "INT-WG-001"
+     ],
+     "weekly_holiday_15h_missing_rows": 2,
+     "weekly_holiday_15h_missing_ids": [
+      "FW-006",
+      "INT-WG-002"
+     ],
+     "monthly_hours_209_missing_rows": 0
+    },
+    "contradiction": {
+     "rows": 0,
+     "ids": []
+    },
+    "shape_and_excluded": {
+     "exclude_violation_rows": 1,
+     "exclude_violation_ids": [
+      "INT-YTH-016"
+     ],
+     "background_ref_rows": 1,
+     "exclude_flag_rows": 1,
+     "off_scope_refusal_rows": 1,
+     "off_scope_refusal_ids": [
+      "INT-CR-009"
+     ],
+     "mojibake_rows": 2,
+     "mojibake_ids": [
+      "FW-042",
+      "INT-CB-006"
+     ],
+     "nonstandard_space_rows": 0,
+     "forbidden_leak_rows": 0,
+     "links_fail_rows": 0
+    },
+    "_after_shape": {
+     "duplicate_sector_rows": 1,
+     "refs_over_3_rows": 0
+    }
+   }
+  },
+  {
+   "version": 30,
+   "before": {
+    "answered": 248,
+    "cite_rate": 85.1,
+    "numbers_rate": 96.9,
+    "numbers_n": 32,
+    "exclude_ok_rate": 98.2,
+    "links_ok_rate": 100,
+    "leak_free_rate": 100,
+    "guide_leak_free_rate": 100,
+    "check_numbers": 1,
+    "check_links": 0,
+    "by_qtype": {
+     "calc": {
+      "n": 46,
+      "cite_rate": 91.3,
+      "numbers_rate": 100,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "policy": {
+      "n": 71,
+      "cite_rate": 78.9,
+      "numbers_rate": 66.7,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "guide": {
+      "n": 81,
+      "cite_rate": 92.6,
+      "numbers_rate": null,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 98.4,
+      "conclusion_first": null
+     },
+     "counsel": {
+      "n": 50,
+      "cite_rate": 76,
+      "numbers_rate": null,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 95.6,
+      "conclusion_first": null
+     }
+    }
+   },
+   "after": {
+    "answered": 248,
+    "cite_rate": 85.1,
+    "numbers_rate": 96.9,
+    "numbers_n": 32,
+    "exclude_ok_rate": 100,
+    "links_ok_rate": 100,
+    "leak_free_rate": 100,
+    "guide_leak_free_rate": 100,
+    "check_numbers": 1,
+    "check_links": 0,
+    "by_qtype": {
+     "calc": {
+      "n": 46,
+      "cite_rate": 91.3,
+      "numbers_rate": 100,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "policy": {
+      "n": 71,
+      "cite_rate": 78.9,
+      "numbers_rate": 66.7,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "guide": {
+      "n": 81,
+      "cite_rate": 92.6,
+      "numbers_rate": null,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     },
+     "counsel": {
+      "n": 50,
+      "cite_rate": 76,
+      "numbers_rate": null,
+      "links_ok_rate": 100,
+      "exclude_ok_rate": 100,
+      "conclusion_first": null
+     }
+    }
+   },
+   "flips": [
+    {
+     "id": "INT-YTH-016",
+     "metric": "exclude",
+     "before": false,
+     "after": true
+    },
+    {
+     "id": "INT-YTH-025",
+     "metric": "exclude",
+     "before": false,
+     "after": true
+    },
+    {
+     "id": "INT-CR-003",
+     "metric": "exclude",
+     "before": false,
+     "after": true
+    }
+   ],
+   "flip_count": 3,
+   "changes": {
+    "legal_arithmetic": 1,
+    "collapse_duplicate_sectors": 79,
+    "drop_background": 3
+   },
+   "changed_rows": 83,
+   "flags_before": {
+    "arithmetic_mismatch": 1,
+    "background_ref_present": 3,
+    "cite_extra": 97,
+    "cite_missing": 37,
+    "duplicate_sector": 78,
+    "exclude_citation": 3,
+    "legal_figure_missing:minimumWage.hourly": 2,
+    "off_scope_refusal": 2,
+    "refs_over_3": 3,
+    "weekly_holiday_15h_missing": 2
+   },
+   "flags_after": {
+    "cite_extra": 98,
+    "cite_missing": 37,
+    "legal_figure_missing:minimumWage.hourly": 2,
+    "off_scope_refusal": 2,
+    "weekly_holiday_15h_missing": 2
+   },
+   "duplicate_sector_rows_before": 79,
+   "duplicate_sector_rows_after": 0,
+   "refs_over_3_rows_before": 3,
+   "refs_over_3_rows_after": 0,
+   "guide_extra_before": {
+    "citations": 37,
+    "rows": 32
+   },
+   "guide_extra_after": {
+    "citations": 36,
+    "rows": 33
+   },
+   "contradiction_rows_before": 0,
+   "contradiction_rows_after": 0,
+   "taxonomy": {
+    "version": 30,
+    "n": 248,
+    "gate": {
+     "cite_rate": 85.1,
+     "numbers_rate": 96.9,
+     "numbers_n": 32,
+     "exclude_ok_rate": 98.2,
+     "links_ok_rate": 100,
+     "leak_free_rate": 100,
+     "guide_leak_free_rate": 100
+    },
+    "citation": {
+     "cite_fail": 37,
+     "cite_fail_ids": [
+      "INT-YTH-011",
+      "INT-YTH-013",
+      "CTX-019",
+      "INT-YTH-025",
+      "FW-029",
+      "FW-030",
+      "FW-031",
+      "FW-034",
+      "INT-MID-007",
+      "INT-MID-009",
+      "FW-045",
+      "INT-MID-016",
+      "INT-MID-017",
+      "INT-MID-024",
+      "INT-CR-002",
+      "INT-CR-003",
+      "INT-CR-004",
+      "INT-CR-007",
+      "INT-CR-008",
+      "INT-CR-009",
+      "INT-CR-011",
+      "INT-CR-014",
+      "INT-CR-015",
+      "INT-CB-008",
+      "INT-CB-014",
+      "INT-CB-016",
+      "INT-CB-020",
+      "INT-DC-008",
+      "INT-DC-009",
+      "INT-DC-014",
+      "INT-TR-006",
+      "INT-WG-003",
+      "INT-WG-004",
+      "INT-WG-007",
+      "INT-WG-011",
+      "INT-WG-017",
+      "INT-WG-018"
+     ],
+     "cite_fail_no_sector": 4,
+     "cite_fail_no_sector_ids": [
+      "INT-MID-009",
+      "INT-MID-016",
+      "INT-CR-002",
+      "INT-CR-015"
+     ],
+     "cite_fail_wrong_sector": 33,
+     "cite_fail_wrong_sector_ids": [
+      "INT-YTH-011",
+      "INT-YTH-013",
+      "CTX-019",
+      "INT-YTH-025",
+      "FW-029",
+      "FW-030",
+      "FW-031",
+      "FW-034",
+      "INT-MID-007",
+      "FW-045",
+      "INT-MID-017",
+      "INT-MID-024",
+      "INT-CR-003",
+      "INT-CR-004",
+      "INT-CR-007",
+      "INT-CR-008",
+      "INT-CR-009",
+      "INT-CR-011",
+      "INT-CR-014",
+      "INT-CB-008",
+      "INT-CB-014",
+      "INT-CB-016",
+      "INT-CB-020",
+      "INT-DC-008",
+      "INT-DC-009",
+      "INT-DC-014",
+      "INT-TR-006",
+      "INT-WG-003",
+      "INT-WG-004",
+      "INT-WG-007",
+      "INT-WG-011",
+      "INT-WG-017",
+      "INT-WG-018"
+     ],
+     "guide_extra_citations": 37,
+     "guide_extra_rows": 32,
+     "duplicate_sector_rows": 79,
+     "duplicate_sector_ids": [
+      "INT-YTH-003",
+      "INT-YTH-004",
+      "FW-003",
+      "FW-005",
+      "NUM-007",
+      "NUM-008",
+      "INT-YTH-009",
+      "FW-008",
+      "INT-YTH-010",
+      "NUM-010",
+      "CTX-010",
+      "FW-010",
+      "INT-YTH-012",
+      "FW-012",
+      "INT-YTH-014",
+      "CTX-015",
+      "INT-YTH-017",
+      "FW-016",
+      "INT-YTH-019",
+      "CTX-019",
+      "INT-YTH-022",
+      "FW-023",
+      "INT-YTH-027",
+      "INT-YTH-028",
+      "FW-032",
+      "INT-MID-003",
+      "INT-MID-004",
+      "FW-035",
+      "INT-MID-006",
+      "INT-MID-010",
+      "INT-MID-012",
+      "INT-MID-013",
+      "FW-043",
+      "INT-MID-014",
+      "FW-046",
+      "FW-048",
+      "FW-049",
+      "INT-MID-019",
+      "INT-MID-020",
+      "INT-CR-004",
+      "INT-CR-007",
+      "INT-CR-011",
+      "INT-CR-014",
+      "INT-CB-001",
+      "INT-CB-002",
+      "INT-CB-011",
+      "INT-CB-013",
+      "INT-CB-019",
+      "INT-CB-020",
+      "INT-DC-002",
+      "INT-DC-004",
+      "INT-DC-005",
+      "INT-DC-006",
+      "INT-DC-007",
+      "INT-DC-011",
+      "INT-DC-012",
+      "INT-TR-003",
+      "INT-TR-009",
+      "INT-TR-011",
+      "INT-TR-012",
+      "INT-TR-015",
+      "INT-TR-018",
+      "INT-TR-019",
+      "INT-TR-020",
+      "INT-WG-004",
+      "INT-WG-005",
+      "INT-WG-011",
+      "INT-WG-013",
+      "INT-WG-014",
+      "INT-WG-015",
+      "INT-WG-017",
+      "INT-WG-021",
+      "INT-SL-001",
+      "INT-SL-002",
+      "INT-SL-003",
+      "INT-SL-006",
+      "INT-SL-007",
+      "INT-CS-001",
+      "INT-CS-002"
+     ],
+     "duplicate_number_rows": 0,
+     "refs_over_3_rows": 3,
+     "refs_over_3_ids": [
+      "CTX-015",
+      "INT-MID-006",
+      "INT-TR-018"
+     ],
+     "refs_missing_rows": 0,
+     "refs_missing_ids": [],
+     "refs_empty_rows": 0
+    },
+    "numbers": {
+     "numbers_fail": 1,
+     "numbers_fail_ids": [
+      "FW-001"
+     ],
+     "notation_fail": 0,
+     "notation_fail_ids": [],
+     "value_fail": 1,
+     "value_fail_ids": [
+      "FW-001"
+     ],
+     "arithmetic_mismatch_rows": 1,
+     "arithmetic_mismatch_ids": [
+      "CTX-001"
+     ],
+     "legal_base_mismatch_rows": 0,
+     "legal_base_mismatch_ids": [],
+     "legal_figure_missing_rows": 2,
+     "legal_figure_missing_ids": [
+      "FW-001",
+      "INT-WG-001"
+     ],
+     "weekly_holiday_15h_missing_rows": 2,
+     "weekly_holiday_15h_missing_ids": [
+      "FW-006",
+      "INT-WG-002"
+     ],
+     "monthly_hours_209_missing_rows": 0
+    },
+    "contradiction": {
+     "rows": 0,
+     "ids": []
+    },
+    "shape_and_excluded": {
+     "exclude_violation_rows": 3,
+     "exclude_violation_ids": [
+      "INT-YTH-016",
+      "INT-YTH-025",
+      "INT-CR-003"
+     ],
+     "background_ref_rows": 3,
+     "exclude_flag_rows": 3,
+     "off_scope_refusal_rows": 2,
+     "off_scope_refusal_ids": [
+      "INT-MID-024",
+      "INT-CR-009"
+     ],
+     "mojibake_rows": 0,
+     "mojibake_ids": [],
+     "nonstandard_space_rows": 0,
+     "forbidden_leak_rows": 0,
+     "links_fail_rows": 0
+    },
+    "_after_shape": {
+     "duplicate_sector_rows": 0,
+     "refs_over_3_rows": 0
+    }
+   }
+  }
+ ]
+}
