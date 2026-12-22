@@ -1011,6 +1011,9 @@ html[data-theme="dark"] .dm-btn.primary {
 .dm-issue-top { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.4rem; flex-wrap: wrap; }
 .dm-issue-title { font-weight: 800; font-size: 0.98rem; }
 .dm-issue-desc { font-size: 0.88rem; color: var(--muted); margin: 0 0 0.5rem; }
+/* 고용지원금 «지원액»은 숫자 하나가 아니라 문장(예: 1인당 연 최대 720만원(우선지원대상기업))
+   인데 .num 의 nowrap 이라 390에서 줄을 못 바꾸고 가로 223px 넘침을 만들었다(2026-12-22 실측). */
+.dm-issue-desc .num { white-space: normal; }
 .dm-strike { text-decoration: line-through; color: var(--bad); font-weight: 700; }
 .dm-fix-box {
   background: var(--bg);
