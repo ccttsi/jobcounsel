@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T00:01:46+09:00",
+ "generated_at": "2026-12-23T02:39:07+09:00",
  "schema_version": "1.4.0",
  "note": "날짜별 카드에서 만든 파생 색인. 날짜 JSON을 고친 뒤 이 도구를 다시 돌린다.",
  "dates": [
@@ -410,11 +410,23 @@
   "2025-08-07",
   "2025-08-06",
   "2025-08-05",
+  "2025-08-04",
+  "2025-08-01",
   "2025-07-31",
   "2025-07-30",
+  "2025-07-29",
+  "2025-07-28",
+  "2025-07-25",
+  "2025-07-24",
+  "2025-07-23",
   "2025-07-22",
+  "2025-07-21",
+  "2025-07-18",
+  "2025-07-17",
+  "2025-07-16",
   "2025-07-15",
   "2025-07-14",
+  "2025-07-11",
   "2025-07-10",
   "2025-07-09",
   "2025-07-04",
@@ -571,6 +583,28 @@
      "source_name": "고용노동부·한국산업인력공단",
      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156692011",
      "published_at": "2025-06-02"
+    },
+    {
+     "date": "2025-07-16",
+     "card_id": "c02",
+     "title": "40세 이상 커리어 플래닝 서비스 — 6주 1:1 경력설계, 올해 950명 시범",
+     "kicker": "경력진단·역량분석·경력경로·경력계획 · 1,000인 미만 기업 재직자 무료 · 업스킬링·리스킬링",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156726416",
+     "published_at": "2025-07-16"
+    },
+    {
+     "date": "2025-08-04",
+     "card_id": "c04",
+     "title": "건설업 퇴직자 특화 국민취업지원 — 하반기 1만명 목표, 훈련수당 월 최대 48만 4천원",
+     "kicker": "추경 신설 · 훈련참여지원수당 28.4만→48.4만원(+20만) · 취업활동계획 수립 10만원 추가 · 122억원",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "건설근로자공제회",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156726477",
+     "published_at": "2025-08-04"
     },
     {
      "date": "2025-08-07",
@@ -1764,6 +1798,116 @@
      "source_name": "경제사회노동위원회",
      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156669440",
      "published_at": "2025-01-08"
+    },
+    {
+     "date": "2025-07-16",
+     "card_id": "c03",
+     "title": "AI 스타트업 LLM 챌린지 — KT·네이버클라우드·오라클 19개 과제, 20개사 최대 1억원",
+     "kicker": "2차 추경 신설 · AI 스타트업 20개사 선정 · 협업 자금 최대 1억원 · PoC·판로 지원",
+     "category": "AI·직무",
+     "region": "kr",
+     "source_name": "중소벤처기업부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156718369",
+     "published_at": "2025-07-16"
+    },
+    {
+     "date": "2025-07-17",
+     "card_id": "c01",
+     "title": "경사노위 「AI 전환과 노동의 미래」 토론회 — 10월 'AI와 노동 녹서' 발간 예정",
+     "kicker": "노사정 공동 개최(한국노총·경총·고용부) · AI와 노동 연구회 · 직무교육 보편적 권리화",
+     "category": "AI·직무",
+     "region": "kr",
+     "source_name": "경제사회노동위원회",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156721223",
+     "published_at": "2025-07-17"
+    },
+    {
+     "date": "2025-07-17",
+     "card_id": "c02",
+     "title": "제조업 AI 대전환(AX) 관계부처 합동회의 — 산업부 '제조AI 확산 TF' 발족",
+     "kicker": "문신학 1차관 주재 · 8개 부처 참여 · 과장급 AI 전문가 3명 배치 · 글로벌 AI 3대 강국",
+     "category": "AI·직무",
+     "region": "kr",
+     "source_name": "산업통상자원부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156754696",
+     "published_at": "2025-07-17"
+    },
+    {
+     "date": "2025-07-21",
+     "card_id": "c01",
+     "title": "AI 바이오 국가전략 추진 — 배경훈 장관 첫 현장 방문, 서울바이오허브 간담회",
+     "kicker": "AI 3대 강국 공약 · AI 바이오 육성 5대 제언 · R&D 연속성·컴퓨팅·데이터·융합인재·병원 협력",
+     "category": "AI·직무",
+     "region": "kr",
+     "source_name": "과학기술정보통신부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156722561",
+     "published_at": "2025-07-21"
+    },
+    {
+     "date": "2025-07-23",
+     "card_id": "c02",
+     "title": "AI 일자리 매칭 취업자 8.7만명(+84%) — 잡케어 27.4만건, 9월 4종 서비스 추가",
+     "kicker": "상반기 취업자 87,212명(전년 47,409명) · AI 추천 취업자 월평균 임금 +12만원 · 잡케어 20대 이하 90%",
+     "category": "AI·직무",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156726437",
+     "published_at": "2025-07-23"
+    },
+    {
+     "date": "2025-07-24",
+     "card_id": "c03",
+     "title": "AI 인재 확보 해법 현장에서 — 과기정통부, 바이브컴퍼니서 전문가 간담회",
+     "kicker": "류제명 2차관 주재 · 엔씨에이아이·LG AI연구원·연세대·고려대 등 · 생성 AI 선도인재 4개 대학 공동연구",
+     "category": "AI·직무",
+     "region": "kr",
+     "source_name": "과학기술정보통신부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156722582",
+     "published_at": "2025-07-24"
+    },
+    {
+     "date": "2025-07-25",
+     "card_id": "c01",
+     "title": "독자 AI 파운데이션 모델 10개 정예팀 압축 — 15개 팀 서면평가, 8월 초 5개 팀",
+     "kicker": "네이버클라우드·업스테이지·SKT·엔씨·LG·카카오·KT·코난·KAIST 등 · 발표평가 후 최종 5개 팀",
+     "category": "AI·직무",
+     "region": "kr",
+     "source_name": "과학기술정보통신부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156722590",
+     "published_at": "2025-07-25"
+    },
+    {
+     "date": "2025-07-28",
+     "card_id": "c02",
+     "title": "GPU 1.3만장 확보 — 1차 추경 1.46조원, 네이버클라우드·NHN클라우드·카카오 선정",
+     "kicker": "B200 10,080장·H200 3,056장 · 정부 활용 1만장 상회 · 연말부터 산학연 순차 지원",
+     "category": "AI·직무",
+     "region": "kr",
+     "source_name": "과학기술정보통신부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156722596",
+     "published_at": "2025-07-28"
+    },
+    {
+     "date": "2025-08-01",
+     "card_id": "c04",
+     "title": "APEC 자동차대화 송도 개최 — 자율주행·AI·배터리 등 미래차 기술·정책 논의",
+     "kicker": "14개 회원 · 8.1~2 송도 컨벤시아 · 전기차·배터리 생태계·AI 자율주행·수소 모빌리티",
+     "category": "AI·직무",
+     "region": "kr",
+     "source_name": "산업통상자원부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156754734",
+     "published_at": "2025-08-01"
+    },
+    {
+     "date": "2025-08-04",
+     "card_id": "c01",
+     "title": "독자 AI 파운데이션 모델 5개 정예팀 선정 — 네이버클라우드·업스테이지·SKT·엔씨·LG",
+     "kicker": "15→10→5개 팀 압축 · 옴니·프런티어·포스트-트랜스포머 도전 · 사업비 심의 후 최종 확정",
+     "category": "AI·직무",
+     "region": "kr",
+     "source_name": "과학기술정보통신부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156722614",
+     "published_at": "2025-08-04"
     },
     {
      "date": "2025-08-06",
@@ -4092,6 +4236,17 @@
      "published_at": "2025-07-09"
     },
     {
+     "date": "2025-07-11",
+     "card_id": "c03",
+     "title": "직업계고 외국인 유학생 225명 — 지역 산업인력 활용 간담회, 취업비자 애로 논의",
+     "kicker": "서울 35명·전남 77명·경북 113명 · D-4 일반연수비자 · 졸업 후 E계열 취업비자 불가",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "국민권익위원회",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156712366",
+     "published_at": "2025-07-11"
+    },
+    {
      "date": "2025-07-15",
      "card_id": "c01",
      "title": "폭염 33도 이상이면 2시간마다 20분 휴식 — 7월 17일 시행",
@@ -4101,6 +4256,116 @@
      "source_name": "고용노동부",
      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156726412",
      "published_at": "2025-07-15"
+    },
+    {
+     "date": "2025-07-16",
+     "card_id": "c04",
+     "title": "건설현장 불법행위 상반기 520건 적발 — 불법하도급 37.9%, 238개 업체 참여 제한",
+     "kicker": "1,607개 현장 단속 · 167개 현장(10.4%) · AI 기반 의심업체 추적 도입 · 신고 포상금 최대 200만원",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "국토교통부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156713032",
+     "published_at": "2025-07-16"
+    },
+    {
+     "date": "2025-07-17",
+     "card_id": "c04",
+     "title": "농촌 외국인근로자 폭염 대비 중앙-지방 합동 긴급점검 — 취약사업장 150개소",
+     "kicker": "7.17~8.13 · 17개 언어 폭염안전 5대 수칙 · 다국어 상담원 59명·통역원 137명 동행 · 숙소 화재점검",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156726418",
+     "published_at": "2025-07-17"
+    },
+    {
+     "date": "2025-07-21",
+     "card_id": "c04",
+     "title": "보건복지부-보건의료노조 실무협의 — 7.24 총파업 철회, 공공의료·의료인력 협의 지속",
+     "kicker": "7.17부터 실무협의 · 9.2 노정합의 이행 · 의정갈등 해결·공공병원 임금체불 공동 노력",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "보건복지부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156715016",
+     "published_at": "2025-07-21"
+    },
+    {
+     "date": "2025-07-23",
+     "card_id": "c01",
+     "title": "「안전한 일터 프로젝트」 착수 — 고위험사업장 2만 6천개소, 900명 불시점검",
+     "kicker": "12대 핵심 안전수칙 · 전담 감독관 지정 · 2024년 사고사망 589명(추락 38.5%) · 장관 주 1회 현장",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156726442",
+     "published_at": "2025-07-23"
+    },
+    {
+     "date": "2025-07-24",
+     "card_id": "c04",
+     "title": "나주 벽돌공장 외국인 노동자 집단 괴롭힘 — 노동부 즉시 기획감독 착수",
+     "kicker": "7.23 언론 보도 · 폭행·직장 내 괴롭힘·임금체불 전반 감독 · 농촌 지역 중심 추가 기획감독",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156726443",
+     "published_at": "2025-07-24"
+    },
+    {
+     "date": "2025-07-25",
+     "card_id": "c03",
+     "title": "사업장 실수로 생긴 불법체류 경력 — 외국인 근로자 E-7-4 변경 길 열어",
+     "kicker": "K-point 숙련기능인력 E-7-4 · 네팔 근로자 3개월여 체류허가 누락 · 법무부에 지침 개선 의견표명",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "국민권익위원회",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156712412",
+     "published_at": "2025-07-25"
+    },
+    {
+     "date": "2025-07-25",
+     "card_id": "c04",
+     "title": "김영훈 노동부 장관, 한국노총 상견례·세종호텔 고공농성 현장 면담",
+     "kicker": "취임 후 첫 노동계 일정 · 163일째 고공농성 · 정년연장·노조법 2·3조·노동시간 단축 등 현안",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156726452",
+     "published_at": "2025-07-25"
+    },
+    {
+     "date": "2025-07-28",
+     "card_id": "c01",
+     "title": "체감 35도 이상 야외작업 중단 지시 — 48개 지방관서·맨홀 3대 수칙",
+     "kicker": "33도 이상 2시간마다 20분 휴식 제도화 · 24개 중앙부처·243개 지자체 협조 · 온열질환 민감군 주의",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156726455",
+     "published_at": "2025-07-28"
+    },
+    {
+     "date": "2025-07-29",
+     "card_id": "c01",
+     "title": "노동조합법 2·3조 개정 — 원청 교섭 책임, 환경노동위 통과 후 장관 브리핑",
+     "kicker": "7.28 환노위 통과 · 권한과 책임의 일치 · 원하청 교섭 기준·절차 준비 · 노사 자율 원칙",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156726458",
+     "published_at": "2025-07-29"
+    },
+    {
+     "date": "2025-08-01",
+     "card_id": "c01",
+     "title": "외국인 노동자 91명 집단 임금체불 — 강원 양구 전담팀 즉시 조사, 브로커 수수료 수사",
+     "kicker": "필리핀 계절노동자 91명 진정(7.31) · 중부지청 강원지청 전담팀 · 중간착취 배제 조항 위반 여부 수사",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156726471",
+     "published_at": "2025-08-01"
     },
     {
      "date": "2025-08-06",
@@ -6924,6 +7189,50 @@
      "published_at": "2025-02-12"
     },
     {
+     "date": "2025-07-18",
+     "card_id": "c03",
+     "title": "소방공무원 최종합격자 1,914명 — 평균 27.7세, 공채 911·경채 1,003",
+     "kicker": "경채 12개 분야(구조·구급·정보통신 등) · 남 82.2%·여 17.8% · 2026년부터 채용 일정 앞당겨",
+     "category": "채용시장",
+     "region": "kr",
+     "source_name": "소방청",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156720012",
+     "published_at": "2025-07-18"
+    },
+    {
+     "date": "2025-07-24",
+     "card_id": "c01",
+     "title": "5월 청년 고용률 46.2%(-0.7%p) — 첫 취업 11.3개월, 첫 직장 근속 1년 6.4개월",
+     "kicker": "청년 취업자 368만 2천명(-15만) · 첫 일자리 그만둔 사유 근로여건 불만족 46.4% · 미취업자 구직준비 40.5%",
+     "category": "국내 고용지표",
+     "region": "kr",
+     "source_name": "통계청",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156721116",
+     "published_at": "2025-07-24"
+    },
+    {
+     "date": "2025-07-28",
+     "card_id": "c04",
+     "title": "전국 지역인재 9급 260명 공직 진출 — 특성화고·전문대, 8월 1일까지 접수",
+     "kicker": "과학기술 65명·행정 195명 · 학교별 최대 9명 추천 · 필기 8.30 · 최종 12.24",
+     "category": "청년 고용",
+     "region": "kr",
+     "source_name": "인사혁신처",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156757429",
+     "published_at": "2025-07-28"
+    },
+    {
+     "date": "2025-07-29",
+     "card_id": "c03",
+     "title": "삼성 청년 SW·AI 아카데미(SSAFY) 14기 1,000명 입학 — 누적 취업률 84.5%",
+     "kicker": "1년 1,725시간 코딩·프로젝트 · 2024년까지 9,144명 배출·7,727명 취업 · 마이스터고 졸업생도 선발",
+     "category": "청년 고용",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156726460",
+     "published_at": "2025-07-29"
+    },
+    {
      "date": "2025-08-05",
      "card_id": "c01",
      "title": "청년일자리도약장려금 — 근속 인센티브 6개월차부터 조기 지급",
@@ -8403,6 +8712,105 @@
      "published_at": "2025-07-14"
     },
     {
+     "date": "2025-07-16",
+     "card_id": "c01",
+     "title": "6월 취업자 2,909만 1천명(+18.3만) — 청년 고용률 45.6%(-1.0%p), 실업률 2.8%",
+     "kicker": "15~64세 고용률 70.3%(+0.4%p) · 보건복지 +21.6만·전문과학기술 +10.2만 vs 건설 -9.7만·제조 -8.3만",
+     "category": "국내 고용지표",
+     "region": "kr",
+     "source_name": "통계청",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156720943",
+     "published_at": "2025-07-16"
+    },
+    {
+     "date": "2025-07-18",
+     "card_id": "c01",
+     "title": "소상공인 채무부담 경감 2,904억원 — 2차 추경 장기분할상환·금리감면",
+     "kicker": "성실상환 소상공인 대상 · 장기분할상환·금리감면 특례 · 폐업 소상공인 특례보증",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "중소벤처기업부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156718373",
+     "published_at": "2025-07-18"
+    },
+    {
+     "date": "2025-07-18",
+     "card_id": "c02",
+     "title": "수해 피해 가계·중소기업 금융지원 — 긴급생활안정자금·만기연장·채무조정",
+     "kicker": "풍수해 위기경보 '심각' · 긴급경영안정자금 · 보험료 납입유예·카드 결제대금 유예 · 금감원 상담센터",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "금융위원회",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156723436",
+     "published_at": "2025-07-18"
+    },
+    {
+     "date": "2025-07-18",
+     "card_id": "c04",
+     "title": "관세청장, '미국 관세정책 대응' 제1호 과제 — 특별대응본부 청장 직속 격상",
+     "kicker": "미대본 본부장 차장→청장 · 5~6월 원산지 위반 165억원·원산지세탁 131억원 적발 · 자동차부품 기업 방문",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "관세청",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156712051",
+     "published_at": "2025-07-18"
+    },
+    {
+     "date": "2025-07-21",
+     "card_id": "c02",
+     "title": "7월 최근 경제동향 — 6월 취업자 +18.3만명, 물가 2.2%, 5월 전산업생산 -1.1%",
+     "kicker": "수출 6월 +4.3%·일평균 28.5억달러 · 소비자물가 2.2%(+0.3%p) · 설비투자 -4.7%·건설투자 -3.9%",
+     "category": "국내 고용지표",
+     "region": "kr",
+     "source_name": "기획재정부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156713608",
+     "published_at": "2025-07-21"
+    },
+    {
+     "date": "2025-07-23",
+     "card_id": "c04",
+     "title": "ADB 7월 전망 — 한국 2025년 0.8%(-0.7%p)·2026년 1.6%, 아태 4.7%",
+     "kicker": "아·태 2025년 4.7%·2026년 4.6% · 한국 물가 1.9% 유지 · 건설투자 감소·수출 둔화·부동산 약세",
+     "category": "국내 고용지표",
+     "region": "kr",
+     "source_name": "기획재정부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156713613",
+     "published_at": "2025-07-23"
+    },
+    {
+     "date": "2025-07-25",
+     "card_id": "c02",
+     "title": "김정관 장관, 美 러트닉 상무장관과 관세협상 — 8월 1일 전 타결 의지 재확인",
+     "kicker": "7.24 워싱턴 면담 · 조선·반도체·배터리 협력 · 자동차 등 품목별 관세 완화 요청",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "산업통상자원부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156754717",
+     "published_at": "2025-07-25"
+    },
+    {
+     "date": "2025-07-28",
+     "card_id": "c03",
+     "title": "2024 생활시간조사 — 하루 의무시간 7시간 20분, 여가 5시간 8분, 수면 첫 감소",
+     "kicker": "필수 11:32(48.1%)·의무 7:20(30.6%)·여가 5:08(21.4%) · 취업자 평일 일 6:08 · 수면 8:04",
+     "category": "국내 고용지표",
+     "region": "kr",
+     "source_name": "통계청",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156721119",
+     "published_at": "2025-07-28"
+    },
+    {
+     "date": "2025-07-29",
+     "card_id": "c04",
+     "title": "IMF 7월 세계경제전망 — 세계 3.0%, 한국 2025년 0.8%·2026년 1.8%",
+     "kicker": "한국 2025년 -0.2%p 하향 · 2026년 +0.4%p 상향 · 세계 3.0%·3.1% · 물가 4.2%→3.6%",
+     "category": "국내 고용지표",
+     "region": "kr",
+     "source_name": "기획재정부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156713622",
+     "published_at": "2025-07-29"
+    },
+    {
      "date": "2025-07-30",
      "card_id": "c01",
      "title": "6월 사업체 종사자 2,027만2천명 — 전년보다 1만5천명 줄어",
@@ -8423,6 +8831,39 @@
      "source_name": "한국고용정보원·한국산업기술진흥원",
      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156726469",
      "published_at": "2025-07-31"
+    },
+    {
+     "date": "2025-08-01",
+     "card_id": "c02",
+     "title": "7월 수출 608.2억달러 +5.9% — 반도체 147.1억달러 역대 7월 최대, 선박 +107.6%",
+     "kicker": "수입 542.1억달러(+0.7%) · 무역수지 66.1억달러 흑자 · 반도체 +31.6%·자동차 +8.8%·선박 +107.6%",
+     "category": "국내 고용지표",
+     "region": "kr",
+     "source_name": "산업통상자원부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156754736",
+     "published_at": "2025-08-01"
+    },
+    {
+     "date": "2025-08-04",
+     "card_id": "c02",
+     "title": "상반기 중소기업 수출 567억달러 +3.0% — 7분기 연속 플러스, 화장품·자동차 역대 최고",
+     "kicker": "화장품 39.4억달러(+19.7%) · 자동차 39.2억달러(+73.7%) · 수출 중소기업 78,655개사 · 온라인 수출 첫 5억달러 돌파",
+     "category": "국내 고용지표",
+     "region": "kr",
+     "source_name": "중소벤처기업부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156718413",
+     "published_at": "2025-08-04"
+    },
+    {
+     "date": "2025-08-04",
+     "card_id": "c03",
+     "title": "한미 관세협상 타결 후속 — 업종별 영향·지원 대책 논의, 조선·자동차·반도체·바이오 협력",
+     "kicker": "7.30 타결 결과 업계 공유 · 대한상의 민관 라운드테이블 · 수출애로·대체시장·세제·자금 지원",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "산업통상자원부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156754739",
+     "published_at": "2025-08-04"
     },
     {
      "date": "2025-08-11",
@@ -9704,6 +10145,39 @@
      "source_name": "고용노동부",
      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156726403",
      "published_at": "2025-07-10"
+    },
+    {
+     "date": "2025-07-17",
+     "card_id": "c03",
+     "title": "폴리텍대학-두산로보틱스 MOU — 협동·휴머노이드 로봇 기술인재 양성",
+     "kicker": "AI 기반 차세대 로봇 교육과정 · 기업 맞춤형 커리큘럼 · 두산로보틱스 협동로봇 세계 4위",
+     "category": "직업훈련",
+     "region": "kr",
+     "source_name": "한국폴리텍대학",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156726420",
+     "published_at": "2025-07-17"
+    },
+    {
+     "date": "2025-07-23",
+     "card_id": "c03",
+     "title": "폴리텍대학-전국마이스터고교장협의회 MOU — 피지컬 AI 기술인재 양성",
+     "kicker": "마이스터고 졸업생 P-TECH 진학 · 공동교육과정·교원 R&BD · 전국 단위 직업교육 연계",
+     "category": "직업훈련",
+     "region": "kr",
+     "source_name": "한국폴리텍대학",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156726439",
+     "published_at": "2025-07-23"
+    },
+    {
+     "date": "2025-07-24",
+     "card_id": "c02",
+     "title": "포스코 협력사 '숙련 중심 일터혁신' — 고령 숙련전수·승진 포인트제로 매출 10%↑",
+     "kicker": "노사발전재단 제4차 일터혁신 포럼(7.24 포항) · ㈜청인 46% 50대 이상 · ㈜포웰 승진 포인트제",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "노사발전재단",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156726446",
+     "published_at": "2025-07-24"
     },
     {
      "date": "2025-08-12",
@@ -11339,6 +11813,50 @@
      "published_at": "2025-06-16"
     },
     {
+     "date": "2025-07-11",
+     "card_id": "c02",
+     "title": "장기 연체채권 채무조정 — 2차 추경 4,000억원, 8월 채무조정기구 설립·10월 매입 개시",
+     "kicker": "장기 연체자 113.4만명 · 추심 중단 후 채무조정 · 은행·2금융권 연체채권 매입 · 8월 설립·9월 협약·10월 개시",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "금융위원회",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156723412",
+     "published_at": "2025-07-11"
+    },
+    {
+     "date": "2025-07-11",
+     "card_id": "c04",
+     "title": "출산율 반등, 올해 0.8명도 가능 — 인구의 날, 혼인 증가·정책·인식 변화",
+     "kicker": "2024년 합계출산율 0.75명 · 4월 출생아 +8.7% · 혼인 건수 2024년 +14.8% · 2030년 1명대 목표",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "저출산고령사회위원회",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156720096",
+     "published_at": "2025-07-11"
+    },
+    {
+     "date": "2025-07-21",
+     "card_id": "c03",
+     "title": "기금형 퇴직연금 '푸른씨앗' 누적 수익률 20% — 가입 근로자 12만 8천명",
+     "kicker": "2022년 9월 도입 · 올 상반기 7.46%(연환산) · 사업장 28,261개소 · 기금 1조 4천억원",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "근로복지공단",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156726430",
+     "published_at": "2025-07-21"
+    },
+    {
+     "date": "2025-08-01",
+     "card_id": "c03",
+     "title": "국민연금 노후긴급자금 대부(실버론) 250억 증액 — 예산 630억, 8월 둘째 주 재개",
+     "kicker": "60세 이상 연금수급자 · 380억→630억원 · 2012년 이후 105,404명·5,669억원 · 이자율 2.51%",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "보건복지부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156715080",
+     "published_at": "2025-08-01"
+    },
+    {
      "date": "2025-08-06",
      "card_id": "c01",
      "title": "고령층 취업자 978만명 — 고용률 59.5%, 69.4%가 '계속 일하고 싶다'",
@@ -12257,6 +12775,17 @@
      "published_at": "2025-05-19"
     },
     {
+     "date": "2025-07-11",
+     "card_id": "c01",
+     "title": "2026년 최저임금 시간급 10,320원 — 2.9% 인상, 월 환산 2,156,880원",
+     "kicker": "전년 대비 +290원 · 17년 만에 합의 결정 · 영향 근로자 78.2만명(4.5%)~290.4만명(13.1%)",
+     "category": "국내 고용지표",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156726406",
+     "published_at": "2025-07-11"
+    },
+    {
      "date": "2025-07-22",
      "card_id": "c01",
      "title": "육아기 유연근무 — 상반기에만 1,474명, 작년 전체의 3배",
@@ -12266,6 +12795,17 @@
      "source_name": "고용노동부",
      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156726434",
      "published_at": "2025-07-22"
+    },
+    {
+     "date": "2025-07-29",
+     "card_id": "c02",
+     "title": "아빠 보너스제 급여 인상 — 4~6개월 월 200만원, 7개월 이후 160만원",
+     "kicker": "국무회의 의결(7.29) · 4~6개월 120만→200만원(통상임금 100%) · 7개월 이후 120만→160만원(80%)",
+     "category": "국내 고용행정",
+     "region": "kr",
+     "source_name": "고용노동부",
+     "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156726456",
+     "published_at": "2025-07-29"
     },
     {
      "date": "2025-08-19",
