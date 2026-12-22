@@ -1,8 +1,9 @@
 {
  "schema_version": "1.4.0",
- "generated_at": "2026-12-23T02:39:07+09:00",
+ "generated_at": "2026-12-23T07:15:13+09:00",
  "note": "briefing.json·archive/*.json의 카드 중 labor_walk:true(고용·임금·직무·정책 등)를 모은 실기사 색인. 본문은 카드의 「무슨 일·수치·근거」를 그대로 옮긴 우리 말 요약이며 원문 문장이 아니다. 07:00 지면이 23:00 해외판 카드를 보존해 두 날짜에 같은 기사가 실리면, 뒤 날짜 사본에는 carried_from을 달고 목록·건수에서 뺀다(처음 실린 날짜에 한 번만).",
  "dates": [
+  "2026-12-23",
   "2026-12-22",
   "2026-12-21",
   "2026-12-20",
@@ -471,6 +472,7 @@
   "2025-01-02"
  ],
  "counts": {
+  "2026-12-23": 8,
   "2026-12-22": 17,
   "2026-12-21": 17,
   "2026-12-20": 17,
@@ -939,6 +941,747 @@
   "2025-01-02": 1
  },
  "articles": [
+  {
+   "date": "2026-12-23",
+   "card_id": "c01",
+   "order": 1,
+   "title": "2027년 성장 3.9%·일자리 22만 개 — 권리기본법·소득기반 고용보험",
+   "kicker": "실질성장 3.9% · 일자리 +22만 개 · 일자리·훈련 239만 명 이상",
+   "category": "국내 고용행정",
+   "topic": "고용정책·감독",
+   "theme_key": "th-labor-policy",
+   "theme_label": "고용정책과 감독",
+   "region": "kr",
+   "track": "A",
+   "source_name": "재정경제부·관계부처(정책브리핑)",
+   "source_title": "2027년 경제정책방향 관계부처 합동브리핑",
+   "source_url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156794975",
+   "published_at": "2026-12-22",
+   "license_type": "KOGL-1",
+   "key_numbers": [
+    {
+     "label": "2027년 실질성장률",
+     "value": "3.9%",
+     "delta": "2026년 3.8%",
+     "period": "2027년 전망"
+    },
+    {
+     "label": "취업자 증가",
+     "value": "22만 명",
+     "delta": "2026년 대비 +10만 명",
+     "period": "2027년 전망"
+    },
+    {
+     "label": "소비자물가 상승률",
+     "value": "2.4%",
+     "delta": "",
+     "period": "2027년 전망"
+    },
+    {
+     "label": "일자리·훈련 기회",
+     "value": "239만 명+",
+     "delta": "청년 79만 명 이상",
+     "period": "2027년"
+    }
+   ],
+   "text": "정부가 12월 22일 '2027년 경제정책방향'을 발표했다. 민생 안정·성장동력 확충·글로벌 경쟁력 강화를 3대 축으로, 내년 239만 명 이상에 일자리·훈련 기회를 제공하고 소득기반 고용보험과 '일하는 사람 권리 기본법'을 추진한다.\n\n2027년 실질성장률 3.9%, 경상성장률 8.7%, 소비자물가 상승률 2.4%로 전망했고 일자리는 22만 개 늘어난다. 3대 민생 프로젝트로 일자리·훈련 239만 명 이상, 서민금융 207만 명 이상, 주거 251만 가구 이상을 지원한다. 청년 일자리·훈련 기회는 79만 명 이상이며, 고용보험은 내년 1월부터 소득 기반으로 전환한다."
+  },
+  {
+   "date": "2026-12-23",
+   "card_id": "c02",
+   "order": 2,
+   "title": "여성 과학기술인 재직 23.9% — 신규 채용 32.2%, 보직 13.2%",
+   "kicker": "5,486개 기관 조사 · 재직 23.9% · 신규 채용 32.2% · 보직 13.2%",
+   "category": "채용시장",
+   "topic": "고용정책·감독",
+   "theme_key": "th-labor-policy",
+   "theme_label": "고용정책과 감독",
+   "region": "kr",
+   "track": "A",
+   "source_name": "과학기술정보통신부",
+   "source_title": "제26회 미래인재특별위원회 개최",
+   "source_url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188130",
+   "published_at": "2026-12-22",
+   "license_type": "KOGL-1",
+   "key_numbers": [
+    {
+     "label": "여성 재직 비율",
+     "value": "23.9%",
+     "delta": "+0.2%p",
+     "period": "2025년 말"
+    },
+    {
+     "label": "여성 신규 채용 비율",
+     "value": "32.2%",
+     "delta": "+0.3%p",
+     "period": "2025년"
+    },
+    {
+     "label": "여성 보직자 비율",
+     "value": "13.2%",
+     "delta": "+0.1%p",
+     "period": "2025년"
+    },
+    {
+     "label": "10억 원 이상 과제 여성 PI",
+     "value": "11.2%",
+     "delta": "+2.0%p",
+     "period": "2025년"
+    }
+   ],
+   "text": "과학기술정보통신부 미래인재특별위원회가 12월 22일 '2025년 여성과학기술인력 활용 실태조사' 결과를 심의·보고했다. 이공계 대학·공공연구기관·100인 이상 민간기업 연구기관 5,486개소를 대상으로 재직·채용·보직·승진을 조사했다.\n\n2025년 말 기준 전체 재직자 중 여성은 23.9%로 전년보다 0.2%p 올랐다. 신규 채용 여성은 32.2%(+0.3%p), 보직자 13.2%, 승진자 19.2%, 연구책임자 13.6%였다. 10억 원 이상 대형 연구과제의 여성 연구책임자는 11.2%로 2.0%p 상승했다. 49개 연구기관 중 여성 재직 비율 30% 이상은 12개, 재직 목표 달성은 22개, 채용 목표 달성은 14개였다. 이공계 여성 입학생 비율은 33.2%다."
+  },
+  {
+   "date": "2026-12-23",
+   "card_id": "c03",
+   "order": 3,
+   "title": "국민일자리 프로젝트 239만 명 — 11.5조, 공공 150만·민간 89만",
+   "kicker": "2027년 11.5조 원 · 공공 150만·민간 89만+ · 전체 50조·700만 명",
+   "category": "국내 고용행정",
+   "topic": "고용정책·감독",
+   "theme_key": "th-labor-policy",
+   "theme_label": "고용정책과 감독",
+   "region": "kr",
+   "track": "B",
+   "source_name": "고용노동부",
+   "source_title": "민생대전환의 첫 걸음 일자리-서민금융-주거의 「3대 민생 프로젝트」 추진",
+   "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20460",
+   "published_at": "2026-12-22",
+   "license_type": "KOGL-NONE",
+   "key_numbers": [
+    {
+     "label": "국민일자리 프로젝트 예산",
+     "value": "11.5조 원",
+     "delta": "전년비 +50만 명 이상",
+     "period": "2027년"
+    },
+    {
+     "label": "공공일자리",
+     "value": "150만 명",
+     "delta": "+20만 명",
+     "period": "2027년"
+    },
+    {
+     "label": "민간 일자리·훈련",
+     "value": "89만 명+",
+     "delta": "청년 79만 명+",
+     "period": "2027년"
+    },
+    {
+     "label": "3대 민생 프로젝트",
+     "value": "50조 원",
+     "delta": "수혜 약 700만 명",
+     "period": "2027년"
+    }
+   ],
+   "text": "정부가 12월 22일 국무회의에서 일자리·서민금융·주거를 묶은 '3대 민생 프로젝트'를 확정했다. 이 가운데 국민일자리 프로젝트에 내년 11조 5,000억 원을 투입해 239만 명 이상에게 일자리·훈련 기회를 제공한다.\n\n2027년 국민일자리 프로젝트 예산은 11조 5,000억 원으로 전년보다 50만 명 이상 늘어난 239만 명+α를 지원한다. 공공일자리는 20만 명 이상 늘린 150만 명이며, 이 가운데 생산적 공공일자리 5.4만 명, 취약계층 일자리 143만 명, 일 드림 사업 1.8만 명이다. 민간 부문 훈련·일자리 기회는 30만 명 이상 확대한 89만 명+α로, 청년 79만 명+α를 포함한다. 전체 3대 프로젝트 재정은 50조 원, 수혜자는 약 700만 명으로 추산된다."
+  },
+  {
+   "date": "2026-12-23",
+   "card_id": "c04",
+   "order": 4,
+   "title": "청년 79만 명에 일자리·훈련 — 도약장려금 비수도권 최대 1,800만 원",
+   "kicker": "청년 79만 명+ · 청년일자리도약장려금 16만 명 · 조선·건설 월 최대 100만 원",
+   "category": "국내 고용행정",
+   "topic": "청년·중장년 고용",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "kr",
+   "track": "B",
+   "source_name": "뉴스1(파이낸셜뉴스 전재)",
+   "source_title": "청년 10명 중 9명에 일자리 지원…내년 79만명 민간 취업 돕는다",
+   "source_url": "https://www.fnnews.com/news/202612221035575570",
+   "published_at": "2026-12-22",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "청년 지원 규모",
+     "value": "79만 명+",
+     "delta": "민간 지원 89만 명 중",
+     "period": "2027년"
+    },
+    {
+     "label": "청년일자리도약장려금",
+     "value": "16만 명",
+     "delta": "올해 10.5만 명",
+     "period": "2027년"
+    },
+    {
+     "label": "비수도권 근속지원금",
+     "value": "최대 1,800만 원",
+     "delta": "2년, 올해 최대 720만 원",
+     "period": "2027년"
+    },
+    {
+     "label": "수도권 근속지원금",
+     "value": "480만 원",
+     "delta": "2년, 신설",
+     "period": "2027년"
+    }
+   ],
+   "text": "정부가 2027년 민간 부문 훈련·일자리 기회 89만 명 이상 가운데 청년 79만 명 이상에게 단계별 지원을 제공한다. 청년일자리도약장려금 대상을 16만 명으로 늘리고 수도권 청년에게도 근속지원금을 새로 지급한다.\n\n올해 1~11월 청년 고용률은 43.7%로 전년 동기보다 1.3%p 하락했다. 정부는 청년일자리도약장려금 대상을 올해 10만 5,000명에서 내년 16만 명으로 늘리고, 비수도권 취업 청년 지원금을 2년간 1,440만~1,800만 원(올해 480만~720만 원)으로 인상한다. 수도권 청년도 2년간 480만 원을 받으며 대기업 취업자는 제외된다. 조선·건설업 취업 청년에게는 월 25만 원을 더해 2년간 월 최대 100만 원을 지급한다. K-뉴딜 아카데미 5만 명·부트캠프 4.5만 명·AI 기초직무훈련 10만 명 등으로 청년 23만 명을 양성한다."
+  },
+  {
+   "date": "2026-12-23",
+   "card_id": "c05",
+   "order": 5,
+   "title": "고용24, 국민역량플랫폼으로 — AI 고용센터 예산 141억 원",
+   "kicker": "2027년 예산 141억 · 내년 12월 시범 · 통합경력증명서 8.9만 건",
+   "category": "국내 고용행정",
+   "topic": "고용서비스·채용",
+   "theme_key": "th-employment-service",
+   "theme_label": "고용서비스와 상담",
+   "region": "kr",
+   "track": "B",
+   "source_name": "고용노동부",
+   "source_title": "여러 부처에 흩어진 직업훈련·일경험·일자리, 고용24에서 맞춤 추천부터 경력관리까지 한 번에!",
+   "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20459",
+   "published_at": "2026-12-22",
+   "license_type": "KOGL-NONE",
+   "key_numbers": [
+    {
+     "label": "국민역량플랫폼·AI 고용센터 예산",
+     "value": "141억 원",
+     "delta": "",
+     "period": "2027년"
+    },
+    {
+     "label": "AI 고용센터 시범",
+     "value": "5개소",
+     "delta": "대전 등",
+     "period": "2026년"
+    },
+    {
+     "label": "통합경력증명서",
+     "value": "8.9만 건",
+     "delta": "이력서 31.9만 건 활용",
+     "period": "2026년 7~11월"
+    },
+    {
+     "label": "고용행정데이터 개방",
+     "value": "52종",
+     "delta": "2023년부터",
+     "period": "2026년"
+    }
+   ],
+   "text": "고용노동부가 12월 22일 제8차 고용행정데이터 정책심의위원회를 열고 고용24를 국민역량플랫폼으로 개편하는 추진계획을 논의했다. 2027년 예산 141억 원이 확정돼 내년 12월부터 AI 맞춤 서비스를 단계적으로 확대한다.\n\n고용24는 부처별로 흩어진 직업훈련·일경험·일자리·자격 정보를 통합하고, AI가 경력과 희망 직무에 맞는 과정을 추천한다. 통합경력증명서는 7월 29일 개시 후 4개월간 8만 9,000건이 발급돼 이력서 31만 9,000건 작성에 쓰였다. AI 고용센터는 대전 등 5개 센터에서 시범운영 중이며, 대전고용센터의 집중지원형 구직자 상담시간은 4배로 늘었다. 고용행정데이터 52종은 내년 1월 말부터 한 번에 신청할 수 있다."
+  },
+  {
+   "date": "2026-12-23",
+   "card_id": "c06",
+   "order": 6,
+   "title": "서울 청년취업사관학교 취업률 77.3% — 올해 2,003명 취업",
+   "kicker": "취업 희망 2,590명 중 2,003명 · 매칭데이 6회 · 현장 면접 720회",
+   "category": "채용시장",
+   "topic": "청년·중장년 고용",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "kr",
+   "track": "B",
+   "source_name": "연합뉴스",
+   "source_title": "서울 청년취업사관학교 취업률 77.3%…올해 2천3명 취업",
+   "source_url": "https://www.yna.co.kr/view/AKR20261222169700004",
+   "published_at": "2026-12-23",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "2026년 취업률",
+     "value": "77.3%",
+     "delta": "2,590명 중 2,003명",
+     "period": "2026년 1~11월"
+    },
+    {
+     "label": "일자리 매칭데이",
+     "value": "6회",
+     "delta": "기업 200곳·교육생 500명",
+     "period": "2026년"
+    },
+    {
+     "label": "현장 면접",
+     "value": "720회",
+     "delta": "채용 73명",
+     "period": "2026년"
+    },
+    {
+     "label": "개교",
+     "value": "2020년",
+     "delta": "",
+     "period": "2020년"
+    }
+   ],
+   "text": "서울시는 12월 23일 올해 청년취업사관학교 수료생 취업률이 77.3%를 기록했다고 밝혔다. AI·SW 등 미래산업 분야 실무 인재 양성과 취업 연계를 지원하는 서울시 청년 일자리 사업이다.\n\n11월까지 취업을 희망한 수료생 2,590명 가운데 2,003명(77.3%)이 취업했다. 올해 서울경제진흥원과 연 6차례 연 '일자리 매칭데이'에는 기업 200곳과 교육생 500명이 참여해 720회의 현장 면접에서 73명이 채용됐다. 2020년 문을 연 사관학교는 AI 개발자부터 콘텐츠 마케터까지 실무 인재를 연결했고, 시는 내년 실무 프로젝트와 인턴십을 확대한다."
+  },
+  {
+   "date": "2026-12-23",
+   "card_id": "c07",
+   "order": 7,
+   "title": "베스트직업훈련기관 16개소 — 평균 취업률 73.1%, 일반보다 19.3%p ↑",
+   "kicker": "BHA 16개소(신규 7) · 취업률 73.1% vs 53.8% · 4,000여 기관 중 선발",
+   "category": "국내 고용행정",
+   "topic": "훈련·재취업",
+   "theme_key": "th-skills-training",
+   "theme_label": "재취업과 직업훈련",
+   "region": "kr",
+   "track": "B",
+   "source_name": "고용노동부",
+   "source_title": "“우수 훈련기관은 더 우대하고, 직업훈련 품질은 더 높인다”",
+   "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20455",
+   "published_at": "2026-12-22",
+   "license_type": "KOGL-NONE",
+   "key_numbers": [
+    {
+     "label": "2027년 BHA",
+     "value": "16개소",
+     "delta": "기존 9·신규 7",
+     "period": "2027년"
+    },
+    {
+     "label": "BHA 평균 취업률",
+     "value": "73.1%",
+     "delta": "최근 3년 평균",
+     "period": "2023~2025년"
+    },
+    {
+     "label": "일반훈련기관 평균 취업률",
+     "value": "53.8%",
+     "delta": "차이 19.3%p",
+     "period": "최근 3년"
+    },
+    {
+     "label": "국비 직업훈련기관",
+     "value": "4,000여 곳",
+     "delta": "우수 기관 320여 곳",
+     "period": "연간"
+    }
+   ],
+   "text": "고용노동부와 직업능력심사평가원은 12월 22일 2027년도 베스트직업훈련기관(BHA) 16개소와 업무협약을 맺었다. 국비 직업훈련기관의 우수 모델을 확산해 훈련 품질을 높이려는 제도다.\n\nBHA는 매년 국비 직업훈련기관 4,000여 곳 가운데 우수 기관 320여 곳에서 다시 선발한다. 올해 7개소를 신규 선정해 기존 9개소를 포함한 16개소가 2027년 협약을 맺었다. BHA의 최근 3년 평균 취업률은 73.1%로 일반훈련기관 평균 53.8%보다 19.3%p 높았다. 선정 기관은 과정심사 연중 상시 신청, 신청 한도 확대, 심사 가점 등의 혜택을 받는다."
+  },
+  {
+   "date": "2026-12-23",
+   "card_id": "c08",
+   "order": 8,
+   "title": "민간 고용평등상담실 9곳→19곳 — 내년 2배로 확대",
+   "kicker": "2026년 9개소 → 2027년 19개소 · 예산에 10개소 추가 · 1월 중 선정",
+   "category": "국내 고용행정",
+   "topic": "고용서비스·채용",
+   "theme_key": "th-employment-service",
+   "theme_label": "고용서비스와 상담",
+   "region": "kr",
+   "track": "B",
+   "source_name": "고용노동부",
+   "source_title": "직장 내 성희롱 성차별 피해 지원 강화, 민간고용평등상담실 9개소에서 19개소로 확대",
+   "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20456",
+   "published_at": "2026-12-22",
+   "license_type": "KOGL-NONE",
+   "key_numbers": [
+    {
+     "label": "민간 고용평등상담실",
+     "value": "19개소",
+     "delta": "올해 9개소",
+     "period": "2027년"
+    },
+    {
+     "label": "예산 추가 반영",
+     "value": "10개소",
+     "delta": "",
+     "period": "2027년"
+    },
+    {
+     "label": "운영기관 모집",
+     "value": "12.22~1.11",
+     "delta": "2026년→2027년",
+     "period": "2026.12.22~2027.1.11"
+    },
+    {
+     "label": "선정 발표",
+     "value": "1월 중",
+     "delta": "",
+     "period": "2027년 1월"
+    }
+   ],
+   "text": "고용노동부는 12월 22일 직장 내 성희롱·성차별 등 피해 노동자 지원을 강화하기 위해 2027년 민간 고용평등상담실을 9개소에서 19개소로 확대한다고 밝혔다. 운영기관 모집은 12월 22일부터 내년 1월 11일까지다.\n\n민간 고용평등상담실은 직장 내 성희롱, 고용상 성차별, 육아휴직 등 일·가정 양립제도 관련 전문 상담과 권리구제를 지원하는 고용노동부 지정 민간 상담기관이다. 2027년 예산에 10개소를 추가 반영해 기존 없던 지역의 접근성을 높이고, 상담 인력·사무공간 요건을 갖춘 비영리법인이 신청할 수 있다. 1월 중 운영기관을 선정·발표한다."
+  },
+  {
+   "date": "2026-12-23",
+   "card_id": "c09",
+   "order": 9,
+   "title": "2032년 일자리 순증 8,900만 개, 그러나 7명 중 1명은 훈련을 못 받는다",
+   "kicker": "생성 2억1,700만 · 대체 1억2,800만 · 훈련 필요 100명 중 64명",
+   "category": "AI·직무",
+   "topic": "AI와 직무",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "global",
+   "track": "B",
+   "source_name": "세계경제포럼(WEF)",
+   "source_title": "Future of Jobs Report 2027: 89 Million Net New Jobs By 2032, But One-In-Seven Workers Risk Being Left Behind",
+   "source_url": "https://www.scoop.co.nz/stories/print.html?path=WO2612/S00024/future-of-jobs-report-2027-89-million-net-new-jobs-by-2032-but-one-in-seven-workers-risk-being-left-behind.htm",
+   "published_at": "2026-12-03",
+   "license_type": "FACTS-ONLY",
+   "key_numbers": [
+    {
+     "label": "순증 전망",
+     "value": "8,900만 개",
+     "delta": "생성 2억1,700만·대체 1억2,800만",
+     "period": "2032년"
+    },
+    {
+     "label": "AI 생성·대체",
+     "value": "1,900만·1,800만 개",
+     "delta": "순효과는 소폭 플러스",
+     "period": "2032년"
+    },
+    {
+     "label": "훈련 못 받는 근로자",
+     "value": "100명 중 14명",
+     "delta": "2025년 11명",
+     "period": "2032년"
+    }
+   ],
+   "text": "세계경제포럼이 12월 3일 「Future of Jobs Report 2027」을 발표했다.\n\n55개 경제 1,500곳 넘는 고용주 조사에서 2032년까지 일자리 2억1,700만 개가 생기고 1억2,800만 개가 대체돼 순증은 8,900만 개로 전망됐다. AI만으로는 약 1,900만 개 생성, 1,800만 개 대체다. 근로자 100명 중 64명이 훈련이 필요하지만 14명, 즉 7명 중 1명은 받지 못할 것으로 고용주들은 봤다. 이는 예측이 아니라 고용주 기대를 전 세계 고용 규모로 환산한 수치다.",
+   "carried_from": {
+    "date": "2026-12-22",
+    "card_id": "c09"
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "card_id": "c10",
+   "order": 10,
+   "title": "미국 정부 AI 고용 허브 출범 — 「대규모 일자리 감소 증거 없다」",
+   "kicker": "민간 파트너 40곳 초과 · AI 인프라 관련 공고 약 370만 건(2023년 이후)",
+   "category": "AI·직무",
+   "topic": "AI와 직무",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "global",
+   "track": "B",
+   "source_name": "Nextgov/FCW",
+   "source_title": "Trump admin launches AI workforce hub to track impacts on the labor market",
+   "source_url": "https://www.nextgov.com/artificial-intelligence/2026/12/trump-admin-launches-ai-workforce-hub-track-impacts-labor-market/417845/",
+   "published_at": "2026-12-16",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "민간 파트너",
+     "value": "40곳 초과",
+     "delta": "연방 통계와 결합",
+     "period": "2026년 12월"
+    },
+    {
+     "label": "AI 인프라 관련 공고",
+     "value": "약 370만 건",
+     "delta": "2023년 이후 누적",
+     "period": "2026년 12월 분석"
+    }
+   ],
+   "text": "미국 노동부와 백악관이 12월 16일 SI Workforce Hub를 출범시켰다.\n\n허브는 연방 통계와 앤트로픽·구글·마이크로소프트 등 40곳 넘는 민간 파트너 자료를 결합해 AI의 고용 영향을 추적한다. 첫 분석은 AI가 일자리를 대체하기보다 기존 직무를 바꾸는 경우가 많고 대규모 일자리 감소 증거는 없다고 봤다. 다만 이는 정부 자체 평가이며, 초기 경력자와 정형 사무직에 대한 추가 연구가 필요하다고 함께 밝혔다.",
+   "carried_from": {
+    "date": "2026-12-22",
+    "card_id": "c10"
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "card_id": "c11",
+   "order": 11,
+   "title": "미국 구인 770만 건인데 채용률 3.4% — 안 뽑고 안 자르는 시장",
+   "kicker": "채용 540만명 · 이직 330만명 · 해고·해임 160만명(1.0%)",
+   "category": "해외 노동시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "track": "A",
+   "source_name": "미국 노동통계국(BLS)",
+   "source_title": "Job Openings and Labor Turnover — October 2026",
+   "source_url": "https://www.bls.gov/news.release/jolts.nr0.htm",
+   "published_at": "2026-12-01",
+   "license_type": "PUBLIC-DOMAIN",
+   "key_numbers": [
+    {
+     "label": "구인",
+     "value": "770만 건",
+     "delta": "구인율 4.6%·전년 대비 +56만9,000건",
+     "period": "2026년 10월"
+    },
+    {
+     "label": "채용률",
+     "value": "3.4%",
+     "delta": "채용 540만명",
+     "period": "2026년 10월"
+    },
+    {
+     "label": "해고·해임률",
+     "value": "1.0%",
+     "delta": "160만명·전년 대비 -32만4,000명",
+     "period": "2026년 10월"
+    }
+   ],
+   "text": "미국 노동통계국이 12월 1일 10월 구인·노동이동조사를 발표했다.\n\n10월 말 구인은 770만 건(4.6%)으로 전년보다 56만9,000건 늘었지만 채용은 540만명, 채용률 3.4%로 제자리였다. 자발적 이직은 330만명(2.1%), 해고·해임은 160만명(1.0%)으로 전년보다 32만4,000명 줄었다. 공고는 있는데 실제 채용과 해고가 모두 낮은, 움직임이 얼어붙은 시장이다.",
+   "carried_from": {
+    "date": "2026-12-22",
+    "card_id": "c11"
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "card_id": "c12",
+   "order": 12,
+   "title": "OECD 실업률 5.0% 그대로, 실업자는 3,550만명으로 늘었다",
+   "kicker": "청년 실업률 11.4% · 여성 5.1% · 남성 4.9%",
+   "category": "해외 노동시장",
+   "topic": "청년·중장년 고용",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "global",
+   "track": "B",
+   "source_name": "아나돌루 통신(Anadolu Agency)",
+   "source_title": "OECD unemployment steady at 5% in October",
+   "source_url": "https://www.aa.com.tr/en/economy/oecd-unemployment-steady-at-5-in-october/4154458",
+   "published_at": "2026-12-10",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "OECD 실업률",
+     "value": "5.0%",
+     "delta": "실업자 3,550만명",
+     "period": "2026년 10월"
+    },
+    {
+     "label": "청년 실업률",
+     "value": "11.4%",
+     "delta": "전월 대비 -0.2%포인트",
+     "period": "2026년 10월"
+    },
+    {
+     "label": "최고 실업률",
+     "value": "핀란드 10.6%",
+     "delta": "스페인 10.3%",
+     "period": "2026년 10월"
+    }
+   ],
+   "text": "OECD 10월 실업 통계가 12월 10일 보도됐다.\n\nOECD 실업률은 10월 5.0%로 제자리였지만 실업자 수는 17만1,000명 늘어 3,550만명이 됐다. 15~24세 청년 실업률은 0.2%포인트 내린 11.4%였고 여성 5.1%, 남성 4.9%였다. 핀란드 10.6%·스페인 10.3%가 가장 높고 체코·일본·한국·멕시코는 3% 이하였다.",
+   "carried_from": {
+    "date": "2026-12-22",
+    "card_id": "c12"
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "card_id": "c13",
+   "order": 13,
+   "title": "영국 청년 NEET 95만9,000명 — 16~24세의 12.7%",
+   "kicker": "청년 실업률 14.9% · 청년 실업자 68만명 · 비경제활동 300만명",
+   "category": "해외 노동시장",
+   "topic": "청년·중장년 고용",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "global",
+   "track": "B",
+   "source_name": "영국 하원도서관",
+   "source_title": "Youth unemployment statistics",
+   "source_url": "https://researchbriefings.files.parliament.uk/documents/SN05871/SN05871.pdf",
+   "published_at": "2026-12-15",
+   "license_type": "FACTS-ONLY",
+   "key_numbers": [
+    {
+     "label": "NEET",
+     "value": "95만9,000명",
+     "delta": "16~24세의 12.7%",
+     "period": "2026년 7~9월"
+    },
+    {
+     "label": "청년 실업률",
+     "value": "14.9%",
+     "delta": "전년 15.9%",
+     "period": "2026년 8~10월"
+    },
+    {
+     "label": "청년 비경제활동",
+     "value": "300만명",
+     "delta": "전년 대비 +12만명",
+     "period": "2026년 8~10월"
+    }
+   ],
+   "text": "영국 하원도서관이 12월 15일 청년 실업 통계 브리핑을 냈다.\n\n2026년 7~9월 영국 16~24세 중 취업도 교육·훈련도 하지 않는 NEET는 95만9,000명으로 전체의 12.7%였다. 8~10월 청년 실업률은 14.9%로 전년 15.9%보다 내렸고 실업자는 68만명이었지만, 비경제활동 청년은 300만명으로 전년보다 12만명 늘었다. 실업률 하락 뒤에 노동시장 밖으로 나간 청년이 있다.",
+   "carried_from": {
+    "date": "2026-12-22",
+    "card_id": "c13"
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "card_id": "c14",
+   "order": 14,
+   "title": "독일 실업자 293만6,000명, 등록 빈자리는 64만6,000개",
+   "kicker": "실업률 6.2%(원계열) · 계절조정 실업률 6.4% · 빈자리 전년 대비 +2만3,000개",
+   "category": "해외 노동시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "track": "B",
+   "source_name": "로이터(Reuters)",
+   "source_title": "German unemployment rises more than expected in November",
+   "source_url": "https://www.reuters.com/markets/europe/german-unemployment-rises-more-than-expected-november-2026-11-27/",
+   "published_at": "2026-11-27",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "등록 실업자",
+     "value": "293만6,000명",
+     "delta": "전월 대비 -1만9,000명",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "계절조정 실업률",
+     "value": "6.4%",
+     "delta": "전월과 동일",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "등록 빈자리",
+     "value": "64만6,000개",
+     "delta": "전년 대비 +2만3,000개",
+     "period": "2026년 11월"
+    }
+   ],
+   "text": "독일 연방고용청의 11월 노동시장 발표가 11월 27일 보도됐다.\n\n11월 등록 실업자는 293만6,000명으로 전월보다 1만9,000명 줄고 실업률은 6.2%였지만, 계절조정으로는 실업자가 9,000명 늘어 302만5,000명, 실업률 6.4%로 제자리였다. 고용청에 등록된 빈자리는 64만6,000개로 전년보다 2만3,000개 많았다. 원계열 감소는 계절 효과라는 것이 고용청 설명이다.",
+   "carried_from": {
+    "date": "2026-12-22",
+    "card_id": "c14"
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "card_id": "c15",
+   "order": 15,
+   "title": "일본 실업률 2.4% 그대로, 구인배율 1.19 — 구직자 100명에 일자리 119개",
+   "kicker": "취업자 6,879만명 · 실업자 170만명 · 정보통신 구인 +15.5%",
+   "category": "해외 노동시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "track": "B",
+   "source_name": "신화통신(Xinhua)",
+   "source_title": "Japan's jobless rate unchanged at 2.4 pct in Oct.",
+   "source_url": "https://english.news.cn/20261201/b846af0adcc54463be6a6914380efc69/c.html",
+   "published_at": "2026-12-01",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "실업률",
+     "value": "2.4%",
+     "delta": "전월과 동일",
+     "period": "2026년 10월"
+    },
+    {
+     "label": "유효구인배율",
+     "value": "1.19",
+     "delta": "구직자 100명당 구인 119개",
+     "period": "2026년 10월"
+    },
+    {
+     "label": "취업자",
+     "value": "6,879만명",
+     "delta": "전월 대비 +11만명",
+     "period": "2026년 10월"
+    }
+   ],
+   "text": "일본 총무성·후생노동성의 10월 고용 통계가 12월 1일 발표됐다.\n\n10월 계절조정 실업률은 2.4%로 전월과 같았고 취업자는 11만명 늘어 6,879만명이 됐다. 실업자는 170만명이었다. 후생노동성의 유효구인배율은 1.19로 제자리였으며, 산업별 구인은 정보통신이 15.5%, 제조업이 7.7% 늘었다.",
+   "carried_from": {
+    "date": "2026-12-22",
+    "card_id": "c15"
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "card_id": "c16",
+   "order": 16,
+   "title": "인도 실업률 4.7%로 내렸지만 도시 청년은 여전히 높다",
+   "kicker": "도시 6.3% · 농촌 3.9% · 경제활동참가율 56.3%",
+   "category": "해외 노동시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "track": "B",
+   "source_name": "인도 통계청(MoSPI·NSO)",
+   "source_title": "Periodic Labour Force Survey (PLFS) Monthly Bulletin, November 2026",
+   "source_url": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1797329760684_8e31bfe4-b14d-46b8-bf87-fb9a904c4f93_Monthly_Press_note_Nov_2026.pdf",
+   "published_at": "2026-12-15",
+   "license_type": "FACTS-ONLY",
+   "key_numbers": [
+    {
+     "label": "실업률(15세 이상)",
+     "value": "4.7%",
+     "delta": "10월 4.9%·전년 동월 4.7%",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "도시 실업률",
+     "value": "6.3%",
+     "delta": "2025년 11월 이후 최저",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "경제활동참가율",
+     "value": "56.3%",
+     "delta": "전월 대비 +0.6%포인트",
+     "period": "2026년 11월"
+    }
+   ],
+   "text": "인도 통계청이 12월 15일 11월 정기노동력조사(PLFS)를 발표했다.\n\n15세 이상 실업률은 11월 4.7%로 10월 4.9%에서 내렸고 전년 같은 달과는 같았다. 도시 실업률은 6.3%로 2025년 11월 이후 가장 낮았고 농촌은 3.9%였다. 경제활동참가율은 56.3%로 전월보다 0.6%포인트 올랐다. 계절조정 없는 월별 수치라 한 달 변화만으로 추세를 단정할 수 없다.",
+   "carried_from": {
+    "date": "2026-12-22",
+    "card_id": "c16"
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "card_id": "c17",
+   "order": 17,
+   "title": "뉴질랜드 실업률 5.7% — 2015년 이후 가장 높은 수준",
+   "kicker": "실업자 17만4,000명 · 노동력 미활용률 13.8% · 고용률 66.4%",
+   "category": "해외 노동시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "track": "B",
+   "source_name": "뉴질랜드 통계청(Stats NZ)",
+   "source_title": "Unemployment rate at 5.7 percent in the September 2026 quarter",
+   "source_url": "https://www.stats.govt.nz/news/unemployment-rate-at-5-7-percent-in-the-september-2026-quarter",
+   "published_at": "2026-11-04",
+   "license_type": "FACTS-ONLY",
+   "key_numbers": [
+    {
+     "label": "실업률",
+     "value": "5.7%",
+     "delta": "6월 분기 5.6%",
+     "period": "2026년 9월 분기"
+    },
+    {
+     "label": "노동력 미활용률",
+     "value": "13.8%",
+     "delta": "미활용 인구 43만8,000명",
+     "period": "2026년 9월 분기"
+    },
+    {
+     "label": "고용률",
+     "value": "66.4%",
+     "delta": "6월 분기 66.7%",
+     "period": "2026년 9월 분기"
+    }
+   ],
+   "text": "뉴질랜드 통계청이 11월 4일 2026년 9월 분기 노동력조사를 발표했다.\n\n계절조정 실업률은 9월 분기 5.7%로 6월 분기 5.6%보다 올랐고 실업자는 17만4,000명이었다. 실업·과소취업·잠재노동력을 합친 미활용률은 13.8%, 고용률은 66.4%였다. 취업자는 289만1,000명으로 전 분기와 비슷했지만 시간제 비중이 늘고 전일제가 줄었다.",
+   "carried_from": {
+    "date": "2026-12-22",
+    "card_id": "c17"
+   }
+  },
   {
    "date": "2026-12-22",
    "card_id": "c01",
