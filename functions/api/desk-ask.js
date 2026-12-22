@@ -33,6 +33,14 @@
 // 다 막히면 Cloudflare Workers AI 바인딩(env.AI)이 있을 때 그 모델로 한 번 더, 그래도 안 되면 폴백.
 // 내 키(BYOK)로 답한 질문은 이 한도에 잡히지 않는다 — 위 ⑤-1에서 끝나 아래 카운터를 지나지 않는다.
 //
+// ZeroGPU 파인튜닝 모델 서빙(LLS-1 · 2026-12-22 개통)
+//   HF Space `Ccttsi/witw-qna-serve`(Qwen3-4B-Instruct-2507 · zero-a10g)를 Gradio API 로 부르는 갈래를 더했다.
+//   Cloudflare Pages 환경변수 `ZEROGPU_URL`(예: https://ccttsi-witw-qna-serve.hf.space)이 있을 때만 켜진다 —
+//   없으면 이 갈래는 건너뛰어 배포 전과 동작이 같다. `HF_TOKEN`(시크릿)이 있으면 로그인 계정의 하루 쿼터
+//   (무료 5분/일)로 세고, 없으면 비로그인 쿼터로 센다. `ZEROGPU_ORDER=first` 면 기존 체인보다 먼저,
+//   그 밖(기본)이면 Groq → Workers AI 가 모두 막혔을 때만 부른다. 실패·쿼터 초과·시간 초과는 조용히 다음
+//   갈래로 내려간다(안전한 폴백). 하루 5분 쿼터로는 약 30~40답뿐이라 상시 1순위 전환은 태화님 결정 몫이다.
+//
 // 사용량 상한(한 사람이 공용 무료 한도를 다 쓰지 않게): 모델을 부르는 질문만 센다(범위 밖·계산·거절은 0).
 //   접속 주소는 그날의 소금과 함께 SHA-256으로 바꾼 짧은 표지로만 세고, 질문·답은 세지 않는다.
 //   카운터는 자료실 Supabase의 jc_desk_quota(횟수·만료만) — RPC jc_desk_hit(표지) 하나로 센다(공개 키, 표 직접 접근 0).
@@ -66,6 +74,9 @@ const PROXY = 'https://vzxwdfswlolhcluljkgi.supabase.co/functions/v1/assistant-p
 const BYOK_TIMEOUT_MS = 35000;   // 내 키로 답할 때 기다리는 상한 — 넘기면 공용 무료 갈래로 내려간다
 const CHAIN = ['openai/gpt-oss-20b', 'qwen/qwen3.8-27b', 'llama-3.3-70b-versatile', 'qwen/qwen3-32b', 'llama-3.1-8b-instant']; // ops/model-routing.json «desk» + Groq 무료 폴백 체인
 const WORKERS_AI = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+const ZEROGPU_MODEL = 'Qwen3-4B-Instruct-2507';   // HF Space Ccttsi/witw-qna-serve · ZeroGPU(LLS-1, 2026-12-22)
+const ZEROGPU_TIMEOUT_MS = 30000;               // 실측 콜드 8.2초·웜 1.1~16.5초 — 여유를 둔다
+const ZEROGPU_MAX_TOKENS = 900;                 // Groq 갈래 max_completion_tokens 와 같은 답 길이
 const TIMEOUT_MS = 20000;
 const MAX_Q = 600;
 const MAX_BODY = 12000;
@@ -299,6 +310,60 @@ async function callWorkersAI(env, chat) {
   }
 }
 
+/* ── ZeroGPU 파인튜닝 모델 서빙 (HF Spaces) — LLS-1 개통 2026-12-22 ───────────────
+   Space `Ccttsi/witw-qna-serve`(Qwen3-4B-Instruct-2507 · ZeroGPU zero-a10g)에 Gradio API 로 묻는다.
+   Cloudflare Pages 환경변수 `ZEROGPU_URL`(예: https://ccttsi-witw-qna-serve.hf.space)이 있을 때만 켜진다 —
+   없으면 곧바로 { error: 'off' } 로 빠져 기존 체인(Groq → Workers AI)이 지금과 똑같이 답한다.
+   `HF_TOKEN`(시크릿)이 있으면 Authorization 헤더로 실어 로그인 계정의 하루 쿼터(무료 5분/일)로 세고, 없으면
+   비로그인 쿼터로 센다. 지침·근거는 Groq 갈래와 같은 chat.system·chat.user 를 그대로 보낸다(question 칸은
+   비운다 — 스페이스 app.py 는 question 이 비면 «근거:»/«질문:» 꼬리 없이 evidence 글을 user 메시지로 그대로 쓴다).
+   돌려주는 것: 답이면 { text, model }, 못 하면 { error } — 부르는 쪽이 조용히 다음 갈래로 내려간다. */
+async function callZeroGPU(env, chat) {
+  const base = String((env && env.ZEROGPU_URL) || '').trim().replace(/\/+$/, '');
+  if (!/^https?:\/\//i.test(base)) return { error: 'off' };
+  const headers = { 'content-type': 'application/json' };
+  if (env.HF_TOKEN) headers.authorization = 'Bearer ' + env.HF_TOKEN;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ZEROGPU_TIMEOUT_MS);
+  try {
+    /* ① Gradio call/v2: POST {base}/gradio_api/call/v2/generate → { event_id } */
+    const join = await fetch(base + '/gradio_api/call/v2/generate', {
+      method: 'POST',
+      signal: ctrl.signal,
+      headers,
+      body: JSON.stringify({
+        instruction: chat.system, evidence: chat.user, question: '', max_new_tokens: ZEROGPU_MAX_TOKENS,
+      }),
+    });
+    if (!join.ok) return { error: 'zg_' + join.status };
+    const job = await join.json().catch(() => null);
+    const eventId = job && job.event_id;
+    if (!eventId) return { error: 'zg_no_event' };
+    /* ② GET {base}/gradio_api/call/generate/{event_id} — SSE: event: complete / data: ["답"] */
+    const res = await fetch(base + '/gradio_api/call/generate/' + encodeURIComponent(eventId), {
+      method: 'GET', signal: ctrl.signal, headers: { accept: 'text/event-stream' },
+    });
+    if (!res.ok) return { error: 'zg_stream_' + res.status };
+    const raw = await res.text();
+    let text = '';
+    for (const block of raw.split(/\r?\n\r?\n/)) {
+      const evName = /^event:\s*(\S+)/m.exec(block);
+      const data = /^data:\s*(.*)$/m.exec(block);
+      if (!data) continue;
+      if (evName && evName[1] === 'error') return { error: 'zg_error' };
+      try {
+        const parsed = JSON.parse(data[1]);
+        if (Array.isArray(parsed) && typeof parsed[0] === 'string') text = parsed[0];
+      } catch { /* 하트비트 등 다른 블록은 건너뛴다 */ }
+    }
+    return text ? { text, model: ZEROGPU_MODEL } : { error: 'empty' };
+  } catch {
+    return { error: 'timeout' };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /* ── 내 키(BYOK) ─────────────────────────────────────────────
    자료실 비서 서버(assistant-proxy)의 ask 로 그대로 넘긴다 — 키를 푸는 곳도, 안전장치를 다시 거는 곳도 그 서버다.
    돌려주는 것: 답이면 응답 JSON, 못 하면 null(공용 무료 갈래로 내려간다).
@@ -402,7 +467,7 @@ export async function onRequestPost(context) {
     }
   }
 
-  if (!env || (!env.GROQ_API_KEY && !env.AI)) return fallback('no_model');
+  if (!env || (!env.GROQ_API_KEY && !env.AI && !env.ZEROGPU_URL)) return fallback('no_model');
   if (!(await allow(request, env))) return json({ ok: false, fallback: true, error: 'rate' }, 429);
 
   /* ⑥ 지침 조립 — 비서 서버와 같은 순서(지침 → 데스크 → 유형 틀 → 계산 맥락 → 범위·보안 → 형식) */
@@ -435,9 +500,16 @@ export async function onRequestPost(context) {
   system += '\n\n■ 형식\n' + FMT_PLAIN;
   const chat = { system, user: buildUser(q, ev, null, true, map, route, prev) };
 
-  /* ⑦ 모델 체인 — Groq(429·오류면 다음) → Workers AI → 폴백 */
+  /* ⑦ 모델 체인 — (ZEROGPU_ORDER=first 면 ZeroGPU 먼저) → Groq(429·오류면 다음) → Workers AI →
+     (ZEROGPU_URL 이 있고 기본 순서면 맨 뒤에 ZeroGPU) → 폴백. 어느 갈래든 텍스트가 없으면 다음으로 조용히 내려간다. */
   let reply = null;
-  if (env.GROQ_API_KEY) {
+  const zgOn = !!(env.ZEROGPU_URL && /^https?:\/\//i.test(String(env.ZEROGPU_URL).trim()));
+  const zgFirst = zgOn && String(env.ZEROGPU_ORDER || '').toLowerCase() === 'first';
+  if (zgFirst) {
+    const r = await callZeroGPU(env, chat);
+    if (r.text) reply = r;
+  }
+  if (!reply && env.GROQ_API_KEY) {
     for (const m of CHAIN) {
       const r = await callGroq(env, m, chat);
       if (r.text) { reply = r; break; }
@@ -445,6 +517,10 @@ export async function onRequestPost(context) {
   }
   if (!reply) {
     const r = await callWorkersAI(env, chat);
+    if (r.text) reply = r;
+  }
+  if (!reply && zgOn && !zgFirst) {
+    const r = await callZeroGPU(env, chat);
     if (r.text) reply = r;
   }
   if (!reply) return fallback('limit');
@@ -462,7 +538,7 @@ export async function onRequestPost(context) {
     references: withToolRefs(c.references, toolPages),
     checked: c.fixed,
     qtype,
-    provider: reply.model === WORKERS_AI ? 'workers-ai' : 'groq',
+    provider: reply.model === WORKERS_AI ? 'workers-ai' : (reply.model === ZEROGPU_MODEL ? 'zerogpu' : 'groq'),
     model: reply.model,
     scope: scope.verdict,
     masked: masked(pii),

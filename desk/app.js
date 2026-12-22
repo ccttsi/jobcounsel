@@ -566,7 +566,7 @@
   }
 
   /* ── 대화 그리기 ───────────────────────────────────── */
-  var PROVIDER = { calc: '법정 산식 계산', groq: '자료실 근거 답', 'workers-ai': '자료실 근거 답', byok: '내 Gemini 키 · 한도 없음', scope: '범위 밖', guard: '안내', router: '안내' };
+  var PROVIDER = { calc: '법정 산식 계산', groq: '자료실 근거 답', 'workers-ai': '자료실 근거 답', zerogpu: '자료실 근거 답', byok: '내 Gemini 키 · 한도 없음', scope: '범위 밖', guard: '안내', router: '안내' };
   function copyText(txt, btn, doneLabel) {
     var orig = btn.getAttribute('data-orig') || btn.textContent;
     btn.setAttribute('data-orig', orig);

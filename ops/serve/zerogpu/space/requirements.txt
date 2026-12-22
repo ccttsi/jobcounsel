@@ -1,7 +1,7 @@
-# 12-22 실측 뒤 동작 확인된 버전으로 고정한다
-torch
-transformers
-gradio
-spaces
-accelerate
-peft
+# 12-22 실측으로 동작 확인한 버전 (HF Spaces 빌드 로그: torch 2.13.0 · python 3.10.13)
+torch==2.13.0
+transformers==5.20.2
+gradio==6.34.0
+spaces==0.52.1
+accelerate==1.15.0
+peft==0.21.3

@@ -33,9 +33,12 @@ def main() -> None:
     prompts = json.loads(PROMPTS_PATH.read_text(encoding="utf-8"))["prompts"]
     token = os.environ.get("HF_TOKEN") or None
     try:
-        client = Client(f"spaces/{args.repo}", hf_token=token)
+        # gradio_client 2.x 는 저장소 ID(계정/이름)나 전체 URL 을 받는다 — 토큰을 넘겨야
+        # 로그인 계정(무료 5분/일)의 쿼터로 재고, 비로그인(2분/일)으로 떨어지지 않는다.
+        client = Client(args.repo, token=token)
     except TypeError:
-        client = Client(f"spaces/{args.repo}")
+        # 옛 gradio_client: "spaces/계정/이름" + hf_token 인자
+        client = Client(f"spaces/{args.repo}", hf_token=token)
 
     results = []
     seen_first = False
