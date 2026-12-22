@@ -1,6 +1,6 @@
 {
  "schema_version": "1.4.0",
- "updated_at": "2026-12-22T07:25:00+09:00",
+ "updated_at": "2026-12-22T23:00:00+09:00",
  "edition": {
   "date": "2026-12-22",
   "weekday": "화",
@@ -1458,284 +1458,74 @@
    "theme_key": "th-ai-labor",
    "theme_label": "AI와 직무 재편",
    "region": "global",
-   "issue_id": "iss-singapore-mom-ai-hiring-2026q3",
+   "issue_id": "iss-wef-future-of-jobs-2027",
    "category": "AI·직무",
-   "title": "싱가포르 AI 도입 기업 19.9% 채용 축소 — 1분기 8.5%에서 두 배 넘게",
-   "kicker": "인원 감축 16.1% · 직무 재설계 23.5% · AI 도입 기업 26.6%",
+   "title": "2032년 일자리 순증 8,900만 개, 그러나 7명 중 1명은 훈련을 못 받는다",
+   "kicker": "생성 2억1,700만 · 대체 1억2,800만 · 훈련 필요 100명 중 64명",
    "three_step": {
-    "what": "싱가포르 인력부가 12월 21일 2026년 3분기 노동시장 보고서를 발표했다.",
-    "evidence": "AI를 도입한 기업 중 채용을 줄였다고 답한 비율은 3분기 19.9%로 1분기 8.5%보다 11.4%포인트 올랐고, 인원을 줄인 기업도 6.2%에서 16.1%로 늘었다. 직무 재설계는 23.5%로 가장 흔한 변화였고 AI 관련 직무 신설 17.5%, 인력 재배치 17.4%가 뒤를 이었다. 전체 취업자는 3분기에 2만5,100명 늘었지만 정리해고는 4,890명으로 2분기보다 늘었다.",
-    "implication": "해외취업 상담에서는 AI 도입 기업의 신입 문이 좁아지는지, 직무 재설계로 생기는 새 일 묶음이 무엇인지 함께 확인하게 하라."
+    "what": "세계경제포럼이 12월 3일 「Future of Jobs Report 2027」을 발표했다.",
+    "evidence": "55개 경제 1,500곳 넘는 고용주 조사에서 2032년까지 일자리 2억1,700만 개가 생기고 1억2,800만 개가 대체돼 순증은 8,900만 개로 전망됐다. AI만으로는 약 1,900만 개 생성, 1,800만 개 대체다. 근로자 100명 중 64명이 훈련이 필요하지만 14명, 즉 7명 중 1명은 받지 못할 것으로 고용주들은 봤다. 이는 예측이 아니라 고용주 기대를 전 세계 고용 규모로 환산한 수치다.",
+    "implication": "상담에서는 순증 숫자보다 내 직무가 줄어드는 쪽인지, 훈련 경로가 실제로 열려 있는지를 먼저 확인하게 하라."
    },
    "key_numbers": [
     {
-     "label": "채용 축소 기업",
-     "value": "19.9%",
-     "delta": "1분기 8.5%",
-     "period": "2026년 3분기"
+     "label": "순증 전망",
+     "value": "8,900만 개",
+     "delta": "생성 2억1,700만·대체 1억2,800만",
+     "period": "2032년"
     },
     {
-     "label": "인원 감축 기업",
-     "value": "16.1%",
-     "delta": "1분기 6.2%",
-     "period": "2026년 3분기"
+     "label": "AI 생성·대체",
+     "value": "1,900만·1,800만 개",
+     "delta": "순효과는 소폭 플러스",
+     "period": "2032년"
     },
     {
-     "label": "직무 재설계",
-     "value": "23.5%",
-     "delta": "1분기 18.9%",
-     "period": "2026년 3분기"
-    },
-    {
-     "label": "AI 도입 기업",
-     "value": "26.6%",
-     "delta": "1분기 21.1%",
-     "period": "2026년 3분기"
+     "label": "훈련 못 받는 근로자",
+     "value": "100명 중 14명",
+     "delta": "2025년 11명",
+     "period": "2032년"
     }
    ],
    "chart_data": {
-    "type": "bar",
-    "unit": "%",
+    "type": "diverging_bar",
+    "unit": "만 개",
     "labels": [
-     "채용 축소",
-     "인원 감축",
-     "직무 재설계",
-     "AI 도입"
+     "생성",
+     "대체",
+     "순증"
     ],
     "series": [
      {
       "name": "수치",
       "values": [
-       19.9,
-       16.1,
-       23.5,
-       26.6
+       21700,
+       -12800,
+       8900
       ],
       "emphasis": true
      }
     ],
-    "reference_value": null,
-    "note": "싱가포르 인력부 Labour Market Report 3Q 2026(2026-12-21). AI 도입 기업 응답 기준.",
-    "source_id": "src_sg_mom_lmr_2026q3"
+    "reference_value": 0,
+    "note": "WEF Future of Jobs Report 2027(2026-12-03). 고용주 기대 전망이며 확정치가 아니다.",
+    "source_id": "src_wef_foj_2027"
    },
-   "counselor_question": "지원하려는 직무가 AI로 재설계된다면, 새로 맡을 일 묶음을 한 줄로 말할 수 있나요?",
+   "counselor_question": "지금 직무가 줄어드는 쪽이라면, 옮겨 갈 직무와 필요한 훈련을 이름으로 댈 수 있나요?",
    "tags": [
-    "싱가포르",
+    "WEF",
     "AI",
-    "채용 축소",
-    "직무 재설계"
+    "일자리 전망",
+    "훈련 격차"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_sg_mom_lmr_2026q3",
-    "source_id": "src_sg_mom_lmr_2026q3",
-    "source_name": "싱가포르 인력부(MOM)",
-    "source_title": "Labour Market Report – Third Quarter 2026",
-    "source_url": "https://www.mom.gov.sg/newsroom/press-releases/2026/1221-labour-market-report-3q-2026",
-    "published_at": "2026-12-21",
-    "license": {
-     "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
-     "type": "FACTS-ONLY",
-     "url": null,
-     "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
-     "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
-     "verified": true,
-     "verified_at": "2026-12-21",
-     "evidence": "인력부 보도자료(2026-12-21)를 직접 열람해 AI 설문과 고용 수치를 확인했다. 재이용 라이선스가 확인되지 않아 본문은 옮기지 않고 사실·수치만 새로 썼다.",
-     "attribution_text": "사실·수치 인용: Ministry of Manpower, Singapore, “Labour Market Report – Third Quarter 2026” (21 December 2026)"
-    },
-    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
-   },
-   "edition": "global-2300",
-   "updated_at": "2026-12-21T23:00:00+09:00",
-   "run_id": "br-20261221-2300",
-   "labor_walk": true,
-   "labor_walk_topic": "AI와 직무"
-  },
-  {
-   "id": "c10",
-   "order": 10,
-   "track": "B",
-   "theme_key": "th-ai-labor",
-   "theme_label": "AI와 직무 재편",
-   "region": "global",
-   "issue_id": "iss-anthropic-economic-index-202612",
-   "category": "AI·직무",
-   "title": "AI 노출 산업 생산성 20% 넘게 올랐지만 실업·임금은 아직 그대로",
-   "kicker": "저노출 산업 3% · 채용 둔화 체감 34% vs 25% · 컴퓨팅 전공 등록 -20%",
-   "three_step": {
-    "what": "앤트로픽이 12월 15일 12월 경제지표 보고서 「Undercurrents」를 발표했다.",
-    "evidence": "AI 노출이 큰 미국 산업의 시간당 생산성은 2022년 말 이후 20% 넘게 올라 노출이 작은 산업의 3%와 격차가 컸다. 그러나 AI 노출 직무와 그렇지 않은 직무 사이 실업·임금 차이는 팬데믹 이후 대체로 유지됐다. 노출이 큰 직무 종사자 34%는 최근 3개월 채용 둔화를 체감해 다른 직무의 25%보다 높았고, 4년제 대학 컴퓨팅 전공 등록은 2024년 이후 약 20% 줄었다.",
-    "implication": "청년 상담에서는 전공 이름보다 AI를 써서 생산성을 보여 준 실무 증거를 포트폴리오에 남기게 하라."
-   },
-   "key_numbers": [
-    {
-     "label": "고노출 산업 생산성",
-     "value": "20% 초과 상승",
-     "delta": "2022년 말 이후",
-     "period": "2026년 12월 보고"
-    },
-    {
-     "label": "저노출 산업 생산성",
-     "value": "3% 상승",
-     "delta": "2022년 말 이후",
-     "period": "2026년 12월 보고"
-    },
-    {
-     "label": "채용 둔화 체감",
-     "value": "34%",
-     "delta": "기타 직무 25%",
-     "period": "최근 3개월"
-    },
-    {
-     "label": "컴퓨팅 전공 등록",
-     "value": "약 -20%",
-     "delta": "2024년 이후",
-     "period": "미국 4년제 대학"
-    }
-   ],
-   "chart_data": {
-    "type": "bar",
-    "unit": "%",
-    "labels": [
-     "고노출 생산성 상승",
-     "저노출 생산성 상승",
-     "채용 둔화 체감(고노출)",
-     "채용 둔화 체감(기타)"
-    ],
-    "series": [
-     {
-      "name": "수치",
-      "values": [
-       20,
-       3,
-       34,
-       25
-      ],
-      "emphasis": true
-     }
-    ],
-    "reference_value": null,
-    "note": "Anthropic Economic Index report: Undercurrents(2026-12-15). 고노출 생산성은 20% 초과를 20으로 표시.",
-    "source_id": "src_anthropic_ei_20261215"
-   },
-   "counselor_question": "AI를 써서 일의 속도와 품질을 높인 사례를 숫자로 보여 줄 수 있나요?",
-   "tags": [
-    "앤트로픽",
-    "AI",
-    "생산성",
-    "청년 고용"
-   ],
-   "ncs": [
-    "직업상담서비스"
-   ],
-   "source": {
-    "id": "src_anthropic_ei_20261215",
-    "source_id": "src_anthropic_ei_20261215",
-    "source_name": "앤트로픽(Anthropic)",
-    "source_title": "Anthropic Economic Index report: Undercurrents",
-    "source_url": "https://www.anthropic.com/document/economic-index-december-2026-report",
-    "published_at": "2026-12-15",
-    "license": {
-     "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
-     "type": "FACTS-ONLY",
-     "url": null,
-     "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
-     "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
-     "verified": true,
-     "verified_at": "2026-12-21",
-     "evidence": "앤트로픽 보고서(2026-12-15) 핵심 결과를 열람해 수치를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼고, 생산성 상승이 AI만의 효과는 아니라는 보고서의 유보를 함께 적었다.",
-     "attribution_text": "사실·수치 인용: Anthropic, “Anthropic Economic Index report: Undercurrents” (15 December 2026)"
-    },
-    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
-   },
-   "edition": "global-2300",
-   "updated_at": "2026-12-21T23:00:00+09:00",
-   "run_id": "br-20261221-2300",
-   "labor_walk": true,
-   "labor_walk_topic": "AI와 직무"
-  },
-  {
-   "id": "c11",
-   "order": 11,
-   "track": "B",
-   "theme_key": "th-ai-labor",
-   "theme_label": "AI와 직무 재편",
-   "region": "global",
-   "issue_id": "iss-us-challenger-ai-cuts-202611",
-   "category": "AI·직무",
-   "title": "미국 11월 감축 발표 7만5,321건 중 AI 사유 28% — 2만992건",
-   "kicker": "10월 AI 사유 1,265건 · 올해 누적 14만2,393건 · 전체 감축은 전년보다 -41%",
-   "three_step": {
-    "what": "챌린저, 그레이 앤드 크리스마스가 12월 3일 11월 감축 발표 집계를 냈다.",
-    "evidence": "미국 기업이 11월 발표한 감축은 7만5,321건으로 10월 4만3,994건보다 71% 늘었고, 이 중 AI를 사유로 든 감축은 2만992건으로 전체의 28%였다. 10월 AI 사유는 1,265건에 그쳤다. 올해 누적 AI 사유 감축은 14만2,393건으로 전체의 약 21%지만, 전체 감축 발표는 전년 동기보다 41% 적다. 이는 기업이 밝힌 사유 집계이지 AI가 원인으로 검증된 수치는 아니다.",
-    "implication": "감축 뉴스를 상담에 쓸 때는 발표 건수와 실제 실직, 기업이 밝힌 사유와 검증된 원인을 나눠 설명하라."
-   },
-   "key_numbers": [
-    {
-     "label": "11월 감축 발표",
-     "value": "7만5,321건",
-     "delta": "10월 대비 +71%",
-     "period": "2026년 11월"
-    },
-    {
-     "label": "AI 사유 감축",
-     "value": "2만992건",
-     "delta": "전체의 28%",
-     "period": "2026년 11월"
-    },
-    {
-     "label": "AI 사유 누적",
-     "value": "14만2,393건",
-     "delta": "전체의 약 21%",
-     "period": "2026년 1~11월"
-    }
-   ],
-   "chart_data": {
-    "type": "bar",
-    "unit": "건",
-    "labels": [
-     "11월 전체 감축",
-     "11월 AI 사유",
-     "10월 AI 사유"
-    ],
-    "series": [
-     {
-      "name": "수치",
-      "values": [
-       75321,
-       20992,
-       1265
-      ],
-      "emphasis": true
-     }
-    ],
-    "reference_value": null,
-    "note": "Challenger Report November 2026(2026-12-03). 기업 발표 기준이며 실제 실직자 수와 다르다.",
-    "source_id": "src_challenger_202611"
-   },
-   "counselor_question": "관심 기업의 감축 발표가 실제 채용 중단으로 이어졌는지 공고로 확인했나요?",
-   "tags": [
-    "미국",
-    "AI",
-    "감축 발표",
-    "채용시장"
-   ],
-   "ncs": [
-    "직업상담서비스"
-   ],
-   "source": {
-    "id": "src_challenger_202611",
-    "source_id": "src_challenger_202611",
-    "source_name": "챌린저, 그레이 앤드 크리스마스",
-    "source_title": "Challenger Report: November 2026 Job Cut Plans Rise 71%",
-    "source_url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/",
+    "id": "src_wef_foj_2027",
+    "source_id": "src_wef_foj_2027",
+    "source_name": "세계경제포럼(WEF)",
+    "source_title": "Future of Jobs Report 2027: 89 Million Net New Jobs By 2032, But One-In-Seven Workers Risk Being Left Behind",
+    "source_url": "https://www.scoop.co.nz/stories/print.html?path=WO2612/S00024/future-of-jobs-report-2027-89-million-net-new-jobs-by-2032-but-one-in-seven-workers-risk-being-left-behind.htm",
     "published_at": "2026-12-03",
     "license": {
      "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
@@ -1746,100 +1536,185 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-21",
-     "evidence": "챌린저 보고서(2026-12-03)를 열람해 감축·AI 사유 수치를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
-     "attribution_text": "사실·수치 인용: Challenger, Gray & Christmas, “Challenger Report: November 2026 Job Cut Plans Rise 71%” (3 December 2026)"
+     "verified_at": "2026-12-22",
+     "evidence": "WEF 보도자료(2026-12-03)를 직접 열람해 생성·대체·훈련 수치를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: World Economic Forum, “Future of Jobs Report 2027” (3 December 2026)"
     },
     "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
    },
    "edition": "global-2300",
-   "updated_at": "2026-12-21T23:00:00+09:00",
-   "run_id": "br-20261221-2300",
+   "updated_at": "2026-12-22T23:00:00+09:00",
+   "run_id": "br-20261222-2300",
    "labor_walk": true,
    "labor_walk_topic": "AI와 직무"
   },
   {
-   "id": "c12",
-   "order": 12,
+   "id": "c10",
+   "order": 10,
+   "track": "B",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "global",
+   "issue_id": "iss-us-si-workforce-hub-202612",
+   "category": "AI·직무",
+   "title": "미국 정부 AI 고용 허브 출범 — 「대규모 일자리 감소 증거 없다」",
+   "kicker": "민간 파트너 40곳 초과 · AI 인프라 관련 공고 약 370만 건(2023년 이후)",
+   "three_step": {
+    "what": "미국 노동부와 백악관이 12월 16일 SI Workforce Hub를 출범시켰다.",
+    "evidence": "허브는 연방 통계와 앤트로픽·구글·마이크로소프트 등 40곳 넘는 민간 파트너 자료를 결합해 AI의 고용 영향을 추적한다. 첫 분석은 AI가 일자리를 대체하기보다 기존 직무를 바꾸는 경우가 많고 대규모 일자리 감소 증거는 없다고 봤다. 다만 이는 정부 자체 평가이며, 초기 경력자와 정형 사무직에 대한 추가 연구가 필요하다고 함께 밝혔다.",
+    "implication": "정부 발표를 상담에 쓸 때는 결론만 전하지 말고, 어떤 자료로 검증됐는지와 초기 경력자 caveat를 함께 설명하라."
+   },
+   "key_numbers": [
+    {
+     "label": "민간 파트너",
+     "value": "40곳 초과",
+     "delta": "연방 통계와 결합",
+     "period": "2026년 12월"
+    },
+    {
+     "label": "AI 인프라 관련 공고",
+     "value": "약 370만 건",
+     "delta": "2023년 이후 누적",
+     "period": "2026년 12월 분석"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "건",
+    "labels": [
+     "AI 인프라 관련 공고(만 건)",
+     "민간 파트너(곳)"
+    ],
+    "series": [
+     {
+      "name": "수치",
+      "values": [
+       370,
+       40
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "Nextgov/FCW(2026-12-16)와 AP 보도. 파트너 수는 40곳 초과를 40으로 표시.",
+    "source_id": "src_nextgov_si_hub_20261216"
+   },
+   "counselor_question": "AI 영향 뉴스를 볼 때, 발표 주체가 누구인지 확인하고 있나요?",
+   "tags": [
+    "미국",
+    "AI",
+    "고용 통계",
+    "SI Workforce Hub"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_nextgov_si_hub_20261216",
+    "source_id": "src_nextgov_si_hub_20261216",
+    "source_name": "Nextgov/FCW",
+    "source_title": "Trump admin launches AI workforce hub to track impacts on the labor market",
+    "source_url": "https://www.nextgov.com/artificial-intelligence/2026/12/trump-admin-launches-ai-workforce-hub-track-impacts-labor-market/417845/",
+    "published_at": "2026-12-16",
+    "license": {
+     "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "type": "PRESS",
+     "url": null,
+     "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-22",
+     "evidence": "Nextgov 기사(2026-12-16)를 직접 열람해 출범·파트너 수·첫 분석 결론을 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: Nextgov/FCW, “Trump admin launches AI workforce hub to track impacts on the labor market” (16 December 2026)"
+    },
+    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+   },
+   "edition": "global-2300",
+   "updated_at": "2026-12-22T23:00:00+09:00",
+   "run_id": "br-20261222-2300",
+   "labor_walk": true,
+   "labor_walk_topic": "AI와 직무"
+  },
+  {
+   "id": "c11",
+   "order": 11,
    "track": "A",
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
-   "issue_id": "iss-us-bls-employment-202611",
+   "issue_id": "iss-us-bls-jolts-202610",
    "category": "해외 노동시장",
-   "title": "미국 11월 고용 -6,000명, 실업률 4.0% — 장기실업이 28.0%",
-   "kicker": "실업자 690만명 · 27주 이상 실업 190만명 · 시간당 임금 전년 대비 +3.0%",
+   "title": "미국 구인 770만 건인데 채용률 3.4% — 안 뽑고 안 자르는 시장",
+   "kicker": "채용 540만명 · 이직 330만명 · 해고·해임 160만명(1.0%)",
    "three_step": {
-    "what": "미국 노동통계국이 12월 4일 11월 고용상황을 발표했다.",
-    "evidence": "비농업 고용은 11월 6,000명 줄어 사실상 제자리였고 실업률은 4.0%, 실업자는 690만명이었다. 27주 이상 장기실업자는 190만명으로 전체 실업자의 28.0%를 차지했다. 민간 비농업 시간당 평균임금은 38.10달러로 전년보다 3.0% 올랐다.",
-    "implication": "미국 취업 상담에서는 실업률보다 장기실업 비중을 보고 구직 기간을 길게 잡는 자금·훈련 계획을 세우게 하라."
+    "what": "미국 노동통계국이 12월 1일 10월 구인·노동이동조사를 발표했다.",
+    "evidence": "10월 말 구인은 770만 건(4.6%)으로 전년보다 56만9,000건 늘었지만 채용은 540만명, 채용률 3.4%로 제자리였다. 자발적 이직은 330만명(2.1%), 해고·해임은 160만명(1.0%)으로 전년보다 32만4,000명 줄었다. 공고는 있는데 실제 채용과 해고가 모두 낮은, 움직임이 얼어붙은 시장이다.",
+    "implication": "미국 취업 상담에서는 공고 수보다 실제 채용이 도는 직무인지, 이직이 활발한 산업인지 확인하게 하라."
    },
    "key_numbers": [
     {
-     "label": "비농업 고용 변화",
-     "value": "-6,000명",
-     "delta": "사실상 제자리",
-     "period": "2026년 11월"
+     "label": "구인",
+     "value": "770만 건",
+     "delta": "구인율 4.6%·전년 대비 +56만9,000건",
+     "period": "2026년 10월"
     },
     {
-     "label": "실업률",
-     "value": "4.0%",
-     "delta": "실업자 690만명",
-     "period": "2026년 11월"
+     "label": "채용률",
+     "value": "3.4%",
+     "delta": "채용 540만명",
+     "period": "2026년 10월"
     },
     {
-     "label": "장기실업 비중",
-     "value": "28.0%",
-     "delta": "27주 이상 190만명",
-     "period": "2026년 11월"
-    },
-    {
-     "label": "시간당 임금",
-     "value": "38.10달러",
-     "delta": "전년 대비 +3.0%",
-     "period": "2026년 11월"
+     "label": "해고·해임률",
+     "value": "1.0%",
+     "delta": "160만명·전년 대비 -32만4,000명",
+     "period": "2026년 10월"
     }
    ],
    "chart_data": {
     "type": "bar",
     "unit": "%",
     "labels": [
-     "실업률",
-     "장기실업 비중",
-     "임금 상승률"
+     "구인율",
+     "채용률",
+     "이직률",
+     "해고·해임률"
     ],
     "series": [
      {
       "name": "수치",
       "values": [
-       4.0,
-       28.0,
-       3.0
+       4.6,
+       3.4,
+       2.1,
+       1.0
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "U.S. Bureau of Labor Statistics, The Employment Situation — November 2026(2026-12-04).",
-    "source_id": "src_bls_empsit_202611"
+    "note": "U.S. Bureau of Labor Statistics, Job Openings and Labor Turnover — October 2026(2026-12-01), 계절조정.",
+    "source_id": "src_bls_jolts_202610"
    },
-   "counselor_question": "구직이 6개월을 넘길 경우를 대비한 훈련·생활비 계획이 있나요?",
+   "counselor_question": "관심 직무의 공고가 실제 채용으로 이어지는지 확인했나요?",
    "tags": [
     "미국",
-    "실업률",
-    "장기실업",
+    "구인",
+    "채용률",
     "해외 노동시장"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_bls_empsit_202611",
-    "source_id": "src_bls_empsit_202611",
+    "id": "src_bls_jolts_202610",
+    "source_id": "src_bls_jolts_202610",
     "source_name": "미국 노동통계국(BLS)",
-    "source_title": "The Employment Situation — November 2026",
-    "source_url": "https://www.bls.gov/news.release/empsit.nr0.htm",
-    "published_at": "2026-12-04",
+    "source_title": "Job Openings and Labor Turnover — October 2026",
+    "source_url": "https://www.bls.gov/news.release/jolts.nr0.htm",
+    "published_at": "2026-12-01",
     "license": {
      "name": "미국 연방정부 저작물 · 퍼블릭 도메인",
      "type": "PUBLIC-DOMAIN",
@@ -1849,51 +1724,150 @@
      "commercial_use": "allowed",
      "modification": "allowed",
      "verified": true,
-     "verified_at": "2026-12-21",
-     "evidence": "BLS 보도자료(2026-12-04)를 직접 열람해 수치를 확인했다. 미국 연방정부 저작물로 퍼블릭 도메인이며 사진은 싣지 않았다.",
-     "attribution_text": "Source: U.S. Bureau of Labor Statistics, “The Employment Situation — November 2026” (4 December 2026)"
+     "verified_at": "2026-12-22",
+     "evidence": "BLS 보도자료(2026-12-01)를 직접 열람해 수치를 확인했다. 미국 연방정부 저작물로 퍼블릭 도메인이며 사진은 싣지 않았다.",
+     "attribution_text": "Source: U.S. Bureau of Labor Statistics, “Job Openings and Labor Turnover — October 2026” (1 December 2026)"
     },
     "usage": "퍼블릭 도메인 범위에서 원문·AI 한국어 번역과 수치 도표화."
    },
    "edition": "global-2300",
-   "updated_at": "2026-12-21T23:00:00+09:00",
-   "run_id": "br-20261221-2300",
+   "updated_at": "2026-12-22T23:00:00+09:00",
+   "run_id": "br-20261222-2300",
    "labor_walk": true,
    "labor_walk_topic": "해외 노동시장"
+  },
+  {
+   "id": "c12",
+   "order": 12,
+   "track": "B",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "global",
+   "issue_id": "iss-oecd-unemployment-202610",
+   "category": "해외 노동시장",
+   "title": "OECD 실업률 5.0% 그대로, 실업자는 3,550만명으로 늘었다",
+   "kicker": "청년 실업률 11.4% · 여성 5.1% · 남성 4.9%",
+   "three_step": {
+    "what": "OECD 10월 실업 통계가 12월 10일 보도됐다.",
+    "evidence": "OECD 실업률은 10월 5.0%로 제자리였지만 실업자 수는 17만1,000명 늘어 3,550만명이 됐다. 15~24세 청년 실업률은 0.2%포인트 내린 11.4%였고 여성 5.1%, 남성 4.9%였다. 핀란드 10.6%·스페인 10.3%가 가장 높고 체코·일본·한국·멕시코는 3% 이하였다.",
+    "implication": "해외취업 상담에서는 OECD 평균이 아니라 목표 국가의 실업률과 청년 수치를 따로 놓고 보게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "OECD 실업률",
+     "value": "5.0%",
+     "delta": "실업자 3,550만명",
+     "period": "2026년 10월"
+    },
+    {
+     "label": "청년 실업률",
+     "value": "11.4%",
+     "delta": "전월 대비 -0.2%포인트",
+     "period": "2026년 10월"
+    },
+    {
+     "label": "최고 실업률",
+     "value": "핀란드 10.6%",
+     "delta": "스페인 10.3%",
+     "period": "2026년 10월"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "%",
+    "labels": [
+     "OECD 실업률",
+     "청년 실업률",
+     "여성",
+     "남성"
+    ],
+    "series": [
+     {
+      "name": "수치",
+      "values": [
+       5.0,
+       11.4,
+       5.1,
+       4.9
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "OECD 10월 실업 통계를 전한 Anadolu Agency 보도(2026-12-10).",
+    "source_id": "src_aa_oecd_unemp_202610"
+   },
+   "counselor_question": "목표 국가의 청년 실업률을 OECD 평균과 구분해 확인했나요?",
+   "tags": [
+    "OECD",
+    "실업률",
+    "청년 고용",
+    "해외 노동시장"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_aa_oecd_unemp_202610",
+    "source_id": "src_aa_oecd_unemp_202610",
+    "source_name": "아나돌루 통신(Anadolu Agency)",
+    "source_title": "OECD unemployment steady at 5% in October",
+    "source_url": "https://www.aa.com.tr/en/economy/oecd-unemployment-steady-at-5-in-october/4154458",
+    "published_at": "2026-12-10",
+    "license": {
+     "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "type": "PRESS",
+     "url": null,
+     "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-22",
+     "evidence": "OECD 발표를 전한 AA 기사(2026-12-10)를 직접 열람해 수치를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: Anadolu Agency, “OECD unemployment steady at 5% in October” (10 December 2026)"
+    },
+    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+   },
+   "edition": "global-2300",
+   "updated_at": "2026-12-22T23:00:00+09:00",
+   "run_id": "br-20261222-2300",
+   "labor_walk": true,
+   "labor_walk_topic": "청년·중장년 고용"
   },
   {
    "id": "c13",
    "order": 13,
    "track": "B",
-   "theme_key": "th-global-labor",
-   "theme_label": "해외 노동시장",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
    "region": "global",
-   "issue_id": "iss-uk-ons-labour-202612",
+   "issue_id": "iss-uk-youth-neet-2026q3",
    "category": "해외 노동시장",
-   "title": "영국 실업률 4.7%로 내렸지만 빈자리 70만4,000개로 줄었다",
-   "kicker": "고용률 75.3% · 정규임금 +3.4% · 실업자 168만7,000명",
+   "title": "영국 청년 NEET 95만9,000명 — 16~24세의 12.7%",
+   "kicker": "청년 실업률 14.9% · 청년 실업자 68만명 · 비경제활동 300만명",
    "three_step": {
-    "what": "영국 통계청이 12월 15일 12월 노동시장 개관을 발표했다.",
-    "evidence": "8~10월 실업률은 4.7%로 직전 3개월보다 0.3%포인트, 전년보다 0.4%포인트 내렸고 고용률은 75.3%였다. 9~11월 빈자리는 70만4,000개로 직전 기간보다 3,000개, 전년보다 2만7,000개 줄었다. 보너스를 뺀 정규임금 상승률은 3.4%로 이전 3.6%에서 둔화했다.",
-    "implication": "영국 취업 상담에서는 실업률 하락만 보지 말고 빈자리 감소와 임금 둔화를 함께 놓고 직무별 공고를 확인하게 하라."
+    "what": "영국 하원도서관이 12월 15일 청년 실업 통계 브리핑을 냈다.",
+    "evidence": "2026년 7~9월 영국 16~24세 중 취업도 교육·훈련도 하지 않는 NEET는 95만9,000명으로 전체의 12.7%였다. 8~10월 청년 실업률은 14.9%로 전년 15.9%보다 내렸고 실업자는 68만명이었지만, 비경제활동 청년은 300만명으로 전년보다 12만명 늘었다. 실업률 하락 뒤에 노동시장 밖으로 나간 청년이 있다.",
+    "implication": "청년 상담에서는 실업 여부만 묻지 말고 교육·훈련·구직 어느 쪽에도 닿지 않은 기간이 있는지 확인하라."
    },
    "key_numbers": [
     {
-     "label": "실업률",
-     "value": "4.7%",
-     "delta": "직전 3개월 대비 -0.3%포인트",
+     "label": "NEET",
+     "value": "95만9,000명",
+     "delta": "16~24세의 12.7%",
+     "period": "2026년 7~9월"
+    },
+    {
+     "label": "청년 실업률",
+     "value": "14.9%",
+     "delta": "전년 15.9%",
      "period": "2026년 8~10월"
     },
     {
-     "label": "빈자리",
-     "value": "70만4,000개",
-     "delta": "전년 대비 -2만7,000개",
-     "period": "2026년 9~11월"
-    },
-    {
-     "label": "정규임금 상승률",
-     "value": "3.4%",
-     "delta": "이전 3.6%",
+     "label": "청년 비경제활동",
+     "value": "300만명",
+     "delta": "전년 대비 +12만명",
      "period": "2026년 8~10월"
     }
    ],
@@ -1901,41 +1875,41 @@
     "type": "bar",
     "unit": "%",
     "labels": [
-     "실업률",
-     "고용률",
-     "정규임금 상승률"
+     "청년 실업률",
+     "NEET 비중",
+     "청년 고용률"
     ],
     "series": [
      {
       "name": "수치",
       "values": [
-       4.7,
-       75.3,
-       3.4
+       14.9,
+       12.7,
+       51.4
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "Office for National Statistics, Labour market overview, UK: December 2026(2026-12-15).",
-    "source_id": "src_ons_labour_202612"
+    "note": "House of Commons Library, Youth unemployment statistics(2026-12-15). LFS 자료는 평소보다 주의해 해석하라고 브리핑이 밝힌다.",
+    "source_id": "src_commons_youth_20261215"
    },
-   "counselor_question": "희망 직무의 빈자리가 줄고 있다면 인접 직무까지 열어 둘 계획이 있나요?",
+   "counselor_question": "구직을 쉬고 있는 기간이 있다면, 다시 닿을 첫 단계는 무엇인가요?",
    "tags": [
     "영국",
-    "실업률",
-    "빈자리",
-    "임금"
+    "청년 고용",
+    "NEET",
+    "해외 노동시장"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_ons_labour_202612",
-    "source_id": "src_ons_labour_202612",
-    "source_name": "영국 통계청(ONS)",
-    "source_title": "Labour market overview, UK: December 2026",
-    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/uklabourmarket/december2026/pdf",
+    "id": "src_commons_youth_20261215",
+    "source_id": "src_commons_youth_20261215",
+    "source_name": "영국 하원도서관",
+    "source_title": "Youth unemployment statistics",
+    "source_url": "https://researchbriefings.files.parliament.uk/documents/SN05871/SN05871.pdf",
     "published_at": "2026-12-15",
     "license": {
      "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
@@ -1946,196 +1920,92 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-21",
-     "evidence": "ONS 12월 개관(2026-12-15) 수치를 열람해 확인했다. 원문 재게시 조건을 이 카드에서 확정하지 않아 사실·수치만 새로 썼다.",
-     "attribution_text": "사실·수치 인용: Office for National Statistics, “Labour market overview, UK: December 2026” (15 December 2026)"
+     "verified_at": "2026-12-22",
+     "evidence": "하원도서관 브리핑(2026-12-15) 요약을 직접 열람해 NEET·실업률 수치를 확인했다. Open Parliament Licence 조건을 이 카드에서 확정하지 않아 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: House of Commons Library, “Youth unemployment statistics” (15 December 2026)"
     },
     "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
    },
    "edition": "global-2300",
-   "updated_at": "2026-12-21T23:00:00+09:00",
-   "run_id": "br-20261221-2300",
+   "updated_at": "2026-12-22T23:00:00+09:00",
+   "run_id": "br-20261222-2300",
    "labor_walk": true,
-   "labor_walk_topic": "해외 노동시장"
+   "labor_walk_topic": "청년·중장년 고용"
   },
   {
    "id": "c14",
    "order": 14,
-   "track": "A",
+   "track": "B",
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
-   "issue_id": "iss-australia-abs-labour-202611",
+   "issue_id": "iss-germany-ba-202611",
    "category": "해외 노동시장",
-   "title": "호주 취업자 +1만7,900명, 속은 시간제 +5만9,700·전일제 -4만1,800",
-   "kicker": "실업률 4.8% · 청년 실업률 11.2% · 과소취업률 6.3%",
+   "title": "독일 실업자 293만6,000명, 등록 빈자리는 64만6,000개",
+   "kicker": "실업률 6.2%(원계열) · 계절조정 실업률 6.4% · 빈자리 전년 대비 +2만3,000개",
    "three_step": {
-    "what": "호주 통계청이 12월 17일 11월 노동력 통계를 발표했다.",
-    "evidence": "계절조정 취업자는 11월 1만7,900명 늘어 1,473만1,100명이 됐고 실업률은 4.8%로 소폭 내렸다. 그러나 전일제는 4만1,800명 줄고 시간제가 5만9,700명 늘어 증가분은 시간제가 이끌었다. 청년 실업률은 11.2%, 과소취업률은 6.3%였다.",
-    "implication": "호주 취업 상담에서는 취업자 증가보다 전일제·시간제 구성과 근로시간을 공고에서 먼저 확인하게 하라."
+    "what": "독일 연방고용청의 11월 노동시장 발표가 11월 27일 보도됐다.",
+    "evidence": "11월 등록 실업자는 293만6,000명으로 전월보다 1만9,000명 줄고 실업률은 6.2%였지만, 계절조정으로는 실업자가 9,000명 늘어 302만5,000명, 실업률 6.4%로 제자리였다. 고용청에 등록된 빈자리는 64만6,000개로 전년보다 2만3,000개 많았다. 원계열 감소는 계절 효과라는 것이 고용청 설명이다.",
+    "implication": "독일 취업 상담에서는 실업자 수와 빈자리가 함께 있는 직무·지역 불일치를 공고 단위로 확인하게 하라."
    },
    "key_numbers": [
     {
-     "label": "취업자 변화",
-     "value": "+1만7,900명",
-     "delta": "전월 대비",
+     "label": "등록 실업자",
+     "value": "293만6,000명",
+     "delta": "전월 대비 -1만9,000명",
      "period": "2026년 11월"
     },
     {
-     "label": "전일제 변화",
-     "value": "-4만1,800명",
-     "delta": "전월 대비",
-     "period": "2026년 11월"
-    },
-    {
-     "label": "시간제 변화",
-     "value": "+5만9,700명",
-     "delta": "전월 대비",
-     "period": "2026년 11월"
-    },
-    {
-     "label": "실업률",
-     "value": "4.8%",
-     "delta": "청년 11.2%",
-     "period": "2026년 11월"
-    }
-   ],
-   "chart_data": {
-    "type": "diverging_bar",
-    "unit": "명",
-    "labels": [
-     "전일제",
-     "시간제",
-     "전체 취업자"
-    ],
-    "series": [
-     {
-      "name": "수치",
-      "values": [
-       -41800,
-       59700,
-       17900
-      ],
-      "emphasis": true
-     }
-    ],
-    "reference_value": 0,
-    "note": "Australian Bureau of Statistics, Labour Force, Australia, November 2026(2026-12-17), 계절조정.",
-    "source_id": "src_abs_labour_202611"
-   },
-   "counselor_question": "희망 공고의 근로시간이 전일제인지 시간제인지 확인했나요?",
-   "tags": [
-    "호주",
-    "시간제",
-    "실업률",
-    "청년 고용"
-   ],
-   "ncs": [
-    "직업상담서비스"
-   ],
-   "source": {
-    "id": "src_abs_labour_202611",
-    "source_id": "src_abs_labour_202611",
-    "source_name": "호주 통계청(ABS)",
-    "source_title": "Labour Force, Australia, November 2026",
-    "source_url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/nov-2026",
-    "published_at": "2026-12-17",
-    "license": {
-     "name": "CC BY 4.0",
-     "type": "CC-BY-4.0",
-     "url": "https://creativecommons.org/licenses/by/4.0/",
-     "scope": "ABS 웹사이트 본문(로고·상표·제3자 자료 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-21",
-     "evidence": "ABS 발표(2026-12-17)를 직접 열람해 수치를 확인했다. ABS 웹사이트 자료는 로고·제3자 자료 등을 빼고 CC BY 4.0으로 제공되며 사진·로고는 싣지 않았다.",
-     "attribution_text": "Source: Australian Bureau of Statistics, “Labour Force, Australia, November 2026” (17 December 2026), CC BY 4.0"
-    },
-    "usage": "CC BY 4.0 범위에서 원문·AI 한국어 번역과 수치 도표화."
-   },
-   "edition": "global-2300",
-   "updated_at": "2026-12-21T23:00:00+09:00",
-   "run_id": "br-20261221-2300",
-   "labor_walk": true,
-   "labor_walk_topic": "해외 노동시장"
-  },
-  {
-   "id": "c15",
-   "order": 15,
-   "track": "B",
-   "theme_key": "th-youth-employment",
-   "theme_label": "청년 고용",
-   "region": "global",
-   "issue_id": "iss-canada-lfs-202611",
-   "category": "해외 노동시장",
-   "title": "캐나다 실업률 6.4%로 내렸지만 청년은 13.4% 그대로",
-   "kicker": "취업자 +2만4,000명 · 구직자 -5만7,000명 · 전일제 +4만7,000명",
-   "three_step": {
-    "what": "캐나다 통계청의 11월 노동력조사가 12월 4일 발표됐다.",
-    "evidence": "취업자는 11월 2만4,000명 늘었고 실업률은 6.7%에서 6.4%로 내렸지만, 이는 구직자가 5만7,000명 줄어든 영향이 컸다. 전일제는 4만7,000명 늘고 시간제는 2만3,000명 줄었다. 15~24세 청년 실업률은 13.4%로 거의 변하지 않았다.",
-    "implication": "캐나다 청년 상담에서는 전체 실업률 하락을 청년 시장 개선으로 읽지 말고 청년 공고와 경력 요건을 따로 확인하게 하라."
-   },
-   "key_numbers": [
-    {
-     "label": "실업률",
+     "label": "계절조정 실업률",
      "value": "6.4%",
-     "delta": "10월 6.7%",
+     "delta": "전월과 동일",
      "period": "2026년 11월"
     },
     {
-     "label": "청년 실업률",
-     "value": "13.4%",
-     "delta": "거의 변동 없음",
-     "period": "2026년 11월"
-    },
-    {
-     "label": "취업자 변화",
-     "value": "+2만4,000명",
-     "delta": "전일제 +4만7,000명",
+     "label": "등록 빈자리",
+     "value": "64만6,000개",
+     "delta": "전년 대비 +2만3,000개",
      "period": "2026년 11월"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "%",
+    "unit": "만명",
     "labels": [
-     "전체 실업률",
-     "청년 실업률",
-     "경제활동참가율"
+     "등록 실업자",
+     "등록 빈자리"
     ],
     "series": [
      {
       "name": "수치",
       "values": [
-       6.4,
-       13.4,
-       64.7
+       293.6,
+       64.6
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "Statistics Canada Labour Force Survey, November 2026(2026-12-04)을 전한 Reuters 보도.",
-    "source_id": "src_reuters_canada_lfs_202611"
+    "note": "독일 연방고용청 11월 발표를 전한 Reuters 보도(2026-11-27).",
+    "source_id": "src_reuters_germany_ba_202611"
    },
-   "counselor_question": "청년 공고에서 요구하는 경력을 인턴·프로젝트로 채울 계획이 있나요?",
+   "counselor_question": "희망 직무의 빈자리가 어느 지역에 몰려 있는지 확인했나요?",
    "tags": [
-    "캐나다",
-    "청년 실업률",
+    "독일",
+    "실업률",
+    "빈자리",
     "해외 노동시장"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_reuters_canada_lfs_202611",
-    "source_id": "src_reuters_canada_lfs_202611",
+    "id": "src_reuters_germany_ba_202611",
+    "source_id": "src_reuters_germany_ba_202611",
     "source_name": "로이터(Reuters)",
-    "source_title": "Canada's economy swings back to job growth after three months of losses",
-    "source_url": "https://www.kitco.com/news/off-the-wire/2026-12-04/canadas-economy-swings-back-job-growth-after-three-months-losses",
-    "published_at": "2026-12-04",
+    "source_title": "German unemployment rises more than expected in November",
+    "source_url": "https://www.reuters.com/markets/europe/german-unemployment-rises-more-than-expected-november-2026-11-27/",
+    "published_at": "2026-11-27",
     "license": {
      "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
      "type": "PRESS",
@@ -2145,192 +2015,190 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-21",
-     "evidence": "캐나다 통계청 11월 노동력조사를 전한 Reuters 기사(2026-12-04)를 열람해 수치를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
-     "attribution_text": "사실·수치 인용: Reuters, “Canada's economy swings back to job growth after three months of losses” (4 December 2026)"
+     "verified_at": "2026-12-22",
+     "evidence": "연방고용청 발표를 전한 Reuters 기사(2026-11-27)를 열람해 실업자·빈자리 수치를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: Reuters, “German unemployment rises more than expected in November” (27 November 2026)"
     },
     "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
    },
    "edition": "global-2300",
-   "updated_at": "2026-12-21T23:00:00+09:00",
-   "run_id": "br-20261221-2300",
+   "updated_at": "2026-12-22T23:00:00+09:00",
+   "run_id": "br-20261222-2300",
    "labor_walk": true,
-   "labor_walk_topic": "청년·중장년 고용"
+   "labor_walk_topic": "해외 노동시장"
+  },
+  {
+   "id": "c15",
+   "order": 15,
+   "track": "B",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "issue_id": "iss-japan-lfs-202610",
+   "category": "해외 노동시장",
+   "title": "일본 실업률 2.4% 그대로, 구인배율 1.19 — 구직자 100명에 일자리 119개",
+   "kicker": "취업자 6,879만명 · 실업자 170만명 · 정보통신 구인 +15.5%",
+   "three_step": {
+    "what": "일본 총무성·후생노동성의 10월 고용 통계가 12월 1일 발표됐다.",
+    "evidence": "10월 계절조정 실업률은 2.4%로 전월과 같았고 취업자는 11만명 늘어 6,879만명이 됐다. 실업자는 170만명이었다. 후생노동성의 유효구인배율은 1.19로 제자리였으며, 산업별 구인은 정보통신이 15.5%, 제조업이 7.7% 늘었다.",
+    "implication": "일본 취업 상담에서는 낮은 실업률만 보지 말고 구인이 늘어나는 산업과 언어 요건을 함께 확인하게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "실업률",
+     "value": "2.4%",
+     "delta": "전월과 동일",
+     "period": "2026년 10월"
+    },
+    {
+     "label": "유효구인배율",
+     "value": "1.19",
+     "delta": "구직자 100명당 구인 119개",
+     "period": "2026년 10월"
+    },
+    {
+     "label": "취업자",
+     "value": "6,879만명",
+     "delta": "전월 대비 +11만명",
+     "period": "2026년 10월"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "배·%",
+    "labels": [
+     "실업률(%)",
+     "구인배율(배)"
+    ],
+    "series": [
+     {
+      "name": "수치",
+      "values": [
+       2.4,
+       1.19
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "일본 총무성·후생노동성 10월 통계를 전한 Xinhua 보도(2026-12-01), 계절조정.",
+    "source_id": "src_xinhua_japan_lfs_202610"
+   },
+   "counselor_question": "구인이 늘어나는 산업에서 요구하는 일본어 수준을 확인했나요?",
+   "tags": [
+    "일본",
+    "실업률",
+    "구인배율",
+    "해외 노동시장"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_xinhua_japan_lfs_202610",
+    "source_id": "src_xinhua_japan_lfs_202610",
+    "source_name": "신화통신(Xinhua)",
+    "source_title": "Japan's jobless rate unchanged at 2.4 pct in Oct.",
+    "source_url": "https://english.news.cn/20261201/b846af0adcc54463be6a6914380efc69/c.html",
+    "published_at": "2026-12-01",
+    "license": {
+     "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "type": "PRESS",
+     "url": null,
+     "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-22",
+     "evidence": "Xinhua 기사(2026-12-01)를 직접 열람해 실업률·구인배율 수치를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: Xinhua, “Japan's jobless rate unchanged at 2.4 pct in Oct.” (1 December 2026)"
+    },
+    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+   },
+   "edition": "global-2300",
+   "updated_at": "2026-12-22T23:00:00+09:00",
+   "run_id": "br-20261222-2300",
+   "labor_walk": true,
+   "labor_walk_topic": "해외 노동시장"
   },
   {
    "id": "c16",
    "order": 16,
-   "track": "A",
-   "theme_key": "th-youth-employment",
-   "theme_label": "청년 고용",
+   "track": "B",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
    "region": "global",
-   "issue_id": "iss-eurostat-unemployment-202610",
+   "issue_id": "iss-india-plfs-202611",
    "category": "해외 노동시장",
-   "title": "유로존 실업률 6.6%로 올랐고 청년은 15.7% — 254만2,000명",
-   "kicker": "EU 실업률 6.2% · 유로존 실업자 1,163만2,000명 · 청년 전년 대비 +12만5,000명",
+   "title": "인도 실업률 4.7%로 내렸지만 도시 청년은 여전히 높다",
+   "kicker": "도시 6.3% · 농촌 3.9% · 경제활동참가율 56.3%",
    "three_step": {
-    "what": "유로스타트가 12월 2일 10월 실업 통계를 발표했다.",
-    "evidence": "유로존 계절조정 실업률은 10월 6.6%로 9월 6.5%, 전년 6.3%보다 올랐고 실업자는 1,163만2,000명이었다. 25세 미만 청년 실업률은 유로존 15.7%, EU 15.9%였고 유로존 청년 실업자는 254만2,000명으로 전년보다 12만5,000명 늘었다.",
-    "implication": "유럽 청년 상담에서는 나라별 격차가 크므로 전체 평균보다 목표 국가의 청년 실업률과 언어 요건을 먼저 확인하게 하라."
+    "what": "인도 통계청이 12월 15일 11월 정기노동력조사(PLFS)를 발표했다.",
+    "evidence": "15세 이상 실업률은 11월 4.7%로 10월 4.9%에서 내렸고 전년 같은 달과는 같았다. 도시 실업률은 6.3%로 2025년 11월 이후 가장 낮았고 농촌은 3.9%였다. 경제활동참가율은 56.3%로 전월보다 0.6%포인트 올랐다. 계절조정 없는 월별 수치라 한 달 변화만으로 추세를 단정할 수 없다.",
+    "implication": "인도 관련 상담에서는 전체 실업률보다 도시·청년 구간과 조사 방식(최근 7일 기준)을 함께 설명하라."
    },
    "key_numbers": [
     {
-     "label": "유로존 실업률",
-     "value": "6.6%",
-     "delta": "9월 6.5%",
-     "period": "2026년 10월"
+     "label": "실업률(15세 이상)",
+     "value": "4.7%",
+     "delta": "10월 4.9%·전년 동월 4.7%",
+     "period": "2026년 11월"
     },
     {
-     "label": "유로존 청년 실업률",
-     "value": "15.7%",
-     "delta": "9월 15.6%",
-     "period": "2026년 10월"
+     "label": "도시 실업률",
+     "value": "6.3%",
+     "delta": "2025년 11월 이후 최저",
+     "period": "2026년 11월"
     },
     {
-     "label": "EU 청년 실업률",
-     "value": "15.9%",
-     "delta": "9월 15.8%",
-     "period": "2026년 10월"
+     "label": "경제활동참가율",
+     "value": "56.3%",
+     "delta": "전월 대비 +0.6%포인트",
+     "period": "2026년 11월"
     }
    ],
    "chart_data": {
     "type": "bar",
     "unit": "%",
     "labels": [
-     "유로존 실업률",
-     "EU 실업률",
-     "유로존 청년",
-     "EU 청년"
+     "전체 실업률",
+     "도시",
+     "농촌",
+     "경제활동참가율"
     ],
     "series": [
      {
       "name": "수치",
       "values": [
-       6.6,
-       6.2,
-       15.7,
-       15.9
+       4.7,
+       6.3,
+       3.9,
+       56.3
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "Eurostat, Euro area unemployment at 6.6%(2026-12-02), 계절조정.",
-    "source_id": "src_eurostat_unemp_202610"
+    "note": "인도 통계청 PLFS 월간 공보 2026년 11월(2026-12-15), 최근 7일 기준·계절조정 없음.",
+    "source_id": "src_mospi_plfs_202611"
    },
-   "counselor_question": "목표 국가의 청년 실업률과 언어 요건을 확인했나요?",
+   "counselor_question": "도시 일자리를 본다면 청년 구간의 경쟁 강도를 따로 확인했나요?",
    "tags": [
-    "유로존",
-    "청년 실업률",
+    "인도",
+    "실업률",
     "해외 노동시장"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_eurostat_unemp_202610",
-    "source_id": "src_eurostat_unemp_202610",
-    "source_name": "유로스타트(Eurostat)",
-    "source_title": "Euro area unemployment at 6.6%",
-    "source_url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-02122026-ap",
-    "published_at": "2026-12-02",
-    "license": {
-     "name": "CC BY 4.0",
-     "type": "CC-BY-4.0",
-     "url": "https://creativecommons.org/licenses/by/4.0/",
-     "scope": "유로스타트 웹사이트 편집 콘텐츠(제3자 자료·로고 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-21",
-     "evidence": "유로스타트 발표(2026-12-02)를 직접 열람해 수치를 확인했다. EU 소유 편집 콘텐츠는 CC BY 4.0으로 제공되며 제3자 사진·로고는 싣지 않았다.",
-     "attribution_text": "Source: Eurostat, “Euro area unemployment at 6.6%” (2 December 2026), CC BY 4.0"
-    },
-    "usage": "CC BY 4.0 범위에서 원문·AI 한국어 번역과 수치 도표화. 번역 사실을 밝힌다."
-   },
-   "edition": "global-2300",
-   "updated_at": "2026-12-21T23:00:00+09:00",
-   "run_id": "br-20261221-2300",
-   "labor_walk": true,
-   "labor_walk_topic": "청년·중장년 고용"
-  },
-  {
-   "id": "c17",
-   "order": 17,
-   "track": "B",
-   "theme_key": "th-wage-income",
-   "theme_label": "임금과 소득",
-   "region": "global",
-   "issue_id": "iss-us-minimum-wage-20270101",
-   "category": "해외 노동시장",
-   "title": "미국 16개 주 최저임금 1월 1일 인상 — 660만명 넘게 오른다",
-   "kicker": "인상폭 시간당 0.26~1.27달러 · 미시간 15.00달러 도달 · 연방은 7.25달러 그대로",
-   "three_step": {
-    "what": "경제정책연구소(EPI)가 16개 주의 2027년 1월 1일 최저임금 인상을 분석했다.",
-    "evidence": "16개 주가 2027년 1월 1일 최저임금을 올려 660만명이 넘는 근로자의 임금이 오르고 전체 임금 증가액은 약 43억달러로 추정된다. 인상폭은 네브래스카 시간당 0.26달러부터 미시간 1.27달러까지이며 미시간은 15.00달러에 도달한다. 연방 최저임금은 7.25달러로 그대로다.",
-    "implication": "미국 취업 상담에서는 주와 도시별 최저임금이 다르므로 근무지 기준 시간급을 계약 전에 확인하게 하라."
-   },
-   "key_numbers": [
-    {
-     "label": "인상 주",
-     "value": "16개 주",
-     "delta": "2027년 1월 1일 시행",
-     "period": "2027년"
-    },
-    {
-     "label": "영향 근로자",
-     "value": "660만명 초과",
-     "delta": "임금 증가 약 43억달러",
-     "period": "2027년"
-    },
-    {
-     "label": "최대 인상폭",
-     "value": "시간당 1.27달러",
-     "delta": "미시간 15.00달러 도달",
-     "period": "2027년"
-    }
-   ],
-   "chart_data": {
-    "type": "bar",
-    "unit": "달러/시간",
-    "labels": [
-     "연방 최저임금",
-     "미시간 2027년",
-     "워싱턴주 2027년"
-    ],
-    "series": [
-     {
-      "name": "수치",
-      "values": [
-       7.25,
-       15.0,
-       17.73
-      ],
-      "emphasis": true
-     }
-    ],
-    "reference_value": null,
-    "note": "Economic Policy Institute, Sixteen states will raise their minimum wages on January 1(2026년 12월 분석).",
-    "source_id": "src_epi_minwage_2027"
-   },
-   "counselor_question": "근무지가 속한 주와 도시의 2027년 최저임금을 확인했나요?",
-   "tags": [
-    "미국",
-    "최저임금",
-    "임금",
-    "해외 노동시장"
-   ],
-   "ncs": [
-    "직업상담서비스"
-   ],
-   "source": {
-    "id": "src_epi_minwage_2027",
-    "source_id": "src_epi_minwage_2027",
-    "source_name": "경제정책연구소(EPI)",
-    "source_title": "Sixteen states will raise their minimum wages on January 1, lifting pay for over 6.6 million workers",
-    "source_url": "https://www.epi.org/blog/sixteen-states-will-raise-their-minimum-wages-on-january-1-lifting-pay-for-over-6-6-million-workers/?utm_source=cision&utm_medium=email",
-    "published_at": "2026-12-10",
+    "id": "src_mospi_plfs_202611",
+    "source_id": "src_mospi_plfs_202611",
+    "source_name": "인도 통계청(MoSPI·NSO)",
+    "source_title": "Periodic Labour Force Survey (PLFS) Monthly Bulletin, November 2026",
+    "source_url": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1797329760684_8e31bfe4-b14d-46b8-bf87-fb9a904c4f93_Monthly_Press_note_Nov_2026.pdf",
+    "published_at": "2026-12-15",
     "license": {
      "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
      "type": "FACTS-ONLY",
@@ -2340,17 +2208,114 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-21",
-     "evidence": "EPI 분석을 열람해 인상 주 수·영향 근로자·인상폭을 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다. 시행일은 2027-01-01로 아직 오지 않았음을 카드에 명시했다.",
-     "attribution_text": "사실·수치 인용: Economic Policy Institute, “Sixteen states will raise their minimum wages on January 1, lifting pay for over 6.6 million workers” (December 2026)"
+     "verified_at": "2026-12-22",
+     "evidence": "PLFS 월간 공보 보도자료(2026-12-15)와 이를 전한 보도를 대조해 수치를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: National Statistics Office, India, “Periodic Labour Force Survey (PLFS) Monthly Bulletin, November 2026” (15 December 2026)"
     },
     "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
    },
    "edition": "global-2300",
-   "updated_at": "2026-12-21T23:00:00+09:00",
-   "run_id": "br-20261221-2300",
+   "updated_at": "2026-12-22T23:00:00+09:00",
+   "run_id": "br-20261222-2300",
    "labor_walk": true,
-   "labor_walk_topic": "임금·물가"
+   "labor_walk_topic": "해외 노동시장"
+  },
+  {
+   "id": "c17",
+   "order": 17,
+   "track": "B",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "issue_id": "iss-nz-stats-2026q3",
+   "category": "해외 노동시장",
+   "title": "뉴질랜드 실업률 5.7% — 2015년 이후 가장 높은 수준",
+   "kicker": "실업자 17만4,000명 · 노동력 미활용률 13.8% · 고용률 66.4%",
+   "three_step": {
+    "what": "뉴질랜드 통계청이 11월 4일 2026년 9월 분기 노동력조사를 발표했다.",
+    "evidence": "계절조정 실업률은 9월 분기 5.7%로 6월 분기 5.6%보다 올랐고 실업자는 17만4,000명이었다. 실업·과소취업·잠재노동력을 합친 미활용률은 13.8%, 고용률은 66.4%였다. 취업자는 289만1,000명으로 전 분기와 비슷했지만 시간제 비중이 늘고 전일제가 줄었다.",
+    "implication": "뉴질랜드 취업 상담에서는 실업률과 함께 근로시간이 전일제인지 시간제인지 공고에서 먼저 확인하게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "실업률",
+     "value": "5.7%",
+     "delta": "6월 분기 5.6%",
+     "period": "2026년 9월 분기"
+    },
+    {
+     "label": "노동력 미활용률",
+     "value": "13.8%",
+     "delta": "미활용 인구 43만8,000명",
+     "period": "2026년 9월 분기"
+    },
+    {
+     "label": "고용률",
+     "value": "66.4%",
+     "delta": "6월 분기 66.7%",
+     "period": "2026년 9월 분기"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "%",
+    "labels": [
+     "실업률",
+     "노동력 미활용률",
+     "고용률"
+    ],
+    "series": [
+     {
+      "name": "수치",
+      "values": [
+       5.7,
+       13.8,
+       66.4
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "Stats NZ, Unemployment rate at 5.7 percent in the September 2026 quarter(2026-11-04), 계절조정.",
+    "source_id": "src_statsnz_hlfs_2026q3"
+   },
+   "counselor_question": "희망 공고의 근로시간과 계약 형태를 확인했나요?",
+   "tags": [
+    "뉴질랜드",
+    "실업률",
+    "시간제",
+    "해외 노동시장"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_statsnz_hlfs_2026q3",
+    "source_id": "src_statsnz_hlfs_2026q3",
+    "source_name": "뉴질랜드 통계청(Stats NZ)",
+    "source_title": "Unemployment rate at 5.7 percent in the September 2026 quarter",
+    "source_url": "https://www.stats.govt.nz/news/unemployment-rate-at-5-7-percent-in-the-september-2026-quarter",
+    "published_at": "2026-11-04",
+    "license": {
+     "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+     "type": "FACTS-ONLY",
+     "url": null,
+     "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2026-12-22",
+     "evidence": "Stats NZ 발표(2026-11-04)를 직접 열람해 수치를 확인했다. 재이용 조건을 이 카드에서 확정하지 않아 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: Stats NZ, “Unemployment rate at 5.7 percent in the September 2026 quarter” (4 November 2026)"
+    },
+    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+   },
+   "edition": "global-2300",
+   "updated_at": "2026-12-22T23:00:00+09:00",
+   "run_id": "br-20261222-2300",
+   "labor_walk": true,
+   "labor_walk_topic": "해외 노동시장"
   }
  ],
  "radar": null,
@@ -2363,9 +2328,9 @@
   },
   "global-2300": {
    "status": "ok",
-   "updated_at": "2026-12-21T23:00:00+09:00",
-   "last_ok": "2026-12-21",
-   "run_id": "br-20261221-2300"
+   "updated_at": "2026-12-22T23:00:00+09:00",
+   "last_ok": "2026-12-22",
+   "run_id": "br-20261222-2300"
   }
  },
  "sources": [
@@ -2546,55 +2511,11 @@
    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
   },
   {
-   "id": "src_sg_mom_lmr_2026q3",
-   "source_id": "src_sg_mom_lmr_2026q3",
-   "source_name": "싱가포르 인력부(MOM)",
-   "source_title": "Labour Market Report – Third Quarter 2026",
-   "source_url": "https://www.mom.gov.sg/newsroom/press-releases/2026/1221-labour-market-report-3q-2026",
-   "published_at": "2026-12-21",
-   "license": {
-    "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
-    "type": "FACTS-ONLY",
-    "url": null,
-    "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-21",
-    "evidence": "인력부 보도자료(2026-12-21)를 직접 열람해 AI 설문과 고용 수치를 확인했다. 재이용 라이선스가 확인되지 않아 본문은 옮기지 않고 사실·수치만 새로 썼다.",
-    "attribution_text": "사실·수치 인용: Ministry of Manpower, Singapore, “Labour Market Report – Third Quarter 2026” (21 December 2026)"
-   },
-   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
-  },
-  {
-   "id": "src_anthropic_ei_20261215",
-   "source_id": "src_anthropic_ei_20261215",
-   "source_name": "앤트로픽(Anthropic)",
-   "source_title": "Anthropic Economic Index report: Undercurrents",
-   "source_url": "https://www.anthropic.com/document/economic-index-december-2026-report",
-   "published_at": "2026-12-15",
-   "license": {
-    "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
-    "type": "FACTS-ONLY",
-    "url": null,
-    "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-21",
-    "evidence": "앤트로픽 보고서(2026-12-15) 핵심 결과를 열람해 수치를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼고, 생산성 상승이 AI만의 효과는 아니라는 보고서의 유보를 함께 적었다.",
-    "attribution_text": "사실·수치 인용: Anthropic, “Anthropic Economic Index report: Undercurrents” (15 December 2026)"
-   },
-   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
-  },
-  {
-   "id": "src_challenger_202611",
-   "source_id": "src_challenger_202611",
-   "source_name": "챌린저, 그레이 앤드 크리스마스",
-   "source_title": "Challenger Report: November 2026 Job Cut Plans Rise 71%",
-   "source_url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/",
+   "id": "src_wef_foj_2027",
+   "source_id": "src_wef_foj_2027",
+   "source_name": "세계경제포럼(WEF)",
+   "source_title": "Future of Jobs Report 2027: 89 Million Net New Jobs By 2032, But One-In-Seven Workers Risk Being Left Behind",
+   "source_url": "https://www.scoop.co.nz/stories/print.html?path=WO2612/S00024/future-of-jobs-report-2027-89-million-net-new-jobs-by-2032-but-one-in-seven-workers-risk-being-left-behind.htm",
    "published_at": "2026-12-03",
    "license": {
     "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
@@ -2605,19 +2526,41 @@
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-21",
-    "evidence": "챌린저 보고서(2026-12-03)를 열람해 감축·AI 사유 수치를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
-    "attribution_text": "사실·수치 인용: Challenger, Gray & Christmas, “Challenger Report: November 2026 Job Cut Plans Rise 71%” (3 December 2026)"
+    "verified_at": "2026-12-22",
+    "evidence": "WEF 보도자료(2026-12-03)를 직접 열람해 생성·대체·훈련 수치를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: World Economic Forum, “Future of Jobs Report 2027” (3 December 2026)"
    },
    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
   },
   {
-   "id": "src_bls_empsit_202611",
-   "source_id": "src_bls_empsit_202611",
+   "id": "src_nextgov_si_hub_20261216",
+   "source_id": "src_nextgov_si_hub_20261216",
+   "source_name": "Nextgov/FCW",
+   "source_title": "Trump admin launches AI workforce hub to track impacts on the labor market",
+   "source_url": "https://www.nextgov.com/artificial-intelligence/2026/12/trump-admin-launches-ai-workforce-hub-track-impacts-labor-market/417845/",
+   "published_at": "2026-12-16",
+   "license": {
+    "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "type": "PRESS",
+    "url": null,
+    "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-22",
+    "evidence": "Nextgov 기사(2026-12-16)를 직접 열람해 출범·파트너 수·첫 분석 결론을 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: Nextgov/FCW, “Trump admin launches AI workforce hub to track impacts on the labor market” (16 December 2026)"
+   },
+   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+  },
+  {
+   "id": "src_bls_jolts_202610",
+   "source_id": "src_bls_jolts_202610",
    "source_name": "미국 노동통계국(BLS)",
-   "source_title": "The Employment Situation — November 2026",
-   "source_url": "https://www.bls.gov/news.release/empsit.nr0.htm",
-   "published_at": "2026-12-04",
+   "source_title": "Job Openings and Labor Turnover — October 2026",
+   "source_url": "https://www.bls.gov/news.release/jolts.nr0.htm",
+   "published_at": "2026-12-01",
    "license": {
     "name": "미국 연방정부 저작물 · 퍼블릭 도메인",
     "type": "PUBLIC-DOMAIN",
@@ -2627,18 +2570,40 @@
     "commercial_use": "allowed",
     "modification": "allowed",
     "verified": true,
-    "verified_at": "2026-12-21",
-    "evidence": "BLS 보도자료(2026-12-04)를 직접 열람해 수치를 확인했다. 미국 연방정부 저작물로 퍼블릭 도메인이며 사진은 싣지 않았다.",
-    "attribution_text": "Source: U.S. Bureau of Labor Statistics, “The Employment Situation — November 2026” (4 December 2026)"
+    "verified_at": "2026-12-22",
+    "evidence": "BLS 보도자료(2026-12-01)를 직접 열람해 수치를 확인했다. 미국 연방정부 저작물로 퍼블릭 도메인이며 사진은 싣지 않았다.",
+    "attribution_text": "Source: U.S. Bureau of Labor Statistics, “Job Openings and Labor Turnover — October 2026” (1 December 2026)"
    },
    "usage": "퍼블릭 도메인 범위에서 원문·AI 한국어 번역과 수치 도표화."
   },
   {
-   "id": "src_ons_labour_202612",
-   "source_id": "src_ons_labour_202612",
-   "source_name": "영국 통계청(ONS)",
-   "source_title": "Labour market overview, UK: December 2026",
-   "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/uklabourmarket/december2026/pdf",
+   "id": "src_aa_oecd_unemp_202610",
+   "source_id": "src_aa_oecd_unemp_202610",
+   "source_name": "아나돌루 통신(Anadolu Agency)",
+   "source_title": "OECD unemployment steady at 5% in October",
+   "source_url": "https://www.aa.com.tr/en/economy/oecd-unemployment-steady-at-5-in-october/4154458",
+   "published_at": "2026-12-10",
+   "license": {
+    "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "type": "PRESS",
+    "url": null,
+    "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-22",
+    "evidence": "OECD 발표를 전한 AA 기사(2026-12-10)를 직접 열람해 수치를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: Anadolu Agency, “OECD unemployment steady at 5% in October” (10 December 2026)"
+   },
+   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+  },
+  {
+   "id": "src_commons_youth_20261215",
+   "source_id": "src_commons_youth_20261215",
+   "source_name": "영국 하원도서관",
+   "source_title": "Youth unemployment statistics",
+   "source_url": "https://researchbriefings.files.parliament.uk/documents/SN05871/SN05871.pdf",
    "published_at": "2026-12-15",
    "license": {
     "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
@@ -2649,41 +2614,19 @@
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-21",
-    "evidence": "ONS 12월 개관(2026-12-15) 수치를 열람해 확인했다. 원문 재게시 조건을 이 카드에서 확정하지 않아 사실·수치만 새로 썼다.",
-    "attribution_text": "사실·수치 인용: Office for National Statistics, “Labour market overview, UK: December 2026” (15 December 2026)"
+    "verified_at": "2026-12-22",
+    "evidence": "하원도서관 브리핑(2026-12-15) 요약을 직접 열람해 NEET·실업률 수치를 확인했다. Open Parliament Licence 조건을 이 카드에서 확정하지 않아 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: House of Commons Library, “Youth unemployment statistics” (15 December 2026)"
    },
    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
   },
   {
-   "id": "src_abs_labour_202611",
-   "source_id": "src_abs_labour_202611",
-   "source_name": "호주 통계청(ABS)",
-   "source_title": "Labour Force, Australia, November 2026",
-   "source_url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/nov-2026",
-   "published_at": "2026-12-17",
-   "license": {
-    "name": "CC BY 4.0",
-    "type": "CC-BY-4.0",
-    "url": "https://creativecommons.org/licenses/by/4.0/",
-    "scope": "ABS 웹사이트 본문(로고·상표·제3자 자료 제외)",
-    "attribution_required": true,
-    "commercial_use": "allowed",
-    "modification": "allowed",
-    "verified": true,
-    "verified_at": "2026-12-21",
-    "evidence": "ABS 발표(2026-12-17)를 직접 열람해 수치를 확인했다. ABS 웹사이트 자료는 로고·제3자 자료 등을 빼고 CC BY 4.0으로 제공되며 사진·로고는 싣지 않았다.",
-    "attribution_text": "Source: Australian Bureau of Statistics, “Labour Force, Australia, November 2026” (17 December 2026), CC BY 4.0"
-   },
-   "usage": "CC BY 4.0 범위에서 원문·AI 한국어 번역과 수치 도표화."
-  },
-  {
-   "id": "src_reuters_canada_lfs_202611",
-   "source_id": "src_reuters_canada_lfs_202611",
+   "id": "src_reuters_germany_ba_202611",
+   "source_id": "src_reuters_germany_ba_202611",
    "source_name": "로이터(Reuters)",
-   "source_title": "Canada's economy swings back to job growth after three months of losses",
-   "source_url": "https://www.kitco.com/news/off-the-wire/2026-12-04/canadas-economy-swings-back-job-growth-after-three-months-losses",
-   "published_at": "2026-12-04",
+   "source_title": "German unemployment rises more than expected in November",
+   "source_url": "https://www.reuters.com/markets/europe/german-unemployment-rises-more-than-expected-november-2026-11-27/",
+   "published_at": "2026-11-27",
    "license": {
     "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
     "type": "PRESS",
@@ -2693,41 +2636,41 @@
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-21",
-    "evidence": "캐나다 통계청 11월 노동력조사를 전한 Reuters 기사(2026-12-04)를 열람해 수치를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
-    "attribution_text": "사실·수치 인용: Reuters, “Canada's economy swings back to job growth after three months of losses” (4 December 2026)"
+    "verified_at": "2026-12-22",
+    "evidence": "연방고용청 발표를 전한 Reuters 기사(2026-11-27)를 열람해 실업자·빈자리 수치를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: Reuters, “German unemployment rises more than expected in November” (27 November 2026)"
    },
    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
   },
   {
-   "id": "src_eurostat_unemp_202610",
-   "source_id": "src_eurostat_unemp_202610",
-   "source_name": "유로스타트(Eurostat)",
-   "source_title": "Euro area unemployment at 6.6%",
-   "source_url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-02122026-ap",
-   "published_at": "2026-12-02",
+   "id": "src_xinhua_japan_lfs_202610",
+   "source_id": "src_xinhua_japan_lfs_202610",
+   "source_name": "신화통신(Xinhua)",
+   "source_title": "Japan's jobless rate unchanged at 2.4 pct in Oct.",
+   "source_url": "https://english.news.cn/20261201/b846af0adcc54463be6a6914380efc69/c.html",
+   "published_at": "2026-12-01",
    "license": {
-    "name": "CC BY 4.0",
-    "type": "CC-BY-4.0",
-    "url": "https://creativecommons.org/licenses/by/4.0/",
-    "scope": "유로스타트 웹사이트 편집 콘텐츠(제3자 자료·로고 제외)",
+    "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "type": "PRESS",
+    "url": null,
+    "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
     "attribution_required": true,
-    "commercial_use": "allowed",
-    "modification": "allowed",
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-21",
-    "evidence": "유로스타트 발표(2026-12-02)를 직접 열람해 수치를 확인했다. EU 소유 편집 콘텐츠는 CC BY 4.0으로 제공되며 제3자 사진·로고는 싣지 않았다.",
-    "attribution_text": "Source: Eurostat, “Euro area unemployment at 6.6%” (2 December 2026), CC BY 4.0"
+    "verified_at": "2026-12-22",
+    "evidence": "Xinhua 기사(2026-12-01)를 직접 열람해 실업률·구인배율 수치를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: Xinhua, “Japan's jobless rate unchanged at 2.4 pct in Oct.” (1 December 2026)"
    },
-   "usage": "CC BY 4.0 범위에서 원문·AI 한국어 번역과 수치 도표화. 번역 사실을 밝힌다."
+   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
   },
   {
-   "id": "src_epi_minwage_2027",
-   "source_id": "src_epi_minwage_2027",
-   "source_name": "경제정책연구소(EPI)",
-   "source_title": "Sixteen states will raise their minimum wages on January 1, lifting pay for over 6.6 million workers",
-   "source_url": "https://www.epi.org/blog/sixteen-states-will-raise-their-minimum-wages-on-january-1-lifting-pay-for-over-6-6-million-workers/?utm_source=cision&utm_medium=email",
-   "published_at": "2026-12-10",
+   "id": "src_mospi_plfs_202611",
+   "source_id": "src_mospi_plfs_202611",
+   "source_name": "인도 통계청(MoSPI·NSO)",
+   "source_title": "Periodic Labour Force Survey (PLFS) Monthly Bulletin, November 2026",
+   "source_url": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1797329760684_8e31bfe4-b14d-46b8-bf87-fb9a904c4f93_Monthly_Press_note_Nov_2026.pdf",
+   "published_at": "2026-12-15",
    "license": {
     "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
     "type": "FACTS-ONLY",
@@ -2737,9 +2680,31 @@
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-21",
-    "evidence": "EPI 분석을 열람해 인상 주 수·영향 근로자·인상폭을 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다. 시행일은 2027-01-01로 아직 오지 않았음을 카드에 명시했다.",
-    "attribution_text": "사실·수치 인용: Economic Policy Institute, “Sixteen states will raise their minimum wages on January 1, lifting pay for over 6.6 million workers” (December 2026)"
+    "verified_at": "2026-12-22",
+    "evidence": "PLFS 월간 공보 보도자료(2026-12-15)와 이를 전한 보도를 대조해 수치를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: National Statistics Office, India, “Periodic Labour Force Survey (PLFS) Monthly Bulletin, November 2026” (15 December 2026)"
+   },
+   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+  },
+  {
+   "id": "src_statsnz_hlfs_2026q3",
+   "source_id": "src_statsnz_hlfs_2026q3",
+   "source_name": "뉴질랜드 통계청(Stats NZ)",
+   "source_title": "Unemployment rate at 5.7 percent in the September 2026 quarter",
+   "source_url": "https://www.stats.govt.nz/news/unemployment-rate-at-5-7-percent-in-the-september-2026-quarter",
+   "published_at": "2026-11-04",
+   "license": {
+    "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+    "type": "FACTS-ONLY",
+    "url": null,
+    "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-22",
+    "evidence": "Stats NZ 발표(2026-11-04)를 직접 열람해 수치를 확인했다. 재이용 조건을 이 카드에서 확정하지 않아 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: Stats NZ, “Unemployment rate at 5.7 percent in the September 2026 quarter” (4 November 2026)"
    },
    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
   }
