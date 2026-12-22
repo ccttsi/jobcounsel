@@ -304,11 +304,30 @@
     if (days == null && years != null) days = Math.round(years * 365);
     var monthly = num(p.monthly);
     var avgManual = num(p.avgDaily);
-    if (days == null) r.missing.push('근속기간(입·퇴사일 또는 근속 연수)');
-    if (monthly == null && avgManual == null) r.missing.push('월평균 급여(또는 1일 평균임금)');
     r.laws.push({ law: t.law, period: period(d, 'minimumWage') });
     r.link = linkOf(d, 'severance');
-    if (r.missing.length) return finish(r);
+    /* «퇴직금 조건·요건»만 묻는 질문(금액·급여 없음)은 표의 기준값으로 바로 답한다(2026-12-22).
+       「1년 차 80% 출근」은 연차유급휴가(근로기준법 제60조) 요건이고 퇴직금 지급 요건이 아니다 —
+       근거 조각(first-year)이 두 제도를 한 줄에 적어 모델이 섞던 혼동을 표의 기준값으로 끊는다. */
+    if (p.severanceRuleAsk === true && monthly == null && avgManual == null &&
+        t.minServiceDays != null && t.minWeeklyHours != null) {
+      var minDays = t.minServiceDays;
+      var minWeek = t.minWeeklyHours;
+      r.values = { minServiceDays: minDays, minWeeklyHours: minWeek, daysPerYear: t.daysPerYear };
+      r.rows = [
+        { k: '계속근로기간', v: comma(minDays) + '일(1년) 이상' },
+        { k: '근로시간', v: '4주를 평균한 1주 소정근로시간 ' + minWeek + '시간 이상' },
+        { k: '지급액', v: '1년에 ' + t.daysPerYear + '일분(1일 평균임금 × ' + t.daysPerYear + '일 × 재직일수 ÷ 365)' },
+        { k: '연차 요건과 구분', v: t.annualLeaveAttendanceNote || '1년 차 80% 이상 출근 요건은 연차유급휴가 기준이며 퇴직금에는 적용되지 않습니다.' }
+      ];
+      r.lead = '퇴직금은 계속근로기간이 ' + comma(minDays) + '일(1년) 이상이고 4주를 평균한 1주 소정근로시간이 ' + minWeek +
+        '시간 이상이면 받습니다. ' + (t.annualLeaveAttendanceNote || '1년 차 80% 이상 출근 요건은 연차유급휴가 기준이며 퇴직금에는 적용되지 않습니다.');
+      r.notes.push('재직일수와 최근 3개월 월평균 급여를 알려 주시면 퇴직금(1년에 ' + t.daysPerYear + '일분)을 계산해 드립니다.');
+      return finish(r);
+    }
+    if (days == null) r.missing.push('근속기간(입·퇴사일 또는 근속 연수)');
+    if (monthly == null && avgManual == null) r.missing.push('월평균 급여(또는 1일 평균임금)');
+    if (r.missing.length) { if (t.note) r.notes.push(t.note); return finish(r); }
 
     var avg = avgManual != null ? avgManual : monthly * 3 / csv.daysPerQuarter;
     var eligible = days >= t.minServiceDays;
@@ -322,9 +341,11 @@
     if (!eligible) {
       r.lead = '계속근로가 ' + t.minServiceDays + '일(1년)에 못 미쳐 퇴직금 지급 대상이 아닙니다.';
       r.notes.push('1년 미만이어도 미사용 연차수당은 따로 정산받습니다.');
+      if (t.annualLeaveAttendanceNote) r.notes.push(t.annualLeaveAttendanceNote);
     } else {
       r.lead = '재직 ' + comma(days) + '일·1일 평균임금 ' + won(Math.round(avg)) + '이면 퇴직금은 ' + won(pay) + '입니다.';
       r.notes.push('퇴직금 = 1일 평균임금 × 30일 × 재직일수 ÷ 365 — 상여·연차수당이 3개월 임금총액에 들어가는지에 따라 달라집니다.');
+      if (t.annualLeaveAttendanceNote) r.notes.push(t.annualLeaveAttendanceNote);
     }
     if (years != null && num(p.serviceDays) == null && num(p.start) == null) {
       r.assumptions.push('근속 연수만 주셔서 365일×연수로 재직일수를 셈했습니다. 입사일·퇴사일을 주시면 일 단위로 다시 셉니다.');
