@@ -271,6 +271,12 @@
 
     /* 국취 Ⅱ유형 참여수당 — 말한 금액·횟수 */
     p.participation = amountAfter(text, '참여\\s*수당');
+
+    /* 주휴수당 «받을 수 있는 기준»을 묻는 질문 — 금액(얼마)을 묻지 않고 요건·기준 시간만 물으면
+       계산 툴이 시급·근무시간 없이도 표의 기준값(최소 주 소정근로시간·개근)으로 바로 답한다(2026-12-22). */
+    p.weeklyRuleAsk = /주휴/.test(text) &&
+      /(몇\s*시간|최소\s*(?:근로|소정)?\s*시간|개근|\d{1,2}\s*시간\s*(?:이상|미만)|이상|미만|조건|요건|자격|대상|받을\s*수\s*있|받나|받으려면|받으려고)/.test(text) &&
+      !/(얼마|계산|금액)/.test(text);
     return p;
   }
 
@@ -360,7 +366,10 @@
       /* 최저임금은 «값 자체»를 묻는 질문이 흔하다 — 계산을 묻는 말이 없어도 시급·일급·월급을 말하면 계산으로 본다. */
       var constantAsk = picked[0] === 'minimum-wage' && scores['minimum-wage'] >= 4 &&
         /(시급|일급|월\s*환산|월급|얼마|뭐|뭔가요|인가요|맞나|되나|나오)/.test(text);
-      var primary = scores[picked[0]] >= 3 && (asks || hasNumbers || constantAsk);
+      /* 주휴수당은 «값 자체»가 아니라 «받을 수 있는 기준(몇 시간 이상·개근)»을 묻는 질문이 흔하다 —
+         계산을 묻는 말이 없어도 요건을 물으면 계산 툴이 기준값으로 답한다(2026-12-22). */
+      var ruleAsk = picked[0] === 'weekly-holiday' && scores['weekly-holiday'] >= 4 && p.weeklyRuleAsk === true;
+      var primary = scores[picked[0]] >= 3 && (asks || hasNumbers || constantAsk || ruleAsk);
       if (primary && C && C.run) {
         var use = picked.filter(function (tool, idx) {
           if (scores[tool] < 3) return false;
@@ -380,7 +389,7 @@
           dependents: p.family, children: p.children,
           days: p.trainingDays, hours: p.trainingHours, attend: p.attendRate, program: p.program,
           region: p.region, selfEmployed: p.selfEmployed, onUi: p.onUi, day5: p.day5,
-          participation: p.participation
+          participation: p.participation, weeklyRuleAsk: p.weeklyRuleAsk === true
         };
         var results = use.map(function (tool) { return C.run(tool, params); });
         var blocked = use.filter(function (tool) { return BLOCKERS[tool] && BLOCKERS[tool].test(text); });
@@ -446,6 +455,9 @@
         (r.laws || []).forEach(function (x) { if (x && x.law) lines.push('  근거: ' + x.law + (x.period ? ' (' + x.period + ' 기준)' : '')); });
       } else if (r) {
         lines.push('[' + (r.label || r.tool) + '] 계산에 필요한 입력이 모자랍니다: ' + (r.missing || []).join(', '));
+        /* 입력이 모자란 결과에도 제도의 기준(예: 주휴수당 15시간·개근)이 적혀 있으면 함께 넘긴다 —
+           모델이 기준값을 지어내지 않게(2026-12-22). */
+        (r.notes || []).forEach(function (n) { if (n) lines.push('  · ' + n); });
       }
     });
     var anyOk = results.some(function (r) { return r && r.ok; });

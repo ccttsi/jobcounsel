@@ -505,6 +505,24 @@
       "tool": "net-pay",
       "complete": false,
       "why": "앞 턴의 «이름표 없는 금액»(참여수당 20만원)을 월급으로 이어받으면 안 된다 — 입력이 모자라면 «모른다»가 맞다"
+    },
+    {
+      "id": "calc-68",
+      "q": "주휴수당은 주 몇 시간 이상 일하면 받나요?",
+      "expect": "calc",
+      "tool": "weekly-holiday",
+      "complete": true,
+      "values": { "minWeeklyHours": 15, "fullWeeklyHours": 40, "holidayHoursAt40": 8 },
+      "answerHas": ["15시간 이상", "개근", "15시간 미만"]
+    },
+    {
+      "id": "calc-69",
+      "q": "주휴수당 받으려면 주 몇 시간 일해야 하나요?",
+      "expect": "calc",
+      "tool": "weekly-holiday",
+      "complete": true,
+      "values": { "minWeeklyHours": 15 },
+      "answerHas": ["15시간 이상", "개근"]
     }
   ]
 }

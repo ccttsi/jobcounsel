@@ -149,6 +149,23 @@
     if (!t) { r.missing.push('주휴 표'); return finish(r); }
     var weekly = num(p.weeklyHours);
     var hourly = num(p.hourly);
+    r.laws.push({ law: t.law, period: period(d, 'minimumWage') });
+    r.link = linkOf(d, 'weeklyHoliday');
+    /* «주 몇 시간 이상 일하면 받나요?» — 금액이 아니라 받을 수 있는 기준·요건만 묻는 질문은
+       시급·근무시간이 없어도 표의 기준값으로 바로 답한다(2026-12-22). 숫자는 전부 t 에서 읽는다. */
+    if (p.weeklyRuleAsk === true && hourly == null && weekly == null && num(p.monthly) == null) {
+      var minH = t.minWeeklyHours, full = t.fullWeeklyHours, holAt = t.holidayHoursAt40;
+      r.values = { minWeeklyHours: minH, fullWeeklyHours: full, holidayHoursAt40: holAt };
+      r.rows = [
+        { k: '최소 주 소정근로시간', v: '4주를 평균한 주 ' + minH + '시간 이상' },
+        { k: '조건', v: '1주 동안의 소정근로일 개근' },
+        { k: '주휴 시간', v: '주 ' + full + '시간 이상은 ' + holAt + '시간 · ' + full + '시간 미만은 (주 소정근로시간 ÷ ' + full + ') × ' + holAt + '시간' }
+      ];
+      r.lead = '주휴수당은 4주를 평균한 1주 소정근로시간이 ' + minH + '시간 이상이고 1주 동안의 소정근로일을 개근하면 받습니다. ' +
+        minH + '시간 미만이면 유급휴일이 적용되지 않아 주휴수당이 없습니다.';
+      if (t.note) r.notes.push(t.note);
+      return finish(r);
+    }
     if (hourly == null && num(p.monthly) != null && weekly != null) {
       var monthHours = (weekly + (weekly >= t.fullWeeklyHours ? t.holidayHoursAt40 : weekly / t.fullWeeklyHours * t.holidayHoursAt40)) * t.weeksPerMonth;
       hourly = num(p.monthly) / monthHours;
@@ -156,9 +173,7 @@
     }
     if (hourly == null) r.missing.push('시급(또는 월급)');
     if (weekly == null) r.missing.push('1주 소정근로시간');
-    r.laws.push({ law: t.law, period: period(d, 'minimumWage') });
-    r.link = linkOf(d, 'weeklyHoliday');
-    if (r.missing.length) return finish(r);
+    if (r.missing.length) { if (t.note) r.notes.push(t.note); return finish(r); }
 
     var holHours = weekly >= t.fullWeeklyHours ? t.holidayHoursAt40
       : (weekly >= t.minWeeklyHours ? weekly / t.fullWeeklyHours * t.holidayHoursAt40 : 0);
