@@ -38,8 +38,17 @@
       '</section>';
   }
 
+  /* archive_dates·archive_index는 최신순으로 보관된다(briefing과 같은 순서).
+     화면은 순서를 가정하지 않고 날짜로 정렬해 쓴다 — 「이전/다음 지면」 방향과 목록 순서가 뒤집히지 않게. */
+  function datesAsc() { return arr(DATA && DATA.archive_dates).slice().sort(); }
+  function indexDesc() {
+    return arr(DATA && DATA.archive_index).slice().sort(function (a, b) {
+      return String(b.date).localeCompare(String(a.date));
+    });
+  }
+
   function strip() {
-    var ds = arr(DATA && DATA.archive_dates), i = ds.indexOf(UI.date);
+    var ds = datesAsc(), i = ds.indexOf(UI.date);
     var e = (DAY && DAY.edition) || {};
     return '<div class="mstrip">' +
       '<button type="button" class="ms-b" data-day="-1" aria-label="이전 지면"' + (i > 0 ? '' : ' disabled') + '>‹</button>' +
@@ -49,7 +58,7 @@
   }
 
   function dayList(limit) {
-    var idx = arr(DATA && DATA.archive_index).slice().reverse();
+    var idx = indexDesc();
     if (limit) idx = idx.slice(0, limit);
     return idx.map(function (d) {
       return '<li><button type="button" data-open="' + esc(d.date) + '" aria-current="' + (d.date === UI.date) + '"><b class="num">' + esc(d.date.slice(5).replace('-', '/')) + ' ' + esc(d.weekday || '') + '</b><span>' + esc(d.title) + '</span></button></li>';
@@ -265,7 +274,13 @@
     lastFocus = document.activeElement;
     var s = document.createElement('div');
     s.className = 'sheet';
-    s.innerHTML = '<div class="sheet-in" role="dialog" aria-modal="true" aria-label="' + esc(title) + '"><div class="sh-h"><b>' + esc(title) + '</b><button type="button" class="sh-x" data-close>닫기</button></div>' + html + '</div>';
+    /* 바깥 .sheet가 화면을 덮는 대화 상자다 — .sheet가 페이드인 되는 동안 안쪽 .sheet-in에
+       role=dialog가 붙어 있으면 core.js가 겹을 둘로 세어, 닫을 때 history.back()을 두 번 불러
+       이전 화면으로 튕긴다(2026-12-22 실측). emerging과 같이 바깥 한 겹만 대화 상자로 둔다. */
+    s.setAttribute('role', 'dialog');
+    s.setAttribute('aria-modal', 'true');
+    s.setAttribute('aria-label', title);
+    s.innerHTML = '<div class="sheet-in"><div class="sh-h"><b>' + esc(title) + '</b><button type="button" class="sh-x" data-close>닫기</button></div>' + html + '</div>';
     document.body.appendChild(s);
     document.documentElement.style.setProperty('--sw', (window.innerWidth - document.documentElement.clientWidth) + 'px');
     document.documentElement.classList.add('is-locked');
@@ -288,7 +303,7 @@
   function sheetDays() { openSheet('지난 지면 · ' + arr(DATA.archive_dates).length + '일', '<ul class="res days">' + dayList(0) + '</ul>'); }
   function sheetDriver(id) {
     var d = driverOf(id), rows = [];
-    arr(DATA.archive_index).slice().reverse().forEach(function (day) {
+    indexDesc().forEach(function (day) {
       arr(day.items).forEach(function (x) { if (x.driver === id) rows.push({ date: day.date, wd: day.weekday, x: x }); });
     });
     openSheet(d.no + ' ' + d.name + ' · 칼럼 ' + rows.length + '편',
@@ -308,7 +323,7 @@
     if ((t = e.target.closest('[data-sheet="days"]'))) { sheetDays(); return; }
     if ((t = e.target.closest('[data-open]'))) { openAt(t.getAttribute('data-open')); return; }
     if ((t = e.target.closest('[data-day]'))) {
-      var ds = arr(DATA.archive_dates), i = ds.indexOf(UI.date) + (+t.getAttribute('data-day'));
+      var ds = datesAsc(), i = ds.indexOf(UI.date) + (+t.getAttribute('data-day'));
       if (i >= 0 && i < ds.length) { UI.dir = +t.getAttribute('data-day'); loadDay(ds[i], 0); }
       return;
     }
@@ -323,6 +338,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { closeSheet(); return; }
     if (document.querySelector('.sheet')) return;
+    if (e.defaultPrevented) return;             /* 연도 스크럽 버튼의 ←/→ 는 스크럽 안에서만 움직인다 */
     if (e.target.closest && e.target.closest('input,select,textarea')) return;
     if (e.key === 'ArrowRight') go(UI.item + 1);
     if (e.key === 'ArrowLeft') go(UI.item - 1);
@@ -339,7 +355,7 @@
     var d = drivers().filter(function (x) { var a = nq(x.name), b = nq(x.short), c = nq(x.sub); return a === k || b === k || (k.length > 1 && (a.indexOf(k) >= 0 || c.indexOf(k) >= 0)); })[0];
     if (d) { sheetDriver(d.id); return; }
     var rows = [];
-    arr(DATA.archive_index).slice().reverse().forEach(function (day) { arr(day.items).forEach(function (x) { if (nq(x.title).indexOf(k) >= 0) rows.push({ date: day.date, x: x }); }); });
+    indexDesc().forEach(function (day) { arr(day.items).forEach(function (x) { if (nq(x.title).indexOf(k) >= 0) rows.push({ date: day.date, x: x }); }); });
     if (!rows.length) { sheetNotFound(q); return; }
     openSheet('칼럼 찾기 · ' + q, '<ul class="res">' + rows.slice(0, 30).map(function (r) {
       return '<li><button type="button" data-open="' + esc(r.date) + '" data-oi="' + esc(r.x.id) + '"><b class="num">' + esc(slash(r.date)) + '</b><span class="tw"><span class="tt">' + esc(r.x.title) + '</span><em>' + esc(driverOf(r.x.driver).name) + '</em></span></button></li>';
