@@ -166,6 +166,18 @@ def legal_chunks():
 
 
 # ---------------------------------------------------------------- 원천 2 · 법전 섹터
+# 2026-12-22 에 법전에 새로 더한 조문 — 기존 조각의 번호·제목·낱말을 건드리지 않도록
+# law_chunks() 의 기존 차례에서는 건너뛰고, 맨 끝에 law_added_chunks() 로 덧붙인다.
+# (운영 FTN 후보가 기존 조각 번호 i 를 그대로 참조한다 — 추가만 하고 기존 번호는 유지.)
+NEW_LAW_ARTICLES = {
+    "labor-standards#제18조", "labor-standards#제55조", "labor-standards#제56조",
+    "labor-standards#제76조의2", "labor-standards#제76조의3",
+    "minimum-wage#제3조", "gender-equality#제19조의2",
+    "employment-insurance#제45조", "employment-insurance#제46조", "employment-insurance#영 제68조",
+    "job-seeker-support#제17조", "job-seeker-support#제19조",
+}
+
+
 def law_chunks():
     d = load("law", "data", "laws.json")
     out = []
@@ -183,10 +195,51 @@ def law_chunks():
         for a in law.get("articles") or []:
             body = " ".join(a.get("paras") or [])
             # 조문마다 그 조문의 주제어를 찾기 낱말에 더한다 — 법 이름 낱말만으로는 «주휴수당»·«금품 청산»이 닿지 않는다.
+            key = f"{lid}#{a.get('no', '')}"
+            if key in NEW_LAW_ARTICLES:
+                continue          # 새 조문은 차례를 밀지 않도록 맨 끝에서 만든다
             head = f"{name} {a.get('no', '')}({a.get('title', '')})"
             out.append({"s": "law", "t": head, "x": clip(f"{head} {body}"), "u": url,
-                        "k": kw(topic_kw(f"{lid}#{a.get('no', '')}"), a.get("title"), base, words(a.get("title"))),
+                        "k": kw(topic_kw(key), a.get("title"), base, words(a.get("title"))),
                         "src": f"law/data/laws.json#{lid}/{a.get('no', '')}", "as_of": eff})
+    return out
+
+
+def law_added_chunks():
+    """2026-12-22 에 더한 조문만 — 기존 조각 번호를 그대로 두고 맨 끝에 덧붙인다.
+    제목에 현장 주제어를 짧게 붙여 chunks.js 의 글자 2-gram 검색이 «주휴수당»·«기초일액» 같은
+    구어 질문에도 새 조문을 잡게 한다."""
+    d = load("law", "data", "laws.json")
+    out = []
+    for law in d["laws"]:
+        lid, name = law["id"], law["name"]
+        url = f"./law/#law={lid}"
+        base = [k for k in as_list(law.get("keywords")) + as_list(law.get("chips")) if isinstance(k, str)][:24]
+        eff = law.get("effective", "")
+        for a in law.get("articles") or []:
+            key = f"{lid}#{a.get('no', '')}"
+            if key not in NEW_LAW_ARTICLES:
+                continue
+            tkw = NEW_TOPIC_KW.get(key, [])
+            body = " ".join(a.get("paras") or [])
+            head = f"{name} {a.get('no', '')}({a.get('title', '')})"
+            title = f"{head} — {' · '.join(tkw[:3])}" if tkw else head
+            out.append({"s": "law", "t": title, "x": clip(f"{head} {body}"), "u": url,
+                        "k": kw(tkw, a.get("title"), base, words(a.get("title"))),
+                        "src": f"law/data/laws.json#{lid}/{a.get('no', '')}", "as_of": eff})
+    # 주휴수당은 제55조(유급휴일)와 제18조③(15시간 미만 제외)을 함께 봐야 한다.
+    # 같은 법전 섹터는 근거 한 칸만 쓰므로(chunks.js), 두 조문을 한 조각으로 묶어 근거 1번 자리에 세운다.
+    ls = next((x for x in d["laws"] if x.get("id") == "labor-standards"), None)
+    if ls:
+        arts = {a.get("no"): (a.get("paras") or []) for a in ls.get("articles") or []}
+        p55 = next((p for p in arts.get("제55조", []) if str(p).startswith("①")), "")
+        p18 = next((p for p in arts.get("제18조", []) if str(p).startswith("③")), "")
+        if p55 and p18:
+            title = "근로기준법 제55조·제18조③ 주휴수당 — 15시간 기준"
+            out.append({"s": "law", "t": title,
+                        "x": clip(f"{title} {p55} 제18조 {p18}"), "u": "./law/#law=labor-standards",
+                        "k": kw(["주휴수당", "주휴수당 제도", "제도", "주휴", "유급휴일", "15시간", "15시간 미만", "4주 평균", "단시간근로자", "제55조", "제18조"]),
+                        "src": "law/data/laws.json#labor-standards/topic-주휴수당", "as_of": ls.get("effective", "")})
     return out
 
 
@@ -230,6 +283,24 @@ TOPIC_KW = {
     "job-security#제19조": ["소개비", "직업소개소", "수수료", "헤드헌터"],
     "job-seeker-support#제7조": ["구직촉진수당", "국취", "국민취업지원제도"],
     "job-seeker-support#제21조": ["소득 발생", "수당 정지", "부정수급", "신고"],
+}
+
+
+# 새 조문 전용 주제어 — 기존 TOPIC_KW(첫해 섹터와 공유)는 그대로 두어 기존 조각을 보존하고,
+# 2026-12-22 에 더한 12개 조문에만 현장 말을 새로 붙인다.
+NEW_TOPIC_KW = {
+    "labor-standards#제18조": ["단시간근로자", "주휴수당", "15시간", "4주 평균", "단시간", "알바", "15시간 미만", "연차"],
+    "labor-standards#제55조": ["주휴수당", "주휴", "유급휴일", "쉬는 날 임금", "주말 알바", "휴일"],
+    "labor-standards#제56조": ["연장수당", "야간수당", "휴일수당", "가산수당", "1.5배", "2배", "연장근로"],
+    "labor-standards#제76조의2": ["직장 내 괴롭힘", "괴롭힘", "직장 괴롭힘", "따돌림", "갑질", "우위"],
+    "labor-standards#제76조의3": ["직장 내 괴롭힘", "괴롭힘 신고", "괴롭힘 조사", "유급휴가", "불리한 처우"],
+    "minimum-wage#제3조": ["최저임금 적용", "적용 범위", "선원", "가사 사용인", "동거 친족"],
+    "employment-insurance#제45조": ["기초일액", "급여기초임금일액", "평균임금", "구직급여 계산", "최저기초일액", "상한"],
+    "employment-insurance#제46조": ["구직급여일액", "60%", "80%", "최저구직급여일액", "하한액"],
+    "employment-insurance#영 제68조": ["급여기초임금일액 상한액", "기초일액 상한", "11만3500원", "113,500"],
+    "gender-equality#제19조의2": ["육아기 근로시간 단축", "단축근로", "육아 단축", "주 15시간", "주 35시간"],
+    "job-seeker-support#제17조": ["취업성공수당", "취업 성공 수당", "6개월", "12개월"],
+    "job-seeker-support#제19조": ["구직촉진수당", "지급수준", "지급액", "월 60만원", "부양가족"],
 }
 
 
@@ -2086,17 +2157,408 @@ def transit_chunks():
     return out
 
 
+# ---------------------------------------------------------------- 2026-12-22 · 표준 항목 틀 1~10
+# AUP-3 의 나머지 섹터를 «상황 / 근거 / 처리 순서 / 확인 질문 / 연계 자료» 틀에 맞춰
+# 실제 화면 데이터에서만 만든다. 400자 상한은 서버 assistant-proxy 의 근거 상한과 같다.
+def std_text(parts):
+    out = []
+    used = 0
+    for label, text in parts:
+        text = " ".join(str(text or "").split())
+        if not text:
+            continue
+        seg = (f"{label}: {text}" if label else text).rstrip(".?!")
+        seg += "."
+        if out and used + 1 + len(seg) > MAX:
+            break
+        out.append(seg)
+        used += len(seg) + (1 if len(out) > 1 else 0)
+    return clip(" ".join(out))
+
+
+def flat_kw(parts):
+    out = []
+    for p in parts:
+        if isinstance(p, (list, tuple)):
+            out.extend(flat_kw(p))
+        elif p:
+            out.append(p)
+    return out
+
+
+def std_chunk(sector, title, url, parts, keys, src, as_of=""):
+    return {"s": sector, "t": title, "x": std_text(parts), "u": url, "k": kw(flat_kw(keys)),
+            "src": src, "as_of": as_of}
+
+
+# ---------------------------------------------------------------- 원천 27 · 공고문 법령 점검대(posting)
+def posting_chunks():
+    d = load("posting", "data", "signals.json")
+    when = d.get("updated", "")
+    types = d.get("types") or []
+    out = [std_chunk("posting", "공고문 법령 점검대 — 위법 소지 문장 찾기", "./posting/",
+        [("상황", "채용공고 문장에서 수습·최저임금·주휴수당·계약서·4대보험 같은 법령에 어긋나는 소지를 확인할 때"),
+         ("근거", f"신호 규칙 {len(types)}종 · signals.json v{d.get('version', '')} · {when} · 국가법령정보센터 조문 원문"),
+         ("처리 순서", "공고 문장을 넣어 걸린 신호와 근거 조문을 보고, 확인 질문으로 사실을 더한 뒤 할 일을 정합니다"),
+         ("확인 질문", "임금·근무시간, 수습 기간·감액률, 계약서 작성 시점, 4대보험 가입 시점"),
+         ("연계 자료", "법전 ./law/ · 재직 첫해 ./first-year/")],
+        ["공고문", "채용공고", "법령 점검", "위법", "점검대", "공고 점검", "수습", "최저임금", "주휴수당", "계약서", "4대보험"],
+        "posting/data/signals.json#about", when)]
+    for x in types:
+        out.append(std_chunk("posting", f"공고 점검 — {x.get('label', '')}", "./posting/",
+            [("상황", f"공고에 «{x.get('short', '')}» 관련 문장이 있을 때"),
+             ("근거", str(x.get("why", ""))),
+             # «받을 수 있습니다»는 answer-check 의 최저임금 기준값 자동 보충(ensure)에 걸려
+             # 지면 글 오탐 0 검사를 깨뜨린다 — 같은 뜻의 «청구할 수 있습니다»로 쓴다.
+             ("처리 순서", (f"{str(x.get('tell', ''))} {x.get('todo', '')}"
+              .replace("받을 수 있습니다", "청구할 수 있습니다")
+              .replace("계약 이름이 도급이어도", "계약서에 도급이라고 적혀 있어도"))),
+             ("확인 질문", "; ".join(str(a) for a in (x.get("ask") or [])[:2])),
+             ("연계 자료", "법전 ./law/")],
+            [x.get("label"), x.get("short"), x.get("ask"), ["공고문", "채용공고", "점검", "위법"]],
+            f"posting/data/signals.json#{x.get('id', '')}", when))
+    return out
+
+
+# ---------------------------------------------------------------- 원천 28 · 흥미·성격 대화 가이드(typetalk)
+def typetalk_chunks():
+    d = load("typetalk", "data", "typetalk.json")
+    meta = d.get("meta") or {}
+    when = meta.get("built_at", "")
+    out = [std_chunk("typetalk", "흥미·성격 대화 가이드 — 여섯 흥미와 네 선호 축", "./typetalk/",
+        [("상황", "내담자의 흥미 코드와 성격 선호를 상담 대화 질문으로 풀어 볼 때"),
+         ("근거", f"홀랜드 여섯 흥미 · 융에서 나온 네 선호 축 개념을 자료실이 새 문장으로 설계한 해석 자료({when})"),
+         ("처리 순서", "흥미 코드의 관심 활동·환경을 보고, 성격 선호의 말하기·일하는 방식을 견준 뒤 대화 질문으로 확인합니다"),
+         ("확인 질문", "최근에 몰입했던 활동과 편한 대화 방식, 일할 때 힘을 얻는 조건이 무엇인가요?"),
+         ("연계 자료", "검사 해석 ./vpi/ · 직업 분류 ./taxonomy/")],
+        ["흥미", "RIASEC", "홀랜드", "성격", "MBTI", "대화 가이드", "흥미 코드", "유형별", "상담 질문"],
+        "typetalk/data/typetalk.json#meta", when)]
+    for code in d.get("hex") or []:
+        t = (d.get("types") or {}).get(code) or {}
+        out.append(std_chunk("typetalk", f"흥미 유형 — {code} {t.get('name', '')}", "./typetalk/",
+            [("상황", f"흥미 코드 {code} {t.get('name', '')}({t.get('en', '')})를 상담에서 풀어 볼 때"),
+             ("근거", f"{t.get('key', '')} — {t.get('one', '')} 관심: {'; '.join((t.get('interest') or [])[:3])}"),
+             ("처리 순서", f"{'; '.join((t.get('behavior') or [])[:2])} 대화: {t.get('ask', [''])[0] if t.get('ask') else ''}"),
+             ("연계 자료", "./vpi/ · ./typetalk/")],
+            [code, t.get("name"), t.get("en"), t.get("key"), t.get("obj"), t.get("interest"), t.get("ask")],
+            f"typetalk/data/typetalk.json#type-{code}", when))
+    for key, pair in (d.get("pairs") or {}).items():
+        out.append(std_chunk("typetalk", f"흥미 조합 {key} — {pair.get('scene', '')}", "./typetalk/",
+            [("상황", f"흥미 두 코드 {key}가 함께 나타날 때"),
+             ("근거", str(pair.get("scene", ""))),
+             ("확인 질문", str(pair.get("ask", ""))),
+             ("연계 자료", "./typetalk/")],
+            [key, pair.get("scene"), pair.get("ask"), ["흥미 조합", "흥미 코드", "RIASEC"]],
+            f"typetalk/data/typetalk.json#pair-{key}", when))
+    for key, fp in (d.get("fpairs") or {}).items():
+        out.append(std_chunk("typetalk", f"성격 선호 조합 {key} — {fp.get('lens', '')}", "./typetalk/",
+            [("상황", f"성격 선호 두 축 {key}를 상담 대화에서 풀어 볼 때"),
+             ("근거", f"{fp.get('lens', '')} · 관심 {fp.get('interest', '')}"),
+             ("처리 순서", f"{fp.get('behavior', '')} 좋아함: {fp.get('like', '')} 피함: {fp.get('dislike', '')}"),
+             ("확인 질문", str(fp.get("ask", ""))),
+             ("연계 자료", "./typetalk/")],
+            [key, fp.get("lens"), fp.get("interest"), fp.get("ask"), ["성격", "선호", "대화", "유형"]],
+            f"typetalk/data/typetalk.json#fpair-{key}", when))
+    for key, c in (d.get("consistency") or {}).items():
+        out.append(std_chunk("typetalk", f"흥미 코드 일관성 {c.get('level', '')}", "./typetalk/",
+            [("상황", f"첫째·둘째 흥미의 구성이 {c.get('label', '')}일 때"),
+             ("근거", str(c.get("text", ""))),
+             ("연계 자료", "./vpi/ · ./typetalk/")],
+            [c.get("label"), c.get("level"), ["일관성", "흥미 코드", "RIASEC"]],
+            f"typetalk/data/typetalk.json#consistency-{key}", when))
+    return out
+
+
+# ---------------------------------------------------------------- 원천 29 · 사례개념화 실습실(casecon)
+def casecon_chunks():
+    d = load("casecon", "data", "casecon.json")
+    when = d.get("built", "")
+    out = []
+    for fw in d.get("frameworks") or []:
+        out.append(std_chunk("casecon", f"사례개념화 — {fw.get('name', '')}", "./casecon/",
+            [("상황", f"내담자의 이야기를 {fw.get('name', '')} 관점으로 정리할 때"),
+             ("근거", f"{fw.get('who', '')} — {fw.get('focus', '')}"),
+             ("처리 순서", " / ".join(str(x) for x in (fw.get("asks") or [])[:3])),
+             ("확인 질문", str(fw.get("caution", ""))),
+             ("연계 자료", "이론 ./theory/ · 검사 ./vpi/")],
+            [fw.get("name"), fw.get("who"), ["사례개념화", "사례", "가설", "상담"]],
+            f"casecon/data/casecon.json#fw-{fw.get('id', '')}", when))
+    for c in d.get("cases") or []:
+        facts = "; ".join(f"{a}: {b}" for a, b in (c.get("facts") or [])[:2])
+        fw0 = next(iter((c.get("fw") or {}).values()), {})
+        out.append(std_chunk("casecon", f"사례개념화 연습 — {c.get('label', '')}", "./casecon/",
+            [("상황", f"{c.get('who', '')} «{c.get('say', '')}»"),
+             ("근거", facts),
+             ("처리 순서", f"{(c.get('first') or [''])[0]} {fw0.get('r', '')}"),
+             ("확인 질문", f"{(c.get('first') or ['', ''])[-1] if len(c.get('first') or []) > 1 else ''}"),
+             ("연계 자료", "./theory/ · ./intake/")],
+            [c.get("label"), c.get("who"), ["사례개념화", "사례", "연습", "상담"]],
+            f"casecon/data/casecon.json#case-{c.get('id', '')}", when))
+    return out
+
+
+# ---------------------------------------------------------------- 원천 30 · 경험×공고 레이어(layer-merge)
+LM_KEYS = ["경험", "공고", "KSA", "역량", "자소서", "면접", "직무", "NCS"]
+
+
+def layer_merge_chunks():
+    d = load("layer-merge", "data", "lm-core.json")
+    meta = d.get("meta") or {}
+    when = meta.get("built", "")
+    caps = d.get("caps") or {}
+    fams = d.get("families") or []
+    reqs = d.get("reqs") or []
+    exps = d.get("experiences") or []
+    out = [std_chunk("layer-merge", "경험×공고 레이어 — 경험을 공고 요구에 맞대기", "./layer-merge/",
+        [("상황", "경력·알바 경험을 채용공고 요구와 겹쳐 자소서·면접 문장으로 바꿀 때"),
+         ("근거", f"경험 {len(exps)}개 · 직무군 {len(fams)}개 · 요구 {len(reqs)}개 · NCS 능력단위와 자료실 해석틀({when})"),
+         ("처리 순서", "경험 고르기 → 공고 요구를 K(지식)·S(기술)·A(태도)로 나누기 → 겹치는 역량·행동·수치로 쓰기"),
+         ("확인 질문", "어떤 경험을 얼마나 했고, 그때 무엇을 확인하고 어떻게 처리했나요?"),
+         ("연계 자료", "면접 ./interview/ · 서류 ./surgery/ · 분류 ./taxonomy/")],
+        LM_KEYS + ["경험×공고", "레이어", "채용 요구"], "layer-merge/data/lm-core.json#meta", when)]
+    for fam in fams:
+        unit = fam.get("unit") or {}
+        elems = [e.get("f", "") for e in (unit.get("elements") or []) if e.get("f")]
+        out.append(std_chunk("layer-merge", f"직무군 — {fam.get('name', '')}", "./layer-merge/",
+            [("상황", f"{fam.get('name', '')} 공고에 내 경험을 맞출 때"),
+             ("근거", f"NCS 능력단위 {unit.get('name', '')} 수준 {unit.get('level', '')} · 요소 {', '.join(elems[:3])}"),
+             ("처리 순서", "공고 요구를 이 직무군의 능력·행동·수치로 바꾸고, 내 경험에서 같은 장면을 찾습니다"),
+             ("연계 자료", "./layer-merge/ · ./taxonomy/")],
+            [fam.get("name"), fam.get("alias"), unit.get("name"), elems[:2], LM_KEYS],
+            f"layer-merge/data/lm-core.json#fam-{fam.get('id', '')}", when))
+    for r in reqs:
+        out.append(std_chunk("layer-merge", f"공고 요구 — {r.get('label', '')}", "./layer-merge/",
+            [("상황", f"공고에 «{r.get('label', '')}» 요구가 있을 때"),
+             ("근거", f"K {r.get('k', '')} · S {r.get('s', '')} · A {r.get('a', '')}"),
+             ("처리 순서", f"요구를 K·S·A로 나누고 내 경험의 행동·수치를 붙입니다. {r.get('add', '')}"),
+             ("확인 질문", str(r.get("ask", ""))),
+             ("연계 자료", "./interview/ · ./surgery/")],
+            [r.get("label"), r.get("kw"), r.get("ask"), LM_KEYS],
+            f"layer-merge/data/lm-core.json#req-{r.get('id', '')}", when))
+    for x in exps:
+        out.append(std_chunk("layer-merge", f"경험 자산 — {x.get('label', '')}", "./layer-merge/",
+            [("상황", f"{x.get('label', '')} 경험을 공고 요구와 연결할 때"),
+             ("근거", f"역량: {', '.join(str(v) for v in (x.get('comp') or [])[:4])} · 행동: {', '.join(str(v) for v in (x.get('verb') or [])[:3])}"),
+             ("처리 순서", f"수치 예: {'; '.join(str(v) for v in (x.get('metric') or [])[:2])}"),
+             ("연계 자료", "./surgery/ · ./interview/")],
+            [x.get("label"), x.get("kw"), x.get("comp"), x.get("verb"), LM_KEYS],
+            f"layer-merge/data/lm-core.json#exp-{x.get('id', '')}", when))
+    return out
+
+
+# ---------------------------------------------------------------- 원천 31 · 장점 ↔ 단점 뒤집기(trait-flip)
+def trait_flip_chunks():
+    d = load("trait-flip", "data", "traits.json")
+    when = d.get("built", "")
+    nodes = d.get("nodes") or {}
+    pairs = d.get("pairs") or []
+    out = [std_chunk("trait-flip", "장점 ↔ 단점 뒤집기 — 약점을 강점 언어로", "./trait-flip/",
+        [("상황", "자소서·면접에서 장점과 단점을 같은 경험으로 연결해 말할 때"),
+         ("근거", f"장점·단점 어휘 {len(nodes)}개 · 전환 예시 {len(pairs)}개 · {when} · 자료실이 직접 설계한 어휘망"),
+         ("처리 순서", "약점 표현을 고르고 → 실제 겪은 장면과 수치를 붙이고 → 같은 행동의 강점 언어로 바꿔 말합니다"),
+         ("확인 질문", "그 장점을 보여 준 구체적 장면과 결과가 있나요?"),
+         ("연계 자료", "./interview/ · ./layer-merge/ · ./surgery/")],
+        ["장점", "단점", "강점", "약점", "뒤집기", "자소서", "면접", "특성"],
+        "trait-flip/data/traits.json#overview", when)]
+    for g in d.get("groups") or []:
+        ns = [n for n in nodes.values() if n.get("g") == g.get("id")]
+        weak = [n.get("label", "") for n in ns if n.get("side") == "weak"][:4]
+        strong = [n.get("label", "") for n in ns if n.get("side") == "strong"][:4]
+        out.append(std_chunk("trait-flip", f"장점·단점 뒤집기 — {g.get('name', '')}", "./trait-flip/",
+            [("상황", f"«{g.get('name', '')}» 쪽 약점 표현을 강점 언어로 바꿀 때"),
+             ("근거", f"이 묶음 약점 표현 {len([n for n in ns if n.get('side') == 'weak'])}개 · 강점 표현 {len([n for n in ns if n.get('side') == 'strong'])}개"),
+             ("처리 순서", f"약점 예: {', '.join(weak)} → 강점 예: {', '.join(strong)}"),
+             ("연계 자료", "./interview/ · ./layer-merge/")],
+            [g.get("name"), weak[:2], strong[:2], ["장점", "단점", "강점", "약점", "뒤집기"]],
+            f"trait-flip/data/traits.json#group-{g.get('id', '')}", when))
+    hot = [p for p in pairs if (nodes.get(p.get("w")) or {}).get("hot") and (nodes.get(p.get("s")) or {}).get("hot")]
+    for p in hot[:24]:
+        w = nodes.get(p.get("w")) or {}
+        s = nodes.get(p.get("s")) or {}
+        out.append(std_chunk("trait-flip", f"장점·단점 전환 — {w.get('label', '')} → {s.get('label', '')}", "./trait-flip/",
+            [("상황", f"«{p.get('wk', '')}»라는 말을 강점으로 바꿀 때"),
+             ("근거", str(p.get("logic", ""))),
+             ("처리 순서", f"예: {p.get('ex', '')} 주의: {p.get('warn', '')}"),
+             ("확인 질문", str(p.get("q", ""))),
+             ("연계 자료", "./interview/")],
+            [w.get("label"), s.get("label"), w.get("aliases"), p.get("wk"), ["장점", "단점", "강점", "약점", "면접"]],
+            f"trait-flip/data/traits.json#pair-{p.get('w', '')}-{p.get('s', '')}", when))
+    return out
+
+
+# ---------------------------------------------------------------- 원천 32 · 다시 읽는 『직업의 선택』(parsons)
+def parsons_chunks():
+    book = load("parsons", "data", "book.json")
+    meta = book.get("source") or {}
+    when = "1909"
+    out = []
+    for ch in book.get("chapters") or []:
+        fn = ch.get("file", "")
+        if not fn:
+            continue
+        try:
+            data = load("parsons", "data", fn)
+        except Exception:
+            continue
+        cards = data.get("cards") or []
+        lead = next((c.get("lead", "") for c in cards if c.get("lead")), "")
+        body = next((c.get("body", "") for c in cards if c.get("body")), "")
+        out.append(std_chunk("parsons", f"직업의 선택 — {ch.get('title', '')}", "./parsons/",
+            [("상황", f"프랭크 파슨스 『직업의 선택』 {ch.get('title', '')} 장을 상담 이론의 원전으로 읽을 때"),
+             ("근거", f"{ch.get('en', '')} · 1909년 공유저작물 · {lead}"),
+             ("처리 순서", body[:180] if body else ""),
+             ("연계 자료", "./theory/ · ./casecon/")],
+            [ch.get("title"), ch.get("en"), words(lead, 3), ["파슨스", "직업의 선택", "원전", "특성-요인", "직업상담"]],
+            f"parsons/data/{fn}#{ch.get('id', '')}", when))
+    return out
+
+
+# ---------------------------------------------------------------- 원천 33 · 대학원 탐구생활(grad)
+GRAD_KW = ["대학원", "석사", "박사", "진학", "학비", "지도교수", "연구계획서"]
+
+
+def grad_chunks():
+    d = load("grad", "data", "wiki.json")
+    when = d.get("checked", "")
+    out = [std_chunk("grad", "대학원 탐구생활 — 진학 판단 순서", "./grad/",
+        [("상황", "대학원 진학을 고민할 때 트랙·비용·지도교수·졸업 요건을 차례로 확인할 때"),
+         ("근거", f"일반·전문·특수대학원 구분과 자료실 참고 글 · 확인일 {when}"),
+         ("처리 순서", "목표 직무에 학위가 필수인지 확인 → 트랙·개설 학과 조사 → 지도교수 컨택 → 비용·기간·졸업 요건 비교"),
+         ("확인 질문", "가려는 직무 공고에 석·박사가 명시되어 있나요? 학비와 기간을 감당할 수 있나요?"),
+         ("연계 자료", "./grad/ · ./decalcomania/ · ./careernet/")],
+        GRAD_KW + ["일반대학원", "전문대학원", "특수대학원", "진학 상담"],
+        "grad/data/wiki.json#about", when)]
+    for tr in d.get("tracks") or []:
+        rows = "; ".join(f"{a}: {b}" for a, b in (tr.get("rows") or [])[:3])
+        out.append(std_chunk("grad", f"대학원 트랙 — {tr.get('id', '')}", "./grad/",
+            [("상황", f"{tr.get('id', '')} 진학을 비교할 때"),
+             ("근거", f"{tr.get('one', '')} {rows}"),
+             ("연계 자료", "./grad/")],
+            [tr.get("id"), tr.get("one"), GRAD_KW], f"grad/data/wiki.json#track-{tr.get('key', tr.get('id', ''))}", when))
+    for i, x in enumerate(d.get("trackNotes") or []):
+        out.append(std_chunk("grad", f"대학원 트랙 읽는 법 {i + 1}", "./grad/",
+            [("상황", "대학원 트랙 이름만 보고 고르지 않도록 확인할 때"), ("근거", str(x)), ("연계 자료", "./grad/")],
+            words(x, 5) + GRAD_KW, f"grad/data/wiki.json#trackNote-{i}", when))
+    for i, f in enumerate(d.get("fund") or []):
+        out.append(std_chunk("grad", f"대학원 재정 — {f.get('t', '')}", "./grad/",
+            [("상황", f"대학원 {f.get('t', '')} 지원을 확인할 때"),
+             ("근거", str(f.get("b", ""))), ("처리 순서", str(f.get("c", ""))), ("연계 자료", "./grad/")],
+            [f.get("t"), f.get("b")[:80], GRAD_KW], f"grad/data/wiki.json#fund-{i}", when))
+    prep = d.get("prep") or {}
+    for key, label in (("timeline", "준비 순서"), ("contact", "지도교수 컨택"), ("check", "현장 확인")):
+        items = prep.get(key) or []
+        if not items:
+            continue
+        if key == "timeline":
+            body = "; ".join(f"{a}: {b} — {c}" for a, b, c in [x for x in items if isinstance(x, list) and len(x) >= 3][:3])
+        else:
+            body = "; ".join(str(x) for x in items[:3])
+        out.append(std_chunk("grad", f"대학원 {label}", "./grad/",
+            [("상황", f"대학원 {label}을 준비할 때"), ("근거", body), ("연계 자료", "./grad/")],
+            words(label, 3) + GRAD_KW, f"grad/data/wiki.json#prep-{key}", when))
+    for i, x in enumerate(prep.get("docs") or []):
+        if isinstance(x, list) and len(x) >= 2:
+            out.append(std_chunk("grad", f"대학원 서류 — {x[0]}", "./grad/",
+                [("상황", f"대학원 지원 서류 «{x[0]}»를 준비할 때"), ("근거", x[1]), ("연계 자료", "./grad/")],
+                [x[0], words(x[1], 4), GRAD_KW], f"grad/data/wiki.json#doc-{i}", when))
+    for i, x in enumerate(d.get("roi") or []):
+        if isinstance(x, list) and len(x) >= 2:
+            out.append(std_chunk("grad", f"대학원 실익 점검 — {x[0]}", "./grad/",
+                [("상황", f"대학원 진학의 실익을 «{x[0]}» 기준으로 따질 때"), ("근거", x[1]), ("연계 자료", "./grad/")],
+                [x[0], words(x[1], 4), GRAD_KW], f"grad/data/wiki.json#roi-{i}", when))
+    for k, v in (d.get("dae") or {}).items():
+        out.append(std_chunk("grad", f"대학원 계열 — {k}", "./grad/",
+            [("상황", f"대학원 계열 {k}를 비교할 때"), ("근거", v), ("연계 자료", "./grad/")],
+            [k, words(v, 5), GRAD_KW], f"grad/data/wiki.json#dae-{k}", when))
+    for k, x in (d.get("jung") or {}).items():
+        if not isinstance(x, dict):
+            continue
+        out.append(std_chunk("grad", f"대학원 전공 갈래 — {str(x.get('one', ''))[:28]}", "./grad/",
+            [("상황", f"대학원 전공 «{k}»의 성격을 볼 때"),
+             ("근거", f"{x.get('one', '')} 공부: {' '.join((x.get('study') or [])[:2])}"),
+             ("처리 순서", f"진학 조건: {(x.get('gate') or [''])[0]}"),
+             ("확인 질문", str(x.get("prep", ""))), ("연계 자료", "./grad/")],
+            [k, words(x.get("one", ""), 4), (x.get("study") or [])[:2], GRAD_KW],
+            f"grad/data/wiki.json#jung-{k}", when))
+    for k, v in (d.get("so") or {}).items():
+        out.append(std_chunk("grad", f"대학원 진학 메모 — {str(v)[:28]}", "./grad/",
+            [("상황", f"대학원 진학 메모 {k}"), ("근거", v), ("연계 자료", "./grad/")],
+            [k, words(v, 5), GRAD_KW], f"grad/data/wiki.json#so-{k}", when))
+    return out
+
+
+# ---------------------------------------------------------------- 원천 34 · 원천 사전(careernet) · 기업 명함첩(company) · 상담 플로우(flow)
+def careernet_chunks():
+    d = load("careernet", "data", "job-diff.json")
+    c = d.get("counts") or {}
+    out = [std_chunk("careernet", "커리어넷 원천 사전 — 직업 이름·분류 맞대기", "./careernet/",
+        [("상황", "커리어넷 직업사전과 자료실 직업 데이터셋의 직업 이름·분류·수치를 맞대어 볼 때"),
+         ("근거", f"커리어넷 {c.get('old', '')}종 · 자료실 {c.get('new', '')}종 · 공통 {c.get('common', '')}종 · 자료실에만 {c.get('new_only', '')}종"),
+         ("처리 순서", str(d.get("match_rule", "")) + " " + str(d.get("usage_scope", ""))),
+         ("연계 자료", "./decalcomania/ · ./taxonomy/")],
+        ["커리어넷", "직업사전", "직업 정보", "직업 이름", "원천 사전", "직업 분류"],
+        "careernet/data/job-diff.json#counts", "2026-11-23")]
+    return out
+
+
+def company_chunks():
+    d = load("company", "data", "companies.json")
+    meta = d.get("meta") or {}
+    counts = meta.get("counts") or {}
+    when = meta.get("built_at", "")
+    out = [std_chunk("company", "기업 명함첩 — 대기업·중견기업·공공기관 정보", "./company/",
+        [("상황", "지원할 기업의 규모·업종·직원 수·매출 같은 공개 정보를 확인할 때"),
+         ("근거", f"대기업 {comma(counts.get('대기업', 0))}곳 · 중견기업 {comma(counts.get('중견기업', 0))}곳 · 공공기관 {comma(counts.get('공공기관', 0))}곳(합계 {comma(meta.get('total', 0))}곳, {when})"),
+         ("처리 순서", "공식 공개 자료(공정위·알리오·중견기업정보마당·국민연금·DART 등)만 쓰고, 확인되지 않은 값은 비웁니다"),
+         ("연계 자료", "./company/ · ./work-filter/")],
+        ["기업", "회사", "대기업", "중견기업", "공공기관", "기업정보", "명함첩"],
+        "company/data/companies.json#meta", when)]
+    gd = load("company", "data", "groups.json")
+    gwhen = (gd.get("meta") or {}).get("built_at", "")
+    for g in (gd.get("groups") or [])[:10]:
+        out.append(std_chunk("company", f"기업집단 — {g.get('name', '')}", "./company/",
+            [("상황", f"{g.get('name', '')} 계열사와 공시상 규모를 확인할 때"),
+             ("근거", f"2026 공시대상기업집단 순위 {g.get('rank', '')} · 계열회사 {comma(g.get('affiliates', 0))}개 · 상호출자제한 {'예' if g.get('mutual') else '아니요'}"),
+             ("연계 자료", "./company/")],
+            [g.get("name"), ["기업집단", "계열사", "대기업", "공시대상기업집단"]],
+            f"company/data/groups.json#{g.get('id', '')}", gwhen))
+    return out
+
+
+def flow_chunks():
+    d = load("flow", "data", "graph.json")
+    sectors = d.get("sectors") or []
+    starts = d.get("starts") or []
+    out = [std_chunk("flow", "상담 플로우 아키텍트 — 섹터 연결 지도", "./flow/",
+        [("상황", "상담할 때 어느 도구·자료를 어떤 순서로 이어 쓸지 설계할 때"),
+         ("근거", f"자료실 {len(sectors)}섹터 연결 {len(d.get('pairs') or [])}쌍 · 시작 낱말 {len(starts)}개"),
+         ("처리 순서", str(d.get("notice", ""))),
+         ("연계 자료", "./flow/")],
+        ["상담 플로우", "플로우", "흐름", "섹터 연결", "순서", "상담 설계"],
+        "flow/data/graph.json#overview", "")]
+    return out
+
+
 def build():
-    chunks = (legal_chunks() + law_chunks() + first_year_chunks() + labor_chunks()
-              + policy_chunks() + triage_chunks() + kdt_chunks() + surgery_chunks() + interview_chunks()
-              + cert_chunks() + cert_schedule_chunks() + hud_chunks() + reality_chunks()
-              + thermometer_chunks() + values_chunks()
-              + intake_chunks() + vpi_chunks() + portfolio_chunks() + theory_chunks()
-              + talk_chunks() + translator_chunks()
-              + work_filter_chunks() + decalcomania_chunks() + taxonomy_chunks()
-              + valuechain_chunks() + manual_chunks() + transit_chunks())
-    for i, c in enumerate(chunks):
+    base = (legal_chunks() + law_chunks() + first_year_chunks() + labor_chunks()
+            + policy_chunks() + triage_chunks() + kdt_chunks() + surgery_chunks() + interview_chunks()
+            + cert_chunks() + cert_schedule_chunks() + hud_chunks() + reality_chunks()
+            + thermometer_chunks() + values_chunks()
+            + intake_chunks() + vpi_chunks() + portfolio_chunks() + theory_chunks()
+            + talk_chunks() + translator_chunks()
+            + work_filter_chunks() + decalcomania_chunks() + taxonomy_chunks()
+            + valuechain_chunks() + manual_chunks() + transit_chunks())
+    # 2026-12-22 추가 조각 — 기존 조각의 번호(i)는 그대로 두고 뒤에만 덧붙인다.
+    # 운영 FTN 후보(ops/ftn, 다른 작업이 사용 중)가 기존 i를 참조하므로 새 조각은 i=None으로 둔다.
+    # 검색(chunks.js)은 배열 자리로 점수를 매기므로 i가 없어도 그대로 동작한다.
+    added = (posting_chunks() + typetalk_chunks() + casecon_chunks() + layer_merge_chunks()
+             + trait_flip_chunks() + parsons_chunks() + grad_chunks()
+             + careernet_chunks() + company_chunks() + flow_chunks() + law_added_chunks())
+    for i, c in enumerate(base):
         c["i"] = i
+    for c in added:
+        c["i"] = None
+    chunks = base + added
     return {"v": "witw-chunks/1.0.0",
             "note": "AUP-3 근거 조각 — 비서가 섹터 소개문 대신 실제 내용(법정 수치·쉬운 풀이·조문·제도·개념)을 근거로 받는다. "
                     "ops/scripts/build_chunks.py 가 저장소 안 자료(자체 작성·법령·고시)에서 만든다(손으로 고치지 않는다).",

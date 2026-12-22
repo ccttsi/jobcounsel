@@ -70,6 +70,15 @@ for (const c of cases) {
     const head = sectors.slice(0, top);
     if (!w.sectors.some((s) => head.includes(s))) problems.push(`앞 ${top}칸에 ${w.sectors.join('·')} 가 없다 — ${head.join('·') || '(없음)'}`);
   }
+  /* 2026-12-22 — 근거 조각 커버리지 회귀: 찾기 결과(find)와 실제 근거(evidence)의 제목. */
+  const found = CHUNKS.find(q, 12).map((x) => String(x.title || ''));
+  for (const s of c.expect_find || []) {
+    if (!found.some((t) => t.includes(s))) problems.push(`찾기 결과에 「${s}」 없음`);
+  }
+  const evTitles = ev.map((e) => String(e.title || ''));
+  for (const s of c.expect_evidence_title || []) {
+    if (!evTitles.some((t) => t.includes(s))) problems.push(`근거 제목에 「${s}」 없음`);
+  }
   if (problems.length) out.cases.push([c.id, q.slice(0, 40), problems.join(' · ')]);
 }
 

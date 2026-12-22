@@ -61,8 +61,8 @@ const PII = (globalThis as unknown as { JCPiiMask: { mask: (q: string) => PiiMas
    answer-check.js 는 assistant/answer-check.js 와 바이트까지 같은 사본이고, 값은 check-data.js(생성물)만 읽는다. */
 import './check-data.js';
 import './answer-check.js';
-type Checked = { answer: string; references: unknown[]; fixed: { numbers: number; links: number } };
-const CHECK = (globalThis as unknown as { JCAssistCheck: { check: (a: string, r: unknown[]) => Checked } }).JCAssistCheck;
+type Checked = { answer: string; references: unknown[]; fixed: { numbers: number; links: number }; evidenceGuard?: string };
+const CHECK = (globalThis as unknown as { JCAssistCheck: { check: (a: string, r: unknown[], o?: { evidenceCount?: number }) => Checked } }).JCAssistCheck;
 
 /* 앞단 라우터 — LLM 을 부르기 전에 질문을 거절·계산·상담 세 갈래로 나눈다(assistant/router.js 와 바이트까지 같은 사본).
    계산은 assistant/calc-tools.js 가 data/legal-constants.json + data/calc-tables.json 에서 만든 calc-data.js 값만 읽어
@@ -885,6 +885,8 @@ function streamAnswer(
         acc += d;
         if (leak) return;
         if (GUARD.leaked(acc, canary, SYS_SIGS)) { leak = true; return; }
+        /* 근거가 비었으면 중간 글자를 화면에 보내지 않는다 — done 에서 근거 없음 가드를 거친 답만 보낸다. */
+        if (!ev.length) return;
         const upto = acc.length - HOLD;
         if (upto > sent) { send('delta', { t: acc.slice(sent, upto) }); sent = upto; }
       };
@@ -898,7 +900,8 @@ function streamAnswer(
           const { answer, refs } = splitRefs(out.reply.text);
           const picked = refs.length ? ev.filter((e) => refs.includes(e.id)) : ev.slice(0, 2);
           /* 답 검사기 — 스트리밍의 done.answer 가 화면의 마지막 답이므로, 고친 답이 그대로 사용자에게 간다. */
-          const checked = CHECK.check(answer, picked.map((e) => ({ title: e.title, sector: e.sector, url: e.url, snippet: e.snippet })));
+          const checked = CHECK.check(answer, picked.map((e) => ({ title: e.title, sector: e.sector, url: e.url, snippet: e.snippet })),
+            { evidenceCount: ev.length });
           send('done', {
             ok: true,
             answer: checked.answer.slice(0, 4000),
@@ -909,6 +912,7 @@ function streamAnswer(
             mode: mode || null,
             provider: 'gemini',
             checked: checked.fixed,
+            evidenceGuard: checked.evidenceGuard || undefined,
             qtype,
           });
         } else if (out.fail === 'key') {
@@ -1142,12 +1146,14 @@ async function handle(req: Request, origin: string | null): Promise<Response> {
     }
     const { answer, refs } = parseJsonAnswer(reply.text);
     const picked = refs.length ? ev.filter((e) => refs.includes(e.id)) : ev.slice(0, 2);
-    const checked = CHECK.check(answer, picked.map((e) => ({ title: e.title, sector: e.sector, url: e.url, snippet: e.snippet })));
+    const checked = CHECK.check(answer, picked.map((e) => ({ title: e.title, sector: e.sector, url: e.url, snippet: e.snippet })),
+      { evidenceCount: ev.length });
     return out(200, {
       ok: true,
       answer: checked.answer.slice(0, 4000),
       references: checked.references,
       checked: checked.fixed,
+      evidenceGuard: checked.evidenceGuard || undefined,
       qtype,
       web: webOn ? reply.web : [],
       websearch: webOn,
