@@ -523,6 +523,49 @@
       "complete": true,
       "values": { "minWeeklyHours": 15 },
       "answerHas": ["15시간 이상", "개근"]
+    },
+    {
+      "id": "calc-70",
+      "q": "퇴직금 조건",
+      "expect": "calc",
+      "tool": "severance",
+      "complete": true,
+      "values": { "minServiceDays": 365, "minWeeklyHours": 15, "daysPerYear": 30 },
+      "answerHas": ["365일(1년) 이상", "15시간 이상", "80% 이상 출근", "연차유급휴가"],
+      "answerNotHas": ["1년 차에 80% 이상 출근하면 대상"]
+    },
+    {
+      "id": "calc-71",
+      "q": "퇴직금 받을 수 있는 조건이 뭐예요?",
+      "expect": "calc",
+      "tool": "severance",
+      "complete": true,
+      "values": { "minServiceDays": 365, "minWeeklyHours": 15 },
+      "answerHas": ["15시간 이상", "80% 이상 출근", "연차유급휴가"]
+    },
+    {
+      "id": "calc-72",
+      "q": "퇴직금은 1년 이상 근무해야 받나요?",
+      "expect": "calc",
+      "tool": "severance",
+      "complete": true,
+      "answerHas": ["365일(1년) 이상", "15시간 이상", "80% 이상 출근"]
+    },
+    {
+      "id": "calc-73",
+      "q": "퇴직금 얼마예요?",
+      "expect": "calc",
+      "tool": "severance",
+      "complete": false,
+      "why": "금액(얼마)을 묻는 질문은 기준 답으로 삼키지 않는다 — 입력이 모자라면 모델 맥락으로 내려간다"
+    },
+    {
+      "id": "calc-74",
+      "q": "퇴직급여 대상 기준",
+      "expect": "calc",
+      "tool": "severance",
+      "complete": true,
+      "answerHas": ["365일(1년) 이상", "15시간 이상", "80% 이상 출근"]
     }
   ]
 }

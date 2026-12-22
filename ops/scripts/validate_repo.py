@@ -2469,6 +2469,55 @@ def run_router_checks():
          f"계산 값이 법정 수치와 같음 · 서버 사본 동기·index.ts 배선 확인")
 
 
+# ---------------------------------------------------------------- 3-8g-2) FTN-4 후처리·법정수치 검증기 JS 판 (2026-12-22)
+#   assistant/postcheck.js — ops/ftn/postcheck.py 핵심 로직의 JS 이식(ZeroGPU 4B 갈래 전용).
+#     ① 서버 사본(assistant-proxy/postcheck.js)이 원본과 바이트까지 같은가
+#     ② JS 자기시험 ops/scripts/postcheck_probe.mjs — Python 판 시험 36건에 대응(저장본 5판 회귀 포함)
+#     ③ functions/api/desk-ask.js 배선 — splitRefs 직후·reply.model === ZEROGPU_MODEL 갈래에만 적용, flags 표면화
+POSTCHECK_JS = "assistant/postcheck.js"
+POSTCHECK_PROBE = "ops/scripts/postcheck_probe.mjs"
+
+
+def run_postcheck_checks():
+    import shutil
+    src = os.path.join(ROOT, POSTCHECK_JS)
+    dst = os.path.join(ROOT, ROUTER_PROXY_DIR, "postcheck.js")
+    if not os.path.exists(src) or not os.path.exists(dst):
+        fail("postcheck", f"{POSTCHECK_JS} 또는 서버 사본이 없다")
+        return
+    with open(src, "rb") as a, open(dst, "rb") as b:
+        if a.read() != b.read():
+            fail("postcheck", f"{ROUTER_PROXY_DIR}/postcheck.js 이 {POSTCHECK_JS} 와 다르다 — cp {POSTCHECK_JS} {ROUTER_PROXY_DIR}/postcheck.js")
+    try:
+        result = subprocess.run([shutil.which("node") or "node", os.path.join(ROOT, POSTCHECK_PROBE), ROOT],
+                                capture_output=True, text=True, timeout=240)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        fail("postcheck", f"시험을 돌리지 못했다 ({exc})")
+        return
+    if result.returncode != 0:
+        fail("postcheck", f"시험 실행 오류 — {result.stderr.strip()[:200]}")
+        return
+    try:
+        got = json.loads(result.stdout or "{}")
+    except json.JSONDecodeError:
+        fail("postcheck", f"시험 출력을 읽지 못했다 — {result.stdout[:120]}")
+        return
+    for name, why in got.get("failed", []):
+        fail("postcheck", f"{name} — {why}")
+    if got.get("tests", 0) < 36:
+        fail("postcheck", f"시험이 {got.get('tests', 0)}건뿐이다 — 36건 이상이어야 한다")
+    desk_txt = open(os.path.join(ROOT, "functions", "api", "desk-ask.js"), encoding="utf-8").read()
+    if "import '../../assistant/postcheck.js';" not in desk_txt:
+        fail("postcheck", "functions/api/desk-ask.js 가 postcheck.js 를 싣지 않는다")
+    if "POSTCHECK.postcheckAnswer(" not in desk_txt:
+        fail("postcheck", "functions/api/desk-ask.js 가 POSTCHECK.postcheckAnswer 를 부르지 않는다")
+    if "reply.model === ZEROGPU_MODEL && POSTCHECK" not in desk_txt:
+        fail("postcheck", "desk-ask.js postcheck 가 ZeroGPU 갈래에만 걸리지 않는다")
+    if "postcheck = { changed: pc.changed, flags: pc.flags" not in desk_txt or "...(postcheck ? { postcheck } : {})" not in desk_txt:
+        fail("postcheck", "desk-ask.js 응답에 postcheck flags 표면화가 없다")
+    note(f"FTN-4 후처리 JS 판 — 시험 {got.get('passed', 0)}/{got.get('tests', 0)}건 · 서버 사본 동기 · desk-ask ZeroGPU 갈래 배선")
+
+
 # ---------------------------------------------------------------- 3-8h) 근거 첫자리 문턱 (2026-12-13)
 #   assistant/chunks.js 의 evidence(field: true — 일다리 화면·실측 러너)가 «선참조 지도가 집은 섹터»를
 #   언제 근거 1번 자리에 세우고 언제 내리는지 시험한다.
@@ -3808,6 +3857,8 @@ def main():
         run_answer_check_checks()  # AUP-5 답 검사기 — 규칙 원천 동기·서버 사본·시험 문항·지면 글 오탐 0
     if "json" in selected or "router" in selected:
         run_router_checks()        # 앞단 라우터·계산 툴 — 서버 사본·값 원천·시험 문항·index.ts 배선
+    if "json" in selected or "postcheck" in selected:
+        run_postcheck_checks()     # FTN-4 후처리 JS 판 — 서버 사본·36건 자기시험·desk-ask ZeroGPU 배선
     if "json" in selected or "gaup" in selected:
         run_gaup_checks()          # G-AUP 판정기 — 자기시험·성적표 러너와의 칸 계약
     if "json" in selected or "ftn" in selected:
@@ -3858,8 +3909,8 @@ def main():
         print(f"· {line}")
     print("-" * 72)
     if problems:
-        labels = {"json": "데이터·스키마", "license": "저작권 가드레일", "js": "JS·CSS 문법", "css": "CSS 문법", "numflow": "숫자 칸 줄바꿈", "ecg": "심전도 60분 표", "shell": "공통 셸(전 지면)", "motion": "금지 모션 속성", "anchor": "보조 액션 정렬 기준점", "presets": "상담 프리셋 장부", "gate": "수집 게이트·동기화 단위 검사", "sectors": "섹터 장부·색", "flow": "27번 플로우·마이덱", "text": "화면 문구(맞춤법·중복)", "count": "자료 개수 수치", "dates": "법령 시행일", "legal": "공용 법정 수치", "scope": "비서 질문 범위", "guard": "비서 주입·탈옥 분류기", "pii": "개인정보 마스킹", "eval": "AUP-2 성적표 문항", "answercheck": "AUP-5 답 검사기", "qtype": "AUP-6 질문 유형 판정기", "router": "앞단 라우터·계산 툴", "chunks": "근거 첫자리 문턱", "gaup": "G-AUP 판정기", "ftn": "FTN-1 문답집 후보", "graph": "제도·법령 지식 그래프", "preload": "섹터 연관 지도·미리 받기", "immune": "죽은 링크·마감 자가 면역", "ildari": "일다리 자동 편입", "role": "역할 가드레일", "expose": "내부 문서 노출 차단"}
-        for check in ("json", "license", "js", "css", "numflow", "ecg", "shell", "motion", "anchor", "presets", "gate", "sectors", "flow", "text", "count", "dates", "legal", "scope", "guard", "pii", "eval", "answercheck", "qtype", "router", "chunks", "gaup", "ftn", "graph", "preload", "immune", "ildari", "role", "expose"):
+        labels = {"json": "데이터·스키마", "license": "저작권 가드레일", "js": "JS·CSS 문법", "css": "CSS 문법", "numflow": "숫자 칸 줄바꿈", "ecg": "심전도 60분 표", "shell": "공통 셸(전 지면)", "motion": "금지 모션 속성", "anchor": "보조 액션 정렬 기준점", "presets": "상담 프리셋 장부", "gate": "수집 게이트·동기화 단위 검사", "sectors": "섹터 장부·색", "flow": "27번 플로우·마이덱", "text": "화면 문구(맞춤법·중복)", "count": "자료 개수 수치", "dates": "법령 시행일", "legal": "공용 법정 수치", "scope": "비서 질문 범위", "guard": "비서 주입·탈옥 분류기", "pii": "개인정보 마스킹", "eval": "AUP-2 성적표 문항", "answercheck": "AUP-5 답 검사기", "qtype": "AUP-6 질문 유형 판정기", "router": "앞단 라우터·계산 툴", "postcheck": "FTN-4 후처리 JS 검증기", "chunks": "근거 첫자리 문턱", "gaup": "G-AUP 판정기", "ftn": "FTN-1 문답집 후보", "graph": "제도·법령 지식 그래프", "preload": "섹터 연관 지도·미리 받기", "immune": "죽은 링크·마감 자가 면역", "ildari": "일다리 자동 편입", "role": "역할 가드레일", "expose": "내부 문서 노출 차단"}
+        for check in ("json", "license", "js", "css", "numflow", "ecg", "shell", "motion", "anchor", "presets", "gate", "sectors", "flow", "text", "count", "dates", "legal", "scope", "guard", "pii", "eval", "answercheck", "qtype", "router", "postcheck", "chunks", "gaup", "ftn", "graph", "preload", "immune", "ildari", "role", "expose"):
             if check not in by_check:
                 continue
             print(f"✗ {labels[check]} — {len(by_check[check])}건")

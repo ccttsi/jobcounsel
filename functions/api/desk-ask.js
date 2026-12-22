@@ -20,6 +20,8 @@
 //   · 질문 범위      assistant/scope.js        — 자료실 밖(코드·주가·날씨…)은 모델 호출 0
 //   · 앞단 라우터    assistant/router.js + calc-tools.js — 확정 계산은 법정 산식으로 바로(모델 호출 0)
 //   · 답 검사기      assistant/answer-check.js — 법정 수치·없는 주소를 내보내기 전에 고친다
+//   · 후처리·검증   assistant/postcheck.js — ZeroGPU 4B 갈래에만: splitRefs 직후 [[REFS:]] 정규화·법정 산수 교정·
+//                    시급 부등식/자기모순 플래그(ops/ftn/postcheck.py 핵심 로직의 JS 이식, 2026-12-22)
 //   · 지침·근거 정리 supabase/functions/assistant-proxy/prompt.ts — 비서 서버와 같은 SYS·buildUser
 //   · 지식 그래프    화면이 assistant/graph.js로 펼친 예외·제한·근거 법령(body.graph)과 섹터 선참조 지도
 //                    (body.map·body.route)를 받아 지침에 넣는다 — 비서 서버(index.ts cleanGraph)와 같은 규칙·문구.
@@ -52,6 +54,7 @@ import '../../assistant/scope.js';
 import '../../supabase/functions/assistant-proxy/calc-data.js';
 import '../../assistant/calc-tools.js';
 import '../../assistant/router.js';
+import '../../assistant/postcheck.js';
 import '../../supabase/functions/assistant-proxy/check-data.js';
 import '../../assistant/answer-check.js';
 import '../../assistant/rewrite.js';
@@ -68,6 +71,7 @@ const CHECK = G.JCAssistCheck;
 const REWRITE = G.JCAssistRewrite;
 const PREV = G.JCAssistRouterPrev;
 const CALC = G.JCAssistCalc;
+const POSTCHECK = G.JCAssistPostcheck;
 
 const ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
 const PROXY = 'https://vzxwdfswlolhcluljkgi.supabase.co/functions/v1/assistant-proxy';  // 자료실 비서 서버(내 키 경로)
@@ -532,8 +536,30 @@ export async function onRequestPost(context) {
   if (GUARD.leaked(reply.text, canary, SYS_SIGS)) {
     return json({ ok: true, answer: GUARD.leakMessage, references: [], provider: 'guard' });
   }
-  const { answer, refs } = splitRefs(reply.text);
+  const split = splitRefs(reply.text);
+  let answer = split.answer;
+  let refs = split.refs;
   if (!answer) return fallback('empty');
+  /* ZeroGPU 파인튜닝 4B 갈래에만 — splitRefs() 직후에 FTN-4 후처리·법정수치 검증기(postcheck.js)를 건다.
+     Groq·Workers AI·내 키(BYOK) 갈래는 기존 동작을 그대로 둔다(2026-12-22).
+       · [[REFS:]] 정규화 — 배경 센터(dacum·grad·library·parsons·theory) 인용 제거·같은 섹터 중복·3개 초과 정리
+       · 근거 글에 있는 법정 값만 쓰는 산수 교정(새 숫자를 만들지 않는다)
+       · 제시 시급이 2026 최저임금·수습 하한(calc-data)보다 낮은데 «위반 아님»인 자기모순 등을 flags 로 표면화
+     답 원문·질문·개인정보는 저장·로고하지 않는다 — 응답에 플래그 코드만 싣는다. */
+  let postcheck = null;
+  if (reply.model === ZEROGPU_MODEL && POSTCHECK) {
+    const tagged = refs.length ? (answer + '\n[[REFS:' + refs.join(',') + ']]') : answer;
+    const pc = POSTCHECK.postcheckAnswer(tagged, {
+      question: q,
+      evidence: ev,
+      evidenceText: chat.user,
+      legal: G.JCAssistCalcData || null,
+    });
+    const again = splitRefs(pc.answer);
+    answer = again.answer;
+    refs = again.refs;
+    postcheck = { changed: pc.changed, flags: pc.flags, inFlags: pc.in_flags, changes: (pc.changes || []).map((x) => x.kind) };
+  }
   const picked = refs.length ? ev.filter((e) => refs.includes(e.id)) : ev.slice(0, 2);
   const c = CHECK.check(answer, picked.map((e) => ({ title: e.title, sector: e.sector, url: e.url, snippet: e.snippet })),
     { evidenceCount: ev.length });
@@ -548,6 +574,7 @@ export async function onRequestPost(context) {
     model: reply.model,
     scope: scope.verdict,
     masked: masked(pii),
+    ...(postcheck ? { postcheck } : {}),
   });
 }
 

@@ -52,7 +52,7 @@
     { tool: 'minimum-wage', w: 2, re: /(시급|월급)[^?。\n]{0,12}(최저|미달|위반|맞나|되나)/ },
     { tool: 'weekly-holiday', w: 4, re: /주휴/ },
     { tool: 'unemployment-benefit', w: 4, re: /(실업급여|구직급여|실업수당)/ },
-    { tool: 'severance', w: 4, re: /퇴직금/ },
+    { tool: 'severance', w: 4, re: /퇴직\s*금|퇴직\s*급여/ },
     { tool: 'severance', w: 2, re: /(퇴직|그만\s*두|그만둔|퇴사)[^?。\n]{0,12}(정산|받을\s*돈|돈\s*얼마)/ },
     { tool: 'annual-leave', w: 4, re: /(연차\s*수당|미사용\s*연차|남은\s*연차|연차\s*휴가)/ },
     { tool: 'annual-leave', w: 3, re: /연차/ },
@@ -277,6 +277,12 @@
     p.weeklyRuleAsk = /주휴/.test(text) &&
       /(몇\s*시간|최소\s*(?:근로|소정)?\s*시간|개근|\d{1,2}\s*시간\s*(?:이상|미만)|이상|미만|조건|요건|자격|대상|받을\s*수\s*있|받나|받으려면|받으려고)/.test(text) &&
       !/(얼마|계산|금액)/.test(text);
+    /* 퇴직금 «지급 조건·요건»을 묻는 질문 — 금액(얼마)을 묻지 않고 요건만 물으면 계산 툴이 시급·근무기간 없이도
+       표의 기준값(계속근로 1년 이상·4주 평균 주 15시간 이상)으로 바로 답한다(2026-12-22).
+       「1년 차 80% 출근」은 연차유급휴가 요건이라 퇴직금 답에 섞이던 혼동을 계산 툴에서 끊는다. */
+    p.severanceRuleAsk = /(퇴직\s*금|퇴직\s*급여)/.test(text) &&
+      /(조건|요건|자격|대상|지급\s*기준|받을\s*수\s*있|받나|받으려면|받으려고|1\s*년\s*이상|15\s*시간|80\s*%|출근)/.test(text) &&
+      !/얼마(?!나)|계산|금액/.test(text);
     return p;
   }
 
@@ -367,8 +373,10 @@
       var constantAsk = picked[0] === 'minimum-wage' && scores['minimum-wage'] >= 4 &&
         /(시급|일급|월\s*환산|월급|얼마|뭐|뭔가요|인가요|맞나|되나|나오)/.test(text);
       /* 주휴수당은 «값 자체»가 아니라 «받을 수 있는 기준(몇 시간 이상·개근)»을 묻는 질문이 흔하다 —
-         계산을 묻는 말이 없어도 요건을 물으면 계산 툴이 기준값으로 답한다(2026-12-22). */
-      var ruleAsk = picked[0] === 'weekly-holiday' && scores['weekly-holiday'] >= 4 && p.weeklyRuleAsk === true;
+         계산을 묻는 말이 없어도 요건을 물으면 계산 툴이 기준값으로 답한다(2026-12-22).
+         퇴직금도 같은 꼴 — 지급 조건·요건 질문은 기준값으로 바로 답해 «80% 출근(연차 요건)» 혼동을 막는다. */
+      var ruleAsk = (picked[0] === 'weekly-holiday' && scores['weekly-holiday'] >= 4 && p.weeklyRuleAsk === true) ||
+        (picked[0] === 'severance' && scores['severance'] >= 4 && p.severanceRuleAsk === true);
       var primary = scores[picked[0]] >= 3 && (asks || hasNumbers || constantAsk || ruleAsk);
       if (primary && C && C.run) {
         var use = picked.filter(function (tool, idx) {
@@ -389,7 +397,8 @@
           dependents: p.family, children: p.children,
           days: p.trainingDays, hours: p.trainingHours, attend: p.attendRate, program: p.program,
           region: p.region, selfEmployed: p.selfEmployed, onUi: p.onUi, day5: p.day5,
-          participation: p.participation, weeklyRuleAsk: p.weeklyRuleAsk === true
+          participation: p.participation, weeklyRuleAsk: p.weeklyRuleAsk === true,
+          severanceRuleAsk: p.severanceRuleAsk === true
         };
         var results = use.map(function (tool) { return C.run(tool, params); });
         var blocked = use.filter(function (tool) { return BLOCKERS[tool] && BLOCKERS[tool].test(text); });

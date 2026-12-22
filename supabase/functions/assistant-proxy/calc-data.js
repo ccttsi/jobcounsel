@@ -7,7 +7,7 @@
    앞단 라우터(assistant/router.js)·계산 툴(assistant/calc-tools.js)이 이 값만 읽는다. 값은 원천에 있는 그대로다. */
 globalThis.JCAssistCalcData = {
  "v": "witw-assist-calc-data/1.1.0",
- "updatedAt": "2026-12-06",
+ "updatedAt": "2026-12-22",
  "baseYear": 2026,
  "legalUpdatedAt": "2026-11-22",
  "values": {
@@ -189,9 +189,11 @@ globalThis.JCAssistCalcData = {
    "label": "퇴직금",
    "law": "근로자퇴직급여 보장법 제4조·제8조",
    "source": "lrtak-severance",
-   "note": "계속근로 1년 이상이면 1일 평균임금의 30일분에 재직일수÷365를 곱해 지급한다. 주 15시간 미만 근로자는 대상이 아니다.",
+   "note": "계속근로 1년 이상이고 4주를 평균한 1주 소정근로시간이 15시간 이상이면 1일 평균임금의 30일분에 재직일수÷365를 곱해 지급한다. 주 15시간 미만 근로자는 대상이 아니다. 1년 차 80% 이상 출근 요건은 연차유급휴가 기준이며 퇴직금에는 적용되지 않는다.",
    "minServiceDays": 365,
-   "daysPerYear": 30
+   "minWeeklyHours": 15,
+   "daysPerYear": 30,
+   "annualLeaveAttendanceNote": "1년 차 80% 이상 출근 요건은 연차유급휴가(근로기준법 제60조) 기준이며 퇴직금 지급 요건이 아닙니다."
   },
   "annualLeave": {
    "label": "연차 유급휴가",
@@ -9428,7 +9430,7 @@ globalThis.JCAssistCalcData = {
    "rights": "저작권법 제7조(법령은 보호 대상 아님)"
   },
   "lrtak-severance": {
-   "name": "근로자퇴직급여 보장법 제8조(퇴직금 지급)",
+   "name": "근로자퇴직급여 보장법 제4조(퇴직급여제도의 설정)·제8조(퇴직금 지급)",
    "org": "국가법령정보센터",
    "url": "https://www.law.go.kr/법령/근로자퇴직급여보장법",
    "checked_at": "2026-11-30",
