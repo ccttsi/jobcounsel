@@ -98,7 +98,7 @@
 
     ctx.fillStyle = '#17263b';
     ctx.font = '800 38px "Malgun Gothic", sans-serif';
-    ctx.fillText('WITW 패밀리 5종 정복 인증', 56, 134);
+    ctx.fillText('WITW 패밀리 5종 스탬프 인증', 56, 134);
 
     ctx.fillStyle = '#475569';
     ctx.font = '500 18px "Malgun Gothic", sans-serif';
@@ -159,7 +159,7 @@
     fab.className = 'jfs-fab';
     fab.id = 'jcStampFab';
     fab.setAttribute('aria-haspopup', 'dialog');
-    fab.setAttribute('aria-label', 'WITW 패밀리 5종 정복 스탬프 열기 (' + count + '/5)');
+    fab.setAttribute('aria-label', 'WITW 패밀리 5종 스탬프 열기 (' + count + '/5)');
     if (count === 5) fab.setAttribute('data-complete', '1');
     fab.innerHTML = '<span class="jfs-fab-pip" aria-hidden="true"></span><span>5종 스탬프</span><span class="jfs-fab-cnt" id="jcStampCnt">' + count + '/5</span>';
 
@@ -199,22 +199,22 @@
       box.innerHTML =
         '<div class="jfs-hd">' +
           '<div class="jfs-title-wrap">' +
-            '<h2 class="jfs-h" id="jcStampTitle">WITW 패밀리 5종 정복 스탬프</h2>' +
-            '<p class="jfs-sub">다섯 사이트를 둘러보며 스탬프를 모아 보세요. 서버 저장 없이 브라우저에서 이어집니다.</p>' +
+            '<h2 class="jfs-h" id="jcStampTitle">WITW 패밀리 5종 스탬프</h2>' +
+            '<p class="jfs-sub">다섯 사이트를 둘러보며 5종 스탬프를 모아 보세요. 서버 저장 없이 브라우저에서 이어집니다.</p>' +
           '</div>' +
-          '<button type="button" class="jfs-x" id="jcStampClose" aria-label="스탬프 여권 닫기">×</button>' +
+          '<button type="button" class="jfs-x" id="jcStampClose" aria-label="5종 스탬프 여권 닫기">×</button>' +
         '</div>' +
         '<div class="jfs-bar-wrap">' +
-          '<div class="jfs-bar-meta"><span>정복 진행률</span><span>' + c + ' / 5 (' + Math.round((c / 5) * 100) + '%)</span></div>' +
+          '<div class="jfs-bar-meta"><span>5종 스탬프 진행률</span><span>' + c + ' / 5 (' + Math.round((c / 5) * 100) + '%)</span></div>' +
           '<div class="jfs-bar" aria-hidden="true"><span class="jfs-bar-fill" style="--p:' + pct + '"' + (c === 5 ? ' data-complete="1"' : '') + '></span></div>' +
         '</div>' +
         '<div class="jfs-grid">' + itemsHtml + '</div>' +
         '<div class="jfs-complete" id="jcStampComplete"' + (c === 5 ? '' : ' hidden') + '>' +
-          '<p class="jfs-comp-h">WITW 패밀리 5종 정복 완료!</p>' +
-          '<p class="jfs-comp-p">위트·일다리·랜도파이·두루모두·알바러시 다섯 가족을 모두 만나 보셨습니다. 정복 인증서를 저장하거나 공유해 보세요.</p>' +
+          '<p class="jfs-comp-h">WITW 패밀리 5종 스탬프 완료!</p>' +
+          '<p class="jfs-comp-p">위트·일다리·랜도파이·두루모두·알바러시 다섯 가족을 모두 만나 보셨습니다. 5종 스탬프 인증서를 저장하거나 공유해 보세요.</p>' +
           '<div class="jfs-comp-acts">' +
-            '<button type="button" class="jfs-btn" id="jcStampPng">정복 인증서 PNG 저장</button>' +
-            '<button type="button" class="jfs-btn is-ghost" id="jcStampCopy">정복 문구 복사</button>' +
+            '<button type="button" class="jfs-btn" id="jcStampPng">5종 스탬프 인증서 저장</button>' +
+            '<button type="button" class="jfs-btn is-ghost" id="jcStampCopy">5종 스탬프 문구 복사</button>' +
           '</div>' +
         '</div>';
 
@@ -234,17 +234,17 @@
           a.click();
           document.body.removeChild(a);
           pngBtn.textContent = '인증서 저장 완료 ✓';
-          setTimeout(function () { pngBtn.textContent = '정복 인증서 PNG 저장'; }, 2200);
+          setTimeout(function () { pngBtn.textContent = '5종 스탬프 인증서 저장'; }, 2200);
         });
       }
 
       var copyBtn = document.getElementById('jcStampCopy');
       if (copyBtn) {
         copyBtn.addEventListener('click', function () {
-          var txt = '[WITW 패밀리 5종 정복 완료] 위트 · 일다리 · 랜도파이 · 두루모두 · 알바러시 5/5 스탬프 달성! https://witw.pages.dev/';
+          var txt = '[5종 스탬프 완료] 위트 · 일다리 · 랜도파이 · 두루모두 · 알바러시 5/5 스탬프 달성! https://witw.pages.dev/';
           var done = function () {
             copyBtn.textContent = '복사 완료 ✓';
-            setTimeout(function () { copyBtn.textContent = '정복 문구 복사'; }, 2000);
+            setTimeout(function () { copyBtn.textContent = '5종 스탬프 문구 복사'; }, 2000);
           };
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(txt).then(done).catch(done);
@@ -279,11 +279,12 @@
     document.body.appendChild(fab);
     document.body.appendChild(ov);
 
-    /* 알바러시 플레이 화면(근무/오프닝/튜토리얼)에서는 게임 화면을 가리지 않도록 자동 숨김 */
+    /* 알바러시는 꾸미기(첫 화면)에서만 스탬프 단추를 보인다 — 번화가/튜토리얼/오프닝/근무/정산
+       화면의 버튼을 가리지 않도록 자동 숨김 (2026-12-23 QA: 실제 섹션 id로 수정) */
     if (current.id === 'albarush') {
+      var ALBARUSH_HIDE_SECTIONS = ['secStreet', 'secTutorial', 'secOpening', 'secPlay', 'secReceipt'];
       var syncPlayHide = function () {
-        var ids = ['secWork', 'secOpen', 'secTutorial'];
-        var playing = ids.some(function (id) {
+        var playing = ALBARUSH_HIDE_SECTIONS.some(function (id) {
           var el = document.getElementById(id);
           return el && !el.classList.contains('hidden');
         });
@@ -292,7 +293,7 @@
       syncPlayHide();
       try {
         var mo = new MutationObserver(syncPlayHide);
-        ['secWork', 'secOpen', 'secTutorial'].forEach(function (id) {
+        ALBARUSH_HIDE_SECTIONS.forEach(function (id) {
           var el = document.getElementById(id);
           if (el) mo.observe(el, { attributes: true, attributeFilter: ['class'] });
         });
@@ -304,7 +305,7 @@
       var toast = document.createElement('div');
       toast.className = 'jfs-toast';
       toast.setAttribute('role', 'status');
-      toast.textContent = '스탬프 획득! ' + current.name + ' (' + count + '/5)';
+      toast.textContent = '5종 스탬프 획득! ' + current.name + ' (' + count + '/5)';
       document.body.appendChild(toast);
       requestAnimationFrame(function () { toast.classList.add('is-on'); });
       setTimeout(function () {
