@@ -26,12 +26,19 @@ def main() -> None:
     api = HfApi(token=token)
     who = api.whoami()
     print(f"계정 확인: {who.get('name')} — 스페이스 {repo_id} 생성/갱신")
-    api.create_repo(repo_id=repo_id, repo_type="space", space_sdk="gradio", exist_ok=True)
-    # ZeroGPU 하드웨어: 배포 시점 HF 문서에서 하드웨어 문자열을 확인하고 지정한다
-    # (문자열을 단정해 싣지 않는다 — 예: api.request_space_hardware(repo_id, <확인한 ZeroGPU 하드웨어>))
+    # ZeroGPU 하드웨어 문자열 `zero-a10g` — HF 공식 문서(2026-12-22 확인: docs.hub/spaces-zerogpu,
+    # huggingface_hub SpaceHardware.ZERO_A10G). 무료 계정은 Gradio 스페이스 생성에 유료 플랜이
+    # 필요하지만 ZeroGPU 스페이스 2개까지 예외이므로, 만들 때부터 이 하드웨어를 지정해야 한다
+    # (비워 두면 cpu-basic 이 잡혀 막힌다).
+    api.create_repo(
+        repo_id=repo_id, repo_type="space", space_sdk="gradio",
+        space_hardware="zero-a10g", exist_ok=True,
+    )
+    runtime = api.get_space_runtime(repo_id)
+    print(f"만든 스페이스 하드웨어: current={runtime.hardware} requested={runtime.requested_hardware} stage={runtime.stage}")
     api.upload_folder(folder_path=str(SPACE_DIR), repo_id=repo_id, repo_type="space")
     print(f"업로드 완료: https://huggingface.co/spaces/{repo_id}")
-    print("다음: 스페이스 설정에서 ZeroGPU 하드웨어 확인 → 부팅 뒤 measure.py로 콜드스타트·웜 실측")
+    print("다음: 스페이스가 RUNNING 이 되면 measure.py로 콜드스타트·웜 실측")
 
 
 if __name__ == "__main__":

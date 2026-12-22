@@ -7,12 +7,9 @@
 import os
 import re
 
-import gradio as gr
-import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
-
 try:
-    import spaces
+    import spaces  # ZeroGPU 규칙: CUDA 를 건드리는 import(torch)보다 먼저
+    import torch
 except ImportError:  # 로컬 시험용 — 스페이스 밖에서는 GPU 장식자를 통과형으로 둔다
     class _SpacesShim:
         @staticmethod
@@ -21,6 +18,10 @@ except ImportError:  # 로컬 시험용 — 스페이스 밖에서는 GPU 장식
                 return fn
             return deco
     spaces = _SpacesShim()
+    import torch
+
+import gradio as gr
+from transformers import AutoModelForCausalLM, AutoTokenizer
 
 MODEL_ID = os.environ.get("WITW_MODEL_ID", "Qwen/Qwen3-4B-Instruct-2507")
 ADAPTER_ID = os.environ.get("WITW_LORA_ADAPTER", "").strip()
@@ -320,29 +321,44 @@ if ADAPTER_ID:
     from peft import PeftModel
     print(f"[witw] LoRA 어댑터 병합: {ADAPTER_ID}")
     model = PeftModel.from_pretrained(model, ADAPTER_ID).merge_and_unload()
-print("[witw] 모델 적재 완료(CPU) — 첫 호출 때 GPU로 옮긴다")
+# ZeroGPU 규칙: 모델은 모듈 범위에서 .to("cuda") 로 올린다(문자열 "cuda" 고정 — 기기 번호 금지).
+# spaces 가 심은 CUDA 에뮬레이션 덕에 GPU 없이도 통과하고, 첫 GPU 호출 때 VRAM으로 흘러든다.
+model = model.to("cuda")
+print("[witw] 모델 적재 완료(cuda) — 첫 호출(GPU worker) 때 가중치가 VRAM으로 흘러든다")
 
 
 def build_messages(instruction, evidence, question):
     inst = (instruction or "").strip() or DEFAULT_INSTRUCTION
     ev = (evidence or "").strip()
-    body = ("근거:\n" + ev + "\n\n" if ev else "") + "질문: " + question.strip()
+    q = (question or "").strip()
+    # question 이 비어 있으면 evidence 글을 user 메시지로 그대로 쓴다 — 일다리·자료실 비서(functions/api/desk-ask.js)가
+    # 자기 chat.user(근거·지도·앞 질문·질문·형식 지시)를 통째로 보내는 길(LLS-1 연동, 2026-12-22).
+    # 실측 프롬프트(p1~p6)는 question 이 늘 있어 기존 조립("근거:\n…\n\n질문: …") 그대로다.
+    body = ev if (ev and not q) else ("근거:\n" + ev + "\n\n" if ev else "") + "질문: " + q
     return [
         {"role": "system", "content": inst},
         {"role": "user", "content": body},
     ]
 
 
-@spaces.GPU(duration=120)
+@spaces.GPU(duration=60)  # 무료 하루 쿼터 300초·요청당 상한 120초 — 실제 최악(적재+800토큰 생성)에 맞춘 60초
 def generate(instruction, evidence, question, max_new_tokens):
     global model
     if not next(model.parameters()).is_cuda:
         model = model.to("cuda")
     messages = build_messages(instruction, evidence, question)
-    ids = tokenizer.apply_chat_template(
-        messages, add_generation_prompt=True, return_tensors="pt"
-    ).to("cuda")
-    out = model.generate(ids, max_new_tokens=int(max_new_tokens), do_sample=False)
+    # transformers 5.x 는 apply_chat_template(return_tensors="pt") 가 BatchEncoding(dict) 을 돌려준다 —
+    # 4.x 처럼 Tensor 라고 가정하면 generate 가 inputs_tensor.shape 에서 AttributeError 로 죽는다(12-22 실측).
+    encoded = tokenizer.apply_chat_template(
+        messages, add_generation_prompt=True, return_tensors="pt", return_dict=True
+    )
+    ids = encoded["input_ids"].to("cuda")
+    attention_mask = encoded.get("attention_mask")
+    if attention_mask is not None:
+        attention_mask = attention_mask.to("cuda")
+    out = model.generate(
+        ids, attention_mask=attention_mask, max_new_tokens=int(max_new_tokens), do_sample=False
+    )
     answer = normalize_answer(tokenizer.decode(out[0][ids.shape[1]:], skip_special_tokens=True))
     return align_numbers(answer, (evidence or "") + "\n" + (question or ""))
 
