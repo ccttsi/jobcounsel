@@ -99,6 +99,7 @@ html[data-jc-font="1"] .lead-line .dek-tx,html[data-jc-font="2"] .lead-line .dek
 .cp-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 6px}
 .cp-h b{font-size:12px;font-weight:850;letter-spacing:-.01em;color:var(--muted)}
 .cp-h span{font-size:11px;color:var(--dim)}
+.cp-rel{margin:-3px 2px 6px;font-size:11px;font-weight:700;line-height:1.45;color:var(--muted)}
 .cp-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .cp{position:relative;display:grid;align-content:center;justify-items:start;gap:0;min-height:48px;padding:5px 8px;border-radius:10px;text-align:left;background:var(--soft);color:var(--ink);transition:transform .16s cubic-bezier(.2,.9,.3,1),background-color .16s ease,color .16s ease}
 .cp i{font-style:normal;font-size:11px;font-weight:850;letter-spacing:.04em;color:var(--acc)}
@@ -122,16 +123,19 @@ html[data-jc-font="1"] .lead-line .dek-tx,html[data-jc-font="2"] .lead-line .dek
 .ms-c span{font-size:11px;color:var(--dim)}
 @media (min-width:1000px){.rail .mstrip{display:none}}
 
-/* 레일: 지난 지면 */
+/* 레일: 전체 지면 */
 .rail{display:grid;gap:10px;min-width:0}
 .rail-h{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:4px 2px 2px}
-.rail-h b{font-size:12px;font-weight:850;letter-spacing:-.01em;color:var(--muted)}
+.rail-h b{font-size:12px;font-weight:850;letter-spacing:-.01em;color:var(--muted);min-width:0}
+.rail-h .rail-c{margin-left:3px;font-size:10.5px;font-weight:700;color:var(--dim);letter-spacing:0;white-space:nowrap}
 .rail-h button{min-height:44px;padding:0 10px;border-radius:10px;font-size:12px;font-weight:800;color:var(--acc)}
 .rail-h button:hover{background:var(--soft)}
 .days{list-style:none;margin:0;padding:0;display:grid;gap:1px}
 .days button{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:center;width:100%;min-height:44px;padding:5px 6px;border-radius:9px;font-size:12.5px;text-align:left;color:var(--muted)}
 .days button b{font-weight:800;color:var(--dim);font-size:12px}
 .days button span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:650;color:var(--ink)}
+.days .bdg{display:inline-block;margin-right:5px;padding:0 5px 1px;border:1px solid var(--line-2);border-radius:4px;background:var(--soft);color:var(--muted);font-style:normal;font-size:10px;font-weight:850;line-height:1.5;letter-spacing:0;vertical-align:1px}
+.days .bdg.cur{background:var(--acc);border-color:var(--acc);color:var(--bg)}
 .days button[aria-current="true"]{background:var(--soft)}
 .days button[aria-current="true"] b{color:var(--acc)}
 @media (max-width:999px){.rail .days,.rail .rail-h{display:none}}
@@ -270,11 +274,22 @@ html[data-jc-font="1"] .lead-line .dek-tx,html[data-jc-font="2"] .lead-line .dek
 /* 시트 */
 .sheet{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:rgba(20,16,12,.34);opacity:0;transition:opacity .2s}
 .sheet.open{opacity:1}
-.sheet-in{width:100%;max-width:720px;max-height:84svh;overflow:auto;overscroll-behavior:contain;padding:14px 16px calc(14px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;background:var(--panel);border:1px solid var(--line-2);transform:translateY(20px);transition:transform .26s cubic-bezier(.2,.9,.3,1)}
+.sheet-in{width:100%;max-width:720px;max-height:84svh;display:flex;flex-direction:column;overflow:hidden;padding:14px 0 calc(14px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;background:var(--panel);border:1px solid var(--line-2);transform:translateY(20px);transition:transform .26s cubic-bezier(.2,.9,.3,1)}
 .sheet.open .sheet-in{transform:none}
 @media (min-width:760px){.sheet{align-items:center}.sheet-in{border-radius:18px;max-height:80vh}}
-.sh-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
-.sh-h b{font-size:16px;font-weight:850;letter-spacing:-.03em}
+.sh-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;margin:0 16px 6px}
+.sh-h b{font-size:16px;font-weight:850;letter-spacing:-.03em;min-width:0}
+.sh-bd{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 16px 2px}
+/* 모두 보기 — 월 칩(상단 고정)과 월별 구간 제목(고정) */
+.mchips{position:sticky;top:0;z-index:3;display:flex;gap:3px;height:52px;overflow-x:auto;margin:0 -16px;padding:4px 16px;background:var(--panel);scrollbar-width:none;-ms-overflow-style:none}
+.mchips::-webkit-scrollbar{display:none}
+.mchip{flex:none;display:inline-flex;align-items:center;gap:3px;min-height:44px;padding:0 6px;border:1px solid var(--line-2);border-radius:999px;background:var(--panel);color:var(--ink);font-size:12px;font-weight:800;white-space:nowrap}
+.mchip .n{font-size:11.5px;font-weight:750;color:var(--dim)}
+.mchip[aria-current="true"]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.mchip[aria-current="true"] .n{color:var(--bg);opacity:.85}
+.mg{scroll-margin-top:52px}
+.mg-h{position:sticky;top:52px;z-index:2;display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 -16px;padding:8px 18px 6px;background:var(--panel);border-bottom:1px solid var(--line);font-size:13px;font-weight:850;letter-spacing:-.02em}
+.mg-h em{font-style:normal;font-size:11px;font-weight:700;color:var(--dim);letter-spacing:0}
 .sh-x{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 14px;border:1px solid var(--line-2);border-radius:11px;font-weight:800;font-size:13px}
 .res{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:1px}
 .res button{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 4px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.4;text-align:left}
