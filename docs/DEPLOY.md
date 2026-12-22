@@ -82,7 +82,7 @@ GitHub  ccttsi/jobcounsel  (Public · 기본 브랜치 main)
 
 - 모델을 부르는 함수는 **키가 없거나 실패하면 `{ ok:false, fallback:true }`** 로 조용히 내려가고 화면은 «찾은 자료»를 보여 준다. 그래서 키 누락은 «오류»가 아니라 «기능 저하»로 나타난다 — 배포 뒤 기능이 안 되면 **환경변수부터** 본다.
 - `AI`는 Workers AI **바인딩 이름**이다(대시보드 → 프로젝트 → Settings → Bindings). 2026-12-05 현재 witw는 `AI`가 있고, **일다리는 아직 바인딩 전**이라 그 갈래는 «찾은 자료»로 내려간다.
-- **ZeroGPU 서빙(LLS-1 · 2026-12-22 개통)** — HF Space `Ccttsi/witw-qna-serve`(Qwen3-4B-Instruct-2507 · `zero-a10g`)를 `/api/desk-ask` 의 추가 갈래로 넣었다(위트 자료실 비서 무료 경로·일다리 공용). **환경변수 `ZEROGPU_URL`(예: `https://ccttsi-witw-qna-serve.hf.space`)을 넣은 프로젝트에서만 켜지고, 없으면 종전과 동작이 같다.** `HF_TOKEN`(시크릿)을 넣으면 Ccttsi 계정의 하루 GPU 쿼터(무료 5분/일 → 약 32~40답)로 세고, 없으면 비로그인 쿼터로 센다. 기본 순서는 맨 뒤(기존 체인이 모두 막혔을 때만), `ZEROGPU_ORDER=first` 면 Groq 보다 먼저다. 실패·쿼터 초과·30초 시간 초과는 조용히 다음 갈래로 내려간다. 켜는 일(환경변수 등록)과 순서 정하기는 태화님 몫 — 상세는 `ops/serve/zerogpu/README.md`.
+- **ZeroGPU 서빙(LLS-1 · 2026-12-22 개통)** — HF Space `Ccttsi/witw-qna-serve`(Qwen3-4B-Instruct-2507 · `zero-a10g`)를 `/api/desk-ask` 의 추가 갈래로 넣었다(위트 자료실 비서 무료 경로·일다리 공용). **환경변수 `ZEROGPU_URL`(예: `https://ccttsi-witw-qna-serve.hf.space`)을 넣은 프로젝트에서만 켜지고, 없으면 종전과 동작이 같다.** `HF_TOKEN`(시크릿)을 넣으면 Ccttsi 계정의 하루 GPU 쿼터(무료 5분/일 → 약 32~40답)로 세고, 없으면 비로그인 쿼터로 센다. 기본 순서는 맨 뒤(기존 체인이 모두 막혔을 때만), `ZEROGPU_ORDER=first` 면 Groq 보다 먼저다. 실패·쿼터 초과·30초 시간 초과는 조용히 다음 갈래로 내려간다. 스페이스에는 변수 `WITW_LORA_ADAPTER`(비공개 모델 리포 `Ccttsi/witw-ftn4-v20-adapter` — FTN-4 v20 LoRA)와 시크릿 `HF_TOKEN`(그 비공개 어댑터를 읽는 `witw-zerogpu` 토큰)을 넣어 두었다 — 값은 HF 스페이스 설정에만. 켜는 일(환경변수 등록)과 순서 정하기는 태화님 몫 — 상세는 `ops/serve/zerogpu/README.md`.
 - 키는 프로젝트의 환경변수에만 둔다. `witw`는 `.env` 사본을 저장소에 두지 않는다.
 
 ## 5. Supabase Edge Functions — `supabase/functions/`
