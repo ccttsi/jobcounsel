@@ -1,0 +1,119 @@
+/* /briefing/compare/ — 「세계 숫자 / 한국 기준」 한 장 카드.
+   ../data/world-kr.json 배열을 그대로 그린다. 카드를 늘리려면 배열에 항목을 하나 더하면 된다.
+   문구 안의 **굵게** 표시만 <strong>으로 바꾸고 나머지는 글자 그대로 넣는다. */
+(function () {
+  'use strict';
+
+  var host = document.getElementById('wkCards');
+  var loading = document.getElementById('wkLoading');
+  if (!host) return;
+
+  var DATA_URL = '../data/world-kr.json';
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function rich(value) {
+    return esc(value).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  }
+
+  function href(value) {
+    var url = String(value || '');
+    return /^https:\/\//.test(url) ? esc(url) : '#';
+  }
+
+  function pct(value) {
+    var n = Number(value);
+    return (isFinite(n) && n > 0 ? Math.min(100, n) : 0) + '%';
+  }
+
+  function barRow(bar) {
+    return '<li>' +
+      '<div class="wk-bar-top"><span class="wk-bar-lb">' + esc(bar.label) + '</span>' +
+      '<span class="wk-bar-v"><b>' + esc(bar.value) + '</b> ' + esc(bar.unit) + '</span></div>' +
+      '<div class="wk-bar-track"><span class="wk-bar-fill is-' + esc(bar.tone) + '" style="width:' + pct(bar.pct) + '"></span></div>' +
+      '</li>';
+  }
+
+  function worldHtml(w) {
+    var bars = (w.bars || []).map(barRow).join('');
+    var stats = (w.stats || []).map(function (s) {
+      return '<div class="wk-stat"><p class="wk-stat-v"><b>' + esc(s.value) + '</b> ' + esc(s.unit) + '</p>' +
+        '<p class="wk-stat-t">' + esc(s.label) + '</p></div>';
+    }).join('');
+    return '<section class="wk-pane wk-world" aria-labelledby="wk-world-h">' +
+      '<div class="wk-pane-h"><h2 id="wk-world-h">' + esc(w.heading) + '</h2>' +
+      '<span class="wk-badge is-forecast">' + esc(w.badge) + '</span></div>' +
+      '<p class="wk-lead">' + rich(w.lead) + '</p>' +
+      '<ul class="wk-bars" aria-label="' + esc(w.barsLabel) + '">' + bars + '</ul>' +
+      '<p class="wk-bars-note">' + esc(w.barsNote) + '</p>' +
+      '<div class="wk-stats">' + stats + '</div>' +
+      (w.statsNote ? '<p class="wk-stats-note">' + esc(w.statsNote) + '</p>' : '') +
+      (w.caveat ? '<p class="wk-caveat"><b>유의</b>' + esc(w.caveat) + '</p>' : '') +
+      '<footer class="wk-src"><span class="lb">출처</span>' +
+      '<a href="' + href(w.source.url) + '" target="_blank" rel="noopener noreferrer">' + esc(w.source.label) + '</a></footer>' +
+      '</section>';
+  }
+
+  function bridgeHtml(b) {
+    return '<section class="wk-bridge" aria-labelledby="wk-bridge-h">' +
+      '<h2 id="wk-bridge-h">' + esc(b.heading) + '</h2>' +
+      '<p>' + rich(b.text) + '</p>' +
+      '</section>';
+  }
+
+  function koreaHtml(k) {
+    var sources = (k.sources || []).map(function (s) {
+      return '<a href="' + href(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + '</a>';
+    }).join('<span class="sep" aria-hidden="true"> · </span>');
+    return '<section class="wk-pane wk-kr" aria-labelledby="wk-kr-h">' +
+      '<div class="wk-pane-h"><h2 id="wk-kr-h">' + esc(k.heading) + '</h2>' +
+      '<span class="wk-badge is-law">' + esc(k.badge) + '</span></div>' +
+      '<p class="wk-focal">' + esc(k.focal) + '</p>' +
+      '<p class="wk-focal-cap">' + esc(k.focalLabel) + '</p>' +
+      '<p class="wk-sum">' + esc(k.summary) + '</p>' +
+      '<p class="wk-exc"><b class="wk-exc-tag">' + esc(k.exceptionLabel) + '</b>' + esc(k.exception) + '</p>' +
+      '<footer class="wk-src"><span class="lb">법령</span>' + sources + '</footer>' +
+      '</section>';
+  }
+
+  function cardHtml(card) {
+    var id = esc(card.id || 'wk');
+    return '<article class="wk-card" id="' + id + '" aria-labelledby="' + id + '-q">' +
+      '<div class="wk-mast">' +
+      '<h1 class="wk-q" id="' + id + '-q"><span class="wk-series">' + esc(card.series) + ' <span class="wk-no">' + esc(card.number) + '</span></span>' +
+      '<span class="wk-qt">' + esc(card.question) + '</span></h1>' +
+      '</div>' +
+      '<div class="wk-board">' + worldHtml(card.world) + bridgeHtml(card.bridge) + koreaHtml(card.korea) + '</div>' +
+      '<section class="wk-counsel" aria-labelledby="' + id + '-c">' +
+      '<h2 id="' + id + '-c">' + esc(card.counsel.heading) + '</h2>' +
+      '<blockquote>“' + rich(card.counsel.quote) + '”</blockquote>' +
+      '</section>' +
+      '<footer class="wk-foot"><span>' + esc(card.footer) + '</span>' +
+      '<span class="wk-date">' + esc(card.updated) + ' 기준</span></footer>' +
+      '</article>';
+  }
+
+  function render(cards) {
+    var list = (Array.isArray(cards) ? cards : [cards]).filter(Boolean);
+    if (!list.length) throw new Error('empty card list');
+    host.innerHTML = list.map(cardHtml).join('');
+    host.hidden = false;
+    if (loading) loading.hidden = true;
+  }
+
+  fetch(DATA_URL, { cache: 'no-cache' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(render)
+    .catch(function () {
+      if (loading) loading.hidden = true;
+      host.hidden = false;
+      host.innerHTML = '<p class="wk-msg">카드를 불러오지 못했습니다. <a href="../">브리핑으로 돌아가기</a></p>';
+    });
+})();

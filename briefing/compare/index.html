@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>
+/* 사이트 공통 테마: 첫 화면 설정(jc-theme)을 따른다. 자동이면 오전 7시~오후 7시는 밝게, 그 밖에는 어둡게. */
+(function(){var m='auto';try{m=localStorage.getItem('jc-theme')||'auto';}catch(e){}
+var h=new Date().getHours(),t=(m==='light'||m==='dark')?m:(h>=7&&h<19?'light':'dark');
+document.documentElement.setAttribute('data-theme',t);})();
+</script>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noai, noimageai">
+<script src="../../assets/core.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf6ef" id="metaTheme">
+<meta name="description" content="세계 숫자 / 한국 기준 ① — 2032년 일자리 순증 8,900만 개 전망과, 한국의 직업능력개발계좌 훈련비용 지원한도 5년 300만원을 한 장에 나란히 읽습니다.">
+<title>세계 숫자 / 한국 기준 ① 일자리는 늘어나는데, 훈련은 닿을까 · Today’s Briefing</title>
+<link rel="preload" href="../../assets/fonts/unifraktur-maguntia-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#faf6ef;--panel:#fffdf8;--soft:#f5efe4;--line:#e9e0d2;--line-2:#d8ccb9;
+  --ink:#2a2521;--muted:#655c53;--dim:#6e645b;
+  --acc:#a33a1f;--acc-soft:rgba(163,58,31,.08);
+  --ta:#1f5f8b;--tb:#5f5a54;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#08090c;--panel:#10141d;--soft:#141a26;--line:#1e232f;--line-2:#2c3445;
+  --ink:#e6e9ef;--muted:#9aa2b4;--dim:#7c859a;
+  --acc:#f08a6b;--acc-soft:rgba(240,138,107,.10);
+  --ta:#7cc4f0;--tb:#a7adb9;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip;max-width:100%}
+@supports not (overflow-x:clip){body{overflow-x:hidden}}
+body{font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font-family:inherit;font-size:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+[hidden]{display:none!important}
+
+/* 제호 글꼴 — 브리핑과 같은 블랙레터(UnifrakturMaguntia, SIL OFL 1.1, assets/fonts/OFL-UnifrakturMaguntia.txt) */
+@font-face{font-family:"UnifrakturMaguntia";src:url("../../assets/fonts/unifraktur-maguntia-latin-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 56px}
+@media (min-width:960px){.wrap{max-width:1180px;padding:0 28px 64px}}
+
+/* 머리말 — /briefing/과 같은 겉틀 */
+.hd{display:flex;align-items:center;gap:8px;padding:12px 0}
+.ib{width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:12px;background:var(--panel);display:grid;place-items:center;color:var(--muted);text-decoration:none}
+.ib svg{width:20px;height:20px}
+.brand{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.04em;text-decoration:none;white-space:nowrap;min-height:44px}
+.brand svg{width:26px;height:26px;flex:none}
+.brand .bl{font-family:"UnifrakturMaguntia","Old English Text MT",Georgia,serif;font-weight:400;font-size:23px;letter-spacing:0;line-height:1}
+@media (max-width:520px){.brand .bl{font-size:min(20px,4.3vw);white-space:nowrap;display:inline}}
+
+.wk-back{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:750;color:var(--muted);text-decoration:none}
+.wk-back:hover{color:var(--acc)}
+
+/* 카드 한 장 */
+.wk-cards{display:grid;gap:28px}
+.wk-card{display:block}
+.wk-card{transition:opacity .28s cubic-bezier(.2,.9,.3,1),transform .3s cubic-bezier(.2,.9,.3,1)}
+@starting-style{.wk-card{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.wk-card{transition:none}}
+html[data-jc-imm] .wk-card{transition:none}
+
+/* 제목 — ① 번호와 질문을 한 제목 줄에 */
+.wk-mast{padding:2px 0 12px;border-bottom:2px solid var(--ink)}
+.wk-q{margin:0;font-family:var(--serif,Georgia,serif);font-weight:700;font-size:clamp(24px,3.1vw,36px);line-height:1.3;letter-spacing:-.02em;text-wrap:balance}
+.wk-series{display:block;margin:0 0 3px;font-family:var(--sans);font-size:13px;font-weight:800;line-height:1.5;letter-spacing:0;color:var(--acc)}
+.wk-no{margin-left:2px;font-weight:850}
+.wk-qt{display:block}
+
+/* 좌 — 세계 / 가운데 — 다리 / 우 — 한국 */
+.wk-board{display:grid;border-bottom:1px solid var(--line-2)}
+@media (min-width:1024px){
+  .wk-board{grid-template-columns:minmax(0,1.05fr) minmax(216px,.6fr) minmax(0,.95fr)}
+}
+.wk-pane,.wk-bridge{padding:18px 0}
+.wk-pane{border-bottom:1px solid var(--line)}
+.wk-bridge{border-bottom:1px solid var(--line)}
+@media (min-width:1024px){
+  .wk-pane,.wk-bridge{padding:22px 0 24px;border-bottom:0}
+  .wk-world{padding-right:28px}
+  .wk-bridge{padding:22px 22px 24px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  .wk-kr{padding-left:28px}
+}
+.wk-pane-h{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;margin:0 0 10px}
+.wk-pane-h h2{margin:0;font-size:15px;font-weight:850;letter-spacing:-.02em;line-height:1.4}
+.wk-badge{display:inline-flex;align-items:center;flex:none;padding:3px 9px;border-radius:6px;font-size:11.5px;font-weight:800;line-height:1.45;white-space:nowrap}
+.wk-badge.is-forecast{border:1px solid var(--line-2);color:var(--muted);background:transparent}
+.wk-badge.is-law{background:var(--acc-soft);color:var(--acc)}
+
+/* 왼쪽 — 세계 숫자 */
+.wk-lead{margin:0 0 14px;font-size:17px;line-height:1.6;letter-spacing:-.01em}
+.wk-lead strong{font-weight:850}
+.wk-bars{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.wk-bar-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 3px}
+.wk-bar-lb{font-size:13px;font-weight:700;color:var(--muted)}
+.wk-bar-v{font-size:14px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.wk-bar-v b{font-size:16px;font-weight:850;color:var(--ink);letter-spacing:-.02em}
+.wk-bar-track{height:10px;background:var(--soft);border-radius:2px;overflow:hidden}
+.wk-bar-fill{display:block;height:100%;border-radius:2px}
+.wk-bar-fill.is-ink{background:var(--ink)}
+.wk-bar-fill.is-out{background:var(--tb)}
+.wk-bar-fill.is-acc{background:var(--acc)}
+.wk-bars-note{margin:8px 0 0;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+
+.wk-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.wk-stat-v{margin:0;font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.wk-stat-v b{display:inline-block;margin-right:2px;font-size:30px;font-weight:850;line-height:1.1;letter-spacing:-.04em;color:var(--ink)}
+.wk-stat-t{margin:2px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.wk-stats-note{margin:8px 0 0;font-size:12px;color:var(--dim)}
+.wk-caveat{margin:12px 0 0;font-size:12.5px;line-height:1.62;color:var(--muted)}
+.wk-caveat b{margin-right:4px;font-weight:800;color:var(--ink)}
+
+/* 가운데 — 왜 한 장에 있나 */
+.wk-bridge h2{margin:0 0 8px;font-size:14px;font-weight:850;letter-spacing:-.02em;color:var(--acc)}
+.wk-bridge p{margin:0;font-family:var(--serif,Georgia,serif);font-size:16px;font-weight:600;line-height:1.66;letter-spacing:-.01em}
+.wk-bridge strong{font-weight:800;color:var(--ink)}
+
+/* 오른쪽 — 한국 기준 */
+.wk-focal{margin:2px 0 0;font-size:clamp(34px,4.1vw,54px);font-weight:850;line-height:1.14;letter-spacing:-.05em;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap}
+.wk-focal-cap{margin:6px 0 0;font-size:14.5px;font-weight:750;line-height:1.5}
+.wk-sum{margin:12px 0 0;font-size:14px;line-height:1.65;color:var(--muted)}
+.wk-exc{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.62}
+.wk-exc-tag{margin-right:6px;font-weight:850;color:var(--acc)}
+
+/* 출처 */
+.wk-src{margin:14px 0 0;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.5;color:var(--dim)}
+.wk-src .lb{display:block;font-weight:750}
+.wk-src a{display:inline-flex;align-items:center;min-height:44px;font-weight:750;color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.wk-src a:hover{color:var(--acc)}
+.wk-src .sep{color:var(--line-2)}
+
+/* 상담 한 줄 · 꼬리말 */
+.wk-counsel{padding:18px 0 2px}
+.wk-counsel h2{margin:0 0 6px;font-size:14px;font-weight:850;letter-spacing:-.02em;color:var(--acc)}
+.wk-counsel blockquote{margin:0;font-size:clamp(17px,2.1vw,21px);font-weight:750;line-height:1.55;letter-spacing:-.02em;text-wrap:pretty}
+.wk-foot{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin-top:16px;padding-top:10px;border-top:2px solid var(--ink);font-size:13px;font-weight:800;letter-spacing:0}
+.wk-date{font-size:12px;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums}
+
+.wk-loading,.wk-msg{margin:24px 0;font-size:14px;color:var(--muted)}
+.wk-msg a{display:inline-flex;align-items:center;min-height:44px;font-weight:750;color:var(--acc)}
+
+@media (max-width:599px){
+  .wk-stat-v b{font-size:26px}
+}
+</style>
+<link rel="stylesheet" href="../newsprint.css">
+<link rel="stylesheet" href="../../assets/core.css">
+</head>
+<body data-jc-tool="briefing">
+<div class="wrap">
+  <header class="hd">
+    <a class="ib" href="../../" aria-label="자료실 첫 화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></a>
+    <a class="brand" href="../"><svg class="jc-hic" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="4" width="20" height="18" rx="2" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M6.5 8.5h13" stroke="var(--acc)" stroke-width="2.2"/><path d="M6.5 12.5h6M6.5 15.5h6M6.5 18.5h6" stroke="var(--dim)" stroke-width="1.4"/><path d="M15 18.5l2-3.5 2 1.5 1.5-3.5" fill="none" stroke="var(--ta)" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="jc-tt bl" lang="en"><span>Today’s</span> Briefing</span></a>
+    <span data-jc-prefs></span>
+  </header>
+  <a class="wk-back" href="../">← 브리핑으로</a>
+  <main id="main">
+    <p class="wk-loading" id="wkLoading">카드를 불러오고 있습니다…</p>
+    <div class="wk-cards" id="wkCards" hidden></div>
+    <noscript><p class="wk-msg">이 카드는 스크립트로 불러옵니다. <a href="../data/world-kr.json">카드 데이터(world-kr.json)</a></p></noscript>
+  </main>
+</div>
+<script src="./compare.js" defer></script>
+<script src="../../assets/marker.js" defer></script>
+<script src="../../assets/prefs.js" defer></script>
+</body>
+</html>
