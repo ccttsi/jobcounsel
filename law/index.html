@@ -405,12 +405,14 @@ html.book-mode .foot,html.book-mode .jc-next{display:none}
   html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .hero h1{animation:lawIdleFoil 1.4s ease-in-out both;transform-origin:0 50%}
 }
 
-/* 역방향 링크(2026-12-24): 법령 상세 「쉬운 풀이」 제목 바로 위 한 줄 — /briefing/compare/#wk-0X */
-.wk-ref{display:flex;align-items:center;gap:4px 6px;min-height:44px;padding:0 2px;font-size:13.5px;font-weight:700;line-height:1.5;color:var(--muted);text-decoration:none}
+/* 역방향 링크(2026-12-24): 법령 상세 「쉬운 풀이」 제목 바로 위 한 줄 — /briefing/compare/#wk-0X
+   보강(12-24): 글자 높이만큼 얇던 링크가 놓이지 않도록 1px 보더·왼쪽 악센트 바·배경 틴트·좌우 여백을 줬다(높이 ≥44px). */
+.wk-ref{display:flex;align-items:center;gap:4px 8px;min-height:44px;margin:2px 0 4px;padding:9px 12px;border:1px solid var(--line-2);border-left:3px solid var(--acc);border-radius:10px;background:var(--panel);font-size:13.5px;font-weight:700;line-height:1.5;color:var(--muted);text-decoration:none}
+.wk-ref span:first-child{min-width:0}
 .wk-ref b{font-weight:800;color:var(--acc)}
-.wk-ref .go{flex:none;font-size:15px;line-height:1;color:var(--acc)}
-@media (hover:hover){.wk-ref:hover b{text-decoration:underline;text-underline-offset:3px}}
-.wk-ref:focus-visible{border-radius:8px}
+.wk-ref .go{flex:none;margin-left:auto;font-size:15px;line-height:1;color:var(--acc)}
+@media (hover:hover){.wk-ref:hover{border-color:var(--acc)}.wk-ref:hover b{text-decoration:underline;text-underline-offset:3px}}
+.wk-ref:focus-visible{border-radius:10px}
 
 </style>
 <link rel="stylesheet" href="../assets/brand.css">

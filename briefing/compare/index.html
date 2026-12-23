@@ -159,6 +159,13 @@ html[data-jc-imm] .wk-card{transition:none}
 .wk-src a{display:inline-flex;align-items:center;min-height:44px;font-weight:750;color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .wk-src a:hover{color:var(--acc)}
 .wk-src .sep{color:var(--line-2)}
+/* 법전 왕복(2026-12-24): 카드 오른쪽 한국 법령 칸 아래 — /law/#law=<id> 상세로. 높이 ≥44px, 테마 토큰만 */
+.wk-law{display:flex;align-items:center;gap:4px 8px;min-height:44px;margin:10px 0 0;padding:9px 12px;border:1px solid var(--line-2);border-left:3px solid var(--acc);border-radius:10px;background:var(--panel);font-size:13.5px;font-weight:700;line-height:1.5;color:var(--muted);text-decoration:none}
+.wk-law span:first-child{min-width:0}
+.wk-law b{font-weight:800;color:var(--acc)}
+.wk-law .go{flex:none;margin-left:auto;font-size:15px;line-height:1;color:var(--acc)}
+@media (hover:hover){.wk-law:hover{border-color:var(--acc)}.wk-law:hover b{text-decoration:underline;text-underline-offset:3px}}
+.wk-law:focus-visible{border-radius:10px}
 
 /* 상담 한 줄 · 꼬리말 */
 .wk-counsel{padding:18px 0 2px}
