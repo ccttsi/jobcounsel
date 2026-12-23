@@ -153,12 +153,141 @@ def run_cases():
                                  % (c['q'], t3, ', '.join(x['title'][:18] for x in r['top'][:3]) or '결과 없음'))
                 rows.append((c['q'], ', '.join(r['route']) or '-',
                              (r['top'][0]['sector'] + ' · ' + r['top'][0]['title'][:24]) if r['top'] else '결과 없음'))
+            fails += run_gap_click(b, base)
             if errs:
                 fails.append('콘솔 오류 %d건: %s' % (len(errs), ' | '.join(errs[:3])))
             b.close()
     finally:
         srv.shutdown()
     return fails, rows
+
+
+def run_gap_click(b, base):
+    """미매칭 질의 «눌러서 들어갔는가» — 링크 말고 단추·자바스크립트 선택도 세고, 일반 UI 는 세지 않는다.
+
+    assistant/search.js 의 gapPicked·gapPickUrl 회귀 검사. 실제 대문 화면과 팔레트에서 잰다.
+    """
+    fails = []
+    errs = []
+    pg = b.new_page(viewport={'width': 390, 'height': 844})
+    pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    Q = '소방공무원 체력시험'
+
+    def load():
+        pg.goto(base + 'index.html', wait_until='domcontentloaded')
+        pg.add_script_tag(url=base + 'assistant/search.js')
+        pg.evaluate("() => { try { localStorage.removeItem('jc-mlc-unmatched-v1'); } catch (e) {} }")
+        pg.evaluate('() => window.JCAssistSearch.load()')
+        pg.wait_for_function('window.JCAssistSearch && window.JCAssistSearch.ready()', timeout=30000)
+
+    def state():
+        return pg.evaluate("""() => {
+            const r = JSON.parse(localStorage.getItem('jc-mlc-unmatched-v1') || '[]');
+            const e = r[r.length - 1];
+            return e ? {q: e.q, picked: !!e.picked, left: !!e.left} : null;
+        }""")
+
+    def watch(q):
+        urls = pg.evaluate('(q) => window.JCAssistSearch.search(q, {limit: 20}).map(r => r.url)', q)
+        pg.wait_for_function("() => JSON.parse(localStorage.getItem('jc-mlc-unmatched-v1') || '[]').length > 0", timeout=6000)
+        return urls
+
+    try:
+        # ① 일반 UI(단추·href="#"·앞글자만 같은 섹터 문)는 세지 않고, 결과 링크만 센다
+        load()
+        urls = watch(Q)
+        if not state():
+            fails.append('빈틈 기록이 생기지 않았다 — gap watch 점검을 돌릴 수 없다.')
+        pg.evaluate("""(u) => {
+            function mk(tag, attrs, prevent) {
+                var e = document.createElement(tag);
+                for (var k in attrs) e.setAttribute(k, attrs[k]);
+                e.textContent = 'x';
+                if (prevent) e.addEventListener('click', function (ev) { ev.preventDefault(); });
+                e.style = 'position:fixed;top:0;left:0;z-index:9999999';
+                document.body.appendChild(e);
+            }
+            mk('button', {id: 'gap-btn'});
+            mk('a', {id: 'gap-hash', href: '#'}, true);
+            mk('a', {id: 'gap-pref', href: './portals/'}, true);
+            mk('a', {id: 'gap-hit', href: u}, true);
+        }""", urls[0])
+        for sel in ('gap-btn', 'gap-hash', 'gap-pref'):
+            pg.evaluate('(i) => document.getElementById(i).click()', sel)
+            if state() and state()['picked']:
+                fails.append('일반 UI(#%s) 클릭이 결과 선택으로 잘못 세어졌다.' % sel)
+        pg.evaluate("() => document.getElementById('gap-hit').click()")
+        if state() and not state()['picked']:
+            fails.append('결과 링크를 눌렀는데 picked 로 세어지지 않았다.')
+
+        # ② 900ms 안에 누른 선택(pending)은 빈틈으로 담지 않는다
+        load()
+        urls = pg.evaluate('(q) => window.JCAssistSearch.search(q, {limit: 20}).map(r => r.url)', Q)
+        pg.evaluate("""(u) => {
+            var a = document.createElement('a');
+            a.id = 'gap-fast'; a.href = u; a.textContent = 'x';
+            a.addEventListener('click', function (e) { e.preventDefault(); });
+            a.style = 'position:fixed;top:0;left:0;z-index:9999999';
+            document.body.appendChild(a);
+        }""", urls[0])
+        pg.evaluate("() => document.getElementById('gap-fast').click()")
+        pg.wait_for_timeout(1100)
+        if state():
+            fails.append('담기 전(900ms 안)에 결과를 눌렀는데 빈틈으로 남았다.')
+
+        # ③ [data-gap-pick] 단추와 비서 「첫 자료 바로 열기」(.jca-open) 도 결과 선택이다
+        for mode in ('pick', 'open'):
+            load()
+            urls = watch(Q)
+            pg.evaluate("""(arg) => {
+                var b1 = document.createElement('button');
+                b1.id = 'gap-pick'; b1.setAttribute('data-gap-pick', arg.u); b1.textContent = '결과 카드';
+                b1.style = 'position:fixed;top:10px;left:0;z-index:9999999';
+                document.body.appendChild(b1);
+                var box = document.createElement('div');
+                box.className = 'jca-a';
+                box.style = 'position:fixed;top:60px;left:0;z-index:9999999';
+                box.innerHTML = '<ul class="jca-refs"><li><a href="' + arg.u + '">첫 자료</a></li></ul>' +
+                                '<button class="jca-btn jca-open">첫 자료 바로 열기</button>';
+                document.body.appendChild(box);
+            }""", {'u': urls[0]})
+            sel = '#gap-pick' if mode == 'pick' else '.jca-open'
+            pg.evaluate('(s) => document.querySelector(s).click()', sel)
+            if state() and not state()['picked']:
+                fails.append('%s 클릭이 결과 선택으로 세어지지 않았다.' % sel)
+
+        # ④ 자바스크립트로 옮기는 선택 — 대문 팔레트에서 Enter(go() → location.href)
+        load()
+        pg.evaluate('() => window.JCAssistSearch.loadCompanies()')
+        pg.wait_for_function('window.JCAssistSearch.companiesReady()', timeout=30000)
+        pg.evaluate("() => { document.getElementById('btnSearch').click(); }")
+        pg.wait_for_selector('.a-opt', timeout=15000)
+        pg.evaluate("""(q) => {
+            var i = document.getElementById('q');
+            i.value = q;
+            i.dispatchEvent(new Event('input', {bubbles: true}));
+        }""", Q)
+        try:
+            pg.wait_for_function("() => JSON.parse(localStorage.getItem('jc-mlc-unmatched-v1') || '[]').length > 0", timeout=6000)
+        except Exception:
+            pass
+        if not state():
+            fails.append('팔레트 검색 뒤 빈틈 기록이 없다.')
+        pg.evaluate("""() => {
+            var i = document.getElementById('q');
+            i.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true, cancelable: true}));
+        }""")
+        pg.wait_for_timeout(1800)
+        if state() and not state()['picked']:
+            fails.append('대문 팔레트에서 Enter 로 결과를 열었는데 picked 로 세어지지 않았다.')
+    except Exception as e:
+        fails.append('gapPicked 검사를 돌리지 못했습니다: %s' % e)
+    finally:
+        if errs:
+            fails.append('gapPicked 검사 콘솔 오류 %d건: %s' % (len(errs), ' | '.join(errs[:3])))
+        pg.close()
+    return fails
 
 
 def run_palette():
