@@ -148,6 +148,18 @@
     jumpToHash();
   }
 
+  /* 왕복 착지 하이라이트(2026-12-24): 해시로 착지한 카드에 1.2초 옅은 강조 테두리를 준다.
+     같은 카드를 다시 눌러도 처음부터 돌도록 클래스를 뗐다(offsetWidth) 붙인다. */
+  var landTimer = 0;
+  function pulseLanding(el) {
+    if (!el || !el.classList || !el.classList.contains('wk-card')) return;
+    clearTimeout(landTimer);
+    el.classList.remove('is-landing');
+    void el.offsetWidth;
+    el.classList.add('is-landing');
+    landTimer = setTimeout(function () { el.classList.remove('is-landing'); }, 1300);
+  }
+
   /* 다른 지면에서 #wk-0X로 들어오면 카드가 붙기 전에 브라우저의 닻 이동이 끝나 버린다.
      카드를 그린 뒤 한 번 더 그 카드로 옮겨 준다(여백은 .wk-card의 scroll-margin-top). */
   function jumpToHash() {
@@ -155,10 +167,22 @@
     if (!id) return;
     try { id = decodeURIComponent(id); } catch (e) { /* 그대로 */ }
     var el = document.getElementById(id);
-    if (el) el.scrollIntoView();
+    if (!el) return;
+    el.scrollIntoView();
+    pulseLanding(el);
   }
 
   window.addEventListener('hashchange', jumpToHash);
+
+  /* 목차에서 지금 보고 있는 카드를 다시 눌러도(해시 변화 없음) 하이라이트가 다시 돈다. */
+  if (toc) toc.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a.wk-toc-a') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.charAt(0) !== '#' || location.hash !== href) return;
+    e.preventDefault();
+    jumpToHash();
+  });
 
   fetch(DATA_URL, { cache: 'no-cache' })
     .then(function (res) {

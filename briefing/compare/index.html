@@ -84,6 +84,10 @@ button{font-family:inherit;font-size:inherit;color:inherit;letter-spacing:inheri
 @starting-style{.wk-card{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.wk-card{transition:none}}
 html[data-jc-imm] .wk-card{transition:none}
+/* 왕복 착지 하이라이트(2026-12-24): #wk-0X로 착지한 카드에 1.2초 옅은 강조 테두리가 스쳤다 사라진다 */
+@keyframes wkLand{0%{outline-color:var(--acc)}100%{outline-color:transparent}}
+.wk-card.is-landing{outline:2px solid transparent;outline-offset:5px;border-radius:6px;animation:wkLand 1.2s ease-out both}
+@media (prefers-reduced-motion:reduce){.wk-card.is-landing{animation:none;outline-color:transparent}}
 
 /* 제목 — ① 번호와 질문을 한 제목 줄에 */
 .wk-mast{padding:2px 0 12px;border-bottom:2px solid var(--ink)}
