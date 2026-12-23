@@ -60,9 +60,26 @@ button{font-family:inherit;font-size:inherit;color:inherit;letter-spacing:inheri
 .wk-back{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:750;color:var(--muted);text-decoration:none}
 .wk-back:hover{color:var(--acc)}
 
+/* 상단 상황 목차 — 카드로 바로 건너가는 앵커(2026-12-23) — 링크 높이 ≥44px, 테마 토큰만 사용 */
+.wk-toc{margin:2px 0 20px}
+.wk-toc-h{margin:0 0 6px;font-size:13px;font-weight:800;line-height:1.5;letter-spacing:0;color:var(--acc)}
+.wk-toc-list{list-style:none;margin:0;padding:0;display:grid;grid-auto-rows:1fr;gap:8px}
+@media (min-width:760px){.wk-toc-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}}
+.wk-toc-list li{display:flex;min-width:0}
+.wk-toc-a{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:44px;padding:8px 14px 9px;border:1px solid var(--line-2);border-radius:14px;background:var(--panel);text-decoration:none;color:var(--ink)}
+.wk-toc-a:focus-visible{border-radius:14px}
+.wk-toc-head{display:flex;align-items:center;gap:6px;min-height:22px}
+.wk-toc-no{flex:none;font-size:13px;font-weight:850;line-height:1;color:var(--acc)}
+.wk-toc-tag{display:inline-flex;align-items:center;min-height:22px;padding:0 9px;border:1px solid var(--line-2);border-radius:99px;background:var(--bg);font-size:12px;font-weight:750;line-height:1.05;color:var(--muted);white-space:nowrap}
+.wk-toc-sum{display:block;font-size:14.5px;font-weight:700;line-height:1.5;letter-spacing:-.01em;text-wrap:pretty}
+@media (hover:hover){
+  .wk-toc-a:hover{border-color:var(--acc)}
+  .wk-toc-a:hover .wk-toc-tag{border-color:var(--acc);color:var(--acc)}
+}
+
 /* 카드 한 장 */
 .wk-cards{display:grid;gap:28px}
-.wk-card{display:block}
+.wk-card{display:block;scroll-margin-top:14px}
 .wk-card{transition:opacity .28s cubic-bezier(.2,.9,.3,1),transform .3s cubic-bezier(.2,.9,.3,1)}
 @starting-style{.wk-card{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.wk-card{transition:none}}
@@ -169,6 +186,7 @@ html[data-jc-imm] .wk-card{transition:none}
   </header>
   <a class="wk-back" href="../">← 브리핑으로</a>
   <main id="main">
+    <nav class="wk-toc" id="wkToc" aria-labelledby="wkTocH" hidden></nav>
     <p class="wk-loading" id="wkLoading">카드를 불러오고 있습니다…</p>
     <div class="wk-cards" id="wkCards" hidden></div>
     <noscript><p class="wk-msg">이 카드는 스크립트로 불러옵니다. <a href="../data/world-kr.json">카드 데이터(world-kr.json)</a></p></noscript>

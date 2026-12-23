@@ -1,11 +1,13 @@
 /* /briefing/compare/ — 「세계 숫자 / 한국 기준」 한 장 카드.
    ../data/world-kr.json 배열을 그대로 그린다. 카드를 늘리려면 배열에 항목을 하나 더하면 된다.
-   문구 안의 **굵게** 표시만 <strong>으로 바꾸고 나머지는 글자 그대로 넣는다. */
+   문구 안의 **굵게** 표시만 <strong>으로 바꾸고 나머지는 글자 그대로 넣는다.
+   상단 목차(nav.wk-toc)는 카드의 선택 필드 tag·summary로 그리고, 없으면 number·question으로 채운다. */
 (function () {
   'use strict';
 
   var host = document.getElementById('wkCards');
   var loading = document.getElementById('wkLoading');
+  var toc = document.getElementById('wkToc');
   if (!host) return;
 
   var DATA_URL = '../data/world-kr.json';
@@ -93,8 +95,30 @@
       '</section>';
   }
 
-  function cardHtml(card) {
-    var id = esc(card.id || 'wk');
+  function anchorId(card, index) {
+    var raw = String((card && card.id) || '').replace(/[^A-Za-z0-9_-]/g, '');
+    return raw || 'wk-' + ('0' + (index + 1)).slice(-2);
+  }
+
+  function tocItemHtml(card, index) {
+    var id = anchorId(card, index);
+    var no = card.number ? '<span class="wk-toc-no" aria-hidden="true">' + esc(card.number) + '</span>' : '';
+    var tag = card.tag ? '<span class="wk-toc-tag">' + esc(card.tag) + '</span>' : '';
+    var head = (no || tag) ? '<span class="wk-toc-head">' + no + tag + '</span>' : '';
+    var line = card.summary || card.question || card.title || '';
+    var sum = line ? '<span class="wk-toc-sum">' + esc(line) + '</span>' : '';
+    return '<li><a class="wk-toc-a" href="#' + esc(id) + '">' + head + sum + '</a></li>';
+  }
+
+  function renderToc(list) {
+    if (!toc) return;
+    toc.innerHTML = '<p class="wk-toc-h" id="wkTocH">차례</p>' +
+      '<ol class="wk-toc-list">' + list.map(tocItemHtml).join('') + '</ol>';
+    toc.hidden = false;
+  }
+
+  function cardHtml(card, index) {
+    var id = esc(anchorId(card, index));
     return '<article class="wk-card" id="' + id + '" aria-labelledby="' + id + '-q">' +
       '<div class="wk-mast">' +
       '<h1 class="wk-q" id="' + id + '-q"><span class="wk-series">' + esc(card.series) + ' <span class="wk-no">' + esc(card.number) + '</span></span>' +
@@ -115,6 +139,7 @@
     if (!list.length) throw new Error('empty card list');
     host.innerHTML = list.map(cardHtml).join('');
     host.hidden = false;
+    renderToc(list);
     if (loading) loading.hidden = true;
   }
 
