@@ -32,9 +32,13 @@
     return (isFinite(n) && n > 0 ? Math.min(100, n) : 0) + '%';
   }
 
+  function isPctUnit(unit) {
+    return unit === '%' || unit === '%p' || unit === '%포인트';
+  }
+
   function unitText(unit) {
     if (!unit) return '';
-    return (unit === '%' || unit === '%p') ? esc(unit) : ' ' + esc(unit);
+    return isPctUnit(unit) ? esc(unit) : ' ' + esc(unit);
   }
 
   function barRow(bar) {
@@ -47,7 +51,7 @@
   }
 
   function statHtml(s) {
-    var isPct = s.unit === '%' || s.unit === '%p';
+    var isPct = isPctUnit(s.unit);
     return '<div class="wk-stat">' +
       '<p class="wk-stat-v' + (isPct ? ' is-pct' : '') + '"><b>' + esc(s.value) + '</b>' + unitText(s.unit) + '</p>' +
       (s.denom ? '<p class="wk-stat-d">' + esc(s.denom) + '</p>' : '') +
@@ -87,11 +91,17 @@
     /* 법전 왕복(2026-12-24): 카드의 korea.law가 있으면 /law/#law=<id> 상세로 가는 한 줄 링크를 법령 출처 아래에 둔다. */
     var law = (k.law && /^[a-z0-9-]+$/.test(k.law.id || '') && k.law.name) ?
       '<a class="wk-law" href="../../law/#law=' + esc(k.law.id) + '"><span><b>법전에서 쉽게 보기</b> — ' + esc(k.law.name) + ' 상세로</span><span class="go" aria-hidden="true">→</span></a>' : '';
+    /* 큰 숫자 아래 분모 칩(2026-12-24): korea.denoms가 있으면 기관별 분모를 칩으로 붙인다. */
+    var denoms = (k.denoms && k.denoms.length) ?
+      '<ul class="wk-focal-denoms">' + k.denoms.map(function (d) {
+        return '<li>' + esc(d) + '</li>';
+      }).join('') + '</ul>' : '';
     return '<section class="wk-pane wk-kr" aria-labelledby="wk-kr-h">' +
       '<div class="wk-pane-h"><h2 id="wk-kr-h">' + esc(k.heading) + '</h2>' +
       '<span class="wk-badge is-law">' + esc(k.badge) + '</span></div>' +
       '<p class="wk-focal">' + esc(k.focal) + '</p>' +
       '<p class="wk-focal-cap">' + esc(k.focalLabel) + '</p>' +
+      denoms +
       '<p class="wk-sum">' + esc(k.summary) + '</p>' +
       (k.exception ? '<p class="wk-exc"><b class="wk-exc-tag">' + esc(k.exceptionLabel) + '</b>' + esc(k.exception) + '</p>' : '') +
       '<footer class="wk-src"><span class="lb">법령</span>' + sources + '</footer>' +
@@ -149,15 +159,20 @@
   }
 
   /* 왕복 착지 하이라이트(2026-12-24): 해시로 착지한 카드에 1.2초 옅은 강조 테두리를 준다.
-     같은 카드를 다시 눌러도 처음부터 돌도록 클래스를 뗐다(offsetWidth) 붙인다. */
+     같은 카드를 다시 눌러도 처음부터 돌도록 클래스를 뗐다(offsetWidth) 붙인다.
+     다른 지면에서 오면 로딩이 사라지고 카드가 첫 프레임에 그려진 뒤에 시작하도록 rAF로 한 프레임 미룬다(2026-12-24). */
   var landTimer = 0;
   function pulseLanding(el) {
     if (!el || !el.classList || !el.classList.contains('wk-card')) return;
     clearTimeout(landTimer);
     el.classList.remove('is-landing');
-    void el.offsetWidth;
-    el.classList.add('is-landing');
-    landTimer = setTimeout(function () { el.classList.remove('is-landing'); }, 1300);
+    requestAnimationFrame(function () {
+      clearTimeout(landTimer);
+      el.classList.remove('is-landing');
+      void el.offsetWidth;
+      el.classList.add('is-landing');
+      landTimer = setTimeout(function () { el.classList.remove('is-landing'); }, 1300);
+    });
   }
 
   /* 다른 지면에서 #wk-0X로 들어오면 카드가 붙기 전에 브라우저의 닻 이동이 끝나 버린다.
