@@ -1,6 +1,6 @@
 {
  "schema_version": "1.4.0",
- "generated_at": "2026-12-23T07:15:13+09:00",
+ "generated_at": "2026-12-23T22:50:54+09:00",
  "note": "briefing.json·archive/*.json의 카드 중 labor_walk:true(고용·임금·직무·정책 등)를 모은 실기사 색인. 본문은 카드의 「무슨 일·수치·근거」를 그대로 옮긴 우리 말 요약이며 원문 문장이 아니다. 07:00 지면이 23:00 해외판 카드를 보존해 두 날짜에 같은 기사가 실리면, 뒤 날짜 사본에는 carried_from을 달고 목록·건수에서 뺀다(처음 실린 날짜에 한 번만).",
  "dates": [
   "2026-12-23",
@@ -472,7 +472,7 @@
   "2025-01-02"
  ],
  "counts": {
-  "2026-12-23": 8,
+  "2026-12-23": 17,
   "2026-12-22": 17,
   "2026-12-21": 17,
   "2026-12-20": 17,
@@ -1305,382 +1305,352 @@
    "date": "2026-12-23",
    "card_id": "c09",
    "order": 9,
-   "title": "2032년 일자리 순증 8,900만 개, 그러나 7명 중 1명은 훈련을 못 받는다",
-   "kicker": "생성 2억1,700만 · 대체 1억2,800만 · 훈련 필요 100명 중 64명",
-   "category": "AI·직무",
+   "title": "미국 도제 네트워크 5개 신설 — 견습생 1인당 최대 6,000달러 지원 연결",
+   "kicker": "첨단제조·농업·보건·조선·운송 · 목표 신규 활동 견습생 100만명",
+   "category": "해외 노동시장",
    "topic": "AI와 직무",
    "theme_key": "th-ai-labor",
    "theme_label": "AI와 직무 재편",
    "region": "global",
-   "track": "B",
-   "source_name": "세계경제포럼(WEF)",
-   "source_title": "Future of Jobs Report 2027: 89 Million Net New Jobs By 2032, But One-In-Seven Workers Risk Being Left Behind",
-   "source_url": "https://www.scoop.co.nz/stories/print.html?path=WO2612/S00024/future-of-jobs-report-2027-89-million-net-new-jobs-by-2032-but-one-in-seven-workers-risk-being-left-behind.htm",
-   "published_at": "2026-12-03",
-   "license_type": "FACTS-ONLY",
+   "track": "A",
+   "source_name": "미국 노동부(DOL)",
+   "source_title": "US Department of Labor launches 5 new Registered Apprenticeship innovation networks to drive engagement, program expansion",
+   "source_url": "https://www.dol.gov/index.php/newsroom/releases/eta/eta20261222",
+   "published_at": "2026-12-22",
+   "license_type": "PUBLIC-DOMAIN",
    "key_numbers": [
     {
-     "label": "순증 전망",
-     "value": "8,900만 개",
-     "delta": "생성 2억1,700만·대체 1억2,800만",
-     "period": "2032년"
+     "label": "신설 네트워크",
+     "value": "5개",
+     "delta": "첨단제조·농업·보건·조선·운송",
+     "period": "2026년 12월"
     },
     {
-     "label": "AI 생성·대체",
-     "value": "1,900만·1,800만 개",
-     "delta": "순효과는 소폭 플러스",
-     "period": "2032년"
+     "label": "견습생 1인당 지원",
+     "value": "최대 6,000달러",
+     "delta": "스폰서 직접 지급 신청 지원",
+     "period": "2026년 12월"
     },
     {
-     "label": "훈련 못 받는 근로자",
-     "value": "100명 중 14명",
-     "delta": "2025년 11명",
-     "period": "2032년"
+     "label": "목표",
+     "value": "신규 활동 견습생 100만명",
+     "delta": "정부 제시 목표",
+     "period": "2026년 12월"
     }
    ],
-   "text": "세계경제포럼이 12월 3일 「Future of Jobs Report 2027」을 발표했다.\n\n55개 경제 1,500곳 넘는 고용주 조사에서 2032년까지 일자리 2억1,700만 개가 생기고 1억2,800만 개가 대체돼 순증은 8,900만 개로 전망됐다. AI만으로는 약 1,900만 개 생성, 1,800만 개 대체다. 근로자 100명 중 64명이 훈련이 필요하지만 14명, 즉 7명 중 1명은 받지 못할 것으로 고용주들은 봤다. 이는 예측이 아니라 고용주 기대를 전 세계 고용 규모로 환산한 수치다.",
-   "carried_from": {
-    "date": "2026-12-22",
-    "card_id": "c09"
-   }
+   "text": "미국 노동부가 12월 22일 등록도제 혁신 네트워크 5개의 출범을 발표했다.\n\n네트워크는 첨단제조·농업·보건의료·조선·운송 산업별로 기업·훈련기관·교육기관·노동단체 등을 연결하고 분기별로 만난다. 노동부 도제국은 스폰서가 견습생 1인당 최대 6,000달러의 직접 지급을 신청하는 방법도 돕는다. 정부는 신규 활동 견습생 100만명 도달을 목표로 제시했다. 킥오프 회의는 2026년 12월부터 2027년 3월까지 열린다."
   },
   {
    "date": "2026-12-23",
    "card_id": "c10",
    "order": 10,
-   "title": "미국 정부 AI 고용 허브 출범 — 「대규모 일자리 감소 증거 없다」",
-   "kicker": "민간 파트너 40곳 초과 · AI 인프라 관련 공고 약 370만 건(2023년 이후)",
+   "title": "AI는 해고보다 채용 중단으로 온다 — 도입 기업 3분의 2가 채용 줄였다",
+   "kicker": "58개 기업 조사 · 직접 해고는 2곳뿐 · AI 귀인 감축 9만3,953건(76곳)",
    "category": "AI·직무",
    "topic": "AI와 직무",
    "theme_key": "th-ai-labor",
    "theme_label": "AI와 직무 재편",
    "region": "global",
    "track": "B",
-   "source_name": "Nextgov/FCW",
-   "source_title": "Trump admin launches AI workforce hub to track impacts on the labor market",
-   "source_url": "https://www.nextgov.com/artificial-intelligence/2026/12/trump-admin-launches-ai-workforce-hub-track-impacts-labor-market/417845/",
-   "published_at": "2026-12-16",
-   "license_type": "PRESS",
+   "source_name": "AIimpacted",
+   "source_title": "Hiring freezes, not pink slips: how AI is actually replacing jobs in 2026",
+   "source_url": "https://aiimpacted.org/blog/ai-replacing-jobs-hiring-freezes",
+   "published_at": "2026-12-19",
+   "license_type": "FACTS-ONLY",
    "key_numbers": [
     {
-     "label": "민간 파트너",
-     "value": "40곳 초과",
-     "delta": "연방 통계와 결합",
-     "period": "2026년 12월"
+     "label": "채용 축소 기업",
+     "value": "58곳 중 3분의 2",
+     "delta": "앤트로픽 대면 인터뷰",
+     "period": "2026년 11월"
     },
     {
-     "label": "AI 인프라 관련 공고",
-     "value": "약 370만 건",
-     "delta": "2023년 이후 누적",
-     "period": "2026년 12월 분석"
+     "label": "직접 해고 기업",
+     "value": "2곳",
+     "delta": "같은 조사 표본",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "AI 귀인 감축",
+     "value": "9만3,953건",
+     "delta": "76곳·2025년 1월~2026년 12월",
+     "period": "2026년 12월 19일 기준"
     }
    ],
-   "text": "미국 노동부와 백악관이 12월 16일 SI Workforce Hub를 출범시켰다.\n\n허브는 연방 통계와 앤트로픽·구글·마이크로소프트 등 40곳 넘는 민간 파트너 자료를 결합해 AI의 고용 영향을 추적한다. 첫 분석은 AI가 일자리를 대체하기보다 기존 직무를 바꾸는 경우가 많고 대규모 일자리 감소 증거는 없다고 봤다. 다만 이는 정부 자체 평가이며, 초기 경력자와 정형 사무직에 대한 추가 연구가 필요하다고 함께 밝혔다.",
-   "carried_from": {
-    "date": "2026-12-22",
-    "card_id": "c10"
-   }
+   "text": "앤트로픽의 11월 기업 조사와 AI 감축 기록 집계가 12월 19일 정리됐다.\n\n클로드를 쓰는 미국 기업 58곳, 66회 대면 인터뷰에서 3분의 2가 AI 때문에 채용을 줄였다고 답했고 AI 자동화로 직접 해고가 일어난 곳은 2곳뿐이었다. 별도 집계에서는 2025년 1월부터 2026년 12월까지 고용주가 AI를 이유로 밝힌 감축이 76곳 9만3,953건이었다. 두 수치는 세는 방식이 달라 단순 비교할 수 없지만, 신규 채용 문이 먼저 좁아진다는 방향은 같다."
   },
   {
    "date": "2026-12-23",
    "card_id": "c11",
    "order": 11,
-   "title": "미국 구인 770만 건인데 채용률 3.4% — 안 뽑고 안 자르는 시장",
-   "kicker": "채용 540만명 · 이직 330만명 · 해고·해임 160만명(1.0%)",
+   "title": "싱가포르 고용 +2만5,100명인데 감원은 4,890명 — 사무직 빈자리도 줄었다",
+   "kicker": "실업률 2.0% · PMET 빈자리 3만7,100개 · AI 도입 기업 26.6%",
    "category": "해외 노동시장",
    "topic": "해외 노동시장",
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
-   "track": "A",
-   "source_name": "미국 노동통계국(BLS)",
-   "source_title": "Job Openings and Labor Turnover — October 2026",
-   "source_url": "https://www.bls.gov/news.release/jolts.nr0.htm",
-   "published_at": "2026-12-01",
-   "license_type": "PUBLIC-DOMAIN",
+   "track": "B",
+   "source_name": "The Business Times",
+   "source_title": "Singapore total employment growth doubles in Q3; retrenchments rise",
+   "source_url": "https://www.businesstimes.com.sg/singapore/singapore-total-employment-growth-doubles-q3-retrenchments-also-pick",
+   "published_at": "2026-12-21",
+   "license_type": "PRESS",
    "key_numbers": [
     {
-     "label": "구인",
-     "value": "770만 건",
-     "delta": "구인율 4.6%·전년 대비 +56만9,000건",
-     "period": "2026년 10월"
+     "label": "총고용 증가",
+     "value": "2만5,100명",
+     "delta": "전 분기 1만1,400명",
+     "period": "2026년 3분기"
     },
     {
-     "label": "채용률",
-     "value": "3.4%",
-     "delta": "채용 540만명",
-     "period": "2026년 10월"
+     "label": "감원",
+     "value": "4,890명",
+     "delta": "다섯 분기 연속 증가",
+     "period": "2026년 3분기"
     },
     {
-     "label": "해고·해임률",
-     "value": "1.0%",
-     "delta": "160만명·전년 대비 -32만4,000명",
-     "period": "2026년 10월"
+     "label": "AI 도입 기업",
+     "value": "26.6%",
+     "delta": "1분기 21.1%",
+     "period": "2026년 3분기"
     }
    ],
-   "text": "미국 노동통계국이 12월 1일 10월 구인·노동이동조사를 발표했다.\n\n10월 말 구인은 770만 건(4.6%)으로 전년보다 56만9,000건 늘었지만 채용은 540만명, 채용률 3.4%로 제자리였다. 자발적 이직은 330만명(2.1%), 해고·해임은 160만명(1.0%)으로 전년보다 32만4,000명 줄었다. 공고는 있는데 실제 채용과 해고가 모두 낮은, 움직임이 얼어붙은 시장이다.",
-   "carried_from": {
-    "date": "2026-12-22",
-    "card_id": "c11"
-   }
+   "text": "싱가포르 인력부가 12월 21일 2026년 3분기 노동시장 보고서를 냈다.\n\n3분기 총고용은 2만5,100명 늘어 전 분기 1만1,400명의 두 배를 넘었지만, 감원은 4,890명으로 다섯 분기 연속 늘었다. 9월 실업률은 2.0%였고 전문·관리·기술직(PMET) 빈자리는 3만7,100개로 두 분기 연속 줄었다. AI 도입 기업 비중은 1분기 21.1%에서 3분기 26.6%로 올랐고, 도입 기업 중 채용 축소를 보고한 비중도 8.5%에서 19.9%로 올랐다."
   },
   {
    "date": "2026-12-23",
    "card_id": "c12",
    "order": 12,
-   "title": "OECD 실업률 5.0% 그대로, 실업자는 3,550만명으로 늘었다",
-   "kicker": "청년 실업률 11.4% · 여성 5.1% · 남성 4.9%",
+   "title": "중국 청년 실업률 16.7%로 내렸지만 내년 졸업생은 1,299만명",
+   "kicker": "16~24세 16.7% · 25~29세 7.4% · 도시 전체 5.1%",
    "category": "해외 노동시장",
    "topic": "청년·중장년 고용",
    "theme_key": "th-youth-employment",
    "theme_label": "청년 고용",
    "region": "global",
    "track": "B",
-   "source_name": "아나돌루 통신(Anadolu Agency)",
-   "source_title": "OECD unemployment steady at 5% in October",
-   "source_url": "https://www.aa.com.tr/en/economy/oecd-unemployment-steady-at-5-in-october/4154458",
-   "published_at": "2026-12-10",
+   "source_name": "롄허자오바오(Lianhe Zaobao)",
+   "source_title": "China’s youth unemployment rate falls for third straight month to 16.7% in November",
+   "source_url": "https://www.zaobao.com.sg/en/news/china/chinas-youth-unemployment-rate-falls-third-straight-month-16-7-november",
+   "published_at": "2026-12-17",
    "license_type": "PRESS",
    "key_numbers": [
     {
-     "label": "OECD 실업률",
-     "value": "5.0%",
-     "delta": "실업자 3,550만명",
-     "period": "2026년 10월"
+     "label": "16~24세 실업률",
+     "value": "16.7%",
+     "delta": "10월 17.2%·8월 18.9%",
+     "period": "2026년 11월"
     },
     {
-     "label": "청년 실업률",
-     "value": "11.4%",
-     "delta": "전월 대비 -0.2%포인트",
-     "period": "2026년 10월"
+     "label": "25~29세 실업률",
+     "value": "7.4%",
+     "delta": "전월 대비 +0.1%포인트",
+     "period": "2026년 11월"
     },
     {
-     "label": "최고 실업률",
-     "value": "핀란드 10.6%",
-     "delta": "스페인 10.3%",
-     "period": "2026년 10월"
+     "label": "내년 졸업생",
+     "value": "1,299만명",
+     "delta": "올해보다 +29만명",
+     "period": "2027년 전망"
     }
    ],
-   "text": "OECD 10월 실업 통계가 12월 10일 보도됐다.\n\nOECD 실업률은 10월 5.0%로 제자리였지만 실업자 수는 17만1,000명 늘어 3,550만명이 됐다. 15~24세 청년 실업률은 0.2%포인트 내린 11.4%였고 여성 5.1%, 남성 4.9%였다. 핀란드 10.6%·스페인 10.3%가 가장 높고 체코·일본·한국·멕시코는 3% 이하였다.",
-   "carried_from": {
-    "date": "2026-12-22",
-    "card_id": "c12"
-   }
+   "text": "중국 국가통계국의 11월 연령별 실업률이 12월 17일 발표됐다.\n\n학생을 제외한 도시 16~24세 실업률은 11월 16.7%로 10월 17.2%에서 내리며 세 달 연속 하락했고 8월 18.9%보다는 낮아졌다. 다만 25~29세는 7.4%로 소폭 올랐고 도시 전체 실업률은 5.1%로 그대로였다. 교육부는 내년 대학 졸업생이 올해보다 29만명 많은 1,299만명에 이를 것으로 봤다."
   },
   {
    "date": "2026-12-23",
    "card_id": "c13",
    "order": 13,
-   "title": "영국 청년 NEET 95만9,000명 — 16~24세의 12.7%",
-   "kicker": "청년 실업률 14.9% · 청년 실업자 68만명 · 비경제활동 300만명",
+   "title": "아일랜드 실업률 4.7%·공고는 코로나 전보다 5% 위, 임금은 물가에 밀렸다",
+   "kicker": "공고 지수 105 · 게시 임금 +3.5% · 물가 +4.2% · AI 언급 공고 15.5%",
    "category": "해외 노동시장",
-   "topic": "청년·중장년 고용",
-   "theme_key": "th-youth-employment",
-   "theme_label": "청년 고용",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
    "region": "global",
    "track": "B",
-   "source_name": "영국 하원도서관",
-   "source_title": "Youth unemployment statistics",
-   "source_url": "https://researchbriefings.files.parliament.uk/documents/SN05871/SN05871.pdf",
-   "published_at": "2026-12-15",
+   "source_name": "Indeed Hiring Lab",
+   "source_title": "Irish Labour Market Snapshot — Q4 2026",
+   "source_url": "https://hiringlab.indeed.com/uk/blog/2026/12/21/irish-labour-market-snapshot-q4-2026/",
+   "published_at": "2026-12-21",
    "license_type": "FACTS-ONLY",
    "key_numbers": [
     {
-     "label": "NEET",
-     "value": "95만9,000명",
-     "delta": "16~24세의 12.7%",
-     "period": "2026년 7~9월"
+     "label": "실업률",
+     "value": "4.7%",
+     "delta": "네 달째 유지",
+     "period": "2026년 12월"
     },
     {
-     "label": "청년 실업률",
-     "value": "14.9%",
-     "delta": "전년 15.9%",
-     "period": "2026년 8~10월"
+     "label": "구인 공고",
+     "value": "기준 대비 +5%",
+     "delta": "2020년 2월 1일=100",
+     "period": "2026년 12월 11일"
     },
     {
-     "label": "청년 비경제활동",
-     "value": "300만명",
-     "delta": "전년 대비 +12만명",
-     "period": "2026년 8~10월"
+     "label": "AI 언급 공고",
+     "value": "15.5%",
+     "delta": "추적 유럽 국가 중 최고",
+     "period": "2026년 12월"
     }
    ],
-   "text": "영국 하원도서관이 12월 15일 청년 실업 통계 브리핑을 냈다.\n\n2026년 7~9월 영국 16~24세 중 취업도 교육·훈련도 하지 않는 NEET는 95만9,000명으로 전체의 12.7%였다. 8~10월 청년 실업률은 14.9%로 전년 15.9%보다 내렸고 실업자는 68만명이었지만, 비경제활동 청년은 300만명으로 전년보다 12만명 늘었다. 실업률 하락 뒤에 노동시장 밖으로 나간 청년이 있다.",
-   "carried_from": {
-    "date": "2026-12-22",
-    "card_id": "c13"
-   }
+   "text": "Indeed Hiring Lab이 12월 21일 아일랜드 노동시장 4분기 스냅샷을 냈다.\n\n12월 11일 기준 아일랜드 구인 공고는 2020년 초 기준보다 약 5% 위에 있었고 실업률은 네 달째 4.7%를 유지했다. 다만 11월까지 석 달 게시 임금은 전년 대비 3.5% 오르는 데 그쳐 11월 물가 상승률 4.2%에 못 미쳤다. 공고 중 AI를 언급한 비중은 15.5%로, 이 기관이 추적하는 유럽 국가 중 가장 높았다."
   },
   {
    "date": "2026-12-23",
    "card_id": "c14",
    "order": 14,
-   "title": "독일 실업자 293만6,000명, 등록 빈자리는 64만6,000개",
-   "kicker": "실업률 6.2%(원계열) · 계절조정 실업률 6.4% · 빈자리 전년 대비 +2만3,000개",
+   "title": "유럽 최저임금 2027년 — 월 660유로부터 2,877유로, 16개국이 1월 인상",
+   "kicker": "EU 27개국 중 22개국 설정 · 체코 +11.2% · 독일 시간당 14.60유로",
    "category": "해외 노동시장",
    "topic": "해외 노동시장",
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
    "track": "B",
-   "source_name": "로이터(Reuters)",
-   "source_title": "German unemployment rises more than expected in November",
-   "source_url": "https://www.reuters.com/markets/europe/german-unemployment-rises-more-than-expected-november-2026-11-27/",
-   "published_at": "2026-11-27",
-   "license_type": "PRESS",
+   "source_name": "Arrive",
+   "source_title": "Minimum wage in Europe 2027",
+   "source_url": "https://arrive.now/insights/minimum-wage-in-europe-2027/",
+   "published_at": "2026-12-22",
+   "license_type": "FACTS-ONLY",
    "key_numbers": [
     {
-     "label": "등록 실업자",
-     "value": "293만6,000명",
-     "delta": "전월 대비 -1만9,000명",
-     "period": "2026년 11월"
+     "label": "최저 구간",
+     "value": "불가리아 월 660유로",
+     "delta": "세전·전일제 환산",
+     "period": "2027년"
     },
     {
-     "label": "계절조정 실업률",
-     "value": "6.4%",
-     "delta": "전월과 동일",
-     "period": "2026년 11월"
+     "label": "최고 구간",
+     "value": "룩셈부르크 월 2,877유로",
+     "delta": "세전·전일제 환산",
+     "period": "2027년"
     },
     {
-     "label": "등록 빈자리",
-     "value": "64만6,000개",
-     "delta": "전년 대비 +2만3,000개",
-     "period": "2026년 11월"
+     "label": "최대 인상",
+     "value": "체코 +11.2%",
+     "delta": "월 1,000유로 첫 돌파",
+     "period": "2027년 1월"
     }
    ],
-   "text": "독일 연방고용청의 11월 노동시장 발표가 11월 27일 보도됐다.\n\n11월 등록 실업자는 293만6,000명으로 전월보다 1만9,000명 줄고 실업률은 6.2%였지만, 계절조정으로는 실업자가 9,000명 늘어 302만5,000명, 실업률 6.4%로 제자리였다. 고용청에 등록된 빈자리는 64만6,000개로 전년보다 2만3,000개 많았다. 원계열 감소는 계절 효과라는 것이 고용청 설명이다.",
-   "carried_from": {
-    "date": "2026-12-22",
-    "card_id": "c14"
-   }
+   "text": "유럽 각국의 2027년 최저임금 결정이 12월 중순까지 정리됐다.\n\n2027년 EU 최저임금은 세전·전일제 월 환산으로 불가리아 660유로부터 룩셈부르크 2,877유로까지 벌어진다. EU 27개국 중 22개국이 법정 최저임금을 두고 16개국이 1월 1일 올린다. 인상 폭은 체코 11.2%가 가장 크고 독일은 시간당 14.60유로, 아일랜드는 14.94유로가 된다. 국가마다 지급 횟수와 세금·사회보험이 달라 월 환산액만으로 실수령을 비교할 수 없다."
   },
   {
    "date": "2026-12-23",
    "card_id": "c15",
    "order": 15,
-   "title": "일본 실업률 2.4% 그대로, 구인배율 1.19 — 구직자 100명에 일자리 119개",
-   "kicker": "취업자 6,879만명 · 실업자 170만명 · 정보통신 구인 +15.5%",
+   "title": "필리핀 실업률 5.7%, 더 일하고 싶은 취업자는 615만명",
+   "kicker": "실업자 302만명 · 취업자 5,016만명 · 불완전취업률 12.3%",
    "category": "해외 노동시장",
    "topic": "해외 노동시장",
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
    "track": "B",
-   "source_name": "신화통신(Xinhua)",
-   "source_title": "Japan's jobless rate unchanged at 2.4 pct in Oct.",
-   "source_url": "https://english.news.cn/20261201/b846af0adcc54463be6a6914380efc69/c.html",
-   "published_at": "2026-12-01",
-   "license_type": "PRESS",
-   "key_numbers": [
-    {
-     "label": "실업률",
-     "value": "2.4%",
-     "delta": "전월과 동일",
-     "period": "2026년 10월"
-    },
-    {
-     "label": "유효구인배율",
-     "value": "1.19",
-     "delta": "구직자 100명당 구인 119개",
-     "period": "2026년 10월"
-    },
-    {
-     "label": "취업자",
-     "value": "6,879만명",
-     "delta": "전월 대비 +11만명",
-     "period": "2026년 10월"
-    }
-   ],
-   "text": "일본 총무성·후생노동성의 10월 고용 통계가 12월 1일 발표됐다.\n\n10월 계절조정 실업률은 2.4%로 전월과 같았고 취업자는 11만명 늘어 6,879만명이 됐다. 실업자는 170만명이었다. 후생노동성의 유효구인배율은 1.19로 제자리였으며, 산업별 구인은 정보통신이 15.5%, 제조업이 7.7% 늘었다.",
-   "carried_from": {
-    "date": "2026-12-22",
-    "card_id": "c15"
-   }
-  },
-  {
-   "date": "2026-12-23",
-   "card_id": "c16",
-   "order": 16,
-   "title": "인도 실업률 4.7%로 내렸지만 도시 청년은 여전히 높다",
-   "kicker": "도시 6.3% · 농촌 3.9% · 경제활동참가율 56.3%",
-   "category": "해외 노동시장",
-   "topic": "해외 노동시장",
-   "theme_key": "th-global-labor",
-   "theme_label": "해외 노동시장",
-   "region": "global",
-   "track": "B",
-   "source_name": "인도 통계청(MoSPI·NSO)",
-   "source_title": "Periodic Labour Force Survey (PLFS) Monthly Bulletin, November 2026",
-   "source_url": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1797329760684_8e31bfe4-b14d-46b8-bf87-fb9a904c4f93_Monthly_Press_note_Nov_2026.pdf",
-   "published_at": "2026-12-15",
-   "license_type": "FACTS-ONLY",
-   "key_numbers": [
-    {
-     "label": "실업률(15세 이상)",
-     "value": "4.7%",
-     "delta": "10월 4.9%·전년 동월 4.7%",
-     "period": "2026년 11월"
-    },
-    {
-     "label": "도시 실업률",
-     "value": "6.3%",
-     "delta": "2025년 11월 이후 최저",
-     "period": "2026년 11월"
-    },
-    {
-     "label": "경제활동참가율",
-     "value": "56.3%",
-     "delta": "전월 대비 +0.6%포인트",
-     "period": "2026년 11월"
-    }
-   ],
-   "text": "인도 통계청이 12월 15일 11월 정기노동력조사(PLFS)를 발표했다.\n\n15세 이상 실업률은 11월 4.7%로 10월 4.9%에서 내렸고 전년 같은 달과는 같았다. 도시 실업률은 6.3%로 2025년 11월 이후 가장 낮았고 농촌은 3.9%였다. 경제활동참가율은 56.3%로 전월보다 0.6%포인트 올랐다. 계절조정 없는 월별 수치라 한 달 변화만으로 추세를 단정할 수 없다.",
-   "carried_from": {
-    "date": "2026-12-22",
-    "card_id": "c16"
-   }
-  },
-  {
-   "date": "2026-12-23",
-   "card_id": "c17",
-   "order": 17,
-   "title": "뉴질랜드 실업률 5.7% — 2015년 이후 가장 높은 수준",
-   "kicker": "실업자 17만4,000명 · 노동력 미활용률 13.8% · 고용률 66.4%",
-   "category": "해외 노동시장",
-   "topic": "해외 노동시장",
-   "theme_key": "th-global-labor",
-   "theme_label": "해외 노동시장",
-   "region": "global",
-   "track": "B",
-   "source_name": "뉴질랜드 통계청(Stats NZ)",
-   "source_title": "Unemployment rate at 5.7 percent in the September 2026 quarter",
-   "source_url": "https://www.stats.govt.nz/news/unemployment-rate-at-5-7-percent-in-the-september-2026-quarter",
-   "published_at": "2026-11-04",
+   "source_name": "필리핀 통계청(PSA)",
+   "source_title": "Number of Employed Persons Rose to 50.16 Million as Labor Force Participation Increased in October 2026",
+   "source_url": "https://psa.gov.ph/content/number-employed-persons-rose-5016-million-labor-force-participation-increased-october-2026",
+   "published_at": "2026-12-09",
    "license_type": "FACTS-ONLY",
    "key_numbers": [
     {
      "label": "실업률",
      "value": "5.7%",
-     "delta": "6월 분기 5.6%",
-     "period": "2026년 9월 분기"
+     "delta": "전년 동월 5.0%",
+     "period": "2026년 10월"
     },
     {
-     "label": "노동력 미활용률",
-     "value": "13.8%",
-     "delta": "미활용 인구 43만8,000명",
-     "period": "2026년 9월 분기"
+     "label": "불완전취업률",
+     "value": "12.3%",
+     "delta": "615만명",
+     "period": "2026년 10월"
     },
     {
-     "label": "고용률",
-     "value": "66.4%",
-     "delta": "6월 분기 66.7%",
-     "period": "2026년 9월 분기"
+     "label": "경제활동참가율",
+     "value": "64.3%",
+     "delta": "노동력 5,318만명",
+     "period": "2026년 10월"
     }
    ],
-   "text": "뉴질랜드 통계청이 11월 4일 2026년 9월 분기 노동력조사를 발표했다.\n\n계절조정 실업률은 9월 분기 5.7%로 6월 분기 5.6%보다 올랐고 실업자는 17만4,000명이었다. 실업·과소취업·잠재노동력을 합친 미활용률은 13.8%, 고용률은 66.4%였다. 취업자는 289만1,000명으로 전 분기와 비슷했지만 시간제 비중이 늘고 전일제가 줄었다.",
-   "carried_from": {
-    "date": "2026-12-22",
-    "card_id": "c17"
-   }
+   "text": "필리핀 통계청이 12월 9일 10월 노동력조사를 발표했다.\n\n10월 실업률은 5.7%로 전년 같은 달 5.0%보다 올랐고 실업자는 302만명이었다. 취업자는 5,016만명으로 전년보다 늘었지만, 추가 근로시간이나 더 긴 시간의 일자리를 원하는 불완전취업자는 615만명, 불완전취업률은 12.3%였다. 경제활동참가율은 64.3%로 올랐다. 일자리가 있어도 시간이 모자란 층이 두텁다."
+  },
+  {
+   "date": "2026-12-23",
+   "card_id": "c16",
+   "order": 16,
+   "title": "말레이시아 실업률 3.0%로 소폭 상승 — 취업자는 1,689만명 그대로",
+   "kicker": "실업자 51만6,700명 · 참가율 71.0% · 고용인구비 68.9%",
+   "category": "해외 노동시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "track": "B",
+   "source_name": "말레이시아 통계청(DOSM)",
+   "source_title": "Labour Force Statistics, October 2026",
+   "source_url": "https://www.dosm.gov.my/portal-main/release-content/labour-force-statistics-oct2026",
+   "published_at": "2026-12-11",
+   "license_type": "FACTS-ONLY",
+   "key_numbers": [
+    {
+     "label": "실업률",
+     "value": "3.0%",
+     "delta": "9월 2.9%",
+     "period": "2026년 10월"
+    },
+    {
+     "label": "취업자",
+     "value": "1,689만명",
+     "delta": "전월과 거의 동일",
+     "period": "2026년 10월"
+    },
+    {
+     "label": "경제활동참가율",
+     "value": "71.0%",
+     "delta": "전월과 동일",
+     "period": "2026년 10월"
+    }
+   ],
+   "text": "말레이시아 통계청이 12월 11일 10월 노동력 통계를 발표했다.\n\n10월 실업률은 3.0%로 9월 2.9%에서 0.1%포인트 올랐고 실업자는 51만6,700명이었다. 취업자는 1,689만명으로 거의 그대로였고 경제활동참가율은 71.0%, 고용인구비는 세 달째 68.9%였다. 임금근로자는 취업자의 74.9%인 1,265만명이었다. 큰 변화 없이 제자리인 시장이다."
+  },
+  {
+   "date": "2026-12-23",
+   "card_id": "c17",
+   "order": 17,
+   "title": "스페인 등록 실업자 241만8,399명 — 11월 기준 2007년 이후 최저",
+   "kicker": "전월 대비 -4,234명 · 무기계약 41.21% · 25세 미만 20만2,717명",
+   "category": "해외 노동시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "track": "B",
+   "source_name": "스페인 정부(La Moncloa·SEPE)",
+   "source_title": "Unemployment fell by 4,234 in November, bringing the total to 2,418,399 - the lowest figure for this month since 2007",
+   "source_url": "https://www.lamoncloa.gob.es/lang/en/gobierno/news/Paginas/2026/20261202-unemployment.aspx",
+   "published_at": "2026-12-02",
+   "license_type": "FACTS-ONLY",
+   "key_numbers": [
+    {
+     "label": "등록 실업자",
+     "value": "241만8,399명",
+     "delta": "전월 대비 -4,234명",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "무기계약 비중",
+     "value": "41.21%",
+     "delta": "56만9,962건",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "25세 미만 등록자",
+     "value": "20만2,717명",
+     "delta": "전월 대비 -2,256명",
+     "period": "2026년 11월"
+    }
+   ],
+   "text": "스페인 정부가 12월 2일 11월 등록 실업 통계를 발표했다.\n\n11월 말 공공고용서비스(SEPE) 등록 실업자는 241만8,399명으로 전월보다 4,234명, 전년보다 6,562명 줄었다. 25세 미만 등록자는 20만2,717명으로 전월보다 줄었다. 11월 등록 계약은 138만2,956건이었고 이 중 무기계약은 56만9,962건으로 41.21%였다. 등록 실업자는 실업률과 다른 지표라는 점을 구분해야 한다."
   },
   {
    "date": "2026-12-22",
