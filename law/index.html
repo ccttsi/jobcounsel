@@ -414,6 +414,11 @@ html.book-mode .foot,html.book-mode .jc-next{display:none}
 @media (hover:hover){.wk-ref:hover{border-color:var(--acc)}.wk-ref:hover b{text-decoration:underline;text-underline-offset:3px}}
 .wk-ref:focus-visible{border-radius:10px}
 
+/* 왕복 착지 하이라이트(2026-12-24): #law=<id>로 상세에 착지하면 제목 영역이 1.2초 옅은 강조 테두리로 스쳤다 사라진다 */
+@keyframes lawLand{0%{outline-color:var(--acc)}100%{outline-color:transparent}}
+.lawhead.is-landing{outline:2px solid transparent;outline-offset:5px;border-radius:8px;animation:lawLand 1.2s ease-out both}
+@media (prefers-reduced-motion:reduce){.lawhead.is-landing{animation:none;outline-color:transparent}}
+
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">

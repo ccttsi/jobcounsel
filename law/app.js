@@ -236,6 +236,19 @@
   }
 
   /* ---------- 법령 상세 ---------- */
+  /* 왕복 착지 하이라이트(2026-12-24): #law=<id> 해시나 목록 클릭으로 상세에 들어오면
+     제목 영역(.lawhead)에 1.2초 옅은 강조 테두리를 준다. 같은 법을 다시 열어도 처음부터 돈다. */
+  var landTimer = 0;
+  function pulseLanding() {
+    var el = d.querySelector('#view-law .lawhead');
+    if (!el) return;
+    clearTimeout(landTimer);
+    el.classList.remove('is-landing');
+    void el.offsetWidth;
+    el.classList.add('is-landing');
+    landTimer = setTimeout(function () { el.classList.remove('is-landing'); }, 1300);
+  }
+
   function openLaw(id, artNo) {
     var l = byId[id];
     if (!l) { goHome(); return; }
@@ -251,6 +264,7 @@
       d.documentElement.classList.remove('book-mode');
       renderLaw(l);
       window.scrollTo(0, 0);
+      pulseLanding();
     });
   }
 
