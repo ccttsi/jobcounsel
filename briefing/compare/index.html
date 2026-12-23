@@ -12,8 +12,8 @@ document.documentElement.setAttribute('data-theme',t);})();
 <script src="../../assets/core.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf6ef" id="metaTheme">
-<meta name="description" content="세계 숫자 / 한국 기준 ① — 2032년 일자리 순증 8,900만 개 전망과, 한국의 직업능력개발계좌 훈련비용 지원한도 5년 300만원을 한 장에 나란히 읽습니다.">
-<title>세계 숫자 / 한국 기준 ① 일자리는 늘어나는데, 훈련은 닿을까 · Today’s Briefing</title>
+<meta name="description" content="세계 숫자 / 한국 기준 — 해외 통계와 국내 법정 기준을 한 장에 나란히 읽습니다. ① 2032년 일자리 순증 8,900만 개 전망과 직업능력개발계좌 5년 300만원, ② 2023년 청년 실업률 13.0%·NEET 20.4%와 근로기준법 제18조·기간제법 제4조.">
+<title>세계 숫자 / 한국 기준 · Today’s Briefing</title>
 <link rel="preload" href="../../assets/fonts/unifraktur-maguntia-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -76,7 +76,7 @@ html[data-jc-imm] .wk-card{transition:none}
 .wk-qt{display:block}
 
 /* 좌 — 세계 / 가운데 — 다리 / 우 — 한국 */
-.wk-board{display:grid;border-bottom:1px solid var(--line-2)}
+.wk-board{display:grid;align-items:start;border-bottom:1px solid var(--line-2)}
 @media (min-width:1024px){
   .wk-board{grid-template-columns:minmax(0,1.05fr) minmax(216px,.6fr) minmax(0,.95fr)}
 }
@@ -93,29 +93,34 @@ html[data-jc-imm] .wk-card{transition:none}
 .wk-pane-h h2{margin:0;font-size:15px;font-weight:850;letter-spacing:-.02em;line-height:1.4}
 .wk-badge{display:inline-flex;align-items:center;flex:none;padding:3px 9px;border-radius:6px;font-size:11.5px;font-weight:800;line-height:1.45;white-space:nowrap}
 .wk-badge.is-forecast{border:1px solid var(--line-2);color:var(--muted);background:transparent}
+.wk-badge.is-actual{border:1px solid var(--line-2);background:var(--soft);color:var(--ink)}
 .wk-badge.is-law{background:var(--acc-soft);color:var(--acc)}
 
 /* 왼쪽 — 세계 숫자 */
 .wk-lead{margin:0 0 14px;font-size:17px;line-height:1.6;letter-spacing:-.01em}
 .wk-lead strong{font-weight:850}
-.wk-bars{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.wk-bars{list-style:none;margin:0;padding:0;display:grid;gap:7px}
 .wk-bar-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 3px}
 .wk-bar-lb{font-size:13px;font-weight:700;color:var(--muted)}
 .wk-bar-v{font-size:14px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .wk-bar-v b{font-size:16px;font-weight:850;color:var(--ink);letter-spacing:-.02em}
-.wk-bar-track{height:10px;background:var(--soft);border-radius:2px;overflow:hidden}
+.wk-bar-track{height:8px;background:var(--soft);border-radius:2px;overflow:hidden}
 .wk-bar-fill{display:block;height:100%;border-radius:2px}
 .wk-bar-fill.is-ink{background:var(--ink)}
 .wk-bar-fill.is-out{background:var(--tb)}
 .wk-bar-fill.is-acc{background:var(--acc)}
-.wk-bars-note{margin:8px 0 0;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.wk-bars-note{margin:6px 0 0;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
 
-.wk-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.wk-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
 .wk-stat-v{margin:0;font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 .wk-stat-v b{display:inline-block;margin-right:2px;font-size:30px;font-weight:850;line-height:1.1;letter-spacing:-.04em;color:var(--ink)}
-.wk-stat-t{margin:2px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
-.wk-stats-note{margin:8px 0 0;font-size:12px;color:var(--dim)}
-.wk-caveat{margin:12px 0 0;font-size:12.5px;line-height:1.62;color:var(--muted)}
+.wk-stat-v.is-pct b{margin-right:0}
+.wk-stat-d{display:inline-block;margin:5px 0 0;padding:1px 6px;border:1px solid var(--line-2);border-radius:4px;font-size:11px;font-weight:750;line-height:1.5;color:var(--muted)}
+.wk-stat-t{margin:4px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.wk-extra{margin:12px 0 0;font-size:13.5px;line-height:1.62;color:var(--muted)}
+.wk-extra strong{font-weight:800;color:var(--ink)}
+.wk-stats-note{margin:6px 0 0;font-size:12px;color:var(--dim)}
+.wk-caveat{margin:10px 0 0;font-size:12.5px;line-height:1.62;color:var(--muted)}
 .wk-caveat b{margin-right:4px;font-weight:800;color:var(--ink)}
 
 /* 가운데 — 왜 한 장에 있나 */
@@ -131,7 +136,7 @@ html[data-jc-imm] .wk-card{transition:none}
 .wk-exc-tag{margin-right:6px;font-weight:850;color:var(--acc)}
 
 /* 출처 */
-.wk-src{margin:14px 0 0;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.5;color:var(--dim)}
+.wk-src{margin:12px 0 0;padding-top:7px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.5;color:var(--dim)}
 .wk-src .lb{display:block;font-weight:750}
 .wk-src a{display:inline-flex;align-items:center;min-height:44px;font-weight:750;color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .wk-src a:hover{color:var(--acc)}

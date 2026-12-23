@@ -30,27 +30,39 @@
     return (isFinite(n) && n > 0 ? Math.min(100, n) : 0) + '%';
   }
 
+  function unitText(unit) {
+    if (!unit) return '';
+    return unit === '%' ? esc(unit) : ' ' + esc(unit);
+  }
+
   function barRow(bar) {
     return '<li>' +
       '<div class="wk-bar-top"><span class="wk-bar-lb">' + esc(bar.label) + '</span>' +
-      '<span class="wk-bar-v"><b>' + esc(bar.value) + '</b> ' + esc(bar.unit) + '</span></div>' +
+      '<span class="wk-bar-v"><b>' + esc(bar.value) + '</b>' + unitText(bar.unit) + '</span></div>' +
       '<div class="wk-bar-track"><span class="wk-bar-fill is-' + esc(bar.tone) + '" style="width:' + pct(bar.pct) + '"></span></div>' +
       '</li>';
   }
 
+  function statHtml(s) {
+    var isPct = s.unit === '%';
+    return '<div class="wk-stat">' +
+      '<p class="wk-stat-v' + (isPct ? ' is-pct' : '') + '"><b>' + esc(s.value) + '</b>' + unitText(s.unit) + '</p>' +
+      (s.denom ? '<p class="wk-stat-d">' + esc(s.denom) + '</p>' : '') +
+      '<p class="wk-stat-t">' + esc(s.label) + '</p></div>';
+  }
+
   function worldHtml(w) {
     var bars = (w.bars || []).map(barRow).join('');
-    var stats = (w.stats || []).map(function (s) {
-      return '<div class="wk-stat"><p class="wk-stat-v"><b>' + esc(s.value) + '</b> ' + esc(s.unit) + '</p>' +
-        '<p class="wk-stat-t">' + esc(s.label) + '</p></div>';
-    }).join('');
+    var stats = (w.stats || []).map(statHtml).join('');
+    var tone = /^[a-z-]+$/.test(w.badgeTone || '') ? w.badgeTone : 'forecast';
     return '<section class="wk-pane wk-world" aria-labelledby="wk-world-h">' +
       '<div class="wk-pane-h"><h2 id="wk-world-h">' + esc(w.heading) + '</h2>' +
-      '<span class="wk-badge is-forecast">' + esc(w.badge) + '</span></div>' +
+      '<span class="wk-badge is-' + esc(tone) + '">' + esc(w.badge) + '</span></div>' +
       '<p class="wk-lead">' + rich(w.lead) + '</p>' +
-      '<ul class="wk-bars" aria-label="' + esc(w.barsLabel) + '">' + bars + '</ul>' +
-      '<p class="wk-bars-note">' + esc(w.barsNote) + '</p>' +
-      '<div class="wk-stats">' + stats + '</div>' +
+      (bars ? '<ul class="wk-bars" aria-label="' + esc(w.barsLabel) + '">' + bars + '</ul>' : '') +
+      (w.barsNote ? '<p class="wk-bars-note">' + esc(w.barsNote) + '</p>' : '') +
+      (stats ? '<div class="wk-stats" role="group"' + (w.statsLabel ? ' aria-label="' + esc(w.statsLabel) + '"' : '') + '>' + stats + '</div>' : '') +
+      (w.extra ? '<p class="wk-extra">' + rich(w.extra) + '</p>' : '') +
       (w.statsNote ? '<p class="wk-stats-note">' + esc(w.statsNote) + '</p>' : '') +
       (w.caveat ? '<p class="wk-caveat"><b>유의</b>' + esc(w.caveat) + '</p>' : '') +
       '<footer class="wk-src"><span class="lb">출처</span>' +
@@ -75,7 +87,7 @@
       '<p class="wk-focal">' + esc(k.focal) + '</p>' +
       '<p class="wk-focal-cap">' + esc(k.focalLabel) + '</p>' +
       '<p class="wk-sum">' + esc(k.summary) + '</p>' +
-      '<p class="wk-exc"><b class="wk-exc-tag">' + esc(k.exceptionLabel) + '</b>' + esc(k.exception) + '</p>' +
+      (k.exception ? '<p class="wk-exc"><b class="wk-exc-tag">' + esc(k.exceptionLabel) + '</b>' + esc(k.exception) + '</p>' : '') +
       '<footer class="wk-src"><span class="lb">법령</span>' + sources + '</footer>' +
       '</section>';
   }
