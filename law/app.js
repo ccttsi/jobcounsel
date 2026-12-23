@@ -18,6 +18,15 @@
   var reduce = function () { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
 
   var D = null, LAWS = [], byId = {}, SITS = [], PAGES = [];
+  /* 법전 → 「세계 숫자 / 한국 기준」(/briefing/compare/#wk-0X) 역방향 짝.
+     열쇠는 법령 id, 값은 briefing/data/world-kr.json 카드의 id와 tag(꼬리표)다. 카드 쪽이 바뀌면 여기도 함께 고친다. */
+  var WK_REF = {
+    'lifelong-vocational': { id: 'wk-01', tag: '직무 전환·훈련' },
+    'fixed-term': { id: 'wk-02', tag: '청년·단시간' },
+    'gender-equality': { id: 'wk-03', tag: '돌봄·육아기' },
+    'age-discrimination': { id: 'wk-04', tag: '고령·정년' },
+    'disability-employment': { id: 'wk-05', tag: '장애·의무고용' }
+  };
   var state = { q: '', hits: [], tab: 'easy', law: null, art: '', page: 0, view: 'home' };
   var rafQ = 0;
 
@@ -273,7 +282,10 @@
 
     var checks = (l.check || []).map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('');
 
-    var blockA = '<div class="dt-a blk" data-blk="easy">' + chips +
+    var wk = WK_REF[l.id];
+    var ref = wk ? '<a class="wk-ref" href="../briefing/compare/#' + wk.id + '"><span><b>세계 숫자로 보기</b> — ' + esc(wk.tag) + ' 카드로 건너가기</span><span class="go" aria-hidden="true">→</span></a>' : '';
+
+    var blockA = '<div class="dt-a blk" data-blk="easy">' + chips + ref +
       '<h2 class="b-h"><b>①</b> 쉬운 풀이</h2><div class="easy">' + easy + '</div>' +
       (exs ? '<h2 class="b-h"><b>②</b> 실전 예시</h2><div class="exh">' + exs + '</div>' : '') +
       '</div>';
