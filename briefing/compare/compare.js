@@ -84,6 +84,9 @@
     var sources = (k.sources || []).map(function (s) {
       return '<a href="' + href(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + '</a>';
     }).join('<span class="sep" aria-hidden="true"> · </span>');
+    /* 법전 왕복(2026-12-24): 카드의 korea.law가 있으면 /law/#law=<id> 상세로 가는 한 줄 링크를 법령 출처 아래에 둔다. */
+    var law = (k.law && /^[a-z0-9-]+$/.test(k.law.id || '') && k.law.name) ?
+      '<a class="wk-law" href="../../law/#law=' + esc(k.law.id) + '"><span><b>법전에서 쉽게 보기</b> — ' + esc(k.law.name) + ' 상세로</span><span class="go" aria-hidden="true">→</span></a>' : '';
     return '<section class="wk-pane wk-kr" aria-labelledby="wk-kr-h">' +
       '<div class="wk-pane-h"><h2 id="wk-kr-h">' + esc(k.heading) + '</h2>' +
       '<span class="wk-badge is-law">' + esc(k.badge) + '</span></div>' +
@@ -92,6 +95,7 @@
       '<p class="wk-sum">' + esc(k.summary) + '</p>' +
       (k.exception ? '<p class="wk-exc"><b class="wk-exc-tag">' + esc(k.exceptionLabel) + '</b>' + esc(k.exception) + '</p>' : '') +
       '<footer class="wk-src"><span class="lb">법령</span>' + sources + '</footer>' +
+      law +
       '</section>';
   }
 
