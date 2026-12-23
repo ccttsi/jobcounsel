@@ -31,6 +31,9 @@
  *   찾았는데 결과가 비었거나 약했던 질의를 익명으로 **이 기기에만** 남긴다(네트워크 요청 0).
  *   `ops/scripts/mlc_gap_feed.py` 가 이 기록을 빈틈 후보 질문으로 바꿔 MLC 자가질문에 급식한다.
  *   개인정보로 보이는 입력은 담지 않고, 눌러서 들어간 질의는 빈틈으로 남기지 않는다.
+ *   «눌러서 들어감»은 링크 클릭뿐 아니라 결과 고르기 단추·카드([data-gap-pick]), 비서의
+ *   「첫 자료 바로 열기」(.jca-open), 자바스크립트로 옮기는 선택(Navigation API)까지 센다
+ *   (2026-12-24 — 주소를 풀어서 견주어 일반 UI 단추·href="#" 링크는 세지 않는다).
  */
 (function () {
   'use strict';
@@ -928,7 +931,7 @@
       if (held.signal === 'dim') { GAP.held = held; return; }   /* 약한 정도는 «떠난 뒤»에만 남긴다 */
       var urls = held.urls;
       var stored = gapStore(held, false);
-      GAP.watch = { key: gapWatchUrl(stored || held), urls: urls || [], picked: false };
+      GAP.watch = { key: gapWatchUrl(stored || held), urls: urls || [], keys: gapKeys(urls), picked: false };
     }, GAP.wait);
   }
   /* 떠났는가 — 화면이 가려지거나 닫힐 때, 아직 안 담긴 질의를 «이탈»로 남긴다. */
@@ -941,7 +944,7 @@
       else {
         var urls = pending.urls;
         var stored = gapStore(pending, true);
-        GAP.watch = { key: gapWatchUrl(stored || pending), urls: urls || [], picked: false };
+        GAP.watch = { key: gapWatchUrl(stored || pending), urls: urls || [], keys: gapKeys(urls), picked: false };
       }
     }
     if (GAP.held) { gapStore(GAP.held, true); GAP.held = null; }
@@ -953,31 +956,160 @@
       gapWrite(list);
     }
   }
-  /* 눌러서 들어갔는가 — 결과 주소와 화면에서 누른 링크를 견준다. 누른 질의는 빈틈이 아니다. */
-  function gapPicked(e) {
-    if (!GAP.watch || GAP.watch.picked) return;
-    var node = e && e.target;
-    while (node && node !== document && node.tagName !== 'A') node = node.parentNode;
-    if (!node || node.tagName !== 'A') return;
-    var href = String(node.getAttribute('href') || '');
-    if (!href) return;
-    var hit = GAP.watch.urls.some(function (u) {
-      u = String(u || '').replace(/^\.?\//, '');
-      var h = href.replace(/^\.?\//, '');
-      return u && h && (h.indexOf(u) >= 0 || u.indexOf(h) >= 0);
+  /* ---------- 눌러서 들어갔는가 ----------
+     결과 주소(상위 5건)와 «고른 곳»의 주소를 풀어서 견준다. 누른 질의는 빈틈이 아니다.
+     · 링크(<a href>·<area href>) 안쪽 글자·아이콘을 눌러도 그 링크로 올라가 견준다.
+     · 링크 아닌 결과 고르기 단추·카드 — [data-gap-pick] 표시(값이 주소, 없으면 data-url·data-href·href).
+     · 비서 답변의 「첫 자료 바로 열기」 단추(.jca-open)는 바로 위 근거 목록의 첫 링크와 같은 곳으로 간다.
+     · 자바스크립트로 옮기는 선택(대문 빠른 검색의 Enter → go(), 위 단추 → openRef())은
+       Navigation API 의 navigate 이벤트가 옮겨 가는 주소(destination.url)를 알려 준다.
+     · 주소는 글자 포함(href 가 결과 주소 안에 있나)이 아니라 **풀어서** 견준다 — 「법전」 같은
+       일반 링크(/law/)가 결과(/law/#law=…)로 세어지거나 href="#" 단추가 결과로 세어지지 않게.
+     · 900ms 안에 눌러 아직 담기 전(pending·held)인 질의도 고른 것이면 아예 담지 않는다. */
+  function gapUrlBase() {
+    try {
+      var b = String(window.JCA_BASE || '');
+      if (b) return new URL(b, location.href).href;
+      return new URL('./', location.href).href;
+    } catch (e) { return ''; }
+  }
+  function gapNormPath(p) {
+    p = String(p || '/').replace(/\/index\.html?$/i, '/');
+    if (p.charAt(0) !== '/') p = '/' + p;
+    if (p.length > 1 && p.charAt(p.length - 1) !== '/' && p.indexOf('.', p.lastIndexOf('/')) < 0) p += '/';
+    return p;
+  }
+  function gapUrlKey(u, base) {
+    var s = String(u == null ? '' : u).trim();
+    if (!s || s === '#' || /^javascript:/i.test(s)) return '';
+    try {
+      var a = new URL(s, base || undefined);
+      if (a.protocol !== 'http:' && a.protocol !== 'https:') return '';
+      return a.origin + gapNormPath(a.pathname) + a.search + a.hash;
+    } catch (e) { return ''; }
+  }
+  /* 결과 주소 — 자료실 뿌리(JCA_BASE) 기준으로 풀어 둔다. */
+  function gapKeys(urls) {
+    var base = gapUrlBase(), out = [];
+    (urls || []).forEach(function (u) {
+      var k = gapUrlKey(u, base);
+      if (k && out.indexOf(k) < 0) out.push(k);
     });
-    if (!hit) return;
-    GAP.watch.picked = true;
+    return out;
+  }
+  /* 누른 링크 — 뿌리 기준과 지금 문서 기준 둘 다 풀어 본다
+     (#law=… 같은 같은 문서 안 해시 링크, ../law/… 같은 상대 링크가 둘 다 있다). */
+  function gapClickKeys(href) {
+    var out = [], k = gapUrlKey(href, gapUrlBase());
+    if (k) out.push(k);
+    try {
+      var doc = String(location.href || '').replace(/#.*$/, '');
+      if (doc) { var k2 = gapUrlKey(href, doc); if (k2 && out.indexOf(k2) < 0) out.push(k2); }
+    } catch (e) {}
+    return out;
+  }
+  function gapSplitKey(k) {
+    var h = k.indexOf('#'), hash = h >= 0 ? k.slice(h) : '';
+    var body = h >= 0 ? k.slice(0, h) : k;
+    var q = body.indexOf('?'), search = q >= 0 ? body.slice(q) : '';
+    if (q >= 0) body = body.slice(0, q);
+    return { path: body, search: search, hash: hash };
+  }
+  function gapSameUrl(a, b) {
+    if (a === b) return true;
+    var pa = gapSplitKey(a), pb = gapSplitKey(b);
+    if (pa.path !== pb.path || pa.hash !== pb.hash) return false;
+    if (pa.search === pb.search) return true;
+    /* 결과 주소에 없던 ?q= 를 화면(마이덱 등)이 덧붙인 경우만 같은 곳으로 본다 */
+    return !pa.search && pb.search.indexOf('?q=') === 0;
+  }
+  function gapHitKeys(keys, href) {
+    if (!keys || !keys.length) return false;
+    var cands = gapClickKeys(href);
+    if (!cands.length) return false;
+    for (var i = 0; i < keys.length; i++) {
+      for (var j = 0; j < cands.length; j++) if (gapSameUrl(keys[i], cands[j])) return true;
+    }
+    return false;
+  }
+  function gapMarkPicked(key) {
     var list = gapRead();
     for (var i = list.length - 1; i >= 0; i--) {
-      if (list[i] && gapWatchUrl(list[i]) === GAP.watch.key) { list[i].picked = true; list[i].left = false; break; }
+      if (list[i] && gapWatchUrl(list[i]) === key) { list[i].picked = true; list[i].left = false; break; }
     }
     gapWrite(list);
+  }
+  /* 하나의 주소를 «결과 고르기»로 센다 — 지켜보는 질의(watch)·담기 전(pending)·어중간(held) 차례. */
+  function gapPickUrl(href) {
+    var hit = false;
+    if (GAP.watch && !GAP.watch.picked && gapHitKeys(GAP.watch.keys, href)) {
+      GAP.watch.picked = true;
+      gapMarkPicked(GAP.watch.key);
+      hit = true;
+    }
+    if (GAP.pending && gapHitKeys(gapKeys(GAP.pending.urls), href)) {
+      clearTimeout(GAP.timer);
+      var rec = GAP.pending;
+      GAP.pending = null;
+      gapMarkPicked(gapWatchUrl(rec));           /* 같은 질의가 이미 담겨 있으면 그 줄도 */
+      hit = true;
+    }
+    if (GAP.held && gapHitKeys(gapKeys(GAP.held.urls), href)) {
+      var hrec = GAP.held;
+      GAP.held = null;                           /* 떠날 때 «이탈»로 담기 전에 지운다 */
+      gapMarkPicked(gapWatchUrl(hrec));
+      hit = true;
+    }
+    return hit;
+  }
+  function gapPicked(e) {
+    if (!GAP.watch && !GAP.pending && !GAP.held) return;
+    if (e && e.type === 'auxclick' && e.button !== 1) return;   /* 가운데 단추(새 탭)만 */
+    var node = e && e.target;
+    if (node && node.nodeType === 3) node = node.parentNode;
+    if (!node || !node.closest) return;
+    /* 1) 화면이 결과 고르기로 표시해 둔 것 — data-gap-pick (값이 주소, 없으면 data-url·data-href·href) */
+    var pick = node.closest('[data-gap-pick]');
+    if (pick) {
+      var pu = pick.getAttribute('data-gap-pick');
+      if (!pu || pu === '1' || pu === 'true') pu = pick.getAttribute('data-url') || pick.getAttribute('data-href') || pick.getAttribute('href') || '';
+      if (pu && gapPickUrl(pu)) return;
+    }
+    /* 2) 비서 답변의 「첫 자료 바로 열기」 단추 — 위 근거 목록(.jca-refs)의 첫 링크와 같은 곳으로 간다 */
+    var open = node.closest('.jca-open');
+    if (open) {
+      var box = open.closest('.jca-a') || open.parentNode;
+      var first = box && box.querySelector ? box.querySelector('.jca-refs a[href]') : null;
+      if (first && gapPickUrl(first.getAttribute('href'))) return;
+    }
+    /* 3) 결과 링크 — 안쪽 글자·아이콘을 눌러도 <a href>·<area href> 로 올라간다 */
+    var a = node.closest('a[href], area[href]');
+    if (!a) return;
+    var href = String(a.getAttribute('href') || '');
+    if (!href || href === '#' || /^\s*javascript:/i.test(href)) return;
+    gapPickUrl(href);
+  }
+  /* 자바스크립트로 화면을 옮기는 선택 — 대문 빠른 검색의 Enter(go()), 「첫 자료 바로 열기」(openRef()) 등.
+     링크 클릭은 gapPicked 가 먼저 보므로, sourceElement 가 링크면 건너뛴다. */
+  function gapNavigated(e) {
+    if (!GAP.watch && !GAP.pending && !GAP.held) return;
+    var type = e && e.navigationType;
+    if (type === 'reload' || type === 'traverse') return;
+    var src = e && e.sourceElement;
+    if (src && src.closest && src.closest('a[href], area[href]')) return;
+    var dest = e && e.destination && e.destination.url;
+    if (dest) gapPickUrl(dest);
   }
   function gapArm() {
     if (GAP.armed || typeof document === 'undefined' || !document.addEventListener) return;
     GAP.armed = true;
     document.addEventListener('click', gapPicked, true);
+    document.addEventListener('auxclick', gapPicked, true);
+    try {
+      if (window.navigation && window.navigation.addEventListener) {
+        window.navigation.addEventListener('navigate', gapNavigated);
+      }
+    } catch (e) {}
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'hidden') gapLeave();
     });
