@@ -34,7 +34,7 @@
 
   function unitText(unit) {
     if (!unit) return '';
-    return unit === '%' ? esc(unit) : ' ' + esc(unit);
+    return (unit === '%' || unit === '%p') ? esc(unit) : ' ' + esc(unit);
   }
 
   function barRow(bar) {
@@ -47,7 +47,7 @@
   }
 
   function statHtml(s) {
-    var isPct = s.unit === '%';
+    var isPct = s.unit === '%' || s.unit === '%p';
     return '<div class="wk-stat">' +
       '<p class="wk-stat-v' + (isPct ? ' is-pct' : '') + '"><b>' + esc(s.value) + '</b>' + unitText(s.unit) + '</p>' +
       (s.denom ? '<p class="wk-stat-d">' + esc(s.denom) + '</p>' : '') +
