@@ -60,6 +60,9 @@ button{font-family:inherit;font-size:inherit;color:inherit;letter-spacing:inheri
 .wk-back{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:750;color:var(--muted);text-decoration:none}
 .wk-back:hover{color:var(--acc)}
 
+/* 입구 한 줄 소개 — 「차례」 위에서 이 페이지가 무엇인지 먼저 알려 준다(2026-12-24) */
+.wk-intro{margin:2px 0 16px;font-size:15px;font-weight:650;line-height:1.6;letter-spacing:-.01em;color:var(--muted);text-wrap:pretty}
+
 /* 상단 상황 목차 — 카드로 바로 건너가는 앵커(2026-12-23) — 링크 높이 ≥44px, 테마 토큰만 사용 */
 .wk-toc{margin:2px 0 20px}
 .wk-toc-h{margin:0 0 6px;font-size:13px;font-weight:800;line-height:1.5;letter-spacing:0;color:var(--acc)}
@@ -153,6 +156,8 @@ html[data-jc-imm] .wk-card{transition:none}
 /* 오른쪽 — 한국 기준 */
 .wk-focal{margin:2px 0 0;font-size:clamp(34px,4.1vw,54px);font-weight:850;line-height:1.14;letter-spacing:-.05em;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap}
 .wk-focal-cap{margin:6px 0 0;font-size:14.5px;font-weight:750;line-height:1.5}
+.wk-focal-denoms{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:5px 6px}
+.wk-focal-denoms li{display:inline-flex;align-items:center;min-height:22px;padding:1px 6px;border:1px solid var(--line-2);border-radius:4px;font-size:11px;font-weight:750;line-height:1.5;color:var(--muted)}
 .wk-sum{margin:12px 0 0;font-size:14px;line-height:1.65;color:var(--muted)}
 .wk-exc{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.62}
 .wk-exc-tag{margin-right:6px;font-weight:850;color:var(--acc)}
@@ -197,6 +202,7 @@ html[data-jc-imm] .wk-card{transition:none}
   </header>
   <a class="wk-back" href="../">← 브리핑으로</a>
   <main id="main">
+    <p class="wk-intro">세계 숫자와 한국 기준을 한 장에 나란히 둔 카드예요.</p>
     <nav class="wk-toc" id="wkToc" aria-labelledby="wkTocH" hidden></nav>
     <p class="wk-loading" id="wkLoading">카드를 불러오고 있습니다…</p>
     <div class="wk-cards" id="wkCards" hidden></div>
