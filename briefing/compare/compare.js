@@ -141,7 +141,20 @@
     host.hidden = false;
     renderToc(list);
     if (loading) loading.hidden = true;
+    jumpToHash();
   }
+
+  /* 다른 지면에서 #wk-0X로 들어오면 카드가 붙기 전에 브라우저의 닻 이동이 끝나 버린다.
+     카드를 그린 뒤 한 번 더 그 카드로 옮겨 준다(여백은 .wk-card의 scroll-margin-top). */
+  function jumpToHash() {
+    var id = String(location.hash || '').replace(/^#/, '');
+    if (!id) return;
+    try { id = decodeURIComponent(id); } catch (e) { /* 그대로 */ }
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView();
+  }
+
+  window.addEventListener('hashchange', jumpToHash);
 
   fetch(DATA_URL, { cache: 'no-cache' })
     .then(function (res) {
