@@ -37,7 +37,8 @@
 
   function barRow(bar) {
     return '<li>' +
-      '<div class="wk-bar-top"><span class="wk-bar-lb">' + esc(bar.label) + '</span>' +
+      '<div class="wk-bar-top"><span class="wk-bar-lb">' + esc(bar.label) +
+      (bar.denom ? ' <span class="wk-bar-d">' + esc(bar.denom) + '</span>' : '') + '</span>' +
       '<span class="wk-bar-v"><b>' + esc(bar.value) + '</b>' + unitText(bar.unit) + '</span></div>' +
       '<div class="wk-bar-track"><span class="wk-bar-fill is-' + esc(bar.tone) + '" style="width:' + pct(bar.pct) + '"></span></div>' +
       '</li>';
