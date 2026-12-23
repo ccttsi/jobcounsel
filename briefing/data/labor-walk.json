@@ -1,8 +1,9 @@
 {
  "schema_version": "1.4.0",
- "generated_at": "2026-12-24T03:16:49+09:00",
+ "generated_at": "2026-12-24T07:12:07+09:00",
  "note": "briefing.json·archive/*.json의 카드 중 labor_walk:true(고용·임금·직무·정책 등)를 모은 실기사 색인. 본문은 카드의 「무슨 일·수치·근거」를 그대로 옮긴 우리 말 요약이며 원문 문장이 아니다. 07:00 지면이 23:00 해외판 카드를 보존해 두 날짜에 같은 기사가 실리면, 뒤 날짜 사본에는 carried_from을 달고 목록·건수에서 뺀다(처음 실린 날짜에 한 번만).",
  "dates": [
+  "2026-12-24",
   "2026-12-23",
   "2026-12-22",
   "2026-12-21",
@@ -499,6 +500,7 @@
   "2025-01-02"
  ],
  "counts": {
+  "2026-12-24": 8,
   "2026-12-23": 17,
   "2026-12-22": 17,
   "2026-12-21": 17,
@@ -995,6 +997,753 @@
   "2025-01-02": 1
  },
  "articles": [
+  {
+   "date": "2026-12-24",
+   "card_id": "c01",
+   "order": 1,
+   "title": "15년 만의 퇴직급여법 전부개정 — 사외적립 2028년부터 단계 의무화",
+   "kicker": "퇴직금 체불 41.1% · 조문 68→106개 · 사외적립 2028~2030년",
+   "category": "국내 고용행정",
+   "topic": "퇴직·사회안전망",
+   "theme_key": "th-pension-social",
+   "theme_label": "퇴직과 사회안전망",
+   "region": "kr",
+   "track": "B",
+   "source_name": "고용노동부",
+   "source_title": "15년만의 퇴직급여법 전부개정 추진 — 적립은 든든하게, 노동자의 선택은 더 넓게",
+   "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20462",
+   "published_at": "2026-12-23",
+   "license_type": "KOGL-NONE",
+   "key_numbers": [
+    {
+     "label": "퇴직금 체불 비중",
+     "value": "41.1%",
+     "delta": "지난해 전체 체불액 중",
+     "period": "2025년"
+    },
+    {
+     "label": "개정안 조문 수",
+     "value": "106개",
+     "delta": "현행 68개 → 106개",
+     "period": "개정안"
+    },
+    {
+     "label": "사외적립 의무화 시작",
+     "value": "2028년",
+     "delta": "100인 이상 → 2030년 10명 미만",
+     "period": "단계 시행"
+    },
+    {
+     "label": "자동가입 대상",
+     "value": "300인 이하",
+     "delta": "미설정 사업장",
+     "period": "의무화 이후"
+    }
+   ],
+   "text": "고용노동부와 최기상 국회의원이 12월 23일 국회에서 「근로자퇴직급여 보장법」 전부개정안 입법 토론회를 공동 개최했다. 퇴직금·퇴직연금 이원 체계를 퇴직연금으로 일원화하고 기금형 퇴직연금을 도입하는 2011년 이후 15년 만의 전면 개정안이다.\n\n현행 10개 장 68개 조문이 8개 장 106개 조문으로 늘어난다. 지난해 전체 임금체불액의 41.1%가 퇴직금이었고, 개정안은 퇴직급여 사외적립을 상시 100인 이상 사업장 2028년, 10~99인 2029년, 10명 미만 2030년부터 단계적으로 의무화한다. 300인 이하 사업장이 퇴직연금을 설정하지 않으면 근로복지공단의 중소기업퇴직연금기금제도에 자동 가입된다. DC·IRP에 기금형 퇴직연금을 새로 들이고, 일시금 수령 시에는 가입자가 사전에 의사를 밝혀야 한다."
+  },
+  {
+   "date": "2026-12-24",
+   "card_id": "c02",
+   "order": 2,
+   "title": "채용 AI 써도 결정은 사람이 — 기업 21.7% AI 활용, 성별 격차 9.1%p",
+   "kicker": "기업 21.7% 채용에 AI 활용 · 남녀 AI 활용 56.6% vs 47.5% · AI 훈련 여성 30.3~55.3%",
+   "category": "AI·직무",
+   "topic": "AI와 직무",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "kr",
+   "track": "B",
+   "source_name": "뉴시스(파이낸셜뉴스 전재)",
+   "source_title": "\"채용에 AI 써도 결정은 사람이\"…노동부 양성평등위 제언",
+   "source_url": "https://www.fnnews.com/news/202612231600598385",
+   "published_at": "2026-12-23",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "기업 채용에 AI 활용",
+     "value": "21.7%",
+     "delta": "향후 확대 계획 74.5%",
+     "period": "2025년 채용동향조사"
+    },
+    {
+     "label": "주 1회 이상 AI 활용",
+     "value": "남 56.6%·여 47.5%",
+     "delta": "9.1%p 격차",
+     "period": "2025년 연구보고서"
+    },
+    {
+     "label": "AI 개발·엔지니어링 훈련 여성",
+     "value": "30.3%",
+     "delta": "활용·콘텐츠 55.3%",
+     "period": "노동부 AI 직업훈련"
+    },
+    {
+     "label": "AI 직업훈련 여성 참여율",
+     "value": "30~36%",
+     "delta": "",
+     "period": "노동부 주요 사업"
+    }
+   ],
+   "text": "고용노동부 양성평등위원회가 12월 23일 성인지 관점의 'AI 전환'과 '노동안전' 정책 제언을 처음 심의·의결했다. AI 채용·인사평가에서 성차별을 막기 위해 주요 의사결정을 사람이 주도하는 윤리 원칙을 마련하라고 권고했다.\n\n한국고용정보원 채용동향조사에서 기업 21.7%가 채용에 AI를 활용하고 74.5%가 도입·확대를 계획했다. 한국노동연구원 조사에서 주 1회 이상 AI 활용 비율은 남성 56.6%, 여성 47.5%로 9.1%p 차이였다. 노동부 주요 AI 직업훈련의 여성 참여율은 30~36%이고, AI 개발·엔지니어링 훈련은 30.3%, AI 활용·콘텐츠 훈련은 55.3%였다."
+  },
+  {
+   "date": "2026-12-24",
+   "card_id": "c03",
+   "order": 3,
+   "title": "중소기업 취업 청년, 5년간 소득세 90% 감면 — 연 200만 원 한도",
+   "kicker": "5년간 소득세 90% 감면 · 연 200만 원 · 만 15~34세",
+   "category": "국내 고용행정",
+   "topic": "청년·중장년 고용",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "kr",
+   "track": "A",
+   "source_name": "국세청(정책브리핑)",
+   "source_title": "중소기업 취업 청년, 5년 간 소득세 90% 감면…연 200만 원 한도",
+   "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978646",
+   "published_at": "2026-12-23",
+   "license_type": "KOGL-1",
+   "key_numbers": [
+    {
+     "label": "중소기업 취업 청년 소득세 감면",
+     "value": "90%",
+     "delta": "연 200만 원 한도",
+     "period": "취업일부터 5년"
+    },
+    {
+     "label": "연령 요건",
+     "value": "만 15~34세",
+     "delta": "군 복무기간 차감",
+     "period": "2026년 귀속"
+    },
+    {
+     "label": "월세 세액공제",
+     "value": "15~17%",
+     "delta": "연 1000만 원 한도",
+     "period": "총급여 8000만 원 이하"
+    },
+    {
+     "label": "가이드 배포",
+     "value": "251곳",
+     "delta": "전국 세무서·청년센터",
+     "period": "2026년 12월"
+    }
+   ],
+   "text": "국세청이 12월 23일 사회 초년생 청년을 위한 연말정산 가이드를 발간하고 취업·주거·혼인 관련 공제·감면을 안내했다. 핵심은 중소기업에 취업한 청년의 소득세 90% 감면이다.\n\n중소기업 취업 청년(만 15~34세)은 취업일부터 5년간 연 200만 원 한도로 소득세의 90%를 감면받는다. 이직해도 최초 감면 취업일부터 기간을 이어 계산한다. 총급여 8000만 원 이하 무주택 세대주는 월세액 세액공제(연 1000만 원 한도, 총급여 5500만 원 이하 17%·8000만 원 이하 15%)를 받는다. 가이드는 12월 중 전국 세무서와 청년센터 251곳에 배포될 예정이다."
+  },
+  {
+   "date": "2026-12-24",
+   "card_id": "c04",
+   "order": 4,
+   "title": "서울 매력일자리 3,800명 — 전원 AI 직무교육 의무화",
+   "kicker": "3,800명(공공 1,520·민간 2,280) · AI 20~40시간 · 취업률 63.2%",
+   "category": "채용시장",
+   "topic": "청년·중장년 고용",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "kr",
+   "track": "B",
+   "source_name": "연합뉴스",
+   "source_title": "서울시, 내년 매력일자리 3천800명 선발…AI 직무교육 의무화",
+   "source_url": "https://www.yna.co.kr/view/AKR20261223063800004",
+   "published_at": "2026-12-23",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "2027년 참여자",
+     "value": "3,800명",
+     "delta": "전년 대비 +200명",
+     "period": "2027년"
+    },
+    {
+     "label": "모집 구분",
+     "value": "공공 1,520·민간 2,280",
+     "delta": "민간 +300명",
+     "period": "2027년"
+    },
+    {
+     "label": "AI 의무교육",
+     "value": "20~40시간",
+     "delta": "공공 20·민간 30~40",
+     "period": "2027년"
+    },
+    {
+     "label": "참여자 취업률",
+     "value": "63.2%",
+     "delta": "2024년 60.7%",
+     "period": "2025년"
+    }
+   ],
+   "text": "서울시가 2027년 '서울 매력일자리' 참여자를 올해보다 200명 늘린 3,800명으로 확대하고 모든 참여자에게 AI 직무교육을 의무화한다. 공공형 1,520명, 민간형 2,280명이며 'AX 청년기사단'과 '숙련기술 시니어 이음단'을 신설한다.\n\n공공형은 1월 4~8일 모집하고 서울형 생활임금(시급 1만 2,757원)을 적용해 전일제 기준 세전 월 약 267만 원을 지급한다. AI 의무교육은 공공형 20시간, 민간형 30~40시간이다. 신설 AX 청년기사단·숙련기술 시니어 이음단은 각 50명, 대학 연계 졸업생 인턴십은 100명 규모다. 참여자 취업률은 2024년 60.7%에서 지난해 63.2%로 올랐다."
+  },
+  {
+   "date": "2026-12-24",
+   "card_id": "c05",
+   "order": 5,
+   "title": "AI가 끊은 청년 입직 사다리 — 줄어든 일자리 98.6%가 AI 고노출 업종",
+   "kicker": "청년 일자리 -21.1만 개 · 98.6%가 AI 고노출 상위 50% 업종 · 사무직 AI 활용 94.0%",
+   "category": "AI·직무",
+   "topic": "훈련·재취업",
+   "theme_key": "th-skills-training",
+   "theme_label": "재취업과 직업훈련",
+   "region": "kr",
+   "track": "B",
+   "source_name": "전자신문",
+   "source_title": "“AI 확산에 끊어진 청년 '입직 사다리'…직업교육 '과업·협업' 중심으로 재편해야”",
+   "source_url": "https://www.etnews.com/20261223000122",
+   "published_at": "2026-12-23",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "3년간 감소한 청년 일자리",
+     "value": "21.1만 개",
+     "delta": "2022~2025년",
+     "period": "15~29세"
+    },
+    {
+     "label": "AI 고노출 상위 50% 업종 비중",
+     "value": "98.6%",
+     "delta": "감소분 중",
+     "period": "2022~2025년"
+    },
+    {
+     "label": "사무직 생성형 AI 활용률",
+     "value": "94.0%",
+     "delta": "",
+     "period": "연구 분석"
+    },
+    {
+     "label": "제시된 핵심 역량",
+     "value": "X-AI 5요소",
+     "delta": "배분·맞춤·조율·검증·책임",
+     "period": "충남대 연구"
+    }
+   ],
+   "text": "산학협동재단 지원 연구 3건이 AI 확산으로 신입이 익히던 초급 과업이 줄면서 청년의 '입직 사다리'가 끊기고 있다고 분석했다. 직업교육을 지식 전달에서 현장 과업·AI 협업 중심으로 재편하라고 제안했다.\n\n최근 3년(2022~2025년) 줄어든 청년(15~29세) 일자리 21만 1,000여 개 중 98.6%가 AI 노출도 상위 50% 업종에 집중됐다. 사무직 생성형 AI 활용률은 94.0%였다. 연구진은 배분·맞춤·조율·검증·책임의 'X-AI 역량'과 VR·실제 장비를 오가는 R2S2R 순환 학습을 제시했고, 대학 취업지원을 진로 탐색부터 취업 후 정착까지 경력개발 중심으로 바꿀 것을 권했다."
+  },
+  {
+   "date": "2026-12-24",
+   "card_id": "c06",
+   "order": 6,
+   "title": "사회적기업 309곳 신규 인증 — 전년보다 46.4% 늘었다",
+   "kicker": "신규 인증 309곳(+46.4%) · 전체 3,874곳 · 예비 146곳(7.7배)",
+   "category": "국내 고용행정",
+   "topic": "고용정책·감독",
+   "theme_key": "th-labor-policy",
+   "theme_label": "고용정책과 감독",
+   "region": "kr",
+   "track": "A",
+   "source_name": "고용노동부(정책브리핑)",
+   "source_title": "올해 사회적기업 309곳 신규 인증…전년 대비 46% 증가",
+   "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978609",
+   "published_at": "2026-12-23",
+   "license_type": "KOGL-1",
+   "key_numbers": [
+    {
+     "label": "신규 인증 사회적기업",
+     "value": "309곳",
+     "delta": "전년 211곳 대비 +46.4%",
+     "period": "2026년"
+    },
+    {
+     "label": "전체 인증 사회적기업",
+     "value": "3,874곳",
+     "delta": "",
+     "period": "2026년"
+    },
+    {
+     "label": "예비사회적기업 신규 지정",
+     "value": "146곳",
+     "delta": "전년 19곳의 7.7배",
+     "period": "2026년"
+    },
+    {
+     "label": "일자리제공형 비중",
+     "value": "56.0%",
+     "delta": "173곳",
+     "period": "2026년 신규"
+    }
+   ],
+   "text": "고용노동부가 12월 23일 제4차 사회적기업육성전문위원회 심의를 거쳐 올해 신규 사회적기업 309곳을 인증했다. 2022년 이후 감소세였던 신규 인증이 증가세로 전환되고 예비사회적기업도 크게 늘었다.\n\n신규 인증은 전년 211곳보다 46.4% 늘어난 309곳이며 전체 인증 사회적기업은 3,874곳이 됐다. 고용노동부형 예비사회적기업은 146곳으로 전년 19곳의 7.7배다. 신규 인증 중 취약계층에 일자리를 제공하는 일자리제공형이 173곳(56.0%)이고 사회서비스제공형 18.1%, 지역사회공헌형 16.8%였다."
+  },
+  {
+   "date": "2026-12-24",
+   "card_id": "c07",
+   "order": 7,
+   "title": "천안 통합 고용서비스 출범 — 12개 기관 원스톱, 전국 10곳",
+   "kicker": "12개 기관 한자리 · 고용복지+센터 102곳 중 8→10곳 · 1월 김해",
+   "category": "국내 고용행정",
+   "topic": "고용서비스·채용",
+   "theme_key": "th-employment-service",
+   "theme_label": "고용서비스와 상담",
+   "region": "kr",
+   "track": "B",
+   "source_name": "연합뉴스",
+   "source_title": "천안 지역 취업 걸림돌 해소…12개 기관 '통합 고용서비스' 출범",
+   "source_url": "https://www.yna.co.kr/view/AKR20261223106700530",
+   "published_at": "2026-12-23",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "참여 유관기관",
+     "value": "12개",
+     "delta": "천안시·중장년내일센터 등",
+     "period": "2026년 12월"
+    },
+    {
+     "label": "전국 고용복지+센터",
+     "value": "102곳",
+     "delta": "통합 서비스 운영 8곳",
+     "period": "2026년 12월"
+    },
+    {
+     "label": "통합 서비스 운영 센터",
+     "value": "10곳",
+     "delta": "천안 출범·1월 김해",
+     "period": "2027년 1월"
+    },
+    {
+     "label": "천안 밀집 대학",
+     "value": "12개",
+     "delta": "대학일자리플러스센터 보강",
+     "period": "천안"
+    }
+   ],
+   "text": "고용노동부가 12월 23일 천안고용복지+센터에서 천안시, 중장년내일센터 등 12개 기관이 참여하는 통합 고용서비스 출범식을 열었다. 일자리·복지·서민금융에 주거·가족·법률 상담까지 한자리에서 해결하는 원스톱 체계다.\n\n전국 고용복지+센터 102곳 중 통합 고용서비스는 시흥·평택·진주·서울·고양 등 8곳에서 운영 중이며, 천안과 내년 1월 김해가 합류하면 10곳이 된다. 천안은 12개 대학이 밀집한 청년도시 특성을 반영해 대학일자리플러스센터 인력을 보강하고, 중장년내일센터와 협업해 경력설계부터 재취업까지 단계별로 지원한다."
+  },
+  {
+   "date": "2026-12-24",
+   "card_id": "c08",
+   "order": 8,
+   "title": "안전일터 포상금 내년 시행 — 위반 신고 최대 500만 원",
+   "kicker": "50만~500만 원 · 1인 누적 5천만 원 · 2027년 1월 28일 시행",
+   "category": "국내 고용행정",
+   "topic": "고용정책·감독",
+   "theme_key": "th-labor-policy",
+   "theme_label": "고용정책과 감독",
+   "region": "kr",
+   "track": "A",
+   "source_name": "고용노동부(정책브리핑)",
+   "source_title": "'안전일터 포상금' 내년 시행…고위·중대 위반 신고 500만 원",
+   "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978652",
+   "published_at": "2026-12-23",
+   "license_type": "KOGL-1",
+   "key_numbers": [
+    {
+     "label": "안전보건규칙 위반 포상금",
+     "value": "50만 원",
+     "delta": "6대 중대재해 유형",
+     "period": "2027년 1월 28일 시행"
+    },
+    {
+     "label": "고의·중대 위반 포상금",
+     "value": "500만 원",
+     "delta": "작업중지 위반·재해 은폐",
+     "period": "2027년 1월 28일 시행"
+    },
+    {
+     "label": "1인 누적 포상금",
+     "value": "5,000만 원",
+     "delta": "",
+     "period": "제도"
+    },
+    {
+     "label": "보호구 미착용 포상금",
+     "value": "5만 원",
+     "delta": "2027년 8월 1일 적용",
+     "period": "계도기간 후"
+    }
+   ],
+   "text": "고용노동부가 12월 23일 '중대재해 예방을 위한 안전일터 포상금 지급 및 운영에 관한 규정' 제정안을 행정예고했다. 내년 1월 28일부터 중대재해 위험이 있는 산업안전보건법 위반을 신고하면 유형별로 포상금을 지급한다.\n\n안전보건규칙 위반 신고에는 50만 원, 작업중지 명령 위반·산업재해 은폐 등 고의·중대한 법령 위반에는 500만 원을 지급하며 1인당 누적 5천만 원까지 받을 수 있다. 안전모·안전대 미착용은 5만 원이고 2027년 8월 1일부터 적용된다. 의견수렴은 2027년 1월 12일까지이며, 신고는 온라인 노동포털의 '안전일터 포상금 신고센터'에서만 접수한다."
+  },
+  {
+   "date": "2026-12-24",
+   "card_id": "c09",
+   "order": 9,
+   "title": "미국 도제 네트워크 5개 신설 — 견습생 1인당 최대 6,000달러 지원 연결",
+   "kicker": "첨단제조·농업·보건·조선·운송 · 목표 신규 활동 견습생 100만명",
+   "category": "해외 노동시장",
+   "topic": "AI와 직무",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "global",
+   "track": "A",
+   "source_name": "미국 노동부(DOL)",
+   "source_title": "US Department of Labor launches 5 new Registered Apprenticeship innovation networks to drive engagement, program expansion",
+   "source_url": "https://www.dol.gov/index.php/newsroom/releases/eta/eta20261222",
+   "published_at": "2026-12-22",
+   "license_type": "PUBLIC-DOMAIN",
+   "key_numbers": [
+    {
+     "label": "신설 네트워크",
+     "value": "5개",
+     "delta": "첨단제조·농업·보건·조선·운송",
+     "period": "2026년 12월"
+    },
+    {
+     "label": "견습생 1인당 지원",
+     "value": "최대 6,000달러",
+     "delta": "스폰서 직접 지급 신청 지원",
+     "period": "2026년 12월"
+    },
+    {
+     "label": "목표",
+     "value": "신규 활동 견습생 100만명",
+     "delta": "정부 제시 목표",
+     "period": "2026년 12월"
+    }
+   ],
+   "text": "미국 노동부가 12월 22일 등록도제 혁신 네트워크 5개의 출범을 발표했다.\n\n네트워크는 첨단제조·농업·보건의료·조선·운송 산업별로 기업·훈련기관·교육기관·노동단체 등을 연결하고 분기별로 만난다. 노동부 도제국은 스폰서가 견습생 1인당 최대 6,000달러의 직접 지급을 신청하는 방법도 돕는다. 정부는 신규 활동 견습생 100만명 도달을 목표로 제시했다. 킥오프 회의는 2026년 12월부터 2027년 3월까지 열린다.",
+   "carried_from": {
+    "date": "2026-12-23",
+    "card_id": "c09"
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "card_id": "c10",
+   "order": 10,
+   "title": "AI는 해고보다 채용 중단으로 온다 — 도입 기업 3분의 2가 채용 줄였다",
+   "kicker": "58개 기업 조사 · 직접 해고는 2곳뿐 · AI 귀인 감축 9만3,953건(76곳)",
+   "category": "AI·직무",
+   "topic": "AI와 직무",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "global",
+   "track": "B",
+   "source_name": "AIimpacted",
+   "source_title": "Hiring freezes, not pink slips: how AI is actually replacing jobs in 2026",
+   "source_url": "https://aiimpacted.org/blog/ai-replacing-jobs-hiring-freezes",
+   "published_at": "2026-12-19",
+   "license_type": "FACTS-ONLY",
+   "key_numbers": [
+    {
+     "label": "채용 축소 기업",
+     "value": "58곳 중 3분의 2",
+     "delta": "앤트로픽 대면 인터뷰",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "직접 해고 기업",
+     "value": "2곳",
+     "delta": "같은 조사 표본",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "AI 귀인 감축",
+     "value": "9만3,953건",
+     "delta": "76곳·2025년 1월~2026년 12월",
+     "period": "2026년 12월 19일 기준"
+    }
+   ],
+   "text": "앤트로픽의 11월 기업 조사와 AI 감축 기록 집계가 12월 19일 정리됐다.\n\n클로드를 쓰는 미국 기업 58곳, 66회 대면 인터뷰에서 3분의 2가 AI 때문에 채용을 줄였다고 답했고 AI 자동화로 직접 해고가 일어난 곳은 2곳뿐이었다. 별도 집계에서는 2025년 1월부터 2026년 12월까지 고용주가 AI를 이유로 밝힌 감축이 76곳 9만3,953건이었다. 두 수치는 세는 방식이 달라 단순 비교할 수 없지만, 신규 채용 문이 먼저 좁아진다는 방향은 같다.",
+   "carried_from": {
+    "date": "2026-12-23",
+    "card_id": "c10"
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "card_id": "c11",
+   "order": 11,
+   "title": "싱가포르 고용 +2만5,100명인데 감원은 4,890명 — 사무직 빈자리도 줄었다",
+   "kicker": "실업률 2.0% · PMET 빈자리 3만7,100개 · AI 도입 기업 26.6%",
+   "category": "해외 노동시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "track": "B",
+   "source_name": "The Business Times",
+   "source_title": "Singapore total employment growth doubles in Q3; retrenchments rise",
+   "source_url": "https://www.businesstimes.com.sg/singapore/singapore-total-employment-growth-doubles-q3-retrenchments-also-pick",
+   "published_at": "2026-12-21",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "총고용 증가",
+     "value": "2만5,100명",
+     "delta": "전 분기 1만1,400명",
+     "period": "2026년 3분기"
+    },
+    {
+     "label": "감원",
+     "value": "4,890명",
+     "delta": "다섯 분기 연속 증가",
+     "period": "2026년 3분기"
+    },
+    {
+     "label": "AI 도입 기업",
+     "value": "26.6%",
+     "delta": "1분기 21.1%",
+     "period": "2026년 3분기"
+    }
+   ],
+   "text": "싱가포르 인력부가 12월 21일 2026년 3분기 노동시장 보고서를 냈다.\n\n3분기 총고용은 2만5,100명 늘어 전 분기 1만1,400명의 두 배를 넘었지만, 감원은 4,890명으로 다섯 분기 연속 늘었다. 9월 실업률은 2.0%였고 전문·관리·기술직(PMET) 빈자리는 3만7,100개로 두 분기 연속 줄었다. AI 도입 기업 비중은 1분기 21.1%에서 3분기 26.6%로 올랐고, 도입 기업 중 채용 축소를 보고한 비중도 8.5%에서 19.9%로 올랐다.",
+   "carried_from": {
+    "date": "2026-12-23",
+    "card_id": "c11"
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "card_id": "c12",
+   "order": 12,
+   "title": "중국 청년 실업률 16.7%로 내렸지만 내년 졸업생은 1,299만명",
+   "kicker": "16~24세 16.7% · 25~29세 7.4% · 도시 전체 5.1%",
+   "category": "해외 노동시장",
+   "topic": "청년·중장년 고용",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "global",
+   "track": "B",
+   "source_name": "롄허자오바오(Lianhe Zaobao)",
+   "source_title": "China’s youth unemployment rate falls for third straight month to 16.7% in November",
+   "source_url": "https://www.zaobao.com.sg/en/news/china/chinas-youth-unemployment-rate-falls-third-straight-month-16-7-november",
+   "published_at": "2026-12-17",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "16~24세 실업률",
+     "value": "16.7%",
+     "delta": "10월 17.2%·8월 18.9%",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "25~29세 실업률",
+     "value": "7.4%",
+     "delta": "전월 대비 +0.1%포인트",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "내년 졸업생",
+     "value": "1,299만명",
+     "delta": "올해보다 +29만명",
+     "period": "2027년 전망"
+    }
+   ],
+   "text": "중국 국가통계국의 11월 연령별 실업률이 12월 17일 발표됐다.\n\n학생을 제외한 도시 16~24세 실업률은 11월 16.7%로 10월 17.2%에서 내리며 세 달 연속 하락했고 8월 18.9%보다는 낮아졌다. 다만 25~29세는 7.4%로 소폭 올랐고 도시 전체 실업률은 5.1%로 그대로였다. 교육부는 내년 대학 졸업생이 올해보다 29만명 많은 1,299만명에 이를 것으로 봤다.",
+   "carried_from": {
+    "date": "2026-12-23",
+    "card_id": "c12"
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "card_id": "c13",
+   "order": 13,
+   "title": "아일랜드 실업률 4.7%·공고는 코로나 전보다 5% 위, 임금은 물가에 밀렸다",
+   "kicker": "공고 지수 105 · 게시 임금 +3.5% · 물가 +4.2% · AI 언급 공고 15.5%",
+   "category": "해외 노동시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "track": "B",
+   "source_name": "Indeed Hiring Lab",
+   "source_title": "Irish Labour Market Snapshot — Q4 2026",
+   "source_url": "https://hiringlab.indeed.com/uk/blog/2026/12/21/irish-labour-market-snapshot-q4-2026/",
+   "published_at": "2026-12-21",
+   "license_type": "FACTS-ONLY",
+   "key_numbers": [
+    {
+     "label": "실업률",
+     "value": "4.7%",
+     "delta": "네 달째 유지",
+     "period": "2026년 12월"
+    },
+    {
+     "label": "구인 공고",
+     "value": "기준 대비 +5%",
+     "delta": "2020년 2월 1일=100",
+     "period": "2026년 12월 11일"
+    },
+    {
+     "label": "AI 언급 공고",
+     "value": "15.5%",
+     "delta": "추적 유럽 국가 중 최고",
+     "period": "2026년 12월"
+    }
+   ],
+   "text": "Indeed Hiring Lab이 12월 21일 아일랜드 노동시장 4분기 스냅샷을 냈다.\n\n12월 11일 기준 아일랜드 구인 공고는 2020년 초 기준보다 약 5% 위에 있었고 실업률은 네 달째 4.7%를 유지했다. 다만 11월까지 석 달 게시 임금은 전년 대비 3.5% 오르는 데 그쳐 11월 물가 상승률 4.2%에 못 미쳤다. 공고 중 AI를 언급한 비중은 15.5%로, 이 기관이 추적하는 유럽 국가 중 가장 높았다.",
+   "carried_from": {
+    "date": "2026-12-23",
+    "card_id": "c13"
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "card_id": "c14",
+   "order": 14,
+   "title": "유럽 최저임금 2027년 — 월 660유로부터 2,877유로, 16개국이 1월 인상",
+   "kicker": "EU 27개국 중 22개국 설정 · 체코 +11.2% · 독일 시간당 14.60유로",
+   "category": "해외 노동시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "track": "B",
+   "source_name": "Arrive",
+   "source_title": "Minimum wage in Europe 2027",
+   "source_url": "https://arrive.now/insights/minimum-wage-in-europe-2027/",
+   "published_at": "2026-12-22",
+   "license_type": "FACTS-ONLY",
+   "key_numbers": [
+    {
+     "label": "최저 구간",
+     "value": "불가리아 월 660유로",
+     "delta": "세전·전일제 환산",
+     "period": "2027년"
+    },
+    {
+     "label": "최고 구간",
+     "value": "룩셈부르크 월 2,877유로",
+     "delta": "세전·전일제 환산",
+     "period": "2027년"
+    },
+    {
+     "label": "최대 인상",
+     "value": "체코 +11.2%",
+     "delta": "월 1,000유로 첫 돌파",
+     "period": "2027년 1월"
+    }
+   ],
+   "text": "유럽 각국의 2027년 최저임금 결정이 12월 중순까지 정리됐다.\n\n2027년 EU 최저임금은 세전·전일제 월 환산으로 불가리아 660유로부터 룩셈부르크 2,877유로까지 벌어진다. EU 27개국 중 22개국이 법정 최저임금을 두고 16개국이 1월 1일 올린다. 인상 폭은 체코 11.2%가 가장 크고 독일은 시간당 14.60유로, 아일랜드는 14.94유로가 된다. 국가마다 지급 횟수와 세금·사회보험이 달라 월 환산액만으로 실수령을 비교할 수 없다.",
+   "carried_from": {
+    "date": "2026-12-23",
+    "card_id": "c14"
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "card_id": "c15",
+   "order": 15,
+   "title": "필리핀 실업률 5.7%, 더 일하고 싶은 취업자는 615만명",
+   "kicker": "실업자 302만명 · 취업자 5,016만명 · 불완전취업률 12.3%",
+   "category": "해외 노동시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "track": "B",
+   "source_name": "필리핀 통계청(PSA)",
+   "source_title": "Number of Employed Persons Rose to 50.16 Million as Labor Force Participation Increased in October 2026",
+   "source_url": "https://psa.gov.ph/content/number-employed-persons-rose-5016-million-labor-force-participation-increased-october-2026",
+   "published_at": "2026-12-09",
+   "license_type": "FACTS-ONLY",
+   "key_numbers": [
+    {
+     "label": "실업률",
+     "value": "5.7%",
+     "delta": "전년 동월 5.0%",
+     "period": "2026년 10월"
+    },
+    {
+     "label": "불완전취업률",
+     "value": "12.3%",
+     "delta": "615만명",
+     "period": "2026년 10월"
+    },
+    {
+     "label": "경제활동참가율",
+     "value": "64.3%",
+     "delta": "노동력 5,318만명",
+     "period": "2026년 10월"
+    }
+   ],
+   "text": "필리핀 통계청이 12월 9일 10월 노동력조사를 발표했다.\n\n10월 실업률은 5.7%로 전년 같은 달 5.0%보다 올랐고 실업자는 302만명이었다. 취업자는 5,016만명으로 전년보다 늘었지만, 추가 근로시간이나 더 긴 시간의 일자리를 원하는 불완전취업자는 615만명, 불완전취업률은 12.3%였다. 경제활동참가율은 64.3%로 올랐다. 일자리가 있어도 시간이 모자란 층이 두텁다.",
+   "carried_from": {
+    "date": "2026-12-23",
+    "card_id": "c15"
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "card_id": "c16",
+   "order": 16,
+   "title": "말레이시아 실업률 3.0%로 소폭 상승 — 취업자는 1,689만명 그대로",
+   "kicker": "실업자 51만6,700명 · 참가율 71.0% · 고용인구비 68.9%",
+   "category": "해외 노동시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "track": "B",
+   "source_name": "말레이시아 통계청(DOSM)",
+   "source_title": "Labour Force Statistics, October 2026",
+   "source_url": "https://www.dosm.gov.my/portal-main/release-content/labour-force-statistics-oct2026",
+   "published_at": "2026-12-11",
+   "license_type": "FACTS-ONLY",
+   "key_numbers": [
+    {
+     "label": "실업률",
+     "value": "3.0%",
+     "delta": "9월 2.9%",
+     "period": "2026년 10월"
+    },
+    {
+     "label": "취업자",
+     "value": "1,689만명",
+     "delta": "전월과 거의 동일",
+     "period": "2026년 10월"
+    },
+    {
+     "label": "경제활동참가율",
+     "value": "71.0%",
+     "delta": "전월과 동일",
+     "period": "2026년 10월"
+    }
+   ],
+   "text": "말레이시아 통계청이 12월 11일 10월 노동력 통계를 발표했다.\n\n10월 실업률은 3.0%로 9월 2.9%에서 0.1%포인트 올랐고 실업자는 51만6,700명이었다. 취업자는 1,689만명으로 거의 그대로였고 경제활동참가율은 71.0%, 고용인구비는 세 달째 68.9%였다. 임금근로자는 취업자의 74.9%인 1,265만명이었다. 큰 변화 없이 제자리인 시장이다.",
+   "carried_from": {
+    "date": "2026-12-23",
+    "card_id": "c16"
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "card_id": "c17",
+   "order": 17,
+   "title": "스페인 등록 실업자 241만8,399명 — 11월 기준 2007년 이후 최저",
+   "kicker": "전월 대비 -4,234명 · 무기계약 41.21% · 25세 미만 20만2,717명",
+   "category": "해외 노동시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "track": "B",
+   "source_name": "스페인 정부(La Moncloa·SEPE)",
+   "source_title": "Unemployment fell by 4,234 in November, bringing the total to 2,418,399 - the lowest figure for this month since 2007",
+   "source_url": "https://www.lamoncloa.gob.es/lang/en/gobierno/news/Paginas/2026/20261202-unemployment.aspx",
+   "published_at": "2026-12-02",
+   "license_type": "FACTS-ONLY",
+   "key_numbers": [
+    {
+     "label": "등록 실업자",
+     "value": "241만8,399명",
+     "delta": "전월 대비 -4,234명",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "무기계약 비중",
+     "value": "41.21%",
+     "delta": "56만9,962건",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "25세 미만 등록자",
+     "value": "20만2,717명",
+     "delta": "전월 대비 -2,256명",
+     "period": "2026년 11월"
+    }
+   ],
+   "text": "스페인 정부가 12월 2일 11월 등록 실업 통계를 발표했다.\n\n11월 말 공공고용서비스(SEPE) 등록 실업자는 241만8,399명으로 전월보다 4,234명, 전년보다 6,562명 줄었다. 25세 미만 등록자는 20만2,717명으로 전월보다 줄었다. 11월 등록 계약은 138만2,956건이었고 이 중 무기계약은 56만9,962건으로 41.21%였다. 등록 실업자는 실업률과 다른 지표라는 점을 구분해야 한다.",
+   "carried_from": {
+    "date": "2026-12-23",
+    "card_id": "c17"
+   }
+  },
   {
    "date": "2026-12-23",
    "card_id": "c01",

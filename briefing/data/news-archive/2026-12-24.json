@@ -1,0 +1,2713 @@
+{
+ "schema_version": "1.2.0",
+ "updated_at": "2026-12-24T07:12:00+09:00",
+ "date": "2026-12-24",
+ "data_status": "ok",
+ "data_status_note": null,
+ "runs": {
+  "kr-0700": {
+   "status": "ok",
+   "updated_at": "2026-12-24T07:12:00+09:00",
+   "last_ok": "2026-12-24",
+   "run_id": "br-20261224-0712"
+  },
+  "global-2300": {
+   "status": "ok",
+   "updated_at": "2026-12-23T23:00:00+09:00",
+   "last_ok": "2026-12-23",
+   "run_id": "br-20261223-2300"
+  }
+ },
+ "main_themes": [
+  {
+   "theme_id": "th-ai-job-restructuring",
+   "title": "AI 직무 재편",
+   "summary": "AI가 일을 없애는가보다 일을 다시 묶는 쪽으로 움직인다. 직무 단위가 흔들리면 상담에서 묻는 것도 직업명이 아니라 \"어떤 일 묶음을 할 수 있는가\"로 바뀐다.",
+   "updated_at": "2026-12-24T07:12:00+09:00",
+   "items": [
+    {
+     "issue_id": "iss-kr-ai-hiring-gender-2026",
+     "title": "채용에 AI 써도 결정은 사람이 — 노동부 양성평등위, 성인지 AI·노동안전 정책 제언",
+     "source": {
+      "source_name": "뉴시스(파이낸셜뉴스 전재)",
+      "source_url": "https://www.fnnews.com/news/202612231600598385"
+     },
+     "license": {
+      "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "type": "PRESS",
+      "url": null,
+      "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-24",
+      "evidence": "뉴시스 기사(파이낸셜뉴스 전재, 2026-12-23 16:00 입력)를 직접 열람(2026-12-24)해 한국고용정보원·한국노동연구원 조사 수치와 노동부 양성평등위원회 회의 내용을 확인했다. 언론사 저작권 표기만 있어 본문 복제·번역 없이 사실·수치만 새로 썼다.",
+      "attribution_text": "사실·수치 인용: 고홍주, 「\"채용에 AI 써도 결정은 사람이\"…노동부 양성평등위 제언」, 뉴시스(파이낸셜뉴스 전재, 2026.12.23)"
+     },
+     "first_seen": "2026-12-24",
+     "last_updated": "2026-12-24",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-kr-nia-ai-jobs-2026",
+     "title": "NIA, AI 전환 직업 139개 분석 — 25~29세 5개 유형 중 4개서 감소",
+     "source": {
+      "source_name": "한국지능정보사회진흥원(NIA)",
+      "source_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?bcIdx=30290&cbIdx=90549"
+     },
+     "license": {
+      "name": "공공누리 미표시(공공기관 보도자료)",
+      "type": "KOGL-NONE",
+      "url": null,
+      "scope": "공공누리 미부착·미표시 공공자료 — 원문 복제·번역 없이 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-22",
+      "evidence": "한국지능정보사회진흥원(NIA) 보도자료(2026-12-21, bcIdx=30290) 페이지와 첨부 PDF를 직접 열람(2026-12-22)했으나 공공누리 등 재이용 허용 표기가 없어 본문을 옮기지 않고 사실·수치만 새로 썼다.",
+      "attribution_text": "사실·수치 인용: 한국지능정보사회진흥원(NIA) 「생성형 AI 이용 데이터 및 직업 유형별 고용 추이 분석」(2026.12.21)"
+     },
+     "first_seen": "2026-12-22",
+     "last_updated": "2026-12-22",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-kr-ai-training-mismatch-2026",
+     "title": "AI 직업훈련 공급 불균형 — AI 엔지니어 수요 42.7% vs 훈련 공급 19.5%",
+     "source": {
+      "source_name": "브릿지경제",
+      "source_url": "https://www.viva100.com/article/20261220500358"
+     },
+     "license": {
+      "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "type": "PRESS",
+      "url": null,
+      "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-21",
+      "evidence": "브릿지경제 기사(2026-12-20 14:57 배포)를 직접 열람(2026-12-21)해 KRIVET 보고서 수치를 확인했다. 언론사 저작권 표기만 있어 사실·수치만 새로 썼다.",
+      "attribution_text": "사실·수치 인용: 권기백, 「AI 직업훈련, 앱 개발자 양성 편중」, 브릿지경제(2026.12.20)"
+     },
+     "first_seen": "2026-12-21",
+     "last_updated": "2026-12-21",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-kr-bank-ai-workforce-2026",
+     "title": "은행권 AI 전환 — AI 뱅커 1,103개 점포, 희망퇴직은 만 39세까지",
+     "source": {
+      "source_name": "조선비즈",
+      "source_url": "https://biz.chosun.com/stock/finance/2026/12/20/OMVW43UACVFWJKFLIRFKQ7KLMM/"
+     },
+     "license": {
+      "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "type": "PRESS",
+      "url": null,
+      "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-20",
+      "evidence": "조선비즈 기사(2026-12-20 06:00 입력)를 직접 열람(2026-12-20)해 은행별 희망퇴직 조건·점포 수·AI 도입 수치를 확인했다. 언론사 저작권 표기만 있어 본문 문장을 옮기지 않고 사실·수치만 우리 말로 새로 썼다.",
+      "attribution_text": "사실·수치 인용: 민서연, 「점포 줄고 AI 확산… 은행권, 희망퇴직 문턱 낮추고 보상 확대」, 조선비즈(2026.12.20)"
+     },
+     "first_seen": "2026-12-20",
+     "last_updated": "2026-12-20",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-kr-ai-basic-law-hiring-2026",
+     "title": "AI기본법 제도개선 — 채용기업 등 고영향AI 운용자 고지·사람의 감독 의무 추진",
+     "source": {
+      "source_name": "과학기술정보통신부(정책브리핑)",
+      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794479"
+     },
+     "license": {
+      "name": "공공누리 미부착(과기정통부 보도자료)",
+      "type": "KOGL-NONE",
+      "url": "https://www.kogl.or.kr/info/license.do",
+      "scope": "본문 복제·번역 금지, 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-19",
+      "evidence": "정책브리핑 전재 페이지(2026-12-19 열람)에 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」라고 고지되어 있고 공공누리 1유형 표지가 없어 트랙 B(사실·수치만)로 분류했다. 첨부 보도자료(HWPX) 원문을 대조했다.",
+      "attribution_text": "사실·수치 인용: 과학기술정보통신부 「인공지능 기본법 제도개선 방안 공청회 개최」(2026.12.18)"
+     },
+     "first_seen": "2026-12-19",
+     "last_updated": "2026-12-19",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-ilo-skills-digital-2026",
+     "title": "ILO — 기술 역량만으론 부족, 문제해결·소통·디지털 문해력이 고용 가른다",
+     "source": {
+      "source_name": "국제노동기구(ILO)",
+      "source_url": "https://www.ilo.org/resource/news/tech-skills-alone-are-not-enough-job-growth-ilo-finds"
+     },
+     "license": {
+      "name": "CC BY 4.0",
+      "type": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "ILO 뉴스 기사 본문·작업논문 요약(사진·제3자 자료 제외)",
+      "attribution_required": true,
+      "commercial_use": "allowed",
+      "modification": "allowed",
+      "verified": true,
+      "verified_at": "2026-12-18",
+      "evidence": "ILO 권리·허가 페이지(ilo.org/rights-and-permissions)의 Open Access 정책 — 2023년 5월 3일 이후 ILO 간행물·뉴스 기사는 별도 표기가 없으면 CC BY 4.0 — 을 확인했고, 기사(2026-12-18)와 작업논문 페이지(ILO Working Paper 186, 2026-12-18)를 직접 열람해 본문·수치를 확인했다. 사진은 싣지 않았다.",
+      "attribution_text": "Source: International Labour Organization, “Tech skills alone are not enough for job growth, ILO finds” (18 December 2026), CC BY 4.0"
+     },
+     "first_seen": "2026-12-18",
+     "last_updated": "2026-12-18",
+     "track": "A"
+    },
+    {
+     "issue_id": "iss-us-adp-canaries-2026",
+     "title": "ADP·스탠퍼드 카나리 — AI 고노출 직업 -0.9%, 22~25세 -3.1%",
+     "source": {
+      "source_name": "ADP 리서치(ADP Research) · 스탠퍼드 디지털경제연구소",
+      "source_url": "https://www.adpresearch.com/research/canaries-dashboard-employment-in-ai-exposed-occupations-shrank-2"
+     },
+     "license": {
+      "name": "분석 보고서(저작권자 보유) — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "type": "PRESS",
+      "url": null,
+      "scope": "분석 보고서 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-18",
+      "evidence": "ADP 리서치 분석 페이지(2026-12-17)를 직접 열람(2026-12-18)해 수치를 확인했다. ADP 저작권 표기(© 2026 ADP, Inc.)만 있고 공개 재사용 라이선스 표기가 없어 본문 문장을 옮기지 않고 사실·수치만 새로 썼다.",
+      "attribution_text": "사실·수치 인용: ADP Research Institute & Stanford Digital Economy Lab, “Canaries Dashboard: Employment in AI-exposed occupations shrank.” (December 17, 2026)"
+     },
+     "first_seen": "2026-12-18",
+     "last_updated": "2026-12-18",
+     "track": "B"
+    }
+   ]
+  },
+  {
+   "theme_id": "th-youth-employment-gap",
+   "title": "청년 고용 사각지대",
+   "summary": "취업자 총수는 늘어도 청년층만 빠지는 구조가 이어진다. 청년 고용률·구직단념·첫 일자리 정책을 한 묶음으로 보고, 상담에서는 \"몇 살이라서\"가 아니라 \"어느 업종·직무에서 빠졌는지\"를 먼저 확인한다.",
+   "updated_at": "2026-12-24T07:12:00+09:00",
+   "items": [
+    {
+     "issue_id": "iss-kr-seoul-attractive-jobs-2027",
+     "title": "서울 매력일자리 3,800명 — 전원 AI 직무교육 의무화",
+     "source": {
+      "source_name": "연합뉴스",
+      "source_url": "https://www.yna.co.kr/view/AKR20261223063800004"
+     },
+     "license": {
+      "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "type": "PRESS",
+      "url": null,
+      "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-24",
+      "evidence": "연합뉴스 기사(2026-12-23 11:15 송고, 무단 전재·AI 학습 금지 표기)를 직접 열람(2026-12-24)해 서울시 발표 수치를 확인했다. 본문 복제·번역 없이 사실·수치만 새로 썼다.",
+      "attribution_text": "사실·수치 인용: 김동규, 「서울시, 내년 매력일자리 3천800명 선발…AI 직무교육 의무화」, 연합뉴스(2026.12.23)"
+     },
+     "first_seen": "2026-12-24",
+     "last_updated": "2026-12-24",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-kr-youth-jobs-79-2027",
+     "title": "청년 일자리·훈련 79만 명 — 도약장려금 비수도권 2년 최대 1,800만 원",
+     "source": {
+      "source_name": "뉴스1(파이낸셜뉴스 전재)",
+      "source_url": "https://www.fnnews.com/news/202612221035575570"
+     },
+     "license": {
+      "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "type": "PRESS",
+      "url": null,
+      "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-23",
+      "evidence": "파이낸셜뉴스 전재 뉴스1 기사(2026-12-22 10:35 입력, 저작권자 뉴스1코리아)를 직접 열람(2026-12-23)해 수치를 확인했다. 언론사 저작권 표기만 있어 본문 복제·번역 없이 사실·수치만 새로 썼다.",
+      "attribution_text": "사실·수치 인용: 김우진, 「청년 10명 중 9명에 일자리 지원…내년 79만명 민간 취업 돕는다」, 뉴스1(2026.12.22)"
+     },
+     "first_seen": "2026-12-23",
+     "last_updated": "2026-12-23",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-kr-first-career-project-2027",
+     "title": "교육부, 대학생 첫 경력 지원 — 6만 명·4,650억·월 230만 원",
+     "source": {
+      "source_name": "교육부(정책브리핑)",
+      "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978416"
+     },
+     "license": {
+      "name": "공공누리 제1유형(출처표시)",
+      "type": "KOGL-1",
+      "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+      "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+      "attribution_required": true,
+      "commercial_use": "allowed",
+      "modification": "allowed",
+      "verified": true,
+      "verified_at": "2026-12-22",
+      "evidence": "정책브리핑 정책뉴스 페이지(2026-12-22 열람) 하단에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지·1유형 배지를 직접 확인했다. 본문의 사진 캡션(뉴스1 무단 전재 금지)은 넣지 않고 텍스트만 이용했다.",
+      "attribution_text": "출처: 교육부 「대학생 6만 명, 월 230만 원 지원받고 첫 경력 쌓는다」(2026.12.21), 공공누리 제1유형. 텍스트만 이용했습니다."
+     },
+     "first_seen": "2026-12-22",
+     "last_updated": "2026-12-22",
+     "track": "A"
+    },
+    {
+     "issue_id": "iss-kr-youth-labor-transition-2026",
+     "title": "청년 노동시장 8년 추적 — 저소득 5명 중 1명 지속, 고소득 진입률 9.7%",
+     "source": {
+      "source_name": "국가데이터처",
+      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794709"
+     },
+     "license": {
+      "name": "공공누리 제1유형(출처표시)",
+      "type": "KOGL-1",
+      "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+      "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+      "attribution_required": true,
+      "commercial_use": "allowed",
+      "modification": "allowed",
+      "verified": true,
+      "verified_at": "2026-12-22",
+      "evidence": "정책브리핑 페이지(2026-12-22 열람)에서 「이 자료는 국가데이터처의 보도자료를 전재하여 제공함을 알려드립니다」와 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지·1유형 배지를 직접 확인했다. 첨부 PDF 보도자료 본문도 직접 대조했다. 사진·이미지는 제외.",
+      "attribution_text": "출처: 국가데이터처 「2017~2024년 소득이동통계 청년층 노동시장 이행기 분석 결과」(2026.12.21), 공공누리 제1유형. 텍스트만 이용했습니다."
+     },
+     "first_seen": "2026-12-22",
+     "last_updated": "2026-12-22",
+     "track": "A"
+    },
+    {
+     "issue_id": "iss-kr-saengsaeng-employment-taskforce-2026",
+     "title": "정부 '상생고용추진단' 신설 — 정년연장 업종·세대별 영향 점검·청년·고령층 상생 고용",
+     "source": {
+      "source_name": "연합뉴스",
+      "source_url": "https://www.yna.co.kr/view/AKR20261220050700001"
+     },
+     "license": {
+      "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "type": "PRESS",
+      "url": null,
+      "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-21",
+      "evidence": "연합뉴스 기사(2026-12-20 19:46 송고)를 직접 열람(2026-12-21)해 확인했다. 언론사 저작권 표기만 있어 사실·수치만 새로 썼다.",
+      "attribution_text": "사실·수치 인용: 김정진·안정훈, 「당정 \"정년연장 영향 종합점검…청년·고령층 상생책 마련\"」, 연합뉴스(2026.12.20)"
+     },
+     "first_seen": "2026-12-21",
+     "last_updated": "2026-12-21",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-kr-youth-work-experience-2027",
+     "title": "청년 일경험 2027년 예산 2,533억·4.2만명 — 6개월 장기 인턴·ESG맞춤지원형 신설",
+     "source": {
+      "source_name": "고용노동부",
+      "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20438"
+     },
+     "license": {
+      "name": "공공누리 미부착(고용노동부 보도자료)",
+      "type": "KOGL-NONE",
+      "url": "https://www.kogl.or.kr/info/license.do",
+      "scope": "본문 복제·번역 금지, 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-19",
+      "evidence": "고용노동부 보도자료 원문(2026-12-18 등록, 2026-12-19 열람)에는 공공누리 표지가 없고, 정책브리핑 전재 페이지에도 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」라고 고지되어 있어 트랙 A에서 빼고 트랙 B(사실·수치만)로 분류했다.",
+      "attribution_text": "사실·수치 인용: 고용노동부 「청년이 원하는 일경험 민·관이 함께 늘려간다」(2026.12.18)"
+     },
+     "first_seen": "2026-12-19",
+     "last_updated": "2026-12-19",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-us-strada-entry-level-2026",
+     "title": "Strada 고용주 설문 — AI로 신입 채용 늘었다 56% vs 줄었다 11%",
+     "source": {
+      "source_name": "스트라다 교육재단(Strada Education Foundation)",
+      "source_url": "https://www.strada.org/stories/entry-level-hiring-in-the-ai-era-from-ai-agents-to-a-shifting-career-ladder"
+     },
+     "license": {
+      "name": "공개 라이선스 미표기 보고서(미국 비영리 재단 설문) — 사실·수치만",
+      "type": "KOGL-NONE",
+      "url": null,
+      "scope": "미국 스트라다 교육재단 보고서·보도자료 — 재사용 허용 공개 라이선스 표기가 없어 본문 복제·번역 없이 사실·수치만 사용",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-18",
+      "evidence": "스트라다 교육재단 보고서 페이지와 보도자료(2026-12-17)를 직접 열람(2026-12-18). 재사용을 허용하는 공개 라이선스 표기가 없어 본문 문장을 옮기지 않고 사실·수치만 우리 말로 새로 썼다.",
+      "attribution_text": "사실·수치 인용: Strada Education Foundation, “Entry-Level Hiring in the AI Era: From AI Agents to a Shifting Career Ladder — Fall 2026 Employer Survey” (December 17, 2026)"
+     },
+     "first_seen": "2026-12-18",
+     "last_updated": "2026-12-18",
+     "track": "B"
+    }
+   ]
+  },
+  {
+   "theme_id": "th-employment-indicators-ui",
+   "title": "고용 지표·실업급여 변화",
+   "summary": "구인·실업·고용보험·임금 지표와 실업급여 수급 조건이 함께 움직인다. 수치 하나가 아니라 지표 간 방향이 어긋나는 지점을 읽어야 상담에서 \"지금 지원해도 되는가\"를 판단할 수 있다.",
+   "updated_at": "2026-12-23T07:15:00+09:00",
+   "items": [
+    {
+     "issue_id": "iss-kr-job-seeker-allowance-2027",
+     "title": "국민취업지원제도 구직촉진수당 월 65만원 — 2027년 1월부터, 청년 첫취업지원에도 같은 금액",
+     "source": {
+      "source_name": "고용노동부",
+      "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20433"
+     },
+     "license": {
+      "name": "공공누리 미부착(고용노동부 보도자료)",
+      "type": "KOGL-NONE",
+      "url": "https://www.kogl.or.kr/info/license.do",
+      "scope": "본문 복제·번역 금지, 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-18",
+      "evidence": "고용노동부 보도자료 원문(2026-12-17 등록)과 정책브리핑 전재 페이지를 직접 열람했다. 해당 페이지 하단은 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」로 공공누리 표지가 없어 트랙 A에서 빼고 트랙 B(사실·수치만)로 분류했다.",
+      "attribution_text": "사실·수치 인용: 고용노동부 「울산 남구 고용위기 선제대응지역 1년 연장, 국민취업지원제도 구직촉진수당 인상」(2026.12.17)"
+     },
+     "first_seen": "2026-12-18",
+     "last_updated": "2026-12-18",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-kr-income-based-ui-2027",
+     "title": "2027년 1월 소득기반 고용보험 시행 — 월 80만원이 가입 기준, 보수 합산 허용",
+     "source": {
+      "source_name": "뉴스핌",
+      "source_url": "https://www.newspim.com/news/view/20261214001170"
+     },
+     "license": {
+      "name": "언론사 기사(저작권자 보유)",
+      "type": "PRESS",
+      "url": null,
+      "scope": "본문 복제·번역 금지, 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-15",
+      "evidence": "원문 기사 페이지를 직접 열람(2026-12-15). 기사 문장을 옮기지 않고 사실·수치만 새로 썼다(직접인용 0).",
+      "attribution_text": "사실·수치 인용: 뉴스핌 「[60초 노동정책] 내년부터 '월 80만원' 소득 있으면 고용보험 가입」(2026.12.15)"
+     },
+     "first_seen": "2026-12-15",
+     "last_updated": "2026-12-23",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-us-ui-cyberattack-2026",
+     "title": "AI 기반 공격으로 미 17개 주 실업보험 시스템 중단 — 감찰국 형사수사",
+     "source": {
+      "source_name": "The Record (Recorded Future News)",
+      "source_url": "https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident"
+     },
+     "license": {
+      "name": "언론사 기사(저작권자 보유)",
+      "type": "PRESS",
+      "url": null,
+      "scope": "본문 복제·번역 금지, 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-12",
+      "evidence": "원문 기사 페이지를 직접 열람(2026-12-12). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다. 트랙 B 규칙(본문 복제·번역 금지, 직접인용 15단어 이내)에 따라 직접인용 없이 수치만 정리했다.",
+      "attribution_text": "사실·수치 인용: The Record (Recorded Future News), “US Labor Department coordinating with states after cyberattacks on unemployment systems” (2026.12.11)"
+     },
+     "first_seen": "2026-12-12",
+     "last_updated": "2026-12-12",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-us-productivity-labor-share-2026q3",
+     "title": "미국 3분기 생산성 +4.9% — 노동소득분배율 52.7%, 1947년 이후 최저",
+     "source": {
+      "source_name": "미국 노동통계국(BLS)",
+      "source_url": "https://www.bls.gov/news.release/prod2.nr0.htm"
+     },
+     "license": {
+      "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
+      "type": "PUBLIC-DOMAIN",
+      "url": "https://www.bls.gov/opub/copyright-information.htm",
+      "scope": "보도자료 텍스트와 표의 수치(사진·일러스트·BLS 엠블럼 제외)",
+      "attribution_required": true,
+      "commercial_use": "allowed",
+      "modification": "allowed",
+      "verified": true,
+      "verified_at": "2026-12-08",
+      "evidence": "미국 노동통계국 저작권 안내(https://www.bls.gov/opub/copyright-information.htm, 2026-12-08 직접 확인): 'BLS가 발간하는 모든 자료는 퍼블릭 도메인이며 특별한 허가 없이 자유롭게 쓸 수 있고, 출처로 BLS를 밝혀 달라. BLS 엠블럼은 등록상표로 사용 금지.' 원문 재게시·AI 한국어 번역 허용으로 판정했습니다.",
+      "attribution_text": "Source: U.S. Bureau of Labor Statistics, “Productivity and Costs, Third Quarter 2026, Revised,” USDL 26-1763 (December 8, 2026)."
+     },
+     "first_seen": "2026-12-08",
+     "last_updated": "2026-12-08",
+     "track": "A"
+    },
+    {
+     "issue_id": "iss-kr-pes-spending-oecd-2026",
+     "title": "공공고용서비스 지출 GDP 0.065% — OECD 평균의 절반, 상담·알선 확충 과제",
+     "source": {
+      "source_name": "더파워(한국고용정보원 OECD 30개국 비교)",
+      "source_url": "https://www.thepowernews.co.kr/view.php?ud=202612021447213245de3f0aa1be_7"
+     },
+     "license": {
+      "name": "언론사 기사(저작권자 보유)",
+      "type": "PRESS",
+      "url": null,
+      "scope": "본문 복제·번역 금지, 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-08",
+      "evidence": "더파워 기사(기사입력 2026.12.07 08:50) 하단 저작권 고지 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
+      "attribution_text": "출처: 더파워 「실업 지원은 OECD 수준인데 재취업 지원은 절반…한국 고용정책의 불균형」(2026.12.7)"
+     },
+     "first_seen": "2026-12-08",
+     "last_updated": "2026-12-08",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-kr-retirement-rule-2026",
+     "title": "정년제 둔 사업장 23.1% — 30인 미만 20.8%, 300인 이상 95.1%(고용부 사업체노동력조사 부가조사)",
+     "source": {
+      "source_name": "연합뉴스",
+      "source_url": "https://www.yna.co.kr/view/AKR20261204138700530"
+     },
+     "license": {
+      "name": "언론사 기사(저작권자 보유)",
+      "type": "PRESS",
+      "url": null,
+      "scope": "본문 복제·번역 금지, 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-06",
+      "evidence": "연합뉴스 기사(송고 2026.12.6. 06:01) 하단 저작권 고지 확인 — 본문을 옮기지 않고 사실·수치만 새로 썼습니다.",
+      "attribution_text": "출처: 연합뉴스 「정년연장 혜택도 양극화 우려…30인미만 사업장 79% 정년제 없어」(2026.12.6)"
+     },
+     "first_seen": "2026-12-06",
+     "last_updated": "2026-12-06",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-us-ic-final-rule-2026",
+     "title": "미국 근로자·독립계약자 구분 최종규칙 — 핵심 2요소·사례 14개(미 노동부)",
+     "source": {
+      "source_name": "미국 노동부 임금시간국(DOL WHD)",
+      "source_url": "https://www.dol.gov/newsroom/releases/whd/whd20261119"
+     },
+     "license": {
+      "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
+      "type": "PUBLIC-DOMAIN",
+      "url": "https://www.dol.gov/general/aboutdol/copyright",
+      "scope": "본문 텍스트(제3자 저작물·이미지 제외)",
+      "attribution_required": true,
+      "commercial_use": "allowed",
+      "modification": "allowed",
+      "verified": true,
+      "verified_at": "2026-11-20",
+      "evidence": "미국 노동부 저작권 안내(https://www.dol.gov/general/aboutdol/copyright, 2026-11-20 직접 확인): '연방정부가 만든 자료는 원칙적으로 퍼블릭 도메인이며 허락 없이 사용·복제·배포할 수 있다'(DOL의 사전 허가 불필요, 제3자 저작물·이미지 제외). 미국 저작권법 17 U.S.C. §105.",
+      "attribution_text": "Source: U.S. Department of Labor, Wage and Hour Division, “US Department of Labor announces final rule clarifying employee, independent contractor status under federal wage and hour laws” (November 19, 2026)"
+     },
+     "first_seen": "2026-11-20",
+     "last_updated": "2026-11-20",
+     "track": "A"
+    }
+   ]
+  }
+ ],
+ "keywords": [
+  {
+   "word": "일자리",
+   "count": 22
+  },
+  {
+   "word": "청년 고용",
+   "count": 7
+  },
+  {
+   "word": "직업훈련",
+   "count": 5
+  },
+  {
+   "word": "AI",
+   "count": 6
+  },
+  {
+   "word": "임금",
+   "count": 4
+  },
+  {
+   "word": "미국",
+   "count": 1
+  },
+  {
+   "word": "유럽",
+   "count": 1
+  }
+ ],
+ "items": [
+  {
+   "id": "n20261224-01",
+   "issue_id": "iss-kr-youth-tax-credit-2026",
+   "theme_id": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-24T07:12:00+09:00",
+   "run_id": "br-20261224-0712",
+   "headline": true,
+   "published_at": "2026-12-23T18:18:00+09:00",
+   "source": {
+    "source_name": "국세청(정책브리핑)",
+    "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978646",
+    "country": "KR",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-24",
+     "evidence": "정책브리핑 정책뉴스 페이지(2026-12-24 열람) 하단에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지를 직접 확인했다. 본문의 사진·이미지·일러스트·동영상은 정책브리핑이 저작권을 보유하지 않아 제외했다.",
+     "attribution_text": "출처: 대한민국 정책브리핑 「중소기업 취업 청년, 5년 간 소득세 90% 감면…연 200만 원 한도」(2026.12.23), 공공누리 제1유형. 텍스트만 이용했습니다."
+    }
+   },
+   "title_original": "중소기업 취업 청년, 5년 간 소득세 90% 감면…연 200만 원 한도",
+   "body_original": "감면 대상 중소기업에 취업한 청년은 취업한 날부터 5년 동안 연간 200만 원 한도에서 소득세의 90%를 감면받을 수 있다.\n\n총급여 8000만 원 이하인 무주택 세대주 등이 요건을 갖춘 주택에 월세로 거주하면 연 1000만 원 한도에서 월세액의 15~17%를 세액공제받을 수 있다. 전세자금 대출 원리금과 주택청약종합저축 납입액도 일정 요건을 충족하면 소득공제가 가능하다.\n\n국세청은 사회 초년생 청년들의 경제적 부담을 덜어주기 위한 취업·주거·혼인 관련 연말정산 공제·감면 내용을 안내하고, 주요 항목을 쉽게 설명한 '사회 초년생 청년을 위한 연말정산 가이드'를 발간했다고 23일 밝혔다.\n\n◆ 중소기업 취업 청년 소득세 감면\n\n청년 근로자의 나이 요건은 만 15세 이상부터 34세 이하까지이며, 군 경력자는 현 나이에서 복무기간만큼 빼서 계산한다.\n\n이직하더라도 감면을 받았던 이전 회사의 취업일부터 기간 중단 없이 5년 동안 감면을 적용받을 수 있다.\n\n근로자는 급여·재무 담당자에게 회사가 감면대상인지 확인한 뒤 중소기업 취업자 소득세 감면신청서를 회사에 내고, 필요한 경우 병역 복무기간 증명서류를 첨부한다.\n\n◆ 월세·전세·청약저축 공제\n\n총급여 8000만 원 이하인 무주택 세대주(일정요건 배우자 포함)가 기준시가 4억 원 이하 또는 국민주택규모(85㎡) 이하 주택에 거주하면 월세액 세액공제를 받을 수 있다.\n\n주거용 오피스텔과 고시원도 공제대상 주택에 포함된다.\n\n공제 대상 월세액은 연 1000만 원 한도이며, 공제율은 총급여 5500만 원 이하인 경우 17%, 5500만 원 초과 8000만 원 이하인 경우 15%다.\n\n공제를 받으려면 임대차계약증서 사본과 계좌이체 영수증이나 무통장 입금증 등 월세 지급 증명서류를 연말정산 기간에 회사에 내면 된다.\n\n다만 월세액 세액공제 요건을 충족하지 못한 근로자는 현금영수증을 발급받아 신용카드 등 소득공제(30%)를 받을 수 있다.\n\n오는 31일 현재 무주택 세대주인 근로자가 전세금이나 월세보증금 등을 금융기관 등에서 대출받았다면 원리금 상환액의 40%를 소득공제받을 수 있다.\n\n공제대상은 국민주택규모(85㎡) 이하 주택이며 주거용 오피스텔도 포함된다.\n\n주택임차자금차입금 원리금상환액 소득공제와 주택마련저축 소득공제는 합산해 연간 400만 원까지 공제받을 수 있다.\n\n총급여 7000만 원 이하인 근로자가 1월 1일부터 12월 31일까지 계속 무주택인 세대주로서 본인 명의 주택청약종합저축에 납입했다면 납입액(연간 300만 원 한도)의 40%를 소득공제받는다.\n\n지난해 1월 1일 이후 납입분부터는 무주택 세대주의 배우자도 요건을 충족하면 본인이 납입한 청약저축 납입액을 공제받을 수 있다.\n\n임차자금과 청약저축 공제는 각각 연말정산 간소화 자료 또는 금융기관의 주택자금상환증명서와 주택마련저축납입증명서 중 해당 서류를 회사에 제출하면 된다.\n\n◆ 혼인·출산·입양 세액공제\n\n2024~2026년 중 혼인신고를 한 근로자는 1인당 50만 원의 세액공제를 받을 수 있으며, 맞벌이 부부는 합산해 최대 100만 원을 공제받을 수 있다.\n\n초혼과 재혼 모두 생애 한 번만 받을 수 있으며 사실혼은 제외된다.\n\n1월 1일부터 12월 31일까지 출산·입양신고를 한 자녀가 있으면 자녀 순서에 따라 ▲첫째 30만 원 ▲둘째 50만 원 ▲셋째 이상 70만 원을 세액공제받을 수 있다.\n\n혼인과 출산·입양 세액공제는 연말정산 간소화 서비스에서 자료를 제공하지 않으므로 행정복지센터에서 각각 혼인관계증명서나 가족관계증명서를 발급받아 회사에 내야 한다.\n\n◆ 사회 초년생 청년을 위한 연말정산 가이드 발간\n\n국세청은 청년들이 많이 받는 비과세·공제 항목을 쉽게 설명한 '사회 초년생 청년을 위한 연말정산 가이드'를 발간했다.\n\n가이드에는 출산지원금 비과세와 월세액 세액공제 등에 대한 설명과 함께 공제 가능 여부를 스스로 확인할 수 있는 체크리스트를 담았다.\n\n책자는 올해 12월 중 전국 세무서와 청년센터 251개(광역센터 17개 포함)에 배포될 예정이며, 국세청 누리집(www.nts.go.kr) 에서 전자책을 내려받을 수도 있다.\n\n그 밖에 궁금한 점은 국세청 누리집의 연말정산 종합안내를 참고하거나 국세상담센터(국번 없이 126)에 문의하면 된다.\n\n자주 묻는 질문과 답변(FAQ)\n\n◆ 중소기업 취업자 소득세 감면\n\nQ1. 중소기업 유예기간 중 취업한 근로자도 소득세 감면을 받을 수 있나요?\n\n중소기업 유예기간에 취업한 사람도 다른 요건을 충족하는 경우 소득세 감면을 적용받을 수 있습니다.\n\nQ2. 이전 회사에서 감면신청을 한 청년이 회사를 이직하는 경우 감면 기간은 어떻게 되나요?\n\n이전 중소기업에서 소득세 감면받은 사람이 요건 충족하는 다른 중소기업에 취업하는 경우에는 소득세를 감면받은 최초 취업일로부터 기간 중단 없이 감면 기간을 계산합니다.\n\n예를 들어, 2024년 3월 중소기업에 취업해 소득세 감면을 받던 청년이 퇴사 후 2026년 4월 다른 중소기업으로 취업하면 2024년 3월부터 2029년 3월까지 5년 간 소득세를 감면받을 수 있습니다.\n\nQ3. 이전 회사에서 감면 신청을 하지 않은 경우에는?\n\n이전 중소기업에서 소득세 감면을 받지 못하고 퇴사한 사람이 요건을 충족하는 다른 중소기업에 취업한 경우에는 다른 중소기업에 취업한 날부터 감면 기간을 계산합니다.\n\n예를 들어 2025년 2월 중소기업에 취업했으나 소득세 감면을 받지 못한 청년이 최사 후 2026년 5월 다른 중소기업에 취업한 경우, 2026년 5월부터 2031년 5월까지 소득세를 감면받습니다.\n\n◆ 월세액 및 주택청약종합저축 등 공제\n\nQ4. 월세액 세액공제를 위한 요건 중 기준시가 판단 시점은 언제인지? 그리고 국가와 지자체에서 지원받는 월세액이 있는 경우에도 월세액 세액공제를 받을 수 있는지?\n\n월세액 세액공제 요건 중 임차주택의 기준시가(4억 원)는 임대차예약 체결일 기준으로 판단합니다. 그리고 국가 및 지자체에서 지원받는 월세액 상당액은 월세액 세액공제 대상금액에서 제외합니다.\n\nQ5 . 공동으로 소유하고 있는 상속주택(본인 지분 60%, 동생 지분 40%)이 있는 경우 원리금 상환액 공제가 가능한지?\n\n상속주택은 지분이 가장 큰 상속인이 주택을 소유하고 있는 것으로 봅니다. 따라서, 무주택자에 해당하지 않아 공제받을 수 없습니다.\n\nQ6 . 임대차계약을 갱신하면서 추가로 전세자금을 금융기관으로부터 대출받는 경우에도 원리금 상환액 공제가 가능한지?\n\n가능합니다. 다만, 금융기관 차입 시 임대차계약 연장일 또는 갱신일로부터 전후 3개월 이내에 차입한 금액이어야 합니다.\n\nQ7 . 주택을 취득할 수 있는 권리(분양권, 조합입주권 등)를 보유한 경우 주택마련저축 공제가 가능한지?\n\n가능합니다. 주택법상 주택의 범위에 포함되지 않아 다른 요건을 충족한다면 공제받을 수 있습니다.\n\n◆ 혼인 및 출산 · 입양 세액공제\n\nQ8 . 결혼식을 한 사람들은 그해 연말정산에서 공제받을 수 있나요?\n\n결혼식이 아닌, 해당 과세기간에 혼인신고를 해야 공제받을 수 있습니다.\n\nQ9 . 혼인세액공제를 받은 40세 A씨(재혼)와 초혼인 35세 B씨가 올해 3월 혼인신고를 했다면 세액공제 금액은?\n\n2027년('26년 귀속) 연말정산 시 B만 50만 원 세액공제를 받을 수 있습니다.\n\nQ10. 맞벌이 부부고, 자녀의 나이가 11세, 9세, 6개월(2026년 출산)인 경우, 027년 연말정산 때 출산 세액공제액은 얼마인지?\n\n공제대상 자녀가 첫째면 연 30만 원, 공제대상 자녀가 둘때면 연 50만 원, 셋째면 연 70만 원이므로 예상 세액공제액은 70만 원입니다.\n\n문의: 국세청 원천세과(044-204-3347)",
+   "topics": [
+    "고용·정책",
+    "취업시장"
+   ],
+   "keywords": [
+    "청년 고용",
+    "일자리",
+    "임금"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261224-02",
+   "issue_id": "iss-kr-social-enterprise-2026",
+   "theme_id": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-24T07:12:00+09:00",
+   "run_id": "br-20261224-0712",
+   "headline": true,
+   "published_at": "2026-12-23T15:22:00+09:00",
+   "source": {
+    "source_name": "고용노동부(정책브리핑)",
+    "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978609",
+    "country": "KR",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-24",
+     "evidence": "정책브리핑 정책뉴스 페이지(2026-12-24 열람) 하단에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지를 직접 확인했다. 본문의 사진·이미지·일러스트·동영상은 정책브리핑이 저작권을 보유하지 않아 제외했다.",
+     "attribution_text": "출처: 대한민국 정책브리핑 「올해 사회적기업 309곳 신규 인증…전년 대비 46% 증가」(2026.12.23), 공공누리 제1유형. 텍스트만 이용했습니다."
+    }
+   },
+   "title_original": "올해 사회적기업 309곳 신규 인증…전년 대비 46% 증가",
+   "body_original": "올해 사회적기업이 309곳 신규로 인증받는 등 다시 활력을 찾고 있다.\n\n고용노동부는 23일 제4차 사회적기업육성전문위원회 심의를 거쳐 신규 인증한 169개소를 포함해, 올해 총 309개 사회적기업을 신규 인증했다고 밝혔다.\n\n이는 전년 211개소 대비 46.4% 증가한 수치로, 2022년 이후 감소세를 보이던 신규 인증 규모가 올해 증가세로 전환됐다.\n\n이에 따라 전체 인증 사회적기업 수도 3874개소로 증가했다.\n\n향후 사회적기업으로 성장할 수 있는 고용노동부형 예비사회적기업도 올해 두 차례 걸친 심의를 통해 총 146개소를 신규 지정했다.\n\n이는 전년 19개소의 7.7배 수준이자, 최근 5년간 가장 큰 규모다. 새로운 사회적기업의 발굴·육성 생태계가 다시 활성화되는 모습이다.\n\n사회적기업이 추구하는 사회적 목적도 다양해지고 있다.\n\n올해 신규 인증 사회적기업은 취약계층에 일자리를 제공하는 일자리제공형이 173개소(56.0%)로 높은 비중을 보였으나, 사회서비스제공 목적(18.1%)과 지역사회공헌 목적(16.8%)의 사회적기업 비중도 35%에 달했다.\n\n신규 고용노동부형 예비사회적기업은 창의·혁신형이 43개소(29.4%)로 가장 많았고 일자리제공형 39개소(26.7%), 사회서비스제공형 36개소(24.7%), 지역사회공헌형 27개소(18.5%) 순으로 나타났다.\n\n올해 신규 인증 사회적기업들 중 ㈜우쥬러브는 폐플라스틱을 수거·가공해 재생 판재 등으로 전환하는 기업이다.\n\n제품 제작 과정에서 발생하는 자투리 소재를 재활용하고 분해와 재조립이 가능한 제품을 설계하는 등 자원순환형 사업모델을 통해 환경문제 해결에 기여하고 있다.\n\n㈜워싱맘팩토리는 다회용기 대여 및 세척사업을 통해 환경문제 해결과 취약계층 일자리 창출을 함께 실현하고 있다.\n\n전체 근로자 10명 중 장애인 4명, 고령자 3명 등 7명의 취약계층을 고용하고 있으며 중증장애인 근로자에게도 최저임금 이상의 임금을 지급하는 등 취약계층의 경제적 자립을 지원하고 있다.\n\n고용노동부는 사회적기업이 지속 가능한 기업으로 성장할 수 있도록 창업지원, 인건비 지원, 온·오프라인 판로 개척, 맞춤형 경영 컨설팅, 민간투자 유치 등 지원을 강화해 나갈 계획이다.\n\n김영훈 노동부 장관은 \"올해 사회적기업 신규 인증이 증가세로 전환되고, 다양한 사회문제를 해결할 잠재력을 가진 예비사회적기업도 크게 늘었다는 점에서 의미가 크다\"라며 \"앞으로도 혁신적 사업 모델을 가진 사회적기업을 적극 발굴하고 육성해 나가는 정책에 더욱 힘쓰겠다\"라고 밝혔다.\n\n문의: 고용노동부 사회적기업과(044-202-7430)",
+   "topics": [
+    "고용·정책"
+   ],
+   "keywords": [
+    "일자리"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261224-03",
+   "issue_id": "iss-kr-safety-reward-2026",
+   "theme_id": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-24T07:12:00+09:00",
+   "run_id": "br-20261224-0712",
+   "headline": true,
+   "published_at": "2026-12-23T18:00:00+09:00",
+   "source": {
+    "source_name": "고용노동부(정책브리핑)",
+    "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978652",
+    "country": "KR",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-24",
+     "evidence": "정책브리핑 정책뉴스 페이지(2026-12-24 열람) 하단에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지를 직접 확인했다. 본문의 사진·이미지·일러스트·동영상은 정책브리핑이 저작권을 보유하지 않아 제외했다.",
+     "attribution_text": "출처: 대한민국 정책브리핑 「'안전일터 포상금' 내년 시행…고위·중대 위반 신고 500만 원」(2026.12.23), 공공누리 제1유형. 텍스트만 이용했습니다."
+    }
+   },
+   "title_original": "'안전일터 포상금' 내년 시행…고위·중대 위반 신고 500만 원",
+   "body_original": "내년 1월 28일부터 중대재해 위험이 있는 산업안전보건법 위반행위를 신고하면 위반 유형에 따라 5만 원에서 최대 500만 원의 '안전일터 포상금'이 지급된다.\n\n중대재해로 이어질 가능성이 높은 안전보건규칙 위반 신고 시에는 50만 원, 작업중지 명령 위반이나 산업재해 은폐 등 고의·중대한 법령 위반 신고 시에는 500만 원을 지급한다.\n\n신고자는 위반행위의 일시·장소·내용과 사진 또는 동영상 등 증거자료를 제출해야 하며, 노동감독관이 법 위반을 확인하고 시정 등 필요한 조치가 이뤄진 뒤 지급한다.\n\n고용노동부는 '중대재해 예방을 위한 안전일터 포상금 지급 및 운영에 관한 규정' 제정안을 내년 1월 12일까지 행정예고한다고 23일 밝혔다.\n\n제정안에는 내년 1월 28일 시행 예정인 안전일터 포상금 제도의 지급 대상 위반행위와 포상금액, 지급 기준 등이 담겼다.\n\n◆ 지급 대상 및 포상금액\n\n지급 대상은 '산업안전보건기준에 관한 규칙'(안전보건규칙) 위반행위와 고의·중대한 법령위반으로 나뉜다.\n\n안전보건규칙 위반행위 중 중대재해 위험이 있는 행위들을 선별했다.\n\n최근 5년간의 중대재해 발생 현황을 바탕으로 하되 사진·영상으로 위반 여부를 확인할 수 있는지와 국민이 쉽게 알아볼 수 있는지를 함께 고려했다.\n\n중대재해로 이어질 가능성이 높은 안전보건규칙 위반행위에는 50만 원의 포상금을 지급한다.\n\n떨어짐, 끼임, 부딪힘, 깔림·뒤집힘, 맞음, 화재 등 6대 중대재해 유형으로 한정했다.\n\n높은 곳에서 추락 방지조치 없이 작업하게 한 경우, 기계의 끼임 위험 부위에 덮개를 설치하지 않은 경우 등이 해당한다.\n\n떨어짐 사고에서 노동자의 생명을 지키는 마지막 수단인 안전모·안전대 미착용도 포상금 대상에 포함했다.\n\n노동감독관은 사업주가 적절한 보호구를 지급하고 착용을 지시했는지부터 확인한다.\n\n그렇지 않았다면 사업주 의무 위반으로 처리하고, 사업주의 지급 및 지시에도 불구하고 노동자가 착용하지 않았다면 노동자에게 과태료를 부과한 뒤 신고인에게 5만 원을 지급한다.\n\n고의·중대한 법령 위반에는 500만 원을 지급한다.\n\n고용노동부 장관의 사용중지 명령이나 작업중지 명령을 위반한 경우와 산업재해를 은폐한 경우가 해당한다.\n\n포상금은 1인당 누적 5000만 원까지 지급한다.\n\n같은 위반행위를 여러 사람이 신고하면 가장 먼저 접수된 신고 1건에만 지급하며, 제도 시행일인 내년 1월 28일 이후 발생한 위반행위부터 포상금 지급 대상이 된다.\n\n다만, 노동자의 안전모 착용 의무 위반은 계도기간을 거쳐 2027년 8월 1일 이후 발생한 위반행위부터 포상금 지급 대상이 될 예정이다.\n\n◆ 지급 기준 및 제외\n\n신고만으로 포상금을 지급하지 않고 법 위반행위를 확인하고 안전조치 등 필요한 조치가 이루어진 뒤에 지급한다.\n\n안전보건규칙 위반 신고는 노동감독관이 ▲시정지도 후 사업주의 시정 이행 등 위험요인 개선을 확인한 때 ▲처분으로서 시정조치 명령을 내린 때 ▲과태료를 부과한 때 등에만 포상금을 지급한다.\n\n시정지도를 받은 사업장에서 위반을 시정한 것이 확인되면 처벌 없이 종결할 수 있고 이 경우에도 신고인에게는 포상금이 지급될 수 있다.\n\n고의·중대한 법령위반 사항은 범죄인지 후 사건이 송치된 뒤에 포상금을 지급할 계획이다.\n\n지급 제외 대상은 ▲사업장과 공모하거나 사진 조작 등 부정·부당한 방법으로 신고한 경우 ▲이미 보도·신고·적발된 사항을 신고한 경우 ▲안전관리자나 명예산업안전감독관 등 안전보건 직무 관련자가 업무 수행 중 알게 된 사항을 신고한 경우 등이다.\n\n또한 ▲신고 내용에 사실관계를 확인하는 데 필요한 사항이 포함되지 않은 경우 ▲사실관계를 확인한 결과 법 위반 사항이 확인되지 않은 경우에도 포상금을 지급하지 않으며 거짓이나 부정한 방법으로 지급된 포상금은 환수한다.\n\n◆ 온라인 신고센터에서만 접수\n\n신고는 온라인 노동포털 내 '안전일터 포상금 신고센터'에서만 접수한다.\n\n본인 확인을 거쳐야 하며 위반행위의 일시·장소·내용과 사진 또는 동영상 등 증거자료를 반드시 함께 제출해야 한다.\n\n김영훈 노동부 장관은 \"안전일터 포상금은 처벌이 아니라 위험요인의 개선을 통한 중대재해 예방이 목적인 만큼 국민이 발견한 위험은 정부가 확인해 개선하고 함께 지키는 안전으로 이어지게 하겠다\"고 말했다.\n\n이어 \"행정예고 기간에 현장의 의견을 충분히 듣고 제도가 안착하도록 신고센터 개설과 지방관서 집행체계를 준비할 것\"이라고 강조했다.\n\n문의: 고용노동부 안전보건감독기획과(044-202-8908)",
+   "topics": [
+    "고용·정책"
+   ],
+   "keywords": [
+    "일자리"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261223-03",
+   "issue_id": "iss-us-dol-apprenticeship-networks-20261222",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-23T23:00:00+09:00",
+   "run_id": "br-20261223-2300",
+   "headline": true,
+   "published_at": "2026-12-22",
+   "source": {
+    "source_name": "미국 노동부(DOL)",
+    "source_url": "https://www.dol.gov/index.php/newsroom/releases/eta/eta20261222",
+    "country": "US",
+    "license": {
+     "name": "미국 연방정부 저작물 · 퍼블릭 도메인",
+     "type": "PUBLIC-DOMAIN",
+     "url": null,
+     "scope": "미국 연방정부 간행물 본문",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-23",
+     "evidence": "미국 노동부 보도자료(2026-12-22)를 직접 열람해 네트워크 수·지원액·목표를 확인했다. 미국 연방정부 저작물로 퍼블릭 도메인이며 사진은 싣지 않았다.",
+     "attribution_text": "Source: U.S. Department of Labor, “US Department of Labor launches 5 new Registered Apprenticeship innovation networks to drive engagement, program expansion” (22 December 2026)"
+    },
+    "attribution_text": "Source: U.S. Department of Labor, “US Department of Labor launches 5 new Registered Apprenticeship innovation networks to drive engagement, program expansion” (22 December 2026)"
+   },
+   "title_original": "US Department of Labor launches 5 new Registered Apprenticeship innovation networks to drive engagement, program expansion",
+   "title_ko": "미국 노동부, 등록도제 혁신 네트워크 5개 출범 (미국 노동부)",
+   "body_original": "The U.S. Department of Labor today announced the launch of five new industry-based Registered Apprenticeship innovation networks focused on advanced manufacturing, agriculture, healthcare, shipbuilding, and transportation.\n\nEach industry-based Registered Apprenticeship network connects stakeholders, including employers, sponsors, training providers, educational institutions, workforce boards, industry associations, labor organizations, federal and state agencies, and other partners. Networks will hold quarterly meetings to discuss best practices, emerging and anticipated industry workforce needs, and how to address those needs through the Registered Apprenticeship program.\n\nThe department's Office of Apprenticeship will partner with the recently announced Registered Apprenticeship Incentive Fund grantees and Industry Intermediaries to help sponsors learn how to apply for direct payments of up to $6,000 per apprentice and assist organizations interested in becoming sponsors with the subject matter expertise and support needed to launch a program quickly. These new Registered Apprenticeship networks build on the success of the Tech Registered Apprenticeship innovation network, which was launched earlier this year, and support President Trump's goal of reaching 1 million new active apprentices.\n\nRegistered Apprenticeship network kickoff meetings will take place between December 2026 and March 2027, bringing industry leaders together to set priorities, share commitments, and align strategies for expanding Registered Apprenticeship programs in high-growth industries. The first two meetings, held Dec. 7-8, focused on the technology and shipbuilding sectors.",
+   "body_ko_ai": "미국 노동부는 오늘 첨단제조, 농업, 보건의료, 조선, 운송에 초점을 둔 산업별 등록도제 혁신 네트워크 다섯 개의 출범을 발표했다.\n\n각 산업별 등록도제 네트워크는 기업, 스폰서, 훈련기관, 교육기관, 인력위원회, 산업협회, 노동단체, 연방·주 기관 등 이해관계자를 연결한다. 네트워크는 분기별로 만나 모범 사례와 현재·예상 산업 인력 수요, 등록도제 프로그램으로 그 수요에 대응하는 방법을 논의한다.\n\n노동부 도제국은 최근 발표된 등록도제 인센티브 기금 수혜 기관 및 산업 중개기관과 협력해, 스폰서가 견습생 1인당 최대 6,000달러의 직접 지급을 신청하는 방법을 익히도록 돕고, 스폰서가 되려는 조직에는 프로그램을 빠르게 시작하는 데 필요한 전문 지식과 지원을 제공한다. 이번 네트워크는 올해 초 출범한 기술 등록도제 혁신 네트워크의 성과를 바탕으로 하며, 신규 활동 견습생 100만명 도달이라는 목표를 뒷받침한다.\n\n등록도제 네트워크 킥오프 회의는 2026년 12월부터 2027년 3월까지 열리며, 산업계 지도자들이 모여 우선순위를 정하고 약속을 공유하며 고성장 산업에서 등록도제 프로그램을 확대할 전략을 맞춘다. 12월 7~8일 열린 첫 두 회의는 기술과 조선 분야를 다뤘다.\n\n번역 고지: 원문과 번역이 다르면 원문이 우선한다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "Muse (LLM) — 원문 대조 검수",
+    "translated_at": "2026-12-23T23:00:00+09:00"
+   },
+   "topics": [
+    "고용·정책",
+    "글로벌"
+   ],
+   "keywords": [
+    "도제",
+    "직업훈련"
+   ],
+   "related_jobs": [
+    "직업상담사",
+    "해외취업 상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261223-01",
+   "issue_id": "iss-kr-2027-economic-policy",
+   "theme_id": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-23T07:15:00+09:00",
+   "run_id": "br-20261223-0715",
+   "headline": true,
+   "published_at": "2026-12-22",
+   "source": {
+    "source_name": "재정경제부·관계부처(정책브리핑)",
+    "source_url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156794975",
+    "country": "KR",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-23",
+     "evidence": "정책브리핑 부처 브리핑 페이지(2026-12-23 열람) 하단에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지와 1유형 배지를 직접 확인했다. 본문의 사진·이미지·일러스트·동영상은 정책브리핑이 저작권을 보유하지 않아 제외했다.",
+     "attribution_text": "출처: 대한민국 정책브리핑 「2027년 경제정책방향 관계부처 합동브리핑」(2026.12.22), 공공누리 제1유형. 텍스트만 이용했습니다."
+    }
+   },
+   "title_original": "2027년 경제정책방향 관계부처 합동브리핑",
+   "body_original": "<이형일 부총리 겸 재정경제부 장관>\n\n안녕하십니까? 부총리 겸 재정경제부 장관 이형일입니다.\n\n2027년도 경제정책방향 주요 내용을 말씀드리겠습니다.\n\n올해 우리 경제는 중동전쟁의 여파 속에서도 성장 궤도를 새로 그리며 거침없이 달려 왔습니다.\n\n3.8%의 성장이 예상되는 가운데, 잠재성장률도 하락세를 멈추고 반등에 성공했습니다. 수출은 사상 처음 1조 달러를 돌파해 세계 4강 진입이 확실시되고 있고, 1인당 국민소득도 4만 달러를 훌쩍 넘어설 전망입니다. 지난 7월 제시했던 3·4·5 비전에 성큼 다가섰습니다.\n\n각자의 자리에서 묵묵히 땀 흘려 주신 국민 여러분께 진심으로 감사드립니다.\n\n내년에는 수출과 투자가... 투자 호조가 내수로 점차 파급되면서 실질성장률은 3.9%, 경상성장률은 8.7%에 이를 전망입니다. 일자리는 22만 개 늘어나고, 소비자물가 상승률은 올해보다 낮은 2.4%로 예상됩니다.\n\n그러나 우리 경제가 성장한 만큼 국민 여러분의 삶이 나아졌는지 돌아봐야 합니다.\n\n반도체 등 일부 부문에 성과가 집중되면서 그 온기가 아직 가계와 취약부문에 충분히 닿지 못했습니다. 산업과 기업, 노동, 지역, 세대 간 격차를 좁히지 않고서는 민생 회복도, 지속적인 성장도 기대하기 어렵습니다.\n\n이에 내년에는 경제정책을 민생 중심으로 전환합니다. 성장잠재력을 높이고 양극화 완화에 총력을 기울여 지속 가능한 성장의 기반을 다지는 것을 경제정책의 목표로 삼겠습니다.\n\n이에 거시경제의 안정적 운영과 리스크 관리 강화를 토대로 첫째, 민생 안정, 둘째, 성장동력 확충, 셋째, 글로벌 경쟁력 강화, 3대 정책방향을 담은 '2027년 경제정책방향'을 마련했습니다.\n\n먼저, 거시경제를 안정적으로 관리하겠습니다.\n\n내년에도 성장세는 이어지지만 소비와 건설 등 내수 회복은 상대적으로 완만할 전망입니다. 반도체 비중 확대로 변동성이 높아질 우려가 있으며, 중동전쟁 등 대외 리스크도 여전히 높습니다.\n\n정부는 거시정책을 조화롭게 운영하여 우리 경제의 변동성이 과도하게 확대되지 않도록 하는 한편, 경제전망을 연 3회로 늘려 여건 변화에 유연하게 대응하겠습니다.\n\n민생 핵심사업은 상반기에 최대한 신속히 집행하고 골목상권과 지방 소비, 건설 경기를 살릴 방안도 마련하겠습니다.\n\n금융·외환 시장, 가계부채, 부동산 시장 등에서의 위험 요인은 범부처 통합대응체계를 통해 빈틈없이 관리하겠습니다.\n\n이어서 3가지 정책 방향을 말씀드리겠습니다.\n\n첫째, 민생 안정입니다.\n\n무엇보다 체감 물가 안정에 힘쓰겠습니다.\n\n석유 최고가격제는 내년 중 적절한 시점에 질서 있게 해제하되, 필요시 유류세를 탄력적으로 적용해 부담을 최소화하겠습니다.\n\n농축수산물 할인 지원은 역대 최대 수준으로 유지하겠습니다.\n\n3대 민생 프로젝트를 통해 국민들이 기본적 삶을 영위하는 데 필수적인 일자리·금융·주거부터 확실히 챙기겠습니다.\n\n우선, 239만 명 이상의 규모의 일자리와 훈련 기회를 마련합니다. 일할 의지를 가지고 계신 모든 국민께 공공부문 일자리를 제공하고, 청년들에게는 보다 나은 일자리 기회를 확대하겠습니다. 중장년의 경력 전환과 여성의 경력 이음도 돕겠습니다.\n\n국민계좌제... 국민역량계좌제 신설과 전 국민 크레딧 지급을 통해 누구나 역량을 키울 수 있도록 하고, 전 국민 소득 안심 기반을 마련하겠습니다.\n\n급한 순간 안심하고 기댈 수 있는 금융이 되도록 하겠습니다. 저리자금 공급을 대폭 늘리고, 성실하게 갚아오신 분들의 이자 부담을 덜어 서민과 취약계층 207만 명 이상에게 금융 안전망을 제공하겠습니다.\n\n내 집 걱정, 월세 걱정도 덜어드리겠습니다. 공적주택 119만 호 공급을 차질 없이 뒷받침하고, 노후주택 시설 개선과 신속한 전월세 공급, 주거비 경감 등으로 251만 가구 이상의 국민 주거권을 두텁게 보장하겠습니다.\n\n산업·지역·세대 간 격차가 노동시장에서 확대·재생산되는 만큼 노동시장 이중구조 개선은 그 어느 때보다 중요합니다. 조선업 상생협약 합의를 도출해 원·하청 노동자 간 격차를 완화하고, 타 업종으로도 넓혀 가겠습니다.\n\n'일하는 사람 권리 기본법'을 제정하고 고용보험을 소득 기반으로 전환해 어떤 형태로 일하든 보호받을 수 있도록 하겠습니다.\n\nAI 시대에는 근속연수가 생산성을 담보하기 어렵습니다. 핵심인재 확보와 세대 간 상생 고용을 위해 직무와 숙련 중심의 임금체계 개편의 필요성이 더욱 절실했습니다, 절실해졌습니다.\n\n전주기 임금체계 개선 패키지 마련과 여건에 맞는 맞춤형 지원을 통해 노사 협력 기반의 임금체계 개선을 확산하겠습니다. 우리아이자립펀드와 미래청년... 청년미래적금으로 미래 세대의 자산 형성을 돕고 월급방위대 T/F를 통해 직장인을 위한 정책과제도 차례로 발표하겠습니다.\n\n둘째, 성장동력을 키우겠습니다.\n\n3대 메가프로젝트의 조속한 성과 창출을 위해 권역별 기업투자를 뒷받침하고 전력·용수 기반 구축을 본격화하겠습니다.\n\n7대 SEED는 분야별 이행 전략을 수립하고 4조 원의 재정 투자를 시작하겠습니다.\n\nK-GX 시그니처 프로젝트를 신속히 추진하고 청정수소 생산 역량 확충으로 녹색 성장에... 녹색 전환에 속도를 내겠습니다.\n\n우리 경제의 성장동력을 다변화해 나가겠습니다. 서비스산업발전기본법 제정을 추진하고 서비스의 무형적 특성에 맞춰 서비스 수출 실적 인정, 데이터 구축에 대한 세제 지원 등 지원체계를 정비하겠습니다. 유망 서비스업을 새로운 성장의 축으로 키우겠습니다.\n\n중소기업과 소상공인 정책의 중심을 보호와 보편적 지원에서 경쟁력 강화로 옮기겠습니다. 기업 규모별 규제 기준을 합리적으로 조정하고 '강한 소상공인 All-in-One 성장 패키지' 지원 등을 통해 작은 가게와 기업의 지속적인 성장을 돕겠습니다.\n\n지방이 대한민국 성장의 중심에 설 수 있도록 5극 3특 권역별 발전전략을 세우고 초광역특구를 지정하는 한편, 의료·돌봄·문화·복지 등 생활형 SOC도 대폭 확충하겠습니다.\n\n현장 규제 개선과 애로 해소를 위한 기업 투자·혁신 지원 방안을 연중 차례로 발표하겠습니다.\n\n셋째, 글로벌 경쟁력을 강화하겠습니다.\n\n투자자가 믿고 오래 머무는 자본시장을 만들겠습니다. 국내주식 장기투자 세제 인센티브를 도입하고 주가 누르기 방지 제도를 우회하지 못하도록 적용 제외 요건 등을 엄격하고 객관적으로 정하겠습니다.\n\n외국인 투자자의 불편을 해소해 MSCI 선진국지수 편입 기반을 다지겠습니다. 디지털자산법 입법을 본격 추진하고, 국경 간 스테이블코인 거래에 관한 외국환거래법상 제도도 정비하겠습니다.\n\n핵심 품목의 공급망 안정을 위해 내년 3월부터 범부처 공급망 조기경보시스템을 정식 운영하고 공급망 안정에 크게 기여한 중소·중견기업에게는 공급망기금 특별한도를 부여하겠습니다.\n\n국민 여러분, 내년에는 우리 경제의 새로운 가능성을 열고 성장의 폭을 넓히는 한편, 더 많은 국민이 성장의 기회와 결실을 함께 누리는 한 해로 만들어 가겠습니다.\n\n오랜 세월 쌓여온 양극화의 벽은 하루아침에 허물 수 없습니다. 그러나 돌이켜보면 우리가 걸어온 길 가운데 처음부터 쉬웠던 길은 없었습니다. 가난의 대물림을 끊어낸 그 저력으로 이제 격차의 대물림을 끊어내겠습니다. 그 대장정의 첫걸음을 국민주권정부가 힘차게 내딛겠습니다.\n\n감사합니다.\n\n<신진창 금융위원회 부위원장>\n\n안녕하십니까? 금융위원회 부위원장 신진창입니다.\n\n금융위원회는 3대 민생 프로젝트 중 금융 안심을 위한 '서민에게 다가가는 금융' 프로젝트를 보고드리겠습니다.\n\n2027년에는 3.7조 원의 재정을 투자하고 31조 원 규모의 서민금융을 공급하여 2026년 약 85만 명에서 크게 늘어난 약 207만 명의 국민들에게 안심금융을 제공함으로써 전 국민의 금융안심 기반을 마련하겠습니다.\n\n감내할 수 있는 금리로 안전한 금융에 접근하고 성실히 갚을수록 혜택을 키우는 한편, 빚의 굴레는 끊어 지속 가능한 성장이 가능하도록 할 것입니다.\n\n첫 번째로, 불법사금융 위험에 노출된 분들에게는 공적 영역에서 직접 상담하고 대출해 드리겠습니다.\n\n소액부터 4.5%의 저리자금을 10년간 빌려주는 민생지킴크레딧을 6,000억 원, 40만 명에게 지원하고 이를 제도권 금융 진입 및 복지 연계 기능과 결합한 하이브리드형 금융·복지 정책 상품을 신설합니다.\n\n특히, 대출 심사부터 금융 교육과 재무 상담, 복지 연계 및 사후관리까지 밀착 지원할 것이며, 이를 위한 상담인력을 185명을 시작으로 최대 2,000명까지 확대해 나가겠습니다.\n\n또한, 자금 조달이 어려운 소상공인의 경영안정을 위해 4%대 저리 정책자금을 1조 원까지 확대 공급하겠습니다.\n\n저소득·저신용 서민에게는 보증부 대출인 햇살론 규모를 6.2조 원으로 확대하고, 청년정책대출상품인 청년기회자금을 4,500억 원 규모로 새롭게 출시하여 미취업 청년들이 안심하고 취업 준비에 전념할 수 있도록 지원합니다.\n\n이 외에도 소득·신용 수준이 높지 않은 분들을 대상으로 은행·저축은행과 상호금융 등이 2028년까지 총 135조 원의 맞춤형 지원 프로그램을 공급합니다.\n\n두 번째로, 이자를 돌려주거나 금리를 낮추고, 이차보전 및 저금리·고정금리 대출로 전환하는 등 이자 부담을 덜어드리겠습니다.\n\n햇살론 특례보증을 성실하게 상환하시는 경우 매년 1.5%p씩 금리인하 혜택을 드리는 기존 제도에 더하여 매년 말 납입하신 이자 중에 절반을 환급해 드리는 프로그램을 신설합니다.\n\n또한, 정책서민금융을 오랜 기간 잘 갚으신 분들을 위해서 은행대출상품인 징검다리론에도 3.5%p의 이차보전을 통해 평균 3%대 금리로 3,000만 원까지 이용할 수 있게 하겠습니다.\n\n마지막으로, 코로나 피해 등으로 장기간 어려움을 겪고 계시는 소상공인과 자영업자 등의 새출발을 적극 지원하고자 합니다.\n\n코로나 피해 자영업자의 재기 지원을 위해 13.5만 명의 장기연체채권 5.4조 원을 일괄 매입하고 특별채무조정을 실시합니다.\n\n특히, 금리인상기에 상환 부담이 가중되고 있는 소상공인·자영업자를 두텁게 지원하기 위해 새출발기금의 신청기간과 지원대상을 각각 1년씩 확대하여 총 7.3만 명의 소상공인의 채무 감면을 지원하겠습니다.\n\n아울러, 금융공공기관이 부실채권을 상환능력에 따라 관리하여 기계적으로 장기 보유하지 않도록 하고, 새도약기금 대부업권 참여를 독려하여 장기연체채권을 사각지대 없이 정리해 나가겠습니다.\n\n감사합니다.\n\n<김영훈 고용노동부 장관>\n\n고용노동부 장관 김영훈입니다.\n\n부총리 말씀에 이어 일자리와 노동시장 정책 설명드리겠습니다.\n\n우리 경제가 '3·4·5 비전'에 한 걸음 더 다가섰습니다. 내년에는 3.9% 성장할 전망입니다.\n\n이제는 이런 우리 경제의 성장이 내 일자리와 내 살림살이의 변화로 이어져야 합니다. 정부는 취업의 문은 넓히고 격차는 좁혀 청년은 첫 출근길에, 노동자는 월급날에 그 성장을 실감할 수 있도록 하겠습니다.\n\n먼저, '국민 일자리 프로젝트'를 통해 239만 명 이상에게 일자리와 훈련 기회를 드리겠습니다.\n\n일할 의지와 능력이 있는 국민의 공공 일자리 참여 기회를 넓히고, 대국민 공모전 '모두의 일자리'를 통해 새로운 일자리 아이디어를 현장 중심으로 발굴하겠습니다.\n\n청년·중장년·여성에게는 대상별 수요에 맞는 맞춤형 지원을 해나가겠습니다.\n\n국민 누구나 언제든지 역량을 키울 수 있도록 직업훈련과 평생교육을 잇는 '국민역량계좌제' 도입도 추진하겠습니다.\n\n훈련을 마친 청년의 손에 수료증 한 장만 남지 않도록 일자리·훈련·자격 이력을 한 곳에서 관리하고, 자신의 역량과 경력을 취업에 활용할 수 있는 통합 플랫폼을 구축하겠습니다.\n\n이와 함께 소속이나 일하는 형태에 따라 보호와 보상에 격차가 발생하는 노동시장 이중구조를 개선해 나가겠습니다.\n\n일의 가치와 숙련이 임금에 제대로 반영되도록 노사의 자율적 임금체계 개선을 지원하겠습니다. 조선업을 시작으로 원·하청이 함께 일군 성과를 협력사 노동자도 고루 누리고, 청년도 자신의 미래를 그릴 수 있는 상생의 일터를 넓혀 나가겠습니다.\n\n아울러, '일하는 사람 권리 기본법' 제정과 가칭 'K-노동복지회의소'를 통해 모든 일하는 사람의 권리를 보호하겠습니다.\n\n인구와 산업구조가 급변하는 거대한 변화의 시기인 만큼 청년과 중장년이 전환의 계곡을 함께 건널 수 있도록 노사정이 함께 힘을 모으겠습니다.\n\n정년연장 입법 논의에 맞춰 범정부 가칭 '상생고용 추진단'을 통해 상생 대책을 마련하겠습니다. 중장년은 평생 쌓은 경험을 더 오래 살리고, 청년은 이를 이어받아 성장하도록 지원해 세대 간 '숙련 크레바스'를 막겠습니다.\n\n민생 안정의 핵심은 일자리입니다. 일할 기회는 넓히고 일터의 양극화는 줄여 국민이 체감하는 진짜 성장을 이루겠습니다.\n\n감사합니다.\n\n<홍지선 국토교통부 장관>\n\n국토교통부 장관 홍지선입니다.\n\n지금부터 국민 주거 안정을 위한 3대 민생 프로젝트 주거 분야에 대해서 말씀드리겠습니다.\n\n정부는 지난 9월 21일 국민들의 주거 안정을 위한 중장기 청사진인 주거안정플랜을 발표하였습니다.\n\n오늘 발표하는 민생 프로젝트는 공적주택 119만 호 공급 등 주거안정플랜을 구체적인 성과로 연결시키고 취약계층을 보다 탄탄히 지원하는 한편, 그간 추진해 온 전월세 시장 조기 안정과 주거비 부담 완화 방안을 보완해 나가겠습니다.\n\n주요 추진과제를 말씀드리겠습니다.\n\n2030년까지 공적주택 119만 호 공급 목표를 차질 없이 달성하기 위해 정부 재정을 충분히 뒷받침하고, 국민의 주거 수요와 경제 여건에 맞는 맞춤형 공적주택을 공급하겠습니다.\n\n자산이 적은 청년들의 내 집 마련을 위해 공공분양의 일부를 초기 부담이 적은 지분적립형 등으로 공급하고, 중산층 등 다양한 계층이 입주 가능한 보편형 임대의 세부기준을 마련하여 본격적으로 공급하도록 하겠습니다.\n\n취약계층의 주거안전망 강화를 위해 저렴한 임대료로 지원하는 공적임대주택을 역대 최대 규모로 공급하겠습니다.\n\n영구임대주택에 거주하는 입주민의 생활안전 강화를 위해서 스프링클러, 에어컨 설치 물량을 확대하여 2030년까지 모든 영구임대에 스프링클러와 에어컨 설치를 완료하겠습니다.\n\n민간주택 거주자도 안전하고 편리한 환경에서 거주할 수 있도록 수선유지급여의 대기 물량 해소를 위해서 수선 물량을 확대하고, 고령자들을 위한 주택 개보수 지원도 추진하겠습니다.\n\n아울러, 주거 품질 향상 및 디자인 혁신 등을 위해서 노후주택 재정비와 역량 있는 신진건축가를 연계하겠습니다.\n\n서민들의 전월세 부담 완화를 위해 단기공급 확대와 국민의 주거비 부담 완화를 두 축으로 하는 공공과 민간의 역량을 결집하겠습니다.\n\n특히, 8.13 공급 대책에 이어서 신축매입약정 가속화, 건설임대 세제 완화, PF 지원 강화 등 공급 확대를 위한 조치를 보강하고, 즉시 공급 가능한 공실 공적임대주택의 활용과 입주자 조기 모집 등 국민이 주거 안정 효과를 보다 빠르게 체감할 수 있는 방안을 추진하겠습니다.\n\n이와 함께 주거비 부담 완화를 위해 전월세 안심신탁을 본격적으로 추진하는 한편, 전월세 정책대출은 대출 한도는 유지하되 청년의 지원연령을 확대하고, 버팀목 대출 등의 대상주택 보증금 요건도 완화하겠습니다.\n\n또한 취약계층 지원을 위해서 주거급여 지원 범위를 확대해 나가고, 최저주거기준은 평균 주거 수준을 향상하고 거주 형태 다양화 등을 고려하여 15년 만에 개정을 추진하겠습니다.\n\n이러한 정책들을 통해 국민 누구나 주거에 대한 걱정 없이 자신의 삶을 설계하고 더 나은 미래를 꿈꿀 수 있도록 주거복지의 새로운 변화를 만들어 나가겠습니다.\n\n감사합니다.\n\n<박동일 산업통상부 제1차관>\n\n산업부 차관입니다.\n\n먼저, 수출 1조 불 달성 등 우리 경제 도약에 노력해 주신 기업인 여러분, 노동자 여러분, 국민 여러분 모두께 감사하다는 말씀드리고 시작하겠습니다.\n\n하지만 여전히 우리 경제, 산업 현장은 위기와 도전이 남아 있습니다. 끊임없이 펼쳐지는 경쟁국의 추격에 더해서 글로벌 AI 경쟁, 공급망 위협 등 우리가 직면한 대내외 여건은 하나같이 녹록하지 않습니다.\n\n다가오는 2027년은 우리 경제와 산업 성장의 미래 모습을 결정하는 아주 중요한 시점이라는 절박한 마음으로 국민들께서 직접적으로 느끼실 수 있는 성과를 창출할 수 있도록 노력하겠습니다.\n\n먼저, 올해 뿌려진 씨앗은 정성을 다해서 키워나가겠습니다. 용인 반도체 일반산단의 첫 번째 팹을 가동하고, 호남권 반도체 산단 계획 수립과 지정, 기반시설 구축을 본격 추진해서 반도체 생산거점을 전국으로 확대해 나가겠습니다.\n\n안전과 돌봄, 교육·문화 현장에 우리 국산 로봇 1,400대를 보급하는 등 3대 메가 프로젝트가 국민 여러분의 삶 속으로 들어갈 수 있도록 더 노력하겠습니다.\n\n특히, 올해 5극 3특별로 선정한 총 25개의 성장엔진에 대해서는 특별보조금 등 7대 지원패키지를 통해 본격적으로 육성해 나가겠습니다. 초광역특구 지정, 맞춤형 규제특례 등으로 지역성장을 조금 더 빠른 속도로 가속화시키겠습니다.\n\n이를 통해 2027년을 이미 발표된 투자계획들이 실제로 이행되는 지역투자의 원년으로 만들겠습니다.\n\n아울러, 제조 AI 대전환 그다음에 M.AX 등을 통해서 전 산업에서 초격자 경쟁력을 확보해 나가도록 하겠습니다.\n\n산업인공지능전환법 등 법적 기반을 토대로 제조 암묵지 AI화, 완전자율공장, 제조 데이터 라이브러리 구축 등 대형 사업을 속도감 있게 추진하겠습니다.\n\n신산업 전환, 사업 재편을 통해 자동차와 철강, 석유화학 등 우리 본래의 주력산업들도 고도화해서 초격차 산업강국을 위한 기틀을 다지겠습니다.\n\n튼튼한 산업 공급망 문제도 빼놓을 수 없습니다. 경제성장과 국민들의 일상을 든든하게 뒷받침할 수 있도록 자원안보기금 신설, 자원 도입선 다변화 등을 통해 흔들림 없는 자원안보체계도 확립토록 하겠습니다.\n\n끝으로, 2년 연속 수출 1조 불 달성을 위해 총력을 다하겠습니다. 대미 투자를 활용해서 관세 등 통상 환경의 불확실성을 줄이고 조선, 원전 등 우리 기업의 미국 시장 진출 기반도 강화해 나가겠습니다.\n\nK-컬처와 연계한 소비재·서비스 수출 확대를 수출 주체와 품목을 다변화하고, 중남미 등 유망시장과 통상협력을 확대해서 우리 기업의 사업 기회도 창출해 나가도록 하겠습니다.\n\n산업부는 이번 경제정책방향에 담은 핵심 과제들을 차질 없이 그리고 가장 빠른 속도로 이행해 나갈 것임을 국민 여러분께 약속드립니다.\n\n감사합니다.\n\n<박인규 과학기술정보통신부 과학기술혁신본부장>\n\n안녕하십니까? 과학기술혁신본부장 박인규입니다.\n\n반도체에 이어 우리 경제를 이끌 새로운 산업, 산업 주력을... 주력 산업을 육성하기 위해서 정부는 내년부터 '7대 SEED 프로젝트'를 본격 추진합니다.\n\n소형모듈원자로, 핵융합, 차세대 재생에너지, 양자, 우주항공, 첨단바이오 그리고 미래산업의 기반인 첨단공급망이 그 대상입니다. 내년의 관련 예산은 총 4조 원 정도입니다.\n\n7대 SEED의 핵심은 과학기술의 성과를 산업과 시장으로 연결하는 것입니다. 개별 기술개발의 중심에서 벗어나서 정부와 민간의 투자와 역량을 결집하고 기술개발부터 실증, 인허가, 초기 시장 진출까지 종합적으로 지원하도록 하겠습니다.\n\n또한, 내년 1분기까지 분야별로 도전적 목표와 세부 이행전략을 마련하겠습니다. 성과 중심의 이행 관리를 추진하고자 합니다.\n\n과학기술혁신본부를 중심으로 부처별 사업과 투자의 핵심 미션에 맞춰서 연계·조정하고, 산업화를 가로막는 규제와 현장의 애로사항도 관계부처와 함께 선제적으로 해소해 나가겠습니다.\n\n2027년에는 누리호 발사서비스 구매계약 체결을 하고, 국산 양자컴퓨터 제조에 도전하는 등 분야별 프로젝트를 본격 가동하도록 하겠습니다.\n\n7대 SEED가 연구실의 성과에 머무르지 않고 새로운 시장과 기업의 성장, 나아가서 대한민국의 미래 먹거리를 창출할 수 있도록 범부처의 역량을 집결해 나가겠습니다.\n\n감사합니다.\n\n<김성환 기후에너지환경부 장관>\n\n기후에너지환경부 장관 김성환입니다.\n\n2027년 기후에너지환경부는 K-GX, 즉 대한민국 녹색 대전환 사업을 통해 미래 성장동력을 확보하고 기후위기 대응을 동시에 추진해 나갈 수 있도록 하겠습니다.\n\n먼저, 에너지 대전환을 이끌겠습니다. 게임체인저가 될 페로브스카이트 기반 고효율 태양광 기술개발뿐 아니라 풍력, 소형모듈원전, 에너지저장장치 분야의 글로벌 산업 경쟁력 육성도 빈틈없이 지원하겠습니다.\n\n철강, 석유화학 분야의 탈탄소화를 실현하여 우리나라가 녹색 제조 강국이 될 수 있도록 견인하겠습니다. 수소환원제철을 통해 녹색철강으로 바꿔나가고 증류탑 전기화, 탄소포집으로 석유화학의 녹색 전환도 시작하겠습니다.\n\n모든 동력원의 전기화도 추진해 나가겠습니다. 내연차 전환금 대상을, 전환지원금 대상을 개인에서 택시·화물 등 영업용 차량까지 확대하고, 법인차의 전기차·내연차 손비 처리 기준을 차등하는 등 탈탄소 녹색 수송 혁신을 가속화하겠습니다.\n\n배달용 이륜차 전기화로 주택가 매연과 소음을 획기적으로 줄이고 전기선박 보급, 농기계와 건설기계 전기화도 병행하여 전방위로 움직이는 모든 것의 전동화를 이끌겠습니다.\n\n주거와 건물 분야의 탈탄소화도 놓치지 않겠습니다. 가스배관 없는 아파트를 실증하고 히트펌프, 태양광, 에너지저장장치가 결합된 에너지 자립형 친환경 주택을 확산하여 미래 주거 환경을 근본적으로 바꿔나가겠습니다.\n\nK-GX를 우리의 수출 주력 상품으로 만들겠습니다. 우리 기업의 해외 진출 기회 확대를 위해 민관이 함께 하는 에너지 팀 코리아 포럼을 운영하고 K-GX 전략산업의 글로벌 진출을 뒷받침할 녹색인프라 해외수출 펀드 조성도 확대해 나가겠습니다.\n\n기후에너지환경부는 성장과 기후위기 극복을 함께 이루는 K-GX로 모두가 함께 누리는 지속 가능한 성장을 뒷받침하겠습니다.\n\n고맙습니다.",
+   "topics": [
+    "고용·정책"
+   ],
+   "keywords": [
+    "일자리",
+    "청년 고용",
+    "임금"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261223-02",
+   "issue_id": "iss-kr-women-stem-workforce-2025",
+   "theme_id": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-23T07:15:00+09:00",
+   "run_id": "br-20261223-0715",
+   "headline": true,
+   "published_at": "2026-12-22T09:00:00+09:00",
+   "source": {
+    "source_name": "과학기술정보통신부",
+    "source_url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188130",
+    "country": "KR",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-23",
+     "evidence": "과기정통부 원문 페이지(2026-12-23 열람)의 meta license 「공공누리 제1유형: 출처표시 / 인공지능 학습 가능」, 공공누리 1유형 배지, 첨부 보도자료(.md) 머리말의 「이용조건: 공공누리 제1유형 - 출처표시」 표기를 직접 확인했다. 사진·이미지는 제외했다.",
+     "attribution_text": "출처: 과학기술정보통신부 「제26회 미래인재특별위원회 개최」(2026.12.22), 공공누리 제1유형."
+    }
+   },
+   "title_original": "제26회 미래인재특별위원회 개최",
+   "body_original": "과학기술정보통신부(부총리 겸 과학기술정보통신부 장관 배경훈, 이하 ‘과기정통부’)는 12월 22일(화), ｢제26회 미래인재특별위원회｣(이하 ‘미래 인재 특위’)를 개최하였다.\n\n미래 인재 특위는 국가과학기술자문회의 심의회의 산하 특별위원회(위원장 : 과학기술혁신본부장) 중 하나로 국가 과학기술 인재 정책에 대한 사전검토, 심의 등을 수행하는 범부처 종합조정 기구다.\n\n이번 미래 인재 특위에서는 ▴과학자본 확충‧확산 전략(안), ▴2025년도 여성과학기술인력 활용 실태조사 결과(안) 심의･의결하였다.\n\n상정된 안건들의 주요 내용은 다음과 같다.\n\n❶ 과학자본 확충·확산 전략(안)\n\n과학자본 확충·확산 전략은 ｢과학기술기본법｣에 따른 과학기술문화 창달 시책으로 수립되는 과학기술문화 5개년 계획으로, 전 국민이 과학과 상호작용하는데 필요한 지식‧태도‧경험‧관계망 등 총체적 자원인 ‘과학자본’을 확충하고 확산하기 위한 전략과 구체적인 실천계획을 제시하고 있다.\n\n과기정통부는 개인의 과학기술에 대한 이해와 판단‧활용 역량이 더욱 중요해지는 과학기술‧AI 대전환 시대를 맞아, 국민 누구나 과학기술에 능동적이고 합리적으로 대응하고 미래세대가 어린 시절부터 과학자의 꿈을 키울 수 있는 기반을 마련하기 위하여 이번 전략을 수립하였다. ‘과학기술인과 국민이 과학기술 지식‧경험을 일상에서 소통하며 인류 삶의 향상에 기여할 수 있는 열린 과학기술문화 사회’라는 비전하에 기존의 ‘프로그램 공급 확대’ 중심 정책에서 벗어나 국민의 과학자본을 체계적으로 확충하는 방향으로 과학기술문화정책의 패러다임을 전환하는데 중점을 두었다.\n\n대표적인 추진과제로는 전국 400여개 아파트 커뮤니티에서 열리는 ｢우리동네 과학방｣이 있다. 아파트 주민 누구나 거주지역에서 쉽고 재미있게 과학정보를 접하고 과학을 체험할 수 있는 환경조성을 위해 2027년 신규로 도입되는 프로그램이다. 이와 함께 지역축제와 연계한 권역별 ｢대한민국 과학축제｣, 퇴근 후 카페·미술관 등 일상 공간에서 과학을 즐기는 ｢과학라운지｣, 과학기술 주요 이슈에 대한 국민참여 토론회 등을 추진한다. 2027년부터 전국 225개 모든 기초자치단체에서 연중 과학기술문화 활동이 연이어 운영될 수 있도록 지역 곳곳에 과학기술문화 프로그램을 확대해 나갈 계획이다.\n\n아울러 미래세대가 자연스럽게 이공계 분야에 관심을 갖고 진로를 탐색할 수 있도록 청소년 과학탐구활동과 이공계 진로지원 프로그램을 확대하고, 과학기술인과 학생 간 직접적인 소통 기회를 늘리는 등 미래 과학기술 인재 양성을 위한 신규 추진과제도 다수 포함되었다.\n\n금번 전략은 개별 과학기술문화 프로그램의 운영을 넘어 국민의 과학기술에 대한 인식과 역량이 실질적으로 향상되는 성과를 창출하는데도 중점을 두었다. 이를 위해 매년 국민 과학자본 수준을 조사‧분석하고, 그 결과를 바탕으로 국민의 과학자본 확충에 필요한 정책과 사업을 지속적으로 발굴‧개선해 나가는 환류체계도 갖출 계획이다.\n\n❷ 2025년 여성과학기술인력 활용 실태조사 결과(안)\n\n과기정통부는 ｢여성과학기술인 육성 및 지원에 관한 법률｣ 제6조에 따라 여성 과학기술 인력의 재직‧채용‧보직 등 근무 상황, 연구개발 활동, 복지, 근무 환경 등을 종합적으로 조사‧분석하는 여성 과학기술 인력 활용 실태조사를 매년 실시 한다.\n\n총 5,486개 기관을 대상으로 2025년도 여성 과학기술 인력 활용 실태를 조사한 결과, 전체 재직자 중 여성 비율은 전년 대비 0.2%p 증가한 23.9%로 나타났다. 신규 채용 여성 비율은 전년 대비 0.3%p 증가한 32.2%이며, 여성 보직자 비율은 13.2%, 승진자 중 여성 비율은 19.2%로 모두 전년 대비 소폭 증가하였다. 아울러, 여성 연구책임자 비율은 13.6%로 나타났으며, 특히 10억 원 이상 대형 연구과제의 여성 연구책임자 비율은 전년 대비 2.0%p 증가한 11.2%로 조사되었다.\n\n또한 정부는 ｢여성과학기술인 육성 및 지원에 관한 법률｣ 제11조에 따라 연구기관 등에 여성과학기술인 진출 확대를 위해 채용·재직 목표(’38년까지 30% 원칙) 달성을 한시적으로 권고하고 그 추진 실적을 조사하고 있다. 과학기술 분야 49개 연구기관을 대상으로 조사를 실시했으며, 여성 재직 비율 30% 이상 기관은 전년 대비 1개 추가되어 총 12개, 재직 비율 목표 달성 기관은 총 22개로 나타났다.\n\n한편, 2025년 이공계 여성 입학생 비율은 33.2%, 재학생 비율 33.1%(자연 계열 54.1%, 공학계열 24.9%)로, 전년 대비 각각 0.1%p, 0.4%p 증가하였다. 특히 이공계 여성 석사 졸업자는 9,088명, 박사 졸업자는 2,060명으로 전년 대비 각각 678명, 192명 증가하는 등 고급 여성 과학기술 인재의 배출 규모가 확대되었다.\n\n박인규 과학기술혁신본부장은 “과학기술‧AI 대전환 시대에 국가 과학기술 경쟁력의 핵심은 우수한 인재를 양성하고, 확보된 인재의 역량을 최대한 활용하는 데 있다”며, “인구 감소로 인재 확보의 어려움이 커지는 상황에서 아이들이 어린 시절부터 과학자의 꿈을 키워 나가도록 하는 한편, 여성과학기술인을 포함한 다양한 인재가 연구현장에서 역량을 충분히 발휘할 수 있는 환경을 마련해야 한다”고 강조했다.",
+   "topics": [
+    "고용·정책",
+    "취업시장"
+   ],
+   "keywords": [
+    "일자리"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261222-03",
+   "issue_id": "iss-us-bls-jolts-202610",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-22T23:00:00+09:00",
+   "run_id": "br-20261222-2300",
+   "headline": true,
+   "published_at": "2026-12-01",
+   "source": {
+    "source_name": "미국 노동통계국(BLS)",
+    "source_url": "https://www.bls.gov/news.release/jolts.nr0.htm",
+    "country": "US",
+    "license": {
+     "name": "미국 연방정부 저작물 · 퍼블릭 도메인",
+     "type": "PUBLIC-DOMAIN",
+     "url": null,
+     "scope": "미국 연방정부 간행물 본문",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-22",
+     "evidence": "BLS 보도자료(2026-12-01)를 직접 열람해 수치를 확인했다. 미국 연방정부 저작물로 퍼블릭 도메인이며 사진은 싣지 않았다.",
+     "attribution_text": "Source: U.S. Bureau of Labor Statistics, “Job Openings and Labor Turnover — October 2026” (1 December 2026)"
+    },
+    "attribution_text": "Source: U.S. Bureau of Labor Statistics, “Job Openings and Labor Turnover — October 2026” (1 December 2026)"
+   },
+   "title_original": "Job Openings and Labor Turnover — October 2026",
+   "title_ko": "구인·노동이동 — 2026년 10월 (미국 노동통계국)",
+   "body_original": "The number of job openings was little changed at 7.7 million in October, the U.S. Bureau of Labor Statistics reported today. Hires and total separations changed little at 5.4 million and 5.2 million, respectively. Within separations, quits (3.3 million) and layoffs and discharges (1.6 million) were little changed.\n\nThe number and rate of job openings were little changed at 7.7 million and 4.6 percent, respectively, in October. Over the year, total nonfarm job openings increased by 569,000.\n\nThe number of hires in October changed little at 5.4 million, while the rate was unchanged at 3.4 percent.\n\nThe number and rate of quits were little changed over the month at 3.3 million and 2.1 percent, respectively. The number of layoffs and discharges changed little at 1.6 million, while the rate was unchanged at 1.0 percent. Over the year, total nonfarm layoffs and discharges decreased by 324,000.",
+   "body_ko_ai": "10월 구인은 770만 건으로 거의 변하지 않았다고 미국 노동통계국이 발표했다. 채용과 전체 이직은 각각 540만명과 520만명으로 거의 변하지 않았다. 이직 중 자발적 이직은 330만명, 해고·해임은 160만명으로 거의 변하지 않았다.\n\n10월 구인 수와 구인율은 각각 770만 건과 4.6%로 거의 변하지 않았다. 전년과 비교하면 비농업 구인은 56만9,000건 늘었다.\n\n10월 채용은 540만명으로 거의 변하지 않았고 채용률은 3.4%로 그대로였다.\n\n자발적 이직은 330만명, 이직률 2.1%로 전월과 거의 같았다. 해고·해임은 160만명, 해고·해임률 1.0%로 거의 변하지 않았다. 전년과 비교하면 비농업 해고·해임은 32만4,000명 줄었다.\n\n번역 고지: 원문과 번역이 다르면 원문이 우선한다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "Muse (LLM) — 원문 대조 검수",
+    "translated_at": "2026-12-22T23:00:00+09:00"
+   },
+   "topics": [
+    "고용·정책",
+    "글로벌"
+   ],
+   "keywords": [
+    "구인",
+    "채용률"
+   ],
+   "related_jobs": [
+    "직업상담사",
+    "해외취업 상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261222-01",
+   "issue_id": "iss-kr-youth-labor-transition-2026",
+   "theme_id": "th-youth-employment-gap",
+   "edition": "kr-0700",
+   "updated_at": "2026-12-22T07:25:00+09:00",
+   "run_id": "br-20261222-0725",
+   "headline": true,
+   "published_at": "2026-12-21T12:00:00+09:00",
+   "source": {
+    "source_name": "국가데이터처",
+    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794709",
+    "country": "KR",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-22",
+     "evidence": "정책브리핑 페이지(2026-12-22 열람)에서 「이 자료는 국가데이터처의 보도자료를 전재하여 제공함을 알려드립니다」와 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지·1유형 배지를 직접 확인했다. 첨부 PDF 보도자료 본문도 직접 대조했다. 사진·이미지는 제외.",
+     "attribution_text": "출처: 국가데이터처 「2017~2024년 소득이동통계 청년층 노동시장 이행기 분석 결과」(2026.12.21), 공공누리 제1유형. 텍스트만 이용했습니다."
+    }
+   },
+   "title_original": "2017~2024년 소득이동통계 청년층 노동시장 이행기 분석 결과",
+   "body_original": "국가데이터처는 행정자료를 활용한 「청년층의 노동시장 이행과정」 분석 결과를 21일 발표하였다. 해당 결과는 행정자료 기반 대규모 전체 청년층의 20% 표본자료를 활용하여, 2017년에서 2024년까지 동일한 청년층을 8년간 추적해 노동시장 진입-성장-정착과정을 지역별 5극, 지역이동형태별 수도권↔비수도권 및 성별로 상세하게 종단면(패널) 분석한 것이다.\n\n분석 결과 대체로 지역별로는 수도권과 중부권, 지역이동형태별로는 수도권 비이동자와 비수도권에서 수도권 이동자가 노동시장 이행과정이 상대적으로 원활했다. 이에 비해 대경권·동남권·서남권, 비수도권 비이동자와 수도권에서 비수도권 이동자가 노동시장 이행과정에 상대적으로 더 어려움이 있었다.\n\n다만, 고소득·양질의 일자리계층 진입률은 수도권에서 비수도권 이동자가 가장 높았고, 고소득·양질의 일자리계층 지속률은 대경권과 비수도권 비이동자가 가장 높게 나타나는 등 일부 지표에서는 다른 결과가 나타나기도 했다. 성별로는 여자 청년층이 남자보다 노동시장 이행에 더 어려움을 겪었다. 2027년에는 지역별 및 지역이동 전과 후의 산업별·기업규모별 분포와 이동 등 청년의 노동시장 이행과정을 심층분석할 예정이다.\n\n2017년 등록미취업자 중 16.2%(남자 13.0%, 여자 18.4%)는 2024년까지 등록미취업 상태를 지속 유지했다. 등록미취업상태 탈출률은 2018년 35.1%에서 2024년 37.1%로 증가했으며, 2024년에는 수도권(37.6%)이 가장 높고 대경권(34.1%)이 가장 낮았다. 비수도권에서 수도권으로 이동한 청년의 탈출률은 61.9%로 가장 높고 비수도권 비이동자는 35.7%로 가장 낮았다.\n\n2017년 저소득계층 청년 중 18.9%(남자 14.7%, 여자 23.9%)가 2024년까지 8년 연속 저소득계층을 지속했다. 고용이 불안정한 저소득계층까지 더하면 8.8%(남자 5.7%, 여자 12.7%)가 2024년까지 동일 계층을 유지했다. 고소득계층 진입률은 2018년 9.9%에서 2024년 9.7%로 소폭 감소했고, 양질의 일자리계층 진입률은 2018년 9.2%에서 2024년 9.2%로 같았다.\n\n2017년 등록취업자 중 77.1%(남자 83.3%, 여자 69.1%)가 2024년까지 등록취업 상태를 지속 유지했다. 고소득계층 지속률은 50.5%(남자 54.2%, 여자 40.9%), 양질의 일자리계층 지속률은 51.0%(남자 54.9%, 여자 40.9%)였다.",
+   "topics": [
+    "고용·정책"
+   ],
+   "keywords": [
+    "청년 고용",
+    "일자리"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261222-02",
+   "issue_id": "iss-kr-first-career-project-2027",
+   "theme_id": "th-youth-employment-gap",
+   "edition": "kr-0700",
+   "updated_at": "2026-12-22T07:25:00+09:00",
+   "run_id": "br-20261222-0725",
+   "headline": true,
+   "published_at": "2026-12-21T16:11:00+09:00",
+   "source": {
+    "source_name": "교육부(정책브리핑)",
+    "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978416",
+    "country": "KR",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-22",
+     "evidence": "정책브리핑 정책뉴스 페이지(2026-12-22 열람) 하단에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지·1유형 배지를 직접 확인했다. 본문의 사진 캡션(뉴스1 무단 전재 금지)은 넣지 않고 텍스트만 이용했다.",
+     "attribution_text": "출처: 교육부 「대학생 6만 명, 월 230만 원 지원받고 첫 경력 쌓는다」(2026.12.21), 공공누리 제1유형. 텍스트만 이용했습니다."
+    }
+   },
+   "title_original": "대학생 6만 명, 월 230만 원 지원받고 첫 경력 쌓는다",
+   "body_original": "내년부터 대학생 6만 명이 월 230만 원 정도를 받으며 취업에 필요한 첫 경력을 쌓는다. 전공이나 희망 직무에 맞춰 기업 등에서 최대 1년간 실습하고 학점도 인정받는다. 교육부와 한국산업기술진흥원은 ‘2027년 대학생 첫 경력 지원 사업(프로젝트)’을 공고하고 참여대학을 모집한다고 21일 밝혔다.\n\n최근 기업의 경력직 선호와 수시채용 확대로 취업 과정에서 직무 경험의 중요성이 커짐에 따라 대학 재학 단계부터 첫 경력 형성을 지원한다. 2027년에는 총 4,650억 원을 투입해 대학생 4만 명, 전문대학생 2만 명 등 총 6만 명의 현장실습을 지원한다. 학생에 대한 직접적인 지원 외에도 기업과 대학의 현장실습 참여 여건도 개선한다.\n\n학생은 전공과 희망 직무에 맞는 현장실습에 참여해 학교에서 배운 지식과 기술을 실제 업무에 적용하고 취업에 필요한 직무역량을 키울 수 있다. 현장실습은 대학의 정규 교육과정으로 운영하며, 이를 이수한 학생은 소속 대학의 기준에 따라 학점을 인정받는다. 지원 대상은 대학·전문대학에 재학 중인 만 15세 이상 34세 이하의 미취업 청년이며, 실습 기간은 최소 1개월에서 최대 12개월이다.\n\n참여 학생은 월 230만 원 내외의 실습지원비(최저임금 이상)와 월 10만 원의 학생 참여비를 지원받아 경제적 부담을 줄이며 현장실습에 참여할 수 있다. 또한 현장실습 이수 학생에게는 실습 기간과 수행 직무 등을 담은 ‘첫 경력 인증서’를 발급해 해당 직무 경험을 취업 과정에 활용할 수 있도록 한다. 기업 등 실습 기관에 대한 정부의 실습지원비 지원 한도는 최저임금의 25%에서 50%로 확대하고, 원활한 직무교육과 현장 지도를 위해 학생 1인당 월 10만 원의 현장지도(멘토링)비를 추가로 지원한다.\n\n현장실습 운영 정도에 따라 산학협력 실적(마일리지)을 적립하고, 우수 참여 기업에는 산학협력 관련 지원사업 신청 때 가점 등의 혜택을 제공한다. 대학에는 현장실습을 안정적이고 체계적으로 운영할 수 있도록 운영비 총 540억 원을 지원하며, 대학은 이를 전담 인력 확보, 실습 기관 발굴, 학생 지도 및 안전관리, 취업 지원 등에 자율적으로 활용할 수 있다. 아울러 교육부는 중앙·지역 현장실습지원센터를 구축·운영해 대학의 실습 기관 발굴·연계를 지원한다.\n\n사업 참여를 희망하는 대학과 전문대학은 사업 공고문을 참고해 내년 1월 18일부터 22일까지 사업계획서를 제출하면 된다. 세부 지원 내용과 신청 방법은 교육부 누리집(www.moe.go.kr)과 한국산업기술진흥원 누리집(www.kiat.or.kr)에서 확인할 수 있다. 교육부는 현장실습 운영 역량과 학생 지원·관리 계획 등을 평가해 2027년 2월 중 참여대학을 선정하고, 3월부터 본격적으로 현장실습을 지원한다. 참여를 희망하는 학생은 소속 대학의 현장실습지원센터 등을 통해 실습 기관과 모집 일정, 신청 방법 등을 안내받을 수 있다.\n\n최은옥 교육부 장관 직무대행은 “청년들이 경력 부족으로 사회 진출에 어려움을 겪지 않도록 대학 재학 단계부터 첫 경력 형성을 적극 지원하겠다.”라며, “대학에서의 배움이 현장 경험으로 이어지고, 그 경험이 청년들의 새로운 가능성을 여는 발판이 될 수 있도록 대학과 기업의 적극적인 관심과 참여를 부탁드린다.”라고 밝혔다.",
+   "topics": [
+    "고용·정책",
+    "취업시장"
+   ],
+   "keywords": [
+    "청년 고용",
+    "일자리"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261221-01",
+   "issue_id": "iss-us-bls-employment-202611",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-21T23:00:00+09:00",
+   "run_id": "br-20261221-2300",
+   "headline": true,
+   "published_at": "2026-12-04",
+   "source": {
+    "source_name": "미국 노동통계국(BLS)",
+    "source_url": "https://www.bls.gov/news.release/empsit.nr0.htm",
+    "country": "US",
+    "license": {
+     "name": "미국 연방정부 저작물 · 퍼블릭 도메인",
+     "type": "PUBLIC-DOMAIN",
+     "url": null,
+     "scope": "미국 연방정부 간행물 본문",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-21",
+     "evidence": "BLS 보도자료(2026-12-04)를 직접 열람해 수치를 확인했다. 미국 연방정부 저작물로 퍼블릭 도메인이며 사진은 싣지 않았다.",
+     "attribution_text": "Source: U.S. Bureau of Labor Statistics, “The Employment Situation — November 2026” (4 December 2026)"
+    },
+    "attribution_text": "Source: U.S. Bureau of Labor Statistics, “The Employment Situation — November 2026” (4 December 2026)"
+   },
+   "title_original": "The Employment Situation — November 2026",
+   "title_ko": "고용상황 — 2026년 11월 (미국 노동통계국)",
+   "body_original": "Total nonfarm payroll employment was essentially unchanged in November (-6,000), and the unemployment rate changed little at 4.0 percent, the U.S. Bureau of Labor Statistics reported today. Employment in all major industries showed little or no change over the month.\n\nBoth the unemployment rate, at 4.0 percent, and the number of unemployed people, at 6.9 million, changed little in November. These measures are lower than a year earlier, when the jobless rate was 4.5 percent and the number of unemployed people was 7.8 million.\n\nThe number of people jobless less than 5 weeks declined by 253,000 to 1.9 million in November and is down by 623,000 over the year. The number of long-term unemployed (those jobless for 27 weeks or more) changed little over the month at 1.9 million and accounted for 28.0 percent of all unemployed people.",
+   "body_ko_ai": "비농업 고용은 11월 6,000명 줄어 사실상 제자리였고 실업률은 4.0%로 거의 변하지 않았다고 미국 노동통계국이 발표했다. 모든 주요 산업의 고용은 한 달 동안 거의 변하지 않았다.\n\n실업률 4.0%와 실업자 690만명은 11월에 거의 변하지 않았다. 이는 실업률 4.5%, 실업자 780만명이던 1년 전보다 낮은 수준이다.\n\n5주 미만 실업자는 25만3,000명 줄어 190만명이 됐고 전년보다 62만3,000명 적었다. 27주 이상 장기실업자는 190만명으로 거의 변하지 않았으며 전체 실업자의 28.0%를 차지했다.\n\n번역 고지: 원문과 번역이 다르면 원문이 우선한다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "Muse (LLM) — 원문 대조 검수",
+    "translated_at": "2026-12-21T23:00:00+09:00"
+   },
+   "topics": [
+    "고용·정책",
+    "글로벌"
+   ],
+   "keywords": [
+    "실업률",
+    "장기실업"
+   ],
+   "related_jobs": [
+    "직업상담사",
+    "해외취업 상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261221-02",
+   "issue_id": "iss-australia-abs-labour-202611",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-21T23:00:00+09:00",
+   "run_id": "br-20261221-2300",
+   "headline": false,
+   "published_at": "2026-12-17",
+   "source": {
+    "source_name": "호주 통계청(ABS)",
+    "source_url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/nov-2026",
+    "country": "AU",
+    "license": {
+     "name": "CC BY 4.0",
+     "type": "CC-BY-4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "ABS 웹사이트 본문(로고·상표·제3자 자료 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-21",
+     "evidence": "ABS 발표(2026-12-17)를 직접 열람해 수치를 확인했다. ABS 웹사이트 자료는 로고·제3자 자료 등을 빼고 CC BY 4.0으로 제공되며 사진·로고는 싣지 않았다.",
+     "attribution_text": "Source: Australian Bureau of Statistics, “Labour Force, Australia, November 2026” (17 December 2026), CC BY 4.0"
+    },
+    "attribution_text": "Source: Australian Bureau of Statistics, “Labour Force, Australia, November 2026” (17 December 2026), CC BY 4.0"
+   },
+   "title_original": "Labour Force, Australia, November 2026",
+   "title_ko": "호주 노동력, 2026년 11월 (호주 통계청)",
+   "body_original": "In November 2026, employment increased by 17,900 people (0.1%) to 14,731,100 people in seasonally adjusted terms. Full-time employment decreased by 41,800 to 10,165,500 people, and part-time employment increased by 59,700 to 4,565,600 people.\n\nIn November 2026, the unemployment rate marginally decreased to 4.8% in seasonally adjusted terms, with the number of unemployed people decreasing by 4,200 to 747,800 people. The youth unemployment rate marginally decreased to 11.2%.\n\nIn November 2026, the underemployment rate increased by 0.1pts to 6.3% and the underutilisation rate remained at 11.1% in seasonally adjusted terms.",
+   "body_ko_ai": "2026년 11월 취업자는 계절조정 기준 1만7,900명(0.1%) 늘어 1,473만1,100명이 됐다. 전일제 취업자는 4만1,800명 줄어 1,016만5,500명이 됐고, 시간제 취업자는 5만9,700명 늘어 456만5,600명이 됐다.\n\n2026년 11월 실업률은 계절조정 기준 4.8%로 소폭 내렸고 실업자는 4,200명 줄어 74만7,800명이 됐다. 청년 실업률은 11.2%로 소폭 내렸다.\n\n2026년 11월 과소취업률은 0.1%포인트 올라 6.3%가 됐고 노동력 미활용률은 계절조정 기준 11.1%로 그대로였다.\n\n번역 고지: 원문과 번역이 다르면 원문이 우선한다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "Muse (LLM) — 원문 대조 검수",
+    "translated_at": "2026-12-21T23:00:00+09:00"
+   },
+   "topics": [
+    "고용·정책",
+    "글로벌"
+   ],
+   "keywords": [
+    "실업률",
+    "시간제"
+   ],
+   "related_jobs": [
+    "직업상담사",
+    "해외취업 상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261221-03",
+   "issue_id": "iss-eurostat-unemployment-202610",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-21T23:00:00+09:00",
+   "run_id": "br-20261221-2300",
+   "headline": false,
+   "published_at": "2026-12-02",
+   "source": {
+    "source_name": "유로스타트(Eurostat)",
+    "source_url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-02122026-ap",
+    "country": "GLOBAL",
+    "license": {
+     "name": "CC BY 4.0",
+     "type": "CC-BY-4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "유로스타트 웹사이트 편집 콘텐츠(제3자 자료·로고 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-21",
+     "evidence": "유로스타트 발표(2026-12-02)를 직접 열람해 수치를 확인했다. EU 소유 편집 콘텐츠는 CC BY 4.0으로 제공되며 제3자 사진·로고는 싣지 않았다.",
+     "attribution_text": "Source: Eurostat, “Euro area unemployment at 6.6%” (2 December 2026), CC BY 4.0"
+    },
+    "attribution_text": "Source: Eurostat, “Euro area unemployment at 6.6%” (2 December 2026), CC BY 4.0"
+   },
+   "title_original": "Euro area unemployment at 6.6%",
+   "title_ko": "유로존 실업률 6.6% (유로스타트)",
+   "body_original": "In October 2026, the euro area seasonally adjusted unemployment rate was 6.6%, up from 6.5% in September 2026 and from 6.3% in October 2025. The EU unemployment rate was 6.2% in October 2026, stable compared with September 2026 and up from 6.0% in October 2025.\n\nEurostat estimates that 13.870 million persons in the EU, of whom 11.632 million in the euro area, were unemployed in October 2026.\n\nIn October 2026, 3.122 million young persons (under 25) were unemployed in the EU, of whom 2.542 million were in the euro area. In October 2026, the youth unemployment rate was 15.9% in the EU, up from 15.8% in the previous month, and 15.7% in the euro area, also up from 15.6% in September 2026.",
+   "body_ko_ai": "2026년 10월 유로존 계절조정 실업률은 6.6%로 2026년 9월 6.5%, 2025년 10월 6.3%보다 올랐다. EU 실업률은 2026년 10월 6.2%로 2026년 9월과 같았고 2025년 10월 6.0%보다 올랐다.\n\n유로스타트는 2026년 10월 EU 실업자가 1,387만명, 그중 유로존 실업자가 1,163만2,000명으로 추정한다.\n\n2026년 10월 25세 미만 청년 실업자는 EU 312만2,000명, 그중 유로존 254만2,000명이었다. 2026년 10월 청년 실업률은 EU 15.9%로 전월 15.8%보다 올랐고, 유로존은 15.7%로 2026년 9월 15.6%보다 올랐다.\n\n번역 고지: 원문과 번역이 다르면 원문이 우선한다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "Muse (LLM) — 원문 대조 검수",
+    "translated_at": "2026-12-21T23:00:00+09:00"
+   },
+   "topics": [
+    "고용·정책",
+    "글로벌"
+   ],
+   "keywords": [
+    "실업률",
+    "청년 고용"
+   ],
+   "related_jobs": [
+    "직업상담사",
+    "해외취업 상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261220-01",
+   "issue_id": "iss-oecd-ai-employment-impact-2026",
+   "theme_id": "th-ai-job-restructuring",
+   "edition": "global-2300",
+   "updated_at": "2026-12-20T23:00:00+09:00",
+   "run_id": "br-20261220-2300",
+   "headline": true,
+   "published_at": "2026-12-01",
+   "source": {
+    "source_name": "경제협력개발기구(OECD)",
+    "source_url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+    "country": "GLOBAL",
+    "license": {
+     "name": "CC BY 4.0",
+     "type": "CC-BY-4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "OECD 간행물 본문(사진·로고·제3자 자료 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-20",
+     "evidence": "OECD 보고서 전문(2026-12-01)을 직접 열람(2026-12-20)해 설문 규모와 수치를 확인했다. OECD 간행물은 CC BY 4.0으로 제공되며 번역 시 원문 우선 고지가 필요하다. 사진·로고는 싣지 않았다.",
+     "attribution_text": "Source: OECD, “The employment impact of AI” (1 December 2026), CC BY 4.0"
+    },
+    "attribution_text": "Source: OECD, “The employment impact of AI” (1 December 2026), CC BY 4.0"
+   },
+   "title_original": "The employment impact of AI",
+   "title_ko": "AI의 고용 영향 (OECD)",
+   "body_original": "New OECD survey evidence suggests that AI has not been a major driver of job loss. Among AI-adopting employers, 11% report reducing headcount over the past year and only 9% of those employers say AI played a major role in the reduction, while another 24% said that AI played a minor role, but that it was mostly other factors. AI-adopting employers are more than three times as likely to report increasing headcount (39%) as reducing it (11%) and are no more likely to report reductions than non-adopting employers.\n\nWhile rare, when AI-related headcount reductions occur, they disproportionately impact early-career and low-skilled workers. Where AI played either a major or minor role in headcount reductions, 47% of employers say that early-career employees have been more impacted than advanced-career employees, compared to just 9% that say the opposite. However, this is still only 1.7% of all AI-adopting employers.",
+   "body_ko_ai": "새 OECD 설문 증거는 AI가 일자리 감소의 주요 동인은 아니었음을 시사한다. AI 도입 기업 중 지난 1년 인원을 줄였다고 답한 곳은 11%였고, 그중 AI가 주요 역할을 했다고 답한 곳은 9%였으며, 24%는 AI 역할이 부차적이고 주로 다른 요인 때문이라고 했다. AI 도입 기업은 인원이 늘었다고 답한 비율(39%)이 줄었다고 답한 비율(11%)의 세 배가 넘었고, AI를 도입하지 않은 기업보다 감축 가능성이 높지도 않았다.\n\n드물지만 AI 관련 인원 감축이 일어날 때는 초기 경력자와 저숙련 근로자가 불균형하게 타격받는다. AI가 주요 또는 부차 역할을 한 감축에서 고용주의 47%는 초기 경력자가 숙련 경력자보다 더 타격받았다고 했고, 반대라고 답한 곳은 9%에 그쳤다. 다만 이는 전체 AI 도입 기업의 1.7%에 불과하다.\n\n번역 고지: 원문과 번역이 다르면 원문이 우선한다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "Muse (LLM) — 원문 대조 검수",
+    "translated_at": "2026-12-20T23:00:00+09:00"
+   },
+   "topics": [
+    "AI·직무",
+    "고용·정책"
+   ],
+   "keywords": [
+    "AI",
+    "일자리",
+    "청년 고용"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261220-02",
+   "issue_id": "iss-ilo-latam-labour-overview-2026",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-20T23:00:00+09:00",
+   "run_id": "br-20261220-2300",
+   "headline": false,
+   "published_at": "2026-12-09",
+   "source": {
+    "source_name": "국제노동기구(ILO)",
+    "source_url": "https://www.ilo.org/resource/news/employment-gains-lose-momentum-latin-america-and-caribbean-ilo-warns",
+    "country": "GLOBAL",
+    "license": {
+     "name": "CC BY 4.0",
+     "type": "CC-BY-4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "ILO 뉴스 기사 본문(사진·제3자 자료 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-20",
+     "evidence": "ILO 뉴스 기사(2026-12-09)를 직접 열람(2026-12-20)해 수치를 확인했다. ILO Open Access 정책에 따라 별도 표기가 없으면 CC BY 4.0이며 사진은 싣지 않았다.",
+     "attribution_text": "Source: International Labour Organization, “Employment gains lose momentum in Latin America and the Caribbean, ILO warns” (9 December 2026), CC BY 4.0"
+    },
+    "attribution_text": "Source: International Labour Organization, “Employment gains lose momentum in Latin America and the Caribbean, ILO warns” (9 December 2026), CC BY 4.0"
+   },
+   "title_original": "Employment gains lose momentum in Latin America and the Caribbean, ILO warns",
+   "title_ko": "중남미·카리브 고용 개선 둔화, ILO 경고",
+   "body_original": "Labour markets in Latin America and the Caribbean are showing some signs of deterioration in 2026. Although unemployment continues to decline, it is falling at its slowest pace in recent years. At the same time, the share of the working-age population in employment has decreased, while progress in reducing informality has virtually stalled.\n\nThe data show that, in the second quarter of 2026, approximately 60 out of every 100 working-age people were employed, a slightly lower proportion than a year earlier. Meanwhile, the regional unemployment rate edged down from 5.3 per cent to 5.2 per cent.\n\nProgress in reducing informality virtually stalled in 2026. During the first half of the year, 46.9 per cent of employed people were in informal employment, a proportion almost identical to that recorded a year earlier.",
+   "body_ko_ai": "중남미·카리브 노동시장은 2026년 악화 조짐을 보이고 있다. 실업률은 계속 내리고 있지만 하락 속도는 최근 몇 년 중 가장 느리다. 동시에 생산가능인구 중 취업자 비율은 낮아졌고, 비공식 고용을 줄이는 진전은 사실상 멈췄다.\n\n자료에 따르면 2026년 2분기 생산가능인구 100명당 약 60명이 취업해 전년보다 비율이 조금 낮아졌다. 같은 기간 지역 실업률은 5.3%에서 5.2%로 소폭 내렸다.\n\n2026년 비공식 고용 축소 진전은 사실상 멈췄다. 상반기 취업자의 46.9%가 비공식 고용 상태로, 전년과 거의 같은 비율이었다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "Muse (LLM) — 원문 대조 검수",
+    "translated_at": "2026-12-20T23:00:00+09:00"
+   },
+   "topics": [
+    "고용·정책",
+    "글로벌"
+   ],
+   "keywords": [
+    "일자리",
+    "비공식 고용"
+   ],
+   "related_jobs": [
+    "직업상담사",
+    "해외취업 상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261219-01",
+   "issue_id": "iss-kr-demography-jobs-dialogue-2026",
+   "theme_id": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-19T07:21:00+09:00",
+   "run_id": "br-20261219-0721",
+   "headline": true,
+   "published_at": "2026-12-18T15:20:23+09:00",
+   "source": {
+    "source_name": "경제사회노동위원회(정책브리핑)",
+    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794503",
+    "country": "KR",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-19",
+     "evidence": "정책브리핑 전재 페이지(2026-12-19 열람)에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지와 공공누리 1유형 배지를 직접 확인했다. 사진·이미지는 제외.",
+     "attribution_text": "출처: 경제사회노동위원회 「「인구구조 변화와 일자리 공론화 특별위원회」 운영 기간 연장 등 '사회적 대화 2.0' 본격 추진」(2026.12.18), 공공누리 제1유형. 텍스트만 이용했습니다."
+    }
+   },
+   "title_original": "「인구구조 변화와 일자리 공론화 특별위원회」 운영 기간 연장 등 '사회적 대화 2.0' 본격 추진",
+   "body_original": "경제사회노동위원회(이하 ‘경사노위‘) 「인구구조 변화와 일자리 공론화 특별위원회」(위원장 김지형, 이하 ‘공론화 특위‘)는 12월 17일(목) 16:00 경사노위 7층 대회의실에서 제5차 전체회의를 개최했다.\n\n이날 회의에서는 3․4단계 공론화 추진 경과 및 결과를 공유하고, 향후 공론화 특위 운영 방향 등에 대해 논의했다.\n\n우선 3․4단계 공론화의 결과물인 ‘인구구조 변화와 일자리 18대 시민제안서‘의 도출 과정과 주요 내용을 보고받고, 시민제안을 사회적 대화 의제로 연계하기 위한 방안 등에 대해 의견을 나눴다.\n\n이어 공론화 특위 운영 방향에 대해 논의했다. 시민제안서에 대한 충실한 검토와 심도 있는 노사정 논의가 구체적인 성과로 이어질 수 있도록 공론화 특위 운영기간을 3개월 연장(필요시 3개월 이내에서 한 차례 추가 연장 가능)하여 2027년 4월 15일까지 운영하기로 의결했다.\n\n또한, 연장된 운영기간 동안 내실 있고 효율적인 논의가 이루어질 수 있도록 ‘(가칭)시민제안실무협의체‘*을 구성･운영하기로 했다.\n\n경사노위는 이번 특위 운영기간 연장을 계기로 시민공론화를 통해 수렴된 국민의 목소리를 노사정 사회적 대화로 연결하고, 이를 구체적인 성과로 발전시키는 ‘사회적 대화 2.0‘을 본격적으로 추진할 계획이다.",
+   "topics": [
+    "고용·정책"
+   ],
+   "keywords": [
+    "일자리"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261219-02",
+   "issue_id": "iss-kr-jeolmpo-crisis-2026",
+   "theme_id": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-19T07:21:00+09:00",
+   "run_id": "br-20261219-0721",
+   "headline": false,
+   "published_at": "2026-12-18T17:13:29+09:00",
+   "source": {
+    "source_name": "산업통상부(정책브리핑)",
+    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794543",
+    "country": "KR",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-19",
+     "evidence": "정책브리핑 전재 페이지(2026-12-19 열람)에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지와 공공누리 1유형 배지를 직접 확인했다. 사진·이미지는 제외.",
+     "attribution_text": "출처: 산업통상부 「철강산업 위기 확산 방지를 위해 인천 제물포구를 '산업위기 선제대응지역'으로 신규 지정」(2026.12.18), 공공누리 제1유형. 텍스트만 이용했습니다."
+    }
+   },
+   "title_original": "철강산업 위기 확산 방지를 위해 인천 제물포구를 '산업위기 선제대응지역'으로 신규 지정",
+   "body_original": "산업통상부(장관 김정관)는 산업위기대응 심의위원회(위원장: 산업통상부 장관)를 개최(서면)하고, 인천 제물포구를 2026년 12월 18일부터 2028년 12월 17일까지 2년간 산업위기선제대응지역으로 신규 지정한다고 공고하였다.\n\n철강산업은 글로벌 공급과잉과 수요 둔화, 보호무역주의 및 탄소규제 강화 등으로 인해 많은 어려움을 겪고 있다. 특히 인천 제물포구의 철강업체는 철근, 형강 등 건설자재를 주로 생산하고 있으며, 수요처인 건설 경기 부진에 따라 생산과 고용 등에 어려움을 겪고 있는 상황이다. 인천 제물포구는 해당 철강업체와 관련 협력업체가 산업의 상당부분을 차지하고 있어, 철강 시황 악화로 인한 영향을 직접적으로 받아왔으며, 이로 인해 산업생태계와 지역경제에도 부정적인 영향을 받고 있다. 이에, 인천시는 지난 9월 제물포구에 대한 산업위기 선제대응지역 지정을 신청한 바 있다.\n\n정부는 그간 지역산업위기대응법의 관련 절차에 따라 신청요건 등을 검토하였고, 현지실사와 관계부처 및 지방정부 협의, 전문가 심층 검토 등을 진행하였다. 제물포구는 지역 산업생태계 전반이 위축되는 산업위기 초입 단계이며, 수도권 자원순환형 철강산업 생태계 보전을 위해 국가의 정책적 지원 필요성이 큰 것으로 확인되었다. 이에 정부는 산업위기대응 심의위원회의 심의(서면, 12.16~18.)를 거쳐 제물포구를 산업위기선제대응지역으로 지정하였다.\n\n제물포구가 산업위기 선제대응지역으로 지정됨에 따라 정부는 우선 긴급경영안정자금, 정책자금 대출 및 이차보전, 수요 맞춤형 지원을 실시한다. 또한, 관계부처, 지자체 등과의 협의를 거쳐 철강산업의 경쟁력을 확보하기 위한 기술개발 사업 등도 진행할 예정이다.",
+   "topics": [
+    "고용·정책"
+   ],
+   "keywords": [
+    "일자리"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261219-03",
+   "issue_id": "iss-kr-ai-digital-media-talent-2026",
+   "theme_id": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-19T07:21:00+09:00",
+   "run_id": "br-20261219-0721",
+   "headline": false,
+   "published_at": "2026-12-18T10:17:00+09:00",
+   "source": {
+    "source_name": "방송미디어통신위원회(정책브리핑)",
+    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794420",
+    "country": "KR",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-19",
+     "evidence": "정책브리핑 전재 페이지(2026-12-19 열람)에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지와 공공누리 1유형 배지를 직접 확인했다. 사진·이미지는 제외.",
+     "attribution_text": "출처: 방송미디어통신위원회 「인공지능·디지털 인재 양성으로 미디어의 미래를 밝힌다」(2026.12.18), 공공누리 제1유형. 텍스트만 이용했습니다."
+    }
+   },
+   "title_original": "인공지능·디지털 인재 양성으로 미디어의 미래를 밝힌다",
+   "body_original": "고등학생과 대학생, 청년들이 인공지능·디지털 기술 기반으로 창의적 영상 콘텐츠를 제작할 수 있도록 지원하고, 우수 콘텐츠를 통해 미디어의 미래를 내다봤다.\n\n방송미디어통신위원회(위원장 김종철)와 한국전파진흥협회(회장 홍범식)는 18일 경기도 고양시 빛마루 방송지원센터에서 2026년 ‘AI·디지털 기반 미래 인재 양성’ 사업의 성과공유회를 개최하고 우수 작품을 선정해 시상했다.\n\n‘AI·디지털 기반 미래 인재 양성’ 사업은 방송미디어 산업의 인공지능·디지털 전환에 대응할 예비 인력을 양성하기 위해 미취업 청년(만 19세∼만 34세 이하)을 대상으로 ‘미디어 아카데미’와 특성화고 재학생·대학생을 지도하는 ‘미디어 캠프’로 구성된다.\n\n미디어 아카데미는 지난 7월부터 11월까지 인공지능 활용 방송영상 콘텐츠 제작과 방송미디어 산업에 관심과 역량을 보유한 미취업 청년 20개 팀(팀당 4∼5명)을 모집해 인공지능과 버추얼 프로덕션을 활용한 콘텐츠 제작 교육과 전문가 멘토링 및 제작 실습 등 기획부터 최종 콘텐츠 완성까지 전 과정을 밀착 지도하는 총 100시간 교육을 진행했고, 교육을 수료한 20개 팀 94명이 20편의 영상 콘텐츠를 제작하는 성과를 달성했다.\n\n미디어 캠프는 방송·영상·미디어 분야 특성화 고등학교 재학생을 대상으로 진로 탐색과 제작 실습을 지원하는 과정으로, 지난 5월부터 10월까지 글로벌학산고 등 전국 특성화고 5개교 98명을 대상으로 현업 전문가의 직무 특강 및 인공지능을 활용한 제작 실습 등 약 32시간 교육을 진행해 영상 콘텐츠 27편을 완성했다.\n\n또한, 방송·영상·미디어 관련 2∼4년제 대학교 재학생을 대상으로 지난 8월부터 12월까지 미디어 캠프 학점 연계 교육을 진행했는데, 서울예술대학교 등 3개교에 전공과 연계한 45시간의 프로젝트 교육을 제공해 이를 수료한 50명이 영상 콘텐츠 15편을 제작했다.\n\n※ (특성화고) 대전신일여자고, 전남여자상업고, 김해한일여자고, 군포e비즈니스고, 글로벌학산고(정읍)\n(대학교) 동양대학교, 서울예술대학교, 광운대학교\n\n이날 성과공유회에서는 교육생들이 제작한 콘텐츠 62편 중 기획력, 창의성, 신기술 활용도 및 완성도가 우수한 6편을 선정해 시상했으며, 특히 미디어 아카데미와 미디어 캠프의 최우수작 각 1편에 방송미디어통신위원회 위원장상과 우수작 각 2편에 한국전파진흥협회 회장상을 수여해 격려했다.\n\n미디어 아카데미 최우수작인 ‘Burgergy’(벌절지)팀의 ‘벌꿀오소리는 절대 지지 않아’는 인간의 욕망과 감정 등을 초현실적인 소재로 풀어낸 창의적인 기획과 생성형 인공지능을 활용한 영상 표현, 작품 완성도에서 높은 평가를 받았고, 미디어 캠프 최우수작인 서울예술대학교의 ‘시발점(始發點)’은 ‘점’을 소재로 한 독창적인 기획과 인공지능을 활용한 다채롭고 완성도 높은 영상 표현이 돋보였다.\n\n한편, 이날 오후 CGV 일산에서는 미디어 아카데미 작품 20편을 상영하는 시사회가 열려 교육생들에게 기획 의도와 신기술 활용 방법 등 제작 경험을 공유하는 기회가 됐다.\n\n김종철 방미통위원장은 “이번 성과공유회를 통해 우리나라 미디어의 밝은 미래를 보게 됐다”라고 하면서 “방미통위는 미래 미디어 인재들의 창의성과 신기술 활용 역량이 더 큰 성장과 도전으로 이어질 수 있도록 다양한 교육과 창작 기회를 지속해서 제공하겠다”라고 말했다.",
+   "topics": [
+    "AI·직무",
+    "고용·정책"
+   ],
+   "keywords": [
+    "직업훈련",
+    "AI",
+    "청년 고용"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261218-07",
+   "issue_id": "iss-ilo-skills-digital-2026",
+   "theme_id": "th-ai-job-restructuring",
+   "edition": "global-2300",
+   "updated_at": "2026-12-18T23:17:00+09:00",
+   "run_id": "br-20261218-2317",
+   "headline": true,
+   "published_at": "2026-12-18",
+   "source": {
+    "source_name": "국제노동기구(ILO)",
+    "source_url": "https://www.ilo.org/resource/news/tech-skills-alone-are-not-enough-job-growth-ilo-finds",
+    "country": "CH",
+    "license": {
+     "name": "CC BY 4.0",
+     "type": "CC-BY-4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "ILO 뉴스 기사 본문·작업논문 요약(사진·제3자 자료 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-18",
+     "evidence": "ILO 권리·허가 페이지(ilo.org/rights-and-permissions)의 Open Access 정책 — 2023년 5월 3일 이후 ILO 간행물·뉴스 기사는 별도 표기가 없으면 CC BY 4.0 — 을 확인했고, 기사(2026-12-18)와 작업논문 페이지(ILO Working Paper 186, 2026-12-18)를 직접 열람해 본문·수치를 확인했다. 사진은 싣지 않았다.",
+     "attribution_text": "Source: International Labour Organization, “Tech skills alone are not enough for job growth, ILO finds” (18 December 2026), CC BY 4.0"
+    }
+   },
+   "title_original": "Tech skills alone are not enough for job growth, ILO finds",
+   "title_ko": "기술 역량만으로는 부족 — ILO, 69개국 디지털 기술 고용 영향 분석",
+   "body_original": "GENEVA (ILO News) – As emerging digital technologies reshape the world of work, the ability of labour markets to benefit from technological change depends not only on advanced technical expertise, but also on a broader range of skills, according to a new International Labour Organization study.\n\nThe working paper, From Exposure to Resilience: How Skills Mediate the Employment Effects of Emerging Digital Technologies, examines employment trends across 1,015 subnational areas in 69 countries between 2014 and 2019, analysing exposure to 40 emerging digital technologies, including industrial automation, machine learning, cloud computing, e-commerce and mobile payments. This exposure is measured based on the economic structure of each area, rather than the actual adoption of these technologies.\n\nThe findings show that greater exposure to these technologies was associated, on average, with higher employment rates in local areas. However, these gains were unevenly distributed across countries, regions and groups of workers, with the skills composition of local labour markets playing an important role.\n\nBeyond advanced technical expertise\n\nThe study finds that areas with greater demand for cognitive skills, such as analytical reasoning and problem solving, as well as digital literacy, writing, finance and project management experienced more favourable employment outcomes following exposure to digital technologies.\n\nBy contrast, areas where employers more often sought advanced technical skills such as machine learning and artificial intelligence (AI) did not consistently experience the same employment benefits.\n\nWhile advanced digital skills remain important, the findings suggest that successful adaptation to technological change requires a broader set of competencies that enable workers and enterprises to integrate new technologies into existing tasks and production processes.\n\nThe study also finds that specific skills matter beyond workers' levels of formal education, highlighting the importance of skills development strategies that focus on competencies as well as qualifications.\n\nLow-income countries see the largest estimated employment gains\n\nThe research challenges the assumption that the employment benefits of digital transformation are concentrated in more advanced economies.\n\nAmong the countries studied, low-income countries recorded the largest estimated employment gains associated with digital technology exposure, followed by upper-middle-income and high-income countries. Lower-middle-income countries experienced more limited gains.\n\nIn low-income countries, the positive employment effects were particularly pronounced among women, workers aged 25 to 54 and those with lower levels of formal education.\n\nSignificant geographical differences also emerged. North Africa and sub-Saharan Africa recorded particularly favourable employment effects, while negative effects were observed in parts of East and South-East Asia.\n\nThese findings highlight how the employment consequences of technological change vary according to countries' economic structures, levels of income and workforce characteristics.\n\nInvesting in skills for an inclusive digital transition\n\nThe study underscores the importance of tailoring skills development policies to national and local labour market needs. There is no single combination of skills that guarantees successful adaptation to technological change across all economies.\n\nIn lower-income countries, expanding digital infrastructure and developing relevant skills can help translate potential exposure into employment opportunities. In more advanced economies, a key challenge is preventing job polarization and supporting workers' transitions into roles that complement new technologies.\n\nThe authors also highlight the importance of integrating skills development with active labour market policies to ensure that technological progress translates into more inclusive employment growth.\n\nWhile the analysis predates the emergence of generative AI, it provides an important benchmark for understanding how labour markets respond to technological change. Whether the same skills will continue to support employment as generative AI increasingly performs cognitive tasks remains an important question for future research.\n\nThe findings underline the need for investment in a well-rounded set of workforce skills, going beyond specialised technical expertise, to help ensure that the benefits of digital transformation are shared more widely, rather than reinforcing existing inequalities between regions and groups of workers.",
+   "body_ko_ai": "제네바(ILO 뉴스) – 신흥 디지털 기술이 노동 세계를 바꾸면서, 기술 변화로 노동시장이 이득을 얻는 능력은 첨단 기술 전문성만이 아니라 더 폭넓은 역량에도 달려 있다는 국제노동기구(ILO)의 새 연구가 나왔다.\n\n작업논문 「노출에서 회복탄력성으로: 신흥 디지털 기술의 고용 효과를 매개하는 기술」(From Exposure to Resilience: How Skills Mediate the Employment Effects of Emerging Digital Technologies)은 2014~2019년 69개국 하위 지역 1,015곳의 고용 추세를 분석해 산업 자동화, 머신러닝, 클라우드 컴퓨팅, 전자상거래, 모바일 결제 등 40개 신흥 디지털 기술에 대한 노출을 살펴봤다. 이 노출은 실제 기술 도입이 아니라 각 지역의 경제 구조에 기초해 측정했다.\n\n연구 결과, 이런 기술에 대한 노출이 클수록 평균적으로 지역 고용률이 높은 것과 연관됐다. 그러나 이 이득은 국가·지역·근로자 집단별로 고르게 분포되지 않았고, 지역 노동시장의 기술 구성이 중요한 역할을 했다.\n\n첨단 기술 전문성을 넘어서\n\n연구는 분석적 추론·문제 해결 같은 인지 기술과 디지털 문해력, 글쓰기, 재무, 프로젝트 관리에 대한 수요가 더 큰 지역이 디지털 기술에 노출된 뒤 더 유리한 고용 결과를 보였다고 밝혔다.\n\n반대로 고용주들이 머신러닝·인공지능(AI) 같은 첨단 기술 역량을 더 자주 찾은 지역은 같은 고용 이득을 일관되게 얻지 못했다.\n\n첨단 디지털 기술이 여전히 중요하지만, 연구 결과는 기술 변화에 성공적으로 적응하려면 근로자와 기업이 새로운 기술을 기존 과업과 생산 과정에 통합할 수 있게 하는 더 넓은 범위의 역량이 필요하다는 점을 시사한다.\n\n연구는 또 구체적인 기술이 근로자의 정규 교육 수준을 넘어서 중요하다는 점을 보여 주며, 자격만큼이나 역량에 초점을 맞춘 기술 개발 전략이 중요하다고 짚었다.\n\n저소득국에서 추정 고용 이득이 가장 커\n\n이 연구는 디지털 전환의 고용 이득이 선진 경제에 집중된다는 가정에 의문을 제기한다.\n\n연구 대상 국가 가운데 저소득국이 디지털 기술 노출과 관련한 추정 고용 이득이 가장 컸고, 중상위소득국과 고소득국이 뒤를 이었다. 중하위소득국은 이득이 상대적으로 제한적이었다.\n\n저소득국에서는 여성, 25~54세 근로자, 정규 교육 수준이 낮은 층에서 긍정적 고용 효과가 특히 뚜렷했다.\n\n뚜렷한 지역 차이도 나타났다. 북아프리카와 사하라 이남 아프리카는 특히 유리한 고용 효과를 기록한 반면, 동아시아와 동남아시아 일부에서는 부정적 효과가 관찰됐다.\n\n이 결과는 기술 변화의 고용 영향이 국가의 경제 구조, 소득 수준, 노동력 특성에 따라 달라진다는 점을 보여 준다.\n\n포용적 디지털 전환을 위한 기술 투자\n\n연구는 기술 개발 정책을 국가와 지역 노동시장의 필요에 맞춰야 한다고 강조한다. 모든 경제에서 기술 변화에 성공적으로 적응하도록 보장하는 단일한 기술 조합은 없다.\n\n저소득국에서는 디지털 기반을 확충하고 관련 역량을 개발하는 것이 잠재적 노출을 고용 기회로 바꾸는 데 도움이 될 수 있다. 선진 경제에서는 일자리 양극화를 막고 근로자가 새로운 기술을 보완하는 직무로 전환하도록 지원하는 것이 핵심 과제다.\n\n저자들은 또 기술 발전이 더 포용적인 고용 성장으로 이어지도록 기술 개발을 적극적 노동시장 정책과 결합해야 한다고 강조했다.\n\n이 분석은 생성형 AI가 등장하기 전 자료를 다룬 것이지만, 생성형 AI가 점점 더 인지 과업을 수행하게 될 때 같은 기술이 계속 고용을 뒷받침할지는 향후 연구의 중요한 질문으로 남아 있다.\n\n연구 결과는 디지털 전환의 이득이 지역과 근로자 집단 간 기존 불평등을 강화하지 않고 더 널리 공유되도록, 특화된 기술 전문성을 넘어 균형 잡힌 노동력 역량에 투자해야 한다는 필요성을 강조한다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "Pickle (LLM) — 원문 대조 검수",
+    "translated_at": "2026-12-18T23:17:00+09:00"
+   },
+   "topics": [
+    "AI·직무",
+    "고용·정책"
+   ],
+   "keywords": [
+    "직업훈련",
+    "AI",
+    "일자리"
+   ],
+   "related_jobs": [
+    "직업상담사",
+    "직무분석가"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261218-09",
+   "issue_id": "iss-ilo-migrant-blma-2026",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-18T23:17:00+09:00",
+   "run_id": "br-20261218-2317",
+   "headline": false,
+   "published_at": "2026-12-18",
+   "source": {
+    "source_name": "국제노동기구(ILO)",
+    "source_url": "https://www.ilo.org/resource/news/ilo-calls-strengthened-implementation-labour-standards-protect-migrant",
+    "country": "CH",
+    "license": {
+     "name": "CC BY 4.0",
+     "type": "CC-BY-4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "ILO 뉴스 기사 본문(사진 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-18",
+     "evidence": "ILO 권리·허가 페이지(ilo.org/rights-and-permissions)의 Open Access 정책 — 2023년 5월 3일 이후 ILO 간행물·뉴스 기사는 별도 표기가 없으면 CC BY 4.0 — 을 확인했고, 기사(2026-12-18)와 양자 노동이주협정 공정모집 지침 공표 페이지(2026-12-17)를 직접 열람했다. 사진은 싣지 않았다.",
+     "attribution_text": "Source: International Labour Organization, “ILO calls for strengthened implementation of labour standards to protect migrant workers” (18 December 2026), CC BY 4.0"
+    }
+   },
+   "title_original": "ILO calls for strengthened implementation of labour standards to protect migrant workers",
+   "title_ko": "ILO, 이주노동자 보호 국제노동기준 이행 촉구 — 양자협정 공정모집 지침 발표",
+   "body_original": "GENEVA (ILO News) – Migrant workers make vital contributions to economies, businesses and societies around the world. Yet, many continue to face discrimination, exploitation, and barriers to accessing decent work and social protection. On International Migrants Day, the International Labour Organization (ILO) calls for renewed commitment to international labour standards as the foundation for protecting migrant workers’ rights and ensuring that labour migration benefits everyone.\n\nAll migrant workers, regardless of their migration status, should enjoy fundamental principles and rights at work. International labour standards on labour migration, together with other relevant ILO standards, provide a comprehensive framework for rights-based labour migration governance and the protection of migrant workers throughout the migration process, while also taking into account labour market needs.\n\nPutting these commitments into practice starts with fair recruitment. Concretely, this means adopting effective measures to ensure that workers receive clear and accurate information on their terms and conditions of employment, do not pay recruitment fees or related costs, and are protected from discrimination and abuse throughout the recruitment process.\n\nBilateral labour migration agreements (BLMAs) offer a practical way for countries of origin and destination to work together to prevent abusive recruitment practices and protect migrant workers’ rights. Drawing on a review of 32 agreements and draft texts, new ILO global guidance on strengthening fair recruitment through BLMAs shows how countries can build in fair recruitment safeguards when negotiating, designing and implementing such agreements.\n\nThe guidance offers model provisions grounded in international labour standards and the ILO General principles and operational guidelines for fair recruitment and definition of recruitment fees and related costs, which countries can adapt to strengthen safeguards throughout the recruitment process. Illustrated with practical examples from a diverse set of BLMAs, the model provisions cover key issues such as recruitment fees and related costs, transparent employment contracts, and access to complaints mechanisms and remedies.\n\n“International labour standards must translate into real protections for migrant workers. This requires sustained commitment and effective cooperation between countries of origin and destination to ensure that labour and social protection rights are respected throughout the migration journey.” Shahra Razavi, Director, ILO PROTECTION Department.\n\nAs migration movements become increasingly complex, including in situations of forced displacement and mixed migration, translating international labour standards into effective policies and practices is more important than ever.",
+   "body_ko_ai": "제네바(ILO 뉴스) – 이주노동자는 전 세계 경제와 기업, 사회에 중요한 기여를 한다. 그러나 많은 이주노동자가 차별과 착취, 양질의 일자리와 사회보장에 접근하는 데 장벽을 계속 겪고 있다. 세계 이주민의 날을 맞아 국제노동기구(ILO)는 이주노동자의 권리를 보호하고 노동 이주가 모두에게 이롭도록 국제노동기준에 대한 새로운 약속을 촉구했다.\n\n이주노동자는 이주 신분과 관계없이 일터에서의 기본 원칙과 권리를 누려야 한다. 노동 이주에 관한 국제노동기준과 관련 ILO 기준은 노동시장의 필요도 고려하면서, 이주 과정 전반에 걸쳐 권리에 기반한 노동 이주 거버넌스와 이주노동자 보호를 위한 포괄적 틀을 제공한다.\n\n이 약속을 실천으로 옮기는 일은 공정한 모집에서 시작한다. 구체적으로 근로자가 고용 조건에 대해 명확하고 정확한 정보를 받고, 모집수수료나 관련 비용을 내지 않으며, 모집 과정 전반에서 차별과 학대를 받지 않도록 실효성 있는 조치를 마련하는 것이다.\n\n양자 노동이주협정(BLMA)은 출신국과 도착국이 함께 착취적 모집 관행을 막고 이주노동자의 권리를 보호할 실질적인 방법이다. 32건의 협정과 초안을 검토한 ILO의 새 양자 노동이주협정 공정모집 지침은 국가들이 협정을 협상·설계·이행할 때 공정 모집 장치를 넣는 방법을 보여 준다.\n\n이 지침은 국제노동기준과 ILO의 공정 모집 일반원칙·운영지침, 모집수수료 및 관련 비용 정의에 기초한 모델 조항을 제시하며, 국가들은 이를 각자의 맥락에 맞게 조정해 모집 과정 전반의 보호 장치를 강화할 수 있다. 여러 BLMA의 실제 사례를 들어 설명하는 모델 조항은 모집수수료와 관련 비용, 투명한 고용계약, 고충 제기와 구제 수단 접근 같은 핵심 쟁점을 다룬다.\n\nILO 보호부 국장 샤흐라 라자비는 “국제노동기준은 이주노동자의 실제 보호로 이어져야 한다. 이를 위해 출신국과 도착국 간의 지속적인 약속과 실효성 있는 협력이 필요하며, 이주 여정 전반에 걸쳐 노동권과 사회보장 권리가 존중되도록 해야 한다”고 말했다.\n\n강제 이주와 혼합 이주를 포함해 이주 이동이 점점 복잡해지면서, 국제노동기준을 실효성 있는 정책과 관행으로 옮기는 일은 그 어느 때보다 중요해졌다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "Pickle (LLM) — 원문 대조 검수",
+    "translated_at": "2026-12-18T23:17:00+09:00"
+   },
+   "topics": [
+    "고용·정책",
+    "글로벌"
+   ],
+   "keywords": [
+    "일자리"
+   ],
+   "related_jobs": [
+    "직업상담사",
+    "해외취업 상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261218-04",
+   "issue_id": "iss-kr-autonomous-roadmap-2026",
+   "theme_id": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-18T07:16:00+09:00",
+   "run_id": "br-20261218-0716",
+   "headline": false,
+   "published_at": "2026-12-17T17:24:00+09:00",
+   "source": {
+    "source_name": "국토교통부(정책브리핑)",
+    "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978229",
+    "country": "KR",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-18",
+     "evidence": "정책뉴스 페이지(2026-12-18 열람) 상단의 공공누리 제1유형(출처표시) 배지와 하단 이용조건 고지를 직접 확인. 사진·이미지는 제외.",
+     "attribution_text": "출처: 국토교통부 「자율주행차 3000대 투입…2028년부터 로보택시로 순차 전환」(2026.12.17), 공공누리 제1유형. 텍스트만 이용했습니다."
+    }
+   },
+   "title_original": "자율주행차 3000대 투입…2028년부터 로보택시로 순차 전환",
+   "body_original": "정부가 광주와 추가 실증도시에 자율주행차 3000대를 투입해 2027년 무인화 수준의 자율주행 기술을 확보하고, 2028년부터 실증차량을 로보택시 등으로 순차 전환한다.\n\n2029년까지 누적 5억㎞ 이상의 운행실적을 확보해 인공지능(AI) 학습에 필요한 대규모 데이터를 축적하고, 무인 자율차 서비스와 보험 등 상용화를 위한 제도도 정비할 계획이다.\n\n국토교통부는 17일 광주 실증도시에서 지역 택시 노사 등 14개 기관과 상생협약을 체결하고 이 같은 내용의 '자율주행 AI 실증 및 상용화 로드맵'을 발표했다.\n\n한편 홍지선 국토부 장관은 이날 광주미래차모빌리티진흥원을 방문해 광주 실증도시 사업 추진현황과 확대방안을 보고받았다.\n\n홍 장관은 자율주행 실증 차량을 시승한 뒤 통합관제센터의 실시간 모니터링 방식과 관계기관의 안전 대응체계를 점검했다.\n\n이어 실증사업 참여기업을 찾아 현장 관계자들을 격려하고 기술개발과 실증사업 참여 과정에서의 애로사항을 청취했다.\n\n◆ 광주 택시 노사·자율주행기업 등 상생협약\n\n협약에는 국토부, 전남광주통합특별시, 광주경찰청, 한국교통안전공단과 현대자동차, 오토노머스에이투지, 라이드플럭스, 삼성화재, 광주 지역 택시 운송사업조합 2개와 노동조합 4개가 참여했다.\n\n협약 기관들은 AI 학습 및 고도화, 실증차량의 안정적 공급과 인프라 조성, 안전운행과 사고 대응체계 구축, 실증 성과의 상용화 연계를 위한 사업모델 발굴에 협력하기로 했다.\n\n특히 운수업계는 서비스 경험과 전문성을 실증 및 상용화 과정에 활용하고, 운수 종사자의 직무전환을 지원하는 한편 차량정비, 안전·현장관리 등 실증사업 참여 분야를 발굴한다.\n\n전남광주통합특별시는 지역 운수업계와 운수종사자 대표, 참여기관 등이 참여하는 상생협의체를 운영해 사업 추진현황을 공유하고 현장 의견과 상생협력 과제 추진방안을 논의할 계획이다.\n\n◆ 자율주행 AI 기술 확보 위한 골든타임\n\n로드맵은 제12회 과학기술관계장관회의 심의와 국가인공지능 전략위원회 논의 등을 거쳐 수립했으며, 국토부의 실증도시 공모 방안을 추가로 반영했다.\n\n자율주행차는 자동차와 AI가 결합된 피지컬 AI의 대표 산업으로, 고령화되는 공공운수를 혁신하고 국민의 이동권과 교통안전을 뒷받침할 국가 전략기술이다.\n\n미국과 중국은 여러 도시에서 무인 로보택시(Lv.4)를 운행하며 상용화 경쟁에 돌입한 반면, 국내 기술은 아직 유인 실증단계(Lv.3) 수준이다.\n\n정부는 연구개발 목적의 무인 자율차가 도로를 운행하고 유상운송도 할 수 있는 제도적 기반을 마련했으나, 국내 업계는 E2E 자율주행 기술의 핵심인 대규모 예외상황 데이터 확보와 대규모·장기 투자에 한계가 있었다.\n\n이에 정부는 남은 1~2년을 자율주행 산업 육성의 골든타임으로 보고 대규모 실증을 통한 자율주행 기술개발에 국가 역량을 집중할 계획이다.\n\n◆ 3S 전략으로 자율주행 상용화 추진\n\n정부는 2027년 무인화 기술을 완성하고 2028년부터 실증차량을 로보택시 등으로 순차 전환해 2029년까지 5억㎞ 이상의 운행실적을 확보할 계획이다.\n\n우선 실증도시 인프라가 구축된 광주에 자율주행차 1000대를 집중 투입해 2027년 무인화 수준(Lv.4)의 기술을 개발한다. 안전관리자가 운전석에 탑승하는 단계에서 조수석 탑승과 관제지원을 거쳐 원격관제 기반 무인화로 전환한다.\n\n이를 위해 전용 SDV 차량을 제작·투입하고, 표준화된 데이터를 자동으로 수집·저장해 참여기업과 산·학·연이 공유하는 개방형플랫폼과 AI학습센터를 구축한다.\n\n동시에 자율주행 전용 고성능 GPU 물량을 확대하고 부처별 R&D와 세제지원을 추진하며, '27년 실증도시 운영비 324억 원의 일부를 활용해 시험운전자 등 청년층 고용도 지원한다.\n\n다양한 환경에서 수집한 대규모 데이터를 학습할 수 있도록 실증도시를 4~5곳 추가 지정해 실증차량 2000대를 투입하고, 도시 규모와 교통수요 등을 고려해 차량을 차등 배분한다.\n\n추가 공모에서는 지방정부의 실증환경 다양성과 인프라·행정·상생 지원 역량, 개발기업의 E2E 기반 무인화 기술역량을 중점 평가한다.\n\n공모방안 설명회는 오는 29일에 열고 내년 1월 공고와 2월 접수·평가를 거쳐 3월 추가 도시와 참여기관을 선정한 뒤 2분기 중 협약을 체결한다.\n\n실증도시별 상생협의체는 지분참여와 위탁운영 등 상생 사업모델을 마련하고 로보택시 전환과 운행가능구역 확대를 단계적으로 추진하는 방안을 논의한다.\n\n아울러 다수의 무인 자율차 운행을 관리할 서비스 사업자 제도를 도입하고 보험제도를 정비하는 한편, 자율주행 차량·통신 등의 전주기 관리체계를 구축해 전문인력을 육성한다.\n\n사이버공격과 백도어 위협 대응체계도 강화하고, 운전자가 없는 자율차의 특성에 맞게 실증특례를 상시제도로 전환하는 등 상용화를 위한 법·제도를 준비한다.\n\n홍 장관은 \"자율주행은 국민의 이동편의를 높이고 교통안전을 강화할 미래 핵심기술\"이라며 \"2027년 무인 자율주행 기술 완성을 목표로 광주에서 시작된 실증도시 사업을 전국으로 확대하는 등 자율주행 기술 발전을 적극 지원하겠다\"고 밝혔다. 아울러 \"상생협의체를 통해 운수업계 및 종사자의 경험과 전문성을 충분히 활용하는 방안을 함께 검토하고, 국민이 신뢰할 수 있는 안전한 자율주행 운행체계를 만들어 나가겠다\"고 말했다.",
+   "topics": [
+    "AI·직무",
+    "고용·정책"
+   ],
+   "keywords": [
+    "AI",
+    "일자리"
+   ],
+   "related_jobs": [
+    "자동차운전원",
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261218-03",
+   "issue_id": "iss-kr-welfare-facility-pay-2027",
+   "theme_id": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-18T07:16:00+09:00",
+   "run_id": "br-20261218-0716",
+   "headline": false,
+   "published_at": "2026-12-17T15:38:00+09:00",
+   "source": {
+    "source_name": "보건복지부(정책브리핑)",
+    "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978218",
+    "country": "KR",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-18",
+     "evidence": "정책뉴스 페이지(2026-12-18 열람) 상단의 공공누리 제1유형(출처표시) 배지와 하단 이용조건 고지를 직접 확인. 사진·이미지는 제외.",
+     "attribution_text": "출처: 보건복지부 「내년 사회복지시설 저연차 종사자 기본급 최대 7% 인상」(2026.12.17), 공공누리 제1유형. 텍스트만 이용했습니다."
+    }
+   },
+   "title_original": "내년 사회복지시설 저연차 종사자 기본급 최대 7% 인상",
+   "body_original": "내년부터 사회복지시설 저연차 종사자의 기본급 권고기준이 최대 7% 오른다.\n\n사회복지사 1호봉의 월 기본급 권고액은 228만 원에서 244만 원으로, 조리직 1호봉은 220만 원에서 238만 원으로 인상된다.\n\n또한 내년 10월부터 돌봄 종사자가 매월 5만 원씩 저축하면 정부 지원금을 더해 3년 만기에 540만 원과 이자를 받을 수 있는 '돌봄이음통장'을 도입한다.\n\n보건복지부는 지난 16일 서울 중구 한국프레스센터에서 현수엽 제1차관 주재로 '2026년 제2차 처우개선위원회'를 열고 이 같은 내용의 사회복지시설 종사자 처우개선 방안을 논의했다고 밝혔다.\n\n◆ 국고지원 사회복지시설 기본급 권고기준 100% 반영\n\n내년 국고지원 사회복지시설 종사자 인건비 예산은 올해 9847억 원보다 721억 원(7.3%) 늘어난 1조 568억 원으로 편성했다.\n\n정부는 사회복지시설 종사자의 임금 수준 현실화를 국정과제로 추진해 왔으며 예산 편성 기준 기본급 권고기준 준수율은 2021년 90.2%에서 올해 98.2%까지 높아졌다.\n\n내년에는 학대피해장애인쉼터와 학대피해장애아동쉼터를 인건비 총괄 편성 대상에 추가해 지원 시설 유형을 기존 10개에서 12개로 확대한다.\n\n이에 따라 장애인거주시설, 정신요양시설, 지역자활센터 등 12개 유형 시설 종사자 2만 8000여 명의 기본급이 정부 권고기준의 100%에 도달할 수 있도록 예산을 편성했다.\n\n아울러 발달장애인 지원, 정신건강 등 업무 강도가 높은 10개 정부보조·민간위탁사업 종사자 1만 1452명의 인건비 단가를 4.9% 인상해 총 2496억 원의 인건비 예산을 반영했다.\n\n◆ 저연차 종사자 기본급 최대 7% 인상…조리직 보수 기준 상향\n\n위원회는 이날 '2027년 사회복지시설 종사자 보수에 관한 지침' 개정안을 심의·의결했다.\n\n지난 7월 시행한 '사회복지사 등의 처우 및 지위 향상을 위한 법률' 개정에 따라 기존 '인건비 가이드라인'의 명칭을 '보수에 관한 지침'으로 변경하고 지방정부뿐만 아니라 국가도 지침 준수를 위해 노력하도록 했다.\n\n기본급 권고기준은 공통처우개선율을 반영해 올해보다 3.9% 인상하되 저연차 종사자에게는 저연차 공무원의 추가 보수인상률을 적용해 최대 7%까지 올린다.\n\n인력 확보에 어려움을 겪는 조리직은 생활시설의 경우 기능직에서 관리직으로, 이용시설은 관리직 4급에서 3급으로 보수 기준을 높여 1호봉 월 기본급 권고액을 8.2% 인상한다.\n\n또한 다른 직종과 마찬가지로 의료직에도 31호봉을 신설하고 18~22호봉 구간에서 사회복지사 기본급이 의료직 3급보다 높았던 기본급 역전 현상도 바로잡는다.\n\n업무상 질병이나 부상으로 휴직하는 경우에도 명절휴가비를 지급할 수 있도록 하고 가족돌봄휴직 기간은 최초 90일에 한해 승급에 필요한 기간에 포함한다.\n\n시간외근무수당 가산과 시간당 월 통상임금 산정 등은 근로기준법을 준용하도록 지침을 정비한다.\n\n복지부는 위원회 심의 결과를 반영해 지침을 확정하고 연내 지방정부와 사회복지시설 등에 안내할 계획이다.\n\n◆ 대체인력 274명에서 511명으로 확대…조리직 지원단가 인상\n\n사회복지시설 종사자의 휴식권을 보장하고 안정적인 복지서비스 제공을 뒷받침하기 위해 대체인력지원사업을 확대한다.\n\n그동안 대체인력 지원 정원은 2019년 이후 274명으로 동결돼 신청 대비 지원율이 2021년 69.3%에서 지난해 45.7%로 낮아졌다.\n\n이에 내년 대체인력 지원 정원을 올해보다 86.5% 늘린 511명으로 확대하고 국비 예산도 71억 원에서 104억 원으로 46% 증액했다.\n\n대체인력 중 조리직의 인건비 지원단가는 월 221만 원에서 돌봄직과 같은 245만 원으로 높인다.\n\n또한 지방정부와 사업 수행기관의 운영 자율성을 확대해 현장 수요에 따라 대체인력 지원시간을 탄력적으로 조정할 수 있도록 한다.\n\n사업 운영주체별 역할과 책임을 명확히 하고 대체인력의 근로조건 보호와 사업 성과관리도 강화한다.\n\n대체인력지원사업의 법적 근거 마련도 추진한다.\n\n국가와 지방정부의 대체인력 지원 및 인력·재원 확보 노력 의무 등을 담은 '사회복지사 등의 처우 및 지위 향상을 위한 법률' 개정안은 지난 7일 국회 보건복지위원회를 통과했다.\n\n개정안은 향후 본회의 등 입법 절차를 거쳐 공포되면 6개월이 지난 날부터 시행될 예정이다.\n\n◆ 사회복지시설 청년인턴 1000명으로 확대…근무기간 9개월로 연장\n\n청년층의 사회복지 분야 진출을 지원하고 기존 종사자의 업무 부담을 덜기 위해 사회복지시설 돌봄보조인력 지원사업을 확대한다.\n\n내년 청년인턴(돌봄보조인력) 지원 규모는 올해 479명에서 1000명으로 2배 이상 늘리고 월 기본급은 215만 원에서 232만 4000원으로 8.1% 인상한다.\n\n근무기간도 기존 8개월에서 9개월로 연장한다.\n\n장애인거주시설과 지역자활센터를 지원 대상에 새롭게 포함하고 시설 유형별 맞춤형 직무교육과 취업 연계를 강화해 청년들이 사회복지 분야 전문인력으로 성장할 수 있도록 지원한다.\n\n◆ 돌봄 종사자 3만 명 자산형성 지원…'돌봄이음통장' 신설\n\n돌봄 인력의 신규 유입과 장기근속을 촉진하기 위해 돌봄 종사자의 저축액에 따라 정부가 지원금을 추가로 적립하는 '돌봄이음통장' 사업을 신설한다.\n\n종사자가 매월 5만 원씩 저축하면 정부가 1년 차에는 매월 5만 원, 2년 차에는 10만 원, 3년 차에는 15만 원을 추가로 적립한다.\n\n3년 동안 본인이 저축한 180만 원에 정부 지원금 360만 원과 이자를 더해 만기에 지급하는 방식이다.\n\n지원 대상은 장기요양기관, 재가방문형 이용권(바우처)사업, 사회복지시설 등 돌봄 현장 종사자 3만 명가량이다.\n\n정부는 내년 하반기 구체적인 지원 대상과 조건, 자격요건 등을 확정해 안내하고 10월부터 사업을 시행할 계획이다.\n\n현수엽 보건복지부 제1차관은 \"사회복지시설 종사자의 적정 보수 수준을 확보하는 데 그치지 않고, 충분한 휴식과 새로운 인력의 유입, 숙련된 인력의 장기근속을 뒷받침할 수 있도록 종합적인 처우개선 정책을 지속적으로 추진하겠다\"고 강조했다.",
+   "topics": [
+    "고용·정책",
+    "취업시장"
+   ],
+   "keywords": [
+    "임금",
+    "일자리"
+   ],
+   "related_jobs": [
+    "사회복지사",
+    "요양보호사",
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261218-01",
+   "issue_id": "iss-kr-parental-leave-2025",
+   "theme_id": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-18T07:16:00+09:00",
+   "run_id": "br-20261218-0716",
+   "headline": true,
+   "published_at": "2026-12-17T12:00:00+09:00",
+   "source": {
+    "source_name": "국가데이터처",
+    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794244",
+    "country": "KR",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-18",
+     "evidence": "정책브리핑 전재 페이지(2026-12-18 열람) 하단에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지와 공공누리 1유형 배지를 직접 확인. 사진·이미지는 제외.",
+     "attribution_text": "출처: 국가데이터처 「2025년 육아휴직통계 결과(잠정)」(2026.12.17), 공공누리 제1유형. 텍스트만 이용했습니다."
+    }
+   },
+   "title_original": "2025년 육아휴직통계 결과(잠정)",
+   "body_original": "□ '25년 전체 육아휴직자는 27만 9,499명으로 전년 대비 34.2% 증가하였음\n\nㅇ '25년 전체 육아휴직자 중 모(母)는 66.3%, 부(父)는 33.7%로 전년 대비 부(父)의 비중이 4.7%p 높아졌음\n\n□ '25년 출생아 부모의 '25년 육아휴직 사용률은 38.9%로 전년 대비 4.9%p 상승하였음\n\nㅇ '25년 출생아 부모의 '25년 육아휴직 사용률은 부(父) 14.3%, 모(母) 73.3%로 전년 대비 부(父)는 4.2%p, 모(母)는 4.3%p 상승하였음\n\n□ '25년 출생아 부모 중 '25년 육아휴직자는 12만 2,526명으로 전년 대비 25.3% 증가하였음\n\nㅇ '25년 출생아 부모 중 '25년 육아휴직자를 출생아 100명당으로 보면, 48.2명으로 전년 대비 7.2명 증가하였음\n\n□ 시도별 '25년 출생아 부모의 '25년 육아휴직 사용률을 보면, 제주 44.3%, 세종 42.7% 순으로 높았고, 울산 36.7%, 경남 37.3% 순으로 낮았음\n\nㅇ 출생아 모(母)의 육아휴직 사용률은 울산(75.7%)이 가장 높았고, 부(父)는 제주(21.7%)가 가장 높았음\n\n□ '16년 출생아의 1자녀 부모를 대상으로 전 기간(0세~8세) 육아휴직 사용 비율을 살펴보면, 부(父)는 자녀가 6세(16.6%) 때, 모(母)는 0세(83.3%) 때 가장 높았음\n\n□ '25년 출산 모(母)는 출산일을 기준으로 65.5%가 취업자였고, 출산 360일 전(71.3%)보다 취업 비율이 5.8%p 낮아졌음",
+   "topics": [
+    "고용·정책"
+   ],
+   "keywords": [
+    "일자리"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261218-02",
+   "issue_id": "iss-kr-construction-survey-2025",
+   "theme_id": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-18T07:16:00+09:00",
+   "run_id": "br-20261218-0716",
+   "headline": false,
+   "published_at": "2026-12-17T12:00:00+09:00",
+   "source": {
+    "source_name": "국가데이터처",
+    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794243",
+    "country": "KR",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-18",
+     "evidence": "정책브리핑 전재 페이지(2026-12-18 열람) 하단에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지와 공공누리 1유형 배지를 직접 확인. 사진·이미지는 제외.",
+     "attribution_text": "출처: 국가데이터처 「2025년 건설업조사 결과(잠정) [기업실적 부문]」(2026.12.17), 공공누리 제1유형. 텍스트만 이용했습니다."
+    }
+   },
+   "title_original": "2025년 건설업조사 결과(잠정) [기업실적 부문]",
+   "body_original": "2025년 건설업조사 결과(잠정) [기업실적 부문] 보도자료 입니다.\n\n□ (기업체수) 89,590개로 전년 대비 489개(0.5%) 증가\n\n□ (종사자수) 159만 9천명으로 전년 대비 16만명(-9.1%) 감소\n\n□ (매출액) 438조 7천억원으로 전년 대비 49조원(-10.0%) 감소\n\n□ (건설비용) 426조 1천억원으로 전년 대비 51조 6천억원(-10.8%) 감소\n\n□ (부가가치) 135조 2천억원으로 전년 대비 8조원(-5.6%) 감소\n\n※ 보다 자세한 내용은 첨부된 보도자료를 확인하시기 바랍니다.",
+   "topics": [
+    "고용·정책"
+   ],
+   "keywords": [
+    "일자리"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261217-05",
+   "issue_id": "iss-us-ui-claims-20261212",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-17T23:11:00+09:00",
+   "run_id": "br-20261217-2311",
+   "headline": false,
+   "published_at": "2026-12-17",
+   "source": {
+    "source_name": "미국 노동부 고용훈련청(ETA)",
+    "source_url": "https://oui.doleta.gov/press/2026/121726.pdf",
+    "country": "US",
+    "license": {
+     "name": "미국 연방정부 저작물 · 퍼블릭 도메인",
+     "type": "PUBLIC-DOMAIN",
+     "url": null,
+     "scope": "미국 노동부 주간 실업보험 청구 보도자료 본문(기관 로고·사진 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-17",
+     "evidence": "17 U.S.C. §105에 따라 미국 연방정부 공무원이 직무상 작성한 저작물은 저작권 보호 대상이 아니다. 보도자료 PDF(oui.doleta.gov/press/2026/121726.pdf)를 직접 열람(2026-12-17)해 수치를 확인했다.",
+     "attribution_text": "Source: U.S. Department of Labor, Employment and Training Administration, “Unemployment Insurance Weekly Claims” (December 17, 2026)"
+    }
+   },
+   "title_original": "Unemployment Insurance Weekly Claims — week ending December 12, 2026",
+   "title_ko": "미국 주간 실업보험 청구 — 2026년 12월 12일 주",
+   "body_original": "In the week ending December 12, the advance figure for seasonally adjusted initial claims was 181,000, a decrease of 14,000 from the previous week's revised level. The previous week's level was revised up by 2,000 from 193,000 to 195,000. The 4-week moving average was 187,000, a decrease of 5,250 from the previous week's revised average. The previous week's average was revised up by 500 from 191,750 to 192,250.\n\nThe advance seasonally adjusted insured unemployment rate was 1.1 percent for the week ending December 5, unchanged from the previous week's unrevised rate. The advance number for seasonally adjusted insured unemployment during the week ending December 5 was 1,683,000, an increase of 30,000 from the previous week's revised level. The previous week's level was revised down by 8,000 from 1,661,000 to 1,653,000. The 4-week moving average was 1,683,500, a decrease of 27,250 from the previous week's revised average.\n\nThe advance number of actual initial claims under state programs, unadjusted, totaled 208,581 in the week ending December 12, a decrease of 58,093 (or -21.8 percent) from the previous week. The seasonal factors had expected a decrease of 42,496 (or -15.9 percent) from the previous week. There were 255,177 initial claims in the comparable week in 2025.\n\nThe highest insured unemployment rates in the week ending November 28 were in New Jersey (2.3), Washington (2.3), California (2.1), Massachusetts (2.0), Oregon (1.9), Minnesota (1.8), Rhode Island (1.8), Alaska (1.7), Nevada (1.7), and Puerto Rico (1.7).\n\nThe largest increases in initial claims for the week ending December 5 were in California (+15,831), New York (+9,858), Texas (+6,288), Illinois (+5,403), and Georgia (+4,185), while the largest decreases were in Rhode Island (-422), Kentucky (-285), and Vermont (-92).",
+   "body_ko_ai": "12월 12일로 끝난 주의 계절조정 신규 실업보험 청구 건수(잠정)는 18만1,000건으로, 전주 수정치보다 1만4,000건 줄었다. 전주 수치는 19만3,000건에서 19만5,000건으로 2,000건 상향 수정됐다. 4주 이동평균은 18만7,000건으로 전주 수정된 평균보다 5,250건 줄었다. 전주 평균은 19만1,750건에서 19만2,250건으로 500건 상향 수정됐다.\n\n12월 5일로 끝난 주의 계절조정 피보험 실업률(잠정)은 1.1%로 전주 수정 전 수치와 같았다. 같은 주 계절조정 피보험 실업자 수(잠정)는 168만3,000명으로 전주 수정치보다 3만명 늘었다. 전주 수치는 166만1,000건에서 165만3,000건으로 8,000건 하향 수정됐다. 4주 이동평균은 168만3,500명으로 전주 수정된 평균보다 2만7,250명 줄었다.\n\n12월 12일로 끝난 주의 주(州) 프로그램 신규 청구 실제 건수(계절조정 전, 잠정)는 20만8,581건으로 전주보다 5만8,093건(-21.8%) 줄었다. 계절 요인은 4만2,496건(-15.9%) 감소를 예상했었다. 2025년 같은 주에는 25만5,177건이었다.\n\n11월 28일로 끝난 주 피보험 실업률이 가장 높은 곳은 뉴저지(2.3), 워싱턴(2.3), 캘리포니아(2.1), 매사추세츠(2.0), 오리건(1.9), 미네소타(1.8), 로드아일랜드(1.8), 알래스카(1.7), 네바다(1.7), 푸에르토리코(1.7)였다.\n\n12월 5일로 끝난 주 신규 청구가 가장 많이 늘어난 곳은 캘리포니아(+1만5,831), 뉴욕(+9,858), 텍사스(+6,288), 일리노이(+5,403), 조지아(+4,185)였고, 가장 많이 줄어든 곳은 로드아일랜드(-422), 켄터키(-285), 버몬트(-92)였다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "Pickle (LLM) — 원문 대조 검수",
+    "translated_at": "2026-12-17T23:11:00+09:00"
+   },
+   "topics": [
+    "고용·정책"
+   ],
+   "keywords": [
+    "미국",
+    "일자리"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261217-09",
+   "issue_id": "iss-ilo-moldova-ezilier-2026",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-17T23:11:00+09:00",
+   "run_id": "br-20261217-2311",
+   "headline": false,
+   "published_at": "2026-12-17",
+   "source": {
+    "source_name": "국제노동기구(ILO)",
+    "source_url": "https://www.ilo.org/resource/news/harnessing-digital-technology-formalize-agricultural-employment-republic",
+    "country": "MD",
+    "license": {
+     "name": "CC BY 4.0",
+     "type": "CC-BY-4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "ILO 뉴스 기사 본문(사진·로고 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-17",
+     "evidence": "ILO Open Access 정책(CC BY 4.0)에 따라 원문 게시·AI 번역이 가능하다. 2026-12-15 지면에서 같은 정책을 확인했고, 이번에는 기사 페이지를 직접 열람(2026-12-17)해 본문·수치를 확인했다(사진은 실지 않았다).",
+     "attribution_text": "Source: International Labour Organization, “Harnessing digital technology to formalize agricultural employment in the Republic of Moldova” (17 December 2026), CC BY 4.0"
+    }
+   },
+   "title_original": "Harnessing digital technology to formalize agricultural employment in the Republic of Moldova",
+   "title_ko": "몰도바 농업 고용의 공식화, 디지털 기술로 앞당긴다",
+   "body_original": "For agricultural day labourers, the seasonal and intermittent nature of employment can make access to social protection particularly challenging. Undeclared work leaves workers more vulnerable to income insecurity and poverty, including in old age, while limiting the contribution base of national social protection systems.\n\nFacilitating the transition to formality is therefore important not only for protecting workers but also for strengthening the sustainability of social protection systems and creating a level playing field for enterprises. These objectives are at the heart of the ILO Transition from the Informal to the Formal Economy Recommendation, 2015 (No. 204), and the Social Security (Minimum Standards) Convention, 1952 (No. 102), which together provide guidance on facilitating formalization and extending adequate social protection to workers.\n\nLaunched on 1 June 2026, e-Zilier platform digitizes the register of agricultural day labourers (\"zilieri\" in Romanian), changing how employers record and report work in a sector with the country's highest concentration of undeclared work. The platform reduces administrative burdens by replacing manual paper records with an automated digital environment. The automated calculations make it easier to declare social contributions in compliance with national labour legislation. Employers can also quickly issue official electronic vouchers for completed seasonal tasks. For day labourers, every declared workday recorded in the platform officially counts toward the worker's retirement. Because e-Zilier connects directly to Moldova's broader eSocial digital infrastructure, seasonal workers gain simplified access to state social protection services.\n\nPreliminary administrative data for June-September 2026 illustrate its early impact. Compared with the same period in 2025, the National Social Insurance House (NSIH) and the State Fiscal Service (SFS) recorded increases in contributions of 135 per cent and 175 per cent, respectively, alongside rises of 147 per cent and 135 per cent in the number of registered daily workers.\n\nBetween June and September 2026, the ILO contacted 5,046 agricultural enterprises accounting for over 80 per cent of the sector, sent 1,717 personalized onboarding emails, provided individual support to 863 enterprises to address their queries, and trained 381 enterprise representatives in person (199 female, 182 male). By September 2026, 1,638 enterprises had registered 15,516 workers and issued 199,369 daily vouchers, exceeding the Government's target of 6,000 workers by December 2026.",
+   "body_ko_ai": "농업 일용근로자는 고용이 계절적·간헐적이어서 사회보장에 접근하기가 특히 어렵다. 신고되지 않은 일은 근로자를 소득 불안정과 빈곤(노후 빈곤 포함)에 더 취약하게 만들고, 국가 사회보장 체계의 부담 기반도 좁힌다.\n\n따라서 공식화로의 이행을 돕는 일은 근로자 보호뿐 아니라 사회보장 체계의 지속가능성을 높이고 기업에 공정한 경쟁 조건을 만드는 일이기도 하다. 이 목표는 ILO의 2015년 「비공식경제에서 공식경제로의 이행 권고(제204호)」와 1952년 「사회보장(최저기준) 협약(제102호)」의 핵심이며, 두 문서는 공식화 촉진과 적절한 사회보장 확대에 관한 지침을 제공한다.\n\n2026년 6월 1일 출시된 e-Zilier 플랫폼은 농업 일용근로자(루마니아어로 ‘질리에리’) 등록부를 전자화해, 신고되지 않은 노동이 가장 많은 이 부문에서 고용주가 일을 기록·신고하는 방식을 바꿨다. 종이 장부를 자동화된 디지털 환경으로 바꿔 행정 부담을 줄였고, 자동 계산으로 국내 노동법에 맞게 사회보험료를 신고하기 쉬워졌다. 고용주는 계절 과업을 마친 뒤 공식 전자 증서를 빠르게 발급할 수 있다. 일용근로자에게는 플랫폼에 기록된 신고 근무일 하나하나가 공식적으로 노후 연금에 반영된다. e-Zilier는 몰도바의 eSocial 디지털 인프라와 직접 연결돼 있어, 계절 근로자는 국가 사회보장 서비스를 더 간단히 이용할 수 있다.\n\n2026년 6~9월 잠정 행정자료는 초기 효과를 보여 준다. 2025년 같은 기간과 비교해 국립사회보험공단(NSIH)과 국세청(SFS)의 기여금은 각각 135%, 175% 늘었고, 등록 일용근로자 수는 각각 147%, 135% 증가했다.\n\n2026년 6~9월 ILO는 이 부문의 80% 이상을 차지하는 농업기업 5,046곳과 접촉해 1,717건의 맞춤형 온보딩 메일을 보내고 863곳의 문의를 개별 지원했으며 기업 대표 381명(여성 199명, 남성 182명)을 대면 교육했다. 2026년 9월까지 기업 1,638곳이 근로자 1만5,516명을 등록하고 일용 증서 19만9,369장을 발급해, 정부 목표(2026년 12월까지 6,000명)를 넘어섰다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "Pickle (LLM) — 원문 대조 검수",
+    "translated_at": "2026-12-17T23:11:00+09:00"
+   },
+   "topics": [
+    "글로벌",
+    "고용·정책"
+   ],
+   "keywords": [
+    "직업훈련",
+    "일자리"
+   ],
+   "related_jobs": [
+    "직업상담사",
+    "사회보장 담당자"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261217-10",
+   "issue_id": "iss-stanford-tasknet-2026",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-17T23:11:00+09:00",
+   "run_id": "br-20261217-2311",
+   "headline": false,
+   "published_at": "2026-12-17",
+   "source": {
+    "source_name": "arXiv (cs.CY)",
+    "source_url": "https://arxiv.org/abs/2612.25483",
+    "country": "US",
+    "license": {
+     "name": "CC BY 4.0",
+     "type": "CC-BY-4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "arXiv 논문 초록·본문(CC BY 4.0)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-17",
+     "evidence": "arXiv 2612.25483 초록 페이지에서 라이선스 ‘CC BY 4.0’ 표기를 직접 확인(2026-12-17)했다. 이 논문은 2026-12-17 cs.CY·cs.AI 공지 목록에 실려 이번 회차에 다뤘다.",
+     "attribution_text": "Wang, Haupt, Robinson, Lewis, Brynjolfsson, Yang, “TaskNet: Building Occupational Task Inventories from Worker Interviews at Scale”, arXiv:2612.25483, CC BY 4.0"
+    }
+   },
+   "title_original": "TaskNet: Building Occupational Task Inventories from Worker Interviews at Scale",
+   "title_ko": "TaskNet: 근로자 인터뷰로 직업별 과업 목록을 대규모로 만든다",
+   "body_original": "Understanding how AI is reshaping work requires an accurate account of the tasks workers perform. Workers are often the first to see how their jobs are changing, as new responsibilities and tools appear in daily work before these changes reach formal descriptions. Interviews with workers can help capture these emerging changes in job tasks. Yet existing methods support standardized ratings across workers, while open-ended conversations with workers remain costly to collect and synthesize at scale.\n\nWe introduce the Stanford Task Network (TaskNet), an occupational taxonomy grounded directly in workers' accounts of their everyday work. To construct TaskNet, we develop a mixed-initiative system that induces task inventories directly from workers. The system conducts interviews, standardizes reports into individual task lists, and aggregates these lists into occupational task inventories. Applied to six occupations spanning a range of education requirements and AI exposure, our system interviews 132 workers and produces 202 task statements from 2,726 reports, all of which were accepted by O*NET Center analysts, compared to roughly 65% of workers' write-in task suggestions collected through the current O*NET data collection process, a major alternative source for emerging tasks. Every statement is validated by 318 incumbents in 7,923 ratings of relevance and importance.\n\nRelative to the task data from the O*NET 31.0 database for the sampled occupations, TaskNet covers 75% of the 118 published O*NET tasks and adds 79 tasks with no O*NET counterpart and 58 that refine existing statements. It covers 89% of tasks reported by held-out workers, compared with 79% for O*NET, and a larger share of the activities described in employer job postings (72.5% vs. 70.2%). Downstream, TaskNet changes AI exposure estimates in both directions, raising them for Software Developers and Lawyers, two occupations where AI's effects are widely debated.",
+   "body_ko_ai": "AI가 일을 어떻게 바꾸는지 이해하려면 근로자가 실제로 하는 과업을 정확히 파악해야 한다. 근로자는 자기 일이 어떻게 변하는지 가장 먼저 보는 경우가 많다. 새 책임과 도구가 일상 업무에 먼저 나타나고, 그 변화가 공식 직무기술서에 반영되기까지는 시간이 걸린다. 근로자 인터뷰는 이런 새로운 과업 변화를 포착하는 데 도움이 된다. 그러나 기존 방법은 근로자 사이의 표준화된 평점에 치우쳐 있고, 열린 대화는 대규모로 수집·정리하는 비용이 크다.\n\n연구진은 근로자가 자기 일상을 설명한 내용에 직접 기반한 직업 분류체계인 스탠퍼드 과업 네트워크(TaskNet)를 제안한다. TaskNet을 만들기 위해 근로자로부터 과업 목록을 이끌어내는 혼합 주도형(mixed-initiative) 시스템을 개발했다. 이 시스템은 인터뷰를 진행하고, 진술을 개별 과업 목록으로 표준화하며, 이 목록들을 직업별 과업 목록으로 집계한다. 교육 요건과 AI 노출도가 다양한 6개 직업에 적용해 근로자 132명을 인터뷰했고, 진술 2,726건에서 과업 문장 202개를 만들어냈다. 이 문장은 모두 O*NET 센터 분석가가 받아들였는데, 현재 O*NET 자료수집 절차에서 수집되는 근로자 직접 입력 제안의 채택률(약 65%)과 비교되는 결과다. 모든 문장은 현직자 318명이 관련성·중요도 평점 7,923건으로 검증했다.\n\n표본 직업에 대해 O*NET 31.0 데이터베이스의 과업 자료와 비교하면, TaskNet은 공개된 O*NET 과업 118개 가운데 75%를 포괄하고 O*NET에 대응 과업이 없는 79개를 새로 더했으며 58개는 기존 문장을 개선했다. 별도로 남겨 둔 근로자가 보고한 과업의 89%를 포괄해 O*NET(79%)보다 높았고, 고용주 구인공고에 적힌 활동을 포괄하는 비율도 72.5%로 O*NET(70.2%)보다 높았다. 후속 분석에서 TaskNet은 AI 노출 추정치를 양방향으로 바꿨다. AI의 영향이 논쟁적인 소프트웨어 개발자와 변호사에서는 추정치가 올라갔다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "Pickle (LLM) — 원문 대조 검수",
+    "translated_at": "2026-12-17T23:11:00+09:00"
+   },
+   "topics": [
+    "AI·직무",
+    "취업시장"
+   ],
+   "keywords": [
+    "AI",
+    "일자리"
+   ],
+   "related_jobs": [
+    "직업상담사",
+    "직무분석가"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261218-05",
+   "issue_id": "iss-eu-labour-costs-2026q3",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-18T23:17:00+09:00",
+   "run_id": "br-20261218-2317",
+   "headline": false,
+   "published_at": "2026-12-17",
+   "source": {
+    "source_name": "유로스타트(Eurostat)",
+    "source_url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-17122026-bp",
+    "country": "EU",
+    "license": {
+     "name": "CC BY 4.0 (European Union)",
+     "type": "CC-BY-4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "Eurostat 편집 콘텐츠·통계 데이터(사진·제3자 자료 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-18",
+     "evidence": "Eurostat 자료 페이지(products-euro-indicators/w/3-17122026-bp)를 직접 열람(2026-12-18)해 수치·표를 확인했다. 유럽연합 문서 재이용 정책(Decision 2011/833/EU, 편집 콘텐츠 CC BY 4.0)을 따르며 사진은 싣지 않았다.",
+     "attribution_text": "Source: Eurostat, “Annual increase in labour costs at 3.5% in euro area” (17 December 2026), European Union, CC BY 4.0"
+    }
+   },
+   "title_original": "Annual increase in labour costs at 3.5% in euro area",
+   "title_ko": "유로존 시간당 노동비용 3.5% 상승 — EU는 3.6%",
+   "body_original": "In the third quarter of 2026 the hourly labour costs rose by 3.5% in the euro area and by 3.6% in the EU, compared with the same quarter of the previous year. These figures are published by Eurostat, the statistical office of the European Union.\n\nThe two main components of labour costs are wages & salaries and non-wage costs.\n\nIn the euro area, in the third quarter of 2026 compared with the same quarter of the previous year\n\n- the costs of hourly wages & salaries increased by 3.4% while\n- the non-wage costs increased by 3.5%.\n\nIn the EU, in the third quarter of 2026 compared with the same quarter of the previous year\n\n- the costs of hourly wages & salaries increased by 3.6% while\n- the non-wage costs increased by 3.5%.\n\nIn the third quarter of 2026 compared with the same quarter of the previous year, hourly labour costs in the euro area rose by 3.4% in the (mainly) non-business economy and by 3.5% in the business economy:\n\n- +3.2% in industry,\n- +4.0% in construction and\n- +3.6% in services.\n\nIn the EU, hourly labour costs grew by 3.5% in (mainly) non-business economy and by 3.6% in the business economy:\n\n- +3.5% in industry,\n- +3.8% in construction and\n- +3.7% in services.\n\nIn the EU, in the third quarter of 2026 compared with the same quarter of the previous year, the economic activities (NACE Rev. 2 sections) that recorded the highest increases in hourly wage costs were:\n\n- B – ‘Mining and quarrying’ (+5.3%) followed by\n- G – ‘Wholesale and retail trade; repair of motor vehicles and motorcycles’, L – ‘Real estate activities’, and N – ‘Administrative and support service activities (+4.2% each)\n- H – ‘Transport and storage’ (+4.1%).\n\nThe lowest annual increase was recorded in NACE Rev. 2 section M – ‘Professional, scientific and technical activities’ (+2.8%) followed by NACE Rev. 2 section R – ‘Arts, entertainment and recreation’ (+2.9%).\n\nIn the EU, in the third quarter of 2026 compared with the same quarter of the previous year, the economic activities (NACE Rev. 2 sections) that recorded the highest increases in the non-wage component were:\n\n- B – ‘Mining and quarrying’ (+5.8%) followed by\n- N – ‘Administrative and support service activities’ (+4.5%),\n- S – ‘Other service activities (+4.4%).\n\nThe lowest annual increase was recorded in NACE Rev. 2 section E – ‘Water supply; sewerage, waste management and remediation activities’ (+2.5%) followed by NACE Rev. 2 section R – ‘Arts, entertainment and recreation’ (+2.6%) and NACE Rev. 2 section M – ‘Professional, scientific and technical activities’ (+2.9%).\n\nIn the third quarter of 2026 compared with the same quarter of the previous year, the highest increases in hourly wage costs for the whole economy were recorded in Bulgaria (+10.2%), Lithuania (+8.9%), Hungary (+8.1%) and Croatia (+8.0%). The lowest increases were recorded in Austria (+2.0%) followed by France (+2.3%).",
+   "body_ko_ai": "2026년 3분기 시간당 노동비용은 전년 동기 대비 유로존에서 3.5%, EU에서 3.6% 상승했다. 유럽연합 통계청 유로스타트가 발표한 수치다.\n\n노동비용은 임금·급여와 비임금 비용 두 가지 주요 부분으로 이뤄진다.\n\n유로존은 2026년 3분기에 전년 동기 대비\n\n- 시간당 임금·급여 비용이 3.4% 상승했고\n- 비임금 비용이 3.5% 상승했다.\n\nEU는 2026년 3분기에 전년 동기 대비\n\n- 시간당 임금·급여 비용이 3.6% 상승했고\n- 비임금 비용이 3.5% 상승했다.\n\n2026년 3분기 유로존의 시간당 노동비용은 전년 동기 대비 (주로) 비사업 경제에서 3.4%, 사업 경제에서 3.5% 상승했다.\n\n- 산업 +3.2%,\n- 건설 +4.0%,\n- 서비스 +3.6%였다.\n\nEU의 시간당 노동비용은 (주로) 비사업 경제에서 3.5%, 사업 경제에서 3.6% 늘었다.\n\n- 산업 +3.5%,\n- 건설 +3.8%,\n- 서비스 +3.7%였다.\n\nEU에서 2026년 3분기 시간당 임금 비용 상승률이 가장 높은 경제활동(NACE Rev. 2 분류)은 다음과 같다.\n\n- 광업·채석업(B, +5.3%)이 가장 높았고,\n- 도매·소매업 및 자동차 수리(G), 부동산업(L), 사업지원·서비스업(N)이 각각 +4.2%로 뒤를 이었으며\n- 운송·창고업(H)은 +4.1%였다.\n\n연간 상승률이 가장 낮은 곳은 전문·과학·기술 활동(M, +2.8%)이었고 예술·오락·레저(R, +2.9%)가 뒤를 이었다.\n\nEU에서 2026년 3분기 비임금 비용 상승률이 가장 높은 경제활동(NACE Rev. 2 분류)은 다음과 같다.\n\n- 광업·채석업(B, +5.8%)이 가장 높았고\n- 사업지원·서비스업(N, +4.5%),\n- 기타 서비스업(S, +4.4%)이 뒤를 이었다.\n\n연간 상승률이 가장 낮은 곳은 상수도·하수·폐기물 관리·정화 활동(E, +2.5%)이었고 예술·오락·레저(R, +2.6%), 전문·과학·기술 활동(M, +2.9%)이 뒤를 이었다.\n\n2026년 3분기 전체 경제의 시간당 임금 비용 상승률이 가장 높은 나라는 불가리아(+10.2%), 리투아니아(+8.9%), 헝가리(+8.1%), 크로아티아(+8.0%)였다. 가장 낮은 나라는 오스트리아(+2.0%)였고 프랑스(+2.3%)가 뒤를 이었다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "Pickle (LLM) — 원문 대조 검수",
+    "translated_at": "2026-12-18T23:17:00+09:00"
+   },
+   "topics": [
+    "고용·정책",
+    "글로벌"
+   ],
+   "keywords": [
+    "임금",
+    "유럽"
+   ],
+   "related_jobs": [
+    "직업상담사",
+    "임금·노무 상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261218-06",
+   "issue_id": "iss-au-labour-force-202611",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-18T23:17:00+09:00",
+   "run_id": "br-20261218-2317",
+   "headline": false,
+   "published_at": "2026-12-17",
+   "source": {
+    "source_name": "호주 통계청(ABS)",
+    "source_url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/latest-release",
+    "country": "AU",
+    "license": {
+     "name": "CC BY 4.0",
+     "type": "CC-BY-4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "ABS 웹사이트 자료(호주 연방 문장·ABS 로고·제3자 제공 자료·단위기록 마이크로데이터 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-18",
+     "evidence": "ABS 저작권·크리에이티브 커먼즈 페이지(abs.gov.au/website-privacy-copyright-and-disclaimer)에서 웹사이트 모든 자료가 Creative Commons Attribution 4.0 International 라이선스라고 명시한 것을 확인(2026-12-18)했다. Labour Force, Australia, November 2026 공표본(2026-12-17 11:30 AEDT)을 직접 열람해 수치·표를 확인했다.",
+     "attribution_text": "Source: Australian Bureau of Statistics, “Labour Force, Australia, November 2026” (17 December 2026), CC BY 4.0"
+    }
+   },
+   "title_original": "Labour Force, Australia, November 2026",
+   "title_ko": "호주 11월 실업률 4.8% — 늘어난 취업자는 전부 시간제",
+   "body_original": "Key statistics\n\nIn seasonally adjusted terms, in November 2026:\n\n- the employment-to-population ratio remained at 63.3%.\n- the unemployment rate marginally decreased to 4.8%.\n\nIn trend terms, in November 2026:\n\n- the employment-to-population ratio remained at 63.5%.\n- the unemployment rate remained at 4.8%.\n\nEmployment\n\nIn November 2026, employment increased by 17,900 people (0.1%) to 14,731,100 people in seasonally adjusted terms. Full-time employment decreased by 41,800 to 10,165,500 people, and part-time employment increased by 59,700 to 4,565,600 people.",
+   "body_ko_ai": "주요 통계\n\n2026년 11월 계절조정 기준:\n\n- 고용률은 63.3%로 변동이 없었다.\n- 실업률은 4.8%로 소폭 하락했다.\n\n2026년 11월 추세 기준:\n\n- 고용률은 63.5%로 변동이 없었다.\n- 실업률은 4.8%로 변동이 없었다.\n\n고용\n\n2026년 11월 계절조정 기준 취업자는 1만7,900명(0.1%) 늘어 1,473만1,100명이 됐다. 풀타임 고용은 4만1,800명 줄어 1,016만5,500명, 시간제 고용은 5만9,700명 늘어 456만5,600명이 됐다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "Pickle (LLM) — 원문 대조 검수",
+    "translated_at": "2026-12-18T23:17:00+09:00"
+   },
+   "topics": [
+    "취업시장",
+    "글로벌"
+   ],
+   "keywords": [
+    "일자리"
+   ],
+   "related_jobs": [
+    "직업상담사",
+    "해외취업 상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261218-08",
+   "issue_id": "iss-ilo-georgia-formalization-2026",
+   "theme_id": null,
+   "edition": "global-2300",
+   "updated_at": "2026-12-18T23:17:00+09:00",
+   "run_id": "br-20261218-2317",
+   "headline": false,
+   "published_at": "2026-12-17",
+   "source": {
+    "source_name": "국제노동기구(ILO)",
+    "source_url": "https://www.ilo.org/resource/news/work-comes-rights-formalization-campaign-brings-results-georgia%E2%80%99s",
+    "country": "GE",
+    "license": {
+     "name": "CC BY 4.0",
+     "type": "CC-BY-4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "ILO 뉴스 기사 본문(사진·영상 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-18",
+     "evidence": "ILO 권리·허가 페이지(ilo.org/rights-and-permissions)의 Open Access 정책 — 2023년 5월 3일 이후 ILO 간행물·뉴스 기사는 별도 표기가 없으면 CC BY 4.0 — 을 확인했고, 기사 페이지(2026-12-17)를 직접 열람해 본문·수치를 확인했다. 사진·영상은 싣지 않았다.",
+     "attribution_text": "Source: International Labour Organization, “Work that comes with rights: formalization campaign brings results in Georgia’s transportation sector” (17 December 2026), CC BY 4.0"
+    }
+   },
+   "title_original": "Work that comes with rights: formalization campaign brings results in Georgia’s transportation sector",
+   "title_ko": "권리가 따르는 일 — 조지아 운송업 공식화 캠페인, 법률 상담 161명·일자리 유지 14명",
+   "body_original": "TBILISI (ILO News) - “Before, I simply worked. Today I know my work is protected.” For minibus driver Davit Robakidze, formal employment means set working hours, paid leave and health insurance for the first time in 25 years. His story became the face of an ILO-supported campaign that has brought this message to drivers across Georgia.\n\nAfter 25 years of driving informally, Davit started working formally a few years ago. Today he chairs the Minibus Drivers’ Trade Union, which has successfully concluded a collective agreement – a written agreement between employers and workers’ organisations, reached through collective bargaining – with the employer, establishing key employment conditions and protections for its members, including overtime pay (50% above the regular hourly rate), a 30% pay premium for night work, maternity leave provisions and other employment benefits. He tells his story in the campaign video.\n\nAround three in ten workers in Georgia work informally, without a contract, pension contributions or protection if they are injured or dismissed. Transport is one of the sectors most affected: nearly four in ten transport workers are informally employed. The Georgian Trade Unions Confederation (GTUC), the Georgian Trade Union of Transport and Road Workers, the LEPL Land Transport Agency and the ILO joined forces to change that through a nationwide formalisation campaign.\n\nThe campaign was built around one simple message: “Formalization is not only about what you may owe. It is also about what you may be owed”.\n\n\"For the ILO, formalization is not only about control and collection – it must bring real benefits and real protections to the workers who make the transition. Work that does not exist on paper cannot be defended. Transport workers deserve work that is safe, recognized and protected,\" stated Claire Harasty, ILO Director for Central and Eastern Europe.\n\nPeer dialogue sessions, led by three trained facilitators, brought together drivers – union members and non-members alike – to discuss their rights and working conditions. Drivers also met company management during a visit to a Tbilisi minibus depot. The sessions covered working time and rest, overtime, paid leave, protection against dismissal and discrimination, maternity leave and the old-age pension.\n\nThe campaign was complemented by a free legal information and referral service, open to both union members and non-members, providing drivers with advice on employment status, contracts, working time, leave, dismissal, occupational safety and health, and pensions. In addition, information brochures on informal employment were printed and distributed, and an awareness video was published on the union’s website and Facebook page.\n\nOn 30 October, the transport workers’ union marked International Transport Workers’ Day with an event bringing together GTUC leadership, Tbilisi City Hall’s Transport and Urban Development Agency, the Tbilisi City Assembly’s Transport Issues Commission, Tbilisi Transport Company, Tbilisi Microbus, municipal transport companies from Rustavi, Gori and Zugdidi, and civil society. A presentation on “Informal Employment in the Transport Sector: Reality and Challenges” put formalization firmly on the sector’s agenda, and outstanding transport workers were honoured for their professionalism and dedication.\n\nThe LEPL Land Transport Agency explained the practical steps to formalize – registering as an individual entrepreneur, as an employer or under a transport company – and the business benefits that come with it: legitimate status and fewer fines, access to official stations with a steady flow of passengers and better facilities, the 1% small-business tax rate for eligible drivers, and access to bank credit instead of costly microloans. The trade unions, in turn, explained the labour rights and protections that formal work brings.\n\nCampaign materials – radio spots aired at peak travel times, flyers, social media content and videos – were produced centrally and shared through the LEPL Land Transport Agency’s and the Trade Unions’ own channels.\n\nAs a result of the campaign,\n\n- 161 drivers received individual legal advice on their contracts, working time, safe working conditions and employment security.\n- 14 drivers kept their jobs. When the transport company Didube suspended operations in September 2026, 14 of its drivers turned to GTUC and the transport workers’ union for help. With the support of the union’s legal advisor, they were able to negotiate to continue working under their existing employment relationship, providing intercity passenger services from a new location.\n- New partnerships were formed for safer work. The Georgian Trade Union of Transport and Road Workers has signed two memorandums of understanding to help make work in the transport sector safer. Under the first, the union and the Partnership for Road Safety foundation will work together on joint initiatives to raise awareness of road safety, improve working conditions and protect workers' interests. The second with the Georgian Liquefied Gas Association, a Tbilisi-based non-profit organization. Gas is an important fuel on Georgia's roads: roughly one in nine registered passenger cars, some 192,000 vehicles, ran on it in 2025. The memorandum, signed by union President Lavrenti Alania and association Chairman Nikoloz Khoperia, aims to deepen cooperation, safeguard the two organizations’ shared interests and strengthen professional relations. It also opens the way for future joint initiatives.\n- Drivers, employers and authorities sat around the same table. Through the depot visit and Transport Workers’ Day, drivers, transport companies, municipal authorities and unions engaged directly with each other on formalization and decent work in the sector. This social dialogue is the best way to find win-win solutions towards formalisation for all parties.\n\nAs the RBSA-funded ILO project closes, the campaign’s legacy remains with national partners. The free legal information and referral service will continue for at least three months after the campaign. The brochures, videos and peer dialogue approach remain with GTUC and the transport workers’ union, ready for adaptation to other sectors with high levels of informality. The new partnerships on road safety provide a foundation for further joint initiatives within the sector.\n\nThe campaign highlights the importance of making the benefits of formalization visible and tangible to workers and enterprises. By combining awareness-raising, practical support and social dialogue, trade unions and public authorities can help overcome barriers to formality and build trust in formal employment.\n\nThe ILO will continue to support the transition to formality in Georgia, in line with the Transition from the Informal to the Formal Economy Recommendation, 2015 (No. 204), working with national partners towards an economy in which more workers, like Davit Robakidze, can benefit from the rights, security and protection that formal employment brings.",
+   "body_ko_ai": "트빌리시(ILO 뉴스) – “예전에는 그냥 일했어요. 이제는 내 일이 보호받고 있다는 걸 압니다.” 미니버스 운전사 다비트 로바키제에게 정규 고용은 25년 만에 처음으로 정해진 근로시간, 유급휴가, 건강보험을 뜻한다. 그의 이야기는 조지아 전역의 운전사들에게 이 메시지를 전한 ILO 지원 캠페인의 얼굴이 됐다.\n\n25년간 비공식으로 운전한 뒤 다비트는 몇 년 전부터 정식으로 일하기 시작했다. 그는 지금 미니버스 운전사 노조 위원장으로, 노조는 고용주와 단체협약을 맺었다. 단체교섭으로 체결한 고용주와 근로자 대표 간 서면 합의인 이 협약은 초과근무 수당(정상 시급보다 50% 높음), 야간근로 30% 할증, 출산휴가 조항 등 주요 고용 조건과 보호를 마련했다. 그는 캠페인 영상에서 자신의 이야기를 전한다.\n\n조지아에서는 근로자 약 10명 중 3명이 계약서, 연금 기여, 부상·해고 시 보호 없이 비공식으로 일한다. 운송업은 영향이 가장 큰 부문 중 하나로, 운송업 근로자 거의 10명 중 4명이 비공식 고용이다. 조지아 노동조합총연맹(GTUC), 조지아 운송·도로근로자 노조, 육상운송청(LEPL Land Transport Agency), ILO가 전국적 공식화 캠페인으로 이를 바꾸기 위해 힘을 모았다.\n\n캠페인은 한 가지 단순한 메시지를 중심으로 했다. “공식화는 내가 무엇을 빚졌는지에만 관한 것이 아니다. 내가 무엇을 받을 자격이 있는지에 관한 것이기도 하다.”\n\nILO 중부·동유럽 국장 클레르 아라스티는 “ILO에게 공식화는 통제와 징수만이 아니라 전환하는 근로자에게 실제 혜택과 실제 보호를 가져다주는 일이어야 한다. 서류에 없는 일은 지킬 수 없다. 운송 근로자는 안전하고 인정받으며 보호받는 일을 누릴 자격이 있다”고 말했다.\n\n세 명의 훈련된 진행자가 이끈 동료 대화 모임은 노조원과 비노조원 모두인 운전사들을 모아 권리와 근로 조건을 논의했다. 운전사들은 트빌리시 미니버스 차고지 방문에서 회사 경영진도 만났다. 모임에서는 근로시간과 휴식, 초과근무, 유급휴가, 해고·차별로부터의 보호, 출산휴가, 노령연금을 다뤘다.\n\n캠페인에는 노조원과 비노조원 모두 이용할 수 있는 무료 법률 정보·연계 서비스가 더해져 운전자들에게 고용 신분, 계약, 근로시간, 휴가, 해고, 산업안전보건, 연금에 대한 조언을 제공했다. 비공식 고용에 관한 안내 책자를 인쇄·배포했고 노조 웹사이트와 페이스북에 인식 제고 영상을 올렸다.\n\n지난 10월 30일 운송노조는 국제 운송노동자의 날을 맞아 GTUC 지도부, 트빌리시시 교통·도시개발국, 트빌리시 시의회 교통문제위원회, 트빌리시 교통공사, 트빌리시 미니버스, 루스타비·고리·주그디디의 시내버스 회사, 시민사회가 함께하는 행사를 열었다. 「운송 부문의 비공식 고용: 현실과 과제」 발표는 공식화를 부문 의제로 확실히 올렸고, 뛰어난 운송 근로자들의 전문성과 헌신을 기렸다.\n\n육상운송청은 개인사업자, 고용주, 운송회사 소속으로 등록하는 등 공식화의 실무 절차와 그에 따르는 사업상 이점을 설명했다. 합법적 지위와 벌금 감소, 승객 흐름이 꾸준하고 시설이 더 나은 공식 정류장 이용, 자격을 갖춘 운전자의 1% 소기업 세율, 비싼 소액대출 대신 은행 신용 이용 등이다. 노조는 정규 노동이 가져다주는 노동권과 보호를 설명했다.\n\n캠페인 자료 — 출퇴근 시간대 라디오 광고, 전단, 소셜미디어 콘텐츠, 영상 — 는 중앙에서 제작해 육상운송청과 노조의 자체 채널로 배포했다.\n\n캠페인 결과,\n\n- 운전자 161명이 계약, 근로시간, 안전한 근로 조건, 고용 안정에 대해 개별 법률 상담을 받았다.\n- 운전자 14명이 일자리를 지켰다. 운송회사 디두베가 2026년 9월 운영을 중단했을 때 운전자 14명이 GTUC와 운송노조에 도움을 요청했다. 노조 법률 고문의 지원으로 이들은 새 위치에서 시외 여객 운송을 계속하며 기존 고용관계를 유지하도록 협의할 수 있었다.\n- 더 안전한 일터를 위한 새 협력 관계가 만들어졌다. 조지아 운송·도로근로자 노조는 도로안전 파트너십 재단과 도로 안전 인식 제고·근로 조건 개선·근로자 이익 보호를 위한 공동 사업을 추진하는 업무협약을, 트빌리시의 비영리단체인 조지아 액화가스 협회와 또 하나의 업무협약을 체결했다. 가스는 조지아 도로에서 중요한 연료다. 2025년 등록 승용차 9대 중 1대꼴인 약 19만2,000대가 가스로 달렸다. 협약은 노조 위원장 라브렌티 알라니아와 협회 회장 니콜로즈 호페리아가 서명했으며, 두 조직의 공동 이익을 지키고 전문적 관계를 강화하며 향후 공동 사업의 길을 열었다.\n- 운전자·고용주·당국이 같은 자리에 앉았다. 차고지 방문과 운송노동자의 날을 통해 운전자, 운송회사, 지방정부, 노조가 공식화와 정규 노동에 대해 직접 이야기했다. 이런 사회적 대화가 모든 당사자에게 이로운 해법을 찾는 가장 좋은 길이다.\n\nRBSA 지원 ILO 프로젝트가 끝나면서 캠페인의 유산은 국내 파트너에게 남았다. 무료 법률 정보·연계 서비스는 캠페인 뒤 최소 3개월 더 이어진다. 책자, 영상, 동료 대화 방식은 GTUC와 운송노조에 남아 비공식 고용 비중이 높은 다른 부문에도 적용할 수 있다. 도로안전 협력은 이 부문의 추가 공동 사업을 위한 토대를 마련했다.\n\n이 캠페인은 공식화의 혜택을 근로자와 기업에 눈에 보이고 체감할 수 있게 하는 일의 중요성을 보여 준다. 인식 제고, 실무 지원, 사회적 대화를 결합하면 노조와 공공당국이 공식화의 장벽을 넘고 정규 고용에 대한 신뢰를 쌓도록 도울 수 있다.\n\nILO는 비공식경제에서 공식경제로의 이행 권고(2015년, 제204호)에 따라, 다비트 로바키제처럼 더 많은 근로자가 정규 고용이 주는 권리·안정·보호를 누릴 수 있는 경제를 향해 국내 파트너와 함께 계속 일할 것이다.",
+   "translation": {
+    "mode": "ai",
+    "engine": "Pickle (LLM) — 원문 대조 검수",
+    "translated_at": "2026-12-18T23:17:00+09:00"
+   },
+   "topics": [
+    "고용·정책",
+    "글로벌"
+   ],
+   "keywords": [
+    "일자리"
+   ],
+   "related_jobs": [
+    "직업상담사",
+    "사회보장 담당자"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261217-02",
+   "issue_id": "iss-kr-ai-ethics-education-2026",
+   "theme_id": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-17T07:20:00+09:00",
+   "run_id": "br-20261217-0720",
+   "headline": false,
+   "published_at": "2026-12-16T19:21:00+09:00",
+   "source": {
+    "source_name": "교육부(정책브리핑)",
+    "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978135",
+    "country": "KR",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-17",
+     "evidence": "정책브리핑 해당 페이지 하단(2026-12-17 열람)에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지를 직접 확인. 사진·이미지는 제외.",
+     "attribution_text": "출처: 교육부 「교육현장 AI 윤리원칙 개정…학생·교사 등 행동 기준 구체화」(2026.12.16), 공공누리 제1유형. 텍스트만 이용했습니다."
+    }
+   },
+   "title_original": "교육현장 AI 윤리원칙 개정…학생·교사 등 행동 기준 구체화",
+   "body_original": "교육부가 생성형·에이전틱·피지컬 인공지능(AI) 등 교육 현장의 기술 변화에 맞춰 '교육분야 인공지능 윤리원칙'을 개정한다.\n\n새 윤리원칙에는 인간 중심성·교육의 공공선·교육의 지속가능성을 3대 핵심가치로 제시하고, 인간의 주체성·프라이버시 보호·공정성·안전성 등 9대 기본원칙과 교수자·학습자·공급자별 역할을 구체화했다.\n\n교육부는 16일 이 같은 내용의 교육분야 인공지능 윤리원칙 시안을 발표하고, 현장 의견수렴을 거쳐 신학기 이전에 최종안을 확정할 계획이라고 밝혔다.\n\n3대 핵심가치는 ▲인간 중심성 ▲교육의 공공선 ▲교육의 지속가능성이고, 9대 기본원칙 ▲인간의 주체성 ▲프라이버시 보호 ▲권리보호 ▲공정성▲포용성 ▲책임성 ▲안전성 ▲신뢰성 ▲투명성이다.\n\n이번 시안은 2022년 제정한 교육분야 인공지능 윤리원칙을 개정한 것으로, 생성형·에이전틱·실물(피지컬) 인공지능의 등장과 인공지능 활용이 활성화한 교육 현장의 변화를 반영했다.\n\n또한 대한민국 인공지능 윤리원칙과의 정합성을 확보하고, 유네스코(UNESCO)와 경제협력개발기구(OECD) 등의 규범을 참고해 교육 현장에서 안전하고 윤리적으로 인공지능을 활용할 수 있게 했다.\n\n교육분야 인공지능 윤리원칙은 교육공동체가 인공지능을 개발·도입·활용할 때 자율적으로 실천해야 할 원칙으로, 영유아부터 평생교육까지 모든 교육 현장에 적용한다.\n\n특히 이번 개정안은 현장에서 쉽게 이해하고 적용할 수 있게 초·중등 교사와 학부모 위원의 검토, 정책연구 및 전문가 간담회, 인공지능인재양성 추진단 회의 등 다양한 의견수렴 과정을 거쳤다.\n\n이번 윤리원칙 시안은 3대 핵심가치와 9대 기본원칙, 주체별 역할로 구성했다.\n\n핵심가치는 교육분야에서 인공지능을 개발·도입·활용할 때 추구해야 할 근본적인 지향점이고, 기본원칙은 교육공동체 구성원들이 핵심가치를 실현하기 위해 자율적으로 준수해야 할 행동원칙이다.\n\n각 기본원칙에는 교수자, 학습자, 공급자 등 주체별 역할을 추가해 교육 현장에서의 활용 가능성을 높였다.\n\n교육부는 시안 발표 이후 시도교육청, 학계, 대학 등 현장 의견을 수렴하고, 신학기 이전에 최종안을 확정해 발표하기로 했다.\n\n김도완 교육부 인공지능인재지원국장은 \"교육분야의 인공지능 도입과 활용이 빠르게 늘어나면서 인공지능이 교육 현장에 미치는 영향도 커지고 있다\"고 밝히면서 \"교육 현장에서 인공지능을 안전하고 윤리적으로 활용할 수 있게 적극 지원하겠다\"고 강조했다.\n\n문의: 교육부 인공지능인재지원국 인재정책총괄과(044-203-7051)",
+   "topics": [
+    "AI·직무"
+   ],
+   "keywords": [
+    "AI",
+    "직업훈련"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": false
+   }
+  }
+ ],
+ "excluded": {
+  "count": 464,
+  "reasons": [
+   {
+    "reason": "12-24 한국판 — 트랙 A(공공누리 제1유형) 원문 신규 3건 수록: 정책뉴스 「중소기업 취업 청년, 5년 간 소득세 90% 감면…연 200만 원 한도」(148978646), 「올해 사회적기업 309곳 신규 인증…전년 대비 46% 증가」(148978609), 「'안전일터 포상금' 내년 시행…고위·중대 위반 신고 500만 원」(148978652) — 정책브리핑 정책뉴스 페이지 하단의 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지를 직접 확인하고 원문을 실었다",
+    "count": 3
+   },
+   {
+    "reason": "12-24 한국판 — 공공누리 미부착 공공자료: 고용노동부 보도자료 4건(퇴직급여법 전부개정 토론회·양성평등위 AI·노동안전 정책 제언·천안 통합 고용서비스·고용노동 데이터 지도)은 「공공누리가 부착되지 않은 자료」 고지 확인 → 원문 재게시 없이 카드(트랙 B)로 사실·수치만 수록. 양성평등위 제언은 뉴시스(파이낸셜뉴스 전재) 보도 수치로 카드(트랙 B) 구성, 사회적기업·안전일터 포상금은 같은 내용의 정책뉴스(1유형)로 원문·카드 수록",
+    "count": 4
+   },
+   {
+    "reason": "12-24 한국판 — 트랙 B 카드 5장(사실·수치 요약): 고용노동부 퇴직급여법 전부개정 토론회(KOGL 미부착), 뉴시스(파이낸셜뉴스 전재) 양성평등위 AI 채용·노동안전 제언, 연합뉴스 서울 매력일자리 3,800명·천안 통합 고용서비스, 전자신문 AI 청년 입직 사다리 — 원문 복제·번역 없이 사실·수치만 새로 썼다",
+    "count": 5
+   },
+   {
+    "reason": "12-24 한국판 — 48시간 밖·중복·편성 제외 후보 16건: 고용노동부 「고용노동 데이터, 어디에 무엇이 있을까? 500,349개 항목 담은 ‘데이터 지도’ 공개」(20463)는 연구·서비스 기획용 데이터 목록 공개로 상담 현장 활용이 간접적이라 카드 8장 편성에서 제외, 고용노동부 「(참고) 초광역특구법 관련 원포인트 사회적 대화」 제16차 실무협의체(20469)는 회의 개최 공지로 수치 근거가 적어 제외, 고용노동부 「’26년 노사문화 유공 등 정부포상 시상식」(20465)은 표창·행사성으로 제외, 중소벤처기업부 「2027년 창업지원 4조 6,943억 원, 역대 최대 규모」(156795274)는 창업지원 예산으로 직업상담 관련성이 낮아 제외, 농식품부 「천원의 아침밥 대한민국 청년정책 어워즈 최우수상」(156795240)은 행사성 수상 소식으로 제외, 인사혁신처 「전국 지역인재 9급, 259명 최종합격자 발표」(156795239)는 시험 합격자 발표로 제외, 방송미디어통신위원회 「인공지능 시대, 미디어 기본사회 함께 누린다」(156795234)·「유료방송 산업, 시청데이터 활용과 인공지능 전환」(156795230)은 미디어 접근성·산업 진흥 정책으로 고용 관련성이 낮아 제외, 과기정통부 「내년 AI 신약 등 미래 바이오기술 선점에 8736억 원 투자」(148978647)는 R&D 투자로 제외, 정책뉴스 「온누리상품권 소비혜택 확대」(148978640)·「공적임대 입주 확대」(148978630)·「코리아그랜드세일」(148978634)·「특수외국어 학습 기회 확대」(148978611)·「장병 생명·안전」(148978638)은 고용과 무관해 제외, 베이비뉴스 「이수진 의원, 공공기관 청년고용 의무비율 상향 개정안 발의」(12-23)는 의원 발의 단계 법안으로 카드 8장 편성에서 제외, 머니투데이 「졸업해도 백수 신세…AI가 청년 취업문 닫고 연봉까지 깎았다」(12-23)는 12-22 지면 MIT·MS AI 코딩도구 기술직 신규채용 -29% 카드와 같은 연구 중복이라 제외",
+    "count": 16
+   },
+   {
+    "reason": "12-24 한국판 — 30건 상한 유지를 위해 가장 오래된 원문 3건 내림(n20261217-03·n20261217-01·n20261217-04) — 아카이브에 보존",
+    "count": 3
+   },
+   {
+    "reason": "12-24 한국판 — main_themes 2건 추가(iss-kr-ai-hiring-gender-2026 · iss-kr-seoul-attractive-jobs-2027)와 가장 오래된 2건 내림(iss-us-goldman-ai-hiring-2026 · iss-us-ny-futureworks-2026) — 테마당 7건 유지",
+    "count": 0
+   },
+   {
+    "reason": "12-23 한국판 — 트랙 A(공공누리 제1유형) 원문 신규 2건 수록: 정책브리핑 「2027년 경제정책방향 관계부처 합동브리핑」(156794975), 과기정통부 「제26회 미래인재특별위원회 개최」(nttSeqNo=3188130) — 정책브리핑 부처 브리핑 페이지 하단의 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지와 과기정통부 원문 페이지의 meta license 「공공누리 제1유형: 출처표시 / 인공지능 학습 가능」을 직접 확인하고 원문을 실었다",
+    "count": 2
+   },
+   {
+    "reason": "12-23 한국판 — 공공누리 미부착·제4유형 공공자료: 고용노동부 보도자료 4건(3대 민생 프로젝트·고용24 국민역량플랫폼·민간 고용평등상담실·베스트직업훈련기관)은 「공공누리가 부착되지 않은 자료」 고지 확인 → 원문 재게시 없이 카드(트랙 B)로 사실·수치만 수록. 정책뉴스 「내년 일자리·훈련기회 239만 명+α」·「내년 민생에 50조 원 투입」은 공공누리 제4유형(변경금지) 확인 → 카드·원문 모두 미수록",
+    "count": 4
+   },
+   {
+    "reason": "12-23 한국판 — 트랙 B 카드 6장(사실·수치 요약): 고용노동부 3대 민생 프로젝트·고용24 국민역량플랫폼·베스트직업훈련기관(BHA)·민간 고용평등상담실(KOGL 미부착), 뉴스1(청년 79만 명·청년일자리도약장려금), 연합뉴스(서울 청년취업사관학교 취업률 77.3%) — 원문 복제·번역 없이 사실·수치만 새로 썼다",
+    "count": 6
+   },
+   {
+    "reason": "12-23 한국판 — 48시간 밖·중복·편성 제외 후보 12건: 고용노동부 「인공지능(AI)을 배우는 노동자에서, AI로 일하는 기업으로」(news_seq=20453)는 12-22 지면 c07(재직자 AI 직업훈련 20만 명)과 같은 2027년 사업주 직업능력개발훈련 사업계획 보도자료라 중복 제외, 고용노동부 「푸른씨앗 적립금 2조원 돌파」(20457)는 2026-08-30 등 기존 지면의 같은 사업 단신이라 편성 제외, 고용노동부 「(참고) 녹십자MS 육아휴직 불이익 의혹 직권조사 착수」(20458)는 단일 사건 조사 착수로 수치 근거가 적어 제외, 고용노동부 「2026 중대재해 사고백서」(20454)는 산업재해 백서로 직업상담 관련성이 낮아 제외, 정책뉴스 「내년 경제정책 '민생 중심'…성장 온기, 일자리·금융·주거로 확산」(148978499)·「이 대통령 \"거시경제 성과, 중소기업·일자리·임금으로 선순환돼야\"」(148978533)는 정책브리핑 정책뉴스(공공누리 미부착)로 같은 경제정책방향·3대 민생 프로젝트 주제와 겹쳐 제외, 「내년 민생에 50조 원 투입…소득·금융·주거 '3대 프로젝트' 추진」(148978482)은 공공누리 제4유형(변경금지)이자 같은 주제 중복, 「내년 공적주택 21만 8000호 공급…청년 전월세대출 만 39세까지」(148978501)는 주거 분야로 고용 관련성이 낮아 제외, 행정안전부 「정부24 AI국민비서」(156794999)는 고용·일자리 내용이 없어 제외, 과기정통부 「제26회 미래인재특별위원회」의 과학자본 확충·확산 전략은 같은 보도자료의 여성과학기술인력 실태조사 수치만 카드로 수록하고 편성 제외, 뉴스토마토 「'일할 기회' 239만명…'일자리의 질'은 빠졌다」(12-22 17:07)는 3대 민생 프로젝트 카드와 주제가 겹쳐 편성 제외, 뉴데일리 「독파모 3사, 내년 2월 최종평가 앞두고 막판 총력전」(12-22 10:38)은 AI 경력직 채용 소식으로 카드 8장 편성에서 제외",
+    "count": 12
+   },
+   {
+    "reason": "12-23 한국판 — 30건 상한 유지를 위해 가장 오래된 원문 2건 내림(n20261217-07·n20261217-08) — 아카이브에 보존",
+    "count": 2
+   },
+   {
+    "reason": "12-23 한국판 — main_themes 1건 추가(iss-kr-youth-jobs-79-2027)와 가장 오래된 1건 내림(iss-ch-kof-ai-unemployment-2026), th-employment-indicators-ui 기존 항목 iss-kr-income-based-ui-2027의 last_updated만 2026-12-23으로 갱신(2027년 경제정책방향에서 소득기반 고용보험 전환 재확인)",
+    "count": 0
+   },
+   {
+    "reason": "12-22 한국판 — 트랙 A(공공누리 제1유형) 원문 신규 2건 수록: 국가데이터처 「2017~2024년 소득이동통계 청년층 노동시장 이행기 분석 결과」(156794709), 교육부 「대학생 6만 명, 월 230만 원 지원받고 첫 경력 쌓는다」(148978416) — 정책브리핑 페이지 하단의 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지와 1유형 배지를 직접 확인하고 원문을 실었다",
+    "count": 2
+   },
+   {
+    "reason": "12-22 한국판 — 공공누리 제2유형·미부착 공공자료 4건: 국가데이터처 「2026년 이민자체류실태및고용조사 결과」는 공공누리 제2유형(출처표시+상업적 이용금지) 확인 → 원문 재게시 없이 카드(트랙 B)로 사실·수치만 수록. 고용노동부 보도자료 2건(고용센터 소장회의·공공부문 비정규직 집중감독)은 「공공누리가 부착되지 않은 자료」 고지 확인 → 카드(트랙 B)로만. 한국지능정보사회진흥원(NIA) 「생성형 AI 이용 데이터 및 직업 유형별 고용 추이 분석」 보도자료는 재이용 허용 라이선스 표기가 없어 카드(트랙 B)로만 수록",
+    "count": 4
+   },
+   {
+    "reason": "12-22 한국판 — 트랙 B 카드 6장(사실·수치 요약): 국가데이터처 이민자 고용조사(KOGL 제2유형), 고용노동부 고용센터 소장회의·공공부문 비정규직 집중감독(KOGL 미부착), NIA AI 직업 유형별 고용 추이(KOGL 미표시), 뉴시스(한국산업인력공단 2027년 사업주 직업능력개발훈련 AI 20만 명), 연합뉴스(MIT·MS AI 코딩도구 기술직 신규채용 -29%) — 원문 복제·번역 없이 사실·수치만 새로 썼다",
+    "count": 6
+   },
+   {
+    "reason": "12-22 한국판 — 48시간 밖·재조명·중복·편성 제외 후보 14건: 뉴스1 「'65세 정년연장' 연내 입법 불투명」(12-22 06:00, 12-21 지면 상생고용추진단 카드와 같은 고위당정협의회 결과), 머니투데이 「정년연장 '숨고르기'…해법은 결국 임금체계?」(12-21 16:39, 주제 중복), 서울경제 오피니언 「청년 첫 일자리, 대한민국의 미래다」(12-21 18:06, 기고문), 동아일보·공공의창 AI·노동 인식 설문(12-22 04:30, 카드 8장 편성에서 제외), 사람인 AI 시대 신입 역량 조사(연합뉴스 12-21 09:08, 편성 제외), 서울시 서울영커리언스 2027년 3천 명 확대(연합뉴스·뉴스1·뉴스핌 12-21, 교육부 첫 경력 지원과 청년 일경험 주제 겹침), 강원도 폐광지역 실직근로자 재취업 지원 100명·1인당 최대 200만 원(연합뉴스 12-21 14:23, 지방 단위 사업), 한국경영자총협회 「2027년 노사관계 전망조사」(연합뉴스 12-21 12:00), 연합뉴스 팩트체크 「주6일 일해도 최저임금 미달…구인공고 처벌 못한다?」(12-22 06:30), 과기정통부 「피지컬 AI 얼라이언스 490개 기관·기업」(정책뉴스 12-21, 고용·일자리 내용 없음), 고용노동부 「2026년 하반기 이달의 기능한국인 발표」·「크리스마스엔 한국잡월드」(12-21, 표창·행사), 경남 공공일자리 주식회사 설립 제안(연합뉴스 12-21 13:46, 구상 단계), 울산경제일자리진흥원장 인사청문회(연합뉴스 12-21 17:01), 소상공인 기술개발 지원 성과(연합뉴스 12-21 09:55, 고용 관련성 낮음)",
+    "count": 14
+   },
+   {
+    "reason": "12-22 한국판 — 30건 상한 유지를 위해 가장 오래된 원문 2건 내림(n20261215-01·n20261215-02) — 아카이브에 보존",
+    "count": 2
+   },
+   {
+    "reason": "12-22 한국판 — main_themes 3건 추가(iss-kr-youth-labor-transition-2026·iss-kr-first-career-project-2027·iss-kr-nia-ai-jobs-2026)와 가장 오래된 항목 3건 내림(iss-uk-cbi-employment-trends-2026·iss-kr-youth-playground-2026·iss-us-si-workforce-hub-2026) — 테마당 7건 유지",
+    "count": 0
+   },
+   {
+    "reason": "12-21 한국판 — 트랙 A(공공누리 제1유형) 원문 신규 0건: 12-20(일)~12-21(월) 오전 정책브리핑 보도자료(비대면진료 제도화·국립공원 스탬프투어·순환경제 규제특례·공간정보산업·양양공항 국제선 등)와 정책뉴스(최신 12-19 한미 정상회담)가 모두 고용·AI와 무관하고, 고용노동부 보도자료는 12-18(초광역특구 실무협의체 등)이 최신이며, 국가데이터처 공표도 12-16 「2026년 11월 고용동향」 이후 없다. 카드 8장은 모두 Track B(언론 보도 사실·수치 요약)로 수록해 원문 재게시 대상이 아니므로 17-1 items에는 새로 넣지 않았다",
+    "count": 0
+   },
+   {
+    "reason": "12-21 한국판 — Track B 카드 8장(언론 보도): 연합뉴스(제13차 고위당정협의회·상생고용추진단·정년연장 속도 조절), 한국경제(E-9 고용허가 발급 3년 연속 감소·4만4,793건), 이데일리(행안부 2027년 1기 청년인턴 147명·AI 프로젝트 12명), 브릿지경제(KRIVET AI 직업훈련 공급 불균형·AI 엔지니어 19.48% vs 수요 42.67%), 뉴시스(여성경력온센터 우수사례 33건·올해 취·창업 16만명·내년 AI 훈련 360개), 중앙일보(새벽배송 제한 반발·택배기사 79% 반대), 머니투데이(은행권 정보보안 인력 확충·해킹 피해 10곳), 벤처스퀘어(휴넷 2027 L&D 트렌드·AI 직무 적용 교육 26.4배) — 언론사 저작권 표기(무단 전재·AI 학습 금지)만 있어 본문 복제·번역 없이 사실·수치만 새로 써 넣었다",
+    "count": 0
+   },
+   {
+    "reason": "12-21 한국판 — 48시간 밖·재조명·중복으로 카드에서 뺀 후보 7건: 뉴스1 「AI 쓸수록 생산성 뛰는데 청년 일자리는 '뚝'…'숙련 사다리' 흔들」(한국고용정보원 고용이슈 여름호 2026-08-31·한국은행 11월 보고서·앤스로픽 Economic Index 12-15 재조명, 12-17 지면 주제와 중복), YTN 「8.4억 명 일자리 위협…직업별 'AI 노출도'는?」(ILO 2025-05 세계지수 재조명), 서울경제·라디오서울 「'채용 실종' 시대」(WSJ 12-16·WEF 재인용, 12-17 지면 조용한 채용 동결 카드와 중복), 헤럴드경제 「취준생에 최대 390만원」(12-18 지면 구직촉진수당·청년 첫취업지원제도, 12-19 지면 청년 일경험 카드와 중복), ZDNet 「AI 노출 높은 직종서 청년 고용 줄었다」(12-17 지면 국회입법조사처 보고서 보도와 중복), 아시아투데이 로이터 「AI 시대, 청년 일자리가 사라진다」(스탠퍼드 19%·CES 15.9만·앤트로픽 2/3 등 12-13·12-18 지면 기수록 수치 재인용), 뉴스핌 「당정, 정년연장 업종·세대별 영향 종합점검」(연합뉴스 카드와 같은 고위당정협의회 결과 보도)",
+    "count": 7
+   },
+   {
+    "reason": "12-21 한국판 — 관련성·도표 수치·분량으로 카드에서 제외 7건: 국민일보 「'AI가 나를 평가? 인간 기본권 침해' 첫 신고」(사람인 AI 채용 서비스 개인정보위 신고 — 과징금 상한 외 시계열 수치가 적어 도표 카드 보류), 이데일리 「질문받던 AI, 이제 먼저 챙기고 일한다」(AX 스페셜리포트③ 기획), 한국일보 「불법 외국인 배달」(유학생 D2·D4 단속, 카드 8장 편성 제외), 서울경제진흥원·한국장애인고용공단 청년 장애인 AI 교육 협약(시사N라이프, 12-18 체결 MOU), 광주광산고용복지플러스센터 확장 이전(코리안투데이, 12-21 업무 개시), 시흥 이주배경여성 취업지원 협약(뉴시스, 수료생 10명 연계), 강원 외국인 계절근로자 1만844명 배정·2028년 배정 상한제(강원일보)",
+    "count": 7
+   },
+   {
+    "reason": "12-21 한국판 — 30건 상한 변화 없음(신규 트랙 A 원문 0건·내린 원문 0건) · main_themes 2건 추가(iss-kr-saengsaeng-employment-taskforce-2026·iss-kr-ai-training-mismatch-2026)와 가장 오래된 항목 2건 내림(iss-kr-job-admin-stats-2025·iss-us-ai-silent-hiring-freeze-2026)",
+    "count": 0
+   },
+   {
+    "reason": "12-20 한국판 — 트랙 A 원문 신규 0건: 12-19~12-20(주말) 정책브리핑 보도자료 3건은 외교·재난·국방, 정책뉴스 1건은 한미 정상회담으로 고용·AI 관련이 없고, 고용노동부·국가데이터처도 주말 신규 보도자료가 없었다. 카드 8장은 모두 Track B(언론 보도 사실·수치 요약)로 수록했고 원문 재게시 대상이 아니라 17-1 items에는 새로 넣지 않았다. 제외 후보(약 20건): 청년 일경험 재보도 3건(더시프트·GEN·잡샘)·구직촉진수당(코리아브리핑)·고용노동 AX 메타데이터(LOGIT)·AI기본법 공청회(아이투데이·뉴에라)·11월 고용동향 재분석(산업일보)·은행 희망퇴직(CEOSCOREDAY 등)은 12-15~12-19 지면 주제·자료와 중복, 정년연장 좌담·사설(시사저널·머니투데이·더스쿠프·중앙일보)은 연합뉴스 분석 카드와 주제 중복, 인터내셔널포커스 외국인 노동자 기사는 2025년 조사·2026년 9월 국회 제출 자료 재인용으로 48시간 밖, 노인일자리 130만개(아시아경제 12-19)는 12-04 지면 기수록, 호남대·피아스페이스·우체국금융개발원 채용 홍보성 보도와 AI 산업 행사·보안 AI·모두의 AI 예산 보도는 고용 관련성 낮음",
+    "count": 20
+   },
+   {
+    "reason": "12-19 한국판 — 트랙 A(공공누리 제1유형) 원문 3건 신규 수록: 경제사회노동위원회 「인구구조 변화와 일자리 공론화 특별위원회 운영 기간 연장…」(156794503), 산업통상부 「철강산업 위기 확산 방지를 위해 인천 제물포구를 '산업위기 선제대응지역'으로 신규 지정」(156794543), 방송미디어통신위원회 「인공지능·디지털 인재 양성으로 미디어의 미래를 밝힌다」(156794420) — 모두 12-18. 정책브리핑 페이지의 공공누리 제1유형(출처표시) 고지를 직접 확인하고 원문을 실었다",
+    "count": 3
+   },
+   {
+    "reason": "12-19 한국판 — 고용노동부 보도자료 4건(장애인 고용의무 불이행 명단 267개소, 청년 일경험 민관협의회, 고용노동행정 AX SUMMIT 2026, 고용허가제 우수사례)과 과기정통부 「AI기본법 제도개선 방안 공청회」는 공공누리 미부착 고지 확인 → 원문 재게시 없이 카드(트랙 B)로만 사실·수치 수록",
+    "count": 5
+   },
+   {
+    "reason": "12-19 한국판 — 관련성·수치 부족으로 카드에서 뺀 후보: 과기정통부 「모두의 AI 첫걸음」(12-18, 일평균 이용자 203.3만명), 고용노동부 초광역특구 사회적 대화 제15차 실무협의체(12-18), 고용노동교육원 「고용노동교육 2.0」 토론회·한국잡월드 혈액관리 직업체험실·건설근로자 장학금(12-18), 보건복지부 청년 장애인정책 포럼(12-18), 국가데이터처 「2025년 기준 소비자물가지수 개편결과」(12-18), 연합뉴스 쿠팡풀필먼트서비스 대구·경북 현장직 2,500명 채용(12-18)",
+    "count": 9
+   },
+   {
+    "reason": "12-19 한국판 — 48시간 밖(12-16 배포)으로 제외: 농촌진흥청 「느타리버섯 수확 로봇」 기사(정책브리핑 12-18 전재, 보도 시점은 12-16)",
+    "count": 1
+   },
+   {
+    "reason": "12-19 한국판 — 30건 상한 유지를 위해 가장 오래된 원문 3건 내림(n20261210-01·n20261211-03·n20261211-02) — 아카이브에 보존",
+    "count": 3
+   },
+   {
+    "reason": "12-18 해외판 — 트랙 A 원문 5건 신규 수록: Eurostat 3분기 노동비용지수(12-17, CC BY 4.0), 호주 통계청 11월 노동력 조사(12-17, CC BY 4.0), ILO 「From Exposure to Resilience」 작업논문·뉴스(12-18)·조지아 운송업 공식화 캠페인(12-17)·이주노동자 양자협정 공정모집 지침(12-18)(ILO Open Access CC BY 4.0)은 라이선스 고지를 확인한 뒤 원문+AI 한국어 번역을 함께 실었다",
+    "count": 5
+   },
+   {
+    "reason": "12-18 해외판 — 언론·기관 보도 6건(Strada 고용주 설문 12-17, ADP·스탠퍼드 Canaries 대시보드 12-17, CMI 영국 관리자 설문 12-17, 골드만삭스 보고서 보도 12-18, 오라클 인력 감축·AI 직무 재편 보도 12-18, 차이나데일리 마이마이 AI 채용 보고서 12-18)은 공개 라이선스가 없어 원문 재게시·번역 없이 카드(트랙 B)에 사실·수치만 새로 써 수록했다",
+    "count": 6
+   },
+   {
+    "reason": "12-18 해외판 — 48시간(12-17~12-18) 밖·중복·근거 부족으로 제외: BLS 11월 주별 고용·실업 및 2025년 근로경험(12-18 10:00 ET=12-19 00:00 KST 발표 예정으로 이번 회차 전), CEPR DP22300 「Generative AI and Unemployment」(12-18 공개분이나 12-15 지면 KOF·취리히대 카드와 같은 연구), 호주 Deloitte 직업 전망(12-14 발표 재보도·12-14 지면 기수록), WEF 「Future of Jobs 2027」 재해석(12-03 발간분), 일본 게이단렌 AI 경제사회 특별위원회 첫 회의(12-17, 수치 근거 부족), OECD 「Women and AI in European workplaces」(12-17 발간이나 인력·고용 수치 근거가 초록에 없음), ILO 태국 사회보장 확대 기고(12-18, 방콕포스트 게재분으로 재사용 라이선스 불명확)",
+    "count": 7
+   },
+   {
+    "reason": "12-18 해외판 — 30건 상한 유지를 위해 오래된 해외 원문 5건 내림(n20261215-03·n20261215-04·n20261215-05·n20261214-01·n20261212-06) — 아카이브에 보존",
+    "count": 5
+   },
+   {
+    "reason": "12-18 한국판 — 트랙 A(공공누리 제1유형) 원문 4건 신규 수록: 국가데이터처 「2025년 육아휴직통계 결과(잠정)」·「2025년 건설업조사 결과(잠정) [기업실적 부문]」, 보건복지부 「내년 사회복지시설 저연차 종사자 기본급 최대 7% 인상」, 국토교통부 「자율주행차 3000대 투입…」(모두 12-17). 정책브리핑 페이지 하단의 「텍스트에 한하여 공공누리 제1유형(출처표시)」 고지를 직접 확인하고 원문을 그대로 실었다",
+    "count": 4
+   },
+   {
+    "reason": "12-18 한국판 — 고용노동부 보도자료 3건(제8차 고용정책심의회 구직촉진수당·울산 남구, 고용서비스 우수기관 35개소, 업종별 임금체계 개선 성과공유회)은 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」 고지 확인 → 원문 재게시 없이 카드(트랙 B)로만 사실·수치 수록",
+    "count": 3
+   },
+   {
+    "reason": "12-18 한국판 — 재정경제부 「2026년 12월 최근 경제동향」(12-17, 공공누리 제1유형 확인)은 카드(트랙 A)로만 수록 — 본문이 첨부 PDF에만 있어 17-1 원문 재게시는 하지 않았다",
+    "count": 1
+   },
+   {
+    "reason": "12-18 한국판 — 관련성·중복으로 카드에서 뺀 후보: 고용노동정책 전문가 간담회(12-17)는 수치 근거가 적고 12-17 지면 국민일자리 프로젝트 카드와 주제가 겹침, 반도체 산업안전 점검·건설근로자공제회 협약(12-17)은 상담 관련성 낮음, 국가데이터처 「2025년 기업활동조사」(12-17)와 서울시 「청년 AI 성장권」(연합뉴스 12-17, 예산 266억·청년 50만명)은 카드 8장 편성과 도표로 쓸 시계열 수치 부족으로 제외",
+    "count": 5
+   },
+   {
+    "reason": "12-18 한국판 — 48시간 밖·재분석으로 제외: MBC 「신규 채용 3년 새 70만개 감소」(12-17)는 12-11 일자리행정통계(12-12 지면 수록) 재분석, 2027년 고용노동 정책 방향 기사는 12-17 보도자료와 같은 자료",
+    "count": 2
+   },
+   {
+    "reason": "12-18 한국판 — 30건 상한 유지를 위해 가장 오래된 원문 4건 내림(n20261208-02·n20261209-01·n20261209-02·n20261210-02) — 아카이브에 보존",
+    "count": 4
+   },
+   {
+    "reason": "12-17 해외판 — 트랙 A 원문 7건 신규 수록: 미 노동부 SI Workforce Hub 첫 분석(Takeaway 2, 12-16)·주간 실업보험 청구(12-17)·BLS 고용주 인건비 비용·BLS 고교·대학 졸업자 진학·취업(모두 12-16, 퍼블릭 도메인), 유로스타트 3분기 구인율(12-16)·ILO 몰도바 전자등록(12-17)·arXiv TaskNet(12-17)은 CC BY 4.0 고지 확인 뒤 원문+AI 한국어 번역을 함께 실었다",
+    "count": 7
+   },
+   {
+    "reason": "12-17 해외판 — 언론·기관 보도 3건(WSJ ‘조용한 채용 동결’ 12-16, 뉴욕주 FutureWorks 보고서 12-16, 닛케이비즈니스 경제산업성 2040 추계 12-17)은 원문 재게시·번역 불가(언론사 기사·공개 라이선스 미표기)로 카드(트랙 B)에 사실·수치만 새로 써 수록했다",
+    "count": 3
+   },
+   {
+    "reason": "12-17 해외판 — 48시간(12-16~12-17) 밖 공표·재보도로 제외: OECD 「The employment impact of AI」(12-01), OECD 「Women and AI in European workplaces」(12-17 발간이나 수치 근거가 초록에 없음), BLS 고용상황(11월, 12-04)·생산자물가(12-15)·수입물가지수(12-17, 고용 관련성 없음), 12-15 지면의 유로스타트 AI 활용(12-15)·영국 ONS(12-15)와 주제 중복",
+    "count": 6
+   },
+   {
+    "reason": "12-17 해외판 — 미 노동부 12-18 발표 예정(주별 고용·실업, 2025년 근로경험)은 이번 회차 기준일 이후라 다루지 않았다",
+    "count": 1
+   },
+   {
+    "reason": "12-17 해외판 — 30건 상한 유지를 위해 오래된 해외 원문 7건 내림(n20261211-04·n20261212-05·07·08·09·n20261213-01·n20261214-02) — 아카이브에 보존",
+    "count": 7
+   },
+   {
+    "reason": "12-17 한국판 — 트랙 A(공공누리 제1유형) 원문 3건 신규 수록: 재정경제부 「11월 취업자 9만 4000명 증가…'청년 쉬었음' 10개월 연속 ↓」·교육부 「교육현장 AI 윤리원칙 개정…학생·교사 등 행동 기준 구체화」·기후에너지환경부 「석탄발전 60기, 2040년까지 모두 폐지…전력수급 맞춰 단계적 전환」(모두 12-16 정책뉴스). 정책브리핑 페이지 하단의 텍스트 한정 공공누리 제1유형 고지를 직접 확인해 원문을 그대로 실었다",
+    "count": 3
+   },
+   {
+    "reason": "12-17 한국판 — 고용노동부 보도자료 4건(제14차 일자리전담반, 사회적가치형 청년 일경험, 공무직위원회 실무위원회, 장애인고용공단·승강기안전공단 협약)과 한국산업인력공단 「아이몬(AIMON)」 보도자료(고용노동부 게시)는 공공누리 미부착(고용노동부 저작권정책상 공공누리 표시가 있는 자료만 자유이용)이라 원문 재게시 불가 — 카드(트랙 B)로만 사실·수치를 새로 써 수록",
+    "count": 5
+   },
+   {
+    "reason": "12-17 한국판 — 언론 보도 2건(연합뉴스 한경협 청년 일자리 인식조사, 헤럴드경제 「AI가 신입사원 일부터 맡는다」)은 무단 전재·AI 학습 금지 표기로 원문 재게시 불가 — 카드(트랙 B)로만 사실·수치를 수록",
+    "count": 2
+   },
+   {
+    "reason": "12-17 한국판 — 국가데이터처 「2026년 11월 고용동향」 자체 게시본은 공공누리 제2유형(출처표시+상업적 이용금지)이라 원문 재게시 불가 — 정책브리핑 재정경제부 게시본(제1유형)으로 대체했다. 장애인고용공단·승강기안전공단 협약(고용부 20428)과 한국산업인력공단 AIMON(20423)은 카드·원문 모두 제외",
+    "count": 2
+   },
+   {
+    "reason": "12-17 한국판 — 카드 8장(총 16장·해외판 자리 3칸 보존) 구성을 위해 이번 호 카드에서 뺀 후보: 전자신문 서울시 「청년 AI 성장권」(청년 50만명·265억원 규모, 12-16), 공무직위원회·일경험 외 세부 보도, 국가교육위원회 AI 교육·평가 토론회(12-17 예정 행사), 경찰청 AI 윤리준칙(12-16)",
+    "count": 4
+   },
+   {
+    "reason": "12-17 한국판 — 관련성·중복으로 제외: 한국은행 부산본부 「AI 확산이 부산지역 노동시장에 미친 영향」(12-15)은 48시간 밖(발표 12-15 15:00), 국가데이터처 「2025년 퇴직연금통계」(12-15)도 48시간 밖. 12-16~17 새 KR 고용 통계는 11월 고용동향이 전부",
+    "count": 2
+   },
+   {
+    "reason": "12-17 한국판 — 30건 상한 유지를 위해 오래된 해외 원문 3건 내림(n20261210-06, n20261210-04, n20261211-06) — 아카이브에 보존",
+    "count": 3
+   },
+   {
+    "reason": "12-16 한국판 — 트랙 A(공공누리 제1유형) 원문 1건 신규 수록: 행정안전부 「청년 일경험→취업·지역 정착…우수 지자체에 특교세 43억 원 지원」(12-15 정책뉴스). 텍스트 한정 공공누리 제1유형 고지를 페이지 하단에서 직접 확인해 원문을 그대로 실었다",
+    "count": 1
+   },
+   {
+    "reason": "12-16 한국판 — 고용노동부 보도자료 5건(기술사·기능장 응시자격 완화, 대학일자리플러스센터 수기 공모전, 중장년고용네트워크 성과공유회, 조선업 노사정 운영협의체, 건설근로자공제회 시상)은 공공누리 미부착이라 원문 재게시 불가 — 카드(트랙 B)로만 사실·수치를 새로 써 수록",
+    "count": 5
+   },
+   {
+    "reason": "12-16 한국판 — 언론 보도 1건(연합뉴스 「서울시, 청년 일하기 좋은 중소기업 42곳 신규 인증」, 12-16 06:00 송고)은 무단 전재·AI 학습 금지 표기로 원문 재게시 불가 — 카드(트랙 B)로만 수록",
+    "count": 1
+   },
+   {
+    "reason": "12-16 한국판 — 관련성·중복으로 제외 4건: 12-16 정책브리핑 보도자료 2건(행안부 장관 화재 긴급지시·아세안대사단 간담회)은 고용·AI 관련성 없음, 중기부 「청년창업가 타운홀」(12-15, 공공누리 제1유형)은 행사 성격이라 카드·원문 모두 싣지 않음, 연합뉴스 「노사정 초광역특구 14차」(12-15)는 12-13 지면 카드와 주제 중복",
+    "count": 4
+   },
+   {
+    "reason": "12-16 한국판 — 국가데이터처·한국은행 신규 고용 통계 없음: 12-15·12-16 고용 관련 공표는 고용노동부 보도자료가 전부이고, 11월 고용동향(12-10)은 12-12 지면에서 이미 다뤘다",
+    "count": 1
+   },
+   {
+    "reason": "12-16 한국판 — 30건 상한 유지를 위해 오래된 해외 원문 1건 내림(n20261210-05) — 아카이브에 보존",
+    "count": 1
+   },
+   {
+    "reason": "12-15 해외판 — 트랙 A(CC BY 4.0) 원문 3건 신규 수록: 유로스타트 「1 in 3 EU businesses used AI in 2026」(12-15 게시, 편집 콘텐츠 CC BY 4.0 고지 직접 확인), ILO 「Social dialogue is key to achieving equal pay」(12-15, ILO Open Access CC BY 4.0 확인), 미 노동부 보도자료 26-1718-NAT(12-14, 퍼블릭 도메인). 세 건 모두 원문+AI 한국어 번역본을 함께 실었다",
+    "count": 3
+   },
+   {
+    "reason": "12-15 해외판 — 48시간 밖 공표·재보도로 제외: 스포티파이 5% 감원(12-09 발표), 마이크로소프트 자발적 퇴직 프로그램(10월 발표·12-09 마감), 골드만삭스 주니어 채용 10% 축소 검토(블룸버그 최초 보도 12-11), 인텔 오리건 2,400명 감원(1차 보도자료 미확인), 바클레이스 5,000명 감원(10-22 발표 재유통), WEF 「일자리의 미래 2027」(12-03 발간) 재보도 — 이번 회차 신규 수록에서 뺐다",
+    "count": 6
+   },
+   {
+    "reason": "12-15 해외판 — 언론·보도자료 6건(SWI·ONS·CEPR·新浪科技·PR TIMES·The Logic): 원문 재게시·번역 불가로 카드(트랙 B) 사실·수치 요약과 원문 링크로만 수록",
+    "count": 6
+   },
+   {
+    "reason": "12-15 해외판 — arXiv 2612.22768 「Defending Authority When Artifacts No Longer Certify Expertise」(직업 자격·전문성)는 CC BY-NC-SA 4.0이라 원문 재게시·AI 번역 불가로 제외. 2612.22136(무선통신 연구자 AI 설문)은 라이선스 표기가 없어 제외. 2612.21973(SCOPE)·2612.22732(Anthropic 인터뷰)는 CC BY 4.0이지만 직업상담 활용도가 낮아 이번 호에서 뺐다",
+    "count": 3
+   },
+   {
+    "reason": "12-15 해외판 — 미 BLS·DOL 신규 고용통계 없음: BLS는 12-15 생산자물가(PPI)만 발표했고(물가 지표로 상담 활용도가 낮아 제외), 고용상황보고서는 12-16 발표 예정이다. 노동부 newsroom 최신 보도자료는 12-14 커뮤니티칼리지 보조금 1건",
+    "count": 2
+   },
+   {
+    "reason": "12-15 해외판 — 영국 ONS 통계는 OGL v3.0 자료로 스키마 허용 유형(KOGL-1·퍼블릭도메인·CC BY 4.0)에 없어 트랙 B(사실·수치만)로 수록하고 원문은 싣지 않았다",
+    "count": 1
+   },
+   {
+    "reason": "12-15 해외판 — 한국 자료는 이번 권역에서 제외: 한국은행 부산본부 「AI 확산이 부산지역 노동시장에 미친 영향」(12-15)은 kr-0700(07:00 한국판) 소관이라 카드·원문 모두 싣지 않았다",
+    "count": 1
+   },
+   {
+    "reason": "12-15 해외판 — 30건 상한 유지를 위해 오래된 해외 원문을 내림(내역은 커밋 메시지) — 아카이브에 보존",
+    "count": 3
+   },
+   {
+    "reason": "12-14 한국판 — 트랙 A(공공누리 제1유형) 원문 신규 0건: 12-12(토)~12-14(월) 정책브리핑 보도자료는 고용노동부·국토부·재정경제부·기후에너지환경부·해수부·보훈부 자료로, 고용노동부 「위험성평가 안내서」(12-13)·국토부 「생활물류 기본계획 공청회」(12-14) 모두 페이지 하단이 「전재 제공」 고지뿐이고 공공누리 표지가 없어 원문 재게시 불가(KOGL-NONE)",
+    "count": 2
+   },
+   {
+    "reason": "12-14 한국판 — 국가데이터처 신규 공표 없음: 12-14 12:00 신혼부부통계, 12-16 11월 고용동향은 이번 07:00 회차 이후 발표라 원문 수록 대상이 아님(일자리행정통계는 12-12 지면에서 이미 수록)",
+    "count": 1
+   },
+   {
+    "reason": "12-14 한국판 — 언론 보도 7건(연합뉴스 3·중앙일보 1·아주경제 1·국민일보 1·뉴시스 1): 원문 재게시·번역 불가로 카드(트랙 B) 사실·수치 요약으로만 수록",
+    "count": 7
+   },
+   {
+    "reason": "12-14 한국판 — 관련성·중복으로 제외 6건: 정년연장 입법 숨고르기(뉴스1·파이낸셜 12-13)는 12-12 지면 카드와 주제 중복, 서울신문·이데일리 사설과 중앙일보 사설(서발법)은 논설, 2025년 일자리행정통계 재분석(서울신문 12-14·리지경제학 12-12)은 12-12 지면 수록 자료의 재해석, 국민일보 「499만9999원」 후속은 카드로만 수록",
+    "count": 6
+   },
+   {
+    "reason": "12-14 한국판 — 도표로 쓸 수치가 1개뿐이라 카드에서 뺀 보도 2건: 이원재 KAIST 교수 AI 종말론 반박 인터뷰(뉴시스 12-13)는 수치 없이 사례만 있고, 국토부 생활물류 공청회(12-14)는 행사 공지로 수치가 없음",
+    "count": 2
+   },
+   {
+    "reason": "12-13 한국판 — 트랙 A(공공누리 제1유형) 원문 신규 0건: 12-12(토) 정책브리핑 보도자료는 4건뿐이고, 해경청 「인공지능 전환(AX) 성과공유회」 등은 페이지 하단 고지가 공공누리 제4유형(출처표시+상업적 이용금지+변경금지)이며 나머지 3건은 직업상담 관련성이 낮아 원문 재게시 불가",
+    "count": 4
+   },
+   {
+    "reason": "12-13 한국판 — 고용노동부·국가데이터처 주말 신규 공표 없음: 고용노동부 보도자료는 12-11자(한국장애인고용공단 수상·폴리텍 캡스톤)가 최신이고 국가데이터처도 12-12·12-13 보도자료가 없어 트랙 A 신규 원문을 만들지 못함(11월 고용동향은 다음 주 발표 예정 보도)",
+    "count": 1
+   },
+   {
+    "reason": "12-13 한국판 — 언론 보도 7건(연합뉴스 3·뉴시스 4): 원문 재게시·번역 불가로 카드(트랙 B) 사실·수치 요약으로만 수록",
+    "count": 7
+   },
+   {
+    "reason": "12-13 한국판 — 관련성·중복으로 제외 4건: 인턴 성과급 차별(뉴시스 12-12)은 수습 해고 카드와 같은 전환·차별 주제로 중복, 성 고정관념 업무평가 연구(연합 12-12)·AI시대 대학 토론(연합 12-13)은 도표로 쓸 수치 근거가 없음, 배달앱 수수료 규제법 입법 무산(연합 12-13)은 자영업 수수료·입법 절차 중심이라 직업상담 관련성이 낮음",
+    "count": 4
+   },
+   {
+    "reason": "12-12 한국판 — 공공누리 미부착·제2유형 공공자료 4건(과기정통부 「전 국민 AI 경진대회·페스티벌」·산림청 「산림기술자 자격증 불대여 캠페인」은 미부착·제2유형, 법무부 「지역 맞춤형 외국인정책」·방송미디어통신위원회 자료는 제2유형) — 원문 재게시 불가로 원문 수록에서 제외(과기정통부 자료는 카드로도 싣지 않음)",
+    "count": 4
+   },
+   {
+    "reason": "12-12 한국판 — 언론 기사 6건(동아일보·한국경제·한국신용신문·한국일보·뉴스함·CBS노컷뉴스): 원문 재게시·번역 불가로 카드(트랙 B) 사실·수치 요약으로만 수록",
+    "count": 6
+   },
+   {
+    "reason": "12-12 한국판 — 관련성·중복으로 제외 3건(지식재산처 「AI-IP 학술대회」는 연례 행사성, 경제사회노동위원회 「사회적 대화 2.0 자문단」은 회의 개최 공지로 원문만 후보였다가 카드·원문 모두 미수록, 주택도시기금·주거복지 협약은 카드로만 수록)",
+    "count": 3
+   },
+   {
+    "reason": "12-12 한국판 — 30건 상한 유지를 위해 오래된 원문 4건 내림(n20261203-02, n20261204-01, n20261204-02, n20261204-03)",
+    "count": 4
+   },
+   {
+    "reason": "공공누리 미부착 공공자료 4건(고용노동부 보도자료 — 노동감독관 직무집행법 시행·택배노동자 겨울나기 지원·산재 보건의료 대상, 행정안전부 보도자료 원문 — 정책뉴스로 대체) — 원문 재게시·번역 불가, 트랙 B 카드와 정책뉴스 요약으로만 수록",
+    "count": 4
+   },
+   {
+    "reason": "공공누리 미부착 공공자료 5건(고용노동부 — 정년연장 보도참고·국가기술자격 시상식·퇴직연금사업자 평가·배달노동자 안전물품, 교육부 — 2026 국제 AI 인재양성 토론회) — 원문 재게시·번역 불가, 카드(트랙 B)로만 사실·수치 수록",
+    "count": 5
+   },
+   {
+    "reason": "공공누리 제0유형(자유이용) 1건(국가데이터처·인구전략위원회 업무협약) — 스키마 허용 라이선스 유형(KOGL-1·PUBLIC-DOMAIN·CC-BY-4.0)에 없는 유형이라 이번 호 원문 수록에서 제외",
+    "count": 1
+   },
+   {
+    "reason": "공공누리 미부착 공공자료(고용노동부 보도자료 4건 — 청년도약 멤버십·사업체노동력조사·고용이슈 가을호·노동절 유공자) — 원문 재게시 불가, 이번 호는 카드 3장으로만 수록",
+    "count": 4
+   },
+   {
+    "reason": "공공누리 미부착·제2유형 공공자료(개인정보보호위원회 1건·국가데이터처 「2026년 10월 산업활동동향」 1건) — 원문 재게시 불가, 개인정보위 자료만 카드로 수록",
+    "count": 2
+   },
+   {
+    "reason": "arXiv 비독점 라이선스 논문 1건(2612.00544 「Not Worth the Effort: Generative AI and Effort Opacity in Collaborative Work」) — CC BY가 아니라 원문 재게시·AI 번역 불가, 이번 호에서 제외",
+    "count": 1
+   },
+   {
+    "reason": "arXiv 논문 2건(2612.03978 「Multilingual Content Production with AI Assistance」 — CC BY-SA 4.0, 2612.03035 「Can Employers Train AI on Workers' Skills and Physical Traits?」 — arXiv 기본 비독점 라이선스) — 원문 재게시·AI 번역 허용 라이선스가 아니라 이번 호 원문 수록에서 제외",
+    "count": 2
+   },
+   {
+    "reason": "고용노동부 보도자료 4건(대학일자리플러스센터 모집·국민취업지원제도 콘퍼런스·2027년 예산·K-뉴딜 아카데미) — 공공누리 미부착으로 원문 재게시 불가, 대학일자리플러스센터만 카드(트랙 B)로 수록",
+    "count": 4
+   },
+   {
+    "reason": "교육부 「AI 특수교육 발표회」·과기정통부 「AI 쟁점 시민토론회」·지식재산처 「AI·로봇 고령자 돌봄」 등 3건 — 공공누리 미부착 또는 주제 중복으로 이번 호 원문·카드 모두 제외",
+    "count": 3
+   },
+   {
+    "reason": "국가데이터처 「2026년 가계금융복지조사 결과」 — 공공누리 제0유형(자유이용)으로 스키마 허용 유형(KOGL-1·PUBLIC-DOMAIN·CC-BY-4.0)이 아니어서 원문 수록 제외(같은 조사 재정경제부 게시본 KOGL-1만 수록)",
+    "count": 1
+   },
+   {
+    "reason": "12-05 한국판 — 공공누리 미부착 4건(고용노동부 K-뉴딜 아카데미 간담회·부산 지역 청년 타운홀, 국가인공지능전략위원회 청년 도약 TF, 교육부 전재본 AI 인재양성) — 원문 재게시 불가, 카드(트랙 B)로만 사실·수치 수록",
+    "count": 4
+   },
+   {
+    "reason": "12-05 해외판 — SCSP·엔비디아 「AI와 일자리의 미래」 태스크포스 최종보고서: 2026-12-02 공개이고 카드로도 넣지 않음(보도는 12-04에 있었으나 원자료 공개일이 48시간 밖)",
+    "count": 1
+   },
+   {
+    "reason": "12-05 해외판 — ILO 「Global Employment Trends for Youth 2026」(2026-08-11 발간)을 12-05에 다시 다룬 보도: 과거 발간 자료의 재조명이라 신규로 싣지 않음",
+    "count": 1
+   },
+   {
+    "reason": "12-05 해외판 — 미국 인구조사국 BTOS AI 사용 문항(2026-12-03 발표): 이번 회차 48시간 기준 밖이라 원문 수록 제외",
+    "count": 1
+   },
+   {
+    "reason": "12-05 해외판 — BLS 「The Economics Daily」 광업 근로자(2026-12-04): 퍼블릭 도메인이지만 직업상담 관련성이 낮아 원문 수록 제외",
+    "count": 1
+   },
+   {
+    "reason": "12-05 해외판 — 언론 보도 3건(CompTIA·Fortune/골드만삭스·CNBC)·보도자료 1건: 원문 재게시·번역 불가로 카드(트랙 B)로만 사실·수치 수록",
+    "count": 4
+   },
+   {
+    "reason": "12-06 한국판 — 언론사 기사 4건(연합뉴스 3·더파워 1): 원문 재게시·번역 불가로 카드(트랙 B)로만 사실·수치 수록",
+    "count": 4
+   },
+   {
+    "reason": "12-06 한국판 — 고용노동부 「리노공업 노사 상생협약」 보도참고(2026-12-05, 공공누리 미부착): 원문 재게시 불가, 상담 관련성이 낮고 카드 주제와 겹쳐 카드·원문 모두 미수록",
+    "count": 1
+   },
+   {
+    "reason": "12-06 한국판 — 한국경영자총협회 「2027년 기업 경영전망 조사」(2026-12-04 발표): 이번 호 기준(12-05·12-06 보도) 밖이라 카드로 싣지 않음",
+    "count": 1
+   },
+   {
+    "reason": "12-06 해외판 — 주말 공표분 없음: 미 BLS 12월 발표 일정상 12-05·12-06 신규 통계 발표가 없고(BLS 일정 확인), Eurostat(12-02 발표)·ILO 청년 고용(8-11 발간) 재보도는 48시간 밖이거나 재조명이라 원문 수록 제외",
+    "count": 3
+   },
+   {
+    "reason": "12-06 해외판 — 과거 감원 보도의 재게시: SAP 1만 명 감원(Bloomberg 11-26)·스냅 1,000명 감원(2026-04)·아마존 추가 감원(10~11월) — 공표일이 48시간 밖",
+    "count": 3
+   },
+   {
+    "reason": "12-06 해외판 — 48시간 밖 공식 발표: Challenger 11월 감원 보고서(12-03 발표, 메인테마에 이미 반영)·미국 11월 고용보고서(12-04 발표, 12-04 지면 수록)",
+    "count": 2
+   },
+   {
+    "reason": "12-06 해외판 — arXiv 논문 재보도: 2612.05930(12-03 공개)·AI 음성면접 필드실험(9월 공개) — 원문 공개일이 48시간 밖",
+    "count": 2
+   },
+   {
+    "reason": "12-06 해외판 — 언론 보도 4건(경제시대·뉴스네이션·파이낸셜타임스·인디펜던트): 원문 재게시·번역 불가로 카드(트랙 B)로만 사실·수치 수록",
+    "count": 4
+   },
+   {
+    "reason": "12-07 한국판 — 언론사 기사 9건(연합뉴스 3·동아일보 2·서울신문 1·뉴스토마토 2·전자신문 1): 원문 재게시·번역 불가로 카드(트랙 B) 4장으로만 사실·수치 수록",
+    "count": 9
+   },
+   {
+    "reason": "12-07 한국판 — 공공누리 미부착 공공자료 3건(고용노동부 「산재 보건의료 대상」·「건설 추락사고 예방 공모전」, 기후에너지환경부 「국립생물자원관 협약」): 원문 재게시 불가, 직업상담 관련성이 낮아 카드·원문 모두 미수록",
+    "count": 3
+   },
+   {
+    "reason": "12-07 한국판 — 48시간 밖·재조명 자료 2건(뉴스토마토 기획이 인용한 한국은행 청년 일자리 AI 고노출 분석은 2026년 8월 발간, 재계 정년연장 시점 주장은 12-06 06:01 송고로 전날 지면과 주제 중복): 신규 카드로 싣지 않음",
+    "count": 2
+   },
+   {
+    "reason": "12-07 해외판 — 48시간 밖 공식 발표·재게시: Barclays 5,000명 감원(2026-10-22 발표, 12-07 재유통), 독일 기업 16만 명 감원 보도(2026-11-18), 미 11월 고용보고서(12-04)·Challenger 11월 감원(12-03)",
+    "count": 3
+   },
+   {
+    "reason": "12-07 해외판 — 세계경제포럼 「일자리의 미래 2027」(2026-12-03 발간) 재보도 2건(iol.co.za·heise online): 발간일이 48시간 밖이고 12-04 지면·메인테마에 이미 반영",
+    "count": 2
+   },
+   {
+    "reason": "12-07 해외판 — 언론 보도·보도자료 5건(세마포르·데이터코노미·교도통신·GOV.UK·버티지): 원문 재게시·번역 불가로 카드(트랙 B)로만 사실·수치 수록",
+    "count": 5
+   },
+   {
+    "reason": "12-07 해외판 — 2차 요약·단일 표본이라 제외: 일본 상장기업 인사공시 분석(AI.info), 인도 채용 분석(HourZero 보도), 중국 상하이과기대 연구(공표일 미확인)",
+    "count": 3
+   },
+   {
+    "reason": "12-07 해외판 — 미 BLS 신규 발표 없음: 주말(12-05·12-06)과 12-07 오전까지 BLS·DOL 신규 통계 발표가 없어(12-06 TED 부재 확인) Track A 원문은 ILO 보도자료 1건만 수록",
+    "count": 1
+   },
+   {
+    "reason": "12-08 해외판 — 언론 보도 2건(가디언 「영국 고용시장 둔화」·로이터 「아우디 1만2,500명 추가 감원」): 원문 재게시·번역 불가로 카드(트랙 B)로만 사실·수치 수록",
+    "count": 2
+   },
+   {
+    "reason": "12-08 해외판 — 영국 CIPD 「AI in action」(12-08)·미국 Marketplace 고용보고 해설은 카드로 수록, 인도 의회 상임위 AI 고용 보고서 보도(12-08)·일본 성장전략 초안(12-08)은 카드 5장이 차고 12-07 지면 주제와 겹쳐 제외",
+    "count": 3
+   },
+   {
+    "reason": "12-08 해외판 — arXiv 2건(2612.11288 AI 노출 측정 비평·2612.11487 청년 LLM 사용)은 CC BY 4.0 확인 후 원문 수록, 같은 날 공개된 2612.11647(데이터센터 용수)·2612.11318(소득불평등 지수)은 직업상담 관련성이 낮아 제외",
+    "count": 2
+   },
+   {
+    "reason": "12-08 해외판 — 48시간 밖·재조명: Gallup/Lumina 신입 역량 조사(12-01), Indeed 시니어 구인 +18%(12-06), 교도통신 일본 AI 목표(12-07 지면 기수록), BLS 10월 광역권 고용(12-07·지역 통계로 관련성 낮음)",
+    "count": 4
+   },
+   {
+    "reason": "12-09 한국판 — 공공누리 미부착 공공자료 4건(고용노동부 「정의로운 전환 특구」·「실노동시간 단축」·「송도 AI 바이오」·교육부 「진로쌤」·「부트캠프」) — 원문 재게시 불가, 카드(트랙 B)로만 사실·수치 수록",
+    "count": 5
+   },
+   {
+    "reason": "12-09 한국판 — 48시간 밖·재조명 2건(경향신문 「AI 일자리 실시간 모니터링」은 2026-07-09 기사 재유통, 2027년 예산 확정 정책뉴스는 2026-12-03 게시) — 이번 호 신규 카드로 싣지 않음",
+    "count": 2
+   },
+   {
+    "reason": "12-09 한국판 — 언론 기사 2건(연합뉴스 「정의로운 전환 특구」·뉴스투데이 「채용공고 85% AI 역량」)은 원문 재게시·번역 불가로 카드(트랙 B)로만 사실·수치 수록",
+    "count": 2
+   },
+   {
+    "reason": "12-10 한국판 — 공공누리 미부착·제2유형 공공자료 2건(고용노동부 「휴게시간 선택권」 보도자료는 미부착, 법무부 「의료관광 의료코디네이터(E-7-2) 추가 고용 기준 완화」는 제2유형) — 원문 재게시 불가, 휴게시간만 카드(트랙 B)로 수록",
+    "count": 2
+   },
+   {
+    "reason": "12-10 한국판 — 언론 기사 3건(서울신문 「AI시대 채용 전쟁」 2건·머니투데이 「공개 구직」 1건): 원문 재게시·번역 불가로 카드(트랙 B)로만 사실·수치 수록",
+    "count": 3
+   },
+   {
+    "reason": "12-10 한국판 — 관련성·중복으로 제외 4건(국토부 철도파업 비상수송 대책·코레일 노사 잠정합의는 노사·운행 중심, 방통위 「방송 분야 AI 활용 윤리원칙」은 직업상담 관련성 낮음, 법무부 의료코디네이터는 본문 수치 없음)",
+    "count": 4
+   },
+   {
+    "reason": "12-10 한국판 — 해외 발표는 이번 권역에서 제외: 미 연준 기준금리 0.25%p 인상(2026-12-10 04:38 보도)은 해외판(23:00, global-2300) 소관",
+    "count": 1
+   },
+   {
+    "reason": "12-10 해외판 — arXiv 신규 논문 2건(2612.15240 「AI 사용 데이터를 노동시장 연구에 여는 법」·2612.15436 여성기업 AI 도입)은 arXiv 기본 비독점 라이선스라 원문 재게시·AI 번역이 불가해 원문 수록에서 제외",
+    "count": 2
+   },
+   {
+    "reason": "12-10 해외판 — 실업수당 청구는 12-03 지면에서 카드로 다룬 주제라 이번 회차는 새 주차 수치를 원문(17-1)으로만 수록하고 카드로는 싣지 않음",
+    "count": 1
+   },
+   {
+    "reason": "12-11 한국판 — 공공누리 미부착 공공자료 5건(고용노동부 「NCS 개발·개선」·「거짓 구인광고 직업안정법 시행」·「고용영향평가 결과발표회」·「내일을 여는 청년의 날」·「산단 행복일터」, 행정안전부 「군 경력증명서 정부24」) — 원문 재게시·번역 불가, 카드(트랙 B)로만 사실·수치 수록",
+    "count": 6
+   },
+   {
+    "reason": "12-11 한국판 — 공공누리 제1유형 확인 후 원문(17-1)으로만 수록하고 카드로는 싣지 않은 자료 1건(방송미디어통신위원회 「인공지능서비스 이용자 선택권 보장」 — 회의 개최 공지로 수치 근거가 적어 카드 제외)",
+    "count": 1
+   },
+   {
+    "reason": "12-11 한국판 — 관련성·중복으로 제외 5건(중소벤처기업부 「국가창업시대Plus 추진전략」·「국가창업시대 전략위원회」는 12-10 지면 창업 카드와 중복, 행정안전부 「AI챔피언 고급과정 43명」은 12-10 공직 AI 카드와 주제 중복, 과기정통부 「5극3특 AI 전환」·「경남 이노베이션아카데미」는 지역 AI 인프라 중심으로 상담 관련성 낮음)",
+    "count": 5
+   },
+   {
+    "reason": "12-11 해외판 — arXiv 신규 목록 2건(2612.15599 「AI 이력서 심사 감사의 설계 의존성」·2612.15547 「AI가 투자자 의견 불일치를 줄이는가」): 2612.15599는 원문 제출·공개가 12-09 03:54(KST)으로 48시간 기준을 넘겼고 2612.15547은 금융시장 주제라 직업상담 관련성이 낮아 카드·원문 모두 제외",
+    "count": 2
+   },
+   {
+    "reason": "12-11 해외판 — ILO 기사 2건: 「캄보디아·인도네시아 녹색산업 직업훈련 역량」은 발행일이 2026-12-12로 이번 회차 기준일 이후이고, 「남아시아 고용주단체 AI 워크숍」은 행사 공지로 수치·구조 변화 근거가 없어 제외",
+    "count": 2
+   },
+   {
+    "reason": "12-11 해외판 — 미국 노동부 「Kroger PERM 처리 중단」 보도자료(2026-12-10): 특정 기업에 대한 집행 조치라 상담 활용도가 낮아 카드·원문에서 제외(같은 날 H-1B·PERM 임금 규칙으로 원문 수록)",
+    "count": 1
+   },
+   {
+    "reason": "12-11 해외판 — 미국 BLS 신규 통계 없음: 12월 발표 일정 직접 확인 결과 12-10 CPI·실질임금 이후 12-11 발표가 없고 다음은 12-15 생산자물가(PPI). 이번 회차 Track A 원문은 DOL 1건·BLS 1건·ILO 1건",
+    "count": 1
+   },
+   {
+    "reason": "12-12 해외판 — 30건 상한 유지를 위해 오래된 해외 원문 5건 내림(n20261204-04, n20261204-05, n20261205-02, n20261205-03, n20261207-01) — 아카이브에 보존(한국판 원문은 그대로 둠)",
+    "count": 5
+   },
+   {
+    "reason": "12-13 해외판 — 48시간(12-12~12-13) 안에 미국 BLS·DOL, 유로스타트, OECD의 신규 통계 발표가 없어(직전 발표 12-11) 트랙 A 원문은 ILO 보도자료 1건만 수록",
+    "count": 1
+   },
+   {
+    "reason": "12-13 해외판 — 48시간 밖 공식 발표: OECD 「Global Economic Survey on AI」(12-11 20:30 KST 공개), 유로스타트 3분기 고용률·노동이동(12-11), 미 노동부 H-1B 최종규칙 연방관보 게재(12-11), 영국 DfE 도제 통계(12-10) — 12-12 이전 공표라 이번 회차 신규 수록 제외",
+    "count": 4
+   },
+   {
+    "reason": "12-13 해외판 — 48시간 밖·재조명: WEF 「일자리의 미래 2027」(12-03 발간) 재보도 다수, 챌린저 11월 감원(12-03), 스피니 감원(12-02), Nscale 채용 축소(12-09~11), 인디드 독일 트렌드리포트(12-09), 센터포시티즈 도제 분석(12-08) — 이번 회차 제외",
+    "count": 6
+   },
+   {
+    "reason": "12-13 해외판 — arXiv 신규 공개 없음: 12-11 목록(2612.17139 LLM 이력서 심사 등)은 제출 시각이 12-11 02:17(KST)로 48시간 기준 밖이고 12-12 이후 공개 목록이 없어 원문 수록 제외",
+    "count": 2
+   },
+   {
+    "reason": "12-13 해외판 — 언론·분석 보도 6건(포춘·벤진가·유고브·룬트샤우 두이스부르크·닥터웹·BBC): 원문 재게시·번역 불가로 카드(트랙 B) 사실·수치 요약으로만 수록",
+    "count": 6
+   },
+   {
+    "reason": "12-13 해외판 — 30건 상한 유지를 위해 오래된 해외 원문 1건 내림(n20261208-05) — 아카이브에 보존",
+    "count": 1
+   },
+   {
+    "reason": "12-14 해외판 — 미국 BLS·DOL 신규 발표 없음: BLS 12월 발표 일정에 12-14 발표가 없고 다음은 12-15 생산자물가·12-16 대졸자 진학·고용 통계다. 노동부 newsroom 최신 보도자료도 12-11(주 실업보험 시스템 사이버공격)로 48시간 안에 새 원문이 없다",
+    "count": 1
+   },
+   {
+    "reason": "12-14 해외판 — arXiv 신규 공개 없음: cs.CY 최신 제출이 12-11 17:04(UTC)로 48시간 밖이고 12-12~12-13 공개 목록이 없다(일요일 밤 공지는 12-15 10:00 KST)",
+    "count": 1
+   },
+   {
+    "reason": "12-14 해외판 — 48시간 밖 공표: OECD 「Global Investment Outlook」(12-08 발표, 12-13 보도), WEF 「일자리의 미래 2027」(12-03), 챌린저 11월 감원(12-03), Canva 1,271명 감원(11월)·Cora 공개(12-08), 호주 BSBDIG AI 단원(12-08), 랜드스태드 캐나다 2027 전망(12-10) — 이번 회차 신규 수록 제외",
+    "count": 6
+   },
+   {
+    "reason": "12-14 해외판 — 재조명·재유통: Block 4,000명 감원(2026-02-26 8-K), 아마존 1만6,000명(2026-01-28), TechEquity·What We Will 「Tech Workers and AI」(12-07 발표) — 12-14 보도는 재보도라 카드·원문 모두에서 제외",
+    "count": 3
+   },
+   {
+    "reason": "12-14 해외판 — 언론·보도자료 9건(CBI·레졸루션 파운데이션·SMH/델로이트·컴퓨터월드·레벨리오·UZUZ(PR TIMES)·타임스오브인디아·시티AM): 원문 재게시·번역 불가로 카드(트랙 B) 사실·수치 요약과 원문 링크로만 수록",
+    "count": 8
+   },
+   {
+    "reason": "12-14 해외판 — 관련성·확인 부족으로 카드에서 제외 3건: 핸델스블라트 독일 인디드 공고 -37%(12-14)는 본문이 유료 장벽 뒤라 확인된 수치가 1개뿐이어서 도표 카드로 만들지 않았고, 인디애나 AI 노동시장 모니터(12-14)는 지표 서술뿐이며, 인텔 오리건 2,400명 감원(12-14)은 1차 보도자료를 확인하지 못해 제외",
+    "count": 3
+   },
+   {
+    "reason": "12-14 해외판 — 30건 상한 유지를 위해 오래된 해외 원문 2건 내림(n20261208-06, n20261211-05) — 아카이브에 보존",
+    "count": 2
+   }
+  ]
+ },
+ "archive_dates": [
+  "2026-12-24",
+  "2026-12-23",
+  "2026-12-22",
+  "2026-12-21",
+  "2026-12-20",
+  "2026-12-19",
+  "2026-12-18",
+  "2026-12-17",
+  "2026-12-16",
+  "2026-12-15",
+  "2026-12-14",
+  "2026-12-13",
+  "2026-12-12",
+  "2026-12-11",
+  "2026-12-10",
+  "2026-12-09",
+  "2026-12-08",
+  "2026-12-07",
+  "2026-12-06",
+  "2026-12-05",
+  "2026-12-04",
+  "2026-12-03",
+  "2026-12-02",
+  "2026-12-01",
+  "2026-11-30",
+  "2026-11-29",
+  "2026-11-28",
+  "2026-11-27",
+  "2026-11-26",
+  "2026-11-25",
+  "2026-11-24",
+  "2026-11-23",
+  "2026-11-22",
+  "2026-11-21",
+  "2026-11-20",
+  "2026-11-19",
+  "2026-11-18",
+  "2026-11-17",
+  "2026-11-14",
+  "2026-11-13",
+  "2026-11-12",
+  "2026-11-11",
+  "2026-11-10",
+  "2026-11-07",
+  "2026-11-06",
+  "2026-11-05",
+  "2026-11-04",
+  "2026-11-03",
+  "2026-10-31",
+  "2026-10-30"
+ ],
+ "takedown": {
+  "contact_url": "https://github.com/ccttsi/jobcounsel/issues",
+  "recent": []
+ }
+}
