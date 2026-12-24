@@ -113,9 +113,11 @@
     var sources = (k.sources || []).map(function (s) {
       return '<a href="' + href(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + '</a>';
     }).join('<span class="sep" aria-hidden="true"> · </span>');
-    /* 법전 왕복(2026-12-24): 카드의 korea.law가 있으면 /law/#law=<id> 상세로 가는 한 줄 링크를 법령 출처 아래에 둔다. */
+    /* 법전 왕복(2026-12-24): 카드의 korea.law가 있으면 /law/#law=<id> 상세로 가는 한 줄 링크를 법령 출처 아래에 둔다.
+       보이는 문안은 법령 약칭(law.short)으로 1줄 균일하게 줄이고(2026-12-25), 스크린리더용 접근성 이름(aria-label)은
+       기존 전체 법령명 문안을 그대로 유지한다. */
     var law = (k.law && /^[a-z0-9-]+$/.test(k.law.id || '') && k.law.name) ?
-      '<a class="wk-law" href="../../law/#law=' + esc(k.law.id) + '"><span><b>법전에서 쉽게 보기</b> — ' + esc(k.law.name) + ' 상세로</span><span class="go" aria-hidden="true">→</span></a>' : '';
+      '<a class="wk-law" href="../../law/#law=' + esc(k.law.id) + '" aria-label="' + esc('법전에서 쉽게 보기 — ' + k.law.name + ' 상세로') + '"><span><b>법전에서 쉽게 보기</b> — ' + esc(k.law.short || k.law.name) + ' 상세로</span><span class="go" aria-hidden="true">→</span></a>' : '';
     /* 같은 줄 짝 카드(2026-12-25): 법전 왕복 링크와 같은 줄에 두지 않고 아래 별도 줄에 둔다. */
     var pair = pairHtml(id);
     /* 큰 숫자 아래 분모 칩(2026-12-24): korea.denoms가 있으면 기관별 분모를 칩으로 붙인다. */
