@@ -102,7 +102,11 @@
   function pairHtml(id) {
     var p = Object.prototype.hasOwnProperty.call(PAIRS, id) ? PAIRS[id] : null;
     if (!p) return '';
-    return '<a class="wk-pair" href="#' + esc(p.to) + '"><span><b>같은 줄의 다른 카드</b> — ' + esc(p.label) + ', 세계 숫자와 국내 기준 보기</span><span class="go" aria-hidden="true">→</span></a>';
+    /* 보이는 문안은 1줄 균일하게 «같은 줄의 다른 카드 — ⑥ 성별 임금격차»로 줄이고,
+       스크린리더용 접근성 이름은 기존 전체 문안을 그대로 유지한다. */
+    var shortLabel = '같은 줄의 다른 카드 — ' + p.label;
+    var fullLabel = shortLabel + ', 세계 숫자와 국내 기준 보기';
+    return '<a class="wk-pair" href="#' + esc(p.to) + '" aria-label="' + esc(fullLabel) + '"><span><b>같은 줄의 다른 카드</b> — ' + esc(p.label) + '</span><span class="go" aria-hidden="true">→</span></a>';
   }
 
   function koreaHtml(k, id) {
