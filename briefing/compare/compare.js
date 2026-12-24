@@ -86,13 +86,34 @@
       '</section>';
   }
 
-  function koreaHtml(k) {
+  /* 같은 줄의 다른 카드(2026-12-25): 상단 길잡이 4묶음의 짝 카드를 카드 끝 한 줄 링크로 잇는다.
+     법전 왕복 링크(.wk-law) 바로 아래 별도 줄에 두고, 누르면 대상 카드 #wk-0X로 건너간다. */
+  var PAIRS = {
+    'wk-01': { to: 'wk-02', label: '② 청년실업' },
+    'wk-02': { to: 'wk-01', label: '① 훈련비' },
+    'wk-03': { to: 'wk-06', label: '⑥ 성별 임금격차' },
+    'wk-06': { to: 'wk-03', label: '③ 돌봄·육아기' },
+    'wk-07': { to: 'wk-08', label: '⑧ 기간제' },
+    'wk-08': { to: 'wk-07', label: '⑦ 연간 근로시간' },
+    'wk-04': { to: 'wk-05', label: '⑤ 장애인 고용' },
+    'wk-05': { to: 'wk-04', label: '④ 고령 근로자' }
+  };
+
+  function pairHtml(id) {
+    var p = Object.prototype.hasOwnProperty.call(PAIRS, id) ? PAIRS[id] : null;
+    if (!p) return '';
+    return '<a class="wk-pair" href="#' + esc(p.to) + '"><span><b>같은 줄의 다른 카드</b> — ' + esc(p.label) + ', 세계 숫자와 국내 기준 보기</span><span class="go" aria-hidden="true">→</span></a>';
+  }
+
+  function koreaHtml(k, id) {
     var sources = (k.sources || []).map(function (s) {
       return '<a href="' + href(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + '</a>';
     }).join('<span class="sep" aria-hidden="true"> · </span>');
     /* 법전 왕복(2026-12-24): 카드의 korea.law가 있으면 /law/#law=<id> 상세로 가는 한 줄 링크를 법령 출처 아래에 둔다. */
     var law = (k.law && /^[a-z0-9-]+$/.test(k.law.id || '') && k.law.name) ?
       '<a class="wk-law" href="../../law/#law=' + esc(k.law.id) + '"><span><b>법전에서 쉽게 보기</b> — ' + esc(k.law.name) + ' 상세로</span><span class="go" aria-hidden="true">→</span></a>' : '';
+    /* 같은 줄 짝 카드(2026-12-25): 법전 왕복 링크와 같은 줄에 두지 않고 아래 별도 줄에 둔다. */
+    var pair = pairHtml(id);
     /* 큰 숫자 아래 분모 칩(2026-12-24): korea.denoms가 있으면 기관별 분모를 칩으로 붙인다. */
     var denoms = (k.denoms && k.denoms.length) ?
       '<ul class="wk-focal-denoms">' + k.denoms.map(function (d) {
@@ -108,6 +129,7 @@
       (k.exception ? '<p class="wk-exc"><b class="wk-exc-tag">' + esc(k.exceptionLabel) + '</b>' + esc(k.exception) + '</p>' : '') +
       '<footer class="wk-src"><span class="lb">법령</span>' + sources + '</footer>' +
       law +
+      pair +
       '</section>';
   }
 
@@ -134,13 +156,14 @@
   }
 
   function cardHtml(card, index) {
-    var id = esc(anchorId(card, index));
+    var rawId = anchorId(card, index);
+    var id = esc(rawId);
     return '<article class="wk-card" id="' + id + '" aria-labelledby="' + id + '-q">' +
       '<div class="wk-mast">' +
       '<h1 class="wk-q" id="' + id + '-q"><span class="wk-series">' + esc(card.series) + ' <span class="wk-no">' + esc(card.number) + '</span></span>' +
       '<span class="wk-qt">' + esc(card.question) + '</span></h1>' +
       '</div>' +
-      '<div class="wk-board">' + worldHtml(card.world) + bridgeHtml(card.bridge) + koreaHtml(card.korea) + '</div>' +
+      '<div class="wk-board">' + worldHtml(card.world) + bridgeHtml(card.bridge) + koreaHtml(card.korea, rawId) + '</div>' +
       '<section class="wk-counsel" aria-labelledby="' + id + '-c">' +
       '<h2 id="' + id + '-c">' + esc(card.counsel.heading) + '</h2>' +
       '<blockquote>“' + rich(card.counsel.quote) + '”</blockquote>' +
@@ -198,7 +221,7 @@
   function replayHashClick(el) {
     if (!el) return;
     el.addEventListener('click', function (e) {
-      var a = e.target && e.target.closest ? e.target.closest('a.wk-toc-a, a.wk-guide-a') : null;
+      var a = e.target && e.target.closest ? e.target.closest('a.wk-toc-a, a.wk-guide-a, a.wk-pair') : null;
       if (!a) return;
       var href = a.getAttribute('href') || '';
       if (href.charAt(0) !== '#' || location.hash !== href) return;
@@ -208,6 +231,7 @@
   }
   replayHashClick(toc);
   replayHashClick(guide);
+  replayHashClick(host);
 
   fetch(DATA_URL, { cache: 'no-cache' })
     .then(function (res) {
