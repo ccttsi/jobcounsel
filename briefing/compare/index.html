@@ -12,7 +12,7 @@ document.documentElement.setAttribute('data-theme',t);})();
 <script src="../../assets/core.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf6ef" id="metaTheme">
-<meta name="description" content="세계 숫자 / 한국 기준 — 해외 통계와 국내 법정 기준을 한 장에 나란히 읽습니다. ① 2032년 일자리 순증 8,900만 개 전망과 직업능력개발계좌 5년 300만원, ② 2023년 청년 실업률 13.0%·NEET 20.4%와 근로기준법 제18조·기간제법 제4조, ③ 2023년 돌봄 책임으로 노동시장 밖에 있는 여성 7억 800만 명·남성 4,000만 명과 남녀고용평등법 제19조의2 육아기 근로시간 단축, ④ 2024년 OECD 55~64세 고용률 64.6%·25~54세 80.1%와 고령자고용법 제19조 정년 60세 이상·제4조의4 연령차별 금지, ⑤ 2019년 OECD 장애인 고용률 42%·비장애인보다 27%포인트 낮음과 장애인고용법 제27조·제28조·제28조의2·시행령 제25조 의무고용률 3.8%·3.1%, ⑥ 2025년 OECD 성별 임금격차(중위·전일제) 한국 27.8%·OECD 평균 10.0%(2024년)와 남녀고용평등법 제8조 동일 가치 노동 동일 임금·제26조 시정신청·제37조 벌칙, ⑦ 2025년 OECD 연간 실제 근로시간 한국 1,833시간·OECD 평균 1,736시간(차이 97시간)과 근로기준법 제50조 1주 40시간·제53조제1항 합의 연장 12시간·제59조 특례.">
+<meta name="description" content="세계 숫자 / 한국 기준 — 해외 통계와 국내 법정 기준을 한 장에 나란히 읽습니다. ① 2032년 일자리 순증 8,900만 개 전망과 직업능력개발계좌 5년 300만원, ② 2023년 청년 실업률 13.0%·NEET 20.4%와 근로기준법 제18조·기간제법 제4조, ③ 2023년 돌봄 책임으로 노동시장 밖에 있는 여성 7억 800만 명·남성 4,000만 명과 남녀고용평등법 제19조의2 육아기 근로시간 단축, ④ 2024년 OECD 55~64세 고용률 64.6%·25~54세 80.1%와 고령자고용법 제19조 정년 60세 이상·제4조의4 연령차별 금지, ⑤ 2019년 OECD 장애인 고용률 42%·비장애인보다 27%포인트 낮음과 장애인고용법 제27조·제28조·제28조의2·시행령 제25조 의무고용률 3.8%·3.1%, ⑥ 2025년 OECD 성별 임금격차(중위·전일제) 한국 27.8%·OECD 평균 10.0%(2024년)와 남녀고용평등법 제8조 동일 가치 노동 동일 임금·제26조 시정신청·제37조 벌칙, ⑦ 2025년 OECD 연간 실제 근로시간 한국 1,833시간·OECD 평균 1,736시간(차이 97시간)과 근로기준법 제50조 1주 40시간·제53조제1항 합의 연장 12시간·제59조 특례, ⑧ 2025년 OECD 기간제 고용 비중(임금근로자) 한국 27.5%·OECD 평균 11.1%(차이 16.4%포인트)와 기간제법 제4조 계속근로 총기간 2년 초과 시 기간의 정함이 없는 근로계약 간주·제3조 적용범위.">
 <title>세계 숫자 / 한국 기준 · Today’s Briefing</title>
 <link rel="preload" href="../../assets/fonts/unifraktur-maguntia-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
@@ -70,6 +70,8 @@ button{font-family:inherit;font-size:inherit;color:inherit;letter-spacing:inheri
 @media (min-width:760px){.wk-toc-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}.wk-toc-list>li:last-child:nth-child(odd){grid-column:1/-1}}
 .wk-toc-list li{display:flex;min-width:0}
 .wk-toc-a{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:44px;padding:8px 14px 9px;border:1px solid var(--line-2);border-radius:14px;background:var(--panel);text-decoration:none;color:var(--ink)}
+/* 차례 아래 8장 완주 한 줄(2026-12-24) — 마지막 장까지 읽고 나면 무엇이 남는지 담백하게 */
+.wk-done{margin:-8px 2px 22px;font-size:13px;font-weight:700;line-height:1.55;letter-spacing:-.01em;color:var(--muted);text-wrap:pretty}
 .wk-toc-a:focus-visible{border-radius:14px}
 .wk-toc-head{display:flex;align-items:center;gap:6px;min-height:22px}
 .wk-toc-no{flex:none;font-size:13px;font-weight:850;line-height:1;color:var(--acc)}
@@ -205,6 +207,7 @@ html[data-jc-imm] .wk-card{transition:none}
   <main id="main">
     <p class="wk-intro">세계 숫자와 한국 기준을 한 장에 나란히 둔 카드예요.</p>
     <nav class="wk-toc" id="wkToc" aria-labelledby="wkTocH" hidden></nav>
+    <p class="wk-done">8장을 다 읽으면 상담에서 섞지 않는 법이 보인다.</p>
     <p class="wk-loading" id="wkLoading">카드를 불러오고 있습니다…</p>
     <div class="wk-cards" id="wkCards" hidden></div>
     <noscript><p class="wk-msg">이 카드는 스크립트로 불러옵니다. <a href="../data/world-kr.json">카드 데이터(world-kr.json)</a></p></noscript>

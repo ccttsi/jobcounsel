@@ -23,7 +23,10 @@
      한 법령이 카드 여러 장에 걸치면 배열로 둔다(1:N, 예: 남녀고용평등법 → 돌봄·육아기 + 성별 임금격차). */
   var WK_REF = {
     'lifelong-vocational': { id: 'wk-01', tag: '직무 전환·훈련' },
-    'fixed-term': { id: 'wk-02', tag: '청년·단시간' },
+    'fixed-term': [
+      { id: 'wk-02', tag: '청년·단시간' },
+      { id: 'wk-08', tag: '기간제 비중 · 2년 무기계약' }
+    ],
     'gender-equality': [
       { id: 'wk-03', tag: '돌봄·육아기' },
       { id: 'wk-06', tag: '성별 임금격차 · 동일임금' }
