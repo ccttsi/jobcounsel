@@ -63,6 +63,18 @@ button{font-family:inherit;font-size:inherit;color:inherit;letter-spacing:inheri
 /* 입구 한 줄 소개 — 「차례」 위에서 이 페이지가 무엇인지 먼저 알려 준다(2026-12-24) */
 .wk-intro{margin:2px 0 16px;font-size:15px;font-weight:650;line-height:1.6;letter-spacing:-.01em;color:var(--muted);text-wrap:pretty}
 
+/* 상황별 4줄 길잡이(2026-12-24) — 차례 위에서 내 상황에 가까운 카드 두 장으로 바로. 링크 높이 ≥44px, 테마 토큰만 */
+.wk-guide{margin:0 0 18px;padding:10px 14px 8px;border:1px solid var(--line-2);border-radius:14px;background:var(--panel)}
+.wk-guide-h{margin:0 0 2px;font-size:13px;font-weight:800;line-height:1.5;letter-spacing:0;color:var(--acc)}
+.wk-guide-list{list-style:none;margin:0;padding:0}
+.wk-guide-row{display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;padding:3px 0;border-top:1px solid var(--line)}
+.wk-guide-row:first-child{border-top:0}
+.wk-guide-sit{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:750;line-height:1.45;letter-spacing:-.01em;color:var(--ink);text-wrap:pretty}
+.wk-guide-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px;min-width:0}
+.wk-guide-a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 8px;border-radius:10px;font-size:13.5px;font-weight:750;line-height:1.35;letter-spacing:-.01em;color:var(--acc);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;white-space:nowrap}
+@media (hover:hover){.wk-guide-a:hover{background:var(--acc-soft);text-decoration-thickness:2px}}
+.wk-guide-a:focus-visible{border-radius:10px}
+
 /* 상단 상황 목차 — 카드로 바로 건너가는 앵커(2026-12-23) — 링크 높이 ≥44px, 테마 토큰만 사용 */
 .wk-toc{margin:2px 0 20px}
 .wk-toc-h{margin:0 0 6px;font-size:13px;font-weight:800;line-height:1.5;letter-spacing:0;color:var(--acc)}
@@ -206,8 +218,29 @@ html[data-jc-imm] .wk-card{transition:none}
   <a class="wk-back" href="../">← 브리핑으로</a>
   <main id="main">
     <p class="wk-intro">세계 숫자와 한국 기준을 한 장에 나란히 둔 카드예요.</p>
+    <nav class="wk-guide" id="wkGuide" aria-labelledby="wkGuideH" hidden>
+      <p class="wk-guide-h" id="wkGuideH">내 상황에 가까운 줄부터 골라 읽어 보세요.</p>
+      <ul class="wk-guide-list">
+        <li class="wk-guide-row">
+          <span class="wk-guide-sit">일자리를 찾거나 바꾸는 중이라면</span>
+          <span class="wk-guide-links"><a class="wk-guide-a" href="#wk-01">① 훈련비</a><a class="wk-guide-a" href="#wk-02">② 청년실업</a></span>
+        </li>
+        <li class="wk-guide-row">
+          <span class="wk-guide-sit">아이·가족을 돌보며 일한다면</span>
+          <span class="wk-guide-links"><a class="wk-guide-a" href="#wk-03">③ 돌봄·육아기</a><a class="wk-guide-a" href="#wk-06">⑥ 성별 임금격차</a></span>
+        </li>
+        <li class="wk-guide-row">
+          <span class="wk-guide-sit">지금 계약·근무시간이 궁금하다면</span>
+          <span class="wk-guide-links"><a class="wk-guide-a" href="#wk-07">⑦ 연간 근로시간</a><a class="wk-guide-a" href="#wk-08">⑧ 기간제</a></span>
+        </li>
+        <li class="wk-guide-row">
+          <span class="wk-guide-sit">오래 일하는 법을 고민한다면</span>
+          <span class="wk-guide-links"><a class="wk-guide-a" href="#wk-04">④ 고령 근로자</a><a class="wk-guide-a" href="#wk-05">⑤ 장애인 고용</a></span>
+        </li>
+      </ul>
+    </nav>
     <nav class="wk-toc" id="wkToc" aria-labelledby="wkTocH" hidden></nav>
-    <p class="wk-done">8장을 다 읽으면 상담에서 섞지 않는 법이 보인다.</p>
+    <p class="wk-done" id="wkDone" hidden>8장을 다 읽으면 상담에서 섞지 않는 법이 보인다.</p>
     <p class="wk-loading" id="wkLoading">카드를 불러오고 있습니다…</p>
     <div class="wk-cards" id="wkCards" hidden></div>
     <noscript><p class="wk-msg">이 카드는 스크립트로 불러옵니다. <a href="../data/world-kr.json">카드 데이터(world-kr.json)</a></p></noscript>

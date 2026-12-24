@@ -8,6 +8,8 @@
   var host = document.getElementById('wkCards');
   var loading = document.getElementById('wkLoading');
   var toc = document.getElementById('wkToc');
+  var guide = document.getElementById('wkGuide');
+  var done = document.getElementById('wkDone');
   if (!host) return;
 
   var DATA_URL = '../data/world-kr.json';
@@ -154,6 +156,9 @@
     host.innerHTML = list.map(cardHtml).join('');
     host.hidden = false;
     renderToc(list);
+    /* 길잡이·완주 한 줄은 차례 타일과 카드가 실제로 그려진 뒤에만 보여 준다(로딩 중 먼저 붙어 보임 방지). */
+    if (guide) guide.hidden = false;
+    if (done) done.hidden = false;
     if (loading) loading.hidden = true;
     jumpToHash();
   }
@@ -189,15 +194,20 @@
 
   window.addEventListener('hashchange', jumpToHash);
 
-  /* 목차에서 지금 보고 있는 카드를 다시 눌러도(해시 변화 없음) 하이라이트가 다시 돈다. */
-  if (toc) toc.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a.wk-toc-a') : null;
-    if (!a) return;
-    var href = a.getAttribute('href') || '';
-    if (href.charAt(0) !== '#' || location.hash !== href) return;
-    e.preventDefault();
-    jumpToHash();
-  });
+  /* 목차·길잡이에서 지금 보고 있는 카드를 다시 눌러도(해시 변화 없음) 하이라이트가 다시 돈다. */
+  function replayHashClick(el) {
+    if (!el) return;
+    el.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a.wk-toc-a, a.wk-guide-a') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || location.hash !== href) return;
+      e.preventDefault();
+      jumpToHash();
+    });
+  }
+  replayHashClick(toc);
+  replayHashClick(guide);
 
   fetch(DATA_URL, { cache: 'no-cache' })
     .then(function (res) {
