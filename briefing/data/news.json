@@ -1,15 +1,15 @@
 {
  "schema_version": "1.1.0",
- "updated_at": "2026-12-24T23:00:00+09:00",
- "date": "2026-12-24",
+ "updated_at": "2026-12-25T07:18:00+09:00",
+ "date": "2026-12-25",
  "data_status": "ok",
  "data_status_note": null,
  "runs": {
   "kr-0700": {
    "status": "ok",
-   "updated_at": "2026-12-24T07:12:00+09:00",
-   "last_ok": "2026-12-24",
-   "run_id": "br-20261224-0712"
+   "updated_at": "2026-12-25T07:18:00+09:00",
+   "last_ok": "2026-12-25",
+   "run_id": "br-20261225-0718"
   },
   "global-2300": {
    "status": "ok",
@@ -23,8 +23,32 @@
    "theme_id": "th-ai-job-restructuring",
    "title": "AI 직무 재편",
    "summary": "AI가 일을 없애는가보다 일을 다시 묶는 쪽으로 움직인다. 직무 단위가 흔들리면 상담에서 묻는 것도 직업명이 아니라 \"어떤 일 묶음을 할 수 있는가\"로 바뀐다.",
-   "updated_at": "2026-12-24T07:12:00+09:00",
+   "updated_at": "2026-12-25T07:18:00+09:00",
    "items": [
+    {
+     "issue_id": "iss-kr-ai-green-paper-2026",
+     "title": "AI 녹서에 국민 질문 1만 5,598건 — 재교육·직무전환 27.6%, 청년 첫 일자리 17.4%",
+     "source": {
+      "source_name": "고용노동부",
+      "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20471"
+     },
+     "license": {
+      "name": "공공누리 미부착(담당자 협의 필요)",
+      "type": "KOGL-NONE",
+      "url": null,
+      "scope": "공공누리 미부착·미표시 공공자료 — 원문 복제·번역 없이 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-25",
+      "evidence": "고용노동부 보도자료(2026-12-24, news_seq=20471)를 직접 열람(2026-12-25)했고, 고용노동부 원문 게시판은 「공공누리가 부착되지 않은 자료」(고용노동부 저작권정책)에 해당하며 정책브리핑 전재 페이지도 「고용노동부의 보도자료를 전재하여 제공함을 알려드립니다」 표시만 있어 공공누리 라이선스가 없음을 확인했다. 본문 문장을 옮기지 않고 사실·수치만 새로 썼다.",
+      "attribution_text": "사실·수치 인용: 고용노동부 「인공지능(AI) 시대 일자리의 미래, 국민이 던진 1만 5천개의 질문」(2026.12.24)"
+     },
+     "first_seen": "2026-12-25",
+     "last_updated": "2026-12-25",
+     "track": "B"
+    },
     {
      "issue_id": "iss-kr-ai-hiring-gender-2026",
      "title": "채용에 AI 써도 결정은 사람이 — 노동부 양성평등위, 성인지 AI·노동안전 정책 제언",
@@ -168,30 +192,6 @@
      "first_seen": "2026-12-18",
      "last_updated": "2026-12-18",
      "track": "A"
-    },
-    {
-     "issue_id": "iss-us-adp-canaries-2026",
-     "title": "ADP·스탠퍼드 카나리 — AI 고노출 직업 -0.9%, 22~25세 -3.1%",
-     "source": {
-      "source_name": "ADP 리서치(ADP Research) · 스탠퍼드 디지털경제연구소",
-      "source_url": "https://www.adpresearch.com/research/canaries-dashboard-employment-in-ai-exposed-occupations-shrank-2"
-     },
-     "license": {
-      "name": "분석 보고서(저작권자 보유) — 본문 복제·번역 없이 사실·수치만 새로 씀",
-      "type": "PRESS",
-      "url": null,
-      "scope": "분석 보고서 — 본문 복제·번역 없이 사실·수치만 새로 씀",
-      "attribution_required": true,
-      "commercial_use": "unknown",
-      "modification": "not_allowed",
-      "verified": true,
-      "verified_at": "2026-12-18",
-      "evidence": "ADP 리서치 분석 페이지(2026-12-17)를 직접 열람(2026-12-18)해 수치를 확인했다. ADP 저작권 표기(© 2026 ADP, Inc.)만 있고 공개 재사용 라이선스 표기가 없어 본문 문장을 옮기지 않고 사실·수치만 새로 썼다.",
-      "attribution_text": "사실·수치 인용: ADP Research Institute & Stanford Digital Economy Lab, “Canaries Dashboard: Employment in AI-exposed occupations shrank.” (December 17, 2026)"
-     },
-     "first_seen": "2026-12-18",
-     "last_updated": "2026-12-18",
-     "track": "B"
     }
    ]
   },
@@ -199,8 +199,32 @@
    "theme_id": "th-youth-employment-gap",
    "title": "청년 고용 사각지대",
    "summary": "취업자 총수는 늘어도 청년층만 빠지는 구조가 이어진다. 청년 고용률·구직단념·첫 일자리 정책을 한 묶음으로 보고, 상담에서는 \"몇 살이라서\"가 아니라 \"어느 업종·직무에서 빠졌는지\"를 먼저 확인한다.",
-   "updated_at": "2026-12-24T07:12:00+09:00",
+   "updated_at": "2026-12-25T07:18:00+09:00",
    "items": [
+    {
+     "issue_id": "iss-kr-youth-quota-sunset-2026",
+     "title": "청년고용촉진법 31일 일몰 위기 — 공공기관 정원 3% 청년 의무고용 흔들",
+     "source": {
+      "source_name": "아시아경제",
+      "source_url": "https://view.asiae.co.kr/article/2026122409460524550"
+     },
+     "license": {
+      "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "type": "PRESS",
+      "url": null,
+      "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-25",
+      "evidence": "아시아경제 기사(2026-12-24 09:59 입력, 이동우 기자)를 직접 열람(2026-12-25)해 청년고용촉진 특별법 일몰 일정과 개정안 내용을 확인했다. 언론사 저작권 표기만 있어 본문 복제·번역 없이 사실·수치만 새로 썼다.",
+      "attribution_text": "사실·수치 인용: 이동우, 「청년고용촉진법 연내 처리 불발위기…노동부 \"일몰 시, 公기관 채용규모 유지 검토\"」, 아시아경제(2026.12.24)"
+     },
+     "first_seen": "2026-12-25",
+     "last_updated": "2026-12-25",
+     "track": "B"
+    },
     {
      "issue_id": "iss-kr-seoul-attractive-jobs-2027",
      "title": "서울 매력일자리 3,800명 — 전원 AI 직무교육 의무화",
@@ -343,30 +367,6 @@
      },
      "first_seen": "2026-12-19",
      "last_updated": "2026-12-19",
-     "track": "B"
-    },
-    {
-     "issue_id": "iss-us-strada-entry-level-2026",
-     "title": "Strada 고용주 설문 — AI로 신입 채용 늘었다 56% vs 줄었다 11%",
-     "source": {
-      "source_name": "스트라다 교육재단(Strada Education Foundation)",
-      "source_url": "https://www.strada.org/stories/entry-level-hiring-in-the-ai-era-from-ai-agents-to-a-shifting-career-ladder"
-     },
-     "license": {
-      "name": "공개 라이선스 미표기 보고서(미국 비영리 재단 설문) — 사실·수치만",
-      "type": "KOGL-NONE",
-      "url": null,
-      "scope": "미국 스트라다 교육재단 보고서·보도자료 — 재사용 허용 공개 라이선스 표기가 없어 본문 복제·번역 없이 사실·수치만 사용",
-      "attribution_required": true,
-      "commercial_use": "unknown",
-      "modification": "not_allowed",
-      "verified": true,
-      "verified_at": "2026-12-18",
-      "evidence": "스트라다 교육재단 보고서 페이지와 보도자료(2026-12-17)를 직접 열람(2026-12-18). 재사용을 허용하는 공개 라이선스 표기가 없어 본문 문장을 옮기지 않고 사실·수치만 우리 말로 새로 썼다.",
-      "attribution_text": "사실·수치 인용: Strada Education Foundation, “Entry-Level Hiring in the AI Era: From AI Agents to a Shifting Career Ladder — Fall 2026 Employer Survey” (December 17, 2026)"
-     },
-     "first_seen": "2026-12-18",
-     "last_updated": "2026-12-18",
      "track": "B"
     }
    ]
@@ -555,15 +555,15 @@
   },
   {
    "word": "청년 고용",
-   "count": 7
+   "count": 8
   },
   {
    "word": "직업훈련",
-   "count": 5
+   "count": 4
   },
   {
    "word": "AI",
-   "count": 6
+   "count": 5
   },
   {
    "word": "임금",
@@ -579,6 +579,97 @@
   }
  ],
  "items": [
+  {
+   "id": "n20261225-01",
+   "issue_id": "iss-kr-startup-budget-2027",
+   "theme_id": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-25T07:18:00+09:00",
+   "run_id": "br-20261225-0718",
+   "headline": true,
+   "published_at": "2026-12-23T16:42:00+09:00",
+   "source": {
+    "source_name": "중소벤처기업부(정책브리핑)",
+    "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978635",
+    "country": "KR",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-25",
+     "evidence": "정책브리핑 정책뉴스 페이지(2026-12-25 열람) 하단에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지를 직접 확인했다. 본문의 사진·이미지·일러스트·동영상은 정책브리핑이 저작권을 보유하지 않아 제외했다.",
+     "attribution_text": "출처: 대한민국 정책브리핑 「내년 창업지원 예산 4조 6943억 원 '역대 최대'…올해보다 35.5%↑」(2026.12.23), 공공누리 제1유형. 텍스트만 이용했습니다."
+    }
+   },
+   "title_original": "내년 창업지원 예산 4조 6943억 원 '역대 최대'…올해보다 35.5%↑",
+   "body_original": "내년 정부가 역대 최대 규모인 4조 6943억 원을 창업지원사업에 투입한다.\n\n창업 아이디어만 있으면 누구나 도전할 수 있는 '모두의 창업 프로젝트'를 연 2회, 2만 명 규모로 운영하고 실패 원인 분석부터 사업모델 재설계까지 지원하는 '재도전성공학교'를 신설한다.\n\n또 예비창업자와 창업기업이 자신에게 맞는 지원사업을 쉽게 찾을 수 있도록 실제 신청 가능한 신규 모집 예산을 별도로 공개하고 창업 단계와 정책 목적에 따른 분류 체계를 도입한다.\n\n중소벤처기업부는 이 같은 내용의 '2027년 중앙부처 및 지방정부의 창업지원사업 통합공고'를 24일 실시한다고 밝혔다.\n\n내년에는 중기부 등 16개 중앙부처와 96개 지방정부 등 112개 기관이 521개 창업지원사업을 추진한다.\n\n전체 창업지원 예산은 올해 발표액인 3조 4645억 원보다 1조 2298억 원(35.5%) 늘어 통합공고를 시작한 2016년 이후 가장 큰 규모다.\n\n◆ 사업화 예산 87.6% 확대…융자·보증에 1조 8255억 원\n\n지원 유형별로는 융자·보증이 1조 8255억 원(38.9%)으로 가장 많고 사업화 1조 5292억 원(32.6%), 기술개발 8929억 원(19.0%) 순이다. 이들 3개 유형이 전체 창업지원 예산의 90.5%를 차지한다.\n\n특히 사업화 예산은 창업 저변 확대와 지역·딥테크 분야 창업기업의 성장 지원을 위해 올해보다 7141억 원(87.6%) 늘었다.\n\n융자·보증 예산은 중기부의 창업기업지원자금이 올해보다 3840억 원 늘어난 1조 6898억 원으로 확대되는 등 모두 4010억 원(28.2%) 증가했다.\n\n◆ 신규 모집 예산 별도 공개…503개 사업 511건 모집정보 제공\n\n내년부터는 전체 사업예산과 신규 모집이 가능한 통합공고 예산을 구분하고 예산 사업명과 세부 모집 공고명을 함께 안내한다.\n\n그동안 통합공고에는 기존 선정기업의 계속 과제 지원비와 창업지원 인프라 운영비 등이 포함돼 실제 신청할 수 있는 사업과 안내된 예산 규모에 차이가 있었다.\n\n이에 따라 내년 전체 창업지원 예산 가운데 신규 모집에 쓰이는 통합공고 예산은 3조 7544억 원(80%)으로, 503개 사업에 대한 511건의 세부 모집공고 정보를 제공한다.\n\n나머지 약 9400억 원(20%)은 계속 과제 지원비와 인프라 운영비, 별도 모집공고가 없는 사업 예산 등이다.\n\n◆ 예비창업부터 재도전·해외 진출까지 전주기 지원 강화\n\n정부는 '국가창업시대 PLUS 추진전략'에 따라 창업 저변 확대와 지역창업 활성화, 재도전 촉진, 기술창업 성장 지원을 강화한다.\n\n먼저 중기부는 '모두의 창업 프로젝트'에 4411억 원을 투입해 창업 아이디어를 가진 국민에게 창업 코칭부터 사업화 자금까지 단계별로 지원한다.\n\n관계 부처의 인재 발굴·기술·교육 자원도 연계해 다양한 창업 도전을 뒷받침한다.\n\n지역창업 활성화를 위해 창업도시에 있거나 이전하려는 창업기업의 사업화를 돕는 '창업도시 조성 프로젝트'에 1700억 원을 투입한다.\n\n대학을 중심으로 지역 창업 거점을 육성하는 '창업중심대학'에는 1082억 원을 지원한다.\n\n지방정부도 전북 농생명분야 대표기업 육성(34억 원), 전남광주 창업기업제품 실증지원(28억 원) 등 지역 특화 사업을 추진한다.\n\n재창업 지원도 확대한다.\n\n실패 원인 분석과 사업모델 재설계, 시장 검증을 지원하는 '재도전성공학교'(595억 원)와 성장 가능성이 높은 재창업기업을 집중 지원하는 '재도전응원프로젝트'(334억 원)를 신설한다.\n\n'재도전성공패키지'는 469억 원 규모로 확대하고 재창업 융자도 올해보다 200억 원 늘어난 1200억 원을 지원한다.\n\n딥테크 분야 창업과 해외 진출 지원도 강화한다.\n\n과학기술정보통신부는 공공기술기반 창업탐색(435억 원), 딥사이언스 창업 활성화(191억 원) 등을 통해 연구성과를 활용한 창업을 지원한다.\n\n중기부는 초격차 스타트업 프로젝트(1563억 원), 팁스 연구개발(R&D·6699억 원), 글로벌 기업 협업(600억 원) 등을 통해 창업기업의 성장과 해외 진출을 돕는다.\n\n◆ 고용부·농진청·보훈부 새로 참여…분야별 창업 기회 확대\n\n내년에는 중기부(4조 1876억 원) 외에도 15개 부처가 올해 발표액인 2006억 원보다 61.9% 늘어난 3247억 원 규모의 창업지원사업 68개를 추진한다.\n\n특히 고용노동부와 농촌진흥청, 국가보훈부 등 3개 부처가 이번 통합공고에 새롭게 참여한다.\n\n고용부는 사회적기업 창업지원(240억 원), 농진청은 청년농업인 R&D 기술창업(30억 원), 보훈부는 제대군인 창업 경진대회를 추진한다.\n\n교육부는 대학창업교육 고도화(195억 원), 창업기숙사(160억 원), 창업 우수장학금(10억 원) 등 365억 원 규모의 신규사업을 통해 학교에서부터 창업에 도전할 수 있는 환경을 조성한다.\n\n지식재산처는 IP전략패키지·청년 IP바우처(173억 원)를, 금융위원회는 금융 인공지능(AI) 실증·매칭(30억 원)과 청년인재 육성(10억 원) 사업을 신설한다.\n\n방위사업청은 논산·전주·인천 방산혁신클러스터 창업지원(18억 원)을 새롭게 추진한다.\n\n지방정부는 광역 16개, 기초 80개 등 96개 기관에서 1820억 원 규모의 사업 411개를 추진한다.\n\n서울창업허브 M+(60억 원)·창동(28억 원), 부산 창업기업 성장단계별 지원(36억 원) 등을 통해 지역 창업 거점을 운영하고 창업기업의 성장을 지원한다.\n\n◆ 창업 단계·목적별 8대 분류 도입…맞춤형 사업 검색 편리하게\n\n이번 통합공고부터는 사업화, 기술개발, 융자·보증 등 기존 지원 방식에 따른 분류를 유지하면서 창업 단계와 정책 목적에 따른 8대 분류를 새롭게 도입한다.\n\n새로운 분류는 ▲예비창업자 발굴·창업문화 확산 ▲단계별 창업기업 성장 ▲기술기반 창업·스케일업 ▲지역창업 활성화 ▲재도전·재창업 촉진 ▲대상·분야별 특화창업 ▲글로벌 진출 촉진 ▲금융 지원(자금·보증) 및 R&D 등이다.\n\n이에 따라 예비창업자와 재창업자, 혁신 창업기업 등은 자신의 상황과 목표에 맞는 지원사업을 보다 쉽게 확인할 수 있게 된다.\n\n창업지원사업 통합공고 세부 내용은 K-Startup 포털과 중소벤처기업부 누리집에서 확인할 수 있다.\n\n세부사업별 모집공고는 해당 부처와 지방정부 누리집에 순차적으로 게시할 예정이다.\n\n이순배 중소벤처기업부 창업정책관은 \"이번 통합공고는 역대 최대 규모일 뿐 아니라, 조사 범위를 넓히고 전체 창업지원 예산과 실제 신청 가능한 사업 정보를 구분하여 공개했다는 데 의미가 있다\"며 \"예비창업자부터 재도전에 나선 기업인까지 누구나 자신에게 맞는 사업을 쉽게 찾아 도전할 수 있도록, 국가창업시대를 뒷받침하는 창업지원 체계를 계속 고도화하겠다\"고 밝혔다.\n\n문의: 중소벤처기업부 창업정책과(044-204-7628)\n",
+   "topics": [
+    "고용·정책",
+    "취업시장"
+   ],
+   "keywords": [
+    "일자리",
+    "청년 고용"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
+  {
+   "id": "n20261225-02",
+   "issue_id": "iss-kr-public-agency-relocation-2026",
+   "theme_id": null,
+   "edition": "kr-0700",
+   "updated_at": "2026-12-25T07:18:00+09:00",
+   "run_id": "br-20261225-0718",
+   "headline": true,
+   "published_at": "2026-12-23T14:50:00+09:00",
+   "source": {
+    "source_name": "국무조정실·국토교통부(정책브리핑)",
+    "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978617",
+    "country": "KR",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2026-12-25",
+     "evidence": "정책브리핑 정책뉴스 페이지(2026-12-25 열람) 하단에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지를 직접 확인했다. 본문의 사진·이미지·일러스트·동영상은 정책브리핑이 저작권을 보유하지 않아 제외했다.",
+     "attribution_text": "출처: 대한민국 정책브리핑 「공공기관 174곳 지방이전…내년 하반기부터 혁신도시·세종으로」(2026.12.23), 공공누리 제1유형. 텍스트만 이용했습니다."
+    }
+   },
+   "title_original": "공공기관 174곳 지방이전…내년 하반기부터 혁신도시·세종으로",
+   "body_original": "정부가 수도권에 있는 공공기관 174곳을 지방으로 이전하는 제2차 공공기관 지방이전을 내년 하반기부터 본격 추진한다.\n\n이전기관은 12개 혁신도시와 세종을 중심으로 배치하되, 지역별 기관 수를 인위적으로 맞추기보다 기존 이전기관과의 기능적·산업적 연계, 5극3특 성장엔진과 지역 전략산업 등을 종합적으로 고려해 배치한다.\n\n정부는 이번 이전으로 약 3만 5000명의 종사자가 지방으로 이동하고, 가족과 연관 산업 유발인구를 포함하면 약 7만 5000명의 인구 분산 효과가 있을 것으로 전망했다. 향후 10년 간 지방에 약 5만 개의 일자리가 공급될 것으로 기대하고 있다.\n\n정부는 23일 한성숙 국무총리 주재 합동브리핑에서 이 같은 내용의 '제2차 공공기관 지방이전 계획'을 발표했다.\n\n이번 계획은 2005년 1차 지방이전 이후 20여 년 만에 추진하는 대규모 이전으로, 정부는 지난해 9월 국정과제에 반영한 뒤 관계부처 협의 등을 거쳐 9월 3일 '공공기관 이전 원칙과 추진방향'을 발표했다.\n\n정부는 지방시대위원회 논의와 노동계 협의, 개별 기관 및 노조 면담을 거쳐 계획을 구체화하고 지난 22일 지방시대위원회 심의·의결로 확정했다.\n\n정부는 검토대상 352개 기관 가운데 행정기관 이전계획에 따라 세종시 이전이 확정된 소속기관 12곳을 제외한 수도권 소재 340개 기관의 지방이전 필요성과 가능성을 검토했다.\n\n수도권 잔류 기준은 1차 이전 당시 13개에서 6개로 줄였으며, 이 기준에 해당하지 않는 기관을 이전대상으로 결정했다.\n\n수도권 소재 시설과 업무 수행을 분리하기 어려운 관리·운영 기관, 학생·환자가 수반되는 학교·병원, 수도권 폐기물 매립지 소재 기관은 남는다.\n\n경제수도 서울 육성에 필요한 기관, 민간 자율성이 높거나 공적 기능 수행이 제한적인 기관, 주요 이용자의 이용여건·서비스 접근성을 특히 고려해야 하는 기관도 잔류한다.\n\n종전 동북아 경제중심 조성을 이유로 잔류한 기관 중에서는 대규모 자금조달·정책금융 공급이나 금융회사 상시 검사·감독 등 금융시장과의 직접 연계가 필수적인 기관만 남긴다.\n\n잔류 기관에는 ▲인천국제공항공사 ▲국립중앙의료원 ▲한국환경공단 ▲한국산업은행 ▲한국생산성본부 ▲한국장애인고용공단 등이 포함된다.\n\n◆ '나눠먹기식' 아닌 기존 이전기관과 기능적·산업적 연계 고려해 배치\n\n정부는 기존 집적기반과 도시 인프라를 활용할 수 있도록 12개 혁신도시와 행복도시를 중심으로 기관을 배치했다.\n\n기존 혁신도시뿐 아니라 지구 지정 예정인 대전과 충남 내포신도시, 행복도시인 세종에도 기관이 이전한다.\n\n지역별 기관 수의 인위적 균형을 맞추는 '나눠먹기식' 배치는 배제하고, 기존 이전기관과 기능이 같거나 비슷한 기관을 집적해 혁신도시별 특화기능을 강화한다.\n\n정부는 5극3특 성장엔진과 지역별 전략산업, 관련 기업·대학·연구기관 및 산업 인프라를 종합적으로 고려했다.\n\n공공기관 기능개혁에 따른 통폐합 계획과 지방정부 유치 수요, 이전기관 희망지역도 배치에 반영했다.\n\n다만 관리 대상시설과 가까워야 하거나 핵심 유관기관과의 집적 효과가 큰 경우 등 입지 적합성이 현저히 높으면 혁신도시 밖으로도 개별 이전을 추진한다.\n\n대전에는 과학기술·연구개발·창업·지식재산 분야 등 19개 기관을 배치해 과학기술 혁신과 기술창업을 선도하는 과학수도로 육성한다.\n\n대덕연구개발특구 등과 연계해 한국과학기술연구원과 국토교통과학기술진흥원 등을 배치하고, 한국벤처투자 등을 이전해 연구개발 성과가 기술창업으로 이어지도록 한다.\n\n한국과학기술연구원은 중추 연구활동의 연속성을 보장할 수 있도록 충분한 기간을 두고 단계적으로 이전하는 방안을 관계기관과 마련할 계획이다.\n\n충북에는 인프라·체육·안전 분야 등 16개 기관을 배치해 생활서비스 거점으로 육성한다.\n\n지역 교통 인프라와 진천 국가대표 선수촌에 연계해 한국공항공사와 대한체육회 등을 배치하고, 소방산업기술원과 국가평생교육진흥원 등도 이전한다.\n\n충남에는 환경·가족친화·국방 분야 등 12개 기관을 배치해 친환경 산업 전환과 국방 혁신의 중심지로 육성한다.\n\n한국환경산업기술원과 아동권리보장원 등을 배치하고, 국방 인프라 및 국방부 세종 이전과 연계해 한국국방연구원을 계룡에 배치한다.\n\n세종에는 금융정책·국제교류·행정지원·방송언론 등 27개 기관을 배치해 행정수도 기능을 강화한다.\n\n정부는 경제·금융정책 공조와 위기대응 역량 강화를 위해 금융위원회 이전과 연계해 ▲한국은행 ▲예금보험공사 ▲서민금융진흥원 등을 이전한다.\n\n다만 한국은행은 중앙은행의 상징성과 독자성을 고려해 행정수도 완성과 연계하되 그 추이를 보면서 이전을 추진할 계획이다.\n\n통화정책과 시장운영 기능의 안정성을 확보할 수 있도록 이전 시기와 범위, 한국은행법 개정 등은 한국은행과 긴밀히 협의해 결정한다.\n\n세종에는 행정연구원을 비롯해 ▲방송광고진흥공사 ▲정부법무공단 ▲북한이탈주민지원재단 등도 이전한다.\n\n전남광주에는 전력산업·문화예술·수산 분야 등 16개 기관을 배치해 미래 에너지산업의 중심지이자 아시아문화중심도시로 육성한다.\n\n한국전력을 중심으로 조성된 에너지 산업기반과 문화예술·수산업 기반에 연계해 ▲한국에너지기술평가원 ▲예술경영지원센터 ▲수협중앙회 등을 배치한다.\n\n대구에는 산업진흥·의료시험 및 인증·물산업 등 8개 기관을 배치해 제조 혁신과 특화산업이 이끄는 혁신산업도시로 육성한다.\n\n산업기술진흥원 등을 배치해 기술 기획부터 사업화·금융지원까지 이어지는 산업지원 체계를 구축하고, 의료·물산업 인프라와 연계한 기관도 이전한다.\n\n경북에는 도로교통·우편물류·임업·말산업 등 12개 기관을 배치해 교통·물류 허브이자 산림산업의 중심지로 육성한다.\n\n자동차손해배상진흥원과 우정사업 기관 4개를 배치하고, 산림자원 및 영천 렛츠런파크와 연계해 산림조합중앙회와 한국마사회도 이전한다.\n\n부산에는 세종 소재 2개 기관을 포함해 해양 및 무역·해외협력 등 14개 기관을 배치해 동북아 물류·금융 허브이자 글로벌 해양 수도로 육성한다.\n\n해양수산부 이전과 연계해 해양환경공단 등 해양공공기관 7개가 부산으로 이전한다.\n\n이 가운데 세종에 있는 한국해양교통안전공단과 한국항로표지기술원은 '부산 해양수도 이전기관 지원에 관한 특별법'에 따라 부산으로 이전한다.\n\n대한무역투자진흥공사 등 무역·해외협력 기관과 제2금융중심지에 연계한 서울보증보험을 배치하고, 영화·관광 분야 기관도 이전한다.\n\n울산에는 근로복지·사회복지·자원관리 분야 등 12개 기관을 배치해 산업과 복지가 함께 성장하는 산업 중심지로 육성한다.\n\n기존 이전기관 및 석유화학 기업 등과 연계해 ▲노사발전재단 ▲중앙사회서비스원 ▲한국석유관리원 등을 배치한다.\n\n경남에는 중소기업 진흥·주택건설 분야 등 6개 기관을 배치해 중소기업 혁신과 주거·건설산업의 성장거점으로 육성한다.\n\n중소벤처기업유통원과 엘에이치주거복지정보 등을 배치하고, 기존 이전기관인 한국저작권위원회와 통폐합 예정인 한국저작권보호원도 이전한다.\n\n전북에는 농생명·자산운용·공간정보 분야 등 15개 기관을 배치해 농생명산업 중심지이자 글로벌 자산운용 허브로 육성한다.\n\n국민연금 중심의 금융기관 집적 여건을 활용해 한국투자공사와 9대 공제회 등을 배치하고, 농협중앙회와 공간정보 관련 기관, 한국문학번역원 등도 이전한다.\n\n강원에는 보건·생명 분야 등 18개 기관을 배치해 보건의료 중심지로 육성한다.\n\n기존 이전기관과 연계해 ▲보건의료연구원 ▲사회복지공동모금회 ▲지방공기업평가원 등을 배치한다.\n\n제주에는 한국문화관광연구원을 배치하고, 수도권 공공기관 연수원을 집적하는 방안도 관계부처 및 지방정부와 협의할 계획이다.\n\n◆ 이전기관·이주 종사자 위한 이사비·이주수당 등 지원 강화\n\n정부는 이전기관의 신속한 이전과 종사자 및 가족의 안정적인 정착을 위해 1차 이전보다 지원을 강화할 계획이다.\n\n이사비 최대 350만 원과 이주수당 월 20만 원(2년)에 더해 조기 이전수당 월 25만~50만 원(2년)과 원거리 이전수당 월 10만~20만 원(2년)을 신설한다.\n\n이주 종사자 전용 특화형 임대주택을 공급하고, 전월세 대출 소득요건 완화와 지방주택 구입 시 취득세 감면 등 주거지원을 강화한다.\n\n국공립 어린이집 확충 등 자녀의 어린이집 이용을 지원할 방안을 마련하고, 자녀의 전·입학과 배우자의 재취업도 지원할 계획이다.\n\n이전기관의 경영부담을 덜기 위해 청사 임차에 필요한 리모델링비와 이사비 등을 지원하고, 소규모 기관의 공동청사 조성방안도 검토한다.\n\n이전에 따른 일시적인 비용 증가와 종사자 복리후생 지원 등을 고려해 경영평가 및 총인건비 제도 개선도 검토할 계획이다.\n\n정부는 공공기관 이전 수요와 향후 민간기업·대학·연구기관 입주 수요를 함께 고려해 혁신도시 확장계획과 주택공급계획을 수립한다.\n\n제5차 국가철도망 계획(안)에 반영한 신규 노선 26건 등으로 광역교통망과 혁신도시의 연계를 강화하고, BRT와 자율주행 DRT(수요응답형 버스)도 확대한다.\n\n교육·의료·문화시설 등 생활 인프라도 확충하고, 지방정부 및 노동계와 협의해 지원과제를 구체화한다.\n\n정부는 내년 1분기 중 혁신도시 정주여건 개선방안을 후속 대책으로 발표할 계획이다.\n\n◆ 10년 간 지방 일자리 약 5만 개 공급 기대…지역인재 채용비율↑\n\n정부는 청사 신축에 장기간이 걸리는 점을 고려해 임차 이전을 우선 활용하고, 혁신도시별 공간계획도 마련할 계획이다.\n\n국무조정실을 중심으로 범정부 TF를 운영해 부처 간 쟁점을 조정하고 이전 상황을 점검하며, 각 부처는 소관 기관의 지방이전을 추진한다.\n\n법령 개정이 필요하지 않은 기관은 이전공공기관으로 우선 고시하고, 나머지 기관은 법령 개정 상황에 따라 순차적으로 고시할 계획이다.\n\n이번 2차 공공기관 이전 계획에 따라 종사자 약 3만 5000명이 지방으로 옮길 것으로 전망되며, 가족과 연관 산업 유발인구까지 포함하면 약 7만 5000명의 인구 분산 효과가 예상된다.\n\n정확한 이전 인원은 기관별 지방이전 계획을 심의·의결한 뒤 확정한다.\n\n향후 10년간 지방에 일자리 약 5만 개가 공급될 것으로 기대되며, 정부는 이 중 30%인 1만 5000명 이상을 지역인재로 채용하고 지역인재 채용비율을 확대할 계획이다.\n\n이전기관이 직접 납부하는 지방세 중 연간 3300억 원의 세수가 수도권에서 지방으로 이전될 것으로 전망된다.\n\n홍지선 국토교통부 장관은 \"2차 공공기관 지방이전의 효과가 조기에 가시화될 수 있도록 속도감 있게 이전을 추진하겠다\"고 말했다.\n\n이어 \"이전 과정에서 종사자와 가족들의 애로사항을 세심히 살피고 필요한 지원을 아끼지 않는 한편, 혁신도시가 지역의 새로운 성장거점으로 자리매김할 수 있도록 국토교통부의 모든 역량을 집중하겠다\"고 밝혔다.\n\n문의: 국토교통부 혁신도시정책총괄과(044-201-4465), 혁신도시개발과(044-201-4458), 혁신도시협력과(044-201-4457)\n",
+   "topics": [
+    "고용·정책",
+    "취업시장"
+   ],
+   "keywords": [
+    "일자리"
+   ],
+   "related_jobs": [
+    "직업상담사"
+   ],
+   "track": "A",
+   "rights": {
+    "full_text_allowed": true,
+    "ai_translation_allowed": true
+   }
+  },
   {
    "id": "n20261224-04",
    "issue_id": "iss-us-weekly-claims-20261219",
@@ -1975,117 +2066,35 @@
     "full_text_allowed": true,
     "ai_translation_allowed": true
    }
-  },
-  {
-   "id": "n20261218-06",
-   "issue_id": "iss-au-labour-force-202611",
-   "theme_id": null,
-   "edition": "global-2300",
-   "updated_at": "2026-12-18T23:17:00+09:00",
-   "run_id": "br-20261218-2317",
-   "headline": false,
-   "published_at": "2026-12-17",
-   "source": {
-    "source_name": "호주 통계청(ABS)",
-    "source_url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/latest-release",
-    "country": "AU",
-    "license": {
-     "name": "CC BY 4.0",
-     "type": "CC-BY-4.0",
-     "url": "https://creativecommons.org/licenses/by/4.0/",
-     "scope": "ABS 웹사이트 자료(호주 연방 문장·ABS 로고·제3자 제공 자료·단위기록 마이크로데이터 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-18",
-     "evidence": "ABS 저작권·크리에이티브 커먼즈 페이지(abs.gov.au/website-privacy-copyright-and-disclaimer)에서 웹사이트 모든 자료가 Creative Commons Attribution 4.0 International 라이선스라고 명시한 것을 확인(2026-12-18)했다. Labour Force, Australia, November 2026 공표본(2026-12-17 11:30 AEDT)을 직접 열람해 수치·표를 확인했다.",
-     "attribution_text": "Source: Australian Bureau of Statistics, “Labour Force, Australia, November 2026” (17 December 2026), CC BY 4.0"
-    }
-   },
-   "title_original": "Labour Force, Australia, November 2026",
-   "title_ko": "호주 11월 실업률 4.8% — 늘어난 취업자는 전부 시간제",
-   "body_original": "Key statistics\n\nIn seasonally adjusted terms, in November 2026:\n\n- the employment-to-population ratio remained at 63.3%.\n- the unemployment rate marginally decreased to 4.8%.\n\nIn trend terms, in November 2026:\n\n- the employment-to-population ratio remained at 63.5%.\n- the unemployment rate remained at 4.8%.\n\nEmployment\n\nIn November 2026, employment increased by 17,900 people (0.1%) to 14,731,100 people in seasonally adjusted terms. Full-time employment decreased by 41,800 to 10,165,500 people, and part-time employment increased by 59,700 to 4,565,600 people.",
-   "body_ko_ai": "주요 통계\n\n2026년 11월 계절조정 기준:\n\n- 고용률은 63.3%로 변동이 없었다.\n- 실업률은 4.8%로 소폭 하락했다.\n\n2026년 11월 추세 기준:\n\n- 고용률은 63.5%로 변동이 없었다.\n- 실업률은 4.8%로 변동이 없었다.\n\n고용\n\n2026년 11월 계절조정 기준 취업자는 1만7,900명(0.1%) 늘어 1,473만1,100명이 됐다. 풀타임 고용은 4만1,800명 줄어 1,016만5,500명, 시간제 고용은 5만9,700명 늘어 456만5,600명이 됐다.",
-   "translation": {
-    "mode": "ai",
-    "engine": "Pickle (LLM) — 원문 대조 검수",
-    "translated_at": "2026-12-18T23:17:00+09:00"
-   },
-   "topics": [
-    "취업시장",
-    "글로벌"
-   ],
-   "keywords": [
-    "일자리"
-   ],
-   "related_jobs": [
-    "직업상담사",
-    "해외취업 상담사"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
-  },
-  {
-   "id": "n20261218-08",
-   "issue_id": "iss-ilo-georgia-formalization-2026",
-   "theme_id": null,
-   "edition": "global-2300",
-   "updated_at": "2026-12-18T23:17:00+09:00",
-   "run_id": "br-20261218-2317",
-   "headline": false,
-   "published_at": "2026-12-17",
-   "source": {
-    "source_name": "국제노동기구(ILO)",
-    "source_url": "https://www.ilo.org/resource/news/work-comes-rights-formalization-campaign-brings-results-georgia%E2%80%99s",
-    "country": "GE",
-    "license": {
-     "name": "CC BY 4.0",
-     "type": "CC-BY-4.0",
-     "url": "https://creativecommons.org/licenses/by/4.0/",
-     "scope": "ILO 뉴스 기사 본문(사진·영상 제외)",
-     "attribution_required": true,
-     "commercial_use": "allowed",
-     "modification": "allowed",
-     "verified": true,
-     "verified_at": "2026-12-18",
-     "evidence": "ILO 권리·허가 페이지(ilo.org/rights-and-permissions)의 Open Access 정책 — 2023년 5월 3일 이후 ILO 간행물·뉴스 기사는 별도 표기가 없으면 CC BY 4.0 — 을 확인했고, 기사 페이지(2026-12-17)를 직접 열람해 본문·수치를 확인했다. 사진·영상은 싣지 않았다.",
-     "attribution_text": "Source: International Labour Organization, “Work that comes with rights: formalization campaign brings results in Georgia’s transportation sector” (17 December 2026), CC BY 4.0"
-    }
-   },
-   "title_original": "Work that comes with rights: formalization campaign brings results in Georgia’s transportation sector",
-   "title_ko": "권리가 따르는 일 — 조지아 운송업 공식화 캠페인, 법률 상담 161명·일자리 유지 14명",
-   "body_original": "TBILISI (ILO News) - “Before, I simply worked. Today I know my work is protected.” For minibus driver Davit Robakidze, formal employment means set working hours, paid leave and health insurance for the first time in 25 years. His story became the face of an ILO-supported campaign that has brought this message to drivers across Georgia.\n\nAfter 25 years of driving informally, Davit started working formally a few years ago. Today he chairs the Minibus Drivers’ Trade Union, which has successfully concluded a collective agreement – a written agreement between employers and workers’ organisations, reached through collective bargaining – with the employer, establishing key employment conditions and protections for its members, including overtime pay (50% above the regular hourly rate), a 30% pay premium for night work, maternity leave provisions and other employment benefits. He tells his story in the campaign video.\n\nAround three in ten workers in Georgia work informally, without a contract, pension contributions or protection if they are injured or dismissed. Transport is one of the sectors most affected: nearly four in ten transport workers are informally employed. The Georgian Trade Unions Confederation (GTUC), the Georgian Trade Union of Transport and Road Workers, the LEPL Land Transport Agency and the ILO joined forces to change that through a nationwide formalisation campaign.\n\nThe campaign was built around one simple message: “Formalization is not only about what you may owe. It is also about what you may be owed”.\n\n\"For the ILO, formalization is not only about control and collection – it must bring real benefits and real protections to the workers who make the transition. Work that does not exist on paper cannot be defended. Transport workers deserve work that is safe, recognized and protected,\" stated Claire Harasty, ILO Director for Central and Eastern Europe.\n\nPeer dialogue sessions, led by three trained facilitators, brought together drivers – union members and non-members alike – to discuss their rights and working conditions. Drivers also met company management during a visit to a Tbilisi minibus depot. The sessions covered working time and rest, overtime, paid leave, protection against dismissal and discrimination, maternity leave and the old-age pension.\n\nThe campaign was complemented by a free legal information and referral service, open to both union members and non-members, providing drivers with advice on employment status, contracts, working time, leave, dismissal, occupational safety and health, and pensions. In addition, information brochures on informal employment were printed and distributed, and an awareness video was published on the union’s website and Facebook page.\n\nOn 30 October, the transport workers’ union marked International Transport Workers’ Day with an event bringing together GTUC leadership, Tbilisi City Hall’s Transport and Urban Development Agency, the Tbilisi City Assembly’s Transport Issues Commission, Tbilisi Transport Company, Tbilisi Microbus, municipal transport companies from Rustavi, Gori and Zugdidi, and civil society. A presentation on “Informal Employment in the Transport Sector: Reality and Challenges” put formalization firmly on the sector’s agenda, and outstanding transport workers were honoured for their professionalism and dedication.\n\nThe LEPL Land Transport Agency explained the practical steps to formalize – registering as an individual entrepreneur, as an employer or under a transport company – and the business benefits that come with it: legitimate status and fewer fines, access to official stations with a steady flow of passengers and better facilities, the 1% small-business tax rate for eligible drivers, and access to bank credit instead of costly microloans. The trade unions, in turn, explained the labour rights and protections that formal work brings.\n\nCampaign materials – radio spots aired at peak travel times, flyers, social media content and videos – were produced centrally and shared through the LEPL Land Transport Agency’s and the Trade Unions’ own channels.\n\nAs a result of the campaign,\n\n- 161 drivers received individual legal advice on their contracts, working time, safe working conditions and employment security.\n- 14 drivers kept their jobs. When the transport company Didube suspended operations in September 2026, 14 of its drivers turned to GTUC and the transport workers’ union for help. With the support of the union’s legal advisor, they were able to negotiate to continue working under their existing employment relationship, providing intercity passenger services from a new location.\n- New partnerships were formed for safer work. The Georgian Trade Union of Transport and Road Workers has signed two memorandums of understanding to help make work in the transport sector safer. Under the first, the union and the Partnership for Road Safety foundation will work together on joint initiatives to raise awareness of road safety, improve working conditions and protect workers' interests. The second with the Georgian Liquefied Gas Association, a Tbilisi-based non-profit organization. Gas is an important fuel on Georgia's roads: roughly one in nine registered passenger cars, some 192,000 vehicles, ran on it in 2025. The memorandum, signed by union President Lavrenti Alania and association Chairman Nikoloz Khoperia, aims to deepen cooperation, safeguard the two organizations’ shared interests and strengthen professional relations. It also opens the way for future joint initiatives.\n- Drivers, employers and authorities sat around the same table. Through the depot visit and Transport Workers’ Day, drivers, transport companies, municipal authorities and unions engaged directly with each other on formalization and decent work in the sector. This social dialogue is the best way to find win-win solutions towards formalisation for all parties.\n\nAs the RBSA-funded ILO project closes, the campaign’s legacy remains with national partners. The free legal information and referral service will continue for at least three months after the campaign. The brochures, videos and peer dialogue approach remain with GTUC and the transport workers’ union, ready for adaptation to other sectors with high levels of informality. The new partnerships on road safety provide a foundation for further joint initiatives within the sector.\n\nThe campaign highlights the importance of making the benefits of formalization visible and tangible to workers and enterprises. By combining awareness-raising, practical support and social dialogue, trade unions and public authorities can help overcome barriers to formality and build trust in formal employment.\n\nThe ILO will continue to support the transition to formality in Georgia, in line with the Transition from the Informal to the Formal Economy Recommendation, 2015 (No. 204), working with national partners towards an economy in which more workers, like Davit Robakidze, can benefit from the rights, security and protection that formal employment brings.",
-   "body_ko_ai": "트빌리시(ILO 뉴스) – “예전에는 그냥 일했어요. 이제는 내 일이 보호받고 있다는 걸 압니다.” 미니버스 운전사 다비트 로바키제에게 정규 고용은 25년 만에 처음으로 정해진 근로시간, 유급휴가, 건강보험을 뜻한다. 그의 이야기는 조지아 전역의 운전사들에게 이 메시지를 전한 ILO 지원 캠페인의 얼굴이 됐다.\n\n25년간 비공식으로 운전한 뒤 다비트는 몇 년 전부터 정식으로 일하기 시작했다. 그는 지금 미니버스 운전사 노조 위원장으로, 노조는 고용주와 단체협약을 맺었다. 단체교섭으로 체결한 고용주와 근로자 대표 간 서면 합의인 이 협약은 초과근무 수당(정상 시급보다 50% 높음), 야간근로 30% 할증, 출산휴가 조항 등 주요 고용 조건과 보호를 마련했다. 그는 캠페인 영상에서 자신의 이야기를 전한다.\n\n조지아에서는 근로자 약 10명 중 3명이 계약서, 연금 기여, 부상·해고 시 보호 없이 비공식으로 일한다. 운송업은 영향이 가장 큰 부문 중 하나로, 운송업 근로자 거의 10명 중 4명이 비공식 고용이다. 조지아 노동조합총연맹(GTUC), 조지아 운송·도로근로자 노조, 육상운송청(LEPL Land Transport Agency), ILO가 전국적 공식화 캠페인으로 이를 바꾸기 위해 힘을 모았다.\n\n캠페인은 한 가지 단순한 메시지를 중심으로 했다. “공식화는 내가 무엇을 빚졌는지에만 관한 것이 아니다. 내가 무엇을 받을 자격이 있는지에 관한 것이기도 하다.”\n\nILO 중부·동유럽 국장 클레르 아라스티는 “ILO에게 공식화는 통제와 징수만이 아니라 전환하는 근로자에게 실제 혜택과 실제 보호를 가져다주는 일이어야 한다. 서류에 없는 일은 지킬 수 없다. 운송 근로자는 안전하고 인정받으며 보호받는 일을 누릴 자격이 있다”고 말했다.\n\n세 명의 훈련된 진행자가 이끈 동료 대화 모임은 노조원과 비노조원 모두인 운전사들을 모아 권리와 근로 조건을 논의했다. 운전사들은 트빌리시 미니버스 차고지 방문에서 회사 경영진도 만났다. 모임에서는 근로시간과 휴식, 초과근무, 유급휴가, 해고·차별로부터의 보호, 출산휴가, 노령연금을 다뤘다.\n\n캠페인에는 노조원과 비노조원 모두 이용할 수 있는 무료 법률 정보·연계 서비스가 더해져 운전자들에게 고용 신분, 계약, 근로시간, 휴가, 해고, 산업안전보건, 연금에 대한 조언을 제공했다. 비공식 고용에 관한 안내 책자를 인쇄·배포했고 노조 웹사이트와 페이스북에 인식 제고 영상을 올렸다.\n\n지난 10월 30일 운송노조는 국제 운송노동자의 날을 맞아 GTUC 지도부, 트빌리시시 교통·도시개발국, 트빌리시 시의회 교통문제위원회, 트빌리시 교통공사, 트빌리시 미니버스, 루스타비·고리·주그디디의 시내버스 회사, 시민사회가 함께하는 행사를 열었다. 「운송 부문의 비공식 고용: 현실과 과제」 발표는 공식화를 부문 의제로 확실히 올렸고, 뛰어난 운송 근로자들의 전문성과 헌신을 기렸다.\n\n육상운송청은 개인사업자, 고용주, 운송회사 소속으로 등록하는 등 공식화의 실무 절차와 그에 따르는 사업상 이점을 설명했다. 합법적 지위와 벌금 감소, 승객 흐름이 꾸준하고 시설이 더 나은 공식 정류장 이용, 자격을 갖춘 운전자의 1% 소기업 세율, 비싼 소액대출 대신 은행 신용 이용 등이다. 노조는 정규 노동이 가져다주는 노동권과 보호를 설명했다.\n\n캠페인 자료 — 출퇴근 시간대 라디오 광고, 전단, 소셜미디어 콘텐츠, 영상 — 는 중앙에서 제작해 육상운송청과 노조의 자체 채널로 배포했다.\n\n캠페인 결과,\n\n- 운전자 161명이 계약, 근로시간, 안전한 근로 조건, 고용 안정에 대해 개별 법률 상담을 받았다.\n- 운전자 14명이 일자리를 지켰다. 운송회사 디두베가 2026년 9월 운영을 중단했을 때 운전자 14명이 GTUC와 운송노조에 도움을 요청했다. 노조 법률 고문의 지원으로 이들은 새 위치에서 시외 여객 운송을 계속하며 기존 고용관계를 유지하도록 협의할 수 있었다.\n- 더 안전한 일터를 위한 새 협력 관계가 만들어졌다. 조지아 운송·도로근로자 노조는 도로안전 파트너십 재단과 도로 안전 인식 제고·근로 조건 개선·근로자 이익 보호를 위한 공동 사업을 추진하는 업무협약을, 트빌리시의 비영리단체인 조지아 액화가스 협회와 또 하나의 업무협약을 체결했다. 가스는 조지아 도로에서 중요한 연료다. 2025년 등록 승용차 9대 중 1대꼴인 약 19만2,000대가 가스로 달렸다. 협약은 노조 위원장 라브렌티 알라니아와 협회 회장 니콜로즈 호페리아가 서명했으며, 두 조직의 공동 이익을 지키고 전문적 관계를 강화하며 향후 공동 사업의 길을 열었다.\n- 운전자·고용주·당국이 같은 자리에 앉았다. 차고지 방문과 운송노동자의 날을 통해 운전자, 운송회사, 지방정부, 노조가 공식화와 정규 노동에 대해 직접 이야기했다. 이런 사회적 대화가 모든 당사자에게 이로운 해법을 찾는 가장 좋은 길이다.\n\nRBSA 지원 ILO 프로젝트가 끝나면서 캠페인의 유산은 국내 파트너에게 남았다. 무료 법률 정보·연계 서비스는 캠페인 뒤 최소 3개월 더 이어진다. 책자, 영상, 동료 대화 방식은 GTUC와 운송노조에 남아 비공식 고용 비중이 높은 다른 부문에도 적용할 수 있다. 도로안전 협력은 이 부문의 추가 공동 사업을 위한 토대를 마련했다.\n\n이 캠페인은 공식화의 혜택을 근로자와 기업에 눈에 보이고 체감할 수 있게 하는 일의 중요성을 보여 준다. 인식 제고, 실무 지원, 사회적 대화를 결합하면 노조와 공공당국이 공식화의 장벽을 넘고 정규 고용에 대한 신뢰를 쌓도록 도울 수 있다.\n\nILO는 비공식경제에서 공식경제로의 이행 권고(2015년, 제204호)에 따라, 다비트 로바키제처럼 더 많은 근로자가 정규 고용이 주는 권리·안정·보호를 누릴 수 있는 경제를 향해 국내 파트너와 함께 계속 일할 것이다.",
-   "translation": {
-    "mode": "ai",
-    "engine": "Pickle (LLM) — 원문 대조 검수",
-    "translated_at": "2026-12-18T23:17:00+09:00"
-   },
-   "topics": [
-    "고용·정책",
-    "글로벌"
-   ],
-   "keywords": [
-    "일자리"
-   ],
-   "related_jobs": [
-    "직업상담사",
-    "사회보장 담당자"
-   ],
-   "track": "A",
-   "rights": {
-    "full_text_allowed": true,
-    "ai_translation_allowed": true
-   }
   }
  ],
  "excluded": {
-  "count": 464,
+  "count": 488,
   "reasons": [
+   {
+    "reason": "12-25 한국판 — 트랙 A(공공누리 제1유형) 원문 신규 2건 수록: 정책뉴스 「내년 창업지원 예산 4조 6943억 원 '역대 최대'…올해보다 35.5%↑」(148978635), 「공공기관 174곳 지방이전…내년 하반기부터 혁신도시·세종으로」(148978617) — 각 정책뉴스 페이지 하단의 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지를 직접 확인하고 원문을 실었다",
+    "count": 2
+   },
+   {
+    "reason": "12-25 한국판 — 공공누리 미부착 공공자료: 고용노동부 「인공지능(AI) 시대 일자리의 미래, 국민이 던진 1만 5천개의 질문」(2026-12-24, news_seq=20471)은 「공공누리가 부착되지 않은 자료」 고지 확인 → 원문 재게시 없이 카드(트랙 B)로 사실·수치만 수록",
+    "count": 1
+   },
+   {
+    "reason": "12-25 한국판 — 트랙 B 카드 5장(사실·수치 요약): 뉴시스(파이낸셜뉴스 전재, 국회예산정책처 「생성형 AI의 생산성 및 거시경제 영향」), 서울신문(서울시 AI 채용 공정성 조례), 뉴시스(파이낸셜뉴스 전재, 국세청 콜센터 첫 원청 단협), 아시아경제(청년고용촉진법 일몰 위기), 데일리안(국가데이터처 「한국의 사회동향 2026」) — 원문 복제·번역 없이 사실·수치만 새로 썼다",
+    "count": 5
+   },
+   {
+    "reason": "12-25 한국판 — 48시간 밖·중복·편성 제외 후보 14건: 고용노동부 「입주민과 함께 따뜻한 일터를 만들어 갑니다」(20470)는 장관 현장 방문·내년 상반기 대책 예고 중심으로 카드 8장 편성에서 제외, 정책뉴스 12-24 고용·노동 무관 5건(서귀포 우박 세정지원 148978760·부탄 판매부과금 148978753·명동 성탄 안전관리 148978746·한미 외교장관 148978740·피치 신용평가 148978737), 대통령 공공기관 지방이전 수석보좌관회의 발언(148978756)은 148978617과 같은 이슈로 중복 제외, 정책뉴스 「대부업권, 새도약기금 참여 확대」(148978733)는 공공누리 제1유형이지만 채무조정·금융 지원 성격으로 고용·직업상담 직접 연관성이 낮아 카드·원문 편성에서 제외, 국가데이터처 「2025년 일자리행정통계 개인사업자 부채(잠정)」·「2025년 프랜차이즈(가맹점)통계 결과(잠정)」는 고용·상담 직접 연관성이 낮아 제외, 동아일보 「일자리 50만개 늘었는데 근속 1년 미만은 58만개 줄어」(12-24)는 12-12 지면의 2025년 일자리행정통계 보도와 같은 통계 재분석으로 제외, 매일경제 「'신의 직장' 예보마저 … 합격자 줄줄이 입사 포기」(12-24)는 단일 기관 사례·공공기관 지방이전 카드와 주제 겹침으로 제외, 연합뉴스 「당정, 28일 청년들과 '일자리' 연석회의」(12-24)는 회의 예고 기사로 제외, 뉴시스(파이낸셜뉴스 전재) 골드만삭스 AI 고용 분석(12-24)은 해외 사례로 kr-0700 편성에서 제외, 연합뉴스 서울시의회 통과 기사(12-23)는 서울신문 상세 기사로 대체",
+    "count": 14
+   },
+   {
+    "reason": "12-25 한국판 — 30건 상한 유지를 위해 가장 오래된 원문 2건 내림(n20261218-06·n20261218-08) — 아카이브에 보존",
+    "count": 2
+   },
+   {
+    "reason": "12-25 한국판 — main_themes 2건 추가(iss-kr-ai-green-paper-2026 · iss-kr-youth-quota-sunset-2026)와 가장 오래된 2건 내림(iss-us-adp-canaries-2026 · iss-us-strada-entry-level-2026) — 테마당 7건 유지",
+    "count": 0
+   },
    {
     "reason": "12-24 한국판 — 트랙 A(공공누리 제1유형) 원문 신규 3건 수록: 정책뉴스 「중소기업 취업 청년, 5년 간 소득세 90% 감면…연 200만 원 한도」(148978646), 「올해 사회적기업 309곳 신규 인증…전년 대비 46% 증가」(148978609), 「'안전일터 포상금' 내년 시행…고위·중대 위반 신고 500만 원」(148978652) — 정책브리핑 정책뉴스 페이지 하단의 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지를 직접 확인하고 원문을 실었다",
     "count": 3
@@ -2665,6 +2674,7 @@
   ]
  },
  "archive_dates": [
+  "2026-12-25",
   "2026-12-24",
   "2026-12-23",
   "2026-12-22",
