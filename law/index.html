@@ -413,6 +413,10 @@ html.book-mode .foot,html.book-mode .jc-next{display:none}
 .wk-ref .go{flex:none;margin-left:auto;font-size:15px;line-height:1;color:var(--acc)}
 @media (hover:hover){.wk-ref:hover{border-color:var(--acc)}.wk-ref:hover b{text-decoration:underline;text-underline-offset:3px}}
 .wk-ref:focus-visible{border-radius:10px}
+/* 1:N(2026-12-24): 한 법령이 카드 두 장에 걸치면 링크 두 갈래를 나란히 — 폭이 닿으면 2열(최소 260px), 좁은 화면 1열. */
+.wk-refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin:2px 0 4px}
+.wk-refs .wk-ref{margin:0}
+@media (max-width:420px){.wk-refs{grid-template-columns:1fr}}
 
 /* 왕복 착지 하이라이트(2026-12-24): #law=<id>로 상세에 착지하면 제목 영역이 1.2초 옅은 강조 테두리로 스쳤다 사라진다 */
 @keyframes lawLand{0%{outline-color:var(--acc)}100%{outline-color:transparent}}
