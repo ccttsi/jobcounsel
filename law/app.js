@@ -29,7 +29,8 @@
       { id: 'wk-06', tag: '성별 임금격차 · 동일임금' }
     ],
     'age-discrimination': { id: 'wk-04', tag: '고령·정년' },
-    'disability-employment': { id: 'wk-05', tag: '장애·의무고용' }
+    'disability-employment': { id: 'wk-05', tag: '장애·의무고용' },
+    'labor-standards': { id: 'wk-07', tag: '연간 근로시간 · 주 52시간' }
   };
   var state = { q: '', hits: [], tab: 'easy', law: null, art: '', page: 0, view: 'home' };
   var rafQ = 0;
