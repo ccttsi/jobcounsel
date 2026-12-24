@@ -304,6 +304,8 @@ def run_palette():
         with sync_playwright() as p:
             b = p.chromium.launch()
             pg = b.new_page(viewport={'width': 390, 'height': 844})
+            # 첫 화면 안내(온보딩)가 대문을 덮으면 #btnSearch 클릭이 가로막힌다 — 이 탭에서는 안내를 건너뛴다
+            pg.add_init_script("try{sessionStorage.setItem('jc-onb-session','1');}catch(e){}")
             errs = []
             pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
             pg.on('pageerror', lambda e: errs.append(str(e)))
