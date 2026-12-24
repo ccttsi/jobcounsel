@@ -416,6 +416,8 @@ html.book-mode .foot,html.book-mode .jc-next{display:none}
 /* 1:N(2026-12-24): 한 법령이 카드 두 장에 걸치면 링크 두 갈래를 나란히 — 폭이 닿으면 2열(최소 260px), 좁은 화면 1열. */
 .wk-refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin:2px 0 4px}
 .wk-refs .wk-ref{margin:0}
+/* 1:N 머리말(2026-12-24): 링크가 둘 이상일 때 두 갈래 위에 «이 법과 짝인 세계 숫자 N장» — 작은 메타 텍스트, 세 테마 모두 대비 4.5:1 이상(--muted) */
+.wk-refs-h{grid-column:1/-1;margin:0;font-size:12.5px;font-weight:750;line-height:1.5;letter-spacing:0;color:var(--muted)}
 @media (max-width:420px){.wk-refs{grid-template-columns:1fr}}
 
 /* 왕복 착지 하이라이트(2026-12-24): #law=<id>로 상세에 착지하면 제목 영역이 1.2초 옅은 강조 테두리로 스쳤다 사라진다 */
