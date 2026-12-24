@@ -420,6 +420,15 @@ html.book-mode .foot,html.book-mode .jc-next{display:none}
 .wk-refs-h{grid-column:1/-1;margin:0;font-size:12.5px;font-weight:750;line-height:1.5;letter-spacing:0;color:var(--muted)}
 @media (max-width:420px){.wk-refs{grid-template-columns:1fr}}
 
+/* 세계 숫자 입구(2026-12-25): 첫 화면 표지 바로 아래 한 줄 — /briefing/compare/ 8장.
+   상세 화면의 .wk-ref 와 같은 결(왼쪽 악센트 바·종이 패널·오른쪽 화살표)로 「세계 숫자」 링크를 한 가지 모양으로 묶는다. */
+.cmp-entry{display:flex;align-items:center;gap:4px 8px;min-height:44px;margin:14px 0 0;padding:9px 12px;border:1px solid var(--line-2);border-left:3px solid var(--acc);border-radius:3px;background:var(--panel);font-size:13.5px;font-weight:700;line-height:1.5;color:var(--muted);text-decoration:none}
+.cmp-entry .t{min-width:0}
+.cmp-entry b{font-weight:800;color:var(--acc)}
+.cmp-entry .go{flex:none;margin-left:auto;font-size:15px;line-height:1;color:var(--acc)}
+@media (hover:hover){.cmp-entry:hover{border-color:var(--acc)}.cmp-entry:hover b{text-decoration:underline;text-underline-offset:3px}}
+.cmp-entry:focus-visible{border-radius:3px}
+
 /* 왕복 착지 하이라이트(2026-12-24): #law=<id>로 상세에 착지하면 제목 영역이 1.2초 옅은 강조 테두리로 스쳤다 사라진다 */
 @keyframes lawLand{0%{outline-color:var(--acc)}100%{outline-color:transparent}}
 .lawhead.is-landing{outline:2px solid transparent;outline-offset:5px;border-radius:8px;animation:lawLand 1.2s ease-out both}
@@ -472,6 +481,10 @@ html.book-mode .foot,html.book-mode .jc-next{display:none}
           <div><button type="button" class="bookBtn" id="bookBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.4 4.4 5.5 4.4H4V19h1.9c2.6 0 4.4.6 6.1 1.6"/><path d="M12 6.5c1.5-1.5 3.6-2.1 6.5-2.1H20V19h-1.9c-2.6 0-4.4.6-6.1 1.6"/></svg><span>법령·조례 전문 책처럼 보기</span><small id="bookCount"></small></button></div>
         </div>
       </section>
+      <a class="cmp-entry" href="../briefing/compare/">
+        <span class="t">세계 숫자로 먼저 보고 싶다면 — <b>세계 숫자 / 한국 기준 8장</b></span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
       <section class="res" aria-labelledby="resTitle">
         <div class="res-h">
           <b id="resTitle">⭐ 우선참조</b>
