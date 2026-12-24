@@ -305,7 +305,9 @@
     var wkLinks = wks.map(function (w) {
       return '<a class="wk-ref" href="../briefing/compare/#' + esc(w.id) + '"><span><b>세계 숫자로 보기</b> — ' + esc(w.tag) + ' 카드로 건너가기</span><span class="go" aria-hidden="true">→</span></a>';
     }).join('');
-    var ref = wks.length > 1 ? '<div class="wk-refs">' + wkLinks + '</div>' : wkLinks;
+    /* 링크가 둘 이상이면 «왜 두 갈래인지»를 먼저 말하는 작은 머리말을 링크 위에 둔다(12-24). 1개·0개는 기존 그대로. */
+    var wkHead = wks.length > 1 ? '<div class="wk-refs-h">이 법과 짝인 세계 숫자 ' + wks.length + '장</div>' : '';
+    var ref = wks.length > 1 ? '<div class="wk-refs">' + wkHead + wkLinks + '</div>' : wkLinks;
 
     var blockA = '<div class="dt-a blk" data-blk="easy">' + chips + ref +
       '<h2 class="b-h"><b>①</b> 쉬운 풀이</h2><div class="easy">' + easy + '</div>' +

@@ -74,7 +74,8 @@ button{font-family:inherit;font-size:inherit;color:inherit;letter-spacing:inheri
 .wk-toc-head{display:flex;align-items:center;gap:6px;min-height:22px}
 .wk-toc-no{flex:none;font-size:13px;font-weight:850;line-height:1;color:var(--acc)}
 .wk-toc-tag{display:inline-flex;align-items:center;min-height:22px;padding:0 9px;border:1px solid var(--line-2);border-radius:99px;background:var(--bg);font-size:12px;font-weight:750;line-height:1.05;color:var(--muted);white-space:nowrap}
-.wk-toc-sum{display:block;font-size:14.5px;font-weight:700;line-height:1.5;letter-spacing:-.01em;text-wrap:pretty}
+/* 12-24 보강: 기본 공백이 0.20em(2.9px)로 좁아 «8,900만 개»가 붙어 보였다 — word-spacing .06em으로 0.26em, 1280·390 줄바꿈·타일 높이는 그대로 */
+.wk-toc-sum{display:block;font-size:14.5px;font-weight:700;line-height:1.5;letter-spacing:-.01em;word-spacing:.06em;text-wrap:pretty}
 @media (hover:hover){
   .wk-toc-a:hover{border-color:var(--acc)}
   .wk-toc-a:hover .wk-toc-tag{border-color:var(--acc);color:var(--acc)}
