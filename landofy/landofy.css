@@ -713,6 +713,38 @@ html[data-jc-tone="sepia"] .lf-track-row[aria-selected="true"] {
 .lf-tool-name { font-weight: 800; font-size: 0.92rem; }
 .lf-tool-desc { font-size: 0.8rem; color: var(--muted); }
 
+/* 세계 숫자 / 한국 기준(compare) 입구 한 줄 — 위트 도구 6장(2열 3줄) 아래 전체 폭으로 닫는다 */
+.lf-cmp-entry {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin-top: 0.9rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--lime);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: transform 0.14s cubic-bezier(.2, .9, .3, 1);
+}
+.lf-cmp-entry-t { min-width: 0; }
+.lf-cmp-entry b { font-weight: 800; color: var(--lime); }
+.lf-cmp-entry-go { flex: none; margin-left: auto; font-size: 0.95rem; line-height: 1; color: var(--lime); }
+@media (hover: hover) {
+  .lf-cmp-entry:hover { border-color: var(--lime); transform: translateY(-1px); }
+  .lf-cmp-entry:hover b { text-decoration: underline; text-underline-offset: 3px; }
+}
+.lf-cmp-entry:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .lf-cmp-entry { padding: 0.55rem 0.6rem; gap: 0.35rem; font-size: 0.76rem; }
+  .lf-cmp-entry-go { font-size: 0.9rem; }
+}
+
 /* Track 5: Interview Flip Cards (2-col editorial rhythm, no boxed 3-col slop) */
 .lf-flip-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .lf-flip-card {
@@ -1124,7 +1156,7 @@ html[data-jc-tone="sepia"] .lf-track-row[aria-selected="true"] {
   .lf-dock-label { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .jc-ibtn, .jc-ibtn.fold svg, .lf-btn, .lf-btn.lime::after, .lf-jet-svg, .lf-vinyl-wrap, .lf-vinyl, .lf-track-row, .lf-tool-card, .lf-bar-fill, .lf-flip-inner, .lf-preset-btn, .lf-entry-hero .lf-card-title { transition: none; }
+  .jc-ibtn, .jc-ibtn.fold svg, .lf-btn, .lf-btn.lime::after, .lf-jet-svg, .lf-vinyl-wrap, .lf-vinyl, .lf-track-row, .lf-tool-card, .lf-cmp-entry, .lf-bar-fill, .lf-flip-inner, .lf-preset-btn, .lf-entry-hero .lf-card-title { transition: none; }
   .jc-ibtn.t.sw svg, .lf-panel.active, .lf-btn.pulse, .lf-vinyl, .lf-vinyl-wrap.nudge, .lf-eq i, .lf-rec-led, .lf-track-row[aria-selected="true"] .lf-track-state, .lf-entry-hero .lf-card-title { animation: none; }
 }
 
