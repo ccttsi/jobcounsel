@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import glob
+import html as html_lib
 import json
 import os
 import re
@@ -35,6 +36,7 @@ import socket
 import ssl
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import urllib.error
@@ -306,6 +308,110 @@ def same_page(a, b):
     return a.rstrip("/") == b.rstrip("/")
 
 
+# ---------------------------------------------------------------- ②-a 점검·일시중단 안내 페이지 탐지
+# 2026-12-25 실측: www.ncs.go.kr 이 HTTP 200 이지만 「국가직무능력표준 서비스 일시 중단 안내」
+# 정적 안내 HTML(3.6KB)을 돌려줬다. HTTP 200 만 보면 살아 있는 링크로 잘못 분류된다.
+# 오탐(뉴스 기사·정상 페이지)을 막으려고 «작은 HTML + 적은 글자·링크 + 제목/머리말의 핵심 문구»를
+# 모두 만족할 때만 점검 안내 페이지로 본다.
+MAINTENANCE_FETCH_BYTES = 65536    # curl 이 본문을 받는 최대 크기(--max-filesize) — 이보다 크면 안내 페이지가 아니다
+MAINTENANCE_MAX_BYTES = 40000      # 점검 안내 HTML 원문 크기 상한(≈40KB) — 보통 페이지는 더 크다
+MAINTENANCE_MAX_TEXT = 800         # 화면에 보이는 글자 수 상한 — 기사·메뉴 페이지를 거른다
+MAINTENANCE_MAX_LINKS = 6          # 링크(<a>) 수 상한 — 메뉴·기사 페이지에는 링크가 많다
+MAINTENANCE_LEAD_CHARS = 300       # 화면 글자 첫머리에서 핵심 문구가 드러나야 한다
+MAINTENANCE_STRONG = [
+    # (근거 이름, 정규식) — 제목이나 화면 글자 첫머리에 있어야 한다
+    ("일시 중단", r"일시\s*중단"),
+    ("서비스 중단", r"서비스\s*중단"),
+    ("운영 중단", r"운영\s*중단"),
+    ("점검 중", r"점검\s*중(?:입니다|이오|이며|이|으로|$|[\s.,!])"),
+    ("점검 안내", r"(?:시스템|서비스|정기|긴급)?\s*점검\s*안내"),
+    ("maintenance", r"under\s+maintenance|maintenance\s+(?:notice|in\s+progress)|site\s+maintenance"),
+    ("temporarily unavailable", r"temporarily\s+unavailable"),
+    ("service unavailable", r"service\s+(?:is\s+)?unavailable"),
+]
+
+
+def decode_html_bytes(raw, content_type=""):
+    """HTML 바이트 → 글자. 머리글·meta charset 을 따르고, 없으면 UTF-8 → CP949 순으로 시도한다."""
+    if not raw:
+        return ""
+    charset = ""
+    match = re.search(r"charset=([\w-]+)", content_type or "", re.I)
+    if match:
+        charset = match.group(1)
+    if not charset:
+        head = raw[:4096].decode("ascii", "ignore")
+        match = re.search(r"charset\s*=\s*[\"']?([\w-]+)", head, re.I)
+        if match:
+            charset = match.group(1)
+    order = ([charset] if charset else []) + ["utf-8", "cp949"]
+    for encoding in order:
+        try:
+            return raw.decode(encoding)
+        except (LookupError, UnicodeDecodeError):
+            continue
+    return raw.decode("utf-8", "replace")
+
+
+def _html_to_text(html_text):
+    """태그를 걷어 내고 보이는 글자만 — img 의 alt(그림 대신 보이는 글자)도 포함한다.
+
+    2026-12-26 실측: www.50plus.or.kr 이 307로 /503.html 로 넘겨 주는데 글이 그림(wait.png) 안에 있고
+    alt 에 「정보시스템 점검 중입니다.」가 있었다. 알림 페이지는 이렇게 그림 한 장만 두는 곳이 있다.
+    """
+    text = re.sub(r"<img\b[^>]*?\balt\s*=\s*([\"'])(.*?)\1[^>]*>", r" \2 ", html_text or "", flags=re.I | re.S)
+    text = re.sub(r"<[^>]+>", " ", text)
+    return re.sub(r"\s+", " ", html_lib.unescape(text)).strip()
+
+
+def detect_maintenance_page(raw, content_type=""):
+    """HTTP 2xx 로 열렸는데 본문이 «짧은 점검·일시중단 안내» 정적 HTML 인가.
+
+    맞으면 근거 문구(예: 「일시 중단」)를, 아니면 None 을 돌려준다.
+    오탐을 막기 위해 아래를 모두 본다:
+      ① HTML 이고 원문이 작다(≤ 40KB) — 보통 페이지·기사는 더 크다
+      ② 화면 글자가 짧고(≤ 800자) 링크가 적다(≤ 6개) — 메뉴·기사 페이지를 거른다
+      ③ 점검·중단을 뜻하는 핵심 문구가 <title> 이나 화면 글자 첫머리(첫 300자)에 있다
+      ④ 기사 본문 표시(<article>·og:type=article)가 없다
+    """
+    if not raw or len(raw) > MAINTENANCE_MAX_BYTES:
+        return None
+    if content_type and "html" not in content_type.lower() and "xml" not in content_type.lower():
+        return None
+    head = raw[:4096].lower()
+    if not any(marker in head for marker in (b"<html", b"<!doctype html", b"<body", b"<meta", b"<title")):
+        return None
+    html_text = decode_html_bytes(raw, content_type)
+    if re.search(r"<article\b|og:type[\"'][^>]*content=[\"']article", html_text, re.I):
+        return None
+    title_match = re.search(r"<title[^>]*>(.*?)</title>", html_text, re.I | re.S)
+    title = _html_to_text(title_match.group(1)) if title_match else ""
+    stripped = re.sub(r"<script\b.*?</script>|<style\b.*?</style>|<noscript\b.*?</noscript>|<!--.*?-->", " ",
+                      html_text, flags=re.I | re.S)
+    if len(re.findall(r"<a\b", stripped, re.I)) > MAINTENANCE_MAX_LINKS:
+        return None
+    text = _html_to_text(stripped)
+    if not text or len(text) > MAINTENANCE_MAX_TEXT:
+        return None
+    lead = text[:MAINTENANCE_LEAD_CHARS]
+    for label, pattern in MAINTENANCE_STRONG:
+        if re.search(pattern, title, re.I) or re.search(pattern, lead, re.I):
+            return label
+    return None
+
+
+def mark_maintenance(row, body, content_type=""):
+    """2xx(ok·moved)로 열렸어도 본문이 점검·일시중단 안내 페이지면 maintenance 로 바꾼다."""
+    if row.get("verdict") not in ("ok", "moved"):
+        return row
+    label = detect_maintenance_page(body, content_type)
+    if not label:
+        return row
+    row["verdict"] = "maintenance"
+    row["error"] = f"점검·일시중단 안내 페이지(HTTP 200) — 「{label}」 문구, 정상 서비스 아님"
+    return row
+
+
 def classify_http(url, code, final, error, config):
     """HTTP 결과 하나를 판정으로. 죽은 링크와 봇 차단과 일시 오류를 섞지 않는다."""
     verdicts = config["url_verdicts"]
@@ -365,19 +471,27 @@ def check_one(entry, config):
     return check_one_urllib(entry, config)
 
 
-def curl_request(url, http, insecure=False):
-    """curl 한 번 — 머리글은 설정에서, `insecure` 면 인증서 확인을 끈다(-k)."""
+def curl_request(url, http, insecure=False, capture=None, body_limit=None):
+    """curl 한 번 — 머리글은 설정에서, `insecure` 면 인증서 확인을 끈다(-k).
+
+    `capture` 는 응답 본문을 담을 파일 경로(없으면 /dev/null). `body_limit` 를 주면
+    그 크기를 넘는 본문은 받다가 멈춘다(--max-filesize) — 점검기는 짧은 점검·중단 안내
+    페이지만 보므로 큰 본문은 끝까지 받지 않는다(exit 63, HTTP 코드는 그대로 읽힌다).
+    돌려주는 값: (HTTP 코드, 최종 주소, 오류 문구, curl 종료 코드, TLS 검증 결과, Content-Type)
+    """
     command = [
-        _CURL, "-sS", "-L", "-o", os.devnull,
+        _CURL, "-sS", "-L", "-o", capture or os.devnull,
         "--max-time", str(http["timeout_s"]),
         "--max-redirs", str(http["max_redirects"]),
         "-A", http["user_agent"],
     ]
+    if body_limit:
+        command += ["--max-filesize", str(int(body_limit))]
     for name, value in (http.get("headers") or {}).items():
         command += ["-H", f"{name}: {value}"]
     if insecure:
         command.append("-k")
-    command += ["-w", "%{http_code}\t%{time_total}\t%{url_effective}\t%{errormsg}\t%{ssl_verify_result}", url]
+    command += ["-w", "%{http_code}\t%{time_total}\t%{url_effective}\t%{errormsg}\t%{ssl_verify_result}\t%{content_type}", url]
     try:
         done = subprocess.run(command, capture_output=True, text=True, timeout=float(http["timeout_s"]) + 8)
         parts = (done.stdout or "").split("\t")
@@ -385,10 +499,11 @@ def curl_request(url, http, insecure=False):
         final = parts[2].strip() if len(parts) > 2 else ""
         errormsg = parts[3].strip() if len(parts) > 3 else ""
         ssl_result = parts[4].strip() if len(parts) > 4 else ""
+        content_type = parts[5].strip() if len(parts) > 5 else ""
         code = int(code_text) if code_text.isdigit() and int(code_text) > 0 else None
-        return code, final, errormsg, done.returncode, ssl_result
+        return code, final, errormsg, done.returncode, ssl_result, content_type
     except subprocess.TimeoutExpired:
-        return None, "", "시간 초과", 28, ""
+        return None, "", "시간 초과", 28, "", ""
 
 
 def tls_chain_applies(exit_code, ssl_result, error):
@@ -408,50 +523,75 @@ def check_one_curl(entry, config):
     http = config["http"]
     url = entry["url"]
     started = time.time()
-    code, final, errormsg, exit_code, ssl_result = curl_request(url, http)
+    allow = {row.get("host") for row in config.get("allowlist_hosts", [])}
+    # 점검 안내 페이지 탐지를 위해 2xx 본문을 잠깐 받아 둔다 — 허용표 호스트는 조치 없음이라 보지 않는다.
+    body_path = None
+    if entry["host"] not in allow:
+        try:
+            handle, body_path = tempfile.mkstemp(prefix="immune-body-", suffix=".html")
+            os.close(handle)
+        except OSError:
+            body_path = None
+    try:
+        code, final, errormsg, exit_code, ssl_result, content_type = curl_request(
+            url, http, capture=body_path, body_limit=MAINTENANCE_FETCH_BYTES if body_path else None)
 
-    error = None
-    if code is None:
-        mapping = {
-            6: "Name or service not known",     # DNS
-            7: "connection refused",
-            28: "timed out",
-            35: "certificate verify failed",
-            47: "redirect error",
-            52: "Remote end closed connection without response",
-            56: "connection reset",
-            60: "certificate verify failed",
+        error = None
+        if code is None:
+            mapping = {
+                6: "Name or service not known",     # DNS
+                7: "connection refused",
+                28: "timed out",
+                35: "certificate verify failed",
+                47: "redirect error",
+                52: "Remote end closed connection without response",
+                56: "connection reset",
+                60: "certificate verify failed",
+            }
+            error = mapping.get(exit_code, errormsg or f"curl exit {exit_code}")
+        elif code >= 400 and code not in config["url_verdicts"]["dead_codes"] + config["url_verdicts"]["blocked_codes"] + config["url_verdicts"]["server_codes"]:
+            error = f"HTTP {code}"
+        verdict, why = classify_http(url, code, final or None, error, config)
+        row = {
+            "url": url,
+            "host": entry["host"],
+            "source": entry["source"],
+            "verdict": verdict,
+            "http": code,
+            "final": final if final and final != url and not same_page(final, url) else None,
+            "error": why or None,
+            "ms": int((time.time() - started) * 1000),
         }
-        error = mapping.get(exit_code, errormsg or f"curl exit {exit_code}")
-    elif code >= 400 and code not in config["url_verdicts"]["dead_codes"] + config["url_verdicts"]["blocked_codes"] + config["url_verdicts"]["server_codes"]:
-        error = f"HTTP {code}"
-    verdict, why = classify_http(url, code, final or None, error, config)
-    row = {
-        "url": url,
-        "host": entry["host"],
-        "source": entry["source"],
-        "verdict": verdict,
-        "http": code,
-        "final": final if final and final != url and not same_page(final, url) else None,
-        "error": why or None,
-        "ms": int((time.time() - started) * 1000),
-    }
-    # 체인만 불완전한 곳은 «죽은 링크»가 아니다 — -k 로 열어 실제 응답을 본다.
-    if verdict == "error" and tls_chain_applies(exit_code, ssl_result, error):
-        chain_code, chain_final, _, _, _ = curl_request(url, http, insecure=True)
-        if chain_code is not None:
-            chain_verdict, chain_why = classify_http(url, chain_code, chain_final or None, None, config)
-            if chain_verdict in ("ok", "moved"):
-                row.update({
-                    "verdict": "tls_chain",
-                    "error": "TLS 중간 인증서 누락 — 서버는 정상 응답(브라우저는 열린다)",
-                    "http": chain_code,
-                    "final": chain_final if chain_final and chain_final != url else None,
-                })
-            else:
-                # -k 로도 404·403 이면 그 응답이 사실에 가깝다
-                row.update({"verdict": chain_verdict, "error": chain_why or row["error"], "http": chain_code})
-    return row
+        # HTTP 200 이어도 본문이 짧은 점검·일시중단 안내 페이지면 ok 가 아니다.
+        if body_path and verdict in ("ok", "moved") and code is not None and 200 <= code < 300:
+            try:
+                if os.path.getsize(body_path) <= MAINTENANCE_MAX_BYTES:
+                    with open(body_path, "rb") as fh:
+                        mark_maintenance(row, fh.read(MAINTENANCE_MAX_BYTES + 1), content_type)
+            except OSError:
+                pass
+        # 체인만 불완전한 곳은 «죽은 링크»가 아니다 — -k 로 열어 실제 응답을 본다.
+        if verdict == "error" and tls_chain_applies(exit_code, ssl_result, error):
+            chain_code, chain_final, _, _, _, _ = curl_request(url, http, insecure=True)
+            if chain_code is not None:
+                chain_verdict, chain_why = classify_http(url, chain_code, chain_final or None, None, config)
+                if chain_verdict in ("ok", "moved"):
+                    row.update({
+                        "verdict": "tls_chain",
+                        "error": "TLS 중간 인증서 누락 — 서버는 정상 응답(브라우저는 열린다)",
+                        "http": chain_code,
+                        "final": chain_final if chain_final and chain_final != url else None,
+                    })
+                else:
+                    # -k 로도 404·403 이면 그 응답이 사실에 가깝다
+                    row.update({"verdict": chain_verdict, "error": chain_why or row["error"], "http": chain_code})
+        return row
+    finally:
+        if body_path:
+            try:
+                os.unlink(body_path)
+            except OSError:
+                pass
 
 
 def check_one_urllib(entry, config):
@@ -469,12 +609,15 @@ def check_one_urllib(entry, config):
         },
     )
     opener = urllib.request.build_opener(_LimitedRedirect(int(http["max_redirects"])))
+    allow = {row.get("host") for row in config.get("allowlist_hosts", [])}
     code, final, error = None, None, None
+    body, content_type = None, ""
     tries = int(http.get("retries", 1)) + 1
     for attempt in range(tries):
         try:
             with opener.open(request, timeout=float(http["timeout_s"])) as response:
-                response.read(2048)
+                body = response.read(MAINTENANCE_FETCH_BYTES + 1)   # 점검 안내 페이지인지 보려면 본문이 필요하다
+                content_type = response.headers.get("Content-Type", "")
                 code, final = response.status, response.geturl()
             error = None
             break
@@ -498,7 +641,7 @@ def check_one_urllib(entry, config):
             code, error = None, f"주소 오류: {exc}"
             break
     verdict, why = classify_http(url, code, final, error, config)
-    return {
+    row = {
         "url": url,
         "host": entry["host"],
         "source": entry["source"],
@@ -508,6 +651,9 @@ def check_one_urllib(entry, config):
         "error": why or None,
         "ms": int((time.time() - started) * 1000),
     }
+    if entry["host"] not in allow and verdict in ("ok", "moved") and code is not None and 200 <= code < 300:
+        mark_maintenance(row, body or b"", content_type)
+    return row
 
 
 def check_urls_live(entries, config):
@@ -856,6 +1002,14 @@ def build_queue(config, urls_report, deadlines, years, freshness, today):
                 "evidence": row["error"] or f"HTTP {row['http']}",
                 "action": "봇 차단이면 config.json allowlist_hosts 에 이유와 함께 올리고, 폐지면 주소를 바꾼다",
             })
+        elif verdict == "maintenance":
+            # HTTP 200 이어도 짧은 점검·일시중단 안내 페이지만 온 경우 — 2026-12-25 NCS 맹점.
+            # 종류는 기존 link_error(P1)로 둔다(validate_repo IMMUNE_KINDS 유지), 근거·할 일은 점검 안내에 맞게 적는다.
+            queue.append({
+                "kind": "link_error", "target": row["url"], "source": row["source"],
+                "evidence": row["error"] or "점검·일시중단 안내 페이지(HTTP 200)",
+                "action": "HTTP 200 이지만 점검·일시중단 안내 페이지만 온다 — 서비스 재개 뒤 다시 점검하고, 계속되면 운영기관 공지·대체 주소를 확인한다(복구 전까지 링크는 그대로 둔다)",
+            })
         elif verdict == "moved":
             stay = stuck_moved.get(row["host"])
             if stay:
@@ -976,7 +1130,7 @@ def build_queue(config, urls_report, deadlines, years, freshness, today):
 
 
 def summarize(config, files_scanned, deadlines, years, freshness, urls_report, queue, mode):
-    counts = {"ok": 0, "moved": 0, "blocked": 0, "blocked_allowlisted": 0, "blocked_browser": 0, "tls_chain": 0, "dead": 0, "error": 0, "timeout": 0, "unverified": 0, "unchecked": 0}
+    counts = {"ok": 0, "moved": 0, "blocked": 0, "blocked_allowlisted": 0, "blocked_browser": 0, "tls_chain": 0, "maintenance": 0, "dead": 0, "error": 0, "timeout": 0, "unverified": 0, "unchecked": 0}
     for row in urls_report:
         counts[row["verdict"]] = counts.get(row["verdict"], 0) + 1
     active = [row for row in deadlines if not row.get("schedule")]
@@ -991,6 +1145,7 @@ def summarize(config, files_scanned, deadlines, years, freshness, urls_report, q
         "urls_blocked_allowlisted": counts["blocked_allowlisted"],
         "urls_blocked_browser": counts["blocked_browser"],
         "urls_tls_chain": counts["tls_chain"],
+        "urls_maintenance": counts["maintenance"],
         "urls_dead": counts["dead"] if mode == "live" else 0,
         "urls_error": counts["error"],
         "urls_timeout": counts["timeout"],
@@ -1051,7 +1206,7 @@ def queue_markdown(report, config):
         "# 🛡️ 자가 면역 수리 큐",
         "",
         f"> {now} · **{summary['mode']}** · 자료 {summary['files_scanned']}개 파일 · "
-        f"URL {summary['urls_total']}곳(정상 {summary['urls_ok']} · 넘김 {summary['urls_moved']} · 죽음 {summary['urls_dead']} · 실패 {summary['urls_error']} · 느림 {summary['urls_timeout']} · 차단 {summary['urls_blocked']} · 봇차단(열림) {summary['urls_blocked_browser']} · TLS체인 {summary['urls_tls_chain']} · 미확인 {summary['urls_unverified']}) · "
+        f"URL {summary['urls_total']}곳(정상 {summary['urls_ok']} · 넘김 {summary['urls_moved']} · 죽음 {summary['urls_dead']} · 실패 {summary['urls_error']} · 점검안내 {summary.get('urls_maintenance', 0)} · 느림 {summary['urls_timeout']} · 차단 {summary['urls_blocked']} · 봇차단(열림) {summary['urls_blocked_browser']} · TLS체인 {summary['urls_tls_chain']} · 미확인 {summary['urls_unverified']}) · "
         f"마감 {summary['deadlines_scanned']}건(열림 {summary['deadlines_open']} · 임박 {summary['deadlines_expiring']} · 마감 {summary['deadlines_closed']}) · "
         f"기준연도 {summary['years_scanned']}곳(노후 {summary['years_stale']}) · 수리 큐 {summary['queue_items']}건"
         f" · 확인함(조치 없음) {summary.get('notices_total', 0)}건",
@@ -1174,7 +1329,7 @@ def todo_block(report):
         TODO_BEGIN,
         f"### 🛡️ 자가 면역 점검 — {stamp} KST ({summary['mode']})",
         f"- 점검: 파일 {summary['files_scanned']}개 · URL {summary['urls_total']}곳(정상 {summary['urls_ok']} · "
-        f"죽음 {summary['urls_dead']} · 실패 {summary['urls_error']} · 차단 {summary['urls_blocked']} · TLS체인 {summary['urls_tls_chain']}) · "
+        f"죽음 {summary['urls_dead']} · 실패 {summary['urls_error']} · 점검안내 {summary.get('urls_maintenance', 0)} · 차단 {summary['urls_blocked']} · TLS체인 {summary['urls_tls_chain']}) · "
         f"마감 {summary['deadlines_scanned']}건(임박 {summary['deadlines_expiring']} · 마감 {summary['deadlines_closed']}) · "
         f"기준연도 {summary['years_scanned']}곳(노후 {summary['years_stale']}) · 수리 큐 {summary['queue_items']}건",
         f"- 수리 큐 **{summary['queue_items']}건** — P0 {summary['queue_p0']} · P1 {summary['queue_p1']} · "
@@ -1304,12 +1459,32 @@ def self_test():
     expect("TLS체인 수", chain_report["summary"]["urls_tls_chain"], 1)
     expect("TLS체인은 큐에 안 올림", chain_report["summary"]["queue_items"], 0)
 
+    # 점검·일시중단 안내 페이지(HTTP 200) — 짧은 정적 안내만 잡고 정상 페이지·기사 본문은 놓친다
+    notice_html = ("<html><head><title>국가직무능력표준 서비스 안내</title></head><body>"
+                   "<h1>국가직무능력표준 서비스 일시 중단 안내</h1>"
+                   "<p>서비스 품질 향상을 위해 시스템 점검을 진행하고 있습니다.</p></body></html>").encode("utf-8")
+    normal_html = ("<html><head><title>정부24</title></head><body>" + "<p>메뉴</p>" * 20 + "</body></html>").encode("utf-8")
+    article_html = ("<html><head><title>서비스 일시 중단 안내</title></head><body><article>"
+                    + "기사 본문 " * 200 + "</article></body></html>").encode("utf-8")
+    expect("점검 안내 페이지", detect_maintenance_page(notice_html, "text/html; charset=utf-8"), "일시 중단")
+    expect("정상 페이지는 점검 아님", detect_maintenance_page(normal_html, "text/html"), None)
+    expect("기사 본문은 점검 아님", detect_maintenance_page(article_html, "text/html"), None)
+    notice_row = {"url": "https://ncs.example/", "host": "ncs.example", "source": "x.json",
+                  "verdict": "ok", "http": 200, "final": None, "error": None, "ms": 5}
+    mark_maintenance(notice_row, notice_html, "text/html; charset=utf-8")
+    expect("점검 안내 → maintenance", notice_row["verdict"], "maintenance")
+    notice_queue, _ = build_queue(config, [notice_row], [], [], [], today)
+    expect("점검 안내는 수리 큐로", [item["kind"] for item in notice_queue], ["link_error"])
+    notice_report = build_report(config, today, "live", [notice_row], [], [], [], 1, datetime(2026, 11, 30, 7, 0, tzinfo=KST))
+    expect("점검안내 수", notice_report["summary"]["urls_maintenance"], 1)
+    expect("점검안내는 정상으로 안 셈", notice_report["summary"]["urls_ok"], 0)
+
     if failures:
         print("✗ 자가 면역 자기시험 실패")
         for line in failures:
             print("   - " + line)
         return 2
-    print("✓ 자가 면역 자기시험 통과 — 판정 19 · 날짜 6 · 마감 4 · 큐 6")
+    print("✓ 자가 면역 자기시험 통과 — 판정 19 · 날짜 6 · 마감 4 · 큐 6 · 점검안내 7")
     return 0
 
 
@@ -1405,7 +1580,7 @@ def run(args):
     print(
         f"· 파일 {summary['files_scanned']} · URL {summary['urls_total']} "
         f"(정상 {summary['urls_ok']} · 넘김 {summary['urls_moved']} · 차단 {summary['urls_blocked']}+{summary['urls_blocked_allowlisted']} · 봇차단(열림) {summary['urls_blocked_browser']} · TLS체인 {summary['urls_tls_chain']} · "
-        f"죽음 {summary['urls_dead']} · 실패 {summary['urls_error']} · 느림 {summary['urls_timeout']} · 미확인 {summary['urls_unverified']})"
+        f"죽음 {summary['urls_dead']} · 실패 {summary['urls_error']} · 점검안내 {summary.get('urls_maintenance', 0)} · 느림 {summary['urls_timeout']} · 미확인 {summary['urls_unverified']})"
         f" · 마감 {summary['deadlines_scanned']}(열림 {summary['deadlines_open']} · 임박 {summary['deadlines_expiring']} · 마감 {summary['deadlines_closed']})"
         f" · 기준연도 {summary['years_scanned']}(노후 {summary['years_stale']})"
         f" · 큐 {summary['queue_items']}(P0 {summary['queue_p0']} · P1 {summary['queue_p1']} · P2 {summary['queue_p2']} · P3 {summary['queue_p3']} · P4 {summary['queue_p4']})"
@@ -1441,7 +1616,7 @@ def write_summary(path, report):
         "",
         f"- 모드 **{summary['mode']}** · 점검 {report['generated_at']} · 파일 {summary['files_scanned']}개",
         f"- URL **{summary['urls_total']}**곳 — 정상 {summary['urls_ok']} · 넘김 {summary['urls_moved']} · "
-        f"**죽음 {summary['urls_dead']}** · 실패 {summary['urls_error']} · 느림 {summary['urls_timeout']} · 차단 {summary['urls_blocked']} · TLS체인 {summary['urls_tls_chain']}",
+        f"**죽음 {summary['urls_dead']}** · 실패 {summary['urls_error']} · 점검안내 {summary.get('urls_maintenance', 0)} · 느림 {summary['urls_timeout']} · 차단 {summary['urls_blocked']} · TLS체인 {summary['urls_tls_chain']}",
         f"- 마감 **{summary['deadlines_scanned']}**건 — 열림 {summary['deadlines_open']} · 임박 {summary['deadlines_expiring']} · 마감 {summary['deadlines_closed']}",
         f"- 기준연도 {summary['years_scanned']}곳(노후 {summary['years_stale']}) · 기준일 지난 자료 {summary['freshness_scanned']}곳(365일 초과 {summary['freshness_stale']} · 120일 초과 {summary['freshness_warn']})",
         "",
