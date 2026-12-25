@@ -197,6 +197,13 @@ html[data-jc-imm] .wk-card{transition:none}
 .wk-pair .go{flex:none;margin-left:auto;font-size:15px;line-height:1;color:var(--acc);text-decoration:none}
 @media (hover:hover){.wk-pair:hover{background:var(--acc-soft);text-decoration-color:var(--acc)}.wk-pair:hover b{text-decoration:underline;text-underline-offset:3px}}
 .wk-pair:focus-visible{border-radius:10px}
+/* 자매 사이트 왕복 출구(2026-12-25): 짝 카드 링크 바로 아래 별도 줄 — 일다리·랜도파이·두루모두로 새 탭. 높이 ≥44px, 테마 토큰만 */
+.wk-exit{display:flex;align-items:center;gap:4px 8px;min-height:44px;margin:2px 0 0;padding:8px 10px 8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:13.5px;font-weight:700;line-height:1.5;color:var(--ink);text-decoration:none}
+.wk-exit span:first-child{min-width:0}
+.wk-exit b{font-weight:800;color:var(--acc)}
+.wk-exit .go{flex:none;margin-left:auto;font-size:15px;line-height:1;color:var(--acc)}
+@media (hover:hover){.wk-exit:hover{border-color:var(--acc)}.wk-exit:hover b{text-decoration:underline;text-underline-offset:3px}}
+.wk-exit:focus-visible{border-radius:10px}
 
 /* 상담 한 줄 · 꼬리말 */
 .wk-counsel{padding:18px 0 2px}
