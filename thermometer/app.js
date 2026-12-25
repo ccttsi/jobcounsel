@@ -28,6 +28,21 @@
   }
   function sign(v) { return (v > 0 ? '+' : '') + String(v); }
   function tempText(t) { return t == null ? '—' : sign(t.toFixed(1)) + '℃'; }
+  /* 기준시점(period)을 사람이 읽는 말로 — 「2026 1~9월」처럼 적으면 11월호의 한 달 수치로 오해하기 쉽다.
+     누적·누계·분기·전망을 그대로 붙여 쓴다(예: 「2026년 1~9월 누적」). 자료의 period 값 자체는 바꾸지 않는다. */
+  function periodText(p) {
+    var s = String(p == null ? '' : p).trim(), m;
+    if (!s) return '';
+    if ((m = s.match(/^(\d{4})\s*(\d{1,2})\s*~\s*(\d{1,2})월$/))) return m[1] + '년 ' + m[2] + '~' + m[3] + '월 누적';
+    if ((m = s.match(/^(\d{4})\s*(상반기|하반기)$/))) return m[1] + '년 ' + m[2];
+    if ((m = s.match(/^(\d{4})\s*(\d분기)$/))) return m[1] + '년 ' + m[2];
+    if ((m = s.match(/^(\d{4})\s*전망$/))) return m[1] + '년 전망';
+    if ((m = s.match(/^(\d{4})-(\d{1,2})\s*누계$/))) return m[1] + '년 1~' + (+m[2]) + '월 누계';
+    if ((m = s.match(/^(\d{4})-(\d{1,2})\s*(말|초)$/))) return m[1] + '년 ' + (+m[2]) + '월 ' + m[3];
+    if ((m = s.match(/^(\d{4})-(\d{1,2})$/))) return m[1] + '년 ' + (+m[2]) + '월';
+    if ((m = s.match(/^(\d{4})$/))) return m[1] + '년';
+    return s;
+  }
   function tone(t) { return t == null ? 'mid' : (t >= 8 ? 'hot' : (t <= -2 ? 'cold' : 'mid')); }
   function tempVar(t) { return t == null ? 'var(--mild)' : (t >= 8 ? 'var(--hot)' : (t <= -2 ? 'var(--cold)' : 'var(--mild)')); }
   /* 온도에 따라 색을 이어 붙인다 — 파랑(-20) → 황토(0) → 벽돌(+40).
@@ -154,7 +169,7 @@
       + '<div class="th-h"><b>' + (side === 'domestic' ? '국내' : '글로벌') + '</b></div>'
       + '<div class="th-v" style="color:' + tempVar(t) + '">' + (t == null ? '—' : sign(t.toFixed(1))) + '<span class="u">℃</span></div>'
       + '<div class="th-b">' + esc(band) + '</div>'
-      + '<div class="th-c"><i aria-hidden="true">' + dots + '</i><span>근거 ' + used + '/' + total + '축</span></div>'
+      + '<div class="th-c' + (used < total ? ' part' : '') + '"' + (used < total ? ' title="' + total + '축 가운데 ' + used + '축 근거로만 낸 온도"' : '') + '><i aria-hidden="true">' + dots + '</i><span>근거 ' + used + '/' + total + '축' + (used < total ? '만 반영' : '') + '</span></div>'
       + '</div></div>';
   }
 
@@ -171,17 +186,20 @@
       return list[0];
     }
     var cells = [
-      { side: 'domestic', label: '국내에서 가장 더움', pick: pick('domestic', 1) },
-      { side: 'domestic', label: '국내에서 가장 차가움', pick: pick('domestic', -1) },
-      { side: 'global', label: '글로벌에서 가장 더움', pick: pick('global', 1) },
-      { side: 'global', label: '글로벌에서 가장 차가움', pick: pick('global', -1) }
+      { side: 'domestic', dir: 1, label: '국내에서 가장 더움', pick: pick('domestic', 1) },
+      { side: 'domestic', dir: -1, label: '국내에서 가장 차가움', pick: pick('domestic', -1) },
+      { side: 'global', dir: 1, label: '글로벌에서 가장 더움', pick: pick('global', 1) },
+      { side: 'global', dir: -1, label: '글로벌에서 가장 차가움', pick: pick('global', -1) }
     ];
     $('deck').innerHTML = cells.map(function (c) {
       if (!c.pick) return '';
       var r = c.pick, t = r[c.side].temperature;
       var thin = r[c.side].axes_used < 2 ? '<em>근거 1축</em>' : '';
+      /* 「가장 차가움」인데 온도가 양수면(전부 평년 이상) 상세를 보기 전에는 모순처럼 읽힌다 — 그때만 기준을 밝힌다.
+         온도가 실제로 0℃ 아래로 내려가면 문구가 저절로 사라진다. 「가장 더움」도 같은 식(전부 영하일 때만). */
+      var note = c.dir < 0 && t > 0 ? '전부 평년 이상' : (c.dir > 0 && t < 0 ? '전부 평년 이하' : '');
       return '<button type="button" class="dk ' + tone(t) + '" data-jump="' + r.id + '">'
-        + '<span class="lb">' + c.label + '</span>'
+        + '<span class="lb">' + c.label + (note ? ' <span class="qual">(' + note + ')</span>' : '') + '</span>'
         + '<span class="nmw"><span class="nm">' + esc(r.name) + '</span>' + thin + '</span>'
         + '<span class="t">' + tempText(t) + '</span></button>';
     }).join('');
@@ -284,11 +302,12 @@
   }
 
   /* ---------- 상세 ---------- */
-  function bar(s) {
+  /* 축 점수 막대 — 숫자는 −100~+100의 «축 점수»이지 ℃나 증감률(%)이 아니다(머리글이 «축 점수»라고 말한다). */
+  function bar(s, side) {
     if (s == null) return '<span class="bar" aria-hidden="true"></span><span class="vv na">—</span>';
-    var p = Math.max(4, Math.min(100, Math.abs(s) * 100));
+    var p = Math.max(4, Math.min(100, Math.abs(s) * 100)), n = sign((s * 100).toFixed(0));
     return '<span class="bar' + (s < 0 ? ' neg' : '') + '" aria-hidden="true"><u style="--v:' + (p / 100).toFixed(2) + ';--c:' + (s >= 0 ? 'var(--hot)' : 'var(--cold)') + '"></u></span>'
-      + '<span class="vv" style="color:' + (s >= 0 ? 'var(--hot)' : 'var(--cold)') + '">' + sign((s * 100).toFixed(0)) + '</span>';
+      + '<span class="vv" style="color:' + (s >= 0 ? 'var(--hot)' : 'var(--cold)') + '"' + (side ? ' title="' + side + ' 축 점수 ' + n + '"' : '') + '>' + n + '</span>';
   }
 
   function evidence(axis, block) {
@@ -300,7 +319,7 @@
       return '<li>'
         + '<span class="lb">' + esc(it.label) + '</span>'
         + '<span class="yy ' + (up ? 'up' : 'dn') + '">' + sign(it.yoy) + '%</span>'
-        + '<span class="mt">' + esc(it.value) + ' · ' + esc(it.period)
+        + '<span class="mt">' + esc(it.value) + ' · <span class="pd">' + esc(periodText(it.period)) + '</span>'
         + (it.note ? ' · ' + esc(it.note) : '')
         + (src ? ' · <a href="' + esc(src.url) + '" target="_blank" rel="noopener">' + esc(src.name) + '</a>' : '')
         + '</span></li>';
@@ -315,17 +334,26 @@
     return null;
   }
 
+  /* 이 산업에 쓴 출처와, 그 출처에서 가져온 기준시점들 — 「11월호」라는 제목만 보여 주면
+     1~9월 누적값을 11월 한 달 값으로 읽기 쉬워, 출처마다 어느 기간의 값인지 함께 적는다. */
   function usedSources(row) {
-    var ids = [], seen = {};
+    var ids = [], seen = {}, periods = {};
+    function add(it) {
+      var id = it.source_id;
+      if (!seen[id]) { seen[id] = 1; ids.push(id); }
+      var t = periodText(it.period);
+      if (t) { periods[id] = periods[id] || []; if (periods[id].indexOf(t) < 0) periods[id].push(t); }
+    }
     ['domestic', 'global'].forEach(function (side) {
       ['emp', 'prod', 'rev', 'trend'].forEach(function (ax) {
-        (((row[side] || {}).axes || {})[ax] || { items: [] }).items.forEach(function (it) {
-          if (!seen[it.source_id]) { seen[it.source_id] = 1; ids.push(it.source_id); }
-        });
+        (((row[side] || {}).axes || {})[ax] || { items: [] }).items.forEach(add);
       });
     });
-    (row.info || []).forEach(function (it) { if (!seen[it.source_id]) { seen[it.source_id] = 1; ids.push(it.source_id); } });
-    return ids.map(srcById).filter(Boolean);
+    (row.info || []).forEach(add);
+    return ids.map(function (id) {
+      var s = srcById(id);
+      return s ? { src: s, periods: periods[id] || [] } : null;
+    }).filter(Boolean);
   }
 
   function ksicQuery(row) {
@@ -358,7 +386,7 @@
       var has = (sd.items || []).length || (sg.items || []).length;
       return '<div class="ax"><button type="button" class="ax-s" data-axis="' + ax + '" aria-expanded="false"' + (has ? '' : ' disabled') + '>'
         + '<span class="an">' + AXIS_NAME[ax] + '<small>' + (ax === 'emp' ? '사람' : ax === 'prod' ? '실물' : ax === 'rev' ? '돈' : '수요') + '</small></span>'
-        + bar(sd.score) + bar(sg.score)
+        + bar(sd.score, '국내') + bar(sg.score, '글로벌')
         + '</button><div class="ax-b" hidden></div></div>';
     }).join('');
 
@@ -366,7 +394,7 @@
       ? '<div class="blk"><h3>고유 근거</h3><ul class="kv">' + row.info.map(function (it) {
         var src = srcById(it.source_id);
         return '<li><b>' + esc(it.label) + '</b><span>' + esc(it.value) + '</span>'
-          + '<small>' + esc(it.period) + (src ? ' · ' + esc(src.name) : '') + (it.note ? ' · ' + esc(it.note) : '') + '</small></li>';
+          + '<small>' + esc(periodText(it.period)) + (src ? ' · ' + esc(src.name) : '') + (it.note ? ' · ' + esc(it.note) : '') + '</small></li>';
       }).join('') + '</ul></div>'
       : '';
 
@@ -375,14 +403,15 @@
       + '<div class="dt-h">'
       + '<button type="button" class="back" id="backBtn" aria-label="목록으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>'
       + '<div class="dt-t"><h2>' + esc(row.name) + ' <span style="font-size:.62em;font-weight:750;color:var(--dim);letter-spacing:0" class="num">' + esc(row.domestic.temperature == null ? '' : (row.domestic.rank ? row.domestic.rank + '위' : '')) + '</span></h2>'
-      + '<div class="tags"><span class="tag k num">' + esc(row.ksic.code) + '</span><span class="tag">' + esc(row.feel.group) + '</span><span class="tag num">종사자 ' + fmtNum(row.size.value) + esc(row.size.unit) + ' · ' + esc(row.size.period) + '</span>' + gapLine(row) + '</div>'
+      + '<div class="tags"><span class="tag k num">' + esc(row.ksic.code) + '</span><span class="tag">' + esc(row.feel.group) + '</span><span class="tag num">종사자 ' + fmtNum(row.size.value) + esc(row.size.unit) + ' · ' + esc(periodText(row.size.period)) + '</span>' + gapLine(row) + '</div>'
       + '<p>' + esc(row.one_line) + '</p></div>'
       + '<div class="nv"><button type="button" id="prevBtn" aria-label="이전 산업"' + (at <= 0 ? ' disabled' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>'
       + '<button type="button" id="nextBtn" aria-label="다음 산업"' + (at < 0 || at >= order.length - 1 ? ' disabled' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>'
       + '</div>'
       + '<div class="thermos">' + thermo('domestic', d.temperature, d.band, d.axes_used, d.axes_total) + thermo('global', g.temperature, g.band, g.axes_used, g.axes_total) + '</div>'
-      + '<div class="blk"><div class="leg"><span>축</span><span>국내</span><span></span><span>글로벌</span><span></span></div>'
+      + '<div class="blk"><div class="leg"><span>축</span><span>국내 축 점수</span><span></span><span>글로벌 축 점수</span><span></span></div>'
       + '<div class="axes">' + axes + '</div>'
+      + '<p class="ax-ft"><b>축 점수</b>는 그 축 근거의 전년비를 축 눈금으로 나눠 tanh로 누른 평균(−100~+100)입니다. 0이 평년 수준이며, 온도(℃)나 증감률(%)이 아닙니다.</p>'
       + '</div>'
       + '<div class="duo">' + info
       + '<div class="blk"><h3>이어 보기</h3><div class="links">'
@@ -391,9 +420,14 @@
       + '<a class="lk" href="../taxonomy/?q=' + q + '">직업분류 사전<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>'
       + '</div>'
       + '<details class="sub"><summary>이 산업에 쓴 출처 ' + srcs.length + '곳 · 기준시점 <svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>'
-      + '<ul class="srcs">' + srcs.map(function (s) {
+      + '<ul class="srcs">' + srcs.map(function (x) {
+        var s = x.src;
+        /* 제목에 이미 기간이 적혀 있으면(예: 「2026년 10월 사업체노동력조사」) 거듭 적지 않고,
+           「November 2026」처럼 호(號) 이름만으로는 기간을 알 수 없을 때만 기준 기간을 덧붙인다. */
+        var per = x.periods.filter(function (p) { return String(s.title || '').indexOf(p) < 0; });
         return '<li><span class="tk">' + (s.track === 'A' ? 'A' : 'B') + '</span>'
-          + '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a> — ' + esc(s.title) + ' (' + esc(s.published) + ')</li>';
+          + '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a> — ' + esc(s.title) + ' (' + esc(s.published) + ')'
+          + (per.length ? ' · <span class="pd">' + esc(per.join(' · ')) + '</span>' : '') + '</li>';
       }).join('') + '</ul></details>'
       + '</div></div>'
       + '</div>';

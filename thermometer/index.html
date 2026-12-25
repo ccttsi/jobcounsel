@@ -127,7 +127,9 @@ html:not([data-jc-imm]) .jchm .rule{opacity:1}
 @media (min-width:900px){.deck{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px}}
 .dk{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:baseline;column-gap:8px;row-gap:0;min-width:0;min-height:52px;padding:6px 12px;border:0;border-radius:0;background:none;text-align:left}
 .dk+.dk{border-left:1px solid var(--line)}
-.dk .lb{grid-column:1/-1;font-size:11.5px;font-weight:750;letter-spacing:-.01em;color:var(--dim);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk .lb{grid-column:1/-1;font-size:11.5px;font-weight:750;letter-spacing:-.01em;color:var(--dim);line-height:1.3}
+/* 조건부 보정 문구 — 「가장 차가움」의 온도가 영하가 아닐 때만 붙는다(좁은 칸에서는 다음 줄로 내려 앉는다) */
+.dk .lb .qual{font-weight:700;color:var(--muted);white-space:nowrap}
 .dk .nmw{display:flex;align-items:baseline;gap:4px;min-width:0}
 .dk .nm{min-width:0;font-size:13.5px;font-weight:750;line-height:1.35;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dk em{flex:none;font-style:normal;font-size:11px;font-weight:800;line-height:1;color:var(--dim);white-space:nowrap}
@@ -222,16 +224,23 @@ html:not([data-jc-imm]) .jchm .rule{opacity:1}
 .tag.gap{background:var(--acc-soft);color:var(--acc);font-variant-numeric:tabular-nums}
 .tag.gap b{font-weight:850}
 .th-c{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:2px;font-size:11px;font-weight:750;color:var(--dim)}
+/* 일부 축만으로 낸 온도는 「근거 2/4축만 반영」처럼 굵게 드러낸다(4/4는 지금처럼 옅게) */
+.th-c.part{color:var(--muted);font-weight:800}
 .th-c i{display:inline-flex;gap:2px}
-.th-c i s{display:block;width:5px;height:5px;border-radius:50%;background:var(--line-2)}
+.th-c i s{display:block;width:6px;height:6px;border-radius:50%;background:var(--line-2)}
 .th-c i s.on{background:var(--acc)}
 .merc{transform-box:view-box;transform-origin:42px 168px;transition:transform .42s cubic-bezier(.2,.9,.3,1)}
 @starting-style{.merc{transform:scaleY(0)}}
 
 /* 축 */
-.leg{display:grid;grid-template-columns:56px minmax(0,1fr) 44px minmax(0,1fr) 44px;gap:8px;padding:0 2px;font-size:12px;font-weight:800;letter-spacing:-.01em;color:var(--dim)}
+.leg{display:grid;grid-template-columns:56px minmax(0,1fr) 44px minmax(0,1fr) 44px;gap:8px;padding:0 2px;font-size:12px;font-weight:800;letter-spacing:-.01em;line-height:1.25;color:var(--dim)}
 .leg span:nth-child(2),.leg span:nth-child(4){text-align:left}
 .leg span:nth-child(3),.leg span:nth-child(5){text-align:right}
+.leg span{min-width:0}
+/* 축 점수 풀이 — 축 행 숫자(+93·-45)가 ℃나 증감률(%)이 아님을 한 줄로 밝힌다 */
+.ax-ft{margin:1px 2px 5px;font-size:11px;line-height:1.45;color:var(--dim)}
+.ax-ft b{font-weight:800;color:var(--muted)}
+.pd{font-weight:800;color:var(--muted)}
 .axes{padding:0}
 .ax{border-top:1px solid var(--line)}
 .ax:first-child{border-top:0}
