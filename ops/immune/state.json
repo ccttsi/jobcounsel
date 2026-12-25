@@ -1,266 +1,94 @@
 {
  "schema": "jobcounsel.immune.state.v1",
- "updated_at": "2026-12-25T02:58:22+09:00",
- "today": "2026-12-25",
- "links": {},
+ "updated_at": "2026-12-26T03:08:32+09:00",
+ "today": "2026-12-26",
+ "links": {
+  "https://www.50plus.or.kr/": {
+   "verdict": "maintenance",
+   "http": 200,
+   "error": "점검·일시중단 안내 페이지(HTTP 200) — 「점검 중」 문구, 정상 서비스 아님",
+   "source": "portals/data/portals.json",
+   "first_seen": "2026-12-26",
+   "last_seen": "2026-12-26"
+  },
+  "https://www.ncs.go.kr": {
+   "verdict": "maintenance",
+   "http": 200,
+   "error": "점검·일시중단 안내 페이지(HTTP 200) — 「일시 중단」 문구, 정상 서비스 아님",
+   "source": "translator/data/terms.json",
+   "first_seen": "2026-12-26",
+   "last_seen": "2026-12-26"
+  },
+  "https://www.ncs.go.kr/": {
+   "verdict": "maintenance",
+   "http": 200,
+   "error": "점검·일시중단 안내 페이지(HTTP 200) — 「일시 중단」 문구, 정상 서비스 아님",
+   "source": "portals/data/portals.json",
+   "first_seen": "2026-12-26",
+   "last_seen": "2026-12-26"
+  }
+ },
  "closed": {
-  "data/openapi/alio/recruitment.json#307920-C0400": {
-   "end": "2026-12-24",
-   "title": "한국환경공단 환경시설본부 환경시설처 환경영향평가부 촉탁직(다급) 채용 공고",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
+  "data/openapi/alio/recruitment.json#307982-C0459": {
+   "end": "2026-12-25",
+   "title": "국민건강보험공단 일산병원 2026년도 의사직(전문계약직) 채용 공고",
+   "marked": "2026-12-26",
+   "last_seen": "2026-12-26"
   },
-  "data/openapi/alio/recruitment.json#307921-C0055": {
-   "end": "2026-12-24",
-   "title": "(장애인 제한경쟁) 대한법률구조공단 상용직(환경관리직) 직원 채용 공고",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
+  "data/openapi/alio/recruitment.json#308006-C0396": {
+   "end": "2026-12-25",
+   "title": "한국토지주택공사 인천지역본부 기간제근로자(전세사기 피해자 지원 업무보조 외) 채용공고",
+   "marked": "2026-12-26",
+   "last_seen": "2026-12-26"
   },
-  "data/openapi/alio/recruitment.json#307923-C0055": {
-   "end": "2026-12-24",
-   "title": "대한법률구조공단 평택출장소 청년인턴 공개경쟁 채용시험 공고",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
+  "data/openapi/alio/recruitment.json#308020-C0268": {
+   "end": "2026-12-25",
+   "title": "한국철도공사 광주본부 2027년 기간제근로자(운전담당원) 채용공고",
+   "marked": "2026-12-26",
+   "last_seen": "2026-12-26"
   },
-  "data/openapi/alio/recruitment.json#307952-C0856": {
-   "end": "2026-12-24",
-   "title": "기초과학연구원 2026-13회 생명과학 연구클러스터 연구직 채용 공고",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
+  "data/openapi/alio/recruitment.json#308021-C0268": {
+   "end": "2026-12-25",
+   "title": "한국철도공사 부산경남본부 2027년 기간제근로자(운전담당원) 채용공고",
+   "marked": "2026-12-26",
+   "last_seen": "2026-12-26"
   },
-  "data/openapi/alio/recruitment.json#307956-C0396": {
-   "end": "2026-12-24",
-   "title": "한국토지주택공사 경남지역본부 기간제근로자(공사관리관 보조) 채용공고(2026년5회차)",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#307957-C0305": {
-   "end": "2026-12-24",
-   "title": "한전KPS(주) 보령사업처 제 26-15차 단기노무원 채용 공고",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#307963-C0017": {
-   "end": "2026-12-24",
-   "title": "과학기술정책연구원 5차 전문연구직/행정직(계약직)(재공고) 채용",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#307967-C0396": {
-   "end": "2026-12-24",
-   "title": "한국토지주택공사 부산울산지역본부 주거복지 법률조직 변호사(기간제근로자) 채용공고",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#307974-C0900": {
-   "end": "2026-12-24",
-   "title": "항공안전기술원 2026년 4차 직원(정규·무기직) 채용 공고",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#307975-C0290": {
-   "end": "2026-12-24",
-   "title": "2027년도 한국학중앙연구원 한국학대학원 교학실 청년인턴 채용 공고",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#307977-C0306": {
-   "end": "2026-12-24",
-   "title": "한전KDN(주) 부산본부 미터링사업팀 AMI 일괄위탁 작업원 모집공고(27-1차)",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#307979-C0072": {
-   "end": "2026-12-24",
-   "title": "부산항만공사 기간제 직원(조정선수) 채용 공고",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#307985-C0071": {
-   "end": "2026-12-24",
-   "title": "부산대학교병원 소아청소년과 전문의(평일주간전담) 모집",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#307986-C0071": {
-   "end": "2026-12-24",
-   "title": "부산대학교병원 소아청소년과 전문의(평일야간휴일전담) 모집",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#307990-C0021": {
-   "end": "2026-12-24",
-   "title": "국립공원공단 [태백산] 태백산국립공원사무소 한시인력(환경관리, 수익시설) 직원 채용 공고",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#307996-C0021": {
-   "end": "2026-12-24",
-   "title": "국립공원공단 [동부지역본부] 동부지역본부 4분기 권역 내 [경주, 가야산, 금정산] 공무직 직원 채용",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#307997-C0021": {
-   "end": "2026-12-24",
-   "title": "[서부지역본부] 국립공원공단 서부권역 내 공무직(환경관리_청사미화) 직원 채용",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#307998-C0306": {
-   "end": "2026-12-24",
-   "title": "한전KDN(주) '27년도 OPGW분야 현장근로자 모집 공고(광통신망구축부)",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#308001-C0135": {
-   "end": "2026-12-24",
-   "title": "[대전] 충남대학교병원 2027년 계약직(임상심리레지던트) 채용공고",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#308007-C0352": {
-   "end": "2026-12-24",
-   "title": "(재)우체국금융개발원 2027년 1차 공개채용 공고",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#308009-C0243": {
-   "end": "2026-12-24",
-   "title": "한국장애인개발원 [제2026-125호] 2026년 제10차 강원특별자치도장애아동·발달장애인지원센터 기간제 계약직 채용 공고",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#308010-C0203": {
-   "end": "2026-12-24",
-   "title": "한국보훈복지의료공단 [중앙보훈병원] 방사선종양학과 물리학자 채용 공고",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#308011-C0400": {
-   "end": "2026-12-24",
-   "title": "한국환경공단(본사) 적정처리관리부 기간제근로자 채용공고",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#308036-C0257": {
-   "end": "2026-12-24",
-   "title": "2027년도 제1차 한국조폐공사 제지본부 기간제근로자 채용공고",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#308049-C0203": {
-   "end": "2026-12-24",
-   "title": "한국보훈복지의료공단 [부산보훈병원] 계약직(약무보조) 긴급채용공고",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#308050-C0203": {
-   "end": "2026-12-24",
-   "title": "한국보훈복지의료공단 [부산보훈병원] 청년인턴(체험형-일반 간호조무사) 긴급채용공고",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#308051-C0879": {
-   "end": "2026-12-24",
-   "title": "2026년 제9차 국립생태원 기간제근로자(수탁과제) 채용 재공고",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#308086-C0242": {
-   "end": "2026-12-24",
-   "title": "[한국장애인고용공단 경기남부직업능력개발원] 특정업무직(운전원) 채용",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#308150-C0221": {
-   "end": "2026-12-24",
-   "title": "[한국수자원공사] 보령권지사 장항물재생센터 단기계약근로자(수탁운영_하수도 시설운영 지원) 채용 공고(휴직 대체인력)",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#308151-C0221": {
-   "end": "2026-12-24",
-   "title": "[한국수자원공사] 보령권지사 장항물재생센터 사회형평적 인재 단기계약근로자(사무관리_서무보조) 채용 공고(장애인 제한채용)",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#308152-C0221": {
-   "end": "2026-12-24",
-   "title": "[한국수자원공사] 아산권지사 사회형평적 인재 단기계약근로자(사무관리_서무보조) 채용 공고(장애인 제한채용)",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#308154-C0183": {
-   "end": "2026-12-24",
-   "title": "한국도로공사 서울경기본부 관내 지사(동서울, 용인) 제설 기간제근로자(정비원) 채용",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#308155-C0183": {
-   "end": "2026-12-24",
-   "title": "한국도로공사 서울경기본부 관내 지사(용인) 제설 기간제근로자(도로관리원) 채용",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#308160-C0221": {
-   "end": "2026-12-24",
-   "title": "[한국수자원공사] 천안권지사 사회형평적 인재 단기계약근로자(사무관리_서무보조) 채용 공고(장애인 제한채용)",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#308169-C0183": {
-   "end": "2026-12-24",
-   "title": "한국도로공사 용인지사 기간제근로자(운전원) 채용공고",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#308173-C0107": {
-   "end": "2026-12-24",
-   "title": "2027년 인천항만공사 조정선수단 채용 공고",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#308179-C0122": {
-   "end": "2026-12-24",
-   "title": "제주대학교병원 사업인력 계약직(발달장애인거점병원·행동발달증진센터_행동치료사) 모집공고",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
-  },
-  "data/openapi/alio/recruitment.json#308270-C0305": {
-   "end": "2026-12-24",
-   "title": "한전KPS(주) 한전KPS 월성3사업소 26년도 제4차 단기노무원 채용",
-   "marked": "2026-12-25",
-   "last_seen": "2026-12-25"
+  "data/openapi/alio/recruitment.json#308190-C0183": {
+   "end": "2026-12-25",
+   "title": "한국도로공사 대구경북본부 관내 제설 기간제근로자(운전원) 3차 채용",
+   "marked": "2026-12-26",
+   "last_seen": "2026-12-26"
   }
  },
  "summary": {
   "mode": "live",
-  "url_checked_at": "2026-12-25T02:57:57+09:00",
+  "url_checked_at": "2026-12-26T03:08:15+09:00",
   "files_scanned": 91,
   "urls_total": 502,
-  "urls_ok": 440,
+  "urls_ok": 437,
   "urls_moved": 2,
   "urls_blocked": 0,
   "urls_blocked_allowlisted": 47,
   "urls_blocked_browser": 8,
   "urls_tls_chain": 5,
+  "urls_maintenance": 3,
   "urls_dead": 0,
   "urls_error": 0,
   "urls_timeout": 0,
   "urls_unverified": 0,
-  "deadlines_scanned": 475,
-  "deadlines_open": 169,
-  "deadlines_expiring": 268,
-  "deadlines_closed": 38,
+  "deadlines_scanned": 469,
+  "deadlines_open": 192,
+  "deadlines_expiring": 272,
+  "deadlines_closed": 5,
   "years_scanned": 8,
   "years_stale": 0,
   "years_expiring": 7,
   "freshness_scanned": 0,
   "freshness_stale": 0,
   "freshness_warn": 0,
-  "queue_items": 0,
+  "queue_items": 3,
   "queue_p0": 0,
-  "queue_p1": 0,
+  "queue_p1": 3,
   "queue_p2": 0,
   "queue_p3": 0,
   "queue_p4": 0,

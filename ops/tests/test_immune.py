@@ -121,6 +121,102 @@ class ClassificationTest(unittest.TestCase):
         self.assertTrue(I.tls_chain_applies(60, "", "unable to get local issuer certificate"))
 
 
+class MaintenanceNoticeTest(unittest.TestCase):
+    """HTTP 200 이어도 「짧은 점검·일시중단 안내」 정적 HTML 이면 살아 있는 링크로 세지 않는다.
+
+    2026-12-25 실측: www.ncs.go.kr 이 「국가직무능력표준 서비스 일시 중단 안내」 페이지를 200으로 돌려줬다.
+    """
+
+    NCS_HTML = (
+        '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">'
+        '<title>국가직무능력표준 서비스 안내</title></head><body>'
+        '<div class="popupArea"><div class="popup_header">'
+        '<h1>국가직무능력표준<br><span>서비스 일시 중단 안내</span></h1></div>'
+        '<div class="popup_contents"><p>서비스 품질 향상을 위해<br>시스템 점검을 진행하고 있습니다.<br>'
+        '더 나은 서비스 환경을 위해 최선을 다하겠습니다.</p>'
+        '<p>안정적인 시스템 운영을 위해 넓은 양해를 부탁드립니다.</p>'
+        '<div><dl><dt>장애 문의처</dt><dd>산업인력공단 고객센터 1644-8000</dd></dl></div>'
+        '</div></div></body></html>'
+    )
+
+    def config(self):
+        return {
+            "version": "test",
+            "url_verdicts": {"dead_codes": [404, 410, 451], "blocked_codes": [401, 403, 429, 503], "server_codes": [500, 502]},
+            "allowlist_hosts": [{"host": "blocked.example", "reason": "봇 차단"}],
+        }
+
+    def test_static_maintenance_page_is_detected(self):
+        raw = self.NCS_HTML.encode("utf-8")
+        self.assertEqual(I.detect_maintenance_page(raw, "text/html"), "일시 중단")
+        row = {"url": "https://www.ncs.go.kr/", "host": "www.ncs.go.kr", "source": "portals/data/portals.json",
+               "verdict": "ok", "http": 200, "final": None, "error": None, "ms": 10}
+        I.mark_maintenance(row, raw, "text/html")
+        self.assertEqual(row["verdict"], "maintenance")
+        self.assertIn("점검·일시중단 안내 페이지", row["error"])
+        self.assertIn("일시 중단", row["error"])
+
+    def test_normal_page_is_not_flagged(self):
+        # 메뉴·본문이 있는 보통 페이지 — 짧아도 점검 문구가 없으면 그대로 ok
+        html = ("<html><head><title>정부24</title></head><body><ul>" + "<li><a href='/a'>민원</a></li>" * 20
+                + "</ul><p>" + "안내 문장 " * 100 + "</p></body></html>")
+        self.assertIsNone(I.detect_maintenance_page(html.encode("utf-8"), "text/html"))
+        # 빈 meta-refresh 페이지 (2026-12-26 gov.kr 실측 모양)
+        redirect = ('<!DOCTYPE html><html lang="ko"><head><meta http-equiv="refresh" content="0;URL=/portal/main">'
+                    '<title>정부24</title></head><body></body></html>')
+        self.assertIsNone(I.detect_maintenance_page(redirect.encode("utf-8"), "text/html; charset=UTF-8"))
+
+    def test_news_article_body_is_not_flagged(self):
+        # 기사 제목에 같은 문구가 있어도 본문이 길면 점검 페이지가 아니다
+        article = ("<html><head><title>서비스 일시 중단 안내 — ○○신문</title></head><body>"
+                   "<article><h1>서비스 일시 중단 안내</h1><p>" + "취재 기사 본문입니다. " * 120 + "</p></article></body></html>")
+        self.assertIsNone(I.detect_maintenance_page(article.encode("utf-8"), "text/html"))
+        # 짧은 글이라도 기사 표시(<article>·og:type=article)가 있으면 거른다
+        tiny = ("<html><head><title>서비스 일시 중단</title>"
+                "<meta property='og:type' content='article'></head><body><p>서비스 일시 중단 안내</p></body></html>")
+        self.assertIsNone(I.detect_maintenance_page(tiny.encode("utf-8"), "text/html"))
+
+    def test_large_or_link_heavy_page_is_not_flagged(self):
+        big = ("<html><head><title>시스템 점검 안내</title></head><body><p>시스템 점검 중입니다.</p>"
+               + "<!--" + "x" * 50000 + "--></body></html>")
+        self.assertIsNone(I.detect_maintenance_page(big.encode("utf-8"), "text/html"))
+        many = ("<html><head><title>시스템 점검 안내</title></head><body><p>시스템 점검 중입니다.</p>"
+                + "".join(f"<a href='/m{i}'>메뉴</a>" for i in range(10)) + "</body></html>")
+        self.assertIsNone(I.detect_maintenance_page(many.encode("utf-8"), "text/html"))
+
+    def test_euc_kr_notice_is_decoded(self):
+        raw = self.NCS_HTML.replace('charset="utf-8"', 'charset="euc-kr"').encode("cp949")
+        self.assertEqual(I.detect_maintenance_page(raw, "text/html"), "일시 중단")
+
+    def test_notice_inside_image_alt_is_detected(self):
+        # 2026-12-26 실측: 50plus.or.kr — 307 → /503.html, 글이 그림 안에 있고 alt 에 「정보시스템 점검 중입니다.」
+        # (페이지는 charset=utf-8 이라 적혀 있지만 alt 바이트는 EUC-KR — 글자 인코딩이 어긋나도 읽어야 한다)
+        alt = "서울시50플러스재단 정보시스템 점검 중입니다.".encode("cp949")
+        raw = (b'<!DOCTYPE HTML><html><head><meta charset="utf-8"><title>www.50plus.or.kr</title></head>'
+               b'<body><div><img src="/images/wait.png" alt="' + alt + b'"></div></body></html>')
+        self.assertEqual(I.detect_maintenance_page(raw, "text/html"), "점검 중")
+
+    def test_non_html_is_ignored(self):
+        body = '{"message": "서비스 일시 중단 안내"}'.encode("utf-8")
+        self.assertIsNone(I.detect_maintenance_page(body, "application/json"))
+
+    def test_queue_and_summary_treat_maintenance_as_not_ok(self):
+        row = {"url": "https://www.ncs.go.kr/", "host": "www.ncs.go.kr", "source": "portals/data/portals.json",
+               "verdict": "maintenance", "http": 200, "final": None,
+               "error": "점검·일시중단 안내 페이지(HTTP 200) — 「일시 중단」 문구, 정상 서비스 아님", "ms": 10}
+        queue, notices = I.build_queue(self.config(), [row], [], [], [], TODAY)
+        self.assertEqual(notices, [])
+        self.assertEqual([item["kind"] for item in queue], ["link_error"])
+        self.assertIn("일시 중단", queue[0]["evidence"])
+        self.assertIn("점검·일시중단", queue[0]["action"])
+        report = I.build_report(self.config(), TODAY, "live", [row], [], [], [], 1,
+                                datetime(2026, 11, 30, 7, 0, tzinfo=KST))
+        self.assertEqual(report["summary"]["urls_maintenance"], 1)
+        self.assertEqual(report["summary"]["urls_ok"], 0)
+        self.assertEqual(report["summary"]["urls_error"], 0)
+        self.assertIn("점검안내 1", I.queue_markdown(report, self.config()))
+
+
 class DeadlineStateTest(unittest.TestCase):
     def test_boundaries(self):
         self.assertEqual(I.deadline_state(date(2026, 11, 29), TODAY, 7), "closed")
@@ -507,7 +603,7 @@ class CommittedReportTest(unittest.TestCase):
 
         state = I.load_json(I.STATE_PATH)
         self.assertEqual(state.get("schema"), I.SCHEMA_STATE)
-        bad = {row["url"] for row in self.report["urls"] if row["verdict"] in ("dead", "error", "timeout", "blocked")}
+        bad = {row["url"] for row in self.report["urls"] if row["verdict"] in ("dead", "error", "timeout", "blocked", "maintenance")}
         recorded = set(state.get("links", {}))
         self.assertTrue(recorded <= bad | recorded)          # 기록된 주소는 실제 점검한 주소
         if all(row["verdict"] != "unchecked" for row in self.report["urls"]):
