@@ -1,8 +1,9 @@
 {
  "schema_version": "1.4.0",
- "generated_at": "2026-12-25T22:58:14+09:00",
+ "generated_at": "2026-12-26T07:23:14+09:00",
  "note": "briefing.json·archive/*.json의 카드 중 labor_walk:true(고용·임금·직무·정책 등)를 모은 실기사 색인. 본문은 카드의 「무슨 일·수치·근거」를 그대로 옮긴 우리 말 요약이며 원문 문장이 아니다. 07:00 지면이 23:00 해외판 카드를 보존해 두 날짜에 같은 기사가 실리면, 뒤 날짜 사본에는 carried_from을 달고 목록·건수에서 뺀다(처음 실린 날짜에 한 번만).",
  "dates": [
+  "2026-12-26",
   "2026-12-25",
   "2026-12-24",
   "2026-12-23",
@@ -501,6 +502,7 @@
   "2025-01-02"
  ],
  "counts": {
+  "2026-12-26": 7,
   "2026-12-25": 17,
   "2026-12-24": 17,
   "2026-12-23": 17,
@@ -999,6 +1001,702 @@
   "2025-01-02": 1
  },
  "articles": [
+  {
+   "date": "2026-12-26",
+   "card_id": "c01",
+   "order": 1,
+   "title": "정규직 채용 2년 새 반토막 — 첫 취업 25.06세, 석박사도 한시적 46%",
+   "kicker": "첫 직장 계약직 19.7→28.6% · 상반기 채용공고 4.4만→2.2만 건",
+   "category": "국내 고용지표",
+   "topic": "청년·중장년 고용",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "kr",
+   "track": "B",
+   "source_name": "매일경제",
+   "source_title": "350만원·밤 9시 출근에 새벽 6시 퇴근…라면공장 정규직에 6500명 몰려",
+   "source_url": "https://www.mk.co.kr/news/economy/12243070",
+   "published_at": "2026-12-25",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "첫 취업 평균 연령",
+     "value": "25.06세",
+     "delta": "2017년 23.82세",
+     "period": "2026년"
+    },
+    {
+     "label": "첫 직장 1년 이하 계약직",
+     "value": "28.6%",
+     "delta": "2017년 19.7%",
+     "period": "2026년"
+    },
+    {
+     "label": "상반기 채용공고",
+     "value": "2만2,438건",
+     "delta": "2024년 4만3,953건",
+     "period": "2026년 상반기"
+    },
+    {
+     "label": "정규직 비중",
+     "value": "50%",
+     "delta": "2024년 71%",
+     "period": "2026년 상반기"
+    }
+   ],
+   "text": "매일경제가 12월 25일 국가데이터처 경제활동인구조사 청년층 부가조사 마이크로데이터와 채용 플랫폼 캐치 자료를 분석해, 청년 첫 일자리의 질이 빠르게 나빠지고 있다고 보도했다. 반도체 업황 호조가 내수·서비스 고용으로 이어지지 않은 가운데 정규직 채용 공고가 2년 만에 절반으로 줄었다.\n\n최근 1년 안에 첫 직장에 들어간 15~34세의 평균 연령은 2017년 23.82세에서 2026년 25.06세로 높아졌다. 첫 직장에서 1년 이하 계약직으로 일한 비중은 19.7%에서 28.6%로, 석박사 졸업자가 한시적·시간제로 입사한 비중은 35%에서 46%로 늘었다. 캐치가 집계한 기업의 상반기 채용공고는 2024년 4만3,953건에서 2026년 2만2,438건으로 줄었고 정규직 비중은 71%에서 50%로 낮아졌다. 비자발적 퇴사 비중은 16.1%에서 21.2%로 올랐고, 직장 체험 경험 유무에 따른 청년 고용률 격차는 12.7%포인트였다. 정부는 내년 공공·민간 일자리와 직업훈련 지원 대상을 239만 명으로 늘리지만 그중 130만 명은 노인 일자리다."
+  },
+  {
+   "date": "2026-12-26",
+   "card_id": "c03",
+   "order": 3,
+   "title": "일하며 딴 자격, 장기 고용 38.0% vs 취업 전 23.1%",
+   "kicker": "중장년 고용→자격 75.0% · 취업 전 자격 월임금 253만 원",
+   "category": "국내 고용행정",
+   "topic": "훈련·재취업",
+   "theme_key": "th-skills-training",
+   "theme_label": "재취업과 직업훈련",
+   "region": "kr",
+   "track": "B",
+   "source_name": "이투데이",
+   "source_title": "일하며 딴 자격은 '고용 안정'⋯미리 딴 자격은 '임금 우위'",
+   "source_url": "https://www.etoday.co.kr/news/view/2664631",
+   "published_at": "2026-12-25",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "장기 고용 유지율(고용 후 자격)",
+     "value": "38.0%",
+     "delta": "취업 전 취득 23.1%",
+     "period": "2026년 보고서"
+    },
+    {
+     "label": "고용→자격 비중",
+     "value": "75.0%",
+     "delta": "자격→고용 25.0%",
+     "period": "2015~2025년"
+    },
+    {
+     "label": "월 임금 중앙값(취업 전 자격)",
+     "value": "253만 원",
+     "delta": "고용 후 취득 183만 원",
+     "period": "2026년 보고서"
+    },
+    {
+     "label": "자격-고용 연계율",
+     "value": "58.8%",
+     "delta": "훈련-고용 44.6%",
+     "period": "2026년 보고서"
+    }
+   ],
+   "text": "한국직업능력연구원이 중장년층의 직업훈련·국가기술자격·고용 행정데이터와 워크넷 구인·구직 자료를 분석한 「교육훈련-자격-고용 연계 현황 진단 및 강화 방안」 보고서를 내놨다.\n\n2015년 1월부터 2025년 5월까지 만 40~76세 중장년의 훈련 약 129만 건·자격 약 62만 건·고용 약 234만 건을 분석했다. 자격과 고용이 이어진 사례 중 취업 뒤 자격을 딴 비율은 75.0%로, 자격을 딴 뒤 취업한 경우(25.0%)의 3배였다. 고용 뒤 자격 취득자는 1년 이상 장기 고용 유지 비율이 38.0%로 취업 전 취득자(23.1%)보다 14.9%포인트 높았고, 반대로 월 임금 중앙값은 취업 전 취득자가 253만 원으로 고용 후 취득자(183만 원)보다 70만 원 많았다. 지게차·굴삭기·직업상담사 등은 면허성 자격을 단기 취업에 활용하는 유형으로 분류됐다."
+  },
+  {
+   "date": "2026-12-26",
+   "card_id": "c04",
+   "order": 4,
+   "title": "반도체 취업유발계수 2.4명, 전 산업 8.2명 — 3.9% 성장의 역설",
+   "kicker": "생산 추세 +4.9% · 내년 취업자 22만 명 전망",
+   "category": "국내 고용지표",
+   "topic": "거시경제와 고용",
+   "theme_key": "th-macro-economy",
+   "theme_label": "거시경제와 고용",
+   "region": "kr",
+   "track": "B",
+   "source_name": "CBS노컷뉴스",
+   "source_title": "3.9% 성장의 역설…반도체 호황에도 풀리지 않는 민생의 온도 차",
+   "source_url": "https://www.nocutnews.co.kr/news/6627069",
+   "published_at": "2026-12-26",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "반도체 취업유발계수",
+     "value": "2.4명",
+     "delta": "전 산업 평균 8.2명",
+     "period": "2023년"
+    },
+    {
+     "label": "반도체 생산(추세 대비)",
+     "value": "+4.9%",
+     "delta": "비반도체 제조·서비스 -0.1%",
+     "period": "2026년 2분기"
+    },
+    {
+     "label": "내년 성장률 전망",
+     "value": "3.9%",
+     "delta": "취업자 +22만 명 전망",
+     "period": "2027년"
+    },
+    {
+     "label": "11월 취업자 증가",
+     "value": "10만 명 미만",
+     "delta": "5개월 만에 최저",
+     "period": "2026년 11월"
+    }
+   ],
+   "text": "정부가 2027년 경제성장률 전망치를 3.9%로 제시했지만, 반도체 호황이 다른 산업과 고용으로 확산하는 힘은 약하다는 분석이 나왔다. 한국금융연구원의 '반도체 산업의 파급효과 분석' 보고서와 정부 전망을 함께 짚은 보도다.\n\n2026년 2분기 반도체 생산은 중장기 추세를 약 4.9% 웃돌았지만 비반도체 제조업과 서비스업은 각각 추세를 약 0.1% 밑돌았다. 2023년 기준 반도체 산업의 취업유발계수는 생산액 10억 원당 2.4명으로 전 산업 평균 8.2명의 3분의 1에 못 미쳤고, 자동차 5.3명·선박 5.9명보다도 낮았다. 정부는 내년 취업자 증가폭을 22만 명으로 봤는데, 한국은행·KDI 전망(20만 명)보다 2만 명 높은 수치이며 내년 재정지출 증가율 13.3%를 전제로 한다. 11월 취업자 증가폭은 10만 명을 밑돌아 5개월 만에 가장 낮았다."
+  },
+  {
+   "date": "2026-12-26",
+   "card_id": "c05",
+   "order": 5,
+   "title": "자소서 대신 AI 역량평가 — 취준생 98% 쓰지만 체계적 활용은 10명 중 1명 미만",
+   "kicker": "청년 취업자 4년간 28.5만 감소 · 94%가 AI 고노출 업종",
+   "category": "AI·직무",
+   "topic": "AI와 직무",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "kr",
+   "track": "B",
+   "source_name": "EBS",
+   "source_title": "자소서 대신 'AI 역량' 평가…달라진 채용 문턱",
+   "source_url": "https://news.ebs.co.kr/ebsnews/menu1/newsAllView/60803939/H?eduNewsYn=N&newsFldDetlCd=",
+   "published_at": "2026-12-25",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "취준생 AI 사용",
+     "value": "98%",
+     "delta": "취업 준비에 활용",
+     "period": "2026년"
+    },
+    {
+     "label": "체계적 AI 활용",
+     "value": "10명 중 1명 미만",
+     "delta": "절반 이상은 단순 질문",
+     "period": "2026년"
+    },
+    {
+     "label": "청년 취업자 감소",
+     "value": "28만 5천 명",
+     "delta": "최근 4년",
+     "period": "2022~2026년"
+    },
+    {
+     "label": "AI 고노출 업종 비중",
+     "value": "94%",
+     "delta": "청년 취업자 감소분 중",
+     "period": "최근 4년"
+    }
+   ],
+   "text": "기업들이 자기소개서 대신 AI를 활용해 과제를 수행하는 과정을 평가하는 전형을 늘리고 있다. 대학 취업지원센터도 AI 역량평가를 도입했고, EBS가 실제 평가를 취재해 달라진 채용 문턱을 보도했다.\n\n취업준비생의 98%가 취업 준비에 AI를 쓴다고 답했지만, 절반 이상은 단순 질문에 그쳤고 역할과 조건을 설정해 체계적으로 활용하는 사람은 10명 중 1명이 안 됐다. 성신여자대학교 대학일자리플러스센터는 실무 과제를 AI와 함께 풀게 하는 AI 역량평가를 올해 도입했고, 진학사 캐치에 따르면 자기소개서를 폐지하거나 전형에 거의 반영하지 않는 기업이 하반기 들어 늘었다. 한국은행 자료로는 최근 4년간 청년층 취업자 28만 5천 명이 줄었는데 그중 94%가 AI 노출도가 높은 업종에서 줄었고, 4년제 대졸 이상 청년의 실업률이 전문대졸 이하보다 뚜렷하게 높아졌다."
+  },
+  {
+   "date": "2026-12-26",
+   "card_id": "c06",
+   "order": 6,
+   "title": "국책은행 서울 잔류에 신입 2만 8,466명 — 경쟁률 86대 1",
+   "kicker": "전년 2만 2,410명 → +27% · 기업은행 106.59대 1",
+   "category": "채용시장",
+   "topic": "청년·중장년 고용",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "kr",
+   "track": "B",
+   "source_name": "파이낸셜뉴스(뉴스1 전재)",
+   "source_title": "\"국책은행 서울 남는다\"…돌아온 '신의 직장', 취준생 2.8만명 몰려",
+   "source_url": "https://www.fnnews.com/news/202612260610476319",
+   "published_at": "2026-12-26",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "3대 국책은행 지원자",
+     "value": "2만 8,466명",
+     "delta": "전년 2만 2,410명",
+     "period": "2026년 하반기"
+    },
+    {
+     "label": "합산 경쟁률",
+     "value": "86.0대 1",
+     "delta": "전년 69.4대 1",
+     "period": "2026년 하반기"
+    },
+    {
+     "label": "기업은행 경쟁률",
+     "value": "106.59대 1",
+     "delta": "175명 선발·1만 8,653명 지원",
+     "period": "2026년 하반기"
+    },
+    {
+     "label": "선발 인원",
+     "value": "331명",
+     "delta": "전년 323명",
+     "period": "2026년 하반기"
+    }
+   ],
+   "text": "정부가 제2차 공공기관 지방이전 계획에서 산업은행·기업은행·수출입은행을 이전 대상에서 제외한 뒤, 3대 국책은행 신입 공채에 지원자가 몰렸다. 올해 하반기 세 은행 지원자는 2만 8,466명으로 지난해 하반기보다 27% 늘었다.\n\n3사 합산 경쟁률은 지난해 하반기 69.4대 1에서 올해 하반기 86.0대 1로 올랐다. 선발 인원은 323명에서 331명으로 늘었지만 지원자 증가 폭이 더 컸다. 산업은행은 90명 선발에 6,346명이 지원해 70.51대 1, 기업은행은 175명 선발에 1만 8,653명이 몰려 106.59대 1, 수출입은행은 66명 선발에 3,467명이 지원해 52.53대 1이었다. 2022년 하반기 세 은행 지원자는 1만 1,355명으로 올해의 40% 수준이었다. 같은 기간 5대 시중은행 하반기 채용은 700~800명 안팎으로 지난해(약 1,300명)보다 줄었다."
+  },
+  {
+   "date": "2026-12-26",
+   "card_id": "c07",
+   "order": 7,
+   "title": "공공기관 174곳 이전은 내년 하반기 — 지역고용활성화법은 2028년",
+   "kicker": "지원 과제 55건 중 고용노동부 3건 · 배우자 실업급여·취업지원",
+   "category": "국내 고용행정",
+   "topic": "고용정책·감독",
+   "theme_key": "th-labor-policy",
+   "theme_label": "고용정책과 감독",
+   "region": "kr",
+   "track": "B",
+   "source_name": "매일경제",
+   "source_title": "공공기관 2차 이전 발표했지만 지원법 늦어져 '고용공백' 우려",
+   "source_url": "https://www.mk.co.kr/news/economy/12242997",
+   "published_at": "2026-12-25",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "지방 이전 공공기관",
+     "value": "174곳",
+     "delta": "내년 하반기 착수",
+     "period": "2027~"
+    },
+    {
+     "label": "이전 지원 과제",
+     "value": "55건",
+     "delta": "고용노동부 3건",
+     "period": "2026년 12월"
+    },
+    {
+     "label": "지역고용활성화법 시행",
+     "value": "2028년",
+     "delta": "내년 초 국회 통과 시",
+     "period": "2028년"
+    }
+   ],
+   "text": "정부가 내년 하반기부터 공공기관 174곳의 지방 이전에 착수하지만, 지방자치단체 일자리 사업을 뒷받침할 지역고용활성화법의 시행이 이전보다 늦어져 지역 고용 공백이 우려된다.\n\n지역고용활성화법은 국회 전체회의 의결을 앞두고 있어 내년 초 통과해도 시행은 공공기관이 옮겨가기 시작한 뒤인 2028년이 될 전망이다. 정부가 발표한 이전 지원 과제 55건 가운데 고용노동부가 맡은 3건은 배우자 실업급여와 취업 지원, 직장어린이집 설치 지원으로 모두 이전 기관 직원과 가족을 지원하는 과제다. 1차 공공기관 지방 이전 때에도 공공기관 유치가 지역의 양질 일자리 확대로 이어지지 못했다는 비판이 제기된 바 있다."
+  },
+  {
+   "date": "2026-12-26",
+   "card_id": "c08",
+   "order": 8,
+   "title": "공채 10명 중 3명 '중고신입' — 6년 차 대리도 반도체 신입 재도전",
+   "kicker": "대졸 신입 경력 보유 22.1%→28.1% · SK하이닉스 1년 차 PS 4억 원대 추산",
+   "category": "채용시장",
+   "topic": "청년·중장년 고용",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "kr",
+   "track": "B",
+   "source_name": "매일경제",
+   "source_title": "[단독] \"하닉 1년차도 성과급 4억 준대\"… 공채 10명중 3명이 중고신입",
+   "source_url": "https://www.mk.co.kr/news/economy/12243020",
+   "published_at": "2026-12-25",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "대졸 신입 경력 보유",
+     "value": "28.1%",
+     "delta": "2023년 상반기 22.1%",
+     "period": "2025년 하반기"
+    },
+    {
+     "label": "SK하이닉스 1년 차 PS",
+     "value": "4억 원대",
+     "delta": "내년 지급분 추산",
+     "period": "2026년"
+    },
+    {
+     "label": "현대차 5년 차 성과급",
+     "value": "2,700만~3,000만 원",
+     "delta": "주식 포함 추산",
+     "period": "2026년"
+    },
+    {
+     "label": "이직 의향 없음(한국 청년)",
+     "value": "41.2%",
+     "delta": "일본 59.9%",
+     "period": "2026년"
+    }
+   ],
+   "text": "반도체 업황 호조로 성과급 격차가 커지면서, 자동차·철강·항공 등 다른 대기업 재직자가 직급과 연차를 포기하고 반도체 기업 신입 공채에 다시 도전하는 '중고신입' 이직이 늘고 있다.\n\nSK하이닉스 하반기 신입 공개채용 합격자에 현대차 계열 6년 차 대리급과 포스코 4년 차 직원 등이 포함된 것으로 전해졌다. 현대차 5년 차 직원의 올해 성과급은 주식을 포함해 2,700만~3,000만 원으로 추산되는 반면, SK하이닉스는 영업이익의 10%를 초과이익분배금(PS) 재원으로 써 올해 1년 차 직원의 내년 지급분 PS가 4억 원대로 추산됐다. 한국경제인협회 조사에서 매출 상위 500대 기업 대졸 신입 가운데 경력 보유자 비중은 2023년 상반기 22.1%에서 2025년 하반기 28.1%로 높아졌다."
+  },
+  {
+   "date": "2026-12-26",
+   "card_id": "c09",
+   "order": 9,
+   "title": "일본 실업률 2.5%로 올랐지만 구인배율은 1.20 — 구직자 100명에 일자리 120개",
+   "kicker": "취업자 6,861만명(-18만명) · 비자발 이직 43만명 · 제조업 신규 구인 +13.2%",
+   "category": "해외 노동시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "track": "B",
+   "source_name": "Xinhua",
+   "source_title": "Japan's unemployment rate rises to 2.5 pct in November",
+   "source_url": "https://english.news.cn/20261225/8be743ee504a43c990d750a8103db9bd/c.html",
+   "published_at": "2026-12-25",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "실업률",
+     "value": "2.5%",
+     "delta": "전월 대비 +0.1%포인트",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "유효구인배율",
+     "value": "1.20",
+     "delta": "전월 대비 +0.01",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "취업자",
+     "value": "6,861만명",
+     "delta": "전월 대비 -18만명",
+     "period": "2026년 11월"
+    }
+   ],
+   "text": "일본 정부가 12월 25일 11월 노동 통계를 발표했다.\n\n11월 계절조정 실업률은 2.5%로 전월보다 0.1%포인트 올랐고 취업자는 18만명 줄어 6,861만명이 됐다. 비자발적으로 직장을 떠난 사람은 43만명으로 전월보다 4.9% 늘었다. 반면 유효구인배율은 1.20으로 소폭 올라 구직자 100명당 일자리는 120개였고, 제조업 신규 구인은 전년보다 13.2%, 정보통신은 12.2% 늘었다. 도소매 신규 구인은 6.6% 줄었다.",
+   "carried_from": {
+    "date": "2026-12-25",
+    "card_id": "c09"
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "card_id": "c10",
+   "order": 10,
+   "title": "EU, 알고리즘 해고 금지 추진 — 해고·징계 결정은 사람이 해야 한다",
+   "kicker": "집중적 알고리즘 관리 대상 약 4,800만명 · 근무시간 외 연결 차단권 포함",
+   "category": "AI·직무",
+   "topic": "AI와 직무",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "global",
+   "track": "B",
+   "source_name": "European Commission",
+   "source_title": "Commission proposes Quality Jobs Act to strengthen workers’ rights and give businesses clearer rules",
+   "source_url": "https://employment-social-affairs.ec.europa.eu/news/commission-proposes-quality-jobs-act-strengthen-workers-rights-and-give-businesses-clearer-rules-2026-12-15_en",
+   "published_at": "2026-12-15",
+   "license_type": "FACTS-ONLY",
+   "key_numbers": [
+    {
+     "label": "알고리즘 관리 대상",
+     "value": "약 4,800만명",
+     "delta": "EU 근로자 추정",
+     "period": "2026년"
+    },
+    {
+     "label": "국내법 반영 기한",
+     "value": "채택 뒤 2년",
+     "delta": "회원국 의무",
+     "period": "제안 기준"
+    },
+    {
+     "label": "휴식 중 업무 연락",
+     "value": "근로자 5명 중 1명 초과",
+     "delta": "월 수회",
+     "period": "2026년"
+    }
+   ],
+   "text": "유럽연합 집행위원회가 12월 15일 '양질의 일자리법(Quality Jobs Act)' 지침안을 제안했다.\n\n안에는 알고리즘이 해고나 중대한 징계를 결정하지 못하게 하고, 근로자가 알고리즘으로 내린 주요 결정의 설명과 사람의 재검토를 요구할 수 있게 하는 내용이 담겼다. 뇌 데이터 처리와 민감정보 추론도 금지 대상이다. 집행위원회는 EU 근로자 약 4,800만명이 집중적 알고리즘 관리 아래 있다고 추정한다. 근무시간 외 업무 연락을 받지 않을 권리도 포함됐으며, 유럽의회와 이사회의 논의를 거쳐 채택되면 회원국은 2년 안에 국내법에 반영해야 한다. 아직 확정된 법은 아니다.",
+   "carried_from": {
+    "date": "2026-12-25",
+    "card_id": "c10"
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "card_id": "c11",
+   "order": 11,
+   "title": "영국, 청년 2만5,000명에 5억파운드 투입 — 45일 일경험부터 시작",
+   "kicker": "2027년 첫 단계 · 도제 5만개 추가 목표 · AI 일자리 협약 중심",
+   "category": "청년 고용",
+   "topic": "청년·중장년 고용",
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "global",
+   "track": "B",
+   "source_name": "Gen-AI, Jobs and Growth: A Living Review",
+   "source_title": "AI and work, the policy brief: 19 December 2026",
+   "source_url": "https://ajoly35.github.io/gen-ai-living-review/policy/2026-12-19/",
+   "published_at": "2026-12-19",
+   "license_type": "FACTS-ONLY",
+   "key_numbers": [
+    {
+     "label": "청년 지원 예산",
+     "value": "5억파운드",
+     "delta": "2027년 첫 단계",
+     "period": "2027년"
+    },
+    {
+     "label": "첫 지원 대상",
+     "value": "2만5,000명",
+     "delta": "NEET 청년부터",
+     "period": "2027년"
+    },
+    {
+     "label": "도제 추가 목표",
+     "value": "5만개",
+     "delta": "임기 말까지",
+     "period": "계획 기준"
+    }
+   ],
+   "text": "영국 정부가 12월 17일 10년 계획 'Hope for Britain'을 발표했다.\n\n청년 대책의 첫 단계로 2027년에 기존 예산에서 5억파운드를 들여 교육·고용·훈련 어디에도 속하지 않은 청년부터 2만5,000명을 지원한다. 45일 일경험, 정신건강 지원, 지역 청년 서비스가 포함된다. 16~18세 희망자 전원에게 45일 일경험을 보장하고 임기 말까지 도제 자리를 5만개 더 늘리는 목표도 제시됐다. 계획은 AI가 일자리에 미치는 영향을 정책 중심에 두겠다고 밝혔으나, 청년 대책 자체는 AI 전용으로 설계된 것은 아니다.",
+   "carried_from": {
+    "date": "2026-12-25",
+    "card_id": "c11"
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "card_id": "c12",
+   "order": 12,
+   "title": "프랑스 청년 실업률 21.0% — AI 노출 직종 정규직 채용은 28.3% 줄었다",
+   "kicker": "전체 실업률 8.2% · 노출 낮은 직종 채용 -7.5% · 21~29세 기준",
+   "category": "AI·직무",
+   "topic": "AI와 직무",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "global",
+   "track": "B",
+   "source_name": "Gen-AI, Jobs and Growth: A Living Review",
+   "source_title": "AI and work, the policy brief: 16 December 2026",
+   "source_url": "https://ajoly35.github.io/gen-ai-living-review/policy/2026-12-16/",
+   "published_at": "2026-12-16",
+   "license_type": "FACTS-ONLY",
+   "key_numbers": [
+    {
+     "label": "청년 실업률",
+     "value": "21.0%",
+     "delta": "전년 19.3%",
+     "period": "2026년 3분기"
+    },
+    {
+     "label": "전체 실업률",
+     "value": "8.2%",
+     "delta": "전년 7.7%",
+     "period": "2026년 3분기"
+    },
+    {
+     "label": "AI 노출 큰 직종 청년 채용",
+     "value": "-28.3%",
+     "delta": "2022년 11월 대비",
+     "period": "2026년 3월"
+    }
+   ],
+   "text": "프랑스 노동시장 수치와 AI 노출 연구가 12월 16일 정책 브리프에 정리됐다.\n\n3분기 프랑스 실업률은 8.2%로 전년보다 0.5%포인트 올랐고 25세 미만 청년 실업률은 21.0%로 전년 19.3%에서 올랐다. 연구에서는 2022년 11월부터 2026년 3월까지 AI 노출이 가장 큰 직종군에서 21~29세 정규직 채용이 28.3% 줄어, 노출이 가장 낮은 직종군의 7.5% 감소와 차이가 컸다. 다만 노출 지표는 AI가 할 수 있는 일을 가늠한 값이라, 감소 전부가 AI 때문이라고 단정할 수는 없다.",
+   "carried_from": {
+    "date": "2026-12-25",
+    "card_id": "c12"
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "card_id": "c13",
+   "order": 13,
+   "title": "미국 장기실업자 190만명, 3년 새 두 배 — 해고보다 채용 동결이 문제",
+   "kicker": "27주 이상 실업이 전체의 28.0% · AI 노출 산업 신입 일자리 15만9,000개 감소 추정",
+   "category": "해외 노동시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "track": "B",
+   "source_name": "Operator Insider",
+   "source_title": "AI hiring freeze pushes long-term joblessness near 2M",
+   "source_url": "https://operatorinsider.com/story/ai-hiring-freeze-long-term-unemployment-nearly-two-million",
+   "published_at": "2026-12-23",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "장기실업자",
+     "value": "190만명",
+     "delta": "27주 이상",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "장기실업 비중",
+     "value": "28.0%",
+     "delta": "전체 실업자 중",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "신입 일자리 감소 추정",
+     "value": "15만9,000개",
+     "delta": "AI 노출 산업",
+     "period": "2022년 말 이후 2년 반"
+    }
+   ],
+   "text": "미국 장기실업과 AI 채용 동결을 다룬 보도가 12월 23일 나왔다.\n\n11월 27주 이상 실업 상태인 사람은 190만명으로 전체 실업자의 28.0%를 차지했고 3년 전보다 약 두 배 수준이다. AI 노출 산업에서는 2022년 말 이후 2년 반 동안 신입 일자리가 약 15만9,000개 줄어든 것으로 추정됐다. 기업 설문에서는 채용을 늦추거나 동결하겠다는 응답이 해고 계획보다 많았다. 설문 비중은 응답 기업 기준이라 경제 전체로 곧바로 확대하면 안 된다.",
+   "carried_from": {
+    "date": "2026-12-25",
+    "card_id": "c13"
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "card_id": "c14",
+   "order": 14,
+   "title": "골드만삭스, AI가 미국 일자리 증가를 월 5,000개씩 늦춘다고 추정",
+   "kicker": "연 6만개 규모 · AI 도움 분야 고용 +5% · 대체 가능 분야 -2%",
+   "category": "AI·직무",
+   "topic": "AI와 직무",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "global",
+   "track": "B",
+   "source_name": "4 Corner Resources",
+   "source_title": "AI Is Thinning Out Job Openings While Unemployment Stays Low",
+   "source_url": "https://www.4cornerresources.com/job-market-news/goldman-ai-5000-jobs-a-month-hiring-2026/",
+   "published_at": "2026-12-23",
+   "license_type": "FACTS-ONLY",
+   "key_numbers": [
+    {
+     "label": "일자리 증가 둔화 추정",
+     "value": "월 약 5,000개",
+     "delta": "연 약 6만개",
+     "period": "2026년 추정"
+    },
+    {
+     "label": "AI 도움 분야 고용",
+     "value": "+약 5%",
+     "delta": "2022년 말 이후",
+     "period": "2026년"
+    },
+    {
+     "label": "대체 가능 분야 고용",
+     "value": "-약 2%",
+     "delta": "2022년 말 이후",
+     "period": "2026년"
+    }
+   ],
+   "text": "골드만삭스 경제학자들의 AI 고용 영향 추정이 12월 23일 보도됐다.\n\n추정에 따르면 AI는 미국 일자리 증가를 월 약 5,000개, 연 약 6만개 늦추고 있지만 실업률에는 뚜렷한 순영향이 없다. 2022년 말 이후 과학연구·공학처럼 AI가 일을 돕는 분야 고용은 약 5% 늘었고 콜센터·사무처럼 대체 가능성이 큰 분야는 약 2% 줄었다. 행정·사무직 중 AI 사용자는 아직 4분의 1 수준이라, 사용이 넓어지면 영향이 커질 수 있다는 지적도 함께 나왔다. 이는 추정이지 확정된 인과관계는 아니다.",
+   "carried_from": {
+    "date": "2026-12-25",
+    "card_id": "c14"
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "card_id": "c15",
+   "order": 15,
+   "title": "대만 실업률 3.31%, 11월 기준 26년 만에 최저 — 노동공급 축소가 배경",
+   "kicker": "실업자 39만8,000명 · 경제활동참가율 59.56% · 계절조정 3.33%",
+   "category": "해외 노동시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "track": "B",
+   "source_name": "Focus Taiwan",
+   "source_title": "Taiwan's November unemployment rate lowest in 26 years",
+   "source_url": "https://focustaiwan.tw/business/202612220022",
+   "published_at": "2026-12-22",
+   "license_type": "PRESS",
+   "key_numbers": [
+    {
+     "label": "실업률",
+     "value": "3.31%",
+     "delta": "전월 대비 -0.04%포인트",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "실업자",
+     "value": "39만8,000명",
+     "delta": "전월 대비 -6,000명",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "경제활동참가율",
+     "value": "59.56%",
+     "delta": "전월 대비 -0.07%포인트",
+     "period": "2026년 11월"
+    }
+   ],
+   "text": "대만 통계 당국이 12월 22일 11월 고용 통계를 발표했다.\n\n11월 실업률은 3.31%로 전월보다 0.04%포인트 내려 3개월 연속 하락했고, 같은 달 기준으로는 26년 만에 가장 낮았다. 실업자는 39만8,000명으로 6,000명 줄었으며 처음 일자리를 찾는 사람이 5,000명 감소한 영향이 컸다. 계절조정 실업률은 3.33%로 그대로였고 경제활동참가율은 59.56%로 소폭 내렸다. 당국은 저출산에 따른 노동공급 축소가 배경이라며 노동시장 약화로 보지 않았다.",
+   "carried_from": {
+    "date": "2026-12-25",
+    "card_id": "c15"
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "card_id": "c16",
+   "order": 16,
+   "title": "홍콩 실업률 3.8% 그대로, 불완전취업률은 1.9%로 하락",
+   "kicker": "취업자 365만3,600명 · 실업자 14만5,900명 · 노동력 379만9,500명",
+   "category": "해외 노동시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "track": "B",
+   "source_name": "Hong Kong Census and Statistics Department",
+   "source_title": "Unemployment and underemployment statistics for September - November 2026",
+   "source_url": "https://www.info.gov.hk/gia/general/202612/17/P2026121700395.htm",
+   "published_at": "2026-12-17",
+   "license_type": "FACTS-ONLY",
+   "key_numbers": [
+    {
+     "label": "실업률",
+     "value": "3.8%",
+     "delta": "직전 3개월과 동일·계절조정",
+     "period": "2026년 9~11월"
+    },
+    {
+     "label": "불완전취업률",
+     "value": "1.9%",
+     "delta": "직전 대비 -0.1%포인트",
+     "period": "2026년 9~11월"
+    },
+    {
+     "label": "취업자",
+     "value": "365만3,600명",
+     "delta": "거의 변화 없음",
+     "period": "2026년 9~11월"
+    }
+   ],
+   "text": "홍콩 통계 당국이 12월 17일 9~11월 노동력 통계를 발표했다.\n\n9~11월 계절조정 실업률은 3.8%로 직전 3개월과 같았고 불완전취업률은 2.0%에서 1.9%로 내렸다. 취업자는 365만3,600명으로 거의 그대로였고 실업자는 14만5,900명으로 약 4,600명 줄었다. 운송 분야 실업률은 내렸지만 건물 장식·수리·유지 분야는 올랐다. 당국은 AI 도입이 기업 채용 심리에 미치는 영향을 지켜보겠다고 밝혔다.",
+   "carried_from": {
+    "date": "2026-12-25",
+    "card_id": "c16"
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "card_id": "c17",
+   "order": 17,
+   "title": "남아공 실업률 33.7%, 청년은 47.3% — 취업자가 늘어도 실업자가 더 늘었다",
+   "kicker": "실업자 약 860만명 · 취업자 약 1,680만명(+10만1,000명) · 확장 실업률 44.0%",
+   "category": "해외 노동시장",
+   "topic": "해외 노동시장",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "track": "B",
+   "source_name": "Citoyen",
+   "source_title": "Labour market: South Africa · Synthesis",
+   "source_url": "https://citoyenapp.com/en/syntheses/ZA/labour",
+   "published_at": "2026-12-12",
+   "license_type": "FACTS-ONLY",
+   "key_numbers": [
+    {
+     "label": "공식 실업률",
+     "value": "33.7%",
+     "delta": "2분기 33.6%",
+     "period": "2026년 3분기"
+    },
+    {
+     "label": "청년 실업률",
+     "value": "47.3%",
+     "delta": "15~34세",
+     "period": "2026년 3분기"
+    },
+    {
+     "label": "확장 실업률",
+     "value": "44.0%",
+     "delta": "구직 포기 포함",
+     "period": "2026년 3분기"
+    }
+   ],
+   "text": "남아공 통계청의 3분기 노동력조사 결과가 12월 12일 정리됐다.\n\n3분기 공식 실업률은 33.7%로 2분기 33.6%에서 소폭 올랐고 실업자는 약 860만명이었다. 취업자는 10만1,000명 늘어 약 1,680만명이 됐지만 노동력이 19만8,000명 늘어 실업자도 9만7,000명 증가했다. 15~34세 청년 실업률은 47.3%였고, 구직을 포기한 사람까지 포함한 확장 실업률은 44.0%에 달했다. 다른 나라와 비교할 때는 비공식 고용 규모 차이도 함께 봐야 한다.",
+   "carried_from": {
+    "date": "2026-12-25",
+    "card_id": "c17"
+   }
+  },
   {
    "date": "2026-12-25",
    "card_id": "c01",
