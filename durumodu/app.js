@@ -414,22 +414,42 @@
       ink.style.transform = 'translate3d(' + x + 'px,0,0) scaleX(' + w + ')';
     }
 
+    function activateTab(tab) {
+      var target = tab.getAttribute('data-tab');
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+      panels.forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + target); });
+      if (scoreCell) {
+        var showScore = target === 'compliance';
+        scoreCell.style.visibility = showScore ? '' : 'hidden';
+        scoreCell.setAttribute('aria-hidden', showScore ? 'false' : 'true');
+      }
+      moveTabInk(tab);
+    }
+
     tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        var target = tab.getAttribute('data-tab');
-        tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
-        panels.forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + target); });
-        if (scoreCell) {
-          var showScore = target === 'compliance';
-          scoreCell.style.visibility = showScore ? '' : 'hidden';
-          scoreCell.setAttribute('aria-hidden', showScore ? 'false' : 'true');
-        }
-        moveTabInk(tab);
-      });
+      tab.addEventListener('click', function () { activateTab(tab); });
     });
+
+    /* ?tab=<data-tab> 딥링크(2026-12-26): compare 카드 출구에서 의도한 서류철 탭으로 바로 연다.
+       탭 버튼의 data-tab 값과 정확히 같은 값만 받고, 잘못되거나 빠진 값이면 기본 탭(노무검수)을 그대로 둔다. */
+    var wantTab = '';
+    try { wantTab = (new URLSearchParams(location.search).get('tab') || '').trim(); } catch (e) {}
+    if (wantTab) {
+      for (var ti = 0; ti < tabs.length; ti++) {
+        if (tabs[ti].getAttribute('data-tab') === wantTab) { activateTab(tabs[ti]); break; }
+      }
+    }
 
     var initActive = document.querySelector('.dm-folder-tab[aria-selected="true"]') || tabs[0];
     if (initActive) requestAnimationFrame(function () { moveTabInk(initActive); });
+    /* 웹 글꼴이 늦게 바뀌면 탭 너비가 달라져 밑줄(ink)이 어긋난다(콜드 로드 실측). 글꼴 준비가 끝나면
+       지금 선택된 탭 기준으로 한 번 더 맞춘다(딥링크로 들어온 탭도 같은 경로로 맞는다). */
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        var cur = document.querySelector('.dm-folder-tab[aria-selected="true"]');
+        if (cur) moveTabInk(cur);
+      });
+    }
 
     var rzRaf = 0;
     window.addEventListener('resize', function () {
