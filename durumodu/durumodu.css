@@ -1049,6 +1049,28 @@ html[data-theme="dark"] .dm-btn.primary {
 }
 .dm-foot a { color: var(--ink); font-weight: 700; }
 
+/* ── 세계 숫자 / 한국 기준(compare) 입구 한 줄 — 「채용·인건비」 원장 아래 ── */
+.dm-cmp-entry { margin: 1.4rem 0 0; }
+.dm-cmp-entry a {
+  display: flex; align-items: center; gap: 0.5rem;
+  min-height: 44px; padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line); border-left: 3px solid var(--seal);
+  border-radius: 0; background: var(--paper);
+  color: var(--muted);
+  font-size: 0.82rem; font-weight: 700; line-height: 1.5;
+  text-decoration: none;
+}
+.dm-cmp-entry a b { font-weight: 800; color: var(--seal); }
+.dm-cmp-entry .dm-cmp-go { flex: none; margin-left: auto; color: var(--seal); font-size: 0.92rem; line-height: 1; }
+@media (hover: hover) {
+  .dm-cmp-entry a:hover { border-color: var(--seal); }
+  .dm-cmp-entry a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+}
+.dm-cmp-entry a:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .dm-cmp-entry a { padding: 0.5rem 0.55rem; gap: 0.35rem; font-size: 0.76rem; }
+}
+
 /* ── 반응형 ────────────────────────────────────────── */
 @media (max-width: 1119px) {
   .dm-dossier-status { grid-template-columns: 248px 194px; }

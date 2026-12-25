@@ -775,6 +775,27 @@ html[data-desk-hf="off"] .brand { min-height: var(--rail); }
 .row:hover { background: var(--surface); }
 .row:hover .ar { transform: translate3d(3px, 0, 0); }
 
+/* ── 세계 숫자 / 한국 기준(compare) 입구 한 줄 — 도구 탭 맨 아래, 대화 탭에서는 숨김 ── */
+#tools[hidden] + .cmp-wrap { display: none; }
+.cmp-wrap { padding: 0 var(--pad) 26px; }
+.cmp-entry {
+  display: flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 10px 14px;
+  border: 1px solid var(--rule); border-left: 3px solid var(--acc); border-radius: 10px;
+  background: var(--surface); color: var(--mute);
+  font: 600 var(--t13)/1.5 var(--sans); letter-spacing: -.01em;
+  text-decoration: none;
+  transition: transform 180ms var(--ease);
+}
+.cmp-entry .t { min-width: 0; }
+.cmp-entry b { font-weight: 800; color: var(--acc); }
+.cmp-entry .go { flex: none; margin-left: auto; font-size: 15px; line-height: 1; color: var(--acc); }
+@media (hover: hover) {
+  .cmp-entry:hover { border-color: var(--acc); }
+  .cmp-entry:hover b { text-decoration: underline; text-underline-offset: 3px; }
+}
+.cmp-entry:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
 .stagger > * { opacity: 0; transform: translate3d(0, 8px, 0); }
 .rows > *, .thread > * { transition: opacity 260ms var(--ease), transform 260ms var(--ease); }
 
