@@ -351,6 +351,10 @@ html[data-jc-imm] .th-sheet,html[data-jc-imm] .th-in{transition:none}
 @starting-style{.card,.rr{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.card,.rr,.tab::after{transition:none}}
 html[data-jc-imm] .card,html[data-jc-imm] .rr,html[data-jc-imm] .tab::after{transition:none}
+/* 날짜를 바꾸면 render()가 <main>을 통째로 다시 그린다. 공용 등장 모션(prefs.js .jc-in)은 새 덩어리를
+   opacity 0에서 0.34초에 걸쳐(덩어리마다 34ms씩 늦게) 띄우므로 그대로 두면 날짜 전환 직후 본문이 빈다 —
+   2026-12-26 CDP 프레임 실측: 잉크 8.66%→0.00%(2프레임, 1280)·10.25%→0.00%(390). */
+#main .jc-in{animation:none!important}
 </style>
 <link rel="stylesheet" href="./newsprint.css">
 <style>

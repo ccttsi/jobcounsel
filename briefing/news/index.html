@@ -153,6 +153,10 @@ a{color:inherit}
 .loading{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.reader,.flt{transition:none!important}}
 html[data-jc-imm] .reader,html[data-jc-imm] .flt{transition:none!important}
+/* 주제·출처 칩을 누르면 renderList()가 <main>을 통째로 다시 그린다. 공용 등장 모션(prefs.js .jc-in)이
+   새 덩어리를 opacity 0에서 0.34초에 걸쳐 띄우므로 그대로 두면 거른 직후 피드가 빈다 —
+   2026-12-26 CDP 프레임 실측: 잉크 3.90%→0.00%(2프레임, 1280)·6.97%→0.00%(390). */
+#main .jc-in{animation:none!important}
 </style>
 <link rel="stylesheet" href="../newsprint.css">
 <link rel="stylesheet" href="../../assets/core.css">

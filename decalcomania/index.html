@@ -251,6 +251,10 @@ a{color:inherit}
 
 /* 2026-11-22(C3-25): 누르는 칸 44px — 이 화면에서 44px에 못 미치던 단추·칩·쪽 번호·입력칸 */
 .search #q{min-height:44px}.crumbs .crumb{min-height:44px}#fold.fold{min-height:44px}
+/* 학과·직업 칸을 누르면 deptContent·jobContent를 통째로 다시 그린다. 공용 등장 모션(prefs.js .jc-in)이
+   새 덩어리를 opacity 0에서 0.34초에 걸쳐 띄우므로 그대로 두면 고른 직후 두 판이 빈다 —
+   2026-12-26 CDP 프레임 실측: 잉크 2.65%→0.04%(1280)·3.03%→0.13%(390). */
+#stage .jc-in{animation:none!important}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">

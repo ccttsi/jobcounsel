@@ -553,6 +553,10 @@ h1.brand>a{min-height:44px;display:inline-flex;align-items:center}.filt .fb,.dri
   html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .home-picks li:nth-child(even) a{animation-name:tkIdleLiftR}
   html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .op{animation:tkIdleNudge 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--kd,0s)}
 }
+/* 장면을 고르면 #view를 통째로 다시 그린다. 공용 등장 모션(prefs.js .jc-in)이 새 덩어리를 opacity 0에서
+   0.34초에 걸쳐 띄우므로 그대로 두면 장면 전환 직후 찾기 칸과 고르기 목록이 빈다 —
+   2026-12-26 CDP 프레임 실측: 잉크 4.64%→0.82%(1280)·7.32%→0.01%(390). */
+#view .jc-in{animation:none!important}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
