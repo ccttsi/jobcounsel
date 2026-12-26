@@ -39,7 +39,12 @@
     list.forEach(function (t) { var a = d.createElement('a'); a.href = base + String(t.path).replace(/^\.\//, ''); a.textContent = t.title; nav.appendChild(a); });
     // 화면 전체가 한 장으로 고정된 섹터(페이지가 스크롤되지 않음)는 한 줄로만 두고 옆으로 민다
     var shell = getComputedStyle(d.body).overflowY === 'hidden';
-    if (shell) nav.className += ' jc-next-one';
+    if (shell) {
+      nav.className += ' jc-next-one';
+      /* 2026-12-27: flex 흐름에 있지만 화면 바닥에 붙는 띠 — deckfab.js·marker.js의 lift()가
+         고정 띠처럼 알아보고 플로팅 단추를 이 위로 비켜 앉힌다. */
+      nav.setAttribute('data-jc-bottombar', '');
+    }
     function place() {
       // 놓을 자리: 본문 바로 아래. 본문이 격자·가로 줄의 한 칸이면(목차 옆 본문 등) 그 줄 전체의 아래로 올라간다.
       var anchor = main;
@@ -52,11 +57,32 @@
       var cs = getComputedStyle(anchor);
       nav.style.maxWidth = cs.maxWidth && cs.maxWidth !== 'none' ? cs.maxWidth : '';
       nav.style.paddingLeft = cs.paddingLeft; nav.style.paddingRight = cs.paddingRight;
-      // 이 줄이 화면 맨 끝이면, 아래에 떠 있는 도구함·메뉴에 가리지 않게 휴대폰에서만 아래를 띄운다
+      // 이 줄이 화면 맨 끝이면, 아래에 떠 있는 플로팅 단추(아래 16px + 높이 56px = 72px)에 가리지 않게
+      // 모든 폭에서 아래를 84px 띄운다(2026-12-27 — 데스크톱 1536·1280에서 단추와 겹치던 것).
+      // 화면 바닥에 고정 띠(예: 이론 위키 모바일 .bnav)가 있으면 단추가 그 높이만큼 더 올라가므로 그것도 더한다.
       if (!shell) {
         nav.style.marginBottom = '';
         var end = (d.scrollingElement || d.documentElement).scrollHeight - (nav.getBoundingClientRect().bottom + window.pageYOffset);
-        if (window.innerWidth < 900 && end < 64) nav.style.marginBottom = '84px';
+        if (end < 64) {
+          var barH = 0;
+          try {
+            var vw = window.innerWidth, vh = window.innerHeight, pts = [0.3, 0.5, 0.7];
+            for (var pi = 0; pi < pts.length; pi++) {
+              var under = d.elementsFromPoint(Math.round(vw * pts[pi]), vh - 4) || [];
+              for (var ei = 0; ei < under.length; ei++) {
+                var e = under[ei];
+                if (!e || e === nav || nav.contains(e) || e === d.body || e === d.documentElement) continue;
+                var ecs = getComputedStyle(e);
+                if (ecs.position !== 'fixed' && ecs.position !== 'sticky') continue;
+                if (ecs.visibility === 'hidden' || ecs.display === 'none' || ecs.pointerEvents === 'none' || ecs.opacity === '0') continue;
+                var er = e.getBoundingClientRect();
+                if (er.height > Math.min(120, vh * 0.22) || er.width < vw * 0.55 || er.bottom < vh - 2) continue;
+                barH = Math.max(barH, Math.round(vh - er.top));
+              }
+            }
+          } catch (e4) {}
+          nav.style.marginBottom = (84 + barH) + 'px';
+        }
       }
     }
     place(); setTimeout(place, 1200); window.addEventListener('resize', place, { passive: true });

@@ -309,7 +309,9 @@
         if (e === el.bar || e === el.panel || (e.closest && e.closest('.jcf-bar,.jcf-panel,.jcf-launch'))) continue;
         var cs;
         try { cs = getComputedStyle(e); } catch (e2) { continue; }
-        if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+        /* 2026-12-27: 스크롤이 없는 셸(데칼코마니)의 「이어 보기」 바는 flex 흐름에 있지만 화면 바닥에 붙어 있다 —
+           next.js가 data-jc-bottombar를 달아 주면 fixed/sticky처럼 같은 띠로 본다. */
+        if (cs.position !== 'fixed' && cs.position !== 'sticky' && !e.hasAttribute('data-jc-bottombar')) continue;
         if (cs.visibility === 'hidden' || cs.display === 'none' || cs.pointerEvents === 'none' || cs.opacity === '0') continue;
         var r = e.getBoundingClientRect();
         if (!r.height || r.height > Math.min(120, vh * 0.22)) continue;

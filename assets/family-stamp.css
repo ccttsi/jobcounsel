@@ -38,6 +38,29 @@
   bottom: calc(14px + 56px + 8px + env(safe-area-inset-bottom, 0px));
 }
 
+/* 일다리(데스크): 떠 있는 알약 대신 하단 상태줄(footer.status) 안의 한 칸으로 앉는다 (2026-12-27)
+   — 왼손 아래 「예시 1건」 단추와 상태줄 글자를 가리던 실화면 QA를 없엔다. 누르는 넓이는 ::after로 44px를 채운다. */
+.jfs-fab.jfs-fab-docked {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  min-height: 30px;
+  padding: 0 11px;
+  gap: 6px;
+  border-width: 1px;
+  box-shadow: none;
+  font-size: 12px;
+  background: var(--surface, #ffffff);
+  color: var(--ink, #17263b);
+  border-color: var(--rule-strong, #cbd5e1);
+}
+.jfs-fab.jfs-fab-docked::after {
+  content: "";
+  position: absolute;
+  inset: -7px -2px;
+}
+.jfs-fab.jfs-fab-docked:active { transform: translate3d(0, 1px, 0) scale(0.97); }
+
 .jfs-fab:active {
   transform: translate3d(0, 1px, 0) scale(0.96);
 }
