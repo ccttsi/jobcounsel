@@ -279,7 +279,11 @@
     /* 2026-12-27: 일다리(데스크)는 왼손 아래 고정 자리에 「예시 1건 바로 돌려보기」 단추와 하단 상태줄
        (「선택 없음·도구 대기·서버 미저장」)이 있어 떠 있는 알약이 그 글자를 가렸다(실화면 QA).
        일다리는 앱 하단 상태줄(footer.status)이 있으니 그 안의 한 칸으로 앉힌다 — 떠 있지 않으니 무엇도 가리지 않는다. */
-    var stampStatus = current.id === 'ildari' ? document.querySelector('footer.status') : null;
+    /* 2026-12-27 후속: 위트 대문(홈)은 첫 화면 왼쪽 아래까지 히어로 제목(「오늘은 … 보고 싶어요.」)이 차 있고
+       문서 끝 푸터 글자도 같은 자리에 있어, 떠 있는 알약이 제목·푸터 글자 위에 겹쳤다(실화면 QA).
+       대문 푸터에 자리를 마련해 두면([data-jfs-dock]) 그 안의 한 칸으로 앉힌다 — 떠 있지 않으니 아무것도 가리지 않는다. */
+    var stampStatus = current.id === 'ildari' ? document.querySelector('footer.status')
+      : (current.id === 'witw' ? document.querySelector('[data-jfs-dock]') : null);
     if (stampStatus) {
       fab.className += ' jfs-fab-docked';
       stampStatus.insertBefore(fab, stampStatus.querySelector('.st-ver') || null);

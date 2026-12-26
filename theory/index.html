@@ -620,7 +620,7 @@ function homeBody(){
   ${SITS.map(([t,d,ids])=>`<details class="acc"><summary><span><b>${esc(t)}</b><small>${esc(d)}</small></span></summary><div class="in">${list(ids)}</div></details>`).join('')}</section>
   <section class="sec"><div class="sh"><h2>갈래로 보기</h2><small>${ALL.length}개 이론</small></div><div class="grid2">
   ${FAMS.map(([id,n,q,h])=>`<button class="tile fam" style="--h:${h}" data-act="fam" data-v="${id}"><b>${n}</b><small>${q}</small><small>${ALL.filter(x=>x.fam===id).length}개</small></button>`).join('')}</div></section>
-  <section class="sec"><div class="sh"><h2>요즘 흐름</h2><button class="btn s" data-act="fam" data-v="now">모두 보기</button></div><div class="chips scroll">
+  <section class="sec"><div class="sh"><h2>요즘 흐름</h2><button class="btn s" data-act="fam" data-v="now">모두 보기</button></div><div class="chips scroll" data-jc-xcue>
   ${now.map(x=>`<button class="chip fam" style="--h:${hue(x)}" data-act="open" data-id="${x.id}"><span class="dot"></span>${starMark(x)}${esc(x.title)}</button>`).join('')}</div></section>
   ${rec.length?`<section class="sec"><div class="sh"><h2>이어 보기</h2></div>${list(rec)}</section>`:''}`}
 function vHome(){return `<header class="hero"><h1>직업상담 이론 위키</h1><p>직업상담과 직업심리, 그리고 일반 상담·심리에서 가져다 쓸 이론 ${ALL.length}개를 쉬운 말과 상담 질문으로 정리했습니다.</p></header>${searchBox('이론, 학자, 핵심어로 찾기')}<div id="res" style="display:contents">${homeBody()}</div>
@@ -634,7 +634,7 @@ function thBody(){let a=st.q.trim()?find(st.q):ALL.slice();const f=st.filter;
   const fm=FAM[f];
   return `${fm?`<p class="hint">${esc(fm.q)}?</p>`:''}<div class="sh"><small>${a.length}개</small><div class="btns"><button class="btn s" data-act="keyonly" aria-pressed="${st.keyOnly}">${st.keyOnly?'핵심만 보는 중':'핵심만'}</button><button class="btn s" data-act="sort">${st.sort==='ko'?'가나다순':'연도순'}</button></div></div>${list(a)||'<p class="empty">조건에 맞는 이론이 없습니다.</p>'}`}
 function vTheories(){const c=(v,l,h)=>`<button class="chip${h!=null?' fam':''}" ${h!=null?`style="--h:${h}"`:''} data-act="filter" data-v="${v}" aria-pressed="${st.filter===v}">${h!=null?'<span class="dot"></span>':''}${l}</button>`;
-  return `<header class="hero"><h1>이론</h1></header>${searchBox('이 목록에서 찾기')}<div class="chips scroll">${c('all','전체')}${c('now','요즘 흐름')}${c('saved','스크랩')}${FAMS.map(([id,n,q,h])=>c(id,n,h)).join('')}</div><div id="res" class="sec">${thBody()}</div>`}
+  return `<header class="hero"><h1>이론</h1></header>${searchBox('이 목록에서 찾기')}<div class="chips scroll" data-jc-xcue>${c('all','전체')}${c('now','요즘 흐름')}${c('saved','스크랩')}${FAMS.map(([id,n,q,h])=>c(id,n,h)).join('')}</div><div id="res" class="sec">${thBody()}</div>`}
 
 /* 비교 */
 function eraOf(y){return y<1950?'1949년까지':y<1970?'1950–1969':y<1990?'1970–1989':y<2010?'1990–2009':y<9999?'2010년 이후':'현행 제도·실천'}
@@ -669,8 +669,8 @@ function dictBody(){const q=st.dictQ.trim().toLowerCase();const a=DICT.filter(d=
   return `<p class="hint">${a.length}개 용어</p><div class="card"><dl class="kv" style="margin:0">${a.map(dictRow).join('')||'<p class="empty">찾는 용어가 없습니다.</p>'}</dl></div>`}
 function vReview(){const s=st.seg.review;let b='';
   if(s==='card'){if(!st.deck.length&&st.di===0)buildDeck();const known=ALL.filter(x=>(store.box[x.id]||0)>=2).length;
-    b=`<div class="chips scroll">${[['key','핵심 이론'],['now','요즘 흐름'],['saved','스크랩'],['all','전체']].map(([v,l])=>`<button class="chip" data-act="scope" data-v="${v}" aria-pressed="${st.scope===v}">${l}</button>`).join('')}</div><div id="fc">${cardHTML()}</div><div class="sec"><div class="sh"><small>알아요로 표시한 이론 ${known} / ${ALL.length}</small></div><div class="bar"><i style="width:${Math.round(known/ALL.length*100)}%"></i></div></div>`}
-  else if(s==='dict')b=`<div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="dq" type="search" placeholder="용어 찾기" value="${esc(st.dictQ)}" aria-label="용어 검색"></div><div class="chips scroll">${[['','전체'],['직','직업상담'],['심','직업심리'],['상','일반상담'],['리','일반심리']].map(([v,l])=>`<button class="chip" data-act="dictf" data-v="${v}" aria-pressed="${st.dictF===v}">${l}</button>`).join('')}</div><div id="dres" class="sec">${dictBody()}</div>`;
+    b=`<div class="chips scroll" data-jc-xcue>${[['key','핵심 이론'],['now','요즘 흐름'],['saved','스크랩'],['all','전체']].map(([v,l])=>`<button class="chip" data-act="scope" data-v="${v}" aria-pressed="${st.scope===v}">${l}</button>`).join('')}</div><div id="fc">${cardHTML()}</div><div class="sec"><div class="sh"><small>알아요로 표시한 이론 ${known} / ${ALL.length}</small></div><div class="bar"><i style="width:${Math.round(known/ALL.length*100)}%"></i></div></div>`}
+  else if(s==='dict')b=`<div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="dq" type="search" placeholder="용어 찾기" value="${esc(st.dictQ)}" aria-label="용어 검색"></div><div class="chips scroll" data-jc-xcue>${[['','전체'],['직','직업상담'],['심','직업심리'],['상','일반상담'],['리','일반심리']].map(([v,l])=>`<button class="chip" data-act="dictf" data-v="${v}" aria-pressed="${st.dictF===v}">${l}</button>`).join('')}</div><div id="dres" class="sec">${dictBody()}</div>`;
   else b=list(store.saved)||'<p class="empty">아직 스크랩한 이론이 없습니다. 이론 화면 위쪽의 스크랩 버튼을 누르면 여기에 모입니다.</p>';
   return `<header class="hero"><h1>복습</h1></header>${seg('review',[['card','카드 복습'],['dict','용어사전'],['saved','스크랩 '+store.saved.length]])}<div class="sec">${b}</div>`}
 
