@@ -45,6 +45,18 @@
         (failed ? '<span class="bd chk">갱신 실패' + (r.last_ok ? '(직전 ' + esc(String(r.last_ok).slice(5, 10)) + ' 자)' : '') + '</span>' : '') + '</span>';
     }).join('<span class="sep" aria-hidden="true">·</span>') + '</span>';
   }
+  /* 판본 경계 표시 — 좌측 색인에서 판본(한국판/해외판)이 바뀌는 자리(예: 08 → 09)에 얇은 선 한 줄(2026-12-26).
+     판본이 하나로 정해진 카드(edition 문자열 하나)끼리만 따지고, 두 판본에 걸쳤거나 판본 정보가 없는 지난 호는
+     건너뛴다. 모든 카드가 같은 판본이면 아무것도 그리지 않는다. 순서가 반대여도 같은 규칙이다.
+     문구는 «여기부터 시작하는 판본 + 그 판본의 실제 갱신 시각» — 예) 「해외판 23:00 · 12-25 23:00」. */
+  function oneEd(x) { var e = eds(x); return e.length === 1 ? e[0] : ''; }
+  function edSep(x, d) {
+    var e = oneEd(x); if (!e) return '';
+    var at = x.updated_at || (d && d.runs && d.runs[e] && d.runs[e].updated_at) || '';
+    var stamp = at ? kst(at) : '';
+    var label = ED[e][1] + (stamp ? ' · ' + stamp : '');
+    return '<li class="edsep ' + ED[e][0] + '" aria-label="여기부터 ' + esc(label) + ' 갱신" title="여기부터 ' + esc(label) + ' 갱신">' + esc(label) + '</li>';
+  }
 
   /* ---------- 17-2: 하단 메인테마(날짜와 무관하게 계속 보는 핵심) ----------
      읽는 필드: main_themes[{theme_id, title, summary, updated_at, items[{issue_id, title, source, license, first_seen, last_updated, track}]}].
@@ -439,7 +451,7 @@
       '<span class="datewrap"><button type="button" class="datebtn" id="dateBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/></svg><span data-cal-label>' + esc(calLabel(E.date)) + '</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></span></div></div>' +
       '<div class="mast-double"></div>' +
       '<div class="mast-body"><div class="leadwrap"><span class="mast-kick">오늘의 지면</span><h2 class="mast-lead">' + esc(E.title) + '</h2>' +
-      (E.subtitle ? '<p class="mast-deck">' + esc(E.subtitle) + '</p>' : '') + status + (edBand(d) ? '<div class="mast-band">' + edBand(d) + '</div>' : '') + '</div>' +
+      (E.subtitle ? '<p class="mast-deck" title="' + esc(E.subtitle) + '">' + esc(E.subtitle) + '</p>' : '') + status + (edBand(d) ? '<div class="mast-band">' + edBand(d) + '</div>' : '') + '</div>' +
       (arr(d.headline_metrics).filter(function (m) { return ok(m.source_id, m.id); }).length ? '<section class="hmw"><div class="section-head"><h2>오늘의 숫자</h2><small>원자료 기준</small></div><ul class="hm" aria-label="오늘의 핵심 수치">' + arr(d.headline_metrics).filter(function (m) { return ok(m.source_id, m.id); }).slice(0, 4).map(function (m) {
       var s = srcById[m.source_id], arw = m.direction === 'up' ? '▲' : m.direction === 'down' ? '▼' : '–';
       var dirTxt = m.direction === 'up' ? '증가' : m.direction === 'down' ? '감소' : '보합';
@@ -458,10 +470,17 @@
     }).join('') + '</div>';
 
     /* 이슈 */
-    html += '<section class="pane" id="pane-issues" role="tabpanel" aria-labelledby="tab-issues"' + (UI.tab === 'issues' ? '' : ' hidden') + '><div class="iss"><div><ol class="idx" aria-label="이슈 색인">' +
-      cards.map(function (c, i) {
-        return '<li><button type="button" data-card="' + i + '" aria-current="' + (i === UI.card) + '" aria-label="' + (i + 1) + '번: ' + esc(c.title) + '"><span class="n">' + String(i + 1).padStart(2, '0') + '</span><span class="ca">' + esc(c.category) + '</span><span class="ti">' + esc(c.title) + '</span></button></li>';
-      }).join('') + '</ol></div><div class="cardbox">' +
+    /* 색인 — 카드 순서 그대로, 판본이 바뀌는 경계에만 구분선(edSep)을 끼운다 */
+    var idxItems = cards.map(function (c, i) {
+      return '<li><button type="button" data-card="' + i + '" aria-current="' + (i === UI.card) + '" aria-label="' + (i + 1) + '번: ' + esc(c.title) + '"><span class="n">' + String(i + 1).padStart(2, '0') + '</span><span class="ca">' + esc(c.category) + '</span><span class="ti">' + esc(c.title) + '</span></button></li>';
+    });
+    var idxHtml = '';
+    idxItems.forEach(function (li, i) {
+      idxHtml += li;
+      var cur = oneEd(cards[i]), nxt = i + 1 < cards.length ? oneEd(cards[i + 1]) : '';
+      if (cur && nxt && cur !== nxt) idxHtml += edSep(cards[i + 1], d);
+    });
+    html += '<section class="pane" id="pane-issues" role="tabpanel" aria-labelledby="tab-issues"' + (UI.tab === 'issues' ? '' : ' hidden') + '><div class="iss"><div><ol class="idx" aria-label="이슈 색인">' + idxHtml + '</ol></div><div class="cardbox">' +
       cards.map(function (c, i) {
         var t = c.three_step || {}, st = UI.step[c.id] || 0;
         return '<article class="card" id="' + esc(c.id) + '" data-step="' + st + '" aria-labelledby="t-' + esc(c.id) + '"' + (i === UI.card ? '' : ' hidden') + '>' +
