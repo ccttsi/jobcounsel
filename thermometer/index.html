@@ -384,6 +384,10 @@ html:not([data-jc-imm]) .jchm .rule{opacity:1}
   @keyframes thWrite{0%{opacity:.25;transform:translateY(4px)}100%{opacity:1;transform:none}}
   @keyframes thLift{0%,100%{transform:none}40%{transform:translateY(-4px)}}
 }
+/* 산업을 고르면 renderDetail()이 오른쪽 상세(#det)와 목록 카드를 통째로 다시 그린다. 공용 등장 모션
+   (prefs.js .jc-in)이 새 덩어리를 opacity 0에서 0.34초에 걸쳐 띄우므로 그대로 두면 상세 칸이 빈다 —
+   2026-12-26 CDP 프레임 실측: 잉크 4.87%→1.04%(1280)·6.22%→0.01%(390). */
+#main .jc-in{animation:none!important}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/brand.css">

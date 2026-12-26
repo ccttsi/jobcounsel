@@ -546,7 +546,12 @@ html[data-jc-imm] .art,html[data-jc-imm] .card,html[data-jc-imm] .fig,html[data-
   @keyframes emSnap{0%{transform:scale(1.18) rotate(-4deg)}60%{transform:scale(.95)}100%{transform:none}}
   @keyframes emLift{0%,100%{transform:none}40%{transform:translateY(-4px)}}
 }
-html[data-jc-imm] .art h3::after,html[data-jc-imm] .art h3::before,html[data-jc-imm] .pgs button,html[data-jc-imm] .keys li,html[data-jc-imm] .art-h .nx{animation:none!important}</style>
+html[data-jc-imm] .art h3::after,html[data-jc-imm] .art h3::before,html[data-jc-imm] .pgs button,html[data-jc-imm] .keys li,html[data-jc-imm] .art-h .nx{animation:none!important}
+/* 지면·기사를 넘기면 render()가 <main>(분류 띠·레일·본문·오른칸)을 통째로 다시 그린다. 공용 등장 모션
+   (prefs.js .jc-in)이 새 덩어리를 opacity 0에서 0.34초에 걸쳐(칸마다 34ms씩 늦게) 띄우므로 그대로 두면
+   전환 직후 본문이 빈다 — 2026-12-26 CDP 프레임 실측: 잉크 8.03%→0.73%(1280)·10.46%→0.49%(390). */
+#main .jc-in{animation:none!important}
+</style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
 <link rel="stylesheet" href="../assets/chart-labels.css">

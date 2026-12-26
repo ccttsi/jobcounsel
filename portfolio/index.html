@@ -584,6 +584,10 @@ html[data-jc-imm] .wk{height:auto}
   html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .mods button{animation:pfIdleLeader .9s ease-in-out both;animation-delay:var(--pd,0s)}
   html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .hero h1{animation:pfIdleTitle 1.4s linear both}
 }
+/* 장면을 고르면 goScene()이 모니터·타임라인·인스펙터를 다시 그린다. 공용 등장 모션(prefs.js .jc-in)이
+   새 덩어리를 opacity 0에서 0.34초에 걸쳐(칸마다 34ms씩 늦게) 띄우므로 그대로 두면 전환 직후 세 칸이
+   모두 빈다 — 2026-12-26 CDP 프레임 실측: 잉크 30.40%→0.40%(1280)·65.90%→0.56%(390). */
+#main .jc-in{animation:none!important}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
