@@ -255,8 +255,9 @@ html[data-jc-font="1"] .lead-line .dek-tx,html[data-jc-font="2"] .lead-line .dek
 @keyframes colInBack{from{opacity:.55;transform:translateX(-10px)}to{opacity:1;transform:none}}
 /* 카드 전환은 레일·본문·오른칸을 통째로 다시 그린다(renderRail·renderArticle·renderSide).
    공용 등장 모션(prefs.js .jc-in)은 새 덩어리를 opacity 0에서 0.34초에 걸쳐(칸마다 34ms씩 늦게) 띄우므로
-   그대로 두면 전환 직후 세 칸이 모두 비어 보인다 — 2026-12-26 CDP 프레임 실측: 01→09에서 본문 잉크 0%인
-   프레임이 36~186ms까지 11장, 09→04도 23~157ms 10장 이어졌다(전환 모션은 .art.turn·.dek-tx.swap이 맡는다). */
+   그대로 두면 전환 직후 세 칸이 모두 비어 보인다 — 2026-12-26 CDP 프레임 실측(1280×720, 클릭 후 ~16.7ms 간격):
+   01→09는 36.0~169.3ms 9프레임 본문 잉크 0.00%(186.0ms는 0.07%), 09→04는 23.3~156.6ms 9프레임 0.00%
+   (173.3ms는 0.06%). 전환 모션은 .art.turn·.dek-tx.swap이 맡는다. */
 #main .jc-in{animation:none!important}
 
 /* 오른쪽 칸 */
