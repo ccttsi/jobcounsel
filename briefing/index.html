@@ -321,11 +321,13 @@ ol.st li:last-child b{color:var(--acc)}
 .themes small{font-size:12px;color:var(--dim)}
 @media (max-width:599px){.themes small{display:none}}
 /* 큰 화면(≥1100): 「메인테마」 띠를 탭 줄 오른쪽 같은 줄에 앉힌다 — 탭 아래 한 줄을 따로 먹어 1280 화면 1.64장이던 것(C3-07) */
-@media (min-width:1100px){#main{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center}#main>*{grid-column:1/-1}#main>.tabs{grid-column:1;grid-row:2}#main>.themes{grid-column:2;grid-row:2;margin-top:0;align-self:center}}
+@media (min-width:1100px){#main{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center}#main>*{grid-column:1/-1}#main>.tabs{grid-column:1;grid-row:2}#main>.themes{grid-column:2;grid-row:2;margin-top:0;align-self:center;min-width:0;padding:6px 16px}}
 @media (min-width:1100px) and (max-width:1399px){.themes small{display:none}}
 @media (min-width:1100px){body .wrap{padding-bottom:8px}}
-.th-list{display:flex;flex-wrap:wrap;gap:6px}
-.th-b{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--panel);font-size:14px;line-height:1.25}
+/* 2026-12-26: 오른쪽 끝 칩 글자가 띠 경계에 붙어 잘린 듯 보이던 것 — 칩은 줄어들지 않고(flex:none) 제 폭을 지키고,
+   큰 화면(≥1100) 띠 안쪽 여백을 10→16px로 늘려 마지막 칩과 점선 테두리 사이에 숨 쉴 자리를 둔다 */
+.th-list{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.th-b{display:inline-flex;flex:none;max-width:100%;align-items:center;gap:6px;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--panel);font-size:14px;line-height:1.25}
 .th-b b{font-weight:850}
 .th-b span{font-size:12px;color:var(--dim)}
 /* 테마 시트: 아래에서 올라온다(transform만) */
