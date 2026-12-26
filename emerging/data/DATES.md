@@ -1276,3 +1276,26 @@
 - **지면당 기사 수**: 열두 지면 모두 3건(그날 축에 맞는 공표분만 실었다). 트랙 A 36건·B 0건(공공누리 제1유형 35건·제0유형 1건). 도표 7개(04-27 나노기술 수준, 04-22 베트남 태양광·풍력 설비, 04-22 배차 최적화 효과, 04-16 신규 기후기술 과제 예산, 04-15 네이버 AI 데이터센터 사업 자금, 04-15 열에너지 비중, 04-13 출력제어 횟수)는 모두 원문에 공표된 값만 썼고 X축 이름표는 4개 이하로 두었다.
 - **새 직무 프로필**: 새로 만든 프로필은 없고 기존 프로필 70종을 그대로 썼다(`j-pd`·`j-content-ai`·`j-bizdev`·`j-aidc-permit`·`j-net-engineer`·`j-airan-integration`·`j-ip-examiner`·`j-ip-ai-search-pm`·`j-data`·`j-ai-ready-data`·`j-smartfarm`·`j-agri-ai-engineer`·`j-agritech-cx`·`j-trade-ops`·`j-public-ax`·`j-grid`·`j-grid-plan`·`j-geo-ai-planner`·`j-ai-city-planner`·`j-it`·`j-dc-facility`·`j-ai-dc-ops`·`j-ai-infra-procurement`·`j-energy-analyst`·`j-heatpump-cert-eng`·`j-rf`·`j-science-talent-policy`·`j-bio-process-engineer`·`j-bio-cluster-mgr`·`j-energy-research-eng`·`j-ccus-ops`·`j-logist`·`j-logistics-ax-consultant`·`j-researcher`·`j-quantum-app`·`j-quantum`·`j-robot-si`·`j-physical-ai-field-eng`·`j-nurse`·`j-dh-coord`·`j-medai-ops`·`j-service-planner`·`j-energy-dev`·`j-water-digital`·`j-logistics-auto`·`j-chip-designer`·`j-power-test`·`j-synbio`·`j-vc-reviewer`·`j-deeptech-seed-pm`·`j-privacy-officer`·`j-ai-user-rights`·`j-regen-clinical-coord`·`j-celltherapy-clinical-pm`·`j-construct`·`j-hrd-manager`·`j-edu-ai-program-ops`·`j-sw-dev`·`j-agentic-svc`·`j-agent-builder`·`j-nano-process`·`j-extreme-material-test-eng`·`j-semicon-process-eng`·`j-npu-sw`·`j-ondevice-ai-chip`·`j-marine-engineer`·`j-marine-smr-safety`·`j-smr-lic`·`j-loc-energy`·`j-power-contract`).
 - **호수 재매김**: 지면 열두 장을 끼워 넣으면서 이후 지면의 `edition.no`를 날짜 순서로 다시 매겼다(2026-04-09 = 84호, 2026-04-29 = 98호, 2026-12-26 = 286호, `emerging.json`의 `archive_index`·`archive_dates`도 함께 다시 만들었다). 이 문서 앞부분에 적힌 「N호」는 그 지면을 쓸 때의 번호다.
+
+
+## 59. 2026-12-27 지면(287호)의 날짜 근거 (12-27 오전)
+
+지면 날짜는 2026-12-27(일), 287호다(286호 다음, 누적 287지면·884건). 수집 시각은 12-27 08:10~08:28 KST다. **지면 날짜의 48시간 창(2026-12-25~12-27)** 안에서 아직 어느 지면에도 싣지 않은 신산업 공표분을 골랐다(286호도 지면 날짜 12-26의 48시간 창 12-24~12-26을 같은 방식으로 적용했다). 토·일요일이라 중앙부처 보도자료가 신산업 축에서 사실상 없었고, 12-25(금) 공표분 1건과 12-26·12-27 공표분 6건을 실었다.
+
+- **중앙부처·지자체 확인(12-27 08:10~08:20 KST)**: korea.kr 보도자료 목록 최신은 12-26 문화체육관광부 「반디돌봄센터 찾은 강유정 장관」(예술인 자녀돌봄, 신산업 아님) 1건이고 12-25 5건(구제역 추가확인·한파 위기경보·한일 외교장관 통화·기획예산처 보도설명·진도 해양오염 긴급지시)은 모두 신산업 축이 아니다. 12-27 08:10 기준 신규 보도자료 0건. korea.kr 부처 브리핑은 12-26 산업통상부 정례브리핑 1건(12-21 브리핑 기록)뿐이고, 과기정통부 게시판 최신 12-24, 우주항공청 최신 12-18, 서울시 12-25~26 한파 일일상황보고·경기도 12-26 한파·12-27 3건(생활정책 안내·보호수 재선충병·경기도서관)도 신산업이 아니다.
+- **Track A 0건·Track B 7건**: 48시간 창 안에서 공공누리 제1유형 등 재가공 허용 표기를 원문에서 직접 확인한 신산업 자료가 없었다. 7건 모두 언론 보도(PRESS)로, 본문을 옮기지 않고 확인된 사실·수치만 새 문장으로 썼으며 원문 링크를 병기했다.
+
+| 기사 | 출처(`published`) | 확인한 곳과 표기 |
+|---|---|---|
+| 1. 일본 5년 160조 엔 성장전략 | `src_aitoday_jp_growth2026`(AI투데이, 2026-12-26) | 기사 머리 「2026년 12월 26일」, 본문 「일본 정부가 25일 각의에서 … 「일본 성장전략 실행계획」을 의결」. 12-25 각의결정·12-26 보도. 언론사 기사 → Track B(PRESS) |
+| 2. 일본 2027회계연도 예산 AI·반도체·로봇 1조9,815억 엔 | `src_vlsi_jp_budget2027`(VLSI Korea, 2026-12-27) | 기사 머리 「2026.12.27 06:32 KST 수정 2026.12.27 07:05 KST」, 본문 「2026년 12월 25일 각의결정한 2027회계연도 예산안」·「일본 재무성 2027회계연도 예산안 문서 2건으로 확인」. 12-25 각의결정·12-27 보도. Track B(PRESS) |
+| 3. 관세청 세관신고 웹 AI 해킹 86만 명 | `src_yna_customs_aihack2026`(연합뉴스, 2026-12-25) | 기사 「송고 2026-12-25 15:24」, 본문 「관세청은 25일 보도자료를 통해」. 관세청 자체 보도자료 게시판(bbsId=1362) 목록 최신은 12-23(6703)이라 원문 페이지의 공공누리 표기는 직접 확인하지 못함 → Track B(PRESS) |
+| 4. 李대통령 국민 AI 역량 교육·학습비 지급 구상 | `src_newspim_pres_ai_edu2026`(뉴스핌, 2026-12-26) | 기사 「기사입력 2026년 12월 26일 11:33」, 본문 「이 대통령은 26일 자신의 엑스(X·옛 트위터)에 올린 글에서」. 12-26 대통령 X 글. Track B(PRESS) |
+| 5. KIAT 에너지신산업 예산 37조·사업화 0.3% | `src_yna_kiat_energy_newdeal2026`(연합뉴스, 2026-12-26) | 기사 「송고 2026-12-26 08:13」, 본문 「26일 한국산업기술진흥원(KIAT)의 '2026년도 에너지신산업 메가트렌드 동향 분석' 보고서를 보면」. 보고서 원문 페이지는 확인하지 못해 Track B(PRESS) |
+| 6. 인천공항 화물기 정비고 운영 개시 | `src_yna_incheon_mro2026`(연합뉴스, 2026-12-27) | 기사 「송고 2026-12-27 07:27」, 본문 「27일 인천국제공항공사에 따르면 … 지난 24일부터 본격적인 운영에 들어갔다」. 12-27 공사 설명. Track B(PRESS) |
+| 7. SOOP 휴머노이드 '수퍼스' 공개 | `src_yna_soop_supers2026`(연합뉴스, 2026-12-26) | 기사 「송고 2026-12-26 18:31」, 본문 「서수길 SOOP 최고비전책임자(CVO)는 26일 서울 마포구 상암 SOOP 콜로세움에서 열린 '2026 SOOP 스트리머 대상'에서 … 공개했다」. 12-26 행사. Track B(PRESS) |
+
+- **뺀 자료(창 밖·발표일 불일치)**: KISTEP 기술동향브리프 「국가 첨단기술 보호 동향과 대응 전략」(등록 12-22), 부산지방중소벤처기업청 '5극3특 성장엔진 사업화'(원 발표 12-23), 전북 K-푸드 1,238억(12-24), 제주 미래산업 1,022억(12-24), 서울 양자클러스터 524억(12-21), 세종 3대 클러스터(12-02)는 48시간 창 밖이거나 이미 지난 발표라 뺐다. 중국 세이디연구원(CCID) 구현지능 전망(12-26 발표 보도)·UBTECH 워커 S3 5,000대(12-26)·즈위안로봇 테마파크 600대(12-26)·신쯔광 톈성 1호(12-26)는 2차 보도 뉴스레터에서만 확인돼 원문·발표 주체를 직접 확인할 수 없어 넣지 않았다.
+- **중복 확인**: 7개 출처의 주제어(일본 성장전략·일본 2027 예산·세관신고 웹·국민 AI 역량 교육·에너지신산업 메가트렌드·인천공항 화물기 정비고·SOOP 수퍼스)를 `emerging/data/archive/*.json` 전체(이번 지면 제외)와 `briefing/data/`에 대조해 기수록 0건을 확인했다.
+- **지면 요약**: 기사 7건 — 4차 3(ai·security·energy) · 2차 2(semicon·robotics) · 3차 2(edu·logistics) · 1차 0. 트랙 A 0건·B 7건. 도표 4개(일본 5년 분야별 투자, 일본 2027 단년도 예산, 인천공항 정비고 고용, 에너지신산업 예산 배분) 모두 원문에 공표된 값만 썼고 X축 이름표는 4개 이하(3·3·2·2개)다.
+- **새 직무 프로필 5종**: `j-ai-literacy-voucher-ops`(국민 AI 학습비·교육성과 정산 담당자) · `j-aircraft-mechanic`(항공기 정비사, 기존 직무) · `j-aero-mro-planner`(항공기 MRO 입고·정비 계획 담당자) · `j-energy-policy-budget-analyst`(에너지신산업 정책·예산 분석가) · `j-broadcast-robot-ops`(방송용 휴머노이드 운영·연출 담당자). 기존 프로필 22종을 그대로 쓰거나 `next_roles`를 보완해 27종 모두 넥스트 롤 랩 가설을 갖추게 했다(`j-robot-sw-engineer`·`j-maint`·`j-aero-cert`에 1개씩 추가).
