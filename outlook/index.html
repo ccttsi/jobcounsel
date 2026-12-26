@@ -87,7 +87,8 @@ html[data-jc-font="1"] .lead-line .dek-tx,html[data-jc-font="2"] .lead-line .dek
   html[data-jc-font="1"] .lead-line .dek-tx,html[data-jc-font="2"] .lead-line .dek-tx{height:1.5em}
 }
 @keyframes dekIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
-.lead-line .dek-tx.swap{animation:dekIn .26s cubic-bezier(.2,.9,.3,1)}
+@keyframes dekSwap{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:none}}
+.lead-line .dek-tx.swap{animation:dekSwap .2s cubic-bezier(.2,.9,.3,1)}
 
 /* ── 지면 ── */
 .grid{display:grid;gap:12px;margin-top:10px}
@@ -248,10 +249,10 @@ html[data-jc-font="1"] .lead-line .dek-tx,html[data-jc-font="2"] .lead-line .dek
 .pn button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 14px;border:1px solid var(--line-2);border-radius:11px;background:var(--panel);font-size:13px;font-weight:800}
 .pn button[disabled]{opacity:.35;cursor:default}
 .art-f .pn{margin-left:auto}
-.art.turn{animation:colIn .28s cubic-bezier(.2,.9,.3,1)}
+.art.turn{animation:colIn .22s cubic-bezier(.2,.9,.3,1)}
 .art.turn.back{animation-name:colInBack}
-@keyframes colIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
-@keyframes colInBack{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@keyframes colIn{from{opacity:.55;transform:translateX(10px)}to{opacity:1;transform:none}}
+@keyframes colInBack{from{opacity:.55;transform:translateX(-10px)}to{opacity:1;transform:none}}
 
 /* 오른쪽 칸 */
 .side{display:none}
@@ -261,10 +262,10 @@ html[data-jc-font="1"] .lead-line .dek-tx,html[data-jc-font="2"] .lead-line .dek
 .note{margin:0;font-size:11.5px;line-height:1.55;color:var(--dim)}
 .note b{color:var(--ink);font-weight:800}
 .bars{list-style:none;margin:0;padding:0;display:grid;gap:5px}
-.bars li{display:grid;grid-template-columns:44px minmax(0,1fr) 22px;gap:6px;align-items:center;font-size:11px;color:var(--muted)}
+.bars li{display:grid;grid-template-columns:44px minmax(0,1fr) 30px;gap:6px;align-items:center;font-size:11px;color:var(--muted)}
 .bars .tr{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
 .bars .tr i{display:block;height:100%;border-radius:3px;background:var(--acc);transform-origin:0 50%}
-.bars b{text-align:right;font-weight:800;color:var(--ink)}
+.bars b{text-align:right;font-weight:800;color:var(--ink);white-space:nowrap}
 .toc{list-style:none;margin:0;padding:0;display:grid;gap:1px}
 .toc button{display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px;width:100%;min-height:44px;padding:5px 4px;border-radius:8px;font-size:12.5px;line-height:1.4;text-align:left;color:var(--muted)}
 .toc button b{color:var(--dim);font-size:11.5px}
