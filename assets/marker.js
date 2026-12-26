@@ -449,8 +449,9 @@
     '@media (hover:hover) and (pointer:fine){.fab:hover{opacity:1}}',
     /* 집중 보기에서 쉬는 동안(assets/prefs.js가 data-jc-idle을 단다)은 더 물러나 있는다 */
     ':host([data-jc-idle]) .fab[data-mode="off"]:not([aria-expanded="true"]){opacity:.16}',
-    /* 손가락으로 쓰는 화면에서는 쉬는 동안 오른쪽 가장자리로 반쯤 물러나 본문·단추를 덜 가린다(서랍 탭처럼 걸쳐 있는 자리 — 일부러 그렇게 둔다). */
-    '@media (hover:none),(max-width:700px){.fab{width:46px;height:46px;border-radius:15px}.fab.rest{transform:translateX(52%)}.fab.rest:active{transform:translateX(52%) scale(.94)}}',
+    /* 손가락으로 쓰는 화면에서는 조금 작게(46px). 2026-12-27: 쉬는 동안 오른쪽 밖으로 52% 밀어내던 것(화면 경계 8px 잘림 — 실화면 QA)
+       은 없애고 화면 안쪽(오른쪽 16px)에 온전히 둔다. */
+    '@media (hover:none),(max-width:700px){.fab{width:46px;height:46px;border-radius:15px}}',
     '@media (prefers-reduced-motion:reduce){.fab{transition:none}}',
     '.fab svg{width:26px;height:26px;transform:rotate(-8deg)}',
     '.fab .cnt{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--acc);color:#fff;font-size:11px;font-weight:700;line-height:20px;text-align:center}',
@@ -860,18 +861,24 @@
     if (window.JC_BUSY && liftTries < 12) { liftTries++; clearTimeout(liftT); liftT = setTimeout(lift, 200); return; }
     liftTries = 0;
     if (!uiHost) return;
-    var x = innerWidth - 40, y = innerHeight - 6, l = 0;
-    var els = d.elementsFromPoint ? d.elementsFromPoint(x, y) : [];
+    var y = innerHeight - 6, l = 0;
+    /* 2026-12-27: 오른쪽 한 점(innerWidth-40)만 보면 본문 폭에 맞춰 좁아진 바다 「이어 보기」 바(데칼코마니: 49~1487)를
+       놓친다. 화면 바닥의 왼쪽·가운데·오른쪽을 함께 본다. */
+    var xs = [innerWidth - 40, Math.round(innerWidth * 0.5), Math.round(innerWidth * 0.3), Math.round(innerWidth * 0.7)];
+    for (var xi = 0; xi < xs.length; xi++) {
+    var els = d.elementsFromPoint ? d.elementsFromPoint(xs[xi], y) : [];
     for (var i = 0; i < els.length; i++) {
       var el = els[i]; if (el === uiHost || el === layerHost || el === d.body || el === root) continue;
       var cs = getComputedStyle(el);
-      if ((cs.position === 'fixed' || cs.position === 'sticky') && cs.visibility !== 'hidden' && cs.display !== 'none' && cs.pointerEvents !== 'none' && cs.opacity !== '0') {
+      /* 2026-12-27: 스크롤이 없는 셸의 바닥 「이어 보기」 바(flex 흐름)는 next.js가 data-jc-bottombar를 달아 둔다 */
+      if ((cs.position === 'fixed' || cs.position === 'sticky' || el.hasAttribute('data-jc-bottombar')) && cs.visibility !== 'hidden' && cs.display !== 'none' && cs.pointerEvents !== 'none' && cs.opacity !== '0') {
         var r = el.getBoundingClientRect();
         var minW = innerWidth * (cs.position === 'sticky' ? 0.85 : 0.55);
         if (r.height > 0 && r.height <= Math.min(120, innerHeight * 0.22) && r.width >= minW && r.bottom >= innerHeight - 2) {
           l = Math.max(l, innerHeight - r.top);
         }
       }
+    }
     }
     uiHost.style.setProperty('--lift', Math.round(l) + 'px');
   }

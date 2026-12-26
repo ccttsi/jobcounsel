@@ -7,9 +7,9 @@
  *
  * 모양
  *   비서 단추(.jca-launch, assets/assistant.css)를 **거울처럼 뒤집은** 값이다:
- *   같은 52×56, 같은 18px 위 둥글기, 같은 1px 테두리(아래는 없음), 같은 불투명 종이 바탕,
- *   평소 화면 아래로 30px 걸쳐 있고(투명도 .26) 손이 닿으면 솟아오르며 이름표가 옆으로 펼쳐진다.
- *   자리만 왼쪽이다 — right 대신 left를 같은 식(max(12px, safe) + 52 + 8)으로 잡아
+ *   같은 52×56, 같은 18px 둥글기, 같은 1px 테두리, 같은 불투명 종이 바탕,
+ *   화면 안쪽(아래 16px)에 온전히 서 있고(투명도 .26) 손이 닿으면 살짝 뜨며 이름표가 옆으로 펼쳐진다(2026-12-27).
+ *   자리만 왼쪽이다 — right 대신 left를 같은 식(max(16px, safe) + 52 + 12)으로 잡아
  *   비서 단추와 **화면 가운데를 기준으로 정확히 마주 본다**.
  *   테마는 밝게·세피아·어둡게 셋을 비서와 같은 값으로 직접 잡는다(사이트 토큰 --panel이 어두운 테마에서 반투명이라).
  *
@@ -72,8 +72,8 @@ html[data-jc-tone="sepia"][data-theme="light"] .jcf-panel {
 
 .jcf-launch {
   position: fixed;
-  left: calc(max(12px, env(safe-area-inset-left)) + 52px + 8px);
-  bottom: calc(max(0px, env(safe-area-inset-bottom)) + var(--jcf-lift, 0px) + var(--jca-lift, 0px));
+  left: calc(max(16px, env(safe-area-inset-left)) + 52px + 12px);
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + var(--jcf-lift, 0px) + var(--jca-lift, 0px));
   z-index: 2147483100;
   display: inline-flex;
   align-items: center;
@@ -83,8 +83,7 @@ html[data-jc-tone="sepia"][data-theme="light"] .jcf-panel {
   height: 56px;
   padding: 0;
   border: 1px solid var(--_line2);
-  border-bottom: 0;
-  border-radius: 18px 18px 0 0;
+  border-radius: 18px;
   background: var(--_paper);
   box-shadow: var(--_shadow);
   color: var(--_ink);
@@ -92,7 +91,7 @@ html[data-jc-tone="sepia"][data-theme="light"] .jcf-panel {
   letter-spacing: -.01em;
   cursor: pointer;
   overflow: hidden;
-  transform: translateY(12px); /* 보이는 띠 44px — 반쯤 잘려 보이지 않게(2026-12-14 QA) */
+  transform: none; /* 2026-12-27: 화면 아래로 걸쳐 잘리지 않고 안쪽에 온전히 선다 */
   transform-origin: 50% 100%;
   opacity: .26;
   transition: transform .24s cubic-bezier(.2, .9, .3, 1), opacity .18s ease,
@@ -110,7 +109,7 @@ html[data-jc-tone="sepia"][data-theme="light"] .jcf-panel {
 /* 마우스가 있는 화면에서만 호버로 솟는다(터치에서 호버가 눌린 뒤 남지 않게). */
 @media (hover: hover) and (pointer: fine) {
   .jcf-launch:hover {
-    transform: translateY(0);
+    transform: translateY(-2px);
     opacity: 1;
     width: auto;
     padding: 0 15px 0 18px;
@@ -120,7 +119,7 @@ html[data-jc-tone="sepia"][data-theme="light"] .jcf-panel {
 }
 .jcf-launch:focus-visible,
 .jcf-launch:active {
-  transform: translateY(0);
+  transform: translateY(-2px);
   opacity: 1;
 }
 .jcf-launch:focus-visible {
@@ -133,16 +132,14 @@ html[data-jc-tone="sepia"][data-theme="light"] .jcf-panel {
 .jcf-launch:focus-visible .jcf-launch-x { max-width: 140px; opacity: 1; }
 .jcf-launch:active { transform: translateY(0) scale(.98); }
 .jcf-launch[hidden] { display: none; }
-/* 바닥에 고정 띠가 있어 단추가 그 위로 비켜 앉으면, 아래로 걸치지 않고 온전히 서서 띠를 덮지 않는다 */
+/* 바닥에 고정 띠가 있어 단추가 그 위로 비켜 앉으면, 띠 높이만큼 올라가 선다 */
 .jcf-launch.is-lifted { transform: none; }
-.jcf-launch.is-lifted svg { transform: none; }
 .jcf-launch svg {
   width: 21px;
   height: 21px;
   display: block;
   flex: none;
-  /* 걸쳐 있을 때는 보이는 44px 띠 가운데에 아이콘이 오게 위로 6px 올려 둔다 */
-  transform: translateY(-6px);
+  transform: none;
   transition: transform .24s cubic-bezier(.2, .9, .3, 1);
 }
 .jcf-launch:hover svg,
@@ -154,7 +151,8 @@ html[data-jc-tone="sepia"][data-theme="light"] .jcf-panel {
 .jcf-bar {
   position: fixed;
   left: max(10px, env(safe-area-inset-left));
-  bottom: calc(max(66px, var(--jcf-lift, 0px) + 8px) + env(safe-area-inset-bottom));
+  /* 카드덱 단추(아래 16px + 높이 56px) 위로 8px 띄운다 — 2026-12-27 단추가 안쪽으로 온 만큼 함께 올림 */
+  bottom: calc(max(80px, var(--jcf-lift, 0px) + 80px) + env(safe-area-inset-bottom));
   z-index: 2147483100;
   display: flex;
   align-items: center;
@@ -232,7 +230,8 @@ html[data-jc-tone="sepia"][data-theme="light"] .jcf-panel {
 .jcf-panel {
   position: fixed;
   left: max(10px, env(safe-area-inset-left));
-  bottom: calc(max(120px, var(--jcf-lift, 0px) + 62px) + env(safe-area-inset-bottom));
+  /* 슬림 바(80px + 높이 48px) 위로 6px 띄운다 */
+  bottom: calc(max(134px, var(--jcf-lift, 0px) + 134px) + env(safe-area-inset-bottom));
   z-index: 2147483300;
   display: flex;
   flex-direction: column;

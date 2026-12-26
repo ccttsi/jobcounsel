@@ -268,15 +268,12 @@ a{color:inherit}
 .stage .scroll{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent);padding-bottom:40px}
 /* 「이어 보기」 바(assets/next.js .jc-next.jc-next-one — body 스크롤이 없는 이 화면에서만 앱 바닥에 붙는다):
    좌우 여백이 0이라 라벨이 화면 끝에 붙어 잘려 보이고, 모바일 규칙(.jc-next-k{flex:0 0 100%})이
-   nowrap과 겹쳐 라벨이 전폭을 차지해 칩이 화면 밖으로 밀리고, 하단 「상담 플로우」(.jcf-launch)·
-   「자료실 비서」(.jca-launch) 탭이 칩 위에 겹치던 것. */
+   nowrap과 겹쳐 라벨이 전폭을 차지해 칩이 화면 밖으로 밀리던 것.
+   2026-12-27: 플로팅 단추(「상담 플로우」·「자료실 비서」·도구함 연필)는 이제 이 바를 화면 바닥 띠로
+   알아보고(lift) 바 높이만큼 위로 비켜 앉는다 — 전에 탭 자리를 비워 두던 좌우 여백·모바일 아래 50px은
+   걷어냈다. */
 #stage + .jc-next{padding-left:16px!important;padding-right:16px!important}
-#stage + .jc-next .jc-next-k{flex:0 0 auto;margin:0 66px 0 0} /* 16+45+66+8=135px: 왼쪽 탭(72~124px) 자리를 비운다 */
-@media (min-width:600px){#stage + .jc-next{padding-right:132px!important}} /* 오른쪽 비서 탭·형광펜 자리 */
-@media (max-width:599px){
-  #stage + .jc-next{padding-bottom:50px}
-  #stage + .jc-next .jc-next-k{margin-right:4px}
-}
+#stage + .jc-next .jc-next-k{flex:0 0 auto;margin:0 4px 0 0}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
