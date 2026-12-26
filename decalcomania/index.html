@@ -29,7 +29,9 @@ document.documentElement.setAttribute('data-theme',t);})();
   --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
   /* 크기: 8의 배수 간격, 글자 13·17·21·27(1.25배) */
   --fs-s:13px;--fs-b:17px;--fs-m:21px;--fs-l:27px;
-  --fold:24px;--peek:clamp(72px,12.7%,96px);
+  /* 2026-12-26: 접는 선 실제 두께는 44px 터치 규칙(#fold.fold{min-height:44px})이 정한다 —
+     판 높이 계산(calc(100% - var(--fold) - var(--peek)))이 24px로 잡아 미리보기 판에서 칩이 20px 잘리던 것 */
+  --fold:44px;--peek:clamp(72px,12.7%,96px);
   color-scheme:light;
 }
 :root[data-theme="dark"]{
@@ -91,7 +93,7 @@ a{color:inherit}
 .scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px}
 .wrap{max-width:640px}
 .stage:not(.flip) #paneJob .content,.stage.flip #paneDept .content{opacity:.16;pointer-events:none}
-.peek{display:none;position:absolute;inset:0;z-index:2;background:var(--glass);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);padding:8px 16px;flex-direction:column;justify-content:center;gap:4px;cursor:pointer}
+.peek{display:none;position:absolute;inset:0;z-index:2;background:var(--glass);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);padding:4px 16px;flex-direction:column;justify-content:center;gap:2px;cursor:pointer}
 .stage:not(.flip) #peekJob,.stage.flip #peekDept{display:flex}
 .plabel{font-size:var(--fs-s);font-weight:700;display:flex;align-items:center;gap:6px}
 #peekJob .plabel{color:var(--job)}#peekDept .plabel{color:var(--dept)}
@@ -243,7 +245,9 @@ a{color:inherit}
   .fold::before{left:50%;right:auto;top:8px;bottom:8px;border-top:0;border-left:1px dashed var(--line-2)}
   .fold::after,.handle{display:none}
   .stamp{max-width:none;max-height:42%;writing-mode:vertical-rl;padding:8px 3px}
-  #paneDept .crumbs{order:0;border-top:0;border-bottom:1px solid var(--line)}
+  /* 2026-12-26: order:0은 .scroll와 같은 순서값이라 DOM 차례(스크롤 뒤→판 아래)로 남았다. 넓은 화면에서는
+     오른쪽 직업트리 경로처럼 판 위에 두라고 아래 테두리로 바꿔 둔 규칙이었으므로 order:-1로 바로잡는다. */
+  #paneDept .crumbs{order:-1;border-top:0;border-bottom:1px solid var(--line)}
   .scroll{padding:24px}
   #paneDept .wrap{margin-left:auto}
 }
@@ -255,6 +259,24 @@ a{color:inherit}
    새 덩어리를 opacity 0에서 0.34초에 걸쳐 띄우므로 그대로 두면 고른 직후 두 판이 빈다 —
    2026-12-26 CDP 프레임 실측: 잉크 2.65%→0.04%(1280)·3.03%→0.13%(390). */
 #stage .jc-in{animation:none!important}
+/* 2026-12-26(박뮤 실화면 관찰 후속): 좁은 화면에서 상세의 「개설 대학」 지역 필터 줄(.filt, 가로 542px)이
+   .content의 최소 폭을 454px로 밀어올려 제목·경로 칩·본문 좌우가 30~47px씩 잘리던 것 — 판 폭을 화면 안에 가둔다. */
+.pane .content{max-width:100%}
+/* 판 아래(넓은 화면은 앱 아래 「이어 보기」 바)에 닿는 스크롤 끝이 본문 제목(「학과 특성」 등)을 경계에서
+   반 토막 내던 것 — 스크롤 칸 아래 끝을 옅게 지워 바에 닿기 전에 사라지게 한다. 끝까지 내렸을 때는
+   흐려지지 않도록 지움 폭(22px)보다 넉넉한 아래 여백을 둔다. */
+.stage .scroll{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent);padding-bottom:40px}
+/* 「이어 보기」 바(assets/next.js .jc-next.jc-next-one — body 스크롤이 없는 이 화면에서만 앱 바닥에 붙는다):
+   좌우 여백이 0이라 라벨이 화면 끝에 붙어 잘려 보이고, 모바일 규칙(.jc-next-k{flex:0 0 100%})이
+   nowrap과 겹쳐 라벨이 전폭을 차지해 칩이 화면 밖으로 밀리고, 하단 「상담 플로우」(.jcf-launch)·
+   「자료실 비서」(.jca-launch) 탭이 칩 위에 겹치던 것. */
+#stage + .jc-next{padding-left:16px!important;padding-right:16px!important}
+#stage + .jc-next .jc-next-k{flex:0 0 auto;margin:0 66px 0 0} /* 16+45+66+8=135px: 왼쪽 탭(72~124px) 자리를 비운다 */
+@media (min-width:600px){#stage + .jc-next{padding-right:132px!important}} /* 오른쪽 비서 탭·형광펜 자리 */
+@media (max-width:599px){
+  #stage + .jc-next{padding-bottom:50px}
+  #stage + .jc-next .jc-next-k{margin-right:4px}
+}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
