@@ -172,7 +172,7 @@
     var s = st.reflect, c = reflectSrc();
     var chips = D.reflectCases.map(function (x) { return '<button type="button" class="fb" data-rc="' + x.id + '" aria-pressed="' + (s.c === x.id) + '">' + esc(x.who) + '</button>'; }).join('')
       + '<button type="button" class="fb" data-rc="mine" aria-pressed="' + (s.c === 'mine') + '">직접 넣기</button>';
-    var body = '<div class="filt" id="rcase" role="group" aria-label="연습할 하소연 고르기">' + chips + '</div>';
+    var body = '<div class="filt" data-jc-xcue id="rcase" role="group" aria-label="연습할 하소연 고르기">' + chips + '</div>';
     if (s.c === 'mine') body += '<label class="lb" for="rMine">내담자가 한 말(실명·연락처 등 개인정보는 넣지 마세요)</label><textarea id="rMine" class="ta" rows="4" placeholder="예: 요즘 아무것도 손에 안 잡혀요. 지원서를 열었다가 그냥 닫아요.">' + esc(s.mine) + '</textarea>';
     var all = c.s.join(' ');
     var key = s.c;
@@ -250,7 +250,7 @@
     var s = st.question;
     var body = '<label class="lb" for="qIn">평소 하는 질문을 넣어 보세요</label>'
       + '<div class="inrow"><input id="qIn" class="in" type="text" enterkeyhint="go" autocomplete="off" placeholder="예: 왜 회사를 그만두셨어요?" value="' + esc(s.q) + '"><button type="button" class="btn btn-p" data-qgo>살펴보기</button></div>'
-      + '<div class="filt" role="group" aria-label="예로 넣어 보기"><span class="filt-l">예로 넣기</span>' + D.questionBank.slice(0, 10).map(function (p) { return '<button type="button" class="fb" data-qex="' + esc(p.c) + '">' + esc(p.c) + '</button>'; }).join('') + '</div>'
+      + '<div class="filt" data-jc-xcue role="group" aria-label="예로 넣어 보기"><span class="filt-l">예로 넣기</span>' + D.questionBank.slice(0, 10).map(function (p) { return '<button type="button" class="fb" data-qex="' + esc(p.c) + '">' + esc(p.c) + '</button>'; }).join('') + '</div>'
       + '<div id="qOut" aria-live="polite">' + (s.q.trim() ? qReport(s.q.trim()) + relatedBlock(s.q, { n: 4, sig: false }) : '') + '</div>';
     var frames = '<section class="blk" id="qframes"><h3>목적별 열린 질문 틀</h3><div class="frm">' + D.questionFrames.map(function (f) {
       return '<div><b>' + esc(f.k) + '</b>' + f.q.map(function (x) { return '<span class="phr-t">' + esc(x) + '</span>'; }).join('') + '</div>';
@@ -277,7 +277,7 @@
   function toolCushion() {
     var s = st.cushion;
     var body = '<p class="step"><b>1</b> 전하려는 말을 넣으면 걸리는 표현을 짚어 드립니다.</p>'
-      + '<div class="filt" role="group" aria-label="상황 고르기">' + D.cushionCases.map(function (c) { return '<button type="button" class="fb" data-cc="' + c.id + '" aria-pressed="' + (s.case === c.id) + '">' + esc(c.k) + '</button>'; }).join('') + '</div>'
+      + '<div class="filt" data-jc-xcue role="group" aria-label="상황 고르기">' + D.cushionCases.map(function (c) { return '<button type="button" class="fb" data-cc="' + c.id + '" aria-pressed="' + (s.case === c.id) + '">' + esc(c.k) + '</button>'; }).join('') + '</div>'
       + '<textarea id="cIn" class="ta" rows="2" placeholder="예: 서류가 틀렸어요. 다시 떼 오세요.">' + esc(s.t) + '</textarea>'
       + '<div class="acts"><button type="button" class="btn btn-p" data-cgo>살펴보기</button></div>'
       + '<div id="cOut" aria-live="polite">' + (s.t.trim() ? cReport(s.t.trim()) + relatedBlock(s.t, { n: 4, sig: false }) : '') + '</div>';
@@ -353,7 +353,7 @@
   }
   function toolCloud() {
     var s = st.cloud;
-    var body = '<div class="filt" role="group" aria-label="연습할 말 고르기">' + D.cloudCases.map(function (c) { return '<button type="button" class="fb" data-mc="' + c.id + '" aria-pressed="' + (s.c === c.id) + '">' + esc(c.who) + '</button>'; }).join('')
+    var body = '<div class="filt" data-jc-xcue role="group" aria-label="연습할 말 고르기">' + D.cloudCases.map(function (c) { return '<button type="button" class="fb" data-mc="' + c.id + '" aria-pressed="' + (s.c === c.id) + '">' + esc(c.who) + '</button>'; }).join('')
       + '<button type="button" class="fb" data-mc="mine" aria-pressed="' + (s.c === 'mine') + '">직접 넣기</button></div>'
       + '<label class="lb" for="mIn">내담자가 한 말</label><textarea id="mIn" class="ta" rows="4" placeholder="상담 중 들은 말을 옮겨 적어 보세요. 실명·연락처 등 개인정보는 넣지 마세요.">' + esc(s.t) + '</textarea>'
       + '<div class="acts"><button type="button" class="btn btn-p" data-mgo>구름 띄우기</button></div><div id="mOut" aria-live="polite">' + (s.t.trim() ? cloudReport(s.t.trim()) + relatedBlock(s.t, { n: 4, title: '이 말과 가까운 카드·표현', sig: false, heat: false }) : '') + '</div>';
@@ -514,7 +514,7 @@
     var q = st.home.q;
     return '<section class="find" aria-label="아무 말이나 넣어 찾기"><label class="find-l" for="hIn">들은 말, 하려는 말, 막힌 장면을 아무렇게나 적어 보세요</label>'
       + '<div class="inrow"><input id="hIn" class="in" type="text" enterkeyhint="search" autocomplete="off" placeholder="예: 해 봤자 소용없다고 해요" value="' + esc(q) + '"><button type="button" class="btn btn-p" data-hgo>찾기</button></div>'
-      + (q.trim() ? '' : '<div class="filt" role="group" aria-label="예로 넣어 보기"><span class="filt-l">예로 넣기</span>' + HOME_EX.map(function (x) { return '<button type="button" class="fb fb-s" data-hex="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>')
+      + (q.trim() ? '' : '<div class="filt" data-jc-xcue role="group" aria-label="예로 넣어 보기"><span class="filt-l">예로 넣기</span>' + HOME_EX.map(function (x) { return '<button type="button" class="fb fb-s" data-hex="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>')
       + '<div aria-live="polite">' + relatedBlock(q, { n: 6, title: '가까운 것부터' }) + '</div></section>';
   }
 
