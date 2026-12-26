@@ -39,12 +39,14 @@
 }
 
 /* 일다리(데스크): 떠 있는 알약 대신 하단 상태줄(footer.status) 안의 한 칸으로 앉는다 (2026-12-27)
-   — 왼손 아래 「예시 1건」 단추와 상태줄 글자를 가리던 실화면 QA를 없엔다. 누르는 넓이는 ::after로 44px를 채운다. */
+   — 왼손 아래 「예시 1건」 단추와 상태줄 글자를 가리던 실화면 QA를 없엔다.
+   누르는 칸은 44px 그대로 두고(스모크 44px 하한), 위아래 -7px 마진으로 상태줄이 커지지 않게 한다. */
 .jfs-fab.jfs-fab-docked {
   position: relative;
   left: auto;
   bottom: auto;
-  min-height: 30px;
+  min-height: 44px;
+  margin: -7px 0;
   padding: 0 11px;
   gap: 6px;
   border-width: 1px;
@@ -53,11 +55,6 @@
   background: var(--surface, #ffffff);
   color: var(--ink, #17263b);
   border-color: var(--rule-strong, #cbd5e1);
-}
-.jfs-fab.jfs-fab-docked::after {
-  content: "";
-  position: absolute;
-  inset: -7px -2px;
 }
 .jfs-fab.jfs-fab-docked:active { transform: translate3d(0, 1px, 0) scale(0.97); }
 
