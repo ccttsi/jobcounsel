@@ -194,17 +194,23 @@ a{color:inherit}
   .idx:has(>li:nth-child(11)) .ti{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.35}
 }
 /* 색인 판본 경계(2026-12-26): 카드가 한국판·해외판에 걸쳐 있을 때 판본이 바뀌는 자리(예: 08 → 09)에 얇은 선 한 줄.
-   문구는 「여기부터 판본 이름 · 지면 날짜 기준 갱신 시각」 — 예) 「여기부터 해외판 · 어제 23:00」(2026-12-27). 판본 색은 카드 배지와 같은 색(.kr=--acc, .gl=--ta).
+   문구는 「여기부터 판본 이름 · 지면 날짜 기준 갱신 시각」 — 예) 「여기부터 해외판 · 어제 23:00 갱신」(2026-12-27). 판본 색은 카드 배지와 같은 색(.kr=--acc, .gl=--ta).
    좁은 화면(≤520)은 5칸 격자 사이에 한 줄 전체를 차지하고(span), 521~1099는 가운데 정렬된 한 줄,
-   큰 화면 두 칸 색인은 경계에서 오른쪽 칸을 시작해 09(두 번째 판본의 첫 카드) 바로 위에 앉는다(break-before:column). */
-.idx>li.edsep{list-style:none;padding:6px 2px 2px;border-top:1px solid var(--line-2);font-size:10.5px;font-weight:800;line-height:1.35;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+   큰 화면 두 칸 색인은 경계에서 오른쪽 칸을 시작해 09(두 번째 판본의 첫 카드) 바로 위에 앉는다(break-before:column).
+   2026-12-28 박뮤 QA: 두 칸 색인(칸 144px)에서 한 줄 nowrap 이면 끝 「갱신」이 잘려, 그 자리에서만 두 덩이(판본 / 시각·갱신)를 두 줄로 앉히고
+   nowrap·말줄임을 없앤다 — 어느 폭에서도 잘림 0. */
+.idx>li.edsep{list-style:none;padding:6px 2px 2px;border-top:1px solid var(--line-2);font-size:10.5px;font-weight:800;line-height:1.35;letter-spacing:-.01em;white-space:normal;overflow-wrap:anywhere;min-width:0}
 .idx>li.edsep.kr{color:var(--acc)}
 .idx>li.edsep.gl{color:var(--ta)}
-.idx>li.edsep::before{content:"여기부터";font-weight:700;margin-right:.4em}
+.idx>li.edsep .es-e{font-weight:700}
+.idx>li.edsep .es-s::before{content:"· ";font-weight:700}
 @media (max-width:520px){.idx>li.edsep{grid-column:1/-1;text-align:center;padding:5px 2px 3px}}
 @media (min-width:521px) and (max-width:1099px){.idx>li.edsep{flex:1 1 100%;text-align:center}}
 @media (min-width:1100px){
   .idx:has(>li:nth-child(11))>li.edsep{break-before:column;align-self:start;margin-bottom:4px}
+  .idx:has(>li:nth-child(11))>li.edsep .es-e,
+  .idx:has(>li:nth-child(11))>li.edsep .es-s{display:block}
+  .idx:has(>li:nth-child(11))>li.edsep .es-s::before{content:none}
 }
 .news-all{margin:0}
 .news-all a,.news-more{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:750;color:var(--acc);text-underline-offset:3px}
