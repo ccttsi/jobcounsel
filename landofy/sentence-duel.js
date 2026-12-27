@@ -1,4 +1,4 @@
-/* landofy/sentence-duel.js — 비로그인 3초 체험 «문장 대결 한 판»
+/* landofy/sentence-duel.js — 비로그인 3초 체험 «문장 대결 3판»
    자소서 문장 두 개 중 나은 쪽을 고르면 즉시 피드백, 3판 후 문장 감각 요약.
    서버·개인정보 입력 없이 브라우저 안에서만 돈다. 문장은 모두 새로 쓴 예시다.
    설계: 비로그인 3초 체험 설계안(랜도파이 1순위) · 콘텐츠 초안 15쌍. */
@@ -27,6 +27,13 @@
 
   var ROUNDS = 3;
   var state = null;
+  var duelRunning = false;
+
+  /* 대결이 진행 중일 때는 하단 트랙 이동 막대를 한발 물러서게 한다(진행 표시 혼동 방지). */
+  function setDockDuelActive(on) {
+    var dock = document.querySelector('.lf-dock');
+    if (dock) dock.classList.toggle('is-duel-active', !!on);
+  }
 
   function shuffle(list) {
     var a = list.slice();
@@ -82,6 +89,7 @@
   function renderRound(body) {
     var round = state.rounds[state.index];
     body.textContent = '';
+    setDockDuelActive(true);
 
     var head = el('div', 'lf-duel-head');
     head.appendChild(el('span', 'lf-pill', '문장 대결'));
@@ -105,8 +113,15 @@
         state.results.push({ pair: round.pair, correct: correct });
         Array.prototype.forEach.call(choices.children, function (node, k) {
           node.disabled = true;
-          if (round.options[k].correct) node.classList.add('is-answer');
-          if (k === i && !correct) node.classList.add('is-missed');
+          var isAnswer = round.options[k].correct;
+          var isPicked = k === i;
+          if (isAnswer) node.classList.add('is-answer');
+          if (isPicked && !isAnswer) node.classList.add('is-missed');
+          /* 색만으로 구분하지 않도록 「정답」·「내 선택」 텍스트 라벨을 붙인다. */
+          if (isAnswer || isPicked) {
+            var label = isAnswer ? (isPicked ? '정답 · 내 선택' : '정답') : '내 선택';
+            node.appendChild(el('span', 'lf-duel-flag ' + (isAnswer ? 'is-answer' : 'is-picked'), label));
+          }
         });
         feedbackBox.textContent = '';
         feedbackBox.appendChild(el('p', 'lf-duel-verdict', (correct ? '정답이에요. ' : '아쉬워요. ') + round.pair.feedback));
@@ -316,6 +331,8 @@
 
   function renderResult(body) {
     body.textContent = '';
+    duelRunning = false;
+    setDockDuelActive(false);
     var badgeObj = pickBadge(state.results);
     var score = badgeObj.score;
     var best = updateBest(score);
@@ -337,14 +354,22 @@
     hero.appendChild(meta);
     card.appendChild(hero);
 
-    var chips = el('div', 'lf-duel-chips');
-    state.results.forEach(function (r) {
-      var chip = el('span', 'lf-duel-chip ' + (r.correct ? 'is-ok' : 'is-miss'), '#' + r.pair.tag + (r.correct ? ' ✓' : ' ✗'));
-      chips.appendChild(chip);
-    });
-    card.appendChild(chips);
-
     card.appendChild(el('p', 'lf-duel-summary', summaryText(state.results)));
+
+    /* 판별 복기 — 어느 판이 맞고 틀렸는지, 판별 한 줄 피드백을 다시 본다. */
+    var reviewBlock = el('div', 'lf-duel-review-block');
+    reviewBlock.appendChild(el('p', 'lf-duel-review-label', '판별 복기'));
+    var review = el('ol', 'lf-duel-review');
+    state.results.forEach(function (r, idx) {
+      var item = el('li', 'lf-duel-review-item ' + (r.correct ? 'is-ok' : 'is-miss'));
+      item.appendChild(el('span', 'lf-duel-review-no num', (idx + 1) + '판'));
+      item.appendChild(el('span', 'lf-duel-review-mark', r.correct ? '맞음' : '아쉬움'));
+      item.appendChild(el('span', 'lf-duel-review-tag', '#' + r.pair.tag));
+      item.appendChild(el('p', 'lf-duel-review-text', r.pair.feedback));
+      review.appendChild(item);
+    });
+    reviewBlock.appendChild(review);
+    card.appendChild(reviewBlock);
 
     var tipBox = el('div', 'lf-duel-tip');
     tipBox.textContent = badgeObj.tip;
@@ -409,7 +434,7 @@
         draft.focus({ preventScroll: true });
       }
     });
-    var again = el('button', 'lf-btn', '다른 문장으로 한 판 더');
+    var again = el('button', 'lf-btn', '다른 문장으로 3판 더');
     again.type = 'button';
     again.addEventListener('click', function () { start(body); });
     row.appendChild(mine);
@@ -418,6 +443,7 @@
   }
 
   function start(body) {
+    duelRunning = true;
     state = { rounds: drawRounds(), index: 0, results: [] };
     renderRound(body);
   }
@@ -430,6 +456,11 @@
       startBtn.hidden = true;
       body.hidden = false;
       start(body);
+    });
+    window.addEventListener('lf-step-change', function (ev) {
+      var step = ev.detail && ev.detail.step;
+      if (step !== 1) setDockDuelActive(false);
+      else if (duelRunning) setDockDuelActive(true);
     });
   }
 
