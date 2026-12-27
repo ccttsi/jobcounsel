@@ -15,6 +15,22 @@
       .replace(/"/g, '&quot;');
   }
 
+  /* 처음 온 사업주가 막히는 용어 두 곳을 카드 문장 안에서도 바로 풀어 준다.
+     모바일에는 title 툴팁이 잘 안 뜨므로 같은 풀이를 고용지원금 탭의 «용어 풀이» 접기 상자에도 둔다. */
+  var DM_GLOSS = {
+    '피보험자': '고용보험에 가입된 근로자',
+    '우선지원대상기업': '고용보험법상 우선 지원 대상 중소기업'
+  };
+  function glossify(s) {
+    var out = esc(s);
+    Object.keys(DM_GLOSS).forEach(function (term) {
+      var at = out.indexOf(term);
+      if (at < 0) return;
+      out = out.slice(0, at) + '<abbr class="dm-abbr" title="' + esc(DM_GLOSS[term]) + '">' + term + '</abbr>' + out.slice(at + term.length);
+    });
+    return out;
+  }
+
   function loadScriptOnce(src) {
     return new Promise(function (resolve) {
       if (document.querySelector('script[src="' + src + '"]')) { resolve(true); return; }
@@ -208,7 +224,7 @@
     dev: {
       label: '개발·IT 엔지니어',
       ksa: ['핵심 스택 실무 구현 및 코드 리뷰 역량', 'Git 협업·테스트·장애 대응 기본기', '요구사항을 기술 명세로 분해하는 능력'],
-      contractNote: '개발 직군도 포괄임금·고정OT 남용 시 법 위반 소지가 크므로 기본급과 연장수당 기준을 분리 기재하세요.'
+      contractNote: '개발 직군도 포괄임금·고정OT(매달 정해진 연장근로를 미리 급여에 포함하는 방식) 남용 시 법 위반 소지가 크므로 기본급과 연장수당 기준을 분리 기재하세요.'
     },
     mkt: {
       label: '마케팅·그로스',
@@ -289,8 +305,8 @@
 
   var ONBOARDING_ITEMS = [
     { id: 'ob1', title: '서면 근로계약서 작성 및 교부 (근로기준법 제17조)', desc: '임금 구성·계산·지급방법, 소정근로시간, 주휴일, 연차유급휴가를 서면 명시하고 1부 교부합니다.' },
-    { id: 'ob2', title: '4대보험 취득신고 (입사일 기준 기한 준수)', desc: '건강보험 14일 이내, 국민연금·고용·산재보험은 입사 다음 달 15일까지 신고합니다.' },
-    { id: 'ob3', title: '임금명세서 교부 체계 준비 (근로기준법 제48조)', desc: '매월 급여 지급 시 기본급·각종 수당·공제 내역과 계산 방법을 서면·전자 교부합니다.' },
+    { id: 'ob2', title: '4대보험 취득신고 (입사일 기준 기한 준수)', desc: '새로 입사한 사람을 4대보험 가입자로 등록하는 신고입니다. 건강보험 14일 이내, 국민연금·고용·산재보험은 입사 다음 달 15일까지 신고합니다.' },
+    { id: 'ob3', title: '임금명세서 교부 체계 준비 (근로기준법 제48조)', desc: '매월 급여 지급 시 기본급·각종 수당·공제 내역과 계산 방법을 서면·전자 교부합니다. 급여를 지급한 달의 다음 달 10일까지 원천징수이행상황신고로 신고합니다.' },
     { id: 'ob4', title: '법정의무교육 연간 일정 등록', desc: '성희롱 예방·개인정보보호·장애인 인식개선·산업안전보건교육(해당 시)을 연 1회 실시합니다.' },
     { id: 'ob5', title: '취업규칙 작성·신고 확인 (상시 근로자 10인 이상)', desc: '상시 10인 이상 사업장은 취업규칙을 작성해 관할 지방고용노동관서에 신고해야 합니다.' }
   ];
@@ -549,7 +565,7 @@
       '<div class="dm-issue-desc">급여 비중 <strong class="num">' + Math.round(wageShare * 100) + '%</strong> · 4대보험+퇴직충당 <strong class="num">' + Math.round((1 - wageShare) * 100) + '%</strong></div>' +
       '<div class="dm-ratio-bar"><div class="dm-ratio-fill" style="transform:scaleX(' + wageShare.toFixed(3) + ')"></div></div>' +
       '<div class="dm-issue">' +
-        '<div class="dm-issue-top"><span class="dm-issue-title">' + bench.label + ' 핵심 채용 기준(K/S/A)</span><span class="dm-badge neutral">' + sizeLabel + '</span></div>' +
+        '<div class="dm-issue-top"><span class="dm-issue-title">' + bench.label + ' 핵심 채용 기준(K/S/A — 지식·기술·태도)</span><span class="dm-badge neutral">' + sizeLabel + '</span></div>' +
         bench.ksa.map(function (item) { return '<p class="dm-issue-desc">• ' + item + '</p>'; }).join('') +
         '<p class="dm-issue-desc"><strong>고문 노무사 메모:</strong> ' + bench.contractNote + (sizeKey === 'over10' ? ' (상시 10인 이상은 취업규칙 신고 필수)' : '') + '</p>' +
       '</div>';
@@ -608,6 +624,14 @@
     var hasText = !!text.trim();
     var isClean = hasText && hits.length === 0;
     var hasRisk = hits.length > 0;
+    /* 상단 적법성 지수·최종 결재가 «샘플 공고»를 채점한 값임을 그 자리에 표시한다(2026-12-27). */
+    var refText = (raw === SAMPLE_DRAFT) ? '샘플 공고 기준' : (hasText ? '내 공고 기준' : '');
+    ['dm-gauge-ref', 'dm-stamp-ref'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = refText;
+      el.hidden = !refText;
+    });
     if (medEl) {
       medEl.classList.toggle('is-ok', isClean);
       medEl.classList.toggle('has-risk', hasRisk);
@@ -725,6 +749,17 @@
     });
 
     if (kpiSub) kpiSub.textContent = '매칭 ' + matched.length + '개 제도';
+    var stateEl = document.getElementById('dm-sub-state');
+    if (stateEl) {
+      var picked = [];
+      document.querySelectorAll('#dm-sub-chips .dm-chip[aria-pressed="true"]').forEach(function (c) {
+        picked.push((c.textContent || '').replace(/\s+/g, ' ').trim());
+      });
+      stateEl.textContent = picked.length
+        ? '선택한 조건: ' + picked.join(' · ') + ' → ' + matched.length + '개 제도'
+        : '선택한 조건: 전체 → ' + matched.length + '개 제도';
+      stateEl.classList.toggle('has-filter', picked.length > 0);
+    }
 
     var preCount = 0;
     var maxWonPer = 0;
@@ -757,13 +792,23 @@
             '<span class="dm-issue-title">' + esc(s.name || s.short || s.id) + '</span>' +
             '<span class="dm-badge ' + (m.pre ? 'warn' : 'ok') + '">' + esc(m.apply) + '</span>' +
           '</div>' +
-          '<p class="dm-issue-desc">' + esc(s.who || '') + '</p>' +
-          '<p class="dm-issue-desc"><strong>' + esc(m.audience) + ' 지원:</strong> <span class="num">' + esc(m.amount) + '</span>' + total + ' · ' + esc(m.payer) + '</p>' +
-          '<p class="dm-issue-desc"><strong>근거:</strong> ' + esc(m.basis) + '</p>' +
+          '<p class="dm-issue-desc">' + glossify(s.who || '') + '</p>' +
+          '<p class="dm-issue-desc"><strong>' + esc(m.audience) + ' 지원:</strong> <span class="num">' + glossify(m.amount) + '</span>' + total + ' · ' + esc(m.payer) + '</p>' +
+          '<p class="dm-issue-desc"><strong>근거:</strong> ' + glossify(m.basis) + '</p>' +
           '<a class="dm-btn" href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer">공식 원문 열기</a>' +
         '</li>'
       );
     }).join('') + '</ul>';
+  }
+
+  function setSosNotice(msg) {
+    var m = document.getElementById('dm-sos-msg');
+    var input = document.getElementById('dm-sos-input');
+    if (m) { m.textContent = msg || ''; m.hidden = !msg; }
+    if (input) {
+      if (msg) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+    }
   }
 
   function askLaborSos(presetQuestion) {
@@ -773,7 +818,12 @@
     if (!input || !out) return;
     if (presetQuestion) input.value = presetQuestion;
     var q = (input.value || '').trim();
-    if (q.length < 3) { input.focus(); return; }
+    if (q.length < 3) {
+      setSosNotice('「상황을 한 줄만 적어 주세요.」 예: 수습 2개월 해고예고수당은?');
+      input.focus();
+      return;
+    }
+    setSosNotice('');
 
     var sizeSel = document.getElementById('dm-size');
     var sizeVal = sizeSel ? sizeSel.value : '5to9';
@@ -831,12 +881,21 @@
       );
     }).join('') + '</ul>';
 
+    function refreshObStatus() {
+      var st = document.getElementById('dm-ob-status');
+      if (!st) return;
+      var n = 0;
+      out.querySelectorAll('input[data-ob]').forEach(function (cb) { if (cb.checked) n++; });
+      st.textContent = '체크한 항목 ' + n + ' / ' + ONBOARDING_ITEMS.length + ' — 내 준비 기록(실제 신고 아님)';
+    }
     out.querySelectorAll('input[data-ob]').forEach(function (cb) {
       cb.addEventListener('change', function () {
         saved[cb.getAttribute('data-ob')] = cb.checked;
         try { sessionStorage.setItem('dm_ob', JSON.stringify(saved)); } catch (e) {}
+        refreshObStatus();
       });
     });
+    refreshObStatus();
   }
 
   function boot() {
@@ -965,6 +1024,9 @@
     if (sosInput) {
       sosInput.addEventListener('keydown', function (e) {
         if (e.key === 'Enter') { e.preventDefault(); askLaborSos(''); }
+      });
+      sosInput.addEventListener('input', function () {
+        if (sosInput.value.trim()) setSosNotice('');
       });
     }
     document.querySelectorAll('#dm-sos-presets [data-sos]').forEach(function (pbtn) {

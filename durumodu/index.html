@@ -166,11 +166,13 @@
             <div class="dm-gauge-meta">적법성 지수</div>
             <div class="dm-gauge-score num" id="dm-gauge-score">100점</div>
             <div class="dm-gauge-meta num" id="kpi-risk">리스크 0건</div>
+            <div class="dm-gauge-ref" id="dm-gauge-ref">샘플 공고 기준</div>
           </div>
         </div>
         <div class="dm-seal-box">
           <span class="dm-seal-k">최종 결재</span>
           <div class="dm-stamp" id="dm-stamp">검수 대기</div>
+          <span class="dm-seal-ref" id="dm-stamp-ref">샘플 공고 기준</span>
         </div>
       </div>
     </div>
@@ -187,6 +189,10 @@
 
   <div class="dm-folio">
     <section class="dm-panel active" id="panel-compliance" role="tabpanel">
+      <div class="dm-tab-intro">
+        <p class="dm-tab-lead">채용공고·근로조건 초안을 붙여 넣으면 <span class="dm-arrow" aria-hidden="true">→</span> 위반 소지 문구와 적법 대체안을 실시간으로 짚어 줍니다.</p>
+        <p class="dm-tab-note"><span class="dm-tab-flag">샘플 공고 예시</span> 처음엔 샘플 공고 1건이 채워져 있고, 상단 적법성 지수와 결재 도장도 이 샘플 기준입니다. 내 공고문으로 바꾸면 내 결과로 바뀝니다.</p>
+      </div>
       <div class="dm-split">
         <div>
           <div class="dm-sec-head">
@@ -219,6 +225,10 @@
     </section>
 
     <section class="dm-panel" id="panel-strategy" role="tabpanel">
+      <div class="dm-tab-intro">
+        <p class="dm-tab-lead">채용 직군·사업장 규모·급여를 고르면 <span class="dm-arrow" aria-hidden="true">→</span> 4대보험·퇴직충당을 포함한 월 총 인건비와 직무 기준안이 바로 나옵니다.</p>
+        <p class="dm-tab-note"><span class="dm-tab-flag">기본값 예시</span> 입력칸의 주 40시간·월 300만 원 등은 미리 채워 둔 기본 예시값입니다. 내 사업장 값으로 바꾸면 바로 다시 계산됩니다.</p>
+      </div>
       <div class="dm-split">
         <div>
           <div class="dm-sec-head">
@@ -253,7 +263,7 @@
             </div>
           </div>
           <div class="dm-field">
-            <label class="dm-label" for="dm-industry">산재보험 업종 추정 요율</label>
+            <label class="dm-label" for="dm-industry">산재보험 업종 추정 요율 <span class="dm-label-hint">사업 종류별 산재보험료율 — 사무·IT는 낮고 제조·현장은 높습니다</span></label>
             <select class="dm-select" id="dm-industry">
               <option value="0.007" selected>사무·IT·전문서비스 (약 0.7%)</option>
               <option value="0.010">도소매·음식·일반서비스 (약 1.0%)</option>
@@ -293,6 +303,10 @@
         <h2 class="dm-sec-title">채용 조건별 공식 고용지원 제도 및 신청 기한</h2>
         <span class="dm-badge neutral" id="kpi-sub">확인 중</span>
       </div>
+      <div class="dm-tab-intro">
+        <p class="dm-tab-lead">조건 버튼과 채용 예정 인원을 고르면 <span class="dm-arrow" aria-hidden="true">→</span> 해당하는 공식 지원금과 신청 기한이 바로 바뀝니다. 별도 확인 버튼 없이 자동 계산됩니다.</p>
+        <p class="dm-tab-note"><span class="dm-tab-flag">기본값 예시</span> 처음에는 선택한 조건 없음(전체 보기) · 채용 예정 1명(기본값)으로 시작합니다.</p>
+      </div>
       <div class="dm-field dm-sub-ctrl">
         <div class="dm-row" id="dm-sub-chips">
           <button type="button" class="dm-chip" aria-pressed="false" data-tag="youth">청년 채용·일경험</button>
@@ -310,6 +324,14 @@
           </select>
         </label>
       </div>
+      <p class="dm-sub-state" id="dm-sub-state" aria-live="polite">선택한 조건: 전체</p>
+      <details class="dm-gloss">
+        <summary>용어 풀이 — 피보험자 · 우선지원대상기업</summary>
+        <dl>
+          <dt>피보험자</dt><dd>고용보험에 가입된 근로자. 「평균 고용보험 피보험자 5인 이상」은 평균 5명 이상이 고용보험에 가입되어 있다는 뜻입니다.</dd>
+          <dt>우선지원대상기업</dt><dd>고용보험법상 우선 지원 대상인 중소기업. 대규모기업보다 지원 요건이 넓고 한도가 높은 편입니다.</dd>
+        </dl>
+      </details>
       <div id="dm-sub-summary" style="margin-bottom:1rem"></div>
       <div id="dm-subsidy-out"></div>
     </section>
@@ -319,7 +341,20 @@
         <h2 class="dm-sec-title">채용 확정 전후 필수 노무 체크리스트</h2>
         <span class="dm-badge neutral">브라우저 임시 저장</span>
       </div>
+      <div class="dm-tab-intro">
+        <p class="dm-tab-lead">입사 전후 챙길 항목을 체크하면 <span class="dm-arrow" aria-hidden="true">→</span> 내 준비 진도가 이 브라우저 탭에만 임시 저장됩니다.</p>
+        <p class="dm-tab-note"><strong>체크는 내 준비 기록용</strong>이며, 실제 4대보험 취득신고·원천징수이행상황신고를 대신 접수하지 않습니다. 「브라우저 임시 저장」은 지금 연 이 탭에만 남고, 탭을 닫거나 방문 기록·사이트 데이터를 지우면 사라집니다.</p>
+      </div>
+      <p class="dm-ob-status" id="dm-ob-status" aria-live="polite">체크한 항목 0 / 5 — 내 준비 기록(실제 신고 아님)</p>
       <div id="dm-onboarding-out"></div>
+      <details class="dm-gloss">
+        <summary>용어 풀이 — 취득신고 · 원천징수이행상황신고 · 4대보험</summary>
+        <dl>
+          <dt>취득신고</dt><dd>새로 입사한 근로자를 4대보험 가입자로 등록하는 신고.</dd>
+          <dt>원천징수이행상황신고</dt><dd>사업주가 매달 급여에서 떼어 낸 소득세·지방소득세를 신고하는 절차. 급여를 지급한 달의 다음 달 10일까지 제출합니다.</dd>
+          <dt>4대보험</dt><dd>국민연금·건강보험(장기요양 포함)·고용보험·산재보험.</dd>
+        </dl>
+      </details>
     </section>
 
     <section class="dm-panel" id="panel-sos" role="tabpanel">
@@ -327,7 +362,9 @@
         <h2 class="dm-sec-title">노무 리스크 SOS 브리핑</h2>
         <span class="dm-badge neutral">위트 법령 근거 연동 · 저장 없음</span>
       </div>
-      <p class="dm-issue-desc" style="margin-top:0">채용·수습·주휴수당·연차·퇴직금 등 실무 질문을 넣으면 선택한 사업장 규모와 위트 법령 자료를 결합해 사전 점검 기준을 정리합니다.</p>
+      <div class="dm-tab-intro">
+        <p class="dm-tab-lead">채용·수습·주휴수당·연차·퇴직금 질문을 한 줄 적고 「노무 근거 확인」을 누르면 <span class="dm-arrow" aria-hidden="true">→</span> 선택한 사업장 규모와 위트 법령 근거를 합쳐 사전 점검 기준을 정리합니다.</p>
+      </div>
       <div class="dm-row" style="margin-bottom:0.85rem" id="dm-sos-presets">
         <button type="button" class="dm-mini-btn" data-sos="수습 2개월 차 직원을 본채용 거절할 때 해고예고수당을 줘야 하나요?">수습 2개월 해고예고수당</button>
         <button type="button" class="dm-mini-btn" data-sos="주 14시간 단시간 근로자에게도 주휴수당과 퇴직금을 줘야 하나요?">주 14시간 주휴·퇴직금</button>
@@ -335,9 +372,10 @@
         <button type="button" class="dm-mini-btn" data-sos="퇴사자 퇴직금과 마지막 급여는 퇴사일로부터 며칠 안에 지급해야 하나요?">퇴직금 14일 지급 기한</button>
       </div>
       <div class="dm-sos-form">
-        <input type="text" class="dm-input" id="dm-sos-input" placeholder="예: 수습 기간 급여 90% 감액은 어떤 조건에서 가능한가요? (개인정보 제외)">
+        <input type="text" class="dm-input" id="dm-sos-input" aria-describedby="dm-sos-msg" placeholder="예: 수습 기간 급여 90% 감액은 어떤 조건에서 가능한가요? (개인정보 제외)">
         <button type="button" class="dm-btn primary" id="dm-sos-ask">노무 근거 확인</button>
       </div>
+      <p class="dm-sos-msg" id="dm-sos-msg" role="alert" aria-live="polite" hidden></p>
       <div id="dm-sos-out" style="margin-top:1rem"></div>
     </section>
 
