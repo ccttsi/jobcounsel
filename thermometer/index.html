@@ -12,16 +12,16 @@ document.documentElement.setAttribute('data-theme',t);})();
 <script src="../assets/core.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf6ef" id="metaTheme">
-<meta name="description" content="산업 온도계 — 같은 산업을 국내와 글로벌 두 온도로 재어, 고용·생산·매출·트렌드 네 축의 공식 수치로 -20℃에서 +40℃ 사이의 온도를 냅니다. 모든 수치에 출처와 기준시점을 답니다.">
+<meta name="description" content="산업 온도계 — 같은 산업을 국내와 글로벌 두 온도로 재어, 고용·생산·매출·트렌드 네 축의 공식 수치로 -20℃에서 +40℃ 사이의 온도(실제 기온이 아닌 상대적 비유)를 냅니다. 모든 수치에 출처와 기준시점을 답니다.">
 <title>Industry Thermometer · 산업 온도계</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
   --bg:#faf6ef;--panel:#fffdf8;--soft:#f5efe4;--line:#e9e0d2;--line-2:#d8ccb9;
-  --ink:#2a2521;--muted:#655c53;--dim:#6e645b;
+  --ink:#2a2521;--muted:#5a5148;--dim:#625950;
   --acc:#8f3a22;--acc-soft:rgba(143,58,34,.08);--dk-edge:rgba(42,37,33,.14);
-  --hot:#b4402a;--hot-2:#e08a63;--cold:#2f6f8f;--cold-2:#7db6d2;--mild:#8f6a1c;
+  --hot:#a63824;--hot-2:#e08a63;--cold:#296583;--cold-2:#7db6d2;--mild:#7b5915;
   --t-cold:#2f6f8f;--t-cool:#5f9db3;--t-mid:#b3a68c;--t-hot2:#c08a52;--t-hot:#a63a24;
   --track:#efe7d9;--track-2:#e6dbc9;
   --shadow:0 1px 2px rgba(70,50,25,.05),0 10px 28px -18px rgba(70,50,25,.30);
@@ -225,10 +225,13 @@ html:not([data-jc-imm]) .jchm .rule{opacity:1}
 .tag.gap b{font-weight:850}
 .th-c{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:2px;font-size:11px;font-weight:750;color:var(--dim)}
 /* 일부 축만으로 낸 온도는 「근거 2/4축만 반영」처럼 굵게 드러낸다(4/4는 지금처럼 옅게) */
-.th-c.part{color:var(--muted);font-weight:800}
+.th-c.part{color:var(--ink);font-weight:800}
 .th-c i{display:inline-flex;gap:2px}
 .th-c i s{display:block;width:6px;height:6px;border-radius:50%;background:var(--line-2)}
 .th-c i s.on{background:var(--acc)}
+/* 온도 비유 안내 — ℃는 실제 기온이 아니라 평년 대비 기운을 옮긴 상대 눈금임을 밝힌다 */
+.th-note{margin:3px 0 2px;padding:0 12px;font-size:11.5px;line-height:1.5;color:var(--muted)}
+.th-note b{font-weight:850;color:var(--ink)}
 .merc{transform-box:view-box;transform-origin:42px 168px;transition:transform .42s cubic-bezier(.2,.9,.3,1)}
 @starting-style{.merc{transform:scaleY(0)}}
 
@@ -336,7 +339,8 @@ html:not([data-jc-imm]) .jchm .rule{opacity:1}
 @media (prefers-reduced-motion:reduce){
   *{transition-duration:0s!important;animation-duration:0s!important}
 }
-.obs .late{color:var(--warm,#b4532a);font-weight:700}
+.obs .late{color:var(--warm,#994520);font-weight:700}
+:root[data-theme="dark"] .obs .late{color:#e8a06a}
 
 /* ══ 개성 CP19 «백엽상과 관측 야장» ══
    온도계 두 자루는 흰 비늘살(루버) 백엽상 안에 걸리고, 목록은 연필 괘선 관측 야장.
@@ -405,7 +409,7 @@ html:not([data-jc-imm]) .jchm .rule{opacity:1}
 
   <div class="mast">
     <h1>산업 온도계<small>-20℃ ~ +40℃</small><span class="obs"><time id="obsDate" datetime="2026-11-19">2026.11.19</time> 측정 <span class="dot" aria-hidden="true">·</span> 매주 토요일 갱신</span></h1>
-    <p class="sub"><b>같은 산업을 국내와 글로벌 두 온도로</b> 잽니다. 고용·생산·매출·트렌드 네 축의 공식 수치를 전년비로 재어, 확인된 근거만으로 온도를 냅니다.</p>
+    <p class="sub"><b>같은 산업을 국내와 글로벌 두 온도로</b> 잽니다. 고용·생산·매출·트렌드 네 축의 공식 수치를 전년비로 재어, 확인된 근거만으로 온도를 냅니다. 온도(℃)는 실제 기온이 아닌, 평년 대비 기운을 나타내는 <b>비유</b>입니다.</p>
     <div class="rule" aria-hidden="true"><span>-20</span><span>-10</span><span>0</span><span>10</span><span>20</span><span>30</span><span>+40</span></div>
   </div>
 
