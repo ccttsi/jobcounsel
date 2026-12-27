@@ -247,6 +247,36 @@
   /* ========================================================================
      2. 잡아웃룩 — 연도 데이터 스크럽 (Year Data Scrub)
      ======================================================================== */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* 본문에 연도가 하나뿐일 때(«지금 → 앞으로» 예비 연출로 떨어질 때) 도표(figure) 라벨에서 시점을 찾는다.
+     라벨이 「2026년 12월 현황」처럼 연·월이면 버튼도 연·월로 적고, 도표 이름과 값을 읽기 문장으로 쓴다. */
+  function figureYearStops(item) {
+    var fig = item.figure || {};
+    var labels = arr(fig.labels), values = arr(fig.values);
+    if (labels.length < 2 || labels.length !== values.length) return [];
+    var name = String(fig.label || '').trim();
+    var out = [], seen = {};
+    labels.forEach(function (lb, i) {
+      var s = String(lb == null ? '' : lb).trim();
+      var mm = s.match(/(19[5-9]\d|20\d{2})\s*년\s*(\d{1,2})\s*월/);
+      var ym = mm ? mm[0] : (s.match(/(19[5-9]\d|20\d{2}|2100)/) || [''])[0];
+      if (!ym) return;
+      var key = ym.replace(/\s+/g, '');
+      if (seen[key]) return;
+      seen[key] = 1;
+      var y = ym.slice(0, 4);
+      var val = String(values[i] == null ? '' : values[i]);
+      var rest = s.replace(ym, '').replace(/^[\s·,\-]+/, '').trim();
+      var text = [name ? name + ' ' + val : val, rest].filter(Boolean).join(' · ');
+      var mo = mm ? +mm[2] : 0;
+      out.push({ year: y, text: text, label: mo ? y + '년 ' + mo + '월' : '', ym: mo ? y + '.' + pad2(mo) : '' });
+    });
+    return out.sort(function (a, b) { return a.year - b.year; }).slice(0, 6);
+  }
+
+  function stopLabel(st) { return st.label || (st.year + '년'); }
+
   function extractYearStops(item) {
     var pool = [];
     if (item.title) pool.push(String(item.title));
@@ -275,9 +305,12 @@
       }
     });
 
-    return Object.keys(byYear).sort().slice(0, 6).map(function (y) {
+    var stops = Object.keys(byYear).sort().slice(0, 6).map(function (y) {
       return { year: y, text: byYear[y] };
     });
+    if (stops.length >= 2) return stops;
+    var fromFigure = figureYearStops(item);
+    return fromFigure.length >= 2 ? fromFigure : stops;
   }
 
   function enhanceOutlook(artEl, item) {
@@ -292,7 +325,9 @@
     box.setAttribute('aria-label', '연도별 전망 스크럽');
 
     if (stops.length >= 2) {
-      var spanLabel = stops[0].year + ' → ' + stops[stops.length - 1].year;
+      var spanLabel = stops[0].ym && stops[stops.length - 1].ym
+        ? stops[0].ym + ' → ' + stops[stops.length - 1].ym
+        : stops[0].year + ' → ' + stops[stops.length - 1].year;
       box.innerHTML =
         '<div class="sm-scrub-top">' +
           '<div class="sm-scrub-title"><span class="sm-dot" aria-hidden="true"></span><span>연도 데이터 스크럽</span><span class="sm-scrub-span num">' + esc(spanLabel) + '</span></div>' +
@@ -301,10 +336,10 @@
         '<div class="sm-scrub-track-wrap" aria-hidden="true"><span class="sm-scrub-needle"></span></div>' +
         '<div class="sm-scrub-nodes" role="group" aria-label="연도 선택">' +
           stops.map(function (st, idx) {
-            return '<button type="button" class="sm-scrub-btn" data-sm-idx="' + idx + '" aria-pressed="' + String(idx === 0) + '">' + esc(st.year) + '년</button>';
+            return '<button type="button" class="sm-scrub-btn" data-sm-idx="' + idx + '" aria-pressed="' + String(idx === 0) + '">' + esc(stopLabel(st)) + '</button>';
           }).join('') +
         '</div>' +
-        '<div class="sm-scrub-readout" aria-live="polite"><b>' + esc(stops[0].year) + '년</b>' + esc(stops[0].text) + '</div>';
+        '<div class="sm-scrub-readout" aria-live="polite"><b>' + esc(stopLabel(stops[0])) + '</b>' + esc(stops[0].text) + '</div>';
       artEl.removeAttribute('data-sm-fallback');
 
       var curIdx = 0;
@@ -320,7 +355,7 @@
           b.setAttribute('aria-pressed', String(bi === curIdx));
         });
         if (readout) {
-          readout.innerHTML = '<b>' + esc(stops[curIdx].year) + '년</b>' + esc(stops[curIdx].text);
+          readout.innerHTML = '<b>' + esc(stopLabel(stops[curIdx])) + '</b>' + esc(stops[curIdx].text);
           if (animate && !isStill()) {
             readout.classList.remove('sm-swap');
             void readout.offsetWidth;

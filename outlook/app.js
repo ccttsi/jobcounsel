@@ -68,7 +68,7 @@
   function dayBtn(d, latest) {
     var cur = d.date === UI.date, isLatest = d.date === latest;
     var bdg = cur ? (isLatest ? '최신 · 현재' : '현재 지면') : (isLatest ? '최신' : '');
-    return '<li><button type="button" data-open="' + esc(d.date) + '" aria-current="' + cur + '">' +
+    return '<li><button type="button" data-open="' + esc(d.date) + '" aria-current="' + cur + '" title="' + esc(slash(d.date) + ' ' + (d.weekday || '') + ' · ' + (d.title || '')) + '">' +
       '<b class="num">' + esc(md(d.date)) + ' ' + esc(d.weekday || '') + '</b>' +
       '<span>' + (bdg ? '<em class="bdg' + (cur ? ' cur' : '') + '">' + bdg + '</em> ' : '') + esc(d.title) + '</span>' +
       '</button></li>';
