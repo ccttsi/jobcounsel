@@ -74,6 +74,12 @@
     return node;
   }
 
+  /* 재대결 화살표 — 웹폰트에 없는 유니코드 글리프(↻)가 OS·브라우저에 따라 네모(tofu)로 뜨지 않도록
+     외부 폰트에 기대지 않는 인라인 SVG로 그린다(currentColor로 호버·테마 색을 따라간다). */
+  var REMATCH_ICON_SVG = '<svg class="lf-duel-review-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">' +
+    '<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M21 3v5h-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
   function summaryText(results) {
     var hit = results.filter(function (r) { return r.correct; });
     var missed = results.filter(function (r) { return !r.correct; });
@@ -400,7 +406,9 @@
       item.appendChild(el('span', 'lf-duel-review-no num', (idx + 1) + '판'));
       item.appendChild(el('span', 'lf-duel-review-mark', r.correct ? '맞음' : '아쉬움'));
       item.appendChild(el('span', 'lf-duel-review-tag', '#' + r.pair.tag));
-      item.appendChild(el('span', 'lf-duel-review-cue', '↻ 재대결'));
+      var cue = el('span', 'lf-duel-review-cue');
+      cue.innerHTML = REMATCH_ICON_SVG + '재대결';
+      item.appendChild(cue);
       item.appendChild(el('span', 'lf-duel-review-text', r.pair.feedback));
       item.addEventListener('click', function () { startRematch(body, idx); });
       cell.appendChild(item);
