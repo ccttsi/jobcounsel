@@ -44,6 +44,14 @@
     return a;
   }
 
+  /* 한 쌍의 A/B 선택지를 새로 섞는다 — 복기 재대결에서도 같은 문장 쌍을 순서만 바꿔 다시 고른다. */
+  function makeOptions(pair) {
+    return shuffle([
+      { text: pair.strong, correct: true },
+      { text: pair.weak, correct: false }
+    ]);
+  }
+
   /* 감각 태그가 겹치지 않게 3쌍을 뽑고, 판마다 A/B 순서를 섞는다 */
   function drawRounds() {
     var seen = {};
@@ -55,11 +63,7 @@
       }
     });
     return picked.map(function (pair) {
-      var options = shuffle([
-        { text: pair.strong, correct: true },
-        { text: pair.weak, correct: false }
-      ]);
-      return { pair: pair, options: options, picked: -1 };
+      return { pair: pair, options: makeOptions(pair), picked: -1 };
     });
   }
 
@@ -87,13 +91,15 @@
   }
 
   function renderRound(body) {
-    var round = state.rounds[state.index];
+    var rematch = state.rematch;
+    var round = rematch || state.rounds[state.index];
     body.textContent = '';
     setDockDuelActive(true);
 
     var head = el('div', 'lf-duel-head');
-    head.appendChild(el('span', 'lf-pill', '문장 대결'));
-    head.appendChild(el('span', 'lf-duel-progress num', (state.index + 1) + ' / ' + ROUNDS + '판'));
+    head.appendChild(el('span', 'lf-pill', rematch ? '복기 재대결' : '문장 대결'));
+    head.appendChild(el('span', 'lf-duel-progress num',
+      rematch ? (rematch.roundNo + '판 · #' + rematch.pair.tag) : (state.index + 1) + ' / ' + ROUNDS + '판'));
     body.appendChild(head);
     body.appendChild(el('p', 'lf-duel-ask', '두 문장 중, 자소서에 더 나은 쪽은?'));
 
@@ -110,7 +116,8 @@
         if (round.picked >= 0) return;
         round.picked = i;
         var correct = option.correct;
-        state.results.push({ pair: round.pair, correct: correct });
+        /* 복기 재대결은 연습 한 판 — 원래 3판 점수·배지(state.results)는 건드리지 않는다. */
+        if (!rematch) state.results.push({ pair: round.pair, correct: correct });
         Array.prototype.forEach.call(choices.children, function (node, k) {
           node.disabled = true;
           var isAnswer = round.options[k].correct;
@@ -126,9 +133,17 @@
         feedbackBox.textContent = '';
         feedbackBox.appendChild(el('p', 'lf-duel-verdict', (correct ? '정답이에요. ' : '아쉬워요. ') + round.pair.feedback));
         feedbackBox.appendChild(el('span', 'lf-duel-tag', '#' + round.pair.tag));
-        var next = el('button', 'lf-btn lime lf-duel-next', state.index + 1 < ROUNDS ? '다음 대결' : '결과 보기');
+        var next = el('button', 'lf-btn lime lf-duel-next',
+          rematch ? '요약으로 돌아가기' : (state.index + 1 < ROUNDS ? '다음 대결' : '결과 보기'));
         next.type = 'button';
         next.addEventListener('click', function () {
+          if (rematch) {
+            var backIdx = state.rematch ? state.rematch.roundNo - 1 : null;
+            state.rematch = null;
+            duelRunning = false;
+            renderResult(body, backIdx);
+            return;
+          }
           state.index += 1;
           if (state.index < ROUNDS) renderRound(body);
           else renderResult(body);
@@ -329,7 +344,20 @@
     return canvas.toDataURL('image/png');
   }
 
-  function renderResult(body) {
+  /* 판별 복기 한 줄 → 그 판 문장으로 바로 재대결 (연습 1판, 원래 3판 점수·배지는 그대로). */
+  function startRematch(body, idx) {
+    var result = state.results[idx];
+    if (!result) return;
+    state.rematch = { roundNo: idx + 1, pair: result.pair, options: makeOptions(result.pair), picked: -1 };
+    duelRunning = true;
+    renderRound(body);
+    var duel = document.getElementById('lf-duel');
+    if (duel && duel.scrollIntoView) duel.scrollIntoView({ block: 'start' });
+    var first = body.querySelector('.lf-duel-choice');
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  function renderResult(body, focusIdx) {
     body.textContent = '';
     duelRunning = false;
     setDockDuelActive(false);
@@ -356,17 +384,27 @@
 
     card.appendChild(el('p', 'lf-duel-summary', summaryText(state.results)));
 
-    /* 판별 복기 — 어느 판이 맞고 틀렸는지, 판별 한 줄 피드백을 다시 본다. */
+    /* 판별 복기 — 어느 판이 맞고 틀렸는지, 판별 한 줄 피드백을 다시 본다.
+       이제 각 줄이 버튼이라 누르면(Enter·Space 포함) 그 판 문장으로 「복기에서 재대결」을 연다. */
     var reviewBlock = el('div', 'lf-duel-review-block');
-    reviewBlock.appendChild(el('p', 'lf-duel-review-label', '판별 복기'));
+    var reviewHead = el('div', 'lf-duel-review-head');
+    reviewHead.appendChild(el('p', 'lf-duel-review-label', '판별 복기'));
+    reviewHead.appendChild(el('span', 'lf-duel-review-hint', '줄을 누르면 그 문장으로 재대결'));
+    reviewBlock.appendChild(reviewHead);
     var review = el('ol', 'lf-duel-review');
     state.results.forEach(function (r, idx) {
-      var item = el('li', 'lf-duel-review-item ' + (r.correct ? 'is-ok' : 'is-miss'));
+      var cell = el('li', 'lf-duel-review-cell');
+      var item = el('button', 'lf-duel-review-item ' + (r.correct ? 'is-ok' : 'is-miss'));
+      item.type = 'button';
+      item.id = 'lf-duel-review-' + (idx + 1);
       item.appendChild(el('span', 'lf-duel-review-no num', (idx + 1) + '판'));
       item.appendChild(el('span', 'lf-duel-review-mark', r.correct ? '맞음' : '아쉬움'));
       item.appendChild(el('span', 'lf-duel-review-tag', '#' + r.pair.tag));
-      item.appendChild(el('p', 'lf-duel-review-text', r.pair.feedback));
-      review.appendChild(item);
+      item.appendChild(el('span', 'lf-duel-review-cue', '↻ 재대결'));
+      item.appendChild(el('span', 'lf-duel-review-text', r.pair.feedback));
+      item.addEventListener('click', function () { startRematch(body, idx); });
+      cell.appendChild(item);
+      review.appendChild(cell);
     });
     reviewBlock.appendChild(review);
     card.appendChild(reviewBlock);
@@ -436,15 +474,26 @@
     });
     var again = el('button', 'lf-btn', '다른 문장으로 3판 더');
     again.type = 'button';
-    again.addEventListener('click', function () { start(body); });
+    again.addEventListener('click', function () {
+      start(body);
+      /* 요약은 페이지 아래쪽에 있어 새 1판이 화면 밖에 남지 않도록 대결 카드 시작으로 올린다. */
+      var duel = document.getElementById('lf-duel');
+      if (duel && duel.scrollIntoView) duel.scrollIntoView({ block: 'start' });
+    });
     row.appendChild(mine);
     row.appendChild(again);
     body.appendChild(row);
+
+    /* 복기 재대결을 마치고 요약으로 돌아오면 방금 본 그 줄에 초점을 돌려준다. */
+    if (typeof focusIdx === 'number') {
+      var back = document.getElementById('lf-duel-review-' + (focusIdx + 1));
+      if (back) back.focus();
+    }
   }
 
   function start(body) {
     duelRunning = true;
-    state = { rounds: drawRounds(), index: 0, results: [] };
+    state = { rounds: drawRounds(), index: 0, results: [], rematch: null };
     renderRound(body);
   }
 

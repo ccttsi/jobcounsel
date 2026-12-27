@@ -1104,7 +1104,7 @@ html[data-jc-tone="sepia"] .lf-track-row[aria-selected="true"] {
 }
 .lf-sg-preview img { max-width: 100%; max-height: 180px; display: block; }
 
-/* 하단 고정 도크 */
+/* 하단 고정 도크 (← 2026-12-28: 대결 중 강조 낮춤 규칙은 아래 .is-duel-active 참고) */
 .lf-dock {
   position: fixed;
   left: 50%;
@@ -1125,12 +1125,36 @@ html[data-jc-tone="sepia"] .lf-track-row[aria-selected="true"] {
 .lf-dock-mid { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
 .lf-dock-label { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.84rem; font-weight: 800; color: var(--muted); white-space: nowrap; }
 .lf-dock-tag { font-size: 0.64rem; font-weight: 800; line-height: 1.3; letter-spacing: .05em; color: var(--muted); border: 1px solid var(--border-strong); border-radius: 3px; padding: 1px 4px; }
-/* 문장 대결 진행 중에는 하단 트랙 이동 막대가 진행 표시(1 / 3판)와 겹쳐 보이지 않도록 한발 물러선다. 글자 대비는 유지하고 테두리·그림자·라임 강조만 낮춘다. */
-.lf-dock.is-duel-active { border-color: var(--border); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18); }
-.lf-dock.is-duel-active #lf-next.lime { background: var(--surface-2); color: var(--ink); border-color: var(--border-strong); border-bottom-color: var(--border-strong); }
+/* 문장 대결 진행 중에는 하단 트랙 이동 막대가 진행 표시(1 / 3판)와 겹쳐 보이지 않도록 한발 물러선다.
+   (2026-12-28 박뮤 QA 후속) 처음에는 테두리·그림자·라임만 낮췄는데 첫 화면·대결 중·결과가 같은 결로
+   보인다는 지적이 있어, 대결 중에는 도크 바탕을 페이지 바탕으로 내리고 그림자를 없앤다. 안쪽 단추
+   셋(이전·이 트랙 완료·다음)도 모두 투명 바탕 + 보조 테두리 + muted 글자의 납작한 모양으로 죽여
+   대결 카드의 「다음 대결」과 경쟁하지 않게 한다. 글자 대비는 유지한다(다크 6.67 / 라이트 5.91 / 세피아 6.40:1).
+   결과 요약에 들어가면 클래스가 빠져 원래 강조(라임 다음·그림자·굵은 테두리)로 돌아온다. */
+.lf-dock.is-duel-active {
+  background: var(--bg);
+  border-color: var(--border);
+  box-shadow: none;
+}
+.lf-dock.is-duel-active .lf-btn,
+.lf-dock.is-duel-active #lf-next.lime {
+  background: transparent;
+  color: var(--muted);
+  border-color: var(--border);
+  border-bottom-width: 1px;
+  border-bottom-color: var(--border);
+}
 .lf-dock.is-duel-active #lf-next.lime::after { display: none; }
+.lf-dock.is-duel-active .lf-dock-tag { border-color: var(--border); }
 @media (hover: hover) {
-  .lf-dock.is-duel-active #lf-next.lime:hover { background: var(--surface-2); border-color: var(--ink); opacity: 1; }
+  .lf-dock.is-duel-active .lf-btn:not(:disabled):hover,
+  .lf-dock.is-duel-active #lf-next.lime:not(:disabled):hover {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+    opacity: 1;
+    transform: translate3d(0, -2px, 0);
+  }
   .lf-dock.is-duel-active #lf-next.lime:hover::after { transform: translate3d(-120%, 0, 0); }
 }
 
@@ -1215,14 +1239,23 @@ html[data-jc-tone="sepia"] .lf-track-row[aria-selected="true"] {
 .lf-duel-result-title { margin: 0.7rem 0 0.4rem; font-size: 1.06rem; font-weight: 800; letter-spacing: -.02em; }
 .lf-duel-summary { margin: 0 0 0.5rem; font-size: 0.95rem; line-height: 1.55; word-break: keep-all; }
 .lf-duel-review-block { display: grid; gap: 6px; }
+.lf-duel-review-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; column-gap: 8px; }
 .lf-duel-review-label { margin: 0; font-size: 0.76rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); }
+.lf-duel-review-hint { font-size: 0.68rem; font-weight: 600; color: var(--muted); }
 .lf-duel-review { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lf-duel-review > li { display: flex; min-width: 0; }
+/* 복기 줄 전체가 재대결 버튼이다(2026-12-28) — 줄을 누르면 그 판 문장을 다시 고른다. */
 .lf-duel-review-item {
-  display: grid; grid-template-columns: auto auto auto minmax(0, 1fr); align-items: baseline;
-  column-gap: 8px; row-gap: 2px; padding: 7px 10px;
+  display: grid; grid-template-columns: auto auto auto minmax(0, 1fr) auto; align-items: baseline;
+  column-gap: 8px; row-gap: 2px; width: 100%; margin: 0; padding: 7px 10px;
   border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
-  font-size: 0.82rem; line-height: 1.5;
+  color: var(--ink); font: inherit; font-size: 0.82rem; line-height: 1.5; text-align: left;
+  cursor: pointer; touch-action: manipulation; -webkit-appearance: none; appearance: none;
+  transition: border-color .14s ease, background-color .14s ease, transform .12s ease;
 }
+.lf-duel-review-item:hover { border-color: var(--border-strong); background: var(--surface-2); }
+.lf-duel-review-item:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+.lf-duel-review-item:active { transform: translate3d(0, 1px, 0); }
 .lf-duel-review-no { font-size: 0.74rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
 .lf-duel-review-mark {
   padding: 1px 7px; border: 1px solid var(--border-strong); border-radius: 999px;
@@ -1232,16 +1265,25 @@ html[data-jc-tone="sepia"] .lf-track-row[aria-selected="true"] {
 .lf-duel-review-item.is-miss .lf-duel-review-mark { color: #f87171; border-color: #ef4444; background: rgba(239, 68, 68, 0.1); }
 html[data-theme="light"] .lf-duel-review-item.is-miss .lf-duel-review-mark { color: #b91c1c; }
 .lf-duel-review-tag { font-size: 0.78rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
-.lf-duel-review-text { margin: 0; font-size: 0.8rem; color: var(--ink); word-break: keep-all; overflow-wrap: break-word; }
+.lf-duel-review-cue {
+  grid-column: 5; grid-row: 1; justify-self: end; align-self: baseline;
+  font-size: 0.7rem; font-weight: 800; color: var(--muted); white-space: nowrap;
+  transition: color .14s ease;
+}
+.lf-duel-review-item:hover .lf-duel-review-cue,
+.lf-duel-review-item:focus-visible .lf-duel-review-cue { color: var(--lime); }
+.lf-duel-review-text { grid-column: 4; grid-row: 1; margin: 0; font-size: 0.8rem; color: var(--ink); word-break: keep-all; overflow-wrap: break-word; }
 @media (min-width: 1000px) {
   /* 넓은 화면에서는 세 판을 가로 3열로 놓아 세로 길이를 줄인다. */
   .lf-duel-review { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .lf-duel-review-item { grid-template-columns: auto auto 1fr; align-items: start; }
-  .lf-duel-review-text { grid-column: 1 / -1; }
+  .lf-duel-review-item { grid-template-columns: auto auto 1fr auto; align-items: start; }
+  .lf-duel-review-cue { grid-column: 4; grid-row: 1; }
+  .lf-duel-review-text { grid-column: 1 / -1; grid-row: 2; }
 }
 @media (max-width: 600px) {
-  .lf-duel-review-item { grid-template-columns: auto auto 1fr; align-items: start; }
-  .lf-duel-review-text { grid-column: 1 / -1; }
+  .lf-duel-review-item { grid-template-columns: auto auto 1fr auto; align-items: start; }
+  .lf-duel-review-cue { grid-column: 4; grid-row: 1; }
+  .lf-duel-review-text { grid-column: 1 / -1; grid-row: 2; }
 }
 .lf-duel-actions { margin-top: 0.9rem; }
 @media (max-width: 720px) {
@@ -1374,3 +1416,23 @@ html[data-theme="light"] .lf-duel-chip.is-miss {
     animation: none;
   }
 }
+
+/* ── 패밀리 5종 스탬프 칩(.jfs-fab)을 문서 끝 푸터 흐름 안으로 편입 (2026-12-28) ─────
+   공용 assets/family-stamp.css는 칩을 화면 왼쪽 아래에 띄운다(position: fixed; left:14px; bottom:14px).
+   그래서 좁은 폭(390·360 등)에서는 하단 도크 왼쪽 「이전」 단추와, 넓은 폭에서도 왼쪽 트랙 랙의
+   안내문 글자 위에 겹쳤다(박뮤 QA 후속 · 기존 현상). 공용 파일은 건드리지 않고 랜도파이 CSS에서만
+   칩을 흐름 안(본문·푸터 뒤, 도크 위)으로 내려, 떠 있지 않으니 도크·본문 어느 것도 가리지 않게 한다.
+   선택자 html body #jcStampFab(1,1,2)로 뒤에 로드되는 공용 .jfs-fab(0,1,0)보다 우선한다. */
+html body #jcStampFab.jfs-fab {
+  position: static;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  z-index: auto;
+  display: flex;
+  width: fit-content;
+  margin: 0 auto calc(var(--lf-dock-h) + 1.25rem + env(safe-area-inset-bottom, 0px));
+}
+/* 칩이 흐름에 들어갔을 때만 본문 끝 여백을 줄인다(칩의 아래 여백이 도크 몫을 대신함).
+   칩이 없는 환경(공용 스크립트 미로드)이나 :has 미지원 브라우저에서는 기존 여백을 그대로 둔다. */
+html:has(#jcStampFab) .lf-console { padding-bottom: 1.25rem; }
