@@ -23,13 +23,23 @@
      루트 runs[edition].status === "failed"·last_ok(선택). */
   var ED = { 'kr-0700': ['kr', '한국판 07:00', '07:00 한국 갱신'], 'global-2300': ['gl', '해외판 23:00', '23:00 해외 갱신'] };
   function eds(x) { return arr(Array.isArray(x && x.edition) ? x.edition : (x && typeof x.edition === 'string' ? [x.edition] : [])).filter(function (e) { return ED[e]; }); }
-  function kst(t) { var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/.exec(String(t || '')); return m ? m[2] + '-' + m[3] + ' ' + m[4] : ''; }
+  /* 갱신 시각은 «지면 날짜» 기준 상대 표기 — 하루 전이면 「어제 23:00」, 같은 날이면 「오늘 07:29」, 그 밖은 「12-25 23:00」.
+     과거 지난 호를 열어도 그 지면의 edition.date 와 견주므로 오독이 없다(2026-12-27 박뮤 실화면 QA #1162). */
+  function ymd(t) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(t || '')); return m ? [m[1], m[2], m[3]] : null; }
+  function dayGap(at, date) { var a = ymd(at), b = ymd(date); return a && b ? Math.round((Date.UTC(+b[0], +b[1] - 1, +b[2]) - Date.UTC(+a[0], +a[1] - 1, +a[2])) / 86400000) : null; }
+  function relDay(at, date) { var a = ymd(at); if (!a) return ''; var g = dayGap(at, date); return g === 0 ? '오늘' : g === 1 ? '어제' : a[1] + '-' + a[2]; }
+  function kst(t, date) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/.exec(String(t || '')); if (!m) return '';
+    var g = date ? dayGap(t, date) : null;
+    return (g === 0 ? '오늘 ' : g === 1 ? '어제 ' : m[2] + '-' + m[3] + ' ') + m[4];
+  }
   function edBadges(x) { return eds(x).map(function (e) { return '<span class="bd ed ' + ED[e][0] + '">' + ED[e][1] + '</span>'; }).join(''); }
-  function edStamp(x) {
+  function edStamp(x, date) {
     var e = eds(x); if (!e.length || !x.updated_at) return '';
-    return '<span class="eds num">' + e.map(function (k) { return ED[k][2]; }).join(' · ') + ' · ' + esc(String(x.updated_at).replace('T', ' ').slice(0, 16)) + '</span>';
+    return '<span class="eds num">' + e.map(function (k) { return ED[k][2]; }).join(' · ') + ' · ' + esc(kst(x.updated_at, date)) + '</span>';
   }
   function edBand(d) {
+    var edDate = (d.edition || {}).date;
     var last = {}, seen = false;
     arr(d.cards).concat(arr(d.headline_metrics), arr((d.radar || {}).rows)).forEach(function (x) {
       var e = eds(x); if (!e.length) return; seen = true;
@@ -41,20 +51,22 @@
     return '<span class="edband">' + Object.keys(ED).map(function (e) {
       var r = runs[e] || {}, failed = r.status === 'failed';
       /* 권역 하나 = 한 줄(.edr) — 휴대폰에서는 한국판·해외판이 위아래 두 줄로 같은 칸에 선다(2026-11-23 IMG_7862) */
-      return '<span class="edr"><span class="bd ed ' + ED[e][0] + '">' + ED[e][1] + '</span>' + (last[e] || r.updated_at ? '<span class="num edt">최근 갱신 ' + esc(kst(last[e] || r.updated_at)) + '</span>' : '<span class="edt">아직 없음</span>') +
-        (failed ? '<span class="bd chk">갱신 실패' + (r.last_ok ? '(직전 ' + esc(String(r.last_ok).slice(5, 10)) + ' 자)' : '') + '</span>' : '') + '</span>';
+      return '<span class="edr"><span class="bd ed ' + ED[e][0] + '">' + ED[e][1] + '</span>' + (last[e] || r.updated_at ? '<span class="num edt">최근 갱신 ' + esc(kst(last[e] || r.updated_at, edDate)) + '</span>' : '<span class="edt">아직 없음</span>') +
+        (failed ? '<span class="bd chk">갱신 실패' + (r.last_ok ? '(직전 ' + esc(relDay(r.last_ok, edDate)) + ' 자)' : '') + '</span>' : '') + '</span>';
     }).join('<span class="sep" aria-hidden="true">·</span>') + '</span>';
   }
   /* 판본 경계 표시 — 좌측 색인에서 판본(한국판/해외판)이 바뀌는 자리(예: 08 → 09)에 얇은 선 한 줄(2026-12-26).
      판본이 하나로 정해진 카드(edition 문자열 하나)끼리만 따지고, 두 판본에 걸쳤거나 판본 정보가 없는 지난 호는
      건너뛴다. 모든 카드가 같은 판본이면 아무것도 그리지 않는다. 순서가 반대여도 같은 규칙이다.
-     문구는 «여기부터 시작하는 판본 + 그 판본의 실제 갱신 시각» — 예) 「해외판 23:00 · 12-25 23:00」. */
+     문구는 «판본 이름 + 지면 날짜 기준 갱신 시각» — 예) 「해외판 · 어제 23:00」, 「한국판 · 오늘 07:29」, 그 밖은 「12-25 23:00」. */
   function oneEd(x) { var e = eds(x); return e.length === 1 ? e[0] : ''; }
   function edSep(x, d) {
     var e = oneEd(x); if (!e) return '';
     var at = x.updated_at || (d && d.runs && d.runs[e] && d.runs[e].updated_at) || '';
-    var stamp = at ? kst(at) : '';
-    var label = ED[e][1] + (stamp ? ' · ' + stamp : '');
+    var stamp = at ? kst(at, (d && d.edition || {}).date) : '';
+    var parts = ED[e][1].split(' ');
+    /* 문구는 «판본 이름 + 지면 날짜 기준 갱신 시각» — 예) 「해외판 · 어제 23:00」. 판본 이름에 이미 시각(07:00·23:00)이 있어 시각은 두 번 적지 않는다. */
+    var label = parts[0] + (stamp ? ' · ' + stamp : ' ' + parts[1]);
     return '<li class="edsep ' + ED[e][0] + '" aria-label="여기부터 ' + esc(label) + ' 갱신" title="여기부터 ' + esc(label) + ' 갱신">' + esc(label) + '</li>';
   }
 
@@ -504,7 +516,7 @@
             return '<button type="button" role="tab" data-step="' + k + '" aria-selected="' + (st === k) + '" aria-label="' + ['①', '②', '③'][k] + ' ' + STEP_NAMES[k] + '">' + ['①', '②', '③'][k] + ' ' + n + '</button>';
           }).join('') + '</div>' +
           '<ol class="st"><li><b>무슨 일인가</b>' + esc(t.what) + '</li><li><b>수치·근거</b>' + esc(t.evidence) + '</li><li><b>상담·구직 시사점</b>' + esc(t.implication) + '</li></ol>' +
-          '<div class="card-f" data-jc-pop>' + (c.theme_key ? chainBtn(c.theme_key, c.theme_label, c.region) : '') + emgLink(c) + laborWalk(c, E.date) + srcLine(c.track, c.source) + edStamp(c) + '<span class="pn"><button type="button" data-go="-1" aria-label="이전 이슈"' + (i ? '' : ' disabled') + '>←</button><button type="button" data-go="1" aria-label="다음 이슈"' + (i < cards.length - 1 ? '' : ' disabled') + '>다음 →</button></span></div></article>';
+          '<div class="card-f" data-jc-pop>' + (c.theme_key ? chainBtn(c.theme_key, c.theme_label, c.region) : '') + emgLink(c) + laborWalk(c, E.date) + srcLine(c.track, c.source) + edStamp(c, E.date) + '<span class="pn"><button type="button" data-go="-1" aria-label="이전 이슈"' + (i ? '' : ' disabled') + '>←</button><button type="button" data-go="1" aria-label="다음 이슈"' + (i < cards.length - 1 ? '' : ' disabled') + '>다음 →</button></span></div></article>';
       }).join('') + '</div></div></section>';
 
     /* 레이더 */
@@ -543,7 +555,9 @@
     countChains();
     linkNews(d);
     if (window.JCSectorMotion && cards[UI.card]) {
-      window.JCSectorMotion.enhance('briefing', document.getElementById(cards[UI.card].id), cards[UI.card]);
+      var firstEl = document.getElementById(cards[UI.card].id);
+      window.JCSectorMotion.enhance('briefing', firstEl, cards[UI.card]);
+      slamStatic(firstEl);
     }
     if (location.hash === '#themes' && $('themes')) $('themes').scrollIntoView({ block: 'start' });
   }
@@ -560,16 +574,27 @@
     Array.prototype.forEach.call(main.querySelectorAll('.pane'), function (p) { p.hidden = p.id !== 'pane-' + t; });
     setHash();
   }
+  /* 카드 전환 직후 큰 숫자 카운트업(0부터) 제거 — 최종값부터 즉시 표시(2026-12-27 박뮤 실화면 QA #1162).
+     공용 엔진(assets/sector-motion.js)은 다른 섹터와 함께 쓰므로 건드리지 않고, 엔진이 값을 붙인 직후
+     아직 rAF가 돌기 전에 값 칸을 «최종값 그대로» 새 노드로 바꿔 카운트업 대상에서 떼어 낸다. */
+  function slamStatic(el) {
+    if (!el) return;
+    Array.prototype.forEach.call(el.querySelectorAll('.sm-slam-value[data-sm-count]'), function (v) {
+      var c = v.cloneNode(true); c.removeAttribute('data-sm-count');
+      if (v.parentNode) v.parentNode.replaceChild(c, v);
+    });
+  }
   function showCard(i, focus) {
     var cs = current._cards; if (!cs.length) return;
     JC_AXL.close();
     UI.card = Math.max(0, Math.min(cs.length - 1, i));
-    cs.forEach(function (c, k) { var el = document.getElementById(c.id); if (el) el.hidden = k !== UI.card; });
+    cs.forEach(function (c, k) { var el = document.getElementById(c.id); if (el) { el.hidden = k !== UI.card; if (!el.hidden) el.classList.add('card-swap'); } });
     Array.prototype.forEach.call(main.querySelectorAll('[data-card]'), function (b) { b.setAttribute('aria-current', String(+b.getAttribute('data-card') === UI.card)); });
     var el = document.getElementById(cs[UI.card].id);
     paintCharts();
     if (window.JCSectorMotion && el) {
       window.JCSectorMotion.enhance('briefing', el, cs[UI.card]);
+      slamStatic(el);
     }
     var top = main.querySelector('.tabs'); if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView({ block: 'start' });
     if (focus && el) { var h = el.querySelector('h3'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
