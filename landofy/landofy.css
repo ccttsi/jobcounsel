@@ -1272,6 +1272,7 @@ html[data-theme="light"] .lf-duel-review-item.is-miss .lf-duel-review-mark { col
 }
 .lf-duel-review-item:hover .lf-duel-review-cue,
 .lf-duel-review-item:focus-visible .lf-duel-review-cue { color: var(--lime); }
+.lf-duel-review-icon { display: inline-block; width: 14px; height: 14px; margin-right: 3px; vertical-align: -2.5px; flex: none; }
 .lf-duel-review-text { grid-column: 4; grid-row: 1; margin: 0; font-size: 0.8rem; color: var(--ink); word-break: keep-all; overflow-wrap: break-word; }
 @media (min-width: 1000px) {
   /* 넓은 화면에서는 세 판을 가로 3열로 놓아 세로 길이를 줄인다. */
