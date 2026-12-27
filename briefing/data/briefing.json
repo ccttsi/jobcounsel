@@ -1,6 +1,6 @@
 {
  "schema_version": "1.4.0",
- "updated_at": "2026-12-27T07:29:00+09:00",
+ "updated_at": "2026-12-27T23:00:00+09:00",
  "edition": {
   "date": "2026-12-27",
   "weekday": "일",
@@ -1438,76 +1438,76 @@
    "id": "c09",
    "order": 9,
    "track": "B",
-   "theme_key": "th-ai-labor",
-   "theme_label": "AI와 직무 재편",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
    "region": "global",
-   "issue_id": "iss-us-challenger-ai-cuts-202611",
-   "category": "AI·직무",
-   "title": "미국 11월 감원 발표 7만5,321명, AI 사유만 2만992명 — 10월 1,265명에서 급증",
-   "kicker": "AI 사유 비중 28% · 2026년 누적 AI 사유 14만2,393명 · 전체 감원은 전년보다 41% 적어",
+   "issue_id": "iss-us-jobless-claims-181k-20261227",
+   "category": "해외 노동시장",
+   "title": "미국 실업수당 신규 청구 18만1,000건, 1969년 이후 최저 — 채용은 멈춘 '저채용·저해고'",
+   "kicker": "공고는 2020년 2월보다 7.5% 많지만 채용률 3.4% · 순이민 마이너스 전환",
    "three_step": {
-    "what": "챌린저, 그레이 앤드 크리스마스(Challenger, Gray & Christmas)의 11월 집계가 12월 20일 정리됐다.",
-    "evidence": "11월 미국 기업이 발표한 감원은 7만5,321명으로 10월보다 71% 늘었고, 그중 AI를 사유로 든 감원은 2만992명(28%)으로 10월 1,265명에서 크게 뛰었다. 2026년 누적 AI 사유 감원은 14만2,393명으로 전체의 약 5분의 1이다. 다만 이는 발표된 계획이지 실제 해고 확정 수치가 아니며, 1~11월 전체 감원 발표는 전년 같은 기간보다 41% 적었다. 소비재·보험 기업에서도 자동화와 연결된 발표가 나왔다.",
-    "implication": "상담에서는 'AI 감원' 발표를 실제 해고로 단정하지 말고, 발표 단계인지 실행 단계인지와 채용 동결이 함께 오는지를 나눠 확인하게 하라."
+    "what": "12월 27일 정리된 미국 주간 지표에서 신규 청구가 18만1,000건으로 나왔다.",
+    "evidence": "12월 18일 보고된 주간 신규 실업수당 청구는 1만4,000건 줄어 18만1,000건으로 1969년 5월 이후 가장 낮았다. 다만 사이버공격으로 시스템이 멈춘 9개 주의 청구가 전주보다 35% 줄어 수치가 실제보다 낮게 나왔을 수 있다. 실업률은 4% 안팎에 머물고, 순국제이민이 2만8,344명 순유출로 돌아서면서 실업률을 유지하는 데 필요한 월 고용 증가가 마이너스 1만2,000명으로 추정됐다. 채용 공고는 2020년 2월보다 7.5% 많지만 채용률은 3개월 평균 3.4%, 실업자 1명당 빈자리는 1.1개로 움직임이 적다.",
+    "implication": "상담에서는 해고가 적다는 headline만 보지 말고, 공고가 실제 채용으로 이어지는 속도와 신입 문이 얼마나 열리는지를 나눠 확인하게 하라."
    },
    "key_numbers": [
     {
-     "label": "11월 감원 발표",
-     "value": "7만5,321명",
-     "delta": "10월 대비 +71%",
-     "period": "2026년 11월"
+     "label": "신규 실업수당 청구",
+     "value": "18만1,000건",
+     "delta": "1969년 5월 이후 최저",
+     "period": "2026년 12월 18일 보고 주간"
     },
     {
-     "label": "AI 사유 감원",
-     "value": "2만992명",
-     "delta": "전체의 28%·10월 1,265명",
-     "period": "2026년 11월"
+     "label": "채용률",
+     "value": "3.4%",
+     "delta": "3개월 평균",
+     "period": "2026년 12월"
     },
     {
-     "label": "AI 사유 누적",
-     "value": "14만2,393명",
-     "delta": "2026년 전체 감원의 약 1/5",
-     "period": "2026년 1~11월"
+     "label": "순국제이민",
+     "value": "-2만8,344명",
+     "delta": "72년 만의 순유출",
+     "period": "2026년 추정"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "명",
+    "unit": "%",
     "labels": [
-     "10월 AI 사유",
-     "11월 AI 사유"
+     "공고 증가(2020.2 대비)",
+     "채용률"
     ],
     "series": [
      {
       "name": "수치",
       "values": [
-       1265,
-       20992
+       7.5,
+       3.4
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "Challenger, Gray & Christmas 11월 집계(2026-12-03)를 정리한 Job Churn(2026-12-20). 발표된 계획 기준이다.",
-    "source_id": "src_jobchurn_challenger_20261220"
+    "note": "Employer Branding News Paper Cut(2026-12-27)이 정리한 Fortune·Indeed Hiring Lab·인구조사국 자료. 청구 수치는 주 시스템 장애의 영향을 받았다.",
+    "source_id": "src_ebn_claims_20261227"
    },
-   "counselor_question": "다니는 회사의 감원이 발표 단계인지 실행 단계인지 확인했나요?",
+   "counselor_question": "공고 수와 실제 채용 속도를 나눠 확인했나요?",
    "tags": [
     "미국",
-    "AI 감원",
-    "챌린저",
-    "채용"
+    "실업수당 청구",
+    "저채용",
+    "해외 노동시장"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_jobchurn_challenger_20261220",
-    "source_id": "src_jobchurn_challenger_20261220",
-    "source_name": "Job Churn",
-    "source_title": "Job market update: December 2026",
-    "source_url": "https://jobchurn.com/articles/job-market-update-december-2026",
-    "published_at": "2026-12-20",
+    "id": "src_ebn_claims_20261227",
+    "source_id": "src_ebn_claims_20261227",
+    "source_name": "Employer Branding News",
+    "source_title": "Jobless Claims Low, Hiring Stuck, AI Rules",
+    "source_url": "https://employerbranding.news/jobless-claims-near-60-year-low-slow-hiring-ai-entry-level-jobs-barclays-colorado/",
+    "published_at": "2026-12-27",
     "license": {
      "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
      "type": "FACTS-ONLY",
@@ -1517,17 +1517,17 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-26",
-     "evidence": "Job Churn 글(2026-12-20)을 직접 열람해 Challenger 11월 감원·AI 사유 수치를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
-     "attribution_text": "사실·수치 인용: Job Churn, “Job market update: December 2026” (20 December 2026)"
+     "verified_at": "2026-12-27",
+     "evidence": "Employer Branding News 글(2026-12-27)을 직접 열람해 청구 건수·채용률·순이민 수치를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: Employer Branding News, “Jobless Claims Low, Hiring Stuck, AI Rules” (27 December 2026)"
     },
     "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
    },
    "edition": "global-2300",
-   "updated_at": "2026-12-26T23:00:00+09:00",
-   "run_id": "br-20261226-2300",
+   "updated_at": "2026-12-27T23:00:00+09:00",
+   "run_id": "br-20261227-2300",
    "labor_walk": true,
-   "labor_walk_topic": "AI와 직무"
+   "labor_walk_topic": "해외 노동시장"
   },
   {
    "id": "c10",
@@ -1536,93 +1536,93 @@
    "theme_key": "th-ai-labor",
    "theme_label": "AI와 직무 재편",
    "region": "global",
-   "issue_id": "iss-oecd-ai-employment-20261201",
+   "issue_id": "iss-wef-future-jobs-2027",
    "category": "AI·직무",
-   "title": "OECD, AI 쓰는 기업 39%는 인원 늘렸다 — 줄인 곳은 11%, 타격은 신입에게",
-   "kicker": "기업 8,000곳·근로자 2만2,000명 조사 · AI 관련 감축 시 신입 타격 47%",
+   "title": "WEF, 2032년까지 일자리 순증 8,900만개 — AI만으로는 순증 40만개, 핵심역량 40% 바뀐다",
+   "kicker": "생성 2억1,700만·대체 1억2,800만 · 훈련 못 받는 근로자 100명 중 14명",
    "three_step": {
-    "what": "OECD가 12월 1일 AI 고용 영향 보고서를 냈고, 그 내용이 12월 25일 정리됐다.",
-    "evidence": "OECD 13개국 기업 8,000곳 이상과 근로자 약 2만2,000명(일본 자료 포함) 조사에서 AI를 쓰는 기업의 39%는 지난 1년간 인원을 늘렸고 11%만 줄였다. AI를 쓰지 않는 기업의 감축 비율도 12%로 비슷했고, AI를 감축의 주요 사유로 든 곳은 AI 사용 기업의 약 1%였다. 다만 AI가 감축에 관여한 경우 47%가 경력 초기 직원이 더 큰 타격을 받았다고 답했고, 해고(28%)보다 채용 동결(38%)이 흔했다. 근로자의 16%는 1년 안에 AI로 일자리를 잃을까 크게 걱정했다.",
-    "implication": "신입 상담에서는 해고 공포보다 채용 문이 좁아지는 쪽을 보게 하고, 실무 포트폴리오와 짧은 자격으로 경력 공백을 메우게 하라."
+    "what": "세계경제포럼(WEF)이 12월 '미래 일자리 보고서 2027'을 냈다.",
+    "evidence": "55개 경제권·28개 산업의 고용주 1,500곳 이상(근로자 2,400만명 이상) 응답에서 2027~2032년 일자리는 2억1,700만개가 생기고 1억2,800만개가 대체돼 순증 8,900만개(+6%)로 전망됐다. 생성형·에이전트 AI만 떼면 생성 1,900만개, 대체 1,800만개로 순증은 40만개에 그친다. 고용주는 핵심역량의 40%가 2032년까지 바뀐다고 봤고, AI 문해력(53%)과 AI·자동화·데이터 활용(52%)이 핵심역량 1·2위였다. 다만 근로자 100명 중 14명은 필요한 훈련을 받지 못할 것으로 예상됐다. 고용주 기대를 모은 전망이지 확정된 미래가 아니다.",
+    "implication": "상담에서는 순증 숫자보다 어떤 역량이 바뀌는지를 보게 하고, AI 문해력과 분석·적응력을 함께 쌓는 훈련 경로를 정하게 하라."
    },
    "key_numbers": [
     {
-     "label": "인원 늘린 AI 사용 기업",
-     "value": "39%",
-     "delta": "지난 1년",
-     "period": "2026년 조사"
+     "label": "일자리 순증 전망",
+     "value": "8,900만개",
+     "delta": "생성 2억1,700만·대체 1억2,800만",
+     "period": "2027~2032년"
     },
     {
-     "label": "인원 줄인 AI 사용 기업",
-     "value": "11%",
-     "delta": "AI 비사용 기업 12%",
-     "period": "2026년 조사"
+     "label": "AI 순증 전망",
+     "value": "40만개",
+     "delta": "생성 1,900만·대체 1,800만",
+     "period": "2027~2032년"
     },
     {
-     "label": "신입 타격 응답",
-     "value": "47%",
-     "delta": "AI 관련 감축 기업 중",
-     "period": "2026년 조사"
+     "label": "핵심역량 변화",
+     "value": "40%",
+     "delta": "훈련 미수혜 100명 중 14명",
+     "period": "2032년까지"
     }
    ],
    "chart_data": {
     "type": "bar",
     "unit": "%",
     "labels": [
-     "인원 증가",
-     "인원 감소",
-     "신입 타격"
+     "AI 문해력",
+     "AI·자동화·데이터",
+     "핵심역량 변화"
     ],
     "series": [
      {
       "name": "수치",
       "values": [
-       39,
-       11,
-       47
+       53,
+       52,
+       40
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "OECD, The Employment Impact of AI(2026-12-01)를 정리한 Khumly(2026-12-25). OECD 13개국+일본 조사다.",
-    "source_id": "src_khumly_oecd_20261225"
+    "note": "WEF Future of Jobs Report 2027(2026년 12월)을 정리한 SAFETY4SEA(2026-12-22). 고용주 기대 기반 전망이다.",
+    "source_id": "src_safety4sea_wef_20261222"
    },
-   "counselor_question": "신입 채용이 줄어드는 직무에서 경험을 쌓을 다른 경로를 정했나요?",
+   "counselor_question": "바뀌는 핵심역량 중 지금 훈련으로 메울 것을 정했나요?",
    "tags": [
-    "OECD",
-    "AI 고용",
-    "신입",
-    "채용 동결"
+    "WEF",
+    "미래 일자리",
+    "AI 역량",
+    "훈련"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_khumly_oecd_20261225",
-    "source_id": "src_khumly_oecd_20261225",
-    "source_name": "Khumly",
-    "source_title": "OECD survey finds few AI job cuts so far, with early-career workers hit hardest",
-    "source_url": "https://khumly.com/news/oecd-survey-finds-few-ai-job-cuts-so-far-with-early-career-workers-hit-hardest",
-    "published_at": "2026-12-25",
+    "id": "src_safety4sea_wef_20261222",
+    "source_id": "src_safety4sea_wef_20261222",
+    "source_name": "SAFETY4SEA",
+    "source_title": "The future of jobs: Why human skills matter in an AI-driven workforce",
+    "source_url": "https://safety4sea.com/cm-the-future-of-jobs-why-human-skills-matter-in-an-ai-driven-workforce/",
+    "published_at": "2026-12-22",
     "license": {
-     "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
-     "type": "FACTS-ONLY",
+     "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "type": "PRESS",
      "url": null,
-     "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+     "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
      "attribution_required": true,
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-26",
-     "evidence": "Khumly 글(2026-12-25)을 직접 열람해 OECD 조사 수치(39%·11%·47%)를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
-     "attribution_text": "사실·수치 인용: Khumly, “OECD survey finds few AI job cuts so far” (25 December 2026)"
+     "verified_at": "2026-12-27",
+     "evidence": "SAFETY4SEA 기사(2026-12-22)를 직접 열람해 WEF 전망 수치와 역량 순위를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: SAFETY4SEA, “The future of jobs: Why human skills matter in an AI-driven workforce” (22 December 2026)"
     },
     "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
    },
    "edition": "global-2300",
-   "updated_at": "2026-12-26T23:00:00+09:00",
-   "run_id": "br-20261226-2300",
+   "updated_at": "2026-12-27T23:00:00+09:00",
+   "run_id": "br-20261227-2300",
    "labor_walk": true,
    "labor_walk_topic": "AI와 직무"
   },
@@ -1633,73 +1633,72 @@
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
-   "issue_id": "iss-turkiye-minwage-2027",
+   "issue_id": "iss-mexico-minwage-2027",
    "category": "해외 노동시장",
-   "title": "튀르키예 2027 최저임금 월 3만6,521리라, 30.08% 인상 — 외국인 허가 급여 하한도 오른다",
-   "kicker": "세전 4만2,966리라 · 1월 1일 시행 · 엔지니어 허가 하한 17만1,864리라",
+   "title": "멕시코 2027 최저임금 일 348.12페소, 10.5% 인상 — 북부 국경지대는 462.91페소",
+   "kicker": "1월 1일 시행 · 북부 국경지대 +5% · 관보 게재 뒤 법적 효력",
    "three_step": {
-    "what": "튀르키예 2027년 최저임금이 12월 25일 관보에 실렸다.",
-    "evidence": "2027년 1월 1일부터 월 최저임금은 세전 4만2,966리라, 실수령 3만6,521.10리라로 2026년보다 30.08% 오른다. 결정은 12월 22일 최저임금결정위원회에서 나왔고 근로자 측은 참석하지 않았다. 최저임금에 연동되는 외국인 취업허가 급여 하한도 함께 올라 엔지니어·건축사는 월 17만1,864리라 이상이어야 한다. 고용주 지원금 월 2,270리라는 발표됐지만 2027년 적용 규칙은 아직 확인되지 않았다.",
-    "implication": "튀르키예 취업 상담에서는 제안 급여가 2027년 허가 하한을 넘는지, 지원금이 확정된 것처럼 계산에 넣지 않았는지 확인하게 하라."
+    "what": "멕시코 노동사회복지부가 12월 7일 2027년 최저임금을 발표했다.",
+    "evidence": "2027년 1월 1일부터 일반 최저임금은 일 348.12페소(약 17.60달러)로 10.5% 오르고, 북부 국경 자유지대는 일 462.91페소(약 23.40달러)로 5% 오른다. 인상분은 구매력 회복액 11.83페소를 더한 뒤 6.5%를 얹는 방식으로 정해졌다. 최저임금보다 조금 많이 받는 근로자와의 임금 격차가 좁아지는 압축 현상도 예상된다. 발표는 나왔지만 연방 관보에 실려야 법적 효력이 완성된다.",
+    "implication": "멕시코 취업 상담에서는 근무지가 일반 지역인지 북부 국경지대인지에 따라 하한이 달라지는 점을 확인하게 하라."
    },
    "key_numbers": [
     {
-     "label": "실수령 최저임금",
-     "value": "월 3만6,521리라",
-     "delta": "+30.08%",
-     "period": "2027년"
+     "label": "일반 최저임금",
+     "value": "일 348.12페소",
+     "delta": "+10.5%",
+     "period": "2027년 1월 1일부터"
     },
     {
-     "label": "세전 최저임금",
-     "value": "월 4만2,966리라",
-     "delta": "2026년 3만3,030리라",
-     "period": "2027년"
+     "label": "북부 국경지대",
+     "value": "일 462.91페소",
+     "delta": "+5%",
+     "period": "2027년 1월 1일부터"
     },
     {
-     "label": "엔지니어 허가 하한",
-     "value": "월 17만1,864리라",
-     "delta": "최저임금 4배",
-     "period": "2027년 신청 기준"
+     "label": "구매력 회복액",
+     "value": "11.83페소",
+     "delta": "인상 구성 요소",
+     "period": "2027년"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "리라",
+    "unit": "페소",
     "labels": [
-     "2026 실수령",
-     "2027 실수령"
+     "일반 지역",
+     "북부 국경지대"
     ],
     "series": [
      {
       "name": "수치",
       "values": [
-       28075.5,
-       36521.1
+       348.12,
+       462.91
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "튀르키예 관보(2026-12-25)와 노동부 표를 정리한 The Best EOR(2026-12-25).",
-    "source_id": "src_thebesteor_turkiye_20261225"
+    "note": "멕시코 노동사회복지부 발표(2026-12-07)를 정리한 Ogletree Deakins(JD Supra 게재). 관보 게재 전 발표 기준이다.",
+    "source_id": "src_jdsupra_mexico_20261207"
    },
-   "counselor_question": "제안 급여가 2027년 취업허가 하한을 넘는지 확인했나요?",
+   "counselor_question": "근무 지역 기준으로 적용되는 최저임금 하한을 확인했나요?",
    "tags": [
-    "튀르키예",
+    "멕시코",
     "최저임금",
-    "취업허가",
     "해외 노동시장"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_thebesteor_turkiye_20261225",
-    "source_id": "src_thebesteor_turkiye_20261225",
-    "source_name": "The Best EOR",
-    "source_title": "Minimum wage in Turkey: TRY 42,966 gross from January 2027",
-    "source_url": "https://thebesteor.com/legal-news/turkey-minimum-wage-2027/",
-    "published_at": "2026-12-25",
+    "id": "src_jdsupra_mexico_20261207",
+    "source_id": "src_jdsupra_mexico_20261207",
+    "source_name": "JD Supra (Ogletree Deakins)",
+    "source_title": "Mexico’s General Daily Minimum Wage for 2027 Will Increase by 10.5 Percent",
+    "source_url": "https://www.jdsupra.com/legalnews/mexico-s-general-daily-minimum-wage-for-8520806/",
+    "published_at": "2026-12-07",
     "license": {
      "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
      "type": "FACTS-ONLY",
@@ -1709,15 +1708,15 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-26",
-     "evidence": "The Best EOR 글(2026-12-25)을 직접 열람해 관보 게재일과 세전·실수령·허가 하한을 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
-     "attribution_text": "사실·수치 인용: The Best EOR, “Minimum wage in Turkey: TRY 42,966 gross from January 2027” (25 December 2026)"
+     "verified_at": "2026-12-27",
+     "evidence": "JD Supra 글(2026-12-07 발표 기준)을 직접 열람해 인상률과 지역별 금액을 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: JD Supra (Ogletree Deakins), “Mexico’s General Daily Minimum Wage for 2027 Will Increase by 10.5 Percent” (7 December 2026)"
     },
     "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
    },
    "edition": "global-2300",
-   "updated_at": "2026-12-26T23:00:00+09:00",
-   "run_id": "br-20261226-2300",
+   "updated_at": "2026-12-27T23:00:00+09:00",
+   "run_id": "br-20261227-2300",
    "labor_walk": true,
    "labor_walk_topic": "해외 노동시장"
   },
@@ -1728,72 +1727,75 @@
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
-   "issue_id": "iss-brazil-minwage-2027",
+   "issue_id": "iss-japan-unemployment-202611",
    "category": "해외 노동시장",
-   "title": "브라질 최저임금 2027년 월 1,743헤알로 7.52% 인상 — 물가 위 실질 인상",
-   "kicker": "현재 1,621헤알 · 일급 58.10헤알 · 12월 23일 대통령령",
+   "title": "일본 실업률 2.5%로 소폭 상승, 유효구인배율 1.20 — 제조업 신규구인 +13.2%",
+   "kicker": "취업자 6,861만명 · 비자발적 이직 실업자 43만명 · 도소매 구인 -6.6%",
    "three_step": {
-    "what": "브라질 정부가 12월 23일 대통령령으로 2027년 최저임금을 확정했다.",
-    "evidence": "2027년 1월 1일부터 브라질 월 최저임금은 1,621헤알에서 1,743헤알로 7.52% 오른다. 일급은 58.10헤알이다. 최종 금액은 8월 정부 전망 1,741헤알보다 2헤알 높게 정해졌는데, 2025년 경제성장이 예상 2.3%에서 2.5%로 높아진 영향으로 설명됐다. 정부는 물가 상승분을 넘는 실질 인상으로 구매력을 지키겠다는 취지다. 다만 2027년 물가가 어떻게 움직일지에 따라 실제 체감은 달라질 수 있다.",
-    "implication": "브라질 취업 상담에서는 최저임금 인상률을 물가와 함께 보게 하고, 계약 급여가 새 하한을 밑돌지 않는지 확인하게 하라."
+    "what": "일본 정부가 12월 25일 11월 고용 통계를 발표했다.",
+    "evidence": "11월 실업률은 계절조정 2.5%로 전월보다 0.1%포인트 올랐고, 취업자는 18만명 줄어 6,861만명이었다. 실업자 중 비자발적으로 직장을 떠난 사람은 43만명(+4.9%), 자발적 이직은 73만명(+2.8%), 새로 구직을 시작한 사람은 53만명(+8.2%)이었다. 유효구인배율은 1.19에서 1.20으로 올라 구직자 100명당 일자리가 120개였다. 신규구인은 제조업이 전년보다 13.2%, 정보통신이 12.2% 늘었고 도소매는 6.6% 줄었다.",
+    "implication": "일본 취업 상담에서는 낮은 실업률만 보지 말고 업종별 구인 방향이 갈리는 점을 나눠 목표 업종을 고르게 하라."
    },
    "key_numbers": [
     {
-     "label": "2027 최저임금",
-     "value": "월 1,743헤알",
-     "delta": "+7.52%",
-     "period": "2027년 1월 1일부터"
+     "label": "실업률",
+     "value": "2.5%",
+     "delta": "전월 대비 +0.1%포인트",
+     "period": "2026년 11월"
     },
     {
-     "label": "현재 최저임금",
-     "value": "월 1,621헤알",
-     "delta": "2026년",
-     "period": "2026년"
+     "label": "유효구인배율",
+     "value": "1.20배",
+     "delta": "구직자 100명당 120개",
+     "period": "2026년 11월"
     },
     {
-     "label": "일급",
-     "value": "58.10헤알",
-     "delta": "2027년 기준",
-     "period": "2027년"
+     "label": "제조업 신규구인",
+     "value": "전년 대비 +13.2%",
+     "delta": "도소매 -6.6%",
+     "period": "2026년 11월"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "헤알",
+    "unit": "%",
     "labels": [
-     "2026년",
-     "2027년"
+     "실업률",
+     "제조업 구인 증가",
+     "정보통신 구인 증가"
     ],
     "series": [
      {
       "name": "수치",
       "values": [
-       1621,
-       1743
+       2.5,
+       13.2,
+       12.2
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "브라질 대통령령 제13.219호(2026-12-23)를 전한 Nexa.Plus 보도(2026-12-24).",
-    "source_id": "src_nexa_brazil_20261224"
+    "note": "일본 총무성·후생노동성 발표(2026-12-25)를 전한 신화통신 보도(2026-12-25). 계절조정 기준이다.",
+    "source_id": "src_xinhua_japan_20261225"
    },
-   "counselor_question": "계약 급여가 2027년 새 최저임금 하한을 넘는지 확인했나요?",
+   "counselor_question": "목표 업종의 신규구인이 늘어나는 쪽인지 확인했나요?",
    "tags": [
-    "브라질",
-    "최저임금",
+    "일본",
+    "실업률",
+    "유효구인배율",
     "해외 노동시장"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_nexa_brazil_20261224",
-    "source_id": "src_nexa_brazil_20261224",
-    "source_name": "Nexa.Plus",
-    "source_title": "Brazil Minimum Wage to Increase to R$ 1,743 Starting January 2027",
-    "source_url": "https://www.nexa.plus/en/news/24-12-2026/brazil-minimum-wage-to-increase-to-r-1-743-starting-january-2027",
-    "published_at": "2026-12-24",
+    "id": "src_xinhua_japan_20261225",
+    "source_id": "src_xinhua_japan_20261225",
+    "source_name": "Xinhua",
+    "source_title": "Japan's unemployment rate rises to 2.5 pct in November",
+    "source_url": "https://english.news.cn/20261225/8be743ee504a43c990d750a8103db9bd/c.html",
+    "published_at": "2026-12-25",
     "license": {
      "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
      "type": "PRESS",
@@ -1803,15 +1805,15 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-26",
-     "evidence": "Nexa.Plus 기사(2026-12-24)를 직접 열람해 인상액·인상률·대통령령 날짜를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
-     "attribution_text": "사실·수치 인용: Nexa.Plus, “Brazil Minimum Wage to Increase to R$ 1,743 Starting January 2027” (24 December 2026)"
+     "verified_at": "2026-12-27",
+     "evidence": "신화통신 기사(2026-12-25)를 직접 열람해 실업률·구인배율·업종별 구인을 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: Xinhua, “Japan's unemployment rate rises to 2.5 pct in November” (25 December 2026)"
     },
     "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
    },
    "edition": "global-2300",
-   "updated_at": "2026-12-26T23:00:00+09:00",
-   "run_id": "br-20261226-2300",
+   "updated_at": "2026-12-27T23:00:00+09:00",
+   "run_id": "br-20261227-2300",
    "labor_walk": true,
    "labor_walk_topic": "해외 노동시장"
   },
@@ -1822,32 +1824,32 @@
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
-   "issue_id": "iss-india-unemployment-202611",
+   "issue_id": "iss-canada-lfs-202611",
    "category": "해외 노동시장",
-   "title": "인도 실업률 4.7%로 하락, 도시 6.3%는 1년 만의 최저 — 여성 참가율은 36.1%",
-   "kicker": "농촌 3.9% · 경제활동참가율 56.3% · 취업자 비율 53.7%",
+   "title": "캐나다 실업률 6.4%로 하락, 취업 +2만4,000명 — 구직자 감소도 함께 작용",
+   "kicker": "청년 실업률 13.4% · 장기실업 비중 23.5% · 시간당 임금 +2.4%",
    "three_step": {
-    "what": "인도 통계 당국이 12월 15일 11월 노동력조사 결과를 발표했다.",
-    "evidence": "11월 인도 실업률은 4.9%에서 4.7%로 내렸고, 도시 실업률은 6.7%에서 6.3%로 1년 만의 최저, 농촌은 4.2%에서 3.9%로 내렸다. 경제활동참가율은 55.7%에서 56.3%로 1년 만의 최고였고, 여성 참가율은 1.1%포인트 올라 36.1%가 됐다. 인구 중 취업자 비율도 53.0%에서 53.7%로 올랐다. 다만 도시 여성 실업률 8.2%는 남성 5.6%보다 여전히 높다.",
-    "implication": "인도 취업 상담에서는 전체 실업률보다 도시·여성처럼 격차가 큰 집단을 나눠 보고, 참가율이 오르는 흐름에서 어떤 일자리가 늘어나는지 확인하게 하라."
+    "what": "캐나다 통계청이 12월 4일 11월 노동력조사를 발표했다.",
+    "evidence": "11월 취업자는 2만4,000명(+0.1%) 늘고 실업률은 0.3%포인트 내린 6.4%였는데, 구직자가 5만7,000명(-3.8%) 줄어든 것도 하락 요인이다. 고용률은 60.5%로 그대로였고, 15~24세 청년 실업률은 13.4%로 큰 변화가 없었다. 27주 이상 구직 중인 장기실업자는 실업자의 23.5%로, 코로나 이전 평균 17.2%보다 높다. 평균 시간당 임금은 전년보다 2.4% 오른 37.88캐나다달러였다. 25~54세 중 지난 1년간 훈련에 참여한 비율은 27.9%로 2년 전 32.3%보다 낮아졌다.",
+    "implication": "캐나다 취업 상담에서는 실업률 하락이 구직자 감소 때문인지 취업 증가 때문인지 나눠 보고, 청년·장기실업 격차를 함께 확인하게 하라."
    },
    "key_numbers": [
     {
      "label": "실업률",
-     "value": "4.7%",
-     "delta": "10월 4.9%",
+     "value": "6.4%",
+     "delta": "전월 대비 -0.3%포인트",
      "period": "2026년 11월"
     },
     {
-     "label": "도시 실업률",
-     "value": "6.3%",
-     "delta": "1년 만의 최저",
+     "label": "취업자 증가",
+     "value": "2만4,000명",
+     "delta": "구직자 -5만7,000명",
      "period": "2026년 11월"
     },
     {
-     "label": "여성 참가율",
-     "value": "36.1%",
-     "delta": "전월 대비 +1.1%포인트",
+     "label": "청년 실업률",
+     "value": "13.4%",
+     "delta": "15~24세",
      "period": "2026년 11월"
     }
    ],
@@ -1856,59 +1858,59 @@
     "unit": "%",
     "labels": [
      "전체 실업률",
-     "도시 실업률",
-     "농촌 실업률"
+     "청년 실업률",
+     "장기실업 비중"
     ],
     "series": [
      {
       "name": "수치",
       "values": [
-       4.7,
-       6.3,
-       3.9
+       6.4,
+       13.4,
+       23.5
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "인도 MoSPI 발표(2026-12-15)를 전한 Moneycontrol 보도(2026-12-15). 15세 이상 기준이다.",
-    "source_id": "src_moneycontrol_india_20261215"
+    "note": "Statistics Canada, Labour Force Survey, November 2026(2026-12-04). 계절조정 기준이다.",
+    "source_id": "src_statcan_20261204"
    },
-   "counselor_question": "목표 도시와 직종에서 실업 격차가 어떻게 나타나는지 확인했나요?",
+   "counselor_question": "실업률 하락의 이유가 취업 증가인지 구직자 감소인지 나눠 봤나요?",
    "tags": [
-    "인도",
+    "캐나다",
     "실업률",
-    "여성 고용",
+    "청년 실업률",
     "해외 노동시장"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_moneycontrol_india_20261215",
-    "source_id": "src_moneycontrol_india_20261215",
-    "source_name": "Moneycontrol",
-    "source_title": "India’s unemployment rate falls to 4.7% in November, urban joblessness at one-year low",
-    "source_url": "https://www.moneycontrol.com/news/business/india-s-unemployment-rate-falls-to-4-7-in-november-urban-joblessness-at-one-year-low-14104600.html",
-    "published_at": "2026-12-15",
+    "id": "src_statcan_20261204",
+    "source_id": "src_statcan_20261204",
+    "source_name": "Statistics Canada",
+    "source_title": "Labour Force Survey, November 2026",
+    "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm",
+    "published_at": "2026-12-04",
     "license": {
-     "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
-     "type": "PRESS",
+     "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+     "type": "FACTS-ONLY",
      "url": null,
-     "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
      "attribution_required": true,
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-26",
-     "evidence": "Moneycontrol 기사(2026-12-15)를 직접 열람해 실업률·참가율·여성 수치를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
-     "attribution_text": "사실·수치 인용: Moneycontrol, “India’s unemployment rate falls to 4.7% in November, urban joblessness at one-year low” (15 December 2026)"
+     "verified_at": "2026-12-27",
+     "evidence": "캐나다 통계청 발표(2026-12-04)를 직접 열람해 실업률·청년·장기실업 수치를 확인했다. 재이용 조건을 이 카드에서 확정하지 않아 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: Statistics Canada, “Labour Force Survey, November 2026” (4 December 2026)"
     },
     "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
    },
    "edition": "global-2300",
-   "updated_at": "2026-12-26T23:00:00+09:00",
-   "run_id": "br-20261226-2300",
+   "updated_at": "2026-12-27T23:00:00+09:00",
+   "run_id": "br-20261227-2300",
    "labor_walk": true,
    "labor_walk_topic": "해외 노동시장"
   },
@@ -1919,75 +1921,75 @@
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
-   "issue_id": "iss-singapore-labour-2026",
+   "issue_id": "iss-uk-labour-20261215",
    "category": "해외 노동시장",
-   "title": "싱가포르 비전문직 실업률 3.5%로 상승, 전문직은 2.7% — 이직은 5.7%로 줄었다",
-   "kicker": "실질소득 중앙값 +2.2% · 빈자리 6만8,600개 · 정규직 91.0%",
+   "title": "영국 실업률 4.7%, 빈자리 70만4,000개 — 실질임금은 물가 아래로",
+   "kicker": "정규임금 +3.4% · CPIH 기준 실질 -0.2% · 급여근로자 3,030만명",
    "three_step": {
-    "what": "싱가포르 인력부가 11월 27일 2026년 노동력 조사 속보를 냈다.",
-    "evidence": "거주자 기준 전문·관리·기술직(PMET) 실업률은 2.7%로 대체로 그대로였지만, 비PMET 실업률은 2.8%에서 3.5%로 올라 2023~2024년 수준으로 돌아갔다. 장기실업률은 두 집단 모두 0.7%로 소폭 올랐다. 전일제 거주자의 실질소득은 중앙값 기준 2.2% 늘어 전년 4.1%보다 둔화했고, 지난 1년간 이직한 비율은 6.2%에서 5.7%로 줄었다. 빈자리는 2025년 6월 7만6,200개에서 2026년 6월 6만8,600개로 감소했다. 수치는 매년 6월 거주자 조사 기준이다.",
-    "implication": "싱가포르 취업 상담에서는 낮은 전체 실업률만 보지 말고 직종군별 실업 흐름과 이직 시장이 식었는지를 함께 확인하게 하라."
+    "what": "영국 통계청(ONS)이 12월 15일 노동시장 통계를 발표했다.",
+    "evidence": "8~10월 실업률은 4.7%로 전년보다 0.4%포인트, 직전 분기보다 0.3%포인트 내렸고 고용률은 75.3%였다. 9~11월 빈자리는 70만4,000개로 분기보다 3,000개 줄었다. 보너스를 뺀 정규임금은 전년보다 3.4% 올라 직전 기간 3.6%에서 둔화했고, 주거비를 포함한 물가(CPIH)로 조정하면 실질 정규임금은 -0.2%였다. 11월 급여근로자는 3,030만명으로 전월보다 1,000명 늘었지만 전년보다 3만4,000명 적었다. 임금 통계에는 세무 자료 처리 변경으로 증가율이 약 0.2%포인트 낮게 나왔을 수 있다는 주의가 붙었다.",
+    "implication": "영국 취업 상담에서는 명목 임금 인상률과 물가를 함께 보게 하고, 빈자리가 줄어드는 업종인지 확인하게 하라."
    },
    "key_numbers": [
     {
-     "label": "비PMET 실업률",
-     "value": "3.5%",
-     "delta": "2025년 2.8%",
-     "period": "2026년 6월 조사"
+     "label": "실업률",
+     "value": "4.7%",
+     "delta": "전년 대비 -0.4%포인트",
+     "period": "2026년 8~10월"
     },
     {
-     "label": "PMET 실업률",
-     "value": "2.7%",
-     "delta": "대체로 그대로",
-     "period": "2026년 6월 조사"
+     "label": "빈자리",
+     "value": "70만4,000개",
+     "delta": "분기 대비 -3,000개",
+     "period": "2026년 9~11월"
     },
     {
-     "label": "이직 비율",
-     "value": "5.7%",
-     "delta": "2025년 6.2%",
-     "period": "2026년"
+     "label": "실질 정규임금",
+     "value": "-0.2%",
+     "delta": "CPIH 조정 기준",
+     "period": "2026년 8~10월"
     }
    ],
    "chart_data": {
     "type": "bar",
     "unit": "%",
     "labels": [
-     "PMET 실업률",
-     "비PMET 실업률",
-     "이직 비율"
+     "실업률",
+     "정규임금 증가",
+     "실질 정규임금"
     ],
     "series": [
      {
       "name": "수치",
       "values": [
-       2.7,
-       3.5,
-       5.7
+       4.7,
+       3.4,
+       -0.2
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "싱가포르 인력부 Labour Force in Singapore Advance Release 2026(2026-11-27). 거주자·6월 조사 기준이다.",
-    "source_id": "src_sg_mom_20261127"
+    "note": "영국 ONS 발표(2026-12-15)를 정리한 FinExplained(2026-12-15). 기간이 지표마다 다르다.",
+    "source_id": "src_finexplained_uk_20261215"
    },
-   "counselor_question": "희망 직종군이 PMET인지 비PMET인지에 따라 채용 흐름을 나눠 봤나요?",
+   "counselor_question": "제안 임금의 인상률이 물가보다 높은지 확인했나요?",
    "tags": [
-    "싱가포르",
+    "영국",
     "실업률",
-    "이직",
+    "실질임금",
     "해외 노동시장"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_sg_mom_20261127",
-    "source_id": "src_sg_mom_20261127",
-    "source_name": "Singapore Ministry of Manpower",
-    "source_title": "Labour Force in Singapore Advance Release 2026",
-    "source_url": "https://www.mom.gov.sg/newsroom/press-releases/2026/1127-labour-force-in-singapore-advance-release-2026",
-    "published_at": "2026-11-27",
+    "id": "src_finexplained_uk_20261215",
+    "source_id": "src_finexplained_uk_20261215",
+    "source_name": "FinExplained",
+    "source_title": "UK Jobs: Unemployment 4.7%, Pay Growth 3.4% as Bank Holds at 4%",
+    "source_url": "https://finexplained.org/uk-jobs-unemployment-pay-december-15-2026-bank-of-england/",
+    "published_at": "2026-12-15",
     "license": {
      "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
      "type": "FACTS-ONLY",
@@ -1997,15 +1999,15 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-26",
-     "evidence": "싱가포르 인력부 발표(2026-11-27)를 직접 열람해 PMET·비PMET 실업률과 이직 비율을 확인했다. 재이용 조건을 이 카드에서 확정하지 않아 사실·수치만 새로 썼다.",
-     "attribution_text": "사실·수치 인용: Singapore Ministry of Manpower, “Labour Force in Singapore Advance Release 2026” (27 November 2026)"
+     "verified_at": "2026-12-27",
+     "evidence": "FinExplained 글(2026-12-15)을 직접 열람해 ONS 실업률·빈자리·실질임금 수치를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: FinExplained, “UK Jobs: Unemployment 4.7%, Pay Growth 3.4% as Bank Holds at 4%” (15 December 2026)"
     },
     "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
    },
    "edition": "global-2300",
-   "updated_at": "2026-12-26T23:00:00+09:00",
-   "run_id": "br-20261226-2300",
+   "updated_at": "2026-12-27T23:00:00+09:00",
+   "run_id": "br-20261227-2300",
    "labor_walk": true,
    "labor_walk_topic": "해외 노동시장"
   },
@@ -2013,80 +2015,76 @@
    "id": "c15",
    "order": 15,
    "track": "B",
-   "theme_key": "th-global-labor",
-   "theme_label": "해외 노동시장",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
    "region": "global",
-   "issue_id": "iss-eurostat-italy-spain-202610",
-   "category": "해외 노동시장",
-   "title": "이탈리아 실업률 6.5%로 4개월째 상승, 스페인 10.3%·핀란드 10.5% — 청년은 15.7%",
-   "kicker": "유로지역 6.6% · EU 6.2% · 이탈리아 청년 21.8%",
+   "issue_id": "iss-colorado-admt-2027",
+   "category": "AI·직무",
+   "title": "콜로라도 AI 채용도구법 1월 1일 시행 — 사전 고지, 탈락 사유 30일 내 설명, 기록 3년",
+   "kicker": "사람 검토가 있어도 적용 가능 · 시정 기간 60일 · 개인 소송권은 없음",
    "three_step": {
-    "what": "유로스타트가 12월 2일 10월 실업 통계를 발표했다.",
-    "evidence": "10월 유로지역 실업률은 6.5%에서 6.6%로, EU는 6.2%로 그대로였다. 이탈리아는 7월 6.1%에서 10월 6.5%로 넉 달째 올랐고 실업자는 167만3,000명이었다. 스페인은 10.3%, 핀란드는 10.5%로 EU에서 높은 쪽이었고, 체코는 3.0%로 낮았다. 25세 미만 청년 실업률은 유로지역 15.7%, 이탈리아 21.8%, 스페인 23.3%였다. 수치는 계절조정 기준이다.",
-    "implication": "유럽 취업 상담에서는 EU 평균 하나로 판단하지 말고 나라별·청년 실업률 격차를 나눠 목표 국가를 고르게 하라."
+    "what": "콜로라도 자동화 의사결정 기술(ADMT)법 시행을 앞두고 규칙 초안이 공개됐다.",
+    "evidence": "이력서 선별·후보 순위·평가 도구처럼 고용 결정에 실질적으로 영향을 주는 자동화 도구가 대상이다. 고용주는 사용 전에 지원자에게 알리고, 도구가 탈락 등 불리한 결정에 관여하면 30일 안에 서면으로 이유와 도구의 역할을 설명해야 한다. 잘못된 자료의 정정과 사람의 재검토를 요청할 길도 열어야 하며, 준수 기록은 최소 3년 보관한다. 사람이 최종 검토를 해도 도구의 점수·순위가 결과와 맞으면 실질적 영향이 추정될 수 있다. 집행은 주 법무장관이 맡고, 2030년 1월 1일까지는 원칙적으로 60일 시정 기간을 먼저 준다. 규칙은 아직 초안 단계다.",
+    "implication": "해외 취업 상담에서는 AI 선별을 쓰는 회사인지, 탈락 사유 설명과 자료 정정을 요청할 창구가 있는지 확인하게 하라."
    },
    "key_numbers": [
     {
-     "label": "이탈리아 실업률",
-     "value": "6.5%",
-     "delta": "7월 6.1%에서 상승",
-     "period": "2026년 10월"
+     "label": "시행일",
+     "value": "2027년 1월 1일",
+     "delta": "규칙 초안 공개 상태",
+     "period": "2027년"
     },
     {
-     "label": "스페인 실업률",
-     "value": "10.3%",
-     "delta": "청년 23.3%",
-     "period": "2026년 10월"
+     "label": "탈락 설명 기한",
+     "value": "30일 이내",
+     "delta": "서면 설명",
+     "period": "불리한 결정 시"
     },
     {
-     "label": "유로지역 청년 실업률",
-     "value": "15.7%",
-     "delta": "25세 미만",
-     "period": "2026년 10월"
+     "label": "기록 보관",
+     "value": "최소 3년",
+     "delta": "준수 기록",
+     "period": "시행 뒤"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "%",
+    "unit": "일",
     "labels": [
-     "이탈리아",
-     "스페인",
-     "핀란드",
-     "유로지역 청년"
+     "탈락 설명 기한",
+     "시정 기간"
     ],
     "series": [
      {
       "name": "수치",
       "values": [
-       6.5,
-       10.3,
-       10.5,
-       15.7
+       30,
+       60
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "Eurostat, Euro area unemployment at 6.6%(2026-12-02). 계절조정, 청년은 25세 미만이다.",
-    "source_id": "src_eurostat_20261202"
+    "note": "콜로라도 ADMT법(SB 26-189)과 2026-10-06 규칙 중간 초안을 정리한 Legal 500(2026-11-03). 초안이라 최종 규칙과 다를 수 있다.",
+    "source_id": "src_legal500_colorado_20261103"
    },
-   "counselor_question": "목표 국가의 청년 실업률을 EU 평균과 나눠 확인했나요?",
+   "counselor_question": "AI 선별 결과에 대한 설명·정정 요청 창구를 확인했나요?",
    "tags": [
-    "이탈리아",
-    "스페인",
-    "유로스타트",
-    "청년 실업률"
+    "콜로라도",
+    "AI 채용",
+    "자동화 의사결정",
+    "고용법"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_eurostat_20261202",
-    "source_id": "src_eurostat_20261202",
-    "source_name": "Eurostat",
-    "source_title": "Euro area unemployment at 6.6%",
-    "source_url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-02122026-ap",
-    "published_at": "2026-12-02",
+    "id": "src_legal500_colorado_20261103",
+    "source_id": "src_legal500_colorado_20261103",
+    "source_name": "Legal 500",
+    "source_title": "Colorado’s AI Rules Come Into Focus: Draft Regulations Preview New Employer Duties",
+    "source_url": "https://www.legal500.com/intelligence/united-states/employment-and-hr/colorado%E2%80%99s-ai-rules-come-into-focus-draft-regulations-preview-new-employer-duties",
+    "published_at": "2026-11-03",
     "license": {
      "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
      "type": "FACTS-ONLY",
@@ -2096,94 +2094,90 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-26",
-     "evidence": "유로스타트 발표(2026-12-02)를 직접 열람해 이탈리아·스페인·청년 실업률을 확인했다. 재이용 조건을 이 카드에서 확정하지 않아 사실·수치만 새로 썼다.",
-     "attribution_text": "사실·수치 인용: Eurostat, “Euro area unemployment at 6.6%” (2 December 2026)"
+     "verified_at": "2026-12-27",
+     "evidence": "Legal 500 글(2026-11-03)을 직접 열람해 고지·30일 설명·3년 기록 의무를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: Legal 500, “Colorado’s AI Rules Come Into Focus: Draft Regulations Preview New Employer Duties” (3 November 2026)"
     },
     "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
    },
    "edition": "global-2300",
-   "updated_at": "2026-12-26T23:00:00+09:00",
-   "run_id": "br-20261226-2300",
+   "updated_at": "2026-12-27T23:00:00+09:00",
+   "run_id": "br-20261227-2300",
    "labor_walk": true,
-   "labor_walk_topic": "해외 노동시장"
+   "labor_walk_topic": "AI와 직무"
   },
   {
    "id": "c16",
    "order": 16,
    "track": "B",
-   "theme_key": "th-youth-employment",
-   "theme_label": "청년 고용",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
    "region": "global",
-   "issue_id": "iss-bangladesh-freelancing-20261208",
-   "category": "청년 고용",
-   "title": "방글라데시, 청년 5만1,100명에 프리랜싱 훈련 — 60~70% 소득 활동 목표",
-   "kicker": "13개 대도시 · 5년 사업 · 여성 참여 30~40% 목표",
+   "issue_id": "iss-nigeria-gig-20261227",
+   "category": "해외 노동시장",
+   "title": "나이지리아, 플랫폼에 60일 안에 긱 노동자 등록 의무 — 산재·건강보험 연결",
+   "kicker": "등록 마감 2027년 2월 10일 · 비공식 부문 비중 약 85% · 기여금은 서비스 비용에 포함",
    "three_step": {
-    "what": "방글라데시 정부가 12월 8일 청년 프리랜싱 훈련 사업을 승인했다.",
-    "evidence": "사업 규모는 54억8,000만 타카(Tk548 crore)로, 13개 대도시에서 실업·구직 청년 5만1,100명에게 5년간 프리랜싱 훈련을 제공한다. 온라인 마켓플레이스 사용, 프로필·포트폴리오 작성, 입찰과 고객 소통을 가르치고 수료 뒤 3~6개월 안에 소득 활동을 시작하게 하는 것이 목표다. 훈련생의 60~70%를 소득 활동으로 연결하고 중도탈락은 20% 아래로 유지하겠다는 목표도 제시됐다. 여성 참여 30~40%를 목표로 저소득·소외 청년을 우선한다. 아직 목표 단계이며 실제 성과는 아니다.",
-    "implication": "청년 상담에서는 훈련 수료 자체보다 첫 수주까지의 연결 장치(멘토링·장비·일자리 연계)가 설계돼 있는지 확인하게 하라."
+    "what": "나이지리아 정부가 디지털 플랫폼의 긱 노동자 등록 규정을 12월 27일 다시 알렸다.",
+    "evidence": "디지털 노동 플랫폼과 택배·배송·물류 기업은 2026년 12월 10일부터 60일 안에, 즉 2027년 2월 10일까지 국가 사회보호 플랫폼에 등록하고 노동자 정보를 올려야 한다. 등록하면 산재·사망 보상과 건강보험으로 연결되고, 계정 정지·해지에 대한 이의 제기 경로도 마련된다. 기여금은 플랫폼이 직접 내는 대신 서비스 비용에 포함되는 구조로 설명됐다. 2027년 영업 허가 갱신과도 연결되지만, 강제 방식과 기여금 산정 방식은 아직 자세히 공개되지 않았다. 나이지리아 노동자의 약 85%가 비공식 부문에 있다는 국제노동기구(ILO) 추정도 함께 인용됐다.",
+    "implication": "플랫폼 노동 상담에서는 등록 여부만이 아니라 기여금을 누가 부담하고, 계정 정지 때 어디에 이의를 제기하는지 확인하게 하라."
    },
    "key_numbers": [
     {
-     "label": "훈련 대상",
-     "value": "5만1,100명",
-     "delta": "13개 대도시",
-     "period": "5년 사업"
+     "label": "등록 기한",
+     "value": "60일",
+     "delta": "2027년 2월 10일까지",
+     "period": "2026년 12월 10일부터"
     },
     {
-     "label": "소득 활동 목표",
-     "value": "60~70%",
-     "delta": "훈련생 중",
-     "period": "사업 목표"
+     "label": "비공식 부문 비중",
+     "value": "약 85%",
+     "delta": "ILO 추정 인용",
+     "period": "나이지리아"
     },
     {
-     "label": "여성 참여 목표",
-     "value": "30~40%",
-     "delta": "우선 대상",
-     "period": "사업 목표"
+     "label": "연결되는 보호",
+     "value": "산재·사망·건강보험",
+     "delta": "등록 뒤",
+     "period": "규정 기준"
     }
    ],
    "chart_data": {
     "type": "bar",
     "unit": "%",
     "labels": [
-     "소득 활동 목표 하한",
-     "소득 활동 목표 상한",
-     "여성 참여 목표 상한"
+     "비공식 부문 비중"
     ],
     "series": [
      {
       "name": "수치",
       "values": [
-       60,
-       70,
-       40
+       85
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "The Business Standard 보도(2026-12-08). 목표 수치이며 성과가 아니다.",
-    "source_id": "src_tbs_bangladesh_20261208"
+    "note": "The Informant 보도(2026-12-27). 기여금 산정·강제 방식은 보도에서 확인되지 않았다.",
+    "source_id": "src_informant_nigeria_20261227"
    },
-   "counselor_question": "훈련 뒤 첫 일감으로 이어지는 연계 장치가 있는지 확인했나요?",
+   "counselor_question": "플랫폼이 등록을 마쳤고 기여금 부담 방식이 공개됐는지 확인했나요?",
    "tags": [
-    "방글라데시",
-    "청년 고용",
-    "프리랜싱",
-    "훈련"
+    "나이지리아",
+    "긱 노동자",
+    "플랫폼 노동",
+    "사회보호"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_tbs_bangladesh_20261208",
-    "source_id": "src_tbs_bangladesh_20261208",
-    "source_name": "The Business Standard",
-    "source_title": "Govt approves Tk548cr project to provide freelancing training to 51,100 unemployed youths",
-    "source_url": "https://www.tbsnews.net/bangladesh/ecnec-approves-tk548cr-project-create-jobs-unemployed-youth-13-cities-1626971",
-    "published_at": "2026-12-08",
+    "id": "src_informant_nigeria_20261227",
+    "source_id": "src_informant_nigeria_20261227",
+    "source_name": "The Informant",
+    "source_title": "FG Sets 60-Day Deadline for Gig Platforms to Register Workers",
+    "source_url": "https://theinformant.com.ng/post/fg-gives-digital-platforms-60-days-to-register-gig-workers-for-social-protection",
+    "published_at": "2026-12-27",
     "license": {
      "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
      "type": "PRESS",
@@ -2193,17 +2187,17 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-26",
-     "evidence": "The Business Standard 기사(2026-12-08)를 직접 열람해 대상·목표·기간을 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
-     "attribution_text": "사실·수치 인용: The Business Standard, “Govt approves Tk548cr project to provide freelancing training to 51,100 unemployed youths” (8 December 2026)"
+     "verified_at": "2026-12-27",
+     "evidence": "The Informant 기사(2026-12-27)를 직접 열람해 등록 기한과 보호 범위를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: The Informant, “FG Sets 60-Day Deadline for Gig Platforms to Register Workers” (27 December 2026)"
     },
     "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
    },
    "edition": "global-2300",
-   "updated_at": "2026-12-26T23:00:00+09:00",
-   "run_id": "br-20261226-2300",
+   "updated_at": "2026-12-27T23:00:00+09:00",
+   "run_id": "br-20261227-2300",
    "labor_walk": true,
-   "labor_walk_topic": "청년·중장년 고용"
+   "labor_walk_topic": "해외 노동시장"
   },
   {
    "id": "c17",
@@ -2212,71 +2206,73 @@
    "theme_key": "th-ai-labor",
    "theme_label": "AI와 직무 재편",
    "region": "global",
-   "issue_id": "iss-us-si-workforce-hub-202612",
+   "issue_id": "iss-ai-postings-5pct-202612",
    "category": "AI·직무",
-   "title": "미국 AI 인프라 공고 약 370만건, 데이터센터 직무 임금 프리미엄 약 42%",
-   "kicker": "2023년 초~2026년 9월 공고 기준 · 채용 확정 아님 · 신입·사무직은 관찰 대상",
+   "title": "기업 채용공고의 5%가 AI 직무, 12만3,962건 — 공시 연봉 중앙값 18만3,358달러",
+   "kicker": "비AI 공고 중앙값 7만2,000달러 · 응용 AI·제품 22.2% · 연구·안전 4.8%",
    "three_step": {
-    "what": "미국 노동부 SI Workforce Hub의 첫 분석이 12월 19~25일 주간 정리에서 소개됐다.",
-    "evidence": "12월 16일 출범한 백악관 Super Intelligence Force와 노동부 SI Workforce Hub의 첫 분석은 AI로 인한 광범위한 일자리 감소 증거는 없다고 봤다. 대신 기술 요구가 바뀌고 일부 분야에서 임금이 오르는 흐름을 짚었고, 경력 초기 근로자와 정형 사무직은 더 지켜봐야 한다고 했다. 협력 자료에서는 2023년 초부터 2026년 9월까지 데이터센터·칩 공장 등 AI 인프라 관련 채용 공고가 약 370만건으로 집계됐고, 데이터센터 설치·유지 직무의 공고 임금은 유사 직무보다 약 42% 높았다. 공고 수이지 실제 채용 확정 수가 아니다.",
-    "implication": "상담에서는 AI 공고 수를 채용 확정으로 읽지 말고, 설치·유지처럼 현장 기술이 붙은 직무의 자격 요건을 구체적으로 확인하게 하라."
+    "what": "12월 3일 기준 기업 채용 페이지를 집계한 AI 채용 지수가 12월 18일 정리됐다.",
+    "evidence": "전 세계 기업 9만6,632곳의 공고 245만8,836건 중 AI 직무는 12만3,962건으로 5%였다. 급여가 공개된 AI 공고 3만7,690건의 연봉 중앙값은 18만3,358달러로, 비AI 공고 중앙값 7만2,000달러의 2.5배를 넘었다. 직무별로는 응용 AI 엔지니어링·AI 제품이 22.2%, 데이터 과학·엔지니어링이 19.3%였고 연구·안전은 4.8%에 그쳤다. 공고에서 자주 등장한 기술은 파이썬(27.2%), 대규모 언어모델(16.1%), 에이전트(16.0%)였다. 공고 집계이지 실제 채용 확정이나 모든 나라의 임금 수준이 아니다.",
+    "implication": "AI 직무 상담에서는 연구직만 보지 말고 응용·데이터·통합처럼 공고가 많은 자리와 요구 기술을 함께 확인하게 하라."
    },
    "key_numbers": [
     {
-     "label": "AI 인프라 공고",
-     "value": "약 370만건",
-     "delta": "2023년 초~2026년 9월",
-     "period": "공고 기준"
+     "label": "AI 직무 비중",
+     "value": "공고의 5%",
+     "delta": "12만3,962건",
+     "period": "2026년 12월 3일 집계"
     },
     {
-     "label": "데이터센터 임금 프리미엄",
-     "value": "약 42%",
-     "delta": "유사 직무 대비 공고 임금",
-     "period": "분석 기준"
+     "label": "AI 공고 연봉 중앙값",
+     "value": "18만3,358달러",
+     "delta": "급여 공개 공고 기준",
+     "period": "2026년 12월"
     },
     {
-     "label": "광범위 감소 증거",
-     "value": "없음",
-     "delta": "첫 분석 판단",
+     "label": "응용 AI·제품 비중",
+     "value": "22.2%",
+     "delta": "연구·안전 4.8%",
      "period": "2026년 12월"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "%",
+    "unit": "달러",
     "labels": [
-     "데이터센터 임금 프리미엄"
+     "AI 공고 중앙값",
+     "비AI 공고 중앙값"
     ],
     "series": [
      {
       "name": "수치",
       "values": [
-       42
+       183358,
+       72000
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "Radeya Global 주간 정리(2026-12-26)가 소개한 SI Workforce Hub 첫 분석. 공고 기준 수치다.",
-    "source_id": "src_radeya_si_hub_20261226"
+    "note": "Alion AI Hiring Index(2026-12-03 집계)를 정리한 AutomationRoles.ai(2026-12-18). 기업 채용 페이지 공고 기준이다.",
+    "source_id": "src_automationroles_ai_20261218"
    },
-   "counselor_question": "AI 인프라 직무의 실제 자격 요건과 채용 확정 여부를 나눠 확인했나요?",
+   "counselor_question": "희망 AI 직무가 공고가 많은 응용·데이터 쪽인지 확인했나요?",
    "tags": [
-    "미국",
-    "AI 인프라",
-    "데이터센터",
-    "채용 공고"
+    "AI 채용",
+    "채용공고",
+    "연봉",
+    "AI 직무"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_radeya_si_hub_20261226",
-    "source_id": "src_radeya_si_hub_20261226",
-    "source_name": "Radeya Global",
-    "source_title": "Weekly News & Updates: Career & Business Insights – Week of December 19–25, 2026",
-    "source_url": "https://radeya.biz/weekly-news-updates-career-business-insights-december-19-25-2026/",
-    "published_at": "2026-12-26",
+    "id": "src_automationroles_ai_20261218",
+    "source_id": "src_automationroles_ai_20261218",
+    "source_name": "AutomationRoles.ai",
+    "source_title": "5% of Company Job Postings Are Now AI Roles: Dec 2026 Data",
+    "source_url": "https://automationroles.ai/blog/ai-roles-5-percent-company-job-postings-december-2026",
+    "published_at": "2026-12-18",
     "license": {
      "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
      "type": "FACTS-ONLY",
@@ -2286,15 +2282,15 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2026-12-26",
-     "evidence": "Radeya Global 글(2026-12-26)을 직접 열람해 SI Workforce Hub 분석의 공고 수와 임금 프리미엄을 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
-     "attribution_text": "사실·수치 인용: Radeya Global, “Weekly News & Updates – Week of December 19–25, 2026” (26 December 2026)"
+     "verified_at": "2026-12-27",
+     "evidence": "AutomationRoles.ai 글(2026-12-18)을 직접 열람해 공고 수·비중·연봉 중앙값을 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: AutomationRoles.ai, “5% of Company Job Postings Are Now AI Roles: Dec 2026 Data” (18 December 2026)"
     },
     "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
    },
    "edition": "global-2300",
-   "updated_at": "2026-12-26T23:00:00+09:00",
-   "run_id": "br-20261226-2300",
+   "updated_at": "2026-12-27T23:00:00+09:00",
+   "run_id": "br-20261227-2300",
    "labor_walk": true,
    "labor_walk_topic": "AI와 직무"
   }
@@ -2309,9 +2305,9 @@
   },
   "global-2300": {
    "status": "ok",
-   "updated_at": "2026-12-26T23:00:00+09:00",
-   "last_ok": "2026-12-26",
-   "run_id": "br-20261226-2300"
+   "updated_at": "2026-12-27T23:00:00+09:00",
+   "last_ok": "2026-12-27",
+   "run_id": "br-20261227-2300"
   }
  },
  "sources": [
@@ -2492,12 +2488,12 @@
    "usage": "사실·수치만 새로 쓴 요약. 원문 문장 복제·번역 없음."
   },
   {
-   "id": "src_jobchurn_challenger_20261220",
-   "source_id": "src_jobchurn_challenger_20261220",
-   "source_name": "Job Churn",
-   "source_title": "Job market update: December 2026",
-   "source_url": "https://jobchurn.com/articles/job-market-update-december-2026",
-   "published_at": "2026-12-20",
+   "id": "src_ebn_claims_20261227",
+   "source_id": "src_ebn_claims_20261227",
+   "source_name": "Employer Branding News",
+   "source_title": "Jobless Claims Low, Hiring Stuck, AI Rules",
+   "source_url": "https://employerbranding.news/jobless-claims-near-60-year-low-slow-hiring-ai-entry-level-jobs-barclays-colorado/",
+   "published_at": "2026-12-27",
    "license": {
     "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
     "type": "FACTS-ONLY",
@@ -2507,63 +2503,19 @@
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-26",
-    "evidence": "Job Churn 글(2026-12-20)을 직접 열람해 Challenger 11월 감원·AI 사유 수치를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
-    "attribution_text": "사실·수치 인용: Job Churn, “Job market update: December 2026” (20 December 2026)"
+    "verified_at": "2026-12-27",
+    "evidence": "Employer Branding News 글(2026-12-27)을 직접 열람해 청구 건수·채용률·순이민 수치를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: Employer Branding News, “Jobless Claims Low, Hiring Stuck, AI Rules” (27 December 2026)"
    },
    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
   },
   {
-   "id": "src_khumly_oecd_20261225",
-   "source_id": "src_khumly_oecd_20261225",
-   "source_name": "Khumly",
-   "source_title": "OECD survey finds few AI job cuts so far, with early-career workers hit hardest",
-   "source_url": "https://khumly.com/news/oecd-survey-finds-few-ai-job-cuts-so-far-with-early-career-workers-hit-hardest",
-   "published_at": "2026-12-25",
-   "license": {
-    "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
-    "type": "FACTS-ONLY",
-    "url": null,
-    "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-26",
-    "evidence": "Khumly 글(2026-12-25)을 직접 열람해 OECD 조사 수치(39%·11%·47%)를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
-    "attribution_text": "사실·수치 인용: Khumly, “OECD survey finds few AI job cuts so far” (25 December 2026)"
-   },
-   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
-  },
-  {
-   "id": "src_thebesteor_turkiye_20261225",
-   "source_id": "src_thebesteor_turkiye_20261225",
-   "source_name": "The Best EOR",
-   "source_title": "Minimum wage in Turkey: TRY 42,966 gross from January 2027",
-   "source_url": "https://thebesteor.com/legal-news/turkey-minimum-wage-2027/",
-   "published_at": "2026-12-25",
-   "license": {
-    "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
-    "type": "FACTS-ONLY",
-    "url": null,
-    "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-26",
-    "evidence": "The Best EOR 글(2026-12-25)을 직접 열람해 관보 게재일과 세전·실수령·허가 하한을 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
-    "attribution_text": "사실·수치 인용: The Best EOR, “Minimum wage in Turkey: TRY 42,966 gross from January 2027” (25 December 2026)"
-   },
-   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
-  },
-  {
-   "id": "src_nexa_brazil_20261224",
-   "source_id": "src_nexa_brazil_20261224",
-   "source_name": "Nexa.Plus",
-   "source_title": "Brazil Minimum Wage to Increase to R$ 1,743 Starting January 2027",
-   "source_url": "https://www.nexa.plus/en/news/24-12-2026/brazil-minimum-wage-to-increase-to-r-1-743-starting-january-2027",
-   "published_at": "2026-12-24",
+   "id": "src_safety4sea_wef_20261222",
+   "source_id": "src_safety4sea_wef_20261222",
+   "source_name": "SAFETY4SEA",
+   "source_title": "The future of jobs: Why human skills matter in an AI-driven workforce",
+   "source_url": "https://safety4sea.com/cm-the-future-of-jobs-why-human-skills-matter-in-an-ai-driven-workforce/",
+   "published_at": "2026-12-22",
    "license": {
     "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
     "type": "PRESS",
@@ -2573,41 +2525,107 @@
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-26",
-    "evidence": "Nexa.Plus 기사(2026-12-24)를 직접 열람해 인상액·인상률·대통령령 날짜를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
-    "attribution_text": "사실·수치 인용: Nexa.Plus, “Brazil Minimum Wage to Increase to R$ 1,743 Starting January 2027” (24 December 2026)"
+    "verified_at": "2026-12-27",
+    "evidence": "SAFETY4SEA 기사(2026-12-22)를 직접 열람해 WEF 전망 수치와 역량 순위를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: SAFETY4SEA, “The future of jobs: Why human skills matter in an AI-driven workforce” (22 December 2026)"
    },
    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
   },
   {
-   "id": "src_moneycontrol_india_20261215",
-   "source_id": "src_moneycontrol_india_20261215",
-   "source_name": "Moneycontrol",
-   "source_title": "India’s unemployment rate falls to 4.7% in November, urban joblessness at one-year low",
-   "source_url": "https://www.moneycontrol.com/news/business/india-s-unemployment-rate-falls-to-4-7-in-november-urban-joblessness-at-one-year-low-14104600.html",
+   "id": "src_jdsupra_mexico_20261207",
+   "source_id": "src_jdsupra_mexico_20261207",
+   "source_name": "JD Supra (Ogletree Deakins)",
+   "source_title": "Mexico’s General Daily Minimum Wage for 2027 Will Increase by 10.5 Percent",
+   "source_url": "https://www.jdsupra.com/legalnews/mexico-s-general-daily-minimum-wage-for-8520806/",
+   "published_at": "2026-12-07",
+   "license": {
+    "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+    "type": "FACTS-ONLY",
+    "url": null,
+    "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-27",
+    "evidence": "JD Supra 글(2026-12-07 발표 기준)을 직접 열람해 인상률과 지역별 금액을 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: JD Supra (Ogletree Deakins), “Mexico’s General Daily Minimum Wage for 2027 Will Increase by 10.5 Percent” (7 December 2026)"
+   },
+   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+  },
+  {
+   "id": "src_xinhua_japan_20261225",
+   "source_id": "src_xinhua_japan_20261225",
+   "source_name": "Xinhua",
+   "source_title": "Japan's unemployment rate rises to 2.5 pct in November",
+   "source_url": "https://english.news.cn/20261225/8be743ee504a43c990d750a8103db9bd/c.html",
+   "published_at": "2026-12-25",
+   "license": {
+    "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "type": "PRESS",
+    "url": null,
+    "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-27",
+    "evidence": "신화통신 기사(2026-12-25)를 직접 열람해 실업률·구인배율·업종별 구인을 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: Xinhua, “Japan's unemployment rate rises to 2.5 pct in November” (25 December 2026)"
+   },
+   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+  },
+  {
+   "id": "src_statcan_20261204",
+   "source_id": "src_statcan_20261204",
+   "source_name": "Statistics Canada",
+   "source_title": "Labour Force Survey, November 2026",
+   "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm",
+   "published_at": "2026-12-04",
+   "license": {
+    "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+    "type": "FACTS-ONLY",
+    "url": null,
+    "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2026-12-27",
+    "evidence": "캐나다 통계청 발표(2026-12-04)를 직접 열람해 실업률·청년·장기실업 수치를 확인했다. 재이용 조건을 이 카드에서 확정하지 않아 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: Statistics Canada, “Labour Force Survey, November 2026” (4 December 2026)"
+   },
+   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+  },
+  {
+   "id": "src_finexplained_uk_20261215",
+   "source_id": "src_finexplained_uk_20261215",
+   "source_name": "FinExplained",
+   "source_title": "UK Jobs: Unemployment 4.7%, Pay Growth 3.4% as Bank Holds at 4%",
+   "source_url": "https://finexplained.org/uk-jobs-unemployment-pay-december-15-2026-bank-of-england/",
    "published_at": "2026-12-15",
    "license": {
-    "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
-    "type": "PRESS",
+    "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+    "type": "FACTS-ONLY",
     "url": null,
-    "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
     "attribution_required": true,
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-26",
-    "evidence": "Moneycontrol 기사(2026-12-15)를 직접 열람해 실업률·참가율·여성 수치를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
-    "attribution_text": "사실·수치 인용: Moneycontrol, “India’s unemployment rate falls to 4.7% in November, urban joblessness at one-year low” (15 December 2026)"
+    "verified_at": "2026-12-27",
+    "evidence": "FinExplained 글(2026-12-15)을 직접 열람해 ONS 실업률·빈자리·실질임금 수치를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: FinExplained, “UK Jobs: Unemployment 4.7%, Pay Growth 3.4% as Bank Holds at 4%” (15 December 2026)"
    },
    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
   },
   {
-   "id": "src_sg_mom_20261127",
-   "source_id": "src_sg_mom_20261127",
-   "source_name": "Singapore Ministry of Manpower",
-   "source_title": "Labour Force in Singapore Advance Release 2026",
-   "source_url": "https://www.mom.gov.sg/newsroom/press-releases/2026/1127-labour-force-in-singapore-advance-release-2026",
-   "published_at": "2026-11-27",
+   "id": "src_legal500_colorado_20261103",
+   "source_id": "src_legal500_colorado_20261103",
+   "source_name": "Legal 500",
+   "source_title": "Colorado’s AI Rules Come Into Focus: Draft Regulations Preview New Employer Duties",
+   "source_url": "https://www.legal500.com/intelligence/united-states/employment-and-hr/colorado%E2%80%99s-ai-rules-come-into-focus-draft-regulations-preview-new-employer-duties",
+   "published_at": "2026-11-03",
    "license": {
     "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
     "type": "FACTS-ONLY",
@@ -2617,41 +2635,19 @@
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-26",
-    "evidence": "싱가포르 인력부 발표(2026-11-27)를 직접 열람해 PMET·비PMET 실업률과 이직 비율을 확인했다. 재이용 조건을 이 카드에서 확정하지 않아 사실·수치만 새로 썼다.",
-    "attribution_text": "사실·수치 인용: Singapore Ministry of Manpower, “Labour Force in Singapore Advance Release 2026” (27 November 2026)"
+    "verified_at": "2026-12-27",
+    "evidence": "Legal 500 글(2026-11-03)을 직접 열람해 고지·30일 설명·3년 기록 의무를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: Legal 500, “Colorado’s AI Rules Come Into Focus: Draft Regulations Preview New Employer Duties” (3 November 2026)"
    },
    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
   },
   {
-   "id": "src_eurostat_20261202",
-   "source_id": "src_eurostat_20261202",
-   "source_name": "Eurostat",
-   "source_title": "Euro area unemployment at 6.6%",
-   "source_url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-02122026-ap",
-   "published_at": "2026-12-02",
-   "license": {
-    "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
-    "type": "FACTS-ONLY",
-    "url": null,
-    "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2026-12-26",
-    "evidence": "유로스타트 발표(2026-12-02)를 직접 열람해 이탈리아·스페인·청년 실업률을 확인했다. 재이용 조건을 이 카드에서 확정하지 않아 사실·수치만 새로 썼다.",
-    "attribution_text": "사실·수치 인용: Eurostat, “Euro area unemployment at 6.6%” (2 December 2026)"
-   },
-   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
-  },
-  {
-   "id": "src_tbs_bangladesh_20261208",
-   "source_id": "src_tbs_bangladesh_20261208",
-   "source_name": "The Business Standard",
-   "source_title": "Govt approves Tk548cr project to provide freelancing training to 51,100 unemployed youths",
-   "source_url": "https://www.tbsnews.net/bangladesh/ecnec-approves-tk548cr-project-create-jobs-unemployed-youth-13-cities-1626971",
-   "published_at": "2026-12-08",
+   "id": "src_informant_nigeria_20261227",
+   "source_id": "src_informant_nigeria_20261227",
+   "source_name": "The Informant",
+   "source_title": "FG Sets 60-Day Deadline for Gig Platforms to Register Workers",
+   "source_url": "https://theinformant.com.ng/post/fg-gives-digital-platforms-60-days-to-register-gig-workers-for-social-protection",
+   "published_at": "2026-12-27",
    "license": {
     "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
     "type": "PRESS",
@@ -2661,19 +2657,19 @@
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-26",
-    "evidence": "The Business Standard 기사(2026-12-08)를 직접 열람해 대상·목표·기간을 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
-    "attribution_text": "사실·수치 인용: The Business Standard, “Govt approves Tk548cr project to provide freelancing training to 51,100 unemployed youths” (8 December 2026)"
+    "verified_at": "2026-12-27",
+    "evidence": "The Informant 기사(2026-12-27)를 직접 열람해 등록 기한과 보호 범위를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: The Informant, “FG Sets 60-Day Deadline for Gig Platforms to Register Workers” (27 December 2026)"
    },
    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
   },
   {
-   "id": "src_radeya_si_hub_20261226",
-   "source_id": "src_radeya_si_hub_20261226",
-   "source_name": "Radeya Global",
-   "source_title": "Weekly News & Updates: Career & Business Insights – Week of December 19–25, 2026",
-   "source_url": "https://radeya.biz/weekly-news-updates-career-business-insights-december-19-25-2026/",
-   "published_at": "2026-12-26",
+   "id": "src_automationroles_ai_20261218",
+   "source_id": "src_automationroles_ai_20261218",
+   "source_name": "AutomationRoles.ai",
+   "source_title": "5% of Company Job Postings Are Now AI Roles: Dec 2026 Data",
+   "source_url": "https://automationroles.ai/blog/ai-roles-5-percent-company-job-postings-december-2026",
+   "published_at": "2026-12-18",
    "license": {
     "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
     "type": "FACTS-ONLY",
@@ -2683,9 +2679,9 @@
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2026-12-26",
-    "evidence": "Radeya Global 글(2026-12-26)을 직접 열람해 SI Workforce Hub 분석의 공고 수와 임금 프리미엄을 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
-    "attribution_text": "사실·수치 인용: Radeya Global, “Weekly News & Updates – Week of December 19–25, 2026” (26 December 2026)"
+    "verified_at": "2026-12-27",
+    "evidence": "AutomationRoles.ai 글(2026-12-18)을 직접 열람해 공고 수·비중·연봉 중앙값을 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: AutomationRoles.ai, “5% of Company Job Postings Are Now AI Roles: Dec 2026 Data” (18 December 2026)"
    },
    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
   }
