@@ -65,9 +65,13 @@
     var at = x.updated_at || (d && d.runs && d.runs[e] && d.runs[e].updated_at) || '';
     var stamp = at ? kst(at, (d && d.edition || {}).date) : '';
     var parts = ED[e][1].split(' ');
-    /* 문구는 «판본 이름 + 지면 날짜 기준 갱신 시각» — 예) 「해외판 · 어제 23:00」. 판본 이름에 이미 시각(07:00·23:00)이 있어 시각은 두 번 적지 않는다. */
-    var label = parts[0] + (stamp ? ' · ' + stamp : ' ' + parts[1]);
-    return '<li class="edsep ' + ED[e][0] + '" aria-label="여기부터 ' + esc(label) + ' 갱신" title="여기부터 ' + esc(label) + ' 갱신">' + esc(label) + '</li>';
+    /* 문구는 «판본 이름 + 지면 날짜 기준 갱신 시각」 — 예) 「여기부터 해외판 · 어제 23:00 갱신」. 판본 이름에 이미 시각(07:00·23:00)이 있어 시각은 두 번 적지 않는다.
+       2026-12-28 박뮤 QA: 두 칸 색인(칸 폭 144px)에서 한 줄 nowrap 이라 끝 「갱신」이 잘렸다 — 두 덩이(판본 / 시각·갱신)로 나눠
+       좁은 두 칸에서는 CSS 가 두 줄로 앉히고, 넓은 한 줄 자리(휴대폰·한 칸 색인)에서는 가운뎃점과 함께 한 줄로 흐른다. */
+    var head = '여기부터 ' + parts[0];
+    var tail = (stamp || parts[1]) + ' 갱신';
+    var full = head + ' · ' + tail;
+    return '<li class="edsep ' + ED[e][0] + '" aria-label="' + esc(full) + '" title="' + esc(full) + '"><span class="es-e">' + esc(head) + '</span> <span class="es-s">' + esc(tail) + '</span></li>';
   }
 
   /* ---------- 17-2: 하단 메인테마(날짜와 무관하게 계속 보는 핵심) ----------
