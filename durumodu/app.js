@@ -447,13 +447,34 @@
     });
 
     /* ?tab=<data-tab> 딥링크(2026-12-26): compare 카드 출구에서 의도한 서류철 탭으로 바로 연다.
-       탭 버튼의 data-tab 값과 정확히 같은 값만 받고, 잘못되거나 빠진 값이면 기본 탭(노무검수)을 그대로 둔다. */
-    var wantTab = '';
-    try { wantTab = (new URLSearchParams(location.search).get('tab') || '').trim(); } catch (e) {}
+       탭 버튼의 data-tab 값과 정확히 같은 값만 받고, 잘못되거나 빠진 값이면 기본 탭(노무검수)을 그대로 둔다.
+       잘못된 ?tab= 값은 주소창에도 남기지 않는다(2026-12-28): 인식된 값이면 주소를 건드리지 않고,
+       모르는 값(빈 값 포함)이면 tab 파라미터만 history.replaceState로 빼고 다른 쿼리·해시는 그대로 둔다. */
+    var tabParams = null;
+    try { tabParams = new URLSearchParams(location.search); } catch (e) {}
+    var wantTab = tabParams ? (tabParams.get('tab') || '').trim() : '';
+    var matchedTab = null;
     if (wantTab) {
       for (var ti = 0; ti < tabs.length; ti++) {
-        if (tabs[ti].getAttribute('data-tab') === wantTab) { activateTab(tabs[ti]); break; }
+        if (tabs[ti].getAttribute('data-tab') === wantTab) { matchedTab = tabs[ti]; break; }
       }
+    }
+    if (matchedTab) {
+      activateTab(matchedTab);
+    } else if (tabParams && tabParams.has('tab')) {
+      try {
+        var rawParts = location.search.replace(/^\?/, '').split('&');
+        var keptParts = [];
+        for (var qi = 0; qi < rawParts.length; qi++) {
+          if (!rawParts[qi]) continue;
+          var partKey = rawParts[qi].split('=')[0];
+          try { partKey = decodeURIComponent(partKey.replace(/\+/g, ' ')); } catch (e) {}
+          if (partKey === 'tab') continue;
+          keptParts.push(rawParts[qi]);
+        }
+        var keptSearch = keptParts.length ? '?' + keptParts.join('&') : '';
+        history.replaceState(history.state, '', location.pathname + keptSearch + location.hash);
+      } catch (e) {}
     }
 
     var initActive = document.querySelector('.dm-folder-tab[aria-selected="true"]') || tabs[0];
