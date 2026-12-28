@@ -13,6 +13,9 @@
     var trackEl = document.getElementById('lf-kr-track');
     var fillEl = document.getElementById('lf-kr-fill');
     var playBtn = document.getElementById('lf-kr-play');
+    /* 재생 단추 아이콘 — 웹폰트에 없는 유니코드 글리프(▶·⏸) 대신 인라인 SVG(2026-12-28 박뮤 QA 후속) */
+    var KR_PLAY = '<svg class="lf-ic" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>';
+    var KR_PAUSE = '<svg class="lf-ic" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4.4" height="14" rx="1" fill="currentColor"/><rect x="13.6" y="5" width="4.4" height="14" rx="1" fill="currentColor"/></svg>';
     var resetBtn = document.getElementById('lf-kr-reset');
     var secSel = document.getElementById('lf-kr-sec');
     var spdRange = document.getElementById('lf-kr-spd');
@@ -197,7 +200,7 @@
       if (elapsedMs >= totalMs) {
         elapsedMs = totalMs;
         playing = false;
-        if (playBtn) playBtn.textContent = '▶ 다시 시작';
+        if (playBtn) playBtn.innerHTML = KR_PLAY + '<span>다시 시작</span>';
         renderProgress();
         return;
       }
@@ -210,11 +213,11 @@
       if (!playing) keepPrompterClear();
       playing = !playing;
       if (playing) {
-        if (playBtn) playBtn.textContent = '⏸ 일시정지';
+        if (playBtn) playBtn.innerHTML = KR_PAUSE + '<span>일시정지</span>';
         lastT = null;
         rafId = requestAnimationFrame(tick);
       } else {
-        if (playBtn) playBtn.textContent = '▶ 계속하기';
+        if (playBtn) playBtn.innerHTML = KR_PLAY + '<span>계속하기</span>';
         cancelAnimationFrame(rafId);
         renderProgress();
       }
@@ -225,7 +228,7 @@
       cancelAnimationFrame(rafId);
       elapsedMs = 0;
       lastT = null;
-      if (playBtn) playBtn.textContent = '▶ 시작';
+      if (playBtn) playBtn.innerHTML = KR_PLAY + '<span>시작</span>';
       if (stageBox) stageBox.scrollTo({ top: 0, behavior: 'smooth' });
       renderProgress();
     }

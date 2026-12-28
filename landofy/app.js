@@ -29,6 +29,21 @@
   var timerLeft = 30;
   var timerId = 0;
 
+  /* 아이콘은 웹폰트에 없는 유니코드 글리프(↻·↺·⇄·⛔·⚡·▶·✕ 등) 대신 인라인 SVG로 그린다.
+     currentColor라 테마·호버 색을 따라가고, 웹폰트가 막혀도 네모(tofu)가 되지 않는다. */
+  var IC = {
+    play: '<svg class="lf-ic" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>',
+    stop: '<svg class="lf-ic" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/></svg>',
+    check: '<svg class="lf-ic" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.6 4.5L19 7"/></svg>',
+    flip: '<svg class="lf-ic" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>',
+    back: '<svg class="lf-ic" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9c-2.52 0-4.93 1-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>',
+    swap: '<svg class="lf-ic" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h14"/><path d="M15 5l3 3-3 3"/><path d="M20 16H6"/><path d="M9 13l-3 3 3 3"/></svg>',
+    bolt: '<svg class="lf-ic" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M13.2 2.5 5 13.4h5.3L9.6 21.5 19 10.2h-5.4z" fill="currentColor"/></svg>',
+    close: '<svg class="lf-ic" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    warn: '<svg class="lf-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.2 2.4 20h19.2z"/><path d="M12 9.5v4.6"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>',
+    ext: '<svg class="lf-ic" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4 10.5 13.5"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>'
+  };
+
   var ROLE_SKILLS = {
     dev: ['HTML', 'CSS', 'JavaScript', 'React', 'TypeScript', 'Git', 'API', '접근성', '데이터'],
     pm: ['리서치', '지표', '전환율', 'SQL', 'Figma', '협업', '데이터', '프로토타이핑'],
@@ -428,7 +443,7 @@
               ? '<div class="lf-guide-refs"><span class="lf-label" style="margin:0;font-size:0.74rem">결합된 위트 자료:</span>' +
                   it.evidence.slice(0, 3).map(function (ev) {
                     var href = ev.url ? ('/' + ev.url.replace(/^\.?\//, '')) : '/';
-                    return '<a class="lf-guide-ref" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(ev.title) + '</a>';
+                    return '<a class="lf-guide-ref" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" title="' + esc(ev.title) + ' (새 탭)" aria-label="' + esc(ev.title) + ' (새 탭)">' + esc(ev.title) + ' ' + IC.ext + '</a>';
                   }).join('') +
                 '</div>'
               : '') +
@@ -439,13 +454,13 @@
         '<div class="lf-q-box" data-qid="' + it.id + '">' +
           '<div class="lf-q-head">' +
             '<span class="lf-q-num num">문항 0' + (idx + 1) + '</span>' +
-            '<button type="button" class="lf-q-del" data-del="' + it.id + '" aria-label="문항 삭제">삭제 ✕</button>' +
+            '<button type="button" class="lf-q-del" data-del="' + it.id + '" aria-label="문항 삭제">삭제 ' + IC.close + '</button>' +
           '</div>' +
           '<input type="text" class="lf-input lf-eq-input" data-field="question" data-qid="' + it.id + '" value="' + esc(it.question) + '" placeholder="예: 지원 동기와 직무 관련 문제 해결 경험을 구체적으로 작성해 주세요.">' +
           '<div class="lf-q-subrow">' +
             '<input type="text" class="lf-input lf-eq-input" data-field="charLimit" data-qid="' + it.id + '" value="' + esc(it.charLimit) + '" placeholder="분량 (예: 700자)">' +
             '<input type="text" class="lf-input lf-eq-input" data-field="memo" data-qid="' + it.id + '" value="' + esc(it.memo) + '" placeholder="연결할 본인 경험 키워드 한 줄 (선택 · 개인정보 제외)">' +
-            '<button type="button" class="lf-btn lime" data-gen="' + it.id + '"' + (it.loading ? ' disabled' : '') + '>' + (it.loading ? '설계 중…' : '가이드라인 생성 ⚡') + '</button>' +
+            '<button type="button" class="lf-btn lime" data-gen="' + it.id + '"' + (it.loading ? ' disabled' : '') + '>' + (it.loading ? '설계 중…' : '가이드라인 생성 ' + IC.bolt) + '</button>' +
           '</div>' +
           guideHtml +
         '</div>'
@@ -530,23 +545,23 @@
     });
   }
 
-  function renderInterviewCards(cards, metaText) {
+  function renderInterviewCards(cards, metaText, flagHtml) {
     var ivEl = document.getElementById('lf-interview-out');
     var metaEl = document.getElementById('lf-interview-meta');
     if (metaEl && metaText) metaEl.textContent = metaText;
     if (!ivEl) return;
 
-    ivEl.innerHTML = '<div class="lf-flip-grid">' + cards.map(function (c, i) {
+    ivEl.innerHTML = (flagHtml || '') + '<div class="lf-flip-grid">' + cards.map(function (c, i) {
       return (
         '<button type="button" class="lf-flip-card" aria-pressed="false" data-flip="' + i + '">' +
           '<div class="lf-flip-inner">' +
             '<div class="lf-flip-face">' +
               '<div><span class="lf-pill">' + esc(c.tag) + '</span><p class="lf-flip-q">' + esc(c.q) + '</p></div>' +
-              '<span class="lf-flip-hint">클릭해서 핵심 답변 방향 보기 ↻</span>' +
+              '<span class="lf-flip-hint">클릭해서 핵심 답변 방향 보기 ' + IC.flip + '</span>' +
             '</div>' +
             '<div class="lf-flip-face lf-flip-back">' +
               '<div><span class="lf-pill">핵심 답변 방향</span><p class="lf-flip-cue">' + renderCue(c.cue) + '</p></div>' +
-              '<span class="lf-flip-hint">질문으로 돌아가기 ↺</span>' +
+              '<span class="lf-flip-hint">질문으로 돌아가기 ' + IC.back + '</span>' +
             '</div>' +
           '</div>' +
         '</button>'
@@ -559,6 +574,16 @@
         btn.setAttribute('aria-pressed', cur ? 'false' : 'true');
       });
     });
+  }
+
+  function interviewFlagHtml() {
+    var roleKey = (document.getElementById('lf-role') || {}).value || 'dev';
+    var rawNow = (document.getElementById('lf-posting-text') || {}).value || '';
+    var expNow = ((document.getElementById('lf-my-exp') || {}).value || '').trim();
+    var isSample = !!sampleRoleOf(rawNow) && isDefaultSkills(roleKey) && !expNow;
+    return isSample
+      ? flagBlock('샘플/기본값 예시', '지금 카드는 샘플 공고와 기본 스킬 기준 예시입니다. 내 공고를 붙여 넣고 «예상질문 뽑기»를 누르면 내 조건 기준으로 바뀝니다.', false)
+      : flagBlock('내 조건 기준', '입력한 공고·직군·자소서 문항 기준으로 뽑았습니다.', true);
   }
 
   function drawInterviewQuestions() {
@@ -602,10 +627,10 @@
           meta = '위트 자료 + 입력 정보 기반 맞춤 예상질문 ' + interviewCards.length + '건 (제' + interviewSeed + '회 뽑기)';
         }
         interviewDrawn = true;
-        renderInterviewCards(interviewCards, meta);
+        renderInterviewCards(interviewCards, meta, interviewFlagHtml());
         if (btn) {
           btn.disabled = false;
-          btn.textContent = '예상질문 다시 뽑기 ⚡';
+          btn.innerHTML = '예상질문 다시 뽑기 ' + IC.bolt;
         }
       });
     });
@@ -718,7 +743,7 @@
       if (m === 'sepia') html.setAttribute('data-jc-tone', 'sepia');
       else html.removeAttribute('data-jc-tone');
       if (themeBtn) {
-        themeBtn.innerHTML = WITW_ICON[m];
+        themeBtn.innerHTML = WITW_ICON[m] + '<span class="jc-ibtn-t">테마</span>';
         themeBtn.dataset.m = m;
         themeBtn.title = '화면 테마: ' + labels[m];
         themeBtn.setAttribute('aria-label', '화면 테마: ' + labels[m]);
@@ -780,8 +805,10 @@
         headBtn.setAttribute('aria-expanded', open ? 'false' : 'true');
         deck.hidden = open;
         consoleEl.classList.toggle('head-collapsed', open);
-        headBtn.setAttribute('aria-label', open ? '헤드 펼치기' : '헤드 접기');
-        headBtn.title = open ? '헤드 펼치기' : '헤드 접기';
+        headBtn.setAttribute('aria-label', open ? '트랙 목록 펼치기' : '트랙 목록 접기');
+        headBtn.title = open ? '트랙 목록 펼치기' : '트랙 목록 접기';
+        var headT = document.getElementById('lf-head-toggle-t');
+        if (headT) headT.textContent = open ? '펼치기' : '접기';
       });
     }
   }
@@ -826,7 +853,7 @@
       var isDone = !!doneSteps[s];
       btn.classList.toggle('completed', isDone);
       var st = btn.querySelector('.lf-track-state');
-      if (st) st.textContent = isDone ? '✓' : (s === currentStep ? '▶' : '·');
+      if (st) st.innerHTML = isDone ? IC.check : (s === currentStep ? IC.play : '·');
     });
 
     var markBtn = document.getElementById('lf-mark-done');
@@ -899,7 +926,22 @@
     }
   }
 
-  function goStep(step) {
+  /* 트랙을 바꾸면 새 트랙의 맨 위(첫 카드 제목)로 착지시킨다.
+     아래쪽에서 「다음」을 눌렀을 때 이전 트랙의 스크롤 위치가 남아 착지 제목이 화면 밖에 있던 문제(박뮤 QA 후속). */
+  function scrollToTrackTop() {
+    var panel = document.getElementById('lf-step-' + currentStep);
+    if (!panel) return;
+    var bar = document.querySelector('.lf-bar');
+    var barH = bar ? bar.getBoundingClientRect().height : 0;
+    var y = (window.pageYOffset || document.documentElement.scrollTop || 0);
+    var top = panel.getBoundingClientRect().top + y - barH - 8;
+    if (top < 0) top = 0;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try { window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' }); }
+    catch (e) { window.scrollTo(0, top); }
+  }
+
+  function goStep(step, opts) {
     var prevStep = currentStep;
     currentStep = Math.max(1, Math.min(6, step));
     document.querySelectorAll('.lf-track-row').forEach(function (btn) {
@@ -930,6 +972,7 @@
     if (prevBtn) prevBtn.disabled = currentStep === 1;
     if (nextBtn) nextBtn.textContent = currentStep === 6 ? '처음으로' : '다음';
     syncDoneUI();
+    if (!(opts && opts.scroll === false)) scrollToTrackTop();
     try { window.dispatchEvent(new CustomEvent('lf-step-change', { detail: { step: currentStep } })); } catch (e) {}
   }
 
@@ -1032,19 +1075,31 @@
     });
 
     var pct = reqKws.length ? Math.round((matched.length / reqKws.length) * 100) : 0;
-    if (badge) badge.textContent = '공고 매칭률 ' + pct + '% (' + matched.length + '/' + reqKws.length + ')';
+    if (badge) {
+      badge.textContent = '공고 매칭률 ' + pct + '% (' + matched.length + '/' + reqKws.length + ')';
+      badge.title = '공고에서 추출한 핵심 키워드 ' + reqKws.length + '개 중 내 보유 스킬로 충족한 키워드 ' + matched.length + '개의 비율입니다.';
+    }
+    var roleKey = (document.getElementById('lf-role') || {}).value || 'dev';
+    var rawNow = (document.getElementById('lf-posting-text') || {}).value || '';
+    var expNow = ((document.getElementById('lf-my-exp') || {}).value || '').trim();
+    var isSampleScenario = !!sampleRoleOf(rawNow) && isDefaultSkills(roleKey) && !expNow;
+    var defSk = defaultSkillsFor(roleKey);
+    var gapFlag = isSampleScenario
+      ? flagBlock('기본값 예시', '스킬 칩 ' + defSk.length + '개(' + defSk.join('·') + ')는 미리 체크된 기본값이고 공고도 샘플입니다. 칩을 바꾸거나 공고를 넣으면 내 조건 기준으로 다시 계산합니다.', false)
+      : flagBlock('내 조건 기준', '입력·체크한 공고와 내 스킬 기준으로 계산했습니다.', true);
 
     var defenseTip = missing.length
       ? ('부족 역량(' + missing.slice(0, 3).join(' · ') + ')은 Track 03 자소서에서 유사 경험·학습 산출물로 방어하고, Track 04 포폴에 학습 검증 1장을 추가하세요.')
       : (reqKws.length ? '공고 핵심 키워드를 모두 보유했습니다! Track 03·04에서 정량 수치와 의사결정 근거로 차별화하세요.' : 'Track 01에서 공고와 내 보유 스킬을 선택하면 매칭률이 자동 계산됩니다.');
 
     out.innerHTML =
-      '<div class="lf-bar-row" style="margin-bottom:0.4rem"><span>스킬 매칭</span><div class="lf-bar-track"><div class="lf-bar-fill" style="transform:scaleX(' + (pct / 100).toFixed(2) + ')"></div></div><span class="num">' + pct + '%</span></div>' +
+      gapFlag +
+      '<div class="lf-bar-row" style="margin-bottom:0.4rem" title="공고 매칭률 = 공고 핵심 키워드 중 내 스킬로 충족한 키워드의 비율"><span>스킬 매칭</span><div class="lf-bar-track"><div class="lf-bar-fill" style="transform:scaleX(' + (pct / 100).toFixed(2) + ')"></div></div><span class="num">' + pct + '%</span></div>' +
       '<div class="lf-gap-grid">' +
         '<div class="lf-gap-col">' +
           '<div class="lf-label">충족한 공고 역량 (' + matched.length + ')</div>' +
           '<div class="lf-chip-row">' +
-            (matched.length ? matched.map(function (k) { return '<span class="lf-chip accent">' + esc(k) + ' ✓</span>'; }).join('') : '<span class="lf-chip">Track 01에서 내 스킬을 눌러 선택해 보세요</span>') +
+            (matched.length ? matched.map(function (k) { return '<span class="lf-chip accent">' + esc(k) + ' ' + IC.check + '</span>'; }).join('') : '<span class="lf-chip">Track 01에서 내 스킬을 눌러 선택해 보세요</span>') +
           '</div>' +
         '</div>' +
         '<div class="lf-gap-col">' +
@@ -1254,7 +1309,7 @@
       '<div class="lf-label">원문 AI 패턴 마킹 (주황 밑줄 부분을 아래 대안으로 직접 다듬어 보세요)</div>' +
       '<div class="lf-ai-hl">' + hlHtml + '</div>' +
       (wash.rhythmFlags.length
-        ? '<div class="lf-rhythm-list">' + wash.rhythmFlags.map(function (rf) { return '<div class="lf-rhythm-item">⚡ ' + esc(rf) + '</div>'; }).join('') + '</div>'
+        ? '<div class="lf-rhythm-list">' + wash.rhythmFlags.map(function (rf) { return '<div class="lf-rhythm-item">' + IC.bolt + ' ' + esc(rf) + '</div>'; }).join('') + '</div>'
         : '') +
       (wash.hits.length
         ? '<div class="lf-ai-cards">' + wash.hits.map(function (h) {
@@ -1272,7 +1327,7 @@
                   (h.p.alts || []).map(function (alt) {
                     var canSwap = !/^\(|두 문장|삭제|교체|풀기|압축|남기기/.test(alt);
                     return canSwap
-                      ? '<button type="button" class="lf-alt-btn" data-swap-from="' + esc(sampleMatch) + '" data-swap-to="' + esc(alt) + '" title="클릭하면 이 표현만 대안으로 교체합니다">' + esc(alt) + ' ⇄</button>'
+                      ? '<button type="button" class="lf-alt-btn" data-swap-from="' + esc(sampleMatch) + '" data-swap-to="' + esc(alt) + '" title="클릭하면 이 표현만 대안으로 교체합니다">' + esc(alt) + ' ' + IC.swap + '</button>'
                       : '<span class="lf-chip">' + esc(alt) + '</span>';
                   }).join('') +
                 '</div>' +
@@ -1317,7 +1372,7 @@
   function stopInterviewTimer() {
     if (timerId) { clearInterval(timerId); timerId = 0; }
     var startBtn = document.getElementById('lf-timer-start');
-    if (startBtn) startBtn.textContent = '시작 ▶';
+    if (startBtn) startBtn.innerHTML = '시작 ' + IC.play;
   }
 
   function toggleInterviewTimer() {
@@ -1328,13 +1383,58 @@
       return;
     }
     if (timerLeft <= 0) timerLeft = timerSec;
-    if (startBtn) startBtn.textContent = '일시정지 ■';
+    if (startBtn) startBtn.innerHTML = '일시정지 ' + IC.stop;
     timerId = setInterval(function () {
       timerLeft = Math.max(0, timerLeft - 0.1);
       updateTimerUI();
       if (timerLeft <= 0) stopInterviewTimer();
     }, 100);
     updateTimerUI();
+  }
+
+  var ROLE_SAMPLE_NAMES = { dev: '웹개발', pm: '기획·PM', design: '디자인', counsel: '직업상담' };
+
+  function sampleRoleOf(text) {
+    var keys = Object.keys(ROLE_SAMPLES);
+    for (var i = 0; i < keys.length; i++) {
+      if (ROLE_SAMPLES[keys[i]].text === text) return keys[i];
+    }
+    return '';
+  }
+  function defaultSkillsFor(roleKey) { return (ROLE_SKILLS[roleKey] || []).slice(0, 3); }
+  function isDefaultSkills(roleKey) {
+    var def = defaultSkillsFor(roleKey);
+    var cur = Object.keys(selectedSkills).filter(function (k) { return selectedSkills[k]; });
+    if (cur.length !== def.length) return false;
+    for (var i = 0; i < def.length; i++) { if (!selectedSkills[def[i]]) return false; }
+    var extra = ((document.getElementById('lf-my-skills') || {}).value || '').trim();
+    return !extra;
+  }
+  function flagBlock(flagText, noteText, mine) {
+    return '<p class="lf-flag-note"><span class="lf-flag' + (mine ? ' is-mine' : '') + '">' + esc(flagText) + '</span><span>' + esc(noteText) + '</span></p>';
+  }
+  /* 트랙 1 입력칸 위 «샘플/기본값 예시» ↔ «내 조건 기준» 꼬리표 */
+  function syncPostingFlag() {
+    var ta = document.getElementById('lf-posting-text');
+    var raw = ta ? (ta.value || '') : '';
+    var preview = document.getElementById('lf-image-preview');
+    var hasImg = !!(preview && preview.style.display === 'block' && preview.getAttribute('src'));
+    var sRole = sampleRoleOf(raw);
+    var isSample = !!sRole && !hasImg;
+    var flag = document.getElementById('lf-posting-flag');
+    var note = document.getElementById('lf-posting-flag-note');
+    var oneBtn = document.getElementById('lf-oneclick-sample');
+    if (oneBtn) oneBtn.textContent = isSample ? '샘플 공고로 체험하기' : '샘플 공고 다시 채우기';
+    if (flag) {
+      flag.textContent = isSample ? '샘플/기본값 예시' : '내 조건 기준';
+      flag.classList.toggle('is-mine', !isSample);
+    }
+    if (note) {
+      if (isSample) note.textContent = '지금 채워진 글은 미리 준비한 샘플 공고(' + (ROLE_SAMPLE_NAMES[sRole] || sRole) + ')입니다. 직접 붙여 넣거나 고치면 «내 조건 기준»으로 바뀝니다.';
+      else if (hasImg) note.textContent = '첨부한 공고 이미지는 브라우저 안에서만 열리며, 내 조건 기준으로 분석합니다.';
+      else if (!raw.trim()) note.textContent = '아직 공고가 비어 있습니다. 공고 본문을 붙여 넣거나 위의 샘플 칩을 눌러 시작하세요.';
+      else note.textContent = '직접 입력한 공고 기준입니다. 공고를 바꾸면 결과도 바로 다시 계산됩니다.';
+    }
   }
 
   function renderAllTracks() {
@@ -1344,10 +1444,18 @@
     var myExp = ((document.getElementById('lf-my-exp') || {}).value || '').trim();
     var parsed = parsedOverride || parsePosting(rawText);
     var sample = ROLE_SAMPLES[roleKey] || ROLE_SAMPLES.dev;
-    var isSamplePosting = Object.keys(ROLE_SAMPLES).some(function (k) { return ROLE_SAMPLES[k].text === rawText; });
-    var samplePostingNote = isSamplePosting
-      ? '<div class="lf-q-empty" style="margin-bottom:0.75rem">지금 보이는 결과는 <strong>샘플 공고</strong> 기준입니다. 내 공고를 붙여 넣으면 내 결과로 바뀝니다.</div>'
-      : '';
+    syncPostingFlag();
+    var sampleRole = sampleRoleOf(rawText);
+    var isSamplePosting = !!sampleRole;
+    var sampleLabel = sampleRole ? (ROLE_SAMPLE_NAMES[sampleRole] || sampleRole) : '';
+    var defaultSk = defaultSkillsFor(roleKey);
+    var isSampleScenario = isSamplePosting && isDefaultSkills(roleKey) && !myExp;
+    var postingFlag = isSamplePosting
+      ? flagBlock('샘플/기본값 예시', '지금 보이는 분석은 미리 준비한 샘플 공고(' + sampleLabel + ') 기준입니다. 내 공고를 붙여 넣으면 내 결과로 바뀝니다.', false)
+      : flagBlock('내 조건 기준', '직접 입력한 공고 기준으로 분석했습니다.', true);
+    var scenarioFlag = isSampleScenario
+      ? flagBlock('샘플/기본값 예시', '지금 내용은 샘플 공고와 기본 스킬 ' + defaultSk.length + '개(' + defaultSk.join('·') + ') 기준 예시입니다. 내 공고를 붙여 넣거나 스킬·경험을 바꾸면 내 조건 기준으로 바뀝니다.', false)
+      : flagBlock('내 조건 기준', '입력한 공고·직군·내 스킬 기준으로 만들었습니다.', true);
     var summaryEl = document.getElementById('lf-parsed-summary');
     if (summaryEl) {
       summaryEl.textContent = (parsedOverride && parsedOverride.summary)
@@ -1359,17 +1467,18 @@
     var breakdownEl = document.getElementById('lf-breakdown-out');
     if (breakdownEl) {
       var bars = [
-        { k: '필수 요건', v: Math.min(100, parsed.must.length * 32) },
-        { k: '우대 요건', v: Math.min(100, parsed.nice.length * 35) },
-        { k: '핵심 키워드', v: Math.min(100, parsed.keywords.length * 18) },
-        { k: '협업·성과', v: /협업|지표|개선|상담|리서치/i.test(parsed.text || rawText) ? 88 : 35 }
+        { k: '필수 요건', v: Math.min(100, parsed.must.length * 32), t: '공고에서 읽어낸 필수 자격 항목 수 × 32% (최대 100%). 공고 요건의 분량 신호이며 합격 확률이 아닙니다.' },
+        { k: '우대 요건', v: Math.min(100, parsed.nice.length * 35), t: '공고에서 읽어낸 우대 사항 항목 수 × 35% (최대 100%).' },
+        { k: '핵심 키워드', v: Math.min(100, parsed.keywords.length * 18), t: '공고에서 찾은 핵심 키워드 수 × 18% (최대 100%).' },
+        { k: '협업·성과', v: /협업|지표|개선|상담|리서치/i.test(parsed.text || rawText) ? 88 : 35, t: '공고에 «협업·지표·개선·상담·리서치» 중 하나라도 있으면 88%, 없으면 35%.' }
       ];
-      breakdownEl.innerHTML = samplePostingNote +
+      breakdownEl.innerHTML = postingFlag +
         '<div class="lf-bars">' +
           bars.map(function (b) {
-            return '<div class="lf-bar-row"><span>' + b.k + '</span><div class="lf-bar-track"><div class="lf-bar-fill" style="transform:scaleX(' + (b.v / 100).toFixed(2) + ')"></div></div><span class="num">' + b.v + '%</span></div>';
+            return '<div class="lf-bar-row" title="' + esc(b.t) + '"><span>' + b.k + '</span><div class="lf-bar-track"><div class="lf-bar-fill" style="transform:scaleX(' + (b.v / 100).toFixed(2) + ')"></div></div><span class="num">' + b.v + '%</span></div>';
           }).join('') +
         '</div>' +
+        '<p class="lf-bar-note" id="lf-breakdown-bars-note">막대 4종은 공고에서 읽어낸 항목 수를 0~100%로 늘린 분량 신호입니다(합격 확률 아님). 내 스킬과 공고 키워드가 맞는 비율은 오른쪽 «공고 매칭률»에 따로 나옵니다.</p>' +
         '<div class="lf-field">' +
           '<div class="lf-label">추출된 핵심 키워드</div>' +
           '<div class="lf-chip-row">' +
@@ -1402,11 +1511,13 @@
       toolsEl.innerHTML = '<div class="lf-tool-grid">' + matchedTools.map(function (t) {
         var href = t.href ? ('/' + t.href.replace(/^\.?\//, '')) : ('/' + t.id + '/');
         var badge = t.badge ? ('<span class="lf-pill" style="align-self:flex-start;margin-bottom:0.15rem">' + esc(t.badge) + '</span>') : '';
+        var tn = t.name || t.title || t.id;
         return (
-          '<a class="lf-tool-card" href="' + href + '" target="_blank" rel="noopener noreferrer">' +
+          '<a class="lf-tool-card" href="' + href + '" target="_blank" rel="noopener noreferrer" title="' + esc(tn) + ' — 새 탭에서 열기" aria-label="' + esc(tn) + ' — 새 탭에서 열기">' +
+            '<span class="lf-tool-ext" aria-hidden="true">' + IC.ext + '</span>' +
             badge +
-            '<span class="lf-tool-name">' + esc(t.name || t.title || t.id) + '</span>' +
-            '<span class="lf-tool-desc">' + esc(t.desc || t.sub || '위트(WITW) 구직자 실전 도구 열기 →') + '</span>' +
+            '<span class="lf-tool-name">' + esc(tn) + '</span>' +
+            '<span class="lf-tool-desc">' + esc(t.desc || t.sub || '위트(WITW) 구직자 실전 도구 — 새 탭에서 열기') + '</span>' +
           '</a>'
         );
       }).join('') + '</div>';
@@ -1431,10 +1542,11 @@
       var companyText = companyBrief
         ? ((companyName ? ('<strong>' + esc(companyName) + '</strong> · ') : '') + esc(companyBrief) + (parsedOverride && parsedOverride.byok ? ' <span class="lf-pill">위트 비서(내 키) 연동</span>' : ' <span class="lf-pill">공고·무료 AI 분석</span>'))
         : (companyUrl
-            ? ('채용공고 출처(<strong>' + esc(companyName || hostLabel || '입력 URL') + '</strong>)를 트랙 1에서 <strong>공고 분석 시작</strong>으로 읽으면 기업 방향·인재상 연결 포인트를 자동으로 정리합니다. ' + (hasSession ? '<span class="lf-pill">위트 로그인(내 키) 활성</span>' : '<a href="/company/" target="_blank" rel="noopener noreferrer" style="color:var(--lime)">위트 기업 명함첩에서 찾기</a>'))
+            ? ('채용공고 출처(<strong>' + esc(companyName || hostLabel || '입력 URL') + '</strong>)를 트랙 1에서 <strong>공고 분석 시작</strong>으로 읽으면 기업 방향·인재상 연결 포인트를 자동으로 정리합니다. ' + (hasSession ? '<span class="lf-pill">위트 로그인(내 키) 활성</span>' : '<a href="/company/" target="_blank" rel="noopener noreferrer" style="color:var(--lime)" title="위트 기업 명함첩에서 찾기 (새 탭)" aria-label="위트 기업 명함첩에서 찾기 (새 탭)">위트 기업 명함첩에서 찾기 ' + IC.ext + '</a>'))
             : 'Track 01에 채용공고 본문을 붙여 넣으면 기업 사업 방향·인재상 연결 포인트를 함께 정리합니다. (위트 로그인·내 Gemini 키 등록 시 심층 조회 자동 연동)');
 
       essayEl.innerHTML =
+        scenarioFlag +
         '<ul class="lf-list">' +
           '<li class="lf-item"><div class="lf-item-title">1. 지원동기 &amp; 직무 적합성 구조</div><p class="lf-item-desc">핵심 키워드(<strong>' + esc(topKw) + '</strong>) 중 본인이 직접 결과를 만든 경험' + (myExp ? (' — 입력한 역량(<strong>' + esc(myExp.slice(0, 45)) + '</strong>) 중심') : '') + '을 «문제 상황 → 선택한 기준 → 수치·산출물 → 회사 적용» 4단으로 배치하세요.</p></li>' +
           '<li class="lf-item"><div class="lf-item-title">2. 필수 자격(Must-have) 증명 포인트</div><p class="lf-item-desc">필수 요건 첫 항목(<strong>' + esc(parsed.must[0] || '핵심 직무 요건') + '</strong>)을' + (mySkList ? (' 보유 스킬(<strong>' + esc(mySkList) + '</strong>)과 연결해') : '') + ' 실제로 수행한 증거(기간·역할·결과물)를 첫 두 문장에 꺼내세요.</p></li>' +
@@ -1455,7 +1567,7 @@
             var bp = bps[idx] || { checks: ['핵심 문제 정의', '본인 기여도 분리', '결과 수치 명시'], tackle: '이 과정에서 가장 어려웠던 판단 기준은 무엇이었나요?' };
             var doneCnt = bp.checks.filter(function (_c, ci) { return !!pfChecks[roleKey + '_' + idx + '_' + ci]; }).length;
             return (
-              '<details class="lf-pf-card"' + (idx === 0 ? ' open' : '') + '>' +
+              '<details class="lf-pf-card">' +
                 '<summary><span>' + esc(title) + '</span><span class="lf-pill num">' + doneCnt + ' / ' + bp.checks.length + ' 체크</span></summary>' +
                 '<div class="lf-pf-body">' +
                   '<p class="lf-item-desc">' + esc(sub) + '</p>' +
@@ -1463,7 +1575,7 @@
                     var key = roleKey + '_' + idx + '_' + ci;
                     return '<label class="lf-pf-check"><input type="checkbox" data-pfk="' + esc(key) + '"' + (pfChecks[key] ? ' checked' : '') + '><span>' + esc(ck) + '</span></label>';
                   }).join('') +
-                  '<div class="lf-pf-tackle">⚡ 면접관 예상 태클: ' + esc(bp.tackle) + '</div>' +
+                  '<div class="lf-pf-tackle">' + IC.bolt + ' 면접관 예상 태클: ' + esc(bp.tackle) + '</div>' +
                 '</div>' +
               '</details>'
             );
@@ -1496,14 +1608,21 @@
         essayQuestions: essayItems.map(function (it) { return (it.question || '').trim(); }).filter(Boolean)
       };
       interviewCards = buildLocalInterviewCards(starterCtx, [], 0).slice(0, 3);
-      renderInterviewCards(interviewCards, '지금까지 입력한 공고·직군·자소서 문항과 위트 자료를 결합해 예상질문을 뽑습니다.');
+      renderInterviewCards(
+        interviewCards,
+        isSampleScenario
+          ? '샘플 공고·기본 스킬 기준 예시 카드 3장입니다. «예상질문 뽑기»를 누르면 지금 입력 기준으로 6장을 뽑습니다.'
+          : '지금까지 입력한 공고·직군·자소서 문항과 위트 자료를 결합해 예상질문을 뽑습니다.',
+        interviewFlagHtml()
+      );
     }
   }
 
   function boot() {
     initControls();
     initMagneticTilt();
-    goStep(1);
+    /* 첫 진입에서는 스크롤을 건드리지 않는다(모바일에서 덱 아래 작업대가 화면 위로 밀려오던 문제 방지) */
+    goStep(1, { scroll: false });
 
     document.querySelectorAll('.lf-track-row').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -1603,7 +1722,7 @@
                 ? data.message
                 : '해당 채용 사이트의 보안·접근 규정(robots.txt·봇 차단 등)상 URL 자동 읽기가 막혀 있습니다. 주요 채용 포털(잡코리아·사람인·고용24 등)은 자동 수집이 제한되므로, 공고 내용을 직접 입력·붙여넣기 하거나 화면을 캡처해 공고 이미지로 올려 시작해 주세요.';
               stEl.innerHTML =
-                '<span style="color:var(--warn,#b42318);font-weight:750">⛔ ' + esc(msg) + '</span>';
+                '<span style="display:inline-flex;align-items:flex-start;gap:6px;color:var(--warn,#b42318);font-weight:750">' + IC.warn + '<span>' + esc(msg) + '</span></span>';
             }
             if (urlInput) urlInput.focus();
             return;
@@ -1661,7 +1780,7 @@
         if (krInput) krInput.value = script;
         if (krSec) { krSec.value = '30'; krSec.dispatchEvent(new Event('change')); }
         if (krApply) krApply.click();
-        goStep(5);
+        goStep(5, { scroll: false });
         var card = document.getElementById('lf-karaoke-card');
         if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
