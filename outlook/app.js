@@ -68,9 +68,10 @@
   function dayBtn(d, latest) {
     var cur = d.date === UI.date, isLatest = d.date === latest;
     var bdg = cur ? (isLatest ? '최신 · 현재' : '현재 지면') : (isLatest ? '최신' : '');
+    /* 배지는 제목 첫 줄을 잡아먹지 않게 위 한 줄에 두고, 제목은 두 줄 클램프로 읽는다. 넘친 제목은 단추 title로 다 본다. */
     return '<li><button type="button" data-open="' + esc(d.date) + '" aria-current="' + cur + '" title="' + esc(slash(d.date) + ' ' + (d.weekday || '') + ' · ' + (d.title || '')) + '">' +
       '<b class="num">' + esc(md(d.date)) + ' ' + esc(d.weekday || '') + '</b>' +
-      '<span>' + (bdg ? '<em class="bdg' + (cur ? ' cur' : '') + '">' + bdg + '</em> ' : '') + esc(d.title) + '</span>' +
+      '<span class="dy">' + (bdg ? '<em class="bdg' + (cur ? ' cur' : '') + '">' + bdg + '</em>' : '') + '<span class="dt">' + esc(d.title) + '</span></span>' +
       '</button></li>';
   }
   function dayList(limit) {
@@ -191,6 +192,31 @@
     return out.length ? '<div class="xlr" aria-label="이어 읽기">' + out.join('') + '</div>' : '';
   }
 
+  /* 공용 sector-motion.js(건드리지 않는다)은 연도 스크럽 상단 범위를 «2022.12 → 2027.01»처럼 줄여 적지만
+     버튼은 «2022년 12월»·«2027년 1월»로 적어, 한 카드 안에서 두 표기가 어긋난다. 상단 범위를 버튼과
+     같은 «YYYY년 M월 → YYYY년 M월» 꼴로 맞춘다. 비교 시점이 없어 «전망 흐름» 예비 연출로 떨어진 카드에는
+     「비교 시점 없음」 캡션을 단다(지금→앞으로 화살표가 실제 비교 자료처럼 읽히지 않게). */
+  function polishScrub(el) {
+    var box = el && el.querySelector('.sm-scrub');
+    if (!box) return;
+    var btns = box.querySelectorAll('.sm-scrub-btn');
+    var span = box.querySelector('.sm-scrub-span');
+    if (btns.length >= 2 && span) {
+      span.textContent = btns[0].textContent.trim() + ' → ' + btns[btns.length - 1].textContent.trim();
+      return;
+    }
+    if (box.getAttribute('data-sm-fallback') === 'horizon-track') {
+      var title = box.querySelector('.sm-scrub-title');
+      if (title && !title.querySelector('.sm-scrub-none')) {
+        var cap = document.createElement('span');
+        cap.className = 'sm-scrub-span sm-scrub-none';
+        cap.textContent = '비교 시점 없음';
+        title.appendChild(cap);
+      }
+      box.setAttribute('aria-label', '전망 흐름 — 비교 시점 없음');
+    }
+  }
+
   function renderArticle() {
     var its = items(), el = $('art');
     if (!its.length) { el.innerHTML = '<p class="empty">이 날의 지면이 없습니다.</p>'; return; }
@@ -222,7 +248,10 @@
       })() +
       xlinks(it) +
       '<div class="art-f">' + sources(it) + '<span class="pn"><button type="button" data-go="-1" aria-label="이전 칼럼"' + (UI.item ? '' : ' disabled') + '>←</button><button type="button" data-go="1" aria-label="다음 칼럼"' + (UI.item < its.length - 1 ? '' : ' disabled') + '>다음 칼럼 →</button></span></div>';
-    if (window.JCSectorMotion) window.JCSectorMotion.enhance('outlook', el, it);
+    if (window.JCSectorMotion) {
+      window.JCSectorMotion.enhance('outlook', el, it);
+      polishScrub(el);
+    }
   }
 
   function renderSide() {
