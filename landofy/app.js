@@ -1410,6 +1410,44 @@
     var extra = ((document.getElementById('lf-my-skills') || {}).value || '').trim();
     return !extra;
   }
+  /* 위트 실데이터 기준 — 랜도파이 화면에 보여 주는 자격증·기업 숫자와 확인일은 여기 한 곳에서만 만든다.
+     원천(저장소 데이터 파일에서 직접 확인 — 2026-12-29):
+       · cert/data/certifications.json metadata — counts.total 830(513·212·101·4), generated_at 2026-11-15
+       · company/data/companies.json meta — 대기업 3,521 + 중견기업 3,946 + 공공기관 355, built_at 2026-11-21
+       · company/data/local-public.json meta — total 1,315, as_of 2026-06-30, built_at 2026-11-19
+       · company/data/gangso.json meta — counts.new 1,029, as_of 2026-12-02
+     합계 3,521 + 3,946 + 355 + 1,315 + 1,029 = 10,166곳 · 정리 시점 2026-11-19~12-02. */
+  var DATA_BASIS = {
+    cert: {
+      count: 830,
+      curated: '2026-11-15',
+      breakdown: '국가기술자격 513 · 국가전문자격 212 · 국가공인 민간자격 101 · 국가주관 능력검정 4',
+      sources: '공공데이터포털·국가법령정보센터·Q-net·민간자격정보서비스',
+      titleSources: '공공데이터포털(data.go.kr)·국가법령정보센터·Q-net·민간자격정보서비스'
+    },
+    company: {
+      count: 10166,
+      curatedFrom: '2026-11-19',
+      curatedTo: '2026-12-02',
+      breakdown: '대기업 3,521 · 중견기업 3,946 · 중앙 공공기관 355 · 지방 공공기관 1,315 · 강소기업 신규 1,029',
+      sources: '공정거래위원회·알리오·중견기업정보마당·국민연금공단·행정안전부·고용노동부·서울시',
+      titleDates: '공정거래위원회 2026년 공시대상기업집단 지정 결과(2026-05-01)·알리오 2026년 3분기·중견기업정보마당(2026-11-16 기준)·행정안전부 지방공공기관 현황(2026-06-30 기준)·국민연금공단 가입 사업장(2026-09)·고용노동부·서울시 강소기업 명단(2026-12-02)'
+    }
+  };
+
+  /* 「데이터 기준」 한 줄과 title을 DATA_BASIS 한 곳에서 렌더한다(HTML에 날짜를 따로 적지 않는다). */
+  function renderDataBasis() {
+    var el = document.getElementById('lf-tools-basis');
+    if (!el) return;
+    var cert = DATA_BASIS.cert, comp = DATA_BASIS.company;
+    var certN = cert.count.toLocaleString('ko-KR');
+    var compN = comp.count.toLocaleString('ko-KR');
+    el.innerHTML = '데이터 기준 — <b>자격증 ' + certN + '건</b>(' + esc(cert.curated) + ' 정리 · ' + esc(cert.sources) + ') · ' +
+      '<b>기업·기관 ' + compN + '곳</b>(' + esc(comp.curatedFrom) + '~' + esc(comp.curatedTo.slice(5)) + ' 정리 · ' + esc(comp.sources) + ')';
+    el.title = '자격증 도감 — ' + cert.titleSources + ' 공개 자료를 ' + cert.curated + ' 정리(' + certN + '건: ' + cert.breakdown + '). ' +
+      '기업 명함첩 — ' + comp.titleDates + '으로 정리한 기업·기관 ' + compN + '곳(' + comp.breakdown + ').';
+  }
+
   function flagBlock(flagText, noteText, mine) {
     return '<p class="lf-flag-note"><span class="lf-flag' + (mine ? ' is-mine' : '') + '">' + esc(flagText) + '</span><span>' + esc(noteText) + '</span></p>';
   }
@@ -1558,7 +1596,12 @@
     var pfEl = document.getElementById('lf-portfolio-out');
     if (pfEl) {
       var bps = PF_BLUEPRINTS[roleKey] || PF_BLUEPRINTS.dev;
+      /* 트랙 1·2·3·5와 같은 «샘플/기본값 예시» ↔ «내 조건 기준» 꼬리표 — 샘플 공고·기본 스킬·경험 없음이면 예시, 하나라도 바꾸면 내 조건 기준. */
+      var pfFlag = isSampleScenario
+        ? flagBlock('샘플/기본값 예시', '지금 목차는 샘플 공고와 기본 스킬(' + defaultSk.join('·') + ') 기준 예시입니다. 내 공고를 붙여 넣거나 스킬·경험을 바꾸면 내 조건 기준으로 바뀝니다.', false)
+        : flagBlock('내 조건 기준', '입력한 공고·직군 기준으로 짠 포트폴리오 목차입니다.', true);
       pfEl.innerHTML =
+        pfFlag +
         '<div class="lf-list">' +
           sample.portfolio.map(function (line, idx) {
             var parts = line.split('—');
@@ -1619,6 +1662,7 @@
   }
 
   function boot() {
+    renderDataBasis();
     initControls();
     initMagneticTilt();
     /* 첫 진입에서는 스크롤을 건드리지 않는다(모바일에서 덱 아래 작업대가 화면 위로 밀려오던 문제 방지) */
@@ -1817,13 +1861,14 @@
         var sk = btn.getAttribute('data-skill');
         selectedSkills[sk] = !selectedSkills[sk];
         btn.setAttribute('aria-pressed', selectedSkills[sk] ? 'true' : 'false');
-        renderSkillGap(parsePosting((postingTa || {}).value || ''));
+        /* 스킬을 바꿔 «내 조건 기준»이 되면 트랙 2 갭뿐 아니라 트랙 3·4·5 꼬리표도 함께 바꾼다. */
+        renderAllTracks();
       });
     }
     var mySkillsInput = document.getElementById('lf-my-skills');
     if (mySkillsInput) {
       mySkillsInput.addEventListener('input', function () {
-        renderSkillGap(parsePosting((postingTa || {}).value || ''));
+        renderAllTracks();
       });
     }
 

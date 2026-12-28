@@ -1247,6 +1247,10 @@ html[data-jc-tone="sepia"] .lf-track-row[aria-selected="true"] {
 .lf-duel-next { vertical-align: middle; }
 .lf-duel-result-title { margin: 0.7rem 0 0.4rem; font-size: 1.06rem; font-weight: 800; letter-spacing: -.02em; }
 .lf-duel-summary { margin: 0 0 0.5rem; font-size: 0.95rem; line-height: 1.55; word-break: keep-all; }
+/* 「아쉬움만 재대결」 — 틀린 판이 1판 이상일 때만 나오는 단추 (2026-12-29 박뮤 QA 후속) */
+.lf-duel-miss-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; margin: 0.15rem 0 0.8rem; }
+.lf-duel-miss-btn .lf-duel-review-icon { margin-right: 0; }
+.lf-duel-miss-note { font-size: 0.74rem; line-height: 1.5; color: var(--muted); }
 .lf-duel-review-block { display: grid; gap: 6px; }
 .lf-duel-review-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; column-gap: 8px; }
 .lf-duel-review-label { margin: 0; font-size: 0.76rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); }

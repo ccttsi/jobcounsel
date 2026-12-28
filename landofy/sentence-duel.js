@@ -80,6 +80,30 @@
     '<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
     '<path d="M21 3v5h-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+  /* 완료 표시 — 웹폰트에 없는 ✓(U+2713) 글리프 대신 인라인 SVG로 그린다. */
+  var CHECK_ICON_SVG = '<svg class="lf-duel-review-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">' +
+    '<path d="M5 12.5l4.6 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  /* 결과 카드 PNG 판별 표시 — 캔버스에는 SVG를 그릴 수 없어 글리프(✓·✗) 대신 선을 직접 그린다. */
+  function drawResultMark(ctx, x, y, size, color, cross) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    if (cross) {
+      ctx.moveTo(x, y); ctx.lineTo(x + size, y + size);
+      ctx.moveTo(x + size, y); ctx.lineTo(x, y + size);
+    } else {
+      ctx.moveTo(x, y + size * 0.45);
+      ctx.lineTo(x + size * 0.38, y + size);
+      ctx.lineTo(x + size, y);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
   function summaryText(results) {
     var hit = results.filter(function (r) { return r.correct; });
     var missed = results.filter(function (r) { return !r.correct; });
@@ -98,14 +122,17 @@
 
   function renderRound(body) {
     var rematch = state.rematch;
+    var missRun = rematch && state.missRun ? state.missRun : null;
     var round = rematch || state.rounds[state.index];
     body.textContent = '';
     setDockDuelActive(true);
 
     var head = el('div', 'lf-duel-head');
-    head.appendChild(el('span', 'lf-pill', rematch ? '복기 재대결' : '문장 대결'));
+    head.appendChild(el('span', 'lf-pill', rematch ? (missRun ? '아쉬움만 재대결' : '복기 재대결') : '문장 대결'));
     head.appendChild(el('span', 'lf-duel-progress num',
-      rematch ? (rematch.roundNo + '판 · #' + rematch.pair.tag) : (state.index + 1) + ' / ' + ROUNDS + '판'));
+      rematch
+        ? (missRun ? (missRun.pos + 1) + ' / ' + missRun.idxs.length + '판 · #' + rematch.pair.tag : rematch.roundNo + '판 · #' + rematch.pair.tag)
+        : (state.index + 1) + ' / ' + ROUNDS + '판'));
     body.appendChild(head);
     body.appendChild(el('p', 'lf-duel-ask', '두 문장 중, 자소서에 더 나은 쪽은?'));
 
@@ -139,11 +166,30 @@
         feedbackBox.textContent = '';
         feedbackBox.appendChild(el('p', 'lf-duel-verdict', (correct ? '정답이에요. ' : '아쉬워요. ') + round.pair.feedback));
         feedbackBox.appendChild(el('span', 'lf-duel-tag', '#' + round.pair.tag));
+        var moreMissed = !!(rematch && missRun && missRun.pos + 1 < missRun.idxs.length);
         var next = el('button', 'lf-btn lime lf-duel-next',
-          rematch ? '요약으로 돌아가기' : (state.index + 1 < ROUNDS ? '다음 대결' : '결과 보기'));
+          rematch ? (moreMissed ? '다음 아쉬운 판' : '요약으로 돌아가기') : (state.index + 1 < ROUNDS ? '다음 대결' : '결과 보기'));
         next.type = 'button';
         next.addEventListener('click', function () {
           if (rematch) {
+            if (missRun) {
+              if (missRun.pos + 1 < missRun.idxs.length) {
+                missRun.pos += 1;
+                openRematchRound(body, missRun.idxs[missRun.pos]);
+                /* 다음 아쉬운 판도 대결 카드 맨 위부터 보이게 한다. */
+                var duelNext = document.getElementById('lf-duel');
+                if (duelNext && duelNext.scrollIntoView) duelNext.scrollIntoView({ block: 'start' });
+                var firstNext = body.querySelector('.lf-duel-choice');
+                if (firstNext) firstNext.focus({ preventScroll: true });
+                return;
+              }
+              var firstMissed = missRun.idxs[0];
+              state.rematch = null;
+              state.missRun = null;
+              duelRunning = false;
+              renderResult(body, firstMissed);
+              return;
+            }
             var backIdx = state.rematch ? state.rematch.roundNo - 1 : null;
             state.rematch = null;
             duelRunning = false;
@@ -308,12 +354,14 @@
     ctx.font = '500 20px "Gothic A1", "Malgun Gothic", sans-serif';
     ctx.fillText(badgeObj.profile.sub, 52, 192);
 
-    /* 3판 태그 칩 */
+    /* 3판 태그 칩 — 판별 표시(✓·✗)는 글리프 대신 캔버스에 직접 선을 그린다. */
     var cx = 52;
     results.forEach(function (r) {
-      var label = '#' + r.pair.tag + (r.correct ? ' ✓' : ' ✗');
+      var label = '#' + r.pair.tag;
       ctx.font = '700 16px "Gothic A1", "Malgun Gothic", sans-serif';
-      var w = ctx.measureText(label).width + 28;
+      var textW = ctx.measureText(label).width;
+      var markSize = 10, markGap = 6;
+      var w = textW + markSize + markGap + 28;
       ctx.fillStyle = r.correct ? 'rgba(200,255,46,0.14)' : 'rgba(248,113,113,0.14)';
       ctx.fillRect(cx, 224, w, 36);
       ctx.strokeStyle = r.correct ? '#c8ff2e' : '#f87171';
@@ -321,6 +369,7 @@
       ctx.strokeRect(cx, 224, w, 36);
       ctx.fillStyle = r.correct ? '#c8ff2e' : '#fca5a5';
       ctx.fillText(label, cx + 14, 248);
+      drawResultMark(ctx, cx + 14 + textW + markGap, 237, markSize, r.correct ? '#c8ff2e' : '#fca5a5', !r.correct);
       cx += w + 12;
     });
 
@@ -350,13 +399,33 @@
     return canvas.toDataURL('image/png');
   }
 
-  /* 판별 복기 한 줄 → 그 판 문장으로 바로 재대결 (연습 1판, 원래 3판 점수·배지는 그대로). */
-  function startRematch(body, idx) {
+  /* 복기 재대결·아쉬움만 재대결이 함께 쓰는 한 판 열기 — 같은 문장 쌍을 A/B만 새로 섞는다. */
+  function openRematchRound(body, idx) {
     var result = state.results[idx];
     if (!result) return;
     state.rematch = { roundNo: idx + 1, pair: result.pair, options: makeOptions(result.pair), picked: -1 };
     duelRunning = true;
     renderRound(body);
+  }
+
+  /* 판별 복기 한 줄 → 그 판 문장으로 바로 재대결 (연습 1판, 원래 3판 점수·배지는 그대로). */
+  function startRematch(body, idx) {
+    if (!state.results[idx]) return;
+    state.missRun = null;
+    openRematchRound(body, idx);
+    var duel = document.getElementById('lf-duel');
+    if (duel && duel.scrollIntoView) duel.scrollIntoView({ block: 'start' });
+    var first = body.querySelector('.lf-duel-choice');
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  /* 아쉬웠던 판만 순서대로 다시 풀기 — 원래 3판 점수·배지(state.results)는 건드리지 않는다. */
+  function startMissedRematch(body) {
+    var idxs = [];
+    state.results.forEach(function (r, i) { if (!r.correct) idxs.push(i); });
+    if (!idxs.length) return;
+    state.missRun = { idxs: idxs, pos: 0 };
+    openRematchRound(body, idxs[0]);
     var duel = document.getElementById('lf-duel');
     if (duel && duel.scrollIntoView) duel.scrollIntoView({ block: 'start' });
     var first = body.querySelector('.lf-duel-choice');
@@ -389,6 +458,21 @@
     card.appendChild(hero);
 
     card.appendChild(el('p', 'lf-duel-summary', summaryText(state.results)));
+
+    /* 아쉬웠던 판만 바로 다시 풀기 — 틀린 판이 1판 이상일 때만 단추를 보여 준다. */
+    var missedCount = state.results.filter(function (r) { return !r.correct; }).length;
+    if (missedCount) {
+      var missBar = el('div', 'lf-duel-miss-bar');
+      var missBtn = el('button', 'lf-btn lime lf-duel-miss-btn');
+      missBtn.type = 'button';
+      missBtn.id = 'lf-duel-miss-retry';
+      missBtn.title = '아쉬웠던 ' + missedCount + '판만 다시 풀어 봅니다. 원래 3판 점수·배지는 그대로입니다.';
+      missBtn.innerHTML = REMATCH_ICON_SVG + '아쉬움만 재대결';
+      missBtn.addEventListener('click', function () { startMissedRematch(body); });
+      missBar.appendChild(missBtn);
+      missBar.appendChild(el('span', 'lf-duel-miss-note', '아쉬웠던 ' + missedCount + '판만 다시 풉니다 · 원래 점수·배지는 그대로'));
+      card.appendChild(missBar);
+    }
 
     /* 판별 복기 — 어느 판이 맞고 틀렸는지, 판별 한 줄 피드백을 다시 본다.
        이제 각 줄이 버튼이라 누르면(Enter·Space 포함) 그 판 문장으로 「복기에서 재대결」을 연다. */
@@ -439,7 +523,7 @@
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      savePngBtn.textContent = 'PNG 저장 완료 ✓';
+      savePngBtn.innerHTML = 'PNG 저장 완료 ' + CHECK_ICON_SVG;
       setTimeout(function () { savePngBtn.textContent = '결과 카드 PNG 저장'; }, 2200);
     });
 
@@ -447,11 +531,11 @@
     copyBtn.type = 'button';
     copyBtn.id = 'lf-duel-copy';
     copyBtn.addEventListener('click', function () {
-      var tagLine = state.results.map(function (r) { return '#' + r.pair.tag + (r.correct ? '✓' : '✗'); }).join(' ');
+      var tagLine = state.results.map(function (r) { return '#' + r.pair.tag + '(' + (r.correct ? '맞음' : '아쉬움') + ')'; }).join(' ');
       var shareText = '[랜도파이 문장 대결] ' + badgeObj.profile.title + ' (' + score + '/' + ROUNDS + ')\n' +
         tagLine + '\n' + badgeObj.tip + '\nhttps://landofy.pages.dev/';
       var done = function () {
-        copyBtn.textContent = '복사 완료 ✓';
+        copyBtn.innerHTML = '복사 완료 ' + CHECK_ICON_SVG;
         setTimeout(function () { copyBtn.textContent = '결과 문구 복사'; }, 2000);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -501,7 +585,7 @@
 
   function start(body) {
     duelRunning = true;
-    state = { rounds: drawRounds(), index: 0, results: [], rematch: null };
+    state = { rounds: drawRounds(), index: 0, results: [], rematch: null, missRun: null };
     renderRound(body);
   }
 
