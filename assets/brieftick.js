@@ -22,8 +22,11 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function one(c, clone) {
     var rg = c.region === 'global' ? '해외' : c.region === 'kr' ? '국내' : '';
+    /* 2026-12-29 첫 방문자 QA: 소식 띠의 출처를 도움말에 함께 적는다 — 「제목 — 출처: 한국경제 · Today’s Briefing 비공식 요약」 */
+    var sn = (c.source && (c.source.source_name || '')) || '';
+    var tt = String(c.title || '') + (sn ? ' — 출처: ' + sn : '') + ' · Today’s Briefing 비공식 요약';
     return '<li' + (clone ? ' aria-hidden="true"' : '') + '><a class="a-tk-i" href="./briefing/#' + encodeURIComponent(c.id) + '" data-visit="briefing"' +
-      (clone ? ' tabindex="-1"' : '') + ' title="' + esc(c.title) + '">' + (rg ? '<i>' + rg + '</i>' : '') + '<span>' + esc(short(c.title)) + '</span></a></li>';
+      (clone ? ' tabindex="-1"' : '') + ' title="' + esc(tt) + '">' + (rg ? '<i>' + rg + '</i>' : '') + '<span>' + esc(short(c.title)) + '</span></a></li>';
   }
 
   function build(d) {

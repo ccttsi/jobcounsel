@@ -472,7 +472,7 @@ html[data-vf] #jc-marker-ui,html[data-vf] #jc-marker-notes,html[data-vf] .jca-la
 .a-gauge{position:relative}
 .a-gauge::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--a1);transform-origin:0 50%;transform:scaleX(0);transition:transform .34s cubic-bezier(.2,.9,.3,1)}
 [aria-expanded="true"].a-gauge::after{transform:scaleX(1)}
-.a-pv-in{padding:6px 0 14px}
+.a-pv-in{padding:6px 0 30px}   /* 아래 16px 더 — 이용 안내 펼침 끝줄이 하단 고정 단추에 가리지 않게(2026-12-29 QA) */
 .a-pv-lead{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 @media (min-width:900px){.a-pv-lead{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .a-pv-lead p{padding:12px 14px;border-radius:12px;background:var(--soft1);font-size:15px;line-height:1.65;color:var(--muted)}
@@ -508,7 +508,7 @@ html[data-jc-auth="in"] [data-auth="out"]{display:none!important}
 /* 2026-11-19: 통찰 카드가 세로 가운데에 붙어 내용이 길어지면 위아래로 퍼지던 것을 위쪽 고정으로 */
 .a-stage>.a-card{align-self:start}
 .a-nav{--acc:var(--a1);--glow:color-mix(in srgb,var(--acc) 13%,transparent);
-  position:relative;text-align:center;padding:clamp(28px,5.5vw,72px) 0 clamp(18px,3vw,32px)}
+  position:relative;text-align:center;padding:clamp(18px,4.6vw,72px) 0 clamp(18px,3vw,32px)}
 /* 문구 색을 따라 번지는 은은한 빛.
    2026-11-20: 큰 판(min(120%,760px)×1.6)에 `filter:blur(20px)`를 얹으면, 롤링이 한 칸 넘을 때마다(색이 바뀔 때마다)
    그 넓은 흐림을 GPU가 다시 그린다. 이미 가장자리가 투명으로 떨어지는 방사형 그라데이션이라 흐림을 걷어도
@@ -518,8 +518,8 @@ html[data-jc-auth="in"] [data-auth="out"]{display:none!important}
 :root[data-theme="dark"] .a-nav{--glow:color-mix(in srgb,var(--acc) 16%,transparent)}
 .a-nav .a-eyebrow{font-size:14px;color:var(--muted);font-weight:600}
 .a-nav .a-eyebrow b{color:var(--a1)}
-.a-say{display:flex;flex-direction:column;align-items:center;margin-top:clamp(12px,1.8vw,20px);
-  font-size:clamp(36px,9.4vw,52px);line-height:1.22;letter-spacing:-.05em;font-weight:800;color:var(--ink)}
+.a-say{display:flex;flex-direction:column;align-items:center;margin-top:clamp(8px,1.4vw,16px);
+  font-size:clamp(31px,8.6vw,48px);line-height:1.22;letter-spacing:-.05em;font-weight:800;color:var(--ink)}
 .a-say-l{display:block}
 .a-dial{position:relative;display:block;width:100%;height:2.3em;margin:-.12em 0;cursor:grab;touch-action:none;
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;border-radius:.2em}
@@ -545,7 +545,7 @@ html[data-jc-auth="in"] [data-auth="out"]{display:none!important}
    예전 min-height:4.8em은 짧은 문구에서 3줄, 긴 문구에서 4줄이 되어 아래 「이 자료 열기」·반원 다이얼·레버가
    27px씩 위아래로 밀렸다(IMG_7756 ↔ 7757). 높이를 고정하고 설명은 3줄에서 자르며, 남는 줄은 위아래로 나눠
    가운데에 앉힌다 — 문구가 짧든 길든 아래 요소의 Y좌표가 0.00px도 움직이지 않는다. 높이는 em이라 글자 확대를 따라간다. */
-.a-say-sub{margin:clamp(14px,2vw,22px) auto 0;max-width:27em;height:calc(4 * 1.6em);display:flex;flex-direction:column;justify-content:center;
+.a-say-sub{margin:clamp(10px,1.4vw,16px) auto 0;max-width:27em;height:calc(4 * 1.6em);display:flex;flex-direction:column;justify-content:center;
   font-size:clamp(17px,.55vw + 15px,21px);line-height:1.6;
   color:var(--muted);font-weight:500;letter-spacing:-.02em;transition:opacity .16s,transform .16s}
 .a-say-sub b{display:block;font-weight:700;color:color-mix(in srgb,var(--ink) 62%,var(--bg))}
@@ -553,7 +553,7 @@ html[data-jc-auth="in"] [data-auth="out"]{display:none!important}
 .a-say-sub.a-fade{opacity:0;transform:translateY(4px)}
 .a-seen-stamp{display:inline-block;margin-left:.5em;padding:0 .4em;font-size:12px;font-weight:800;line-height:1.6;letter-spacing:.08em;vertical-align:.2em;
   color:var(--a2);border:1.5px solid currentColor;border-radius:4px;transform:rotate(-7deg);opacity:.85}
-.a-nav-go{display:flex;justify-content:center;margin-top:10px}
+.a-nav-go{display:flex;justify-content:center;margin-top:8px}
 .a-root .a-btn.a-open{min-height:50px;padding:0 24px;font-size:16px;border-radius:14px;background:var(--acc);border-color:var(--acc);color:#fff}
 :root[data-theme="dark"] .a-root .a-btn.a-open{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);border-color:color-mix(in srgb,var(--acc) 60%,transparent)}
 .a-ctrl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 6px;margin-top:22px;
@@ -739,7 +739,7 @@ html[data-jc-auth="in"] [data-auth="out"]{display:none!important}
 .a-stage .a-insight{margin-bottom:clamp(8px,2vw,24px)}
 @media (min-width:768px){
   .a-stage{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
-  .a-nav{text-align:left;padding-right:8px;padding-top:clamp(28px,4vw,56px)}
+  .a-nav{text-align:left;padding-right:8px;padding-top:clamp(24px,3vw,44px)}
   .a-nav::before{left:30%}
   .a-say{align-items:flex-start;font-size:clamp(40px,5.4vw,84px)}
   .a-it{transform-origin:0 50%}
@@ -1326,6 +1326,24 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
   @keyframes hpBreath{0%,100%{transform:none;opacity:1}40%{transform:translateY(-3px);opacity:.82}}
   @keyframes hpTick{0%,100%{transform:none}50%{transform:scaleY(1.7)}}
 }
+/* 2026-12-29 첫 방문자 QA 후속(박뮤 01:04) — 홈에서만 쓰는 보완 */
+/* ① 첫 화면 고정 소개 한 줄 — 가장 큰 제목(오늘은 … 보고 싶어요)이 돌아가도 사이트 정체가 바로 읽히게 */
+.a-nav .a-intro{margin:4px auto 0;max-width:42em;font-size:13.5px;line-height:1.5;font-weight:500;color:var(--muted);text-wrap:balance}
+@media (min-width:768px){.a-nav .a-intro{margin-left:0;margin-right:0;font-size:14.5px}}
+/* ② 자매 서비스·화면 설정 글자 라벨 — 넓은 화면에서만(좁은 화면은 아이콘 + 접근성 이름) */
+.a-sis-lb,.a-prefs-lb{display:none}
+@media (min-width:1200px){
+  .a-sis-lb{display:inline-block;font-size:13px;font-weight:650;letter-spacing:-.02em;color:var(--muted);white-space:nowrap}
+  .a-prefs-lb{display:inline-block;font-size:12.5px;font-weight:650;letter-spacing:-.02em;color:var(--muted);white-space:nowrap;margin-left:2px}
+}
+/* ③ 오늘의 상담 숫자 — 비공식 요약 꼬리표 */
+.a-cnum-tag{display:inline-flex;align-items:center;font-size:11px;font-weight:700;line-height:1;color:var(--dim);border:1px solid var(--line-2);border-radius:99px;padding:4px 8px;white-space:nowrap}
+/* ④ 5종 스탬프 — 푸터 알약 옆 「이 브라우저에서 둘러본 패밀리 사이트」 설명 */
+.a-foot-stamp{flex-wrap:wrap;gap:8px 10px}
+.a-stamp-cap{font-size:12.5px;line-height:1.45;color:var(--dim)}
+/* ⑤ 하단 고정 단추가 본문·이용 안내를 덜 가리키게 — 유휴 시 더 옅게(손이 닿거나 열리면 원래 규칙 :hover/:focus-visible/[aria-expanded]가 1로 되돌린다) */
+html body .jca-launch,html body .jcf-launch{opacity:.12}
+#jc-marker-ui.a-dim{opacity:.5}
 </style>
 <link rel="stylesheet" href="./assets/hub-live.css">
 </head>
@@ -1344,7 +1362,7 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
     </a>
     <div class="a-right">
       <div class="a-actions">
-        <button class="a-btn a-login" data-jc-login hidden>
+        <button class="a-btn a-login" data-jc-login hidden title="선택 로그인 — 기록(진도·메모·나만의 덱)을 계정에 저장하고 기기 사이에 잇기. 로그인하지 않아도 기본 기능은 그대로입니다.">
           <i class="a-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.6 19.1a5.9 5.9 0 0 1 10.8 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></i><span data-jc-login-label>로그인</span>
         </button>
         <button class="a-btn" id="btnSearch" aria-label="빠른 검색" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K">
@@ -1354,7 +1372,7 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
           <i class="a-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.4 8.6 13.5 13.5 8.6 15.4 10.5 10.5Z" fill="currentColor"/></svg></i><span class="a-tour-lb">튜토리얼</span>
         </button>
         <div class="a-sis-wrap" id="sisterDock">
-          <button type="button" class="a-btn a-ild" id="ildariLnk" aria-haspopup="dialog" aria-expanded="false" aria-controls="sisterPop" aria-label="자매 서비스 선택 — 일다리 · 두루모두 · 랜도파이 · 알바러시" title="일다리 · 두루모두 · 랜도파이 · 알바러시 선택">
+          <button type="button" class="a-btn a-ild" id="ildariLnk" aria-haspopup="dialog" aria-expanded="false" aria-controls="sisterPop" aria-label="자매 서비스 선택 — 일다리 · 두루모두 · 랜도파이 · 알바러시" title="자매 서비스 — 일다리 · 두루모두 · 랜도파이 · 알바러시 선택">
             <span class="a-sis-trio" aria-hidden="true">
               <svg class="a-sis-m m1 a-ild-mark" viewBox="-5 0 59 24" width="26" height="12" focusable="false">
                 <defs><linearGradient id="ildMarkG" x1="-4" y1="0" x2="54" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="var(--ild-1)"/><stop offset="1" stop-color="var(--ild-2)"/></linearGradient></defs>
@@ -1377,6 +1395,7 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
                 <rect x="4" y="18" width="18" height="4" fill="#141210"/><rect x="1" y="9" width="3" height="2" fill="#f0b429"/><rect x="2" y="12" width="2" height="2" fill="#d95b2b"/><rect x="1" y="15" width="3" height="2" fill="#f0b429"/><rect x="11" y="4" width="4" height="2" fill="#d95b2b"/><rect x="12" y="6" width="2" height="2" fill="#231f1b"/><rect x="8" y="8" width="10" height="2" fill="#231f1b"/><rect x="6" y="10" width="14" height="6" fill="#231f1b"/><rect x="8" y="9" width="10" height="7" fill="#f0b429"/><rect x="7" y="11" width="12" height="5" fill="#f0b429"/><rect x="9" y="10" width="3" height="2" fill="#fff6d6"/><rect x="12" y="11" width="2" height="3" fill="#231f1b"/><rect x="14" y="13" width="2" height="2" fill="#d95b2b"/><rect x="4" y="16" width="18" height="4" fill="#231f1b"/><rect x="5" y="17" width="16" height="2" fill="#f4ecd8"/>
               </svg>
             </span>
+            <span class="a-sis-lb" aria-hidden="true">자매 서비스</span>
             <svg class="a-sis-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
 
@@ -1384,21 +1403,21 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
             <div class="a-sis-stage">
               <button type="button" class="a-sis-nav" id="sisPrev" aria-label="이전 서비스">‹</button>
               <div class="a-sis-orbs" id="sisOrbs" role="tablist" aria-label="서비스 로고 선택">
-                <button type="button" class="a-sis-orb" role="tab" aria-selected="true" data-sis="0" aria-label="일다리">
+                <button type="button" class="a-sis-orb" role="tab" aria-selected="true" data-sis="0" aria-label="일다리" title="일다리 — 직업상담사 실무 데스크">
                   <svg class="a-ild-mark" viewBox="-5 0 59 24" width="32" height="14" aria-hidden="true" focusable="false">
                     <path d="M5 14Q14 4.2 24 3.2Q34 4.2 43 14M12.5 14Q17 6.8 24 5.4Q31 6.8 35.5 14" fill="none" stroke="url(#ildMarkG)" stroke-width="1.6"/>
                     <g fill="url(#ildMarkG)"><path d="M-4.2 15.6C-4.5 14.2 -3 13.2 -0.8 13.3C6 13.6 15 13.7 24 13.8C32 13.9 39 14.1 44 14.4L52.4 14.8L44.6 15.05L50.4 15.4L44.4 15.7L48.6 16.05L44 16.25L46.2 16.6L42.6 16.4C36 16.5 28 16.5 20 16.5C11 16.5 3 16.8 -1.6 16.9C-3 16.9 -4 16.5 -4.2 15.6Z"/></g>
                     <path d="M20.4 1.6H27.6L31.2 22.6H27.3L24 8.6L20.7 22.6H16.8Z" fill="var(--ild-pant)"/>
                   </svg>
                 </button>
-                <button type="button" class="a-sis-orb" role="tab" aria-selected="false" data-sis="1" aria-label="두루모두">
+                <button type="button" class="a-sis-orb" role="tab" aria-selected="false" data-sis="1" aria-label="두루모두" title="두루모두 — 대표·인사팀 결재 원장">
                   <svg class="a-dm-mark" viewBox="0 0 120 112" width="22" height="21" fill="none" aria-hidden="true" focusable="false">
                     <path d="M12 41 C32 14, 88 14, 108 41 C86 24, 34 24, 12 41 Z" fill="var(--dm-ink)" stroke="var(--dm-gold)" stroke-width="3" stroke-linejoin="round"/>
                     <path d="M30 47 H57 V57 H40 V92 H70 V84 H64 V75 H82 V57 H73 V63 H78 V70 H64 V47 H92 V84 H77 V102 H30 Z" fill="var(--dm-ink)"/>
                     <rect x="82" y="92" width="12" height="12" fill="var(--dm-seal)"/>
                   </svg>
                 </button>
-                <button type="button" class="a-sis-orb" role="tab" aria-selected="false" data-sis="2" aria-label="랜도파이">
+                <button type="button" class="a-sis-orb" role="tab" aria-selected="false" data-sis="2" aria-label="랜도파이" title="랜도파이 — 20대 구직자 합격 스튜디오">
                   <svg class="a-lf-mark" viewBox="0 0 116 74" width="28" height="18" fill="none" aria-hidden="true" focusable="false">
                     <path d="M6 68 C26 54, 46 40, 62 29" stroke="var(--lf-trail)" stroke-width="5" stroke-linecap="round"/>
                     <path d="M44 14 L108 11 L66 31 Z" fill="var(--lf-body)" stroke="var(--lf-wing)" stroke-width="3.2" stroke-linejoin="round"/>
@@ -1406,7 +1425,7 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
                     <path d="M58 27 L106 12 L68 35 Z" fill="var(--lf-trail)"/>
                   </svg>
                 </button>
-                <button type="button" class="a-sis-orb" role="tab" aria-selected="false" data-sis="3" aria-label="알바러시">
+                <button type="button" class="a-sis-orb" role="tab" aria-selected="false" data-sis="3" aria-label="알바러시" title="알바러시 — 도트 알바 타이쿤 웹게임">
                   <svg class="a-ar-mark" viewBox="0 0 24 24" width="22" height="22" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
                     <rect x="4" y="18" width="18" height="4" fill="#141210"/><rect x="1" y="9" width="3" height="2" fill="#f0b429"/><rect x="2" y="12" width="2" height="2" fill="#d95b2b"/><rect x="1" y="15" width="3" height="2" fill="#f0b429"/><rect x="11" y="4" width="4" height="2" fill="#d95b2b"/><rect x="12" y="6" width="2" height="2" fill="#231f1b"/><rect x="8" y="8" width="10" height="2" fill="#231f1b"/><rect x="6" y="10" width="14" height="6" fill="#231f1b"/><rect x="8" y="9" width="10" height="7" fill="#f0b429"/><rect x="7" y="11" width="12" height="5" fill="#f0b429"/><rect x="9" y="10" width="3" height="2" fill="#fff6d6"/><rect x="12" y="11" width="2" height="3" fill="#231f1b"/><rect x="14" y="13" width="2" height="2" fill="#d95b2b"/><rect x="4" y="16" width="18" height="4" fill="#231f1b"/><rect x="5" y="17" width="16" height="2" fill="#f4ecd8"/>
                   </svg>
@@ -1441,6 +1460,7 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
         <time class="a-num" id="clock" aria-live="off" data-jc-ignore></time>
       </div>
     </div>
+    <span class="a-prefs-lb" aria-hidden="true">화면 설정</span>
     <span data-jc-prefs class="jc-prefs-slot"></span>
   </header>
 
@@ -1448,13 +1468,13 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
       <h2 class="a-pv-h">
         <button class="a-pv-toggle a-gauge" id="pvToggle" aria-expanded="false" aria-controls="pvBody">
           <span class="a-pv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor"/></svg></span>
-          <span class="a-pv-tt"><b id="privacyTitle">이용 안내 · 개인정보와 보안</b><span class="a-pv-kw"><span>로그인 없이 모두 사용</span><span>참고·실습용 자료</span><span>아이디·비밀번호만 받음</span></span></span>
+          <span class="a-pv-tt"><b id="privacyTitle">이용 안내 · 개인정보와 보안</b><span class="a-pv-kw" title="기본 기능은 로그인 없이 쓸 수 있고, 기록 저장·기기 간 동기화는 선택 로그인입니다."><span>기본은 로그인 없이</span><span>저장·동기화만 선택 로그인</span><span>참고·실습용 자료</span></span></span>
           <span class="a-pv-cta"><span id="pvLabel">펼치기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </button>
       </h2>
       <div class="a-pv-body" id="pvBody" inert><div class="a-pv-in">
     <div class="a-pv-lead">
-      <p><b>로그인하지 않아도 모든 기능을 제한 없이 쓸 수 있습니다.</b> 로그인은 내가 본 기록(탐색 진도·형광펜과 포스트잇 메모·나만의 덱)을 계정에 저장해 다른 기기와 잇는 선택 기능입니다.</p>
+      <p><b>자료 열람과 기본 기능은 로그인 없이 제한 없이 쓸 수 있습니다.</b> 로그인은 내가 본 기록(탐색 진도·형광펜과 포스트잇 메모·나만의 덱)을 계정에 저장해 다른 기기와 잇는 <b>선택 기능</b>입니다. 아이디와 비밀번호는 이 선택 로그인을 할 때만 받습니다.</p>
       <p><b>지금은 <span class="a-num" data-count>43</span>가지 학습·실무 자료가 있습니다.</b> 이론·심리검사·직무분석·법령·국취 실무부터 기업 명함첩·채용 안내판·자격증·재무 해석까지 한 대문에서 열립니다. 화면 아래 <b>자료실 비서</b>는 검색과 질문을, <b>도구함</b>은 형광펜과 포스트잇을, <b>왼쪽 아래 카드덱 단추</b>는 상담 플로우 아키텍트로 이어집니다. 처음 오셨다면 오른쪽 위 <b>튜토리얼</b>로 자료실 안내 네 장을 다시 볼 수 있습니다.</p>
       <p><b>「시드 · 매치」는 나만의 목차를 직접 꽂아 쓰는 화면입니다.</b> 심전도 단추(목록 화면에서는 가운데 레버)를 한 번 누르고 한 번 더 누르면 <b>시드</b>(지식·원리·기준)와 <b>매치</b>(현장·실무)를 고를 수 있습니다. 자료 선반에서 카드를 골라 번호 칸에 꽂으면 그 순서가 내 목차가 되고, <b>상황 프리셋</b>(매치는 <b>유형 프리셋</b>)을 고르면 상담 순서대로 카드가 한 번에 꽂히며 단계별 질문·확인 진행판이 함께 열립니다.</p>
       <p data-auth="out"><b>상담 플로우 아키텍트</b>(화면 왼쪽 아래 카드덱 단추)에서 키워드로 자료를 이어 상담 순서대로 덱을 짜 봅니다. 시드·매치에서 꽂은 순서는 이 기기의 브라우저에 저장되고, 로그인하면 계정에 이어져 다른 기기에서도 같은 목차가 열립니다. 언제든 <b>프리셋 풀기</b>로 되돌리거나 <b>MAIN</b>으로 대문에 돌아올 수 있습니다.</p>
@@ -1462,7 +1482,7 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
     </div>
     <ul class="a-pv-list">
       <li><b>개인 학습·훈련용 참고 도구입니다. 공식 공공데이터와 법령을 바탕으로 정리했으며, 특정 기관의 공식 자료나 교안·상담 기준을 대신하지 않습니다. (20기 학습 공유용)</b></li>
-      <li><b>아이디와 비밀번호만 받습니다.</b> 이름·이메일·전화번호 같은 개인정보는 받지 않습니다. 로그인하지 않으면 모든 기록은 지금 쓰는 기기의 브라우저에만 남습니다.</li>
+      <li><b>저장·동기화를 선택해 로그인할 때만 아이디와 비밀번호만 받습니다.</b> 이름·이메일·전화번호 같은 개인정보는 받지 않습니다. 로그인하지 않으면 모든 기록은 지금 쓰는 기기의 브라우저에만 남습니다.</li>
       <li><b>비밀번호는 되돌릴 수 없는 방식(bcrypt)으로 암호화해 저장합니다.</b> 운영자도 원래 비밀번호를 볼 수 없습니다. 그래서 <b>비밀번호를 잊으면 찾을 수 없습니다.</b></li>
       <li><b>메모<span data-auth="in">와 마이덱</span>에는 개인정보를 적지 마세요.</b> 내담자의 이름·연락처·주민등록번호 같은 내용은 어디에도 적지 않습니다.<span data-auth="in"> 마이덱에는 자료 번호·제목·딱지와 덱 이름만 담깁니다.</span></li>
       <li><b>비서에게 적은 글에 이름·연락처·주민등록번호·이메일·계좌·주소가 섞이면 보내기 전에 [전화번호]처럼 가립니다.</b> 가린 곳은 말풍선에 종류와 수로 표시되고, 그 값은 어디로도 나가지 않습니다.</li>
@@ -1500,7 +1520,8 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
 
   <main class="a-stage" id="stage">
   <section class="a-nav" id="nav" aria-label="자료 고르기">
-    <p class="a-eyebrow">직업상담사를 위한 학습·실무 자료 <b class="a-num" data-count></b>가지</p>
+    <p class="a-eyebrow">직업상담사를 위한 학습·실무 자료&nbsp;<b class="a-num" data-count></b>가지</p>
+    <p class="a-intro">직업상담 공부·상담 실무 자료를 한곳에 모았습니다.</p>
     <div id="rollView" data-jc-still>
     <h1 class="a-say" id="heroTitle">
         <span class="a-say-l">오늘은</span>
@@ -1518,7 +1539,7 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
             <span class="a-orbit-n" aria-hidden="true"><b id="navPosN">1</b> / <span id="navPosT"></span></span>
           </div>
           <div class="a-slot" id="slot">
-            <button type="button" class="a-slot-btn" id="slotBtn" aria-label="보기 방식을 시드·매치로 나누기" aria-expanded="false" aria-controls="modeOv">
+            <button type="button" class="a-slot-btn" id="slotBtn" aria-label="보기 방식 고르기 — 시드(지식·원리·기준)와 매치(현장·실무) 중 선택" title="보기 방식: 시드(지식·원리·기준 쌓기) / 매치(현장·실무에 쓰기) — 한 번 누르면 미리 보고 다시 누르면 넘어갑니다" aria-expanded="false" aria-controls="modeOv">
               <span class="a-lever" aria-hidden="true">
                 <span class="a-lever-plate"></span>
                 <svg class="a-lever-track" viewBox="0 0 44 62" focusable="false">
@@ -1553,7 +1574,7 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
       </div>
       <nav class="a-pg" id="allPg" aria-label="목록 쪽 넘기기"></nav>
       <div class="a-ecgrow" id="ecgRow">
-        <button type="button" class="a-ecg-btn" id="ecgBtn" aria-label="보기 방식을 시드·매치로 나누기" aria-expanded="false" aria-controls="modeOv">
+        <button type="button" class="a-ecg-btn" id="ecgBtn" aria-label="보기 방식 고르기 — 시드(지식·원리·기준)와 매치(현장·실무) 중 선택" title="보기 방식: 시드(지식·원리·기준 쌓기) / 매치(현장·실무에 쓰기) — 한 번 누르면 미리 보고 다시 누르면 넘어갑니다" aria-expanded="false" aria-controls="modeOv">
           <span class="a-ecg" aria-hidden="true">
             <span class="a-ecg-num" id="ecgNum"><i id="ecgNumV">000</i><em>%</em></span>
             <span class="a-ecg-base"></span>
@@ -1564,8 +1585,9 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
     </div>
     <button type="button" class="a-all-btn" id="allBtn" aria-expanded="false" aria-controls="listView"><span id="allBtnT">자료 전체 목록 <b class="a-num" data-count></b>개</span></button>
   </section>
-  <section class="a-tk" id="tick" aria-label="Today’s Briefing 소식">
-    <a class="a-tk-bug" href="./briefing/" data-visit="briefing" aria-label="데일리 브리핑 열기" title="데일리 브리핑 열기"><svg class="a-tk-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 5.5h11.5v12.8a1.7 1.7 0 0 1-1.7 1.7H6.2a1.7 1.7 0 0 1-1.7-1.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 9h3.5v9.3a1.7 1.7 0 0 1-3.4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.6 9h5.3M7.6 12.2h5.3M7.6 15.4h3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="a-tk-edge" viewBox="0 0 20 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="e-fill" d="M0 0H16C12.2 0 11.1 4 10.5 9L5.5 39C4.9 44 3.8 48 0 48Z"/><path class="e-line" d="M19.6 0C15.8 0 14.7 4 14.1 9L9.1 39C8.5 44 7.4 48 3.6 48"/></svg></a>
+  <section class="a-tk" id="tick" aria-label="Today’s Briefing 소식" aria-describedby="tkSrcNote">
+    <span class="a-sr" id="tkSrcNote">Today’s Briefing 헤드라인을 줄인 것입니다. 기사마다 출처와 라이선스는 브리핑 카드에 표시하며, 정부·기관 공식 자료가 아닌 비공식 요약입니다.</span>
+    <a class="a-tk-bug" href="./briefing/" data-visit="briefing" aria-label="데일리 브리핑 열기 — 헤드라인은 비공식 요약, 출처는 브리핑 카드에 표시" title="데일리 브리핑 열기 — 헤드라인은 비공식 요약, 출처는 브리핑 카드에 표시"><svg class="a-tk-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 5.5h11.5v12.8a1.7 1.7 0 0 1-1.7 1.7H6.2a1.7 1.7 0 0 1-1.7-1.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 9h3.5v9.3a1.7 1.7 0 0 1-3.4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.6 9h5.3M7.6 12.2h5.3M7.6 15.4h3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="a-tk-edge" viewBox="0 0 20 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="e-fill" d="M0 0H16C12.2 0 11.1 4 10.5 9L5.5 39C4.9 44 3.8 48 0 48Z"/><path class="e-line" d="M19.6 0C15.8 0 14.7 4 14.1 9L9.1 39C8.5 44 7.4 48 3.6 48"/></svg></a>
     <div class="a-tk-vp" id="tkVp"><ul class="a-tk-track" id="tkTrack"></ul></div>
     <button type="button" class="a-ib a-tk-pz" id="tkPause" aria-pressed="false" aria-label="소식 흐름 멈추기" title="소식 흐름 멈추기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g class="tk-ps"><rect x="7.4" y="6.5" width="3" height="11" rx="1.1" fill="currentColor"/><rect x="13.6" y="6.5" width="3" height="11" rx="1.1" fill="currentColor"/></g><path class="tk-pl" d="M8.6 6.6v10.8a.7.7 0 0 0 1.05.6l8.7-5.4a.7.7 0 0 0 0-1.2l-8.7-5.4a.7.7 0 0 0-1.05.6z" fill="currentColor"/></svg></button>
   </section>
@@ -1575,6 +1597,7 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
         <span class="a-cnum-dot" aria-hidden="true"></span>
         <b id="cnumLabel">오늘의 상담 숫자</b>
         <span class="a-cnum-dday a-num" id="cnumBadge" hidden></span>
+        <span class="a-cnum-tag" id="cnumTag" title="정부·기관 공식 발표가 아닌 비공식 요약입니다. 아래 출처 원문에서 다시 확인하세요.">비공식 요약 · 출처 표기</span>
       </div>
       <div class="a-cnum-ctrl">
         <span class="a-cnum-idx a-num" id="cnumIdx" aria-hidden="true">1 / 1</span>
@@ -1593,7 +1616,7 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
       <div class="a-cnum-ft">
         <span class="a-cnum-src" id="cnumSrc"></span>
         <div class="a-cnum-links">
-          <button type="button" class="a-cnum-act" id="cnumDrumBtn">드럼 브리핑</button>
+          <button type="button" class="a-cnum-act" id="cnumDrumBtn" aria-label="추천 문구를 오늘의 브리핑으로 바꿔 보기" title="위쪽 「오늘은 … 보고 싶어요」 추천 문구를 오늘의 브리핑으로 바꿔 보여 줍니다">추천 문구로 보기</button>
           <a class="a-cnum-act a-cnum-go" id="cnumLink" href="./briefing/" data-visit="briefing">자세히 보기</a>
         </div>
       </div>
@@ -1614,7 +1637,7 @@ html:not([data-jc-imm]) .a-seen-stamp:not([hidden]){animation:a-thunk .42s cubic
         <div class="a-row">
           <button class="a-btn a-pri" id="btnShuffle"><i class="a-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.4" y="3.4" width="10.2" height="10.2" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="10.4" y="10.4" width="10.2" height="10.2" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6.7" cy="6.7" r="1.05" fill="currentColor"/><circle cx="10.3" cy="10.3" r="1.05" fill="currentColor"/><circle cx="13.7" cy="13.7" r="1.05" fill="currentColor"/><circle cx="17.3" cy="17.3" r="1.05" fill="currentColor"/></svg></i><span>다른 통찰 보기</span></button>
           <a class="a-btn" id="insightLink" href="./theory/" data-visit="theory"><span id="insightLinkText">관련 자료 열기</span><i class="a-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.2 16.8 16.8 7.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M9.4 7.2h7.4v7.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
-          <span class="a-count a-num" id="insightCount"></span>
+          <span class="a-count a-num" id="insightCount" title="오늘의 직업상담 통찰 — 23편 가운데 오늘의 차례"></span>
         </div>
       </section>
   </main>
@@ -2052,7 +2075,13 @@ var NAV={
  'policy-match':['제도를 맞춰','상태·나이·소득·목표를 고르면 일곱 제도의 신청 순서와 시기가 정리됩니다.'],
  'pay-calc':['급여를 계산해','구직급여·실수령액·주휴수당·퇴직금을 2026년 기준과 근거 조문으로 계산합니다.'],
  posting:['공고를 점검해','채용공고를 붙여넣으면 문장마다 법령 위반 소지와 근거 조문을 짚어 줍니다.'],
- 'first-year':['첫해를 짚어','입사일을 넣으면 계약부터 퇴직 뒤 구직급여까지 여덟 시점의 법정 선을 봅니다.']
+ 'first-year':['첫해를 짚어','입사일을 넣으면 계약부터 퇴직 뒤 구직급여까지 여덟 시점의 법정 선을 봅니다.'],
+ /* 2026-12-29 첫 방문자 QA: NAV 줄이 없던 최근 자료 다섯은 긴 desc가 제목 밑에서 3줄 말줄임으로 잘렸다 — 짧은 문구·설명을 채운다 */
+ careernet:['직업사전을 펼쳐','커리어넷 공식 직업사전과 학과 정보를 개편 전후 지표와 나란히 맞대 봅니다.'],
+ typetalk:['대화를 맞춰','홀랜드 흥미 코드와 성격 선호를 조합해 말의 결과 첫 질문을 봅니다.'],
+ values:['가치를 좁혀','가치 카드 24장을 세 더미로 나눠 저울질하고 다섯 장으로 좁힙니다.'],
+ 'layer-merge':['경험을 겹쳐','경험 한 줄과 채용공고를 겹쳐 K·S·A 연결 근거와 문장 순서를 뽑습니다.'],
+ 'trait-flip':['장단점을 뒤집어','낱말 하나로 장점은 면접 방어로, 단점은 강점 키워드로 뒤집어 봅니다.']
 };
 TOOLS.forEach(function(t){var n=NAV[t.id]||[];t.phrase=n[0]||(t.short+' 자료를 펼쳐');t.lead=n[1]||t.desc;});
 
@@ -2793,13 +2822,18 @@ function applyBriefCycle(step){
       tx.innerHTML='<span class="a-drum-live" aria-hidden="true"></span>'+esc(curItem.phrase);
     }
   }
+  if(dotEls[briefCycle.toolIdx])dotEls[briefCycle.toolIdx].setAttribute('aria-label',curItem.phrase+' 보고 싶어요: '+curItem.title);
   if(shown===briefCycle.toolIdx){
     $('sayTitle').textContent=t.title;
     $('sayLead').textContent=t.lead;
     $('sayOpen').setAttribute('href',t.path);
+    $('sayOpen').setAttribute('aria-label',t.title+' 열기');
     $('drum').setAttribute('aria-valuetext','오늘은 '+t.phrase+' 보고 싶어요. '+t.title);
   }
 }
+/* 한국 오늘 날짜(YYYY-MM-DD) — 브리핑 입구의 「최신 지면 · 오늘 지면 준비 중」 판정에 쓴다 */
+function kstYmd(){var d=new Date(Date.now()+9*3600*1000);return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2);}
+function kstHour(){return new Date(Date.now()+9*3600*1000).getUTCHours();}
 function syncBriefing(d){
   if(!d)return false;
   var bIdx=-1;
@@ -2812,21 +2846,28 @@ function syncBriefing(d){
     var sid=c.source&&c.source.source_id;
     return !!(sid&&src[sid]);
   }).sort(function(a,b){return (a.order||0)-(b.order||0);});
-  var slashDate=String(ed.date||'').replace(/-/g,'/');
+  var edDate=String(ed.date||''),todayK=kstYmd();
+  var slashDate=edDate.replace(/-/g,'/');
   var mmdd=slashDate.length>=10?slashDate.slice(5):'오늘';
+  /* 2026-12-29 첫 방문자 QA(박뮤 01:04): 오늘 지면이 아직 안 올라온 새벽이면 「최신 지면 MM/DD · 오늘 지면 준비 중」을 밝힌다
+     — Job Outlook 입구(outlook/app.js)와 같은 규칙(지면 날짜 < 한국 오늘). 브리핑 한국판은 매일 07:00에 올라온다. */
+  var stale=!!(edDate&&todayK&&edDate<todayK);
+  var rel=stale?('최신 지면 '+mmdd+' · 오늘 지면 준비 중'+(kstHour()<7?' (07:00 발행)':'')):'';
+  var baseTitle=stale?('오늘의 브리핑 · 최신 지면 '+(slashDate||'최신 호')):('오늘의 브리핑 · '+(slashDate||'최신 호'));
+  var firstLine=String(ed.title||'').split('·')[0].trim();   /* 지면 제목 첫 마디만 — 긴 부제로 입구 설명이 잘리지 않게 */
   var entries=[];
   if(ed.title){
     entries.push({
-      phrase:mmdd+' 브리핑',
-      title:'오늘의 브리핑 · '+(slashDate||'최신 호'),
-      lead:ed.title+(ed.subtitle?' — '+ed.subtitle:''),
+      phrase:stale?'최신 브리핑':'새 브리핑',
+      title:baseTitle,
+      lead:stale?(rel+' — '+firstLine):ed.title,
       path:'./briefing/'
     });
   }
   valid.slice(0,3).forEach(function(c){
     entries.push({
       phrase:shortDrumPhrase(c.title),
-      title:'오늘의 브리핑 · '+(slashDate||'최신 호'),
+      title:baseTitle,
       lead:c.title+(c.kicker?' · '+c.kicker:''),
       path:'./briefing/#'+encodeURIComponent(c.id)
     });
@@ -2919,7 +2960,8 @@ function paintInsight(i){
   go.setAttribute('href',href);go.setAttribute('data-visit',t.id);
   go.setAttribute('aria-label','오늘의 직업상담 통찰 — '+t.title+' 열기');
   $('insightLink').setAttribute('href',href);$('insightLink').setAttribute('data-visit',t.id);$('insightLinkText').textContent=t.title+' 열기';
-  $('insightCount').textContent=(i+1)+' / '+INSIGHTS.length;
+  $('insightCount').textContent='통찰 '+(i+1)+' / '+INSIGHTS.length;
+  $('insightCount').setAttribute('title','오늘의 직업상담 통찰 — '+INSIGHTS.length+'편 가운데 '+(i+1)+'번째 (날짜에 따라 바뀝니다)');
   $('insight').style.setProperty('--acc','var(--tc-'+t.color+')');$('insight').className='a-card a-insight a-live';
   setIns(false);
 }
@@ -2963,20 +3005,20 @@ function shuffle(){
 }
 
 /* ---------- 시계 (한국 시간) ----------
-   2026-11-19: 표기를 「Nov. 19 (Thu) HH:MM:SS」로 통일한다(24시간제 · 영문 월 약자·요일 약자).
-   기기 언어 설정과 무관하게 같은 모양이 나오도록 en-US 형식 조각을 그대로 쓴다. */
-var KSTF=null;try{KSTF=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'short',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});}catch(e){}
-var MONN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],WDD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
-    WDH={Sun:'日',Mon:'月',Tue:'火',Wed:'水',Thu:'木',Fri:'金',Sat:'土'};   /* 요일은 한자 한 글자(2026-11-23 C1-60) */
+   2026-12-29 첫 방문자 QA(박뮤 01:04): 「Dec. 29 (火)」처럼 영문 월+한자 요일은 처음 온 사람이 읽기 어렵다
+   → 한국식 「12/29 (화) 02:04:33」로 바꾼다(24시간제 · 한국 시간 고정, 기기 언어 설정과 무관). */
+var KSTF=null;try{KSTF=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});}catch(e){}
+var WDD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+    WDH={Sun:'일',Mon:'월',Tue:'화',Wed:'수',Thu:'목',Fri:'금',Sat:'토'};
 function tick(){
   var s='';
   try{
     var p={};KSTF.formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});
-    s=(p.month||MONN[new Date().getMonth()])+'. '+(p.day||new Date().getDate())+' ('+WDH[p.weekday||WDD[new Date().getDay()]]+') '+(p.hour||'00')+':'+(p.minute||'00')+':'+(p.second||'00');
+    s=(p.month||'')+'/'+(p.day||'')+' ('+(WDH[p.weekday]||'')+') '+(p.hour||'00')+':'+(p.minute||'00')+':'+(p.second||'00');
   }catch(e){
     var d=new Date(Date.now()+9*3600*1000);
     d=new Date(d.getTime()+d.getTimezoneOffset()*60000);
-    s=MONN[d.getMonth()]+'. '+d.getDate()+' ('+WDH[WDD[d.getDay()]]+') '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2);
+    s=('0'+(d.getMonth()+1)).slice(-2)+'/'+('0'+d.getDate()).slice(-2)+' ('+WDH[WDD[d.getDay()]]+') '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2);
   }
   /* 같은 글자면 쓰지 않는다 · 화면이 가려졌으면 쓰지 않는다(돌아오면 다음 1초에 맞춘다) — 1초마다의 리페인트를 시계 칸 하나로 가둔다(C1-16) */
   var ck=$('clock'),t=' · '+s;if(document.hidden||!ck||ck.textContent===t)return;ck.textContent=t;
@@ -4328,5 +4370,89 @@ window.addEventListener('jc-sync-change',function(){
 })();
 </script>
 <script src="./assets/family-stamp.js" defer></script>
+<script>
+/* ---------- 2026-12-29 첫 방문자 QA 후속(박뮤 01:04) — 홈에서만 쓰는 보완 ----------
+   공용 스크립트(family-stamp·prefs·marker)는 건드리지 않고, 홈에서 글자와 도움말만 덧붙인다. */
+(function(){
+  'use strict';
+  function onReady(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn();}
+
+  /* ① 5종 스탬프 — 푸터 알약 옆에 「이 브라우저에서 둘러본 패밀리 사이트」 설명을 붙인다 */
+  function stampNote(){
+    var fab=document.getElementById('jcStampFab');
+    if(!fab)return false;
+    if(fab.getAttribute('data-a-note'))return true;
+    fab.setAttribute('data-a-note','1');
+    var m=(fab.textContent||'').match(/\d+\s*\/\s*5/),n=m?m[0].replace(/\s+/g,''):'0/5';
+    fab.title='WITW 패밀리 5종 스탬프 여권 — 이 브라우저에서 둘러본 패밀리 사이트 '+n+' (서버 저장 없음). 누르면 여권이 열립니다.';
+    fab.setAttribute('aria-label','WITW 패밀리 5종 스탬프 여권 열기 — 이 브라우저에서 둘러본 패밀리 사이트 '+n);
+    if(!fab.parentNode.querySelector('.a-stamp-cap')){
+      var cap=document.createElement('span');cap.className='a-stamp-cap';
+      cap.textContent='이 브라우저에서 둘러본 위트 패밀리 사이트 — 위트·일다리·랜도파이·두루모두·알바러시 5곳 중';
+      fab.parentNode.insertBefore(cap,fab.nextSibling);
+    }
+    return true;
+  }
+
+  /* ② 화면 설정 — 글자 크기(가/a) 단추에 풀어 쓴 도움말(공용 prefs.js가 붙은 shadow 안 단추) */
+  function prefsNote(){
+    var host=document.querySelector('.jc-prefs-slot');
+    if(!host||!host.shadowRoot)return false;
+    var f=host.shadowRoot.querySelector('.f');
+    if(!f)return false;
+    if(f.__jcHomeNote)return true;
+    f.__jcHomeNote=true;
+    var L=['기본','크게','더 크게'];
+    function paint(){
+      var l=+(f.getAttribute('data-l')||0);
+      f.title='글자 크기 (가/a): '+L[l]+' — 누르면 '+L[(l+1)%3]+'로 바뀝니다';
+    }
+    paint();
+    try{new MutationObserver(paint).observe(f,{attributes:true,attributeFilter:['data-l']});}catch(e){}
+    return true;
+  }
+
+  /* ③ 도구함(연필) 단추도 유휴 시 더 옅게 — 열려 있거나 손이 닿았을 때는 원래 밝기로 되돌린다 */
+  function markerDim(){
+    var host=document.getElementById('jc-marker-ui');
+    if(!host||!host.shadowRoot)return false;
+    var sr=host.shadowRoot,fab=sr.getElementById('fab');
+    if(!fab)return false;
+    if(host.__jcDim)return true;
+    host.__jcDim=true;
+    var els=['fab','panel','pop','toast','pill'].map(function(id){return sr.getElementById(id);}).filter(Boolean);
+    var hover=false;
+    function sync(){
+      var open=false;
+      for(var i=0;i<els.length;i++){
+        var el=els[i];
+        if(el.id==='fab'){if(el.getAttribute('aria-expanded')==='true'||el.getAttribute('data-mode')==='pen'||el.getAttribute('data-mode')==='note')open=true;}
+        else if(!el.hidden)open=true;
+      }
+      host.classList.toggle('a-dim',!(open||hover));
+    }
+    host.addEventListener('pointerover',function(){hover=true;sync();});
+    host.addEventListener('pointerout',function(e){
+      var rt=e.relatedTarget;
+      if(rt&&(host.contains(rt)||(sr.contains&&sr.contains(rt))))return;
+      hover=false;sync();
+    });
+    try{
+      new MutationObserver(sync).observe(fab,{attributes:true,attributeFilter:['aria-expanded','data-mode']});
+      els.forEach(function(el){if(el!==fab)new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:['hidden']});});
+    }catch(e){}
+    sync();
+    return true;
+  }
+
+  onReady(function(){
+    var tries=0;
+    (function waitAll(){
+      var a=stampNote(),b=prefsNote(),c=markerDim();
+      if((!a||!b||!c)&&tries++<30)setTimeout(waitAll,100);
+    })();
+  });
+})();
+</script>
 </body>
 </html>
