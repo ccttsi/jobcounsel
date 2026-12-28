@@ -157,7 +157,9 @@
     else { bEl.hidden = true; }
 
     $('cnumNote').textContent = it.note;
-    $('cnumSrc').textContent = it.src;
+    /* 2026-12-29 첫 방문자 QA: 출처임을 눈에 띄게 「출처 · 」 꼬리표로 밝히고, 비공식 요약임을 도움말에 적는다. */
+    $('cnumSrc').textContent = '출처 · ' + it.src;
+    $('cnumSrc').title = '공식 출처: ' + it.src + ' — 이 카드는 출처를 밝힌 비공식 요약입니다. 원문에서 다시 확인하세요.';
     $('cnumIdx').textContent = (idx + 1) + ' / ' + deck.length;
 
     var lnk = $('cnumLink');
