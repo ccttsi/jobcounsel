@@ -69,9 +69,12 @@
        2026-12-28 박뮤 QA: 두 칸 색인(칸 폭 144px)에서 한 줄 nowrap 이라 끝 「갱신」이 잘렸다 — 두 덩이(판본 / 시각·갱신)로 나눠
        좁은 두 칸에서는 CSS 가 두 줄로 앉히고, 넓은 한 줄 자리(휴대폰·한 칸 색인)에서는 가운뎃점과 함께 한 줄로 흐른다. */
     var head = '여기부터 ' + parts[0];
-    var tail = (stamp || parts[1]) + ' 갱신';
+    var when = stamp || parts[1];
+    var tail = when + ' 갱신';
     var full = head + ' · ' + tail;
-    return '<li class="edsep ' + ED[e][0] + '" aria-label="' + esc(full) + '" title="' + esc(full) + '"><span class="es-e">' + esc(head) + '</span> <span class="es-s">' + esc(tail) + '</span></li>';
+    /* 2026-12-29: 「오늘·어제」·시각·「갱신」을 낱말 덩이로 나눠, 줄이 모자라도 낱말이 중간에서 끊기거나 잘리지 않고
+       낱말 사이에서만 줄이 바뀌게 한다(줄바꿈으로 보호). 화면 글자와 aria-label·title 은 같은 전체 문구다. */
+    return '<li class="edsep ' + ED[e][0] + '" aria-label="' + esc(full) + '" title="' + esc(full) + '"><span class="es-e">' + esc(head) + '</span> <span class="es-s"><span class="es-w">' + esc(when) + '</span> <span class="es-g">갱신</span></span></li>';
   }
 
   /* ---------- 17-2: 하단 메인테마(날짜와 무관하게 계속 보는 핵심) ----------
@@ -122,6 +125,32 @@
       (L.verified === false ? '<span class="bd chk">라이선스 확인 중</span>' : '') +
       '<span>' + esc(L.attribution_text || (s.source_name + (s.source_title ? ' 「' + s.source_title + '」' : '') + (L.name ? ' (' + L.name + ')' : ''))) + '</span>' +
       (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">원문 보기</a>' : '') + (extra || '') + '</div>';
+  }
+
+  /* 출처·라이선스 탭의 라이선스 줄 — 같은 말을 두 번 적지 않는다(2026-12-29 박뮤 QA: 「언론사 기사 — … · 언론사 기사 — …」 중복).
+     · license.name 과 scope 가 같은 문구이거나 한쪽이 다른 쪽을 그대로 담으면 한 번만 쓴다.
+     · usage 는 라이선스 문구가 이미 한 말을 거의 그대로 되풀이할 때만 뺀다 — 인접 두 글자 짝의 40% 이상이
+       라이선스 문구에 이미 있으면 되풀이로 본다. 어떻게 재가공했는지 구체 내용이 있으면 그대로 보인다(공공누리 등). */
+  function txtKey(x) { return String(x || '').toLowerCase().replace(/[^0-9a-z가-힣]/g, ''); }
+  function restates(text, base) {
+    var a = txtKey(text), b = txtKey(base);
+    if (a.length < 6 || !b) return false;
+    var hit = 0, total = a.length - 1;
+    for (var i = 0; i < total; i++) if (b.indexOf(a.slice(i, i + 2)) >= 0) hit++;
+    return hit / total >= 0.4;
+  }
+  function licNote(L, s) {
+    var parts = [], said = [];
+    var add = function (txt) {
+      var k = txtKey(txt); if (!k) return;
+      for (var i = 0; i < said.length; i++) if (said[i].indexOf(k) >= 0 || k.indexOf(said[i]) >= 0) return;
+      said.push(k); parts.push(esc(txt));
+    };
+    add(L.name); add(L.scope);
+    if (s.published_at) parts.push('게시 ' + esc(s.published_at));
+    if (L.verified_at) parts.push('확인 ' + esc(L.verified_at));
+    if (s.usage && !restates(s.usage, (L.name || '') + ' ' + (L.scope || ''))) parts.push(esc(s.usage));
+    return parts.join(' · ');
   }
 
   /* ---------- 도표 (SVG, 카드당 하나) ----------
@@ -546,7 +575,7 @@
         var L = s.license || {}, t = TRACK_OF[L.type] || '', url = safeUrl(s.source_url);
         return '<li>' + (t ? trackBadge(t) + ' ' : '') + (L.verified === false ? '<span class="bd chk">확인 중</span> ' : '') + esc(s.source_name) + ' 「' + esc(s.source_title) + '」' +
           (url ? ' · <a href="' + esc(url) + '" target="_blank" rel="noopener">원문</a>' : '') +
-          '<span class="ln">' + esc(L.name) + (L.scope ? ' · ' + esc(L.scope) : '') + (s.published_at ? ' · 게시 ' + esc(s.published_at) : '') + (L.verified_at ? ' · 확인 ' + esc(L.verified_at) : '') + (s.usage ? ' · ' + esc(s.usage) : '') + '</span></li>';
+          '<span class="ln">' + licNote(L, s) + '</span></li>';
       }).join('') + '</ul>' +
       '<div class="pol">' + [P.summary, P.track_a_note && 'A: ' + P.track_a_note, P.track_b_note && 'B: ' + P.track_b_note, P.quote_limit_words && '인용은 카드당 ' + P.quote_limit_words + '단어 이내로 제한합니다.', P.contact, d.disclaimer]
         .filter(Boolean).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '<p class="num">갱신 ' + esc(String(d.updated_at || '').replace('T', ' ').slice(0, 16)) + ' · 스키마 ' + esc(d.schema_version) + '</p></div></div></section>';
@@ -657,22 +686,41 @@
   };
 
   /* ---------- 17-1 오늘의 원문 연결: news.json이 있을 때만 링크를 그린다 ---------- */
-  var news = null;
+  var news = null, newsByDate = {};
   function linkNews(d) {
-    var apply = function (n) {
-      if (!n || !arr(n.items).length || n.date !== (d.edition || {}).date) return;
+    var date = (d.edition || {}).date;
+    var apply = function (n, past) {
+      if (current !== d) return;   /* 그사이 다른 날짜로 다시 그렸으면 이 결과는 버린다 */
+      if (!n || !arr(n.items).length || n.date !== date) return;
       var byIssue = {}, total = 0;
       arr(n.items).forEach(function (it) { if (it && it.track === 'A' && ((it.source || {}).license || {}).verified === true) { total++; if (it.issue_id) byIssue[it.issue_id] = (byIssue[it.issue_id] || 0) + 1; } });
       if (!total) return;
       var idx = main.querySelector('.idx');
+      /* 색인 위 한 줄 요약 — 원문(news.json) 건수와 이 지면의 카드 수를 실데이터에서 그때그때 센다(2026-12-29, 수치 하드코딩 없음).
+         옛 지면처럼 원문이 카드보다 적으면 「…에서 골라낸」이 말이 안 되므로 사실만 나열한다. */
+      if (idx && !main.querySelector('.idx-sum')) {
+        var m = ((current && current._cards) || arr(d.cards)).length;
+        var sumTxt = total >= m ? '원문 <b class="num">' + total + '건</b>에서 골라낸 카드 <b class="num">' + m + '장</b>'
+          : '카드 <b class="num">' + m + '장</b> · 원문 <b class="num">' + total + '건</b>';
+        idx.insertAdjacentHTML('beforebegin', '<p class="idx-sum">' + sumTxt + '</p>');
+      }
+      if (past) return;   /* 지난 호에는 「오늘의 원문」 링크와 카드별 더 보기(최신 호로 가는 길)를 붙이지 않는다 — 요약 한 줄만 */
       if (idx && !main.querySelector('.news-all')) idx.insertAdjacentHTML('afterend', '<p class="news-all"><a href="news/">오늘의 원문 ' + total + '건</a></p>');
       arr(d.cards).forEach(function (c) {
         var el = c.issue_id && byIssue[c.issue_id] && document.getElementById(c.id);
         if (el && !el.querySelector('.news-more')) el.querySelector('.card-f').insertAdjacentHTML('beforebegin', '<a class="news-more" href="news/?issue=' + encodeURIComponent(c.issue_id) + '">오늘의 원문 더 보기</a>');
       });
     };
-    if (news) { apply(news); return; }
-    get(BASE + 'news.json').then(function (n) { news = n; apply(n); }).catch(function () {});
+    var loadArchive = function () {
+      get(BASE + 'news-archive/' + encodeURIComponent(date) + '.json').then(function (n) { newsByDate[date] = n; apply(n, true); }).catch(function () {});
+    };
+    if (newsByDate[date]) { apply(newsByDate[date], !(news && news.date === date)); return; }
+    if (news && news.date === date) { apply(news); return; }
+    if (news) { loadArchive(); return; }
+    get(BASE + 'news.json').then(function (n) {
+      news = n; newsByDate[n.date] = n;
+      if (n.date === date) apply(n); else loadArchive();
+    }).catch(function () {});
   }
 
   /* ---------- 불러오기·지난 호 ---------- */
