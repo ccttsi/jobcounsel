@@ -70,13 +70,14 @@ html.is-locked .fab{opacity:0;pointer-events:none}   /* 시트·팝업이 열리
 .mast{border-top:2px solid var(--ink);border-bottom:1px solid var(--line-2);padding:6px 0 8px}
 .mast-k{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:12px;font-weight:800;letter-spacing:-.01em;color:var(--muted)}
 .mast-k b{color:var(--acc)}
+.mast-k .no{color:var(--ink);font-weight:800}
 .mast-k .dot{width:3px;height:3px;border-radius:50%;background:var(--line-2)}
 .mast h1{position:relative;margin:2px 0 0;font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(22px,2.4vw,29px);line-height:1.1;letter-spacing:-.01em}
 @media (min-width:900px){.mast h1{font-size:clamp(24px,1.9vw,30px)}}
 .mast h1 .jc-seal{display:none}
 @media (min-width:900px){.mast h1{padding-right:84px}.mast h1 .jc-seal{display:block;position:absolute;right:2px;top:0;margin:0;width:70px;height:40px;opacity:.45}}
 .mast .sub{margin:5px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
-.mast .sub b{color:var(--ink)}
+.mast .sub b{color:var(--ink);margin-right:.12em}
 .lead-line{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:6px 12px;margin-top:8px;padding:8px 0 6px;border-top:1px solid var(--line);overflow:hidden}
 .lead-line .dek{display:flex;align-items:flex-start;gap:7px;flex:1;min-width:0;margin:0;overflow:hidden}
 .lead-line .dek-n{flex:none;font-size:11px;font-weight:850;line-height:1.5;letter-spacing:.02em;color:var(--acc);font-variant-numeric:tabular-nums;padding-top:2px}
@@ -211,7 +212,7 @@ html[data-jc-imm] .lead-line .dek-tx.swap{animation:none}
 .art-top{display:grid;gap:8px}
 .art-top .fig{margin:8px 0 0}
 @media (min-width:760px){.art-top .fig figcaption{-webkit-line-clamp:2}
-.art-top{grid-template-columns:minmax(0,1fr) minmax(220px,250px);gap:18px;align-items:start}.art-top .fig{margin:0;border-top:0;padding-top:0}}
+.art-top{grid-template-columns:minmax(0,1fr) minmax(220px,260px);gap:18px;align-items:start}.art-top .fig{margin:0;border-top:0;padding-top:0}}
 .art h3{margin:7px 0 0;font-size:23px;line-height:1.32;letter-spacing:-.04em;font-weight:850;text-wrap:balance}
 @media (min-width:900px){.art h3{font-size:29px}}
 .kick{margin:5px 0 0;font-size:12.5px;color:var(--dim)}
@@ -224,7 +225,8 @@ html[data-jc-imm] .lead-line .dek-tx.swap{animation:none}
 .keys .n{display:block;font-size:11px;color:var(--dim);line-height:1.35}
 
 /* 도표 */
-.fig{margin:10px 0 0;border-top:1px solid var(--ink);padding-top:5px}
+/* 오른쪽 10px 여백 — 단위 표기(.fig-h span)와 도표 끝 라벨이 테두리에 닿거나 잘리지 않게 한다 */
+.fig{margin:10px 0 0;border-top:1px solid var(--ink);padding-top:5px;padding-right:10px}
 .fig-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;margin-bottom:2px}
 .fig-h b{font-size:12.5px;font-weight:850;letter-spacing:-.02em}
 .fig-h span{font-size:11px;color:var(--dim)}
@@ -238,7 +240,7 @@ html[data-jc-imm] .lead-line .dek-tx.swap{animation:none}
 .jobs-h b{font-size:12px;font-weight:850;letter-spacing:-.01em;color:var(--dim)}
 .nl-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 13px;border:1px solid var(--acc);border-radius:10px;background:var(--acc-soft);color:var(--acc);font-size:12px;font-weight:850;letter-spacing:-.01em}
 .nl-btn:hover{background:var(--acc);color:var(--bg)}
-.nl-btn .st{font-size:12px}
+.nl-btn .st{flex:none;width:13px;height:13px;display:block}
 /* 넥스트 롤 랩 */
 .nl-warn{margin:0 0 8px;padding:10px 13px;border:1px dashed var(--acc);border-radius:10px;background:var(--acc-soft);font-size:12px;line-height:1.55;color:var(--ink)}
 .nl-warn b{color:var(--acc)}
@@ -459,13 +461,13 @@ html[data-jc-imm] .lead-line .dek-tx.swap{animation:none}
 .pv-t{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 2px;border-radius:12px}
 .pv-t svg{flex:none;width:18px;height:18px;color:var(--acc)}
 .pv-tt{flex:1;min-width:0;font-size:13px;line-height:1.5;color:var(--muted)}
-.pv-tt b{color:var(--ink);font-weight:750;margin-right:8px;white-space:nowrap}
+.pv-tt b{color:var(--ink);font-weight:750;margin-right:5px;white-space:nowrap}
 .pv-c{flex:none;font-size:13px;font-weight:700;color:var(--acc)}
 .pv-b ul{margin:2px 0 10px;padding:0 0 0 2px;list-style:none;display:grid;gap:5px}
 @media (min-width:900px){.pv-b ul{grid-template-columns:1fr 1fr;column-gap:24px}}
 .pv-b li{position:relative;padding-left:14px;font-size:12.5px;line-height:1.65;color:var(--muted)}
 .pv-b li::before{content:"";position:absolute;left:1px;top:.66em;width:5px;height:5px;border-radius:50%;background:var(--acc)}
-.pv-b li b{color:var(--ink)}
+.pv-b li b{color:var(--ink);margin-right:.12em}
 .ft{margin-top:8px;padding-top:6px;border-top:1px solid var(--line-2);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:11.5px;color:var(--dim)}
 .ft a{min-height:44px;min-width:44px;justify-content:center;display:inline-flex;align-items:center;color:var(--muted);font-weight:700;text-underline-offset:3px}
 
@@ -567,7 +569,7 @@ html[data-jc-imm] .art h3::after,html[data-jc-imm] .art h3::before,html[data-jc-
   </header>
 
   <section class="mast">
-    <div class="mast-k"><b>신산업 브리핑</b><span class="dot" aria-hidden="true"></span><span class="num" id="mDate">2026-11-19 목</span><span class="dot" aria-hidden="true"></span><span id="mRead">4분 읽기</span></div>
+    <div class="mast-k"><b>신산업 브리핑</b><span class="dot" aria-hidden="true"></span><span class="num no" id="mNo">제310호</span><span class="dot" id="mNoDot" aria-hidden="true"></span><span class="num" id="mDate">2026-11-19 목</span><span class="dot" aria-hidden="true"></span><span id="mRead">4분 읽기</span></div>
     <p class="sub" id="mSub"><b>1차부터 4차까지</b> 신산업의 시장 규모와 성장률을 도표로 읽고, 자료마다 직무분석을 펼칩니다.</p>
     <div class="lead-line">
       <p class="dek"><span class="dek-n num" id="mDekNo" aria-hidden="true">01</span><span class="sr">지금 보는 기사 요약: </span><span class="dek-tx" id="mDek">지면을 불러오고 있습니다</span></p>
@@ -578,7 +580,7 @@ html[data-jc-imm] .art h3::after,html[data-jc-imm] .art h3::before,html[data-jc-
   <section class="pv" id="pv">
     <button class="pv-t" id="pvT" aria-expanded="false" aria-controls="pvB">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor"/></svg>
-      <span class="pv-tt"><b>이용 안내</b>로그인 없이 사용 <span aria-hidden="true">·</span> 참고·실습용 자료</span>
+      <span class="pv-tt"><b>이용 안내</b> 로그인 없이 사용 <span aria-hidden="true">·</span> 참고·실습용 자료</span>
       <span class="pv-c" id="pvL">펼치기</span>
     </button>
     <div class="pv-b" id="pvB" hidden><ul>

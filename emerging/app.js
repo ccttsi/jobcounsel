@@ -29,7 +29,7 @@
   }
   /* 도표 — 카드가 실제로 그려진 폭(px)에 맞춰 그린다. X축 이름표가 제 칸에 다 들어가면 그대로 두고,
      하나라도 넘칠 때만 짧은 이름 + ⓘ(말풍선)로 접는다(briefing과 같은 규칙·같은 공용 모듈). */
-  var CW = { PL: 42, PR: 12, PT: 14, H: 110 };
+  var CW = { PL: 42, PR: 12, PT: 14, H: 110, ER: 6 };
   function chart(m) {
     if (!m || !arr(m.labels).length || !arr(m.series).length) return '';
     return '<figure class="fig" data-cvm></figure>';
@@ -52,10 +52,11 @@
     var fold = ax.fold, PB = fold ? 34 : 24, H = pt + CW.H + PB;
     var y = function (v) { return pt + (hi - v) / (hi - lo || 1) * CW.H; };
     var g = '', lowLab = 0, vboxes = [];
-    /* 글자 폭만큼 도표 밖으로 나가지 않게 가운데를 당긴다(선그래프의 양끝 이름표) */
+    /* 글자 폭만큼 도표 밖으로 나가지 않게 가운데를 당긴다(선그래프의 양끝 이름표).
+       오른쪽은 테두리에 닿지 않도록 ER(6px)만큼 여백을 남긴다(도표 오른쪽 끝 라벨 잘림 방지). */
     var midX = function (x, t, fs, wt) {
       var hw = JC_AXL.measure(t, fs, wt) / 2;
-      if (x - hw < 1) x = 1 + hw; if (x + hw > w - 1) x = w - 1 - hw;
+      if (x - hw < 1) x = 1 + hw; if (x + hw > w - CW.ER) x = w - CW.ER - hw;
       return x;
     };
     /* 값 라벨 — 빼기 부호는 공용 규칙(짧은 선)으로 그리고, 앉힌 자리를 기억해 둔다(말풍선·기준선이 피해 가도록) */
@@ -63,8 +64,8 @@
       var t = String(fmt(v, 2)), an = anchor || 'middle';
       var wv = JC_AXL.numW(t, 10.5, 700);
       if (an === 'end') { if (x - wv < 1) x = 1 + wv; }
-      else if (an === 'middle') { if (x - wv / 2 < 1) x = 1 + wv / 2; else if (x + wv / 2 > w - 1) x = w - 1 - wv / 2; }
-      else { if (x + wv > w - 1) x = w - 1 - wv; }
+      else if (an === 'middle') { if (x - wv / 2 < 1) x = 1 + wv / 2; else if (x + wv / 2 > w - CW.ER) x = w - CW.ER - wv / 2; }
+      else { if (x + wv > w - CW.ER) x = w - CW.ER - wv; }
       var left = an === 'end' ? x - wv : an === 'middle' ? x - wv / 2 : x;
       vboxes.push([left, yy - 9, left + wv, yy + 2]);
       return JC_AXL.num(t, { x: x, y: yy, anchor: an, fs: 10.5, weight: 700, fill: 'var(--ink)' }).html;
@@ -100,7 +101,7 @@
           var c = cands[k], ax2 = p[0] + c[0], ay2 = p[1] + c[1], an2 = c[2];
           var lf = an2 === 'end' ? ax2 - wv : an2 === 'middle' ? ax2 - wv / 2 : ax2;
           var box = [lf, ay2 - 9, lf + wv, ay2 + 2];
-          if (box[0] < 1 || box[2] > w - 1 || box[1] < 1 || box[3] > plotB + 3) continue;
+          if (box[0] < 1 || box[2] > w - CW.ER || box[1] < 1 || box[3] > plotB + 3) continue;
           var bad = false, q;
           for (q = 0; q < segs.length && !bad; q++) if (JC_AXL.hitSeg(box, segs[q])) bad = true;
           for (q = 0; q < dots.length && !bad; q++) if (JC_AXL.hitDot(box, dots[q])) bad = true;
@@ -168,7 +169,7 @@
     var aria = S.map(function (s) { return s.name + ': ' + labels.map(function (lb, i) { var v = arr(s.values)[i]; return lb + ' ' + (v == null ? '값 없음' : fmt(v, 2)); }).join(', '); }).join(' / ');
     chartInner.boxes = vboxes;   /* ⓘ 말풍선이 값 라벨을 가리지 않게 공용 모듈에 넘긴다 */
     var legend = S.length > 1 ? '<span>' + S.map(function (s) { return esc(s.name); }).join(' · ') + '</span>' : '';
-    return '<div class="fig-h"><b>' + esc(m.label) + '</b><span>' + esc(m.unit || '') + (m.cagr != null ? ' · 연평균 ' + esc(fmt(m.cagr, 1)) + '%' : '') + '</span></div>' +
+    return '<div class="fig-h"><b>' + esc(m.label) + '</b> <span>' + esc(m.unit || '') + (m.cagr != null ? ' · 연평균 ' + esc(fmt(m.cagr, 1)) + '%' : '') + '</span></div>' +
       '<svg class="chs" viewBox="0 0 ' + Math.round(w) + ' ' + H + '" width="' + Math.round(w) + '" height="' + H + '" role="img" aria-label="' + esc(aria + ' (단위 ' + (m.unit || '') + ')') + '">' + axs + g + '</svg>' +
       '<figcaption>' + (legend ? legend + ' · ' : '') + (m.note ? esc(m.note) : '') + '</figcaption>';
   }
@@ -370,6 +371,10 @@
     return '<section class="pl2" aria-labelledby="plH"><div class="ph"><b id="plH">주요 플레이어</b><span>기업·기관 · 명함첩에 있으면 눌러서 엽니다</span></div>' + row('국내', dom) + row('해외', glob, 1) + '</section>';
   }
 
+  /* 넥스트 롤 랩 아이콘 — 웹폰트에 없는 유니코드 글리프(✧)가 OS·브라우저에 따라 네모(tofu)로 뜨지 않도록
+     외부 폰트에 기대지 않는 인라인 SVG로 그린다(currentColor로 호버·테마 색을 따라간다). */
+  var NEXT_ICON_SVG = '<svg class="st" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+    '<path d="M12 2.5c.55 5.2 2.8 7.45 8 8-5.2.55-7.45 2.8-8 8-.55-5.2-2.8-7.45-8-8 5.2-.55 7.45-2.8 8-8Z"/></svg>';
   function jobsBlock(it) {
     var byId = {}; arr(DAY.jobs).forEach(function (j) { byId[j.id] = j; });
     var leg = arr(it.jobs && it.jobs.legacy).map(function (k) { return byId[k]; }).filter(Boolean);
@@ -379,7 +384,7 @@
       return '<button type="button" class="chip" data-job="' + esc(j.id) + '" data-kind="' + kind + '" aria-haspopup="dialog"><span>' + esc(j.name) + '</span><span class="ar" aria-hidden="true">↗</span></button>';
     };
     return '<section class="jobs" aria-labelledby="jobH"><div class="jobs-h"><b id="jobH">직무 분석</b>' +
-      '<button type="button" class="nl-btn" data-next="1" aria-haspopup="dialog"><span class="st" aria-hidden="true">✧</span>넥스트 롤 랩</button></div><div class="jg">' +
+      '<button type="button" class="nl-btn" data-next="1" aria-haspopup="dialog">' + NEXT_ICON_SVG + '넥스트 롤 랩</button></div><div class="jg">' +
       '<div class="old"><span class="t"><i aria-hidden="true"></i>기존 직무</span><div class="chips">' + leg.map(function (j) { return chip(j, 'old'); }).join('') + '</div></div>' +
       '<div class="new"><span class="t"><i aria-hidden="true"></i>최근 등장한 직무</span><div class="chips">' + neo.map(function (j) { return chip(j, 'new'); }).join('') + '</div></div>' +
       '</div></section>';
@@ -471,13 +476,15 @@
 
   function renderSide() {
     var items = arr(DAY.items).slice().sort(function (a, b) { return a.order - b.order; });
+    var e = (DAY && DAY.edition) || {};
+    var no = e.no != null && e.no !== '' ? '제' + e.no + '호' : '';
     var counts = {}, total = 0, charts = 0;
     arr(DATA.archive_index).forEach(function (d) { d.items.forEach(function (it) { counts[it.sector] = (counts[it.sector] || 0) + 1; total++; }); });
     arr(DAY.items).forEach(function (it) { if (it.market) charts++; });
     var mx = Math.max.apply(null, Object.keys(counts).map(function (k) { return counts[k]; }).concat([1]));
     var top = arr(DATA.sectors).slice().sort(function (a, b) { return (counts[b.id] || 0) - (counts[a.id] || 0); })[0];
     $('side').innerHTML =
-      '<section class="card"><h4>이 번호</h4><p class="note num">기사 ' + items.length + '건 · 도표 ' + charts + '개 · 직무 ' + items.reduce(function (a, it) { return a + arr(it.jobs && it.jobs.legacy).length + arr(it.jobs && it.jobs.new).length; }, 0) + '개</p><p class="note" style="margin-top:4px">날짜마다 기사 수는 다릅니다. 기사마다 부제와 직무 칸이 붙습니다.</p></section>' +
+      '<section class="card"><h4>이 번호</h4><p class="note num">' + (no ? esc(no) + ' · ' : '') + '기사 ' + items.length + '건 · 도표 ' + charts + '개 · 직무 ' + items.reduce(function (a, it) { return a + arr(it.jobs && it.jobs.legacy).length + arr(it.jobs && it.jobs.new).length; }, 0) + '개</p><p class="note" style="margin-top:4px">날짜마다 기사 수는 다릅니다. 기사마다 부제와 직무 칸이 붙습니다.</p></section>' +
       '<section class="card"><h4>섹터 분포 · ' + arr(DATA.archive_dates).length + '일</h4><ul class="bars">' + arr(DATA.sectors).map(function (s) {
         var v = counts[s.id] || 0;
         return '<li><span>' + esc(s.no) + '차</span><span class="tr"><i class="' + (s.no === (top ? top.no : '4') ? 'a' : '') + '" style="transform:scaleX(' + (v / mx).toFixed(3) + ')"></i></span><b>' + v + '</b></li>';
@@ -491,6 +498,9 @@
     var idx = Math.max(0, Math.min(items.length - 1, UI.item));
     var it = items[idx] || {};
     $('mDate').textContent = e.date + ' ' + (e.weekday || '');
+    var no = e.no != null && e.no !== '' ? '제' + e.no + '호' : '';
+    var mn = $('mNo'); if (mn) { mn.textContent = no; mn.hidden = !no; }
+    var md = $('mNoDot'); if (md) md.hidden = !no;
     $('mRead').textContent = (e.reading_minutes || 4) + '분 읽기';
     $('mDekNo').textContent = items.length ? pad(idx + 1) : '';
     /* 제호 아래 한 줄은 그 날의 테마가 아니라 지금 보고 있는 기사의 부제다. */
@@ -754,7 +764,7 @@
     var c = chainOf(it);
     if (!c || c.entries.length < 2) return '';
     return '<button type="button" class="cnrow" data-chain="' + esc(c.key) + '" aria-haspopup="dialog">' +
-      '<span class="k">연결고리</span> <b>' + esc(c.label) + '</b><span class="n">로 이어진 지면 <b class="num">' + c.entries.length + '</b>건</span>' +
+      '<span class="k">연결고리</span> <b>' + esc(c.label) + '</b> <span class="n">로 이어진 지면 <b class="num">' + c.entries.length + '</b>건</span>' +
       '</button>';
   }
   function openChain(key) {
