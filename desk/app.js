@@ -184,9 +184,12 @@
   function rowHtml(r, side, cls) {
     var t = toolById(r.id), k = (st.board.kinds || {})[r.id] || '';
     rowNo++;
+    /* «×21»은 여러 파트에 걸친 도구 수 — 숫자만 보면 모르므로 툴팁으로 풀어 둔다(2026-12-28) */
+    var freq = /^×\d+$/.test(side);
+    var sideTip = freq ? ' title="상담 영역 ' + esc(side.slice(1)) + '곳에서 함께 쓰는 도구"' : '';
     return '<a class="row press" href="' + esc(local(t.path)) + '" data-n="' + rowNo + '">' +
       '<span class="no" aria-hidden="true">' + (rowNo < 10 ? '0' : '') + rowNo + '</span>' +
-      '<span class="side' + (cls ? ' ' + cls : '') + '">' + esc(side) + '</span>' +
+      '<span class="side' + (cls ? ' ' + cls : '') + '"' + sideTip + '>' + esc(side) + '</span>' +
       '<b>' + esc(t.title) + '</b>' + (k ? '<span class="kd">' + esc(k) + '</span>' : '') +
       (r.when ? '<span class="w">' + esc(r.when) + '</span>' : '') +
       '<span class="ar" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg></span></a>';
@@ -276,6 +279,11 @@
       $('deskSignal').classList.toggle('has-a', !!st.c);
       $('deskSignal').classList.toggle('has-b', !!st.w);
       $('deskSignal').classList.toggle('connected', !!(st.c && st.w));
+      $('deskSignal').title = st.c && st.w
+        ? '내담자와 사업이 모두 골라졌습니다 — 두 쪽에 함께 걸리는 도구가 위로 모입니다.'
+        : (st.c || st.w)
+          ? '한쪽만 골랐습니다 — 반대쪽을 고르면 함께 걸리는 도구가 위로 모입니다.'
+          : '아직 내담자와 사업을 고르지 않았습니다 — 오른쪽 패널에서 고르면 연결 상태가 여기에 표시됩니다.';
     }
     if ($('deskTeleT')) {
       $('deskTeleT').textContent = st.c && st.w
@@ -616,10 +624,10 @@
     }
     h += '<div class="ab">';
     if (t.fallback) {
-      h += '<div class="ab-h"><span class="badge warn">찾은 자료</span><div class="ab-acts"><button type="button" class="memo-copy press" data-copy-turn="' + idx + '">IAP·상담일지 메모 복사</button><button type="button" class="turn-del press" data-del-turn="' + idx + '" aria-label="이 대화 삭제">삭제</button></div></div>' +
+      h += '<div class="ab-h"><span class="badge warn">찾은 자료</span><div class="ab-acts"><button type="button" class="memo-copy press" data-copy-turn="' + idx + '" title="IAP(개인별 취업활동계획)·상담일지 메모로 복사">IAP·상담일지 메모 복사</button><button type="button" class="turn-del press" data-del-turn="' + idx + '" aria-label="이 대화 삭제">삭제</button></div></div>' +
         '<div class="ab-body"><p>지금은 답을 쓰지 못했어요. 아래 자료에서 바로 확인할 수 있어요.</p></div>';
     } else {
-      h += '<div class="ab-h"><span class="badge">' + esc(PROVIDER[t.provider] || '답') + '</span><div class="ab-acts"><button type="button" class="memo-copy press" data-copy-turn="' + idx + '">IAP·상담일지 메모 복사</button><button type="button" class="turn-del press" data-del-turn="' + idx + '" aria-label="이 대화 삭제">삭제</button></div></div>' +
+      h += '<div class="ab-h"><span class="badge">' + esc(PROVIDER[t.provider] || '답') + '</span><div class="ab-acts"><button type="button" class="memo-copy press" data-copy-turn="' + idx + '" title="IAP(개인별 취업활동계획)·상담일지 메모로 복사">IAP·상담일지 메모 복사</button><button type="button" class="turn-del press" data-del-turn="' + idx + '" aria-label="이 대화 삭제">삭제</button></div></div>' +
         '<div class="ab-body">' + rich(t.a) + '</div>';
     }
     /* 지식 그래프가 가리킨 예외·제한·근거 법령 — 답이 빠뜨려도 확인할 수 있게 두 줄까지(누르는 곳 아님). */
@@ -940,6 +948,45 @@
     });
   }
 
+  /* ── 오른쪽 사람·일 패널의 스크롤 단서 — 아래에 더 있을 때만 목록 아래에 «아래로 더 보기»를 둔다 ── */
+  function initBanksCue() {
+    var banks = d.querySelector('.banks'), scroll = $('banksScroll'), cue = $('banksCue'), btn = $('banksMore');
+    if (!banks || !scroll || !cue) return;
+    function upd() {
+      var desktop = window.innerWidth >= 900;
+      var more = scroll.scrollHeight - scroll.clientHeight - scroll.scrollTop > 8;
+      banks.classList.toggle('has-more', desktop && more);
+      cue.hidden = !(desktop && more);
+    }
+    scroll.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    window.addEventListener('desk-data', function () { setTimeout(upd, 80); });
+    if (btn) btn.addEventListener('click', function () {
+      scroll.scrollBy({ top: Math.round(scroll.clientHeight * 0.72), behavior: reduce ? 'auto' : 'smooth' });
+    });
+    upd();
+    setTimeout(upd, 500);
+    window.addEventListener('load', upd);
+  }
+
+  /* ── 5종 스탬프 단추(공용 assets/family-stamp.js가 상태줄에 앉힘)에 풀이 툴팁을 붙인다 ── */
+  function initStampTip() {
+    function tag() {
+      var f = $('jcStampFab');
+      if (!f) return false;
+      if (!f.getAttribute('title')) f.title = '5종 스탬프 — 위트·일다리·랜도파이·두루모두·알바러시 다섯 사이트를 돌며 모으는 방문 도장입니다. 누르면 여권이 열립니다.';
+      return true;
+    }
+    if (tag()) return;
+    var foot = d.querySelector('footer.status');
+    if (foot && window.MutationObserver) {
+      var mo = new MutationObserver(function () { if (tag()) mo.disconnect(); });
+      mo.observe(foot, { childList: true });
+    }
+    window.addEventListener('load', tag);
+    setTimeout(tag, 400);
+  }
+
   var folioStep = 0;
   function shuffleFolio() {
     var fol = $('deskFolio');
@@ -959,6 +1006,8 @@
     initModes();
     initComposer();
     initMagnetic();
+    initBanksCue();
+    initStampTip();
     var fol = $('deskFolio');
     if (fol) {
       fol.addEventListener('click', shuffleFolio);

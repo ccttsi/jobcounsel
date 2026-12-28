@@ -78,7 +78,7 @@
     <span class="word">일다리</span>
     <span class="brand-sub">직업상담 실무 데스크</span>
   </a>
-  <div class="desk-signal" id="deskSignal" aria-hidden="true">
+  <div class="desk-signal" id="deskSignal" aria-hidden="true" title="아직 내담자와 사업을 고르지 않았습니다 — 오른쪽 패널에서 고르면 연결 상태가 여기에 표시됩니다">
     <span class="ds-nodes">
       <i class="ds-node n-a"></i>
       <span class="ds-rail"><i class="ds-pulse"></i></span>
@@ -88,13 +88,14 @@
   </div>
   <nav class="top-r" aria-label="바로 가기">
     <span class="adm-tag" id="admTag" hidden>관리자</span>
-    <a class="tbtn hub" id="hubLnk" href="/" aria-label="자료실(Want Work)로 이동" title="자료실(Want Work) 직업상담 통합 자료실">
+    <a class="tbtn hub" id="hubLnk" href="/" aria-label="자료실(위트)로 이동 — 직업상담 통합 자료실" title="자료실(위트)로 이동">
       <svg class="hubmark" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <path d="M12 3l9 9-9 9-9-9 9-9z"/>
         <path d="M12 7.5L16.5 12 12 16.5 7.5 12 12 7.5z"/>
       </svg>
+      <span class="tbtn-t">자료실</span>
     </a>
-    <button type="button" class="tbtn" id="lookBtn" aria-haspopup="dialog" aria-controls="look" aria-expanded="false" aria-label="보기 설정 화면 테마와 글자 크기" title="보기 설정">
+    <button type="button" class="tbtn" id="lookBtn" aria-haspopup="dialog" aria-controls="look" aria-expanded="false" aria-label="보기 설정 — 화면 테마와 글자 크기" title="보기 설정">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <line x1="4" y1="6" x2="20" y2="6"/>
         <circle cx="9" cy="6" r="2"/>
@@ -103,8 +104,9 @@
         <line x1="4" y1="18" x2="20" y2="18"/>
         <circle cx="11" cy="18" r="2"/>
       </svg>
+      <span class="tbtn-t">보기 설정</span>
     </button>
-    <button type="button" class="tbtn acct" id="acctBtn" aria-label="로그인 자료실과 같은 계정">
+    <button type="button" class="tbtn acct" id="acctBtn" aria-label="로그인 — 자료실과 같은 계정" title="로그인 — 자료실과 같은 계정으로 대화와 키를 이어서 씁니다">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <circle cx="12" cy="8" r="3.5"/>
         <path d="M5 19c1.5-3.2 4.1-4.5 7-4.5s5.5 1.3 7 4.5"/>
@@ -174,7 +176,7 @@
           <span class="dt-ln"><span>지금 마주한 상담,</span></span>
           <span class="dt-ln"><span>바로 <strong class="dt-accent">다리를</strong> 놓으세요.</span></span>
         </h1>
-        <button type="button" class="desk-folio" id="deskFolio" aria-label="상담 문서 4종 넘기기" title="상담 문서 카드 (클릭하여 넘기기)">
+        <button type="button" class="desk-folio" id="deskFolio" aria-label="예시 상담 문서 4종 넘기기" title="예시 상담 문서 카드 (클릭하여 넘기기)">
           <span class="df-doc d1" aria-hidden="true">
             <picture class="df-pic">
               <source media="(max-width: 767px)" srcset="/desk/sheet-aptitude-sm.png">
@@ -243,8 +245,11 @@
               </span>
             </span>
           </span>
+          <span class="df-ex" aria-hidden="true">예시</span>
         </button>
       </div>
+
+      <p class="desk-lede">상담 상황을 한 줄 적거나 내담자·사업을 고르면, 법령·제도 근거와 이어서 쓸 실무 도구를 모아 보여 줍니다.</p>
 
       <form class="cmd" id="composer" autocomplete="off">
         <label class="sr" for="q">상담 상황 묻기</label>
@@ -257,10 +262,10 @@
 
       <div class="quick-bar" aria-label="빠른 상담 시작">
         <div class="quick-chips" id="quickChips">
-          <button type="button" class="qchip press" data-q="가구 소득이 중위소득 60% 이하인 28세 청년이 최근 2년 내 취업경험 120일이 있을 때 국민취업지원제도 1유형 판정 기준과 구직촉진수당 금액을 알려 주세요.">국취제 1유형 판정</button>
-          <button type="button" class="qchip press" data-q="자발적 퇴사라도 실업급여 수급자격이 인정되는 정당한 이직 사유와 필수 증빙서류를 정리해 주세요.">실업급여 수급자격</button>
-          <button type="button" class="qchip press" data-q="경력단절 여성이 직업훈련 후 사무직 재취업을 희망할 때 초기 상담 IAP(취업활동계획) 3단계 초안 구조를 잡아 주세요.">IAP 초기 초안</button>
-          <button type="button" class="qchip press" data-q="초기 상담 직후 상담일지에 반드시 남겨야 할 핵심 항목과 개인정보 비식별 기록 요령을 요약해 주세요.">상담일지 요약</button>
+          <button type="button" class="qchip press" data-q="가구 소득이 중위소득 60% 이하인 28세 청년이 최근 2년 내 취업경험 120일이 있을 때 국민취업지원제도 1유형 판정 기준과 구직촉진수당 금액을 알려 주세요." title="국취제 = 국민취업지원제도 — 1유형 요건과 구직촉진수당을 확인합니다.">국취제 1유형 판정</button>
+          <button type="button" class="qchip press" data-q="자발적 퇴사라도 실업급여 수급자격이 인정되는 정당한 이직 사유와 필수 증빙서류를 정리해 주세요." title="실업급여(구직급여) 수급자격과 필요한 증빙서류를 정리합니다.">실업급여 수급자격</button>
+          <button type="button" class="qchip press" data-q="경력단절 여성이 직업훈련 후 사무직 재취업을 희망할 때 초기 상담 IAP(취업활동계획) 3단계 초안 구조를 잡아 주세요." title="IAP = 개인별 취업활동계획 — 초기 상담 뒤 3단계 초안을 잡아 줍니다.">IAP 초기 초안</button>
+          <button type="button" class="qchip press" data-q="초기 상담 직후 상담일지에 반드시 남겨야 할 핵심 항목과 개인정보 비식별 기록 요령을 요약해 주세요." title="상담일지에 남길 핵심 항목과 개인정보 비식별 기록 요령을 요약합니다.">상담일지 요약</button>
         </div>
         <button type="button" class="sample-run press" id="sampleRun">예시 1건 바로 돌려보기</button>
       </div>
@@ -277,6 +282,7 @@
         </div>
 
         <div class="qc-body" id="qcBody">
+          <p class="qc-note" id="qcNote"><span class="qc-flag" id="qcFlag">기본값 예시</span><span id="qcNoteText">입력 전 기본값(기술사 · 관련학과 4년제 대졸 · 경력 5년 0개월)으로 계산한 결과입니다. 조건을 바꾸면 내담자 기준으로 바로 다시 계산됩니다.</span></p>
           <div class="qc-grid">
             <div class="qc-form">
               <div class="qc-field">
@@ -341,6 +347,18 @@
       </div>
     </section>
 
+    <details class="gloss">
+      <summary>처음 오셨나요? 약어·화면 표시 풀이</summary>
+      <dl class="gloss-list">
+        <div><dt>국취제</dt><dd>국민취업지원제도. 취업 지원과 생계 지원(구직촉진수당 등)을 묶은 제도입니다.</dd></div>
+        <div><dt>IAP</dt><dd>개인별 취업활동계획. 초기 상담 뒤 세우는 단계별 취업 계획입니다.</dd></div>
+        <div><dt>×21</dt><dd>그 도구가 걸리는 상담 영역 수입니다(21개 영역에서 함께 씁니다).</dd></div>
+        <div><dt>내담자 · 사업 대기</dt><dd>아직 사람(내담자)과 일(사업)을 고르지 않은 상태입니다. 고르면 연결 상태로 바뀝니다.</dd></div>
+        <div><dt>5종 스탬프 1/5</dt><dd>위트·일다리·랜도파이·두루모두·알바러시 다섯 사이트를 돌며 모으는 방문 도장입니다(1개 획득).</dd></div>
+        <div><dt>서버 미저장</dt><dd>입력한 상황과 대화를 서버에 저장하지 않고 이 기기 화면에만 둡니다.</dd></div>
+      </dl>
+    </details>
+
     <div class="modes" role="tablist" aria-label="작업 보기">
       <button type="button" role="tab" id="modeTools" aria-selected="true" aria-controls="tools">
         <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -382,6 +400,7 @@
 
   <!-- 보조 선택 패널(1fr): 사람(내담자) + 일(사업) 다리 선택 -->
   <aside class="banks" aria-label="사람과 일 선택">
+    <div class="banks-scroll" id="banksScroll">
     <section class="bank" id="bankC" aria-labelledby="bankCH">
       <div class="bank-head">
         <h2 class="bank-h" id="bankCH">
@@ -409,13 +428,17 @@
       </div>
       <ul class="piers" id="piersW"></ul>
     </section>
+    </div>
+    <div class="banks-cue" id="banksCue" hidden>
+      <button type="button" class="banks-cue-b" id="banksMore">아래로 더 보기 <span aria-hidden="true">↓</span></button>
+    </div>
   </aside>
 </main>
 
 <footer class="status" aria-label="상태 표시줄">
-  <span class="st-seg st-case" id="stCase">선택 없음</span>
-  <span class="st-seg st-tools" id="stTools">도구 대기</span>
-  <span class="st-seg st-on" title="이 기기에서 바로 쓰는 화면, 서버 저장 없음"><i aria-hidden="true"></i>서버 미저장</span>
+  <span class="st-seg st-case" id="stCase" title="고른 내담자·사업 조합">선택 없음</span>
+  <span class="st-seg st-tools" id="stTools" title="지금 상담에 쓸 수 있는 도구 수">도구 대기</span>
+  <span class="st-seg st-on" title="서버 미저장 — 입력한 상황과 대화는 이 기기 화면에만 있고 서버에 저장하지 않습니다"><i aria-hidden="true"></i>서버 미저장</span>
   <span class="st-seg st-ver">일다리 3.0</span>
   <time class="st-seg st-clock" id="stClock" aria-hidden="true">--:--</time>
 </footer>

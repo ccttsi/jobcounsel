@@ -54,7 +54,7 @@
 
   var st = {
     status: 'none', age: 'mid', income: '100', asset: '5', size: 4, goal: 'living',
-    women: false, weak: false, jobless: false, exp: false, touched: false
+    women: false, weak: false, jobless: false, exp: false, touched: false, preset: ''
   };
   var pairIndex = {};
   var selected = null;      /* 지금 열어 둔 관계 칸 */
@@ -294,12 +294,13 @@
   function renderPlan() {
     var tl = $('tl'), head = $('plHead'), cross = $('cross'), blk = $('blk'), empty = $('planEmpty');
     if (!st.touched) {
-      head.textContent = '네 단계를 고르면 순서가 나옵니다.';
+      /* 미리 골라진 선택지는 «예시 기본값» — 안내 문구도 네 단계를 고르라는 말과 어긋나지 않게 맞춘다(2026-12-28) */
+      head.textContent = '예시 기본값으로 채워져 있습니다 — 조건을 바꾸면 순서가 나옵니다.';
       if (empty) empty.hidden = false;
       tl.hidden = true; cross.hidden = true; blk.hidden = true;
       $('stN').textContent = '–';
-      $('stName').textContent = '아직 판정 전';
-      $('stTag').textContent = '사례 단추 또는 네 단계를 고르세요';
+      $('stName').textContent = '기본값 예시';
+      $('stTag').textContent = '조건을 바꾸면 순서가 나옵니다';
       $('live').textContent = '';
       return;
     }
@@ -506,11 +507,13 @@
   }
 
   function markPreset(id) {
+    st.preset = id || '';
     Array.prototype.forEach.call(d.querySelectorAll('#presets .ps[data-id]'), function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-id') === id ? 'true' : 'false');
     });
   }
   function clearPreset() {
+    st.preset = '';
     Array.prototype.forEach.call(d.querySelectorAll('#presets .ps[data-id]'), function (b) {
       b.setAttribute('aria-pressed', 'false');
     });
@@ -639,10 +642,27 @@
     });
   }
 
+  /* 상단 «기본값 예시» 꼬리표 + 한 줄 안내 — 조건을 바꾸거나 사례를 고르면 문구가 따라 바뀐다 */
+  function updateLeadNote() {
+    var flag = $('leadFlag'), txt = $('leadNoteText');
+    if (!flag || !txt) return;
+    if (!st.touched) {
+      flag.textContent = '기본값 예시';
+      txt.innerHTML = '아래 네 단계는 채워 둔 기본값입니다. 내담자 조건으로 바꾸면 <b>1·2·3순위</b>와 <b>겹쳐 쓸 수 있는 제도</b>가 바로 바뀝니다.';
+    } else if (st.preset) {
+      flag.textContent = '사례 예시';
+      txt.innerHTML = '사례 단추로 고른 조건입니다. 조건을 바꾸면 <b>내담자 기준</b>으로 바로 다시 계산됩니다.';
+    } else {
+      flag.textContent = '내 조건 기준';
+      txt.innerHTML = '바꾼 조건으로 계산한 결과입니다. 조건을 바꾸면 <b>순서와 겹침</b>이 바로 다시 바뀝니다.';
+    }
+  }
+
   function render() {
     readUI();
     var x = c();
     $('incNote').innerHTML = sizeLabel() + ' 기준 60% <b>' + won(x.m60) + '</b> · 100% <b>' + won(x.m100) + '</b> · 120% <b>' + won(x.m120) + '</b>';
+    updateLeadNote();
     renderPlan();
   }
 

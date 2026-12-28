@@ -46,6 +46,7 @@
     trackId: 'univ4',
     years: 5,
     months: 0,
+    touched: false,   /* 입력 전 기본값(기술사·관련학과 4년제·경력 5년 0개월)으로 계산한 결과인지 */
     lastVerdict: ''
   };
 
@@ -234,6 +235,20 @@
 
     $('qcMeterCur').textContent = '현재 ' + state.years + '년 ' + state.months + '개월';
     $('qcMeterGoal').textContent = '필요 ' + r.tr.newY + '년 (' + Math.round(r.ratio * 100) + '%)';
+    renderNote();
+  }
+
+  /* 결과 위 «기본값 예시» 꼬리표와 한 줄 안내 — 조건을 바꾸면 «내 조건 기준»으로 바뀐다 */
+  function renderNote() {
+    var flag = $('qcFlag'), txt = $('qcNoteText');
+    if (!flag || !txt) return;
+    if (state.touched) {
+      flag.textContent = '내 조건 기준';
+      txt.textContent = '바꾼 조건으로 계산한 결과입니다. 조건을 바꾸면 이 결과도 바로 다시 바뀝니다.';
+    } else {
+      flag.textContent = '기본값 예시';
+      txt.textContent = '입력 전 기본값(기술사 · 관련학과 4년제 대졸 · 경력 5년 0개월)으로 계산한 결과입니다. 조건을 바꾸면 내담자 기준으로 바로 다시 계산됩니다.';
+    }
   }
 
   function setCollapsed(collapsed, save) {
@@ -258,6 +273,7 @@
           b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
         });
         state.trackId = (TRACKS[g] && TRACKS[g][0] && TRACKS[g][0].id) || '';
+        state.touched = true;
         syncTrackSelect();
         render(true);
       });
@@ -265,22 +281,23 @@
 
     $('qcTrack').addEventListener('change', function (e) {
       state.trackId = e.target.value;
+      state.touched = true;
       render(true);
     });
 
     $('qcYearMinus').addEventListener('click', function () {
-      if (state.years > 0) { state.years--; render(true); }
+      if (state.years > 0) { state.years--; state.touched = true; render(true); }
     });
     $('qcYearPlus').addEventListener('click', function () {
-      if (state.years < 15) { state.years++; render(true); }
+      if (state.years < 15) { state.years++; state.touched = true; render(true); }
     });
     $('qcMonthMinus').addEventListener('click', function () {
-      if (state.months > 0) { state.months--; render(true); }
-      else if (state.years > 0) { state.years--; state.months = 11; render(true); }
+      if (state.months > 0) { state.months--; state.touched = true; render(true); }
+      else if (state.years > 0) { state.years--; state.months = 11; state.touched = true; render(true); }
     });
     $('qcMonthPlus').addEventListener('click', function () {
-      if (state.months < 11) { state.months++; render(true); }
-      else if (state.years < 15) { state.years++; state.months = 0; render(true); }
+      if (state.months < 11) { state.months++; state.touched = true; render(true); }
+      else if (state.years < 15) { state.years++; state.months = 0; state.touched = true; render(true); }
     });
 
     $('qcToggle').addEventListener('click', function () {
