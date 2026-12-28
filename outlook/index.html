@@ -367,7 +367,21 @@ html[data-jc-imm] .rail .compass,html[data-jc-imm] .side{display:none}
   @keyframes olTick{0%,100%{transform:none}50%{transform:translateX(6px)}}
   @keyframes olLift{0%,100%{transform:none}40%{transform:translateY(-3px)}}
 }
-html[data-jc-imm] .cp::after,html[data-jc-imm] .card::before,html[data-jc-imm] .cp{animation:none!important}</style>
+html[data-jc-imm] .cp::after,html[data-jc-imm] .card::before,html[data-jc-imm] .cp{animation:none!important}
+/* ── 2026-12-29 UI 수리: 공용 sector-motion은 건드리지 않고 이 지면에서만 덮는다 ── */
+/* 연도 스크럽 범위 표기가 버튼과 같은 꼴(2022년 12월 → 2027년 1월)이라 폭이 길어졌다 — 좁은 화면에서 제목과 함께 줄바꿈 */
+.sm-scrub-title{flex-wrap:wrap;min-width:0}
+.sm-scrub-span.sm-scrub-none{color:var(--dim);font-weight:700}
+@media (max-width:420px){.sm-scrub-title{gap:4px 6px}}
+/* 좌측 전체 지면 목록: 날짜는 한 줄(«12/28 월»), 최신 배지는 제목 위 한 줄, 제목은 두 줄 클램프+단추 title */
+@media (min-width:1000px){
+  .rail .days button{grid-template-columns:52px minmax(0,1fr);gap:4px}
+  .rail .days button b{white-space:nowrap;font-size:11.5px;letter-spacing:-.02em}
+  .rail .days button .dt{font-size:12px;line-height:1.45}
+}
+.days button .dy{display:block;min-width:0;overflow:visible;flex:1 1 auto}
+.days button .dy .bdg{display:inline-block;margin:0 0 2px}
+.days button .dt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;font-weight:650;line-height:1.5;color:var(--ink)}</style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
 <link rel="stylesheet" href="../assets/scrapbook.css">
