@@ -55,7 +55,7 @@
     <button type="button" id="sfxBtn" class="ar-btn ar-btn-sm" aria-pressed="false">효과음 켜짐</button>
     <button type="button" id="pauseBtn" class="ar-btn ar-btn-sm hidden">일시정지</button>
     <button type="button" id="saveBtn" class="ar-btn ar-btn-sm hidden">저장</button>
-    <button type="button" id="careerBtn" class="ar-btn ar-btn-sm ar-btn-gold" aria-label="알바 상점 및 도장첩 열기">상점 · 0원</button>
+    <button type="button" id="careerBtn" class="ar-btn ar-btn-sm ar-btn-gold" aria-label="알바 상점 및 도장첩 열기" title="상점·도장첩 — 장비 상점 · 도장첩·업적 · 사장님 스토리 · 단골 도감">상점·도장첩 Lv.1 · 0원</button>
     <button type="button" id="accountBtn" class="ar-btn ar-btn-sm">저장 계정</button>
   </div>
 </header>
@@ -78,6 +78,7 @@
           <span class="ar-nametag-field">
             <input id="nicknameInput" class="ar-nametag-input" type="text" maxlength="12" value="존" autocomplete="off" placeholder="이름 입력" aria-label="알바 명찰 이름 입력">
             <span class="ar-nametag-cursor" aria-hidden="true"></span>
+            <span id="nicknameDefaultBadge" class="ar-default-badge" title="기본 이름(존·제인)입니다. 명찰을 눌러 내 이름으로 바꿔 보세요.">기본값</span>
           </span>
           <span id="avatarNameTag" class="ar-nametag-sub">존 · 준비 완료</span>
         </label>
@@ -93,6 +94,7 @@
         </div>
         <p class="ar-hero-sub">6개 가게 · 105초 알바 체험 · 정산서 &amp; 흥미 리포트</p>
       </div>
+      <p class="ar-hero-desc"><span class="ar-hero-desc-tag">무료 시뮬레이션</span><span>105초 알바 체험을 마치면 <strong>시급 정산서</strong>와 <strong>흥미 리포트</strong>(6각형 직무 흥미·성향, 홀란드 RIASEC)를 받아요. 가입·저장 없이 바로 출근!</span></p>
 
       <div id="wardrobeTabs" class="ar-wtab-bar" role="tablist" aria-label="캐릭터 꾸미기 분류">
         <button type="button" class="ar-wtab ar-wtab-desk is-active" data-wtab="look" role="tab" aria-selected="true">캐릭터 꾸미기</button>
@@ -201,7 +203,7 @@
 
         <!-- Tab 3 / Module 3: Shift Pace -->
         <div class="ar-wtab-pane ar-wtab-pace hidden" data-wtab-pane="pace" role="tabpanel">
-          <div class="ar-pane-title"><span class="ar-pane-pip" aria-hidden="true"></span>진행 속도 · 라이브 플레이 미리보기</div>
+          <div class="ar-pane-title"><span class="ar-pane-pip" aria-hidden="true"></span>진행 속도 · 라이브 플레이 미리보기<span class="ar-example-badge">예시 · 미리보기</span></div>
           <div class="ar-pace-inline">
             <div class="ar-pace-row" id="paceGroup">
               <button type="button" class="ar-toggle" data-pace="very_slow" aria-pressed="false">매우느림</button>
@@ -213,6 +215,7 @@
             <div class="ar-crt-wrap">
               <canvas id="paceDemoCanvas" class="ar-pace-canvas" width="480" height="160" aria-label="선택한 속도의 실제 게임플레이 미리보기"></canvas>
             </div>
+            <p class="ar-pace-note"><span class="ar-example-badge">예시 · 미리보기</span><span>선택한 속도에서 실제 플레이가 어떻게 흐르는지 보여 주는 미리보기 연출이에요. 내 진행·정산 기록과는 별개입니다.</span></p>
           </div>
         </div>
       </div>
@@ -512,7 +515,7 @@
 </main>
 
 <footer class="ar-footer">
-  <span>알바러시 · 위트(<a href="https://witw.pages.dev/" target="_blank" rel="noopener">witw.pages.dev</a>) 자매 서비스 · 무단 복제·AI 학습 금지 · 비수집</span>
+  <span>알바러시 · 위트(<a href="https://witw.pages.dev/" target="_blank" rel="noopener">witw.pages.dev</a>) 자매 서비스 · 무단 복제·AI 학습 금지 · <span class="ar-nocollect" title="이름·연락처·이메일 같은 개인정보를 받지 않습니다. 명찰 이름과 체험 기록은 이 브라우저에만 저장돼요.">비수집(이름·연락처 등 개인정보 안 받음)</span></span>
 </footer>
 
 <div id="toastBar" class="ar-toast hidden" role="status" aria-live="polite"></div>
@@ -528,7 +531,7 @@
 <!-- Dot Logo Concepts Modal (A / B / C) + Splash Replay -->
 <div id="logoModal" class="ar-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="도트 로고 시안 A B C">
   <div class="ar-modal">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+    <div class="ar-modal-head">
       <h2 class="ar-deck-title">도트 로고 시안 (A/B/C)</h2>
       <button type="button" id="closeLogoModalBtn" class="ar-btn ar-btn-sm">닫기</button>
     </div>
@@ -568,11 +571,11 @@
 </div>
 
 <!-- Career, Gear Perk Shop, Stamp Book & Boss Story Modal -->
-<div id="careerModal" class="ar-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="알바 상점 및 경력 도장첩">
+<div id="careerModal" class="ar-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="상점·도장첩 (알바 경력)">
   <div class="ar-modal ar-career-modal">
     <div class="ar-career-head">
       <div class="ar-career-head-info">
-        <h2 class="ar-deck-title">알바 경력 · 장비 상점</h2>
+        <h2 class="ar-deck-title">상점·도장첩 · 알바 경력</h2>
         <span id="careerRankLine" class="ar-career-rank-pill">Lv.1 수습 대타 · 보유 0원</span>
       </div>
       <button type="button" id="closeCareerModalBtn" class="ar-btn ar-btn-sm">닫기</button>
@@ -590,7 +593,7 @@
 <!-- Optional Low-Friction Save Login Modal (jc-sync-session compatible, ID/PW only) -->
 <div id="accountModal" class="ar-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="저장 계정 연결">
   <div class="ar-modal">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+    <div class="ar-modal-head">
       <h2 class="ar-deck-title">저장 계정 (선택)</h2>
       <button type="button" id="closeAccountModalBtn" class="ar-btn ar-btn-sm">닫기</button>
     </div>

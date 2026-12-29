@@ -350,6 +350,28 @@ const UI_PIXEL_ICONS = {
   fire: '<svg class="ar-px-ico-svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="1" width="2" height="3" fill="#f26a3d"/><rect x="5" y="4" width="6" height="3" fill="#f26a3d"/><rect x="3" y="7" width="10" height="4" fill="#f26a3d"/><rect x="4" y="11" width="8" height="3" fill="#f4b829"/><rect x="6" y="8" width="4" height="4" fill="#fff3cc"/></svg>',
 };
 
+// 2026-12-29 첫 방문자 QA: 장비 상점·업적의 «작은 색 네모»를 픽셀 SVG 아이콘으로 명확히
+const SHOP_PIXEL_ICONS = {
+  sneakers: '<rect x="3" y="4" width="4" height="4"/><rect x="3" y="8" width="8" height="4"/><rect x="11" y="9" width="3" height="3"/><rect x="2" y="12" width="13" height="2"/>',
+  gold_apron: '<rect x="5" y="1" width="2" height="3"/><rect x="9" y="1" width="2" height="3"/><rect x="4" y="4" width="8" height="4"/><rect x="1" y="8" width="2" height="1"/><rect x="13" y="8" width="2" height="1"/><rect x="3" y="8" width="10" height="6"/>',
+  espresso: '<rect x="5" y="1" width="1" height="3"/><rect x="8" y="1" width="1" height="2"/><rect x="10" y="2" width="1" height="2"/><rect x="3" y="5" width="8" height="2"/><rect x="4" y="7" width="6" height="5"/><rect x="5" y="12" width="4" height="1"/><rect x="11" y="6" width="2" height="1"/><rect x="13" y="7" width="1" height="3"/><rect x="11" y="10" width="2" height="1"/>',
+  clover_pin: '<rect x="4" y="2" width="3" height="3"/><rect x="9" y="2" width="3" height="3"/><rect x="4" y="6" width="3" height="3"/><rect x="9" y="6" width="3" height="3"/><rect x="7" y="5" width="2" height="2"/><rect x="7" y="9" width="2" height="5"/><rect x="4" y="12" width="3" height="1"/>',
+  chronograph: '<rect x="6" y="1" width="4" height="2"/><rect x="6" y="13" width="4" height="2"/><rect x="5" y="3" width="6" height="2"/><rect x="5" y="11" width="6" height="2"/><rect x="3" y="5" width="2" height="6"/><rect x="11" y="5" width="2" height="6"/><rect x="7" y="5" width="2" height="4"/><rect x="9" y="8" width="2" height="2"/>',
+  vip_badge: '<rect x="7" y="1" width="2" height="2"/><rect x="5" y="3" width="6" height="2"/><rect x="2" y="5" width="12" height="2"/><rect x="5" y="7" width="6" height="2"/><rect x="4" y="9" width="3" height="3"/><rect x="9" y="9" width="3" height="3"/>',
+  first_shift: '<rect x="4" y="2" width="2" height="12"/><rect x="6" y="3" width="7" height="2"/><rect x="6" y="5" width="5" height="2"/><rect x="6" y="7" width="3" height="2"/>',
+  combo_8: '<rect x="7" y="1" width="4" height="3"/><rect x="5" y="4" width="4" height="3"/><rect x="4" y="7" width="8" height="2"/><rect x="6" y="9" width="4" height="3"/><rect x="4" y="12" width="4" height="3"/>',
+  zero_miss: '<rect x="2" y="7" width="2" height="2"/><rect x="4" y="9" width="2" height="2"/><rect x="6" y="11" width="2" height="2"/><rect x="8" y="9" width="2" height="2"/><rect x="10" y="7" width="2" height="2"/><rect x="12" y="5" width="2" height="2"/>',
+  rank_s: '<rect x="5" y="2" width="6" height="2"/><rect x="4" y="4" width="2" height="2"/><rect x="5" y="6" width="6" height="2"/><rect x="10" y="8" width="2" height="2"/><rect x="4" y="10" width="6" height="2"/>',
+  all_stores: '<rect x="2" y="3" width="3" height="3"/><rect x="7" y="3" width="3" height="3"/><rect x="12" y="3" width="3" height="3"/><rect x="2" y="10" width="3" height="3"/><rect x="7" y="10" width="3" height="3"/><rect x="12" y="10" width="3" height="3"/>',
+  rich_100k: '<rect x="4" y="3" width="8" height="2"/><rect x="3" y="6" width="10" height="2"/><rect x="4" y="9" width="8" height="2"/><rect x="3" y="12" width="10" height="2"/>',
+};
+const GEAR_ICON_INK = { gold_apron: '#1d313a' };
+function shopPixelIcon(id, fallback) {
+  const shapes = SHOP_PIXEL_ICONS[id];
+  if (!shapes) return fallback || '';
+  return `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor">${shapes}</svg>`;
+}
+
 function updateSkyBtnLabel() {
   const btn = $('skyModeBtn');
   if (!btn) return;
@@ -608,7 +630,9 @@ function renderStoreList() {
     btn.innerHTML = `
       <span class="ar-axis-tag" style="background:${st.accent};color:${st.accentInk};" aria-hidden="true">${STORE_ICONS[st.id] || ''}</span>
       <p class="ar-store-title">${st.shortName || st.name}</p>
+      <span class="ar-store-desc">${st.cardLine || st.tagline || ''}</span>
     `;
+    btn.title = `${st.name} — ${st.tagline || ''}`;
     btn.addEventListener('click', () => {
       audio.playSfx('tap');
       if (selectedStreetStoreId === st.id && !$('streetBubble').classList.contains('hidden')) {
@@ -2250,6 +2274,11 @@ function bindEvents() {
     if (celebrate) spawnAvatarSparkles();
     renderAvatarPreview($('avatarPreview'), p, performance.now() / 1000, avatarJumpY, avatarSparkles);
     $('avatarNameTag').textContent = `${p.nickname} · 준비 완료`;
+    const defBadge = $('nicknameDefaultBadge');
+    if (defBadge) {
+      const nm = String(p.nickname || '').trim();
+      defBadge.classList.toggle('hidden', !(nm === '존' || nm === '제인'));
+    }
   };
 
   $('avatarPreview').addEventListener('click', () => {
@@ -2670,7 +2699,7 @@ function bindEvents() {
           ctx.font = `${isWide ? 10 : 11}px "DungGeunMo", "Galmuri14", monospace`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText('실시간 매장 시프트', Math.round(splitX / 2), Math.round(wallH / 2));
+          ctx.fillText('미리보기 · 매장 시프트', Math.round(splitX / 2), Math.round(wallH / 2));
 
           // Two workstations positioned proportionally
           const stW = Math.min(96, Math.round(splitX * 0.34));
@@ -2988,7 +3017,7 @@ function syncCareerHud() {
   const compact = typeof window !== 'undefined' && (window.innerWidth <= 960 || window.innerHeight <= 520);
   const btn = $('careerBtn');
   if (btn) {
-    btn.textContent = compact ? '상점' : `Lv.${rank.level} · ${(careerState.wallet || 0).toLocaleString()}원`;
+    btn.textContent = compact ? '상점' : `상점·도장첩 Lv.${rank.level} · ${(careerState.wallet || 0).toLocaleString()}원`;
   }
   const line = $('careerRankLine');
   if (line) {
@@ -3017,7 +3046,7 @@ function renderCareerModalBody() {
       card.className = 'ar-shop-card' + (isOwned ? ' is-owned' : '');
       card.innerHTML = `
         <div class="ar-shop-top">
-          <span class="ar-shop-swatch" style="background:${item.color};"></span>
+          <span class="ar-shop-swatch" style="background:${item.color};color:${GEAR_ICON_INK[item.id] || '#fffdf7'};" aria-hidden="true">${shopPixelIcon(item.id)}</span>
           <strong>${item.name}</strong>
         </div>
         <p class="ar-shop-desc">${item.desc}</p>
@@ -3070,7 +3099,7 @@ function renderCareerModalBody() {
       card.className = 'ar-shop-card' + (got ? ' is-owned' : '');
       card.innerHTML = `
         <div class="ar-shop-top">
-          <span class="ar-shop-swatch" style="background:${got ? '#18a999' : '#dce8e2'};color:${got ? '#fffdf7' : '#5b747e'};display:inline-flex;align-items:center;justify-content:center;font-size:10px;">${a.icon}</span>
+          <span class="ar-shop-swatch" style="background:${got ? '#18a999' : '#dce8e2'};color:${got ? '#fffdf7' : '#5b747e'};" aria-hidden="true">${shopPixelIcon(a.id, a.icon)}</span>
           <strong>${a.name}</strong>
         </div>
         <p class="ar-shop-desc">${a.desc}</p>
@@ -3127,6 +3156,28 @@ function renderCareerModalBody() {
   }
 }
 
+// 2026-12-29 첫 방문자 QA: 공용 5종 스탬프 단추(assets/family-stamp.js)의 «1/5»이
+// 예시 기본값이 아니라 이 브라우저에 저장된 내 방문 기록임을 짧게 알려 준다.
+function decorateStampFab() {
+  const fab = $('jcStampFab');
+  if (!fab) return false;
+  if (fab.dataset.arNote === '1') return true;
+  fab.dataset.arNote = '1';
+  const cntEl = fab.querySelector('#jcStampCnt');
+  const cnt = cntEl ? cntEl.textContent.trim() : '';
+  fab.title = `이 브라우저에 저장된 위트 패밀리 5종 스탬프 기록입니다${cnt ? ` (${cnt})` : ''}. 알바러시를 방문하면 1개가 찍혀요.`;
+  const label = fab.getAttribute('aria-label') || 'WITW 패밀리 5종 스탬프 열기';
+  if (!label.includes('내 기록')) fab.setAttribute('aria-label', `${label} — 이 브라우저에 저장된 내 방문 기록`);
+  if (!fab.querySelector('.ar-stamp-own')) {
+    const badge = document.createElement('span');
+    badge.className = 'ar-stamp-own';
+    badge.setAttribute('aria-hidden', 'true');
+    badge.textContent = '내 기록';
+    fab.appendChild(badge);
+  }
+  return true;
+}
+
 async function init() {
   renderer = createPixelStageRenderer($('stageCanvas'));
   // Bind events & start locker-room avatar + pace demo loops IMMEDIATELY (0ms blank canvas!)
@@ -3142,6 +3193,13 @@ async function init() {
     if (s && s.id) stores.push(s);
   }
   renderStoreList();
+  // 공용 스탬프 단추는 app.js보다 늦게(또는 DOMContentLoaded에) 붙으므로 준비될 때까지 짧게 기다린다.
+  if (!decorateStampFab()) {
+    let stampTries = 0;
+    const stampTimer = setInterval(() => {
+      if (decorateStampFab() || ++stampTries > 40) clearInterval(stampTimer);
+    }, 100);
+  }
 
   // Offline PWA Service Worker + deferred install prompt hook
   if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
