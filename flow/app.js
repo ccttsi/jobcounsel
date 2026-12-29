@@ -41,6 +41,45 @@
   var EXT = { ready: false, loading: null, err: '', failAt: 0, rows: [], dict: [] };
   var CHO = ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
 
+  /* 첫 방문자 QA(2026-12-30): 자료가 실제로 쓰는 낱말·약어 가운데 처음 온 사람이 막히는 것만 카드에 풀이를 붙인다.
+     풀이의 원문은 해당 자료 지면에서 확인한 것만 썼다(분류 교차 사전·서재 등). */
+  var GLOSS = [
+    { k: 'NCS', v: '국가직무능력표준' },
+    { k: 'KECO', v: '한국고용직업분류 2025' },
+    { k: 'KSCO', v: '한국표준직업분류 제8차' },
+    { k: 'KDI', v: '한국개발연구원' },
+    { k: 'WEF', v: '세계경제포럼' },
+    { k: 'ILO', v: '국제노동기구' },
+    { k: 'CEPR', v: '유럽 경제정책 연구기관(Centre for Economic Policy Research)' },
+    { k: '객관 위치', v: '공식 통계에서 본 내 자리' },
+    { k: '트리아지', v: '위기 등급을 나눠 먼저 볼 순서를 정하는 분류' }
+  ];
+  /* 「공식 출처 N건」의 이름표 — reality/data/reality_stats.json metadata.sources의 official 8건(2026-11-15 생성)을 그대로 옮겼다.
+     기관·조사명·기준시점·원문 링크는 그 데이터에 있는 값만 쓴다(지어낸 날짜·기관명 없음). */
+  var SRCINFO = {
+    reality: {
+      summary: '공식 출처 8건 — 기관·기준일·원문 보기',
+      note: '취업 현위치 데이터셋(2026-11-15 생성)의 공식 출처 8건입니다. 기관·조사명·기준시점·원문 링크를 그대로 옮겼습니다.',
+      items: [
+        ['국가데이터처(구 통계청)', '경제활동인구조사 청년층 부가조사 (2025년 5월)', '2025-07-24 공표 · 2025년 5월 기준', 'https://mods.go.kr/board.es?act=view&bid=210&list_no=437676&mid=a10301010000'],
+        ['고용노동부', '사업체노동력조사 (2025년 12월 결과)', '2026-01-29 공표 · 2025년 12월 기준', 'https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=18906'],
+        ['교육부·국가데이터처·한국교육개발원', '2024년도 고등교육기관 졸업자 취업통계조사', '2025-12-30 공표 · 2024년 12월 31일 기준', 'https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=105011&lev=0'],
+        ['국가데이터처', '2025년 12월 및 연간 고용동향(경제활동인구조사)', '2026-01-14 공표 · 2025년 연간', 'https://www.korea.kr/briefing/policyBriefingView.do?newsId=156739604'],
+        ['성평등가족부(구 여성가족부)·한국여성정책연구원', '2025년 여성의 경제활동 및 경력단절 실태조사', '2026-07-09 보도자료 공표 · 2025년 8~9월 조사', 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156770250'],
+        ['고용노동부(고용서비스정책과)·한국고용정보원', 'e-나라지표 「고용센터 구인·구직 및 취업동향」', '2026-10-29 최근 갱신 · 2025년 연간', 'https://www.index.go.kr/unity/potal/main/EachDtlPageDetail.do?idx_cd=1505'],
+        ['국가데이터처(경제활동인구조사)', '국가지표체계 「성별 및 연령집단별 고용률」', '2026년 갱신 · 2025년 값 수록', 'https://www.index.go.kr/unity/potal/eNara/sub/showStblGams3.do?freq=Y&idx_cd=4212&period=N&stts_cd=421201'],
+        ['고용노동부·한국고용정보원', '2025년 기업 채용동향조사(1차)', '2025-11-18 공표 · 2025년 8~9월 조사', 'https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=18595']
+      ]
+    }
+  };
+  /* 「이어 보기」(next.js) 링크에 붙이는 짧은 부제 — 해당 자료 desc·meta에서 줄였다 */
+  var NEXT_SUB = {
+    triage: '다섯 축으로 위기 등급·우선 제도 판정',
+    talk: '여섯 갈래·상황 카드 25장 대화 연습',
+    interview: '면접 질문 38장으로 답 뼈대 연습',
+    transit: '커리어 전환 22개 환승역 노선도'
+  };
+
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -82,6 +121,38 @@
     if (c < 0xac00 || c > 0xd7a3) return '';
     var jong = (c - 0xac00) % 28;
     return (jong && jong !== 8) ? '으로' : '로';
+  }
+  /* 카드에 나오는 낱말·약어 가운데 GLOSS에 있는 것만 골라 한 줄 풀이를 만든다 */
+  function glossFor(s, extra) {
+    if (!s) return '';
+    var hay = [s.badge || '', s.title || '', s.desc || '', (s.meta || []).join(' '), s.gi || '', s.short || ''].join(' ') +
+      (extra ? ' ' + extra : '');
+    var out = [];
+    GLOSS.forEach(function (g) { if (hay.indexOf(g.k) >= 0) out.push(g.k + ' ' + g.v); });
+    return out.join(' · ');
+  }
+  /* 출처 이름표 — 확인된 자료에만 펼침 상자를 붙인다 */
+  function srcBox(id) {
+    var info = SRCINFO[id];
+    if (!info) return null;
+    var d = document.createElement('details');
+    d.className = 'srcbox';
+    var sm = document.createElement('summary');
+    sm.textContent = info.summary;
+    d.appendChild(sm);
+    var ol = document.createElement('ol');
+    info.items.forEach(function (it) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = it[3]; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.textContent = it[0] + ' — ' + it[1];
+      li.appendChild(a);
+      li.appendChild(el('span', 'sn', ' · ' + it[2]));
+      ol.appendChild(li);
+    });
+    d.appendChild(ol);
+    d.appendChild(el('p', 'snote', info.note));
+    return d;
   }
   /* ---------- 검색어 나누기 (쉼표 = 여러 조건) ----------
      「청년, 기업」처럼 쉼표로 나눈 말을 조건 목록으로 만든다. 같은 뜻(공백·기호 차이)은 한 번만 센다.
@@ -346,6 +417,7 @@
   }
 
   function toggleChip(word) {
+    hideFindMsg(); hideQSrc();
     var i = -1;
     SEL.forEach(function (w, k) { if (norm(w) === norm(word)) i = k; });
     if (i >= 0) SEL.splice(i, 1);          /* 이미 고른 칩을 다시 누르면 조건에서 빠진다 */
@@ -536,6 +608,15 @@
     var meta = el('div', 'meta');
     metaOf(id).forEach(function (m) { meta.appendChild(el('span', null, m)); });
     if (meta.childNodes.length) card.appendChild(meta);
+    var gl = glossFor(s, ext ? ext.note : '');
+    if (gl) {
+      var gp = el('p', 'gloss-line');
+      gp.appendChild(el('b', null, '말 풀이 '));
+      gp.appendChild(document.createTextNode('— ' + gl));
+      card.appendChild(gp);
+    }
+    var sb0 = srcBox(id);
+    if (sb0) card.appendChild(sb0);
     var go = el('button', 'pick-go', '여기서 시작');
     go.type = 'button';
     go.addEventListener('click', function () { startChain(id); });
@@ -777,7 +858,9 @@
     var host = $('cover');
     clear(host);
     var ids = CHAIN.slice();
-    host.appendChild(el('p', 'cover-h', '지금 흐름'));
+    var covH = el('p', 'cover-h', '지금 흐름 ');
+    covH.appendChild(el('span', 'ch-h', '— 지금까지 고른 자료의 순서'));
+    host.appendChild(covH);
     var line = el('p', 'flowline');
     ids.forEach(function (id, i) {
       if (i) line.appendChild(el('i', null, '→'));
@@ -964,7 +1047,7 @@
     $('pqStat').hidden = true;
     $('forkT').textContent = '다음 가지';
     var list = candidates();
-    $('forkN').textContent = list.length ? list.length + '곳 — 근거가 있는 다음 자료' : '';
+    $('forkN').textContent = list.length ? list.length + '곳 — 지금 흐름 끝에 이어 붙일 후보' : '';
     if (!list.length) {
       var p = el('p', 'ok-msg', '이 자료와 근거로 이어지는 다음 자료가 더 없습니다. 위에서 다른 자료를 직접 찾아 이어도 됩니다.');
       host.appendChild(p);
@@ -1010,7 +1093,7 @@
       sh.appendChild(el('span', null, '시드/매치 자유 조합'));
     } else {
       sh.appendChild(el('em', null, '시너지'));
-      sh.appendChild(el('span', null, '지금 흐름 + 이 자료'));
+      sh.appendChild(el('span', null, '지금 흐름 + 이 자료 — 함께 쓰는 말·연결 짝에서 나온 근거'));
     }
     syn.appendChild(sh);
     var ul = el('ul', 'syn-l');
@@ -1072,8 +1155,17 @@
         : '겹치는 말은 없고 자료실 연결 짝으로만 이어집니다')));
       ul.appendChild(li4);
     }
+    var gl = glossFor(s, p && p.shared ? p.shared.join(' ') : '');
+    if (gl) {
+      var liG = el('li');
+      liG.appendChild(el('b', null, '말 풀이 '));
+      liG.appendChild(document.createTextNode('— ' + gl));
+      ul.appendChild(liG);
+    }
     syn.appendChild(ul);
     card.appendChild(syn);
+    var sb = srcBox(c.id);
+    if (sb) card.appendChild(sb);
 
     var add = el('button', 'c-add', c.manual ? '＋ 직접 엮어 잇기'
       : (CHAIN.length >= MAX ? '＋ 그래도 잇기' : '＋ 이 자료 잇기'));
@@ -1323,6 +1415,19 @@
     location.href = '../?mode=' + how;
   }
 
+  /* 빈 입력 안내 — role=alert 한 줄을 켜고 끈다 */
+  function showFindMsg(msg) {
+    var m = $('findMsg'), q = $('q');
+    if (m) { m.textContent = msg; m.hidden = false; }
+    if (q) q.setAttribute('aria-invalid', 'true');
+  }
+  function hideFindMsg() {
+    var m = $('findMsg'), q = $('q');
+    if (m && !m.hidden) { m.hidden = true; m.textContent = ''; }
+    if (q && q.hasAttribute('aria-invalid')) q.removeAttribute('aria-invalid');
+  }
+  function hideQSrc() { var s = $('qSrc'); if (s && !s.hidden) s.hidden = true; }
+
   /* ---------- 시작 ---------- */
   function bind() {
     $('pvToggle').addEventListener('click', function () {
@@ -1334,9 +1439,19 @@
     $('findForm').addEventListener('submit', function (e) {
       e.preventDefault();
       var q = ($('q').value || '').trim();
-      if (!q) { clearStart(); return; }
+      if (!q) {
+        /* 2026-12-30 첫 방문자 QA: 빈 입력으로 「찾기」를 누르면 아무 반응이 없던 자리 — 한 줄 안내 + 입력칸으로 포커스(두루모두 SOS와 같은 패턴) */
+        showFindMsg('찾을 키워드를 입력하거나 아래 개념어 칩을 눌러 주세요.');
+        $('q').focus();
+        return;
+      }
+      hideFindMsg(); hideQSrc();
       syncSEL(q);            /* 검색창에 적은 말과 칩 선택을 맞춘다 */
       searchStart(q);
+    });
+    if ($('q')) $('q').addEventListener('input', function () {
+      if (($('q').value || '').trim()) hideFindMsg();
+      hideQSrc();
     });
     $('againBtn').addEventListener('click', function () {
       CHAIN = [];
@@ -1622,10 +1737,40 @@
     });
   }
 
+  /* 「이어 보기」(next.js) 링크에 짧은 부제를 붙인다 — 공용 next.js는 건드리지 않고 flow 화면에서만 보탠다 */
+  function enhanceNext() {
+    var nav = document.querySelector('.jc-next');
+    if (!nav || nav.getAttribute('data-flow-sub') === '1') return;
+    var links = nav.querySelectorAll('a');
+    if (!links.length) return;
+    Array.prototype.forEach.call(links, function (a) {
+      var href = a.getAttribute('href') || '';
+      var folder = href.replace(/[?#].*$/, '').replace(/\/+$/, '').split('/').pop();
+      var sub = NEXT_SUB[folder];
+      if (!sub || a.querySelector('.nx-sub')) return;
+      a.appendChild(el('span', 'nx-sub', '· ' + sub));
+    });
+    nav.setAttribute('data-flow-sub', '1');
+  }
+
   function init() {
     renderKws(false);
     bind();
     renderAcct();
+    /* ?q= 로 넘어온 말이 있으면 입력칸에 채우고 바로 찾는다(다른 지면에서 맥락을 넘길 때) */
+    var initQ = '';
+    try { initQ = (new URLSearchParams(location.search).get('q') || '').trim().slice(0, 120); } catch (e) {}
+    if (initQ) {
+      $('q').value = initQ;
+      if ($('qSrc')) $('qSrc').hidden = false;
+      syncSEL(initQ);
+      searchStart(initQ);
+    }
+    window.addEventListener('load', enhanceNext);
+    if (window.MutationObserver) {
+      try { new MutationObserver(enhanceNext).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    }
+    setTimeout(enhanceNext, 400); setTimeout(enhanceNext, 1200); setTimeout(enhanceNext, 2200);
     /* 점검용 — 자료실 색인을 몇 줄 받았는지 밖에서 잴 수 있게 (화면에는 쓰지 않는다) */
     window.JCFlowExt = function () { return { ready: EXT.ready, rows: EXT.rows.length, dict: EXT.dict.length, err: EXT.err }; };
     document.documentElement.setAttribute('data-jc-flow', 'ready');
