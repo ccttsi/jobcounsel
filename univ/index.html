@@ -108,7 +108,7 @@ a{color:inherit}
 .cols::-webkit-scrollbar{display:none}
 .col{flex:1 0 44px;min-width:44px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 0 6px;color:var(--dim)}
 .col i{display:block;width:62%;max-width:26px;height:88px;background:color-mix(in srgb,var(--acc) 26%,var(--panel));border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-bottom:0;transform:scaleY(var(--h,1));transform-origin:50% 100%;transition:background-color .2s}
-.col b{font-weight:600;font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+.col b{font-weight:600;font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
 .col span{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;padding:0 3px;transition:transform .3s var(--ease)}
 .col[aria-pressed="true"] i{background:var(--acc);border-color:var(--acc)}
 .col[aria-pressed="true"] span{background:var(--hl);color:var(--ink)}
@@ -156,6 +156,7 @@ h2{font-size:clamp(24px,4.6vw,32px);line-height:1.3;letter-spacing:-.03em;margin
 .per button:hover{color:var(--ink)}
 .per button[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink)}
 .sec>p{margin:0;padding:10px 12px}
+.sechint{margin:0;padding:8px 12px 0;font-size:13px;line-height:1.5;color:var(--dim)}
 .sec>.chips,.sec>.filt{margin:0;padding:10px 12px}
 .sec>.filt{padding:0;border-width:0 0 1px}
 
@@ -176,7 +177,9 @@ h2{font-size:clamp(24px,4.6vw,32px);line-height:1.3;letter-spacing:-.03em;margin
 .path{font-size:14px;color:var(--muted);margin:0 0 12px}
 .meta{display:flex;flex-wrap:wrap;gap:0;margin:8px 0 16px}
 .meta span{padding:3px 10px;margin:0 -1px 0 0;border:1px solid var(--line-2);background:var(--panel);font-size:14px;font-weight:600;color:var(--muted)}
-.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;background:var(--acc);color:var(--acc-ink);font-weight:700;text-decoration:none;margin:0 0 16px;transition:background-color .2s}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:8px 12px;background:var(--acc);color:var(--acc-ink);font-weight:700;line-height:1.45;text-align:center;text-decoration:none;margin:0 0 16px;transition:background-color .2s}
+/* 2026-12-30: 데칼코마니는 학교별 학과가 아니라 표준학과로 착지한다(의도된 구조) — 링크 문구 옆 「표준학과 기준」 꼬리표 */
+.cta .cta-tail{display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid currentColor;border-radius:999px;font-size:12px;font-weight:700;line-height:1.4;white-space:nowrap;vertical-align:2px;opacity:.9}
 @media (hover:hover){.cta:hover{background:var(--ink);color:var(--bg)}}
 .back{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-size:15px;font-weight:600;text-decoration:none}
 .pg{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0;margin:12px 0 0}
@@ -371,9 +374,11 @@ function sec(title,body,small,attr,perKey){return '<section class="sec"'+(attr||
 var AR='';
 
 function deptRow(r,showUni){var u=U[r.university_id];
+  var nmTxt=(showUni?uName(u)+' ':'')+dot(r.department_name);
   var sub=showUni?[u.reg,typeOf(u)].filter(Boolean).join(' · '):[dot(r.college&&r.college!=='단과대구분없음'?r.college:''),r.degree,r.duration,r.shift].filter(Boolean).join(' · ');
   if(showUni)sub=typeOf(u);
-  return '<a class="row'+(r.closed_in_2024_disclosure?' closed':'')+'" href="#'+r.department_id+'">'+(showUni?'<span class="rc">'+esc(u.reg)+'</span>':'')+'<span class="nm">'+(showUni?esc(uName(u))+' ':'')+esc(dot(r.department_name))+(r.closed_in_2024_disclosure?'<span class="badge">2024 공시 폐지 표시</span>':'')+(sub?'<small>'+esc(sub)+'</small>':'')+'</span>'+AR+'</a>';}
+  /* 2026-12-30: 이름은 칸 폭에 따라 줄바꿈되지만, 한 줄로 접히는 화면·도구에서도 전체 이름을 볼 수 있게 title 로 원문을 붙인다 */
+  return '<a class="row'+(r.closed_in_2024_disclosure?' closed':'')+'" href="#'+r.department_id+'">'+(showUni?'<span class="rc">'+esc(u.reg)+'</span>':'')+'<span class="nm" title="'+esc(nmTxt)+'">'+(showUni?esc(uName(u))+' ':'')+esc(dot(r.department_name))+(r.closed_in_2024_disclosure?'<span class="badge">2024 공시 폐지 표시</span>':'')+(sub?'<small>'+esc(sub)+'</small>':'')+'</span>'+AR+'</a>';}
 function uniRow(u){return '<a class="row" href="#'+u.id+'"><span class="rc">'+esc(u.reg)+'</span><span class="nm">'+esc(uName(u))+'<small>'+esc([typeOf(u),'학과 '+num(u.open)+'개'].filter(Boolean).join(' · '))+'</small></span>'+AR+'</a>';}
 function decalLink(std,label){return '../decalcomania/#'+encodeURIComponent(std);}
 
@@ -402,9 +407,9 @@ function resultsHTML(){
     /* 지역 기둥: 유형 조건 안에서 지역별 학교 수 — 가장 많은 지역이 기둥 끝까지 */
     var cnt={},all=0,mx=1;UL.forEach(function(u){if(st.kind&&u.k!==st.kind)return;cnt[u.reg]=(cnt[u.reg]||0)+1;all++;});
     REGS.forEach(function(r){if((cnt[r]||0)>mx)mx=cnt[r];});
-    h+='<div class="colh"><span>지역별 학교 수 · 기둥을 누르면 그 지역만</span><button type="button" class="fb" data-reg="" aria-pressed="'+(!st.reg)+'">전국 '+num(all)+'</button></div>';
+    h+='<div class="colh"><span>지역별 학교 수 · 기둥을 누르면 그 지역만</span><button type="button" class="fb" data-reg="" aria-pressed="'+(!st.reg)+'">전국 '+num(all)+'곳</button></div>';
     h+='<div class="cols'+(played?'':' rise')+'" role="group" aria-label="지역 고르기 — 기둥 높이는 학교 수">'
-      +REGS.map(function(r,i){var n=cnt[r]||0;return '<button type="button" class="col" data-reg="'+r+'" aria-pressed="'+(st.reg===r)+'" aria-label="'+r+' 학교 '+n+'곳" style="--h:'+Math.max(.02,n/mx).toFixed(3)+';--i:'+i+'"><i></i><b>'+num(n)+'</b><span>'+r+'</span></button>';}).join('')+'</div>';
+      +REGS.map(function(r,i){var n=cnt[r]||0;return '<button type="button" class="col" data-reg="'+r+'" aria-pressed="'+(st.reg===r)+'" aria-label="'+r+' 학교 '+n+'곳" style="--h:'+Math.max(.02,n/mx).toFixed(3)+';--i:'+i+'"><i></i><b>'+num(n)+'곳</b><span>'+r+'</span></button>';}).join('')+'</div>';
     h+=kindBar;
     if(st.reg||st.kind)h+='<p class="scope">'+esc([st.reg,st.kind].filter(Boolean).join(' · '))+' — 학교 <b>'+num(L.length)+'</b>곳 · 개설 학과 <b>'+num(nd)+'</b>개</p>';
     h+=sec('학교 둘러보기',page('u',L,PER).map(uniRow).join('')+pager('u',L.length,PER)+(L.length?'':'<p>조건에 맞는 학교가 없습니다.</p>'),num(L.length)+'곳',' data-sec="u"','u');
@@ -436,11 +441,15 @@ function uniView(id){
 }
 function uniListHTML(all,closed){
   var q=norm(uq.q),L=all.filter(function(r){return (uq.closed||!r.closed_in_2024_disclosure)&&(!q||r.n.indexOf(q)>=0);});
-  var body='<input class="inline" id="uq" type="search" placeholder="이 학교 안에서 학과 찾기" value="'+esc(uq.q)+'" aria-label="이 학교 안에서 학과 찾기">';
+  var openN=all.length-closed,shown=uq.closed?all.length:openN;
+  var body='';
+  /* 2026-12-30: 머리 숫자와 폐지 표시까지 포함한 전체의 차이를 사실 그대로 밝힌다 — 폐지 표시 학과는 목록에서 기본으로 빠진다 */
+  if(closed)body+='<p class="sechint">개설 학과 '+num(openN)+'개는 대학알리미 2024년 하반기 공시(기준일 2024-10-07)에서 폐지로 표시된 학과 '+num(closed)+'개를 뺀 수입니다. 폐지 표시까지 포함하면 '+num(all.length)+'개입니다.</p>';
+  body+='<input class="inline" id="uq" type="search" placeholder="이 학교 안에서 학과 찾기" value="'+esc(uq.q)+'" aria-label="이 학교 안에서 학과 찾기">';
   body+=page('ud',L,PER).map(function(r){return deptRow(r,false);}).join('')+pager('ud',L.length,PER);
   if(!L.length)body+='<p>조건에 맞는 학과가 없습니다.</p>';
   if(closed)body+='<button class="more" data-uclosed="1">'+(uq.closed?'폐지 표시 학과 숨기기':'2024 공시 폐지 표시 학과 '+num(closed)+'개도 보기')+'</button>';
-  return sec('개설 학과',body,num(all.length-closed)+'개',' data-sec="ud"','ud');
+  return sec('개설 학과',body,num(shown)+'개',' data-sec="ud"','ud');
 }
 
 /* ───────── 화면: 학과 ───────── */
@@ -455,7 +464,7 @@ function deptView(id){
   if(meta.length)h+='<div class="meta">'+meta.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div>';
   var cls=[r.standard_class_major,r.standard_class_middle,r.standard_class_minor].filter(function(x){return x&&x.indexOf('N.C.E')<0;}).map(dot);
   if(m){
-    h+='<a class="cta" href="'+decalLink(std)+'">커리어데칼코마니에서 「'+esc(m.name)+'」 보기</a>';
+    h+='<a class="cta" href="'+decalLink(std)+'"><span>커리어데칼코마니에서 「'+esc(m.name)+'」 보기<small class="cta-tail">표준학과 기준</small></span></a>';
   }
   h+=sec('분류',(cls.length?'<p>'+esc(cls.join(' › '))+'</p>':'')+(m?'<p>표준학과: <b>'+esc(m.name)+'</b>'+(r.est?' <span class="badge">추정</span>':'')+'</p>':'<p>표준학과와 연결되지 않은 학과입니다.</p>')+'<p class="hint">표준학과는 커리어넷 학과정보가 비슷한 학과를 하나로 묶어 둔 기준 학과입니다.</p>'+(r.est?'<p class="warn">대학알리미 분류(소계열)가 같은 학과들이 가장 많이 속한 표준학과로 추정했습니다.</p>':''));
   if(m){
