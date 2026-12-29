@@ -57,6 +57,8 @@ a{color:inherit}
 .bar{height:56px;display:flex;align-items:center;gap:8px;padding:0 16px}
 .ib{width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:12px;background:var(--panel);display:grid;place-items:center;color:var(--muted);text-decoration:none}
 .ib svg{width:20px;height:20px}
+.ib .ib-t{display:none}
+@media (min-width:600px){.ib.home{width:auto;padding:0 12px;display:inline-flex;gap:6px}.ib.home .ib-t{display:inline;font-size:13px;font-weight:650;color:var(--muted);white-space:nowrap}}
 .brand{display:none;font-weight:800;font-size:var(--fs-b);letter-spacing:-.02em;white-space:nowrap}
 .brand em{font-style:normal;color:var(--stamp)}
 .search{flex:1;min-width:0;position:relative}
@@ -65,9 +67,20 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--stamp);outline-offset:2px}
 .search input:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}
 .theme{font-size:var(--fs-s);font-weight:650;width:auto;padding:0 10px}
-.note{margin:0;max-height:48px;overflow:hidden;padding:0 16px 8px;font-size:var(--fs-s);line-height:1.5;color:var(--muted)}
+.note{margin:0;max-height:120px;overflow:hidden;padding:0 16px 8px;font-size:var(--fs-s);line-height:1.5;color:var(--muted)}
+.note p{margin:0}
 .note b{color:var(--ink);font-weight:700}
+.note .use{color:var(--ink);font-weight:600}
+.note .use b{color:var(--dept);margin-right:6px}
+.note .memo{color:var(--muted)}
+.narrow-only{display:inline}
+@media (min-width:600px){.narrow-only{display:none}}
 .app.scrolled .note{max-height:0;padding-bottom:0}
+/* 3단계 안내: 첫 화면 학과트리 맨 위와 상세의 「상담에 쓰기」 칸에 넣는다 */
+.steps{display:flex;align-items:center;flex-wrap:wrap;gap:2px 4px;margin:0 0 8px;padding:5px 8px;border-radius:10px;background:var(--soft);list-style:none;font-size:11.5px;color:var(--muted);counter-reset:step}
+.steps li{counter-increment:step;display:inline-flex;align-items:center;gap:3px}
+.steps li::before{content:counter(step);width:14px;height:14px;border-radius:50%;border:1px solid var(--line-2);display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;line-height:1;color:var(--ink)}
+.steps li:not(:last-child)::after{content:"→";margin-left:2px;color:var(--dim)}
 #results{position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -16px rgba(0,0,0,.35);max-height:60vh;overflow:auto;-webkit-overflow-scrolling:touch;z-index:30}
 #results[hidden]{display:none}
 .res{display:block;width:100%;text-align:left;padding:8px 16px;border-bottom:1px solid var(--line)}
@@ -108,6 +121,8 @@ a{color:inherit}
 .fold::after{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
 .stage.moving .fold{box-shadow:0 0 16px rgba(0,0,0,.18)}
 .handle{position:relative;z-index:1;width:40px;height:4px;border-radius:4px;background:var(--line-2)}
+.fmid{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px}
+.fhint{font-size:11px;font-weight:700;line-height:1;color:var(--muted);white-space:nowrap}
 .stamp{position:relative;z-index:1;max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-s);font-weight:800;line-height:18px;color:var(--stamp);border:2px solid var(--stamp);border-radius:6px;padding:0 8px;background:var(--panel);transform:rotate(-3deg)}
 .stamp.r{transform:rotate(3deg)}
 .stamp.off{color:var(--dim);border-color:var(--line-2);font-weight:600}
@@ -202,6 +217,21 @@ a{color:inherit}
 .legend{font-size:var(--fs-s);color:var(--muted);margin-top:8px}
 .legend summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
 .legend dl{margin:4px 0 0}.legend dt{font-weight:700;color:var(--ink)}.legend dd{margin:0 0 8px}
+.conn-note{font-size:var(--fs-s);line-height:1.5;color:var(--muted);margin:0 0 10px;padding:6px 10px;border-radius:10px;background:var(--soft)}
+.conn-note b{color:var(--ink);font-weight:700}
+.ptag{display:inline-block;font-size:11px;font-weight:700;line-height:16px;padding:0 5px;border-radius:5px;background:var(--soft);color:var(--muted);border:1px solid var(--line);margin-right:3px;vertical-align:1px}
+.pct{color:var(--ink);font-weight:700}
+.cuse{background:color-mix(in srgb,var(--dept-soft) 55%,var(--panel));border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 16px}
+.jside .cuse{background:color-mix(in srgb,var(--job-soft) 55%,var(--panel))}
+.cuse .cstep{font-size:12px;color:var(--muted);margin:0 0 4px}
+.cuse .cstep b{color:var(--dept)}
+.jside .cuse .cstep b{color:var(--job)}
+.cuse .cq{font-size:14px;line-height:1.5;margin:0 0 8px}
+.cuse .crow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cbtn{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--panel);font-size:13px;font-weight:700}
+.cbtn:hover{border-color:var(--dept)}
+.cbtn:active{transform:translateY(1px)}
+.cstat{font-size:12px;color:var(--muted)}
 .bars{display:grid;gap:8px}
 .br{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:4px 8px;align-items:center;font-size:15px}
 .br .tr{grid-column:1/-1;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
@@ -244,6 +274,7 @@ a{color:inherit}
   .fold{flex:0 0 64px;flex-direction:column;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);cursor:default}
   .fold::before{left:50%;right:auto;top:8px;bottom:8px;border-top:0;border-left:1px dashed var(--line-2)}
   .fold::after,.handle{display:none}
+  .fmid{display:none}
   .stamp{max-width:none;max-height:42%;writing-mode:vertical-rl;padding:8px 3px}
   /* 2026-12-26: order:0은 .scroll와 같은 순서값이라 DOM 차례(스크롤 뒤→판 아래)로 남았다. 넓은 화면에서는
      오른쪽 직업트리 경로처럼 판 위에 두라고 아래 테두리로 바꿔 둔 규칙이었으므로 order:-1로 바로잡는다. */
@@ -265,7 +296,10 @@ a{color:inherit}
 /* 판 아래(넓은 화면은 앱 아래 「이어 보기」 바)에 닿는 스크롤 끝이 본문 제목(「학과 특성」 등)을 경계에서
    반 토막 내던 것 — 스크롤 칸 아래 끝을 옅게 지워 바에 닿기 전에 사라지게 한다. 끝까지 내렸을 때는
    흐려지지 않도록 지움 폭(22px)보다 넉넉한 아래 여백을 둔다. */
-.stage .scroll{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent);padding-bottom:40px}
+.stage .scroll{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent);padding-bottom:92px}
+/* 우하단 공용 플로팅 단추(자료실 비서·도구함) 자리: 넓은 화면에서는 오른쪽 목록에 오른쪽 여백(140px)을 두어 글자·숫자가 단추 밑으로 들어가지 않게 한다.
+   좁은 화면은 목록 폭이 좁아 아래 여백(92px)으로 맨 끝 줄만 단추 위로 올려 보이는 정도로 완화한다. */
+@media (min-width:1024px){#paneJob .scroll{padding-right:140px}}
 /* 「이어 보기」 바(assets/next.js .jc-next.jc-next-one — body 스크롤이 없는 이 화면에서만 앱 바닥에 붙는다):
    좌우 여백이 0이라 라벨이 화면 끝에 붙어 잘려 보이고, 모바일 규칙(.jc-next-k{flex:0 0 100%})이
    nowrap과 겹쳐 라벨이 전폭을 차지해 칩이 화면 밖으로 밀리던 것.
@@ -274,6 +308,11 @@ a{color:inherit}
    걷어냈다. */
 #stage + .jc-next{padding-left:16px!important;padding-right:16px!important}
 #stage + .jc-next .jc-next-k{flex:0 0 auto;margin:0 4px 0 0}
+/* 좁은 화면(접는 선 뒤집기 모드): 지금 펼쳐진 쪽 도장을 채운 색으로 표시한다 */
+@media (max-width:719.98px){
+  .stage:not(.flip) #stampD{background:var(--dept);border-color:var(--dept);color:var(--bg)}
+  .stage.flip #stampJ{background:var(--job);border-color:var(--job);color:var(--bg)}
+}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
@@ -344,7 +383,7 @@ body{background:radial-gradient(circle at 30% 40%,var(--tooth) 0 .8px,transparen
 <div class="app" id="app">
   <header class="hd">
     <div class="bar">
-      <a class="ib" href="../" aria-label="자료실 첫 화면으로" title="자료실 첫 화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg></a>
+      <a class="ib home" href="../" aria-label="자료실 첫 화면으로" title="자료실 첫 화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg><span class="ib-t" aria-hidden="true">자료실</span></a>
       <span class="brand"><svg class="jc-hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6v18.8" stroke="var(--jc-acc)" stroke-dasharray="2.6 2.8"/><path d="M8.9 6.4 3.4 12l5.5 5.6Z"/><path d="M15.1 6.4 20.6 12l-5.5 5.6Z"/></svg><span class="jc-tt">커리어<em>데칼코마니</em></span></span>
       <div class="search">
         <input id="q" type="search" placeholder="학과·대학 학과명·직업 검색" autocomplete="off" enterkeyhint="search" aria-label="학과·대학 학과명·직업 검색" disabled>
@@ -353,15 +392,18 @@ body{background:radial-gradient(circle at 30% 40%,var(--tooth) 0 .8px,transparen
       <span data-jc-prefs></span>
       <button class="ib theme" id="themeBtn" style="display:none" hidden type="button" title="자동은 오전 7시~오후 7시 밝게, 그 밖에는 어둡게">자동</button>
     </div>
-    <p class="note" id="note"><b>커리어데칼코마니</b> · 이 자료는 정답이 아닌 참고·실습용 도구입니다.<span class="wide-only"> 연결은 가능성을 보여 줄 뿐 진로를 정해 주지 않습니다.</span></p>
+    <div class="note" id="note">
+      <p class="use"><b>사용법</b><span class="wide-only">학과를 고르면 연결된 직업이 보이고, 직업을 누르면 그 직업과 연결된 학과가 보입니다.</span><span class="narrow-only">학과를 고르면 연결된 직업이 보입니다.</span></p>
+      <p class="memo"><b>커리어데칼코마니</b> · 이 자료는 정답이 아닌 참고·실습용 도구입니다.<span class="wide-only"> 연결은 가능성을 보여 줄 뿐 진로를 정해 주지 않습니다.</span></p>
+    </div>
   </header>
   <main class="stage" id="stage">
     <section class="pane top" id="paneDept" aria-label="학과트리">
       <div class="content" id="deptContent"><div class="state">자료를 불러오는 중입니다…</div></div>
       <div class="peek" id="peekDept" role="button" tabindex="0" aria-label="학과트리 펼치기"></div>
     </section>
-    <div class="fold" id="fold" role="button" tabindex="0" aria-label="학과트리와 직업트리 뒤집기">
-      <span class="stamp off" id="stampD">학과</span><span class="handle" aria-hidden="true"></span><span class="stamp r off" id="stampJ">직업</span>
+    <div class="fold" id="fold" role="button" tabindex="0" aria-label="직업트리 펼치기 — 지금은 학과트리가 펼쳐져 있습니다" aria-pressed="false">
+      <span class="stamp off" id="stampD">학과</span><span class="fmid" aria-hidden="true"><span class="handle"></span><span class="fhint" id="foldHint">지금 학과 펼침</span></span><span class="stamp r off" id="stampJ">직업</span>
     </div>
     <section class="pane bottom" id="paneJob" aria-label="직업트리">
       <div class="content" id="jobContent"><div class="state">자료를 불러오는 중입니다…</div></div>
@@ -473,11 +515,27 @@ function findNode(tree,id){for(var i=0;i<tree.length;i++){if(tree[i].id===id)ret
 
 /* ───────── 상태 ───────── */
 var st={flip:false,dp:[],jp:[],uf:{region:'',closed:false},pg:{},map:null};
-var stage=$('stage'),wide=window.matchMedia('(min-width:960px)');
+/* 720px 이상은 좌우 두 판이 함께 보이는 넓은 화면이라 뒤집기가 필요 없다(CSS @media(min-width:720px)와 같은 기준). */
+var stage=$('stage'),wide=window.matchMedia('(min-width:720px)');
 function setFlip(f){
   if(wide.matches||st.flip===f)return;
   st.flip=f;stage.classList.toggle('flip',f);stage.classList.toggle('unflip',!f);stage.classList.add('moving');setTimeout(function(){stage.classList.remove('moving');},400);
+  syncFold();
   press(f?$('stampJ'):$('stampD'));
+}
+/* 가운데 접는 선: 좁은 화면에서는 학과/직업 판을 뒤집는 단추, 넓은 화면(두 판이 같이 보임)에서는 단추가 아닌 구분선. */
+function syncFold(){
+  var on=!wide.matches,fold=$('fold'),hint=$('foldHint');
+  if(on){
+    fold.setAttribute('role','button');fold.setAttribute('tabindex','0');
+    fold.setAttribute('aria-pressed',st.flip?'true':'false');
+    fold.setAttribute('aria-label',st.flip?'학과트리 펼치기 — 지금은 직업트리가 펼쳐져 있습니다':'직업트리 펼치기 — 지금은 학과트리가 펼쳐져 있습니다');
+    fold.setAttribute('title',st.flip?'누르면 학과트리로 뒤집습니다':'누르면 직업트리로 뒤집습니다');
+    if(hint)hint.textContent=st.flip?'지금 직업 펼침':'지금 학과 펼침';
+  }else{
+    fold.removeAttribute('role');fold.removeAttribute('tabindex');fold.removeAttribute('aria-pressed');fold.removeAttribute('aria-label');fold.removeAttribute('title');
+    if(hint)hint.textContent='';
+  }
 }
 function press(el){el.classList.remove('press');void el.offsetWidth;el.classList.add('press');}
 function setHash(id){try{history.replaceState(null,'',id?'#'+id:location.pathname+location.search);}catch(e){}}
@@ -505,11 +563,13 @@ function crumbs(k,tree,path,leaves,rootName){
   path.forEach(function(id,i){var n=i===2?leaves[id].name:findNode(tree,id).name;h+='<span class="sep">›</span><button class="crumb'+(i===path.length-1?' cur':'')+'" data-'+k+'-go="'+(i+1)+'">'+esc(n)+'</button>';});
   return '<nav class="crumbs" aria-label="'+rootName+' 경로">'+h+'</nav>';
 }
+function stepsEl(){return '<ol class="steps" aria-label="상담에 쓰는 세 단계"><li>학과 고르기</li><li>연결 직업 확인</li><li>상담에 쓰기</li></ol>';}
 function list(k,tree,path,linked){
   var names=k==='d'?['계열','중분류','표준학과']:['직업 대분류','직업 중분류','직업'];
   var items=path.length?findNode(tree,path[path.length-1]).kids:tree,lv=path.length,h='';
   if(lv)h+='<button class="up" data-'+k+'-go="'+(lv-1)+'">‹ 위로</button>';
   var note=k==='d'?(lv===1?' · 중분류는 개설 학과들의 대학알리미 표준분류(중계열) 중 가장 많은 것입니다':lv===0?' · 커리어넷 7계열':''):(lv===0?' · 한국고용직업분류 2025':'');
+  if(k==='d'&&lv===0)h+=stepsEl();
   h+='<p class="lvl">'+names[lv]+' '+items.length+'개'+note+'</p>';
   items.forEach(function(it){
     var leaf=typeof it==='string',id=leaf?it:it.id,nm,ct,lk=false,extra='';
@@ -525,20 +585,86 @@ function list(k,tree,path,linked){
   });
   return h;
 }
+/* 연결 백분율 꼬리표: note의 %는 그 직업 종사자 가운데 해당 계열 졸업자가 차지하는 비중이다(취업 확률·연결 강도 아님).
+   예) "공학계열 졸업자 비중 100.0%" → [종사자 비중] 공학계열 졸업자 100.0% */
+function relNoteHtml(note){
+  var s=esc(note||'');
+  if(/%/.test(s)){
+    s=s.replace(/^(.+?) 졸업자 비중 ([\d.]+%)/, '<span class="ptag">종사자 비중</span> $1 졸업자 <b class="pct">$2</b>')
+       .replace(/^계열 분포 최대 ([\d.]+%)/, '<span class="ptag">종사자 비중</span> 최다 계열 <b class="pct">$1</b>');
+  }
+  return s;
+}
 function relBtn(e,to){
   var t=to==='j'?jobs[e.to]:majors[e.from];
-  var meta=[e.note,e.source,e.year].filter(Boolean).join(' · ');
-  return '<button class="link lk-'+to+'" data-'+to+'-jump="'+esc(to==='j'?e.to:e.from)+'"><span class="dot"></span><span class="nm">'+esc(t.name)+'<span class="meta">'+esc(meta)+'</span></span><span class="rel r-'+esc(e.relation)+'">'+esc(e.relation)+'</span></button>';
+  var meta=[relNoteHtml(e.note),esc(e.source||''),esc(e.year||'')].filter(Boolean).join(' · ');
+  return '<button class="link lk-'+to+'" data-'+to+'-jump="'+esc(to==='j'?e.to:e.from)+'"><span class="dot"></span><span class="nm">'+esc(t.name)+'<span class="meta">'+meta+'</span></span><span class="rel r-'+esc(e.relation)+'">'+esc(e.relation)+'</span></button>';
+}
+function hasPct(L){return L.some(function(e){return /%/.test(e.note||'');});}
+function connNote(kind){
+  return kind==='j'
+    ? '<p class="conn-note">직업 이름 아래 <b>%</b>는 이 학과 졸업생의 취업 확률이나 연결 강도가 아니라, 그 직업에 종사하는 사람들 가운데 해당 계열 졸업자가 차지하는 비중입니다(커리어넷 직업백과).</p>'
+    : '<p class="conn-note">학과 이름 아래 <b>%</b>는 그 학과의 취업률이 아니라, 이 직업에 종사하는 사람들 가운데 해당 계열 졸업자가 차지하는 비중입니다(커리어넷 직업백과).</p>';
+}
+function cuseBox(kind,id,L,q){
+  var h='<div class="cuse" aria-label="상담에 쓰기">';
+  h+='<p class="cstep">1 학과 고르기 → 2 연결 직업 확인 → <b>3 상담에 쓰기</b></p>';
+  if(q)h+='<p class="cq">상담에서 먼저 물어볼 질문: '+q+'</p>';
+  h+='<div class="crow"><button type="button" class="cbtn" data-copy="'+kind+':'+esc(id)+'">'+(kind==='major'?'학과 상담 메모 복사':'직업 상담 메모 복사')+'</button>';
+  if(L.length)h+='<button type="button" class="cbtn" data-sec-jump="'+(kind==='major'?'mj':'jd')+'">'+(kind==='major'?'연결 직업 ':'연결 학과 ')+num(L.length)+'개 보기</button>';
+  h+='<span class="cstat" role="status" aria-live="polite"></span></div></div>';
+  return h;
+}
+function memoText(kind,id){
+  var lines=[];
+  if(kind==='major'){
+    var m=majors[id],loc=deptLoc[id],c=findNode(DEPT,loc[0]),md=findNode(DEPT,loc[1]),L=linksOfMajor(id);
+    lines.push('[커리어데칼코마니] '+m.name);
+    lines.push('계열: '+c.name+' › '+md.name+(m.school_type?' · '+m.school_type:''));
+    if(L.length){
+      lines.push('연결 직업 '+L.length+'개: '+L.slice(0,5).map(function(e){return jobs[e.to].name+'('+e.relation+')';}).join(', ')+(L.length>5?' 외':''));
+      lines.push('상담 질문: 「'+jobs[L[0].to].name+'」 진로, 무엇을 준비해야 하나요?');
+    }
+    lines.push('출처: 커리어넷 학과정보(한국직업능력연구원) · 대학알리미 2024 공시');
+    lines.push(location.origin+location.pathname+'#'+id);
+  }else{
+    var j=jobs[id],k=j.keco||{},L2=linksOfJob(id);
+    lines.push('[커리어데칼코마니] '+j.name);
+    if(k.class_name)lines.push('분류: '+[k.class_name,k.middle_name,k.small_name,k.detail_name].filter(Boolean).join(' › '));
+    if(L2.length){
+      lines.push('연결 학과 '+L2.length+'개: '+L2.slice(0,5).map(function(e){return majors[e.from].name+'('+e.relation+')';}).join(', ')+(L2.length>5?' 외':''));
+      lines.push('상담 질문: 「'+majors[L2[0].from].name+'」에서 「'+j.name+'」 진로, 무엇을 준비해야 하나요?');
+    }
+    lines.push('출처: 커리어넷 직업백과(한국직업능력연구원) · 한국고용직업분류 2025');
+    lines.push(location.origin+location.pathname+'#'+id);
+  }
+  return lines.join('\n');
+}
+function copyText(s){
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(s);
+  return new Promise(function(res,rej){try{var ta=d.createElement('textarea');ta.value=s;ta.style.position='fixed';ta.style.opacity='0';d.body.appendChild(ta);ta.select();var ok=d.execCommand('copy');d.body.removeChild(ta);ok?res():rej(new Error('copy'));}catch(e){rej(e);}});
+}
+function copyMemo(spec,btn){
+  var p=String(spec).split(':'),kind=p[0],id=p[1];
+  if(kind==='major'?!majors[id]:!jobs[id])return;
+  var box=btn.closest('.cuse'),stat=box&&box.querySelector('.cstat'),old=btn.textContent;
+  copyText(memoText(kind,id)).then(function(){
+    if(stat)stat.textContent='복사했어요. 상담 메모에 붙여 넣어 보세요.';
+    btn.textContent='복사됨';
+    setTimeout(function(){btn.textContent=old;if(stat)stat.textContent='';},2200);
+  }).catch(function(){
+    if(stat)stat.textContent='복사가 막혔어요. 직접 선택해 복사해 주세요.';
+  });
 }
 function legend(){
-  var defs=E.relation_definitions||{},h='';['면허필수','전공우대','관련전공','전공무관','진출통계'].forEach(function(k){if(defs[k])h+='<dt>'+k+'</dt><dd>'+esc(defs[k])+'</dd>';});
+  var defs=E.relation_definitions||{},h='';['면허필수','전공우대','관련전공','전공무관','진출통계'].forEach(function(k){if(defs[k])h+='<dt>'+k+'</dt><dd>'+esc(String(defs[k]).replace(/\s*to는 JG-\S+ 노드다\.?/,''))+'</dd>';});
   return '<details class="legend"><summary>연결 종류는 무엇을 뜻하나요?</summary><dl>'+h+'</dl><p>연결은 가능성과 근거를 보여 줄 뿐, 이 학과를 나오면 이 직업을 갖는다는 뜻이 아닙니다.</p></details>';
 }
 function bars(arr,lab,val,max){
   if(!arr||!arr.length)return '';max=max||Math.max.apply(null,arr.map(function(x){return +x[val]||0;}))||1;
   return '<div class="bars">'+arr.map(function(x){var v=+x[val]||0;return '<div class="br"><span>'+esc(x[lab])+'</span><span class="v">'+v+'%</span><span class="tr"><i style="width:'+Math.max(2,Math.round(v/max*100))+'%"></i></span></div>';}).join('')+'</div>';
 }
-function sec(title,body,small){return body?'<div class="sec"><h3>'+title+(small?'<small>'+small+'</small>':'')+'</h3>'+body+'</div>':'';}
+function sec(title,body,small,key){return body?'<div class="sec"'+(key?' data-sec="'+key+'"':'')+'><h3>'+title+(small?'<small>'+small+'</small>':'')+'</h3>'+body+'</div>':'';}
 function ul(a){return a&&a.length?'<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>':'';}
 function tags(a){return a&&a.length?'<div class="tags">'+a.map(function(x){return '<span class="tg">'+esc(x)+'</span>';}).join('')+'</div>':'';}
 
@@ -574,17 +700,19 @@ function jobJumps(id){
 
 function majorView(id){
   var m=majors[id],loc=deptLoc[id],c=findNode(DEPT,loc[0]),md=findNode(DEPT,loc[1]),s=m.stats||{},h='';
+  var L=linksOfMajor(id),known={};L.forEach(function(e){known[jobs[e.to].name]=1;});
+  var qjob=L.length?jobs[L[0].to].name:'';
   h+='<button class="up" data-d-go="2">‹ 위로</button><div class="dt"><h2>'+esc(m.name)+'</h2></div>';
   h+='<p class="dpath">'+esc(c.name)+' › '+esc(md.name)+' · '+esc(m.school_type||'')+'</p>';
   if(m.summary)h+='<p class="lead">'+esc(m.summary)+'</p>';
+  h+=cuseBox('major',id,L,qjob?'「'+esc(qjob)+'」 진로, 무엇을 준비해야 하나요?':'');
   h+=majorJumps(id);
   h+=sec('학과 특성',m.characteristics?'<p>'+esc(m.characteristics)+'</p>':'');
   h+=sec('배우는 것',m.courses&&m.courses.length?m.courses.map(function(x){return '<details class="course"><summary>'+esc(x.name)+'</summary>'+(x.description?'<p>'+esc(x.description)+'</p>':'')+'</details>';}).join(''):'','주요 교과목 · 누르면 설명');
   h+=uniSec(id);
   /* 연결 직업 */
-  var L=linksOfMajor(id),known={};L.forEach(function(e){known[jobs[e.to].name]=1;});
   var rest=(m.related_job_names||[]).filter(function(n){return !known[n];});
-  h+=sec('연결 직업',(L.length?page('mj',L,8).map(function(e){return relBtn(e,'j');}).join('')+pager('mj',L.length,8):'<p>이 데이터에는 아직 연결된 직업이 없습니다.</p>')+(rest.length?'<p class="warn">이 데이터에 없는 관련 직업: '+esc(rest.join(', '))+'</p>':'')+legend(),wide.matches?'누르면 오른쪽에 열립니다':'누르면 직업트리로 뒤집힙니다');
+  h+=sec('연결 직업',(hasPct(L)?connNote('j'):'')+(L.length?page('mj',L,8).map(function(e){return relBtn(e,'j');}).join('')+pager('mj',L.length,8):'<p>이 데이터에는 아직 연결된 직업이 없습니다.</p>')+(rest.length?'<p class="warn">이 데이터에 없는 관련 직업: '+esc(rest.join(', '))+'</p>':'')+legend(),wide.matches?'누르면 오른쪽에 열립니다':'누르면 직업트리로 뒤집힙니다','mj');
   var G=(jgFrom[id]||[]).slice().sort(function(a,b){return b.weight-a.weight;});
   if(G.length)h+=sec('졸업 후 첫 직업분야',bars(G.map(function(e){return{n:jgName[e.to]||e.to,p:e.weight};}),'n','p')+'<p class="src">'+esc(G[0].source)+' '+esc(G[0].year)+' · 한국고용직업분류 대분류 기준</p>','진출통계');
   var kv='';
@@ -649,14 +777,15 @@ function mapView(id){
 }
 function jobView(id){
   var j=jobs[id],k=j.keco||{},h='',jg='JG-'+k.class_code;
+  var L=linksOfJob(id),qmajor=L.length?majors[L[0].from].name:'';
   h+='<button class="up" data-j-go="2">‹ 위로</button><div class="dt"><h2>'+esc(j.name)+(j.license_required?'<span class="badge b-lic">면허직</span>':'')+'</h2></div>';
   h+='<p class="dpath">'+(k.class_name?esc([k.class_name,k.middle_name,k.small_name,k.detail_name].filter(Boolean).join(' › ')):'고용직업분류 코드 없음')+(j.group?' · 커리어넷 '+esc(j.group):'')+'</p>';
+  h+=cuseBox('job',id,L,qmajor?'「'+esc(qmajor)+'」에서 「'+esc(j.name)+'」 진로, 무엇을 준비해야 하나요?':'「'+esc(j.name)+'」 진로, 무엇을 준비해야 하나요?');
   h+=jobJumps(id);
   h+=sec('하는 일',ul(j.works));
   var ind=(j.industry||[]).map(function(x){return x.name;});
   if(ind.length||(j.example_companies||[]).length)h+=sec('주로 일하는 산업',tags(ind)+((j.example_companies||[]).length?'<p style="margin-top:8px"><b>업종 대표기업 예시</b><br><span style="color:var(--muted);font-size:15px">'+esc(j.example_companies.join(', '))+'</span></p>':'')+'<p class="warn">'+esc(j.industry_note||'')+'. 공식 연계 자료가 아니며, 특정 기업의 채용을 뜻하지 않습니다.</p>','참고 정보');
-  var L=linksOfJob(id);
-  h+=sec('연결 학과',(L.length?page('jd',L,8).map(function(e){return relBtn(e,'d');}).join('')+pager('jd',L.length,8):'<p>이 데이터에는 아직 연결된 학과가 없습니다.</p>')+legend(),wide.matches?'역추적 · 누르면 왼쪽에 열립니다':'역추적 · 누르면 학과트리로 뒤집힙니다');
+  h+=sec('연결 학과',(hasPct(L)?connNote('d'):'')+(L.length?page('jd',L,8).map(function(e){return relBtn(e,'d');}).join('')+pager('jd',L.length,8):'<p>이 데이터에는 아직 연결된 학과가 없습니다.</p>')+legend(),wide.matches?'역추적 · 누르면 왼쪽에 열립니다':'역추적 · 누르면 학과트리로 뒤집힙니다','jd');
   var G=(jgTo[jg]||[]).slice().sort(function(a,b){return b.weight-a.weight;}).slice(0,10);
   if(G.length)h+=sec('이 분야로 첫 직장을 많이 잡은 학과',G.map(function(e){return '<button class="link lk-d" data-d-jump="'+esc(e.from)+'"><span class="dot"></span><span class="nm">'+esc(majors[e.from].name)+'<span class="meta">졸업생의 '+e.weight+'%가 '+esc(jgName[jg]||'')+'로 진출</span></span></button>';}).join('')+'<p class="src" style="margin-top:8px">'+esc(G[0].source)+' '+esc(G[0].year)+'</p>','진출통계 상위 10');
   h+=sec('종사자의 전공계열',bars(j.major_distribution,'category','pct'),'워크피디아');
@@ -692,12 +821,13 @@ function render(){
   sd.textContent=dSel?majors[dSel].name:'학과';sd.classList.toggle('off',!dSel);
   sj.textContent=jSel?jobs[jSel].name:'직업';sj.classList.toggle('off',!jSel);
   bindScroll();
+  syncFold();
 }
 function bindScroll(){Array.prototype.forEach.call(d.querySelectorAll('.scroll'),function(s){s.addEventListener('scroll',function(){if(!wide.matches)$('app').classList.toggle('scrolled',s.scrollTop>8);},{passive:true});});}
 
 /* ───────── 조작 ───────── */
 d.addEventListener('click',function(ev){
-  var t=ev.target.closest('[data-d-go],[data-j-go],[data-d-open],[data-j-open],[data-d-jump],[data-j-jump],[data-uf],[data-pg],[data-map-open],[data-map-close],[data-map-reg],[data-map-mode]');
+  var t=ev.target.closest('[data-d-go],[data-j-go],[data-d-open],[data-j-open],[data-d-jump],[data-j-jump],[data-uf],[data-pg],[data-map-open],[data-map-close],[data-map-reg],[data-map-mode],[data-copy],[data-sec-jump]');
   if(t){
     var ds=t.dataset;
     if(ds.dGo!=null){st.dp=st.dp.slice(0,+ds.dGo);setFlip(false);if(!st.dp.length||st.dp.length<3)setHash('');render();top('deptContent');}
@@ -712,6 +842,8 @@ d.addEventListener('click',function(ev){
     else if(ds.mapClose){st.map=null;render();top('deptContent');var u2=d.querySelector('[data-map-open]');if(u2){var s2=u2.closest('.sec');if(s2)s2.scrollIntoView({block:'start'});}}
     else if(ds.mapReg){st.map.reg=ds.mapReg;st.pg.map=0;render();var ml=$('mapList');if(ml)ml.scrollIntoView({block:'start',behavior:'smooth'});}
     else if(ds.mapMode){st.map.mode=ds.mapMode;st.pg.map=0;render();}
+    else if(ds.copy)copyMemo(ds.copy,t);
+    else if(ds.secJump){var sc=t.closest('.scroll'),sec=d.querySelector('[data-sec="'+ds.secJump+'"]');if(sc&&sec){sc.scrollTop=sec.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-6;}}
     return;
   }
   if(ev.target.closest('#peekJob'))setFlip(true);
@@ -723,7 +855,8 @@ fold.addEventListener('pointerdown',function(e){if(wide.matches)return;y0=e.clie
 fold.addEventListener('pointerup',function(e){if(y0==null)return;var dy=e.clientY-y0;y0=null;if(Math.abs(dy)>24)setFlip(dy<0);else setFlip(!st.flip);});
 fold.addEventListener('pointercancel',function(){y0=null;});
 fold.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setFlip(!st.flip);}});
-wide.addEventListener&&wide.addEventListener('change',function(){stage.classList.remove('flip');st.flip=false;$('app').classList.remove('scrolled');render();});
+syncFold();
+wide.addEventListener&&wide.addEventListener('change',function(){stage.classList.remove('flip');st.flip=false;$('app').classList.remove('scrolled');render();syncFold();});
 
 /* ───────── 검색: 띄어쓰기·접미사 정규화, 별칭, 초성 ───────── */
 var CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
