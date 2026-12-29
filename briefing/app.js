@@ -6,7 +6,17 @@
   var main = $('main');
   var BASE = 'data/';
 
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  /* 날짜 구분자 통일(2026-12-30, 박뮤 QA #1192): 화면에 적히는 날짜는 모두 「YYYY.MM.DD」 점으로 적는다.
+     원자료(briefing/data/**)는 손대지 않고 화면에 그릴 때만 바꾼다 — 예: 카드 본문·출처 「뉴시스(2026.12.29)」 ↔ 도표 각주 「뉴시스(2026-12-29)」.
+     주소(href)에는 쓰지 않는다 — 원문 URL 안의 2026-12-02 같은 날짜까지 바꾸면 링크가 깨진다(escRaw). */
+  function dateDots(s) {
+    return String(s == null ? '' : s).replace(/(\d{4})[-.](\d{1,2})[-.](\d{1,2})(?!\d)/g, function (m, y, mo, d) {
+      var mi = +mo, di = +d;
+      return (mi < 1 || mi > 12 || di < 1 || di > 31) ? m : y + '.' + mo + '.' + d;
+    });
+  }
+  function escRaw(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function esc(s) { return escRaw(dateDots(s)); }
   function arr(x) { return Array.isArray(x) ? x : []; }
   /* 원자료의 소수 자릿수를 그대로 둔다(0.42를 0.4로 반올림하면 수치가 바뀐다). 천 단위만 쉼표. */
   function fmt(v) { if (v == null || isNaN(v)) return ''; return Number(v).toLocaleString('ko-KR', { maximumFractionDigits: 3 }); }
@@ -23,15 +33,15 @@
      루트 runs[edition].status === "failed"·last_ok(선택). */
   var ED = { 'kr-0700': ['kr', '한국판 07:00', '07:00 한국 갱신'], 'global-2300': ['gl', '해외판 23:00', '23:00 해외 갱신'] };
   function eds(x) { return arr(Array.isArray(x && x.edition) ? x.edition : (x && typeof x.edition === 'string' ? [x.edition] : [])).filter(function (e) { return ED[e]; }); }
-  /* 갱신 시각은 «지면 날짜» 기준 상대 표기 — 하루 전이면 「어제 23:00」, 같은 날이면 「오늘 07:29」, 그 밖은 「12-25 23:00」.
+  /* 갱신 시각은 «지면 날짜» 기준 상대 표기 — 하루 전이면 「어제 23:00」, 같은 날이면 「오늘 07:29」, 그 밖은 「12.25 23:00」.
      과거 지난 호를 열어도 그 지면의 edition.date 와 견주므로 오독이 없다(2026-12-27 박뮤 실화면 QA #1162). */
   function ymd(t) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(t || '')); return m ? [m[1], m[2], m[3]] : null; }
   function dayGap(at, date) { var a = ymd(at), b = ymd(date); return a && b ? Math.round((Date.UTC(+b[0], +b[1] - 1, +b[2]) - Date.UTC(+a[0], +a[1] - 1, +a[2])) / 86400000) : null; }
-  function relDay(at, date) { var a = ymd(at); if (!a) return ''; var g = dayGap(at, date); return g === 0 ? '오늘' : g === 1 ? '어제' : a[1] + '-' + a[2]; }
+  function relDay(at, date) { var a = ymd(at); if (!a) return ''; var g = dayGap(at, date); return g === 0 ? '오늘' : g === 1 ? '어제' : a[1] + '.' + a[2]; }
   function kst(t, date) {
     var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/.exec(String(t || '')); if (!m) return '';
     var g = date ? dayGap(t, date) : null;
-    return (g === 0 ? '오늘 ' : g === 1 ? '어제 ' : m[2] + '-' + m[3] + ' ') + m[4];
+    return (g === 0 ? '오늘 ' : g === 1 ? '어제 ' : m[2] + '.' + m[3] + ' ') + m[4];
   }
   function edBadges(x) { return eds(x).map(function (e) { return '<span class="bd ed ' + ED[e][0] + '">' + ED[e][1] + '</span>'; }).join(''); }
   function edStamp(x, date) {
@@ -107,7 +117,7 @@
         var t = it.track || TRACK_OF[L.type] || 'A';
         return '<li><span class="th-t">' + esc(it.title) + '</span><span class="th-m">' + trackBadge(t) + '<span>' + esc(src.source_name || '') + (L.name ? ' · ' + esc(L.name) : '') + '</span>' +
           (it.first_seen ? '<span class="num">처음 ' + esc(String(it.first_seen).slice(0, 10)) + '</span>' : '') + (it.last_updated ? '<span class="num">최근 ' + esc(String(it.last_updated).slice(0, 10)) + '</span>' : '') +
-          go + (su ? '<a href="' + esc(su) + '" target="_blank" rel="noopener">원문</a>' : '') + '</span></li>';
+          go + (su ? '<a href="' + escRaw(su) + '" target="_blank" rel="noopener">원문</a>' : '') + '</span></li>';
       }).join('') + '</ol></div>';
     sh.hidden = false; requestAnimationFrame(function () { sh.classList.add('open'); var c = sh.querySelector('[data-th-close]'); if (c) c.focus({ preventScroll: true }); });
   }
@@ -124,7 +134,7 @@
     return '<div class="src">' + trackBadge(t) +
       (L.verified === false ? '<span class="bd chk">라이선스 확인 중</span>' : '') +
       '<span>' + esc(L.attribution_text || (s.source_name + (s.source_title ? ' 「' + s.source_title + '」' : '') + (L.name ? ' (' + L.name + ')' : ''))) + '</span>' +
-      (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">원문 보기</a>' : '') + (extra || '') + '</div>';
+      (url ? '<a href="' + escRaw(url) + '" target="_blank" rel="noopener">원문 보기</a>' : '') + (extra || '') + '</div>';
   }
 
   /* 출처·라이선스 탭의 라이선스 줄 — 같은 말을 두 번 적지 않는다(2026-12-29 박뮤 QA: 「언론사 기사 — … · 언론사 기사 — …」 중복).
@@ -462,6 +472,15 @@
   function weekdayNum(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); return m ? new Date(+m[1], +m[2] - 1, +m[3]).getDay() : 0; }
   function fmtDate(s) { return String(s || '').replace(/-/g, '.'); }
   function calLabel(s) { return fmtDate(s) + ' (' + WEEKDAY[weekdayNum(s)] + ')'; }
+  /* 1면 머리 기둥 — 지면 날짜가 오늘(KST)이면 「오늘의 지면」, 오늘 지면이 아직 나오기 전의 최신 호면 「최신 지면」,
+     그보다 앞선 호를 달력에서 열었으면 「지난 지면」. 새벽 발행 전 구간에 홈 시계는 새 날짜인데 「오늘의 지면」으로
+     적혀 어긋나던 것(2026-12-29 07:01 박뮤 실측 #1189·#1192). */
+  function todayKst() { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); }
+  function edKicker(date) {
+    if (!date || date === todayKst()) return '오늘의 지면';
+    if (date === latestDate) return '최신 지면';
+    return '지난 지면';
+  }
   function render(d, opts) {
     opts = opts || {};
     JC_AXL.close();
@@ -495,7 +514,7 @@
       '<div class="mast-meta"><span class="l"><span class="num">' + esc(E.reading_minutes || 3) + '분 읽기</span></span>' +
       '<span class="datewrap"><button type="button" class="datebtn" id="dateBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/></svg><span data-cal-label>' + esc(calLabel(E.date)) + '</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></span></div></div>' +
       '<div class="mast-double"></div>' +
-      '<div class="mast-body"><div class="leadwrap"><span class="mast-kick">오늘의 지면</span><h2 class="mast-lead">' + esc(E.title) + '</h2>' +
+      '<div class="mast-body"><div class="leadwrap"><span class="mast-kick">' + esc(edKicker(E.date)) + '</span><h2 class="mast-lead">' + esc(E.title) + '</h2>' +
       (E.subtitle ? '<p class="mast-deck" title="' + esc(E.subtitle) + '">' + esc(E.subtitle) + '</p>' : '') + status + (edBand(d) ? '<div class="mast-band">' + edBand(d) + '</div>' : '') + '</div>' +
       (arr(d.headline_metrics).filter(function (m) { return ok(m.source_id, m.id); }).length ? '<section class="hmw"><div class="section-head"><h2>오늘의 숫자</h2><small>원자료 기준</small></div><ul class="hm" aria-label="오늘의 핵심 수치">' + arr(d.headline_metrics).filter(function (m) { return ok(m.source_id, m.id); }).slice(0, 4).map(function (m) {
       var s = srcById[m.source_id], arw = m.direction === 'up' ? '▲' : m.direction === 'down' ? '▼' : '–';
@@ -574,7 +593,7 @@
       arr(d.sources).map(function (s) {
         var L = s.license || {}, t = TRACK_OF[L.type] || '', url = safeUrl(s.source_url);
         return '<li>' + (t ? trackBadge(t) + ' ' : '') + (L.verified === false ? '<span class="bd chk">확인 중</span> ' : '') + esc(s.source_name) + ' 「' + esc(s.source_title) + '」' +
-          (url ? ' · <a href="' + esc(url) + '" target="_blank" rel="noopener">원문</a>' : '') +
+          (url ? ' · <a href="' + escRaw(url) + '" target="_blank" rel="noopener">원문</a>' : '') +
           '<span class="ln">' + licNote(L, s) + '</span></li>';
       }).join('') + '</ul>' +
       '<div class="pol">' + [P.summary, P.track_a_note && 'A: ' + P.track_a_note, P.track_b_note && 'B: ' + P.track_b_note, P.quote_limit_words && '인용은 카드당 ' + P.quote_limit_words + '단어 이내로 제한합니다.', P.contact, d.disclaimer]
