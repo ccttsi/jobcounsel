@@ -352,6 +352,64 @@ html body[data-jc-tool="interview"]{--jc-acc:var(--acc)}
   html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .lay,html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .next{animation:ivIdleTuck 1s ease-in-out both}
   html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .lay.in{animation:open .32s cubic-bezier(.2,.9,.3,1) both,ivIdleTuck 1s ease-in-out both}
 }
+/* ───── 첫 방문자 QA (2026-12-30) ───── */
+/* 넓은 화면(≥600px)에서는 자체 아이콘 단추에도 짧은 글자 라벨(자료실·이전 질문·다음 질문). 좁은 폭은 아이콘 + aria-label 유지 */
+.ib .ib-t{display:none}
+.fbar button .st-lb{display:none}
+@media (min-width:600px){
+  .ib.home{width:auto;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .ib.home .ib-t{display:inline;font-size:13px;font-weight:700;line-height:1.2;white-space:nowrap;letter-spacing:-.01em}
+  .fbar button[data-step]{gap:4px}
+  .fbar button .st-lb{display:inline;font-size:13.5px;font-weight:750;line-height:1.2;white-space:nowrap}
+}
+/* 공용 화면 설정(prefs.js) 아이콘 묶음의 이름표 — 넓은 화면에서만. 공용 버튼 자체는 건드리지 않는다 */
+.pf-cap{display:none}
+@media (min-width:900px){
+  html body[data-jc-tool="interview"] .hd>[data-jc-prefs]{margin-left:0}
+  .pf-cap{display:inline;margin-left:auto;font-size:11.5px;font-weight:650;line-height:1.2;color:var(--dim);white-space:nowrap}
+}
+/* 첫 화면 사용법 한 줄 + 출처·기준일 한 줄 */
+.use{margin:0 0 3px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+@media (min-width:900px){.use{font-size:13px}}
+.use b{color:var(--ink);font-weight:750}
+.use>b:first-child{margin-right:6px}
+.use .use-x{display:none}
+@media (min-width:900px){.use .use-x{display:inline}}
+.src{margin:0 0 6px;font-size:11.5px;line-height:1.5;color:var(--dim)}
+@media (min-width:900px){.src{font-size:12px}}
+.src b{color:var(--muted);font-weight:700;white-space:nowrap}
+.src>b:first-child{margin-right:5px}
+/* 탭 이름 아래 짧은 풀이 */
+.tabs button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:48px;padding:3px 12px;line-height:1.25}
+@media (min-width:900px){.tabs button{min-height:50px;padding:4px 13px}}
+.tabs button .tb-s{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:-.01em;color:var(--dim)}
+.tabs button[aria-selected="true"] .tb-s{color:var(--muted)}
+/* 아레나 풀이 · 현재 모드 풀이 · 압박 단계 이름 */
+.arena-note{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--dim)}
+.arena-note b{color:var(--muted);font-weight:700}
+.fbar .pos{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.25}
+.fbar .pos .pos-s{font-family:var(--sans);font-size:11.5px;font-weight:600;color:var(--dim);letter-spacing:-.01em;white-space:normal}
+@media (max-width:899px){.fbar .pos-m{font-size:16px}.fbar .pos-s{font-size:11px}.top{margin-bottom:8px}.pv{margin-bottom:2px}.qcard{margin-top:8px}.next{margin-top:10px}.fbar{padding:6px 10px}}
+.pipw{display:inline-flex;align-items:center;gap:5px;min-width:0}
+.pip-t{font-size:12px;font-weight:750;color:var(--muted);letter-spacing:-.01em}
+/* 질문 카드의 예시 골격 배지 — 손패 카드의 「예시 · 내 사실로 채우기」와 같은 색 */
+.qcard .mt .ex{margin:0;transform:rotate(-1.5deg);white-space:nowrap}
+.next{flex-wrap:wrap;row-gap:2px}
+/* 탭 본문 첫머리 한 줄 풀이 */
+.tabnote{margin:0 0 10px;font-size:13px;line-height:1.55;color:var(--muted)}
+.tabnote b{color:var(--ink);font-weight:750}
+/* 넓은 화면 판 높이 — 위쪽 안내 줄이 늘어난 만큼 app.js가 --iv-pane으로 맞춘다 */
+@media (min-width:900px){.pane{height:var(--iv-pane,calc(100dvh - 212px))}}
+/* 공용 플로팅 단추 자리: 왼쪽 목록 스크롤 아래 여백 — 마지막 카드가 단추 밑에 갇히지 않게 */
+.list-pane .scr{padding-bottom:64px;scroll-padding-bottom:64px}
+/* 넓은 화면은 목록 판 아래 40px를 비워 목록 카드가 왼쪽 아래 공용 플로팅 단추(자료실 플로우·비서) 밑에 들어가지 않게 한다 */
+@media (min-width:900px){.list-pane{padding-bottom:40px}}
+@media (max-width:899px){.list-pane.open .scr{overflow-y:auto;overscroll-behavior:contain;padding-bottom:88px}}
+/* 페이지 맨 끝 고지가 화면 아래 경계·공용 단추에 가리지 않도록 아래 여백 보강 */
+@media (max-width:899px){.wrap{padding-bottom:96px}}
+@media (min-width:900px){.wrap{padding-bottom:36px}}
+/* 넓은 화면의 안쪽 판 스크롤이 끝에서 페이지 스크롤로 이어져 하단 고지까지 닿게 한다 */
+.scr,.fbody{overscroll-behavior:auto}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
@@ -359,11 +417,14 @@ html body[data-jc-tool="interview"]{--jc-acc:var(--acc)}
 <body data-jc-tool="interview">
 <div class="wrap">
   <header class="hd">
-    <a class="ib" href="../" aria-label="자료실 첫 화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></a>
+    <a class="ib home" href="../" aria-label="자료실 첫 화면" title="자료실 첫 화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span class="ib-t" aria-hidden="true">자료실</span></a>
     <a class="brand" href="./" id="brand"><svg class="jc-hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="11" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg>면접 <span>전술 덱</span></a>
     <button type="button" class="rst" id="rst" aria-label="처음으로 — 고른 것과 타이머를 모두 비웁니다"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>처음으로</span></button>
+    <span class="pf-cap" aria-hidden="true">화면 설정 · 테마 · 글자 · 집중 보기</span>
     <span data-jc-prefs></span>
   </header>
+  <p class="use" id="use"><b>사용법</b>질문 카드를 읽고 → 숨은 의도(면접관이 확인하려는 것)를 본 뒤 → 손에 든 답변 카드 중 쓸 카드를 고릅니다.<span class="use-x"> 카드를 뒤집으면 예시 골격이 보이고, 5칸 막대는 압박 단계(1 편안 ~ 5 강압)입니다.</span></p>
+  <p class="src" id="src"><b>출처</b>질문·카드는 자료실 예시 골격 · 법령·공공 안내와 보도 16건(전체 목록은 「2026 전형 변화」 탭) · <b>기준일 2026-11-16</b></p>
   <section class="pv" id="pv">
     <button type="button" class="pv-t" id="pvT" aria-expanded="false" aria-controls="pvB">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
@@ -371,7 +432,8 @@ html body[data-jc-tool="interview"]{--jc-acc:var(--acc)}
       <span class="pv-c" id="pvL">펼치기</span>
     </button>
     <div class="pv-b" id="pvB" hidden><ul>
-      <li><b>합격을 보장하지 않습니다.</b> 카드의 문장은 자료실이 만든 예시이고, [ ] 자리는 내 사실로 채워야 완성됩니다.</li>
+      <li><b>합격을 보장하지 않습니다.</b> 카드의 문장은 자료실이 만든 예시이고, [ ] 자리는 내 사실로 채워야 완성됩니다. 질문 카드와 손패 카드의 「예시 골격」 표시가 그 예시입니다.</li>
+      <li><b>답변 카드 네 가지 —</b> 함정(쓰면 지는 답) · 방어(정석 답) · 카운터(숨은 의도를 찌르는 답) · 실드(법·직무 기준으로 되돌리는 답). 5칸 막대는 압박 단계(1 편안 ~ 5 강압)입니다.</li>
       <li><b>법률 자문이 아닙니다.</b> 법적 신호는 질문을 읽는 기준이며, 회사를 평가하는 말이 아닙니다.</li>
       <li><b>타이머는 말하기 리듬을 보는 장치입니다.</b> 시간이 지나도 막지 않고, 넘긴 시간만 기록합니다.</li>
       <li><b>입력한 내용은 없고, 고른 것은 이 화면에서만 기억합니다.</b> 서버로 보내지 않습니다.</li>

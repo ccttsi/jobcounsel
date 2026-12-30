@@ -9,7 +9,7 @@
   var mq = matchMedia('(min-width:900px)'), rm = matchMedia('(prefers-reduced-motion: reduce)');
   function still() { return rm.matches || d.documentElement.hasAttribute('data-jc-imm'); }
 
-  var TABS = [['duel', '질문 대전'], ['rq', '마지막 역질문'], ['wp', '약점 조립기'], ['tr', '2026 전형 변화']];
+  var TABS = [['duel', '질문 대전', '질문 카드에 답하기'], ['rq', '마지막 역질문', '면접 끝에 내가 묻기'], ['wp', '약점 조립기', '약점 답변 인정→전환→증명'], ['tr', '2026 전형 변화', '최근 면접 방식·근거']];
   var WHEN = [['tomorrow', '내일이다', 'duel', 'structured_bei'], ['week', '이번 주다', 'wp', ''], ['none', '아직 없다', 'tr', '']];
   var K = null, CT = {}, MODE = {}, LG = {}, PR = {};
   var UI = { tab: 'duel', when: '', arena: 'standard', mode: '', enc: '', rqT: '', wp: '', wpL: 0, len: 0 };
@@ -19,8 +19,9 @@
   fetch('./data/deck.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
     K = j; j.vocabularies.card_types.forEach(function (c) { CT[c.code] = c; }); j.vocabularies.sub_modes.forEach(function (m) { MODE[m.code] = m; });
     j.vocabularies.legal_flags.forEach(function (f) { LG[f.code] = f; }); j.vocabularies.pressure_levels.forEach(function (p) { PR[p.level] = p; });
-    readHash(); renderTop(); render();
-    $('foot').textContent = '학습·실습용 참고 자료입니다. 합격을 보장하지 않으며, 카드의 문장은 예시입니다. 법률 자문이 아닙니다. 질문·카드는 자료실이 직접 만들었고, 법령·공공 안내는 출처를 밝히며 언론 보도는 사실과 수치만 인용합니다.';
+    readHash(); renderTop(); render(); fitPane();
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(fitPane);
+    $('foot').textContent = '학습·실습용 참고 자료입니다. 합격을 보장하지 않으며, 카드의 문장은 예시입니다. 법률 자문이 아닙니다. 질문·카드는 자료실이 직접 만들었고, 법령·공공 안내는 출처를 밝히며 언론 보도는 사실과 수치만 인용합니다. 기준일 2026-11-16.';
   }).catch(function () { $('main').innerHTML = '<p class="foot">덱을 불러오지 못했습니다. 잠시 뒤 새로 고쳐 주세요.</p>'; });
 
   function readHash() {
@@ -43,7 +44,7 @@
   };
 
   function renderTop() {
-    $('tabs').innerHTML = TABS.map(function (t) { return '<button type="button" role="tab" data-tab="' + t[0] + '" aria-selected="' + (UI.tab === t[0]) + '">' + t[1] + '</button>'; }).join('');
+    $('tabs').innerHTML = TABS.map(function (t) { return '<button type="button" role="tab" data-tab="' + t[0] + '" aria-selected="' + (UI.tab === t[0]) + '"><span class="tb-l">' + t[1] + '</span><small class="tb-s">' + t[2] + '</small></button>'; }).join('');
     $('when').innerHTML = '<span>면접이 언제인가요</span>' + WHEN.map(function (w) { return '<button type="button" data-when="' + w[0] + '" aria-pressed="' + (UI.when === w[0]) + '">' + w[1] + '</button>'; }).join('');
   }
   function render() {
@@ -55,20 +56,30 @@
     writeHash();
   }
 
+  /* 넓은 화면 판 높이: 위쪽 안내(사용법·출처·탭)가 몇 줄로 접히든 남는 화면 높이에 판을 맞춘다 */
+  function fitPane() {
+    if (!mq.matches) { d.documentElement.style.removeProperty('--iv-pane'); return; }
+    var m = $('main'); if (!m) return;
+    var top = m.getBoundingClientRect().top + (window.pageYOffset || 0);
+    var h = Math.max(360, Math.round(window.innerHeight - top - 40));
+    d.documentElement.style.setProperty('--iv-pane', h + 'px');
+  }
   /* ───── 질문 대전 ───── */
   function list() { return K.encounters.filter(function (e) { return e.arena === UI.arena && (!UI.mode || e.sub_mode === UI.mode); }); }
   function duelHtml() {
     var A = K.vocabularies.arenas, M = K.vocabularies.sub_modes.filter(function (m) { return m.arena === UI.arena; });
-    var h = '<div class="two"><section class="box pane list-pane" id="lp" data-jc-layer="#lp.open" aria-label="질문 카드 목록"><div class="ph"><div class="chips">' + A.map(function (a) { return '<button type="button" data-arena="' + a.code + '" aria-pressed="' + (UI.arena === a.code) + '">' + esc(a.label) + '</button>'; }).join('') + '</div>';
-    h += '<div class="chips"><button type="button" data-mode="" aria-pressed="' + !UI.mode + '">모든 모드</button>' + M.map(function (m) { var n = K.encounters.filter(function (e) { return e.sub_mode === m.code; }).length; return '<button type="button" data-mode="' + m.code + '" aria-pressed="' + (UI.mode === m.code) + '" title="' + esc(m.one_line) + '">' + esc(m.label) + '<small>' + n + '</small></button>'; }).join('') + '</div></div>';
+    var curA = A.filter(function (a) { return a.code === UI.arena; })[0] || A[0];
+    var h = '<div class="two"><section class="box pane list-pane" id="lp" data-jc-layer="#lp.open" aria-label="질문 카드 목록"><div class="ph"><div class="chips">' + A.map(function (a) { return '<button type="button" data-arena="' + a.code + '" aria-pressed="' + (UI.arena === a.code) + '" title="' + esc(a.one_line) + '">' + esc(a.label) + '</button>'; }).join('') + '</div>';
+    h += '<div class="chips"><button type="button" data-mode="" aria-pressed="' + !UI.mode + '">모든 모드</button>' + M.map(function (m) { var n = K.encounters.filter(function (e) { return e.sub_mode === m.code; }).length; return '<button type="button" data-mode="' + m.code + '" aria-pressed="' + (UI.mode === m.code) + '" title="' + esc(m.one_line) + '">' + esc(m.label) + '<small>' + n + '</small></button>'; }).join('') + '</div>';
+    h += '<p class="arena-note"><b>' + esc(curA.label) + '</b> — ' + esc(curA.one_line) + '</p></div>';
     h += '<div class="scr" id="encL">' + rowsHtml() + '</div></section>';
-    h += '<section class="box pane field" aria-label="이번 턴"><div class="fbar"><button type="button" class="lst" data-lst>목록</button><button type="button" data-step="-1" aria-label="이전 질문">‹</button><span class="pos num" id="pos"></span><button type="button" data-step="1" aria-label="다음 질문">›</button></div><div class="fbody" id="turn"></div><div class="tdock" id="tdock" hidden></div></section></div>';
+    h += '<section class="box pane field" aria-label="이번 턴"><div class="fbar"><button type="button" class="lst" data-lst>목록</button><button type="button" data-step="-1" aria-label="이전 질문">‹<span class="st-lb" aria-hidden="true">이전 질문</span></button><span class="pos" id="pos"></span><button type="button" data-step="1" aria-label="다음 질문"><span class="st-lb" aria-hidden="true">다음 질문</span>›</button></div><div class="fbody" id="turn"></div><div class="tdock" id="tdock" hidden></div></section></div>';
     return h;
   }
   function rowsHtml() {
     return list().map(function (e) { return '<button type="button" class="row" data-enc="' + e.id + '" aria-current="' + (UI.enc === e.id) + '" style="--c:' + (e.legal_flag === 'violation_alert' ? 'var(--alert)' : e.legal_flag === 'caution' ? 'var(--warn)' : 'transparent') + '"><span class="no" aria-hidden="true"></span><span class="nm">' + esc(e.question.length > 40 ? e.question.slice(0, 40) + '…' : e.question) + '<small>' + esc(MODE[e.sub_mode].label) + ' · ' + e.time_limit_sec + '초</small></span><span class="lg" aria-hidden="true"></span></button>'; }).join('');
   }
-  function pips(n) { var h = '<span class="pips" aria-label="압박 ' + n + '단계 · ' + esc((PR[n] || {}).label || '') + '">'; for (var i = 1; i <= 5; i++) h += '<i class="' + (i <= n ? 'on' : '') + '"></i>'; return h + '</span>'; }
+  function pips(n) { var P = PR[n] || {}; var h = '<span class="pipw" title="압박 ' + n + '단계 — 면접관이 얼마나 파고드는지(1 편안 ~ 5 강압)"><span class="pips" aria-hidden="true">'; for (var i = 1; i <= 5; i++) h += '<i class="' + (i <= n ? 'on' : '') + '"></i>'; h += '</span><span class="pip-t">압박 ' + n + '단계 · ' + esc(P.label || '') + (P.one_line ? ' — ' + esc(P.one_line) : '') + '</span></span>'; return h; }
   function canFlip(e, i) {
     var c = e.hand_cards[i].card_type, f = TURN.flip, has = function (t) { return e.hand_cards.some(function (x, j) { return x.card_type === t && f.indexOf(j) > -1; }); };
     if (!TURN.intent) return false;
@@ -80,9 +91,9 @@
   function drawTurn(fresh) {
     var e = encById(UI.enc); if (!e) return;
     var L = list(), idx = L.indexOf(e);
-    $('pos').textContent = (idx + 1) + ' / ' + L.length + ' · ' + MODE[e.sub_mode].label;
-    var h = '<article class="qcard' + (fresh && !still() ? ' land' : '') + '"><p class="mt"><span class="mode">' + esc(e.interviewer) + '</span>' + pips(e.pressure_level) + '<span class="num">' + e.time_limit_sec + '초</span>' + (e.legal_flag !== 'ok' ? '<span class="flag ' + e.legal_flag + '">' + esc(LG[e.legal_flag].label) + '</span>' : '') + '</p><h2>「' + esc(e.question) + '」</h2><p class="ctx">' + esc(e.context) + '</p></article>';
-    if (!TURN.intent) h += '<button type="button" class="next" data-intent>숨은 의도 보기 <span>그다음 손에 든 카드</span></button>';
+    $('pos').innerHTML = '<span class="pos-m num">' + (idx + 1) + ' / ' + L.length + ' · ' + esc(MODE[e.sub_mode].label) + '</span><small class="pos-s">' + esc(MODE[e.sub_mode].one_line) + '</small>';
+    var h = '<article class="qcard' + (fresh && !still() ? ' land' : '') + '"><p class="mt"><span class="mode">' + esc(e.interviewer) + '</span>' + pips(e.pressure_level) + '<span class="num">' + e.time_limit_sec + '초</span>' + (e.legal_flag !== 'ok' ? '<span class="flag ' + e.legal_flag + '">' + esc(LG[e.legal_flag].label) + '</span>' : '') + '<span class="ex qex" title="질문과 카드 문장은 자료실이 만든 예시 골격입니다. [ ] 자리는 내 사실로 채웁니다.">예시 골격</span></p><h2>「' + esc(e.question) + '」</h2><p class="ctx">' + esc(e.context) + '</p></article>';
+    if (!TURN.intent) h += '<button type="button" class="next" data-intent>숨은 의도 보기 <span>면접관이 확인하려는 것 → 답변 카드 3~4장</span></button>';
     else {
       h += '<div class="lay' + (TURN.introJust ? ' in' : '') + '"><h3>숨은 의도 · 면접관이 확인하려는 것</h3><p>' + esc(e.hidden_intent) + '</p><p style="color:var(--muted)"><b style="color:var(--ink)">좋은 답이 보여 줄 것</b> · ' + esc(e.answer_goal) + '</p></div>';
       if (e.legal_flag !== 'ok') h += '<div class="law" style="--c:' + (e.legal_flag === 'violation_alert' ? 'var(--alert)' : 'var(--warn)') + '"><h3>' + esc(LG[e.legal_flag].label) + ' · ' + esc(LG[e.legal_flag].one_line) + '</h3><p>' + esc(e.legal_basis) + '</p><p class="can"><b>지원자가 할 수 있는 일</b> · ' + esc(e.legal_note) + '</p><p class="nl">질문을 읽는 기준이며 회사 평가가 아닙니다. 법률 자문이 아닙니다.</p></div>';
@@ -143,7 +154,7 @@
     d.body.classList.toggle('tdock-on', lift > 0);
   }
   /* 창 크기가 바뀌면 형광펜 도구가 스스로 다시 앉는다 — 판이 열려 있으면 그 뒤에 한 번 더 맞춘다 */
-  addEventListener('resize', function () { if (d.body.classList.contains('tdock-on')) setTimeout(syncDock, 60); });
+  addEventListener('resize', function () { if (d.body.classList.contains('tdock-on')) setTimeout(syncDock, 60); fitPane(); });
   /* 답변 시간 조절: 고른 길이에 맞춰 도입·사례·연결을 같은 비율로 늘리거나 줄인다(데이터는 그대로) */
   function pace(e) {
     var p0 = e.hand_cards[TURN.timerCard].pace_split, base = e.time_limit_sec, T = UI.len || base;
@@ -187,7 +198,7 @@
   function rqHtml() {
     if (rqFirst && !mq.matches && !UI.rqT) UI.rqT = K.vocabularies.company_types[0]; rqFirst = false;
     var types = K.vocabularies.company_types, L = K.reverse_questions.filter(function (r) { return !UI.rqT || r.company_type === UI.rqT; });
-    var h = '<section class="box pane"><div class="ph"><div class="chips"><button type="button" data-rqt="" aria-pressed="' + !UI.rqT + '">모든 기업 유형</button>' + types.map(function (t) { return '<button type="button" data-rqt="' + esc(t) + '" aria-pressed="' + (UI.rqT === t) + '">' + esc(t) + '</button>'; }).join('') + '</div></div><div class="scr"><div class="rq">';
+    var h = '<section class="box pane"><div class="ph"><div class="chips"><button type="button" data-rqt="" aria-pressed="' + !UI.rqT + '">모든 기업 유형</button>' + types.map(function (t) { return '<button type="button" data-rqt="' + esc(t) + '" aria-pressed="' + (UI.rqT === t) + '">' + esc(t) + '</button>'; }).join('') + '</div></div><div class="scr"><p class="tabnote"><b>마지막 역질문</b> — 면접 마지막 1분에 지원자가 면접관에게 묻는 질문입니다. 기업 유형별로 「쓸 때」와 「쓰지 말아야 할 때」를 같이 봅니다.</p><div class="rq">';
     h += L.map(function (r) { return '<article class="rqc"><p class="av"><b>쓰지 말아야 할 때</b> · ' + esc(r.avoid_when) + '</p><span class="ex">' + esc(r.company_type) + ' · 예시</span><h4>' + slots(r.question) + '</h4><dl><dt>확인</dt><dd>' + esc(r.verifies) + '</dd><dt>효과</dt><dd>' + esc(r.why_effect) + '</dd><dt>쓸 때</dt><dd>' + esc(r.when_to_use) + '</dd></dl></article>'; }).join('');
     return h + '</div></div></section>';
   }
@@ -199,7 +210,7 @@
   }
   function wpBody(anim) {
     var w = K.weakness_presets.filter(function (x) { return x.id === UI.wp; })[0];
-    if (!w) return '<p class="foot" style="margin:0">상황을 고르면 흔한 실수를 먼저 보고, 인정 → 전환 → 증명 세 칸을 차례로 조립합니다.</p>';
+    if (!w) return '<p class="tabnote"><b>약점 조립기</b> — 면접에서 나오는 약점·공백기 질문에 「인정 → 전환 → 증명」 세 칸으로 답변을 만듭니다. 위에서 내 상황을 고르면 흔한 실수를 먼저 보여 줍니다.</p>';
     var h = '<div class="law" style="--c:var(--warn);margin-top:0"><h3>먼저 · 흔한 실수</h3><p>' + esc(w.avoid) + '</p></div><div class="steps">';
     WS.forEach(function (s, i) { var on = i < UI.wpL; h += '<div class="step' + (on ? '' : ' wait') + '"><h4>' + (i + 1) + ' · ' + s[1] + ' <span style="font-weight:600;color:var(--dim)">' + s[2] + '</span></h4><p>' + (on ? slots(w.steps[s[0]]) : '…') + '</p></div>'; });
     h += '</div>';
@@ -211,7 +222,7 @@
   var CF = { statute: '법령', public_standard: '공공 표준', reported: '보도', single_source: '한 출처에서만 확인됨' };
   function trHtml() {
     var S = {}; K.sources.forEach(function (s) { S[s.id] = s; });
-    var h = '<section class="box pane"><div class="scr" style="padding:14px"><div class="tr">';
+    var h = '<section class="box pane"><div class="scr" style="padding:14px"><p class="tabnote"><b>2026 전형 변화</b> — 2026년 면접 전형의 변화 11건과 그 근거입니다. 배지에 근거 종류(법령·공공 표준·보도)와 기준일을 표시합니다. <span style="color:var(--dim)">카드를 누르면 펼쳐집니다.</span></p><div class="tr">';
     h += K.trends_2026.map(function (t) { return '<details class="trc"' + (mq.matches ? ' open' : '') + '><summary><span class="cf ' + t.confidence + '">' + esc(CF[t.confidence] || t.confidence) + ' · ' + esc(t.as_of) + '</span><h4>' + esc(t.title) + '</h4></summary><p>' + esc(t.fact) + '</p><p>' + esc(t.evidence) + '</p><p class="im"><b>준비할 것</b> · ' + esc(t.implication) + '</p>' + (t.confidence === 'single_source' ? '<p style="color:var(--warn)">한 출처에서만 확인된 내용입니다. 지원하는 공고 원문에서 다시 확인하세요.</p>' : '') + '<p style="font-size:12px">출처 ' + t.source_ids.map(function (i) { return esc((S[i] || {}).publisher || i); }).join(' · ') + '</p></details>'; }).join('');
     h += '</div><p class="foot" style="margin-top:14px"><b>출처와 한계</b></p><ol class="src">' + K.sources.map(function (s) { return '<li>' + esc(s.publisher) + ' · ' + esc(s.name) + ' (' + esc(s.as_of) + ') <a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">원문 ↗</a></li>'; }).join('') + '</ol>';
     return h + '</div></section>';
@@ -248,7 +259,7 @@
   function openList() { var lp = $('lp'); if (!lp || mq.matches) return; lp.classList.add('open'); scrim = d.createElement('div'); scrim.className = 'scrim'; d.body.appendChild(scrim); d.documentElement.style.overflow = 'hidden'; var c = lp.querySelector('[aria-current="true"]'); if (c) c.scrollIntoView({ block: 'center' }); }
   function closeList() { var lp = $('lp'); if (lp) lp.classList.remove('open'); if (scrim) { scrim.remove(); scrim = null; } d.documentElement.style.overflow = ''; }
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeList(); });
-  $('pvT').addEventListener('click', function () { var o = $('pvB').hidden; $('pvB').hidden = !o; this.setAttribute('aria-expanded', String(o)); $('pvL').textContent = o ? '접기' : '펼치기'; });
+  $('pvT').addEventListener('click', function () { var o = $('pvB').hidden; $('pvB').hidden = !o; this.setAttribute('aria-expanded', String(o)); $('pvL').textContent = o ? '접기' : '펼치기'; fitPane(); });
   $('rst').addEventListener('click', function () { stopTimer(); TM = null; closeList(); UI = { tab: 'duel', when: '', arena: 'standard', mode: '', enc: '', rqT: '', wp: '', wpL: 0, len: 0 }; try { sessionStorage.removeItem('jc-iv-len'); } catch (_) {} TURN = { intent: false, flip: [], timerCard: -1 }; renderTop(); render(); window.scrollTo(0, 0); });
-  if (mq.addEventListener) mq.addEventListener('change', closeList);
+  if (mq.addEventListener) mq.addEventListener('change', function () { closeList(); fitPane(); });
 })();
