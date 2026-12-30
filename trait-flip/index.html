@@ -83,6 +83,11 @@ a{color:inherit}
   .rst:hover{border-color:transparent}.rst:hover::before{border-color:var(--acc)}
   .rst svg{position:relative;width:16px;height:16px}
 }
+/* 아주 좁은 화면(≤400px, 360px 안드로이드 등): 머리말 브랜드가 「장점 ↔ 단점 / 뒤집기」로 두 줄 접히지 않도록 장식 아이콘을 접고 글자만 한 줄로 맞춘다 */
+@media (max-width:400px){
+  .brand svg{display:none}
+  .brand .jc-tt{font-size:13px;letter-spacing:-.05em}
+}
 
 /* ---------- 이용 안내 ---------- */
 .pv{margin:0 0 4px}
@@ -95,7 +100,7 @@ a{color:inherit}
 @media (min-width:900px){.pv-b ul{grid-template-columns:1fr 1fr;column-gap:24px}}
 .pv-b li{position:relative;padding-left:16px;font-size:14px;line-height:1.65;color:var(--muted)}
 .pv-b li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
-.pv-b li b{color:var(--ink)}
+.pv-b li b{color:var(--ink);margin-right:.32em}
 
 .lead{margin:8px 0 10px;font-size:14px;line-height:1.55;color:var(--muted)}
 .lead b{color:var(--ink);font-weight:750}
@@ -156,8 +161,11 @@ a{color:inherit}
 
 /* 결과 */
 .res-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:12px 0 6px}
-.res-h b{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
-.res-h span{font-size:12.5px;color:var(--dim)}
+.res-h b{font-size:15px;font-weight:800;letter-spacing:0;line-height:1.5;padding-left:2px}
+.res-h>span{font-size:12.5px;color:var(--dim)}
+/* 결과 제목의 낫표 — 굵은 본문 글자에 묻혀 잘린 따옴표처럼 보이지 않게 조금 옅은 무게·강조색으로 떼어 놓는다 */
+.res-h .qb{font-weight:700;color:var(--acc);padding:0 1px}
+.res-h .qt{color:var(--acc)}
 .res{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 @media (min-width:900px){.res{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .rc{border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:var(--shadow);padding:9px 12px;min-width:0;contain:layout paint}
@@ -227,12 +235,13 @@ a{color:inherit}
 
 .foot{margin:18px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:12px;line-height:1.6;color:var(--dim)}
 .foot b{color:var(--muted)}
+.foot b.ft{margin-right:.5em}
 .err{padding:16px;border:1px dashed var(--line-2);border-radius:12px;font-size:13.5px;color:var(--muted)}
 
 html[data-jc-imm] .chips,html[data-jc-imm] .trail{display:none}
 @media (max-width:600px){
   .lead{display:none}
-  .res-h span{display:none}
+  .res-h>span{display:none}
   .chips .chip:nth-child(n+7){display:none}
   .rc{padding:10px 11px}
   .start{padding:10px 12px}
@@ -287,15 +296,17 @@ html[data-jc-imm] .chips,html[data-jc-imm] .trail{display:none}
 .start .bdg.w{background:var(--weak)}
 .start .bdg.s{background:var(--strong)}
 :root[data-theme="dark"] .start .bdg{color:#16121a}
-.sc-top h2{font-family:var(--tf-f);font-weight:700;font-size:44px;line-height:.9;letter-spacing:0;margin-top:2px}
+/* 손글씨 Dongle은 자간 0이면 획이 서로 닿아(「책임」·「강하」 등) 겹쳐 보인다 — 획 사이를 띄우는 자간 .05em */
+.sc-top h2{font-family:var(--tf-f);font-weight:700;font-size:44px;line-height:.9;letter-spacing:.05em;margin-top:2px}
 .sc-brief{margin-top:2px}
 /* 결과 조각 — 작은 말과 키워드 */
 .rc{padding:14px 16px 12px}
-.kw{font-family:var(--tf-f);font-weight:700;font-size:31px;line-height:1;letter-spacing:0}
+.kw{font-family:var(--tf-f);font-weight:700;font-size:31px;line-height:1;letter-spacing:.05em}
 .kw .ar{display:none}
 .rc-h .kind{width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center;font-family:var(--tf-f);font-size:21px;font-weight:700;letter-spacing:0;line-height:1;background:var(--strong);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
 :root[data-theme="dark"] .rc-h .kind{color:#16121a}
 .rc:has(.qq) .rc-h .kind{background:var(--weak)}
+.rc-h .kind .tx,.start .bdg .tx{letter-spacing:.05em}
 .rc-h .kind{transition:transform .35s cubic-bezier(.3,1.2,.4,1)}
 .rc:hover .rc-h .kind{transform:perspective(400px) rotateY(180deg)}
 /* 왼쪽 막대 대신 점선 땀 상자 */
@@ -472,7 +483,7 @@ html[data-jc-imm] .chips,html[data-jc-imm] .trail{display:none}
   </div>
 
   <p class="foot">
-    <b>만든 자료</b> 성격·업무 태도 낱말과 전환 문장·면접 방어 예시는 이 자료실이 직접 설계해 쓴 것입니다(외부 교재·자소서·채용 사이트 문장을 옮기지 않음). 낱말 <b id="fN1">506</b>개 · 전환 <b id="fN2">1,506</b>장. <b>주의</b> 지원 결과를 보장하지 않으며, 지원 직무와 본인 경험에 맞게 다시 쓰는 재료입니다. 2026-12-04 작성.
+    <b class="ft">만든 자료</b> 성격·업무 태도 낱말과 전환 문장·면접 방어 예시는 이 자료실이 직접 설계해 쓴 것입니다(외부 교재·자소서·채용 사이트 문장을 옮기지 않음). 낱말 <b id="fN1">506</b>개 · 전환 <b id="fN2">1,506</b>장. <b class="ft">주의</b> 지원 결과를 보장하지 않으며, 지원 직무와 본인 경험에 맞게 다시 쓰는 재료입니다. 2026-12-04 작성.
   </p>
 </div>
 
@@ -489,6 +500,16 @@ html[data-jc-imm] .chips,html[data-jc-imm] .trail{display:none}
   function iniKey(ch){return {'ㄲ':'ㄱ','ㄸ':'ㄷ','ㅃ':'ㅂ','ㅆ':'ㅅ','ㅉ':'ㅈ'}[ch]||ch;}
 
   function num(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+  /* 조사 받침 — 마지막 글자의 받침(종성) 유무로 이/가, 은/는, 을/를을 고른다.
+     한글은 종성 번호, 숫자는 읽는 소리(0·1·3·6·7·8은 받침 있음), 영문은 l·m·n만 받침 있음(이메일·팀) */
+  function josa(w,withB,noB){
+    var s=String(w==null?'':w).replace(/[^0-9A-Za-z\uAC00-\uD7A3]+$/,'');
+    var ch=s.charAt(s.length-1), c=ch?ch.charCodeAt(0):0, has=false;
+    if(c>=0xAC00&&c<=0xD7A3) has=((c-0xAC00)%28)!==0;
+    else if(ch>='0'&&ch<='9') has='013678'.indexOf(ch)>=0;
+    else if(/[A-Za-z]/.test(ch)) has='lmn'.indexOf(ch.toLowerCase())>=0;
+    return has?withB:noB;
+  }
   function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
   function norm(s){return String(s==null?'':s).toLowerCase().replace(/[\s\u00b7.,'"“”‘’~!?()\[\]{}<>·ㆍ]/g,'')}
 
@@ -616,9 +637,15 @@ html[data-jc-imm] .chips,html[data-jc-imm] .trail{display:none}
     box.innerHTML=''; head.innerHTML='';
     if(!D||!BY[st.node]) return;
     var list=cards(), n=BY[st.node];
-    var h=el('b',null, st.mode==='w2s'
-      ? ('「'+n.label+'」에서 펼친 장점 '+list.length+'가지')
-      : ('「'+n.label+'」이 면접에서 지적받을 지점 '+list.length+'가지'));
+    var h=el('b');
+    /* 따옴표 안 낱말을 따로 감싸 결과 제목의 낫표가 잘린 따옴표처럼 보이지 않게 하고,
+       뒤에 붙는 조사는 낱말 끝소리의 받침에 따라 이/가를 고른다(「책임감이 강하다」가·「책임감」이) */
+    h.appendChild(el('span','qb','「'));
+    h.appendChild(el('span','qt',n.label));
+    h.appendChild(el('span','qb','」'));
+    h.appendChild(document.createTextNode(st.mode==='w2s'
+      ? ('에서 펼친 장점 '+list.length+'가지')
+      : (josa(n.label,'이','가')+' 면접에서 지적받을 지점 '+list.length+'가지')));
     var s=el('span',null,'카드의 키워드를 누르면 그 낱말에서 반대 방향으로 이어집니다');
     head.appendChild(h); head.appendChild(s);
 
@@ -791,7 +818,7 @@ html[data-jc-imm] .chips,html[data-jc-imm] .trail{display:none}
     var hit=find(q,6);
     var wrap=el('div','sug');
     if(!hit.length){
-      wrap.appendChild(el('div','sl','「'+q+'」는 어휘망에 없습니다. 비슷한 낱말을 눌러 보세요 — '+ALL.filter(function(n){return n.hot}).slice(0,4).map(function(n){return n.label}).join(' · ')));
+      wrap.appendChild(el('div','sl','「'+q+'」'+josa(q,'은','는')+' 어휘망에 없습니다. 비슷한 낱말을 눌러 보세요 — '+ALL.filter(function(n){return n.hot}).slice(0,4).map(function(n){return n.label}).join(' · ')));
       box.appendChild(wrap); return;
     }
     hit.forEach(function(it){
