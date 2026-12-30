@@ -158,7 +158,7 @@
     var h = '';
     if (S.mod === 'scan') {
       var s = D.scan.scenes[S.scene];
-      h = monHTML(s, false);
+      h = pickedHTML() + monHTML(s, false);
       $('fsBtn').hidden = false;
     } else if (S.mod === 'cut') {
       var k = kept(), names = k.map(function (x) { return '<span class="wf-chip">' + esc(x.name) + '</span>'; }).join('');
@@ -859,6 +859,10 @@
     $('wk').className = 'wk wk-' + S.mod;
     if (coach) { renderCourse(); fitTop(); return; }
     renderHeads(); renderBin(); renderView(); renderInsp(); renderTline(); fitTop();
+    /* 단계를 바꾸면 각 칸의 안쪽 스크롤을 처음으로 되돌린다 — 소재 컷에서 내려 둔 스크롤이
+       트랙 조립의 6트랙 목록에 남아 첫 항목(문제 정의) 윗부분을 잘라 먹던 문제(12-31). */
+    var bp = q('.bin .p-bd'); if (bp) bp.scrollTop = 0;
+    $('view').scrollTop = 0; $('tline').scrollTop = 0;
   }
 
   /* ── 손짓 ─────────────────────────────────────────── */
