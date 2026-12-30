@@ -174,14 +174,14 @@ a{color:inherit}
 .p-hd .sp{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--dim);white-space:nowrap}
 .p-hd .lnk{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 12px;border-radius:11px;font-size:13.5px;font-weight:750;color:var(--acc);border:1px solid var(--line-2);background:var(--bg)}
 .p-hd .lnk svg{width:15px;height:15px}
-@media (max-width:720px){.p-hd .lnk .lb{display:none}.p-hd .lnk{padding:0 10px;min-width:44px;justify-content:center}.p-hd{gap:6px;padding:4px 12px}.p-hd .sp{gap:6px}.p-hd .tc{font-size:12px}}
+@media (max-width:599px){.p-hd .lnk .lb{display:none}.p-hd .lnk{padding:0 10px;min-width:44px;justify-content:center}.p-hd{gap:6px;padding:4px 12px}.p-hd .sp{gap:6px}.p-hd .tc{font-size:12px}}
 .p-bd{min-height:0;flex:1 1 auto;overflow:auto;overscroll-behavior:contain;padding:6px 16px 16px}
 .bin .p-bd{padding:2px 16px 10px}
-@media (min-width:900px){.wk{height:calc(100dvh - var(--top,216px));min-height:430px}}
+@media (min-width:900px){.wk{height:calc(100dvh - var(--top,216px) - 80px);min-height:360px}}
 @media (min-width:900px){.wk.wk-cut,.wk.wk-story{grid-template-rows:minmax(0,1fr) 112px}}
 @media (min-width:1240px){
   .wk{display:grid;grid-template-columns:296px minmax(0,1fr) 356px;grid-template-rows:minmax(0,1fr) 154px;
-      grid-template-areas:"bin viewer insp" "tline tline tline";gap:16px;height:calc(100dvh - var(--top,216px))}
+      grid-template-areas:"bin viewer insp" "tline tline tline";gap:16px;height:calc(100dvh - var(--top,216px) - 80px)}
   .bin{grid-area:bin}.viewer{grid-area:viewer}.insp{grid-area:insp}.tline{grid-area:tline}
   .wk>.pane{height:100%}
 }
@@ -470,7 +470,7 @@ textarea.ta:focus{outline:2px solid var(--acc);border-color:var(--acc)}
   .crs{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.9fr);
        grid-template-rows:auto minmax(0,1fr);
        grid-template-areas:"head head head" "course ops diff";align-items:stretch;
-       height:calc(100dvh - var(--top,216px));gap:16px}
+       height:calc(100dvh - var(--top,216px) - 80px);gap:16px}
   .crs-course,.crs-side{align-self:stretch;min-height:0;overflow:auto;overscroll-behavior:contain}
   .crs-h{grid-area:head}.crs-course{grid-area:course}.crs-side.ops{grid-area:ops}.crs-side.diff{grid-area:diff}
   .crs-tabs{display:none}
@@ -588,6 +588,68 @@ html[data-jc-imm] .wk{height:auto}
    새 덩어리를 opacity 0에서 0.34초에 걸쳐(칸마다 34ms씩 늦게) 띄우므로 그대로 두면 전환 직후 세 칸이
    모두 빈다 — 2026-12-26 CDP 프레임 실측: 잉크 30.40%→0.40%(1280)·65.90%→0.56%(390). */
 #main .jc-in{animation:none!important}
+/* ───── 첫 방문자 QA (2026-12-30) ───── */
+/* 1) 첫 화면 한 줄 — 무엇을 넣으면 무엇이 나오는지 + 출처·기준 한 줄 */
+.hero .hsub{min-width:0;display:grid;gap:4px}
+.hero .src{margin:0;font-size:12px;line-height:1.5;color:var(--dim)}
+.hero .src b{margin-right:5px;font-weight:700;color:var(--muted);white-space:nowrap}
+@media (min-width:900px){.hero .src{font-size:12.5px}}
+/* 2) 단계 탭 이름 아래 짧은 풀이 */
+.mods button{flex-direction:column;justify-content:center;gap:1px;line-height:1.1;padding:4px 12px}
+.mods button .tb-s{display:block;font-family:var(--sans);font-size:11px;font-weight:650;letter-spacing:-.01em;color:var(--dim);white-space:nowrap}
+.mods button[aria-selected="true"] .tb-s{color:var(--film-dim)}
+/* 넓은 화면은 머리·탭 여백을 조금 줄여 작업대 높이를 남긴다 */
+@media (min-width:900px){.hd{padding:4px 0}.hero{padding:6px 0 2px;align-items:center}.stepbar{padding:6px 0 8px}}
+@media (max-width:599px){.mods button{padding:3px 4px;gap:0}.mods button .tb-s{font-size:10px}}
+/* 3) 머리말 — 홈 글자 라벨(≥600px) · 공용 화면 설정 묶음 이름표(≥900px) */
+.ib .ib-t{display:none}
+@media (min-width:600px){
+  .ib.home{width:auto;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .ib.home .ib-t{display:inline;font-size:13px;font-weight:700;line-height:1.2;white-space:nowrap;letter-spacing:-.01em}
+}
+.pf-cap{display:none}
+@media (min-width:900px){.pf-cap{display:inline;font-size:11.5px;font-weight:650;line-height:1.2;color:var(--dim);white-space:nowrap}}
+/* 4) 칸 머리 부제·예시 배지 */
+.p-hd .hd-s{min-width:0;font-size:11.5px;font-weight:650;color:var(--dim);letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-hd .badge.ex{color:#8a5a00;background:rgba(255,214,0,.20);font-size:12px;padding:2px 8px}
+:root[data-theme="dark"] .p-hd .badge.ex{color:#f0c56a}
+/* 5) 소재 후보 — 이름 + 종류·내 몫 두 줄 구조로 말줄임 없이 */
+.clip-src .tw{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.clip-src .t{white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;overflow-wrap:anywhere;line-height:1.3;font-size:14.5px}
+.clip-src .m{white-space:normal;font-size:12px;line-height:1.3}
+/* 6) 고른 소재 줄 — 소재 컷에서 고른 것이 트랙 조립·검문소에도 이어짐을 보인다 */
+.picked{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;border:1px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--bg);font-size:12.5px;line-height:1.45}
+.picked.empty{border-style:dashed}
+.picked .pk-k{flex:none;font-weight:800;color:var(--ink)}
+.picked .pk-msg{min-width:0;color:var(--muted)}
+.picked .pk-list{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.picked .pk-ch{display:inline-flex;align-items:center;min-height:22px;padding:0 8px;border-radius:6px;background:var(--acc-soft);color:var(--acc);font-size:12px;font-weight:750}
+.picked .pk-go{margin-left:auto;flex:none;min-height:34px;padding:0 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--panel);color:var(--acc);font-size:12.5px;font-weight:750;white-space:nowrap}
+@media (max-width:599px){.picked .pk-go{min-height:44px;padding:0 12px}}
+/* 7) 좁은 폭 타임라인 — 칸 이름을 두 줄로 접어 잘리지 않게 */
+@media (max-width:599px){
+  .tl-stage{grid-template-rows:auto minmax(44px,auto) 44px}
+  .tl-row .sc{height:auto;min-height:44px;padding:3px 0}
+  .tl-row .sc b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.12}
+  .tl-row .sc small{line-height:1.15}
+}
+/* 8) 넓은 화면의 작업대·설계표 높이는 위 규칙에서 80px를 빼 공용 플로팅 단추 자리를 비운다(--top은 app.js fitTop이 머리 높이로 맞춤) */
+@media (min-width:900px){.viewer .p-bd>.mon{flex:1 0 auto}}
+/* 세로로 짧은 넓은 화면은 모니터 안쪽 여백을 줄여 질문·읽는 사람 줄까지 한눈에 남긴다 */
+@media (min-width:900px) and (max-height:780px){
+  .p-hd{min-height:46px}
+  .viewer .p-bd{padding:4px 16px 8px;gap:8px}
+  .viewer .p-bd>.mon{padding:6px 8px;gap:6px}
+  .viewer .p-bd>.mon .mon-frame{min-height:128px;padding:8px 12px}
+  .viewer .p-bd>.mon .mon-ask{line-height:1.4}
+  .viewer .p-bd>.mon .mon-cap{line-height:1.4}
+}
+/* 9) 페이지 끝 고지·상담사 보기 마지막 줄이 공용 단추·화면 아래 경계에 가리지 않게 */
+.wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+@media (min-width:900px){.wrap{padding-bottom:calc(92px + env(safe-area-inset-bottom))}}
+@media (min-width:1240px){.crs-course,.crs-side{padding-bottom:12px}}
+/* 넓은 화면은 「이어 보기」 줄도 공용 플로팅 단추 자리 아래에서 시작한다 */
+@media (min-width:900px){#main+.jc-next{margin-top:84px}}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
@@ -595,27 +657,31 @@ html[data-jc-imm] .wk{height:auto}
 <body data-jc-tool="portfolio">
 <div class="wrap">
   <header class="hd">
-    <a class="ib" href="../" aria-label="자료실 첫 화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></a>
+    <a class="ib home" href="../" aria-label="자료실 첫 화면" title="자료실 첫 화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span class="ib-t" aria-hidden="true">자료실</span></a>
     <a class="brand" href="./"><svg class="jc-hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.75" y="5" width="18.5" height="14" rx="2.4"/><path d="M2.75 9.5h18.5M6.6 12.4v3.4M10.2 12.4v3.4M13.8 12.4v3.4M17.4 12.4v3.4"/></svg><span class="jc-tt">포트폴리오 <span>편집실</span></span></a>
     <span class="grow"></span>
     <div class="mode" role="tablist" aria-label="보기 방식">
       <button type="button" role="tab" id="modeCreator" aria-selected="true"><span class="lg">만드는 사람</span><span class="sm">만들기</span></button>
       <button type="button" role="tab" id="modeCoach" aria-selected="false"><span class="lg">상담사·강사</span><span class="sm">강사</span></button>
     </div>
+    <span class="pf-cap" aria-hidden="true">화면 설정 · 테마 · 글자 · 집중 보기</span>
     <span data-jc-prefs></span>
   </header>
 
   <section class="hero">
     <h1>포트폴리오 <em>편집실</em></h1>
-    <p class="lead">90초 스캔 → 소재 5개 → 6트랙 → 검문. 로그인 없이, 입력은 화면에만.</p>
+    <div class="hsub">
+      <p class="lead">내 경험을 고르고 한 문장씩 쓰면 — 90초 시선·소재 3~5개·6트랙 스토리·검문 결과. 로그인 없이, 입력은 화면에만.</p>
+      <p class="src"><b>출처·기준</b>외부 자료 인용 없음 — 화면·문구·예시는 자료실이 직접 썼고, 기준 숫자(90초·3분·10~20쪽)는 실습용 권장 기준입니다 · 참고·실습용 도구</p>
+    </div>
   </section>
 
   <div class="stepbar">
     <nav class="mods" id="mods" role="tablist" aria-label="편집 단계">
-      <button type="button" role="tab" data-mod="scan" aria-selected="true"><span class="tl-lg">90초 스캔</span><span class="sm2">스캔</span></button>
-      <button type="button" role="tab" data-mod="cut" aria-selected="false"><span class="tl-lg">소재 컷</span><span class="sm2">컷</span></button>
-      <button type="button" role="tab" data-mod="story" aria-selected="false"><span class="tl-lg">트랙 조립</span><span class="sm2">조립</span></button>
-      <button type="button" role="tab" data-mod="gate" aria-selected="false"><span class="tl-lg">검문소</span><span class="sm2">검문</span></button>
+      <button type="button" role="tab" data-mod="scan" aria-selected="true" title="90초 스캔 — 채용 담당자가 처음 90초 동안 보는 장면"><span class="tl-lg">90초 스캔</span><span class="sm2">스캔</span><span class="tb-s">첫 90초 시선</span></button>
+      <button type="button" role="tab" data-mod="cut" aria-selected="false" title="소재 컷 — 쓸 경험 3~5개 고르기"><span class="tl-lg">소재 컷</span><span class="sm2">컷</span><span class="tb-s">쓸 경험 고르기</span></button>
+      <button type="button" role="tab" data-mod="story" aria-selected="false" title="트랙 조립 — 6트랙에 한 문장씩 써서 스토리 만들기"><span class="tl-lg">트랙 조립</span><span class="sm2">조립</span><span class="tb-s">6문장 스토리</span></button>
+      <button type="button" role="tab" data-mod="gate" aria-selected="false" title="검문소 — 기밀·과장 확인과 3분 발표"><span class="tl-lg">검문소</span><span class="sm2">검문</span><span class="tb-s">점검·3분 발표</span></button>
     </nav>
     <button type="button" class="tut-btn" id="tutBtn" aria-haspopup="dialog" aria-controls="tut" aria-label="튜토리얼 열기">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V5.5M8.5 7.5h7M8.5 11h5"/></svg><span class="lb">튜토리얼</span>
@@ -626,7 +692,7 @@ html[data-jc-imm] .wk{height:auto}
   <main id="main">
     <div class="wk" id="wk">
       <aside class="pane bin" aria-labelledby="binT">
-        <div class="p-hd"><b id="binT">소스</b><span class="sp" id="binN"></span></div>
+        <div class="p-hd"><b id="binT">소스</b><span class="badge ex" id="exBadge" hidden>예시 데이터</span><span class="hd-s" id="binS"></span><span class="sp" id="binN"></span></div>
         <div class="p-bd"><div class="reel" id="bin" role="list"></div></div>
       </aside>
 
@@ -640,12 +706,12 @@ html[data-jc-imm] .wk{height:auto}
       </section>
 
       <aside class="pane insp" id="inspPane" aria-labelledby="inspT">
-        <div class="p-hd"><b id="inspT">인스펙터</b><span class="sp" id="inspN"></span><button type="button" class="x" id="inspX" aria-label="인스펙터 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+        <div class="p-hd"><b id="inspT">인스펙터</b><span class="hd-s">참고 자료·기준</span><span class="sp" id="inspN"></span><button type="button" class="x" id="inspX" aria-label="인스펙터 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
         <div class="p-bd"><div class="acc" id="insp"></div></div>
       </aside>
 
       <section class="pane tline" aria-labelledby="tlT">
-        <div class="p-hd"><b id="tlT">타임라인</b><span class="sp" id="tlN"></span></div>
+        <div class="p-hd"><b id="tlT">타임라인</b><span class="hd-s" id="tlS"></span><span class="sp" id="tlN"></span></div>
         <div class="p-bd" id="tline"></div>
       </section>
     </div>
@@ -665,6 +731,9 @@ html[data-jc-imm] .wk{height:auto}
         <li><b>문장 점검은 글자 규칙으로만 합니다.</b> 숫자·역할·이유 같은 표시가 있는지 보는 것이지, 점수를 매기는 것이 아닙니다.</li>
         <li><b>화면·문구·예시는 이 자료실이 직접 썼습니다.</b> 특정 편집 프로그램의 화면·문구·코드를 옮기지 않았습니다.</li>
         <li><b>채용 기준은 회사마다 다릅니다.</b> 지원 전 자체 점검용이며 합격을 보장하지 않습니다.</li>
+        <li><b>예시 데이터 —</b> 소재 후보 12개와 점수(관련성·기여도·정량화), 「내 몫 %」는 처음부터 들어 있는 예시입니다. 내 경험에 맞는 것만 골라 쓰세요.</li>
+        <li><b>기준 숫자 —</b> 90초 스캔·3분 발표·10~20쪽은 외부 통계가 아니라 이 자료실이 실습용으로 정한 권장 기준입니다. 외부 자료 인용·기준일은 없습니다.</li>
+        <li><b>말 풀이 —</b> 소재 컷(쓸 경험 3~5개 고르기) · 트랙 조립(6트랙 = 문제·목표·역할·결정·성과·배움 6칸에 한 문장씩) · 검문소(기밀·과장 확인과 3분 발표) · 인스펙터(이 단계의 참고 자료·기준) · 발표 큐(3분 발표를 5구간으로 나눈 타임라인) · TALK(구간별 예시 대본) · JD(채용공고 요구역량) · 루브릭(채점 기준표).</li>
       </ul>
     </details>
     <span><b>저작권</b> 화면 구성·문구·예시는 이 자료실이 직접 썼고, 다른 서비스의 화면·문구를 옮기지 않았습니다.</span>

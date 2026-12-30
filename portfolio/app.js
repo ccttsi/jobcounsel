@@ -78,6 +78,9 @@
     $('binN').textContent = bn;
     $('inspN').textContent = S.mod === 'scan' ? (S.scene + 1) + ' / ' + D.scan.scenes.length : '';
     $('tlN').textContent = tn;
+    var ex = $('exBadge'); if (ex) ex.hidden = S.mod !== 'cut';
+    var bs = $('binS'); if (bs) bs.textContent = S.mod === 'story' ? '면접 답변 6칸' : '';
+    var ts = $('tlS'); if (ts) ts.textContent = S.mod === 'gate' ? '3분 발표 5구간' : '';
     var nb = $('nextBtn');
     if (nb) nb.hidden = S.mod !== 'scan';
   }
@@ -86,7 +89,7 @@
     var h = '';
     if (S.mod === 'scan') {
       D.scan.scenes.forEach(function (s, i) {
-        h += '<button type="button" class="clip" role="listitem" data-act="scene" data-i="' + i + '" aria-current="' + (i === S.scene) + '">' +
+        h += '<button type="button" class="clip" role="listitem" data-act="scene" data-i="' + i + '" title="' + esc(s.name) + ' ' + s.t0 + '–' + s.t1 + '초" aria-current="' + (i === S.scene) + '">' +
           '<span class="no" aria-hidden="true"></span>' +
           '<span class="t">' + esc(s.name) + '</span>' +
           '<span class="m">' + s.t0 + '–' + s.t1 + '초</span>' +
@@ -95,16 +98,16 @@
     } else if (S.mod === 'cut') {
       D.sources.forEach(function (s) {
         var on = !!S.keep[s.id];
-        h += '<button type="button" class="clip' + (on ? '' : ' is-cut') + '" role="listitem" data-act="keep" data-id="' + s.id + '" aria-pressed="' + on + '">' +
+        h += '<button type="button" class="clip clip-src' + (on ? '' : ' is-cut') + '" role="listitem" data-act="keep" data-id="' + s.id + '" aria-pressed="' + on + '" title="' + esc(s.name) + ' — ' + esc(s.kind) + ' · 내 몫 ' + s.share + '% · 점수 ' + scoreOf(s) + '">' +
           '<span class="no">' + (on ? '↑' : '—') + '</span>' +
-          '<span class="t">' + esc(s.name) + '</span>' +
-          '<span class="m">' + esc(s.kind) + ' · 몫 ' + s.share + '%</span>' +
+          '<span class="tw"><span class="t">' + esc(s.name) + '</span>' +
+          '<span class="m">' + esc(s.kind) + ' · 내 몫 ' + s.share + '%</span></span>' +
           '<span class="k">' + scoreOf(s) + '</span></button>';
       });
     } else if (S.mod === 'story') {
       D.tracks.forEach(function (t, i) {
         var v = (S.draft[t.id] || '').trim();
-        h += '<button type="button" class="clip" role="listitem" data-act="track" data-id="' + t.id + '" aria-current="' + (t.id === S.track) + '">' +
+        h += '<button type="button" class="clip" role="listitem" data-act="track" data-id="' + t.id + '" title="' + esc(t.name) + '" aria-current="' + (t.id === S.track) + '">' +
           '<span class="no" aria-hidden="true"></span>' +
           '<span class="t">' + esc(t.name) + '</span>' +
           '<span class="m">' + (v ? v.length + '자' : '비어 있음') + '</span>' +
@@ -113,7 +116,7 @@
     } else {
       D.ethics.forEach(function (e) {
         var on = !!S.ethics[e.id];
-        h += '<button type="button" class="clip ' + (on ? 'done' : 'todo') + '" role="listitem" data-act="eth" data-id="' + e.id + '" aria-pressed="' + on + '">' +
+        h += '<button type="button" class="clip ' + (on ? 'done' : 'todo') + '" role="listitem" data-act="eth" data-id="' + e.id + '" title="' + esc(e.name) + ' — ' + esc(e.ask) + '" aria-pressed="' + on + '">' +
           '<span class="no">' + (on ? '✓' : '!') + '</span>' +
           '<span class="t">' + esc(e.name) + '</span>' +
           '<span class="k risk ' + (e.risk === '높음' ? 'hi' : 'mid') + '">' + esc(e.risk) + '</span></button>';
@@ -127,7 +130,7 @@
     if (id === 'cover') return '<div class="wf"><div class="wf-h"><span class="wf-b"></span><span class="wf-tag">지원 직무</span></div>' +
       '<div class="wf-b sm" style="width:72%"></div><div class="wf-row"><span class="wf-chip">프로젝트 01</span><span class="wf-chip">02</span><span class="wf-chip">03</span></div>' +
       '<div class="wf-box"><span class="wf-b xs"></span><span class="wf-b xs" style="width:82%"></span></div><div class="wf-b xs" style="width:46%"></div></div>';
-    if (id === 'skill') return '<div class="wf"><div class="wf-h"><span class="wf-b sm" style="width:38%"></span><span class="wf-tag">JD 대응</span></div>' +
+    if (id === 'skill') return '<div class="wf"><div class="wf-h"><span class="wf-b sm" style="width:38%"></span><span class="wf-tag">공고(JD) 대응</span></div>' +
       '<div class="wf-box"><div class="wf-h"><span class="wf-b xs" style="width:60%"></span><span class="wf-chip">공고 어휘</span></div><span class="wf-b xs"></span></div>' +
       '<div class="wf-box"><div class="wf-h"><span class="wf-b xs" style="width:52%"></span><span class="wf-chip">증거</span></div><span class="wf-b xs"></span></div>' +
       '<div class="wf-box"><div class="wf-h"><span class="wf-b xs" style="width:66%"></span><span class="wf-chip">행동</span></div></div></div>';
@@ -143,7 +146,7 @@
   }
   function monHTML(s, big) {
     return '<div class="mon">' +
-      '<div class="mon-top"><span class="rec"></span><span>PREVIEW</span><span>·</span><span>' + esc(s.name) + '</span>' +
+      '<div class="mon-top"><span class="rec"></span><span>PREVIEW · 미리보기</span><span>·</span><span>' + esc(s.name) + '</span>' +
       '<span class="tcs">' + s.t0 + '–' + s.t1 + 's</span></div>' +
       '<div class="mon-frame"' + (big ? ' style="min-height:min(38dvh,300px)"' : '') + '>' + wire(s.id) + '</div>' +
       '<p class="mon-ask">' + esc(s.ask) + '</p>' +
@@ -165,7 +168,7 @@
         (n ? '<div class="wf-row">' + names + '</div><div class="wf-box"><span class="wf-b xs"></span><span class="wf-b xs" style="width:76%"></span><span class="wf-b xs" style="width:58%"></span></div>'
           : '<div class="wf-b xs" style="width:70%"></div><div class="wf-b xs" style="width:44%"></div>') +
         '<div class="wf-num"><span>관련성</span><span>기여도</span><span>정량화</span></div></div></div>' +
-        '<p class="mon-ask">' + (n === 0 ? '왼쪽에서 소재를 고르세요.' : n < 3 ? '3개까지 더 올릴 수 있습니다.' : n > 5 ? '5개를 넘었습니다. 컷하세요.' : '적정합니다. 순서를 정하세요.') + '</p>' +
+        '<p class="mon-ask">' + (n === 0 ? (window.innerWidth < 900 ? '아래 「소재 후보」 예시에서 내 경험에 맞는 것을 고르세요.' : '예시 「소재 후보」에서 내 경험에 맞는 것을 고르세요.') : n < 3 ? '3개까지 더 올릴 수 있습니다.' : n > 5 ? '5개를 넘었습니다. 컷하세요.' : '적정합니다. 순서를 정하세요.') + '</p>' +
         '<p class="mon-cap"><span class="q">?</span><span><b>읽는 사람</b> 개수보다 관련성. 8점 아래는 컷.</span></p></div>';
       $('fsBtn').hidden = true;
     } else if (S.mod === 'story') {
@@ -174,6 +177,7 @@
       h = '<div class="editor">' +
         '<div class="ed-h"><b>' + esc(tr.name) + '</b><span class="count" id="taCount">' + v.length + '자</span>' +
         '<span class="badge" id="taState">' + (v.trim() ? '적음' : '비어 있음') + '</span></div>' +
+        pickedHTML() +
         '<p class="ed-q">' + esc(tr.q) + '</p>' +
         '<label class="sr" for="ta">' + esc(tr.name) + ' 문장</label>' +
         '<textarea class="ta" id="ta" rows="4" placeholder="' + esc(tr.signal) + '">' + esc(v) + '</textarea>' +
@@ -188,6 +192,7 @@
       h = '<div class="editor">' +
         '<div class="ed-h"><b>검문 ' + done + ' / ' + D.ethics.length + '</b>' +
         '<span class="badge ' + (left === 0 ? 'ok' : 'cut') + '">' + (left === 0 ? '높음 위험 모두 확인' : '높음 ' + left + '개 남음') + '</span></div>' +
+        pickedHTML() +
         '<div class="meter"><span>통과</span><span class="bar"><i style="transform:scaleX(' + (done / D.ethics.length) + ')"></i></span><b>' + Math.round(done / D.ethics.length * 100) + '%</b></div>' +
         talkHTML() + '</div>';
       $('fsBtn').hidden = true;
@@ -203,11 +208,23 @@
 
   function talkHTML() {
     var p = talkPart(S.talkT);
-    return '<div class="mon" data-talk data-p="' + esc(p.name) + '"><div class="mon-top"><span class="rec"></span><span>TALK</span><span>·</span><span>' + esc(p.name) + '</span>' +
+    return '<div class="mon" data-talk data-p="' + esc(p.name) + '"><div class="mon-top"><span class="rec"></span><span>TALK · 3분 발표</span><span>·</span><span>' + esc(p.name) + '</span>' +
       '<span class="tcs">' + mmss(p.t0) + '–' + mmss(p.t1) + '</span></div>' +
       '<div class="mon-frame" style="min-height:120px"><p class="mon-ask" style="margin:0">' + esc(p.say) + '</p>' +
       '<div class="wf-row"><span class="wf-chip">' + mmss(p.t0) + '</span><span class="wf-chip">' + (p.t1 - p.t0) + '초</span></div></div>' +
-      '<p class="mon-cap"><span class="q">?</span><span><b>발표</b> 아래 재생헤드로 구간을 확인합니다.</span></p></div>';
+      '<p class="mon-cap"><span class="q">?</span><span><b>발표</b> 아래 「발표 큐」 재생헤드로 구간을 옮기면, 이 칸(TALK)이 구간별 예시 대본을 보여 줍니다.</span></p></div>';
+  }
+  /* 소재 컷에서 고른 소재가 트랙 조립·검문소에도 이어져 있음을 보여 주는 줄 */
+  function pickedHTML() {
+    var k = kept();
+    if (!k.length) {
+      return '<div class="picked empty" id="picked"><span class="pk-k">고른 소재</span>' +
+        '<span class="pk-msg">아직 고른 소재가 없습니다 — 「소재 컷」에서 쓸 경험을 고르면 여기에 표시됩니다.</span>' +
+        '<button type="button" class="pk-go" data-act="goMod" data-mod="cut">소재 컷으로</button></div>';
+    }
+    return '<div class="picked" id="picked"><span class="pk-k">고른 소재 ' + k.length + '개</span>' +
+      '<span class="pk-list">' + k.map(function (x) { return '<span class="pk-ch">' + esc(x.name) + '</span>'; }).join('') + '</span>' +
+      '<button type="button" class="pk-go" data-act="goMod" data-mod="cut">소재 컷에서 바꾸기</button></div>';
   }
   function talkPart(t) {
     var arr = D.talk.parts, i;
@@ -255,7 +272,7 @@
             '<div class="r"><b>읽는 사람</b><span>' + esc(r.reader) + '</span></div>' +
             '<div class="r"><b>판단</b><span>' + esc(r.judged) + '</span></div></div>';
         }).join(''));
-      h += accHTML(2, '직군별 JD 역량',
+      h += accHTML(2, '직군별 JD(채용공고) 역량',
         '<div class="jd">' + D.jd.map(function (j) {
           return '<div class="c"><h4>' + esc(j.job) + '</h4><p><b>요구</b> ' + esc(j.req) + '</p>' +
             '<p><b>증거</b> ' + esc(j.proof) + '</p><p><b>감점</b> ' + esc(j.miss) + '</p></div>';
@@ -313,8 +330,8 @@
       return '<button type="button" data-act="pair" data-i="' + i + '" aria-pressed="' + (i === S.pair) + '">' + esc(x.label) + '</button>';
     }).join('') + '</div>' +
       '<div class="ba" id="ba">' +
-      '<div class="ba-p before"><span class="lab">BEFORE</span><p>' + esc(p.before) + '</p></div>' +
-      '<div class="ba-p after"><span class="lab">AFTER</span><p>' + esc(p.after) + '</p><span class="why">' + esc(p.why) + '</span></div>' +
+      '<div class="ba-p before"><span class="lab">BEFORE · 고치기 전</span><p>' + esc(p.before) + '</p></div>' +
+      '<div class="ba-p after"><span class="lab">AFTER · 고친 후</span><p>' + esc(p.after) + '</p><span class="why">' + esc(p.why) + '</span></div>' +
       '<button type="button" class="ba-h" id="baH" tabindex="0" aria-label="전후 비교 경계" aria-valuemin="20" aria-valuemax="80" aria-valuenow="' + Math.round(S.pairX) + '" role="slider">' +
       '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m9 8-4 4 4 4M15 8l4 4-4 4"/></svg></span></button>' +
       '</div><p class="ba-hint">' + (window.innerWidth < 600
@@ -420,7 +437,7 @@
       }).join('') : '';
       h = '<div class="tl' + (k.length ? '' : ' tl-empty') + '">' + (k.length
         ? '<div class="tl-row" aria-label="올린 소재">' + krow + '</div><p class="tl-hint">고른 소재는 여기에 모입니다. 다시 누르면 빠집니다.</p>'
-        : '<p class="tl-hint">아직 올린 소재가 없습니다. 왼쪽에서 소재를 고르세요.</p>') + '</div>';
+        : '<p class="tl-hint">아직 올린 소재가 없습니다. ' + (window.innerWidth < 900 ? '아래 「소재 후보」에서 고르세요.' : '왼쪽 「소재 후보」에서 고르세요.') + '</p>') + '</div>';
     } else if (S.mod === 'story') {
       h = '<div class="tl"><div class="tl-row">' + D.tracks.map(function (t) {
         var v = (S.draft[t.id] || '').trim();
@@ -429,7 +446,7 @@
         var attrs = window.innerWidth < 600 ? 'role="presentation" data-id="' + t.id + '"' : 'type="button" data-act="track" data-id="' + t.id + '" title="' + esc(t.name) + '"';
         return '<' + tag + ' class="sc' + (v ? ' on' : '') + '" ' + attrs + ' style="flex:1 1 0"' + (t.id === S.track ? ' aria-current="true"' : '') + '>' + inner + '</' + tag + '>';
       }).join('') + '</div>' +
-        '<p class="tl-hint">' + (window.innerWidth < 600 ? '트랙은 왼쪽 6트랙 목록에서 고릅니다.' : '트랙을 눌러 편집기로 가져옵니다.') + '</p></div>';
+        '<p class="tl-hint">' + (window.innerWidth < 600 ? '트랙은 아래 6트랙 목록에서 고릅니다.' : '트랙을 눌러 편집기로 가져옵니다.') + '</p></div>';
     } else {
       var prow = '<div class="tl-row">' + D.talk.parts.map(function (p) {
         var on = S.talkT >= p.t0 && S.talkT < p.t1;
@@ -645,7 +662,7 @@
     var ops = '<div class="card"><h3>90분 배분</h3><ul>' +
       D.ops.lesson.map(function (x) { return '<li>' + esc(x[0]) + ' ' + esc(x[1]) + '</li>'; }).join('') + '</ul></div>' +
       '<div class="card"><h3>첨삭 3원칙</h3><ul>' + D.ops.edit3.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
-      '<div class="card"><h3>평가 루브릭 5항목</h3><ul>' + D.ops.rubric.map(function (x) {
+      '<div class="card"><h3>평가 루브릭(채점 기준표) 5항목</h3><ul>' + D.ops.rubric.map(function (x) {
         return '<li><b style="color:var(--ink)">' + esc(x[0]) + '</b> — ' + esc(x[1]) + '</li>';
       }).join('') + '</ul></div>' +
       '<div class="card"><h3>1:1 진단 60분</h3><ul>' + D.ops.oneOnOne.map(function (x) { return '<li>' + esc(x[0]) + ' ' + esc(x[1]) + '</li>'; }).join('') + '</ul></div>';
@@ -817,6 +834,20 @@
   });
 
   /* ── 그리기 ───────────────────────────────────────── */
+  /* 지금 머리(제목·단계 탭) 높이를 --top으로 넣어, 넓은 화면의 작업대·설계표가
+     아래 공용 플로팅 단추 자리(80px) 위에서 끝나게 한다 */
+  function fitTop() {
+    var el = S.mode === 'coach' ? q('.hero') : q('.stepbar');
+    if (!el) return;
+    var r = el.getBoundingClientRect();
+    document.documentElement.style.setProperty('--top', Math.round(r.bottom + window.scrollY) + 'px');
+  }
+  function setMod(m) {
+    S.mod = m;
+    qa('#mods button').forEach(function (x) { x.setAttribute('aria-selected', String(x.dataset.mod === m)); });
+    render();
+    window.scrollTo(0, 0);
+  }
   function render() {
     var coach = S.mode === 'coach';
     $('modeCreator').setAttribute('aria-selected', String(!coach));
@@ -826,8 +857,8 @@
     $('crs').hidden = !coach;
     qa('#mods button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.mod === S.mod)); });
     $('wk').className = 'wk wk-' + S.mod;
-    if (coach) { renderCourse(); return; }
-    renderHeads(); renderBin(); renderView(); renderInsp(); renderTline();
+    if (coach) { renderCourse(); fitTop(); return; }
+    renderHeads(); renderBin(); renderView(); renderInsp(); renderTline(); fitTop();
   }
 
   /* ── 손짓 ─────────────────────────────────────────── */
@@ -841,6 +872,8 @@
       goScene(S.scene + 1);
     } else if (act === 'fsPrev' || act === 'fsNext') {
       goScene(S.scene + (act === 'fsNext' ? 1 : -1));
+    } else if (act === 'goMod') {
+      setMod(b.dataset.mod);
     } else if (act === 'keep') {
       var id = b.dataset.id;
       S.keep[id] = !S.keep[id];
@@ -884,11 +917,7 @@
     }
   });
   qa('#mods button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      S.mod = b.dataset.mod;
-      qa('#mods button').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
-      render();
-    });
+    b.addEventListener('click', function () { setMod(b.dataset.mod); });
   });
   $('modeCreator').addEventListener('click', function () { S.mode = 'creator'; render(); window.scrollTo(0, 0); });
   $('modeCoach').addEventListener('click', function () { S.mode = 'coach'; render(); window.scrollTo(0, 0); });
@@ -989,7 +1018,7 @@
   window.addEventListener('resize', function () {
     if (rz) return;
     rz = requestAnimationFrame(function () {
-      rz = null; placeCurtain();
+      rz = null; placeCurtain(); fitTop();
       var n = window.innerWidth < 600;
       if (n !== narrow) { narrow = n; if (S.mode === 'creator') renderTline(); }
     });
@@ -998,4 +1027,5 @@
   /* 시작 — 첫 장면(표지)의 정가운데에서 연다 */
   S.t = centerOf(S.scene);
   render();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitTop(); });
 })();
