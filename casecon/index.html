@@ -56,6 +56,16 @@ a{color:inherit}
 .hd{display:flex;align-items:center;gap:8px;min-height:64px;padding:10px 0;position:relative;z-index:20}
 .ib{width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:12px;background:var(--panel);display:grid;place-items:center;color:var(--muted);text-decoration:none}
 .ib svg{width:20px;height:20px}
+.ib-t{display:none}
+@media (min-width:600px){
+  .hd .ib{width:auto;min-width:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .ib-t{display:inline;font-size:13px;font-weight:700;line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
+}
+.pf-cap{display:none}
+@media (min-width:1100px){
+  .pf-cap{display:inline;margin-left:auto;font-size:11.5px;font-weight:650;line-height:1.2;color:var(--muted);white-space:nowrap}
+  body[data-jc-tool] .hd>.pf-cap+[data-jc-prefs]{margin-left:0}
+}
 .brand{flex:0 1 auto;min-width:0;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:19px;letter-spacing:-.04em;text-decoration:none;white-space:nowrap;overflow:hidden}
 .brand svg{width:24px;height:24px;flex:none;color:var(--acc)}
 .brand span{color:var(--acc)}
@@ -76,6 +86,10 @@ a{color:inherit}
 
 .lead{margin:11px 0 0;font-size:14px;line-height:1.55;color:var(--muted)}
 .lead b{color:var(--ink);font-weight:750}
+.meta{margin:5px 0 0;font-size:11.5px;line-height:1.55;color:var(--dim);letter-spacing:0}
+.meta b{font-weight:750;color:var(--muted)}
+.gloss{margin:8px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.gloss b{font-weight:750;color:var(--ink)}
 
 /* ---------- 판 ---------- */
 .board{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:11px;align-items:start}
@@ -96,7 +110,8 @@ a{color:inherit}
 
 /* 사례 머리 */
 .casebar{border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);padding:12px 13px;min-width:0}
-.cb-top{display:flex;align-items:baseline;gap:8px;min-width:0}
+.cb-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;min-width:0}
+.cb-badge{flex:none;display:inline-flex;align-items:center;min-height:22px;padding:0 8px;border:1px solid color-mix(in srgb,currentColor 45%,transparent);border-radius:999px;background:color-mix(in srgb,currentColor 8%,transparent);font-size:11.5px;font-weight:750;line-height:1;letter-spacing:.01em;white-space:nowrap}
 .cb-who{font-size:12.5px;font-weight:700;color:var(--acc);letter-spacing:0}
 .cb-h{font-size:16.5px;font-weight:780;letter-spacing:-.02em;margin:2px 0 0}
 .say{margin:6px 0 0;font-size:14px;color:var(--ink);line-height:1.55}
@@ -309,19 +324,19 @@ body[data-jc-tool="casecon"]{--jc-acc:var(--acc)}
   #panel{padding:21px 17px 15px}
 }
 @media (prefers-reduced-motion:no-preference){
-  html:not([data-jc-imm]) #panel.cc-in{animation:ccFilm .42s cubic-bezier(.2,.75,.25,1) both}
-  html:not([data-jc-imm]) #panel.cc-in::after{animation:ccSheet .42s cubic-bezier(.2,.75,.25,1) both}
-  html:not([data-jc-imm]) #casebar.cc-in .cb-h,html:not([data-jc-imm]) #casebar.cc-in .say{animation:ccRise .38s cubic-bezier(.2,.75,.25,1) both}
-  html:not([data-jc-imm]) #casebar.cc-in .say{animation-delay:.06s}
+  html:not([data-jc-imm]) #panel.cc-in{animation:ccFilm .26s cubic-bezier(.2,.75,.25,1) both}
+  html:not([data-jc-imm]) #panel.cc-in::after{animation:ccSheet .3s cubic-bezier(.2,.75,.25,1) both}
+  html:not([data-jc-imm]) #casebar.cc-in .cb-h,html:not([data-jc-imm]) #casebar.cc-in .say{animation:ccRise .22s cubic-bezier(.2,.75,.25,1) both}
+  html:not([data-jc-imm]) #casebar.cc-in .say{animation-delay:.03s}
   html[data-jc-idle][data-jc-idle-n="1"]:not([data-jc-imm]) #panel::after{animation:ccShift 2.4s ease-in-out 1}
   html[data-jc-idle][data-jc-idle-n="2"]:not([data-jc-imm]) .cb[aria-selected="true"]{animation:ccTab 1.6s ease-in-out 1}
   html[data-jc-idle][data-jc-idle-n="3"]:not([data-jc-imm]) .fb:not([aria-selected="true"]){animation:ccLift 1.1s ease-in-out 1;animation-delay:calc(var(--i,0) * 110ms)}
   .fb:nth-child(2){--i:1}.fb:nth-child(3){--i:2}.fb:nth-child(4){--i:3}.fb:nth-child(5){--i:4}
   .fb:nth-child(6){--i:5}.fb:nth-child(7){--i:6}.fb:nth-child(8){--i:7}.fb:nth-child(9){--i:8}
 }
-@keyframes ccFilm{from{opacity:.35}to{opacity:1}}
+@keyframes ccFilm{from{opacity:.9}to{opacity:1}}
 @keyframes ccSheet{from{transform:translate(-10px,2px)}to{transform:translate(6px,6px)}}
-@keyframes ccRise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+@keyframes ccRise{from{transform:translateY(4px);opacity:.85}to{transform:none;opacity:1}}
 @keyframes ccShift{0%,100%{transform:translate(6px,6px)}45%{transform:translate(14px,3px)}}
 @keyframes ccTab{0%,100%{transform:none}40%{transform:translateY(-5px)}}
 @keyframes ccLift{0%,100%{transform:none}45%{transform:translateY(-5px)}}
@@ -331,9 +346,9 @@ html[data-jc-imm] #panel::after{display:none}
 <body data-jc-tool="casecon">
 <div class="wrap">
   <header class="hd">
-    <a class="ib" href="../" aria-label="자료실 첫 화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></a>
+    <a class="ib" href="../" aria-label="자료실 첫 화면" title="자료실 첫 화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span class="ib-t" aria-hidden="true">자료실</span></a>
     <a class="brand" href="./"><svg class="jc-hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3" width="11" height="15" rx="2"/><path d="M7 7.5h4.5M7 11h3"/><circle cx="15.5" cy="15.5" r="4"/><path d="m18.6 18.6 2.4 2.4"/></svg><span class="jc-tt">사례 <span>개념화 실습실</span></span></a>
-    <span data-jc-prefs></span>
+    <span class="pf-cap" aria-hidden="true">테마 · 글자 · 집중 보기</span><span data-jc-prefs></span>
   </header>
 
   <h1 class="sr">사례개념화 실습실 — 한 사례를 여덟 이론으로 바꿔 읽기</h1>
@@ -355,7 +370,8 @@ html[data-jc-imm] #panel::after{display:none}
     </div>
   </section>
 
-  <p class="lead">사례를 고르고, <b>틀을 바꿔 가며</b> 같은 사람이 어떻게 다르게 읽히는지 보세요. 틀마다 <b>사정 · 상담목표 · 물어볼 질문</b>이 달라집니다.</p>
+  <p class="lead"><b>사례개념화</b>는 상담에서 내담자의 말·사실을 모아 «무엇이 문제이고 왜 그런지» 이해의 틀로 정리하는 일입니다. 사례를 고르고, <b>틀을 바꿔 가며</b> 같은 사람이 어떻게 다르게 읽히는지 보세요. 틀마다 <b>사정</b>(사례를 이해하고 판단하기) · <b>상담목표</b> · <b>물어볼 질문</b>이 달라집니다.</p>
+  <p class="meta" id="srcMeta"><b>출처</b> 사례·문장·확인 문제는 자료실이 새로 쓴 합성 자료(실존 인물 아님) · 이론 요약은 「직업상담 이론 위키」 자체 정리(옮겨 온 원문 없음) · <b>작성일</b> 2026-11-22</p>
 
   <div class="board">
     <div class="main">
@@ -363,6 +379,7 @@ html[data-jc-imm] #panel::after{display:none}
 
       <section class="casebar" id="casebar" role="tabpanel" aria-live="polite" aria-labelledby="cs-0">
         <div class="cb-top">
+          <span class="cb-badge" id="cbBadge" title="실존 인물이 아닌 실습용 합성 사례입니다">예시 · 합성</span>
           <span class="cb-who" id="cbWho"></span>
         </div>
         <h2 class="cb-h" id="cbH"></h2>
@@ -390,8 +407,9 @@ html[data-jc-imm] #panel::after{display:none}
           <a class="chip" href="../vpi/">검사 해석 시뮬레이터</a>
           <a class="chip" href="../talk/">상담 대화 연습장</a>
           <a class="chip" href="../intake/">초기상담 시트</a>
-          <a class="chip" href="../triage/">내담자 트리아지</a>
+          <a class="chip" href="../triage/" title="내담자 트리아지: 초기상담에서 위기·건강·구직의지 등 다섯 축으로 긴급도를 가려 우선 제도를 정하는 분류">내담자 트리아지</a>
         </div>
+        <p class="gloss"><b>내담자 트리아지</b> = 초기상담에서 생계·주거 위기, 건강, 구직의지 등 다섯 축으로 긴급도를 가려 우선 제도를 정하는 분류표</p>
       </section>
     </aside>
   </div>
@@ -470,7 +488,7 @@ html[data-jc-imm] #panel::after{display:none}
   }
   function selectCase(i){
     if(i===curC){return;}
-    curC=i;QUIZ=curF;cmpOn=false;paintCase();paintFw();render();
+    curC=i;QUIZ=curF;cmpOn=false;markSeen();paintCase();paintFw();render();
     reveal('cs-'+i,'.crail');
     try{history.replaceState(null,'','?case='+D.cases[i].id+'&fw='+D.frameworks[curF].id)}catch(e){}
   }
@@ -510,6 +528,7 @@ html[data-jc-imm] #panel::after{display:none}
     });
     $('#panel').setAttribute('aria-labelledby',QUIZ==='q'?'fr-q':'fr-'+curF);
   }
+  function markSeen(){ if(QUIZ==='q')return; seen[D.cases[curC].id+'|'+D.frameworks[curF].id]=1; }
   function paintSeen(){
     var n=0;D.frameworks.forEach(function(f){if(seen[D.cases[curC].id+'|'+f.id])n++});
     $('#seenTag').textContent=n+' / '+D.frameworks.length;
@@ -531,6 +550,13 @@ html[data-jc-imm] #panel::after{display:none}
     go.href='../theory/#t-'+f.theory;go.style.color='var(--acc)';go.style.textDecoration='none';
     head.appendChild(go);
     p.appendChild(head);
+    if(f.id==='gottfredson'){
+      var gt=el('p','gloss');
+      gt.appendChild(el('b',null,'위신'));gt.appendChild(document.createTextNode('(그 직업이 사회에서 높게 평가받는 정도) · '));
+      gt.appendChild(el('b',null,'성유형'));gt.appendChild(document.createTextNode('(남성·여성에게 맞다고 여기는 일의 구분) · '));
+      gt.appendChild(el('b',null,'흥미'));gt.appendChild(document.createTextNode('(끌리는 활동 분야) — 현실과 타협할 때 이 세 축을 가지고 무엇을 먼저 포기하는지 따져 봅니다.'));
+      p.appendChild(gt);
+    }
 
     var b1=el('div','blk');b1.appendChild(el('h3',null,'이 틀로 보는 초점'));b1.appendChild(el('p',null,f.focus));p.appendChild(b1);
 
@@ -662,8 +688,10 @@ html[data-jc-imm] #panel::after{display:none}
       var ci=D.cases.map(function(x){return x.id}).indexOf(cid);
       if(ci>=0)curC=ci;
       var fi=D.frameworks.map(function(x){return x.id}).indexOf(fid);
-      if(fi>=0){curF=fi;QUIZ=fi;seen[D.cases[curC].id+'|'+D.frameworks[fi].id]=1;}
+      if(fi>=0){curF=fi;QUIZ=fi;}
       else{QUIZ=0;}
+      /* 처음 보여 주는 기본 틀도 «본 틀»에 포함 — ?fw= 주소로 들어오면 세어지는데 기본 진입만 빠지던 불일치(2026-12-31 첫 방문자 QA) */
+      markSeen();
       railCases();railFw();paintCase();paintFw();render();
       if(fi>=0){try{history.replaceState(null,'','?case='+D.cases[curC].id+'&fw='+D.frameworks[fi].id)}catch(e){}}
     }).catch(function(){
@@ -687,6 +715,7 @@ if(t.getAttribute('aria-selected')==='true')return;
 if(t.classList.contains('cb'))kick(document.getElementById('casebar'));
 kick(document.getElementById('panel'))},true)})();</script>
 <script src="../assets/marker.js" defer></script>
+<script>/* 공용 등장 모션(0→1 흐림)은 탭을 바꿀 때 패널이 빈 화면처럼 보이게 한다 — 이 화면은 자체 필름 전환만 쓰므로 끈다(2026-12-31 첫 방문자 QA) */window.JC_DESIGN={enter:false};</script>
 <script src="../assets/prefs.js" defer></script>
 </body>
 </html>
