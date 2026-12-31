@@ -26,6 +26,7 @@ setInterval(apply,30000);})();
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noai, noimageai">    <!-- 검색엔진 비노출: 공개로 전환할 때 이 줄과 robots.txt의 Disallow를 지운다 -->
 <script src="../assets/core.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>/* 첫 방문자 QA(2026-12-31): 진입 첫 프레임부터 제목이 온전히 보이도록 — 공용 등장 모션(제목·블록이 차례로 나타남)을 끄고, 분필 덮개(tcWrite)도 건너뛴다. 집중 보기·움직임 줄이기는 종전대로 */window.JC_DESIGN={enter:false};document.documentElement.classList.add('tc-wrote');</script>
 <meta name="description" content="163개 직업상담·진로발달 이론을 갈래별·상황별로 찾아보고, 헷갈리는 이론은 비교표로 정리하고, 카드로 복습합니다.">
 <title>직업상담 이론 위키</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -384,17 +385,21 @@ details.acc .in{padding:0 0 14px}
 .d-gloss b{color:var(--accent);font-weight:700}
 .gloss-line{font-size:.78rem;line-height:1.45;color:var(--muted);margin-top:-4px}
 .gloss-line b{color:var(--ink);font-weight:700}
-/* 가로로 넘치는 칩 줄: 넘치는 쪽 가장자리 페이드 + › 단서, 끝에 닿으면 사라진다 */
+/* 약어가 든 목록 행(홀랜드 RIASEC, PWT)은 제목 아래 풀이 한 줄을 늘 보여 준다 */
+.rt small.r-gloss{color:var(--accent);font-weight:600;font-size:.8rem;line-height:1.45;margin-top:2px}
+/* 첫 화면 출처·기준일 한 줄 — 하단 안내문과 같은 내용을 짧게 */
+.hero .hero-src{margin-top:10px;max-width:none;font-size:.8rem;line-height:1.5;color:rgba(241,239,229,.74);letter-spacing:0}
+/* 가로로 넘치는 칩 줄: 넘치는 쪽 가장자리 페이드 + 동그란 › 단서, 끝에 닿으면 사라진다 */
 .chrow{position:relative;margin:0 -16px}
 .chrow>.chips.scroll{margin:0}
-.chrow::after{content:"";position:absolute;top:0;bottom:0;right:0;width:56px;pointer-events:none;opacity:0;transition:opacity .18s ease;
-  background:linear-gradient(90deg,transparent,var(--bg) 68%)}
-.chrow::before{content:"";position:absolute;z-index:1;right:11px;top:50%;width:9px;height:9px;margin-top:-5px;pointer-events:none;opacity:0;transition:opacity .18s ease;
-  border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg)}
-.chrow[data-scrollable~="r"]::after,.chrow[data-scrollable~="r"]::before{opacity:1}
-.chrow[data-scrollable~="l"]>.chips.scroll{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22px);mask-image:linear-gradient(90deg,transparent 0,#000 22px)}
-.chrow[data-scrollable~="r"]>.chips.scroll{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent 100%)}
-.chrow[data-scrollable~="l"][data-scrollable~="r"]>.chips.scroll{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%)}
+.chrow::after{content:"";position:absolute;top:0;bottom:0;right:0;width:88px;pointer-events:none;opacity:0;transition:opacity .18s ease;
+  background:linear-gradient(90deg,transparent,var(--bg) 60%)}
+.chcue{position:absolute;z-index:2;right:6px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .18s ease;background:var(--ink);border:1px solid var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.28);display:grid;place-items:center}
+.chcue::after{content:"";width:9px;height:9px;margin-left:-3px;border-right:2.4px solid var(--bg);border-bottom:2.4px solid var(--bg);transform:rotate(-45deg)}
+.chrow[data-scrollable~="r"]::after,.chrow[data-scrollable~="r"] .chcue{opacity:1}
+.chrow[data-scrollable~="l"]>.chips.scroll{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px);mask-image:linear-gradient(90deg,transparent 0,#000 28px)}
+.chrow[data-scrollable~="r"]>.chips.scroll{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent 100%);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent 100%)}
+.chrow[data-scrollable~="l"][data-scrollable~="r"]>.chips.scroll{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 34px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 34px),transparent 100%)}
 /* 공용 「이어 보기」 줄의 직업선호도검사 L형 풀이 한 줄 */
 .jc-next .nx-gloss{flex:0 0 100%;margin-top:2px;font-size:12px;font-weight:500;line-height:1.45;color:var(--muted);letter-spacing:-.01em}
 </style>
@@ -621,7 +626,7 @@ const STAR=['parsons','holland','super','ginzberg','gottfredson','roe','twa','kr
 const KEYNEW=['lca','counselstages','probtypes','gysbers','skills','measure','norms','lifedesign','nkes','tolbert'];
 const KO={parsons:'파슨스',williamson:'윌리엄슨',holland:'홀랜드',twa:'데이비스·롭퀴스트',roe:'로',ginzberg:'긴즈버그',super:'수퍼',gottfredson:'갓프레드슨',tiedeman:'타이드만·오하라',krumboltz:'크럼볼츠',scct:'렌트·브라운·해킷',cip:'피터슨·샘슨·리어든',savickas:'사비카스',bordin:'보딘',crites:'크라이티스',schlossberg:'슐로스버그',pwt:'블루스틴·더피',gelatt:'겔라트',harren:'하렌',dinklage:'딩클리지',rogers:'로저스',freud:'프로이트',adler:'아들러',jung:'융',ellis:'엘리스',beck:'벡',skinner:'스키너',bandura:'반두라',maslow:'매슬로',herzberg:'허즈버그',vroom:'브룸',deciryan:'데시·라이언',mi:'밀러·롤닉',yocum:'드 세이저·김인수',prochaska:'프로차스카',erikson:'에릭슨',marcia:'마샤',gestalt:'펄스',ta:'번',realitytherapy:'글래서',existential:'메이·얄롬',wolpe:'월피',frankl:'프랭클',careeranchors:'샤인',mcclelland:'맥클리랜드',locke:'로크',jobcharacteristics:'해크만·올드햄',lazarus:'아놀드 라자루스',stress:'리처드 라자루스·포크만',gati:'가티',hoppock:'호포크',strong:'스트롱',kuder:'쿠더',pavlov:'파블로프',thorndike:'손다이크',meichenbaum:'마이켄바움',act:'헤이즈',egan:'이건',hill:'힐',satir:'사티어',bowen:'보웬',minuchin:'미누친',piaget:'피아제',kohlberg:'콜버그',kolb:'콜브',gardner:'가드너',levinson:'레빈슨',havighurst:'하비거스트',bridges:'브리지스',bronfenbrenner:'브론펜브레너',hofstede:'홉스테드',lewin:'레빈',kelly:'켈리',blustein:'블루스틴',hansen:'한센',brown:'브라운',tolbert:'톨버트·부처',gysbers:'기스버스·무어',lca:'기스버스·무어',adams:'아담스',alderfer:'알더퍼',hackettbetz:'해킷·베츠',lifedesign:'사비카스',jobstress:'카라섹·지그리스트·셀리에',protean:'홀',jobloss:'야호다',learnedhelplessness:'셀리그만',flow:'칙센트미하이',atkinson:'앳킨슨',attachment:'볼비·에인스워스',schema:'영',dbt:'리네한',cft:'길버트·네프',jobcraft:'브제스니에프스키·더튼',jdr:'바커·데메루티',burnout:'매슬랙'};
 /* 첫 방문자 QA(2026-12-30): 처음 온 사람을 위한 약어 풀이 — 표시 계층에서만 더한다(원천 데이터 무수정) */
-const GLOSS={pwt:{abbr:'PWT',full:'Psychology of Working Theory',ko:'일의 심리학 이론'}};
+const GLOSS={pwt:{abbr:'PWT',full:'Psychology of Working Theory',ko:'일의 심리학 이론'},holland:{abbr:'RIASEC',full:'현실·탐구·예술·사회·진취·관습 여섯 흥미 유형',ko:'홀랜드'}};
 const glossTip=id=>GLOSS[id]?' title="'+esc(GLOSS[id].abbr+' = '+GLOSS[id].full+' · '+GLOSS[id].ko)+'"':'';
 const ALL=BASE.concat(NEWS);const T={};
 ALL.forEach(x=>{Object.assign(x,PATCH[x.id]||{},ENRICH[x.id]||{});x.key=!!ENRICH[x.id]||KEYNEW.includes(x.id);x.now=NOW.includes(x.id)?1:0;x.star=STAR.includes(x.id);x.ko=KO[x.id]||'';const m=String(x.year).match(/\d{4}/);x.y=m?+m[0]:9999;T[x.id]=x});
@@ -633,8 +638,8 @@ const st={view:'home',q:'',filter:'all',keyOnly:false,sort:'ko',seg:{compare:'ta
 const VIEWS=['home','theories','compare','practice','review'];
 
 const starMark=x=>x.star?'<span class="star" title="핵심 이론" aria-label="핵심 이론">★</span>':'';
-function row(x){const b=x.now?'<span class="bd">요즘</span>':'';
-  return `<button class="row fam" style="--h:${hue(x)}" data-act="open" data-id="${x.id}"${glossTip(x.id)}><span class="dot"></span><span class="rt"><b>${starMark(x)}${esc(x.title)}</b><small>${esc(x.ko?x.ko+' · ':'')}${esc(x.person)} · ${esc(x.year)}</small><em>${esc(store.easy&&x.easy||x.summary)}</em></span>${b}</button>`}
+function row(x){const b=x.now?'<span class="bd">요즘</span>':'';const g=GLOSS[x.id]?`<small class="r-gloss">${esc(GLOSS[x.id].abbr)} = ${esc(GLOSS[x.id].full)} · ${esc(GLOSS[x.id].ko)}</small>`:'';
+  return `<button class="row fam" style="--h:${hue(x)}" data-act="open" data-id="${x.id}"${glossTip(x.id)}><span class="dot"></span><span class="rt"><b>${starMark(x)}${esc(x.title)}</b><small>${esc(x.ko?x.ko+' · ':'')}${esc(x.person)} · ${esc(x.year)}</small>${g}<em>${esc(store.easy&&x.easy||x.summary)}</em></span>${b}</button>`}
 const list=ids=>{const a=ids.map(i=>typeof i==='string'?T[i]:i).filter(Boolean);return a.length?`<div class="list">${a.map(row).join('')}</div>`:''};
 const mini=ids=>`<div class="mini">${ids.filter(i=>T[i]).map(i=>`<button class="fam" style="--h:${hue(T[i])}" data-act="open" data-id="${i}"${glossTip(i)}>${esc(T[i].title)}</button>`).join('')}</div>`;
 const seg=(name,opts)=>`<div class="seg" role="group">${opts.map(([v,l])=>`<button data-act="seg" data-name="${name}" data-v="${v}" aria-pressed="${st.seg[name]===v}">${l}</button>`).join('')}</div>`;
@@ -659,9 +664,10 @@ function homeBody(){
   ${FAMS.map(([id,n,q,h])=>`<button class="tile fam" style="--h:${h}" data-act="fam" data-v="${id}"><b>${n}</b><small>${q}</small><small>${ALL.filter(x=>x.fam===id).length}개</small></button>`).join('')}</div></section>
   <section class="sec"><div class="sh"><h2>요즘 흐름</h2><button class="btn s" data-act="fam" data-v="now">모두 보기</button></div><div class="chrow"><div class="chips scroll" data-jc-xcue>
   ${now.map(x=>`<button class="chip fam" style="--h:${hue(x)}" data-act="open" data-id="${x.id}"${glossTip(x.id)}><span class="dot"></span>${starMark(x)}${esc(x.title)}</button>`).join('')}</div></div>
-  <p class="gloss-line"><b>PWT</b> = Psychology of Working Theory · 일의 심리학 이론</p></section>
-  ${rec.length?`<section class="sec"><div class="sh"><h2>이어 보기</h2></div>${list(rec)}</section>`:''}`}
-function vHome(){return `<header class="hero"><h1>직업상담 이론 위키</h1><p>직업상담과 직업심리, 그리고 일반 상담·심리에서 가져다 쓸 이론 ${ALL.length}개를 쉬운 말과 상담 질문으로 정리했습니다.</p></header>${searchBox('이론, 학자, 핵심어로 찾기')}<div id="res" style="display:contents">${homeBody()}</div>
+  <p class="gloss-line"><b>PWT</b> = Psychology of Working Theory · 일의 심리학 이론</p>
+  <p class="gloss-line"><b>RIASEC</b> = 현실·탐구·예술·사회·진취·관습 여섯 흥미 유형 (홀랜드)</p></section>
+  ${rec.length?`<section class="sec"><div class="sh"><h2>이어 보기</h2><small>이 브라우저에서 열어 본 이론</small></div>${list(rec)}</section>`:''}`}
+function vHome(){return `<header class="hero"><h1>직업상담 이론 위키</h1><p>직업상담과 직업심리, 그리고 일반 상담·심리에서 가져다 쓸 이론 ${ALL.length}개를 쉬운 말과 상담 질문으로 정리했습니다.</p><p class="hero-src">제도 수치는 2026년 11월 기준 · 각 이론은 이론가의 원저작과 표준 교재를 바탕으로 새로 쓴 요약</p></header>${searchBox('이론, 학자, 핵심어로 찾기')}<div id="res" style="display:contents">${homeBody()}</div>
 <footer>학습과 실무 참고용 자료입니다. 이론과 검사만으로 사람을 단정하지 말고 내담자의 동의, 현실 조건, 상담자의 역량 범위를 함께 확인하세요. 제도 수치는 2026년 11월 기준이며 해마다 바뀝니다. 스크랩과 복습 기록은 이 브라우저에만 저장됩니다. 각 이론의 설명은 이론가의 원저작과 표준 교재 내용을 바탕으로 이 자료실이 새로 쓴 요약이며, 원문을 옮기지 않았습니다. 이론의 이름과 창시자, 연도는 각 항목에 적었습니다.</footer>`}
 
 /* 이론 목록 */
@@ -752,6 +758,7 @@ function cueSync(row){const w=row.parentElement;if(!w||!w.classList.contains('ch
   if(v)w.setAttribute('data-scrollable',v);else w.removeAttribute('data-scrollable')}
 const cueSeen=typeof WeakSet==='function'?new WeakSet():null;
 function cueScan(){document.querySelectorAll('.chrow').forEach(w=>{const row=w.querySelector('.chips.scroll');if(!row)return;
+  if(!w.querySelector('.chcue')){const c=document.createElement('span');c.className='chcue';c.setAttribute('aria-hidden','true');w.appendChild(c)}
   if(cueSeen&&!cueSeen.has(row)){cueSeen.add(row);row.addEventListener('scroll',()=>cueSync(row),{passive:true});
     if(window.ResizeObserver){try{new ResizeObserver(()=>cueSync(row)).observe(row)}catch(e){}}}
   cueSync(row)})}
@@ -805,8 +812,6 @@ applyPrefs();route();
 window.JC_FOLD = [{ box: '#sheet .sh-body > section.blk:first-of-type', head: 'h3', open: true }, { box: '#sheet .sh-body > section.blk', head: 'h3' }];</script>
 <script src="../assets/prefs.js" defer></script>
 <script src="../assets/idle.js" defer></script>
-<script>/* 칠판 제목 분필 쓰기는 처음 한 번만 — 홈으로 돌아와 다시 그려도 반복하지 않는다 */
-setTimeout(function(){document.documentElement.classList.add('tc-wrote')},1700);</script>
 <script>/* 첫 방문자 QA(2026-12-30): 공용 「이어 보기」 줄의 직업선호도검사 L형 링크에 풀이 한 줄 — 공용 assets는 건드리지 않는다 */
 (function(){var G='직업선호도검사 L형 = 흥미에 성격·생활사 검사를 더한 고용24 직업심리검사 · 결과를 상담 언어로 풀어 보는 도구';
   var done=false;
