@@ -443,13 +443,42 @@ body{background:var(--bg)}
 @keyframes paRibbon{0%,100%{transform:none}30%{transform:rotate(-2deg)}65%{transform:rotate(1.4deg)}}
 @keyframes paStamp{0%{transform:rotate(-9deg) scale(1)}35%{transform:rotate(-9deg) scale(1.12);opacity:.35}70%{transform:rotate(-9deg) scale(.97);opacity:.85}100%{transform:rotate(-9deg) scale(1)}}
 </style>
+<style id="parsons-first-visit-qa">
+/* ───── 첫 방문자 QA (2026-12-31) ───── */
+/* ① 제목 아래 문장형 한 줄 설명 + 원제의 한글 제목·직업국 풀이 + 첫 화면 출처·비공식·재구성 한 줄 */
+.intro .lead{order:2;margin:10px 0 0;max-width:64em;font-size:15px;line-height:1.6;font-weight:600;color:var(--ink);text-wrap:balance}
+.intro .byline{order:2;margin:5px 0 0;font-size:13px;color:var(--muted)}
+.intro .gloss{order:4;margin:12px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.intro .gloss b{color:var(--ink);font-weight:750}
+.intro .src{order:4;margin:4px 0 0;max-width:54em;font-size:11.5px;line-height:1.55;color:var(--dim);text-wrap:balance}
+.intro .src b{color:var(--muted);font-weight:750;margin-right:3px}
+.intro .src a{color:var(--muted);text-underline-offset:2px}
+@media (max-width:599px){.intro .lead{font-size:14px}.intro .byline{font-size:12.5px}.intro .gloss{font-size:12px}.intro .src{font-size:11px;line-height:1.5}}
+/* ② 자체 아이콘 단추 글자 라벨 — ≥600px (홈 「자료실」, 시트 「닫기」, 이전·다음 장). 좁은 폭은 아이콘 + aria-label 유지 */
+.ib .ib-t{display:none}
+.nb .nb-t{display:none}
+@media (min-width:600px){
+  .ib{width:auto;min-width:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .ib .ib-t{display:inline;font-size:13px;font-weight:700;line-height:1.2;white-space:nowrap;letter-spacing:-.01em}
+  .nb{width:auto;min-width:52px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .nb .nb-t{display:inline;font-size:13.5px;font-weight:750;line-height:1.2;white-space:nowrap}
+}
+/* ③ 공용 화면 설정(prefs.js) 아이콘 묶음 이름표 — 넓은 화면에서만. 공용 버튼 자체는 건드리지 않는다 */
+.pf-cap{display:none}
+@media (min-width:900px){
+  .pf-cap{display:inline;font-size:11.5px;font-weight:650;line-height:1.2;color:var(--dim);white-space:nowrap}
+}
+/* ④ 본문 속 옛말 단추(.gl): 44px 누름칸을 인라인 상자로 세워 이웃 줄 칸과 겹치지 않게 한다(390에서 8쌍 겹침 → 0) */
+.gl{display:inline-block;height:44px;line-height:44px;padding:0 2px;margin:0;vertical-align:middle}
+</style>
 </head>
 <body data-jc-tool="parsons" data-mode="scroll">
 <div id="prog" aria-hidden="true"></div>
 <div class="wrap">
   <header class="hd">
-    <a class="ib" href="../" aria-label="자료실 첫 화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></a>
+    <a class="ib home" href="../" aria-label="자료실 첫 화면" title="자료실 첫 화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="ib-t" aria-hidden="true">자료실</span></a>
     <h1 class="brand"><a href="#p1"><svg class="jc-hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.4C10.4 5 8.4 4.4 6 4.4c-.7 0-1.3.05-1.8.15v13c.5-.1 1.1-.15 1.8-.15 2.4 0 4.4.6 6 1.9 1.6-1.4 3.6-1.9 6-1.9.7 0 1.3.05 1.8.15v-13c-.5-.1-1.1-.15-1.8-.15-2.4 0-4.4.6-6 1.9Z"/><path d="M12 6.6v12.4"/></svg><span class="jc-tt">다시 읽는 <span>직업의 선택</span></span></a></h1>
+    <span class="pf-cap" aria-hidden="true">화면 설정 · 테마 · 글자 · 집중 보기</span>
     <span data-jc-prefs></span>
   </header>
 
@@ -460,7 +489,7 @@ body{background:var(--bg)}
       <span class="pv-c"><span id="pvLabel">펼치기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </button>
     <div class="pv-b" id="pvBody" inert><div><ul>
-      <li><b>저작권 문제가 없는 원문입니다.</b> 1909년 초판 『Choosing a Vocation』은 저작권 보호 기간이 끝난 퍼블릭 도메인 저작물입니다. 이 이북은 그 원문을 현대어로 번역·각색하고 도식화한 2차 교육 자료입니다.</li>
+      <li><b>저작권 문제가 없는 원문입니다.</b> 1909년 초판 『Choosing a Vocation』은 저작권 보호 기간이 끝난 퍼블릭 도메인 저작물입니다. 이 이북은 그 원문을 현대어로 번역·각색하고 도식화한 2차 교육 자료입니다. 원문은 퍼블릭 도메인, 카드 문안은 재구성입니다.</li>
       <li><b>직역본이 아니라 각색본입니다.</b> 원문 3부 16장을 8개 장으로 묶고, 카드 한 장에 메시지 하나만 담아 다시 썼습니다. 정확한 문장은 「책 정보」의 원문 링크로 확인하십시오.</li>
       <li><b>117년 전의 생각이 섞여 있습니다.</b> 외모로 유형을 짐작하거나 성별로 직업을 나누는 대목은 오늘 기준과 맞지 않아 「2026 관점」 카드로 짚었습니다. 오늘의 직업으로 바꿔 보이는 말도 공식 대응표가 아닌 비유입니다.</li>
       <li><b>읽은 위치와 읽기 방식만 이 브라우저에 기억합니다.</b> 서버로 보내지 않습니다. 형광펜·포스트잇 도구함은 다른 자료와 같이 쓸 수 있습니다.</li>
@@ -470,7 +499,10 @@ body{background:var(--bg)}
   <div class="intro">
     <div>
       <h2>117년 전 <em>첫 직업상담 책</em>, 카드로 넘겨 보기</h2>
-      <p>Frank Parsons, <i>Choosing a Vocation</i> (1909) · 8개 장 · 카드 <b id="cards">92</b>장</p>
+      <p class="lead">1909년 파슨스의 『직업의 선택』을 카드로 다시 쓴 이북으로, 카드를 넘기며 ‘나를 알고, 일을 알고, 둘을 잇는’ 직업상담의 출발점을 읽어요.</p>
+      <p class="byline">Frank Parsons, <i>Choosing a Vocation</i>(1909) — 한글 제목 『직업의 선택』 · 8개 장 · 카드 <b id="cards">92</b>장</p>
+      <p class="gloss"><b>직업국</b>(Vocation Bureau)은 1908년 보스턴에 문을 연 직업상담 기관이에요.</p>
+      <p class="src"><b>출처</b> 1909년 초판 · <a href="https://archive.org/details/choosingavocati00parsgoog" target="_blank" rel="noopener">archive.org 공개 원문</a> · 원문은 퍼블릭 도메인, 카드 문안은 재구성 · AI의 도움을 받아 만든 비공식 학습 자료</p>
     </div>
   </div>
 
@@ -504,7 +536,7 @@ body{background:var(--bg)}
 </div>
 <div id="sheet" hidden>
   <div class="sh-box" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-    <div class="sh-hd"><h2 id="sheetTitle">차례</h2><button type="button" class="ib" id="sheetClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sh-hd"><h2 id="sheetTitle">차례</h2><button type="button" class="ib" id="sheetClose" aria-label="닫기" title="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="ib-t" aria-hidden="true">닫기</span></button></div>
     <div id="tocPane"><ol class="toc" id="tocList"></ol></div>
     <div id="aboutPane" hidden></div>
   </div>

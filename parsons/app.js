@@ -300,9 +300,9 @@
 
   /* ---------- ② 한 장씩 ---------- */
   function ctlHTML() {
-    return '<div class="ctl"><button type="button" class="nb" id="bPrev" aria-label="이전 장"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+    return '<div class="ctl"><button type="button" class="nb" id="bPrev" aria-label="이전 장"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="nb-t" aria-hidden="true">이전 장</span></button>' +
       '<span class="cnt" id="cnt" aria-live="polite"></span>' +
-      '<button type="button" class="nb pri" id="bNext" aria-label="다음 장"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>';
+      '<button type="button" class="nb pri" id="bNext" aria-label="다음 장"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span class="nb-t" aria-hidden="true">다음 장</span></button></div>';
   }
   function segsHTML() {
     return '<div class="segs" id="segs" aria-hidden="true">' + CH.map(function (ch) { return '<span style="--h:' + ch.hue + ';flex:' + ch.count + '"><i></i></span>'; }).join('') + '</div>';
