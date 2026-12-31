@@ -300,6 +300,17 @@ section.mod>div:first-child kbd{background:transparent;color:var(--bp-ink);borde
   #m1>div:first-child{padding-top:16px;padding-bottom:14px}
   main>footer{columns:2;column-gap:32px;padding-top:10px!important;line-height:1.5}
 }
+/* 2027-01-01 첫 방문자 QA: 상단 바 불투명(스크롤 비침 0) · 자체 홈 아이콘 ≥600px 라벨 · 첫 화면 출처·기준 한 줄 · M3 축약 배지 · 모듈 한글 병기 */
+.hdr{background:var(--bg)}
+.qa-src{margin-top:10px;font-size:12.5px;line-height:1.55;letter-spacing:0;color:color-mix(in srgb,var(--bp-ink) 82%,var(--bp))}
+.qa-src b{color:var(--bp-ink);font-weight:700}
+.qa-badge{display:inline-flex;align-items:center;min-height:22px;padding:0 9px;border:1px solid color-mix(in srgb,var(--bp-ink) 55%,transparent);border-radius:999px;background:color-mix(in srgb,var(--bp-ink) 14%,transparent);color:var(--bp-ink);font-family:var(--f-body);font-size:12px;font-weight:700;line-height:1;letter-spacing:.01em;white-space:nowrap}
+.eyebrow .eb-ko{white-space:nowrap}
+.ib-t{display:none}
+@media (min-width:600px){
+  .hdr .jc-ib{width:auto;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px}
+  .hdr .ib-t{display:inline;font-size:13px;font-weight:700;line-height:1.2;white-space:nowrap;letter-spacing:-.01em}
+}
 </style>
 </head>
 <body data-jc-tool="dacum">
@@ -307,8 +318,8 @@ section.mod>div:first-child kbd{background:transparent;color:var(--bp-ink);borde
 
 <header class="hdr">
   <div class="hdr-in max-w-[1280px] mx-auto px-4 lg:px-7 h-14 flex items-center gap-3">
-    <a class="jc-ib" href="../" aria-label="자료실 첫 화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></a>
-    <button class="brand flex items-baseline gap-2 flex-none" style="min-height:44px;align-items:center" data-act="go" data-to="sec:m1" aria-label="처음으로">
+    <a class="jc-ib" href="../" aria-label="자료실 첫 화면" title="자료실 첫 화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span class="ib-t" aria-hidden="true">자료실</span></a>
+    <button class="brand flex items-baseline gap-2 flex-none" style="min-height:44px;align-items:center" data-act="go" data-to="sec:m1" aria-label="처음으로" title="처음으로">
       <svg class="jc-hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M9 4v16M15 9.5V20"/></svg>
       <span class="mono font-bold text-[17px]" style="color:var(--accent)">DACUM</span>
       <span class="font-bold hidden sm:inline">마스터 아키텍처</span>
@@ -320,7 +331,7 @@ section.mod>div:first-child kbd{background:transparent;color:var(--bp-ink);borde
       <div id="sres" class="sres" hidden></div>
     </div>
     <span data-jc-prefs></span>
-    <button id="theme" style="display:none" hidden class="btn flex-none" style="padding:8px 10px" data-act="theme" aria-label="밝은 화면과 어두운 화면 전환">
+    <button id="theme" style="display:none" hidden class="btn flex-none" style="padding:8px 10px" data-act="theme" aria-label="밝은 화면과 어두운 화면 전환" title="밝은 화면과 어두운 화면 전환">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
     </button>
   </div>
@@ -341,9 +352,10 @@ section.mod>div:first-child kbd{background:transparent;color:var(--bp-ink);borde
     <!-- M1 -->
     <section id="m1" class="mod grid gap-4">
       <div>
-        <p class="eyebrow">M1 · FOUNDATION</p>
+        <p class="eyebrow">M1 · FOUNDATION · <span class="eb-ko">기초와 3공리</span></p>
         <h1 class="text-[26px] sm:text-[30px] font-bold">DACUM은 현직 숙련자가 자기 일을 과업으로 써 내려가는 직무분석이다</h1>
         <p class="muted mt-2 max-w-[65ch]">Developing A Curriculum. 숙련 작업자 패널이 이틀 안팎의 워크숍에서 직무를 책무와 과업으로 분해하고, 그 차트가 곧 교육과정의 뼈대가 됩니다.</p>
+        <p class="qa-src"><b>출처</b> Norton, R. E. (1997), DACUM Handbook (2nd ed.), Ohio State University CETE · <b>기준</b> 1997년 2판 · 작성 2026-11-13 · 개정 2027-01-01</p>
       </div>
       <div class="grid gap-4 lg:grid-cols-12">
         <div class="card lg:col-span-5">
@@ -364,7 +376,7 @@ section.mod>div:first-child kbd{background:transparent;color:var(--bp-ink);borde
     <!-- M2 -->
     <section id="m2" class="mod grid gap-4">
       <div>
-        <p class="eyebrow">M2 · HIERARCHY &amp; GRAMMAR</p>
+        <p class="eyebrow">M2 · HIERARCHY &amp; GRAMMAR · <span class="eb-ko">위계와 문법</span></p>
         <h2 class="text-[23px] font-bold">직무 → 책무 → 과업, 그리고 과업 진술문의 문법</h2>
       </div>
       <div class="grid gap-4 lg:grid-cols-12" id="levelbox">
@@ -412,8 +424,11 @@ section.mod>div:first-child kbd{background:transparent;color:var(--bp-ink);borde
     <!-- M3 -->
     <section id="m3" class="mod grid gap-4">
       <div>
-        <p class="eyebrow">M3 · CHART EXPLORER</p>
-        <h2 class="text-[23px] font-bold">직업상담사 DACUM 차트</h2>
+        <p class="eyebrow">M3 · CHART EXPLORER · <span class="eb-ko">차트 탐색기</span></p>
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 class="text-[23px] font-bold">직업상담사 DACUM 차트</h2>
+          <span class="qa-badge" title="학습용으로 책무 5개만 추린 축약 차트입니다. 실제 워크숍 차트는 책무 8~12개입니다.">예시 · 축약</span>
+        </div>
         <p class="muted mt-1 max-w-[65ch]">책무를 누르면 과업이 펼쳐지고, 과업을 누르면 필요한 지식, 기술, 도구, 태도가 열립니다. 학습용으로 5개 책무만 추린 축약 차트입니다. 실제 워크숍 차트는 책무 8~12개를 채웁니다.</p>
       </div>
       <div class="flex flex-wrap gap-2 items-center">
@@ -432,7 +447,7 @@ section.mod>div:first-child kbd{background:transparent;color:var(--bp-ink);borde
     <!-- M4 -->
     <section id="m4" class="mod grid gap-4">
       <div>
-        <p class="eyebrow">M4 · WORKSHOP LIFECYCLE</p>
+        <p class="eyebrow">M4 · WORKSHOP LIFECYCLE · <span class="eb-ko">워크숍 8단계</span></p>
         <h2 class="text-[23px] font-bold">DACUM 워크숍 8단계</h2>
       </div>
       <div class="grid gap-4 lg:grid-cols-12" id="stagebox">
@@ -451,7 +466,7 @@ section.mod>div:first-child kbd{background:transparent;color:var(--bp-ink);borde
     <!-- M5 -->
     <section id="m5" class="mod grid gap-4">
       <div>
-        <p class="eyebrow">M5 · COMPARATIVE MATRIX</p>
+        <p class="eyebrow">M5 · COMPARATIVE MATRIX · <span class="eb-ko">방법론 비교</span></p>
         <h2 class="text-[23px] font-bold">DACUM과 다른 직무분석법</h2>
         <p class="muted mt-1 max-w-[65ch]">점수는 방법 간 상대 위치를 익히기 위한 5점 척도 판단입니다. 실측치가 아닙니다.</p>
       </div>
@@ -469,7 +484,7 @@ section.mod>div:first-child kbd{background:transparent;color:var(--bp-ink);borde
     <!-- M6 -->
     <section id="m6" class="mod grid gap-4">
       <div>
-        <p class="eyebrow">M6 · HYPER-GLOSSARY</p>
+        <p class="eyebrow">M6 · HYPER-GLOSSARY · <span class="eb-ko">용어 사전</span></p>
         <h2 class="text-[23px] font-bold">용어 사전</h2>
         <p class="muted mt-1">위쪽 검색창에 입력하면 이 목록도 함께 걸러집니다. <kbd>/</kbd> 키로 검색창에 바로 갑니다.</p>
       </div>
@@ -478,7 +493,7 @@ section.mod>div:first-child kbd{background:transparent;color:var(--bp-ink);borde
 
     <footer class="muted text-[12.5px] border-t pt-4" style="border-color:var(--line)">
       수량 기준 주석: 이 페이지는 책무 8~12개, 책무당 과업 6~20개, 전체 과업 50~200개, 패널 8~12명을 기준으로 삼았습니다. Norton의 DACUM Handbook은 책무 6~12개, 과업 75~125개, 패널 5~12명으로 제시하므로 시험이나 보고서에서는 출처에 맞는 수치를 쓰십시오.
-      <br>참고 문헌: Norton, R. E. (1997). <i>DACUM Handbook</i> (2nd ed.). Center on Education and Training for Employment, The Ohio State University. 이 페이지의 설명과 직업상담사 축약 차트는 이 자료실이 학습용으로 새로 만든 것이며, 원저작물의 문장이나 차트를 옮기지 않았습니다.
+      <br>참고 문헌: Norton, R. E. (1997). <i>DACUM Handbook</i> (2nd ed.). Center on Education and Training for Employment, The Ohio State University. 1997년 2판 기준 · 작성 2026-11-13 · 개정 2027-01-01. 이 페이지의 설명과 직업상담사 축약 차트는 이 자료실이 학습용으로 새로 만든 것이며, 원저작물의 문장이나 차트를 옮기지 않았습니다.
     </footer>
   </main>
 </div>
@@ -501,7 +516,7 @@ const ORIGIN=[
  ['1960년대 후반','캐나다 인력이민부 실험사업국과 미국 General Learning Corporation이 직업훈련 교육과정을 빠르게 설계하려고 고안. 직업단(Job Corps) 훈련 프로그램에 처음 적용.'],
  ['1970년대','캐나다 Holland College 등 직업교육 기관이 차트 한 장으로 교육과정을 운영하는 방식으로 확산.'],
  ['1970년대 후반~','오하이오 주립대 CETE(구 국립직업교육연구센터)의 Robert E. Norton이 절차, 퍼실리테이터 양성, 품질 기준을 체계화. DACUM Handbook 발간.'],
- ['이후','과업 검증과 과업 분석을 잇는 SCID 모형으로 확장되어 역량기반교육(CBE)의 표준 진입로가 됨. 국내 직무분석과 NCS 개발에도 쓰임.']
+ ['이후','과업 검증과 과업 분석을 잇는 SCID(체계적 교육과정·교수 개발) 모형으로 확장되어 역량기반교육(CBE)의 표준 진입로가 됨. 국내 직무분석과 NCS(국가직무능력표준) 개발에도 쓰임.']
 ];
 
 const AXIOMS=[
