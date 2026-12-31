@@ -60,7 +60,7 @@
     var e = (DAY && DAY.edition) || {};
     return '<div class="mstrip">' +
       '<button type="button" class="ms-b" data-day="-1" aria-label="이전 지면"' + (i > 0 ? '' : ' disabled') + '>‹</button>' +
-      '<button type="button" class="ms-c" data-sheet="days" aria-haspopup="dialog"><b class="num">' + esc(slash(UI.date)) + ' ' + esc(e.weekday || '') + '</b><span>전체 지면 ' + ds.length + '일치(최신 포함) · 누르면 목록</span></button>' +
+      '<button type="button" class="ms-c" data-sheet="days" aria-haspopup="dialog"><b class="num">' + esc(slash(UI.date)) + ' ' + esc(e.weekday || '') + '</b><span>전체 지면 · ' + ds.length + '일치(최신 포함) · 누르면 목록</span></button>' +
       '<button type="button" class="ms-b" data-day="1" aria-label="다음 지면"' + (i >= 0 && i < ds.length - 1 ? '' : ' disabled') + '>›</button>' +
       '</div>';
   }
@@ -84,7 +84,7 @@
   function renderRail() {
     var n = arr(DATA && DATA.archive_dates).length;
     $('rail').innerHTML = compass() + strip() +
-      '<div class="rail-h"><b>전체 지면 <span class="rail-c num">' + n + '일치(최신 포함)</span></b><button type="button" data-sheet="days" aria-haspopup="dialog">모두 보기</button></div>' +
+      '<div class="rail-h"><b>전체 지면 <span class="rail-sep" aria-hidden="true">·</span> <span class="rail-c num">' + n + '일치(최신 포함)</span></b><button type="button" data-sheet="days" aria-haspopup="dialog">모두 보기</button></div>' +
       '<ul class="days">' + dayList(8) + '</ul>';
   }
 
@@ -273,6 +273,7 @@
     var e = (DAY && DAY.edition) || {}, its = items(), it = its[UI.item] || {};
     $('mDate').textContent = slash(e.date) + ' ' + (e.weekday || '') + (e.no ? ' · 제' + e.no + '호' : '');
     $('mRead').textContent = (e.reading_minutes || 5) + '분 읽기';
+    $('mRead').hidden = false; var rdot = $('mReadDot'); if (rdot) rdot.hidden = false;   /* 2026-12-31: 로딩 중 감춰 둔 읽기 시간·구분점을 데이터를 그린 뒤 되돌린다 */
     $('mDekNo').textContent = its.length ? pad(UI.item + 1) : '';
     var tx = $('mDek'), sub = it.subtitle || it.title || '';
     if (tx.textContent !== sub) { tx.textContent = sub; tx.classList.remove('swap'); void tx.offsetWidth; tx.classList.add('swap'); }
@@ -474,6 +475,7 @@
     urlQuery(q);
   }
   get(BASE + 'outlook.json').then(function (d) { boot(d); loadBrief(); }).catch(function () {
+    $('mDate').textContent = '지면을 불러오지 못했습니다';
     $('art').innerHTML = '<p class="empty">지면을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>';
   });
 })();

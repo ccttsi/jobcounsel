@@ -34,6 +34,25 @@
     if (!m || !arr(m.labels).length || !arr(m.series).length) return '';
     return '<figure class="fig" data-cvm></figure>';
   }
+  /* 긴 X축 이름을 한 줄 「…」로 접는 대신, 두 줄에 다 들어가면 두 줄로 온전히 보여 준다(2026-12-31 박뮤 QA 후속: 「인프라…」).
+     두 줄에도 안 들어가거나 괄호 설명(note)을 숨겨야 하는 이름은 예전처럼 핵심 이름 한 줄 + ⓘ(말풍선)에 맡긴다. */
+  function wrapAxis2(t, maxW, fs, wt) {
+    t = String(t == null ? '' : t).replace(/\s+/g, ' ').trim();
+    if (!t || JC_AXL.measure(t, fs, wt) <= maxW) return null;
+    var cuts = [], hasSpace = false, i;
+    for (i = 1; i < t.length; i++) if (t.charAt(i) === ' ') { cuts.push(i); hasSpace = true; }
+    if (!hasSpace) for (i = 1; i < t.length; i++) cuts.push(i);
+    var best = null;
+    cuts.forEach(function (k) {
+      var a = t.slice(0, k).trim(), b = t.slice(k).trim();
+      if (!a || !b) return;
+      var wa = JC_AXL.measure(a, fs, wt), wb = JC_AXL.measure(b, fs, wt);
+      if (wa > maxW || wb > maxW) return;
+      var d = Math.abs(wa - wb);
+      if (!best || d < best.d) best = { d: d, lines: [a, b] };
+    });
+    return best ? best.lines : null;
+  }
   function chartInner(m, w) {
     var labels = arr(m.labels), S = arr(m.series).slice(0, 3), n = labels.length;
     var all = []; S.forEach(function (s) { all = all.concat(arr(s.values).filter(function (v) { return v != null && !isNaN(v); })); });
@@ -154,13 +173,22 @@
         axs += '<text x="' + midX(xOf(i), lb, 11, 400).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="var(--muted)">' + esc(lb) + '</text>';
       });
     } else {
+      var norm = function (t) { return String(t || '').replace(/\s+/g, ' ').trim(); };
       ax.items.forEach(function (it, i) {
+        /* 이름 전체가 걸린 칸은 두 줄로 펴어 본다 — 괄호 설명까지 숨은 칸은 한 줄 + ⓘ 규칙 그대로. */
+        var l2 = norm(it.full) === norm(it.core) ? wrapAxis2(it.core, slot - 6, 11, 600) : null;
+        if (l2) {
+          it._two = true;
+          axs += '<text x="' + midX(xOf(i), l2[0], 11, 600).toFixed(1) + '" y="' + (H - 24) + '" text-anchor="middle" font-size="11" font-weight="600" fill="var(--muted)">' + esc(l2[0]) + '</text>' +
+            '<text x="' + midX(xOf(i), l2[1], 11, 600).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11" font-weight="600" fill="var(--muted)">' + esc(l2[1]) + '</text>';
+          return;
+        }
         var cx = midX(xOf(i), it.coreText, 11, 600).toFixed(1);
         axs += '<text x="' + cx + '" y="' + (H - 22) + '" text-anchor="middle" font-size="11" font-weight="600" fill="var(--muted)">' + esc(it.coreText) + '</text>';
         if (hid(it)) axs += JC_AXL.icon(+cx, H - 9, i);
       });
       ax.items.forEach(function (it, i) {
-        if (!hid(it)) return;   /* 숨긴 내용이 없는 칸은 누를 거리가 없다 */
+        if (it._two || !hid(it)) return;   /* 숨긴 내용이 없는 칸은 누를 거리가 없다 */
         var x = Math.max(0, xOf(i) - slot / 2), wd = Math.min(w - x, slot);
         g += '<rect class="axh" x="' + x.toFixed(1) + '" y="0" width="' + wd.toFixed(1) + '" height="' + H + '" pointer-events="all" data-ax="' + i + '" data-axl="' + esc(tip(it)) + '" role="button" tabindex="0" aria-expanded="false" aria-label="' + esc(it.full) + ' 전체 이름 보기"/>';
       });
@@ -472,6 +500,9 @@
       '<div class="art-f">' + sourceLine(it) + '<span class="pn"><button type="button" data-go="-1" aria-label="이전 기사"' + (UI.item ? '' : ' disabled') + '>←</button><button type="button" data-go="1" aria-label="다음 기사"' + (UI.item < items.length - 1 ? '' : ' disabled') + '>다음 →</button></span></div>';
     paintCharts($('art'), it);
     if (window.JCSectorMotion) window.JCSectorMotion.enhance('emerging', $('art'), it, { sector: sec, cat: cat });
+    /* 2026-12-31 박뮤 QA 후속: 마퀴 트랙이 칸을 넘쳐 돌 때만 오른쪽 안개(.is-over)를 켠다 — 짧아서 다 보이는 트랙에는 안개가 앉지 않는다. */
+    var mqb = $('art').querySelector('.sm-marquee-box');
+    if (mqb) { var mqv = mqb.querySelector('.sm-marquee-viewport'), mqt = mqb.querySelector('.sm-marquee-track'); if (mqv && mqt && mqt.scrollWidth > mqv.clientWidth + 1) mqb.classList.add('is-over'); }
   }
 
   function renderSide() {
@@ -502,6 +533,7 @@
     var mn = $('mNo'); if (mn) { mn.textContent = no; mn.hidden = !no; }
     var md = $('mNoDot'); if (md) md.hidden = !no;
     $('mRead').textContent = (e.reading_minutes || 4) + '분 읽기';
+    $('mRead').hidden = false; var rdot = $('mReadDot'); if (rdot) rdot.hidden = false;   /* 2026-12-31: 로딩 중 감춰 둔 읽기 시간·구분점을 데이터를 그린 뒤 되돌린다 */
     $('mDekNo').textContent = items.length ? pad(idx + 1) : '';
     /* 제호 아래 한 줄은 그 날의 테마가 아니라 지금 보고 있는 기사의 부제다. */
     var tx = $('mDek'), sub = it.subtitle || it.dek || it.title || e.title || '';
@@ -1021,6 +1053,7 @@
     boot(a[0]);
     loadBrief();
   }).catch(function () {
+    $('mDate').textContent = '지면을 불러오지 못했습니다';
     main.innerHTML = '<p class="empty" style="padding:16px">지면을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>';
   });
 })();
