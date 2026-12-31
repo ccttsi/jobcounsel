@@ -107,7 +107,7 @@
       ', 주 40시간·월 ' + monthHours + '시간 기준 월 환산은 ' + won(monthlyStd) + '입니다.';
 
     /* 사용자가 적은 시급·월급이 최저임금에 닿는지 — 이때만 판정을 붙인다.
-       최저임금 값 자체를 묻는 질문(「최저임금 시급은 10,320원?」)은 판정하지 않는다. */
+       최저임금 값 자체를 묻는 질문(「최저임금 시급은 10,700원?」)은 판정하지 않는다. */
     if (num(p.hourly) != null && Math.abs(num(p.hourly) - mw) >= 0.5) {
       var h = num(p.hourly);
       var need = mw;
@@ -473,10 +473,10 @@
 
     r.values = { monthly: monthly, pension: ins.pn, health: ins.hi, ltc: ins.lt, employment: ins.ei, sum: ins.sum, net: monthly - ins.sum };
     r.rows = [
-      { k: '국민연금(4.75%)', v: '-' + won(ins.pn) },
+      { k: '국민연금(5.0%)', v: '-' + won(ins.pn) },
       { k: '건강보험(3.595%)', v: '-' + won(ins.hi) },
-      { k: '장기요양(건강보험료의 13.14%)', v: '-' + won(ins.lt) },
-      { k: '고용보험(0.9%)', v: '-' + won(ins.ei) },
+      { k: '장기요양(건강보험료의 13.90%)', v: '-' + won(ins.lt) },
+      { k: '고용보험(1.0%)', v: '-' + won(ins.ei) },
       { k: '근로자 부담 합계', v: '-' + won(ins.sum) },
       { k: '소득세를 빼기 전 금액', v: won(monthly - ins.sum) }
     ];
@@ -551,10 +551,10 @@
     var taxCell = over ? '표 밖(월 1,000만원 이상)' : below ? '없음(월 770,000원 미만)' : '-' + won(taxAmt);
     var famText = familyCount + '명' + (childCount > 0 ? '·8~20세 자녀 ' + childCount + '명 공제' : '');
     r.rows = [
-      { k: '국민연금(4.75%)', v: '-' + won(ins.pn) },
+      { k: '국민연금(5.0%)', v: '-' + won(ins.pn) },
       { k: '건강보험(3.595%)', v: '-' + won(ins.hi) },
-      { k: '장기요양(건강보험료의 13.14%)', v: '-' + won(ins.lt) },
-      { k: '고용보험(0.9%)', v: '-' + won(ins.ei) },
+      { k: '장기요양(건강보험료의 13.90%)', v: '-' + won(ins.lt) },
+      { k: '고용보험(1.0%)', v: '-' + won(ins.ei) },
       { k: '소득세(간이세액표·공제대상가족 ' + famText + ')', v: taxCell },
       { k: '지방소득세(소득세의 10%)', v: over ? '표 밖' : '-' + won(local) },
       { k: '공제 합계', v: '-' + won(deduct) },

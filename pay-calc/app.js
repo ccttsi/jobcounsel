@@ -44,7 +44,7 @@
     benFloorRate: L.jobSeeking.floorRate,    // 하한 = 최저임금×1일 소정근로시간×80%
     pnRate: L.socialInsurance.pensionRateWorker, pnMin: L.socialInsurance.pensionBaseMin, pnMax: L.socialInsurance.pensionBaseMax,
     hiRate: L.socialInsurance.healthRateTotal, hiPremMin: L.socialInsurance.healthPremiumMin, hiPremMax: L.socialInsurance.healthPremiumMax,
-    ltRate: L.socialInsurance.ltcRateOnHealth,       // 장기요양 = 건강보험료×13.14%
+    ltRate: L.socialInsurance.ltcRateOnHealth,       // 장기요양 = 건강보험료×13.90%
     eiRate: L.socialInsurance.employmentRateWorker,  // 고용보험 실업급여분 근로자
     days3: 91.25,            // 3개월 총일수(365÷12×3) — 법이 정한 값이 아니라 어림셈 상수
     childCut: [0, 20830, 45830, 33330]  // 8~20세 자녀 1·2명, 3명째부터 1명당(소득세법 시행령 별표 2)

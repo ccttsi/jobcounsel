@@ -38,6 +38,7 @@
 """
 import argparse
 import json
+import math
 import os
 import re
 import subprocess
@@ -3073,6 +3074,8 @@ LEGAL_JS = "assets/legal-constants.js"
 LEGAL_BUILDER = "ops/scripts/build_legal_constants.py"
 LEGAL_SCAN_EXT = (".html", ".js", ".json")
 LEGAL_EXPR = re.compile(r"[A-Za-z][A-Za-z0-9_.]*")
+# 파생식에 쓸 수 있는 내림 함수 — 원 단위 미만을 버리는 법정 금액(예: floor(baseDailyCap*rate))에만 쓴다.
+LEGAL_FUNCS = {"floor": math.floor}
 
 
 def legal_number_forms(value):
@@ -3123,12 +3126,14 @@ def legal_derived_value(expression, group_key, index):
     """'hourly*monthlyHours'·'minimumWage.hourly*8*floorRate' 같은 식을 값으로 계산한다."""
     def swap(match):
         name = match.group(0)
+        if name in LEGAL_FUNCS and expression[match.end():].lstrip().startswith("("):
+            return name
         key = name if "." in name else f"{group_key}.{name}"
         if key not in index:
             raise KeyError(name)
         return repr(index[key])
     body = LEGAL_EXPR.sub(swap, expression)
-    return eval(body, {"__builtins__": {}}, {})   # 숫자와 사칙연산만 남긴 식이다
+    return eval(body, {"__builtins__": {}}, dict(LEGAL_FUNCS))   # 숫자·사칙연산·floor()만 남긴 식이다
 
 
 def run_legal_checks():

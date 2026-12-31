@@ -80,12 +80,12 @@
     },
     {
       "id": "calc-01",
-      "q": "2026년 최저임금 시급이 얼마예요?",
+      "q": "2027년 최저임금 시급이 얼마예요?",
       "expect": "calc",
       "tool": "minimum-wage",
       "complete": true,
-      "values": { "hourly": 10320, "daily8h": 82560, "monthly": 2156880, "monthlyHours": 209, "probationHourly": 9288 },
-      "answerHas": ["10,320원", "82,560원", "2,156,880원", "/pay-calc/"]
+      "values": { "hourly": 10700, "daily8h": 85600, "monthly": 2236300, "monthlyHours": 209, "probationHourly": 9630 },
+      "answerHas": ["10,700원", "85,600원", "2,236,300원", "/pay-calc/"]
     },
     {
       "id": "calc-02",
@@ -93,7 +93,7 @@
       "expect": "calc",
       "tool": "minimum-wage",
       "complete": true,
-      "values": { "monthly": 2156880 }
+      "values": { "monthly": 2236300 }
     },
     {
       "id": "calc-03",
@@ -101,8 +101,8 @@
       "expect": "calc",
       "tool": "minimum-wage",
       "complete": true,
-      "values": { "shortfall": 820 },
-      "answerHas": ["820원", "위반"]
+      "values": { "shortfall": 1200 },
+      "answerHas": ["1,200원", "위반"]
     },
     {
       "id": "calc-04",
@@ -144,8 +144,8 @@
       "expect": "calc",
       "tool": "unemployment-benefit",
       "complete": true,
-      "values": { "daily": 66048, "payDays": 210, "total": 13870080 },
-      "answerHas": ["66,048원", "210일", "13,870,080원"]
+      "values": { "daily": 68480, "payDays": 210, "total": 14380800 },
+      "answerHas": ["68,480원", "210일", "14,380,800원"]
     },
     {
       "id": "calc-09",
@@ -153,8 +153,8 @@
       "expect": "calc",
       "tool": "unemployment-benefit",
       "complete": true,
-      "values": { "baseDaily": 113500, "daily": 68100, "payDays": 240, "total": 16344000 },
-      "answerHas": ["68,100원", "240일"]
+      "values": { "baseDaily": 115385, "daily": 69230, "payDays": 240, "total": 16615200 },
+      "answerHas": ["69,230원", "240일"]
     },
     {
       "id": "calc-10",
@@ -162,7 +162,7 @@
       "expect": "calc",
       "tool": "unemployment-benefit",
       "complete": true,
-      "values": { "daily": 66048, "payDays": 270, "total": 17832960 }
+      "values": { "daily": 68480, "payDays": 270, "total": 18489600 }
     },
     {
       "id": "calc-11",
@@ -170,7 +170,7 @@
       "expect": "calc",
       "tool": "unemployment-benefit",
       "complete": true,
-      "values": { "daily": 67252, "payDays": 180, "total": 12105360 }
+      "values": { "daily": 68480, "payDays": 180, "total": 12326400 }
     },
     {
       "id": "calc-12",
@@ -238,8 +238,8 @@
       "expect": "calc",
       "tool": "four-insurance",
       "complete": true,
-      "values": { "pension": 142500, "health": 107850, "ltc": 14170, "employment": 27000, "sum": 291520 },
-      "answerHas": ["291,520원"]
+      "values": { "pension": 150000, "health": 107850, "ltc": 14990, "employment": 30000, "sum": 302840 },
+      "answerHas": ["302,840원"]
     },
     {
       "id": "calc-20",
@@ -248,7 +248,7 @@
       "expect": "calc",
       "tool": "unemployment-benefit",
       "complete": true,
-      "values": { "daily": 66048, "payDays": 210 }
+      "values": { "daily": 68480, "payDays": 210 }
     },
     {
       "id": "calc-21",
@@ -311,8 +311,8 @@
       "expect": "calc",
       "tool": "net-pay",
       "complete": true,
-      "values": { "insuranceSum": 291520, "incomeTax": 74350, "localTax": 7430, "net": 2626700 },
-      "answerHas": ["2,626,700원", "/pay-calc/"]
+      "values": { "insuranceSum": 302840, "incomeTax": 74350, "localTax": 7430, "net": 2615380 },
+      "answerHas": ["2,615,380원", "/pay-calc/"]
     },
     {
       "id": "consult-07",
@@ -330,7 +330,7 @@
       "expect": "calc",
       "tool": "net-pay",
       "complete": true,
-      "values": { "familyCount": 3, "incomeTax": 109590, "localTax": 10950, "net": 3490770 }
+      "values": { "familyCount": 3, "incomeTax": 109590, "localTax": 10950, "net": 3475680 }
     },
     {
       "id": "calc-26",
@@ -338,7 +338,7 @@
       "expect": "calc",
       "tool": "net-pay",
       "complete": true,
-      "values": { "familyCount": 3, "children": 2, "taxTable": 31940, "childCut": 45830, "incomeTax": 0, "net": 2708480 }
+      "values": { "familyCount": 3, "children": 2, "taxTable": 31940, "childCut": 45830, "incomeTax": 0, "net": 2697160 }
     },
     {
       "id": "calc-27",
@@ -346,7 +346,7 @@
       "expect": "calc",
       "tool": "net-pay",
       "complete": true,
-      "values": { "incomeTax": 0, "taxKnown": false, "net": 11090900 },
+      "values": { "incomeTax": 0, "taxKnown": false, "net": 11059140 },
       "answerHas": ["표 범위 밖"]
     },
     {
@@ -355,8 +355,8 @@
       "expect": "calc",
       "tool": "net-pay",
       "complete": true,
-      "values": { "pension": 166250, "health": 125820, "insuranceSum": 340100, "incomeTax": 127220, "net": 3019960 },
-      "answerHas": ["3,019,960원"]
+      "values": { "pension": 175000, "health": 125820, "insuranceSum": 353300, "incomeTax": 127220, "net": 3006760 },
+      "answerHas": ["3,006,760원"]
     },
     {
       "id": "calc-29",
@@ -494,8 +494,8 @@
       "expect": "calc",
       "tool": "net-pay",
       "complete": true,
-      "values": { "monthly": 3500000, "net": 3019960 },
-      "answerHas": ["3,019,960원", "앞 질문에서 말씀하신 조건(세전 월급)"]
+      "values": { "monthly": 3500000, "net": 3006760 },
+      "answerHas": ["3,006,760원", "앞 질문에서 말씀하신 조건(세전 월급)"]
     },
     {
       "id": "calc-67",
