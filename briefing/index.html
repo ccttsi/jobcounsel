@@ -154,16 +154,18 @@ a{color:inherit}
    터치 규격에 걸리고(2026-12-01 07시 브리핑이 9장을 8장으로 줄인 까닭), 8+1처럼 한 칸만 남겨
    떨어뜨리면 줄이 깨져 보인다. 칸은 minmax(44px)로 44px 아래로 내려가지 않는다.
    상한이 19장으로 늘어난 뒤에도 같은 규칙이다(2026-12-12) — 19장은 5+5+5+4로 앉는다. */
+/* 2026-12-31: 판형 접힘 기준은 li 수가 아니라 «카드 수 + 판본 경계 라벨 수»로 app.js가 계산해 단다(.n9·.n11p·.n11x·.n16x).
+   첫 카드 위 한국판 시작 라벨이 늘어도 예전 li 수 그대로라 지난 호 판형이 바뀌지 않는다. */
 @media (max-width:520px){
-  .idx:has(>li:nth-child(9)){display:grid;grid-template-columns:repeat(5,minmax(44px,1fr));gap:1px}
-  .idx:has(>li:nth-child(9))>li{min-width:0}
-  .idx:has(>li:nth-child(9)) button{width:100%;min-width:0;padding:0 2px}
+  .idx.n9{display:grid;grid-template-columns:repeat(5,minmax(44px,1fr));gap:1px}
+  .idx.n9>li{min-width:0}
+  .idx.n9 button{width:100%;min-width:0;padding:0 2px}
 }
 /* 5칸으로는 마지막 줄이 한 칸만 남는 장수가 둘 있다 — 11장(5+5+1)과 16장(5+5+5+1).
    6칸으로 접으면 11=6+5 · 16=6+6+4로 고르게 앉고, 320px에서도 칸은 47.8px로 44px 위다. */
 @media (max-width:520px){
-  .idx:has(>li:nth-child(11)):not(:has(>li:nth-child(12))),
-  .idx:has(>li:nth-child(16)):not(:has(>li:nth-child(17))){grid-template-columns:repeat(6,minmax(44px,1fr))}
+  .idx.n11x,
+  .idx.n16x{grid-template-columns:repeat(6,minmax(44px,1fr))}
 }
 @media (min-width:1100px){
   .idx{flex-direction:column;flex-wrap:nowrap;gap:2px}
@@ -188,14 +190,14 @@ a{color:inherit}
    2026-12-29 박뮤 QA: 세 줄 말줄임(-webkit-line-clamp:3)이 09~17 제목의 끝 숫자·꼬리를 잘라(17장 중 10장) 의미가 바뀌었다.
    두 칸 색인에서도 제목을 끝까지 보이고(말줄임 0), 대신 줄 간격·칸 여백을 조금 조여 높이를 아낀다. 전체 제목은 aria-label에도 그대로 있다. */
 @media (min-width:1100px){
-  .iss:has(.idx>li:nth-child(11)){grid-template-columns:290px minmax(0,1fr)}
-  .idx:has(>li:nth-child(11)){display:block;columns:2;column-gap:2px}
-  .idx:has(>li:nth-child(11))>li{min-width:0;break-inside:avoid;margin-bottom:1px}
-  .idx:has(>li:nth-child(11))>li:last-child{margin-bottom:0}
-  .idx:has(>li:nth-child(11)) button{grid-template-columns:20px minmax(0,1fr);gap:0 6px;padding:5px 8px}
-  .idx:has(>li:nth-child(11)) .n{grid-row:auto;font-size:12px;padding-top:2px}
-  .idx:has(>li:nth-child(11)) .ca{display:none}
-  .idx:has(>li:nth-child(11)) .ti{display:block;font-size:12.5px;line-height:1.3;letter-spacing:-.02em}
+  .iss:has(.idx.n11p){grid-template-columns:290px minmax(0,1fr)}
+  .idx.n11p{display:block;columns:2;column-gap:2px}
+  .idx.n11p>li{min-width:0;break-inside:avoid;margin-bottom:1px}
+  .idx.n11p>li:last-child{margin-bottom:0}
+  .idx.n11p button{grid-template-columns:20px minmax(0,1fr);gap:0 6px;padding:5px 8px}
+  .idx.n11p .n{grid-row:auto;font-size:12px;padding-top:2px}
+  .idx.n11p .ca{display:none}
+  .idx.n11p .ti{display:block;font-size:12.5px;line-height:1.3;letter-spacing:-.02em}
 }
 /* 색인 판본 경계(2026-12-26): 카드가 한국판·해외판에 걸쳐 있을 때 판본이 바뀌는 자리(예: 08 → 09)에 얇은 선 한 줄.
    문구는 「여기부터 판본 이름 · 지면 날짜 기준 갱신 시각」 — 예) 「여기부터 해외판 · 어제 23:00 갱신」(2026-12-27). 판본 색은 카드 배지와 같은 색(.kr=--acc, .gl=--ta).
@@ -208,8 +210,10 @@ a{color:inherit}
 .idx>li.edsep{list-style:none;padding:6px 7px 5px 6px;border-top:0;border-left:3px solid currentColor;border-radius:2px 8px 8px 2px;background:var(--ta-soft);font-size:11px;font-weight:850;line-height:1.35;letter-spacing:-.01em;white-space:normal;overflow-wrap:anywhere;min-width:0}
 .idx>li.edsep.kr{color:var(--acc);background:var(--acc-soft)}
 .idx>li.edsep.gl{color:var(--ta)}
-.idx>li.edsep .es-e{font-weight:800}
+.idx>li.edsep .es-e{font-weight:800;margin-right:4px}
 .idx>li.edsep .es-s::before{content:"· ";font-weight:700}
+/* 2026-12-31 박뮤 QA(#1211) 후속: 한 줄 라벨에서 굵은 「여기부터 해외판」 뒤에 붙던 가운뎃점이 글자에 너무 붙어(2px) 보였다 —
+   .es-e 오른쪽 여백 4px로 낱말 사이를 띄운다. 두 칸 색인의 두 줄 라벨은 아래 규칙이 줄 사이 3px를 띄운다. */
 /* 2026-12-29: 「여기부터 해외판」·「오늘/어제 23:00」·「갱신」은 잘리면 뜻이 바뀌는 낱말이라 nowrap 으로 묶는다 —
    줄이 모자라면 낱말 안이 아니라 낱말 사이(시각 앞뒤·「갱신」 앞)에서만 줄이 바뀐다. 한 덩이도 칸보다 넓으면
    아래 flex-wrap 규칙(≤520)·full 100% flex-basis(521~1099)·두 줄 block(≥1100 두 칸)이 줄 전체를 내려 준다. */
@@ -219,10 +223,14 @@ a{color:inherit}
 @media (max-width:520px){.idx:has(>li.edsep){flex-wrap:wrap}.idx>li.edsep{grid-column:1/-1;flex:1 1 100%;text-align:center;padding:5px 8px 4px}}
 @media (min-width:521px) and (max-width:1099px){.idx>li.edsep{flex:1 1 100%;text-align:center}}
 @media (min-width:1100px){
-  .idx:has(>li:nth-child(11))>li.edsep{break-before:column;align-self:start;margin-bottom:4px}
-  .idx:has(>li:nth-child(11))>li.edsep .es-e,
-  .idx:has(>li:nth-child(11))>li.edsep .es-s{display:block}
-  .idx:has(>li:nth-child(11))>li.edsep .es-s::before{content:none}
+  .idx.n11p>li.edsep{break-before:column;align-self:start;margin-bottom:4px}
+  /* 첫 카드(한국판 시작) 위 대칭 라벨은 두 번째 칸을 시작시키지 않는다 — 왼쪽 칸 맨 위에 앉는다 */
+  .idx.n11p>li.edsep.edsep-start{break-before:auto}
+  .idx.n11p>li.edsep .es-e,
+  .idx.n11p>li.edsep .es-s{display:block}
+  .idx.n11p>li.edsep .es-e{margin-right:0}
+  .idx.n11p>li.edsep .es-s{margin-top:3px}
+  .idx.n11p>li.edsep .es-s::before{content:none}
 }
 /* 색인 위 한 줄 요약 — 원문(news.json) 건수와 이 지면의 카드 수를 실데이터로 세어 app.js 가 그린다(2026-12-29) */
 .idx-sum{margin:0 0 6px;font-size:12.5px;line-height:1.45;color:var(--muted);letter-spacing:-.01em}
@@ -345,6 +353,15 @@ ol.st li:last-child b{color:var(--acc)}
 @media (min-width:1100px){#main{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center}#main>*{grid-column:1/-1}#main>.tabs{grid-column:1;grid-row:2}#main>.themes{grid-column:2;grid-row:2;margin-top:0;align-self:center;min-width:0;padding:6px 16px}}
 @media (min-width:1100px) and (max-width:1399px){.themes small{display:none}}
 @media (min-width:1100px){body .wrap{padding-bottom:8px}}
+/* 2026-12-31 박뮤 QA(#1211) 후속: 화면 양 모서리 아래 고정 플로팅 단추(상담 플로우 x80~132 · 자료실 비서 오른쪽 80~132 · 도구함 16~68)가
+   스크롤 중 색인 02번 글자와 카드 하단 우측을 덮었다 — 공용 assets는 두고 briefing 겉틀 여백만 늘려 본문을 단추 자리(140px) 안쪽으로 들인다.
+   아래 여백 88px는 단추 높이(56)+아래 여백(16)+숨 쉴 자리 — 페이지 맨 끝 내용이 단추 밑에 깔리지 않는다. */
+@media (min-width:1100px){
+  body[data-jc-tool="briefing"] div.wrap{padding-left:140px!important;padding-right:140px!important;padding-bottom:88px!important}
+}
+@media (min-width:900px) and (max-width:1099px){
+  body[data-jc-tool="briefing"] div.wrap{padding-bottom:88px!important}
+}
 /* 2026-12-26: 오른쪽 끝 칩 글자가 띠 경계에 붙어 잘린 듯 보이던 것 — 칩은 줄어들지 않고(flex:none) 제 폭을 지키고,
    큰 화면(≥1100) 띠 안쪽 여백을 10→16px로 늘려 마지막 칩과 점선 테두리 사이에 숨 쉴 자리를 둔다 */
 .th-list{display:flex;flex-wrap:wrap;gap:6px;min-width:0}

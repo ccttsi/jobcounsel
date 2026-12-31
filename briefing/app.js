@@ -70,7 +70,7 @@
      건너뛴다. 모든 카드가 같은 판본이면 아무것도 그리지 않는다. 순서가 반대여도 같은 규칙이다.
      문구는 «판본 이름 + 지면 날짜 기준 갱신 시각» — 예) 「해외판 · 어제 23:00」, 「한국판 · 오늘 07:29」, 그 밖은 「12-25 23:00」. */
   function oneEd(x) { var e = eds(x); return e.length === 1 ? e[0] : ''; }
-  function edSep(x, d) {
+  function edSep(x, d, atStart) {
     var e = oneEd(x); if (!e) return '';
     var at = x.updated_at || (d && d.runs && d.runs[e] && d.runs[e].updated_at) || '';
     var stamp = at ? kst(at, (d && d.edition || {}).date) : '';
@@ -84,7 +84,8 @@
     var full = head + ' · ' + tail;
     /* 2026-12-29: 「오늘·어제」·시각·「갱신」을 낱말 덩이로 나눠, 줄이 모자라도 낱말이 중간에서 끊기거나 잘리지 않고
        낱말 사이에서만 줄이 바뀌게 한다(줄바꿈으로 보호). 화면 글자와 aria-label·title 은 같은 전체 문구다. */
-    return '<li class="edsep ' + ED[e][0] + '" aria-label="' + esc(full) + '" title="' + esc(full) + '"><span class="es-e">' + esc(head) + '</span> <span class="es-s"><span class="es-w">' + esc(when) + '</span> <span class="es-g">갱신</span></span></li>';
+    /* 2026-12-31 박뮤 QA 후속: 판본이 바뀌는 호에서는 첫 카드(한국판 시작) 위에도 같은 꼴의 판본·시각 라벨을 대칭으로 단다(edsep-start). */
+    return '<li class="edsep ' + ED[e][0] + (atStart ? ' edsep-start' : '') + '" aria-label="' + esc(full) + '" title="' + esc(full) + '"><span class="es-e">' + esc(head) + '</span> <span class="es-s"><span class="es-w">' + esc(when) + '</span> <span class="es-g">갱신</span></span></li>';
   }
 
   /* ---------- 17-2: 하단 메인테마(날짜와 무관하게 계속 보는 핵심) ----------
@@ -534,17 +535,28 @@
     }).join('') + '</div>';
 
     /* 이슈 */
-    /* 색인 — 카드 순서 그대로, 판본이 바뀌는 경계에만 구분선(edSep)을 끼운다 */
+    /* 색인 — 카드 순서 그대로, 판본이 바뀌는 경계에만 구분선(edSep)을 끼운다.
+       2026-12-31 박뮤 QA 후속: 경계가 있는 호에서는 첫 카드(한국판 시작) 위에도 같은 판본·시각 라벨을 대칭으로 단다.
+       판형(두 칸·6칸 격자) 접힘은 예전 «카드 수 + 경계 라벨 수» 그대로 계산해 클래스(.n9·.n11p·.n11x·.n16x)로 넘긴다 —
+       시작 라벨이 하나 늘어도 지난 호 색인 판형이 달라지지 않는다. */
     var idxItems = cards.map(function (c, i) {
       return '<li><button type="button" data-card="' + i + '" aria-current="' + (i === UI.card) + '" aria-label="' + (i + 1) + '번: ' + esc(c.title) + '"><span class="n">' + String(i + 1).padStart(2, '0') + '</span><span class="ca">' + esc(c.category) + '</span><span class="ti">' + esc(c.title) + '</span></button></li>';
     });
+    var bound = {};
+    idxItems.forEach(function (li, i) {
+      var cur = oneEd(cards[i]), nxt = i + 1 < cards.length ? oneEd(cards[i + 1]) : '';
+      if (cur && nxt && cur !== nxt) bound[i + 1] = 1;
+    });
+    var boundN = Object.keys(bound).length;
     var idxHtml = '';
+    if (boundN && oneEd(cards[0])) idxHtml += edSep(cards[0], d, true);
     idxItems.forEach(function (li, i) {
       idxHtml += li;
-      var cur = oneEd(cards[i]), nxt = i + 1 < cards.length ? oneEd(cards[i + 1]) : '';
-      if (cur && nxt && cur !== nxt) idxHtml += edSep(cards[i + 1], d);
+      if (bound[i + 1]) idxHtml += edSep(cards[i + 1], d);
     });
-    html += '<section class="pane" id="pane-issues" role="tabpanel" aria-labelledby="tab-issues"' + (UI.tab === 'issues' ? '' : ' hidden') + '><div class="iss"><div><ol class="idx" aria-label="이슈 색인">' + idxHtml + '</ol></div><div class="cardbox">' +
+    var nLi = cards.length + boundN;
+    var idxCls = 'idx' + (nLi >= 9 ? ' n9' : '') + (nLi >= 11 ? ' n11p' : '') + (nLi === 11 ? ' n11x' : '') + (nLi === 16 ? ' n16x' : '');
+    html += '<section class="pane" id="pane-issues" role="tabpanel" aria-labelledby="tab-issues"' + (UI.tab === 'issues' ? '' : ' hidden') + '><div class="iss"><div><ol class="' + idxCls + '" aria-label="이슈 색인">' + idxHtml + '</ol></div><div class="cardbox">' +
       cards.map(function (c, i) {
         var t = c.three_step || {}, st = UI.step[c.id] || 0;
         return '<article class="card" id="' + esc(c.id) + '" data-step="' + st + '" aria-labelledby="t-' + esc(c.id) + '"' + (i === UI.card ? '' : ' hidden') + '>' +
