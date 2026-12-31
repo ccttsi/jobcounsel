@@ -77,7 +77,7 @@ html.is-locked .fab{opacity:0;pointer-events:none}   /* 시트·팝업이 열리
 .mast h1 .jc-seal{display:none}
 @media (min-width:900px){.mast h1{padding-right:84px}.mast h1 .jc-seal{display:block;position:absolute;right:2px;top:0;margin:0;width:70px;height:40px;opacity:.45}}
 .mast .sub{margin:5px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
-.mast .sub b{color:var(--ink);margin-right:.12em}
+.mast .sub b{color:var(--ink);margin-right:.12em;word-spacing:.06em}
 .lead-line{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:6px 12px;margin-top:8px;padding:8px 0 6px;border-top:1px solid var(--line);overflow:hidden}
 .lead-line .dek{display:flex;align-items:flex-start;gap:7px;flex:1;min-width:0;margin:0;overflow:hidden}
 .lead-line .dek-n{flex:none;font-size:11px;font-weight:850;line-height:1.5;letter-spacing:.02em;color:var(--acc);font-variant-numeric:tabular-nums;padding-top:2px}
@@ -553,10 +553,10 @@ html[data-jc-imm] .art h3::after,html[data-jc-imm] .art h3::before,html[data-jc-
    (prefs.js .jc-in)이 새 덩어리를 opacity 0에서 0.34초에 걸쳐(칸마다 34ms씩 늦게) 띄우므로 그대로 두면
    전환 직후 본문이 빈다 — 2026-12-26 CDP 프레임 실측: 잉크 8.03%→0.73%(1280)·10.46%→0.49%(390). */
 #main .jc-in{animation:none!important}
-/* 2026-12-31 박뮤 QA 후속: 핵심 지표 마퀴가 도는 동안 칩이 오른쪽 끝에서 잘려 보이는 인상 완화 —
-   넘쳐 도는 박스(.is-over)에만 오른쪽을 옅게 안개 낀다. 모션 정지·집중 보기·모션 줄이기에서는
-   공용층이 트랙을 줄바꿈해 전부 펌으로 안개를 걷는다. */
-.sm-marquee-box.is-over .sm-marquee-viewport{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%)}
+/* 2026-12-31 박뮤 QA 후속: 핵심 지표 마퀴가 도는 동안 칩이 끝에서 잘려 보이는 인상 완화 —
+   넘쳐 도는 박스(.is-over)에만 좌·우 28px을 옅게 안개 낀다(2027-01-01 박뮤 재관찰: 왼쪽 끝도 날카로워 좌우로 보강).
+   모션 정지·집중 보기·모션 줄이기에서는 공용층이 트랙을 줄바꿈해 전부 보여 줌으로 안개를 걷는다. */
+.sm-marquee-box.is-over .sm-marquee-viewport{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%)}
 html[data-jc-sm="still"] .sm-marquee-box.is-over .sm-marquee-viewport,html[data-jc-imm] .sm-marquee-box.is-over .sm-marquee-viewport,html[data-jc-sm-hidden="1"] .sm-marquee-box.is-over .sm-marquee-viewport{-webkit-mask-image:none;mask-image:none}
 @media (prefers-reduced-motion:reduce){.sm-marquee-box.is-over .sm-marquee-viewport{-webkit-mask-image:none;mask-image:none}}
 </style>
