@@ -1,6 +1,6 @@
 {
  "schema_version": "1.4.0",
- "generated_at": "2026-12-31T08:04:13+09:00",
+ "generated_at": "2026-12-31T22:53:41+09:00",
  "note": "briefing.json·archive/*.json의 카드 중 labor_walk:true(고용·임금·직무·정책 등)를 모은 실기사 색인. 본문은 카드의 「무슨 일·수치·근거」를 그대로 옮긴 우리 말 요약이며 원문 문장이 아니다. 07:00 지면이 23:00 해외판 카드를 보존해 두 날짜에 같은 기사가 실리면, 뒤 날짜 사본에는 carried_from을 달고 목록·건수에서 뺀다(처음 실린 날짜에 한 번만).",
  "dates": [
   "2026-12-31",
@@ -507,7 +507,7 @@
   "2025-01-02"
  ],
  "counts": {
-  "2026-12-31": 8,
+  "2026-12-31": 17,
   "2026-12-30": 17,
   "2026-12-29": 17,
   "2026-12-28": 17,
@@ -1357,388 +1357,352 @@
    "date": "2026-12-31",
    "card_id": "c09",
    "order": 9,
-   "title": "영국 리드 졸업생 채용공고 4년 새 18만건에서 4만건으로 — 프로그래밍·데이터 입력부터 줄었다",
-   "kicker": "약 78% 감소 · AI 확산과 고용주 국민보험료 인상이 함께 작용 · 공고 수와 실제 채용은 다르다",
+   "title": "미국 의회조사국, AI발 대량해고 증거는 아직 없다 — 대신 22~25세 AI 노출 직무 고용 11% 감소",
+   "kicker": "해고율 0.9~1.2% 구간 유지 · 같은 연령 다른 직무 고용은 약 10% 증가 · 인과관계는 미확정",
    "category": "AI·직무",
    "topic": "AI와 직무",
    "theme_key": "th-ai-labor",
    "theme_label": "AI와 직무 재편",
    "region": "global",
    "track": "B",
-   "source_name": "The Business Times",
-   "source_title": "UK jobs are being devoured by AI's advance, recruiter warns",
-   "source_url": "https://www.businesstimes.com.sg/international/uk-jobs-are-being-devoured-ais-advance-recruiter-warns",
-   "published_at": "2026-12-29",
-   "license_type": "PRESS",
+   "source_name": "TSN",
+   "source_title": "AI Layoffs: CRS Finds US Hiring Has Slowed Instead",
+   "source_url": "https://tsnmedia.org/ai-layoffs-crs-hiring/",
+   "published_at": "2026-12-31",
+   "license_type": "FACTS-ONLY",
    "key_numbers": [
     {
-     "label": "2026년 졸업생 공고",
-     "value": "4만건",
-     "delta": "리드 웹사이트 기준",
-     "period": "2026년"
+     "label": "전국 해고·퇴직률",
+     "value": "0.9~1.2%",
+     "delta": "2021년 초 이후 구간",
+     "period": "2021~2026년"
     },
     {
-     "label": "4년 전 졸업생 공고",
-     "value": "18만건",
-     "delta": "약 78% 감소",
-     "period": "약 2022년"
+     "label": "22~25세 AI 노출 직무 고용",
+     "value": "약 -11%",
+     "delta": "2022년 11월 이후",
+     "period": "2022~2026년"
     },
     {
-     "label": "감소 두드러진 영역",
-     "value": "프로그래밍·데이터 입력",
-     "delta": "AI 영향 지목",
-     "period": "2026년 12월"
+     "label": "같은 연령 다른 직무 고용",
+     "value": "약 +10%",
+     "delta": "같은 기간",
+     "period": "2022~2026년"
     }
    ],
-   "text": "영국 채용기업 리드 대표가 12월 29일 BBC 방송에서 졸업생 공고 감소를 짚었다.\n\n리드 웹사이트에 오른 졸업생 채용공고는 4년 전 18만건에서 2026년 4만건으로 줄었다. 리드 대표는 컴퓨터 프로그래밍과 데이터 입력처럼 AI가 맡기 쉬운 영역에서 감소가 두드러지고, 노동시장의 넓은 범위에서 일자리가 AI에 잠식되고 있다고 했다. 다만 그는 AI만이 아니라 고용주 국민보험료 인상도 2026년 채용시장을 누른 요인으로 함께 들었다. 이 수치는 한 채용 플랫폼의 공고 건수라 영국 전체 졸업생 채용 규모와 같지 않으며, 공고 감소가 곧바로 같은 폭의 채용 감소를 뜻하지는 않는다.",
-   "carried_from": {
-    "date": "2026-12-30",
-    "card_id": "c09"
-   }
+   "text": "미국 의회조사국의 AI 노동시장 검토가 12월 29일자로 나왔다.\n\n미국 의회조사국은 AI 때문에 전국적으로 해고가 급증했다는 증거는 아직 없다고 정리했다. 해고·퇴직률은 2021년 초 이후 0.9~1.2% 구간에 머물렀고, 캘리포니아에서도 AI 위험 직종 출신의 실업보험 청구가 늘어난 모습은 2026년 11월까지 관찰되지 않았다. 대신 채용 쪽이 약해졌다. 2025년과 2026년에는 채용률이 이직·해고를 합친 분리율과 같거나 낮았고, 2022년 11월 이후 22~25세 고용은 AI 자동화 경향이 큰 직무에서 약 11% 줄고 다른 직무에서는 약 10% 늘었다. 다만 인용된 연구들은 자료와 기간이 달라 AI가 둔화의 얼마를 일으켰는지는 확정하지 못한다."
   },
   {
    "date": "2026-12-31",
    "card_id": "c10",
    "order": 10,
-   "title": "AI 연계 감원 뒤 남은 근로자 41%, 떠난 동료 업무를 떠안았다 — 34%는 임금 인상 없이",
-   "kicker": "4개국 3,181명 조사 · 전체 업무량 증가 33% · AI 성과로 포장된다는 응답 26%",
+   "title": "2026년 테크 해고 16만5천명 넘었는데 채용공고는 19% 늘었다 — 하드웨어 엔지니어 공고 111.6% 급증",
+   "kicker": "활성 공고 29만7천건 초과 · 소프트웨어 공고도 4% 증가 · 집계 기관마다 해고 총량 차이",
    "category": "AI·직무",
    "topic": "AI와 직무",
    "theme_key": "th-ai-labor",
    "theme_label": "AI와 직무 재편",
    "region": "global",
    "track": "B",
-   "source_name": "JobAssist",
-   "source_title": "41% of workers take on former colleagues’ duties after AI-linked layoffs",
-   "source_url": "https://jobassist.com/press-room/41-of-workers-take-on-former-colleagues-duties-after-ai-linked-layoffs",
-   "published_at": "2026-12-22",
-   "license_type": "FACTS-ONLY",
+   "source_name": "Newstro",
+   "source_title": "Tech Job Openings Rose 19% in 2026 Even as AI-Era Layoffs Surged Past 165,000",
+   "source_url": "https://newstro.com/articles/ai-boom-tech-layoffs-surge-job-openings-rise-2026.html",
+   "published_at": "2026-12-31",
+   "license_type": "PRESS",
    "key_numbers": [
     {
-     "label": "동료 업무 인수",
-     "value": "41%",
-     "delta": "정규 업무가 됐다는 응답",
-     "period": "2026년 조사"
+     "label": "테크 채용공고",
+     "value": "19% 증가",
+     "delta": "활성 공고 29만7천건 초과",
+     "period": "2026년"
     },
     {
-     "label": "임금 인상 없이 인수",
-     "value": "34%",
-     "delta": "기본급 인상 없음",
-     "period": "2026년 조사"
+     "label": "하드웨어 공고",
+     "value": "111.6% 증가",
+     "delta": "6,214건에서 13,146건",
+     "period": "2026년"
     },
     {
-     "label": "전체 업무량 증가",
-     "value": "33%",
-     "delta": "AI 절약 시간 감안 후에도",
-     "period": "2026년 조사"
+     "label": "소프트웨어 공고",
+     "value": "4% 증가",
+     "delta": "전년 대비",
+     "period": "2026년"
     }
    ],
-   "text": "미국·영국·캐나다·호주 근로자 조사 결과가 12월 22일 발표됐다.\n\n지난 12개월 안에 고용주가 AI를 감원 요인으로 든 근로자 3,181명을 조사한 결과, 41%는 떠난 동료의 업무가 자기 일의 정규 부분이 됐다고 답했다. 34%는 기본급 인상 없이 추가 업무를 맡았고, 33%는 AI로 절약한 시간을 감안해도 전체 업무량이 늘었다고 했다. 26%는 자신이 떠안은 일을 회사가 AI 성과로 돌린다고 느꼈고, 25%는 늘어난 일을 해내는 모습이 추가 감원을 부를까 걱정했다. 응답은 자기보고식이라 기업의 생산성 계산이나 AI 기여도를 직접 증명하지는 않는다.",
-   "carried_from": {
-    "date": "2026-12-30",
-    "card_id": "c10"
-   }
+   "text": "2026년 테크 노동시장 연말 집계가 12월 31일 보도됐다.\n\n2026년 전 세계 테크 기업 해고는 집계 기관에 따라 16만5천명을 넘거나 약 22만7천명에 이르렀지만, 테크 채용공고는 오히려 19% 늘어 활성 공고가 29만7천건을 넘었다. 데이터센터·네트워크·맞춤형 칩 수요를 받는 하드웨어 엔지니어 공고는 6,214건에서 13,146건으로 111.6% 늘었고, AI 코딩 도구의 직접 영향권으로 꼽히는 소프트웨어 엔지니어 공고도 4% 증가했다. 해고와 공고가 함께 늘어난 만큼 총량만으로는 어느 직무가 줄고 어느 직무가 느는지 알 수 없고, 신입에게는 여전히 긴 채용 과정과 높은 전문성 요구가 남았다고 보도됐다."
   },
   {
    "date": "2026-12-31",
    "card_id": "c11",
    "order": 11,
-   "title": "네덜란드 대기업, 단체협약에 AI 규칙 처음 넣기 시작 — 핵심 숫자는 없음, 쟁점은 도입 전 발언권",
-   "kicker": "훈련·챗봇 조항이 중심 · 중앙정부는 평가에 사람 참여 · 노조는 강제해고 제외 요구",
+   "title": "AI에 가장 많이 쓰는 기업, 신입 인력 2년 새 12% 늘렸다 — 데이터센터 직무 수요는 175% 증가",
+   "kicker": "콜센터 인력은 2023년 정점보다 5.3% 감소 · 은행 신입은 2022년보다 4.7% 감소 · 도입 전 성장세 감안 필요",
    "category": "AI·직무",
    "topic": "AI와 직무",
    "theme_key": "th-ai-labor",
    "theme_label": "AI와 직무 재편",
    "region": "global",
    "track": "B",
-   "source_name": "Dutch Brief",
-   "source_title": "Major Dutch Employers Write AI Rules Into Collective Agreements for the First Time",
-   "source_url": "https://www.dutchbrief.com/p/major-dutch-employers-write-ai-rules",
-   "published_at": "2026-12-29",
+   "source_name": "Singularity.Kiwi",
+   "source_title": "AI Jobs 2026: Where Hiring Held Up — Data Centres, Construction and Healthcare",
+   "source_url": "https://www.singularity.kiwi/ai-jobs-2026-where-hiring-held/",
+   "published_at": "2026-12-30",
    "license_type": "FACTS-ONLY",
    "key_numbers": [
     {
-     "label": "핵심 숫자",
-     "value": "없음",
-     "delta": "협약별 조항이 달라 단일 수치 없음",
-     "period": "2026년"
+     "label": "AI 고지출 기업 신입",
+     "value": "12% 증가",
+     "delta": "2년 동안",
+     "period": "2024~2026년"
     },
     {
-     "label": "중앙정부 평가",
-     "value": "사람 참여 필수",
-     "delta": "AI는 정보 수집 보조",
-     "period": "2026년 협약"
+     "label": "데이터센터 직무 수요",
+     "value": "175% 증가",
+     "delta": "ChatGPT 출시 이후",
+     "period": "2022~2026년"
     },
     {
-     "label": "경영계 단체협약 지침",
-     "value": "2026년 12월 22일",
-     "delta": "2027년 교섭에서 AI 확대 제안",
-     "period": "2026년 12월"
+     "label": "콜센터 인력",
+     "value": "5.3% 감소",
+     "delta": "2023년 정점 대비",
+     "period": "2023~2026년"
     }
    ],
-   "text": "네덜란드 단체협약의 AI 조항을 조사한 보도가 12월 29일 나왔다.\n\n네덜란드에서는 올해 여러 대기업이 단체협약에 AI 규칙을 넣기 시작했다. 대부분 AI 훈련과 챗봇 사용을 다루며, 중앙정부 협약은 관리자가 정보 수집에 AI를 써도 직원 평가에는 사람이 반드시 참여하도록 했다. 은행권은 고용주의 훈련 책임을, 건강보험 협약은 노사협의회와의 협의와 AI 문해력을, 금속·엔지니어링 부문은 노조 협의권을 담았다. 노조는 새 AI 도입 전에 발언권을 달라고 요구하고 은행 협상에서는 AI로 인한 강제해고 제외를 요구했지만, 경영계는 모든 변경에 대한 거부권은 경직됐다고 맞선다. 핵심 숫자는 없음으로 두는 편이 정확하다.",
-   "carried_from": {
-    "date": "2026-12-30",
-    "card_id": "c11"
-   }
+   "text": "인력분석 기업 Revelio Labs의 2026년 연말 정리가 12월 29일 나왔다.\n\nAI 지출이 가장 많은 기업들은 신입 인력을 줄이기보다 2년 동안 12% 늘린 것으로 집계됐다. 다만 이들 기업은 AI 도입 전부터 더 빠르게 성장하고 있어 증가를 AI 효과로만 돌릴 수는 없다. 데이터센터 직무 수요는 ChatGPT 출시 이후 175% 늘었고, 비주거 건설은 데이터센터 공사 인력을 포함해 2026년 11월까지 11만1천개 일자리가 늘었다. 반대쪽에서는 전 세계 콜센터 인력이 2023년 정점보다 5.3% 줄었고 은행 신입 인력은 2022년보다 4.7% 낮았다. AI 영향은 한 방향이 아니라 직무와 산업에 따라 갈린다."
   },
   {
    "date": "2026-12-31",
    "card_id": "c12",
    "order": 12,
-   "title": "벨기에 사무직 60만명, 1월 1일 임금 4.35% 자동 인상 — 월 4,000유로 넘는 부분은 전액 적용 안 돼",
-   "kicker": "지난해 2.21%에서 확대 · 전 부문 100만명 이상 영향 · 공공부문·연금은 3월 2% 인상 예정",
+   "title": "브라질 실업률 5.0%로 2012년 통계 시작 이후 최저 — 취업자 1억380만명, 비공식 고용은 37.4%",
+   "kicker": "실질 평균임금 3,843헤알로 2.8% 상승 · 광의 노동저활용 12.7% · 전년 대비 실업률은 통계상 안정",
    "category": "해외 노동시장",
    "topic": "해외 노동시장",
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
    "track": "B",
-   "source_name": "Belgium Pulse",
-   "source_title": "White-collar pay to rise 4.35% in January, with a new limit above €4,000",
-   "source_url": "https://belgiumpulse.com/article/white-collar-pay-rise-20261227",
-   "published_at": "2026-12-27",
-   "license_type": "FACTS-ONLY",
+   "source_name": "Global South News",
+   "source_title": "Brazil’s unemployment falls to a record 5% as real earnings rise",
+   "source_url": "https://globalsouth.news/blog/brazils-unemployment-falls-to-a-record-5-as-real-earnings-rise/",
+   "published_at": "2026-12-31",
+   "license_type": "PRESS",
    "key_numbers": [
     {
-     "label": "PC 200 인상률",
-     "value": "4.35%",
-     "delta": "2027년 1월 1일",
-     "period": "2027년"
+     "label": "실업률",
+     "value": "5.0%",
+     "delta": "2012년 이후 최저",
+     "period": "2026년 9~11월"
     },
     {
-     "label": "대상 사무직",
-     "value": "60만명 이상",
-     "delta": "전 부문 100만명 이상",
-     "period": "2027년"
+     "label": "취업자",
+     "value": "1억380만명",
+     "delta": "전년 대비 +77만5천명",
+     "period": "2026년 9~11월"
     },
     {
-     "label": "전액 적용 상한",
-     "value": "월 4,000유로",
-     "delta": "초과분은 낮은 인상",
-     "period": "2027년"
+     "label": "비공식 고용",
+     "value": "37.4%",
+     "delta": "3,880만명",
+     "period": "2026년 9~11월"
     }
    ],
-   "text": "벨기에 임금 자동연동률이 12월 27일 기준으로 정리됐다.\n\n벨기에 최대 민간부문 공동위원회인 PC 200 소속 사무직 60만명 이상은 2027년 1월 1일 임금이 4.35% 오른다. 물가와 연동하는 자동 인상이라 고용주의 임의 인상이 아니며, 2026년 1월 인상률 2.21%보다 크다. 다만 월 총급여 4,000유로를 넘는 부분에는 4.35%가 전액 적용되지 않는 상한이 PC 200에 처음 적용돼, 고임금자는 전체 인상률이 낮아진다. 전 부문을 합치면 새해 연동 대상은 100만명 이상으로 보도됐고, 공공부문 임금과 연금·급여는 2027년 3월 2% 인상이 예정돼 있다.",
-   "carried_from": {
-    "date": "2026-12-30",
-    "card_id": "c12"
-   }
+   "text": "브라질 통계청 IBGE의 11월까지 3개월 고용 지표가 12월 31일 보도됐다.\n\n브라질 실업률은 2026년 9~11월 5.0%로, 2012년 통계가 시작된 이후 가장 낮았다. 취업자는 1억380만명으로 직전 3개월보다 31만6천명, 1년 전보다 77만5천명 늘었고 실업자는 550만명이다. 물가 조정 평균 월 노동소득은 3,843헤알로 1년 전보다 2.8% 올랐고, 실업자와 추가 근로 희망자 등을 포함한 광의 노동저활용률은 13.5%에서 12.7%로 내렸다. 다만 비공식 고용이 전체의 37.4%인 3,880만명에 이르고, 전년 5.2%와의 차이는 통계상 안정 범위로 설명돼 최저치만으로 고용의 질까지 좋아졌다고 보기는 어렵다."
   },
   {
    "date": "2026-12-31",
    "card_id": "c13",
    "order": 13,
-   "title": "중국 메이투안, 2027년 배달 라이더 연금 보조 확대 — 올해 11월까지 약 14만명 수령",
-   "kicker": "2025년 11월부터 연금 기여금 절반 보조 · 확대 비용과 새 비율은 미공개 · 유연근로 3억2,000만명 추정",
+   "title": "튀르키예 실업률 8.4%에서 9.3%로 상승 — 취업자도 늘었지만 경제활동인구가 44만4천명 더 빨리 늘었다",
+   "kicker": "실업자 335만2천명 · 여성 실업률 13.2% · 광의 노동저활용은 31.4%로 소폭 하락",
    "category": "해외 노동시장",
    "topic": "해외 노동시장",
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
    "track": "B",
-   "source_name": "The Standard",
-   "source_title": "China's Meituan pledges higher pension subsidies for riders in 2027",
-   "source_url": "https://www.thestandard.com.hk/finance/article/352592/Chinas-Meituan-pledges-higher-pension-subsidies-for-riders-in-2027",
-   "published_at": "2026-12-29",
+   "source_name": "567 Politics",
+   "source_title": "Turkey's Unemployment Jumps to 9.3% as More People Seek Work",
+   "source_url": "https://www.567politics.com/news/turkey-unemployment-november-2026-9-3-percent-tuik-women-youth-disk-ar-december-30",
+   "published_at": "2026-12-30",
    "license_type": "PRESS",
    "key_numbers": [
     {
-     "label": "보조 수령 라이더",
-     "value": "약 14만명",
-     "delta": "2026년 1~11월",
-     "period": "2026년"
+     "label": "실업률",
+     "value": "9.3%",
+     "delta": "10월 8.4%에서 상승",
+     "period": "2026년 11월"
     },
     {
-     "label": "현재 보조 비율",
-     "value": "연금 기여금 절반",
-     "delta": "전일제·시간제 모두",
-     "period": "2025년 11월부터"
+     "label": "경제활동인구 증가",
+     "value": "44만4천명",
+     "delta": "취업자 증가 8만4천명",
+     "period": "2026년 11월"
     },
     {
-     "label": "유연근로 추정",
-     "value": "약 3억2,000만명",
-     "delta": "노동력 약 44%",
-     "period": "2026년 추정"
+     "label": "여성 실업률",
+     "value": "13.2%",
+     "delta": "청년 실업률 18.1%",
+     "period": "2026년 11월"
     }
    ],
-   "text": "메이투안이 12월 29일 라이더 사회보험 보조 확대 계획을 밝혔다.\n\n메이투안은 2027년 라이더에게 더 높은 사회보험 보조를 더 많은 사람에게 제공해 개인 기여 부담을 줄이겠다고 밝혔다. 회사는 2025년 11월부터 전일제와 시간제를 가리지 않고 라이더 연금 기여금의 절반을 보조해 왔고, 2026년 첫 11개월 동안 약 14만명이 보조를 받았다. 다만 확대에 드는 비용과 새 보조 비율은 공개하지 않았다. 중국에서는 2026년 유연근로 인구가 약 3억2,000만명, 전체 노동력의 약 44%에 이를 것이라는 추정도 함께 보도돼, 플랫폼 보조가 공공 사회보험을 대신하는지 보완하는지가 쟁점이다.",
-   "carried_from": {
-    "date": "2026-12-30",
-    "card_id": "c13"
-   }
+   "text": "튀르키예 통계청 TÜİK의 11월 노동력 통계가 12월 30일 발표됐다.\n\n튀르키예 실업률은 2026년 10월 8.4%에서 11월 9.3%로 올랐다. 취업자가 8만4천명 늘어 3,268만9천명이 됐지만 경제활동인구가 44만4천명 늘어 3,604만1천명이 되면서 실업자는 36만1천명 증가한 335만2천명이 됐다. 여성 실업률은 11.3%에서 13.2%로, 15~24세 실업률은 15.1%에서 18.1%로 올랐다. 추가 근로 희망자와 잠재 노동력을 포함한 광의 노동저활용률은 31.4%로 0.2%포인트 내렸지만, 표준 실업률과의 간격은 여전히 크다. 실업률 상승을 일자리 감소만으로 읽으면 안 되는 달이다."
   },
   {
    "date": "2026-12-31",
    "card_id": "c14",
    "order": 14,
-   "title": "필리핀 노동부, 에어아시아 235명 감원 중단 — 조종사 96명 포함, 파업도 함께 제동",
-   "kicker": "전체 직원 1,370명 중 235명 예정 · 파업 찬성 94명 중 92명 · 1월 7일 첫 회의",
+   "title": "IBM 일부 미국 컨설팅 직원, 해외 이전 아니면 12월 31일 퇴사 — 마이크로소프트 자발적 퇴직 대상은 약 6만명",
+   "kicker": "IBM 거부 시 3개월 퇴직금 보도 · 인도 이전 시 임금 약 80% 감소 주장 · 전사 적용은 아님",
    "category": "해외 노동시장",
    "topic": "해외 노동시장",
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
    "track": "B",
-   "source_name": "Philippine News Agency",
-   "source_title": "DOLE assumes jurisdiction over AirAsia dispute, halts termination of workers",
-   "source_url": "https://www.pna.gov.ph/article/dole-assumes-jurisdiction-over-airasia-dispute-halts-termination-of-workers",
-   "published_at": "2026-12-29",
+   "source_name": "Times Now",
+   "source_title": "Microsoft, IBM Employees Face December 31 Deadline: Buyout Offers, Relocation And Severance Explained",
+   "source_url": "https://www.timesnownews.com/business-economy/companies/microsoft-ibm-employees-face-december-31-deadline-buyout-offers-relocation-and-severance-explained-article-156742459",
+   "published_at": "2026-12-31",
    "license_type": "PRESS",
    "key_numbers": [
     {
-     "label": "감원 예정",
-     "value": "235명",
-     "delta": "전체 직원 1,370명 중",
-     "period": "2027년 1월 1일 예정"
+     "label": "마이크로소프트 대상",
+     "value": "약 6만명",
+     "delta": "4개국 자발적 퇴직 제안",
+     "period": "2026년"
     },
     {
-     "label": "포함된 조종사",
-     "value": "96명",
-     "delta": "효력 중단 대상",
+     "label": "IBM 거부 시 퇴직금",
+     "value": "3개월분",
+     "delta": "보도 기준",
      "period": "2026년 12월"
     },
     {
-     "label": "파업 찬성",
-     "value": "94명 중 92명",
-     "delta": "노조 투표 결과",
-     "period": "2026년 12월 28일 제출"
+     "label": "실제 퇴사자 수",
+     "value": "없음",
+     "delta": "두 회사 모두 미공개",
+     "period": "2026년 12월"
     }
    ],
-   "text": "필리핀 노동고용부가 12월 29일 에어아시아 분쟁 관할을 맡았다.\n\n필리핀 노동고용부는 2027년 1월 1일 예정이던 에어아시아 감원의 효력을 중단했다. 대상은 전체 직원 1,370명 중 235명이며 조종사 96명이 포함됐다. 노조는 간부가 감원에 포함된 것을 부당노동행위라고 주장했고, 파업 투표에서는 투표자 94명 중 92명이 찬성했다. 노동부는 파업과 직장폐쇄도 함께 막고 기존 근로관계 회복을 지시했으며, 양쪽에 2027년 1월 7일 첫 회의 출석을 요구했다. 이번 조치는 감원의 정당성이나 부당노동행위 주장을 미리 판단한 결정은 아니다.",
-   "carried_from": {
-    "date": "2026-12-30",
-    "card_id": "c14"
-   }
+   "text": "두 테크 기업의 연말 인력 조치가 12월 31일 보도됐다.\n\nIBM은 미국 컨설팅 부문 일부 직원에게 2026년 12월 31일까지 해외로 이전하거나 회사를 떠나라고 통보한 것으로 보도됐다. 이전을 거부하면 3개월분 퇴직금이 제시됐고, 인도 등으로 옮길 경우 임금이 약 80% 줄 수 있다는 직원 게시글도 인용됐다. 다만 이 조치는 IBM 전 사업부에 적용되는 것은 아니다. 마이크로소프트에서는 자발적 퇴직 제안을 받아들인 직원의 퇴사일이 같은 날로 정해졌고, 제도 대상은 미국·캐나다·인도·영국에서 약 6만명이었다. 두 사례 모두 실제 퇴사자 수는 공개되지 않았다."
   },
   {
    "date": "2026-12-31",
    "card_id": "c15",
    "order": 15,
-   "title": "필리핀 중부루손 최저임금 12월 30일 인상 — 비농업 일 600페소에서 645페소로",
-   "kicker": "농업 570→615페소 · 소매·서비스 590→635페소 · 가사근로자 월 6,500→7,500페소",
+   "title": "미국 기업 2027년 졸업생 채용 중앙값 14% 증가 계획 — 최근 졸업생 하향취업은 42.5%",
+   "kicker": "응답 기업 311곳 · 절반 이상은 채용 유지 · 최근 졸업생 실업률 5.2%",
    "category": "해외 노동시장",
    "topic": "해외 노동시장",
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
    "track": "B",
-   "source_name": "Daily Tribune",
-   "source_title": "Central Luzon Employers Urged to Implement Wage Hike Effective December 30, 2026",
-   "source_url": "https://tribune.net.ph/amp/story/2026/12/30/dole-reminds-central-luzon-employers-of-wage-hike",
-   "published_at": "2026-12-30",
-   "license_type": "PRESS",
+   "source_name": "Tracy Interview",
+   "source_title": "New Grad Job Market 2027: An Employer View (Dec 2026)",
+   "source_url": "https://tracyinterview.ai/blog/new-grad-job-market",
+   "published_at": "2026-12-31",
+   "license_type": "FACTS-ONLY",
    "key_numbers": [
     {
-     "label": "비농업 일급",
-     "value": "645페소",
-     "delta": "종전 600페소",
-     "period": "2026년 12월 30일부터"
+     "label": "채용 계획 중앙값",
+     "value": "+14%",
+     "delta": "2027년 졸업 예정자",
+     "period": "2027년 계획"
     },
     {
-     "label": "농업 일급",
-     "value": "615페소",
-     "delta": "종전 570페소",
-     "period": "2026년 12월 30일부터"
+     "label": "응답 기업",
+     "value": "311곳",
+     "delta": "2026년 8~9월 조사",
+     "period": "2026년"
     },
     {
-     "label": "가사근로자 월급",
-     "value": "7,500페소",
-     "delta": "종전 6,500페소",
-     "period": "2026년 12월 30일부터"
+     "label": "최근 졸업생 하향취업",
+     "value": "42.5%",
+     "delta": "실업률 5.2%",
+     "period": "2026년 3분기"
     }
    ],
-   "text": "필리핀 노동고용부가 12월 30일 중부루손 새 최저임금 시행을 알렸다.\n\n필리핀 중부루손의 새 최저임금이 2026년 12월 30일부터 적용됐다. 바탄·불라칸·누에바에시하·팜팡가·타를락·삼발레스에서는 비농업 일급이 600페소에서 645페소로, 농업이 570페소에서 615페소로, 소매·서비스가 590페소에서 635페소로 올랐다. 아우로라주는 비농업 605페소, 농업 590페소, 소매·서비스 560페소로 별도 기준이 적용된다. 지역 가사근로자 월급도 6,500페소에서 7,500페소로 올랐다. 같은 지역 안에서도 주와 업종에 따라 기준이 달라 계약서 금액만으로 판단하면 안 된다.",
-   "carried_from": {
-    "date": "2026-12-30",
-    "card_id": "c15"
-   }
+   "text": "미국 대학·고용주 협회 NACE의 2027년 채용 전망이 12월 31일 정리됐다.\n\n미국 고용주들은 2027년 졸업 예정자 채용을 2026년보다 중앙값 기준 14% 늘릴 계획이라고 답했다. 2026년 8월 6일부터 9월 11일까지 응답한 기업은 311곳이며, 3분의 1 이상이 채용을 늘리고 절반 이상이 유지하며 약 10%가 줄일 계획이었다. 다만 이는 기업의 의향 조사라 실제 채용 결과를 보장하지 않는다. 2026년 3분기 22~27세 최근 졸업생 실업률은 5.2%, 학위가 필요 없는 일자리에 취업한 하향취업 비율은 42.5%였다. 채용 계획이 늘어도 직무 적합도는 별도로 확인해야 한다."
   },
   {
    "date": "2026-12-31",
    "card_id": "c16",
    "order": 16,
-   "title": "러시아 2027년 비자 외국인 근로자 쿼터 38만2,857명 — 2026년 목표보다 37.25% 확대",
-   "kicker": "건설 10만705명 최대 · 식품·목재·섬유 7만536명 · 무비자 특허 근로자는 쿼터 밖",
+   "title": "유럽 31개국 중 14개국, 2027년 법정 은퇴연령 인상 — 몰타는 64세에서 65세로 1년 점프",
+   "kicker": "10개국은 전체, 4개국은 여성만 인상 · 스페인 67세 도달 · 이탈리아 67세 1개월",
    "category": "해외 노동시장",
    "topic": "해외 노동시장",
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
    "track": "B",
-   "source_name": "Haberler",
-   "source_title": "Russia has increased its foreign worker quota for 2027: 382,857 people will be hired, and Turkey is also on the list.",
-   "source_url": "https://en.haberler.com/russia-has-increased-its-foreign-worker-quota-for-2364359/",
-   "published_at": "2026-12-23",
-   "license_type": "PRESS",
+   "source_name": "Human Average",
+   "source_title": "Retirement age 2027: where it goes up in Europe",
+   "source_url": "https://www.humanaverage.com/notes/retirement-age-2027/",
+   "published_at": "2026-12-26",
+   "license_type": "FACTS-ONLY",
    "key_numbers": [
     {
-     "label": "2027년 쿼터",
-     "value": "38만2,857명",
-     "delta": "2026년 목표 대비 +37.25%",
+     "label": "인상 국가",
+     "value": "14개국",
+     "delta": "조사 대상 31개국 중",
      "period": "2027년"
     },
     {
-     "label": "건설 쿼터",
-     "value": "10만705명",
-     "delta": "직종 중 최대",
+     "label": "몰타 인상 폭",
+     "value": "12개월",
+     "delta": "64세에서 65세",
      "period": "2027년"
     },
     {
-     "label": "식품·목재·섬유 쿼터",
-     "value": "7만536명",
-     "delta": "금속·기계 6만8,116명",
+     "label": "이탈리아 법정 연령",
+     "value": "67세 1개월",
+     "delta": "유럽 최고 수준",
      "period": "2027년"
     }
    ],
-   "text": "러시아 정부가 12월 5일 결정한 2027년 쿼터가 12월 23일 보도됐다.\n\n러시아는 2027년 비자를 받고 들어오는 외국인 근로자 쿼터를 38만2,857명으로 정했다. 이는 2026년 목표보다 37.25% 많은 규모다. 직종별로는 건설이 10만705명으로 가장 크고, 식품·목재가공·섬유·의류가 7만536명, 금속가공·기계제조가 6만8,116명으로 뒤를 잇는다. 다만 이 쿼터는 모든 외국인 근로자를 포괄하지 않는다. 무비자 협정국 출신으로 근로 특허를 받아 일하는 사람은 쿼터 밖에 있어, 전체 외국인 노동 규모로 읽으면 안 된다.",
-   "carried_from": {
-    "date": "2026-12-30",
-    "card_id": "c16"
-   }
+   "text": "유럽 각국 법령과 연금 당국 기준을 대조한 정리가 12월 26일 나왔다.\n\n2027년에는 유럽 31개국 중 14개국에서 법정 은퇴연령이 오른다. 10개국은 전체 근로자에게, 오스트리아·크로아티아·루마니아·스위스 4개국은 여성에게만 적용된다. 몰타는 1962년생부터 64세에서 65세로 한 번에 1년이 늘고, 스페인은 66세 10개월에서 67세에 도달하며, 이탈리아는 67세 1개월로 가장 높다. 독일은 66세 6개월, 포르투갈은 66세 11개월이 된다. 다만 법정 연령은 연금을 받을 수 있는 나이일 뿐 실제 은퇴 시점과 같지 않고, 출생 연도에 따라 같은 해에도 다른 기준이 적용될 수 있다."
   },
   {
    "date": "2026-12-31",
    "card_id": "c17",
    "order": 17,
-   "title": "미국 14개 주와 워싱턴DC, 2027년 채용공고에 임금 범위 의무 — 적용 기준은 1명부터 50명까지",
-   "kicker": "델라웨어는 2027년 9월 26일 합류 · 복리후생 설명까지 요구하는 곳 7곳 · 원격공고도 타주 법 적용 가능",
+   "title": "세이셸, 2027년 외국인 근로자 2만2천~2만3천5백명 연금 의무가입 — 월급 5% 공제, 고용주 부담은 없음",
+   "kicker": "은퇴연령 65세에서 63세로 인하 · 외국인에게는 월 연금이 아닌 일시금 · 6개월 미만 기여는 반환 안 됨",
    "category": "해외 노동시장",
    "topic": "해외 노동시장",
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
    "track": "B",
-   "source_name": "StateWiseNews",
-   "source_title": "Pay Transparency Laws by State 2027: 14 States + D.C.",
-   "source_url": "https://statewisenews.com/guides/pay-transparency-laws-by-state-2027/",
-   "published_at": "2026-12-22",
-   "license_type": "FACTS-ONLY",
+   "source_name": "The Seychelles Times",
+   "source_title": "Seychelles Pension Fund Overhaul Cuts Retirement Age To 63",
+   "source_url": "https://theseychellestimes.com/2026/12/18/seychelles-pension-fund-overhaul-2027/",
+   "published_at": "2026-12-18",
+   "license_type": "PRESS",
    "key_numbers": [
     {
-     "label": "임금 범위 의무",
-     "value": "14개 주+워싱턴DC",
-     "delta": "2027년 기준",
+     "label": "외국인 가입 대상",
+     "value": "2만2천~2만3천5백명",
+     "delta": "2027년 의무가입",
      "period": "2027년"
     },
     {
-     "label": "적용 기준 범위",
-     "value": "1~50명",
-     "delta": "주마다 다름",
+     "label": "근로자 공제",
+     "value": "월급 5%",
+     "delta": "고용주 별도 부담 없음",
      "period": "2027년"
     },
     {
-     "label": "델라웨어 합류",
-     "value": "2027년 9월 26일",
-     "delta": "26명 이상 고용주",
-     "period": "2027년"
+     "label": "은퇴연령",
+     "value": "63세",
+     "delta": "종전 65세에서 인하",
+     "period": "2027년 1월 1일"
     }
    ],
-   "text": "미국 주별 임금투명성 법을 12월 22일 기준으로 대조한 안내가 나왔다.\n\n2027년 미국에서는 14개 주와 워싱턴DC에서 적용 대상 고용주가 채용공고 자체에 임금 범위를 넣어야 한다. 버지니아·메인·코네티컷은 2026년 하반기에 시작해 2027년이 첫 완전한 해가 되고, 델라웨어는 2027년 9월 26일부터 15번째 주가 된다. 적용 기준은 콜로라도·코네티컷·워싱턴DC의 1명부터 하와이의 50명까지 벌어져, 같은 회사라도 근무 주에 따라 의무가 달라진다. 15개 관할 중 7곳은 복리후생 설명도 공고에 요구하고, 원격 근무가 가능한 주를 기준으로 타주 법이 적용될 수 있다.",
-   "carried_from": {
-    "date": "2026-12-30",
-    "card_id": "c17"
-   }
+   "text": "세이셸 연금기금법 개정 내용이 12월 18일 보도됐다.\n\n세이셸은 2027년 1월 1일 법정 은퇴연령을 65세에서 63세로 낮추고, 외국인 근로자 약 2만2천~2만3천5백명을 연금 제도에 의무 가입시킨다. 외국인 근로자는 연금 산정 대상 월급의 5%를 내고, 이 단계에서는 고용주가 별도로 부담하지 않는다. 시민이 받는 월 연금과 달리 외국인 가입자는 63세에 본인 기여금과 이자를 일시금으로 받으며, 기여 기간이 6개월 미만이면 그 금액은 기금에 남는다. 은퇴연령 인하로 연간 1억3천3백만~1억3천8백만 루피의 추가 지출이 예상돼, 외국인 기여가 재정을 얼마나 메우는지가 쟁점이다."
   },
   {
    "date": "2026-12-30",
