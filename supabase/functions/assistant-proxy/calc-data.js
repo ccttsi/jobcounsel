@@ -8,29 +8,29 @@
 globalThis.JCAssistCalcData = {
  "v": "witw-assist-calc-data/1.1.0",
  "updatedAt": "2026-12-22",
- "baseYear": 2026,
- "legalUpdatedAt": "2026-11-22",
+ "baseYear": 2027,
+ "legalUpdatedAt": "2027-01-01",
  "values": {
-  "baseYear.year": 2026,
-  "minimumWage.hourly": 10320,
-  "minimumWage.daily8h": 82560,
-  "minimumWage.monthly": 2156880,
+  "baseYear.year": 2027,
+  "minimumWage.hourly": 10700,
+  "minimumWage.daily8h": 85600,
+  "minimumWage.monthly": 2236300,
   "minimumWage.monthlyHours": 209,
-  "minimumWage.probationHourly": 9288,
-  "jobSeeking.baseDailyCap": 113500,
-  "jobSeeking.dailyCap": 68100,
+  "minimumWage.probationHourly": 9630,
+  "jobSeeking.baseDailyCap": 117614,
+  "jobSeeking.dailyCap": 70568,
   "jobSeeking.rate": 0.6,
   "jobSeeking.floorRate": 0.8,
-  "jobSeeking.floorDaily8h": 66048,
-  "socialInsurance.pensionRateWorker": 0.0475,
+  "jobSeeking.floorDaily8h": 68480,
+  "socialInsurance.pensionRateWorker": 0.05,
   "socialInsurance.pensionBaseMin": 410000,
   "socialInsurance.pensionBaseMax": 6590000,
   "socialInsurance.healthRateTotal": 0.0719,
   "socialInsurance.healthRateWorker": 0.03595,
   "socialInsurance.healthPremiumMin": 20160,
-  "socialInsurance.healthPremiumMax": 9183480,
-  "socialInsurance.ltcRateOnHealth": 0.1314,
-  "socialInsurance.employmentRateWorker": 0.009
+  "socialInsurance.healthPremiumMax": 9431580,
+  "socialInsurance.ltcRateOnHealth": 0.139,
+  "socialInsurance.employmentRateWorker": 0.01
  },
  "units": {
   "baseYear.year": "년",
@@ -61,11 +61,11 @@ globalThis.JCAssistCalcData = {
   "minimumWage.monthly": "주 40시간·유급주휴 8시간을 포함한 209시간 환산",
   "minimumWage.monthlyHours": "주 40시간 + 유급주휴 8시간의 월 기준시간(고시의 월 환산 기준)",
   "minimumWage.probationHourly": "수습 시작 3개월 이내·1년 이상 계약일 때의 하한(10% 감액)",
-  "jobSeeking.baseDailyCap": "급여기초임금일액 상한(고용보험법 시행령 제68조)",
-  "jobSeeking.dailyCap": "구직급여일액 상한 = 기초일액 상한의 60%",
+  "jobSeeking.baseDailyCap": "급여기초임금일액 상한(산식 117,614.4원, 원 미만 버림)",
+  "jobSeeking.dailyCap": "구직급여일액 상한 = 기초일액 상한의 60%(산식 70,568.64원, 원 미만 버림)",
   "jobSeeking.rate": "구직급여일액 = 기초일액의 60%",
   "jobSeeking.floorRate": "최저구직급여일액 = 최저임금×1일 소정근로시간×80%",
-  "jobSeeking.floorDaily8h": "최저임금 10,320원·1일 8시간 기준 하한액",
+  "jobSeeking.floorDaily8h": "최저임금 10,700원·1일 8시간 기준 하한액",
   "socialInsurance.pensionRateWorker": "국민연금 근로자 부담(사업주와 같은 몫)",
   "socialInsurance.pensionBaseMin": "기준소득월액 하한(2026.7.~2027.6.)",
   "socialInsurance.pensionBaseMax": "기준소득월액 상한(2026.7.~2027.6.)",
@@ -73,7 +73,7 @@ globalThis.JCAssistCalcData = {
   "socialInsurance.healthRateWorker": "건강보험료 근로자 부담 = 합산 요율의 절반",
   "socialInsurance.healthPremiumMin": "월 보험료 하한(합산)",
   "socialInsurance.healthPremiumMax": "월 보험료 상한(합산)",
-  "socialInsurance.ltcRateOnHealth": "장기요양보험료 = 건강보험료의 13.14%",
+  "socialInsurance.ltcRateOnHealth": "장기요양보험료 = 건강보험료의 13.90%",
   "socialInsurance.employmentRateWorker": "고용보험(실업급여분) 근로자 부담"
  },
  "groups": {
@@ -81,32 +81,32 @@ globalThis.JCAssistCalcData = {
    "label": "자료실 기준년도",
    "law": "—",
    "applies": {
-    "from": "2026-01-01",
-    "to": "2026-12-31"
+    "from": "2027-01-01",
+    "to": "2027-12-31"
    }
   },
   "minimumWage": {
-   "label": "2026년 최저임금",
+   "label": "2027년 최저임금",
    "law": "최저임금법 제5조·제10조, 최저임금법 시행령 제3조(수습 10% 감액)",
    "applies": {
-    "from": "2026-01-01",
-    "to": "2026-12-31"
+    "from": "2027-01-01",
+    "to": "2027-12-31"
    }
   },
   "jobSeeking": {
    "label": "구직급여(실업급여) 일액 상한·하한",
    "law": "고용보험법 제45조·제46조, 고용보험법 시행령 제68조",
    "applies": {
-    "from": "2026-01-01",
-    "to": "2026-12-31"
+    "from": "2027-01-01",
+    "to": "2027-12-31"
    }
   },
   "socialInsurance": {
-   "label": "4대보험 요율(2026년)",
-   "law": "국민연금법, 국민건강보험법 시행령, 노인장기요양보험법 시행령, 고용보험법 시행령(요율 조문 번호는 고시 원문에서 확인하지 못해 법령 이름까지만 적었다)",
+   "label": "4대보험 요율(2027년)",
+   "law": "국민연금법, 국민건강보험법 시행령, 노인장기요양보험법 시행령, 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령",
    "applies": {
-    "from": "2026-01-01",
-    "to": "2026-12-31"
+    "from": "2027-01-01",
+    "to": "2027-12-31"
    }
   }
  },

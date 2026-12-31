@@ -9,6 +9,27 @@
   - **미확정** — 12-26 02:50 재확인 기준으로 공포·고시·공고·지침이 나오지 않았다. 옆에 어느 단계인지 적었다(공고 대기 / 고시 대기 / 행정예고 / 입법예고 / 예산안).
   - **재수집·갱신** — 금액이 아니라 연도·날짜·법령 목록처럼 다시 수집해야 하는 필드.
 - 임박 3건(A~C)은 아래 「0. 2026-12-25 재확인」·「0-2. 2026-12-26 02:50 재확인」과 「2. 1월 1일에 값이 비어 있을 수 있는 4가지」에 모아 두었다. 12-25 확인에서 **D 긴급복지 생계비는 확정**(고시 제2026-265호), 12-26 02:50 재확인에서도 **A~C 3건은 미확정**이다(A는 국무회의 12-29 상정 예정). **추정치를 파일에 넣지 말 것.**
+- **2027-01-01 02:45(KST) 최종 확인**: A~C 모두 공포·고시되어 확정되었다(아래 「0-3」). 이 확인에 따라 `data/legal-constants.json`의 만료 4그룹(자료실 기준년도·최저임금·구직급여 상한·4대보험 요율)과 검사기가 요구하는 소비·파생 파일만 2027년 판으로 전환했다. 아래 0~2장과 3장 표의 시점 표시(12-24·12-25·12-26)는 그대로 기록으로 남기고, **3-1 `data/legal-constants.json`의 최종 상태는 「0-3」이 우선한다.**
+
+---
+
+## 0-3. 2027-01-01 02:45 최종 확인 — A~C 확정, `data/legal-constants.json` 2027 전환
+
+2026-12-26 02:50에 미확정으로 남았던 A~C 3건을 2026-12-29~2027-01-01 공포·고시 원문에서 다시 확인했다. **3건 모두 확정·2027-01-01 시행**이 확인되어 `data/legal-constants.json`을 2027년 값으로 전환했다.
+
+| # | 항목 | 12-26 02:50 | **2027-01-01 02:45 최종** | 공식 원문 (확인일 2027-01-01) | `legal-constants.json`에 싣는 2027 값 |
+| --- | --- | --- | --- | --- | --- |
+| A | 구직급여 **상한**·기초일액 상한 (`고용보험법 시행령` 제68조) | 미확정(공포 전) | **확정** — 대통령령 제37052호, 2026-12-31 공포, 2027-01-01 시행 | 고용보험법 시행령 [시행 2027. 1. 1.] [대통령령 제37052호, 2026. 12. 31., 일부개정] 제68조①: 이직일 당시 최저임금 시간급×8시간의 **1.374배**. 부칙 제2조: 시행 전 이직자는 종전 규정. https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=293995 | 기초일액 상한 **117,614원**(산식 117,614.4원), 구직급여일액 상한 **70,568원**(산식 70,568.64원). 시행령에 원 미만 처리 규정이 없어 **원 미만을 버린 값**으로 싣고 `note`에 산식값을 병기. 하한 **68,480원** |
+| B | 고용보험 실업급여 보험료율 (`고용산재보험료징수법 시행령` 제12조) | 미확정(입법예고) | **확정** — 대통령령 제37053호, 2026-12-31 공포, 2027-01-01 시행 | 동 시행령 [시행 2027. 1. 1.] 제12조①2호 `1천분의 18` → **`1천분의 20`** (실업급여 보험료율 2.0%, 노사 각 1.0%). https://www.law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010202&lsId=009842 | `socialInsurance.employmentRateWorker` **0.01**(근로자 1.0%) |
+| C | 건강보험료 **하한·상한** (`월별 건강보험료액의 상한과 하한에 관한 고시`) | 미확정(고시 대기) | **확정** — 보건복지부고시 제2026-280호, 2026-12-28 개정, 2027-01-01 시행(2027년 1월분부터 적용) | 제2조: 직장가입자 보수월액보험료 상한 **9,431,580원**(소득월액·지역 4,715,790원). 제3조: 하한 **20,160원**(2026년과 같음). https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000290764 | `healthPremiumMax` **9,431,580원**, `healthPremiumMin` **20,160원**(변동 없음) |
+
+- 그 밖에 2027-01-01 기준으로 함께 확인해 2027년 판에 반영한 값
+  - **최저임금**(고용노동부고시 제2026-60호, 2026-08-05, 시행 2027-01-01): 시간급 **10,700원**, 1일 8시간 **85,600원**, 월 환산 **2,236,300원**, 수습 감액 하한 **9,630원**. https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000283564
+  - **장기요양보험료율**(노인장기요양보험법 시행령 제4조, 대통령령 제37003호, 2026-12-29 공포, 2027-01-01 시행): 100만분의 9,994 → 건강보험료 대비 **13.90%**(소득 대비 0.9994%). https://www.law.go.kr/LSW/lsRvsDocInfoR.do?chrClsCd=010202&efYd=20270101&lsiSeq=293457
+  - **국민연금**(국민연금법 제88조·부칙 제4조, 법률 제20903호): 2027년 사업장가입자 기여금·부담금 각 1만분의 500 = 근로자 **5.0%**(총 10.0%). https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%EB%B2%95
+  - 건강보험료율 노사 합산 **7.19%**·근로자 3.595%는 2027년 동결(제15차 건정심 2026-09-08), 기준소득월액 하한 410,000원·상한 6,590,000원은 2026.7.~2027.6. 기간이 그대로 적용된다.
+- 함께 전환한 소비·파생 파일(검사기 `validate_repo.py`의 `legal`·파생 동기 검사가 요구하는 최소 범위): `assets/legal-constants.js`, `pay-calc/index.html`, `posting/index.html`·`posting/data/meta.json`·`posting/data/signals.json`, `first-year/index.html`·`first-year/data/first-year.json`, `labor/data/concepts.json`, `assets/tools.js`, `law/data/laws.json`(고용보험법 영 제68조 조문), `assistant/data/chunks.json`, `assistant/data/sector-affinity.json`, `supabase/functions/assistant-proxy/calc-data.js`·`check-data.js`·`calc-tools.js`, `assistant/calc-tools.js`, 시험 문항(`assistant/test/answer-check-cases.json`·`router-cases.json`·`chunks-cases.json`), `ops/ftn/dataset/candidates.jsonl`, `mlc/qa/preview/*`. `validate_repo.py`의 파생식 계산기에 `floor()`를 더해 `dailyCap = floor(baseDailyCap*rate)`를 검증한다.
+- 이번 작업에서 전환하지 않은 것: `first-year.json`은 최저임금 관련 필드·본문 3곳만, `posting/data/meta.json`은 `minimum_wage` 블록만 2027년으로 옮겼다. `policy-match/data/policy.json`·`triage/data/triage.json`·`kdt-calc/data/rules-2026.json`·`posting/data/meta.json`의 `law_list` 등 나머지 5개 파일의 2027년 전환은 이 보고서 4장 체크리스트대로 별도 작업으로 남긴다.
 
 ---
 
