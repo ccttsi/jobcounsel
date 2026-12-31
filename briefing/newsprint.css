@@ -161,6 +161,13 @@ ol.st li:last-child{font-weight:500}
 .hm{gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .hm li{border-radius:0;border:0;border-left:1px solid var(--rule-soft);background:transparent;padding:9px 10px}
 .hm li:first-child{border-left:0}
+/* 2026-12-31: ≥1100에서 겉틀 양쪽 여백을 140px로 들인 뒤(플로팅 단추 자리) 1100~1399 폭은 수치 칸이 좁아져
+   큰 숫자(「+21.8만 명」)가 낱말 중간에서 줄바꿈됐다 — 그 폭에서는 네 칸을 2×2로 접어 수치·출처를 온전히 보인다. */
+@media (min-width:1100px) and (max-width:1399px){
+  .hm{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hm li:nth-child(3){border-left:0}
+  .hm li:nth-child(n+3){border-top:1px solid var(--rule-soft)}
+}
 .hm .vl{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
 .hm .lb{letter-spacing:.01em}
 
@@ -279,6 +286,11 @@ html[data-jc-imm] .cal,html[data-jc-imm] .cn-sheet,html[data-jc-imm] .cn-in,html
   .hmw .section-head{margin:0 0 6px}
   .hm .vl{font-size:21px}
 }
+/* 2026-12-31: ≥1400에서 겉틀 양쪽 여백 140px(플로팅 단추 자리)로 본문이 좁아진 뒤에도 오늘의 숫자 칸은 예전 폭을 지키게
+   머리기사 칸을 조금 줄이고 숫자 칸을 넓힌다 — 긴 값(「244만원(228→244)」 등)이 낱말 중간에서 줄바꿈되던 것 방지. */
+@media (min-width:1400px){
+  .mast-body{grid-template-columns:minmax(0,.68fr) minmax(0,1fr)}
+}
 @media (min-width:1100px){
   .mast .nameplate{font-size:clamp(38px,3.6vw,46px)}
   .mast-meta{padding:5px 0}
@@ -333,11 +345,12 @@ html[data-jc-imm] .cal,html[data-jc-imm] .cn-sheet,html[data-jc-imm] .cn-in,html
   .hm li{padding:7px 9px}
 }
 
-/* 수치 칸 바닥: 배지·출처를 한 줄로 가둔다(줄바꿈이 칸 높이를 키우던 문제) */
+/* 수치 칸 바닥: 배지·출처 — 2026-12-31 박뮤 QA 후속: 한 줄 nowrap+말줄임이 「국무조정실(정책브리핑)」·「성평등가족부·고용노동부」를
+   잘라 읽히지 않았다. 배지 뒤에 출처가 들어갈 자리가 모자라면 출처가 다음 줄로 온전히 내려가고, 긴 이름은 낱말 안에서도 줄바꿈한다. */
 .hm li{min-width:0}
-.hm .ft{flex-wrap:nowrap;overflow:hidden;white-space:nowrap;gap:4px}
+.hm .ft{flex-wrap:wrap;overflow:visible;white-space:normal;gap:2px 4px;align-items:center}
 .hm .ft .bd.ed{display:none}
-.hm .ft>span:not(.bd){display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:10.5px}
+.hm .ft>span:not(.bd){display:block;min-width:0;max-width:100%;overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere;font-size:10.5px;line-height:1.35}
 .hm .bd{font-size:10px;padding:3px 8px}
 @media (min-width:900px){.mast .nameplate{font-size:clamp(34px,3.2vw,40px);line-height:1.1}}
 
