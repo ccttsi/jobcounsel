@@ -391,9 +391,10 @@ details.acc .in{padding:0 0 14px}
 .hero .hero-src{margin-top:10px;max-width:none;font-size:.8rem;line-height:1.5;color:rgba(241,239,229,.74);letter-spacing:0}
 /* 가로로 넘치는 칩 줄: 넘치는 쪽 가장자리 페이드 + 동그란 › 단서, 끝에 닿으면 사라진다 */
 .chrow{position:relative;margin:0 -16px}
+.chrow[data-gutter]{padding-right:44px}
 .chrow>.chips.scroll{margin:0}
-.chrow::after{content:"";position:absolute;top:0;bottom:0;right:0;width:88px;pointer-events:none;opacity:0;transition:opacity .18s ease;
-  background:linear-gradient(90deg,transparent,var(--bg) 60%)}
+.chrow::after{content:"";position:absolute;top:0;bottom:0;right:44px;width:56px;pointer-events:none;opacity:0;transition:opacity .18s ease;
+  background:linear-gradient(90deg,transparent,var(--bg))}
 .chcue{position:absolute;z-index:2;right:6px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .18s ease;background:var(--ink);border:1px solid var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.28);display:grid;place-items:center}
 .chcue::after{content:"";width:9px;height:9px;margin-left:-3px;border-right:2.4px solid var(--bg);border-bottom:2.4px solid var(--bg);transform:rotate(-45deg)}
 .chrow[data-scrollable~="r"]::after,.chrow[data-scrollable~="r"] .chcue{opacity:1}
@@ -753,6 +754,8 @@ function render(){const v=st.view;$('#main').dataset.view=v;$('#main').innerHTML
   document.querySelectorAll('[data-nav]').forEach(b=>b.setAttribute('aria-current',b.dataset.nav===v?'page':'false'));setTimeout(cueScan,0)}
 /* 첫 방문자 QA(2026-12-30): 가로로 넘치는 칩 줄 — 넘치는 쪽에만 가장자리 페이드·› 단서를 켜고, 끝에 닿으면 끈다 */
 function cueSync(row){const w=row.parentElement;if(!w||!w.classList.contains('chrow'))return;
+  const g=w.hasAttribute('data-gutter');const over=row.scrollWidth-(row.clientWidth+(g?44:0))>1;
+  if(over!==g)w.toggleAttribute('data-gutter',over);
   const max=row.scrollWidth-row.clientWidth;let v='';
   if(max>1){if(row.scrollLeft>1)v+='l';if(row.scrollLeft+row.clientWidth<row.scrollWidth-1)v+='r';}
   if(v)w.setAttribute('data-scrollable',v);else w.removeAttribute('data-scrollable')}
