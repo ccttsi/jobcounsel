@@ -31,25 +31,27 @@
   /* ---------- 17-2: 권역 배지(07:00 한국판 / 23:00 해외판)와 갱신 시각 ----------
      필드가 없으면 아무것도 그리지 않는다(전방 호환). 읽는 필드: 항목의 edition("kr-0700"|"global-2300", 둘이면 배열), updated_at, run_id,
      루트 runs[edition].status === "failed"·last_ok(선택). */
-  var ED = { 'kr-0700': ['kr', '한국판 07:00', '07:00 한국 갱신'], 'global-2300': ['gl', '해외판 23:00', '23:00 해외 갱신'] };
+  var ED = { 'kr-0700': ['kr', '한국판 07:00', '한국판 07:00 발행'], 'global-2300': ['gl', '해외판 23:00', '해외판 23:00 발행'] };
   function eds(x) { return arr(Array.isArray(x && x.edition) ? x.edition : (x && typeof x.edition === 'string' ? [x.edition] : [])).filter(function (e) { return ED[e]; }); }
-  /* 갱신 시각은 «지면 날짜» 기준 상대 표기 — 하루 전이면 「어제 23:00」, 같은 날이면 「오늘 07:29」, 그 밖은 「12.25 23:00」.
-     과거 지난 호를 열어도 그 지면의 edition.date 와 견주므로 오독이 없다(2026-12-27 박뮤 실화면 QA #1162). */
+  /* 갱신 시각은 «오늘(KST)» 기준 — 같은 날이면 「오늘 08:04」, 날짜가 다르면 「12.31 08:04」로 날짜를 함께 적는다.
+     2027-01-01 01:02 박뮤 QA(#1224): 지면 날짜(12-31)를 기준으로 「오늘 23:00」이라 적어, 자정을 넘긴 01-01에 오늘 밤 23:00처럼 미래 시각으로 읽혔다.
+     지금 날짜와 견주므로 자정 뒤·달력에서 연 지난 호에서도 날짜가 붙어 오독이 없다(2026-12-27 QA #1162의 상대 표기는 유지). */
   function ymd(t) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(t || '')); return m ? [m[1], m[2], m[3]] : null; }
   function dayGap(at, date) { var a = ymd(at), b = ymd(date); return a && b ? Math.round((Date.UTC(+b[0], +b[1] - 1, +b[2]) - Date.UTC(+a[0], +a[1] - 1, +a[2])) / 86400000) : null; }
-  function relDay(at, date) { var a = ymd(at); if (!a) return ''; var g = dayGap(at, date); return g === 0 ? '오늘' : g === 1 ? '어제' : a[1] + '.' + a[2]; }
-  function kst(t, date) {
+  function relDay(at) { var a = ymd(at); if (!a) return ''; return dayGap(at, todayKst()) === 0 ? '오늘' : a[1] + '.' + a[2]; }
+  function kst(t) {
     var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/.exec(String(t || '')); if (!m) return '';
-    var g = date ? dayGap(t, date) : null;
-    return (g === 0 ? '오늘 ' : g === 1 ? '어제 ' : m[2] + '.' + m[3] + ' ') + m[4];
+    /* 같은 날이어도 갱신 시각이 지금(KST)보다 뒤면(시계·자료 어긋남) 날짜를 붙인다 — 「오늘 23:00」이 미래처럼 보이지 않게 */
+    var now = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 16);
+    var same = dayGap(t, todayKst()) === 0 && String(t).slice(0, 16) <= now;
+    return (same ? '오늘 ' : m[2] + '.' + m[3] + ' ') + m[4];
   }
   function edBadges(x) { return eds(x).map(function (e) { return '<span class="bd ed ' + ED[e][0] + '">' + ED[e][1] + '</span>'; }).join(''); }
-  function edStamp(x, date) {
+  function edStamp(x) {
     var e = eds(x); if (!e.length || !x.updated_at) return '';
-    return '<span class="eds num">' + e.map(function (k) { return ED[k][2]; }).join(' · ') + ' · ' + esc(kst(x.updated_at, date)) + '</span>';
+    return '<span class="eds num">' + e.map(function (k) { return ED[k][2]; }).join(' · ') + ' · ' + esc(kst(x.updated_at)) + ' 갱신</span>';
   }
   function edBand(d) {
-    var edDate = (d.edition || {}).date;
     var last = {}, seen = false;
     arr(d.cards).concat(arr(d.headline_metrics), arr((d.radar || {}).rows)).forEach(function (x) {
       var e = eds(x); if (!e.length) return; seen = true;
@@ -60,22 +62,26 @@
     if (!seen) return '';
     return '<span class="edband">' + Object.keys(ED).map(function (e) {
       var r = runs[e] || {}, failed = r.status === 'failed';
-      /* 권역 하나 = 한 줄(.edr) — 휴대폰에서는 한국판·해외판이 위아래 두 줄로 같은 칸에 선다(2026-11-23 IMG_7862) */
-      return '<span class="edr"><span class="bd ed ' + ED[e][0] + '">' + ED[e][1] + '</span>' + (last[e] || r.updated_at ? '<span class="num edt">최근 갱신 ' + esc(kst(last[e] || r.updated_at, edDate)) + '</span>' : '<span class="edt">아직 없음</span>') +
-        (failed ? '<span class="bd chk">갱신 실패' + (r.last_ok ? '(직전 ' + esc(relDay(r.last_ok, edDate)) + ' 자)' : '') + '</span>' : '') + '</span>';
+      var at = last[e] || r.updated_at, when = at ? kst(at) : '';
+      /* 권역 하나 = 한 줄(.edr) — 휴대폰에서는 한국판·해외판이 위아래 두 줄로 같은 칸에 선다(2026-11-23 IMG_7862).
+         2027-01-01 박뮤 QA(#1224): 배지의 07:00(발행 회차)과 실제 갱신 시각(08:04)이 다른 까닭을 한눈에 알 수 있게
+         배지는 「한국판 07:00 발행」, 시각은 「갱신 12.31 08:04」로 적는다. 제목에는 「발행 기준 · 실제 갱신」임을 풀어 쓴다. */
+      return '<span class="edr"' + (when ? ' title="' + ED[e][1] + ' 발행 기준 · 실제 갱신 ' + esc(when) + '"' : '') + '><span class="bd ed ' + ED[e][0] + '">' + ED[e][1] + ' 발행</span>' +
+        (when ? '<span class="num edt">갱신 ' + esc(when) + '</span>' : '<span class="edt">아직 없음</span>') +
+        (failed ? '<span class="bd chk">갱신 실패' + (r.last_ok ? '(직전 ' + esc(relDay(r.last_ok)) + ' 자)' : '') + '</span>' : '') + '</span>';
     }).join('<span class="sep" aria-hidden="true">·</span>') + '</span>';
   }
   /* 판본 경계 표시 — 좌측 색인에서 판본(한국판/해외판)이 바뀌는 자리(예: 08 → 09)에 얇은 선 한 줄(2026-12-26).
      판본이 하나로 정해진 카드(edition 문자열 하나)끼리만 따지고, 두 판본에 걸쳤거나 판본 정보가 없는 지난 호는
      건너뛴다. 모든 카드가 같은 판본이면 아무것도 그리지 않는다. 순서가 반대여도 같은 규칙이다.
-     문구는 «판본 이름 + 지면 날짜 기준 갱신 시각» — 예) 「해외판 · 어제 23:00」, 「한국판 · 오늘 07:29」, 그 밖은 「12-25 23:00」. */
+     문구는 «판본 이름 + 오늘 기준 갱신 시각» — 예) 「해외판 · 12.31 23:00」, 같은 날이면 「한국판 · 오늘 07:29」. */
   function oneEd(x) { var e = eds(x); return e.length === 1 ? e[0] : ''; }
   function edSep(x, d, atStart) {
     var e = oneEd(x); if (!e) return '';
     var at = x.updated_at || (d && d.runs && d.runs[e] && d.runs[e].updated_at) || '';
-    var stamp = at ? kst(at, (d && d.edition || {}).date) : '';
+    var stamp = at ? kst(at) : '';
     var parts = ED[e][1].split(' ');
-    /* 문구는 «판본 이름 + 지면 날짜 기준 갱신 시각」 — 예) 「여기부터 해외판 · 어제 23:00 갱신」. 판본 이름에 이미 시각(07:00·23:00)이 있어 시각은 두 번 적지 않는다.
+    /* 문구는 «판본 이름 + 오늘 기준 갱신 시각」 — 예) 「여기부터 해외판 · 12.31 23:00 갱신」. 판본 이름에 이미 시각(07:00·23:00)이 있어 시각은 두 번 적지 않는다.
        2026-12-28 박뮤 QA: 두 칸 색인(칸 폭 144px)에서 한 줄 nowrap 이라 끝 「갱신」이 잘렸다 — 두 덩이(판본 / 시각·갱신)로 나눠
        좁은 두 칸에서는 CSS 가 두 줄로 앉히고, 넓은 한 줄 자리(휴대폰·한 칸 색인)에서는 가운뎃점과 함께 한 줄로 흐른다. */
     var head = '여기부터 ' + parts[0];
@@ -580,7 +586,7 @@
             return '<button type="button" role="tab" data-step="' + k + '" aria-selected="' + (st === k) + '" aria-label="' + ['①', '②', '③'][k] + ' ' + STEP_NAMES[k] + '">' + ['①', '②', '③'][k] + ' ' + n + '</button>';
           }).join('') + '</div>' +
           '<ol class="st"><li><b>무슨 일인가</b>' + esc(t.what) + '</li><li><b>수치·근거</b>' + esc(t.evidence) + '</li><li><b>상담·구직 시사점</b>' + esc(t.implication) + '</li></ol>' +
-          '<div class="card-f" data-jc-pop>' + (c.theme_key ? chainBtn(c.theme_key, c.theme_label, c.region) : '') + emgLink(c) + laborWalk(c, E.date) + srcLine(c.track, c.source) + edStamp(c, E.date) + '<span class="pn"><button type="button" data-go="-1" aria-label="이전 이슈"' + (i ? '' : ' disabled') + '>←</button><button type="button" data-go="1" aria-label="다음 이슈"' + (i < cards.length - 1 ? '' : ' disabled') + '>다음 →</button></span></div></article>';
+          '<div class="card-f" data-jc-pop>' + (c.theme_key ? chainBtn(c.theme_key, c.theme_label, c.region) : '') + emgLink(c) + laborWalk(c, E.date) + srcLine(c.track, c.source) + edStamp(c) + '<span class="pn"><button type="button" data-go="-1" aria-label="이전 이슈"' + (i ? '' : ' disabled') + '>←</button><button type="button" data-go="1" aria-label="다음 이슈"' + (i < cards.length - 1 ? '' : ' disabled') + '>다음 →</button></span></div></article>';
       }).join('') + '</div></div></section>';
 
     /* 레이더 */
