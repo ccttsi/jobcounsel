@@ -1,0 +1,3215 @@
+{
+ "schema_version": "1.4.0",
+ "updated_at": "2027-01-02T07:34:00+09:00",
+ "edition": {
+  "date": "2027-01-02",
+  "weekday": "토",
+  "title": "수출 1조 달러·최저임금 1만 700원·청년 첫취업지원",
+  "subtitle": "AI 반도체·컴퓨터 수출이 이끈 2026년 수출 1조 1,931억 달러·2027년 최저임금 1만 700원과 구직급여 인상·소득기반 고용보험(월 보수 80만원)·청년 첫취업지원 신설·AI가 바꾼 채용 기준과 새 직무·11월 취업자 +9.4만 명을 한 장으로.",
+  "reading_minutes": 3,
+  "data_status": "ok",
+  "data_status_note": null
+ },
+ "headline_metrics": [
+  {
+   "id": "hm_kr_trade_2026",
+   "label": "2026년 수출",
+   "value": 11931,
+   "unit": "억 달러",
+   "value_text": "1조 1,931억 달러",
+   "base_value": 7093,
+   "base_unit": "억 달러",
+   "direction": "up",
+   "period": "2026년",
+   "delta_from": "전년 대비 +68.2%",
+   "source_id": "src_moti_trade_2026_20270101",
+   "track": "A",
+   "edition": "kr-0700",
+   "updated_at": "2027-01-02T07:34:00+09:00",
+   "run_id": "br-20270102-0734",
+   "spark": null
+  },
+  {
+   "id": "hm_kr_semiconductor_export",
+   "label": "반도체 수출",
+   "value": 5342,
+   "unit": "억 달러",
+   "value_text": "5,342억 달러",
+   "base_value": null,
+   "base_unit": null,
+   "direction": "up",
+   "period": "2026년",
+   "delta_from": "전년 대비 +208.1%",
+   "source_id": "src_moti_trade_2026_20270101",
+   "track": "A",
+   "edition": "kr-0700",
+   "updated_at": "2027-01-02T07:34:00+09:00",
+   "run_id": "br-20270102-0734",
+   "spark": null
+  },
+  {
+   "id": "hm_kr_minwage_2027",
+   "label": "2027년 최저임금",
+   "value": 10700,
+   "unit": "원(시간급)",
+   "value_text": "1만 700원",
+   "base_value": 10320,
+   "base_unit": "원",
+   "direction": "up",
+   "period": "2027년",
+   "delta_from": "전년 대비 +3.7%(+380원)",
+   "source_id": "src_newsis_minimum_wage_20270101",
+   "track": "B",
+   "edition": "kr-0700",
+   "updated_at": "2027-01-02T07:34:00+09:00",
+   "run_id": "br-20270102-0734",
+   "spark": null
+  },
+  {
+   "id": "hm_kr_youth_retention_grant",
+   "label": "비수도권 취업 청년 장려금",
+   "value": 1800,
+   "unit": "만원",
+   "value_text": "2년 최대 1,800만원",
+   "base_value": 720,
+   "base_unit": "만원",
+   "direction": "up",
+   "period": "2027년",
+   "delta_from": "2026년 2년 480만~720만 원에서 확대",
+   "source_id": "src_asiae_youth_support_20270101",
+   "track": "B",
+   "edition": "kr-0700",
+   "updated_at": "2027-01-02T07:34:00+09:00",
+   "run_id": "br-20270102-0734",
+   "spark": null
+  }
+ ],
+ "main_themes": [
+  {
+   "theme_id": "th-ai-job-restructuring",
+   "title": "AI 직무 재편",
+   "summary": "AI가 일을 없애는가보다 일을 다시 묶는 쪽으로 움직인다. 직무 단위가 흔들리면 상담에서 묻는 것도 직업명이 아니라 \"어떤 일 묶음을 할 수 있는가\"로 바뀐다.",
+   "updated_at": "2027-01-02T07:34:00+09:00",
+   "items": [
+    {
+     "issue_id": "iss-kr-ai-new-jobs-20270101",
+     "title": "토스 디자인 직무 6개→2개 — AI가 바꾼 채용 판",
+     "source": {
+      "source_name": "중앙일보",
+      "source_url": "https://www.joongang.co.kr/article/25492565"
+     },
+     "license": {
+      "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "type": "PRESS",
+      "url": null,
+      "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2027-01-02",
+      "evidence": "중앙일보 기사(2027-01-01 00:02 발행, 박태인 기자)를 직접 열람(2027-01-02)해 토스 디자인 직무 통합(6개→2개), 쿠팡 가격 운영 디렉터 공고, 오픈AI·앤트로픽의 AI 에이전트 감독·안전·지정학 분석 등 신규 직군 연봉 수치를 확인했다. 언론사 저작권 표시만 있어 본문 복제·번역 없이 사실·수치만 새로 썼다.",
+      "attribution_text": "사실·수치 인용: 박태인, 「\"세상에 없던 직무 만들어라\"…AI가 바꾼 채용 판」, 중앙일보(2027.01.01)"
+     },
+     "first_seen": "2027-01-02",
+     "last_updated": "2027-01-02",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-kr-jobcare-plus-2026",
+     "title": "고용24 '잡케어+' 개시 — AI가 경력 경로·준비 기간 제시",
+     "source": {
+      "source_name": "고용노동부(정책브리핑)",
+      "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979116"
+     },
+     "license": {
+      "name": "공공누리 제1유형(출처표시)",
+      "type": "KOGL-1",
+      "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+      "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+      "attribution_required": true,
+      "commercial_use": "allowed",
+      "modification": "allowed",
+      "verified": true,
+      "verified_at": "2027-01-01",
+      "evidence": "정책브리핑 정책뉴스 페이지(2027-01-01 열람, newsId=148979116) 하단에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지를 직접 확인했다. 본문의 사진·이미지·일러스트·동영상은 정책브리핑이 저작권을 보유하지 않아 제외했다.",
+      "attribution_text": "출처: 대한민국 정책브리핑 「AI가 목표 직업까지 가는 길 알려줘…고용24 '잡케어+' 개시」(2026.12.31), 공공누리 제1유형. 텍스트만 이용했습니다."
+     },
+     "first_seen": "2027-01-01",
+     "last_updated": "2027-01-01",
+     "track": "A"
+    },
+    {
+     "issue_id": "iss-kr-ai-ethics-principles-2026",
+     "title": "일터 AI 윤리원칙 7대 원칙 — 주요 의사결정은 사람이 주도",
+     "source": {
+      "source_name": "고용노동부(정책브리핑)",
+      "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979028"
+     },
+     "license": {
+      "name": "공공누리 제1유형(출처표시)",
+      "type": "KOGL-1",
+      "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+      "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+      "attribution_required": true,
+      "commercial_use": "allowed",
+      "modification": "allowed",
+      "verified": true,
+      "verified_at": "2026-12-31",
+      "evidence": "정책브리핑 정책뉴스 페이지(2026-12-31 열람, newsId=148979028) 하단에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지를 직접 확인했다. 본문의 사진·이미지·일러스트·동영상은 정책브리핑이 저작권을 보유하지 않아 제외했다.",
+      "attribution_text": "출처: 대한민국 정책브리핑 「노동분야 인공지능 윤리원칙 수립…'주요 의사결정 사람이 주도'」(2026.12.30), 공공누리 제1유형. 텍스트만 이용했습니다."
+     },
+     "first_seen": "2026-12-31",
+     "last_updated": "2026-12-31",
+     "track": "A"
+    },
+    {
+     "issue_id": "iss-kr-ai-green-paper-2026",
+     "title": "AI 녹서에 국민 질문 1만 5,598건 — 재교육·직무전환 27.6%, 청년 첫 일자리 17.4%",
+     "source": {
+      "source_name": "고용노동부",
+      "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20471"
+     },
+     "license": {
+      "name": "공공누리 미부착(담당자 협의 필요)",
+      "type": "KOGL-NONE",
+      "url": null,
+      "scope": "공공누리 미부착·미표시 공공자료 — 원문 복제·번역 없이 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-25",
+      "evidence": "고용노동부 보도자료(2026-12-24, news_seq=20471)를 직접 열람(2026-12-25)했고, 고용노동부 원문 게시판은 「공공누리가 부착되지 않은 자료」(고용노동부 저작권정책)에 해당하며 정책브리핑 전재 페이지도 「고용노동부의 보도자료를 전재하여 제공함을 알려드립니다」 표시만 있어 공공누리 라이선스가 없음을 확인했다. 본문 문장을 옮기지 않고 사실·수치만 새로 썼다.",
+      "attribution_text": "사실·수치 인용: 고용노동부 「인공지능(AI) 시대 일자리의 미래, 국민이 던진 1만 5천개의 질문」(2026.12.24)"
+     },
+     "first_seen": "2026-12-25",
+     "last_updated": "2026-12-25",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-kr-ai-hiring-gender-2026",
+     "title": "채용에 AI 써도 결정은 사람이 — 노동부 양성평등위, 성인지 AI·노동안전 정책 제언",
+     "source": {
+      "source_name": "뉴시스(파이낸셜뉴스 전재)",
+      "source_url": "https://www.fnnews.com/news/202612231600598385"
+     },
+     "license": {
+      "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "type": "PRESS",
+      "url": null,
+      "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-24",
+      "evidence": "뉴시스 기사(파이낸셜뉴스 전재, 2026-12-23 16:00 입력)를 직접 열람(2026-12-24)해 한국고용정보원·한국노동연구원 조사 수치와 노동부 양성평등위원회 회의 내용을 확인했다. 언론사 저작권 표기만 있어 본문 복제·번역 없이 사실·수치만 새로 썼다.",
+      "attribution_text": "사실·수치 인용: 고홍주, 「\"채용에 AI 써도 결정은 사람이\"…노동부 양성평등위 제언」, 뉴시스(파이낸셜뉴스 전재, 2026.12.23)"
+     },
+     "first_seen": "2026-12-24",
+     "last_updated": "2026-12-24",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-kr-nia-ai-jobs-2026",
+     "title": "NIA, AI 전환 직업 139개 분석 — 25~29세 5개 유형 중 4개서 감소",
+     "source": {
+      "source_name": "한국지능정보사회진흥원(NIA)",
+      "source_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?bcIdx=30290&cbIdx=90549"
+     },
+     "license": {
+      "name": "공공누리 미표시(공공기관 보도자료)",
+      "type": "KOGL-NONE",
+      "url": null,
+      "scope": "공공누리 미부착·미표시 공공자료 — 원문 복제·번역 없이 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-22",
+      "evidence": "한국지능정보사회진흥원(NIA) 보도자료(2026-12-21, bcIdx=30290) 페이지와 첨부 PDF를 직접 열람(2026-12-22)했으나 공공누리 등 재이용 허용 표기가 없어 본문을 옮기지 않고 사실·수치만 새로 썼다.",
+      "attribution_text": "사실·수치 인용: 한국지능정보사회진흥원(NIA) 「생성형 AI 이용 데이터 및 직업 유형별 고용 추이 분석」(2026.12.21)"
+     },
+     "first_seen": "2026-12-22",
+     "last_updated": "2026-12-22",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-kr-ai-training-mismatch-2026",
+     "title": "AI 직업훈련 공급 불균형 — AI 엔지니어 수요 42.7% vs 훈련 공급 19.5%",
+     "source": {
+      "source_name": "브릿지경제",
+      "source_url": "https://www.viva100.com/article/20261220500358"
+     },
+     "license": {
+      "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "type": "PRESS",
+      "url": null,
+      "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-21",
+      "evidence": "브릿지경제 기사(2026-12-20 14:57 배포)를 직접 열람(2026-12-21)해 KRIVET 보고서 수치를 확인했다. 언론사 저작권 표기만 있어 사실·수치만 새로 썼다.",
+      "attribution_text": "사실·수치 인용: 권기백, 「AI 직업훈련, 앱 개발자 양성 편중」, 브릿지경제(2026.12.20)"
+     },
+     "first_seen": "2026-12-21",
+     "last_updated": "2026-12-21",
+     "track": "B"
+    }
+   ]
+  },
+  {
+   "theme_id": "th-youth-employment-gap",
+   "title": "청년 고용 사각지대",
+   "summary": "취업자 총수는 늘어도 청년층만 빠지는 구조가 이어진다. 청년 고용률·구직단념·첫 일자리 정책을 한 묶음으로 보고, 상담에서는 \"몇 살이라서\"가 아니라 \"어느 업종·직무에서 빠졌는지\"를 먼저 확인한다.",
+   "updated_at": "2027-01-02T07:34:00+09:00",
+   "items": [
+    {
+     "issue_id": "iss-kr-youth-quota-ext-2026",
+     "title": "청년고용촉진법 3년 연장 — 공공기관 정원 3% 청년 의무고용 2029년까지",
+     "source": {
+      "source_name": "파이낸셜뉴스",
+      "source_url": "https://www.fnnews.com/news/202612291534049183"
+     },
+     "license": {
+      "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "type": "PRESS",
+      "url": null,
+      "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-30",
+      "evidence": "파이낸셜뉴스 기사(2026-12-29 16:12 입력, 김형구·송지원·석정은 기자)를 직접 열람(2026-12-30)해 청년고용촉진특별법 개정안 본회의 의결과 고용노동부의 지난해 의무고용 대상 기관 462곳·청년 신규 채용 2만 5,435명 수치를 확인했다. 언론사 저작권 표기만 있어 본문 복제·번역 없이 사실·수치만 새로 썼다.",
+      "attribution_text": "사실·수치 인용: 김형구·송지원·석정은, 「한발 물러선 국민의힘…청년고용·예금자보호 등 일몰법 3건 국회 통과」, 파이낸셜뉴스(2026.12.29)"
+     },
+     "first_seen": "2026-12-30",
+     "last_updated": "2027-01-01",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-kr-youth-quota-sunset-2026",
+     "title": "청년고용촉진법 31일 일몰 위기 — 공공기관 정원 3% 청년 의무고용 흔들",
+     "source": {
+      "source_name": "아시아경제",
+      "source_url": "https://view.asiae.co.kr/article/2026122409460524550"
+     },
+     "license": {
+      "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "type": "PRESS",
+      "url": null,
+      "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-25",
+      "evidence": "아시아경제 기사(2026-12-24 09:59 입력, 이동우 기자)를 직접 열람(2026-12-25)해 청년고용촉진 특별법 일몰 일정과 개정안 내용을 확인했다. 언론사 저작권 표기만 있어 본문 복제·번역 없이 사실·수치만 새로 썼다.",
+      "attribution_text": "사실·수치 인용: 이동우, 「청년고용촉진법 연내 처리 불발위기…노동부 \"일몰 시, 公기관 채용규모 유지 검토\"」, 아시아경제(2026.12.24)"
+     },
+     "first_seen": "2026-12-25",
+     "last_updated": "2026-12-25",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-kr-seoul-attractive-jobs-2027",
+     "title": "서울 매력일자리 3,800명 — 전원 AI 직무교육 의무화",
+     "source": {
+      "source_name": "연합뉴스",
+      "source_url": "https://www.yna.co.kr/view/AKR20261223063800004"
+     },
+     "license": {
+      "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "type": "PRESS",
+      "url": null,
+      "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-24",
+      "evidence": "연합뉴스 기사(2026-12-23 11:15 송고, 무단 전재·AI 학습 금지 표기)를 직접 열람(2026-12-24)해 서울시 발표 수치를 확인했다. 본문 복제·번역 없이 사실·수치만 새로 썼다.",
+      "attribution_text": "사실·수치 인용: 김동규, 「서울시, 내년 매력일자리 3천800명 선발…AI 직무교육 의무화」, 연합뉴스(2026.12.23)"
+     },
+     "first_seen": "2026-12-24",
+     "last_updated": "2026-12-24",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-kr-youth-jobs-79-2027",
+     "title": "청년 일자리·훈련 79만 명 — 도약장려금 비수도권 2년 최대 1,800만 원",
+     "source": {
+      "source_name": "뉴스1(파이낸셜뉴스 전재)",
+      "source_url": "https://www.fnnews.com/news/202612221035575570"
+     },
+     "license": {
+      "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "type": "PRESS",
+      "url": null,
+      "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-23",
+      "evidence": "파이낸셜뉴스 전재 뉴스1 기사(2026-12-22 10:35 입력, 저작권자 뉴스1코리아)를 직접 열람(2026-12-23)해 수치를 확인했다. 언론사 저작권 표기만 있어 본문 복제·번역 없이 사실·수치만 새로 썼다.",
+      "attribution_text": "사실·수치 인용: 김우진, 「청년 10명 중 9명에 일자리 지원…내년 79만명 민간 취업 돕는다」, 뉴스1(2026.12.22)"
+     },
+     "first_seen": "2026-12-23",
+     "last_updated": "2027-01-02",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-kr-first-career-project-2027",
+     "title": "교육부, 대학생 첫 경력 지원 — 6만 명·4,650억·월 230만 원",
+     "source": {
+      "source_name": "교육부(정책브리핑)",
+      "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978416"
+     },
+     "license": {
+      "name": "공공누리 제1유형(출처표시)",
+      "type": "KOGL-1",
+      "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+      "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+      "attribution_required": true,
+      "commercial_use": "allowed",
+      "modification": "allowed",
+      "verified": true,
+      "verified_at": "2026-12-22",
+      "evidence": "정책브리핑 정책뉴스 페이지(2026-12-22 열람) 하단에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지·1유형 배지를 직접 확인했다. 본문의 사진 캡션(뉴스1 무단 전재 금지)은 넣지 않고 텍스트만 이용했다.",
+      "attribution_text": "출처: 교육부 「대학생 6만 명, 월 230만 원 지원받고 첫 경력 쌓는다」(2026.12.21), 공공누리 제1유형. 텍스트만 이용했습니다."
+     },
+     "first_seen": "2026-12-22",
+     "last_updated": "2026-12-22",
+     "track": "A"
+    },
+    {
+     "issue_id": "iss-kr-youth-labor-transition-2026",
+     "title": "청년 노동시장 8년 추적 — 저소득 5명 중 1명 지속, 고소득 진입률 9.7%",
+     "source": {
+      "source_name": "국가데이터처",
+      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794709"
+     },
+     "license": {
+      "name": "공공누리 제1유형(출처표시)",
+      "type": "KOGL-1",
+      "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+      "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+      "attribution_required": true,
+      "commercial_use": "allowed",
+      "modification": "allowed",
+      "verified": true,
+      "verified_at": "2026-12-22",
+      "evidence": "정책브리핑 페이지(2026-12-22 열람)에서 「이 자료는 국가데이터처의 보도자료를 전재하여 제공함을 알려드립니다」와 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지·1유형 배지를 직접 확인했다. 첨부 PDF 보도자료 본문도 직접 대조했다. 사진·이미지는 제외.",
+      "attribution_text": "출처: 국가데이터처 「2017~2024년 소득이동통계 청년층 노동시장 이행기 분석 결과」(2026.12.21), 공공누리 제1유형. 텍스트만 이용했습니다."
+     },
+     "first_seen": "2026-12-22",
+     "last_updated": "2026-12-22",
+     "track": "A"
+    },
+    {
+     "issue_id": "iss-kr-saengsaeng-employment-taskforce-2026",
+     "title": "정부 '상생고용추진단' 신설 — 정년연장 업종·세대별 영향 점검·청년·고령층 상생 고용",
+     "source": {
+      "source_name": "연합뉴스",
+      "source_url": "https://www.yna.co.kr/view/AKR20261220050700001"
+     },
+     "license": {
+      "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "type": "PRESS",
+      "url": null,
+      "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-21",
+      "evidence": "연합뉴스 기사(2026-12-20 19:46 송고)를 직접 열람(2026-12-21)해 확인했다. 언론사 저작권 표기만 있어 사실·수치만 새로 썼다.",
+      "attribution_text": "사실·수치 인용: 김정진·안정훈, 「당정 \"정년연장 영향 종합점검…청년·고령층 상생책 마련\"」, 연합뉴스(2026.12.20)"
+     },
+     "first_seen": "2026-12-21",
+     "last_updated": "2026-12-21",
+     "track": "B"
+    }
+   ]
+  },
+  {
+   "theme_id": "th-employment-indicators-ui",
+   "title": "고용 지표·실업급여 변화",
+   "summary": "구인·실업·고용보험·임금 지표와 실업급여 수급 조건이 함께 움직인다. 수치 하나가 아니라 지표 간 방향이 어긋나는 지점을 읽어야 상담에서 \"지금 지원해도 되는가\"를 판단할 수 있다.",
+   "updated_at": "2027-01-02T07:34:00+09:00",
+   "items": [
+    {
+     "issue_id": "iss-kr-minimum-wage-2027",
+     "title": "최저임금 1만 700원 시대 — 구직급여 하한 6만 8,480원",
+     "source": {
+      "source_name": "뉴시스",
+      "source_url": "https://www.newsis.com/view/NISX20261231_0003931357"
+     },
+     "license": {
+      "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "type": "PRESS",
+      "url": null,
+      "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2027-01-02",
+      "evidence": "뉴시스 기사(2027-01-01 09:01 등록, 박정영 기자)를 직접 열람(2027-01-02)해 고용노동부의 2027년 최저임금(시간당 1만 700원·월 환산 223만 6,300원), 구직급여 하한·상한, 실업급여 보험료율, 산재보험 최저 보상기준, 출산전후휴가 급여 상한액 수치를 확인했다. 언론사 저작권 표시만 있어 본문 복제·번역 없이 사실·수치만 새로 썼다.",
+      "attribution_text": "사실·수치 인용: 박정영, 「최저임금 1만700원 시대…구직·산재·출산급여 줄줄이 인상」, 뉴시스(2027.01.01)"
+     },
+     "first_seen": "2027-01-02",
+     "last_updated": "2027-01-02",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-kr-establishment-labor-202611",
+     "title": "11월 사업체 종사자 2,077.8만 명 — 1년 새 21.8만 명 늘었다",
+     "source": {
+      "source_name": "고용노동부",
+      "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20500"
+     },
+     "license": {
+      "name": "공공누리 미부착(담당자 협의 필요)",
+      "type": "KOGL-NONE",
+      "url": null,
+      "scope": "공공누리 미부착·미표시 공공자료 — 원문 복제·번역 없이 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-31",
+      "evidence": "고용노동부 보도자료(2026-12-30, news_seq=20500)를 직접 열람(2026-12-31)했고, 고용노동부 보도자료 게시판과 원문 페이지에는 공공누리 표시가 없음을 확인했다. 본문 문장을 옮기지 않고 사실·수치만 새로 썼다.",
+      "attribution_text": "사실·수치 인용: 고용노동부 「2026년 11월 사업체노동력조사 결과」(2026.12.30)"
+     },
+     "first_seen": "2026-12-31",
+     "last_updated": "2026-12-31",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-kr-ui-decree-2026",
+     "title": "2027년 1월 소득기반 고용보험 시행 — 월 보수 80만원·실업급여 보험료율 2.0%",
+     "source": {
+      "source_name": "고용노동부",
+      "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20490"
+     },
+     "license": {
+      "name": "공공누리 미부착(담당자 협의 필요)",
+      "type": "KOGL-NONE",
+      "url": null,
+      "scope": "공공누리 미부착·미표시 공공자료 — 원문 복제·번역 없이 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-30",
+      "evidence": "고용노동부 보도자료(2026-12-29, news_seq=20490)를 직접 열람(2026-12-30)했고, 고용노동부 원문 게시판에는 공공누리 표시가 없으며 정책브리핑 전재 페이지도 「공공누리가 부착되지 않은 자료」 고지뿐임을 확인했다. 본문 문장을 옮기지 않고 사실·수치만 새로 썼다.",
+      "attribution_text": "사실·수치 인용: 고용노동부 「고용보험법 시행령 등 고용노동부 소관 시행령안 6건 국무회의 심의·의결」(2026.12.29)"
+     },
+     "first_seen": "2026-12-30",
+     "last_updated": "2027-01-02",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-kr-job-seeker-allowance-2027",
+     "title": "국민취업지원제도 구직촉진수당 월 65만원 — 2027년 1월부터, 청년 첫취업지원에도 같은 금액",
+     "source": {
+      "source_name": "고용노동부",
+      "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20433"
+     },
+     "license": {
+      "name": "공공누리 미부착(고용노동부 보도자료)",
+      "type": "KOGL-NONE",
+      "url": "https://www.kogl.or.kr/info/license.do",
+      "scope": "본문 복제·번역 금지, 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-18",
+      "evidence": "고용노동부 보도자료 원문(2026-12-17 등록)과 정책브리핑 전재 페이지를 직접 열람했다. 해당 페이지 하단은 「공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다」로 공공누리 표지가 없어 트랙 A에서 빼고 트랙 B(사실·수치만)로 분류했다.",
+      "attribution_text": "사실·수치 인용: 고용노동부 「울산 남구 고용위기 선제대응지역 1년 연장, 국민취업지원제도 구직촉진수당 인상」(2026.12.17)"
+     },
+     "first_seen": "2026-12-18",
+     "last_updated": "2026-12-18",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-kr-income-based-ui-2027",
+     "title": "2027년 1월 소득기반 고용보험 시행 — 월 80만원이 가입 기준, 보수 합산 허용",
+     "source": {
+      "source_name": "뉴스핌",
+      "source_url": "https://www.newspim.com/news/view/20261214001170"
+     },
+     "license": {
+      "name": "언론사 기사(저작권자 보유)",
+      "type": "PRESS",
+      "url": null,
+      "scope": "본문 복제·번역 금지, 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-15",
+      "evidence": "원문 기사 페이지를 직접 열람(2026-12-15). 기사 문장을 옮기지 않고 사실·수치만 새로 썼다(직접인용 0).",
+      "attribution_text": "사실·수치 인용: 뉴스핌 「[60초 노동정책] 내년부터 '월 80만원' 소득 있으면 고용보험 가입」(2026.12.15)"
+     },
+     "first_seen": "2026-12-15",
+     "last_updated": "2027-01-02",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-us-ui-cyberattack-2026",
+     "title": "AI 기반 공격으로 미 17개 주 실업보험 시스템 중단 — 감찰국 형사수사",
+     "source": {
+      "source_name": "The Record (Recorded Future News)",
+      "source_url": "https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident"
+     },
+     "license": {
+      "name": "언론사 기사(저작권자 보유)",
+      "type": "PRESS",
+      "url": null,
+      "scope": "본문 복제·번역 금지, 사실·수치만",
+      "attribution_required": true,
+      "commercial_use": "unknown",
+      "modification": "not_allowed",
+      "verified": true,
+      "verified_at": "2026-12-12",
+      "evidence": "원문 기사 페이지를 직접 열람(2026-12-12). 본문 문장을 옮기지 않고 사실·수치만 새로 썼으며 직접인용은 없다. 트랙 B 규칙(본문 복제·번역 금지, 직접인용 15단어 이내)에 따라 직접인용 없이 수치만 정리했다.",
+      "attribution_text": "사실·수치 인용: The Record (Recorded Future News), “US Labor Department coordinating with states after cyberattacks on unemployment systems” (2026.12.11)"
+     },
+     "first_seen": "2026-12-12",
+     "last_updated": "2026-12-12",
+     "track": "B"
+    },
+    {
+     "issue_id": "iss-us-productivity-labor-share-2026q3",
+     "title": "미국 3분기 생산성 +4.9% — 노동소득분배율 52.7%, 1947년 이후 최저",
+     "source": {
+      "source_name": "미국 노동통계국(BLS)",
+      "source_url": "https://www.bls.gov/news.release/prod2.nr0.htm"
+     },
+     "license": {
+      "name": "미국 연방정부 저작물 — 퍼블릭 도메인",
+      "type": "PUBLIC-DOMAIN",
+      "url": "https://www.bls.gov/opub/copyright-information.htm",
+      "scope": "보도자료 텍스트와 표의 수치(사진·일러스트·BLS 엠블럼 제외)",
+      "attribution_required": true,
+      "commercial_use": "allowed",
+      "modification": "allowed",
+      "verified": true,
+      "verified_at": "2026-12-08",
+      "evidence": "미국 노동통계국 저작권 안내(https://www.bls.gov/opub/copyright-information.htm, 2026-12-08 직접 확인): 'BLS가 발간하는 모든 자료는 퍼블릭 도메인이며 특별한 허가 없이 자유롭게 쓸 수 있고, 출처로 BLS를 밝혀 달라. BLS 엠블럼은 등록상표로 사용 금지.' 원문 재게시·AI 한국어 번역 허용으로 판정했습니다.",
+      "attribution_text": "Source: U.S. Bureau of Labor Statistics, “Productivity and Costs, Third Quarter 2026, Revised,” USDL 26-1763 (December 8, 2026)."
+     },
+     "first_seen": "2026-12-08",
+     "last_updated": "2026-12-08",
+     "track": "A"
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c01",
+   "order": 1,
+   "theme_key": "th-labor-policy",
+   "theme_label": "고용정책과 감독",
+   "region": "kr",
+   "issue_id": "iss-kr-president-newyear-2027",
+   "track": "A",
+   "category": "국내 고용행정",
+   "title": "대통령 신년사 — 3대 민생·일자리·AI 대전환",
+   "kicker": "주거·일자리·서민금융 3대 민생 국정 전면 · 양질의 일자리·산업구조 전환 대응 · '모두의 AI'·AI 기본사회",
+   "three_step": {
+    "what": "이재명 대통령이 2027년 1월 1일 신년사에서 격차를 키우는 K자형 성장을 넘어 '함께 도약하는 K-성장'으로 대전환하고, 주거·일자리·서민금융 3대 민생 프로젝트를 국정의 전면에 배치하겠다고 밝혔다.",
+    "evidence": "이 대통령은 양극화를 개인의 노력만으로는 극복할 수 없는 구조적 재난으로 규정하고 가용한 모든 자원과 역량을 양극화 완화에 집중 투입하겠다고 했다. 더 많은 양질의 일자리로 새로운 도전의 기회를 넓히고, 누구나 기술 발전의 혜택을 누리도록 교육 기회를 확대하며 산업구조 전환과 일자리 문제에 적극 대응해 AI 기본사회로 나아가겠다고 밝혔다. 인공지능이 불러올 미래의 양극화에도 대비해 지난해 선보인 '모두의 AI(모두 아이)'를 국민과 함께 키워 인공지능 주권을 확립하고, 7대 시드 프로젝트·K문화관광 산업 육성 등 초격차 성장동력 발굴과 차질 없는 공공기관 지방 이전도 추진한다. 2026년에는 수출 1조 달러, 관광객 2,000만 명 시대 등 주요 경제지표에서 이정표를 세웠다고 평가했다.",
+    "implication": "상담에서 신년 정책 방향을 안내할 때 일자리 지원을 주거·서민금융과 묶어 '3대 민생 프로젝트' 틀로 설명하고, AI 기본사회·산업구조 전환 대응 정책을 함께 짚어 주라."
+   },
+   "key_numbers": [
+    {
+     "label": "3대 민생 프로젝트",
+     "value": "주거·일자리·서민금융",
+     "delta": "국정의 전면에 배치",
+     "period": "2027년 신년사"
+    },
+    {
+     "label": "7대 시드 프로젝트",
+     "value": "초격차 성장동력",
+     "delta": "발굴·육성 속도",
+     "period": "2027년 신년사"
+    },
+    {
+     "label": "관광객",
+     "value": "2,000만 명",
+     "delta": "2026년 시대",
+     "period": "2026년"
+    },
+    {
+     "label": "수출",
+     "value": "1조 달러",
+     "delta": "2026년 사상 첫 돌파",
+     "period": "2026년"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "가지",
+    "labels": [
+     "3대 민생 프로젝트",
+     "7대 시드 프로젝트"
+    ],
+    "series": [
+     {
+      "name": "신년사에서 제시한 프로젝트 수",
+      "values": [
+       3,
+       7
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "이재명 대통령 2027년 신년사. 정책브리핑(2027-01-01).",
+    "source_id": "src_korea_president_newyear_20270101"
+   },
+   "counselor_question": "신년사에서 제시한 3대 민생 프로젝트(주거·일자리·서민금융)를 내담자 상황에 맞게 어떻게 안내하시겠어요?",
+   "tags": [
+    "신년사",
+    "3대 민생",
+    "일자리",
+    "AI 기본사회"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_korea_president_newyear_20270101",
+    "source_id": "src_korea_president_newyear_20270101",
+    "source_name": "정책브리핑",
+    "source_title": "이 대통령 \"함께 도약하는 K-성장 시대로…이제 민생 역전의 시간\"",
+    "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979163",
+    "published_at": "2027-01-01",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2027-01-02",
+     "evidence": "정책브리핑 정책뉴스 페이지(2027-01-02 열람, newsId=148979163) 하단에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지와 공공누리 제1유형 표지를 직접 확인했다. 본문의 사진·이미지·일러스트·동영상은 정책브리핑이 저작권을 보유하지 않아 제외했다.",
+     "attribution_text": "출처: 대한민국 정책브리핑 「이 대통령 \"함께 도약하는 K-성장 시대로…이제 민생 역전의 시간\"」(2027.01.01), 공공누리 제1유형. 텍스트만 이용했습니다."
+    },
+    "usage": "공공누리 제1유형 범위에서 텍스트를 요약·재구성. 사진·이미지 제외."
+   },
+   "edition": "kr-0700",
+   "updated_at": "2027-01-02T07:34:00+09:00",
+   "run_id": "br-20270102-0734",
+   "labor_walk": true,
+   "labor_walk_topic": "고용정책·감독"
+  },
+  {
+   "id": "c02",
+   "order": 2,
+   "theme_key": "th-macro-economy",
+   "theme_label": "거시경제와 고용",
+   "region": "kr",
+   "issue_id": "iss-kr-trade-2026",
+   "track": "A",
+   "category": "국내 고용지표",
+   "title": "수출 1조 1,931억 달러 — AI가 이끈 반도체 +208.1%",
+   "kicker": "반도체 5,342억 달러(+208.1%)·컴퓨터 629억 달러(+357.7%) · 12월 수출 1,413억 달러",
+   "three_step": {
+    "what": "산업통상부가 2027년 1월 1일 '2026년 12월 및 연간 수출입 동향'을 발표했다. AI 인프라 투자 확대로 반도체와 컴퓨터 수출이 세 자릿수로 늘며 연간 수출이 사상 처음 1조 달러를 넘었다.",
+    "evidence": "2026년 연간 수출은 전년보다 68.2% 늘어난 1조 1,931억 달러로, 2025년 7,093억 달러에서 1년 만에 1조 달러를 돌파했다(독일·미국·중국에 이어 세계 4위 전망). 연간 무역흑자는 3,274억 달러 늘어난 4,048억 달러로 2017년(952억 달러)의 4배가 넘는다. 반도체 수출은 208.1% 증가한 5,342억 달러, 컴퓨터 수출은 357.7% 증가한 629억 달러로 역대 최대이며 반도체를 뺀 품목도 23% 늘었다. 12월 수출은 103.3% 증가한 1,413억 달러로 19개월 연속 증가했고, 12월 반도체(744억 5,000만 달러, +258.5%)는 단일 품목 월간 처음 700억 달러를, 컴퓨터(106억 7,000만 달러, +421.9%)는 처음 100억 달러를 넘었다. 자동차 수출은 711억 달러로 1.3% 줄었고 선박은 343억 달러로 7.9% 늘었다.",
+    "implication": "AI 인프라 호조가 반도체·컴퓨터 업종의 생산·설비·품질 직무 수요로 이어지는 만큼, 제조·기술직 내담자에게 이들 업종을 우선 탐색하게 하고 수출 성과가 국내 고용으로 연결되는지 함께 짚어 주라."
+   },
+   "key_numbers": [
+    {
+     "label": "2026년 연간 수출",
+     "value": "1조 1,931억 달러",
+     "delta": "+68.2%",
+     "period": "2026년"
+    },
+    {
+     "label": "반도체 수출",
+     "value": "5,342억 달러",
+     "delta": "+208.1%",
+     "period": "2026년"
+    },
+    {
+     "label": "컴퓨터 수출",
+     "value": "629억 달러",
+     "delta": "+357.7%",
+     "period": "2026년"
+    },
+    {
+     "label": "연간 무역흑자",
+     "value": "4,048억 달러",
+     "delta": "2017년 952억 달러의 4배 이상",
+     "period": "2026년"
+    }
+   ],
+   "chart_data": {
+    "type": "diverging_bar",
+    "unit": "%",
+    "labels": [
+     "반도체",
+     "컴퓨터",
+     "자동차",
+     "선박"
+    ],
+    "series": [
+     {
+      "name": "2026년 수출 증감률(전년 대비)",
+      "values": [
+       208.1,
+       357.7,
+       -1.3,
+       7.9
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": 0,
+    "note": "2026년 연간 품목별 수출 증감률. 산업통상부 「2026년 12월 및 연간 수출입 동향」(2027-01-01).",
+    "source_id": "src_moti_trade_2026_20270101"
+   },
+   "counselor_question": "수출 호조 업종(반도체·컴퓨터) 구직자에게 어떤 직무와 훈련부터 연결해 주시겠어요?",
+   "tags": [
+    "수출",
+    "반도체",
+    "AI 인프라",
+    "무역흑자"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_moti_trade_2026_20270101",
+    "source_id": "src_moti_trade_2026_20270101",
+    "source_name": "산업통상부(정책브리핑)",
+    "source_title": "작년 수출 1조 1931억 달러 '역대 최대'…세계 4위 수출국 도약 전망",
+    "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979168",
+    "published_at": "2027-01-01",
+    "license": {
+     "name": "공공누리 제1유형(출처표시)",
+     "type": "KOGL-1",
+     "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+     "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+     "attribution_required": true,
+     "commercial_use": "allowed",
+     "modification": "allowed",
+     "verified": true,
+     "verified_at": "2027-01-02",
+     "evidence": "정책브리핑 정책뉴스 페이지(2027-01-02 열람, newsId=148979168) 하단에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지와 공공누리 제1유형 표지를 직접 확인했다. 본문의 사진·이미지·일러스트·그래픽은 정책브리핑·연합뉴스가 저작권을 보유해 제외했다.",
+     "attribution_text": "출처: 산업통상부 「2026년 12월 및 연간 수출입 동향」, 대한민국 정책브리핑 게재(2027.01.01), 공공누리 제1유형. 텍스트만 이용했습니다."
+    },
+    "usage": "공공누리 제1유형 범위에서 텍스트를 요약·재구성. 사진·이미지 제외."
+   },
+   "edition": "kr-0700",
+   "updated_at": "2027-01-02T07:34:00+09:00",
+   "run_id": "br-20270102-0734",
+   "labor_walk": true,
+   "labor_walk_topic": "거시경제와 고용"
+  },
+  {
+   "id": "c03",
+   "order": 3,
+   "theme_key": "th-wage-income",
+   "theme_label": "임금과 소득",
+   "region": "kr",
+   "issue_id": "iss-kr-minimum-wage-2027",
+   "track": "B",
+   "category": "국내 고용행정",
+   "title": "최저임금 1만 700원 시대 — 구직급여 하한 6만 8,480원",
+   "kicker": "전년 대비 +3.7%(+380원) · 월 환산 223만 6,300원 · 최대 297만 8,000명 영향",
+   "three_step": {
+    "what": "1월 1일부터 최저임금이 시간당 1만 700원으로 올랐다. 최저임금과 연동된 구직급여·산재보험급여·출산휴가급여의 지급 기준도 함께 높아진다.",
+    "evidence": "2027년 최저임금은 시간당 1만 700원으로 전년(1만 320원)보다 380원(3.7%) 올랐다. 일급은 8만 5,600원, 주 40시간·월 209시간 기준 월 환산액은 223만 6,300원으로 전년(215만 6,880원)보다 7만 9,420원 늘었다. 최저임금위원회는 영향받는 노동자를 최소 66만 명에서 최대 297만 8,000명(전체의 3.8%∼13.3%)으로 추산했다. 구직급여 하한액은 하루 6만 8,480원(전년 6만 6,048원)으로 오르고, 상한액은 하한액의 약 103% 수준으로 연동 방식이 바뀌어 하루 약 7만 570원(전년 6만 8,100원)이 된다. 실업급여 보험료율은 1.8%에서 2.0%로 올라 노동자와 사업주가 각각 0.9%에서 1.0%를 부담한다. 산재보험 최저 보상기준은 하루 8만 5,600원, 출산전후휴가 급여 상한액은 30일당 220만 원에서 225만 원으로 인상된다.",
+    "implication": "최저임금 인상 안내에서 월 환산액(223만 6,300원)과 함께 구직급여 하한·상한, 실업급여 보험료율 인상을 묶어 내담자의 예상 실업급여와 실수령액을 다시 계산하게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "2027년 최저임금",
+     "value": "1만 700원",
+     "delta": "+380원(+3.7%)",
+     "period": "2027년"
+    },
+    {
+     "label": "월 환산액",
+     "value": "223만 6,300원",
+     "delta": "+7만 9,420원",
+     "period": "월 209시간 기준"
+    },
+    {
+     "label": "구직급여 하한",
+     "value": "하루 6만 8,480원",
+     "delta": "전년 6만 6,048원",
+     "period": "2027년"
+    },
+    {
+     "label": "영향 노동자",
+     "value": "최대 297만 8,000명",
+     "delta": "최소 66만 명~최대",
+     "period": "2027년"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "원",
+    "labels": [
+     "2026년",
+     "2027년"
+    ],
+    "series": [
+     {
+      "name": "최저임금 시간급",
+      "values": [
+       10320,
+       10700
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "시간급 최저임금. 뉴시스(2027-01-01) 보도 인용.",
+    "source_id": "src_newsis_minimum_wage_20270101"
+   },
+   "counselor_question": "최저임금 1만 700원과 구직급여 하한 인상을 내담자에게 어떻게 함께 안내하시겠어요?",
+   "tags": [
+    "최저임금",
+    "구직급여",
+    "실업급여",
+    "사회보험"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_newsis_minimum_wage_20270101",
+    "source_id": "src_newsis_minimum_wage_20270101",
+    "source_name": "뉴시스",
+    "source_title": "최저임금 1만700원 시대…구직·산재·출산급여 줄줄이 인상",
+    "source_url": "https://www.newsis.com/view/NISX20261231_0003931357",
+    "published_at": "2027-01-01",
+    "license": {
+     "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "type": "PRESS",
+     "url": null,
+     "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2027-01-02",
+     "evidence": "뉴시스 기사(2027-01-01 09:01 등록, 박정영 기자)를 직접 열람(2027-01-02)해 고용노동부의 2027년 최저임금(시간당 1만 700원·월 환산 223만 6,300원), 구직급여 하한·상한, 실업급여 보험료율, 산재보험 최저 보상기준, 출산전후휴가 급여 상한액 수치를 확인했다. 언론사 저작권 표시만 있어 본문 복제·번역 없이 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: 박정영, 「최저임금 1만700원 시대…구직·산재·출산급여 줄줄이 인상」, 뉴시스(2027.01.01)"
+    },
+    "usage": "사실·수치만 새로 쓴 요약. 원문 문장 복제·번역 없음."
+   },
+   "edition": "kr-0700",
+   "updated_at": "2027-01-02T07:34:00+09:00",
+   "run_id": "br-20270102-0734",
+   "labor_walk": true,
+   "labor_walk_topic": "임금·물가"
+  },
+  {
+   "id": "c04",
+   "order": 4,
+   "theme_key": "th-pension-social",
+   "theme_label": "퇴직과 사회안전망",
+   "region": "kr",
+   "issue_id": "iss-kr-income-based-ui-2027",
+   "track": "B",
+   "category": "국내 고용행정",
+   "title": "월 80만원 벌면 고용보험 — 소득 기준으로 바뀐다",
+   "kicker": "월 소정근로시간 60시간 → 월 보수 80만원 · 여러 사업장 합산 가능 · 건설·조선 임금구분지급 시행",
+   "three_step": {
+    "what": "1월 1일부터 고용보험 가입 기준이 근로시간에서 소득으로 바뀌었다. 건설·조선업에서 규모가 정해진 수준을 넘는 도급 계약은 하청 노동자 임금에 해당하는 돈을 다른 공사비와 떼어 매달 내줘야 한다.",
+    "evidence": "기존 '월 소정근로시간 60시간' 기준이 '월 보수 80만원'으로 바뀌어, 월 60시간 미만으로 일해도 월 보수가 80만원 이상이면 고용보험에 가입된다. 여러 사업장 보수를 합산해 80만원 이상이면 근로복지공단에 신청해 가입할 수 있고, 월 보수 80만원 이상은 당연 가입 대상이다. 보험료는 전년도 월평균 보수가 아니라 당해 연도 월 보수를 기준으로 산정하고, 사업주는 보수 지급월의 다음 달 말일까지 신고한다. 건설업은 공공 공사 3,000만원 이상·민간 공사 50억원 이상, 조선업은 선박 1척당 최초 도급 500억원 이상(2028년 240억원, 2029년 120억원으로 단계적 확대)이 임금구분지급 대상이다. 의무 위반에는 500만원 이하, 임금비용을 다른 용도로 쓰면 1,000만원 이하의 과태료가 부과된다. 고용보험에 가입돼도 구직급여는 피보험단위기간·이직 사유 등 별도 수급 요건을 충족해야 받을 수 있다.",
+    "implication": "단시간·겸업 내담자에게 월 보수 80만원 기준과 여러 사업장 보수 합산 신청(근로복지공단)을 안내하고, 가입했다고 실업급여가 바로 나오는 것은 아니라고 짚어 주라."
+   },
+   "key_numbers": [
+    {
+     "label": "가입 기준",
+     "value": "월 보수 80만원",
+     "delta": "기존 월 소정근로시간 60시간",
+     "period": "2027년"
+    },
+    {
+     "label": "합산 신청",
+     "value": "근로복지공단",
+     "delta": "사업장별 보수가 80만원 미만일 때",
+     "period": "2027년"
+    },
+    {
+     "label": "건설업 대상",
+     "value": "공공 3,000만원·민간 50억원 이상",
+     "delta": "전기·정보통신·소방시설 포함",
+     "period": "2027년"
+    },
+    {
+     "label": "조선업 대상",
+     "value": "선박 1척당 500억원 이상",
+     "delta": "2028년 240억·2029년 120억원",
+     "period": "2027년"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "억원",
+    "labels": [
+     "2027년",
+     "2028년",
+     "2029년"
+    ],
+    "series": [
+     {
+      "name": "조선업 임금구분지급 대상(선박 1척당 최초 도급 규모)",
+      "values": [
+       500,
+       240,
+       120
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "조선업 임금구분지급 적용 도급 규모. 아시아경제(2027-01-01) 보도 인용.",
+    "source_id": "src_asiae_income_ui_20270101"
+   },
+   "counselor_question": "단시간·N잡 내담자의 월 보수가 80만원 이상인지 어떻게 확인하고, 합산 신청을 어떻게 안내하시겠어요?",
+   "tags": [
+    "고용보험",
+    "소득 기반",
+    "임금구분지급",
+    "단시간"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_asiae_income_ui_20270101",
+    "source_id": "src_asiae_income_ui_20270101",
+    "source_name": "아시아경제",
+    "source_title": "월 80만원 벌면 고용보험 가입… 건설·조선 하청 임금 따로 지급",
+    "source_url": "https://view.asiae.co.kr/article/social-general/2027010117285401232",
+    "published_at": "2027-01-01",
+    "license": {
+     "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "type": "PRESS",
+     "url": null,
+     "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2027-01-02",
+     "evidence": "아시아경제 기사(2027-01-01 20:10 입력, 이경호 기자)를 직접 열람(2027-01-02)해 1월 1일 시행된 소득기반 고용보험(월 보수 80만원 기준·보수 합산 신청)과 건설·조선업 임금구분지급 대상 규모·과태료 수치를 확인했다. 언론사 저작권 표시만 있어 본문 복제·번역 없이 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: 이경호, 「월 80만원 벌면 고용보험 가입… 건설·조선 하청 임금 따로 지급」, 아시아경제(2027.01.01)"
+    },
+    "usage": "사실·수치만 새로 쓴 요약. 원문 문장 복제·번역 없음."
+   },
+   "edition": "kr-0700",
+   "updated_at": "2027-01-02T07:34:00+09:00",
+   "run_id": "br-20270102-0734",
+   "labor_walk": true,
+   "labor_walk_topic": "퇴직·사회안전망"
+  },
+  {
+   "id": "c05",
+   "order": 5,
+   "theme_key": "th-youth-employment",
+   "theme_label": "청년 고용",
+   "region": "kr",
+   "issue_id": "iss-kr-youth-first-job-2027",
+   "track": "B",
+   "category": "국내 고용행정",
+   "title": "청년 첫취업지원 신설 — 구직촉진수당 월 65만원",
+   "kicker": "15~34세 취업 경험 없어도 참여 · 월 65만원×최대 6개월 · 비수도권 취업 2년 최대 1,800만원",
+   "three_step": {
+    "what": "1월 1일부터 취업 경험이 없어도 참여할 수 있는 청년 첫취업지원제도가 신설되고, 청년일자리도약장려금과 청년 AI 첫 일자리 경력 지원사업이 확대·시작된다.",
+    "evidence": "청년 첫취업지원제도는 15~34세 미취업 청년을 대상으로 하며, 기존 국민취업지원제도에서 취업 경험 요건에 걸려 신청하지 못했던 청년도 포함했다. 진로 탐색(직무 진단·진로 상담·기업 탐방), 일경험·직업훈련 연계, 이력서·자기소개서·모의면접 등 실전 취업 지원의 세 갈래로 지원한다. 소득 요건을 충족하는 구직 청년에게는 구직촉진수당으로 매달 65만원, 최대 6개월분을 주며, 고용24나 고용센터에서 신청한다. 1월 25일부터 청년일자리도약장려금이 확대돼 기업에는 1년간 720만원(비수도권 대기업 360만원), 청년에게는 수도권 2년 480만원·비수도권 2년 1,440만~1,800만원, 조선·건설업 취업자는 2년 600만원을 추가한다(대기업 취업 청년은 제외). 1월 1일부터는 AI 교육·훈련을 수료한 19~34세 미취업 청년을 채용한 기업에 월 최대 225만원 인건비와 월 10만원 멘토링비를 지원한다(2027년 1,000명). K-디지털 기초역량훈련은 연 6만 6,600명에서 10만 명으로, 3월 1일부터 사회적가치형 청년일경험은 500명에서 1,000명으로 늘어난다.",
+    "implication": "취업 경험이 없는 내담자에게 청년 첫취업지원제도 참여 자격(15~34세)과 구직촉진수당(월 65만원·최대 6개월)을 먼저 안내하고, 비수도권 취업 장려금(최대 1,800만원)까지 함께 검토하게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "참여 대상",
+     "value": "15~34세 미취업 청년",
+     "delta": "취업 경험 없어도 가능",
+     "period": "2027년"
+    },
+    {
+     "label": "구직촉진수당",
+     "value": "월 65만원",
+     "delta": "최대 6개월",
+     "period": "2027년"
+    },
+    {
+     "label": "비수도권 장려금",
+     "value": "2년 1,440만~1,800만원",
+     "delta": "수도권 480만원",
+     "period": "2027년 1월 25일부터"
+    },
+    {
+     "label": "AI 첫 일자리",
+     "value": "월 최대 225만원 인건비",
+     "delta": "멘토링비 월 10만원, 1,000명",
+     "period": "2027년"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "만원",
+    "labels": [
+     "수도권",
+     "비수도권(최소)",
+     "비수도권(최대)",
+     "조선·건설 추가"
+    ],
+    "series": [
+     {
+      "name": "청년 취업·근속 장려금(2년)",
+      "values": [
+       480,
+       1440,
+       1800,
+       600
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "청년일자리도약장려금 청년 지급분(대기업 취업 청년 제외). 아시아경제(2027-01-01) 보도 인용.",
+    "source_id": "src_asiae_youth_support_20270101"
+   },
+   "counselor_question": "취업 경험이 없는 청년 내담자에게 청년 첫취업지원제도와 구직촉진수당을 어떻게 연결해 안내하시겠어요?",
+   "tags": [
+    "청년 고용",
+    "구직촉진수당",
+    "청년일자리도약장려금",
+    "AI 첫 일자리"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_asiae_youth_support_20270101",
+    "source_id": "src_asiae_youth_support_20270101",
+    "source_name": "아시아경제",
+    "source_title": "취업 못 하면 월 65만원, 일하면 최대 1800만원…청년 지원금 받으려면 '이곳'으로",
+    "source_url": "https://view.asiae.co.kr/article/2027010116553968186",
+    "published_at": "2027-01-01",
+    "license": {
+     "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "type": "PRESS",
+     "url": null,
+     "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2027-01-02",
+     "evidence": "아시아경제 기사(2027-01-01 20:00 입력, 이경호 기자)를 직접 열람(2027-01-02)해 청년 첫취업지원제도(15~34세·구직촉진수당 월 65만원·최대 6개월), 청년일자리도약장려금(2년 최대 1,800만원), 청년 AI 첫 일자리 경력 지원(월 최대 225만원), K-디지털 기초역량훈련 확대 수치를 확인했다. 언론사 저작권 표시만 있어 본문 복제·번역 없이 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: 이경호, 「취업 못 하면 월 65만원, 일하면 최대 1800만원…청년 지원금 받으려면 '이곳'으로」, 아시아경제(2027.01.01)"
+    },
+    "usage": "사실·수치만 새로 쓴 요약. 원문 문장 복제·번역 없음."
+   },
+   "edition": "kr-0700",
+   "updated_at": "2027-01-02T07:34:00+09:00",
+   "run_id": "br-20270102-0734",
+   "labor_walk": true,
+   "labor_walk_topic": "청년·중장년 고용"
+  },
+  {
+   "id": "c06",
+   "order": 6,
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "kr",
+   "issue_id": "iss-kr-ai-new-jobs-20270101",
+   "track": "B",
+   "category": "AI·직무",
+   "title": "토스 디자인 직무 6개→2개 — AI가 바꾼 채용 판",
+   "kicker": "데이터·AI 채용 팀장 신설 · 오픈AI '에이전트 보스' 최대 42만 5,000달러 · 앤트로픽 신규 직무 28만 5,000달러",
+   "three_step": {
+    "what": "중앙일보가 2027년 1월 1일 보도한 내용에 따르면 AI 확산으로 기업들이 기존 직무를 합치거나 없던 직무를 새로 설계하며 채용 기준 자체를 바꾸고 있다.",
+    "evidence": "토스는 2026년 12월 23일 '데이터·AI 채용 팀장' 공고를 내고 앞으로 3~10년을 내다보며 새로운 일을 설계하고 기존 역할을 합치거나 나누는 일까지 맡긴다는 구상이다. 토스는 2026년 4월 이미 6개로 나뉘어 있던 디자인 직무를 2개로 통합했다. 쿠팡은 11월 22일 '가격 운영 디렉터' 공고를 내고, 반복적인 가격 오류 점검과 분류 작업을 쉬지 않고 돌아가는 AI 에이전트에게 맡기는 대신 기존 인력은 AI를 감독하는 관리자로 육성하겠다고 밝혔다. 오픈AI는 AI 에이전트의 이상 행위를 추적하는 전담 팀장을 기본 연봉 최대 42만 5,000달러(약 5억 7,000만 원)에, 앤트로픽은 기술 단속 책임자와 안전 분석가를 각각 최대 28만 5,000달러(약 3억 8,000만 원)에 모집 중이다. 앤트로픽은 지정학 분석가에 연봉 29만 5,000달러를 제시했고, 오픈AI와 앤트로픽은 데이터센터 건립 반발을 설득하는 커뮤니티 담당자도 최대 29만 5,000달러에 뽑는다.",
+    "implication": "내담자의 직무가 AI로 통합·재정의되는 흐름을 설명하고, 'AI를 감독·통제하는 역할'이나 새로 생긴 직무로의 전환을 함께 검토하라."
+   },
+   "key_numbers": [
+    {
+     "label": "토스 디자인 직무",
+     "value": "6개→2개",
+     "delta": "2026년 4월 통합",
+     "period": "2026년"
+    },
+    {
+     "label": "쿠팡 가격 운영 디렉터",
+     "value": "신규 공고",
+     "delta": "AI 에이전트가 반복 점검·분류",
+     "period": "2026년 11월 22일"
+    },
+    {
+     "label": "오픈AI 에이전트 감독 팀장",
+     "value": "최대 42만 5,000달러",
+     "delta": "약 5억 7,000만 원",
+     "period": "2027년 1월"
+    },
+    {
+     "label": "앤트로픽 안전·기술 단속",
+     "value": "최대 28만 5,000달러",
+     "delta": "약 3억 8,000만 원",
+     "period": "2027년 1월"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "만 달러",
+    "labels": [
+     "오픈AI 에이전트 감독 팀장",
+     "앤트로픽 지정학 분석가",
+     "앤트로픽 안전 분석가",
+     "오픈AI·앤트로픽 커뮤니티 담당"
+    ],
+    "series": [
+     {
+      "name": "AI 기업 신규 관리·비개발 직군 기본 연봉 상한",
+      "values": [
+       42.5,
+       29.5,
+       28.5,
+       29.5
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "중앙일보(2027-01-01) 보도 인용. 기본 연봉 상한.",
+    "source_id": "src_joongang_ai_jobs_20270101"
+   },
+   "counselor_question": "AI가 기존 직무를 합칠 때 내담자의 경력은 어느 새 직무로 이어갈 수 있을지 어떻게 함께 찾아보시겠어요?",
+   "tags": [
+    "AI",
+    "직무 재편",
+    "채용",
+    "에이전트"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_joongang_ai_jobs_20270101",
+    "source_id": "src_joongang_ai_jobs_20270101",
+    "source_name": "중앙일보",
+    "source_title": "\"세상에 없던 직무 만들어라\"…AI가 바꾼 채용 판",
+    "source_url": "https://www.joongang.co.kr/article/25492565",
+    "published_at": "2027-01-01",
+    "license": {
+     "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "type": "PRESS",
+     "url": null,
+     "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2027-01-02",
+     "evidence": "중앙일보 기사(2027-01-01 00:02 발행, 박태인 기자)를 직접 열람(2027-01-02)해 토스 디자인 직무 통합(6개→2개), 쿠팡 가격 운영 디렉터 공고, 오픈AI·앤트로픽의 AI 에이전트 감독·안전·지정학 분석 등 신규 직군 연봉 수치를 확인했다. 언론사 저작권 표시만 있어 본문 복제·번역 없이 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: 박태인, 「\"세상에 없던 직무 만들어라\"…AI가 바꾼 채용 판」, 중앙일보(2027.01.01)"
+    },
+    "usage": "사실·수치만 새로 쓴 요약. 원문 문장 복제·번역 없음."
+   },
+   "edition": "kr-0700",
+   "updated_at": "2027-01-02T07:34:00+09:00",
+   "run_id": "br-20270102-0734",
+   "labor_walk": true,
+   "labor_walk_topic": "AI와 직무"
+  },
+  {
+   "id": "c07",
+   "order": 7,
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "kr",
+   "issue_id": "iss-kr-ai-hiring-standards-20270102",
+   "track": "B",
+   "category": "AI·직무",
+   "title": "신입 공고 45% 감소 — AI가 바꿔 놓은 채용 기준",
+   "kicker": "대기업·중견 신입 공고 −45% · AI 활용 기업 90.1% 채용 때 AI 역량 반영 · AI 툴 명시 공고 +170%",
+   "three_step": {
+    "what": "머니투데이가 2027년 1월 2일 보도한 내용에 따르면 AI가 초급 업무를 대신하면서 신입 채용 문이 좁아졌고, 기업들은 지원자의 AI 활용 역량을 새 채용 기준으로 삼기 시작했다.",
+    "evidence": "진학사 캐치 집계로 2026년 3월 공채 시즌에 대기업·중견기업의 신입 공고는 1년 전의 절반을 조금 넘는 수준(45% 감소)으로 줄었고, 2025년 대기업 정규직 신입 공고도 40%대 넘게 줄었다(IT·통신은 3분의 2 감소). 한국은행 자료에서는 대기업 취업을 바라보는 청년 10명 가운데 9명이 1년 안에 좋은 일자리를 얻지 못하는 것으로 나타났다. 한국경영자총협회 조사에서는 AI를 쓰는 기업의 90.1%가 채용 평가에 지원자의 AI 역량을 반영하거나 검토 중이었고, 잡코리아 집계에서 2026년 3분기 클로드·챗GPT 등 AI 도구 활용 능력을 내건 공고는 전년 같은 기간보다 170% 늘었다. 기아와 HD현대는 2026년 하반기 신입 채용부터 AI 활용 능력 평가를 추가했다. 2026년 11월 29세 이하 고용보험 가입자는 전년보다 5만 2,000명 적어 51개월 연속 감소 흐름을 이어갔다.",
+    "implication": "신입 내담자 상담에서는 지원 직무에서 쓰는 AI 도구를 구체적으로 익히게 하고, 채용 공고에 적힌 AI 역량 요건을 자기소개서·면접 준비의 첫 항목으로 삼게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "대기업·중견 신입 공고",
+     "value": "−45%",
+     "delta": "2026년 3월, 1년 전 대비",
+     "period": "2026년"
+    },
+    {
+     "label": "AI 활용 기업 채용 반영",
+     "value": "90.1%",
+     "delta": "경총 조사",
+     "period": "2026년"
+    },
+    {
+     "label": "AI 툴 명시 공고",
+     "value": "+170%",
+     "delta": "2026년 3분기, 1년 전 대비",
+     "period": "2026년 3분기"
+    },
+    {
+     "label": "29세 이하 고용보험 가입자",
+     "value": "−5만 2,000명",
+     "delta": "51개월째 감소",
+     "period": "2026년 11월"
+    }
+   ],
+   "chart_data": {
+    "type": "diverging_bar",
+    "unit": "%",
+    "labels": [
+     "대기업·중견 신입 공고('26.3)",
+     "대기업 정규직 신입 공고('25)",
+     "AI 툴 명시 공고('26.3Q)"
+    ],
+    "series": [
+     {
+      "name": "1년 전 대비 증감률",
+      "values": [
+       -45,
+       -40,
+       170
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": 0,
+    "note": "진학사 캐치·잡코리아 조사. 머니투데이(2027-01-02) 보도 인용. 대기업 정규직 신입 공고는 40% 넘게 감소로 표기.",
+    "source_id": "src_mt_ai_hiring_20270102"
+   },
+   "counselor_question": "신입 내담자의 지원 직무에서 요구하는 AI 활용 역량을 어떻게 구체적으로 준비하게 하시겠어요?",
+   "tags": [
+    "AI",
+    "채용 기준",
+    "신입 채용",
+    "청년 고용"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_mt_ai_hiring_20270102",
+    "source_id": "src_mt_ai_hiring_20270102",
+    "source_name": "머니투데이",
+    "source_title": "반쯤 닫힌 '취업문', 그 틈 비집으려면...AI가 바꿔 놓은 '채용 기준'",
+    "source_url": "https://www.mt.co.kr/tech/2027/01/02/2026123110145959072",
+    "published_at": "2027-01-02",
+    "license": {
+     "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "type": "PRESS",
+     "url": null,
+     "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2027-01-02",
+     "evidence": "머니투데이 기사(2027-01-02 06:15 입력, 김훈남·강영훈·정인지 기자)를 직접 열람(2027-01-02)해 진학사 캐치 신입 공고 감소율(-45%, 대기업 정규직 -40%대), 한국은행 청년 취업 전망, 경총 조사(90.1%), 잡코리아 AI 툴 명시 공고 증가율(170%), 29세 이하 고용보험 가입자 감소(5만 2,000명·51개월째) 수치를 확인했다. 언론사 저작권 표시만 있어 본문 복제·번역 없이 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: 김훈남·강영훈·정인지, 「반쯤 닫힌 '취업문', 그 틈 비집으려면...AI가 바꿔 놓은 '채용 기준'」, 머니투데이(2027.01.02)"
+    },
+    "usage": "사실·수치만 새로 쓴 요약. 원문 문장 복제·번역 없음."
+   },
+   "edition": "kr-0700",
+   "updated_at": "2027-01-02T07:34:00+09:00",
+   "run_id": "br-20270102-0734",
+   "labor_walk": true,
+   "labor_walk_topic": "AI와 직무"
+  },
+  {
+   "id": "c08",
+   "order": 8,
+   "theme_key": "th-macro-economy",
+   "theme_label": "거시경제와 고용",
+   "region": "kr",
+   "issue_id": "iss-kr-labor-market-outlook-20270102",
+   "track": "B",
+   "category": "국내 고용지표",
+   "title": "11월 취업자 +9.4만 명 — 하반기 첫 10만 명 아래",
+   "kicker": "청년 취업자 49개월째 감소 · 11조 5,000억 원·239만 개 중 공공 150만 개 · 민간 89만 개",
+   "three_step": {
+    "what": "뉴시스가 2027년 1월 2일 '내일은 어디에②' 기획에서 수출 1조 달러·국민소득 4만 달러 시대에도 고용시장은 얼어붙었다고 짚었다. 정부의 11조 5,000억 원 일자리 대책도 공공일자리 비중이 커 민간 양질 일자리로 이어질지가 과제다.",
+    "evidence": "국가데이터처에 따르면 2026년 11월 취업자 수는 전년 동월 대비 9만 4,000명 늘어 하반기 들어 처음으로 증가폭이 10만 명 아래로 내려갔다. 한국개발연구원은 2026년 취업자 수 증가폭을 11만 명으로 전망해 성장률 1.1%였던 2025년(19만 3,000명)보다 고용 사정이 나빠졌다고 봤다. 15~29세 청년층 취업자 수는 49개월째 감소 중이고, 건설업은 30개월째, 숙박·음식점업은 4개월째 줄었다. 정부는 2027년 11조 5,000억 원을 투입해 239만 명 이상에게 일자리·교육·훈련·일경험을 제공하는데, 실질 일자리는 공공부문 150만 개(이 가운데 143만 개가 노인·저소득층 일자리)이고 민간부문 89만 개는 훈련 또는 일자리 기회다. 서비스업은 전체 고용의 70%를 차지하지만 부가가치 비중은 60% 정도다.",
+    "implication": "청년 내담자에게 공공일자리 150만 개와 민간 훈련·일경험 89만 개의 성격 차이를 설명하고, AI를 접목한 서비스업·중소기업의 양질 일자리로 탐색 범위를 넓히게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "11월 취업자",
+     "value": "9만 4,000명 증가",
+     "delta": "전년 동월 대비, 하반기 첫 10만 아래",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "청년 취업자",
+     "value": "49개월째 감소",
+     "delta": "15~29세",
+     "period": "2026년 11월"
+    },
+    {
+     "label": "일자리 대책",
+     "value": "11조 5,000억 원",
+     "delta": "239만 명 이상",
+     "period": "2027년"
+    },
+    {
+     "label": "공공·민간 구성",
+     "value": "공공 150만·민간 89만 개",
+     "delta": "공공 중 143만 개 노인·저소득층",
+     "period": "2027년"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "만 개",
+    "labels": [
+     "공공부문 일자리",
+     "…노인·저소득층",
+     "민간 훈련·일경험"
+    ],
+    "series": [
+     {
+      "name": "2027년 일자리·훈련 239만 개 구성",
+      "values": [
+       150,
+       143,
+       89
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "정부 2027년 국민일자리 프로젝트 구성. 뉴시스(2027-01-02) 보도 인용.",
+    "source_id": "src_newsis_jobs_outlook_20270102"
+   },
+   "counselor_question": "공공일자리 150만 개와 민간 훈련·일경험 89만 개를 내담자에게 어떻게 구분해 안내하시겠어요?",
+   "tags": [
+    "취업자",
+    "청년 고용",
+    "일자리 대책",
+    "서비스업"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_newsis_jobs_outlook_20270102",
+    "source_id": "src_newsis_jobs_outlook_20270102",
+    "source_name": "뉴시스(파이낸셜뉴스 전재)",
+    "source_title": "11.5조 일자리 대책에 청년 몫은?…\"AI·서비스업에서 길 찾아야\" ['내일'은 어디에②]",
+    "source_url": "https://www.fnnews.com/news/202701020601128346",
+    "published_at": "2027-01-02",
+    "license": {
+     "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "type": "PRESS",
+     "url": null,
+     "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2027-01-02",
+     "evidence": "뉴시스 기사(파이낸셜뉴스 전재, 2027-01-02 06:01 입력, 안호균 기자)를 직접 열람(2027-01-02)해 2026년 11월 취업자 증가(9만 4,000명), 청년 취업자 49개월째 감소, 건설업 30개월·숙박음식점 4개월 감소, 정부 11조 5,000억 원·239만 개(공공 150만·민간 89만) 수치를 확인했다. 언론사 저작권 표시만 있어 본문 복제·번역 없이 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: 안호균, 「11.5조 일자리 대책에 청년 몫은?…\"AI·서비스업에서 길 찾아야\" ['내일'은 어디에②]」, 뉴시스(파이낸셜뉴스 전재, 2027.01.02)"
+    },
+    "usage": "사실·수치만 새로 쓴 요약. 원문 문장 복제·번역 없음."
+   },
+   "edition": "kr-0700",
+   "updated_at": "2027-01-02T07:34:00+09:00",
+   "run_id": "br-20270102-0734",
+   "labor_walk": true,
+   "labor_walk_topic": "거시경제와 고용"
+  },
+  {
+   "id": "c09",
+   "order": 9,
+   "track": "B",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "global",
+   "issue_id": "iss-ft-oecd-ai-junior-20270101",
+   "category": "AI·직무",
+   "title": "경제학자 55%, 2027년 AI발 총고용 변화는 작을 것 — AI 감원 기업에서는 신입 타격이 47%",
+   "kicker": "큰 순감소 예상은 3%뿐 · AI 사용 기업 11%가 인원 감축 · 그중 AI가 주원인인 곳은 9%",
+   "three_step": {
+    "what": "파이낸셜타임스 경제학자 조사와 OECD 기업 조사가 1월 1일 함께 정리됐다.",
+    "evidence": "주요 지역 경제학자의 약 55%는 2027년 AI가 전체 고용을 크게 바꾸지 않을 것으로 봤고, 큰 순감소를 예상한 응답은 3%에 그쳤다. 다만 총량 전망과 직무 진입의 변화는 다르다. OECD 조사에서 AI를 이미 쓰는 기업의 11%는 지난 1년간 인원을 줄였고, 그중 9%는 AI를 감축의 주된 이유로 꼽았다. AI가 감축에 기여한 기업에서는 47%가 경력 초기 직원이 더 큰 영향을 받았다고 답했고, 반대라고 답한 곳은 9%였다. 전체 일자리가 유지돼도 신입이 들어갈 문은 좁아질 수 있다는 뜻이다.",
+    "implication": "상담에서는 총고용 전망만이 아니라 희망 직무의 신입 채용이 실제로 열려 있는지 확인하게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "총고용 변화 작을 것",
+     "value": "55%",
+     "delta": "경제학자 조사",
+     "period": "2027년 전망"
+    },
+    {
+     "label": "큰 순감소 예상",
+     "value": "3%",
+     "delta": "경제학자 조사",
+     "period": "2027년 전망"
+    },
+    {
+     "label": "신입 타격 더 큼",
+     "value": "47%",
+     "delta": "AI 관련 감축 기업",
+     "period": "2026년 OECD 조사"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "%",
+    "labels": [
+     "변화 작음",
+     "큰 순감소",
+     "신입 타격 큼"
+    ],
+    "series": [
+     {
+      "name": "수치",
+      "values": [
+       55,
+       3,
+       47
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "AI Industry Today(2027-01-01)가 전한 FT 조사와 OECD 조사. 표본과 기간이 서로 다르다.",
+    "source_id": "src_aiindustrytoday_ft_oecd_20270101"
+   },
+   "counselor_question": "희망 직무의 신입 채용문이 실제로 열려 있는지 확인했나요?",
+   "tags": [
+    "AI 고용",
+    "신입 채용",
+    "OECD",
+    "AI와 직무"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_aiindustrytoday_ft_oecd_20270101",
+    "source_id": "src_aiindustrytoday_ft_oecd_20270101",
+    "source_name": "AI Industry Today",
+    "source_title": "Economists Expect Limited Aggregate AI Job Losses in 2027, While Employer Evidence Points to Junior-Worker Risk",
+    "source_url": "https://aiindustrytoday.com/news/ai-employment-economist-oecd-surveys-2027/",
+    "published_at": "2027-01-01",
+    "license": {
+     "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+     "type": "FACTS-ONLY",
+     "url": null,
+     "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2027-01-01",
+     "evidence": "AI Industry Today 기사(2027-01-01)를 직접 열람해 FT 경제학자 조사와 OECD 수치의 표본 차이를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: AI Industry Today, “Economists Expect Limited Aggregate AI Job Losses in 2027, While Employer Evidence Points to Junior-Worker Risk” (1 January 2027)"
+    },
+    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+   },
+   "edition": "global-2300",
+   "updated_at": "2027-01-01T23:00:00+09:00",
+   "run_id": "br-20270101-2300",
+   "labor_walk": true,
+   "labor_walk_topic": "AI와 직무"
+  },
+  {
+   "id": "c10",
+   "order": 10,
+   "track": "B",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "global",
+   "issue_id": "iss-california-ai-layoff-disclosure-20270101",
+   "category": "AI·직무",
+   "title": "캘리포니아, 1월 1일부터 AI가 원인인 대규모 감원은 통지에 명시 — 75인 이상 사업장·50인 이상 감원",
+   "kicker": "자동화될 직무와 AI 종류까지 공개 · 채용 중단에는 적용 안 됨 · 주정부는 분기별 요약 공개",
+   "three_step": {
+    "what": "캘리포니아 SB 951이 1월 1일 시행됐다.",
+    "evidence": "캘리포니아에서는 AI나 자동화가 전부 또는 상당 부분 원인이 된 감원·이전·해고의 통지 첫머리에 기술 대체로 인한 조치임을 적어야 한다. 통지에는 직무 유형과 근무지별 영향 인원, 자동화될 직무 기능, 사용될 AI나 자동화 시스템의 종류가 들어가야 한다. 적용 기준은 기존과 같이 근로자 75명 이상 사업장에서 30일 안에 50명 이상을 감원하는 경우이며 60일 전 서면 통지가 필요하다. 다만 AI 때문에 신규 채용만 멈추는 경우에는 이 공개 의무가 적용되지 않는다. 주 고용개발부는 통지 요약과 분기별 기술 대체 현황을 공개하고 2028년 1월 1일까지 의회에 보고해야 한다.",
+    "implication": "상담에서는 감원 사유가 구조조정인지 AI 대체인지, 통지에 적힌 직무가 무엇인지 확인하게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "적용 사업장",
+     "value": "75명 이상",
+     "delta": "기존 기준 유지",
+     "period": "2027년 1월 1일 시행"
+    },
+    {
+     "label": "감원 규모",
+     "value": "50명 이상",
+     "delta": "30일 이내",
+     "period": "2027년"
+    },
+    {
+     "label": "사전 통지",
+     "value": "60일",
+     "delta": "서면 통지",
+     "period": "2027년"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "명",
+    "labels": [
+     "사업장 기준",
+     "감원 기준"
+    ],
+    "series": [
+     {
+      "name": "수치",
+      "values": [
+       75,
+       50
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "AI News Round(2027-01-01). 채용 중단은 공개 대상이 아니다.",
+    "source_id": "src_ainewsround_california_20270101"
+   },
+   "counselor_question": "감원 통지에 AI가 원인으로 적혀 있는지 확인했나요?",
+   "tags": [
+    "캘리포니아",
+    "AI 감원",
+    "공개 의무",
+    "AI와 직무"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_ainewsround_california_20270101",
+    "source_id": "src_ainewsround_california_20270101",
+    "source_name": "AI News Round",
+    "source_title": "California Now Requires Employers to Say When AI Caused a Layoff, One of Several State AI Laws Starting Today",
+    "source_url": "https://www.ainewsround.com/blog/california-ai-layoff-notices",
+    "published_at": "2027-01-01",
+    "license": {
+     "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "type": "PRESS",
+     "url": null,
+     "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2027-01-01",
+     "evidence": "AI News Round 기사(2027-01-01)를 직접 열람해 적용 기준과 공개 항목, 채용 중단 제외를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: AI News Round, “California Now Requires Employers to Say When AI Caused a Layoff, One of Several State AI Laws Starting Today” (1 January 2027)"
+    },
+    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+   },
+   "edition": "global-2300",
+   "updated_at": "2027-01-01T23:00:00+09:00",
+   "run_id": "br-20270101-2300",
+   "labor_walk": true,
+   "labor_walk_topic": "AI와 직무"
+  },
+  {
+   "id": "c11",
+   "order": 11,
+   "track": "B",
+   "theme_key": "th-ai-labor",
+   "theme_label": "AI와 직무 재편",
+   "region": "global",
+   "issue_id": "iss-servicenow-meta-hiring-freeze-20261230",
+   "category": "AI·직무",
+   "title": "ServiceNow, AI로 2026년 채용 약 9,500명 건너뛰었다 — Meta는 열린 직무 6,000개 취소",
+   "kicker": "ServiceNow 인력은 약 29,000명으로 유지 · Meta 감원은 약 8,000명 별도 · 해고보다 채용 축소",
+   "three_step": {
+    "what": "월스트리트저널의 12월 30일 보도가 1월 1일 정리됐다.",
+    "evidence": "ServiceNow 최고경영자는 통상대로였다면 2026년에 약 9,500명을 더 뽑았겠지만 AI가 그 업무를 맡으면서 전체 인력이 약 29,000명 수준에 머물렀다고 밝혔다. Meta는 같은 해 약 8,000명을 감원한 것과 별도로, 채울 계획이던 열린 직무 6,000개를 취소한 것으로 보도됐다. 두 사례 모두 해고 발표만으로는 보이지 않는 채용 축소다. 공고가 사라지거나 정원이 늘지 않는 방식으로 AI 영향이 나타날 수 있어, 구직자는 기업의 전체 인원과 열린 직무의 변화를 함께 봐야 한다.",
+    "implication": "상담에서는 해고 소식만이 아니라 희망 기업의 열린 직무와 정원 변화까지 확인하게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "ServiceNow 건너뛴 채용",
+     "value": "약 9,500명",
+     "delta": "인력은 약 29,000명 유지",
+     "period": "2026년"
+    },
+    {
+     "label": "Meta 취소한 열린 직무",
+     "value": "6,000개",
+     "delta": "감원 약 8,000명과 별도",
+     "period": "2026년"
+    },
+    {
+     "label": "실제 채용 감소 총량",
+     "value": "없음",
+     "delta": "기업별 발표 기준",
+     "period": "2026년"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "명",
+    "labels": [
+     "ServiceNow 채용 축소",
+     "Meta 직무 취소"
+    ],
+    "series": [
+     {
+      "name": "수치",
+      "values": [
+       9500,
+       6000
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "Vinayak Kapoor(2027-01-01)가 전한 WSJ 보도(2026-12-30). 기업 발표 기준이다.",
+    "source_id": "src_vinayakapoor_hiring_freeze_20270101"
+   },
+   "counselor_question": "지원 기업의 열린 직무가 실제로 유지되는지 확인했나요?",
+   "tags": [
+    "ServiceNow",
+    "Meta",
+    "채용 축소",
+    "AI와 직무"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_vinayakapoor_hiring_freeze_20270101",
+    "source_id": "src_vinayakapoor_hiring_freeze_20270101",
+    "source_name": "Vinayak Kapoor",
+    "source_title": "AI This Week, 1 Jan: Hiring Freezes, Not Layoffs",
+    "source_url": "https://vinayakapoor.com/ai-hiring-freezes-not-layoffs/",
+    "published_at": "2027-01-01",
+    "license": {
+     "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+     "type": "FACTS-ONLY",
+     "url": null,
+     "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2027-01-01",
+     "evidence": "Vinayak Kapoor 글(2027-01-01)을 직접 열람해 ServiceNow와 Meta의 채용 축소 수치를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: Vinayak Kapoor, “AI This Week, 1 Jan: Hiring Freezes, Not Layoffs” (1 January 2027)"
+    },
+    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+   },
+   "edition": "global-2300",
+   "updated_at": "2027-01-01T23:00:00+09:00",
+   "run_id": "br-20270101-2300",
+   "labor_walk": true,
+   "labor_walk_topic": "AI와 직무"
+  },
+  {
+   "id": "c12",
+   "order": 12,
+   "track": "B",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "issue_id": "iss-us-january-layoff-notices-202701",
+   "category": "해외 노동시장",
+   "title": "미국 1월 감원 통지 184건·17,961명 — Boeing 835명·Qualcomm 442명, 전부 AI 때문은 아니다",
+   "kicker": "2027년 첫 감원일 기준으로는 21,086명 집계도 · 계획은 바뀔 수 있음 · AI 사유 감원은 2026년 1~11월 142,393명",
+   "three_step": {
+    "what": "미국 감원 통지 집계가 12월 30일 보도됐다.",
+    "evidence": "2027년 1월에 감원이 예정된 미국 근로자는 통지 184건 기준 17,961명으로 집계됐다. Boeing은 1월 22일 835명, Qualcomm은 1월 12일 442명, Amazon은 캘리포니아 라푸엔테에서 1월 31일 94명의 감원이 예정된 것으로 보도됐다. 다만 모든 감원이 AI 때문이라고 확인된 것은 아니며, 기업의 계획과 개인별 마지막 근무일은 바뀔 수 있다. 다른 집계에서는 13개 주에서 첫 감원일이 2027년에 걸린 통지 234건·21,086명이 잡혔다. 한편 2026년 1~11월 미국 기업이 AI를 이유로 든 감원 계획은 142,393명으로 전년 같은 기간보다 160% 늘었다.",
+    "implication": "상담에서는 감원 통지의 날짜와 사유, 실제 마지막 근무일이 확정됐는지 나눠 확인하게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "1월 감원 예정",
+     "value": "17,961명",
+     "delta": "통지 184건",
+     "period": "2027년 1월"
+    },
+    {
+     "label": "Boeing",
+     "value": "835명",
+     "delta": "1월 22일 예정",
+     "period": "2027년 1월"
+    },
+    {
+     "label": "AI 사유 감원 계획",
+     "value": "142,393명",
+     "delta": "전년 동기 대비 160% 증가",
+     "period": "2026년 1~11월"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "명",
+    "labels": [
+     "Boeing",
+     "Qualcomm",
+     "Amazon 라푸엔테"
+    ],
+    "series": [
+     {
+      "name": "수치",
+      "values": [
+       835,
+       442,
+       94
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "The Economic Times(2026-12-30). 통지 기준이며 계획은 바뀔 수 있다.",
+    "source_id": "src_economictimes_us_layoffs_20261230"
+   },
+   "counselor_question": "감원 예정일과 사유가 확정됐는지 확인했나요?",
+   "tags": [
+    "미국",
+    "감원 통지",
+    "Boeing",
+    "해외 노동시장"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_economictimes_us_layoffs_20261230",
+    "source_id": "src_economictimes_us_layoffs_20261230",
+    "source_name": "The Economic Times",
+    "source_title": "From Qualcomm to Amazon, thousands of US workers may lose jobs in January 2027 amid AI-driven layoffs",
+    "source_url": "https://economictimes.indiatimes.com/news/international/world-news/from-qualcomm-to-amazon-thousands-of-us-workers-may-lose-jobs-in-january-2027-amid-ai-driven-layoffs/articleshow/137176246.cms",
+    "published_at": "2026-12-30",
+    "license": {
+     "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "type": "PRESS",
+     "url": null,
+     "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2027-01-01",
+     "evidence": "The Economic Times 기사(2026-12-30)를 직접 열람해 통지 건수와 기업별 예정 인원, AI 사유 집계의 기간을 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: The Economic Times, “From Qualcomm to Amazon, thousands of US workers may lose jobs in January 2027 amid AI-driven layoffs” (30 December 2026)"
+    },
+    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+   },
+   "edition": "global-2300",
+   "updated_at": "2027-01-01T23:00:00+09:00",
+   "run_id": "br-20270101-2300",
+   "labor_walk": true,
+   "labor_walk_topic": "해외 노동시장"
+  },
+  {
+   "id": "c13",
+   "order": 13,
+   "track": "B",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "issue_id": "iss-uk-employment-rights-20270101",
+   "category": "해외 노동시장",
+   "title": "영국, 부당해고 청구 자격 2년에서 6개월로 단축 — 1월 1일 시행, 이전 근속도 산입",
+   "kicker": "노조 가입 권리 안내 의무 · 팁 정책은 근로자와 협의 · 괴롭힘·차별 공개를 막는 비밀유지 조항은 무효",
+   "three_step": {
+    "what": "영국 고용권리법의 주요 변경이 1월 1일 시행됐다.",
+    "evidence": "영국 근로자는 1월 1일부터 같은 고용주 아래 6개월 연속 근무하면 부당해고를 청구할 수 있다. 종전 자격 기간은 2년이었고, 1월 1일 이전의 연속 근속도 자격 기간에 포함된다. 고용주는 근로자에게 노동조합 가입 권리를 알리는 새 안내문을 제공해야 하고, 팁 정책을 만들거나 바꿀 때는 노조·근로자 대표·근로자와 협의해야 한다. 직장 내 괴롭힘이나 차별을 주장하거나 공개하는 것을 막는 비밀유지 조항은 효력이 없어진다. 입사 초기 근로자일수록 근속 기간과 해고 절차를 함께 확인해야 하는 변화다.",
+    "implication": "영국 취업 상담에서는 입사 후 6개월 시점과 해고 절차, 노조 안내를 받았는지 확인하게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "부당해고 자격",
+     "value": "6개월",
+     "delta": "종전 2년에서 단축",
+     "period": "2027년 1월 1일 시행"
+    },
+    {
+     "label": "이전 근속",
+     "value": "산입",
+     "delta": "1월 1일 이전 근무 포함",
+     "period": "2027년"
+    },
+    {
+     "label": "팁 정책 협의",
+     "value": "의무",
+     "delta": "노조·대표·근로자와 협의",
+     "period": "2027년"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "개월",
+    "labels": [
+     "종전 자격",
+     "새 자격"
+    ],
+    "series": [
+     {
+      "name": "수치",
+      "values": [
+       24,
+       6
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "The Phoenix Newspaper(2027-01-01)가 전한 Acas 안내.",
+    "source_id": "src_phoenix_uk_rights_20270101"
+   },
+   "counselor_question": "입사 후 6개월 자격 시점을 확인했나요?",
+   "tags": [
+    "영국",
+    "부당해고",
+    "고용권리법",
+    "해외 노동시장"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_phoenix_uk_rights_20270101",
+    "source_id": "src_phoenix_uk_rights_20270101",
+    "source_name": "The Phoenix Newspaper",
+    "source_title": "Acas urge employers and workers to get to grips with major employment law changes",
+    "source_url": "https://thephoenixnewspaper.com/index.php/business-blog/acas-urge-employers-and-workers-to-get-to-grips-with-major-employment-law-changes.html",
+    "published_at": "2027-01-01",
+    "license": {
+     "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "type": "PRESS",
+     "url": null,
+     "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2027-01-01",
+     "evidence": "The Phoenix Newspaper 기사(2027-01-01)를 직접 열람해 부당해고 자격 기간과 노조·팁·비밀유지 조항 변경을 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: The Phoenix Newspaper, “Acas urge employers and workers to get to grips with major employment law changes” (1 January 2027)"
+    },
+    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+   },
+   "edition": "global-2300",
+   "updated_at": "2027-01-01T23:00:00+09:00",
+   "run_id": "br-20270101-2300",
+   "labor_walk": true,
+   "labor_walk_topic": "해외 노동시장"
+  },
+  {
+   "id": "c14",
+   "order": 14,
+   "track": "B",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "issue_id": "iss-spain-courier-strike-20270101",
+   "category": "해외 노동시장",
+   "title": "스페인 배달 라이더, 새해 33시간 전국 파업 — 주문 배정 시점부터 실제 거리 임금 요구",
+   "kicker": "세비야에서만 약 900명 참여 호출 · 야간·현금·악천후 수당 요구 · 알고리즘 기준 공개도 쟁점",
+   "three_step": {
+    "what": "스페인 음식 배달 라이더 파업이 1월 1일 시작됐다.",
+    "evidence": "스페인 음식 플랫폼 배달 근로자들은 1월 1일 자정부터 1월 2일 오전 9시까지 33시간 전국 파업에 들어갔다. Glovo·Uber Eats·Just Eat와 하청 배달업체 근로자가 대상이며, 세비야주에서만 약 900명이 참여 호출을 받은 것으로 노조가 추정했다. 요구는 주문이 배정된 순간부터 실제 이동 거리에 임금을 지급하고, 야간·현금 취급·위험·고층·악천후 배달에 수당을 붙이며, 주문 배정과 평가에 쓰이는 알고리즘 기준을 공개하라는 것이다. 다만 앱 전체 중단이나 독립적인 참여 인원은 발표되지 않았고, 다른 노조 일부는 파업을 지지하지 않았다.",
+    "implication": "플랫폼 노동 상담에서는 임금 산정 시작 시점과 이동 거리, 알고리즘 평가 기준을 확인하게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "파업 시간",
+     "value": "33시간",
+     "delta": "1월 1일 자정~1월 2일 오전 9시",
+     "period": "2027년 1월"
+    },
+    {
+     "label": "세비야 참여 호출",
+     "value": "약 900명",
+     "delta": "노조 추정",
+     "period": "2027년 1월"
+    },
+    {
+     "label": "독립 참여 인원",
+     "value": "없음",
+     "delta": "발표되지 않음",
+     "period": "2027년 1월"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "시간",
+    "labels": [
+     "파업 시간"
+    ],
+    "series": [
+     {
+      "name": "수치",
+      "values": [
+       33
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "ShareDot(2026-12-31). 참여 인원은 노조 추정이며 독립 집계는 없다.",
+    "source_id": "src_sharedot_spain_couriers_20261231"
+   },
+   "counselor_question": "임금이 주문 배정 시점부터 계산되는지 확인했나요?",
+   "tags": [
+    "스페인",
+    "배달 라이더",
+    "파업",
+    "해외 노동시장"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_sharedot_spain_couriers_20261231",
+    "source_id": "src_sharedot_spain_couriers_20261231",
+    "source_name": "ShareDot",
+    "source_title": "Spain's couriers launch 33-hour New Year strike",
+    "source_url": "https://sharedot.com/story/uitm_676e5145393a445d93865e10b33aa56e/spain-s-couriers-launch-33-hour-new-year-strike",
+    "published_at": "2026-12-31",
+    "license": {
+     "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "type": "PRESS",
+     "url": null,
+     "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2027-01-01",
+     "evidence": "ShareDot 기사(2026-12-31)를 직접 열람해 파업 시간·요구 사항·참여 추정의 출처를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: ShareDot, “Spain's couriers launch 33-hour New Year strike” (31 December 2026)"
+    },
+    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+   },
+   "edition": "global-2300",
+   "updated_at": "2027-01-01T23:00:00+09:00",
+   "run_id": "br-20270101-2300",
+   "labor_walk": true,
+   "labor_walk_topic": "해외 노동시장"
+  },
+  {
+   "id": "c15",
+   "order": 15,
+   "track": "B",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "issue_id": "iss-singapore-ep-salary-20270101",
+   "category": "해외 노동시장",
+   "title": "싱가포르 취업패스 신규 신청 급여 하한 월 6,000싱가포르달러로 인상 — 45세 이상은 11,500달러",
+   "kicker": "금융서비스는 6,600~12,700달러 · 갱신은 2028년 만료분부터 · COMPASS 40점도 별도 필요",
+   "three_step": {
+    "what": "싱가포르 취업패스 급여 기준이 1월 1일 바뀌었다.",
+    "evidence": "싱가포르 취업패스 신규 신청자는 1월 1일부터 연령별 급여 하한을 충족해야 한다. 23세 이하는 월 6,000싱가포르달러, 45세 이상은 11,500달러이며 금융서비스는 6,600달러에서 12,700달러까지 높아진다. 종전 하한은 각각 5,600달러와 10,700달러였다. 기존 패스 갱신은 만료일이 2028년 1월 1일 이후인 경우부터 새 하한이 적용돼, 2027년에 만료되는 패스는 종전 표를 쓴다. 급여 하한을 넘어도 COMPASS 평가에서 원칙적으로 40점이 필요하므로, 제시 급여만으로 승인 가능성을 판단해서는 안 된다.",
+    "implication": "싱가포르 취업 상담에서는 연령별 급여 하한과 COMPASS 점수를 따로 확인하게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "23세 이하 하한",
+     "value": "월 6,000싱가포르달러",
+     "delta": "종전 5,600달러",
+     "period": "2027년 1월 1일 신규 신청"
+    },
+    {
+     "label": "45세 이상 하한",
+     "value": "월 11,500싱가포르달러",
+     "delta": "종전 10,700달러",
+     "period": "2027년"
+    },
+    {
+     "label": "금융서비스 하한",
+     "value": "월 6,600싱가포르달러",
+     "delta": "45세 이상 12,700달러",
+     "period": "2027년"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "싱가포르달러",
+    "labels": [
+     "23세 이하",
+     "45세 이상",
+     "금융 23세 이하",
+     "금융 45세 이상"
+    ],
+    "series": [
+     {
+      "name": "수치",
+      "values": [
+       6000,
+       11500,
+       6600,
+       12700
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "Alpha Manpower(2027-01-01). 신규 신청 기준이며 갱신 적용 시점은 다르다.",
+    "source_id": "src_alphamanpower_singapore_ep_20270101"
+   },
+   "counselor_question": "연령별 급여 하한과 COMPASS 점수를 나눠 확인했나요?",
+   "tags": [
+    "싱가포르",
+    "취업패스",
+    "급여 하한",
+    "해외 노동시장"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_alphamanpower_singapore_ep_20270101",
+    "source_id": "src_alphamanpower_singapore_ep_20270101",
+    "source_name": "Alpha Manpower",
+    "source_title": "EP salary and COMPASS changes: 1 Jan 2027 to 1 Jan 2028",
+    "source_url": "https://www.alphamanpower.com.sg/guides/ep-compass-2027-changes/",
+    "published_at": "2027-01-01",
+    "license": {
+     "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+     "type": "FACTS-ONLY",
+     "url": null,
+     "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2027-01-01",
+     "evidence": "Alpha Manpower 안내(2027-01-01)를 직접 열람해 신규 신청과 갱신의 적용 시점, 연령별 하한을 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: Alpha Manpower, “EP salary and COMPASS changes: 1 Jan 2027 to 1 Jan 2028” (1 January 2027)"
+    },
+    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+   },
+   "edition": "global-2300",
+   "updated_at": "2027-01-01T23:00:00+09:00",
+   "run_id": "br-20270101-2300",
+   "labor_walk": true,
+   "labor_walk_topic": "해외 노동시장"
+  },
+  {
+   "id": "c16",
+   "order": 16,
+   "track": "B",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "issue_id": "iss-colombia-minwage-20270101",
+   "category": "해외 노동시장",
+   "title": "콜롬비아 최저임금 월 1,927,746페소로 10.1% 인상 — 교통수당 포함하면 2,222,000페소",
+   "kicker": "교통수당은 18.13% 인상 · 최저임금 2배 이하 근로자가 대상 · 2022년 이후 첫 노사정 합의",
+   "three_step": {
+    "what": "콜롬비아 최저임금이 1월 1일 인상됐다.",
+    "evidence": "콜롬비아 월 최저임금은 2026년 1,750,905페소에서 2027년 1,927,746페소로 10.1% 올랐다. 최저임금의 2배 이하를 받는 근로자에게 지급되는 교통수당은 249,095페소에서 294,254페소로 18.13% 인상돼, 두 금액을 모두 받는 최저임금 근로자의 월 합계는 2,222,000페소가 된다. 이번 인상은 정부·사용자·대부분의 노조가 12월 15일 합의한 것으로, 노사정 임금위원회에서 합의가 이뤄진 것은 2022년 이후 처음이다. 다만 교통수당은 모든 근로자에게 자동 지급되는 금액이 아니므로 급여 명세에서 분리해 확인해야 한다.",
+    "implication": "콜롬비아 취업 상담에서는 기본급과 교통수당을 나눠 실제 월 수령액을 확인하게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "월 최저임금",
+     "value": "1,927,746페소",
+     "delta": "10.1% 인상",
+     "period": "2027년 1월 1일 시행"
+    },
+    {
+     "label": "교통수당",
+     "value": "294,254페소",
+     "delta": "18.13% 인상",
+     "period": "2027년"
+    },
+    {
+     "label": "합계",
+     "value": "2,222,000페소",
+     "delta": "수당 대상자 기준",
+     "period": "2027년"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "페소",
+    "labels": [
+     "2026년 최저임금",
+     "2027년 최저임금",
+     "2027년 합계"
+    ],
+    "series": [
+     {
+      "name": "수치",
+      "values": [
+       1750905,
+       1927746,
+       2222000
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "Medellin Consultant(2027-01-01 전후 정리). 합계는 교통수당 대상자 기준이다.",
+    "source_id": "src_medellinconsultant_colombia_20270101"
+   },
+   "counselor_question": "기본급과 교통수당을 나눠 확인했나요?",
+   "tags": [
+    "콜롬비아",
+    "최저임금",
+    "교통수당",
+    "해외 노동시장"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_medellinconsultant_colombia_20270101",
+    "source_id": "src_medellinconsultant_colombia_20270101",
+    "source_name": "Medellin Consultant",
+    "source_title": "Colombia Minimum Wage 2027: COP 1,927,746 (+10.1%) and What It Changes",
+    "source_url": "https://medellinconsultant.com/insights/colombia-minimum-wage-2027",
+    "published_at": "2027-01-01",
+    "license": {
+     "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+     "type": "FACTS-ONLY",
+     "url": null,
+     "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2027-01-01",
+     "evidence": "Medellin Consultant 글(2027-01-01 기준)을 직접 열람해 최저임금·교통수당·합의 경위를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: Medellin Consultant, “Colombia Minimum Wage 2027: COP 1,927,746 (+10.1%) and What It Changes” (1 January 2027)"
+    },
+    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+   },
+   "edition": "global-2300",
+   "updated_at": "2027-01-01T23:00:00+09:00",
+   "run_id": "br-20270101-2300",
+   "labor_walk": true,
+   "labor_walk_topic": "해외 노동시장"
+  },
+  {
+   "id": "c17",
+   "order": 17,
+   "track": "B",
+   "theme_key": "th-global-labor",
+   "theme_label": "해외 노동시장",
+   "region": "global",
+   "issue_id": "iss-us-paid-leave-maryland-20270101",
+   "category": "해외 노동시장",
+   "title": "미국 메릴랜드, 유급 가족·의료휴가 기여금 징수 시작 — 임금 0.9%를 노사가 절반씩, 급여는 2028년부터",
+   "kicker": "12개 주와 워싱턴DC가 2027년 요율 공개 · 콜로라도는 0.88%에서 0.86%로 인하 · 뉴욕 근로자 부담 연 상한 451.81달러",
+   "three_step": {
+    "what": "미국 주별 유급휴가 기여율이 12월 31일 정리됐다.",
+    "evidence": "미국 메릴랜드주는 1월 1일 지급 임금부터 유급 가족·의료휴가 기여금을 처음 징수한다. 요율은 사회보장 임금 상한까지 임금의 0.9%이며 고용주와 근로자가 각각 0.45%씩 부담한다. 다만 실제 휴가 급여는 2028년부터 시작돼, 2027년은 기여만 먼저 내는 해다. 2027년 요율을 공개한 곳은 12개 주와 워싱턴DC이며, 콜로라도는 0.88%에서 0.86%로 내렸고 뉴욕 근로자 기여율은 임금의 0.452%, 연 상한은 451.81달러다. 주마다 부담 주체와 급여 개시 시점이 달라 급여 명세의 공제 항목만으로 혜택을 판단해서는 안 된다.",
+    "implication": "미국 취업 상담에서는 기여금 공제와 실제 휴가 급여 개시 시점을 나눠 확인하게 하라."
+   },
+   "key_numbers": [
+    {
+     "label": "메릴랜드 기여율",
+     "value": "0.9%",
+     "delta": "노사 각 0.45%",
+     "period": "2027년 1월 1일 징수 시작"
+    },
+    {
+     "label": "메릴랜드 급여 개시",
+     "value": "2028년",
+     "delta": "2027년은 기여만 징수",
+     "period": "2028년"
+    },
+    {
+     "label": "콜로라도 기여율",
+     "value": "0.86%",
+     "delta": "종전 0.88%에서 인하",
+     "period": "2027년"
+    }
+   ],
+   "chart_data": {
+    "type": "bar",
+    "unit": "%",
+    "labels": [
+     "메릴랜드",
+     "콜로라도",
+     "뉴욕 근로자"
+    ],
+    "series": [
+     {
+      "name": "수치",
+      "values": [
+       0.9,
+       0.86,
+       0.452
+      ],
+      "emphasis": true
+     }
+    ],
+    "reference_value": null,
+    "note": "Reference Source(2026-12-31). 주별 부담 주체와 상한이 서로 다르다.",
+    "source_id": "src_referencesource_paid_leave_20261231"
+   },
+   "counselor_question": "기여금 공제와 급여 개시 시점을 나눠 확인했나요?",
+   "tags": [
+    "미국",
+    "유급휴가",
+    "메릴랜드",
+    "해외 노동시장"
+   ],
+   "ncs": [
+    "직업상담서비스"
+   ],
+   "source": {
+    "id": "src_referencesource_paid_leave_20261231",
+    "source_id": "src_referencesource_paid_leave_20261231",
+    "source_name": "Reference Source",
+    "source_title": "Paid family leave contribution rates for 2027, state by state",
+    "source_url": "https://referencesource.org/news/paid-family-leave-rates-2027/",
+    "published_at": "2026-12-31",
+    "license": {
+     "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+     "type": "FACTS-ONLY",
+     "url": null,
+     "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+     "attribution_required": true,
+     "commercial_use": "unknown",
+     "modification": "not_allowed",
+     "verified": true,
+     "verified_at": "2027-01-01",
+     "evidence": "Reference Source 정리(2026-12-31)를 직접 열람해 메릴랜드 징수 개시와 급여 개시 시점, 주별 요율을 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: Reference Source, “Paid family leave contribution rates for 2027, state by state” (31 December 2026)"
+    },
+    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+   },
+   "edition": "global-2300",
+   "updated_at": "2027-01-01T23:00:00+09:00",
+   "run_id": "br-20270101-2300",
+   "labor_walk": true,
+   "labor_walk_topic": "해외 노동시장"
+  }
+ ],
+ "radar": null,
+ "runs": {
+  "kr-0700": {
+   "status": "ok",
+   "updated_at": "2027-01-02T07:34:00+09:00",
+   "last_ok": "2027-01-02",
+   "run_id": "br-20270102-0734"
+  },
+  "global-2300": {
+   "status": "ok",
+   "updated_at": "2027-01-01T23:00:00+09:00",
+   "last_ok": "2027-01-01",
+   "run_id": "br-20270101-2300"
+  }
+ },
+ "sources": [
+  {
+   "id": "src_korea_president_newyear_20270101",
+   "source_id": "src_korea_president_newyear_20270101",
+   "source_name": "정책브리핑",
+   "source_title": "이 대통령 \"함께 도약하는 K-성장 시대로…이제 민생 역전의 시간\"",
+   "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979163",
+   "published_at": "2027-01-01",
+   "license": {
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2027-01-02",
+    "evidence": "정책브리핑 정책뉴스 페이지(2027-01-02 열람, newsId=148979163) 하단에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지와 공공누리 제1유형 표지를 직접 확인했다. 본문의 사진·이미지·일러스트·동영상은 정책브리핑이 저작권을 보유하지 않아 제외했다.",
+    "attribution_text": "출처: 대한민국 정책브리핑 「이 대통령 \"함께 도약하는 K-성장 시대로…이제 민생 역전의 시간\"」(2027.01.01), 공공누리 제1유형. 텍스트만 이용했습니다."
+   },
+   "usage": "공공누리 제1유형 범위에서 텍스트를 요약·재구성. 사진·이미지 제외."
+  },
+  {
+   "id": "src_moti_trade_2026_20270101",
+   "source_id": "src_moti_trade_2026_20270101",
+   "source_name": "산업통상부(정책브리핑)",
+   "source_title": "작년 수출 1조 1931억 달러 '역대 최대'…세계 4위 수출국 도약 전망",
+   "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979168",
+   "published_at": "2027-01-01",
+   "license": {
+    "name": "공공누리 제1유형(출처표시)",
+    "type": "KOGL-1",
+    "url": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "scope": "텍스트 한정(사진·이미지·도표 이미지 제외)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2027-01-02",
+    "evidence": "정책브리핑 정책뉴스 페이지(2027-01-02 열람, newsId=148979168) 하단에서 「이 자료는 텍스트에 한하여 공공누리 제1유형(출처표시)의 조건에 따라 이용할 수 있습니다」 고지와 공공누리 제1유형 표지를 직접 확인했다. 본문의 사진·이미지·일러스트·그래픽은 정책브리핑·연합뉴스가 저작권을 보유해 제외했다.",
+    "attribution_text": "출처: 산업통상부 「2026년 12월 및 연간 수출입 동향」, 대한민국 정책브리핑 게재(2027.01.01), 공공누리 제1유형. 텍스트만 이용했습니다."
+   },
+   "usage": "공공누리 제1유형 범위에서 텍스트를 요약·재구성. 사진·이미지 제외."
+  },
+  {
+   "id": "src_newsis_minimum_wage_20270101",
+   "source_id": "src_newsis_minimum_wage_20270101",
+   "source_name": "뉴시스",
+   "source_title": "최저임금 1만700원 시대…구직·산재·출산급여 줄줄이 인상",
+   "source_url": "https://www.newsis.com/view/NISX20261231_0003931357",
+   "published_at": "2027-01-01",
+   "license": {
+    "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "type": "PRESS",
+    "url": null,
+    "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2027-01-02",
+    "evidence": "뉴시스 기사(2027-01-01 09:01 등록, 박정영 기자)를 직접 열람(2027-01-02)해 고용노동부의 2027년 최저임금(시간당 1만 700원·월 환산 223만 6,300원), 구직급여 하한·상한, 실업급여 보험료율, 산재보험 최저 보상기준, 출산전후휴가 급여 상한액 수치를 확인했다. 언론사 저작권 표시만 있어 본문 복제·번역 없이 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: 박정영, 「최저임금 1만700원 시대…구직·산재·출산급여 줄줄이 인상」, 뉴시스(2027.01.01)"
+   },
+   "usage": "사실·수치만 새로 쓴 요약. 원문 문장 복제·번역 없음."
+  },
+  {
+   "id": "src_asiae_income_ui_20270101",
+   "source_id": "src_asiae_income_ui_20270101",
+   "source_name": "아시아경제",
+   "source_title": "월 80만원 벌면 고용보험 가입… 건설·조선 하청 임금 따로 지급",
+   "source_url": "https://view.asiae.co.kr/article/social-general/2027010117285401232",
+   "published_at": "2027-01-01",
+   "license": {
+    "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "type": "PRESS",
+    "url": null,
+    "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2027-01-02",
+    "evidence": "아시아경제 기사(2027-01-01 20:10 입력, 이경호 기자)를 직접 열람(2027-01-02)해 1월 1일 시행된 소득기반 고용보험(월 보수 80만원 기준·보수 합산 신청)과 건설·조선업 임금구분지급 대상 규모·과태료 수치를 확인했다. 언론사 저작권 표시만 있어 본문 복제·번역 없이 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: 이경호, 「월 80만원 벌면 고용보험 가입… 건설·조선 하청 임금 따로 지급」, 아시아경제(2027.01.01)"
+   },
+   "usage": "사실·수치만 새로 쓴 요약. 원문 문장 복제·번역 없음."
+  },
+  {
+   "id": "src_asiae_youth_support_20270101",
+   "source_id": "src_asiae_youth_support_20270101",
+   "source_name": "아시아경제",
+   "source_title": "취업 못 하면 월 65만원, 일하면 최대 1800만원…청년 지원금 받으려면 '이곳'으로",
+   "source_url": "https://view.asiae.co.kr/article/2027010116553968186",
+   "published_at": "2027-01-01",
+   "license": {
+    "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "type": "PRESS",
+    "url": null,
+    "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2027-01-02",
+    "evidence": "아시아경제 기사(2027-01-01 20:00 입력, 이경호 기자)를 직접 열람(2027-01-02)해 청년 첫취업지원제도(15~34세·구직촉진수당 월 65만원·최대 6개월), 청년일자리도약장려금(2년 최대 1,800만원), 청년 AI 첫 일자리 경력 지원(월 최대 225만원), K-디지털 기초역량훈련 확대 수치를 확인했다. 언론사 저작권 표시만 있어 본문 복제·번역 없이 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: 이경호, 「취업 못 하면 월 65만원, 일하면 최대 1800만원…청년 지원금 받으려면 '이곳'으로」, 아시아경제(2027.01.01)"
+   },
+   "usage": "사실·수치만 새로 쓴 요약. 원문 문장 복제·번역 없음."
+  },
+  {
+   "id": "src_joongang_ai_jobs_20270101",
+   "source_id": "src_joongang_ai_jobs_20270101",
+   "source_name": "중앙일보",
+   "source_title": "\"세상에 없던 직무 만들어라\"…AI가 바꾼 채용 판",
+   "source_url": "https://www.joongang.co.kr/article/25492565",
+   "published_at": "2027-01-01",
+   "license": {
+    "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "type": "PRESS",
+    "url": null,
+    "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2027-01-02",
+    "evidence": "중앙일보 기사(2027-01-01 00:02 발행, 박태인 기자)를 직접 열람(2027-01-02)해 토스 디자인 직무 통합(6개→2개), 쿠팡 가격 운영 디렉터 공고, 오픈AI·앤트로픽의 AI 에이전트 감독·안전·지정학 분석 등 신규 직군 연봉 수치를 확인했다. 언론사 저작권 표시만 있어 본문 복제·번역 없이 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: 박태인, 「\"세상에 없던 직무 만들어라\"…AI가 바꾼 채용 판」, 중앙일보(2027.01.01)"
+   },
+   "usage": "사실·수치만 새로 쓴 요약. 원문 문장 복제·번역 없음."
+  },
+  {
+   "id": "src_mt_ai_hiring_20270102",
+   "source_id": "src_mt_ai_hiring_20270102",
+   "source_name": "머니투데이",
+   "source_title": "반쯤 닫힌 '취업문', 그 틈 비집으려면...AI가 바꿔 놓은 '채용 기준'",
+   "source_url": "https://www.mt.co.kr/tech/2027/01/02/2026123110145959072",
+   "published_at": "2027-01-02",
+   "license": {
+    "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "type": "PRESS",
+    "url": null,
+    "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2027-01-02",
+    "evidence": "머니투데이 기사(2027-01-02 06:15 입력, 김훈남·강영훈·정인지 기자)를 직접 열람(2027-01-02)해 진학사 캐치 신입 공고 감소율(-45%, 대기업 정규직 -40%대), 한국은행 청년 취업 전망, 경총 조사(90.1%), 잡코리아 AI 툴 명시 공고 증가율(170%), 29세 이하 고용보험 가입자 감소(5만 2,000명·51개월째) 수치를 확인했다. 언론사 저작권 표시만 있어 본문 복제·번역 없이 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: 김훈남·강영훈·정인지, 「반쯤 닫힌 '취업문', 그 틈 비집으려면...AI가 바꿔 놓은 '채용 기준'」, 머니투데이(2027.01.02)"
+   },
+   "usage": "사실·수치만 새로 쓴 요약. 원문 문장 복제·번역 없음."
+  },
+  {
+   "id": "src_newsis_jobs_outlook_20270102",
+   "source_id": "src_newsis_jobs_outlook_20270102",
+   "source_name": "뉴시스(파이낸셜뉴스 전재)",
+   "source_title": "11.5조 일자리 대책에 청년 몫은?…\"AI·서비스업에서 길 찾아야\" ['내일'은 어디에②]",
+   "source_url": "https://www.fnnews.com/news/202701020601128346",
+   "published_at": "2027-01-02",
+   "license": {
+    "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "type": "PRESS",
+    "url": null,
+    "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2027-01-02",
+    "evidence": "뉴시스 기사(파이낸셜뉴스 전재, 2027-01-02 06:01 입력, 안호균 기자)를 직접 열람(2027-01-02)해 2026년 11월 취업자 증가(9만 4,000명), 청년 취업자 49개월째 감소, 건설업 30개월·숙박음식점 4개월 감소, 정부 11조 5,000억 원·239만 개(공공 150만·민간 89만) 수치를 확인했다. 언론사 저작권 표시만 있어 본문 복제·번역 없이 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: 안호균, 「11.5조 일자리 대책에 청년 몫은?…\"AI·서비스업에서 길 찾아야\" ['내일'은 어디에②]」, 뉴시스(파이낸셜뉴스 전재, 2027.01.02)"
+   },
+   "usage": "사실·수치만 새로 쓴 요약. 원문 문장 복제·번역 없음."
+  },
+  {
+   "id": "src_aiindustrytoday_ft_oecd_20270101",
+   "source_id": "src_aiindustrytoday_ft_oecd_20270101",
+   "source_name": "AI Industry Today",
+   "source_title": "Economists Expect Limited Aggregate AI Job Losses in 2027, While Employer Evidence Points to Junior-Worker Risk",
+   "source_url": "https://aiindustrytoday.com/news/ai-employment-economist-oecd-surveys-2027/",
+   "published_at": "2027-01-01",
+   "license": {
+    "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+    "type": "FACTS-ONLY",
+    "url": null,
+    "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2027-01-01",
+    "evidence": "AI Industry Today 기사(2027-01-01)를 직접 열람해 FT 경제학자 조사와 OECD 수치의 표본 차이를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: AI Industry Today, “Economists Expect Limited Aggregate AI Job Losses in 2027, While Employer Evidence Points to Junior-Worker Risk” (1 January 2027)"
+   },
+   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+  },
+  {
+   "id": "src_ainewsround_california_20270101",
+   "source_id": "src_ainewsround_california_20270101",
+   "source_name": "AI News Round",
+   "source_title": "California Now Requires Employers to Say When AI Caused a Layoff, One of Several State AI Laws Starting Today",
+   "source_url": "https://www.ainewsround.com/blog/california-ai-layoff-notices",
+   "published_at": "2027-01-01",
+   "license": {
+    "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "type": "PRESS",
+    "url": null,
+    "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2027-01-01",
+    "evidence": "AI News Round 기사(2027-01-01)를 직접 열람해 적용 기준과 공개 항목, 채용 중단 제외를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: AI News Round, “California Now Requires Employers to Say When AI Caused a Layoff, One of Several State AI Laws Starting Today” (1 January 2027)"
+   },
+   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+  },
+  {
+   "id": "src_vinayakapoor_hiring_freeze_20270101",
+   "source_id": "src_vinayakapoor_hiring_freeze_20270101",
+   "source_name": "Vinayak Kapoor",
+   "source_title": "AI This Week, 1 Jan: Hiring Freezes, Not Layoffs",
+   "source_url": "https://vinayakapoor.com/ai-hiring-freezes-not-layoffs/",
+   "published_at": "2027-01-01",
+   "license": {
+    "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+    "type": "FACTS-ONLY",
+    "url": null,
+    "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2027-01-01",
+    "evidence": "Vinayak Kapoor 글(2027-01-01)을 직접 열람해 ServiceNow와 Meta의 채용 축소 수치를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: Vinayak Kapoor, “AI This Week, 1 Jan: Hiring Freezes, Not Layoffs” (1 January 2027)"
+   },
+   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+  },
+  {
+   "id": "src_economictimes_us_layoffs_20261230",
+   "source_id": "src_economictimes_us_layoffs_20261230",
+   "source_name": "The Economic Times",
+   "source_title": "From Qualcomm to Amazon, thousands of US workers may lose jobs in January 2027 amid AI-driven layoffs",
+   "source_url": "https://economictimes.indiatimes.com/news/international/world-news/from-qualcomm-to-amazon-thousands-of-us-workers-may-lose-jobs-in-january-2027-amid-ai-driven-layoffs/articleshow/137176246.cms",
+   "published_at": "2026-12-30",
+   "license": {
+    "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "type": "PRESS",
+    "url": null,
+    "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2027-01-01",
+    "evidence": "The Economic Times 기사(2026-12-30)를 직접 열람해 통지 건수와 기업별 예정 인원, AI 사유 집계의 기간을 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: The Economic Times, “From Qualcomm to Amazon, thousands of US workers may lose jobs in January 2027 amid AI-driven layoffs” (30 December 2026)"
+   },
+   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+  },
+  {
+   "id": "src_phoenix_uk_rights_20270101",
+   "source_id": "src_phoenix_uk_rights_20270101",
+   "source_name": "The Phoenix Newspaper",
+   "source_title": "Acas urge employers and workers to get to grips with major employment law changes",
+   "source_url": "https://thephoenixnewspaper.com/index.php/business-blog/acas-urge-employers-and-workers-to-get-to-grips-with-major-employment-law-changes.html",
+   "published_at": "2027-01-01",
+   "license": {
+    "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "type": "PRESS",
+    "url": null,
+    "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2027-01-01",
+    "evidence": "The Phoenix Newspaper 기사(2027-01-01)를 직접 열람해 부당해고 자격 기간과 노조·팁·비밀유지 조항 변경을 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: The Phoenix Newspaper, “Acas urge employers and workers to get to grips with major employment law changes” (1 January 2027)"
+   },
+   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+  },
+  {
+   "id": "src_sharedot_spain_couriers_20261231",
+   "source_id": "src_sharedot_spain_couriers_20261231",
+   "source_name": "ShareDot",
+   "source_title": "Spain's couriers launch 33-hour New Year strike",
+   "source_url": "https://sharedot.com/story/uitm_676e5145393a445d93865e10b33aa56e/spain-s-couriers-launch-33-hour-new-year-strike",
+   "published_at": "2026-12-31",
+   "license": {
+    "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "type": "PRESS",
+    "url": null,
+    "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2027-01-01",
+    "evidence": "ShareDot 기사(2026-12-31)를 직접 열람해 파업 시간·요구 사항·참여 추정의 출처를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: ShareDot, “Spain's couriers launch 33-hour New Year strike” (31 December 2026)"
+   },
+   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+  },
+  {
+   "id": "src_alphamanpower_singapore_ep_20270101",
+   "source_id": "src_alphamanpower_singapore_ep_20270101",
+   "source_name": "Alpha Manpower",
+   "source_title": "EP salary and COMPASS changes: 1 Jan 2027 to 1 Jan 2028",
+   "source_url": "https://www.alphamanpower.com.sg/guides/ep-compass-2027-changes/",
+   "published_at": "2027-01-01",
+   "license": {
+    "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+    "type": "FACTS-ONLY",
+    "url": null,
+    "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2027-01-01",
+    "evidence": "Alpha Manpower 안내(2027-01-01)를 직접 열람해 신규 신청과 갱신의 적용 시점, 연령별 하한을 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: Alpha Manpower, “EP salary and COMPASS changes: 1 Jan 2027 to 1 Jan 2028” (1 January 2027)"
+   },
+   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+  },
+  {
+   "id": "src_medellinconsultant_colombia_20270101",
+   "source_id": "src_medellinconsultant_colombia_20270101",
+   "source_name": "Medellin Consultant",
+   "source_title": "Colombia Minimum Wage 2027: COP 1,927,746 (+10.1%) and What It Changes",
+   "source_url": "https://medellinconsultant.com/insights/colombia-minimum-wage-2027",
+   "published_at": "2027-01-01",
+   "license": {
+    "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+    "type": "FACTS-ONLY",
+    "url": null,
+    "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2027-01-01",
+    "evidence": "Medellin Consultant 글(2027-01-01 기준)을 직접 열람해 최저임금·교통수당·합의 경위를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: Medellin Consultant, “Colombia Minimum Wage 2027: COP 1,927,746 (+10.1%) and What It Changes” (1 January 2027)"
+   },
+   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+  },
+  {
+   "id": "src_referencesource_paid_leave_20261231",
+   "source_id": "src_referencesource_paid_leave_20261231",
+   "source_name": "Reference Source",
+   "source_title": "Paid family leave contribution rates for 2027, state by state",
+   "source_url": "https://referencesource.org/news/paid-family-leave-rates-2027/",
+   "published_at": "2026-12-31",
+   "license": {
+    "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+    "type": "FACTS-ONLY",
+    "url": null,
+    "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2027-01-01",
+    "evidence": "Reference Source 정리(2026-12-31)를 직접 열람해 메릴랜드 징수 개시와 급여 개시 시점, 주별 요율을 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: Reference Source, “Paid family leave contribution rates for 2027, state by state” (31 December 2026)"
+   },
+   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+  }
+ ],
+ "copyright_policy": {
+  "summary": "트랙 A는 라이선스가 허락한 범위에서 번역·도표화했고, 트랙 B는 본문을 옮기지 않고 사실·수치만 우리 말로 새로 썼습니다.",
+  "track_a_note": "공공누리 제1유형(출처표시)·퍼블릭 도메인·CC BY 4.0 자료를 카드마다 출처와 라이선스로 표시합니다.",
+  "track_b_note": "언론사 기사와 공공누리 미부착 자료는 본문·번역문을 싣지 않고 수치 사실과 원문 링크만 제공합니다.",
+  "quote_limit_words": 15,
+  "contact": "원문 권리자의 요청이 있으면 해당 카드를 즉시 내립니다."
+ },
+ "disclaimer": "이 브리핑은 직업상담과 구직 준비를 돕기 위한 사실·수치 요약이며 투자·법률 조언이 아닙니다. 수치는 발표 기관의 기준 시점 값이고 이후 개정될 수 있습니다.",
+ "archive_dates": [
+  "2027-01-02",
+  "2027-01-01",
+  "2026-12-31",
+  "2026-12-30",
+  "2026-12-29",
+  "2026-12-28",
+  "2026-12-27",
+  "2026-12-26",
+  "2026-12-25",
+  "2026-12-24",
+  "2026-12-23",
+  "2026-12-22",
+  "2026-12-21",
+  "2026-12-20",
+  "2026-12-19",
+  "2026-12-18",
+  "2026-12-17",
+  "2026-12-16",
+  "2026-12-15",
+  "2026-12-14",
+  "2026-12-13",
+  "2026-12-12",
+  "2026-12-11",
+  "2026-12-10",
+  "2026-12-09",
+  "2026-12-08",
+  "2026-12-07",
+  "2026-12-06",
+  "2026-12-05",
+  "2026-12-04",
+  "2026-12-03",
+  "2026-12-02",
+  "2026-12-01",
+  "2026-11-30",
+  "2026-11-29",
+  "2026-11-28",
+  "2026-11-27",
+  "2026-11-26",
+  "2026-11-25",
+  "2026-11-24",
+  "2026-11-23",
+  "2026-11-22",
+  "2026-11-21",
+  "2026-11-20",
+  "2026-11-19",
+  "2026-11-18",
+  "2026-11-17",
+  "2026-11-16",
+  "2026-11-15",
+  "2026-11-14",
+  "2026-11-13",
+  "2026-11-12",
+  "2026-11-11",
+  "2026-11-10",
+  "2026-11-09",
+  "2026-11-08",
+  "2026-11-07",
+  "2026-11-06",
+  "2026-11-05",
+  "2026-11-04",
+  "2026-11-03",
+  "2026-11-02",
+  "2026-11-01",
+  "2026-10-31",
+  "2026-10-30",
+  "2026-10-29",
+  "2026-10-28",
+  "2026-10-27",
+  "2026-10-26",
+  "2026-10-25",
+  "2026-10-24",
+  "2026-10-23",
+  "2026-10-22",
+  "2026-10-21",
+  "2026-10-20",
+  "2026-10-19",
+  "2026-10-18",
+  "2026-10-17",
+  "2026-10-16",
+  "2026-10-15",
+  "2026-10-14",
+  "2026-10-13",
+  "2026-10-12",
+  "2026-10-11",
+  "2026-10-10",
+  "2026-10-09",
+  "2026-10-08",
+  "2026-10-07",
+  "2026-10-06",
+  "2026-10-05",
+  "2026-10-04",
+  "2026-10-03",
+  "2026-10-02",
+  "2026-10-01",
+  "2026-09-30",
+  "2026-09-29",
+  "2026-09-28",
+  "2026-09-27",
+  "2026-09-26",
+  "2026-09-25",
+  "2026-09-24",
+  "2026-09-23",
+  "2026-09-22",
+  "2026-09-21",
+  "2026-09-20",
+  "2026-09-19",
+  "2026-09-18",
+  "2026-09-17",
+  "2026-09-16",
+  "2026-09-15",
+  "2026-09-14",
+  "2026-09-13",
+  "2026-09-12",
+  "2026-09-11",
+  "2026-09-10",
+  "2026-09-09",
+  "2026-09-08",
+  "2026-09-07",
+  "2026-09-06",
+  "2026-09-05",
+  "2026-09-04",
+  "2026-09-03",
+  "2026-09-02",
+  "2026-09-01",
+  "2026-08-31",
+  "2026-08-30",
+  "2026-08-29",
+  "2026-08-28",
+  "2026-08-27",
+  "2026-08-26",
+  "2026-08-25",
+  "2026-08-24",
+  "2026-08-23",
+  "2026-08-22",
+  "2026-08-21",
+  "2026-08-20",
+  "2026-08-19",
+  "2026-08-18",
+  "2026-08-17",
+  "2026-08-16",
+  "2026-08-15",
+  "2026-08-14",
+  "2026-08-13",
+  "2026-08-12",
+  "2026-08-11",
+  "2026-08-10",
+  "2026-08-09",
+  "2026-08-08",
+  "2026-08-07",
+  "2026-08-06",
+  "2026-08-05",
+  "2026-08-04",
+  "2026-08-03",
+  "2026-08-02",
+  "2026-08-01",
+  "2026-07-31",
+  "2026-07-30",
+  "2026-07-29",
+  "2026-07-28",
+  "2026-07-27",
+  "2026-07-26",
+  "2026-07-25",
+  "2026-07-24",
+  "2026-07-23",
+  "2026-07-22",
+  "2026-07-21",
+  "2026-07-20",
+  "2026-07-19",
+  "2026-07-18",
+  "2026-07-17",
+  "2026-07-16",
+  "2026-07-15",
+  "2026-07-14",
+  "2026-07-13",
+  "2026-07-12",
+  "2026-07-11",
+  "2026-07-10",
+  "2026-07-09",
+  "2026-07-08",
+  "2026-07-07",
+  "2026-07-06",
+  "2026-07-05",
+  "2026-07-04",
+  "2026-07-03",
+  "2026-07-02",
+  "2026-07-01",
+  "2026-06-30",
+  "2026-06-29",
+  "2026-06-26",
+  "2026-06-25",
+  "2026-06-24",
+  "2026-06-23",
+  "2026-06-22",
+  "2026-06-19",
+  "2026-06-18",
+  "2026-06-17",
+  "2026-06-16",
+  "2026-06-15",
+  "2026-06-12",
+  "2026-06-11",
+  "2026-06-10",
+  "2026-06-09",
+  "2026-06-08",
+  "2026-06-05",
+  "2026-06-04",
+  "2026-06-03",
+  "2026-06-02",
+  "2026-06-01",
+  "2026-05-30",
+  "2026-05-29",
+  "2026-05-28",
+  "2026-05-27",
+  "2026-05-26",
+  "2026-05-25",
+  "2026-05-22",
+  "2026-05-21",
+  "2026-05-20",
+  "2026-05-19",
+  "2026-05-18",
+  "2026-05-15",
+  "2026-05-14",
+  "2026-05-13",
+  "2026-05-12",
+  "2026-05-11",
+  "2026-05-08",
+  "2026-05-07",
+  "2026-05-06",
+  "2026-05-05",
+  "2026-05-04",
+  "2026-05-01",
+  "2026-04-30",
+  "2026-04-29",
+  "2026-04-28",
+  "2026-04-27",
+  "2026-04-24",
+  "2026-04-23",
+  "2026-04-22",
+  "2026-04-21",
+  "2026-04-20",
+  "2026-04-17",
+  "2026-04-16",
+  "2026-04-15",
+  "2026-04-14",
+  "2026-04-13",
+  "2026-04-11",
+  "2026-04-10",
+  "2026-04-09",
+  "2026-04-08",
+  "2026-04-07",
+  "2026-04-06",
+  "2026-04-03",
+  "2026-04-02",
+  "2026-04-01",
+  "2026-03-31",
+  "2026-03-30",
+  "2026-03-27",
+  "2026-03-26",
+  "2026-03-25",
+  "2026-03-24",
+  "2026-03-23",
+  "2026-03-20",
+  "2026-03-19",
+  "2026-03-18",
+  "2026-03-17",
+  "2026-03-16",
+  "2026-03-13",
+  "2026-03-12",
+  "2026-03-11",
+  "2026-03-10",
+  "2026-03-09",
+  "2026-03-06",
+  "2026-03-05",
+  "2026-03-04",
+  "2026-03-03",
+  "2026-03-02",
+  "2026-02-27",
+  "2026-02-26",
+  "2026-02-25",
+  "2026-02-24",
+  "2026-02-23",
+  "2026-02-20",
+  "2026-02-19",
+  "2026-02-16",
+  "2026-02-13",
+  "2026-02-12",
+  "2026-02-11",
+  "2026-02-10",
+  "2026-02-09",
+  "2026-02-06",
+  "2026-02-05",
+  "2026-02-04",
+  "2026-02-03",
+  "2026-02-02",
+  "2026-01-30",
+  "2026-01-29",
+  "2026-01-28",
+  "2026-01-27",
+  "2026-01-26",
+  "2026-01-23",
+  "2026-01-22",
+  "2026-01-21",
+  "2026-01-20",
+  "2026-01-19",
+  "2026-01-16",
+  "2026-01-15",
+  "2026-01-14",
+  "2026-01-13",
+  "2026-01-12",
+  "2026-01-09",
+  "2026-01-08",
+  "2026-01-07",
+  "2026-01-06",
+  "2026-01-05",
+  "2026-01-02",
+  "2026-01-01",
+  "2025-12-31",
+  "2025-12-30",
+  "2025-12-29",
+  "2025-12-26",
+  "2025-12-24",
+  "2025-12-23",
+  "2025-12-22",
+  "2025-12-19",
+  "2025-12-18",
+  "2025-12-17",
+  "2025-12-16",
+  "2025-12-15",
+  "2025-12-12",
+  "2025-12-11",
+  "2025-12-10",
+  "2025-12-09",
+  "2025-12-08",
+  "2025-12-05",
+  "2025-12-04",
+  "2025-12-03",
+  "2025-12-02",
+  "2025-12-01",
+  "2025-11-29",
+  "2025-11-28",
+  "2025-11-27",
+  "2025-11-26",
+  "2025-11-25",
+  "2025-11-24",
+  "2025-11-21",
+  "2025-11-20",
+  "2025-11-19",
+  "2025-11-18",
+  "2025-11-17",
+  "2025-11-15",
+  "2025-11-14",
+  "2025-11-13",
+  "2025-11-12",
+  "2025-11-11",
+  "2025-11-10",
+  "2025-11-07",
+  "2025-11-06",
+  "2025-11-05",
+  "2025-11-04",
+  "2025-11-03",
+  "2025-10-31",
+  "2025-10-30",
+  "2025-10-29",
+  "2025-10-28",
+  "2025-10-27",
+  "2025-10-24",
+  "2025-10-23",
+  "2025-10-22",
+  "2025-10-21",
+  "2025-10-20",
+  "2025-10-19",
+  "2025-10-17",
+  "2025-10-16",
+  "2025-10-15",
+  "2025-10-14",
+  "2025-10-13",
+  "2025-10-10",
+  "2025-10-02",
+  "2025-10-01",
+  "2025-09-30",
+  "2025-09-29",
+  "2025-09-26",
+  "2025-09-25",
+  "2025-09-24",
+  "2025-09-23",
+  "2025-09-22",
+  "2025-09-19",
+  "2025-09-18",
+  "2025-09-17",
+  "2025-09-16",
+  "2025-09-15",
+  "2025-09-12",
+  "2025-09-11",
+  "2025-09-10",
+  "2025-09-09",
+  "2025-09-08",
+  "2025-09-05",
+  "2025-09-04",
+  "2025-09-03",
+  "2025-09-02",
+  "2025-09-01",
+  "2025-08-29",
+  "2025-08-28",
+  "2025-08-27",
+  "2025-08-26",
+  "2025-08-25",
+  "2025-08-22",
+  "2025-08-21",
+  "2025-08-20",
+  "2025-08-19",
+  "2025-08-18",
+  "2025-08-14",
+  "2025-08-13",
+  "2025-08-12",
+  "2025-08-11",
+  "2025-08-08",
+  "2025-08-07",
+  "2025-08-06",
+  "2025-08-05",
+  "2025-08-04",
+  "2025-08-01",
+  "2025-07-31",
+  "2025-07-30",
+  "2025-07-29",
+  "2025-07-28",
+  "2025-07-25",
+  "2025-07-24",
+  "2025-07-23",
+  "2025-07-22",
+  "2025-07-21",
+  "2025-07-18",
+  "2025-07-17",
+  "2025-07-16",
+  "2025-07-15",
+  "2025-07-14",
+  "2025-07-11",
+  "2025-07-10",
+  "2025-07-09",
+  "2025-07-08",
+  "2025-07-07",
+  "2025-07-04",
+  "2025-07-03",
+  "2025-07-02",
+  "2025-07-01",
+  "2025-06-30",
+  "2025-06-27",
+  "2025-06-26",
+  "2025-06-25",
+  "2025-06-24",
+  "2025-06-23",
+  "2025-06-20",
+  "2025-06-19",
+  "2025-06-18",
+  "2025-06-17",
+  "2025-06-16",
+  "2025-06-15",
+  "2025-06-13",
+  "2025-06-12",
+  "2025-06-11",
+  "2025-06-10",
+  "2025-06-09",
+  "2025-06-05",
+  "2025-06-04",
+  "2025-06-02",
+  "2025-05-30",
+  "2025-05-29",
+  "2025-05-28",
+  "2025-05-27",
+  "2025-05-26",
+  "2025-05-23",
+  "2025-05-22",
+  "2025-05-21",
+  "2025-05-20",
+  "2025-05-19",
+  "2025-05-16",
+  "2025-05-15",
+  "2025-02-14",
+  "2025-02-13",
+  "2025-02-12",
+  "2025-02-11",
+  "2025-02-10",
+  "2025-02-07",
+  "2025-02-06",
+  "2025-02-05",
+  "2025-02-04",
+  "2025-02-03",
+  "2025-01-31",
+  "2025-01-30",
+  "2025-01-24",
+  "2025-01-23",
+  "2025-01-22",
+  "2025-01-21",
+  "2025-01-20",
+  "2025-01-17",
+  "2025-01-16",
+  "2025-01-15",
+  "2025-01-14",
+  "2025-01-13",
+  "2025-01-10",
+  "2025-01-09",
+  "2025-01-08",
+  "2025-01-07",
+  "2025-01-06",
+  "2025-01-03",
+  "2025-01-02"
+ ]
+}
