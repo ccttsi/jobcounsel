@@ -251,7 +251,7 @@ html[data-jc-imm] .lead-line .dek-tx.swap{animation:none}
 .nl-list p{margin:0;font-size:12.5px;line-height:1.6;color:var(--muted)}
 .nl-src{margin:10px 0 0;font-size:11px;color:var(--dim);line-height:1.5}
 .jobs-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;margin-bottom:6px}
-.jobs-h b{font-size:13px;font-weight:850;letter-spacing:-.02em}
+.jobs-h b{font-size:13px;font-weight:850;letter-spacing:-.02em;word-spacing:.08em}
 .jobs-h span{font-size:11.5px;color:var(--dim)}
 .jg{display:grid;gap:8px}
 @media (min-width:760px){.jg{grid-template-columns:1fr 1fr}}
@@ -422,7 +422,7 @@ html[data-jc-imm] .lead-line .dek-tx.swap{animation:none}
 .sacts a i{font-style:normal;font-size:11px;color:var(--dim)}
 .pl2{margin:11px 0 0;border-top:1px solid var(--line-2);padding-top:6px}
 .pl2 .ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-bottom:2px}
-.pl2 .ph b{font-size:13px;font-weight:850;letter-spacing:-.02em}
+.pl2 .ph b{font-size:13px;font-weight:850;letter-spacing:-.02em;word-spacing:.08em}
 .pl2 .ph span{font-size:11px;color:var(--dim)}
 .pl2 .row{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:start;margin-top:4px}
 .pl2 .row>b{font-size:11px;font-weight:800;color:var(--dim);letter-spacing:.03em;min-height:44px;display:flex;align-items:center}
@@ -554,9 +554,12 @@ html[data-jc-imm] .art h3::after,html[data-jc-imm] .art h3::before,html[data-jc-
    전환 직후 본문이 빈다 — 2026-12-26 CDP 프레임 실측: 잉크 8.03%→0.73%(1280)·10.46%→0.49%(390). */
 #main .jc-in{animation:none!important}
 /* 2026-12-31 박뮤 QA 후속: 핵심 지표 마퀴가 도는 동안 칩이 끝에서 잘려 보이는 인상 완화 —
-   넘쳐 도는 박스(.is-over)에만 좌·우 28px을 옅게 안개 낀다(2027-01-01 박뮤 재관찰: 왼쪽 끝도 날카로워 좌우로 보강).
+   넘쳐 도는 박스(.is-over)에만 좌·우 안개를 낀다(2027-01-01 박뮤 재관찰: 왼쪽 끝도 날카로워 좌우로 보강).
+   2027-01-02 실측: 라이브 #1233에서 28px 안개는 정상 적용(계산값·픽셀 확인) — 다만 넓은 화면(1536)에서는 28px 구간이 짧아
+   첫 칸 글자가 진하게 남는다 → 760px 이상은 좌·우 36px로 안개 폭을 넓히고, 좁은 화면은 28px 그대로 둔다.
    모션 정지·집중 보기·모션 줄이기에서는 공용층이 트랙을 줄바꿈해 전부 보여 줌으로 안개를 걷는다. */
 .sm-marquee-box.is-over .sm-marquee-viewport{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%)}
+@media (min-width:760px){.sm-marquee-box.is-over .sm-marquee-viewport{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 36px,#000 calc(100% - 36px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 36px,#000 calc(100% - 36px),transparent 100%)}}
 html[data-jc-sm="still"] .sm-marquee-box.is-over .sm-marquee-viewport,html[data-jc-imm] .sm-marquee-box.is-over .sm-marquee-viewport,html[data-jc-sm-hidden="1"] .sm-marquee-box.is-over .sm-marquee-viewport{-webkit-mask-image:none;mask-image:none}
 @media (prefers-reduced-motion:reduce){.sm-marquee-box.is-over .sm-marquee-viewport{-webkit-mask-image:none;mask-image:none}}
 </style>

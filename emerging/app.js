@@ -35,22 +35,31 @@
     return '<figure class="fig" data-cvm></figure>';
   }
   /* 긴 X축 이름을 한 줄 「…」로 접는 대신, 두 줄에 다 들어가면 두 줄로 온전히 보여 준다(2026-12-31 박뮤 QA 후속: 「인프라…」).
-     두 줄에도 안 들어가거나 괄호 설명(note)을 숨겨야 하는 이름은 예전처럼 핵심 이름 한 줄 + ⓘ(말풍선)에 맡긴다. */
+     두 줄에도 안 들어가거나 괄호 설명(note)을 숨겨야 하는 이름은 예전처럼 핵심 이름 한 줄 + ⓘ(말풍선)에 맡긴다.
+     2027-01-02 박뮤 QA 후속: 공백에서 나눈 두 줄이 칸을 넘으면(「취업역량·가능성 분석」) 가운뎃점(·) 뒤에서 나누고,
+     그래도 안 되면 글자 사이 어디든 나눠 본다 — 좁은 도표 칸(데스크톱 260px)에서도 「취업역량…」처럼 잘리지 않게. */
   function wrapAxis2(t, maxW, fs, wt) {
     t = String(t == null ? '' : t).replace(/\s+/g, ' ').trim();
     if (!t || JC_AXL.measure(t, fs, wt) <= maxW) return null;
-    var cuts = [], hasSpace = false, i;
-    for (i = 1; i < t.length; i++) if (t.charAt(i) === ' ') { cuts.push(i); hasSpace = true; }
-    if (!hasSpace) for (i = 1; i < t.length; i++) cuts.push(i);
-    var best = null;
-    cuts.forEach(function (k) {
-      var a = t.slice(0, k).trim(), b = t.slice(k).trim();
-      if (!a || !b) return;
-      var wa = JC_AXL.measure(a, fs, wt), wb = JC_AXL.measure(b, fs, wt);
-      if (wa > maxW || wb > maxW) return;
-      var d = Math.abs(wa - wb);
-      if (!best || d < best.d) best = { d: d, lines: [a, b] };
-    });
+    var spaces = [], soft = [], all = [], i;
+    for (i = 1; i < t.length; i++) {
+      all.push(i);
+      if (t.charAt(i) === ' ') spaces.push(i);
+      else if ('·ㆍ/-–,'.indexOf(t.charAt(i)) >= 0) soft.push(i + 1);
+    }
+    var tryCuts = function (cuts) {
+      var best = null;
+      cuts.forEach(function (k) {
+        var a = t.slice(0, k).trim(), b = t.slice(k).trim();
+        if (!a || !b) return;
+        var wa = JC_AXL.measure(a, fs, wt), wb = JC_AXL.measure(b, fs, wt);
+        if (wa > maxW || wb > maxW) return;
+        var d = Math.abs(wa - wb);
+        if (!best || d < best.d) best = { d: d, lines: [a, b] };
+      });
+      return best;
+    };
+    var best = tryCuts(spaces) || tryCuts(soft) || tryCuts(all);
     return best ? best.lines : null;
   }
   function chartInner(m, w) {
