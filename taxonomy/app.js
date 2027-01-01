@@ -14,7 +14,7 @@
     keco: { name: 'KECO', kind: '직업', full: '한국고용직업분류 2025', c: 'var(--c-keco)', levels: ['major', 'middle', 'minor', 'sub'] },
     ksco: { name: 'KSCO', kind: '직업', full: '한국표준직업분류 제8차', c: 'var(--c-ksco)', levels: ['major', 'middle', 'minor', 'sub', 'detail'] }
   };
-  var TABS = [['ncs', 'NCS', '직무'], ['keco', 'KECO', '고용직업'], ['ksco', 'KSCO', '표준직업'], ['job', '직업명', '고용24'], ['src', '출처', '한계']];
+  var TABS = [['ncs', 'NCS', '국가직무능력표준'], ['keco', 'KECO', '한국고용직업분류'], ['ksco', 'KSCO', '한국표준직업분류'], ['job', '직업명', '고용24'], ['src', '출처', '한계']];
   var T = null, LV = {};
   var UI = { tab: 'ncs', path: { ncs: [], keco: [], ksco: [] }, sel: null, q: '', unit: null, more: 50, jobMore: 100 };
   try { var sv = JSON.parse(localStorage.getItem('jc-taxonomy') || 'null'); if (sv && sv.tab) { UI.tab = sv.tab; if (sv.path) UI.path = sv.path; if (sv.sel) UI.sel = sv.sel; } } catch (e) {}
@@ -23,7 +23,7 @@
   /* ───── 브라우저 뒤로/앞으로 위계 탐색 이력(History API) ─────
      대분류 → 중분류 → 소분류 → 세분류(·능력단위)로 타고 내려갈 때 브라우저의 뒤로/앞으로 버튼이
      웹페이지 이탈이 아니라 분류 위계를 따라 한 단계씩 이동하도록 상태를 pushState로 기록한다. */
-  var histReplay = false, lastHistKey = '';
+  var histReplay = false, lastHistKey = '', histSearch = false;
   function histSnapshot() {
     return {
       _tax: 1,
@@ -49,7 +49,23 @@
     try {
       if (replace) history.replaceState(st, '');
       else history.pushState(st, '');
+      histSearch = false;
     } catch (e) {}
+  }
+  /* 검색어는 한 칸에만 기록한다 — 첫 입력에 한 칸을 쌓고, 이어 고치는 동안은 그 칸을 바꿔 쓴다.
+     이렇게 해 두면 모바일에서 상세 시트를 닫을 때(공용 뒤로가기 닫기) 검색 결과로 돌아온다. */
+  function searchHist() {
+    if (histReplay || !window.history || !history.pushState) return;
+    var st = histSnapshot(), k = histKey(st);
+    if (k === lastHistKey) return;
+    if (UI.q) {
+      lastHistKey = k;
+      try { if (histSearch) history.replaceState(st, ''); else { history.pushState(st, ''); histSearch = true; } } catch (e) {}
+    } else if (histSearch) {
+      lastHistKey = k;
+      try { history.replaceState(st, ''); } catch (e) {}
+      histSearch = false;
+    } else pushHist(false);
   }
   window.addEventListener('popstate', function (e) {
     var st = e.state;
@@ -66,6 +82,7 @@
       UI.q = st.q || '';
       UI.unit = st.unit || null;
       lastHistKey = histKey(histSnapshot());
+      histSearch = !!UI.q;
       $('q').value = UI.q;
       $('qx').hidden = !UI.q;
       save();
@@ -85,7 +102,7 @@
   $('rst').addEventListener('click', function () {
     var b = this; b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin'); setTimeout(function () { b.classList.remove('spin'); }, 450);
     closeSheet(); UI.tab = 'ncs'; UI.path = { ncs: [], keco: [], ksco: [] }; UI.sel = null; UI.q = ''; UI.unit = null; UI.more = 50; UI.jobMore = 100;
-    $('q').value = ''; $('qx').hidden = true; save();
+    $('q').value = ''; $('qx').hidden = true; hideMsg(); save();
     if (T) { renderTabs(); render(); $('list').scrollTop = 0; $('det').scrollTop = 0; pushHist(false); }
     window.scrollTo(0, 0);
   });
@@ -271,7 +288,24 @@
   function renderTabs() {
     $('tabs').innerHTML = TABS.map(function (t) { var c = SYS[t[0]] ? SYS[t[0]].c : 'var(--c-job)'; return '<button type="button" role="tab" data-tab="' + t[0] + '" aria-selected="' + (UI.tab === t[0] && !UI.q) + '" style="--c:' + c + '">' + t[1] + '<small>' + t[2] + '</small></button>'; }).join('');
   }
-  function setTab(t) { UI.tab = t; UI.q = ''; UI.unit = null; $('q').value = ''; $('qx').hidden = true; UI.more = 50; UI.jobMore = 100; save(); renderTabs(); render(); pushHist(false); }
+  var msgT = 0;
+  function tabLabel(t) {
+    if (t === 'ncs') return 'NCS(국가직무능력표준)';
+    if (t === 'keco') return 'KECO(한국고용직업분류)';
+    if (t === 'ksco') return 'KSCO(한국표준직업분류)';
+    if (t === 'job') return '직업명(고용24)';
+    return '출처·한계';
+  }
+  function showMsg(txt) { var m = $('qmsg'); if (!m) return; m.textContent = txt; m.hidden = false; clearTimeout(msgT); msgT = setTimeout(function () { m.hidden = true; }, 6000); }
+  function hideMsg() { var m = $('qmsg'); if (m) m.hidden = true; clearTimeout(msgT); }
+  function setTab(t) {
+    var oldQ = UI.q;
+    UI.tab = t; UI.q = ''; UI.unit = null; $('q').value = ''; $('qx').hidden = true; UI.more = 50; UI.jobMore = 100;
+    if (UI.sel && t !== 'src' && UI.sel.s !== t) UI.sel = null;
+    hideMsg();
+    save(); renderTabs(); render(); pushHist(false);
+    if (oldQ) showMsg('검색어 「' + oldQ + '」를 지우고 ' + tabLabel(t) + ' 목록으로 옮겼습니다.');
+  }
   d.addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (b && T) setTab(b.getAttribute('data-tab')); });
 
   /* ───── 목록 ───── */
@@ -287,7 +321,7 @@
   function rowHtml(x, opt) {
     opt = opt || {};
     var n = x.sys ? kids(x.sys, x.code).length : 0, cur = UI.sel && UI.sel.s === x.sys && UI.sel.c === x.code;
-    var meta = n ? n0(n) : (x.sys === 'ncs' && x.lv === 'sub' ? '능력단위 ' + (T.U[x.code] || []).length : '');
+    var meta = n ? n0(n) + '개' : (x.sys === 'ncs' && x.lv === 'sub' ? '능력단위 ' + (T.U[x.code] || []).length : '');
     return '<button type="button" class="row" data-s="' + x.sys + '" data-c="' + esc(x.code) + '"' + (cur ? ' aria-current="true"' : '') + '><span class="cd">' + esc(x.code) + '</span><span class="nm">' + esc(x.name) + (opt.sub ? '<small>' + opt.sub + '</small>' : '') + '</span>' + (x.legacy ? '<span class="bd lg">현행 고시에 없음</span>' : '') + (opt.badge ? badge(x.sys) : '') + '<span class="ct">' + meta + '</span>' + '</button>';
   }
   function renderTree() {
@@ -300,7 +334,8 @@
     $('crumb').innerHTML = h; var cs = $('crumb').firstChild; cs.scrollLeft = cs.scrollWidth;
     var list = kids(s, par ? par.code : '');
     var lvl = list[0] ? lvName(list[0]) : '';
-    $('lh').innerHTML = (par ? '<button type="button" class="upb" data-crumb="' + (p.length - 2) + '" aria-label="한 단계 위로">↑ 상위</button>' : '') + '<b>' + (par ? esc(par.name) : SYS[s].full) + '</b><span>' + (lvl ? lvl + ' ' : '') + n0(list.length) + '개</span>' + (s === 'ncs' ? '<span>· 직무 기준</span>' : '<span>· 직업 기준</span>');
+    var hasKid = list.some(function (x) { return kids(s, x.code).length; });
+    $('lh').innerHTML = (par ? '<button type="button" class="upb" data-crumb="' + (p.length - 2) + '" aria-label="한 단계 위로">↑ 상위</button>' : '') + '<b>' + (par ? esc(par.name) : SYS[s].full) + '</b><span>' + (lvl ? lvl + ' ' : '') + n0(list.length) + '개</span>' + (s === 'ncs' ? '<span>· 직무 기준</span>' : '<span>· 직업 기준</span>') + (hasKid ? '<span class="lgd">오른쪽 숫자 = 바로 아래 단계 개수</span>' : '');
     $('list').innerHTML = list.length ? list.map(function (x) { return rowHtml(x); }).join('') : '<p class="empty">아래 단계가 없습니다.</p>';
     $('list').scrollTop = 0;
   }
@@ -354,21 +389,48 @@
     if (UI.sel && UI.sel.s === 'job') { var x = T.J[UI.sel.c]; if (x) { var k = keyOf(x.name), gi = T.JG[k].indexOf(x); fillBlock(L.querySelector('.jg[data-k="' + k + '"] .jb[data-i="' + (gi - gi % JB) + '"]')); } }
     IDX.show();
   }
-  function jobRow(x) { var cur = UI.sel && UI.sel.s === 'job' && UI.sel.c === x.konet; return '<button type="button" class="row" data-s="job" data-c="' + x.konet + '"' + (cur ? ' aria-current="true"' : '') + '><span class="nm">' + esc(x.name) + '<small>' + esc((node('keco', x.keco_code) || {}).name || '') + '</small></span>' + (UI.q ? badge('job') : '') + '</button>'; }
+  function jobRow(x, plain) { var cur = UI.sel && UI.sel.s === 'job' && UI.sel.c === x.konet; return '<button type="button" class="row" data-s="job" data-c="' + x.konet + '"' + (cur ? ' aria-current="true"' : '') + '><span class="nm">' + esc(x.name) + '<small>' + esc((node('keco', x.keco_code) || {}).name || '') + '</small></span>' + (UI.q && !plain ? badge('job') : '') + '</button>'; }
 
   /* ───── 검색 ───── */
   var qT = 0;
-  $('q').addEventListener('input', function () { $('qx').hidden = !this.value; clearTimeout(qT); var v = this.value; qT = setTimeout(function () { UI.q = v.trim(); UI.more = 50; if (T) { renderTabs(); render(); } }, 200); });
-  $('qx').addEventListener('click', function () { $('q').value = ''; this.hidden = true; UI.q = ''; if (T) { renderTabs(); render(); } $('q').focus(); });
+  function applyQ(v) { clearTimeout(qT); UI.q = String(v == null ? $('q').value : v).trim(); UI.more = 50; if (T) { renderTabs(); render(); searchHist(); } }
+  $('q').addEventListener('input', function () { $('qx').hidden = !this.value; hideMsg(); clearTimeout(qT); var v = this.value; qT = setTimeout(function () { UI.q = v.trim(); UI.more = 50; if (T) { renderTabs(); render(); searchHist(); } }, 120); });
+  $('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); applyQ(this.value); } });
+  $('qgo').addEventListener('click', function () { applyQ($('q').value); $('q').focus(); });
+  $('qx').addEventListener('click', function () { $('q').value = ''; this.hidden = true; hideMsg(); applyQ(''); $('q').focus(); });
+  var SEARCH_GROUPS = [
+    ['ncs', 'NCS · 직무', '국가직무능력표준'],
+    ['keco', 'KECO · 직업', '한국고용직업분류'],
+    ['ksco', 'KSCO · 직업', '한국표준직업분류'],
+    ['job', '직업 · 고용24', '고용24 직업명']
+  ];
   function renderSearch() {
-    var q = nz(UI.q), raw = UI.q.trim(), hits = [];
-    ['ncs', 'keco', 'ksco'].forEach(function (s) { for (var c in T.N[s]) { var x = T.N[s][c]; if (x._n.indexOf(q) >= 0 || c.indexOf(raw) === 0) hits.push(x); } });
-    T.jobs.forEach(function (x) { if (x._n.indexOf(q) >= 0) hits.push(x); });
-    hits.sort(function (a, b) { var an = a._n === q ? 0 : a._n.indexOf(q) === 0 ? 1 : 2, bn = b._n === q ? 0 : b._n.indexOf(q) === 0 ? 1 : 2; return an - bn; });
+    var q = nz(UI.q), raw = UI.q.trim(), G = { ncs: [], keco: [], ksco: [], job: [] };
+    ['ncs', 'keco', 'ksco'].forEach(function (s) { for (var c in T.N[s]) { var x = T.N[s][c]; if (x._n.indexOf(q) >= 0 || c.indexOf(raw) === 0) G[s].push(x); } });
+    T.jobs.forEach(function (x) { if (x._n.indexOf(q) >= 0) G.job.push(x); });
+    function rank(x) { return x._n === q ? 0 : x._n.indexOf(q) === 0 ? 1 : 2; }
+    ['ncs', 'keco', 'ksco', 'job'].forEach(function (s) { G[s].sort(function (a, b) { return rank(a) - rank(b) || a.name.localeCompare(b.name, 'ko'); }); });
+    var total = G.ncs.length + G.keco.length + G.ksco.length + G.job.length;
     $('crumb').innerHTML = '<div class="cr-s"><button type="button">검색 · 「' + esc(raw) + '」</button></div>';
-    $('lh').innerHTML = '<b>' + n0(hits.length) + '건</b><span>세 분류와 직업을 함께 찾았습니다</span>';
-    if (!hits.length) { $('list').innerHTML = '<p class="empty">맞는 항목이 없습니다. 더 짧게 적거나 코드 앞자리로 찾아 보세요.</p>'; return; }
-    $('list').innerHTML = hits.slice(0, UI.more).map(function (x) { if (x.konet) return jobRow(x); var p = pathOf(x); return rowHtml(x, { badge: true, sub: lvName(x) + (p.length > 1 ? ' · ' + esc(p[p.length - 2].name) : '') }); }).join('') + (hits.length > UI.more ? '<button type="button" class="morebtn" data-more>' + n0(Math.min(50, hits.length - UI.more)) + '건 더 보기</button>' : '');
+    $('lh').innerHTML = '<b>총 ' + n0(total) + '건</b><span>NCS·KECO·KSCO·고용24 네 범위를 모두 찾았습니다' + (total ? '' : ' · 더 짧게 적거나 코드 앞자리로 찾아 보세요') + '</span>';
+    var h = '', left = UI.more;
+    SEARCH_GROUPS.forEach(function (gr) {
+      var s = gr[0], arr = G[s];
+      h += '<section class="sg" aria-label="' + gr[1] + ' 검색 결과 ' + arr.length + '건"><h3 class="sg-h">' + badge(s) + '<span class="sg-ft">' + gr[2] + '</span><small>' + n0(arr.length) + '건</small></h3>';
+      if (!arr.length) {
+        h += '<p class="sg-none">' + gr[2] + '에서 맞는 항목이 없습니다.</p>';
+      } else {
+        var show = Math.min(arr.length, Math.max(0, left));
+        if (show > 0) {
+          h += arr.slice(0, show).map(function (x) { if (x.konet) return jobRow(x, true); var p = pathOf(x); return rowHtml(x, { badge: false, sub: lvName(x) + (p.length > 1 ? ' · ' + esc(p[p.length - 2].name) : '') }); }).join('');
+          left -= show;
+        }
+        if (show < arr.length) h += '<p class="sg-none">' + n0(arr.length - show) + '건은 아래 「더 보기」에서 이어서 봅니다.</p>';
+      }
+      h += '</section>';
+    });
+    if (total > UI.more) h += '<button type="button" class="morebtn" data-more>' + n0(Math.min(50, total - UI.more)) + '건 더 보기</button>';
+    $('list').innerHTML = h;
   }
 
   /* ───── 목록 누르기 ───── */
@@ -577,6 +639,9 @@
   var X = '<div class="det-x"><button type="button" data-close>닫기</button></div>';
   function lk(s, c, extra) { var x = s === 'job' ? T.J[c] : node(s, c); if (!x) return ''; return '<button type="button" data-go="' + s + '|' + esc(c) + '">' + (s === 'job' ? '' : '<span class="cd">' + esc(c) + '</span>') + '<span class="nm">' + esc(x.name) + '</span>' + (x.legacy ? '<span class="bd lg">현행 고시에 없음</span>' : '') + (extra ? '<span class="ct">' + extra + '</span>' : '') + '</button>'; }
   var NONE = '<span class="none">공식 매핑 자료 없음</span>';
+  function noneBox(what) {
+    return '<div class="nonebox">' + NONE + '<p>불러오는 중이 아니라, 공식 매핑 원자료에 ' + what + ' 연결이 적혀 있지 않아 비어 있습니다. 관계가 없다는 뜻은 아니며, 없는 연결은 추정해 채우지 않았습니다. 위의 「올라가기」에서 상위 분류를 보거나 왼쪽 목록에서 다른 항목을 골라 보세요.</p></div>';
+  }
   function renderDet(sel, quiet) {
     var h = X, s = sel.s, c = sel.c;
     if (s === 'job') { h += jobDet(T.J[c]); }
@@ -603,7 +668,7 @@
     if (minor) {
       var ke = T.NK[minor] || [];
       h += '<h3>이어지는 직업(KECO 세분류) <small>공식 연결은 NCS 소분류 기준' + (x.code.length > 6 ? ' · 「' + esc((node('ncs', minor) || {}).name || minor) + '」' : '') + '</small></h3>';
-      h += ke.length ? '<div class="lk">' + ke.map(function (k) { return lk('keco', k, (T.JK[k] || []).length ? '직업 ' + (T.JK[k] || []).length : ''); }).join('') + '</div>' : NONE;
+      h += ke.length ? '<div class="lk">' + ke.map(function (k) { return lk('keco', k, (T.JK[k] || []).length ? '직업 ' + (T.JK[k] || []).length : ''); }).join('') + '</div>' : noneBox('이 NCS 소분류와 이어지는 직업(KECO 세분류)');
       var tr = (T.TR[x.code] || []).concat(x.code.length > 6 ? [] : []).filter(function (v, i, a) { return a.indexOf(v) === i; });
       if (tr.length) h += '<h3>국가기간·전략산업직종 <small>공식 연결 훈련직종</small></h3><div class="chips">' + tr.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('') + '</div>';
     }
@@ -618,9 +683,9 @@
   function kecoDet(x) {
     if (x.lv !== 'sub') return '';
     var h = '<h3>표준직업분류(KSCO) <small>세분류 1:1 공식 연결</small></h3>';
-    var ks = T.KK[x.code]; h += ks ? '<div class="lk">' + lk('ksco', ks) + '</div>' : NONE;
+    var ks = T.KK[x.code]; h += ks ? '<div class="lk">' + lk('ksco', ks) + '</div>' : noneBox('이 KECO 세분류와 이어지는 표준직업분류(KSCO)');
     var nm = T.KN[x.code] || [];
-    h += '<h3>필요한 직무(NCS 소분류) <small>공식 연결</small></h3>' + (nm.length ? '<div class="lk">' + nm.map(function (c) { return lk('ncs', c); }).join('') + '</div>' : NONE);
+    h += '<h3>필요한 직무(NCS 소분류) <small>공식 연결</small></h3>' + (nm.length ? '<div class="lk">' + nm.map(function (c) { return lk('ncs', c); }).join('') + '</div>' : noneBox('이 KECO 세분류와 이어지는 NCS 직무'));
     return h + jobsBlock(T.JK[x.code] || []);
   }
   function kscoDet(x) {
@@ -628,17 +693,17 @@
     var h = '<h3>역추적 <small>KSCO → KECO → NCS → 능력단위</small></h3><ol class="chain">';
     h += '<li style="--c:var(--c-ksco)"><p class="st">KSCO 세분류</p><div class="lk">' + lk('ksco', sub) + '</div></li>';
     var ke = T.SK[sub] || [];
-    if (!ke.length) { h += '<li class="cut"><p class="st" style="color:var(--warn)">KECO 세분류</p>' + NONE + '</li></ol>'; return h + jobsBlock(T.JS[sub] || []); }
+    if (!ke.length) { h += '<li class="cut"><p class="st" style="color:var(--warn)">KECO 세분류</p>' + noneBox('이 KSCO 세분류와 이어지는 고용직업분류(KECO)') + '</li></ol>'; return h + jobsBlock(T.JS[sub] || []); }
     h += '<li style="--c:var(--c-keco)"><p class="st">KECO 세분류</p><div class="lk">' + ke.map(function (k) { return lk('keco', k); }).join('') + '</div></li>';
     var nm = []; ke.forEach(function (k) { (T.KN[k] || []).forEach(function (m) { if (nm.indexOf(m) < 0) nm.push(m); }); });
-    if (!nm.length) { h += '<li class="cut"><p class="st" style="color:var(--warn)">NCS 소분류</p>' + NONE + '</li></ol>'; return h + jobsBlock(T.JS[sub] || []); }
+    if (!nm.length) { h += '<li class="cut"><p class="st" style="color:var(--warn)">NCS 소분류</p>' + noneBox('이 KSCO 세분류와 이어지는 NCS 소분류') + '</li></ol>'; return h + jobsBlock(T.JS[sub] || []); }
     h += '<li style="--c:var(--c-ncs)"><p class="st">NCS 소분류</p><div class="lk">' + nm.map(function (m) { return lk('ncs', m); }).join('') + '</div></li>';
     var subs = []; nm.forEach(function (m) { kids('ncs', m).forEach(function (y) { subs.push(y); }); });
     h += '<li style="--c:var(--c-ncs)"><p class="st">NCS 세분류 → 능력단위</p><div class="lk">' + subs.map(function (y) { return lk('ncs', y.code, '능력단위 ' + (T.U[y.code] || []).length); }).join('') + '</div></li></ol>';
     return h + jobsBlock(T.JS[sub] || []);
   }
   function jobsBlock(ids) {
-    if (!ids.length) return '<h3>이 분류의 직업 <small>고용24</small></h3><p class="path">연결된 직업이 없습니다.</p>';
+    if (!ids.length) return '<h3>이 분류의 직업 <small>고용24</small></h3><p class="path">불러오는 중이 아니라, 공식 매핑 원자료에 이 분류로 이어지는 고용24 직업이 적혀 있지 않습니다. 관계가 없다는 뜻은 아닙니다.</p>';
     return '<h3>이 분류의 직업 <small>고용24 ' + n0(ids.length) + '개</small></h3><div class="lk">' + ids.map(function (k, i) { return (i >= 12 ? lk('job', k).replace('<button ', '<button hidden ') : lk('job', k)); }).join('') + (ids.length > 12 ? '<button type="button" class="morebtn" data-jl>' + n0(ids.length - 12) + '개 더 보기</button>' : '') + '</div>';
   }
   function jobDet(x) {
@@ -647,9 +712,9 @@
     h += '<div class="insWrap" data-ins-s="job" data-ins-c="' + esc(x.konet) + '"></div>';
     var nm = T.KN[x.keco_code] || [];
     h += '<h3>세 분류에서 이 직업은 <small>공식 매핑만</small></h3><div class="jc">';
-    h += '<div class="r" style="--c:var(--c-ncs)"><b>NCS 직무</b><div class="v">' + (nm.length ? '<div class="lk">' + nm.map(function (m) { return lk('ncs', m); }).join('') + '</div>' : NONE) + '</div></div>';
+    h += '<div class="r" style="--c:var(--c-ncs)"><b>NCS 직무</b><div class="v">' + (nm.length ? '<div class="lk">' + nm.map(function (m) { return lk('ncs', m); }).join('') + '</div>' : NONE + '<p class="nonehint">원자료에 이 직업과 이어지는 NCS 직무가 적혀 있지 않습니다.</p>') + '</div></div>';
     h += '<div class="r" style="--c:var(--c-keco)"><b>KECO</b><div class="v"><div class="lk">' + lk('keco', x.keco_code) + '</div></div></div>';
-    h += '<div class="r" style="--c:var(--c-ksco)"><b>KSCO</b><div class="v">' + (x.ksco_code && node('ksco', x.ksco_code) ? '<div class="lk">' + lk('ksco', x.ksco_code) + '</div>' : NONE) + '</div></div></div>';
+    h += '<div class="r" style="--c:var(--c-ksco)"><b>KSCO</b><div class="v">' + (x.ksco_code && node('ksco', x.ksco_code) ? '<div class="lk">' + lk('ksco', x.ksco_code) + '</div>' : NONE + '<p class="nonehint">원자료에 이 직업의 표준직업분류(KSCO) 연결이 적혀 있지 않습니다.</p>') + '</div></div></div>';
     var ke = node('keco', x.keco_code), ks = x.ksco_code && node('ksco', x.ksco_code);
     if (ke) h += upHtml({ sys: 'keco', parent: ke.parent, code: '', name: '' }, '어디에서 왔나 · 고용직업분류').replace('<ol class="up">', '<ol class="up"><li><button type="button" data-go="keco|' + esc(ke.code) + '"><span class="lv">· 세분류</span><span class="cd">' + esc(ke.code) + '</span><span class="nm">' + esc(ke.name) + '</span></button></li>');
     if (ks) h += upHtml({ sys: 'ksco', parent: ks.parent, code: '', name: '' }, '어디에서 왔나 · 표준직업분류').replace('<ol class="up">', '<ol class="up"><li><button type="button" data-go="ksco|' + esc(ks.code) + '"><span class="lv">· 세분류</span><span class="cd">' + esc(ks.code) + '</span><span class="nm">' + esc(ks.name) + '</span></button></li>');
@@ -710,8 +775,16 @@
   mq.addEventListener ? mq.addEventListener('change', function () { closeSheet(); }) : null;
 
   /* ───── 출처·한계 ───── */
+  /* 원자료의 내부 키 이름(used_for)을 처음 온 사람이 읽는 말로 바꿔 보여 준다. */
+  var USED_FOR = {
+    'ncs_keco, ncs_training 매핑': 'NCS↔KECO 연결, NCS↔국가기간·전략산업직종 훈련 연결',
+    'keco_ksco 매핑, jobs(KONET 직업 6,713)': 'KECO↔KSCO 연결, 고용24 직업 이름·코드',
+    'KSA(지식·기술·태도) — ksa/ 샤드': 'KSA(지식·기술·태도) 원문 — 대분류별로 나눈 파일',
+    'keco 분류 체계 근거(고시 번호·시행일). 분류표 자체는 s3(data.go.kr KECO)에서 옴': 'KECO 분류 체계 근거(고시 번호·시행일). 분류표 자체는 공공데이터포털의 KECO 정보 원자료에서 가져옴'
+  };
+  function usedFor(s) { return USED_FOR[s] || s; }
   function renderSrc() {
-    var h = '<section class="pane"><h2>출처 · 라이선스</h2><ul class="sl">' + T.sources.map(function (s) { return '<li><b>' + esc(s.name) + '</b><span>' + esc(s.publisher) + ' · <span class="lc">' + esc(s.license) + '</span> · 기준 ' + esc(s.base_date) + '</span><span>쓰임: ' + esc(s.used_for) + '</span>' + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">원자료 안내 ↗</a>' : '') + '</li>'; }).join('');
+    var h = '<section class="pane"><h2>출처 · 라이선스</h2><ul class="sl">' + T.sources.map(function (s) { return '<li><b>' + esc(s.name) + '</b><span>' + esc(s.publisher) + ' · <span class="lc">' + esc(s.license) + '</span> · 기준 ' + esc(s.base_date) + '</span><span>쓰임: ' + esc(usedFor(s.used_for)) + '</span>' + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">원자료 안내 ↗</a>' : '') + '</li>'; }).join('');
     h += '</ul></section><section class="pane"><h2>알려진 한계</h2><ol class="lim">';
     var c = T.meta.counts, v = T.meta.coverage;
     [
