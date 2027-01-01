@@ -8,11 +8,12 @@
   "endpoint": "https://opendart.fss.or.kr/api/corpCode.xml",
   "license": "OpenDART 공식 OpenAPI(이용약관)",
   "license_note": "공공데이터포털 이용허락범위 제한 없음 / 공공누리 제1유형 / OpenDART 공식 OpenAPI",
+  "checked_at": "2027-01-01T11:13:24+09:00",
   "official_url": "https://opendart.fss.or.kr/",
   "update_cycle": "월 1회"
  },
- "fetched_at": "2026-11-21T04:53:42+09:00",
- "count": 6352,
+ "fetched_at": "2027-01-01T11:13:24+09:00",
+ "count": 6354,
  "items": [
   {
    "corp_code": "00100124",
@@ -88941,9 +88942,37 @@
    "company_id": "MID-4828103945",
    "company_name": "주식회사 베바스토배터리테크놀로지스코리아",
    "category": "중견기업"
+  },
+  {
+   "corp_code": "02067346",
+   "corp_name": "수니온 주식회사",
+   "corp_name_eng": "Sounion Co., Ltd.",
+   "stock_code": "",
+   "corp_cls": "E",
+   "jurir_no": "1749110018863",
+   "bizr_no": "7958702223",
+   "modify_date": "20261222",
+   "matched_by": "사업자번호",
+   "company_id": "MID-7958702223",
+   "company_name": "수니온 주식회사",
+   "category": "중견기업"
+  },
+  {
+   "corp_code": "02070261",
+   "corp_name": "주식회사 더블유앤파트너스",
+   "corp_name_eng": "W&Partners Co.. Ltd.",
+   "stock_code": "",
+   "corp_cls": "E",
+   "jurir_no": "1101115419828",
+   "bizr_no": "1208813224",
+   "modify_date": "20261216",
+   "matched_by": "법인등록번호",
+   "company_id": "ENT-1101115419828",
+   "company_name": "(주)더블유앤파트너스",
+   "category": "대기업"
   }
  ],
  "verified_by": "법인등록번호(우선)·사업자번호",
- "candidates": 7489,
+ "candidates": 7484,
  "note": "이름이 같은 다른 법인을 붙이지 않도록 번호가 일치하는 기업만 담았다."
 }
