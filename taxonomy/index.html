@@ -50,7 +50,7 @@ a{color:inherit}
 @media (min-width:900px){.wrap{max-width:1280px;padding:0 28px 28px}}
 
 /* 머리말 */
-.hd{display:flex;align-items:center;gap:8px;min-height:68px;padding:12px 0}
+.hd{display:flex;align-items:center;gap:8px;min-height:64px;padding:10px 0}
 .ib{width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:12px;background:var(--panel);display:grid;place-items:center;color:var(--muted);text-decoration:none}
 .ib svg{width:20px;height:20px}
 .brand{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.04em;text-decoration:none;white-space:nowrap;overflow:hidden}
@@ -73,8 +73,12 @@ a{color:inherit}
 }
 @media (prefers-reduced-motion:reduce){.rst svg{transition:none}}
 
+/* 제목 아래 한 줄 소개 */
+.lead{margin:-2px 0 4px;font-size:13px;line-height:1.5;color:var(--muted);letter-spacing:-.01em}
+@media (max-width:420px){.lead{font-size:12.5px}}
+
 /* 이용 안내(접힘) — 다른 섹터와 같은 두루마리 */
-.pv{margin:0 0 6px}
+.pv{margin:0 0 4px}
 .pv-t{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 2px;border-radius:12px}
 .pv-t svg{flex:none;width:20px;height:20px;color:var(--acc)}
 .pv-tt{flex:1;min-width:0;font-size:14px;line-height:1.5;color:var(--muted)}
@@ -91,12 +95,15 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){.pv-b li{animation:none}}
 
 /* 검색 + 탭 */
-.bar{display:grid;gap:8px;margin-bottom:10px}
+.bar{display:grid;gap:8px;margin-bottom:8px}
 @media (min-width:900px){.bar{grid-template-columns:minmax(0,360px) minmax(0,1fr);align-items:center;gap:16px}}
 .q{position:relative}
 .q input{width:100%;height:48px;padding:0 44px 0 42px;border-radius:14px;border:1px solid var(--line-2);background:var(--panel);font-size:16px;outline:none}
 .q input:focus{border-color:var(--acc)}
-.q svg{position:absolute;left:14px;top:14px;width:20px;height:20px;color:var(--dim);pointer-events:none}
+.q input::-webkit-search-cancel-button,.q input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.q input::-ms-clear{display:none}
+.q .qgo{position:absolute;left:0;top:0;width:44px;height:48px;border-radius:12px;color:var(--dim);display:grid;place-items:center}
+.q .qgo svg{width:20px;height:20px;margin-left:12px;color:var(--dim);pointer-events:none}
 .q .x{position:absolute;right:2px;top:2px;width:44px;height:44px;border-radius:12px;color:var(--dim);font-size:20px;display:grid;place-items:center}
 .tabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--soft);overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
@@ -109,8 +116,8 @@ a{color:inherit}
 .split{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .pane{min-width:0}
 @media (min-width:900px){.split{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px}}
-.pane{border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:0;height:clamp(340px,calc(100vh - 274px),980px);height:clamp(340px,calc(100dvh - 274px),980px)}
-@media (min-width:900px){.pane{height:clamp(420px,calc(100vh - 236px),980px);height:clamp(420px,calc(100dvh - 236px),980px)}}
+.pane{border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:0;height:clamp(300px,calc(100vh - 352px),980px);height:clamp(300px,calc(100dvh - 352px),980px)}
+@media (min-width:900px){.pane{height:clamp(360px,calc(100vh - 326px),980px);height:clamp(360px,calc(100dvh - 326px),980px)}}
 .crumb{display:flex;align-items:center;gap:4px;padding:6px 6px 6px 8px;border-bottom:1px solid var(--line);flex:none}
 .cr-s{flex:1;min-width:0;display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none}
 .cr-s::-webkit-scrollbar{display:none}
@@ -122,6 +129,7 @@ a{color:inherit}
 .lh{display:flex;align-items:baseline;gap:8px;padding:10px 14px 4px;font-size:13px;color:var(--dim);flex:none}
 .lh b{color:var(--ink);font-weight:750}
 .lh{align-items:center;flex-wrap:wrap}
+.lh .lgd{margin-left:auto;font-size:12px;color:var(--dim);font-weight:500}
 .upb{flex:none;min-height:44px;padding:0 12px;margin:-6px 0 -6px -6px;border-radius:12px;border:1px solid var(--line);font-size:13.5px;font-weight:750;color:var(--acc)}
 .up{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
 .up li{position:relative}
@@ -180,6 +188,14 @@ a{color:inherit}
 .morebtn{display:block;width:100%;min-height:44px;margin:6px 0 0;border-radius:12px;background:var(--soft);font-size:14px;font-weight:700;color:var(--ink);text-align:center}
 .empty{margin:12px 8px;padding:14px;border-radius:14px;background:var(--soft);color:var(--muted);font-size:14.5px}
 .loading{padding:24px 14px;color:var(--muted);font-size:15px}
+.qmsg{margin:0 2px 8px;padding:8px 12px;border-radius:10px;background:var(--acc-soft);color:var(--ink);font-size:13px;line-height:1.5}
+/* 검색 결과 묶음 — 빈 묶음도 한 줄 남겨 네 범위를 모두 찾았음을 드러낸다 */
+.sg{margin:0 0 4px}
+.sg-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0;padding:10px 8px 4px;font-size:13px;font-weight:700;color:var(--muted)}
+.sg-h .sg-ft{font-size:12px;font-weight:500;color:var(--dim)}
+.sg-h small{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums}
+.sg-none{margin:2px 8px 8px;padding:8px 10px;border-radius:8px;background:var(--soft);color:var(--dim);font-size:12.5px;line-height:1.5}
+.sg+.sg{border-top:1px solid var(--line)}
 
 /* 상세 */
 .det{overflow:auto;overscroll-behavior:contain;padding:16px 18px 20px}
@@ -190,6 +206,10 @@ a{color:inherit}
 .det h3{display:flex;align-items:baseline;gap:8px;margin:18px 0 8px;font-size:14.5px;font-weight:800;letter-spacing:-.01em}
 .det h3 small{font-size:12.5px;font-weight:550;color:var(--dim)}
 .none{display:inline-block;padding:6px 10px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:13.5px;font-weight:650}
+.nonebox{padding:10px 12px;border-radius:10px;background:var(--warn-soft);display:grid;gap:6px}
+.nonebox .none{background:transparent;padding:0}
+.nonebox p{margin:0;font-size:13px;line-height:1.55;color:var(--muted)}
+.nonehint{margin:4px 0 0;font-size:12.5px;line-height:1.5;color:var(--dim)}
 .lk{display:flex;flex-direction:column;gap:4px}
 .lk button{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:6px 10px;border-radius:12px;background:var(--soft);font-size:14.5px;font-weight:600;text-align:left}
 .lk button .cd{flex:none;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
@@ -306,6 +326,8 @@ a{color:inherit}
 html[data-jc-imm] .tabs{display:none}
 
 .foot{margin:12px 0 0;font-size:12.5px;color:var(--dim);line-height:1.6}
+.foot .fdate{display:block;margin:2px 0 0}
+@media (max-width:899px){.list{padding-bottom:56px}}
 .foot button{min-height:44px;padding:0 4px;font-weight:700;color:var(--acc);text-decoration:underline;text-underline-offset:3px}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
@@ -395,6 +417,7 @@ html[data-jc-imm] .tabs{display:none}
     <button type="button" class="rst" id="rst" aria-label="처음으로 되돌리기 — 검색·탭·위치를 모두 비웁니다"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>처음으로</span></button>
     <span data-jc-prefs></span>
   </header>
+  <p class="lead" id="lead">직무(NCS)·직업(KECO·KSCO) 분류를 코드·명칭으로 찾아 공식 연결·능력단위·KSA를 함께 보는 참고 사전입니다.</p>
   <section class="pv" id="pv">
     <button type="button" class="pv-t" id="pvT" aria-expanded="false" aria-controls="pvB">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
@@ -413,16 +436,17 @@ html[data-jc-imm] .tabs{display:none}
 
   <main id="main">
     <div class="bar">
-      <label class="q"><span class="sr">코드나 명칭으로 찾기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="코드·명칭 (예: 품질, 2381, 간호)" autocomplete="off" enterkeyhint="search"><button type="button" class="x" id="qx" aria-label="검색어 지우기" hidden>×</button></label>
+      <div class="q" role="search"><label class="sr" for="q">코드나 명칭으로 찾기</label><button type="button" class="qgo" id="qgo" aria-label="검색" title="검색 — Enter로도 찾습니다"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><input id="q" type="search" placeholder="코드·명칭 (예: 품질, 2381, 간호)" autocomplete="off" enterkeyhint="search"><button type="button" class="x" id="qx" aria-label="검색어 지우기" hidden>×</button></div>
       <div class="tabs" id="tabs" role="tablist" aria-label="분류 고르기" data-jc-xcue></div>
     </div>
+    <p class="qmsg" id="qmsg" role="status" aria-live="polite" hidden></p>
     <div class="split" id="split">
       <section class="pane" aria-label="목록"><div class="crumb" id="crumb"></div><div class="lh" id="lh"></div><div class="list" id="list"><p class="loading">분류 자료를 불러오고 있습니다…</p></div></section>
       <div class="det-wrap" id="detWrap" data-jc-layer="#detWrap.on"><section class="pane det" id="det" aria-live="polite" tabindex="-1"><div class="pick"><div><b>항목을 고르면 여기에 연결이 보입니다</b>세 분류 사이의 공식 연결, 능력단위, KSA(지식·기술·태도)</div></div></section></div>
     </div>
     <div class="src" id="src" hidden></div>
   </main>
-  <p class="foot" id="foot">출처: 한국산업인력공단(NCS, 공공누리 제1유형) · 한국고용정보원 · 한국기술교육대학교 · 국가데이터처(KSCO 고시) · 고용노동부(NCS 고시 별표). 명칭·코드는 원자료 그대로이며 새로 쓴 해설은 없습니다. <button type="button" data-tab="src">출처·한계 전체 보기</button></p>
+  <p class="foot" id="foot">출처: 한국산업인력공단(NCS, 공공누리 제1유형) · 한국고용정보원 · 한국기술교육대학교 · 국가데이터처(KSCO 고시) · 고용노동부(NCS 고시 별표). 명칭·코드는 원자료 그대로이며 새로 쓴 해설은 없습니다. <button type="button" data-tab="src">출처·한계 전체 보기</button><span class="fdate">기준일: NCS 고시 별표 2025-12-16 · KECO 2025(2025-01-01 시행) · KSCO 제8차(2025-01-01 시행) · KSA 2026-09-08</span></p>
 </div>
 <script src="./app.js" defer></script>
 <script src="../assets/idle.js" defer></script>
