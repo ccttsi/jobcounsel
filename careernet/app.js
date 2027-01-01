@@ -14,6 +14,11 @@
   var pick = '';
   var rows = [];
   var lastFocus = null;
+  var loaded = false;
+  var failed = false;
+  var dupMap = {};
+  var curSheet = null;
+  var fitRaf = 0;
 
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) {
@@ -27,7 +32,7 @@
       qLabel: '직업명·분류로 찾기',
       ph: '직업명·분류 (예: 사회복지사)',
       chips: ['4천만원 ↑', '3천만원 ↑', '2천만원 ↑', '2천만원 ↓'],
-      chipLabel: '연봉구간'
+      chipLabel: '연봉 구간', chipHint: '↑ 이상 · ↓ 미만'
     },
     diff: {
       base: './data/', file: 'job-diff.json', unit: '직업',
@@ -94,13 +99,21 @@
 
   function chipRow() {
     var box = $('chips');
+    var hd = $('chipHd');
     var conf = TABS[tab];
     var list = itemsOf(tab);
     var values = conf.chips;
+    var head = conf.chipLabel
+      ? esc(conf.chipLabel) + (conf.chipHint ? ' <small>' + esc(conf.chipHint) + '</small>' : '')
+      : '';
+    function hide() { box.hidden = true; box.innerHTML = ''; hd.hidden = true; hd.innerHTML = ''; }
+    if (!loaded) { hide(); return; }
+    hd.hidden = !head; hd.innerHTML = head;
+    box.setAttribute('aria-label', (conf.chipLabel || '분류') + '로 거르기');
     if (tab === 'diff') {
       var sts = [['', '전체'], ['common', '공통'], ['new', '신설'], ['old', '구버전 전용']];
       box.hidden = false;
-      box.innerHTML = '<span class="sr">' + esc(conf.chipLabel) + '</span>' + sts.map(function (p) {
+      box.innerHTML = sts.map(function (p) {
         var n = p[0] ? list.filter(function (it) { return it.k === p[0]; }).length : list.length;
         return '<button type="button" data-pick="' + esc(p[0]) + '" aria-pressed="' + (pick === p[0] ? 'true' : 'false') + '">'
           + esc(p[1]) + '<span class="n num">' + n + '</span></button>';
@@ -114,10 +127,9 @@
         if (it.category && !seen[it.category]) { seen[it.category] = 1; values.push(it.category); }
       });
     }
-    if (!values.length) { box.hidden = true; box.innerHTML = ''; return; }
+    if (!values.length) { hide(); return; }
     box.hidden = false;
-    var head = '<span class="sr">' + esc(conf.chipLabel) + '</span>';
-    box.innerHTML = head + values.map(function (v) {
+    box.innerHTML = values.map(function (v) {
       var n = list.filter(function (it) {
         return tab === 'job' ? it.salary_band === v : it.category === v;
       }).length;
@@ -168,6 +180,10 @@
       if (it.growth) meta.push('<span>발전 ' + esc(it.growth) + '</span>');
     } else {
       if (it.category) meta.push('<span class="k">' + esc(it.category) + '</span>');
+      if (dupMap[it.name] > 1) {
+        meta.push('<span class="dup">같은 이름 ' + dupMap[it.name] + '건</span>');
+        if (it.major_seq) meta.push('<span>학과 번호 ' + esc(it.major_seq) + '</span>');
+      }
       if (it.related_department_count) meta.push('<span>세부관련학과 ' + it.related_department_count + '개</span>');
     }
     var sub = '';
@@ -185,8 +201,33 @@
   }
 
   function render() {
-    rows = filtered().map(function (it, i) { it.idx = i; return it; });
     var grid = $('grid');
+    var dsum = $('diffSum');
+    var note = $('tabNote');
+    if (!loaded) {
+      dsum.hidden = true; dsum.innerHTML = '';
+      note.hidden = true; note.innerHTML = '';
+      $('cnt').hidden = true; $('cntL').hidden = true;
+      $('basis').textContent = '';
+      if (failed) {
+        grid.removeAttribute('aria-busy');
+        grid.innerHTML = '<p class="empty" role="alert">자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      } else {
+        grid.setAttribute('aria-busy', 'true');
+        grid.innerHTML = '<p class="empty load" role="status"><span class="spin" aria-hidden="true"></span>원천 자료 불러오는 중…</p>';
+      }
+      chipRow();
+      fit();
+      return;
+    }
+    grid.removeAttribute('aria-busy');
+    rows = filtered().map(function (it, i) { it.idx = i; return it; });
+    dupMap = {};
+    if (tab === 'major' || tab === 'high') {
+      var all = itemsOf(tab), seen = {};
+      all.forEach(function (x) { seen[x.name] = (seen[x.name] || 0) + 1; });
+      Object.keys(seen).forEach(function (k) { if (seen[k] > 1) dupMap[k] = seen[k]; });
+    }
     if (!rows.length) {
       grid.innerHTML = '<p class="empty">맞는 자료가 없습니다.<br>검색어를 줄이거나 거르기를 풀어 보세요.'
         + '<br><button type="button" id="resetBtn">검색·거르기 지우기</button></p>';
@@ -194,18 +235,26 @@
     } else {
       grid.innerHTML = rows.map(rowHtml).join('');
     }
+    $('cnt').hidden = false;
+    $('cntL').hidden = false;
     $('cnt').textContent = rows.length.toLocaleString('ko-KR');
     $('cntL').textContent = TABS[tab].unit;
     var doc = data[tab];
-    var dsum = $('diffSum');
-    if (tab === 'diff' && doc && doc.counts) {
-      dsum.hidden = false;
-      dsum.innerHTML = '<span>구버전 API <b class="num">' + doc.counts.old.toLocaleString('ko-KR') + '</b>건</span>'
-        + '<span class="ar" aria-hidden="true">↔</span><span>신버전 직업백과 <b class="num">' + doc.counts.new.toLocaleString('ko-KR') + '</b>건</span>'
-        + '<span>공통 <b class="num">' + doc.counts.common.toLocaleString('ko-KR') + '</b></span>'
-        + '<span>신설 <b class="num">' + doc.counts.new_only.toLocaleString('ko-KR') + '</b></span>'
-        + '<span>미수록 <b class="num">' + doc.counts.old_only.toLocaleString('ko-KR') + '</b></span>';
-    } else { dsum.hidden = true; dsum.innerHTML = ''; }
+    if (tab === 'diff') {
+      if (doc && doc.counts) {
+        dsum.hidden = false;
+        dsum.innerHTML = '<span>구버전 API <b class="num">' + doc.counts.old.toLocaleString('ko-KR') + '</b>건</span>'
+          + '<span class="ar" aria-hidden="true">↔</span><span>신버전 직업백과 <b class="num">' + doc.counts.new.toLocaleString('ko-KR') + '</b>건</span>'
+          + '<span>공통 <b class="num">' + doc.counts.common.toLocaleString('ko-KR') + '</b></span>'
+          + '<span>신설 <b class="num">' + doc.counts.new_only.toLocaleString('ko-KR') + '</b></span>'
+          + '<span>미수록 <b class="num">' + doc.counts.old_only.toLocaleString('ko-KR') + '</b></span>';
+      } else { dsum.hidden = true; dsum.innerHTML = ''; }
+      note.hidden = false;
+      note.innerHTML = '<b>개편 비교</b> = 2023년 8월 개편 전 구버전 API 직업사전과 개편 뒤 신버전 직업백과를 직업명으로 맞댄 표입니다. 「미수록」은 신버전에 같은 이름이 없는 직업, 「신설」은 구버전에 없던 직업입니다.';
+    } else {
+      dsum.hidden = true; dsum.innerHTML = '';
+      note.hidden = true; note.innerHTML = '';
+    }
     if (tab === 'diff' && doc && doc.basis) {
       $('basis').textContent = '구버전 ' + (doc.basis.old.fetched_at || '') + ' 수집분(2023.08 개편 전) · 신버전 ' + (doc.basis.new.generated_at || '') + ' 정리분';
     } else {
@@ -213,6 +262,7 @@
     }
     chipRow();
     $('scroller').scrollTop = 0;
+    fit();
   }
 
   function diffTags(label, names) {
@@ -288,6 +338,27 @@
       + links;
   }
 
+  function dupNoteHtml(it) {
+    if (tab !== 'major' && tab !== 'high') return '';
+    if (!dupMap[it.name] || dupMap[it.name] < 2) return '';
+    var sibs = itemsOf(tab).filter(function (x) { return x.name === it.name; });
+    var lines = sibs.map(function (x) {
+      var on = String(x.major_seq) === String(it.major_seq);
+      var t = '학과 번호 ' + esc(x.major_seq) + ' · 세부관련학과 ' + esc(x.related_department_count || 0) + '개';
+      return on ? '<b>' + t + ' (지금 보는 카드)</b>' : t;
+    }).join('<br>');
+    var other = null;
+    sibs.forEach(function (x) {
+      if (other || String(x.major_seq) === String(it.major_seq)) return;
+      if (rows.indexOf(x) >= 0) other = x;
+    });
+    var btn = other
+      ? '<br><button type="button" data-dup="' + esc(other.major_seq) + '">번호 ' + esc(other.major_seq) + ' 학과 카드 열기</button>'
+      : '';
+    return '<div class="dups"><b>원천에 이름이 같은 학과가 ' + sibs.length + '건 있습니다.</b> 카드의 학과 번호와 세부관련학과 목록이 서로 다릅니다.<br>'
+      + lines + btn + '</div>';
+  }
+
   function detail(it) {
     if (tab === 'diff') { diffDetail(it); return; }
     var conf = TABS[tab];
@@ -324,6 +395,7 @@
     $('detBody').innerHTML = '<h2>' + esc(it.name) + '</h2>'
       + (meta.length ? '<p class="op">' + meta.join(' · ') + '</p>' : '')
       + (dl ? '<dl>' + dl + '</dl>' : '')
+      + dupNoteHtml(it)
       + chips
       + '<p class="note">「하는 일」 같은 설명문은 커리어넷 이용약관상 저장하지 않습니다. 아래 공식 페이지에서 원문을 확인하세요.</p>'
       + (it.official_url
@@ -332,7 +404,8 @@
   }
 
   function openSheet(it) {
-    lastFocus = document.activeElement;
+    if (!$('sheet').classList.contains('on')) lastFocus = document.activeElement;
+    curSheet = it;
     detail(it);
     var sheet = $('sheet');
     sheet.classList.add('on');
@@ -347,6 +420,7 @@
   function closeSheet() {
     var sheet = $('sheet');
     if (!sheet.classList.contains('on')) return;
+    curSheet = null;
     sheet.classList.remove('on');
     sheet.setAttribute('aria-hidden', 'true');
     Array.prototype.forEach.call($('grid').querySelectorAll('.row'), function (el) {
@@ -382,8 +456,32 @@
     ['job', 'diff', 'major', 'high'].forEach(function (k) {
       var n = itemsOf(k).length;
       var el = $('n' + k.charAt(0).toUpperCase() + k.slice(1));
-      if (el) el.textContent = n ? n.toLocaleString('ko-KR') : '—';
+      if (!el) return;
+      el.textContent = n ? n.toLocaleString('ko-KR') : '';
+      el.hidden = !n;
     });
+  }
+
+  function fit() {
+    var s = $('scroller');
+    if (!s) return;
+    var top = s.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+    var h = Math.floor(window.innerHeight - top - 82);
+    var gl = $('glos');
+    var floor = gl && gl.open ? 240 : 56;
+    if (h < floor) h = floor;
+    s.style.height = h + 'px';
+  }
+
+  function fillSrcTop() {
+    var el = $('srcAt');
+    if (!el) return;
+    var bits = [];
+    var at = data.job && data.job.fetched_at ? data.job.fetched_at.slice(0, 10) : '';
+    var nb = data.diff && data.diff.basis && data.diff.basis.new ? data.diff.basis.new.generated_at : '';
+    if (at) bits.push('기준일 ' + at + ' 수집');
+    if (nb) bits.push('개편 비교 신버전 ' + nb + ' 정리');
+    el.textContent = bits.length ? ' · ' + bits.join(' · ') : '';
   }
 
   function wire() {
@@ -413,6 +511,21 @@
       if (it) openSheet(it);
     });
     $('detX').addEventListener('click', closeSheet);
+    $('detBody').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-dup]') : null;
+      if (!b || !curSheet) return;
+      var seq = b.getAttribute('data-dup');
+      for (var i = 0; i < rows.length; i++) {
+        if (rows[i].name === curSheet.name && String(rows[i].major_seq) === String(seq)) { openSheet(rows[i]); break; }
+      }
+    });
+    var glos = $('glos');
+    if (glos) glos.addEventListener('toggle', fit);
+    window.addEventListener('resize', function () {
+      if (fitRaf) cancelAnimationFrame(fitRaf);
+      fitRaf = requestAnimationFrame(function () { fitRaf = 0; fit(); });
+    });
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(fit);
     $('sheet').addEventListener('click', function (e) {
       if (e.target === this) closeSheet();
     });
@@ -430,16 +543,21 @@
 
   function start() {
     wire();
+    fit();
     setTab('job', true);
     Promise.all([load('job'), load('diff'), load('major'), load('high')]).then(function () {
+      loaded = true;
       counts();
       var q = new URLSearchParams(location.search).get('q');
       if (q) { query = q; $('q').value = q; }
       render();
       var at = data.job && data.job.fetched_at ? data.job.fetched_at.slice(0, 10) : '';
       if (at) $('footAt').textContent = at + ' 수집분';
+      fillSrcTop();
+      fit();
     }).catch(function () {
-      $('grid').innerHTML = '<p class="empty">자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      failed = true;
+      render();
     });
   }
 
