@@ -62,7 +62,8 @@ a{color:inherit}
 .brand{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.04em;text-decoration:none;white-space:nowrap;min-height:44px}
 .brand svg{width:26px;height:26px;flex:none}
 .brand span{color:var(--acc)}
-.brand .bl{font-family:var(--blackletter);font-weight:400;font-size:23px;letter-spacing:0;line-height:1}
+/* 2027-01-02 박뮤 QA(#1231): 블랙레터 제호 「Today's Briefing」의 낱말 사이 공백이 7px(23px 글씨)로 붙어 보였다 — 블랙레터 자체 자간은 건드리지 않고 낱말 사이(word-spacing)만 살짝 띄운다(.14em). */
+.brand .bl{font-family:var(--blackletter);font-weight:400;font-size:23px;letter-spacing:0;word-spacing:.14em;line-height:1}
 /* 휴대폰: 블랙레터 로고가 머리말 한 줄에 다 들어가게 화면 폭에 맞춰 줄인다(360px에서 약 18px, 2026-11-30) */
 @media (max-width:520px){.brand .bl{font-size:min(20px,4.3vw);white-space:nowrap;display:inline}}
 
@@ -207,7 +208,9 @@ a{color:inherit}
    nowrap·말줄임을 없앤다 — 어느 폭에서도 잘림 0. */
 /* 2026-12-30 박뮤 QA(#1198): 두 칸 색인에서 경계 라벨이 10.5px 글씨로 묻혀 09번 바로 위의 판본 전환이 눈에 잘 안 들어왔다 —
    판본 색을 그대로 쓴 왼쪽 기둥(3px)과 같은 색의 옅은 바탕(--ta-soft/--acc-soft), 11px 굵은 글씨로 한 끗 올린다. */
-.idx>li.edsep{list-style:none;padding:6px 7px 5px 6px;border-top:0;border-left:3px solid currentColor;border-radius:2px 8px 8px 2px;background:var(--ta-soft);font-size:11px;font-weight:850;line-height:1.35;letter-spacing:-.01em;white-space:normal;overflow-wrap:anywhere;min-width:0}
+/* 2027-01-02 박뮤 QA(#1237·#1231·#1228): 11px 굵은 경계 라벨의 낱말 사이가 1.8px뿐이라 「여기부터한국판」·「01.0107:24갱신」처럼 붙어 보였다 —
+   자간(-.01em)을 0으로 되돌리고 낱말 사이를 .12em(약 1.3px) 넓혀 본문 비율(약 0.21em)에 맞춘다. */
+.idx>li.edsep{list-style:none;padding:6px 7px 5px 6px;border-top:0;border-left:3px solid currentColor;border-radius:2px 8px 8px 2px;background:var(--ta-soft);font-size:11px;font-weight:850;line-height:1.35;letter-spacing:0;word-spacing:.12em;white-space:normal;overflow-wrap:anywhere;min-width:0}
 .idx>li.edsep.kr{color:var(--acc);background:var(--acc-soft)}
 .idx>li.edsep.gl{color:var(--ta)}
 .idx>li.edsep .es-e{font-weight:800;margin-right:4px}
@@ -230,10 +233,12 @@ a{color:inherit}
   .idx.n11p>li.edsep .es-s{display:block}
   .idx.n11p>li.edsep .es-e{margin-right:0}
   .idx.n11p>li.edsep .es-s{margin-top:3px}
-  .idx.n11p>li.edsep .es-s::before{content:none}
+  /* 2027-01-02 박뮤 QA(#1228·#1231): 두 줄 라벨에서도 한 줄 라벨과 같은 가운뎃점을 둘째 줄 머리에 남긴다 — 「여기부터 한국판」 / 「· 01.01 07:24 갱신」 */
+  .idx.n11p>li.edsep .es-s::before{content:"· "}
 }
 /* 색인 위 한 줄 요약 — 원문(news.json) 건수와 이 지면의 카드 수를 실데이터로 세어 app.js 가 그린다(2026-12-29) */
-.idx-sum{margin:0 0 6px;font-size:12.5px;line-height:1.45;color:var(--muted);letter-spacing:-.01em}
+/* 2027-01-02 박뮤 QA(#1237): 「원문 30건에서 골라낸 카드 17장」의 굵은 숫자 앞뒤 공백이 2.8px로 붙어 보였다 — 자간을 0으로 되돌리고 낱말 사이를 .1em 넓힌다(굵은 숫자와 조사 「에서」는 한 낱말이라 건드리지 않는다). */
+.idx-sum{margin:0 0 6px;font-size:12.5px;line-height:1.45;color:var(--muted);letter-spacing:0;word-spacing:.1em}
 .idx-sum b{font-weight:800;color:var(--ink)}
 .news-all{margin:0}
 .news-all a,.news-more{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:750;color:var(--acc);text-underline-offset:3px}

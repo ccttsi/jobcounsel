@@ -54,7 +54,8 @@ button{font-family:inherit;font-size:inherit;color:inherit;letter-spacing:inheri
 .ib svg{width:20px;height:20px}
 .brand{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.04em;text-decoration:none;white-space:nowrap;min-height:44px}
 .brand svg{width:26px;height:26px;flex:none}
-.brand .bl{font-family:"UnifrakturMaguntia","Old English Text MT",Georgia,serif;font-weight:400;font-size:23px;letter-spacing:0;line-height:1}
+/* 2027-01-02: 본지와 같은 블랙레터 제호 — 낱말 사이만 .14em 띄운다(#1231 QA와 같은 기준). */
+.brand .bl{font-family:"UnifrakturMaguntia","Old English Text MT",Georgia,serif;font-weight:400;font-size:23px;letter-spacing:0;word-spacing:.14em;line-height:1}
 @media (max-width:520px){.brand .bl{font-size:min(20px,4.3vw);white-space:nowrap;display:inline}}
 
 .wk-back{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:750;color:var(--muted);text-decoration:none}
