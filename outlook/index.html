@@ -128,8 +128,9 @@ html[data-jc-font="1"] .lead-line .dek-tx,html[data-jc-font="2"] .lead-line .dek
 .rail{display:grid;gap:10px;min-width:0}
 .rail-h{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:4px 2px 2px}
 .rail-h b{font-size:12px;font-weight:850;letter-spacing:-.01em;color:var(--muted);min-width:0}
-/* 2026-12-31 박뮤 QA 후속: 「전체 지면」 라벨과 「190일치」 값이 붙어 보이지 않게 그 사이에 얇은 구분점을 둔다. */
-.rail-h .rail-sep{margin:0 3px 0 2px;font-weight:700;color:var(--dim);opacity:.7}
+/* 2026-12-31 박뮤 QA 후속: 「전체 지면」 라벨과 「190일치」 값이 붙어 보이지 않게 그 사이에 얇은 구분점을 둔다.
+   2027-01-02: 점 주변 좌우 여백을 5~6px로 더 벌리고 점을 한 겹 진하게 해 라벨·값 경계를 읽히게 한다. */
+.rail-h .rail-sep{margin:0 6px 0 5px;font-weight:700;color:var(--dim);opacity:.85}
 .rail-h .rail-c{margin-left:0;font-size:10.5px;font-weight:700;color:var(--dim);letter-spacing:0;white-space:nowrap}
 .rail-h button{min-height:44px;padding:0 10px;border-radius:10px;font-size:12px;font-weight:800;color:var(--acc)}
 .rail-h button:hover{background:var(--soft)}
@@ -380,8 +381,10 @@ html[data-jc-imm] .cp::after,html[data-jc-imm] .card::before,html[data-jc-imm] .
 @media (min-width:1000px){
   .rail .days button{grid-template-columns:52px minmax(0,1fr);gap:4px}
   .rail .days button b{white-space:nowrap;font-size:11.5px;letter-spacing:-.02em}
-  .rail .days button .dt{font-size:12px;line-height:1.45}
+  .rail .days button .dt{font-size:12px;line-height:1.45;-webkit-line-clamp:3}
 }
+/* 2027-01-02: 연도 스크럽 읽기 줄에서 앞 연도와 같은 문장이 나올 때 붙이는 꼬리표(공용 자산은 건드리지 않는다) */
+.sm-scrub-readout .sm-scrub-same{display:inline-block;margin-left:6px;padding:0 6px 1px;border:1px solid var(--line-2);border-radius:999px;background:var(--soft);color:var(--dim);font-size:10.5px;font-style:normal;font-weight:800;line-height:1.5;letter-spacing:0;white-space:nowrap;vertical-align:1px}
 .days button .dy{display:block;min-width:0;overflow:visible;flex:1 1 auto}
 .days button .dy .bdg{display:inline-block;margin:0 0 2px}
 .days button .dt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;font-weight:650;line-height:1.5;color:var(--ink)}</style>

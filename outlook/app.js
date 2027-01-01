@@ -192,6 +192,41 @@
     return out.length ? '<div class="xlr" aria-label="이어 읽기">' + out.join('') + '</div>' : '';
   }
 
+  /* 연도 스크럽의 읽기 문장은 본문에서 그 연도를 처음 담은 문장을 그대로 쓴다(공용 sector-motion).
+     «2020~2021년»처럼 한 문장이 두 해를 함께 담으면 이웃한 두 연도 단추가 같은 문장을 보여 처음 온
+     사람이 「눌러도 안 바뀐다」고 오해할 수 있다. 공용 자산은 건드리지 않고, 지금 보는 연도의 문장이
+     바로 앞 연도와 같을 때만 읽기 줄 끝에 «2020년과 같은 문장» 꼬리표를 붙인다. */
+  function markScrubRepeats(box) {
+    if (box.getAttribute('data-sm-fallback') === 'horizon-track') return;
+    var btns = Array.prototype.slice.call(box.querySelectorAll('.sm-scrub-btn'));
+    var readout = box.querySelector('.sm-scrub-readout');
+    if (btns.length < 2 || !readout) return;
+    var texts = [], i;
+    for (i = 0; i < btns.length; i++) {        /* 그려지기 전에 한 번씩 눌러 각 연도의 문장을 모은다 */
+      btns[i].click();
+      var c = readout.cloneNode(true), b = c.querySelector('b');
+      if (b) b.parentNode.removeChild(b);
+      texts.push(c.textContent.trim());
+    }
+    btns[0].click();                           /* 처음 보던 연도로 되돌린다 */
+    readout.classList.remove('sm-swap');
+    var sync = function () {
+      var cur = -1;
+      btns.forEach(function (x, xi) { if (x.getAttribute('aria-pressed') === 'true') cur = xi; });
+      var old = readout.querySelector('.sm-scrub-same');
+      if (old) old.parentNode.removeChild(old);
+      if (cur > 0 && texts[cur] && texts[cur] === texts[cur - 1]) {
+        var tag = document.createElement('em');
+        tag.className = 'sm-scrub-same';
+        tag.textContent = btns[cur - 1].textContent.trim() + '과 같은 문장';
+        readout.appendChild(tag);
+      }
+    };
+    box.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.sm-scrub-btn')) sync(); });
+    box.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') sync(); });
+    sync();
+  }
+
   /* 공용 sector-motion.js(건드리지 않는다)은 연도 스크럽 상단 범위를 «2022.12 → 2027.01»처럼 줄여 적지만
      버튼은 «2022년 12월»·«2027년 1월»로 적어, 한 카드 안에서 두 표기가 어긋난다. 상단 범위를 버튼과
      같은 «YYYY년 M월 → YYYY년 M월» 꼴로 맞춘다. 비교 시점이 없어 «전망 흐름» 예비 연출로 떨어진 카드에는
@@ -203,6 +238,7 @@
     var span = box.querySelector('.sm-scrub-span');
     if (btns.length >= 2 && span) {
       span.textContent = btns[0].textContent.trim() + ' → ' + btns[btns.length - 1].textContent.trim();
+      markScrubRepeats(box);
       return;
     }
     if (box.getAttribute('data-sm-fallback') === 'horizon-track') {
