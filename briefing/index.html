@@ -439,6 +439,8 @@ body[data-jc-tool] .top .mast h1.nameplate.bl small,.mast .nameplate small{lette
 #main .sm-active-slam .sm-slam-value,#main .sm-active-slam h3{animation:none!important;opacity:1!important;transform:none!important}
 #main .card.card-swap{transition:none}
 @starting-style{#main .card.card-swap{opacity:1;transform:none}}
+/* 2027-01-02: 「모션 정지」 앞 공용 일시정지 아이콘은 속 빈 사각형 두 개(stroke)라 «00» 글자처럼 보인다 — 이 지면에서만 두 막대를 채워(solid) 일시정지 기호로 읽히게 덮는다(공용 sector-motion 자산은 건드리지 않는다) */
+.sm-toggle-ico rect{fill:currentColor;stroke:none}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
