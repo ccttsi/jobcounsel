@@ -192,25 +192,64 @@
     return out.length ? '<div class="xlr" aria-label="이어 읽기">' + out.join('') + '</div>' : '';
   }
 
-  /* 연도 스크럽의 읽기 문장은 본문에서 그 연도를 처음 담은 문장을 그대로 쓴다(공용 sector-motion).
-     «2020~2021년»처럼 한 문장이 두 해를 함께 담으면 이웃한 두 연도 단추가 같은 문장을 보여 처음 온
-     사람이 「눌러도 안 바뀐다」고 오해할 수 있다. 공용 자산은 건드리지 않고, 지금 보는 연도의 문장이
-     바로 앞 연도와 같을 때만 읽기 줄 끝에 «2020년과 같은 문장» 꼬리표를 붙인다. */
-  function markScrubRepeats(box) {
-    if (box.getAttribute('data-sm-fallback') === 'horizon-track') return;
-    var btns = Array.prototype.slice.call(box.querySelectorAll('.sm-scrub-btn'));
+  /* 공용 sector-motion(건드리지 않는다)은 읽기 줄을 «<b>연도</b>» + 그 연도가 처음 담긴 문장으로 그려
+     «2031년 2031년 22만481명…»처럼 연도가 두 번 겹쳐 읽힌다. 문장 앞머리의 같은 연도를 지우고,
+     조사가 바로 붙으면(2027년은·2034년까지·2027년부터) 그 조사까지 연도 표시로 옮긴다. */
+  function dedupeScrubReadout(readout) {
+    if (!readout) return;
+    var b = readout.querySelector('b');
+    if (!b) return;
+    var node = b.nextSibling;
+    if (!node || node.nodeType !== 3) return;
+    var label = b.textContent.replace(/\s+/g, ' ').trim();
+    var txt = node.nodeValue;
+    if (!label || txt.indexOf(label) !== 0) return;
+    var after = txt.slice(label.length);
+    if (!after) return;
+    var pm = after.match(/^(?:부터는|까지는|보다는|에서도|에서는|에는|에도|에서|부터|까지|보다|은|는|에|도|만|의)/);
+    if (pm) {
+      b.textContent = label + pm[0];
+      node.nodeValue = after.slice(pm[0].length).replace(/^\s+/, '');
+    } else if (/^\s/.test(after)) {
+      node.nodeValue = after.replace(/^\s+/, '');
+    } else if (/^[,.;:·—–~…]/.test(after)) {
+      node.nodeValue = after;
+    }
+  }
+
+  /* 연도 스크럽 읽기 줄 다듬기 — 공용 자산은 건드리지 않고 이 지면에서만 덮는다.
+     (1) 겹친 연도 제거(dedupeScrubReadout).
+     (2) 선택 연도 ↔ 상단 부제(#mDek) 동기화: 공용 sector-motion은 칼럼을 다시 그릴 때마다 첫 연도(가장
+         이른 해)를 골라 두어, 부제가 «2031년…»인 d1에 선택은 «2021년»으로 어긋났다. 부제(없으면 제목)에
+         든 연도의 단추를 고르고, 다른 칼럼을 거쳐 돌아와도 같은 규칙으로 다시 맞춘다.
+     (3) «2020~2021년»처럼 한 문장이 두 해를 함께 담으면 이웃한 두 연도 단추가 같은 문장을 보여 처음 온
+         사람이 「눌러도 안 바뀐다」고 오해할 수 있다 — 지금 보는 연도의 문장이 바로 앞 연도와 같을 때만
+         읽기 줄 끝에 «2020년과 같은 문장» 꼬리표를 붙인다. */
+  function polishScrubReads(box, btns, it) {
     var readout = box.querySelector('.sm-scrub-readout');
-    if (btns.length < 2 || !readout) return;
+    if (!readout) return;
     var texts = [], i;
     for (i = 0; i < btns.length; i++) {        /* 그려지기 전에 한 번씩 눌러 각 연도의 문장을 모은다 */
       btns[i].click();
+      dedupeScrubReadout(readout);
       var c = readout.cloneNode(true), b = c.querySelector('b');
       if (b) b.parentNode.removeChild(b);
       texts.push(c.textContent.trim());
     }
-    btns[0].click();                           /* 처음 보던 연도로 되돌린다 */
+    var head = String((it && (it.subtitle || it.title)) || '');
+    var hm = head.match(/(19[5-9]\d|20\d{2}|2100)/);
+    var want = 0;
+    if (hm) {
+      for (i = 0; i < btns.length; i++) {
+        var bm = btns[i].textContent.match(/(19[5-9]\d|20\d{2}|2100)/);
+        if (bm && bm[1] === hm[1]) { want = i; break; }
+      }
+    }
+    btns[want].click();                        /* 부제의 연도(없으면 첫 연도)로 맞춘다 */
+    dedupeScrubReadout(readout);
     readout.classList.remove('sm-swap');
     var sync = function () {
+      dedupeScrubReadout(readout);
       var cur = -1;
       btns.forEach(function (x, xi) { if (x.getAttribute('aria-pressed') === 'true') cur = xi; });
       var old = readout.querySelector('.sm-scrub-same');
@@ -231,14 +270,14 @@
      버튼은 «2022년 12월»·«2027년 1월»로 적어, 한 카드 안에서 두 표기가 어긋난다. 상단 범위를 버튼과
      같은 «YYYY년 M월 → YYYY년 M월» 꼴로 맞춘다. 비교 시점이 없어 «전망 흐름» 예비 연출로 떨어진 카드에는
      「비교 시점 없음」 캡션을 단다(지금→앞으로 화살표가 실제 비교 자료처럼 읽히지 않게). */
-  function polishScrub(el) {
+  function polishScrub(el, it) {
     var box = el && el.querySelector('.sm-scrub');
     if (!box) return;
-    var btns = box.querySelectorAll('.sm-scrub-btn');
+    var btns = Array.prototype.slice.call(box.querySelectorAll('.sm-scrub-btn'));
     var span = box.querySelector('.sm-scrub-span');
     if (btns.length >= 2 && span) {
       span.textContent = btns[0].textContent.trim() + ' → ' + btns[btns.length - 1].textContent.trim();
-      markScrubRepeats(box);
+      polishScrubReads(box, btns, it);
       return;
     }
     if (box.getAttribute('data-sm-fallback') === 'horizon-track') {
@@ -286,7 +325,7 @@
       '<div class="art-f">' + sources(it) + '<span class="pn"><button type="button" data-go="-1" aria-label="이전 칼럼"' + (UI.item ? '' : ' disabled') + '>←</button><button type="button" data-go="1" aria-label="다음 칼럼"' + (UI.item < its.length - 1 ? '' : ' disabled') + '>다음 칼럼 →</button></span></div>';
     if (window.JCSectorMotion) {
       window.JCSectorMotion.enhance('outlook', el, it);
-      polishScrub(el);
+      polishScrub(el, it);
     }
   }
 
@@ -313,7 +352,10 @@
     $('mDekNo').textContent = its.length ? pad(UI.item + 1) : '';
     var tx = $('mDek'), sub = it.subtitle || it.title || '';
     if (tx.textContent !== sub) { tx.textContent = sub; tx.classList.remove('swap'); void tx.offsetWidth; tx.classList.add('swap'); }
-    $('mCount').textContent = '칼럼 ' + its.length + '편 · 동인 ' + drivers().length + '개 중';
+    /* «동인 9개 중»처럼 «중»만 남기던 문구를 실제 의미에 맞게 마무리한다 — 이 지면에 칼럼이 있는 동인 수를 센다. */
+    var act = {}; its.forEach(function (x) { act[x.driver] = 1; });
+    var nAct = Object.keys(act).length, nAll = drivers().length;
+    $('mCount').textContent = '칼럼 ' + its.length + '편 · 동인 ' + (nAct === nAll ? nAll + '개 전체' : nAll + '개 중 ' + nAct + '개');
   }
 
   function render(anim) {
