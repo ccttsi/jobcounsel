@@ -96,7 +96,7 @@ function route(){
   }
   navBack=false;
   lastView=key;
-  d.title=(view==='concept'?BYC[arg].title+' · ':view==='news'?'뉴스 읽기 · ':view==='notices'?'제도 예고 · ':view==='region'?'지역 동향 · ':view==='about'?'안내·출처 · ':'')+'노동시장 산책';
+  d.title=(view==='concept'?BYC[arg].title+' · ':view==='news'?'뉴스 읽기 · ':view==='notices'?'확정 고시 · ':view==='region'?'지역 동향 · ':view==='about'?'안내·출처 · ':'')+'노동시장 산책';
 }
 
 /* ───────── 개념: 차례 ───────── */
@@ -646,43 +646,45 @@ function onNewsClick(e){
   if(mk){var k=mk.getAttribute('data-go').replace(':','-'),el=$('k-'+k);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.animate&&el.animate([{boxShadow:'0 0 0 3px var(--pen)'},{boxShadow:'0 0 0 0 transparent'}],{duration:1200});}}
 }
 
-/* ───────── 제도 예고 ─────────
-   고용노동부 행정예고를 «확정 전 초안» 상태 그대로 적어 두는 자리.
-   원문 문장·첨부는 싣지 않고 조문 위치와 사실·수치만 우리 말로 요약한다(공공누리 미표기 자료).
+/* ───────── 확정 고시 ─────────
+   고용노동부 행정예고 2건이 2027-01-01자 고시로 확정·시행된 것을 적어 두는 자리(2026-12-14 예고 요약 → 2027-01-02 확정 갱신).
+   원문 문장·첨부는 싣지 않고 조문 위치와 사실·수치만 우리 말로 요약한다(공공누리 미표기 게시물).
    자료를 못 받아도 화면을 비우지 않고, 그 사실을 그대로 적는다. */
 function ymd(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v||''));return m?(m[1]+'. '+m[2]+'. '+m[3]+'.'):String(v||'');}
 function nbRow(k,v){return '<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>';}
 function renderNotices(){
   var D=NB;
   if(!D||!D.notices||!D.notices.length){
-    $('main').innerHTML='<div class="nb"><h2 class="tt">제도 예고</h2>'+
-      '<p class="empty">제도 예고 자료를 불러오지 못했습니다. 원문은 <a href="https://www.moel.go.kr/info/lawinfo/lawmaking/list.do" target="_blank" rel="noopener">고용노동부 입법·행정예고</a>에서 직접 확인할 수 있습니다.</p></div>';
+    $('main').innerHTML='<div class="nb"><h2 class="tt">확정 고시</h2>'+
+      '<p class="empty">확정 고시 자료를 불러오지 못했습니다. 원문은 <a href="https://www.law.go.kr/LSW/admRulSc.do?menuId=5&subMenuId=41&tabMenuId=183" target="_blank" rel="noopener">국가법령정보센터 행정규칙</a>에서 직접 확인할 수 있습니다.</p></div>';
     return;
   }
-  var html='<div class="nb"><div class="nb-hd"><h2 class="tt">제도 예고</h2>'+
-    '<p class="lead">확정 전 초안을 먼저 읽어 둡니다. '+esc(D.agency)+'가 '+esc(ymd(D.notices[0].postedOn))+'에 게시한 행정예고 '+D.notices.length+'건입니다.</p>'+
+  var html='<div class="nb"><div class="nb-hd"><h2 class="tt">확정 고시</h2>'+
+    '<p class="lead">'+esc(D.agency)+'가 '+esc(ymd(D.notices[0].exAnteOn))+'에 행정예고한 '+D.notices.length+'건이 2027년 1월 1일자 고시로 확정·시행됐습니다.</p>'+
     '<p class="nb-top">담당 '+esc(D.agency)+' '+esc(D.dept)+' · 확인일 '+esc(ymd(D.checked))+'</p></div>'+
-    '<p class="pnote"><b>확정 전 초안</b>'+esc(D.note)+'</p>'+
+    '<p class="pnote"><b>확정 고시</b>'+esc(D.note)+'</p>'+
     '<div class="nb-body">'+D.notices.map(function(n,i){
       return '<article class="nb-art" id="'+esc(n.id)+'">'+
         '<div class="nb-head"><span class="nb-idx" aria-hidden="true">'+(i+1<10?'0':'')+(i+1)+'</span><div class="nb-main">'+
-          '<span class="nb-no">'+esc(D.agency)+' 공고 '+esc(n.no)+'</span>'+
+          '<span class="nb-no">'+esc(D.agency)+'고시 '+esc(n.no)+'</span>'+
           '<h3 class="nb-ti">'+esc(n.title)+'</h3>'+
           '<p class="nb-state">'+esc(D.stageLabel)+'</p>'+
         '</div></div>'+
         '<dl class="nb-facts">'+
-          nbRow('현행 고시',n.current)+nbRow('공고일',ymd(n.postedOn))+
-          nbRow('의견제출',ymd(n.commentDeadline)+'까지')+nbRow('시행 예정',ymd(n.plannedFrom))+
+          nbRow('발령일',ymd(n.issuedOn))+nbRow('시행일',ymd(n.effectiveOn))+
+          nbRow('이전 고시',n.prev)+nbRow('행정예고',n.exAnte+' · '+ymd(n.exAnteOn))+
         '</dl>'+
         '<p class="nb-why">'+esc(n.why)+'</p>'+
         '<ul class="nb-pts">'+n.points.map(function(p){return '<li><em>'+esc(p.ref)+'</em>'+esc(p.text)+'</li>';}).join('')+'</ul>'+
+        '<p class="nb-ad"><b>부칙</b>'+esc(n.addenda)+'</p>'+
         '<p class="nb-use"><b>달라지는 것</b>'+esc(n.effect)+'</p>'+
         '<p class="nb-src"><span>공공누리 미표기 · 원문 전재 없이 요약</span>'+
-          '<a href="'+esc(n.url)+'" target="_blank" rel="noopener">'+esc(D.agency)+' 원문 보기</a></p>'+
+          '<a href="'+esc(n.url)+'" target="_blank" rel="noopener">'+esc(n.urlLabel||'고시 원문')+'</a>'+
+          '<a href="'+esc(n.noticeUrl)+'" target="_blank" rel="noopener">행정예고 게시물</a></p>'+
       '</article>';
     }).join('')+'</div>'+
-    '<p class="fine">'+esc(D.rights)+' 원문 확인일 '+esc(ymd(D.checked))+'. 확정 전 초안이라 확정 고시가 게시되면 수치와 문구를 다시 맞춥니다. 개정안 전문과 신구조문 대비표는 각 게시물의 첨부에서 내려받습니다 · '+
-      '<a href="'+esc(D.listUrl)+'" target="_blank" rel="noopener">입법·행정예고 목록</a></p></div>';
+    '<p class="fine">'+esc(D.rights)+' 원문 확인일 '+esc(ymd(D.checked))+' · 확정 고시 번호·발령일·시행일·부칙은 국가법령정보센터 고시 원문에서 확인했습니다 · '+
+      '<a href="'+esc(D.listUrl)+'" target="_blank" rel="noopener">'+esc(D.listLabel||'고용노동부 고시 목록')+'</a></p></div>';
   $('main').innerHTML=html;
 }
 
@@ -780,14 +782,14 @@ function renderAbout(){
     '<p>설명 수준은 경제학 학부 과정의 핵심 원리에 맞췄고, 뉴스를 제대로 읽는 데 꼭 필요한 대학원 수준 개념 '+deep.length+'개('+deep.map(function(c){return c.title;}).join(', ')+')에는 「깊이 보기」 표시를 달았습니다.</p>'+
     '<p>뉴스 읽기 도우미는 외부 AI나 서버를 쓰지 않습니다. 이 화면에 들어 있는 지표 사전과 표현 규칙만으로 붙여 넣은 문장을 바로 살펴보며, 문장은 저장하거나 보내지 않습니다. 규칙으로 찾는 방식이라 문맥을 완전히 이해하지는 못하므로, 짚어 준 점은 스스로 확인할 출발점으로 써 주세요.</p>'+
     '<p>연습에 쓰는 기사는 <a href="../briefing/">데일리 브리핑</a>이 매일 쓰는 카드 중 고용·임금·직무·정책을 다룬 것('+((LW&&LW.articles)?LW.articles.length:0)+'건)입니다. 카드의 「무슨 일·수치·근거」를 그대로 가져오며, 원문 문장을 옮기지 않고 사실·수치만 새로 쓴 글입니다. 기사마다 「그날 지면」과 원문 링크를 붙였습니다. 브리핑에 새 지면이 쌓이면 이 목록도 함께 늘어납니다.</p>'+
-    '<p>제도 예고는 고용노동부 입법·행정예고 게시물에서 조문 위치와 사실·수치만 확인해 이 자료실에서 새로 쓴 요약입니다. 고른 공고는 모두 공공누리 표시가 없어 원문 문장과 첨부를 옮기지 않았고, 확정 전 초안이라는 표시를 화면에 그대로 두었습니다.</p>'+
+    '<p>확정 고시는 고용노동부 입법·행정예고 게시물과 국가법령정보센터 고시 원문에서 조문 위치와 사실·수치만 확인해 이 자료실에서 새로 쓴 요약입니다. 2026년 12월 11일 행정예고한 두 건이 2027년 1월 1일자 고시(제2026-123호·제2026-125호)로 확정·시행되어, 확정 고시 번호와 발령일·시행일·부칙을 함께 적었습니다. 예고 게시물은 공공누리 표시가 없어 원문 문장과 첨부를 옮기지 않았습니다.</p>'+
     '<p>지역 동향은 국가데이터처 「2026년 3분기 지역경제동향」(공공누리 제1유형·텍스트 한정)의 전국·16개 시도 수치만 구조화한 것입니다. 표 디자인과 이미지는 쓰지 않았고 그래프는 이 화면의 자체 SVG로 그렸습니다. 고용동향 수치는 공공누리 제2유형(출처표시·상업적 이용 금지) 조건이라 출처를 밝히고 수치만 옮겼습니다.</p></div>'+
     '<h3 class="st">숫자의 출처</h3><ul>'+Object.keys(N.srcs).map(function(k){return '<li><a href="'+esc(N.srcs[k].url)+'" target="_blank" rel="noopener">'+esc(N.srcs[k].name)+'</a></li>';}).join('')+
       (LEGAL.minimumWage&&LEGAL.minimumWage.hourly?'<li>'+LEGAL.baseYear.year+'년 최저임금 시간당 '+Number(LEGAL.minimumWage.hourly).toLocaleString('ko-KR')+'원: 최저임금위원회 결정, 고용노동부 고시</li>':'')+'</ul>'+
     '<p class="muted" style="font-size:15px">최근 수치는 '+esc(N.checked)+'에 확인했습니다. 통계청은 2025년 10월부터 국가데이터처로 이름이 바뀌었습니다. 수치는 사실만 옮겨 적었고 보도자료 문장은 싣지 않았습니다.</p>'+
     '<h3 class="st">바탕 이론</h3><ul>'+C.sources.map(function(s){return '<li>'+esc(s.name)+' <span class="muted">— '+esc(s.use)+'</span></li>';}).join('')+'</ul>'+
     '<p class="muted" style="font-size:15px">이론은 이름과 요지만 소개했고, 설명·예시는 모두 이 자료실에서 새로 쓴 문장입니다. 그래프는 원리를 보이기 위해 단순한 식으로 새로 그렸으며 실제 추정치가 아닙니다.</p>'+
-    '<h3 class="st">함께 보면 좋은 자료실 꼭지</h3><div class="rel"><a href="#notices">제도 예고</a><a href="#region">지역 동향</a><a href="../briefing/">데일리 브리핑</a><a href="../library/">국회 미래고용 디지털 서재</a><a href="../transit/">환승노선도</a><a href="../hud/">국취 실무 상담 HUD</a><a href="../theory/">직업상담 이론 위키</a><a href="../kdt-calc/">국비지원 자부담 계산기</a></div>'+
+    '<h3 class="st">함께 보면 좋은 자료실 꼭지</h3><div class="rel"><a href="#notices">확정 고시</a><a href="#region">지역 동향</a><a href="../briefing/">데일리 브리핑</a><a href="../library/">국회 미래고용 디지털 서재</a><a href="../transit/">환승노선도</a><a href="../hud/">국취 실무 상담 HUD</a><a href="../theory/">직업상담 이론 위키</a><a href="../kdt-calc/">국비지원 자부담 계산기</a></div>'+
   '</div>';
 }
 })();
