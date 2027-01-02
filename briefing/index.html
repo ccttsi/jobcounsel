@@ -62,8 +62,9 @@ a{color:inherit}
 .brand{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.04em;text-decoration:none;white-space:nowrap;min-height:44px}
 .brand svg{width:26px;height:26px;flex:none}
 .brand span{color:var(--acc)}
-/* 2027-01-02 박뮤 QA(#1231): 블랙레터 제호 「Today's Briefing」의 낱말 사이 공백이 7px(23px 글씨)로 붙어 보였다 — 블랙레터 자체 자간은 건드리지 않고 낱말 사이(word-spacing)만 살짝 띄운다(.14em). */
-.brand .bl{font-family:var(--blackletter);font-weight:400;font-size:23px;letter-spacing:0;word-spacing:.14em;line-height:1}
+/* 2027-01-02 박뮤 QA(#1231): 블랙레터 제호 「Today's Briefing」의 낱말 사이 공백이 7px(23px 글씨)로 붙어 보였다 — 블랙레터 자체 자간은 건드리지 않고 낱말 사이(word-spacing)만 살짝 띄운다(.14em).
+   2027-01-03 박뮤 QA(#1252 후속): 머리말의 작은 제호(15~23px)는 낱말 사이가 더 좁게 보여 .2em으로 한 끗 더 띄운다. */
+.brand .bl{font-family:var(--blackletter);font-weight:400;font-size:23px;letter-spacing:0;word-spacing:.2em;line-height:1}
 /* 휴대폰: 블랙레터 로고가 머리말 한 줄에 다 들어가게 화면 폭에 맞춰 줄인다(360px에서 약 18px, 2026-11-30) */
 @media (max-width:520px){.brand .bl{font-size:min(20px,4.3vw);white-space:nowrap;display:inline}}
 
@@ -209,11 +210,12 @@ a{color:inherit}
 /* 2026-12-30 박뮤 QA(#1198): 두 칸 색인에서 경계 라벨이 10.5px 글씨로 묻혀 09번 바로 위의 판본 전환이 눈에 잘 안 들어왔다 —
    판본 색을 그대로 쓴 왼쪽 기둥(3px)과 같은 색의 옅은 바탕(--ta-soft/--acc-soft), 11px 굵은 글씨로 한 끗 올린다. */
 /* 2027-01-02 박뮤 QA(#1237·#1231·#1228): 11px 굵은 경계 라벨의 낱말 사이가 1.8px뿐이라 「여기부터한국판」·「01.0107:24갱신」처럼 붙어 보였다 —
-   자간(-.01em)을 0으로 되돌리고 낱말 사이를 .12em(약 1.3px) 넓혀 본문 비율(약 0.21em)에 맞춘다. */
-.idx>li.edsep{list-style:none;padding:6px 7px 5px 6px;border-top:0;border-left:3px solid currentColor;border-radius:2px 8px 8px 2px;background:var(--ta-soft);font-size:11px;font-weight:850;line-height:1.35;letter-spacing:0;word-spacing:.12em;white-space:normal;overflow-wrap:anywhere;min-width:0}
+   자간(-.01em)을 0으로 되돌리고 낱말 사이를 .12em(약 1.3px) 넓혀 본문 비율(약 0.21em)에 맞춘다.
+   2027-01-03 박뮤 QA(#1252 후속): 여전히 「여기부터한국판」·「01.02 07:34 갱신」이 붙어 보여 낱말 사이를 .2em(약 2.2px)으로 더 띄우고, 굵은 판본 이름과 가운뎃점 사이도 6px로 벌린다. */
+.idx>li.edsep{list-style:none;padding:6px 7px 5px 6px;border-top:0;border-left:3px solid currentColor;border-radius:2px 8px 8px 2px;background:var(--ta-soft);font-size:11px;font-weight:850;line-height:1.35;letter-spacing:0;word-spacing:.2em;white-space:normal;overflow-wrap:anywhere;min-width:0}
 .idx>li.edsep.kr{color:var(--acc);background:var(--acc-soft)}
 .idx>li.edsep.gl{color:var(--ta)}
-.idx>li.edsep .es-e{font-weight:800;margin-right:4px}
+.idx>li.edsep .es-e{font-weight:800;margin-right:6px}
 .idx>li.edsep .es-s::before{content:"· ";font-weight:700}
 /* 2026-12-31 박뮤 QA(#1211) 후속: 한 줄 라벨에서 굵은 「여기부터 해외판」 뒤에 붙던 가운뎃점이 글자에 너무 붙어(2px) 보였다 —
    .es-e 오른쪽 여백 4px로 낱말 사이를 띄운다. 두 칸 색인의 두 줄 라벨은 아래 규칙이 줄 사이 3px를 띄운다. */
@@ -274,6 +276,10 @@ ol.st{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:st}
 @media (min-width:1000px){ol.st{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:10px;border-top:1px solid var(--line)}}
 ol.st li{position:relative;padding:0 0 0 30px;font-size:15px;line-height:1.7;min-width:0}
 @media (min-width:1000px){ol.st li{padding:28px 0 0;font-size:14px;line-height:1.65}}
+/* 2027-01-03 박뮤 QA(#1252 후속): 카드 첫 문단(무슨 일인가) 등 본문이 양쪽맞춤처럼 단어 사이가 좁아 보이던 곳 —
+   왼쪽 맞춤을 못박고 낱말 사이를 .06em 넓혀 읽기 편하게 하며, 긴 낱말은 언제든 접히게 둔다. */
+ol.st li{text-align:left;word-spacing:.06em;overflow-wrap:anywhere}
+.card .kicker,.card .q,.rr .two div,.rr .cs span,.srcs li,.pol p,.mast-deck{text-align:left;word-spacing:.04em}
 ol.st li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:12px;font-weight:850;line-height:1}
 @media (min-width:1000px){ol.st li::before{top:0}}
 ol.st b{display:block;font-size:12.5px;font-weight:800;color:var(--dim);letter-spacing:0}
@@ -324,6 +330,14 @@ ol.st li:last-child b{color:var(--acc)}
 /* 출처·고지: 큰 화면 2단 */
 .srcw{display:grid;gap:14px}
 @media (min-width:1100px){.srcw{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}}
+/* 2027-01-03 박뮤 QA(#1252 후속): 출처 탭 상단 트랙 필터 칩(전체·Track A·Track B, 각 건수) — 누르면 그 트랙 출처만 모아 보인다. */
+.srcf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;grid-column:1/-1;min-width:0}
+.srcf button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel);font-size:13px;font-weight:800;letter-spacing:0;white-space:nowrap;color:var(--muted)}
+.srcf button b{font-size:12px;font-weight:850;color:var(--dim)}
+.srcf button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.srcf button[aria-pressed="true"] b{color:var(--bg);opacity:.78}
+.srcf button[disabled]{opacity:.42;cursor:default}
+@media (hover:hover){.srcf button:not([disabled]):not([aria-pressed="true"]):hover{border-color:var(--ink);color:var(--ink)}}
 .srcs{list-style:none;margin:0;padding:0;display:grid;gap:0}
 @media (min-width:700px){.srcs{grid-template-columns:1fr 1fr;column-gap:18px}}
 .srcs li{font-size:13px;line-height:1.5;padding:6px 0;border-bottom:1px solid var(--line)}
