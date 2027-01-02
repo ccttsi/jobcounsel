@@ -562,6 +562,8 @@ html[data-jc-imm] .art h3::after,html[data-jc-imm] .art h3::before,html[data-jc-
 @media (min-width:760px){.sm-marquee-box.is-over .sm-marquee-viewport{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 36px,#000 calc(100% - 36px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 36px,#000 calc(100% - 36px),transparent 100%)}}
 html[data-jc-sm="still"] .sm-marquee-box.is-over .sm-marquee-viewport,html[data-jc-imm] .sm-marquee-box.is-over .sm-marquee-viewport,html[data-jc-sm-hidden="1"] .sm-marquee-box.is-over .sm-marquee-viewport{-webkit-mask-image:none;mask-image:none}
 @media (prefers-reduced-motion:reduce){.sm-marquee-box.is-over .sm-marquee-viewport{-webkit-mask-image:none;mask-image:none}}
+/* 2027-01-02: 「모션 정지」 앞 공용 일시정지 아이콘은 속 빈 사각형 두 개(stroke)라 «00» 글자처럼 보인다 — 이 지면에서만 두 막대를 채워(solid) 일시정지 기호로 읽히게 덮는다(공용 sector-motion 자산은 건드리지 않는다) */
+.sm-toggle-ico rect{fill:currentColor;stroke:none}
 </style>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="../assets/core.css">
