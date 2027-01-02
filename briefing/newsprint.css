@@ -23,8 +23,9 @@
 body[data-jc-tool] .top .mast h1.nameplate.bl{font-family:var(--blackletter,serif)!important;font-weight:400;letter-spacing:0;line-height:1.02;
   font-size:clamp(40px,11.2vw,54px)!important;color:var(--ink)}
 @media (min-width:900px){body[data-jc-tool] .top .mast h1.nameplate.bl{font-size:clamp(56px,5vw,72px)!important}}
-/* 2027-01-02 박뮤 QA(#1231): 큰 제호 「Today's Briefing」 낱말 사이가 붙어 보여 word-spacing만 .14em 넓힌다(한국어 부제 small에는 물려주지 않게 span에만). */
-body[data-jc-tool] .top .mast h1.nameplate.bl>span{font-family:inherit;font-weight:400;color:inherit;word-spacing:.14em}
+/* 2027-01-02 박뮤 QA(#1231): 큰 제호 「Today's Briefing」 낱말 사이가 붙어 보여 word-spacing만 .14em 넓힌다(한국어 부제 small에는 물려주지 않게 span에만).
+   2027-01-03 박뮤 QA(#1252 후속): 작은 화면(약 40px)에서도 낱말 사이가 여유 있게 .18em으로 한 끗 더 띄운다. */
+body[data-jc-tool] .top .mast h1.nameplate.bl>span{font-family:inherit;font-weight:400;color:inherit;word-spacing:.18em}
 body[data-jc-tool] .top .mast h1.nameplate.bl small{font-family:var(--sans);letter-spacing:.2em}
 .mast .nameplate small{display:block;margin-top:5px;font-family:var(--sans);font-size:11.5px;font-weight:750;letter-spacing:.2em;color:var(--dim)}
 .mast-rule{height:0;border-top:1px solid var(--ink)}

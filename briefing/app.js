@@ -21,7 +21,9 @@
   /* 원자료의 소수 자릿수를 그대로 둔다(0.42를 0.4로 반올림하면 수치가 바뀐다). 천 단위만 쉼표. */
   function fmt(v) { if (v == null || isNaN(v)) return ''; return Number(v).toLocaleString('ko-KR', { maximumFractionDigits: 3 }); }
   function safeUrl(u) { return /^https?:\/\//i.test(String(u || '')) ? String(u) : ''; }
-  var TRACK_OF = { 'KOGL-1': 'A', 'PUBLIC-DOMAIN': 'A', 'CC-BY-4.0': 'A', 'PRESS': 'B', 'KOGL-NONE': 'B' };
+  /* 2027-01-03: FACTS-ONLY·공공누리 2~4유형은 재가공 불가라 Track B다(validate_repo.py RESTRICTED_LICENSE_TYPES와 같은 짝).
+     예전에는 FACTS-ONLY가 빠져 출처 탭에서 배지가 사라지고 레이더에서 A로 잘못 붙었다 — 트랙 필터의 건수와도 어긋난다. */
+  var TRACK_OF = { 'KOGL-1': 'A', 'PUBLIC-DOMAIN': 'A', 'CC-BY-4.0': 'A', 'PRESS': 'B', 'KOGL-NONE': 'B', 'FACTS-ONLY': 'B', 'KOGL-2': 'B', 'KOGL-3': 'B', 'KOGL-4': 'B' };
 
   /* ---------- 배지·출처 ---------- */
   function trackBadge(t) {
@@ -405,7 +407,7 @@
   /* ---------- 화면 ----------
      긴 세로 나열을 하지 않는다: 제호·핵심 수치 아래를 「이슈 카드 / 레이더 / 출처」 탭으로 나누고,
      이슈는 색인 + 카드 한 장, 카드 안 3단은 넓으면 가로 3열·좁으면 ①②③ 탭(순서 그대로). */
-  var current = null, UI = { tab: 'issues', card: 0, want: '', step: {}, radar: 0, theme: '' };
+  var current = null, UI = { tab: 'issues', card: 0, want: '', step: {}, radar: 0, theme: '', srcF: 'all' };
   /* 지난 호 목록 — archive/<날짜>.json 은 자기 날짜만 archive_dates 에 담고 있어서, 그 파일만 보고 그리면
      지난 호를 연 순간 「지난 호 고르기」가 사라져 최신 호로 돌아올 길이 없다. 한 번이라도 본 날짜를 모아 두고,
      「최신」 표시는 실제 최신 호(오늘)에만 붙인다. */
@@ -605,12 +607,21 @@
         }).join('') + '</div><p class="pol num">기준 ' + esc(R.as_of) + '</p></section>';
     }
 
-    /* 출처 */
-    var P = d.copyright_policy || {};
-    html += '<section class="pane" id="pane-sources" role="tabpanel" aria-labelledby="tab-sources"' + (UI.tab === 'sources' ? '' : ' hidden') + '><div class="srcw"><ul class="srcs">' +
-      arr(d.sources).map(function (s) {
+    /* 출처 — 2027-01-03 박뮤 QA(#1252 후속): 라이선스 트랙별로 모아 볼 수 있게 상단 필터 칩(전체·Track A·Track B, 각 건수).
+       건수는 지면 데이터(sources[].license.type)에서 그때그때 세고, 트랙이 0건인 칩은 누를 수 없게 둔다. 필터를 바꿔도 다시 그리지 않고 li의 hidden만 토글한다. */
+    var P = d.copyright_policy || {}, srcs = arr(d.sources), srcCnt = { A: 0, B: 0 };
+    srcs.forEach(function (s) { var st = TRACK_OF[(s.license || {}).type] || ''; if (st === 'A' || st === 'B') srcCnt[st]++; });
+    if (UI.srcF === 'A' && !srcCnt.A) UI.srcF = 'all';
+    if (UI.srcF === 'B' && !srcCnt.B) UI.srcF = 'all';
+    var sf = UI.srcF || 'all';
+    var srcChips = [['all', '전체', srcs.length], ['A', 'Track A', srcCnt.A], ['B', 'Track B', srcCnt.B]].map(function (x) {
+      return '<button type="button" data-srcf="' + x[0] + '" aria-pressed="' + (sf === x[0]) + '"' + (x[0] !== 'all' && !x[2] ? ' disabled' : '') + '>' + x[1] + ' <b class="num">' + x[2] + '</b></button>';
+    }).join('');
+    html += '<section class="pane" id="pane-sources" role="tabpanel" aria-labelledby="tab-sources"' + (UI.tab === 'sources' ? '' : ' hidden') + '><div class="srcw">' +
+      '<div class="srcf" role="group" aria-label="출처 라이선스 트랙 골라 보기">' + srcChips + '</div><ul class="srcs">' +
+      srcs.map(function (s) {
         var L = s.license || {}, t = TRACK_OF[L.type] || '', url = safeUrl(s.source_url);
-        return '<li>' + (t ? trackBadge(t) + ' ' : '') + (L.verified === false ? '<span class="bd chk">확인 중</span> ' : '') + esc(s.source_name) + ' 「' + esc(s.source_title) + '」' +
+        return '<li data-track="' + t + '"' + (sf !== 'all' && t !== sf ? ' hidden' : '') + '>' + (t ? trackBadge(t) + ' ' : '') + (L.verified === false ? '<span class="bd chk">확인 중</span> ' : '') + esc(s.source_name) + ' 「' + esc(s.source_title) + '」' +
           (url ? ' · <a href="' + escRaw(url) + '" target="_blank" rel="noopener">원문</a>' : '') +
           '<span class="ln">' + licNote(L, s) + '</span></li>';
       }).join('') + '</ul>' +
@@ -644,6 +655,13 @@
     Array.prototype.forEach.call(main.querySelectorAll('.pane'), function (p) { p.hidden = p.id !== 'pane-' + t; });
     setHash();
   }
+  /* 출처 탭 트랙 필터 — 다시 그리지 않고 표시만 바꾼다 */
+  function setSrcFilter(f) {
+    if (f !== 'all' && f !== 'A' && f !== 'B') f = 'all';
+    UI.srcF = f;
+    Array.prototype.forEach.call(main.querySelectorAll('[data-srcf]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-srcf') === f)); });
+    Array.prototype.forEach.call(main.querySelectorAll('#pane-sources .srcs > li'), function (li) { li.hidden = f !== 'all' && li.getAttribute('data-track') !== f; });
+  }
   /* 카드 전환 직후 큰 숫자 카운트업(0부터) 제거 — 최종값부터 즉시 표시(2026-12-27 박뮤 실화면 QA #1162).
      공용 엔진(assets/sector-motion.js)은 다른 섹터와 함께 쓰므로 건드리지 않고, 엔진이 값을 붙인 직후
      아직 rAF가 돌기 전에 값 칸을 «최종값 그대로» 새 노드로 바꿔 카운트업 대상에서 떼어 낸다. */
@@ -673,6 +691,7 @@
   main.addEventListener('click', function (e) {
     var b;
     if ((b = e.target.closest('[data-tab]'))) { showTab(b.getAttribute('data-tab')); return; }
+    if ((b = e.target.closest('[data-srcf]'))) { setSrcFilter(b.getAttribute('data-srcf')); return; }
     if ((b = e.target.closest('[data-card]'))) { showCard(+b.getAttribute('data-card')); return; }
     if ((b = e.target.closest('[data-go]'))) { showCard(UI.card + +b.getAttribute('data-go'), true); return; }
     if ((b = e.target.closest('.stp [data-step]'))) {
