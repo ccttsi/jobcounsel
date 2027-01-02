@@ -167,16 +167,26 @@ input.inp{width:100%;height:48px;padding:0 14px;border-radius:14px;border:1px so
 .deckbar .seg{display:inline-flex;padding:3px;border-radius:14px;background:var(--soft)}
 .deckbar .seg button{min-height:44px;padding:0 12px;border-radius:11px;font-size:14px;font-weight:650;color:var(--muted)}
 .deckbar .seg button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+/* 기본값 꼬리표 — 직접 고르지 않아도 처음부터 선택된 항목에만 붙는다 */
+.defb{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:6px;background:var(--acc-soft);color:var(--acc);font-size:11px;font-weight:750;line-height:1.5;letter-spacing:0;vertical-align:1px;white-space:nowrap}
+.mode button[aria-pressed="true"] .defb{background:color-mix(in srgb,var(--en-ink) 18%,transparent);color:var(--en-ink)}
 .deckbar .cnt{margin-left:auto;font-size:14px;color:var(--muted)}
 .deckbar .cnt b{color:var(--ink)}
-/* 진행 점 노선 */
-.minimap{position:relative;display:flex;align-items:center;gap:0;margin:4px 0 14px;padding:6px 2px;flex-wrap:wrap;row-gap:10px}
-.mm{position:relative;flex:1 1 0;min-width:18px;height:22px;display:grid;place-items:center}
+/* 진행 점 노선 — 한 줄로 이어 두고, 폭이 모자라면 좌우로 밀어 본다 */
+.mmx{position:relative;margin:4px 0 14px}
+.mmx::before,.mmx::after{content:"";position:absolute;top:0;bottom:0;width:34px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:1}
+.mmx::before{left:0;background:linear-gradient(90deg,var(--bg) 20%,transparent)}
+.mmx::after{right:0;background:linear-gradient(270deg,var(--bg) 20%,transparent)}
+.mmx.can-l::before,.mmx.can-r::after{opacity:1}
+.minimap{position:relative;display:flex;align-items:center;gap:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-ms-overflow-style:none;margin:0;padding:4px 12px;scroll-padding:0 12px}
+.minimap::-webkit-scrollbar{display:none}
+.mm{position:relative;flex:1 0 auto;min-width:44px;height:36px;display:grid;place-items:center}
 .mm::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:var(--c);opacity:.35}
 .mm:first-child::before{left:50%}.mm:last-child::before{right:50%}
 .mm i{position:relative;width:14px;height:14px;border-radius:50%;background:var(--node);border:3px solid var(--c);transition:transform .2s}
 .mm.on i{background:var(--c)}
 .mm[aria-current="true"] i{transform:scale(1.45);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 20%,transparent)}
+.mmh{margin:-10px 2px 12px;font-size:12.5px;line-height:1.5;color:var(--dim);text-align:center}
 .viewport{position:relative;overflow:hidden;touch-action:pan-y;border-radius:22px}
 .track{display:flex;align-items:flex-start;will-change:transform;transition:transform .42s cubic-bezier(.25,.8,.25,1)}
 .track.drag{transition:none}
@@ -193,9 +203,11 @@ input.inp{width:100%;height:48px;padding:0 14px;border-radius:14px;border:1px so
 .st h3{margin:2px 0 10px;font-size:clamp(23px,4.8vw,30px);line-height:1.28;letter-spacing:-.04em}
 .meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 14px;font-size:14px;color:var(--muted)}
 .meta b{color:var(--ink);font-weight:700}
-.diff{display:inline-flex;gap:3px;vertical-align:-1px}
+.diff{display:inline-flex;align-items:center;gap:5px;vertical-align:-1px}
+.diffd{display:inline-flex;gap:3px}
 .diff i{width:9px;height:9px;border-radius:50%;background:var(--line-2)}
 .diff i.on{background:var(--c)}
+.diff .diffn{font-size:12.5px;font-weight:700;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}
 .who{margin:0 0 12px;padding:10px 14px;border-radius:14px;background:var(--soft);font-size:15px}
 .who b{color:var(--dim);font-size:13px;margin-right:6px}
 .core{margin:0;padding:0;list-style:none;display:grid;gap:10px}
@@ -655,7 +667,7 @@ html[data-mode="ai"] .hero h1 br{display:none}
     <section class="panel" id="pai" aria-labelledby="hait"></section>
   </main>
 
-  <p class="foot">제도 정보는 고용노동부·고용24·여성새로일하기센터·한국폴리텍대학·한국산업인력공단 등의 공개 안내와 보도자료(2026년 11월 14일 확인)를 바탕으로 요약했습니다. 원문을 옮겨 싣지 않았으며, 기관명은 안내를 위해서만 씁니다. 이 화면은 어떤 기관의 공식 자료도 아닌 참고·실습용 도구입니다. <span>AI 환승의 진입장벽과 날짜별 신호는 브리핑(briefing)의 AI 관련 카드에 적힌 수치·문장만 사실 그대로 옮겼고, 직업·능력단위는 고용24 직업정보와 국가직무능력표준(NCS) 공식 자료입니다.</span> <span>국민취업지원제도 세부 내용은 <a href="../manual/">구직자취업촉진법 실무 가이드</a>, 검사 해석 연습은 <a href="../vpi/">직업선호도검사 시뮬레이터</a>, 학과·직업 연결은 <a href="../decalcomania/">커리어데칼코마니</a>에서 이어집니다.</span></p>
+  <p class="foot">제도 정보는 고용노동부·고용24·여성새로일하기센터·한국폴리텍대학·한국산업인력공단 등의 공개 안내와 보도자료(2026년 11월 14일 확인)를 바탕으로 요약했습니다. 원문을 옮겨 싣지 않았으며, 기관명은 안내를 위해서만 씁니다. 이 화면은 어떤 기관의 공식 자료도 아닌 참고·실습용 도구입니다. <span>AI 환승의 진입장벽과 날짜별 신호는 브리핑(briefing)의 AI 관련 카드에 적힌 수치·문장만 사실 그대로 옮겼고, 직업·능력단위는 고용24 직업정보와 국가직무능력표준(NCS) 공식 자료입니다.</span> <span>국민취업지원제도 세부 내용은 <a href="../manual/">구직자취업촉진법 실무 가이드</a>, 검사 해석 연습은 <a href="../vpi/">직업선호도검사 시뮬레이터</a>, 학과·직업 연결은 <a href="../decalcomania/">커리어데칼코마니</a>에서 이어집니다.</span> <span>「이어 보기」의 DACUM(Developing A Curriculum · 데이컴)은 숙련 작업자 패널이 직무를 책무와 과업으로 나눠 교육과정의 기초를 만드는 직무분석 방법입니다. <a href="../dacum/">DACUM 마스터 아키텍처</a>에서 더 봅니다.</span></p>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="sh" id="sh" hidden role="dialog" aria-modal="true" aria-label="환승역 자세히"><div class="sh-b" id="shB"></div></div>
@@ -766,7 +778,7 @@ function deckList(){
 }
 function durTxt(s){var a=s.dur[0],b=s.dur[1];function w(x){return x<=0?'바로':x<4?x+'주':x<52?Math.round(x/4.33)+'개월':Math.round(x/52*10)/10+'년';}
   if(a===b)return w(a);return (a<=0?'바로':w(a))+'~'+w(b);}
-function dotsDiff(n){var h='<span class="diff" aria-label="난이도 '+n+'단계 가운데 3">';for(var i=1;i<=3;i++)h+='<i class="'+(i<=n?'on':'')+'"></i>';return h+'</span>';}
+function dotsDiff(n){var h='<span class="diff" role="img" aria-label="난이도 3단계 가운데 '+n+'단계"><span class="diffd" aria-hidden="true">';for(var i=1;i<=3;i++)h+='<i class="'+(i<=n?'on':'')+'"></i>';return h+'</span><span class="diffn" aria-hidden="true">'+n+'/3</span></span>';}
 
 /* ───────── ① 출발역 ───────── */
 function renderStart(){
@@ -842,9 +854,10 @@ function renderDeck(){
   var h='<h2 class="h2" id="h2t"><small>② 환승 구간</small>쓸모 있는 역에만 탑승하세요</h2>';
   h+='<p class="lead">쉽고 짧은 역에서 길고 어려운 역 순서로 이어집니다. 넘기면서 나에게 유용하다고 느낀 역에 <b>탑승</b>을 누르세요.</p>';
   h+='<div class="deckbar"><span class="seg" role="group" aria-label="보기"><button type="button" data-filter="fit" aria-pressed="'+(S.filter==='fit')+'">내 케이스 '+nFit+'</button><button type="button" data-filter="all" aria-pressed="'+(S.filter==='all')+'">모든 역 '+D.stations.length+'</button></span><span class="cnt">탑승 <b class="num" id="bc">'+S.boarded.length+'</b>곳</span></div>';
-  h+='<div class="minimap" id="mm" role="group" aria-label="역 바로 가기">';
+  h+='<div class="mmx" id="mmx"><div class="minimap" id="mm" role="group" aria-label="역 바로 가기">';
   LIST.forEach(function(s,i){h+='<button type="button" class="mm'+(S.boarded.indexOf(s.id)>=0?' on':'')+'" data-jump="'+i+'" style="--c:'+TC[s.tier]+'" aria-label="'+(i+1)+'번째 역 '+esc(s.name)+'"><i></i></button>';});
-  h+='<button type="button" class="mm" data-jump="'+LIST.length+'" style="--c:var(--ink)" aria-label="종착역 안내"><i></i></button></div>';
+  h+='<button type="button" class="mm" data-jump="'+LIST.length+'" style="--c:var(--ink)" aria-label="종착역 안내"><i></i></button></div></div>';
+  h+='<p class="mmh" id="mmh" hidden>← 좌우로 스크롤해 다른 역으로 바로 갑니다 →</p>';
   h+='<div class="viewport" id="vp" role="region" aria-roledescription="넘기는 카드" aria-label="환승역" tabindex="0"><div class="track" id="track">';
   LIST.forEach(function(s,i){h+='<div class="slide" role="group" aria-roledescription="역" aria-label="'+(i+1)+' / '+LIST.length+'">'+stationCard(s)+'</div>';});
   h+='<div class="slide" role="group" aria-label="환승 구간 끝"><div class="st endcard" style="--c:var(--ink)"><h3>환승 구간 끝</h3><p>지금까지 <b class="num" id="bc2">'+S.boarded.length+'</b>곳에 탑승했습니다. 이제 종착역을 고릅니다.</p><button type="button" class="btn btn-p" data-next="3">종착역 고르기 <span aria-hidden="true">→</span></button></div></div>';
@@ -853,6 +866,7 @@ function renderDeck(){
   h+='<p class="swipe-hint">카드를 옆으로 밀거나 ← → 키로도 넘길 수 있습니다.</p>';
   if(!LIST.length)h='<h2 class="h2" id="h2t"><small>② 환승 구간</small>맞는 역이 없습니다</h2><p class="empty">고른 나이대와 출발역에 맞는 역이 없습니다. 「모든 역」을 눌러 전체를 보세요.</p><div class="go"><button type="button" class="btn btn-p" data-filter="all">모든 역 보기</button></div>';
   $('p2').innerHTML=h;
+  paintDefBadges();
   if(!LIST.length)return;
   bindDeck();show(S.idx,true);
 }
@@ -905,6 +919,8 @@ function uiCalc(){
 var vp,track,dragging=null,suppress=0,lastIdx=-1;
 function bindDeck(){
   vp=$('vp');track=$('track');
+  var mmv=$('mm');if(mmv)mmv.addEventListener('scroll',mmSync,{passive:true});
+  mmSync();
   $('prev').onclick=function(){show(S.idx-1);};
   $('next').onclick=function(){show(S.idx+1);};
   vp.addEventListener('keydown',function(e){if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'){e.preventDefault();show(S.idx+1);}else if(e.key==='ArrowLeft'){e.preventDefault();show(S.idx-1);}});
@@ -955,19 +971,29 @@ function show(i,instant){
   $('prev').disabled=i===0;$('prev').style.opacity=i===0?.45:1;
   $('next').innerHTML=i>=n?'종착역으로 <span aria-hidden="true">→</span>':'다음 <span aria-hidden="true">→</span>';
   $('mm').querySelectorAll('[data-jump]').forEach(function(b){if(+b.getAttribute('data-jump')===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+  mmReveal();
   if(i>=n)$('next').onclick=function(){go(3);};else $('next').onclick=function(){show(S.idx+1);};
   if(lastIdx!==-1&&lastIdx!==i){var r=vp.getBoundingClientRect();if(r.top<-40)window.scrollTo({top:scrollY+r.top-90,behavior:'smooth'});}
   lastIdx=i;
 }
 function fitHeight(){if(!vp)return;var c=track.children[S.idx];if(c)vp.style.height=c.offsetHeight+'px';}
-window.addEventListener('resize',function(){if(S.step===2)fitHeight();else if(S.step===4)layoutMap();});
+/* 역 바로 가기 띠: 넘치는 폭에서는 좌우 페이드와 스크롤 안내를 켜고, 선택한 점이 늘 보이게 좌우로 따라간다 */
+function mmSync(){var w=$('mmx'),m=$('mm'),h=$('mmh');if(!w||!m)return;
+  var can=m.scrollWidth>m.clientWidth+1,l=can&&m.scrollLeft>2,r=can&&m.scrollLeft<m.scrollWidth-m.clientWidth-2;
+  w.classList.toggle('can-l',l);w.classList.toggle('can-r',r);if(h)h.hidden=!can;}
+function mmReveal(){var m=$('mm');if(!m)return;var cur=m.querySelector('[aria-current="true"]');if(!cur)return;
+  var cr=cur.getBoundingClientRect(),vr=m.getBoundingClientRect(),pad=40;
+  if(cr.left<vr.left+pad)m.scrollLeft-=vr.left+pad-cr.left;
+  else if(cr.right>vr.right-pad)m.scrollLeft+=cr.right-(vr.right-pad);
+  mmSync();}
+window.addEventListener('resize',function(){if(S.step===2){fitHeight();mmSync();}else if(S.step===4)layoutMap();});
 $('p2').addEventListener('click',function(e){
   var b;
   if((b=e.target.closest('[data-board]'))){var id=b.getAttribute('data-board');toggleIn(S.boarded,id);save();var on=S.boarded.indexOf(id)>=0;
     b.setAttribute('aria-pressed',String(on));$('bc').textContent=S.boarded.length;var b2=$('bc2');if(b2)b2.textContent=S.boarded.length;
     var li=LIST.findIndex?LIST.findIndex(function(s){return s.id===id;}):-1;var m=$('mm').querySelector('[data-jump="'+li+'"]');if(m)m.classList.toggle('on',on);
     if(on)toast(BY[id].name+'에 탑승했습니다.');return;}
-  if((b=e.target.closest('[data-filter]'))){var f=b.getAttribute('data-filter');if(S.filter!==f){S.filter=f;S.idx=0;lastIdx=-1;save();renderDeck();}return;}
+  if((b=e.target.closest('[data-filter]'))){var f=b.getAttribute('data-filter');if(S.filter!==f){FILTER_TOUCHED=true;S.filter=f;S.idx=0;lastIdx=-1;save();renderDeck();}return;}
   if((b=e.target.closest('[data-jump]'))){show(+b.getAttribute('data-jump'));return;}
   if((b=e.target.closest('[data-next]'))){go(+b.getAttribute('data-next'));return;}
   if((b=e.target.closest('[data-ug]'))){UI.g=b.getAttribute('data-ug');b.parentNode.querySelectorAll('[data-ug]').forEach(function(x){x.setAttribute('aria-checked',String(x===b));});uiCalc();fitHeight();return;}
@@ -1091,14 +1117,23 @@ $('p4').addEventListener('click',function(e){
    ① 목표 직업(KONET) → ② 그 직업에 필요한 것(KECO → NCS 소분류 → 직무 → 능력단위·KSA)
    → ③ 내 경험과 하나씩 대조 → ④ 모자란 것을 메울 환승역.
    직업·직무 자료는 20번 교차 사전(../taxonomy/data/)을 읽기만 한다. 공식 매핑에 없는 연결은 「공식 매핑 자료 없음」으로 끊고 지어내지 않는다. */
-var MODE='fwd',R={step:1,job:'',sub:'',own:false,chk:{}};
+var MODE='fwd',MODE_TOUCHED=false,FILTER_TOUCHED=false,R={step:1,job:'',sub:'',own:false,chk:{}};
+/* 처음부터 선택된 기본값(순행·내 케이스)에만 「기본값」 꼬리표를 단다. 사용자가 다른 것을 고르면 사라진다. */
+function setDefBadge(el,on){if(!el)return;var b=el.querySelector('.defb');
+  if(on){if(!b){b=d.createElement('span');b.className='defb';b.textContent='기본값';b.title='직접 고르지 않아도 기본으로 선택된 값';el.insertBefore(b,el.querySelector('small'));}}
+  else if(b)b.remove();}
+function paintDefBadges(){
+  var mb=$('mode');if(mb)setDefBadge(mb.querySelector('[data-mode="fwd"]'),MODE==='fwd'&&!MODE_TOUCHED);
+  var fb=$('p2');if(fb)setDefBadge(fb.querySelector('.seg [data-filter="fit"]'),S.filter==='fit'&&!FILTER_TOUCHED);}
+paintDefBadges();
 try{var mm=localStorage.getItem('jc-transit-mode');MODE=(mm==='rev'||mm==='ai')?mm:'fwd';var rs=JSON.parse(localStorage.getItem('jc-transit-rev')||'null');if(rs&&typeof rs==='object')for(var rk in R)if(rk in rs)R[rk]=rs[rk];}catch(e){}
 function saveR(){try{localStorage.setItem('jc-transit-rev',JSON.stringify(R));}catch(e){}}
 function setMode(m){MODE=m;try{localStorage.setItem('jc-transit-mode',m);}catch(e){}
   d.documentElement.setAttribute('data-mode',m);
   $('mode').querySelectorAll('[data-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-mode')===m));});
-  if(m==='rev')renderRev();else if(m==='ai')aiOpen();else go(S.step,true);}
-$('mode').addEventListener('click',function(e){var b=e.target.closest('[data-mode]');if(b&&b.getAttribute('data-mode')!==MODE){setMode(b.getAttribute('data-mode'));hsPush();}});
+  if(m==='rev')renderRev();else if(m==='ai')aiOpen();else go(S.step,true);
+  paintDefBadges();}
+$('mode').addEventListener('click',function(e){var b=e.target.closest('[data-mode]');if(b&&b.getAttribute('data-mode')!==MODE){MODE_TOUCHED=true;setMode(b.getAttribute('data-mode'));hsPush();}});
 
 /* 교차 사전 자료(읽기 전용) */
 var TX=null,TXP=null;
