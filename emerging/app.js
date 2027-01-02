@@ -34,22 +34,33 @@
     if (!m || !arr(m.labels).length || !arr(m.series).length) return '';
     return '<figure class="fig" data-cvm></figure>';
   }
-  /* 긴 X축 이름을 한 줄 「…」로 접는 대신, 두 줄에 다 들어가면 두 줄로 온전히 보여 준다(2026-12-31 박뮤 QA 후속: 「인프라…」).
-     두 줄에도 안 들어가거나 괄호 설명(note)을 숨겨야 하는 이름은 예전처럼 핵심 이름 한 줄 + ⓘ(말풍선)에 맡긴다.
-     2027-01-02 박뮤 QA 후속: 공백에서 나눈 두 줄이 칸을 넘으면(「취업역량·가능성 분석」) 가운뎃점(·) 뒤에서 나누고,
-     그래도 안 되면 글자 사이 어디든 나눠 본다 — 좁은 도표 칸(데스크톱 260px)에서도 「취업역량…」처럼 잘리지 않게. */
-  function wrapAxis2(t, maxW, fs, wt) {
+  /* 숫자·날짜 토막(2026.12, 2026.1~10, 1,000) 안에서는 줄을 나누지 않는다 —
+     2027-01-03 박뮤 QA 후속: 좁은 도표 칸(데스크톱 250px)에서 「2026.10」이 「202」/「6.10」으로, 해 이름표가 「20」/「16」으로 찢어졌다. */
+  function numSpans(t) {
+    var re = /\d+(?:[.,~\-–\/]\d+)*/g, m, out = [];
+    while ((m = re.exec(t))) out.push([m.index, m.index + m[0].length]);
+    return out;
+  }
+  function inNum(rs, k) { for (var i = 0; i < rs.length; i++) if (k > rs[i][0] && k < rs[i][1]) return true; return false; }
+  /* 긴 X축 이름을 한 줄 「…」로 접는 대신 여러 줄에 온전히 보여 준다(공백 → 가운뎃점·하이픈 등 구두점 뒤 → 글자 사이 순, 최대 maxLines줄).
+     2026-12-31 박뮤 QA 후속(「인프라…」): 두 줄. 2027-01-02 박뮤 QA 후속(「취업역량·가능성 분석」): 구두점·글자 사이 나눔.
+     2027-01-03 박뮤 QA 후속: 세 줄까지 허용해 「합금철·고철 수입 '23」·「스튜디오프리윌루전」 같은 긴 범주 이름의 말줄임을 줄인다. */
+  function wrapAxis(t, maxW, fs, wt, maxLines) {
     t = String(t == null ? '' : t).replace(/\s+/g, ' ').trim();
     if (!t || JC_AXL.measure(t, fs, wt) <= maxW) return null;
-    var spaces = [], soft = [], all = [], i;
+    var rs = numSpans(t), spaces = [], soft = [], dots = [], any = [], i;
     for (i = 1; i < t.length; i++) {
-      all.push(i);
+      if (inNum(rs, i)) continue;
+      any.push(i);
       if (t.charAt(i) === ' ') spaces.push(i);
-      else if ('·ㆍ/-–,'.indexOf(t.charAt(i)) >= 0) soft.push(i + 1);
+      else if ('·ㆍ/-–,'.indexOf(t.charAt(i)) >= 0 && !inNum(rs, i + 1)) soft.push(i + 1);
     }
-    var tryCuts = function (cuts) {
+    /* 날짜 안의 점 뒤(「2026.2월말」 → 「2026.」/「2월말」)는 숫자 토막 안이라 맨 마지막 차선으로만 허용한다. */
+    for (i = 1; i < t.length - 1; i++) if (t.charAt(i) === '.' && /\d/.test(t.charAt(i + 1))) dots.push(i + 1);
+    var uniq = function (a) { var o = []; a.forEach(function (k) { if (o.indexOf(k) < 0) o.push(k); }); return o; };
+    var two = function (cuts) {
       var best = null;
-      cuts.forEach(function (k) {
+      uniq(cuts).forEach(function (k) {
         var a = t.slice(0, k).trim(), b = t.slice(k).trim();
         if (!a || !b) return;
         var wa = JC_AXL.measure(a, fs, wt), wb = JC_AXL.measure(b, fs, wt);
@@ -59,7 +70,20 @@
       });
       return best;
     };
-    var best = tryCuts(spaces) || tryCuts(soft) || tryCuts(all);
+    var three = function (cuts) {
+      var c = uniq(cuts).sort(function (a, b) { return a - b; }), best = null, x, y;
+      for (x = 0; x < c.length; x++) for (y = x + 1; y < c.length; y++) {
+        var a = t.slice(0, c[x]).trim(), b = t.slice(c[x], c[y]).trim(), d3 = t.slice(c[y]).trim();
+        if (!a || !b || !d3) continue;
+        var wa = JC_AXL.measure(a, fs, wt), wb = JC_AXL.measure(b, fs, wt), wc = JC_AXL.measure(d3, fs, wt);
+        if (wa > maxW || wb > maxW || wc > maxW) continue;
+        var mx = Math.max(wa, wb, wc);
+        if (!best || mx < best.mx) best = { mx: mx, lines: [a, b, d3] };
+      }
+      return best;
+    };
+    var best = two(spaces) || two(spaces.concat(soft)) || two(dots) || two(any);
+    if (!best && maxLines >= 3) best = three(spaces) || three(spaces.concat(soft)) || three(dots) || three(any);
     return best ? best.lines : null;
   }
   function chartInner(m, w) {
@@ -76,8 +100,20 @@
     lo = Math.min(lo, tk[0]); hi = Math.max(hi, tk[tk.length - 1]);
     var pl = CW.PL, pr = CW.PR, pt = CW.PT;
     var iw = Math.max(60, w - pl - pr), slot = iw / n;
-    var ax = JC_AXL.plan(labels, { width: iw, font: 11, gap: 9 });
-    var fold = ax.fold, PB = fold ? 34 : 24, H = pt + CW.H + PB;
+    /* 숫자·날짜만 늘어선 X축(2025.12·2026.10…)은 줄을 나누지 않는다. 칸에 맞도록 글자를 조금 줄이고(11→9.5),
+       그래도 빽빽하면(해 10개 등) 최근 칸부터 한 칸 건너 하나씩 이름표를 단다 — 「202」/「6.10」로 찢기거나 「2…」로 잘리지 않게. */
+    var allNum = labels.every(function (lb) { return /^[\d.,~\-–\/]+$/.test(String(lb).trim()); });
+    var lfs = 11, step = 1;
+    var numMax = function (fs) { var mx = 0; labels.forEach(function (lb) { mx = Math.max(mx, JC_AXL.measure(String(lb).trim(), fs, 400)); }); return mx; };
+    if (allNum) {
+      while (lfs > 9.5 && numMax(lfs) > slot - 6) lfs -= 0.5;
+      if (numMax(lfs) > slot - 6) {
+        lfs = 11;
+        while (step < n && numMax(11) > slot * step - 6) step++;
+      }
+    }
+    var ax = JC_AXL.plan(labels, { width: iw, font: lfs, gap: allNum ? 4 : 9 });
+    var fold = allNum ? false : ax.fold, PB = fold ? 34 : 24, H = pt + CW.H + PB;
     var y = function (v) { return pt + (hi - v) / (hi - lo || 1) * CW.H; };
     var g = '', lowLab = 0, vboxes = [];
     /* 글자 폭만큼 도표 밖으로 나가지 않게 가운데를 당긴다(선그래프의 양끝 이름표).
@@ -179,25 +215,53 @@
     var axs = '';
     if (!fold) {
       labels.forEach(function (lb, i) {
-        axs += '<text x="' + midX(xOf(i), lb, 11, 400).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="var(--muted)">' + esc(lb) + '</text>';
+        if (step > 1 && (n - 1 - i) % step !== 0) return;   /* 빽빽한 숫자 축은 최근 칸부터 한 칸 건너 표시 */
+        axs += '<text x="' + midX(xOf(i), lb, lfs, 400).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="' + lfs + '" fill="var(--muted)">' + esc(lb) + '</text>';
       });
     } else {
       var norm = function (t) { return String(t || '').replace(/\s+/g, ' ').trim(); };
+      var squash = function (t) { return String(t || '').replace(/\s+/g, ''); };
+      var lays = [], maxLines = 1, multiIcon = false;
+      var shrinkOne = function (t, maxW) { for (var fs = 10.5; fs >= 9.5; fs -= 0.5) if (JC_AXL.measure(t, fs, 600) <= maxW) return fs; return 0; };
       ax.items.forEach(function (it, i) {
-        /* 이름 전체가 걸린 칸은 두 줄로 펴어 본다 — 괄호 설명까지 숨은 칸은 한 줄 + ⓘ 규칙 그대로. */
-        var l2 = norm(it.full) === norm(it.core) ? wrapAxis2(it.core, slot - 6, 11, 600) : null;
-        if (l2) {
-          it._two = true;
-          axs += '<text x="' + midX(xOf(i), l2[0], 11, 600).toFixed(1) + '" y="' + (H - 24) + '" text-anchor="middle" font-size="11" font-weight="600" fill="var(--muted)">' + esc(l2[0]) + '</text>' +
-            '<text x="' + midX(xOf(i), l2[1], 11, 600).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11" font-weight="600" fill="var(--muted)">' + esc(l2[1]) + '</text>';
-          return;
+        /* 이름 전체가 걸린 칸은 세 줄까지, 괄호·연도 꼬리표(note)가 숨은 칸은 핵심 이름을 두 줄까지 펴고 ⓘ를 남긴다. */
+        var maxW = slot - 6, wrap = null, fullIsCore = norm(it.full) === norm(it.core);
+        if (fullIsCore) wrap = wrapAxis(it.core, maxW, 11, 600, 3);
+        else if (JC_AXL.measure(it.core, 11, 600) > maxW) wrap = wrapAxis(it.core, maxW, 11, 600, 2);
+        if (wrap) {
+          /* 「1월」이 「1」/「월」로 찢길 바에는 한 줄 글자를 살짝 줄여(11→9.5) 통으로 보인다 */
+          var silly = wrap.some(function (x) { return x.length < 2; }), sf = silly ? shrinkOne(it.core, maxW) : 0;
+          if (sf) {
+            lays[i] = { lines: [it.core], icon: fullIsCore ? false : hid(it), fs: sf };
+          } else {
+            /* 줄바꿈으로 생긴 공백은 뺀 글자끼리 비교 — 괄호·연도 꼬리표처럼 «화면에 안 보이는 것»이 있을 때만 ⓘ */
+            var miss = squash(it.full) !== squash(wrap.join(''));
+            lays[i] = { lines: wrap, icon: miss, fs: 11 };
+            if (wrap.length > maxLines) maxLines = wrap.length;
+            if (wrap.length > 1 && miss) multiIcon = true;
+          }
+        } else lays[i] = { lines: [it.coreText], icon: hid(it), fs: 11 };
+      });
+      var needPB = maxLines >= 3 ? 48 : (multiIcon ? 46 : PB);
+      if (needPB > PB) { PB = needPB; H = pt + CW.H + PB; }
+      var atxt = function (ln, i, yy, fs) { return '<text x="' + midX(xOf(i), ln, fs, 600).toFixed(1) + '" y="' + yy + '" text-anchor="middle" font-size="' + fs + '" font-weight="600" fill="var(--muted)">' + esc(ln) + '</text>'; };
+      ax.items.forEach(function (it, i) {
+        var lay = lays[i], L = lay.lines, m = L.length, fs = lay.fs, y0, k;
+        if (m === 1) {
+          var cx = midX(xOf(i), L[0], fs, 600).toFixed(1);
+          axs += '<text x="' + cx + '" y="' + (H - 22) + '" text-anchor="middle" font-size="' + fs + '" font-weight="600" fill="var(--muted)">' + esc(L[0]) + '</text>';
+          if (lay.icon) axs += JC_AXL.icon(+cx, H - 9, i);
+        } else if (m === 2) {
+          y0 = lay.icon ? H - 36 : H - 24;
+          axs += atxt(L[0], i, y0, fs) + atxt(L[1], i, y0 + 14, fs);
+          if (lay.icon) axs += JC_AXL.icon(midX(xOf(i), L[1], fs, 600), y0 + 28, i);
+        } else {
+          y0 = H - 34;
+          for (k = 0; k < m; k++) axs += atxt(L[k], i, y0 + k * 14, fs);
         }
-        var cx = midX(xOf(i), it.coreText, 11, 600).toFixed(1);
-        axs += '<text x="' + cx + '" y="' + (H - 22) + '" text-anchor="middle" font-size="11" font-weight="600" fill="var(--muted)">' + esc(it.coreText) + '</text>';
-        if (hid(it)) axs += JC_AXL.icon(+cx, H - 9, i);
       });
       ax.items.forEach(function (it, i) {
-        if (it._two || !hid(it)) return;   /* 숨긴 내용이 없는 칸은 누를 거리가 없다 */
+        if (!lays[i].icon) return;   /* 숨긴 내용이 없는 칸은 누를 거리가 없다 */
         var x = Math.max(0, xOf(i) - slot / 2), wd = Math.min(w - x, slot);
         g += '<rect class="axh" x="' + x.toFixed(1) + '" y="0" width="' + wd.toFixed(1) + '" height="' + H + '" pointer-events="all" data-ax="' + i + '" data-axl="' + esc(tip(it)) + '" role="button" tabindex="0" aria-expanded="false" aria-label="' + esc(it.full) + ' 전체 이름 보기"/>';
       });
@@ -509,10 +573,24 @@
       '<div class="art-f">' + sourceLine(it) + '<span class="pn"><button type="button" data-go="-1" aria-label="이전 기사"' + (UI.item ? '' : ' disabled') + '>←</button><button type="button" data-go="1" aria-label="다음 기사"' + (UI.item < items.length - 1 ? '' : ' disabled') + '>다음 →</button></span></div>';
     paintCharts($('art'), it);
     if (window.JCSectorMotion) window.JCSectorMotion.enhance('emerging', $('art'), it, { sector: sec, cat: cat });
-    /* 2026-12-31 박뮤 QA 후속: 마퀴 트랙이 칸을 넘쳐 돌 때만 오른쪽 안개(.is-over)를 켠다 — 짧아서 다 보이는 트랙에는 안개가 앉지 않는다. */
-    var mqb = $('art').querySelector('.sm-marquee-box');
-    if (mqb) { var mqv = mqb.querySelector('.sm-marquee-viewport'), mqt = mqb.querySelector('.sm-marquee-track'); if (mqv && mqt && mqt.scrollWidth > mqv.clientWidth + 1) mqb.classList.add('is-over'); }
+    syncMarquee();
   }
+  /* 2026-12-31 박뮤 QA 후속: 마퀴 트랙이 칸을 넘쳐 돌 때만 좌·우 안개(.is-over)를 켠다 — 짧아서 다 보이는 트랙에는 안개가 앉지 않는다.
+     2027-01-03 보강: 글꼴 도착·창 폭 변화·모션 정지↔켜기 전환 뒤에도 넘침을 다시 재어 안개가 빠지거나 한쪽만 남지 않게 한다(모션 정지 중 줄바꿈 배치는 건드리지 않는다). */
+  var mqRO = window.ResizeObserver ? new ResizeObserver(function () { syncMarquee(); }) : null;
+  function syncMarquee() {
+    var mqb = $('art').querySelector('.sm-marquee-box');
+    if (!mqb) return;
+    var mqv = mqb.querySelector('.sm-marquee-viewport'), mqt = mqb.querySelector('.sm-marquee-track');
+    if (!mqv || !mqt) return;
+    if (mqRO && mqRO.__mqv !== mqv) { mqRO.disconnect(); mqRO.observe(mqv); mqRO.__mqv = mqv; }
+    var de = document.documentElement;
+    if (de.getAttribute('data-jc-sm') === 'still' || de.hasAttribute('data-jc-imm') || de.getAttribute('data-jc-sm-hidden') === '1') return;
+    mqb.classList.toggle('is-over', mqt.scrollWidth > mqv.clientWidth + 1);
+  }
+  if (typeof MutationObserver !== 'undefined') new MutationObserver(function () { requestAnimationFrame(syncMarquee); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-jc-sm', 'data-jc-imm', 'data-jc-sm-hidden'] });
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(function () { syncMarquee(); });
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { syncMarquee(); });
 
   function renderSide() {
     var items = arr(DAY.items).slice().sort(function (a, b) { return a.order - b.order; });
