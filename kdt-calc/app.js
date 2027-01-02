@@ -234,6 +234,17 @@
 
   function clone(o) { var c = {}; for (var k in o) c[k] = o[k]; return c; }
 
+  /* 지금 조건이 예시 시나리오와 완전히 같은지 — 같으면 예시 배지·꼬리표를 띄운다 */
+  function matchPreset() {
+    if (!R || !state) return null;
+    for (var i = 0; i < R.presets.length; i++) {
+      var s = R.presets[i].state, same = true;
+      for (var k in s) if (s[k] !== state[k]) { same = false; break; }
+      if (same) return R.presets[i];
+    }
+    return null;
+  }
+
   /* ---------- 그리기: 결과 ---------- */
   function render() {
     if (!R || !state) return;
@@ -244,11 +255,12 @@
     var sPct = fee > 0 ? (r.support / fee * 100) : 0;
     var cPct = fee > 0 ? (r.selfPay / fee * 100) : 0;
     var cls = r.net < 0 ? 'neg' : 'pos';
+    var mp = matchPreset();
     var html = '';
     html += '<div class="rc">';
     html += '<div class="rc-h"><div>';
     html += '<div class="rc-k">' + r.months + '개월 체감비용</div>';
-    html += '<div class="rc-big ' + cls + '"><b>' + signed(r.net) + '</b><span>원</span></div>';
+    html += '<div class="rc-big ' + cls + '"><b>' + signed(r.net) + '</b><span>원</span>' + (mp ? '<em class="rc-ex">예시</em>' : '') + '</div>';
     html += '<div class="rc-sub">자부담 ' + won(r.selfPay) + ' − ' + r.months + '개월 수령 ' + won(r.receive) + '</div>';
     html += '</div><div class="seal" aria-hidden="true">2026<br>기준</div></div>';
 
@@ -284,11 +296,12 @@
 
   function renderCmp(cur) {
     var box = $('cmp');
+    var mp = matchPreset();
     var html = '';
-    html += crowHtml(null, cur);
+    html += crowHtml(null, cur, !!mp);
     R.presets.forEach(function (pres) {
       var r = compute(pres.state);
-      html += crowHtml(pres, r);
+      html += crowHtml(pres, r, !!(mp && mp.id === pres.id));
     });
     box.innerHTML = html;
     box.querySelectorAll('button.crow').forEach(function (b) {
@@ -301,15 +314,16 @@
     });
   }
 
-  function crowHtml(pres, r) {
+  function crowHtml(pres, r, same) {
     var cur = !pres;
     var tag = cur ? 'div' : 'button';
     var label = cur ? '내 조건' : pres.label;
     var sub = cur ? ('· ' + r.proc.label + ' · ' + labelOf(R.regions, state.region)) : '';
     var netCls = r.net < 0 ? 'neg' : 'pos';
-    var al = label + ': 자부담 ' + comma(r.selfPay) + '원, 월 수령 ' + comma(r.allow + r.sp) + '원, 기간 순수령 ' + comma(r.receive) + '원, 기간 체감비용 ' + (r.net < 0 ? '마이너스 ' : '') + comma(Math.abs(r.net)) + '원';
+    var mark = same ? (cur ? '<em class="crow-tag">현재 예시</em>' : '<em class="crow-tag">내 조건과 같음</em>') : '';
+    var al = label + ': 자부담 ' + comma(r.selfPay) + '원, 월 수령 ' + comma(r.allow + r.sp) + '원, 기간 순수령 ' + comma(r.receive) + '원, 기간 체감비용 ' + (r.net < 0 ? '마이너스 ' : '') + comma(Math.abs(r.net)) + '원' + (same && !cur ? ' (내 조건과 같은 값)' : '');
     var h = '<' + tag + (cur ? '' : ' type="button" aria-label="' + al + '"') + ' class="crow"' + (cur ? ' data-cur="1"' : ' data-preset="' + pres.id + '"') + '>';
-    h += '<span class="cname"><i aria-hidden="true"></i><span>' + label + (sub ? ' <small>' + sub + '</small>' : '') + '</span></span>';
+    h += '<span class="cname"><i aria-hidden="true"></i><span>' + label + (sub ? ' <small>' + sub + '</small>' : '') + '</span>' + mark + '</span>';
     h += '<span class="cnum" data-l="자부담">' + comma(r.selfPay) + '</span>';
     h += '<span class="cnum" data-l="월 수령">' + comma(r.allow + r.sp) + '</span>';
     h += '<span class="cnum" data-l="순수령">' + comma(r.receive) + '</span>';
@@ -322,7 +336,7 @@
   function sync() {
     if (!R || !state) return;
     setVal('fee', state.fee, comma);
-    if (document.activeElement !== $('feeRange')) $('feeRange').value = Math.min(state.fee, 20000000);
+    if (document.activeElement !== $('feeRange')) $('feeRange').value = state.fee;
     $('feeMan').textContent = man(state.fee) + '원';
     $('user').value = state.user;
     $('pay').value = state.pay;
@@ -346,18 +360,9 @@
     document.querySelectorAll('#region .chip').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-region') === state.region));
     });
-    var matched = null;
+    var matched = matchPreset();
     document.querySelectorAll('#presets .pchip').forEach(function (b) {
-      var id = b.getAttribute('data-preset');
-      var hit = false;
-      for (var i = 0; i < R.presets.length; i++) if (R.presets[i].id === id) {
-        var s = R.presets[i].state, same = true;
-        for (var k in s) if (s[k] !== state[k]) { same = false; break; }
-        hit = same;
-        if (hit) matched = R.presets[i];
-        break;
-      }
-      b.setAttribute('aria-pressed', String(hit));
+      b.setAttribute('aria-pressed', String(!!matched && b.getAttribute('data-preset') === matched.id));
     });
     /* 예시 시나리오 값이 그대로면 조건 머리에 안내를 띄우고, 값을 바꾸면 사라진다 */
     var note = $('presetNote');
@@ -396,10 +401,10 @@
 
   function bind() {
     field('fee', 'fee', 0, 50000000, true, function (v) {
-      if (document.activeElement !== $('feeRange')) $('feeRange').value = Math.min(v, 20000000);
+      if (document.activeElement !== $('feeRange')) $('feeRange').value = v;
     });
     $('feeRange').addEventListener('input', function () {
-      state.fee = clamp(parseInt($('feeRange').value, 10) || 0, 0, 20000000);
+      state.fee = clamp(parseInt($('feeRange').value, 10) || 0, 0, 50000000);
       if (document.activeElement !== $('fee')) $('fee').value = comma(state.fee);
       schedule();
     });

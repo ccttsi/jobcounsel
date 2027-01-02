@@ -77,6 +77,7 @@ body[data-jc-tool="kdt-calc"]{--jc-acc:var(--acc)}
 .jc-tt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
 .jc-tt .hl{color:var(--acc)}
 .jc-tt .tt-mini{display:none}
+.jc-tt .tt-full,.jc-tt .tt-mini{word-spacing:.14em}
 .jc-tt .en{font-weight:600;color:var(--dim);font-size:.8em;margin-left:5px}
 [data-jc-prefs]{margin-left:auto;display:inline-flex;align-items:center;gap:6px;flex:none}
 
@@ -89,6 +90,12 @@ body[data-jc-tool="kdt-calc"]{--jc-acc:var(--acc)}
   background:var(--soft);border:1px solid var(--line);font-size:12.5px;color:var(--muted)}
 .src b{font-weight:650;color:var(--ink)}
 .src svg{width:13px;height:13px;flex:none;opacity:.7}
+/* 처음 보는 용어 풀이 — 첫 화면에 눈에 보이는 요약 칩 */
+.terms{display:flex;flex-wrap:wrap;gap:5px 6px;margin-top:8px}
+.term{display:inline-flex;align-items:baseline;gap:5px;padding:3px 9px;border-radius:99px;
+  background:var(--soft);border:1px solid var(--line);font-size:12px;line-height:1.45;color:var(--muted)}
+.term dt{font-weight:750;color:var(--acc);white-space:nowrap}
+.term dd{margin:0}
 
 /* ---------- 빠른 시나리오 ---------- */
 .presets{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0 0}
@@ -139,6 +146,9 @@ select{padding-right:30px;font-weight:600;font-size:13.5px}
 input[type="range"]{width:100%;height:44px;margin:0;accent-color:var(--acc);background:transparent}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .two .gl{margin-bottom:5px}
+/* 420px 작업대의 두 칸 select — 긴 옵션(실업·주 15시간 미만 근로 등)이 잘리지 않게 글자·여백 조정 */
+@media (min-width:1024px){.two select{font-size:12.5px;letter-spacing:-.02em;padding:8px 24px 8px 9px}}
+@media (min-width:900px) and (max-width:1023px){.two{grid-template-columns:minmax(0,1fr)}}
 
 /* 세부 조건 */
 .adv{border-top:1px dashed var(--line2);margin:2px 0 0;padding-top:2px}
@@ -178,6 +188,8 @@ html:not([data-jc-imm]) .rc{box-shadow:4px 5px 0 var(--acc-soft),0 1px 2px rgba(
 .rc-big.neg b{color:var(--ben)}
 .rc-big.pos b{color:var(--cost)}
 .rc-big span{font-size:12.5px;color:var(--muted)}
+.rc-big .rc-ex{font-style:normal;align-self:center;font-size:11.5px;font-weight:700;letter-spacing:0;line-height:1.25;
+  color:var(--acc);background:var(--acc-soft);border:1px solid var(--acc-line);border-radius:99px;padding:2px 7px;white-space:nowrap}
 .rc-sub{margin-top:4px;font-size:12.5px;color:var(--dim)}
 .seal{flex:none;width:56px;height:56px;border:1.5px solid var(--acc-line);border-radius:50%;display:grid;place-items:center;
   transform:rotate(-8deg);color:var(--acc);font-size:9.5px;font-weight:800;letter-spacing:.02em;text-align:center;line-height:1.15;
@@ -228,6 +240,8 @@ html[data-jc-imm] .seal{display:none}
 .crow:last-child{border-bottom:0}
 .crow .cname{display:flex;align-items:center;gap:6px;font-weight:700;min-width:0}
 .crow .cname i{width:6px;height:6px;border-radius:50%;background:var(--acc);flex:none;opacity:0}
+.crow .crow-tag{font-style:normal;font-size:10.5px;font-weight:700;line-height:1.3;letter-spacing:0;white-space:nowrap;
+  color:var(--acc);background:var(--acc-soft);border:1px solid var(--acc-line);border-radius:99px;padding:1px 6px}
 .crow[data-cur="1"]{background:var(--acc-soft)}
 .crow[data-cur="1"] .cname i{opacity:1}
 .crow[data-cur="1"] .cname{color:var(--acc)}
@@ -256,7 +270,7 @@ html[data-jc-imm] .seal{display:none}
 .mb li::before{content:"·";position:absolute;left:2px;opacity:.6}
 .mb a{color:var(--acc);text-decoration:underline;text-underline-offset:2px}
 .mb .f{font-size:11.5px;color:var(--dim);margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
-.ft{padding-top:18px;font-size:11.5px;color:var(--dim);line-height:1.9}
+.ft{padding:18px 8px calc(12px + env(safe-area-inset-bottom,0px)) 2px;font-size:11.5px;color:var(--dim);line-height:1.9}
 .ft a{text-decoration:underline;text-underline-offset:2px}
 .ft .sep{opacity:.5;margin:0 4px}
 
@@ -409,6 +423,12 @@ html[data-jc-imm] .kd-beam,html[data-jc-imm] .kd-pan{transition:none}
       <span class="src"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>근거 <b>고용노동부고시 제2026-101호</b> (현행 제2026-39호)</span>
       <span class="src"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>실제 금액은 고용24 과정 화면·고용센터 확인</span>
     </div>
+    <dl class="terms" aria-label="처음 보는 용어 풀이">
+      <div class="term"><dt>KDT</dt><dd>K-디지털 트레이닝</dd></div>
+      <div class="term"><dt>국기훈련</dt><dd>국가기간·전략산업직종훈련</dd></div>
+      <div class="term"><dt>산대특</dt><dd>산업구조변화대응 등 특화훈련</dd></div>
+      <div class="term"><dt>국취 Ⅰ유형</dt><dd>국민취업지원제도 Ⅰ유형 · 특화훈련 훈련비 전액 지원</dd></div>
+    </dl>
   </div>
 
   <div class="presets">
@@ -435,7 +455,7 @@ html[data-jc-imm] .kd-beam,html[data-jc-imm] .kd-pan{transition:none}
           <h2 class="gl">훈련비 <span class="gh">정부승인 훈련비 기준</span><span class="gh fee-man" id="feeMan"></span></h2>
           <div class="feerow">
             <input type="text" id="fee" maxlength="11" inputmode="numeric" autocomplete="off" aria-label="훈련비(원)">
-            <input type="range" id="feeRange" min="0" max="20000000" step="100000" aria-label="훈련비 조절">
+            <input type="range" id="feeRange" min="0" max="50000000" step="1" aria-label="훈련비 조절">
           </div>
         </div>
 
