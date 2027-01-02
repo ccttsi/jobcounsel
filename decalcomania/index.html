@@ -436,7 +436,22 @@ body{background:radial-gradient(circle at 30% 40%,var(--tooth) 0 .8px,transparen
 var d=document,$=function(id){return d.getElementById(id);};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function dot(s){return String(s||'').replace(/・/g,'·');}
-function kecoGloss(s){return String(s==null?'':s).replace(/KECO/g,'KECO(한국고용직업분류)');}
+/* 받침에 맞는 한국어 조사: josa('간호학과','을') → '를', josa('기계공학','을') → '을', josa('간호학과','으로') → '로' */
+function josaLast(w){var s=String(w==null?'':w).replace(/[\s"'’”)\]}]+$/,'');return{s:s,c:s.charCodeAt(s.length-1),ch:s.charAt(s.length-1)};}
+function hasBatchim(w){var q=josaLast(w),c=q.c;
+  if(c>=0xAC00&&c<=0xD7A3)return (c-0xAC00)%28>0;
+  if(c>=0x30&&c<=0x39)return '2459'.indexOf(q.ch)<0;
+  if(c>=0x41&&c<=0x5A)return 'LMNR'.indexOf(q.ch)>=0;
+  if(c>=0x61&&c<=0x7A)return 'lmnr'.indexOf(q.ch)>=0;
+  return false;}
+function josa(w,p){var q=josaLast(w),c=q.c,su=(c>=0xAC00&&c<=0xD7A3)?(c-0xAC00)%28:0,b=hasBatchim(w);
+  if(p==='으로'||p==='로'){var rieul=su===8||q.ch==='L'||q.ch==='l'||q.ch==='R'||q.ch==='r';return (b&&!rieul)?'으로':'로';}
+  if(p==='을'||p==='를')return b?'을':'를';
+  if(p==='이'||p==='가')return b?'이':'가';
+  if(p==='은'||p==='는')return b?'은':'는';
+  if(p==='와'||p==='과')return b?'과':'와';
+  if(p==='아'||p==='야')return b?'아':'야';
+  return p;}
 function num(n){return Number(n).toLocaleString('ko-KR');}
 var REL_ORDER={'면허필수':0,'전공우대':1,'관련전공':2,'전공무관':3};
 var FOOT='<p class="foot">이 화면은 참고·실습용 도구입니다. 실제 진학·취업 결정은 최신 공식 자료(대학 입학처, 커리어넷, 고용24)와 상담으로 확인해 주세요. 학과·직업 설명의 저작권은 커리어넷(한국직업능력연구원)에, 임금·직업지표는 워크피디아(한국고용정보원)에 있습니다.</p>';
@@ -684,7 +699,7 @@ function copyMemo(spec,btn){
 }
 function relDef(k){var d=(E.relation_definitions||{})[k];return d?String(d).replace(/\s*to는 JG-\S+ 노드다\.?/,''):'';}
 function legend(){
-  var h='';['면허필수','전공우대','관련전공','전공무관','진출통계'].forEach(function(k){var d=relDef(k);if(d)h+='<dt>'+k+'</dt><dd>'+esc(kecoGloss(d))+'</dd>';});
+  var h='';['면허필수','전공우대','관련전공','전공무관','진출통계'].forEach(function(k){var d=relDef(k);if(d)h+='<dt>'+k+'</dt><dd>'+esc(d)+'</dd>';});
   /* 2026-12-30(박뮤 QA 후속): 처음 온 사람이 「전공우대」 꼬리표 뜻을 찾지 못하지 않게 정의를 펼쳐 둔다. */
   return '<details class="legend" open><summary>연결 꼬리표 뜻 (면허필수·전공우대·관련전공·전공무관)</summary><dl>'+h+'</dl><p>연결은 가능성과 근거를 보여 줄 뿐, 이 학과를 나오면 이 직업을 갖는다는 뜻이 아닙니다.</p></details>';
 }
@@ -758,7 +773,7 @@ function majorView(id){
   h+=sec('졸업 후 진출 분야',(m.career_fields||[]).map(function(x){return '<p><b>'+esc(x.name)+'</b><br><span style="color:var(--muted);font-size:15px">'+esc(x.description||'')+'</span></p>';}).join(''));
   h+=sec('관련 자격',tags(m.certificates)+(m.required_licenses&&m.required_licenses.length?'<p class="warn">법정 면허: '+esc(m.required_licenses.join(', '))+'</p>':''));
   h+=sec('이런 사람에게 맞습니다',m.aptitude_note?'<p>'+esc(m.aptitude_note)+'</p>':'');
-  h+='<p class="src">출처: <a href="'+esc(m.source_url)+'" target="_blank" rel="noopener">'+esc(m.source||'커리어넷 학과정보')+'</a>(한국직업능력연구원, 공공누리 제1유형 출처표시) ('+esc(m.year||'')+', 학과 서술 갱신 '+esc(m.updated||'')+') · 대학알리미 학과 공시(2024, 교육부·한국대학교육협의회) · <span class="idnum" title="자료 고유번호입니다. 주소 끝에 #'+esc(id)+'을 붙이면 이 화면을 바로 열 수 있습니다">고유번호 '+esc(id)+'</span></p>'+FOOT;
+  h+='<p class="src">출처: <a href="'+esc(m.source_url)+'" target="_blank" rel="noopener">'+esc(m.source||'커리어넷 학과정보')+'</a>(한국직업능력연구원, 공공누리 제1유형 출처표시) ('+esc(m.year||'')+', 학과 서술 갱신 '+esc(m.updated||'')+') · 대학알리미 학과 공시(2024, 교육부·한국대학교육협의회) · <span class="idnum" title="자료 고유번호입니다. 주소 끝에 #'+esc(id)+josa(id,'을')+' 붙이면 이 화면을 바로 열 수 있습니다">고유번호 '+esc(id)+'</span></p>'+FOOT;
   return '<div class="wrap">'+h+'</div>';
 }
 function uniSec(id){
@@ -768,7 +783,7 @@ function uniSec(id){
   var regs={};rows.forEach(function(r){var u=univ[r.university_id];if(u&&u.reg&&(f.closed||!r.closed_in_2024_disclosure))regs[u.reg]=(regs[u.reg]||0)+1;});
   var view=rows.filter(function(r){var u=univ[r.university_id]||{};return (f.closed||!r.closed_in_2024_disclosure)&&(!f.region||u.reg===f.region);});
   view.sort(function(a,b){var ua=univ[a.university_id]||{},ub=univ[b.university_id]||{};return (ua.name||'').localeCompare(ub.name||'','ko');});
-  var mn=majors[id].name,jo=((mn.charCodeAt(mn.length-1)-0xAC00)%28?'으로':'로');
+  var mn=majors[id].name,jo=josa(mn,'으로');
   var h='<p class="basis">표준학과 ‘'+esc(mn)+'’'+jo+' 분류된 대학알리미 2024 공시 학과를 셉니다'+(closed?'(폐지 표시 '+num(closed)+'건 제외)':'')+'. 같은 대학의 야간·특별과정 등은 각각 한 줄로 세어 대학 수보다 많을 수 있습니다.</p><div class="filt"><button class="fb" data-uf="region" data-v="" aria-pressed="'+(!f.region)+'">전체</button>'+Object.keys(regs).sort(function(a,b){return regs[b]-regs[a];}).map(function(r){return '<button class="fb" data-uf="region" data-v="'+esc(r)+'" aria-pressed="'+(f.region===r)+'">'+esc(r)+' '+regs[r]+'</button>';}).join('')+'</div>';
   h+=page('uni',view,10).map(function(r){var u=univ[r.university_id]||{};var uname=(u.name||'')+(u.campus&&u.campus!=='본교'&&!/캠퍼스/.test(u.name||'')?' '+u.campus:'');
     var meta=[r.college,r.duration,r.shift,u.reg,u.kind].filter(Boolean).join(' · ');
@@ -793,8 +808,8 @@ function uName(u){return (u.name||'')+(u.campus&&u.campus!=='본교'&&!/캠퍼�
 function mapView(id){
   var m=majors[id],mp=st.map,all=mapUnis(id,mp.mode),cnt={},max=0;
   all.forEach(function(u){cnt[u.reg]=(cnt[u.reg]||0)+1;});REGS.forEach(function(r){max=Math.max(max,cnt[r]||0);});
-  var h='<button class="up" data-map-close="1">‹ '+esc(m.name)+'(으)로 돌아가기</button><div class="dt"><h2>지역별 대학</h2></div>';
-  h+='<p class="dpath">'+(mp.mode==='all'?'전국 모든 대학·전문대학 '+num(all.length)+'곳':esc(m.name)+'을(를) 연 대학 '+num(all.length)+'곳(대학·캠퍼스 기준)')+' · 지역을 누르면 대학 이름이 나옵니다</p>';
+  var h='<button class="up" data-map-close="1">‹ '+esc(m.name)+josa(m.name,'으로')+' 돌아가기</button><div class="dt"><h2>지역별 대학</h2></div>';
+  h+='<p class="dpath">'+(mp.mode==='all'?'전국 모든 대학·전문대학 '+num(all.length)+'곳':esc(m.name)+josa(m.name,'을')+' 연 대학 '+num(all.length)+'곳(대학·캠퍼스 기준)')+' · 지역을 누르면 대학 이름이 나옵니다</p>';
   var t='<div class="mode"><button class="fb" data-map-mode="major" aria-pressed="'+(mp.mode!=='all')+'">이 학과 개설 대학</button><button class="fb" data-map-mode="all" aria-pressed="'+(mp.mode==='all')+'">전체 대학</button></div>';
   t+='<div class="tmap" role="group" aria-label="시도 지도">'+REGS.map(function(r){var c=cnt[r]||0,xy=TILES[r],hp=max?Math.round(12+c/max*78):0;
     return '<button class="tile'+(hp>=55?' hot':'')+'" style="grid-column:'+(xy[0]+1)+';grid-row:'+(xy[1]+1)+';--h:'+(c?hp:0)+'%" data-map-reg="'+r+'" aria-pressed="'+(mp.reg===r)+'"'+(c?'':' disabled')+' aria-label="'+REG_FULL[r]+' '+c+'곳">'+r+'<small>'+c+'</small></button>';}).join('')+'</div>';
@@ -816,10 +831,10 @@ function jobView(id){
   h+=jobJumps(id);
   h+=sec('하는 일',ul(j.works));
   var ind=(j.industry||[]).map(function(x){return x.name;});
-  if(ind.length||(j.example_companies||[]).length)h+=sec('주로 일하는 산업',tags(ind)+((j.example_companies||[]).length?'<p style="margin-top:8px"><b>업종 대표기업 예시</b><br><span style="color:var(--muted);font-size:15px">'+esc(j.example_companies.join(', '))+'</span></p>':'')+'<p class="warn">'+esc(kecoGloss(j.industry_note||''))+'. 공식 연계 자료가 아니며, 특정 기업의 채용을 뜻하지 않습니다.</p>','참고 정보');
+  if(ind.length||(j.example_companies||[]).length)h+=sec('주로 일하는 산업',tags(ind)+((j.example_companies||[]).length?'<p style="margin-top:8px"><b>업종 대표기업 예시</b><br><span style="color:var(--muted);font-size:15px">'+esc(j.example_companies.join(', '))+'</span></p>':'')+'<p class="warn">'+esc(j.industry_note||'')+'. 공식 연계 자료가 아니며, 특정 기업의 채용을 뜻하지 않습니다.</p>','참고 정보');
   h+=sec('연결 학과',(hasPct(L)?connNote('d'):'')+(L.length?page('jd',L,8).map(function(e){return relBtn(e,'d');}).join('')+pager('jd',L.length,8):'<p>이 데이터에는 아직 연결된 학과가 없습니다.</p>')+legend(),wide.matches?'역추적 · 누르면 왼쪽에 열립니다':'역추적 · 누르면 학과트리로 뒤집힙니다','jd');
   var G=(jgTo[jg]||[]).slice().sort(function(a,b){return b.weight-a.weight;}).slice(0,10);
-  if(G.length)h+=sec('이 분야로 첫 직장을 많이 잡은 학과',G.map(function(e){return '<button class="link lk-d" data-d-jump="'+esc(e.from)+'"><span class="dot"></span><span class="nm">'+esc(majors[e.from].name)+'<span class="meta">졸업생의 '+e.weight+'%가 '+esc(jgName[jg]||'')+'로 진출</span></span></button>';}).join('')+'<p class="src" style="margin-top:8px">'+esc(G[0].source)+' '+esc(G[0].year)+'</p>','진출통계 상위 10');
+  if(G.length)h+=sec('이 분야로 첫 직장을 많이 잡은 학과',G.map(function(e){return '<button class="link lk-d" data-d-jump="'+esc(e.from)+'"><span class="dot"></span><span class="nm">'+esc(majors[e.from].name)+'<span class="meta">졸업생의 '+e.weight+'%가 '+esc(jgName[jg]||'')+josa(jgName[jg]||'','으로')+' 진출</span></span></button>';}).join('')+'<p class="src" style="margin-top:8px">'+esc(G[0].source)+' '+esc(G[0].year)+'</p>','진출통계 상위 10');
   h+=sec('종사자의 전공계열',bars(j.major_distribution,'category','pct'),'워크피디아');
   var kv='';
   if(j.salary_10k_krw)kv+='<div><b>'+num(Math.round(j.salary_10k_krw))+'만 원</b><span>평균 연봉(중앙값)</span></div>';
@@ -831,8 +846,16 @@ function jobView(id){
   h+=sec('준비 방법',ul((j.curriculum||[]).concat(j.training||[])));
   h+=sec('일자리와 전망',ul((j.employment||[]).concat(j.outlook||[])));
   if((j.related_orgs||[]).length)h+=sec('관련 기관',(j.related_orgs).map(function(o){return '<p>'+(o.url?'<a href="'+esc(o.url)+'" target="_blank" rel="noopener">'+esc(o.name)+'</a>':esc(o.name))+'</p>';}).join(''));
-  h+='<p class="src">출처: <a href="'+esc(j.source_url)+'" target="_blank" rel="noopener">'+esc(j.source||'커리어넷 직업백과')+'</a>(한국직업능력연구원, 공공누리 제1유형 출처표시) ('+esc(j.year||'')+', 갱신 '+esc(j.updated||'')+') · 한국고용직업분류(KECO) 2025(고용노동부 고시) · <span class="idnum" title="자료 고유번호입니다. 주소 끝에 #'+esc(id)+'을 붙이면 이 화면을 바로 열 수 있습니다">고유번호 '+esc(id)+'</span></p>'+FOOT;
+  h+='<p class="src">출처: <a href="'+esc(j.source_url)+'" target="_blank" rel="noopener">'+esc(j.source||'커리어넷 직업백과')+'</a>(한국직업능력연구원, 공공누리 제1유형 출처표시) ('+esc(j.year||'')+', 갱신 '+esc(j.updated||'')+') · 한국고용직업분류(KECO) 2025(고용노동부 고시) · <span class="idnum" title="자료 고유번호입니다. 주소 끝에 #'+esc(id)+josa(id,'을')+' 붙이면 이 화면을 바로 열 수 있습니다">고유번호 '+esc(id)+'</span></p>'+FOOT;
   return '<div class="wrap jside">'+h+'</div>';
+}
+function normalizeKeco(root,seen){
+  if(!root)return;
+  var w=d.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),n,re=/한국고용직업분류\s*\(\s*KECO\s*\)|KECO\s*\(\s*한국고용직업분류\s*\)|KECO/g;
+  while((n=w.nextNode())){
+    var v=n.nodeValue;if(v.indexOf('KECO')<0)continue;
+    n.nodeValue=v.replace(re,function(){if(!seen.v){seen.v=1;return '한국고용직업분류(KECO)';}return 'KECO';});
+  }
 }
 function render(){
   var dSel=st.dp.length===3?st.dp[2]:null,jSel=st.jp.length===3?st.jp[2]:null,jl={},dl={};
@@ -841,6 +864,8 @@ function render(){
   var ds=$('deptContent').querySelector('.scroll'),keep=ds&&ds.dataset.k===st.dp.join('/')?ds.scrollTop:0;
   $('deptContent').innerHTML='<div class="scroll" data-k="'+esc(st.dp.join('/'))+'">'+(dSel?(st.map?mapView(dSel):majorView(dSel)):'<div class="wrap">'+list('d',DEPT,st.dp,dl)+'</div>')+'</div>'+crumbs('d',DEPT,st.dp,majors,'학과트리');
   $('jobContent').innerHTML=crumbs('j',JOB,st.jp,jobs,'직업트리')+'<div class="scroll">'+(jSel?jobView(jSel):'<div class="wrap">'+list('j',JOB,st.jp,jl)+'</div>')+'</div>';
+  /* KECO 표기 통일: 화면에서 처음 나오는 곳은 ‘한국고용직업분류(KECO)’, 그 뒤에는 약칭 ‘KECO’만 쓴다. */
+  normalizeKeco($('deptContent'),{v:0});normalizeKeco($('jobContent'),{v:0});
   if(keep)$('deptContent').querySelector('.scroll').scrollTop=keep;
   var pj='<div class="plabel">▲ 직업트리<span>· 누르면 뒤집힙니다</span></div>';
   pj+=dSel&&(eFrom[dSel]||[]).length?'<div class="prow">'+linksOfMajor(dSel).slice(0,12).map(function(e){return '<button class="pchip" data-j-jump="'+esc(e.to)+'">'+esc(jobs[e.to].name)+'</button>';}).join('')+'</div>':'<div class="plabel"><span>학과를 고르면 연결된 직업이 이곳에 비칩니다.</span></div>';
