@@ -654,7 +654,7 @@ html[data-mode="ai"] .hero h1 br{display:none}
     <p>출발역에서 지금 상황을 고르고, 환승역을 하나씩 넘기며 쓸모 있는 역에만 탑승하세요. 직선 진입이 막힌 직무는 <b>AI 환승</b>에서 인접 직무로 우회하는 노선을 봅니다.</p>
   </section>
 
-  <div class="mode" id="mode" role="group" aria-label="노선 보기 방식"><button type="button" data-mode="fwd" aria-pressed="true">순행<small>출발 → 목표</small></button><button type="button" data-mode="rev" aria-pressed="false">역행<small>목표 → 역산</small></button><button type="button" data-mode="ai" aria-pressed="false">AI 환승<small>인접 직무</small></button></div>
+  <div class="mode" id="mode" role="group" aria-label="노선 보기 방식"><button type="button" data-mode="fwd" aria-pressed="true">순행<span class="defb" hidden title="직접 고르지 않아도 기본으로 선택된 값">기본값</span><small>출발 → 목표</small></button><button type="button" data-mode="rev" aria-pressed="false">역행<small>목표 → 역산</small></button><button type="button" data-mode="ai" aria-pressed="false">AI 환승<small>인접 직무</small></button></div>
 
   <nav class="rail" id="rail" aria-label="여정 단계"><span class="fill" id="railFill"></span></nav>
 
@@ -853,7 +853,7 @@ function renderDeck(){
   var nFit=D.stations.filter(fits).length;
   var h='<h2 class="h2" id="h2t"><small>② 환승 구간</small>쓸모 있는 역에만 탑승하세요</h2>';
   h+='<p class="lead">쉽고 짧은 역에서 길고 어려운 역 순서로 이어집니다. 넘기면서 나에게 유용하다고 느낀 역에 <b>탑승</b>을 누르세요.</p>';
-  h+='<div class="deckbar"><span class="seg" role="group" aria-label="보기"><button type="button" data-filter="fit" aria-pressed="'+(S.filter==='fit')+'">내 케이스 '+nFit+'</button><button type="button" data-filter="all" aria-pressed="'+(S.filter==='all')+'">모든 역 '+D.stations.length+'</button></span><span class="cnt">탑승 <b class="num" id="bc">'+S.boarded.length+'</b>곳</span></div>';
+  h+='<div class="deckbar"><span class="seg" role="group" aria-label="보기"><button type="button" data-filter="fit" aria-pressed="'+(S.filter==='fit')+'">내 케이스 <span class="n">'+nFit+'</span><span class="defb" hidden title="직접 고르지 않아도 기본으로 선택된 값">기본값</span></button><button type="button" data-filter="all" aria-pressed="'+(S.filter==='all')+'">모든 역 '+D.stations.length+'</button></span><span class="cnt">탑승 <b class="num" id="bc">'+S.boarded.length+'</b>곳</span></div>';
   h+='<div class="mmx" id="mmx"><div class="minimap" id="mm" role="group" aria-label="역 바로 가기">';
   LIST.forEach(function(s,i){h+='<button type="button" class="mm'+(S.boarded.indexOf(s.id)>=0?' on':'')+'" data-jump="'+i+'" style="--c:'+TC[s.tier]+'" aria-label="'+(i+1)+'번째 역 '+esc(s.name)+'"><i></i></button>';});
   h+='<button type="button" class="mm" data-jump="'+LIST.length+'" style="--c:var(--ink)" aria-label="종착역 안내"><i></i></button></div></div>';
@@ -1118,10 +1118,9 @@ $('p4').addEventListener('click',function(e){
    → ③ 내 경험과 하나씩 대조 → ④ 모자란 것을 메울 환승역.
    직업·직무 자료는 20번 교차 사전(../taxonomy/data/)을 읽기만 한다. 공식 매핑에 없는 연결은 「공식 매핑 자료 없음」으로 끊고 지어내지 않는다. */
 var MODE='fwd',MODE_TOUCHED=false,FILTER_TOUCHED=false,R={step:1,job:'',sub:'',own:false,chk:{}};
-/* 처음부터 선택된 기본값(순행·내 케이스)에만 「기본값」 꼬리표를 단다. 사용자가 다른 것을 고르면 사라진다. */
-function setDefBadge(el,on){if(!el)return;var b=el.querySelector('.defb');
-  if(on){if(!b){b=d.createElement('span');b.className='defb';b.textContent='기본값';b.title='직접 고르지 않아도 기본으로 선택된 값';el.insertBefore(b,el.querySelector('small'));}}
-  else if(b)b.remove();}
+/* 처음부터 선택된 기본값(순행·내 케이스)에만 「기본값」 꼬리표를 단다. 사용자가 다른 것을 고르면 사라진다.
+   꼬리표는 버튼 안에 미리 두고 hidden만 바꾼다 — 표시·숨김 때 버튼의 글자(「내 케이스 17」의 숫자 포함)를 건드리지 않는다. */
+function setDefBadge(el,on){if(!el)return;var b=el.querySelector('.defb');if(b)b.hidden=!on;}
 function paintDefBadges(){
   var mb=$('mode');if(mb)setDefBadge(mb.querySelector('[data-mode="fwd"]'),MODE==='fwd'&&!MODE_TOUCHED);
   var fb=$('p2');if(fb)setDefBadge(fb.querySelector('.seg [data-filter="fit"]'),S.filter==='fit'&&!FILTER_TOUCHED);}
