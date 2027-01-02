@@ -1,6 +1,6 @@
 {
  "schema_version": "1.4.0",
- "updated_at": "2027-01-02T07:34:00+09:00",
+ "updated_at": "2027-01-02T23:00:00+09:00",
  "edition": {
   "date": "2027-01-02",
   "weekday": "토",
@@ -1448,75 +1448,71 @@
    "theme_key": "th-ai-labor",
    "theme_label": "AI와 직무 재편",
    "region": "global",
-   "issue_id": "iss-ft-oecd-ai-junior-20270101",
+   "issue_id": "iss-ai-exposure-ranking-90pct-20270102",
    "category": "AI·직무",
-   "title": "경제학자 55%, 2027년 AI발 총고용 변화는 작을 것 — AI 감원 기업에서는 신입 타격이 47%",
-   "kicker": "큰 순감소 예상은 3%뿐 · AI 사용 기업 11%가 인원 감축 · 그중 AI가 주원인인 곳은 9%",
+   "title": "「AI가 일자리 90% 대체」는 가정이었다 — 노출 점수는 해고 확률이 아니다, 756개 직종 순위 주의",
+   "kicker": "점수는 Claude 사용에서 드러난 업무 비중 · Anthropic은 실업·임금에 눈에 띄는 영향 없다고 보고 · 신입 고용 약화는 별도 신호",
    "three_step": {
-    "what": "파이낸셜타임스 경제학자 조사와 OECD 기업 조사가 1월 1일 함께 정리됐다.",
-    "evidence": "주요 지역 경제학자의 약 55%는 2027년 AI가 전체 고용을 크게 바꾸지 않을 것으로 봤고, 큰 순감소를 예상한 응답은 3%에 그쳤다. 다만 총량 전망과 직무 진입의 변화는 다르다. OECD 조사에서 AI를 이미 쓰는 기업의 11%는 지난 1년간 인원을 줄였고, 그중 9%는 AI를 감축의 주된 이유로 꼽았다. AI가 감축에 기여한 기업에서는 47%가 경력 초기 직원이 더 큰 영향을 받았다고 답했고, 반대라고 답한 곳은 9%였다. 전체 일자리가 유지돼도 신입이 들어갈 문은 좁아질 수 있다는 뜻이다.",
-    "implication": "상담에서는 총고용 전망만이 아니라 희망 직무의 신입 채용이 실제로 열려 있는지 확인하게 하라."
+    "what": "AI 노출 순위를 둘러싼 검증이 1월 2일 나왔다.",
+    "evidence": "미국 직종 756개를 AI 노출도로 줄 세운 사이트 제작자는 12월 31일 AI가 2027년까지 일자리의 90%를 대체한다는 글을 올렸다. 그러나 사이트 자체는 90%를 계산에 넣은 가정이라고 밝히고, 노출 점수가 개인의 해고 가능성을 예측하지 않는다고 적었다. 점수의 바탕은 Anthropic의 Claude 사용 자료로, 어떤 직무의 일이 AI 사용에 얼마나 나타났는지를 잰 것이다. Anthropic은 12월 보고에서 AI가 미국 실업과 임금에 눈에 띄는 영향을 주지 않았다고 했지만, AI 노출 직종에서 신입 고용이 상대적으로 약해진 신호는 있다고 밝혔다. 노출도가 높다는 것과 일자리가 사라진다는 것은 같은 말이 아니다.",
+    "implication": "상담에서는 AI 노출 순위를 해고 확률로 읽지 말고, 희망 직무의 실제 신입 채용과 업무 변화를 따로 확인하게 하라."
    },
    "key_numbers": [
     {
-     "label": "총고용 변화 작을 것",
-     "value": "55%",
-     "delta": "경제학자 조사",
-     "period": "2027년 전망"
+     "label": "순위 대상 직종",
+     "value": "756개",
+     "delta": "미국 직종 코드",
+     "period": "2026년 12월 31일 게시"
     },
     {
-     "label": "큰 순감소 예상",
-     "value": "3%",
-     "delta": "경제학자 조사",
-     "period": "2027년 전망"
+     "label": "대체 주장",
+     "value": "90%",
+     "delta": "사이트에서는 가정으로 표기",
+     "period": "2027년"
     },
     {
-     "label": "신입 타격 더 큼",
-     "value": "47%",
-     "delta": "AI 관련 감축 기업",
-     "period": "2026년 OECD 조사"
+     "label": "실제 해고 확률",
+     "value": "없음",
+     "delta": "점수는 확률이 아님",
+     "period": "2027년 1월 2일 검증"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "%",
+    "unit": "개",
     "labels": [
-     "변화 작음",
-     "큰 순감소",
-     "신입 타격 큼"
+     "순위 대상 직종"
     ],
     "series": [
      {
       "name": "수치",
       "values": [
-       55,
-       3,
-       47
+       756
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "AI Industry Today(2027-01-01)가 전한 FT 조사와 OECD 조사. 표본과 기간이 서로 다르다.",
-    "source_id": "src_aiindustrytoday_ft_oecd_20270101"
+    "note": "Source Map(2027-01-02). 90%는 예측값이 아니라 사이트 계산의 가정이다.",
+    "source_id": "src_sourcemap_cooked_ranking_20270102"
    },
-   "counselor_question": "희망 직무의 신입 채용문이 실제로 열려 있는지 확인했나요?",
+   "counselor_question": "AI 노출 점수를 해고 확률로 읽고 있지 않나요?",
    "tags": [
-    "AI 고용",
-    "신입 채용",
-    "OECD",
+    "AI 노출",
+    "Anthropic",
+    "신입 고용",
     "AI와 직무"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_aiindustrytoday_ft_oecd_20270101",
-    "source_id": "src_aiindustrytoday_ft_oecd_20270101",
-    "source_name": "AI Industry Today",
-    "source_title": "Economists Expect Limited Aggregate AI Job Losses in 2027, While Employer Evidence Points to Junior-Worker Risk",
-    "source_url": "https://aiindustrytoday.com/news/ai-employment-economist-oecd-surveys-2027/",
-    "published_at": "2027-01-01",
+    "id": "src_sourcemap_cooked_ranking_20270102",
+    "source_id": "src_sourcemap_cooked_ranking_20270102",
+    "source_name": "Source Map",
+    "source_title": "A job ranking’s maker posted that AI will take over 90% of jobs by 2027. Their site, read a day later, saw “no evidence” employers were on course for it",
+    "source_url": "https://sourcemap.news/story/2027-01-02/cooked-job-ranking-rests-on-anthropic-march-study/",
+    "published_at": "2027-01-02",
     "license": {
      "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
      "type": "FACTS-ONLY",
@@ -1526,15 +1522,15 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2027-01-01",
-     "evidence": "AI Industry Today 기사(2027-01-01)를 직접 열람해 FT 경제학자 조사와 OECD 수치의 표본 차이를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
-     "attribution_text": "사실·수치 인용: AI Industry Today, “Economists Expect Limited Aggregate AI Job Losses in 2027, While Employer Evidence Points to Junior-Worker Risk” (1 January 2027)"
+     "verified_at": "2027-01-02",
+     "evidence": "Source Map 검증 기사(2027-01-02)를 직접 열람해 756개 직종, 90% 가정의 성격, Anthropic 보고의 한계를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: Source Map, “A job ranking’s maker posted that AI will take over 90% of jobs by 2027” (2 January 2027)"
     },
     "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
    },
    "edition": "global-2300",
-   "updated_at": "2027-01-01T23:00:00+09:00",
-   "run_id": "br-20270101-2300",
+   "updated_at": "2027-01-02T23:00:00+09:00",
+   "run_id": "br-20270102-2300",
    "labor_walk": true,
    "labor_walk_topic": "AI와 직무"
   },
@@ -1545,91 +1541,95 @@
    "theme_key": "th-ai-labor",
    "theme_label": "AI와 직무 재편",
    "region": "global",
-   "issue_id": "iss-california-ai-layoff-disclosure-20270101",
+   "issue_id": "iss-shecodes-tech-jobs-202612",
    "category": "AI·직무",
-   "title": "캘리포니아, 1월 1일부터 AI가 원인인 대규모 감원은 통지에 명시 — 75인 이상 사업장·50인 이상 감원",
-   "kicker": "자동화될 직무와 AI 종류까지 공개 · 채용 중단에는 적용 안 됨 · 주정부는 분기별 요약 공개",
+   "title": "테크 공고 13만2,166건 중 AI 요구 13%로 1위 — 신입 가능은 10%, 급여 공개는 14%뿐",
+   "kicker": "완전 원격 20% · 출근 60% · 신입 공고 연봉 중앙값 5만6,000달러, 리드급은 21만5,000달러",
    "three_step": {
-    "what": "캘리포니아 SB 951이 1월 1일 시행됐다.",
-    "evidence": "캘리포니아에서는 AI나 자동화가 전부 또는 상당 부분 원인이 된 감원·이전·해고의 통지 첫머리에 기술 대체로 인한 조치임을 적어야 한다. 통지에는 직무 유형과 근무지별 영향 인원, 자동화될 직무 기능, 사용될 AI나 자동화 시스템의 종류가 들어가야 한다. 적용 기준은 기존과 같이 근로자 75명 이상 사업장에서 30일 안에 50명 이상을 감원하는 경우이며 60일 전 서면 통지가 필요하다. 다만 AI 때문에 신규 채용만 멈추는 경우에는 이 공개 의무가 적용되지 않는다. 주 고용개발부는 통지 요약과 분기별 기술 대체 현황을 공개하고 2028년 1월 1일까지 의회에 보고해야 한다.",
-    "implication": "상담에서는 감원 사유가 구조조정인지 AI 대체인지, 통지에 적힌 직무가 무엇인지 확인하게 하라."
+    "what": "12월 테크 채용공고 집계가 1월 1일 공개됐다.",
+    "evidence": "SheCodes Jobs에 12월 한 달간 열려 있던 테크 공고는 14,142개 기업의 13만2,166건이었다. 가장 많이 요구된 기술은 AI로 전체의 13%에서 언급됐고 Python 11%, 보안 5%가 뒤를 이었다. 다만 신입에게 열린 공고는 수준이 확인된 공고의 10%에 그쳤고, 중간 경력 53%, 시니어 21%, 리드·매니저 16%였다. 급여를 공개한 공고도 14%뿐이라 연봉 중앙값은 공개한 공고만으로 계산됐다. 신입 공고의 연봉 중앙값은 5만6,000달러, 리드·매니저는 21만5,000달러였다. AI를 요구하는 공고가 늘어도 신입이 들어갈 공고와 급여 정보는 여전히 좁다.",
+    "implication": "상담에서는 AI 기술 요구와 함께 신입 가능 여부, 급여 공개 여부를 공고마다 나눠 확인하게 하라."
    },
    "key_numbers": [
     {
-     "label": "적용 사업장",
-     "value": "75명 이상",
-     "delta": "기존 기준 유지",
-     "period": "2027년 1월 1일 시행"
+     "label": "테크 공고",
+     "value": "132,166건",
+     "delta": "14,142개 기업",
+     "period": "2026년 12월"
     },
     {
-     "label": "감원 규모",
-     "value": "50명 이상",
-     "delta": "30일 이내",
-     "period": "2027년"
+     "label": "AI 요구",
+     "value": "13%",
+     "delta": "기술 요구 1위",
+     "period": "2026년 12월"
     },
     {
-     "label": "사전 통지",
-     "value": "60일",
-     "delta": "서면 통지",
-     "period": "2027년"
+     "label": "신입 가능",
+     "value": "10%",
+     "delta": "수준 확인 공고 기준",
+     "period": "2026년 12월"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "명",
+    "unit": "%",
     "labels": [
-     "사업장 기준",
-     "감원 기준"
+     "AI 요구",
+     "신입 가능",
+     "급여 공개",
+     "완전 원격"
     ],
     "series": [
      {
       "name": "수치",
       "values": [
-       75,
-       50
+       13,
+       10,
+       14,
+       20
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "AI News Round(2027-01-01). 채용 중단은 공개 대상이 아니다.",
-    "source_id": "src_ainewsround_california_20270101"
+    "note": "SheCodes Jobs(2027-01-01). 급여 중앙값은 급여 공개 공고만으로 계산했다.",
+    "source_id": "src_shecodes_tech_jobs_20270101"
    },
-   "counselor_question": "감원 통지에 AI가 원인으로 적혀 있는지 확인했나요?",
+   "counselor_question": "희망 공고가 신입에게 열려 있고 급여가 공개됐는지 확인했나요?",
    "tags": [
-    "캘리포니아",
-    "AI 감원",
-    "공개 의무",
+    "테크 채용",
+    "AI 기술",
+    "신입 공고",
     "AI와 직무"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_ainewsround_california_20270101",
-    "source_id": "src_ainewsround_california_20270101",
-    "source_name": "AI News Round",
-    "source_title": "California Now Requires Employers to Say When AI Caused a Layoff, One of Several State AI Laws Starting Today",
-    "source_url": "https://www.ainewsround.com/blog/california-ai-layoff-notices",
+    "id": "src_shecodes_tech_jobs_20270101",
+    "source_id": "src_shecodes_tech_jobs_20270101",
+    "source_name": "SheCodes Jobs",
+    "source_title": "Tech Jobs Report: January 2027",
+    "source_url": "https://www.shecodes.io/jobs/report/2027-01",
     "published_at": "2027-01-01",
     "license": {
-     "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
-     "type": "PRESS",
+     "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+     "type": "FACTS-ONLY",
      "url": null,
-     "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
      "attribution_required": true,
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2027-01-01",
-     "evidence": "AI News Round 기사(2027-01-01)를 직접 열람해 적용 기준과 공개 항목, 채용 중단 제외를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
-     "attribution_text": "사실·수치 인용: AI News Round, “California Now Requires Employers to Say When AI Caused a Layoff, One of Several State AI Laws Starting Today” (1 January 2027)"
+     "verified_at": "2027-01-02",
+     "evidence": "SheCodes Jobs 보고서(2027-01-01)를 직접 열람해 공고 수, AI 요구 비중, 신입·급여 공개 비중과 계산 범위를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: SheCodes Jobs, “Tech Jobs Report: January 2027” (1 January 2027)"
     },
     "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
    },
    "edition": "global-2300",
-   "updated_at": "2027-01-01T23:00:00+09:00",
-   "run_id": "br-20270101-2300",
+   "updated_at": "2027-01-02T23:00:00+09:00",
+   "run_id": "br-20270102-2300",
    "labor_walk": true,
    "labor_walk_topic": "AI와 직무"
   },
@@ -1640,73 +1640,73 @@
    "theme_key": "th-ai-labor",
    "theme_label": "AI와 직무 재편",
    "region": "global",
-   "issue_id": "iss-servicenow-meta-hiring-freeze-20261230",
+   "issue_id": "iss-openjob-ai-training-listings-20261231",
    "category": "AI·직무",
-   "title": "ServiceNow, AI로 2026년 채용 약 9,500명 건너뛰었다 — Meta는 열린 직무 6,000개 취소",
-   "kicker": "ServiceNow 인력은 약 29,000명으로 유지 · Meta 감원은 약 8,000명 별도 · 해고보다 채용 축소",
+   "title": "AI를 가르치는 일자리 공고 3,487건 — 전문가 공고 절반, 시간당 최소급 중앙값 87.50달러",
+   "kicker": "비전문가 공고 중앙값은 시간당 26달러 · 22개 플랫폼 집계 · 계약직 중심이라 고용 안정은 별도 확인",
    "three_step": {
-    "what": "월스트리트저널의 12월 30일 보도가 1월 1일 정리됐다.",
-    "evidence": "ServiceNow 최고경영자는 통상대로였다면 2026년에 약 9,500명을 더 뽑았겠지만 AI가 그 업무를 맡으면서 전체 인력이 약 29,000명 수준에 머물렀다고 밝혔다. Meta는 같은 해 약 8,000명을 감원한 것과 별도로, 채울 계획이던 열린 직무 6,000개를 취소한 것으로 보도됐다. 두 사례 모두 해고 발표만으로는 보이지 않는 채용 축소다. 공고가 사라지거나 정원이 늘지 않는 방식으로 AI 영향이 나타날 수 있어, 구직자는 기업의 전체 인원과 열린 직무의 변화를 함께 봐야 한다.",
-    "implication": "상담에서는 해고 소식만이 아니라 희망 기업의 열린 직무와 정원 변화까지 확인하게 하라."
+    "what": "AI 훈련·검수 공고 집계가 1월 2일 갱신됐다.",
+    "evidence": "OpenJob이 12월 31일 기준으로 모은 AI 훈련·검수 관련 열린 공고는 22개 플랫폼에서 3,487건이었다. 이 가운데 전문 지식을 요구하는 공고가 1,796건으로 절반을 넘었고, 공개된 시간당 최소급의 중앙값은 87.50달러였다. 나머지 비전문가 공고 1,691건은 급여가 공개된 경우 중앙값이 시간당 26달러였다. 금융·코딩·의료·소프트웨어처럼 AI가 압박하는 전문 분야의 지식이 오히려 AI를 가르치고 검수하는 일에서 값을 받는 셈이다. 다만 공고 수와 제시 단가가 실제 채용 인원이나 지속 기간을 뜻하지는 않으므로, 계약 형태와 지급 조건을 따로 봐야 한다.",
+    "implication": "상담에서는 AI 훈련 공고의 단가만이 아니라 계약 형태, 지급 기준, 지속 기간을 확인하게 하라."
    },
    "key_numbers": [
     {
-     "label": "ServiceNow 건너뛴 채용",
-     "value": "약 9,500명",
-     "delta": "인력은 약 29,000명 유지",
-     "period": "2026년"
+     "label": "AI 훈련 공고",
+     "value": "3,487건",
+     "delta": "22개 플랫폼",
+     "period": "2026년 12월 31일"
     },
     {
-     "label": "Meta 취소한 열린 직무",
-     "value": "6,000개",
-     "delta": "감원 약 8,000명과 별도",
-     "period": "2026년"
+     "label": "전문가 공고",
+     "value": "1,796건",
+     "delta": "최소급 중앙값 시간당 87.50달러",
+     "period": "2026년 12월 31일"
     },
     {
-     "label": "실제 채용 감소 총량",
-     "value": "없음",
-     "delta": "기업별 발표 기준",
-     "period": "2026년"
+     "label": "비전문가 공고",
+     "value": "1,691건",
+     "delta": "공개 급여 중앙값 시간당 26달러",
+     "period": "2026년 12월 31일"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "명",
+    "unit": "달러/시간",
     "labels": [
-     "ServiceNow 채용 축소",
-     "Meta 직무 취소"
+     "전문가 공고",
+     "비전문가 공고"
     ],
     "series": [
      {
       "name": "수치",
       "values": [
-       9500,
-       6000
+       87.5,
+       26
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "Vinayak Kapoor(2027-01-01)가 전한 WSJ 보도(2026-12-30). 기업 발표 기준이다.",
-    "source_id": "src_vinayakapoor_hiring_freeze_20270101"
+    "note": "OpenJob(2027-01-02 갱신). 공개된 시간당 최소급의 중앙값이며 실제 채용 규모가 아니다.",
+    "source_id": "src_openjob_ai_training_20270102"
    },
-   "counselor_question": "지원 기업의 열린 직무가 실제로 유지되는지 확인했나요?",
+   "counselor_question": "AI 훈련 공고의 계약 형태와 지급 조건을 확인했나요?",
    "tags": [
-    "ServiceNow",
-    "Meta",
-    "채용 축소",
+    "AI 훈련",
+    "데이터 검수",
+    "전문가 공고",
     "AI와 직무"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_vinayakapoor_hiring_freeze_20270101",
-    "source_id": "src_vinayakapoor_hiring_freeze_20270101",
-    "source_name": "Vinayak Kapoor",
-    "source_title": "AI This Week, 1 Jan: Hiring Freezes, Not Layoffs",
-    "source_url": "https://vinayakapoor.com/ai-hiring-freezes-not-layoffs/",
-    "published_at": "2027-01-01",
+    "id": "src_openjob_ai_training_20270102",
+    "source_id": "src_openjob_ai_training_20270102",
+    "source_name": "OpenJob",
+    "source_title": "AI and Jobs 2027: Jobs Lost in 2026, Jobs at Risk, New AI Jobs",
+    "source_url": "https://openjob.tech/ai-jobs-2027-report/",
+    "published_at": "2027-01-02",
     "license": {
      "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
      "type": "FACTS-ONLY",
@@ -1716,15 +1716,15 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2027-01-01",
-     "evidence": "Vinayak Kapoor 글(2027-01-01)을 직접 열람해 ServiceNow와 Meta의 채용 축소 수치를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
-     "attribution_text": "사실·수치 인용: Vinayak Kapoor, “AI This Week, 1 Jan: Hiring Freezes, Not Layoffs” (1 January 2027)"
+     "verified_at": "2027-01-02",
+     "evidence": "OpenJob 보고서(2027-01-02 갱신)를 직접 열람해 12월 31일 기준 공고 수와 전문가·비전문가 단가 중앙값의 계산 범위를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: OpenJob, “AI and Jobs 2027: Jobs Lost in 2026, Jobs at Risk, New AI Jobs” (2 January 2027)"
     },
     "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
    },
    "edition": "global-2300",
-   "updated_at": "2027-01-01T23:00:00+09:00",
-   "run_id": "br-20270101-2300",
+   "updated_at": "2027-01-02T23:00:00+09:00",
+   "run_id": "br-20270102-2300",
    "labor_walk": true,
    "labor_walk_topic": "AI와 직무"
   },
@@ -1735,75 +1735,75 @@
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
-   "issue_id": "iss-us-january-layoff-notices-202701",
+   "issue_id": "iss-turkiye-minwage-2027",
    "category": "해외 노동시장",
-   "title": "미국 1월 감원 통지 184건·17,961명 — Boeing 835명·Qualcomm 442명, 전부 AI 때문은 아니다",
-   "kicker": "2027년 첫 감원일 기준으로는 21,086명 집계도 · 계획은 바뀔 수 있음 · AI 사유 감원은 2026년 1~11월 142,393명",
+   "title": "튀르키예 최저임금 실수령 월 36,521리라로 30.08% 인상 — 물가 상승률과 같은 폭, 노조는 불참",
+   "kicker": "총액 월 42,966리라 · 노조 요구는 실수령 46,000리라 · 고용주 월 부담은 최대 53,170리라",
    "three_step": {
-    "what": "미국 감원 통지 집계가 12월 30일 보도됐다.",
-    "evidence": "2027년 1월에 감원이 예정된 미국 근로자는 통지 184건 기준 17,961명으로 집계됐다. Boeing은 1월 22일 835명, Qualcomm은 1월 12일 442명, Amazon은 캘리포니아 라푸엔테에서 1월 31일 94명의 감원이 예정된 것으로 보도됐다. 다만 모든 감원이 AI 때문이라고 확인된 것은 아니며, 기업의 계획과 개인별 마지막 근무일은 바뀔 수 있다. 다른 집계에서는 13개 주에서 첫 감원일이 2027년에 걸린 통지 234건·21,086명이 잡혔다. 한편 2026년 1~11월 미국 기업이 AI를 이유로 든 감원 계획은 142,393명으로 전년 같은 기간보다 160% 늘었다.",
-    "implication": "상담에서는 감원 통지의 날짜와 사유, 실제 마지막 근무일이 확정됐는지 나눠 확인하게 하라."
+    "what": "튀르키예 2027년 최저임금이 1월 1일 시행됐다.",
+    "evidence": "튀르키예 2027년 최저임금은 총액 기준 일 1,432.20리라, 월 42,966리라로 정해졌고 실수령액은 월 36,521.10리라다. 실수령 기준 인상률은 약 30.08%로, 11월 소비자물가 연간 상승률과 같은 폭이다. 식료품 물가는 31.50%로 평균보다 높아, 식비 비중이 큰 가구는 체감 구매력이 더 빨리 줄 수 있다. 근로자 대표가 참석하지 않은 회의에서 결정됐고, 노조총연맹은 실수령 46,000리라를 요구하며 수용할 수 없다고 밝혔다. 사회보험료 할인 혜택을 받지 못하는 고용주의 월 부담은 53,170.43리라까지 오른다.",
+    "implication": "튀르키예 취업 상담에서는 총액과 실수령액을 나눠 첫 급여 명세와 대조하게 하라."
    },
    "key_numbers": [
     {
-     "label": "1월 감원 예정",
-     "value": "17,961명",
-     "delta": "통지 184건",
-     "period": "2027년 1월"
+     "label": "실수령 최저임금",
+     "value": "월 36,521.10리라",
+     "delta": "30.08% 인상",
+     "period": "2027년 1월 1일 시행"
     },
     {
-     "label": "Boeing",
-     "value": "835명",
-     "delta": "1월 22일 예정",
-     "period": "2027년 1월"
+     "label": "총액 최저임금",
+     "value": "월 42,966리라",
+     "delta": "전국 단일 기준",
+     "period": "2027년"
     },
     {
-     "label": "AI 사유 감원 계획",
-     "value": "142,393명",
-     "delta": "전년 동기 대비 160% 증가",
-     "period": "2026년 1~11월"
+     "label": "노조 요구",
+     "value": "월 46,000리라",
+     "delta": "실수령 기준",
+     "period": "2027년"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "명",
+    "unit": "리라",
     "labels": [
-     "Boeing",
-     "Qualcomm",
-     "Amazon 라푸엔테"
+     "2026년 실수령",
+     "2027년 실수령",
+     "노조 요구"
     ],
     "series": [
      {
       "name": "수치",
       "values": [
-       835,
-       442,
-       94
+       28075.5,
+       36521.1,
+       46000
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "The Economic Times(2026-12-30). 통지 기준이며 계획은 바뀔 수 있다.",
-    "source_id": "src_economictimes_us_layoffs_20261230"
+    "note": "BSMNet(2026-12-25, 2027-01-01 갱신). 인상률은 11월 물가 상승률과 같은 폭이다.",
+    "source_id": "src_bsmnet_turkiye_minwage_20261225"
    },
-   "counselor_question": "감원 예정일과 사유가 확정됐는지 확인했나요?",
+   "counselor_question": "총액과 실수령액을 나눠 확인했나요?",
    "tags": [
-    "미국",
-    "감원 통지",
-    "Boeing",
+    "튀르키예",
+    "최저임금",
+    "실수령액",
     "해외 노동시장"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_economictimes_us_layoffs_20261230",
-    "source_id": "src_economictimes_us_layoffs_20261230",
-    "source_name": "The Economic Times",
-    "source_title": "From Qualcomm to Amazon, thousands of US workers may lose jobs in January 2027 amid AI-driven layoffs",
-    "source_url": "https://economictimes.indiatimes.com/news/international/world-news/from-qualcomm-to-amazon-thousands-of-us-workers-may-lose-jobs-in-january-2027-amid-ai-driven-layoffs/articleshow/137176246.cms",
-    "published_at": "2026-12-30",
+    "id": "src_bsmnet_turkiye_minwage_20261225",
+    "source_id": "src_bsmnet_turkiye_minwage_20261225",
+    "source_name": "BSMNet",
+    "source_title": "Türkiye's 2027 minimum wage: A 30 percent rise",
+    "source_url": "https://www.bsmnet.org/en/yazi/minimum-wage-in-the-official-gazette-a-30-percent-rise-level-with-price-increases--ulak-ai",
+    "published_at": "2026-12-25",
     "license": {
      "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
      "type": "PRESS",
@@ -1813,15 +1813,15 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2027-01-01",
-     "evidence": "The Economic Times 기사(2026-12-30)를 직접 열람해 통지 건수와 기업별 예정 인원, AI 사유 집계의 기간을 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
-     "attribution_text": "사실·수치 인용: The Economic Times, “From Qualcomm to Amazon, thousands of US workers may lose jobs in January 2027 amid AI-driven layoffs” (30 December 2026)"
+     "verified_at": "2027-01-02",
+     "evidence": "BSMNet 기사(2026-12-25)를 직접 열람해 총액·실수령액·인상률과 노조 요구, 고용주 부담을 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: BSMNet, “Türkiye's 2027 minimum wage: A 30 percent rise” (25 December 2026)"
     },
     "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
    },
    "edition": "global-2300",
-   "updated_at": "2027-01-01T23:00:00+09:00",
-   "run_id": "br-20270101-2300",
+   "updated_at": "2027-01-02T23:00:00+09:00",
+   "run_id": "br-20270102-2300",
    "labor_walk": true,
    "labor_walk_topic": "해외 노동시장"
   },
@@ -1832,73 +1832,73 @@
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
-   "issue_id": "iss-uk-employment-rights-20270101",
+   "issue_id": "iss-ireland-minwage-2027",
    "category": "해외 노동시장",
-   "title": "영국, 부당해고 청구 자격 2년에서 6개월로 단축 — 1월 1일 시행, 이전 근속도 산입",
-   "kicker": "노조 가입 권리 안내 의무 · 팁 정책은 근로자와 협의 · 괴롭힘·차별 공개를 막는 비밀유지 조항은 무효",
+   "title": "아일랜드 최저임금 시간당 14.94유로로 인상 — 24만 명 혜택, 생활임금안과는 시간당 44센트 차이",
+   "kicker": "인상폭은 79센트 · 생활임금 도입은 2029년으로 연기 · 전일제 기준 연 892유로 차이",
    "three_step": {
-    "what": "영국 고용권리법의 주요 변경이 1월 1일 시행됐다.",
-    "evidence": "영국 근로자는 1월 1일부터 같은 고용주 아래 6개월 연속 근무하면 부당해고를 청구할 수 있다. 종전 자격 기간은 2년이었고, 1월 1일 이전의 연속 근속도 자격 기간에 포함된다. 고용주는 근로자에게 노동조합 가입 권리를 알리는 새 안내문을 제공해야 하고, 팁 정책을 만들거나 바꿀 때는 노조·근로자 대표·근로자와 협의해야 한다. 직장 내 괴롭힘이나 차별을 주장하거나 공개하는 것을 막는 비밀유지 조항은 효력이 없어진다. 입사 초기 근로자일수록 근속 기간과 해고 절차를 함께 확인해야 하는 변화다.",
-    "implication": "영국 취업 상담에서는 입사 후 6개월 시점과 해고 절차, 노조 안내를 받았는지 확인하게 하라."
+    "what": "아일랜드 최저임금이 1월 1일 올랐다.",
+    "evidence": "아일랜드 전국 최저임금은 1월 1일부터 시간당 79센트 올라 14.94유로가 됐고, 저임금 근로자 24만 명 넘게 혜택을 받는다. 노조는 정부가 원래 약속한 생활임금 제도를 유지했다면 2027년 시간당 15.38유로가 됐을 것으로 추정한다. 새 최저임금과의 차이는 시간당 44센트로, 전일제 근로자 기준 주 17.16유로, 연 892.32유로다. 생활임금은 중위소득의 60%를 기준으로 2026년 도입 예정이었으나 2029년으로 미뤄졌고, 정부는 도입 일정 자체를 없앴다. 기업 단체는 인상 비용 부담을 우려했다.",
+    "implication": "아일랜드 취업 상담에서는 최저임금과 생활임금안을 구분하고 실제 근로시간 기준 월급을 계산하게 하라."
    },
    "key_numbers": [
     {
-     "label": "부당해고 자격",
-     "value": "6개월",
-     "delta": "종전 2년에서 단축",
+     "label": "새 최저임금",
+     "value": "시간당 14.94유로",
+     "delta": "79센트 인상",
      "period": "2027년 1월 1일 시행"
     },
     {
-     "label": "이전 근속",
-     "value": "산입",
-     "delta": "1월 1일 이전 근무 포함",
+     "label": "혜택 근로자",
+     "value": "24만 명 초과",
+     "delta": "저임금 근로자 기준",
      "period": "2027년"
     },
     {
-     "label": "팁 정책 협의",
-     "value": "의무",
-     "delta": "노조·대표·근로자와 협의",
-     "period": "2027년"
+     "label": "생활임금안과의 차이",
+     "value": "시간당 0.44유로",
+     "delta": "전일제 연 892.32유로",
+     "period": "2027년 추정"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "개월",
+    "unit": "유로/시간",
     "labels": [
-     "종전 자격",
-     "새 자격"
+     "새 최저임금",
+     "생활임금안 추정"
     ],
     "series": [
      {
       "name": "수치",
       "values": [
-       24,
-       6
+       14.94,
+       15.38
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "The Phoenix Newspaper(2027-01-01)가 전한 Acas 안내.",
-    "source_id": "src_phoenix_uk_rights_20270101"
+    "note": "Athens News(2027-01-02)가 전한 ICTU 추정. 생활임금안은 시행되지 않았다.",
+    "source_id": "src_athensnews_ireland_minwage_20270102"
    },
-   "counselor_question": "입사 후 6개월 자격 시점을 확인했나요?",
+   "counselor_question": "최저임금과 생활임금안을 구분해 계산했나요?",
    "tags": [
-    "영국",
-    "부당해고",
-    "고용권리법",
+    "아일랜드",
+    "최저임금",
+    "생활임금",
     "해외 노동시장"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_phoenix_uk_rights_20270101",
-    "source_id": "src_phoenix_uk_rights_20270101",
-    "source_name": "The Phoenix Newspaper",
-    "source_title": "Acas urge employers and workers to get to grips with major employment law changes",
-    "source_url": "https://thephoenixnewspaper.com/index.php/business-blog/acas-urge-employers-and-workers-to-get-to-grips-with-major-employment-law-changes.html",
-    "published_at": "2027-01-01",
+    "id": "src_athensnews_ireland_minwage_20270102",
+    "source_id": "src_athensnews_ireland_minwage_20270102",
+    "source_name": "Athens News",
+    "source_title": "Minimum wage increase leaves Ireland’s workers short of living wage",
+    "source_url": "https://www.athensnews.net/news/279535853/minimum-wage-increase-leaves-ireland-s-workers-short-of-living-wage",
+    "published_at": "2027-01-02",
     "license": {
      "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
      "type": "PRESS",
@@ -1908,108 +1908,112 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2027-01-01",
-     "evidence": "The Phoenix Newspaper 기사(2027-01-01)를 직접 열람해 부당해고 자격 기간과 노조·팁·비밀유지 조항 변경을 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
-     "attribution_text": "사실·수치 인용: The Phoenix Newspaper, “Acas urge employers and workers to get to grips with major employment law changes” (1 January 2027)"
+     "verified_at": "2027-01-02",
+     "evidence": "Athens News 기사(2027-01-02)를 직접 열람해 인상액·혜택 인원·생활임금안과의 차이를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: Athens News, “Minimum wage increase leaves Ireland’s workers short of living wage” (2 January 2027)"
     },
     "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
    },
    "edition": "global-2300",
-   "updated_at": "2027-01-01T23:00:00+09:00",
-   "run_id": "br-20270101-2300",
+   "updated_at": "2027-01-02T23:00:00+09:00",
+   "run_id": "br-20270102-2300",
    "labor_walk": true,
    "labor_walk_topic": "해외 노동시장"
   },
   {
    "id": "c14",
    "order": 14,
-   "track": "B",
+   "track": "A",
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
-   "issue_id": "iss-spain-courier-strike-20270101",
+   "issue_id": "iss-bulgaria-minwage-2027",
    "category": "해외 노동시장",
-   "title": "스페인 배달 라이더, 새해 33시간 전국 파업 — 주문 배정 시점부터 실제 거리 임금 요구",
-   "kicker": "세비야에서만 약 900명 참여 호출 · 야간·현금·악천후 수당 요구 · 알고리즘 기준 공개도 쟁점",
+   "title": "불가리아 최저임금 월 660유로로 6.4% 인상 — 물가 5.9%라 실수령 증가는 월 약 31유로",
+   "kicker": "영향 근로자 약 46만2,000명 · 실수령은 약 512유로 · EU에서 유로 기준 가장 낮은 수준",
    "three_step": {
-    "what": "스페인 음식 배달 라이더 파업이 1월 1일 시작됐다.",
-    "evidence": "스페인 음식 플랫폼 배달 근로자들은 1월 1일 자정부터 1월 2일 오전 9시까지 33시간 전국 파업에 들어갔다. Glovo·Uber Eats·Just Eat와 하청 배달업체 근로자가 대상이며, 세비야주에서만 약 900명이 참여 호출을 받은 것으로 노조가 추정했다. 요구는 주문이 배정된 순간부터 실제 이동 거리에 임금을 지급하고, 야간·현금 취급·위험·고층·악천후 배달에 수당을 붙이며, 주문 배정과 평가에 쓰이는 알고리즘 기준을 공개하라는 것이다. 다만 앱 전체 중단이나 독립적인 참여 인원은 발표되지 않았고, 다른 노조 일부는 파업을 지지하지 않았다.",
-    "implication": "플랫폼 노동 상담에서는 임금 산정 시작 시점과 이동 거리, 알고리즘 평가 기준을 확인하게 하라."
+    "what": "불가리아 최저임금이 1월 1일 올랐다.",
+    "evidence": "불가리아 전일제 최저임금은 1월 1일부터 세전 월 660유로로, 지난해 620.20유로보다 39.80유로, 6.4% 올랐다. 시간당 하한은 3.74유로에서 3.98유로가 됐다. 사회보험·건강보험 기여금과 소득세를 떼면 실수령액은 약 512유로로 지난해 약 481유로보다 월 31유로가량 늘어난다. 같은 기간 물가가 5.9% 올라 인상분의 대부분은 가격 상승을 메우는 수준이다. 영향받는 근로자는 약 46만2,000명으로 추정되며, 불가리아 최저임금은 유로로 표시하면 EU 국가 중 여전히 가장 낮다.",
+    "implication": "불가리아 취업 상담에서는 세전 최저임금과 실수령액, 물가 상승을 함께 계산하게 하라."
    },
    "key_numbers": [
     {
-     "label": "파업 시간",
-     "value": "33시간",
-     "delta": "1월 1일 자정~1월 2일 오전 9시",
-     "period": "2027년 1월"
+     "label": "세전 최저임금",
+     "value": "월 660유로",
+     "delta": "6.4% 인상",
+     "period": "2027년 1월 1일 시행"
     },
     {
-     "label": "세비야 참여 호출",
-     "value": "약 900명",
-     "delta": "노조 추정",
-     "period": "2027년 1월"
+     "label": "실수령액",
+     "value": "약 월 512유로",
+     "delta": "지난해 약 481유로",
+     "period": "2027년"
     },
     {
-     "label": "독립 참여 인원",
-     "value": "없음",
-     "delta": "발표되지 않음",
-     "period": "2027년 1월"
+     "label": "영향 근로자",
+     "value": "약 462,000명",
+     "delta": "정부 결정 당시 보도 기준",
+     "period": "2027년"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "시간",
+    "unit": "유로",
     "labels": [
-     "파업 시간"
+     "2026년 세전",
+     "2027년 세전",
+     "2027년 실수령"
     ],
     "series": [
      {
       "name": "수치",
       "values": [
-       33
+       620.2,
+       660,
+       512
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "ShareDot(2026-12-31). 참여 인원은 노조 추정이며 독립 집계는 없다.",
-    "source_id": "src_sharedot_spain_couriers_20261231"
+    "note": "Bulgaria in Numbers(2027-01-02). 실수령액은 기사 계산값이다.",
+    "source_id": "src_bulgariainnumbers_minwage_20270102"
    },
-   "counselor_question": "임금이 주문 배정 시점부터 계산되는지 확인했나요?",
+   "counselor_question": "세전 금액과 실수령액을 나눠 확인했나요?",
    "tags": [
-    "스페인",
-    "배달 라이더",
-    "파업",
+    "불가리아",
+    "최저임금",
+    "실수령액",
     "해외 노동시장"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_sharedot_spain_couriers_20261231",
-    "source_id": "src_sharedot_spain_couriers_20261231",
-    "source_name": "ShareDot",
-    "source_title": "Spain's couriers launch 33-hour New Year strike",
-    "source_url": "https://sharedot.com/story/uitm_676e5145393a445d93865e10b33aa56e/spain-s-couriers-launch-33-hour-new-year-strike",
-    "published_at": "2026-12-31",
+    "id": "src_bulgariainnumbers_minwage_20270102",
+    "source_id": "src_bulgariainnumbers_minwage_20270102",
+    "source_name": "Bulgaria in Numbers",
+    "source_title": "Bulgaria's minimum wage is now €660, but higher prices have already taken most of the raise",
+    "source_url": "https://bulgariainnumbers.eu/articles/minimum-wage-2027/",
+    "published_at": "2027-01-02",
     "license": {
-     "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
-     "type": "PRESS",
-     "url": null,
-     "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "name": "CC BY 4.0 (Creative Commons Attribution 4.0 International)",
+     "type": "CC-BY-4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "scope": "기사 본문·차트(사진 제외 — 사진은 Sharon Hahn Darlin, CC BY 2.0, Wikimedia Commons)",
      "attribution_required": true,
-     "commercial_use": "unknown",
-     "modification": "not_allowed",
+     "commercial_use": "allowed",
+     "modification": "allowed",
      "verified": true,
-     "verified_at": "2027-01-01",
-     "evidence": "ShareDot 기사(2026-12-31)를 직접 열람해 파업 시간·요구 사항·참여 추정의 출처를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
-     "attribution_text": "사실·수치 인용: ShareDot, “Spain's couriers launch 33-hour New Year strike” (31 December 2026)"
+     "verified_at": "2027-01-02",
+     "evidence": "Bulgaria in Numbers 기사(2027-01-02) 하단 저작권 안내에서 「The text and charts in this article are licensed under CC BY 4.0. Please credit Bulgaria in Numbers with a link to this page.」를 직접 확인했다(2027-01-02 열람). 사진은 별도 CC BY 2.0(Sharon Hahn Darlin, Wikimedia Commons)이라 쓰지 않았다.",
+     "attribution_text": "출처: Bulgaria in Numbers, “Bulgaria's minimum wage is now €660, but higher prices have already taken most of the raise” (2027년 1월 2일), CC BY 4.0. 한국어 요약·도표 재작성."
     },
-    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+    "usage": "CC BY 4.0에 따라 사실·수치를 한국어로 요약하고 출처를 표기했다. 차트는 수치를 도표로 다시 그렸으며 사진은 쓰지 않았다."
    },
    "edition": "global-2300",
-   "updated_at": "2027-01-01T23:00:00+09:00",
-   "run_id": "br-20270101-2300",
+   "updated_at": "2027-01-02T23:00:00+09:00",
+   "run_id": "br-20270102-2300",
    "labor_walk": true,
    "labor_walk_topic": "해외 노동시장"
   },
@@ -2020,95 +2024,93 @@
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
-   "issue_id": "iss-singapore-ep-salary-20270101",
+   "issue_id": "iss-belgium-pension-malus-2027",
    "category": "해외 노동시장",
-   "title": "싱가포르 취업패스 신규 신청 급여 하한 월 6,000싱가포르달러로 인상 — 45세 이상은 11,500달러",
-   "kicker": "금융서비스는 6,600~12,700달러 · 갱신은 2028년 만료분부터 · COMPASS 40점도 별도 필요",
+   "title": "벨기에 조기연금, 경력 1년 인정 기준 104일에서 156일로 — 요건 못 채우면 연금 최대 연 5% 영구 감액",
+   "kicker": "35년·총 7,020일 필요 · 60세 조기연금은 42년 각 234일 근무 시 가능 · 법정 연령은 66세 유지",
    "three_step": {
-    "what": "싱가포르 취업패스 급여 기준이 1월 1일 바뀌었다.",
-    "evidence": "싱가포르 취업패스 신규 신청자는 1월 1일부터 연령별 급여 하한을 충족해야 한다. 23세 이하는 월 6,000싱가포르달러, 45세 이상은 11,500달러이며 금융서비스는 6,600달러에서 12,700달러까지 높아진다. 종전 하한은 각각 5,600달러와 10,700달러였다. 기존 패스 갱신은 만료일이 2028년 1월 1일 이후인 경우부터 새 하한이 적용돼, 2027년에 만료되는 패스는 종전 표를 쓴다. 급여 하한을 넘어도 COMPASS 평가에서 원칙적으로 40점이 필요하므로, 제시 급여만으로 승인 가능성을 판단해서는 안 된다.",
-    "implication": "싱가포르 취업 상담에서는 연령별 급여 하한과 COMPASS 점수를 따로 확인하게 하라."
+    "what": "벨기에 연금 개혁이 1월 1일 시행됐다.",
+    "evidence": "벨기에에서는 1월 1일부터 조기연금의 가장 이른 개시 시점을 계산할 때 경력 1년으로 인정받는 기준이 원칙적으로 근무·인정일 104일에서 156일로 늘었다. 감액을 피하려면 156일 이상인 경력 35년과 전체 경력 근무일 7,020일을 모두 채워야 한다. 요건을 못 채우고 일찍 받으면 조기 개시 1년마다 출생 연도에 따라 2~5%가 영구 감액되며, 법정 연령에 도달해도 원래 금액으로 돌아가지 않는다. 한편 42년 동안 매년 234일 이상 실제로 근무한 사람은 60세 조기연금 경로가 새로 열렸다. 법정 은퇴연령은 66세로 바뀌지 않았다.",
+    "implication": "벨기에 취업·은퇴 상담에서는 경력 연수만이 아니라 연도별 근무일 수를 확인하게 하라."
    },
    "key_numbers": [
     {
-     "label": "23세 이하 하한",
-     "value": "월 6,000싱가포르달러",
-     "delta": "종전 5,600달러",
-     "period": "2027년 1월 1일 신규 신청"
+     "label": "경력 1년 인정 기준",
+     "value": "156일",
+     "delta": "종전 104일에서 상향",
+     "period": "2027년 1월 1일 시행"
     },
     {
-     "label": "45세 이상 하한",
-     "value": "월 11,500싱가포르달러",
-     "delta": "종전 10,700달러",
+     "label": "감액 회피 요건",
+     "value": "35년·7,020일",
+     "delta": "두 요건 모두 필요",
      "period": "2027년"
     },
     {
-     "label": "금융서비스 하한",
-     "value": "월 6,600싱가포르달러",
-     "delta": "45세 이상 12,700달러",
+     "label": "최대 감액률",
+     "value": "연 5%",
+     "delta": "1975년 이후 출생 기준",
      "period": "2027년"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "싱가포르달러",
+    "unit": "일",
     "labels": [
-     "23세 이하",
-     "45세 이상",
-     "금융 23세 이하",
-     "금융 45세 이상"
+     "종전 인정 기준",
+     "새 인정 기준",
+     "60세 경로 연 근무일"
     ],
     "series": [
      {
       "name": "수치",
       "values": [
-       6000,
-       11500,
-       6600,
-       12700
+       104,
+       156,
+       234
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "Alpha Manpower(2027-01-01). 신규 신청 기준이며 갱신 적용 시점은 다르다.",
-    "source_id": "src_alphamanpower_singapore_ep_20270101"
+    "note": "The Red Star Tribune(2027-01-01). 2027년 2월 1일 전 수급 자격자는 감액 대상이 아니다.",
+    "source_id": "src_redstartribune_belgium_pension_20270101"
    },
-   "counselor_question": "연령별 급여 하한과 COMPASS 점수를 나눠 확인했나요?",
+   "counselor_question": "경력 연도별 근무일 수를 확인했나요?",
    "tags": [
-    "싱가포르",
-    "취업패스",
-    "급여 하한",
+    "벨기에",
+    "조기연금",
+    "연금 감액",
     "해외 노동시장"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_alphamanpower_singapore_ep_20270101",
-    "source_id": "src_alphamanpower_singapore_ep_20270101",
-    "source_name": "Alpha Manpower",
-    "source_title": "EP salary and COMPASS changes: 1 Jan 2027 to 1 Jan 2028",
-    "source_url": "https://www.alphamanpower.com.sg/guides/ep-compass-2027-changes/",
+    "id": "src_redstartribune_belgium_pension_20270101",
+    "source_id": "src_redstartribune_belgium_pension_20270101",
+    "source_name": "The Red Star Tribune",
+    "source_title": "Belgium Pension Reform Starts: Early Retirement Now Costs More",
+    "source_url": "https://theredstartribune.com/2027/01/01/belgium-pension-reform-january-2027-early-retirement-penalty/",
     "published_at": "2027-01-01",
     "license": {
-     "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
-     "type": "FACTS-ONLY",
+     "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "type": "PRESS",
      "url": null,
-     "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+     "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
      "attribution_required": true,
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2027-01-01",
-     "evidence": "Alpha Manpower 안내(2027-01-01)를 직접 열람해 신규 신청과 갱신의 적용 시점, 연령별 하한을 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
-     "attribution_text": "사실·수치 인용: Alpha Manpower, “EP salary and COMPASS changes: 1 Jan 2027 to 1 Jan 2028” (1 January 2027)"
+     "verified_at": "2027-01-02",
+     "evidence": "The Red Star Tribune 기사(2027-01-01)를 직접 열람해 156일 기준, 감액 요건과 출생 연도별 감액률을 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: The Red Star Tribune, “Belgium Pension Reform Starts: Early Retirement Now Costs More” (1 January 2027)"
     },
     "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
    },
    "edition": "global-2300",
-   "updated_at": "2027-01-01T23:00:00+09:00",
-   "run_id": "br-20270101-2300",
+   "updated_at": "2027-01-02T23:00:00+09:00",
+   "run_id": "br-20270102-2300",
    "labor_walk": true,
    "labor_walk_topic": "해외 노동시장"
   },
@@ -2119,75 +2121,75 @@
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
-   "issue_id": "iss-colombia-minwage-20270101",
+   "issue_id": "iss-denmark-work-permit-2027",
    "category": "해외 노동시장",
-   "title": "콜롬비아 최저임금 월 1,927,746페소로 10.1% 인상 — 교통수당 포함하면 2,222,000페소",
-   "kicker": "교통수당은 18.13% 인상 · 최저임금 2배 이하 근로자가 대상 · 2022년 이후 첫 노사정 합의",
+   "title": "덴마크 새 취업허가 연봉 하한 33만3,000크로네 — 단, 지정 16개국 국적만, 한국은 목록에 없다",
+   "kicker": "일반 급여 하한은 57만1,000크로네 · 단체협약 적용 직무와 인증 고용주 필요 · 신청 수수료 6,395크로네",
    "three_step": {
-    "what": "콜롬비아 최저임금이 1월 1일 인상됐다.",
-    "evidence": "콜롬비아 월 최저임금은 2026년 1,750,905페소에서 2027년 1,927,746페소로 10.1% 올랐다. 최저임금의 2배 이하를 받는 근로자에게 지급되는 교통수당은 249,095페소에서 294,254페소로 18.13% 인상돼, 두 금액을 모두 받는 최저임금 근로자의 월 합계는 2,222,000페소가 된다. 이번 인상은 정부·사용자·대부분의 노조가 12월 15일 합의한 것으로, 노사정 임금위원회에서 합의가 이뤄진 것은 2022년 이후 처음이다. 다만 교통수당은 모든 근로자에게 자동 지급되는 금액이 아니므로 급여 명세에서 분리해 확인해야 한다.",
-    "implication": "콜롬비아 취업 상담에서는 기본급과 교통수당을 나눠 실제 월 수령액을 확인하게 하라."
+    "what": "덴마크 취업허가 급여 기준이 1월 1일 바뀌었다.",
+    "evidence": "덴마크에서는 1월 1일부터 단체협약 적용 직무에 대해 연봉 33만3,000크로네를 하한으로 하는 새 취업허가 경로가 열렸다. 다만 신청자는 지정된 16개국 중 한 나라의 국적이어야 하고, 고용주는 사전 인증을 받아야 하며, 직무는 단체협약 적용을 받아야 한다. 한국 국적은 지정 목록에 없어 이 경로를 그대로 쓸 수 없다. 국적 제한이 없는 일반 급여 하한 경로는 연봉 57만1,000크로네, 보완 경로는 46만2,000크로네다. 취업 관련 신청 수수료는 6,395크로네로 내렸다. 연봉 숫자만 보고 지원 가능 여부를 판단하면 안 되는 이유다.",
+    "implication": "덴마크 취업 상담에서는 연봉 하한보다 국적 목록, 고용주 인증, 단체협약 적용 여부를 먼저 확인하게 하라."
    },
    "key_numbers": [
     {
-     "label": "월 최저임금",
-     "value": "1,927,746페소",
-     "delta": "10.1% 인상",
+     "label": "새 경로 연봉 하한",
+     "value": "333,000크로네",
+     "delta": "지정 16개국 국적만",
      "period": "2027년 1월 1일 시행"
     },
     {
-     "label": "교통수당",
-     "value": "294,254페소",
-     "delta": "18.13% 인상",
+     "label": "일반 경로 연봉 하한",
+     "value": "571,000크로네",
+     "delta": "국적 제한 없음",
      "period": "2027년"
     },
     {
-     "label": "합계",
-     "value": "2,222,000페소",
-     "delta": "수당 대상자 기준",
+     "label": "신청 수수료",
+     "value": "6,395크로네",
+     "delta": "종전 6,810크로네에서 인하",
      "period": "2027년"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "페소",
+    "unit": "크로네",
     "labels": [
-     "2026년 최저임금",
-     "2027년 최저임금",
-     "2027년 합계"
+     "단체협약 경로",
+     "보완 경로",
+     "일반 경로"
     ],
     "series": [
      {
       "name": "수치",
       "values": [
-       1750905,
-       1927746,
-       2222000
+       333000,
+       462000,
+       571000
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "Medellin Consultant(2027-01-01 전후 정리). 합계는 교통수당 대상자 기준이다.",
-    "source_id": "src_medellinconsultant_colombia_20270101"
+    "note": "VisaMind(2027-01-02). 새 경로는 국적·고용주 인증·단체협약 요건을 모두 충족해야 한다.",
+    "source_id": "src_visamind_denmark_permit_20270102"
    },
-   "counselor_question": "기본급과 교통수당을 나눠 확인했나요?",
+   "counselor_question": "국적 목록과 고용주 인증 여부를 먼저 확인했나요?",
    "tags": [
-    "콜롬비아",
-    "최저임금",
-    "교통수당",
+    "덴마크",
+    "취업허가",
+    "연봉 하한",
     "해외 노동시장"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_medellinconsultant_colombia_20270101",
-    "source_id": "src_medellinconsultant_colombia_20270101",
-    "source_name": "Medellin Consultant",
-    "source_title": "Colombia Minimum Wage 2027: COP 1,927,746 (+10.1%) and What It Changes",
-    "source_url": "https://medellinconsultant.com/insights/colombia-minimum-wage-2027",
-    "published_at": "2027-01-01",
+    "id": "src_visamind_denmark_permit_20270102",
+    "source_id": "src_visamind_denmark_permit_20270102",
+    "source_name": "VisaMind",
+    "source_title": "Denmark’s 2027 work-pay thresholds and SIRI fees took effect 1 January",
+    "source_url": "https://www.visamind.com/en/updates/denmark-work-permit-salary-thresholds-fees-2027",
+    "published_at": "2027-01-02",
     "license": {
      "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
      "type": "FACTS-ONLY",
@@ -2197,15 +2199,15 @@
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2027-01-01",
-     "evidence": "Medellin Consultant 글(2027-01-01 기준)을 직접 열람해 최저임금·교통수당·합의 경위를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
-     "attribution_text": "사실·수치 인용: Medellin Consultant, “Colombia Minimum Wage 2027: COP 1,927,746 (+10.1%) and What It Changes” (1 January 2027)"
+     "verified_at": "2027-01-02",
+     "evidence": "VisaMind 안내(2027-01-02)를 직접 열람해 경로별 연봉 하한과 국적·인증·단체협약 요건, 수수료를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: VisaMind, “Denmark’s 2027 work-pay thresholds and SIRI fees took effect 1 January” (2 January 2027)"
     },
     "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
    },
    "edition": "global-2300",
-   "updated_at": "2027-01-01T23:00:00+09:00",
-   "run_id": "br-20270101-2300",
+   "updated_at": "2027-01-02T23:00:00+09:00",
+   "run_id": "br-20270102-2300",
    "labor_walk": true,
    "labor_walk_topic": "해외 노동시장"
   },
@@ -2216,93 +2218,89 @@
    "theme_key": "th-global-labor",
    "theme_label": "해외 노동시장",
    "region": "global",
-   "issue_id": "iss-us-paid-leave-maryland-20270101",
+   "issue_id": "iss-uttarakhand-transport-strike-20270102",
    "category": "해외 노동시장",
-   "title": "미국 메릴랜드, 유급 가족·의료휴가 기여금 징수 시작 — 임금 0.9%를 노사가 절반씩, 급여는 2028년부터",
-   "kicker": "12개 주와 워싱턴DC가 2027년 요율 공개 · 콜로라도는 0.88%에서 0.86%로 인하 · 뉴욕 근로자 부담 연 상한 451.81달러",
+   "title": "인도 우타라칸드 교통 무기한 파업 — 도로공사 직원 3개월 급여 체불이 쟁점, 차량세 5% 인상 철회 요구",
+   "kicker": "4일 보이콧 뒤 택시·버스·트럭 단체 합류 · 구급차와 우유·LPG 차량은 제외 · 참여 인원은 없음",
    "three_step": {
-    "what": "미국 주별 유급휴가 기여율이 12월 31일 정리됐다.",
-    "evidence": "미국 메릴랜드주는 1월 1일 지급 임금부터 유급 가족·의료휴가 기여금을 처음 징수한다. 요율은 사회보장 임금 상한까지 임금의 0.9%이며 고용주와 근로자가 각각 0.45%씩 부담한다. 다만 실제 휴가 급여는 2028년부터 시작돼, 2027년은 기여만 먼저 내는 해다. 2027년 요율을 공개한 곳은 12개 주와 워싱턴DC이며, 콜로라도는 0.88%에서 0.86%로 내렸고 뉴욕 근로자 기여율은 임금의 0.452%, 연 상한은 451.81달러다. 주마다 부담 주체와 급여 개시 시점이 달라 급여 명세의 공제 항목만으로 혜택을 판단해서는 안 된다.",
-    "implication": "미국 취업 상담에서는 기여금 공제와 실제 휴가 급여 개시 시점을 나눠 확인하게 하라."
+    "what": "인도 우타라칸드 교통 파업이 1월 2일 확대됐다.",
+    "evidence": "인도 우타라칸드에서는 1월 2일부터 버스·택시·오토·트럭 단체가 무기한 운행 중단에 들어갔다. 주 도로공사 직원들이 3개월 치 급여 체불과 퇴직 관련 지급, 버스 부품 부족을 이유로 나흘간 업무를 거부한 데 이어, 민간 운송 단체까지 합류한 것이다. 운송 단체는 연간 차량세 5% 인상 철회와 재해 피해 차량 소유자에 대한 1년 세금 면제, GPS 관련 규정 폐지 등을 요구한다. 구급차와 우유·액화석유가스 공급 차량은 중단 대상에서 제외됐다. 참여 인원과 운행 중단 규모에 대한 독립 집계는 발표되지 않았다.",
+    "implication": "플랫폼·운송 노동 상담에서는 임금 체불 기간과 세금·수수료 부담이 실제 소득에 미치는 영향을 나눠 확인하게 하라."
    },
    "key_numbers": [
     {
-     "label": "메릴랜드 기여율",
-     "value": "0.9%",
-     "delta": "노사 각 0.45%",
-     "period": "2027년 1월 1일 징수 시작"
+     "label": "급여 체불",
+     "value": "3개월",
+     "delta": "도로공사 직원 주장",
+     "period": "2027년 1월 2일"
     },
     {
-     "label": "메릴랜드 급여 개시",
-     "value": "2028년",
-     "delta": "2027년은 기여만 징수",
-     "period": "2028년"
-    },
-    {
-     "label": "콜로라도 기여율",
-     "value": "0.86%",
-     "delta": "종전 0.88%에서 인하",
+     "label": "차량세 인상",
+     "value": "연 5%",
+     "delta": "철회 요구 대상",
      "period": "2027년"
+    },
+    {
+     "label": "참여 인원",
+     "value": "없음",
+     "delta": "독립 집계 발표 없음",
+     "period": "2027년 1월 2일"
     }
    ],
    "chart_data": {
     "type": "bar",
-    "unit": "%",
+    "unit": "개월",
     "labels": [
-     "메릴랜드",
-     "콜로라도",
-     "뉴욕 근로자"
+     "급여 체불 기간"
     ],
     "series": [
      {
       "name": "수치",
       "values": [
-       0.9,
-       0.86,
-       0.452
+       3
       ],
       "emphasis": true
      }
     ],
     "reference_value": null,
-    "note": "Reference Source(2026-12-31). 주별 부담 주체와 상한이 서로 다르다.",
-    "source_id": "src_referencesource_paid_leave_20261231"
+    "note": "PRD Connect(2027-01-02). 참여 인원의 독립 집계는 없다.",
+    "source_id": "src_prduttarakhand_transport_strike_20270102"
    },
-   "counselor_question": "기여금 공제와 급여 개시 시점을 나눠 확인했나요?",
+   "counselor_question": "임금 체불과 운행 비용 부담을 나눠 확인했나요?",
    "tags": [
-    "미국",
-    "유급휴가",
-    "메릴랜드",
+    "인도",
+    "교통 파업",
+    "임금 체불",
     "해외 노동시장"
    ],
    "ncs": [
     "직업상담서비스"
    ],
    "source": {
-    "id": "src_referencesource_paid_leave_20261231",
-    "source_id": "src_referencesource_paid_leave_20261231",
-    "source_name": "Reference Source",
-    "source_title": "Paid family leave contribution rates for 2027, state by state",
-    "source_url": "https://referencesource.org/news/paid-family-leave-rates-2027/",
-    "published_at": "2026-12-31",
+    "id": "src_prduttarakhand_transport_strike_20270102",
+    "source_id": "src_prduttarakhand_transport_strike_20270102",
+    "source_name": "PRD Connect",
+    "source_title": "Indefinite Chakka Jam of Roadways, Private Buses, Taxis & Autos Across Uttarakhand from Today",
+    "source_url": "https://prduttarakhand.online/en/news/516f217f-d84c-45c6-af36-ee1d283e81ee",
+    "published_at": "2027-01-02",
     "license": {
-     "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
-     "type": "FACTS-ONLY",
+     "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+     "type": "PRESS",
      "url": null,
-     "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+     "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
      "attribution_required": true,
      "commercial_use": "unknown",
      "modification": "not_allowed",
      "verified": true,
-     "verified_at": "2027-01-01",
-     "evidence": "Reference Source 정리(2026-12-31)를 직접 열람해 메릴랜드 징수 개시와 급여 개시 시점, 주별 요율을 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
-     "attribution_text": "사실·수치 인용: Reference Source, “Paid family leave contribution rates for 2027, state by state” (31 December 2026)"
+     "verified_at": "2027-01-02",
+     "evidence": "PRD Connect 기사(2027-01-02)를 직접 열람해 파업 확대 경위, 급여 체불 기간, 요구 사항과 제외 차량을 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+     "attribution_text": "사실·수치 인용: PRD Connect, “Indefinite Chakka Jam of Roadways, Private Buses, Taxis & Autos Across Uttarakhand from Today” (2 January 2027)"
     },
     "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
    },
    "edition": "global-2300",
-   "updated_at": "2027-01-01T23:00:00+09:00",
-   "run_id": "br-20270101-2300",
+   "updated_at": "2027-01-02T23:00:00+09:00",
+   "run_id": "br-20270102-2300",
    "labor_walk": true,
    "labor_walk_topic": "해외 노동시장"
   }
@@ -2317,9 +2315,9 @@
   },
   "global-2300": {
    "status": "ok",
-   "updated_at": "2027-01-01T23:00:00+09:00",
-   "last_ok": "2027-01-01",
-   "run_id": "br-20270101-2300"
+   "updated_at": "2027-01-02T23:00:00+09:00",
+   "last_ok": "2027-01-02",
+   "run_id": "br-20270102-2300"
   }
  },
  "sources": [
@@ -2500,11 +2498,33 @@
    "usage": "사실·수치만 새로 쓴 요약. 원문 문장 복제·번역 없음."
   },
   {
-   "id": "src_aiindustrytoday_ft_oecd_20270101",
-   "source_id": "src_aiindustrytoday_ft_oecd_20270101",
-   "source_name": "AI Industry Today",
-   "source_title": "Economists Expect Limited Aggregate AI Job Losses in 2027, While Employer Evidence Points to Junior-Worker Risk",
-   "source_url": "https://aiindustrytoday.com/news/ai-employment-economist-oecd-surveys-2027/",
+   "id": "src_sourcemap_cooked_ranking_20270102",
+   "source_id": "src_sourcemap_cooked_ranking_20270102",
+   "source_name": "Source Map",
+   "source_title": "A job ranking’s maker posted that AI will take over 90% of jobs by 2027. Their site, read a day later, saw “no evidence” employers were on course for it",
+   "source_url": "https://sourcemap.news/story/2027-01-02/cooked-job-ranking-rests-on-anthropic-march-study/",
+   "published_at": "2027-01-02",
+   "license": {
+    "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+    "type": "FACTS-ONLY",
+    "url": null,
+    "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2027-01-02",
+    "evidence": "Source Map 검증 기사(2027-01-02)를 직접 열람해 756개 직종, 90% 가정의 성격, Anthropic 보고의 한계를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: Source Map, “A job ranking’s maker posted that AI will take over 90% of jobs by 2027” (2 January 2027)"
+   },
+   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+  },
+  {
+   "id": "src_shecodes_tech_jobs_20270101",
+   "source_id": "src_shecodes_tech_jobs_20270101",
+   "source_name": "SheCodes Jobs",
+   "source_title": "Tech Jobs Report: January 2027",
+   "source_url": "https://www.shecodes.io/jobs/report/2027-01",
    "published_at": "2027-01-01",
    "license": {
     "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
@@ -2515,18 +2535,106 @@
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2027-01-01",
-    "evidence": "AI Industry Today 기사(2027-01-01)를 직접 열람해 FT 경제학자 조사와 OECD 수치의 표본 차이를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
-    "attribution_text": "사실·수치 인용: AI Industry Today, “Economists Expect Limited Aggregate AI Job Losses in 2027, While Employer Evidence Points to Junior-Worker Risk” (1 January 2027)"
+    "verified_at": "2027-01-02",
+    "evidence": "SheCodes Jobs 보고서(2027-01-01)를 직접 열람해 공고 수, AI 요구 비중, 신입·급여 공개 비중과 계산 범위를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: SheCodes Jobs, “Tech Jobs Report: January 2027” (1 January 2027)"
    },
    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
   },
   {
-   "id": "src_ainewsround_california_20270101",
-   "source_id": "src_ainewsround_california_20270101",
-   "source_name": "AI News Round",
-   "source_title": "California Now Requires Employers to Say When AI Caused a Layoff, One of Several State AI Laws Starting Today",
-   "source_url": "https://www.ainewsround.com/blog/california-ai-layoff-notices",
+   "id": "src_openjob_ai_training_20270102",
+   "source_id": "src_openjob_ai_training_20270102",
+   "source_name": "OpenJob",
+   "source_title": "AI and Jobs 2027: Jobs Lost in 2026, Jobs at Risk, New AI Jobs",
+   "source_url": "https://openjob.tech/ai-jobs-2027-report/",
+   "published_at": "2027-01-02",
+   "license": {
+    "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+    "type": "FACTS-ONLY",
+    "url": null,
+    "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2027-01-02",
+    "evidence": "OpenJob 보고서(2027-01-02 갱신)를 직접 열람해 12월 31일 기준 공고 수와 전문가·비전문가 단가 중앙값의 계산 범위를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: OpenJob, “AI and Jobs 2027: Jobs Lost in 2026, Jobs at Risk, New AI Jobs” (2 January 2027)"
+   },
+   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+  },
+  {
+   "id": "src_bsmnet_turkiye_minwage_20261225",
+   "source_id": "src_bsmnet_turkiye_minwage_20261225",
+   "source_name": "BSMNet",
+   "source_title": "Türkiye's 2027 minimum wage: A 30 percent rise",
+   "source_url": "https://www.bsmnet.org/en/yazi/minimum-wage-in-the-official-gazette-a-30-percent-rise-level-with-price-increases--ulak-ai",
+   "published_at": "2026-12-25",
+   "license": {
+    "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "type": "PRESS",
+    "url": null,
+    "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2027-01-02",
+    "evidence": "BSMNet 기사(2026-12-25)를 직접 열람해 총액·실수령액·인상률과 노조 요구, 고용주 부담을 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: BSMNet, “Türkiye's 2027 minimum wage: A 30 percent rise” (25 December 2026)"
+   },
+   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+  },
+  {
+   "id": "src_athensnews_ireland_minwage_20270102",
+   "source_id": "src_athensnews_ireland_minwage_20270102",
+   "source_name": "Athens News",
+   "source_title": "Minimum wage increase leaves Ireland’s workers short of living wage",
+   "source_url": "https://www.athensnews.net/news/279535853/minimum-wage-increase-leaves-ireland-s-workers-short-of-living-wage",
+   "published_at": "2027-01-02",
+   "license": {
+    "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "type": "PRESS",
+    "url": null,
+    "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
+    "attribution_required": true,
+    "commercial_use": "unknown",
+    "modification": "not_allowed",
+    "verified": true,
+    "verified_at": "2027-01-02",
+    "evidence": "Athens News 기사(2027-01-02)를 직접 열람해 인상액·혜택 인원·생활임금안과의 차이를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: Athens News, “Minimum wage increase leaves Ireland’s workers short of living wage” (2 January 2027)"
+   },
+   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
+  },
+  {
+   "id": "src_bulgariainnumbers_minwage_20270102",
+   "source_id": "src_bulgariainnumbers_minwage_20270102",
+   "source_name": "Bulgaria in Numbers",
+   "source_title": "Bulgaria's minimum wage is now €660, but higher prices have already taken most of the raise",
+   "source_url": "https://bulgariainnumbers.eu/articles/minimum-wage-2027/",
+   "published_at": "2027-01-02",
+   "license": {
+    "name": "CC BY 4.0 (Creative Commons Attribution 4.0 International)",
+    "type": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "scope": "기사 본문·차트(사진 제외 — 사진은 Sharon Hahn Darlin, CC BY 2.0, Wikimedia Commons)",
+    "attribution_required": true,
+    "commercial_use": "allowed",
+    "modification": "allowed",
+    "verified": true,
+    "verified_at": "2027-01-02",
+    "evidence": "Bulgaria in Numbers 기사(2027-01-02) 하단 저작권 안내에서 「The text and charts in this article are licensed under CC BY 4.0. Please credit Bulgaria in Numbers with a link to this page.」를 직접 확인했다(2027-01-02 열람). 사진은 별도 CC BY 2.0(Sharon Hahn Darlin, Wikimedia Commons)이라 쓰지 않았다.",
+    "attribution_text": "출처: Bulgaria in Numbers, “Bulgaria's minimum wage is now €660, but higher prices have already taken most of the raise” (2027년 1월 2일), CC BY 4.0. 한국어 요약·도표 재작성."
+   },
+   "usage": "CC BY 4.0에 따라 사실·수치를 한국어로 요약하고 출처를 표기했다. 차트는 수치를 도표로 다시 그렸으며 사진은 쓰지 않았다."
+  },
+  {
+   "id": "src_redstartribune_belgium_pension_20270101",
+   "source_id": "src_redstartribune_belgium_pension_20270101",
+   "source_name": "The Red Star Tribune",
+   "source_title": "Belgium Pension Reform Starts: Early Retirement Now Costs More",
+   "source_url": "https://theredstartribune.com/2027/01/01/belgium-pension-reform-january-2027-early-retirement-penalty/",
    "published_at": "2027-01-01",
    "license": {
     "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
@@ -2537,19 +2645,19 @@
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2027-01-01",
-    "evidence": "AI News Round 기사(2027-01-01)를 직접 열람해 적용 기준과 공개 항목, 채용 중단 제외를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
-    "attribution_text": "사실·수치 인용: AI News Round, “California Now Requires Employers to Say When AI Caused a Layoff, One of Several State AI Laws Starting Today” (1 January 2027)"
+    "verified_at": "2027-01-02",
+    "evidence": "The Red Star Tribune 기사(2027-01-01)를 직접 열람해 156일 기준, 감액 요건과 출생 연도별 감액률을 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: The Red Star Tribune, “Belgium Pension Reform Starts: Early Retirement Now Costs More” (1 January 2027)"
    },
    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
   },
   {
-   "id": "src_vinayakapoor_hiring_freeze_20270101",
-   "source_id": "src_vinayakapoor_hiring_freeze_20270101",
-   "source_name": "Vinayak Kapoor",
-   "source_title": "AI This Week, 1 Jan: Hiring Freezes, Not Layoffs",
-   "source_url": "https://vinayakapoor.com/ai-hiring-freezes-not-layoffs/",
-   "published_at": "2027-01-01",
+   "id": "src_visamind_denmark_permit_20270102",
+   "source_id": "src_visamind_denmark_permit_20270102",
+   "source_name": "VisaMind",
+   "source_title": "Denmark’s 2027 work-pay thresholds and SIRI fees took effect 1 January",
+   "source_url": "https://www.visamind.com/en/updates/denmark-work-permit-salary-thresholds-fees-2027",
+   "published_at": "2027-01-02",
    "license": {
     "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
     "type": "FACTS-ONLY",
@@ -2559,19 +2667,19 @@
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2027-01-01",
-    "evidence": "Vinayak Kapoor 글(2027-01-01)을 직접 열람해 ServiceNow와 Meta의 채용 축소 수치를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
-    "attribution_text": "사실·수치 인용: Vinayak Kapoor, “AI This Week, 1 Jan: Hiring Freezes, Not Layoffs” (1 January 2027)"
+    "verified_at": "2027-01-02",
+    "evidence": "VisaMind 안내(2027-01-02)를 직접 열람해 경로별 연봉 하한과 국적·인증·단체협약 요건, 수수료를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: VisaMind, “Denmark’s 2027 work-pay thresholds and SIRI fees took effect 1 January” (2 January 2027)"
    },
    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
   },
   {
-   "id": "src_economictimes_us_layoffs_20261230",
-   "source_id": "src_economictimes_us_layoffs_20261230",
-   "source_name": "The Economic Times",
-   "source_title": "From Qualcomm to Amazon, thousands of US workers may lose jobs in January 2027 amid AI-driven layoffs",
-   "source_url": "https://economictimes.indiatimes.com/news/international/world-news/from-qualcomm-to-amazon-thousands-of-us-workers-may-lose-jobs-in-january-2027-amid-ai-driven-layoffs/articleshow/137176246.cms",
-   "published_at": "2026-12-30",
+   "id": "src_prduttarakhand_transport_strike_20270102",
+   "source_id": "src_prduttarakhand_transport_strike_20270102",
+   "source_name": "PRD Connect",
+   "source_title": "Indefinite Chakka Jam of Roadways, Private Buses, Taxis & Autos Across Uttarakhand from Today",
+   "source_url": "https://prduttarakhand.online/en/news/516f217f-d84c-45c6-af36-ee1d283e81ee",
+   "published_at": "2027-01-02",
    "license": {
     "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
     "type": "PRESS",
@@ -2581,119 +2689,9 @@
     "commercial_use": "unknown",
     "modification": "not_allowed",
     "verified": true,
-    "verified_at": "2027-01-01",
-    "evidence": "The Economic Times 기사(2026-12-30)를 직접 열람해 통지 건수와 기업별 예정 인원, AI 사유 집계의 기간을 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
-    "attribution_text": "사실·수치 인용: The Economic Times, “From Qualcomm to Amazon, thousands of US workers may lose jobs in January 2027 amid AI-driven layoffs” (30 December 2026)"
-   },
-   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
-  },
-  {
-   "id": "src_phoenix_uk_rights_20270101",
-   "source_id": "src_phoenix_uk_rights_20270101",
-   "source_name": "The Phoenix Newspaper",
-   "source_title": "Acas urge employers and workers to get to grips with major employment law changes",
-   "source_url": "https://thephoenixnewspaper.com/index.php/business-blog/acas-urge-employers-and-workers-to-get-to-grips-with-major-employment-law-changes.html",
-   "published_at": "2027-01-01",
-   "license": {
-    "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
-    "type": "PRESS",
-    "url": null,
-    "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2027-01-01",
-    "evidence": "The Phoenix Newspaper 기사(2027-01-01)를 직접 열람해 부당해고 자격 기간과 노조·팁·비밀유지 조항 변경을 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
-    "attribution_text": "사실·수치 인용: The Phoenix Newspaper, “Acas urge employers and workers to get to grips with major employment law changes” (1 January 2027)"
-   },
-   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
-  },
-  {
-   "id": "src_sharedot_spain_couriers_20261231",
-   "source_id": "src_sharedot_spain_couriers_20261231",
-   "source_name": "ShareDot",
-   "source_title": "Spain's couriers launch 33-hour New Year strike",
-   "source_url": "https://sharedot.com/story/uitm_676e5145393a445d93865e10b33aa56e/spain-s-couriers-launch-33-hour-new-year-strike",
-   "published_at": "2026-12-31",
-   "license": {
-    "name": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
-    "type": "PRESS",
-    "url": null,
-    "scope": "언론사 기사 — 본문 복제·번역 없이 사실·수치만 새로 씀",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2027-01-01",
-    "evidence": "ShareDot 기사(2026-12-31)를 직접 열람해 파업 시간·요구 사항·참여 추정의 출처를 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
-    "attribution_text": "사실·수치 인용: ShareDot, “Spain's couriers launch 33-hour New Year strike” (31 December 2026)"
-   },
-   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
-  },
-  {
-   "id": "src_alphamanpower_singapore_ep_20270101",
-   "source_id": "src_alphamanpower_singapore_ep_20270101",
-   "source_name": "Alpha Manpower",
-   "source_title": "EP salary and COMPASS changes: 1 Jan 2027 to 1 Jan 2028",
-   "source_url": "https://www.alphamanpower.com.sg/guides/ep-compass-2027-changes/",
-   "published_at": "2027-01-01",
-   "license": {
-    "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
-    "type": "FACTS-ONLY",
-    "url": null,
-    "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2027-01-01",
-    "evidence": "Alpha Manpower 안내(2027-01-01)를 직접 열람해 신규 신청과 갱신의 적용 시점, 연령별 하한을 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
-    "attribution_text": "사실·수치 인용: Alpha Manpower, “EP salary and COMPASS changes: 1 Jan 2027 to 1 Jan 2028” (1 January 2027)"
-   },
-   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
-  },
-  {
-   "id": "src_medellinconsultant_colombia_20270101",
-   "source_id": "src_medellinconsultant_colombia_20270101",
-   "source_name": "Medellin Consultant",
-   "source_title": "Colombia Minimum Wage 2027: COP 1,927,746 (+10.1%) and What It Changes",
-   "source_url": "https://medellinconsultant.com/insights/colombia-minimum-wage-2027",
-   "published_at": "2027-01-01",
-   "license": {
-    "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
-    "type": "FACTS-ONLY",
-    "url": null,
-    "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2027-01-01",
-    "evidence": "Medellin Consultant 글(2027-01-01 기준)을 직접 열람해 최저임금·교통수당·합의 경위를 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
-    "attribution_text": "사실·수치 인용: Medellin Consultant, “Colombia Minimum Wage 2027: COP 1,927,746 (+10.1%) and What It Changes” (1 January 2027)"
-   },
-   "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
-  },
-  {
-   "id": "src_referencesource_paid_leave_20261231",
-   "source_id": "src_referencesource_paid_leave_20261231",
-   "source_name": "Reference Source",
-   "source_title": "Paid family leave contribution rates for 2027, state by state",
-   "source_url": "https://referencesource.org/news/paid-family-leave-rates-2027/",
-   "published_at": "2026-12-31",
-   "license": {
-    "name": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
-    "type": "FACTS-ONLY",
-    "url": null,
-    "scope": "사실·수치만 인용 — 본문 복제·번역 없이 새로 씀",
-    "attribution_required": true,
-    "commercial_use": "unknown",
-    "modification": "not_allowed",
-    "verified": true,
-    "verified_at": "2027-01-01",
-    "evidence": "Reference Source 정리(2026-12-31)를 직접 열람해 메릴랜드 징수 개시와 급여 개시 시점, 주별 요율을 확인했다. 재이용 라이선스가 확인되지 않아 사실·수치만 새로 썼다.",
-    "attribution_text": "사실·수치 인용: Reference Source, “Paid family leave contribution rates for 2027, state by state” (31 December 2026)"
+    "verified_at": "2027-01-02",
+    "evidence": "PRD Connect 기사(2027-01-02)를 직접 열람해 파업 확대 경위, 급여 체불 기간, 요구 사항과 제외 차량을 확인했다. 본문은 옮기지 않고 사실·수치만 새로 썼다.",
+    "attribution_text": "사실·수치 인용: PRD Connect, “Indefinite Chakka Jam of Roadways, Private Buses, Taxis & Autos Across Uttarakhand from Today” (2 January 2027)"
    },
    "usage": "사실·수치만 새로 씀. 원문 링크만 제공."
   }
