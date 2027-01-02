@@ -79,8 +79,9 @@ a{color:inherit}
 }
 .mast h1 .jc-seal{display:none}
 @media (min-width:900px){.mast h1{padding-right:104px}.mast h1 .jc-seal{display:block;position:absolute;right:2px;bottom:0;margin:0;width:84px;height:44px;opacity:.5}}
-.mast .sub{margin:3px 0 0;font-size:12px;line-height:1.42;color:var(--muted)}
-.mast .sub b{color:var(--ink);font-weight:750}
+.mast .sub{margin:3px 0 0;font-size:12px;line-height:1.42;color:var(--muted);word-spacing:.06em}
+/* 굵은 글자 경계 — 굵은 활자 끝이 다음 낱말에 붙어 보이지 않게 오른쪽 여백을 한 끗 준다 */
+.mast .sub b{color:var(--ink);font-weight:750;margin-right:.1em}
 /* 관측 눈금 — 이 문서의 유일한 장식. 온도 눈금을 그대로 옮겨 왔다. */
 .rule{position:relative;display:block;height:14px;margin:5px 0 0;border-top:1px solid var(--line-2);
   background-image:repeating-linear-gradient(to right,var(--line-2) 0 1px,transparent 1px 3.75%);
@@ -221,8 +222,11 @@ html:not([data-jc-imm]) .jchm .rule{opacity:1}
   .th-c{justify-content:flex-start}
   .thermo svg{height:128px}
 }
-.tag.gap{background:var(--acc-soft);color:var(--acc);font-variant-numeric:tabular-nums}
-.tag.gap b{font-weight:850}
+/* 상세 칩 — 11px 활자에서 낱말 사이 공백(≈2px)이 ℃ 글자에 먹혀 「℃더」처럼 붙어 보였다
+   (2027-01-03 QA). 낱말 사이만 한 끗 띄운다. */
+.tag.gap{background:var(--acc-soft);color:var(--acc);font-variant-numeric:tabular-nums;word-spacing:.16em}
+/* 굵은 「국내가/글로벌이」 뒤는 flex 경계라 공백이 잘려 마진으로 대신 띄운다 */
+.tag.gap b{font-weight:850;margin-right:.28em}
 .th-c{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:2px;font-size:11px;font-weight:750;color:var(--dim)}
 /* 일부 축만으로 낸 온도는 「근거 2/4축만 반영」처럼 굵게 드러낸다(4/4는 지금처럼 옅게) */
 .th-c.part{color:var(--ink);font-weight:800}
@@ -230,7 +234,7 @@ html:not([data-jc-imm]) .jchm .rule{opacity:1}
 .th-c i s{display:block;width:6px;height:6px;border-radius:50%;background:var(--line-2)}
 .th-c i s.on{background:var(--acc)}
 /* 온도 비유 안내 — ℃는 실제 기온이 아니라 평년 대비 기운을 옮긴 상대 눈금임을 밝힌다 */
-.th-note{margin:3px 0 2px;padding:0 12px;font-size:11.5px;line-height:1.5;color:var(--muted)}
+.th-note{margin:3px 0 2px;padding:0 12px;font-size:11.5px;line-height:1.5;color:var(--muted);word-spacing:.08em}
 .th-note b{font-weight:850;color:var(--ink)}
 .merc{transform-box:view-box;transform-origin:42px 168px;transition:transform .42s cubic-bezier(.2,.9,.3,1)}
 @starting-style{.merc{transform:scaleY(0)}}
@@ -241,7 +245,7 @@ html:not([data-jc-imm]) .jchm .rule{opacity:1}
 .leg span:nth-child(3),.leg span:nth-child(5){text-align:right}
 .leg span{min-width:0}
 /* 축 점수 풀이 — 축 행 숫자(+93·-45)가 ℃나 증감률(%)이 아님을 한 줄로 밝힌다 */
-.ax-ft{margin:1px 2px 5px;font-size:11px;line-height:1.45;color:var(--dim)}
+.ax-ft{margin:1px 2px 5px;font-size:11px;line-height:1.45;color:var(--dim);word-spacing:.08em}
 .ax-ft b{font-weight:800;color:var(--muted)}
 .pd{font-weight:800;color:var(--muted)}
 .axes{padding:0}
@@ -312,8 +316,8 @@ html:not([data-jc-imm]) .jchm .rule{opacity:1}
 .more[open] summary .ch{transform:rotate(180deg)}
 .more .in{padding:0 14px 16px;border-top:1px solid var(--line)}
 .more h3{margin:12px 0 6px;font-size:12px;font-weight:850;color:var(--ink)}
-.more p{margin:0 0 8px;font-size:12px;line-height:1.62;color:var(--muted)}
-.more ol,.more ul{margin:0 0 8px;padding-left:18px;font-size:12px;line-height:1.62;color:var(--muted)}
+.more p{margin:0 0 8px;font-size:12px;line-height:1.62;color:var(--muted);word-spacing:.08em}
+.more ol,.more ul{margin:0 0 8px;padding-left:18px;font-size:12px;line-height:1.62;color:var(--muted);word-spacing:.08em}
 .more li{margin:2px 0}
 .more code{font-size:11px;background:var(--soft);padding:1px 5px;border-radius:5px;color:var(--ink)}
 .srclist{display:grid;gap:7px;margin:0;padding:0;list-style:none}
@@ -392,6 +396,11 @@ html:not([data-jc-imm]) .jchm .rule{opacity:1}
    (prefs.js .jc-in)이 새 덩어리를 opacity 0에서 0.34초에 걸쳐 띄우므로 그대로 두면 상세 칸이 빈다 —
    2026-12-26 CDP 프레임 실측: 잉크 4.87%→1.04%(1280)·6.22%→0.01%(390). */
 #main .jc-in{animation:none!important}
+
+/* 유휴 플로팅 단추 — 공용 기본(.26)은 이 지면의 종이 바탕에서 아이콘 대비가 1.7:1 남짓으로 너무 옅다.
+   섹터 안에서만 한 끗 올린다(.36). 손이 닿거나 열린 상태는 공용 :hover/:focus-visible/[aria-expanded]/:active(1)가 그대로 이긴다. */
+html body .jca-launch:not(:hover):not(:focus-visible):not([aria-expanded="true"]):not(:active),
+html body .jcf-launch:not(:hover):not(:focus-visible):not([aria-expanded="true"]):not(:active){opacity:.36}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/brand.css">
@@ -409,7 +418,7 @@ html:not([data-jc-imm]) .jchm .rule{opacity:1}
 
   <div class="mast">
     <h1>산업 온도계<small>-20℃ ~ +40℃</small><span class="obs"><time id="obsDate" datetime="2026-11-19">2026.11.19</time> 측정 <span class="dot" aria-hidden="true">·</span> 매주 토요일 갱신</span></h1>
-    <p class="sub"><b>같은 산업을 국내와 글로벌 두 온도로</b> 잽니다. 고용·생산·매출·트렌드 네 축의 공식 수치를 전년비로 재어, 확인된 근거만으로 온도를 냅니다. 온도(℃)는 실제 기온이 아닌, 평년 대비 기운을 나타내는 <b>비유</b>입니다.</p>
+    <p class="sub"><b>같은 산업을 국내와 글로벌 두 온도로</b> 잽니다. 고용·생산·매출·트렌드 네 축의 공식 수치를 전년비로 재어, 확인된 근거만으로 온도를 냅니다. 온도(℃)는 실제 기온이 아닌, 평년 대비 기운을 나타내는 <b>비유입니다.</b></p>
     <div class="rule" aria-hidden="true"><span>-20</span><span>-10</span><span>0</span><span>10</span><span>20</span><span>30</span><span>+40</span></div>
   </div>
 
